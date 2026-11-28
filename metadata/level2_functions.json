@@ -33843,6 +33843,12 @@
   "name": "?Find_Cell_In_Zone@HouseClass@@QBE?AVCell@@PBVTechnoClass@@W4ZoneType@@@Z"
  },
  {
+  "rva": "0xebf50",
+  "tu": "src/m85/src/house.cpp",
+  "symbol": "?Random_Cell_In_Zone@HouseClass@@QBE?AVCell@@W4ZoneType@@@Z",
+  "name": "HouseClass::Random_Cell_In_Zone"
+ },
+ {
   "rva": "0xec450",
   "tu": "src/m85/src/house.cpp",
   "symbol": "?Make_Ally@HouseClass@@QAEXPAVObjectClass@@_N@Z",

@@ -6463,17 +6463,6 @@ Cell HouseClass::Find_Cell_In_Zone(TechnoClass const * techno, ZoneType zone) co
 }
 
 
-// level-2 1.001: STEERING fill the whole direction storage before the facing. 1.001 stores only the
-// facing word and then reads the full dword (an uninitialised upper half); writing the dword first keeps
-// VC6's word store / dword reload in the stack slot with defined contents. Only the low word reaches the
-// result, so the value is the same as the facing alone.
-static inline void Zone_Direction(DirType & dir, int value)
-{
-	dir.Raw = value;
-	dir.Facing = value;
-}
-
-
 // level-2 1.001: INFERRED rotate an unsigned quadrant direction back one facing.
 // level-2 1.001: STEERING separate the signed sector from the unsigned fine angle.
 static DirType Rotate_Zone_Angle(unsigned int const & angle)
@@ -6500,16 +6489,16 @@ static DirType Rotate_Zone_Angle(unsigned int const & angle)
  *   11/04/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
 // level-2 1.001: INFERRED rotate a random quadrant direction by one facing.
-// level-2 1.001: STEERING force the quadrant in a separate copy and take the fine angle from it; the
-// direction itself keeps its random value until the final merge. Same low word as an in-place rotate.
+// level-2 1.001: KIND-3 EXCEPTION (user 2026-11-28) the direction was built by DirType(int), which writes only
+// the 16 bit Facing; the masks below read and write the whole Raw dword, so the upper half is whatever the
+// stack slot held, as in 1.001. Only the low word (Facing) reaches Move_Coord, so the result is defined.
 static DirType const & Rotate_Back(DirType & dir, int clear, int set)
 {
-	DirType quadrant(dir);
-	quadrant.Raw &= ~clear;
-	quadrant.Raw |= set;
-	DirType sector(quadrant);
+	dir.Raw &= ~clear;	// level-2 1.001: KIND-3 EXCEPTION (user 2026-11-28) reads the unwritten upper half of Raw
+	dir.Raw |= set;
+	DirType sector(dir);
 	sector.Snap_To_8();
-	dir.Raw = (quadrant.Raw & ~0xE000) | ((sector.As_Int() - 1) & 0xE000);
+	dir.Raw = (dir.Raw & ~0xE000) | ((sector.As_Int() - 1) & 0xE000);
 	return(dir);
 }
 
@@ -6533,41 +6522,32 @@ Cell HouseClass::Random_Cell_In_Zone(ZoneType zone) const
 		 * centered upon the compass direction (e.g., north covers NW..NE). Each
 		 * quadrant clears the top bits that must be zero and sets the ones that
 		 * must be one.
-		 *
-		 * level-2 1.001: STEERING the masks are written as full dwords: the bits above
-		 * the facing word are storage padding that never reaches the result (south
-		 * clears both quadrant bits before setting its own). This keeps 1.001's
-		 * instruction lengths with the defined dword write in Zone_Direction.
 		 */
 		case ZONE_NORTH: {
 			int distance = Random_Pick(radius, maxdist);
-			DirType dir;
-			Zone_Direction(dir, Scen->RandomNumber());
-			coord = Move_Coord(Center, Rotate_Back(dir, ~0x3FFF, 0), distance);
+			DirType dir(Scen->RandomNumber()); // level-2 1.001: KIND-3 EXCEPTION (user 2026-11-28) DirType(int) writes only Facing; Rotate_Back reads the whole Raw
+			coord = Move_Coord(Center, Rotate_Back(dir, DIR_W << 8, 0), distance);
 			break;
 		}
 
 		case ZONE_EAST: {
 			int distance = Random_Pick(radius, maxdist);
-			DirType dir;
-			Zone_Direction(dir, Scen->RandomNumber());
-			coord = Move_Coord(Center, Rotate_Back(dir, ~0x7FFF, DIR_E << 8), distance);
+			DirType dir(Scen->RandomNumber()); // level-2 1.001: KIND-3 EXCEPTION (user 2026-11-28) DirType(int) writes only Facing; Rotate_Back reads the whole Raw
+			coord = Move_Coord(Center, Rotate_Back(dir, DIR_S << 8, DIR_E << 8), distance);
 			break;
 		}
 
 		case ZONE_SOUTH: {
 			int distance = Random_Pick(radius, maxdist);
-			DirType dir;
-			Zone_Direction(dir, Scen->RandomNumber());
-			coord = Move_Coord(Center, Rotate_Back(dir, ~0x3FFF, DIR_S << 8), distance);
+			DirType dir(Scen->RandomNumber()); // level-2 1.001: KIND-3 EXCEPTION (user 2026-11-28) DirType(int) writes only Facing; Rotate_Back reads the whole Raw
+			coord = Move_Coord(Center, Rotate_Back(dir, DIR_E << 8, DIR_S << 8), distance);
 			break;
 		}
 
 		case ZONE_WEST: {
 			int distance = Random_Pick(radius, maxdist);
-			DirType dir;
-			Zone_Direction(dir, Scen->RandomNumber());
-			coord = Move_Coord(Center, Rotate_Back(dir, 0, ~0x3FFF), distance);
+			DirType dir(Scen->RandomNumber()); // level-2 1.001: KIND-3 EXCEPTION (user 2026-11-28) DirType(int) writes only Facing; Rotate_Back reads the whole Raw
+			coord = Move_Coord(Center, Rotate_Back(dir, 0, DIR_W << 8), distance);
 			break;
 		}
 

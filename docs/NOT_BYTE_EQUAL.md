@@ -12,7 +12,6 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 | 5 | MapClass::Set_Map_Dimensions | 0x145970 | 5335 | 590 |
 | 10 | BuildingClass::Do_MISSION_MISSILE | 0x480f0 | 3036 | 10 |
 | 14 | Extract_Compressed_Events | 0x21fa40 | 1455 | 6 |
-| 15 | HouseClass::Random_Cell_In_Zone | 0xebf50 | 1276 | 141 |
 
 ## Other code (UI, network, render, platform), largest first
 
