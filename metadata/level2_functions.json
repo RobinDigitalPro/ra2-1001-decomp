@@ -23193,6 +23193,12 @@
   "name": "DropshipLoadoutClass::Type_Index (static)"
  },
  {
+  "rva": "0xa68a0",
+  "tu": "src/m85/src/dropship.cpp",
+  "symbol": "?Dropship_Screen@@YIXXZ",
+  "name": "Dropship_Screen"
+ },
+ {
   "rva": "0xa92d0",
   "tu": "src/ra2/Dropship.cpp",
   "symbol": "?Draw_Counter@@YIXHHPAVSurface@@ABUPoint2D@@PBG_NPAVConvertClass@@H@Z",
@@ -23623,6 +23629,12 @@
   "tu": "src/m85/src/dsurface.cpp",
   "symbol": "?Draw_Depth_Glow_Line@DSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1HHH_N@Z",
   "name": "?Draw_Depth_Glow_Line@DSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1HHH_N@Z"
+ },
+ {
+  "rva": "0xac360",
+  "tu": "src/m85/src/dsurface.cpp",
+  "symbol": "?Draw_Depth_Antialiased_Line@DSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1AAVRGBClass@@HH_N333M@Z",
+  "name": "DSurface::Draw_Depth_Antialiased_Line"
  },
  {
   "rva": "0xadb10",

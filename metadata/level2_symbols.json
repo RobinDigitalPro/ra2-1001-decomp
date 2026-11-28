@@ -25385,5 +25385,15 @@
   "address": "0x834b78",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+ },
+ "?Fill@ABuffer@@QAE_NGV?$TRect@H@@@Z": {
+  "address": "0x411090",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z": {
+  "address": "0x4a92d0",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  }
 }

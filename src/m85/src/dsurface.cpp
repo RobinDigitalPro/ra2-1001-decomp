@@ -1489,10 +1489,11 @@ bool DSurface::Draw_Depth_Glow_Line(Rect const & cliprect, Point2D const & start
 /// <param name="blend_blue">Should the blue channel be blended?</param>
 /// <param name="intensity">The weight used when sampling the falloff gradient.</param>
 /// <returns>bool; Was any part of the line drawn?</returns>
-// level-2 1.001 (0x4AC360, near-equal, 6 of 6064 bytes differ): body ported from meastes/redalert2-decomp
-// src/dsurface.cpp (GPL-3.0-or-later, commit 8ec3839; their 1.006 twin at 0x4AC650, listed non-exact). Only three
-// independent reloads in the else edge of the first loop's "otherweight > 256" step come in another order
-// (1.001: z, abuffer, zbuffer; ours: zbuffer, z, abuffer); see claude_agents/own8/result/REPORT.md.
+// level-2 1.001 (0x4AC360, matched): body ported from meastes/redalert2-decomp src/dsurface.cpp (GPL-3.0-or-later,
+// commit 8ec3839; their 1.006 twin at 0x4AC650). The first loop (depth-major, x-major) is meastes' exact form of
+// commit 91d10e4: no separate otherweight/neighoff counters; the neighbour weight is 256 - weight, the row step tests
+// weight < 0 and the neighbour pixel is indexed as buffer[xoff + half_pitch]. That closed the last 6 bytes (the
+// z/abuffer/zbuffer reload order on the row-step edge); see claude_agents/mst5/REPORT.md.
 bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const & startpoint, Point2D const & endpoint, RGBClass & color, int start_depth, int end_depth, bool write_depth, bool blend_red, bool blend_green, bool blend_blue, float intensity)
 {
 	static int GradientTable[257];
@@ -1635,22 +1636,20 @@ bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const 
 					int grad = (int)((double)abs_dy / (double)xcount * 256.0);
 					int xoff = 0;
 					if (dx > 0) {
-						int otherweight = 0;
-						int neg_grad = -grad;
-						int neighoff = 2 * half_pitch;
+						// level-2: adopted from meastes src/dsurface.cpp @91d10e4 (this loop: weight-only row step, indexed neighbour)
 						do {
 							int cov = *abuffer;
 							if (z < *zbuffer) {
 								if (cov) {
 									int lidx = (int)((double)weight * intensity);
-									int oidx = (int)((double)otherweight * intensity);
+									int oidx = (int)((double)(256 - weight) * intensity);
 									int f1 = GradientTable[lidx];
 									int bk1 = GradientTable[256 - lidx];
 									int f2 = GradientTable[oidx];
 									int bk2 = GradientTable[256 - oidx];
 
 									RGBClass line = Deconstruct_Hicolor_Pixel(*(unsigned short *)((char *)buffer + 2 * xoff));
-									RGBClass neighbor = Deconstruct_Hicolor_Pixel(*(unsigned short *)((char *)buffer + neighoff));
+									RGBClass neighbor = Deconstruct_Hicolor_Pixel(((unsigned short *)buffer)[xoff + half_pitch]);
 
 									r1 = neighbor.Get_Red();
 									g1 = neighbor.Get_Green();
@@ -1672,7 +1671,7 @@ bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const 
 									}
 
 									*(unsigned short *)((char *)buffer + 2 * xoff) = (unsigned short)Build_Hicolor_Pixel(MIN(255, r1), MIN(255, g1), MIN(255, b1));
-									*(unsigned short *)((char *)buffer + neighoff) = (unsigned short)Build_Hicolor_Pixel(MIN(255, r2), MIN(255, g2), MIN(255, b2));
+									((unsigned short *)buffer)[xoff + half_pitch] = (unsigned short)Build_Hicolor_Pixel(MIN(255, r2), MIN(255, g2), MIN(255, b2));
 									if (write_depth) {
 										*zbuffer = z;
 									}
@@ -1680,10 +1679,8 @@ bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const 
 							}
 
 							weight -= grad;
-							otherweight -= neg_grad;
-							if (otherweight > 256) {
+							if (weight < 0) {
 								weight += 256;
-								otherweight -= 256;
 								buffer = (unsigned char *)buffer + pitch;
 								zbuffer += zwidth;
 								abuffer += zwidth;
@@ -1700,16 +1697,14 @@ bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const 
 								z += zwrap;
 							}
 
-							// 1.001 advances xoff and neighoff twice per step here; the depth and alpha pointers advance once.
+							// 1.001 advances xoff twice per step here; the depth and alpha pointers advance once.
 							xoff++;
-							neighoff += 2;
 							zbuffer++;
 							zbuffer = Blit_Wrap_Z_Buffer(zbuffer);
 							abuffer++;
 							abuffer = Blit_Wrap_A_Buffer(abuffer);
 							z += astep;
 							xoff++;
-							neighoff += 2;
 						} while (xoff < xcount);
 					}
 				} else {

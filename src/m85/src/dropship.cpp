@@ -187,11 +187,12 @@ struct CrossDissolveEffect
 /// <remarks>The alpha and depth buffers are re-created around this screen, so anything
 /// held in them beforehand is lost.</remarks>
 // level-2 1.001: ported from meastes/redalert2-decomp src/recovered/dropship.cpp @613e28e4e0 (GPL-3.0-or-later).
+// level-2: adopted from meastes src/dropship.cpp @91d10e4: own counters (i1, i2, i3, i5, i6, j1) in the six setup loops
+// before the input loop; the remaining loops share i/j as before. 0xa68a0 2 -> 0 (claude_agents/mst5/REPORT.md).
 void Dropship_Screen(void)
 {
 	int i;
 	int j;
-	int k;
 
 	int dropship_count = Scen->StartingDropships;
 	int money = PlayerPtr->Available_Money();
@@ -333,11 +334,11 @@ void Dropship_Screen(void)
 	};
 
 	ShapeSet *green_shapes[ARRAY_SIZE(_green_btn_names)];
-	for (i = 0; i < ARRAY_SIZE(_green_btn_names); ++i) {
-		CCFileClass file(_green_btn_names[i]);
+	for (int i1 = 0; i1 < ARRAY_SIZE(_green_btn_names); ++i1) { // level-2 1.001: STEERING (kind 1) own setup-loop counters i1..j1 (meastes 91d10e4 form): count-type operand order of the scroll loop (+0x1171, +0x11c6) needs i1 and i2 at least; fragile, see REMATCH
+		CCFileClass file(_green_btn_names[i1]);
 		unsigned char *shape_buf = new unsigned char[file.Size()];
 		file.Read(shape_buf, file.Size());
-		green_shapes[i] = (ShapeSet *)shape_buf;
+		green_shapes[i1] = (ShapeSet *)shape_buf;
 	}
 
 	ShapeSet *loadout_shape = (ShapeSet *)MFCD::Retrieve("LOADOUT.SHP");
@@ -357,16 +358,16 @@ void Dropship_Screen(void)
 
 	PaletteClass palette_data;
 	memmove(&palette_data, (unsigned char *)MFCD::Retrieve("DROPSHIP.PAL"), sizeof(palette_data));
-	for (i = 0; i < 256; ++i) {
-		palette_data[i] = RGBClass(palette_data[i].Get_Red() * 4, palette_data[i].Get_Green() * 4, palette_data[i].Get_Blue() * 4);
+	for (int i2 = 0; i2 < 256; ++i2) {
+		palette_data[i2] = RGBClass(palette_data[i2].Get_Red() * 4, palette_data[i2].Get_Green() * 4, palette_data[i2].Get_Blue() * 4);
 	}
 
 	ConvertClass *drawer_dropship = new ConvertClass(palette_data, GamePalette, *VisibleSurface, 53, false); // RA2: the executable passes 53 as the dropship drawer's flags, not 63
 	ConvertClass *drawer_dropship_alpha = new ConvertClass(palette_data, GamePalette, *VisibleSurface, 1, false);
 
 	memmove(&palette_data, (unsigned char *)MFCD::Retrieve("CAMEO.PAL"), sizeof(palette_data));
-	for (i = 0; i < 256; ++i) {
-		palette_data[i] = RGBClass(palette_data[i].Get_Red() * 4, palette_data[i].Get_Green() * 4, palette_data[i].Get_Blue() * 4);
+	for (int i3 = 0; i3 < 256; ++i3) {
+		palette_data[i3] = RGBClass(palette_data[i3].Get_Red() * 4, palette_data[i3].Get_Green() * 4, palette_data[i3].Get_Blue() * 4);
 	}
 	ConvertClass *drawer_cameo = new ConvertClass(palette_data, GamePalette, *VisibleSurface, 1, false);
 
@@ -389,12 +390,12 @@ void Dropship_Screen(void)
 			}
 		}
 	} else {
-		for (k = 0; k < type_count; ++k) {
+		for (int i5 = 0; i5 < type_count; ++i5) {
 			TechnoTypeClass *techtype = NULL;
-			if (k < InfantryTypes.Count()) {
-				techtype = InfantryTypes[k];
+			if (i5 < InfantryTypes.Count()) {
+				techtype = InfantryTypes[i5];
 			} else {
-				techtype = UnitTypes[k - InfantryTypes.Count()];
+				techtype = UnitTypes[i5 - InfantryTypes.Count()];
 			}
 
 			if ((int)techtype->Level > PlayerPtr->Control.TechLevel) {
@@ -425,11 +426,11 @@ void Dropship_Screen(void)
 	ToggleClass *button_list = NULL;
 
 	int id = 1;
-	for (i = 0; i < _cameo_count; ++i) {
-		ShapeButtonClass *button = new ShapeButtonClass(id, i < candidates.Count() ? (ShapeSet const *)candidates[i]->Get_Cameo_Data() : no_cameo_shape, screen_origin.X + _cameo_x + (_cameo_width + _cameo_gap_x) * (i % 2), screen_origin.Y + _cameo_y + (_cameo_height + _cameo_gap_y) * (i / 2), 0, 0, true);
+	for (int i6 = 0; i6 < _cameo_count; ++i6) {
+		ShapeButtonClass *button = new ShapeButtonClass(id, i6 < candidates.Count() ? (ShapeSet const *)candidates[i6]->Get_Cameo_Data() : no_cameo_shape, screen_origin.X + _cameo_x + (_cameo_width + _cameo_gap_x) * (i6 % 2), screen_origin.Y + _cameo_y + (_cameo_height + _cameo_gap_y) * (i6 / 2), 0, 0, true);
 		button->ShapeDrawer = CameoDrawer;
-		buttons[i] = button;
-		if (i == 0) {
+		buttons[i6] = button;
+		if (i6 == 0) {
 			button_list = buttons[0];
 		} else {
 			button->Add(*button_list);
@@ -452,9 +453,9 @@ void Dropship_Screen(void)
 	++id;
 
 	for (i = 0; i < dropship_count; ++i) {
-		for (j = 0; j < SLOT_PER_DROPSHIP; ++j) {
-			int xpos = j * (_slot_width + _slot_gap_x);
-			ShapeButtonClass *button = new ShapeButtonClass(id, NULL, screen_origin.X + _slot_x + (xpos < 2 * (_slot_width + _slot_gap_x) ? xpos : xpos - 2 * (_slot_width + _slot_gap_x)), screen_origin.Y + _loadout_slot_ys[dropship_count - 1][i][j], 0, 0, false);
+		for (int j1 = 0; j1 < SLOT_PER_DROPSHIP; ++j1) {
+			int xpos = j1 * (_slot_width + _slot_gap_x);
+			ShapeButtonClass *button = new ShapeButtonClass(id, NULL, screen_origin.X + _slot_x + (xpos < 2 * (_slot_width + _slot_gap_x) ? xpos : xpos - 2 * (_slot_width + _slot_gap_x)), screen_origin.Y + _loadout_slot_ys[dropship_count - 1][i][j1], 0, 0, false);
 			button->ShapeDrawer = CameoDrawer;
 			buttons[id - 1] = button;
 			button->Add(*button_list);

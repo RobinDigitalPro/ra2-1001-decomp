@@ -173,26 +173,6 @@
    "meaning": "functionally equivalent per region classification; byte match still open"
   },
   {
-   "rva": "0xa68a0",
-   "symbol": "?Dropship_Screen@@YIXXZ",
-   "tu": "dropship.cpp",
-   "diff_bytes": 2,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch74_* (batch 74, job 53ece6d9): Dropship_Screen: inline loadout commit restored; all 334 undecided regions CODEGEN_ONLY; 2026-11-28 Claude agent drop1: 4026 -> 5 bytes (docs/level2/batch_reports/claude_drop1_REPORT.md); residue: commuted base/index operands (+0x1171, +0x11c6, +0x2444) and ecx/eax in the remove loop (+0x1508), codegen-only; 2026-11-28 Claude agent hdr1: 5 -> 2 bytes with the per-TU RA2_VECTOR_UNSIGNED_INDEX switch, six fragile count locals removed; residue: base/index swap in the scroll loop (+0x1173, +0x11c8)",
-   "meaning": "functionally equivalent per region classification; byte match still open"
-  },
-  {
-   "rva": "0xac360",
-   "symbol": "?Draw_Depth_Antialiased_Line@DSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1AAVRGBClass@@HH_N333M@Z",
-   "tu": "dsurface.cpp",
-   "diff_bytes": 6,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch74_* (batch 74, job 53ece6d9): Draw_Depth_Antialiased_Line: NEAR_EQUAL_CANDIDATE (4421 incl. omitted bytes); 2026-11-28 Claude agent own8: 4309 -> 6 bytes (meastes 8ec3839 \"non-exact\" same-size body: inline `Unlock(); return(false);` and the `if (buffer != NULL)` shape replaced a goto); residue: load order of z/abuffer/zbuffer on the else edge of `otherweight > 256` (+0x8f3), order only; ~45 forms and K gauges flat. Symbol corrected from the placeholder name",
-   "meaning": "functionally equivalent per region classification; byte match still open"
-  },
-  {
    "rva": "0x275a60",
    "symbol": "?Recalc@StripClass@SidebarClass@@QAE_NXZ",
    "tu": "sidebar.cpp",
