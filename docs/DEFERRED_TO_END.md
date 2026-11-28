@@ -231,3 +231,6 @@ The techtype.h Unused2 member, the script.h Detach override and the faithful que
 ## UPDATE 2026-11-28: MapRegionClass::Split_Region 0x16bd10 is MATCHED (Claude agent gp7); remove it from the end-phase list.
 
 ## UPDATE 2026-11-28: MapGeneratorClass::Read_RMG_INI 0x176750 is MATCHED (Claude agent gp8); remove it from the end-phase list. Set_Map_Dimensions (sm3): restore link [29] is already the cheapest reachable state; the 573 count-type bytes need the end-phase anchor; starting point for the entry 17 bytes: sm3/else_base.cpp.
+
+## HouseClass::Random_Cell_In_Zone 0xebf50 (2026-11-28, Claude agents gib3, sm2, sm4, sm6, sm7): defined-behaviour floor 141 bytes
+- 1.001 writes the 16-bit Facing and then reads the whole Raw dword whose upper half was never written; only the low word reaches the result. Every defined form needs one extra store (+4 bytes) that 1.001 does not have. Witness sm7/work/E6.cpp: function-scope dir + tail block, frame 0x34, all five cases exact relative to their position; without the defining 4-byte init it would differ by 5 bytes only. Byte equality needs a USER ruling: accept 1.001's uninitialised upper-half read as a labelled exception (kind 3 is rejected by AGENTS rule 9), or the matched-asm fallback in the end phase.
