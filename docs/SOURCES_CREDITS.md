@@ -98,3 +98,4 @@ Every external source used. Credit them in the final release, and notify their a
 - meastes/redalert2-decomp @ab17dba6f1 (GPL-3.0-or-later): src/ldprgmgr.cpp LoadProgressManager::Draw forms (Shade_Text_Area by value + inline, Name_Area via Center_Area, Upper_Case) -> 0x133e50 (matched, Claude agent mst6, 2026-11-29).
 - gibbo101/ra2-decomp @ef1ae67 and meastes/redalert2-decomp @ab17dba6f1 (GPL-3.0-or-later): include/vector.h VectorCursor::operator= as plain member copies -> WDT_Write_Map_Ini 0x31f440 (matched, Claude agent small1, 2026-11-29).
 - gibbo101/ra2-decomp @ef1ae67 (GPL-3.0-or-later): include/velocity.h Magnitude form and its bullet.cpp call sites -> BulletClass::AI 0x5f380 16 -> 6 bytes (Claude agent bullet2, 2026-11-29).
+- meastes/redalert2-decomp @ab17dba6f1 (GPL-3.0-or-later): src/ownrdraw.cpp Adjust_Control_Position form -> 0x1e1760 (matched, Claude agent own12, 2026-11-29).

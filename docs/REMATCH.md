@@ -115,3 +115,6 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 
 ## 2026-11-29 BulletClass::AI 0x5f380: STEERING TU-local Magnitude (agent bullet2)
 - `static inline double Magnitude(TVelocity3D<double> const &)` in bullet.cpp stands in for gibbo's velocity.h Velocity.Magnitude() (parenthesised sum) at the cruise speed and half_speed sites. Rework: move it into velocity.h as the method. Residue 6 bytes (Z store order vs bridge_height register), see NOT_BYTE_EQUAL.md.
+
+## 2026-11-29 OwnerDraw::Adjust_Control_Position 0x1e1760: STEERING deleted statement (agent own12, meastes ab17dba form)
+- `if (kind == 0x102) { x += 0; }` emits no code; with it the closing height compare gets 1.001's operand order (cmp eax,ecx). Classified kind 1 like the dead init (L77) and redundant continue (L79); remove it in the rework.

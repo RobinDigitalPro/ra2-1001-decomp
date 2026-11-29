@@ -61468,6 +61468,12 @@
   "name": "?Move_Centred_Control@OwnerDraw@@YIXPAUHWND__@@ABVPoint2D@@@Z"
  },
  {
+  "rva": "0x1e1760",
+  "tu": "src/m85/src/ownrdraw.cpp",
+  "symbol": "?Adjust_Control_Position@OwnerDraw@@YIXPAUHWND__@@@Z",
+  "name": "OwnerDraw::Adjust_Control_Position"
+ },
+ {
   "rva": "0x1e1ee0",
   "tu": "src/m85/src/ownrdraw.cpp",
   "symbol": "?Move_Child_For_Resolution@OwnerDraw@@YGHPAUHWND__@@J@Z",

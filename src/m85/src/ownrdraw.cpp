@@ -4276,7 +4276,14 @@ void __fastcall Adjust_Control_Position(HWND window) // RA2: as above
             }
         }
     }
-    if (x != old_x || y != old_y || width != old_width || old_height != height) { // RA2: as above
+    // level-2: adopted from meastes/redalert2-decomp src/ownrdraw.cpp @ab17dba6f1 (its Adjust_Control_Position, exact in 1.006).
+    // level-2 1.001: STEERING a statement VC6 deletes (no code is emitted for it): with it the closing height
+    // compare gets 1.001's operand order (cmp eax,ecx at +0x752); same family as a dead init or a redundant
+    // continue (GUIDE L77/L79). For REMATCH.
+    if (kind == 0x102) {
+        x += 0;
+    }
+    if (x != old_x || y != old_y || width != old_width || height != old_height) { // RA2: as above
         MoveWindow(window, x, y, width, height, FALSE); // RA2: as above
     }
 }
