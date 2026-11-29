@@ -17288,75 +17288,81 @@
   "name": "?search_compfunc@?$IndexClass@HPBVCommandClass@@@@CAHPBX0@Z"
  },
  {
-  "rva": "0x80ef0",
+  "rva": "0x80ed0",
   "tu": "src/ra2/Connect.CPP",
   "symbol": "_$E2",
+  "name": "dynamic initializer of the rect header static RECT_NONE (0x839058)"
+ },
+ {
+  "rva": "0x80ef0",
+  "tu": "src/ra2/Connect.CPP",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x80f20",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x80f40",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x80f60",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x80f80",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x80fa0",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x80fc0",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x81000",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x81030",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x81060",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x81090",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x810a0",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -17438,75 +17444,81 @@
   "name": "ConnectionClass scalar deleting destructor"
  },
  {
-  "rva": "0x818b0",
+  "rva": "0x81890",
   "tu": "src/ra2/Conquer.CPP",
   "symbol": "_$E2",
+  "name": "dynamic initializer of the rect header static RECT_NONE (0x8390d0)"
+ },
+ {
+  "rva": "0x818b0",
+  "tu": "src/ra2/Conquer.CPP",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x818e0",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x81900",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x81920",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x81940",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x81960",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x81980",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x819c0",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x819f0",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x81a20",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x81a50",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x81a60",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -43208,6 +43220,12 @@
   "tu": "src/m85/src/keyboard.cpp",
   "symbol": "?Get@WWKeyboardClass@@QAEGXZ",
   "name": "?Get@WWKeyboardClass@@QAEGXZ"
+ },
+ {
+  "rva": "0x1306f0",
+  "tu": "src/m85/src/keyboard.cpp",
+  "symbol": "?Put@WWKeyboardClass@@QAE_NG@Z",
+  "name": "WWKeyboardClass::Put"
  },
  {
   "rva": "0x130730",
@@ -81287,6 +81305,12 @@
   "name": "SuperClass::GetClassID"
  },
  {
+  "rva": "0x294050",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "?Load@SuperClass@@UAGJPAUIStream@@@Z",
+  "name": "SuperClass::Load"
+ },
+ {
   "rva": "0x294130",
   "tu": "src/m85/src/super.cpp",
   "symbol": "?Save@SuperClass@@UAGJPAUIStream@@H@Z",
@@ -107146,17 +107170,5 @@
   "tu": "src/m85/src/asm/winasm.asm",
   "symbol": "_Asm_Create_Palette_Interpolation_Table",
   "name": "Asm_Create_Palette_Interpolation_Table"
- },
- {
-  "rva": "0x294050",
-  "tu": "src/m85/src/super.cpp",
-  "symbol": "?Load@SuperClass@@UAGJPAUIStream@@@Z",
-  "name": "SuperClass::Load"
- },
- {
-  "rva": "0x1306f0",
-  "tu": "src/m85/src/keyboard.cpp",
-  "symbol": "?Put@WWKeyboardClass@@QAE_NG@Z",
-  "name": "WWKeyboardClass::Put"
  }
 ]

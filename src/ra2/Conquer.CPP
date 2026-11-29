@@ -2,6 +2,8 @@
 // Main game helpers: the game loop driver, special dialogs, the network call-backs, the
 // global packet dispatcher, name/enum conversions, free disk space and the mpstats.txt dump.
 // Class names come from RTTI; all other names are provisional.
+#include "RECT.H"
+static RectangleStruct const RECT_NONE(0, 0, 0, 0);    // 0x8390d0, initializer 0x81890 (the rect header's internal-linkage copy, as in every module that included it)
 #include "GAMECONST.H"
 #include <windows.h>
 #include <string.h>

@@ -1,0 +1,4460 @@
+{
+ "schema": "level2_import_thunks_v1",
+ "utc_date": "2026-11-29",
+ "binary_sha256": "7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e",
+ "evidence": "each entry is a linker import thunk `jmp dword ptr [IAT]` (FF 25 imm32, 6 bytes): the IAT slot imports import_name from the DLL in member (GAME.EXE import directory), and the thunk symbol comes from the VC6 import library member that defines __imp_<symbol> for that DLL (short import format: the linker synthesises the thunk; long format: the member's own .text); binkw32 has no VC6 import library and its symbol is the decorated import name. The coverage and gap tools re-verify FF 25 and the IAT import on every run.",
+ "ranges": [
+  "0x36ceb2..0x36d5cc (303)",
+  "0x3750d2..0x3750de (2)",
+  "0x3819b2..0x381b14 (59)",
+  "0x382d12..0x382d36 (6)"
+ ],
+ "sources": [
+  "P/docs/level2/compare/import_thunks_0x36ceb2_20261129.json (303 entries, unchanged)",
+  "lib1/work/thunks.py (67 entries; regenerates 290 of the 303 identically, the other 13 are binkw32 without a VC6 import library)"
+ ],
+ "count": 370,
+ "bytes": 2220,
+ "functions": [
+  {
+   "rva": "0x36ceb2",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FindClose@4"
+   ],
+   "iat": "0x7852f8",
+   "import_name": "FindClose",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36ceb8",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FindNextFileA@8"
+   ],
+   "iat": "0x785200",
+   "import_name": "FindNextFileA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cebe",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FindFirstFileA@8"
+   ],
+   "iat": "0x7851fc",
+   "import_name": "FindFirstFileA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cec4",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FormatMessageA@28"
+   ],
+   "iat": "0x7851f8",
+   "import_name": "FormatMessageA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36ceca",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetLastError@0"
+   ],
+   "iat": "0x7851f4",
+   "import_name": "GetLastError",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36ced0",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetThreadPriority@8"
+   ],
+   "iat": "0x7851f0",
+   "import_name": "SetThreadPriority",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36ced6",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_CreateThread@24"
+   ],
+   "iat": "0x7851ec",
+   "import_name": "CreateThread",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cedc",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_InitializeCriticalSection@4"
+   ],
+   "iat": "0x7851e8",
+   "import_name": "InitializeCriticalSection",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cee2",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_Sleep@4"
+   ],
+   "iat": "0x7851e4",
+   "import_name": "Sleep",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cee8",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_LeaveCriticalSection@4"
+   ],
+   "iat": "0x7851e0",
+   "import_name": "LeaveCriticalSection",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36ceee",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_EnterCriticalSection@4"
+   ],
+   "iat": "0x7851dc",
+   "import_name": "EnterCriticalSection",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cef4",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_DeleteCriticalSection@4"
+   ],
+   "iat": "0x7851d8",
+   "import_name": "DeleteCriticalSection",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cefa",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_CloseHandle@4"
+   ],
+   "iat": "0x7851d4",
+   "import_name": "CloseHandle",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf00",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_WaitForSingleObject@8"
+   ],
+   "iat": "0x7851d0",
+   "import_name": "WaitForSingleObject",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf06",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_QueryPerformanceFrequency@4"
+   ],
+   "iat": "0x7851cc",
+   "import_name": "QueryPerformanceFrequency",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf0c",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_QueryPerformanceCounter@4"
+   ],
+   "iat": "0x7851c8",
+   "import_name": "QueryPerformanceCounter",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf12",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCurrentThreadId@0"
+   ],
+   "iat": "0x7851c4",
+   "import_name": "GetCurrentThreadId",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf18",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_InterlockedDecrement@4"
+   ],
+   "iat": "0x7851c0",
+   "import_name": "InterlockedDecrement",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf1e",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_InterlockedIncrement@4"
+   ],
+   "iat": "0x7851bc",
+   "import_name": "InterlockedIncrement",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf24",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_MultiByteToWideChar@24"
+   ],
+   "iat": "0x7851b8",
+   "import_name": "MultiByteToWideChar",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf2a",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetFilePointer@16"
+   ],
+   "iat": "0x7851b4",
+   "import_name": "SetFilePointer",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf30",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_CreateFileA@28"
+   ],
+   "iat": "0x7851b0",
+   "import_name": "CreateFileA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf36",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_DeviceIoControl@32"
+   ],
+   "iat": "0x7851ac",
+   "import_name": "DeviceIoControl",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf3c",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetDriveTypeA@4"
+   ],
+   "iat": "0x78524c",
+   "import_name": "GetDriveTypeA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf42",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_WideCharToMultiByte@32"
+   ],
+   "iat": "0x78523c",
+   "import_name": "WideCharToMultiByte",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf48",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetDiskFreeSpaceA@20"
+   ],
+   "iat": "0x785244",
+   "import_name": "GetDiskFreeSpaceA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf4e",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetProcAddress@8"
+   ],
+   "iat": "0x785240",
+   "import_name": "GetProcAddress",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf54",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetModuleHandleA@4"
+   ],
+   "iat": "0x785230",
+   "import_name": "GetModuleHandleA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf5a",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_CreateMutexA@12"
+   ],
+   "iat": "0x785238",
+   "import_name": "CreateMutexA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf60",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetEvent@4"
+   ],
+   "iat": "0x785234",
+   "import_name": "SetEvent",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf66",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_OpenEventA@12"
+   ],
+   "iat": "0x785224",
+   "import_name": "OpenEventA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf6c",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_MapViewOfFileEx@24"
+   ],
+   "iat": "0x78522c",
+   "import_name": "MapViewOfFileEx",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf72",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_UnmapViewOfFile@4"
+   ],
+   "iat": "0x785228",
+   "import_name": "UnmapViewOfFile",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf78",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_LockResource@4"
+   ],
+   "iat": "0x785218",
+   "import_name": "LockResource",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf7e",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_LoadResource@8"
+   ],
+   "iat": "0x785220",
+   "import_name": "LoadResource",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf84",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FindResourceA@12"
+   ],
+   "iat": "0x78521c",
+   "import_name": "FindResourceA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf8a",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetVolumeInformationA@32"
+   ],
+   "iat": "0x78520c",
+   "import_name": "GetVolumeInformationA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf90",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FreeLibrary@4"
+   ],
+   "iat": "0x785214",
+   "import_name": "FreeLibrary",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf96",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_LoadLibraryA@4"
+   ],
+   "iat": "0x785210",
+   "import_name": "LoadLibraryA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cf9c",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FreeConsole@0"
+   ],
+   "iat": "0x7851a8",
+   "import_name": "FreeConsole",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfa2",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_AllocConsole@0"
+   ],
+   "iat": "0x785208",
+   "import_name": "AllocConsole",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfa8",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_ExitProcess@4"
+   ],
+   "iat": "0x785204",
+   "import_name": "ExitProcess",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfae",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_IsBadReadPtr@8"
+   ],
+   "iat": "0x785158",
+   "import_name": "IsBadReadPtr",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfb4",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_IsBadCodePtr@4"
+   ],
+   "iat": "0x785154",
+   "import_name": "IsBadCodePtr",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfba",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_lstrcatA@8"
+   ],
+   "iat": "0x785130",
+   "import_name": "lstrcatA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfc0",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_lstrlenA@4"
+   ],
+   "iat": "0x78519c",
+   "import_name": "lstrlenA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfc6",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetModuleFileNameA@12"
+   ],
+   "iat": "0x785198",
+   "import_name": "GetModuleFileNameA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfcc",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCurrentProcess@0"
+   ],
+   "iat": "0x785194",
+   "import_name": "GetCurrentProcess",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfd2",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_WriteFile@20"
+   ],
+   "iat": "0x78512c",
+   "import_name": "WriteFile",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfd8",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FlushInstructionCache@12"
+   ],
+   "iat": "0x7850f4",
+   "import_name": "FlushInstructionCache",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfde",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_VirtualProtect@16"
+   ],
+   "iat": "0x7850f8",
+   "import_name": "VirtualProtect",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfe4",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_VirtualQuery@12"
+   ],
+   "iat": "0x7850d8",
+   "import_name": "VirtualQuery",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cfea",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_DeleteFileA@4"
+   ],
+   "iat": "0x7850cc",
+   "import_name": "DeleteFileA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cff0",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetTickCount@0"
+   ],
+   "iat": "0x7850d0",
+   "import_name": "GetTickCount",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cff6",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetSystemTime@4"
+   ],
+   "iat": "0x7850d4",
+   "import_name": "GetSystemTime",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36cffc",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GlobalMemoryStatus@4"
+   ],
+   "iat": "0x7850dc",
+   "import_name": "GlobalMemoryStatus",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d002",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetTimeFormatA@24"
+   ],
+   "iat": "0x7850e0",
+   "import_name": "GetTimeFormatA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d008",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetDateFormatA@24"
+   ],
+   "iat": "0x7850e4",
+   "import_name": "GetDateFormatA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d00e",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FileTimeToSystemTime@8"
+   ],
+   "iat": "0x7850e8",
+   "import_name": "FileTimeToSystemTime",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d014",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FileTimeToLocalFileTime@8"
+   ],
+   "iat": "0x7850ec",
+   "import_name": "FileTimeToLocalFileTime",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d01a",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SystemTimeToFileTime@8"
+   ],
+   "iat": "0x7850f0",
+   "import_name": "SystemTimeToFileTime",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d020",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_CompareFileTime@8"
+   ],
+   "iat": "0x785128",
+   "import_name": "CompareFileTime",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d026",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_CopyFileA@12"
+   ],
+   "iat": "0x785124",
+   "import_name": "CopyFileA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d02c",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_CreateDirectoryA@8"
+   ],
+   "iat": "0x7850fc",
+   "import_name": "CreateDirectoryA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d032",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_MulDiv@12"
+   ],
+   "iat": "0x785100",
+   "import_name": "MulDiv",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d038",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_EscapeCommFunction@8"
+   ],
+   "iat": "0x785104",
+   "import_name": "EscapeCommFunction",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d03e",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_ClearCommBreak@4"
+   ],
+   "iat": "0x785108",
+   "import_name": "ClearCommBreak",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d044",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetCommBreak@4"
+   ],
+   "iat": "0x78510c",
+   "import_name": "SetCommBreak",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d04a",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_ReadFile@20"
+   ],
+   "iat": "0x785110",
+   "import_name": "ReadFile",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d050",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetFileSize@8"
+   ],
+   "iat": "0x785114",
+   "import_name": "GetFileSize",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d056",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FileTimeToDosDateTime@12"
+   ],
+   "iat": "0x785118",
+   "import_name": "FileTimeToDosDateTime",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d05c",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetFileInformationByHandle@8"
+   ],
+   "iat": "0x78511c",
+   "import_name": "GetFileInformationByHandle",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d062",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetFileTime@16"
+   ],
+   "iat": "0x785120",
+   "import_name": "SetFileTime",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d068",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_DosDateTimeToFileTime@12"
+   ],
+   "iat": "0x7851a0",
+   "import_name": "DosDateTimeToFileTime",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d06e",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_CreateProcessA@40"
+   ],
+   "iat": "0x7851a4",
+   "import_name": "CreateProcessA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d074",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetStartupInfoA@4"
+   ],
+   "iat": "0x785254",
+   "import_name": "GetStartupInfoA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d07a",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_TerminateProcess@8"
+   ],
+   "iat": "0x785258",
+   "import_name": "TerminateProcess",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d080",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_WaitForMultipleObjects@16"
+   ],
+   "iat": "0x785134",
+   "import_name": "WaitForMultipleObjects",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d086",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_lstrcpyA@8"
+   ],
+   "iat": "0x785138",
+   "import_name": "lstrcpyA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d08c",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetUnhandledExceptionFilter@4"
+   ],
+   "iat": "0x78513c",
+   "import_name": "SetUnhandledExceptionFilter",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d092",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetCurrentDirectoryA@4"
+   ],
+   "iat": "0x785140",
+   "import_name": "SetCurrentDirectoryA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d098",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_OpenMutexA@12"
+   ],
+   "iat": "0x785144",
+   "import_name": "OpenMutexA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d09e",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetFileTime@16"
+   ],
+   "iat": "0x785148",
+   "import_name": "GetFileTime",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0a4",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetLogicalDriveStringsA@8"
+   ],
+   "iat": "0x78514c",
+   "import_name": "GetLogicalDriveStringsA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0aa",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_ClearCommError@12"
+   ],
+   "iat": "0x785150",
+   "import_name": "ClearCommError",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0b0",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetCommTimeouts@8"
+   ],
+   "iat": "0x785248",
+   "import_name": "SetCommTimeouts",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0b6",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetCommState@8"
+   ],
+   "iat": "0x785250",
+   "import_name": "SetCommState",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0bc",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCommState@8"
+   ],
+   "iat": "0x78515c",
+   "import_name": "GetCommState",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0c2",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_CreateEventA@16"
+   ],
+   "iat": "0x785160",
+   "import_name": "CreateEventA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0c8",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_PurgeComm@8"
+   ],
+   "iat": "0x785164",
+   "import_name": "PurgeComm",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0ce",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetupComm@12"
+   ],
+   "iat": "0x785168",
+   "import_name": "SetupComm",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0d4",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCommMask@8"
+   ],
+   "iat": "0x78516c",
+   "import_name": "GetCommMask",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0da",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_ResetEvent@4"
+   ],
+   "iat": "0x785170",
+   "import_name": "ResetEvent",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0e0",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCommModemStatus@8"
+   ],
+   "iat": "0x785174",
+   "import_name": "GetCommModemStatus",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0e6",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetOverlappedResult@16"
+   ],
+   "iat": "0x785178",
+   "import_name": "GetOverlappedResult",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0ec",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetVersionExA@4"
+   ],
+   "iat": "0x78517c",
+   "import_name": "GetVersionExA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0f2",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetExitCodeProcess@8"
+   ],
+   "iat": "0x785180",
+   "import_name": "GetExitCodeProcess",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0f8",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCurrentDirectoryA@8"
+   ],
+   "iat": "0x785184",
+   "import_name": "GetCurrentDirectoryA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d0fe",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_HeapDestroy@4"
+   ],
+   "iat": "0x785188",
+   "import_name": "HeapDestroy",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d104",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetComputerNameA@8"
+   ],
+   "iat": "0x78518c",
+   "import_name": "GetComputerNameA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d10a",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_ReleaseMutex@4"
+   ],
+   "iat": "0x785190",
+   "import_name": "ReleaseMutex",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d110",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetClientRect@8"
+   ],
+   "iat": "0x7854b8",
+   "import_name": "GetClientRect",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d116",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_DispatchMessageA@4"
+   ],
+   "iat": "0x7854b4",
+   "import_name": "DispatchMessageA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d11c",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_TranslateMessage@4"
+   ],
+   "iat": "0x7854b0",
+   "import_name": "TranslateMessage",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d122",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_ClientToScreen@8"
+   ],
+   "iat": "0x7854ac",
+   "import_name": "ClientToScreen",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d128",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SetRect@20"
+   ],
+   "iat": "0x7854a8",
+   "import_name": "SetRect",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d12e",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_wsprintfA"
+   ],
+   "iat": "0x7854a4",
+   "import_name": "wsprintfA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d134",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SendMessageA@16"
+   ],
+   "iat": "0x7854a0",
+   "import_name": "SendMessageA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d13a",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetDlgItem@8"
+   ],
+   "iat": "0x78549c",
+   "import_name": "GetDlgItem",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d140",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_ShowWindow@8"
+   ],
+   "iat": "0x785498",
+   "import_name": "ShowWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d146",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_InvalidateRect@12"
+   ],
+   "iat": "0x785494",
+   "import_name": "InvalidateRect",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d14c",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_EnableWindow@8"
+   ],
+   "iat": "0x785490",
+   "import_name": "EnableWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d152",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetWindowLongA@8"
+   ],
+   "iat": "0x78548c",
+   "import_name": "GetWindowLongA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d158",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SetWindowLongA@12"
+   ],
+   "iat": "0x785488",
+   "import_name": "SetWindowLongA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d15e",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SendDlgItemMessageA@20"
+   ],
+   "iat": "0x785484",
+   "import_name": "SendDlgItemMessageA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d164",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_PostMessageA@16"
+   ],
+   "iat": "0x785470",
+   "import_name": "PostMessageA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d16a",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_UpdateWindow@4"
+   ],
+   "iat": "0x78546c",
+   "import_name": "UpdateWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d170",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_MessageBoxIndirectA@4"
+   ],
+   "iat": "0x785468",
+   "import_name": "MessageBoxIndirectA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d176",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_PeekMessageA@20"
+   ],
+   "iat": "0x785464",
+   "import_name": "PeekMessageA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d17c",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_MessageBoxA@16"
+   ],
+   "iat": "0x78547c",
+   "import_name": "MessageBoxA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d182",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_ReleaseDC@8"
+   ],
+   "iat": "0x785478",
+   "import_name": "ReleaseDC",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d188",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetDC@4"
+   ],
+   "iat": "0x785458",
+   "import_name": "GetDC",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d18e",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_CloseWindow@4"
+   ],
+   "iat": "0x78545c",
+   "import_name": "CloseWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d194",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_DefWindowProcA@16"
+   ],
+   "iat": "0x785388",
+   "import_name": "DefWindowProcA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d19a",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetActiveWindow@0"
+   ],
+   "iat": "0x78539c",
+   "import_name": "GetActiveWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1a0",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_EndDialog@8"
+   ],
+   "iat": "0x7853bc",
+   "import_name": "EndDialog",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1a6",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SetFocus@4"
+   ],
+   "iat": "0x78538c",
+   "import_name": "SetFocus",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1ac",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SetDlgItemTextA@12"
+   ],
+   "iat": "0x7853c0",
+   "import_name": "SetDlgItemTextA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1b2",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_DialogBoxParamA@20"
+   ],
+   "iat": "0x7853c4",
+   "import_name": "DialogBoxParamA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1b8",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_DialogBoxIndirectParamA@20"
+   ],
+   "iat": "0x7853c8",
+   "import_name": "DialogBoxIndirectParamA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1be",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_ShowCursor@4"
+   ],
+   "iat": "0x7853cc",
+   "import_name": "ShowCursor",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1c4",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SetWindowPos@28"
+   ],
+   "iat": "0x7853d0",
+   "import_name": "SetWindowPos",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1ca",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_DestroyWindow@4"
+   ],
+   "iat": "0x7853d4",
+   "import_name": "DestroyWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1d0",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_ReleaseCapture@0"
+   ],
+   "iat": "0x7853e8",
+   "import_name": "ReleaseCapture",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1d6",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetCapture@0"
+   ],
+   "iat": "0x7853ec",
+   "import_name": "GetCapture",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1dc",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SetCapture@4"
+   ],
+   "iat": "0x7853f0",
+   "import_name": "SetCapture",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1e2",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetDlgCtrlID@4"
+   ],
+   "iat": "0x7853f4",
+   "import_name": "GetDlgCtrlID",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1e8",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_ChildWindowFromPointEx@16"
+   ],
+   "iat": "0x7853a4",
+   "import_name": "ChildWindowFromPointEx",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1ee",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetWindowRect@8"
+   ],
+   "iat": "0x785398",
+   "import_name": "GetWindowRect",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1f4",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetCursorPos@4"
+   ],
+   "iat": "0x7853a8",
+   "import_name": "GetCursorPos",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d1fa",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetKeyState@4"
+   ],
+   "iat": "0x7853ac",
+   "import_name": "GetKeyState",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d200",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetAsyncKeyState@4"
+   ],
+   "iat": "0x7853b4",
+   "import_name": "GetAsyncKeyState",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d206",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_ToAscii@20"
+   ],
+   "iat": "0x7853a0",
+   "import_name": "ToAscii",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d20c",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_MapVirtualKeyA@8"
+   ],
+   "iat": "0x7853d8",
+   "import_name": "MapVirtualKeyA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d212",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetSystemMetrics@4"
+   ],
+   "iat": "0x7853dc",
+   "import_name": "GetSystemMetrics",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d218",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_MoveWindow@24"
+   ],
+   "iat": "0x7853e0",
+   "import_name": "MoveWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d21e",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_AdjustWindowRectEx@16"
+   ],
+   "iat": "0x7853e4",
+   "import_name": "AdjustWindowRectEx",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d224",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetMenu@4"
+   ],
+   "iat": "0x785390",
+   "import_name": "GetMenu",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d22a",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_ValidateRect@8"
+   ],
+   "iat": "0x7853f8",
+   "import_name": "ValidateRect",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d230",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_AdjustWindowRect@12"
+   ],
+   "iat": "0x7853fc",
+   "import_name": "AdjustWindowRect",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d236",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetSysColor@4"
+   ],
+   "iat": "0x785400",
+   "import_name": "GetSysColor",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d23c",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_CreateDialogParamA@20"
+   ],
+   "iat": "0x785404",
+   "import_name": "CreateDialogParamA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d242",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_EndPaint@8"
+   ],
+   "iat": "0x7854f0",
+   "import_name": "EndPaint",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d248",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_BeginPaint@8"
+   ],
+   "iat": "0x7854f8",
+   "import_name": "BeginPaint",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d24e",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_CharToOemBuffA@12"
+   ],
+   "iat": "0x7854f4",
+   "import_name": "CharToOemBuffA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d254",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_TranslateAcceleratorA@12"
+   ],
+   "iat": "0x7854e4",
+   "import_name": "TranslateAcceleratorA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d25a",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_IsDialogMessageA@8"
+   ],
+   "iat": "0x7854ec",
+   "import_name": "IsDialogMessageA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d260",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetWindowTextA@12"
+   ],
+   "iat": "0x7854e8",
+   "import_name": "GetWindowTextA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d266",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_IsWindowEnabled@4"
+   ],
+   "iat": "0x7853b0",
+   "import_name": "IsWindowEnabled",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d26c",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetNextDlgTabItem@12"
+   ],
+   "iat": "0x7854fc",
+   "import_name": "GetNextDlgTabItem",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d272",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetParent@4"
+   ],
+   "iat": "0x785500",
+   "import_name": "GetParent",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d278",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetClassNameA@12"
+   ],
+   "iat": "0x7854e0",
+   "import_name": "GetClassNameA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d27e",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_EnumChildWindows@12"
+   ],
+   "iat": "0x7854dc",
+   "import_name": "EnumChildWindows",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d284",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_IsWindowVisible@4"
+   ],
+   "iat": "0x7854d8",
+   "import_name": "IsWindowVisible",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d28a",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SetTimer@16"
+   ],
+   "iat": "0x7854d4",
+   "import_name": "SetTimer",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d290",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SetForegroundWindow@4"
+   ],
+   "iat": "0x7854d0",
+   "import_name": "SetForegroundWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d296",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_RegisterClassA@4"
+   ],
+   "iat": "0x7854cc",
+   "import_name": "RegisterClassA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d29c",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_CreateWindowExA@48"
+   ],
+   "iat": "0x7854c8",
+   "import_name": "CreateWindowExA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2a2",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_KillTimer@8"
+   ],
+   "iat": "0x7854c4",
+   "import_name": "KillTimer",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2a8",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_CallWindowProcA@20"
+   ],
+   "iat": "0x7854c0",
+   "import_name": "CallWindowProcA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2ae",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_BringWindowToTop@4"
+   ],
+   "iat": "0x7854bc",
+   "import_name": "BringWindowToTop",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2b4",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetWindow@8"
+   ],
+   "iat": "0x785480",
+   "import_name": "GetWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2ba",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_IntersectRect@12"
+   ],
+   "iat": "0x7853b8",
+   "import_name": "IntersectRect",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2c0",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_WindowFromPoint@8"
+   ],
+   "iat": "0x785394",
+   "import_name": "WindowFromPoint",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2c6",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetUpdateRect@12"
+   ],
+   "iat": "0x785474",
+   "import_name": "GetUpdateRect",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2cc",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetFocus@0"
+   ],
+   "iat": "0x785460",
+   "import_name": "GetFocus",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2d2",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_LockWindowUpdate@4"
+   ],
+   "iat": "0x785454",
+   "import_name": "LockWindowUpdate",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2d8",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_ScreenToClient@8"
+   ],
+   "iat": "0x785450",
+   "import_name": "ScreenToClient",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2de",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetKeyNameTextA@12"
+   ],
+   "iat": "0x78544c",
+   "import_name": "GetKeyNameTextA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2e4",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_CreateDialogIndirectParamA@20"
+   ],
+   "iat": "0x785448",
+   "import_name": "CreateDialogIndirectParamA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2ea",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SetCursorPos@8"
+   ],
+   "iat": "0x785444",
+   "import_name": "SetCursorPos",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2f0",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_FindWindowA@8"
+   ],
+   "iat": "0x785440",
+   "import_name": "FindWindowA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2f6",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_PostQuitMessage@4"
+   ],
+   "iat": "0x78543c",
+   "import_name": "PostQuitMessage",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d2fc",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SetCursor@4"
+   ],
+   "iat": "0x785438",
+   "import_name": "SetCursor",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d302",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_LoadCursorA@8"
+   ],
+   "iat": "0x785434",
+   "import_name": "LoadCursorA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d308",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_ChildWindowFromPoint@12"
+   ],
+   "iat": "0x785430",
+   "import_name": "ChildWindowFromPoint",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d30e",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_WinHelpA@16"
+   ],
+   "iat": "0x78542c",
+   "import_name": "WinHelpA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d314",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetWindowContextHelpId@4"
+   ],
+   "iat": "0x785428",
+   "import_name": "GetWindowContextHelpId",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d31a",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_RedrawWindow@16"
+   ],
+   "iat": "0x785424",
+   "import_name": "RedrawWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d320",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_SetActiveWindow@4"
+   ],
+   "iat": "0x785420",
+   "import_name": "SetActiveWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d326",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_RegisterHotKey@16"
+   ],
+   "iat": "0x785504",
+   "import_name": "RegisterHotKey",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d32c",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_LoadIconA@8"
+   ],
+   "iat": "0x78541c",
+   "import_name": "LoadIconA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d332",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetForegroundWindow@0"
+   ],
+   "iat": "0x785418",
+   "import_name": "GetForegroundWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d338",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_GetTopWindow@4"
+   ],
+   "iat": "0x785414",
+   "import_name": "GetTopWindow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d33e",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_WaitForInputIdle@8"
+   ],
+   "iat": "0x785410",
+   "import_name": "WaitForInputIdle",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d344",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_CheckDlgButton@12"
+   ],
+   "iat": "0x78540c",
+   "import_name": "CheckDlgButton",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d34a",
+   "size": 6,
+   "library": "USER32.LIB",
+   "member": "USER32.dll",
+   "symbols": [
+    "_IsDlgButtonChecked@8"
+   ],
+   "iat": "0x785408",
+   "import_name": "IsDlgButtonChecked",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d350",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_CreateDIBSection@24"
+   ],
+   "iat": "0x7850a8",
+   "import_name": "CreateDIBSection",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d356",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_DeleteObject@4"
+   ],
+   "iat": "0x785058",
+   "import_name": "DeleteObject",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d35c",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_GetTextMetricsA@8"
+   ],
+   "iat": "0x7850ac",
+   "import_name": "GetTextMetricsA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d362",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_SelectObject@8"
+   ],
+   "iat": "0x785064",
+   "import_name": "SelectObject",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d368",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_CreateFontIndirectA@4"
+   ],
+   "iat": "0x78505c",
+   "import_name": "CreateFontIndirectA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d36e",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_GetDeviceCaps@8"
+   ],
+   "iat": "0x785060",
+   "import_name": "GetDeviceCaps",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d374",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_TextOutA@20"
+   ],
+   "iat": "0x785070",
+   "import_name": "TextOutA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d37a",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_SetTextColor@8"
+   ],
+   "iat": "0x785068",
+   "import_name": "SetTextColor",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d380",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_SetBkColor@8"
+   ],
+   "iat": "0x78506c",
+   "import_name": "SetBkColor",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d386",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_SetBkMode@8"
+   ],
+   "iat": "0x78507c",
+   "import_name": "SetBkMode",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d38c",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_CreateSolidBrush@4"
+   ],
+   "iat": "0x785074",
+   "import_name": "CreateSolidBrush",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d392",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_GetTextColor@4"
+   ],
+   "iat": "0x785078",
+   "import_name": "GetTextColor",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d398",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_GetBkColor@4"
+   ],
+   "iat": "0x785088",
+   "import_name": "GetBkColor",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d39e",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_GetBkMode@4"
+   ],
+   "iat": "0x785080",
+   "import_name": "GetBkMode",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3a4",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_GetStockObject@4"
+   ],
+   "iat": "0x785084",
+   "import_name": "GetStockObject",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3aa",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_RestoreDC@8"
+   ],
+   "iat": "0x785094",
+   "import_name": "RestoreDC",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3b0",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_DPtoLP@12"
+   ],
+   "iat": "0x78508c",
+   "import_name": "DPtoLP",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3b6",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_SetWindowOrgEx@16"
+   ],
+   "iat": "0x785090",
+   "import_name": "SetWindowOrgEx",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3bc",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_SetViewportOrgEx@16"
+   ],
+   "iat": "0x7850a0",
+   "import_name": "SetViewportOrgEx",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3c2",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_ModifyWorldTransform@12"
+   ],
+   "iat": "0x785098",
+   "import_name": "ModifyWorldTransform",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3c8",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_SetGraphicsMode@8"
+   ],
+   "iat": "0x78509c",
+   "import_name": "SetGraphicsMode",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3ce",
+   "size": 6,
+   "library": "GDI32.LIB",
+   "member": "GDI32.dll",
+   "symbols": [
+    "_SaveDC@4"
+   ],
+   "iat": "0x7850a4",
+   "import_name": "SaveDC",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3d4",
+   "size": 6,
+   "library": "ADVAPI32.LIB",
+   "member": "ADVAPI32.dll",
+   "symbols": [
+    "_RegCloseKey@4"
+   ],
+   "iat": "0x785004",
+   "import_name": "RegCloseKey",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3da",
+   "size": 6,
+   "library": "ADVAPI32.LIB",
+   "member": "ADVAPI32.dll",
+   "symbols": [
+    "_RegQueryValueExA@24"
+   ],
+   "iat": "0x785008",
+   "import_name": "RegQueryValueExA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3e0",
+   "size": 6,
+   "library": "ADVAPI32.LIB",
+   "member": "ADVAPI32.dll",
+   "symbols": [
+    "_RegOpenKeyExA@20"
+   ],
+   "iat": "0x78500c",
+   "import_name": "RegOpenKeyExA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3e6",
+   "size": 6,
+   "library": "ADVAPI32.LIB",
+   "member": "ADVAPI32.dll",
+   "symbols": [
+    "_RegDeleteValueA@8"
+   ],
+   "iat": "0x785010",
+   "import_name": "RegDeleteValueA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3ec",
+   "size": 6,
+   "library": "ADVAPI32.LIB",
+   "member": "ADVAPI32.dll",
+   "symbols": [
+    "_RegSetValueExA@24"
+   ],
+   "iat": "0x785014",
+   "import_name": "RegSetValueExA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3f2",
+   "size": 6,
+   "library": "ADVAPI32.LIB",
+   "member": "ADVAPI32.dll",
+   "symbols": [
+    "_RegCreateKeyExA@36"
+   ],
+   "iat": "0x785018",
+   "import_name": "RegCreateKeyExA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3f8",
+   "size": 6,
+   "library": "ADVAPI32.LIB",
+   "member": "ADVAPI32.dll",
+   "symbols": [
+    "_RegEnumKeyExA@32"
+   ],
+   "iat": "0x78501c",
+   "import_name": "RegEnumKeyExA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d3fe",
+   "size": 6,
+   "library": "ADVAPI32.LIB",
+   "member": "ADVAPI32.dll",
+   "symbols": [
+    "_RegDeleteKeyA@8"
+   ],
+   "iat": "0x785020",
+   "import_name": "RegDeleteKeyA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d404",
+   "size": 6,
+   "library": "ADVAPI32.LIB",
+   "member": "ADVAPI32.dll",
+   "symbols": [
+    "_RegQueryInfoKeyA@48"
+   ],
+   "iat": "0x785000",
+   "import_name": "RegQueryInfoKeyA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d40a",
+   "size": 6,
+   "library": "SHELL32.LIB",
+   "member": "SHELL32.dll",
+   "symbols": [
+    "_FindExecutableA@12"
+   ],
+   "iat": "0x785380",
+   "import_name": "FindExecutableA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d410",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_OleRun@4"
+   ],
+   "iat": "0x7855f4",
+   "import_name": "OleRun",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d416",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_CoCreateInstance@20"
+   ],
+   "iat": "0x7855f0",
+   "import_name": "CoCreateInstance",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d41c",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_OleLoadFromStream@12"
+   ],
+   "iat": "0x7855ec",
+   "import_name": "OleLoadFromStream",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d422",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_OleSaveToStream@8"
+   ],
+   "iat": "0x7855e8",
+   "import_name": "OleSaveToStream",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d428",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_CLSIDFromString@8"
+   ],
+   "iat": "0x7855e4",
+   "import_name": "CLSIDFromString",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d42e",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_StringFromCLSID@8"
+   ],
+   "iat": "0x7855e0",
+   "import_name": "StringFromCLSID",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d434",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_CoFileTimeNow@4"
+   ],
+   "iat": "0x7855dc",
+   "import_name": "CoFileTimeNow",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d43a",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_StgCreateDocfile@16"
+   ],
+   "iat": "0x7855bc",
+   "import_name": "StgCreateDocfile",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d440",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_StgOpenStorage@24"
+   ],
+   "iat": "0x7855d8",
+   "import_name": "StgOpenStorage",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d446",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_StringFromGUID2@12"
+   ],
+   "iat": "0x7855d4",
+   "import_name": "StringFromGUID2",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d44c",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_CoDisconnectObject@8"
+   ],
+   "iat": "0x7855d0",
+   "import_name": "CoDisconnectObject",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d452",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_CoRegisterClassObject@20"
+   ],
+   "iat": "0x7855cc",
+   "import_name": "CoRegisterClassObject",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d458",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_OleInitialize@4"
+   ],
+   "iat": "0x7855c8",
+   "import_name": "OleInitialize",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d45e",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_OleUninitialize@0"
+   ],
+   "iat": "0x7855c4",
+   "import_name": "OleUninitialize",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d464",
+   "size": 6,
+   "library": "OLE32.LIB",
+   "member": "ole32.dll",
+   "symbols": [
+    "_CoRevokeClassObject@4"
+   ],
+   "iat": "0x7855c0",
+   "import_name": "CoRevokeClassObject",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d46a",
+   "size": 6,
+   "library": "OLEAUT32.LIB",
+   "member": "OLEAUT32.dll",
+   "symbols": [
+    "_SysAllocString@4"
+   ],
+   "iat": "0x785360",
+   "import_name": "#2",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x36d470",
+   "size": 6,
+   "library": "OLEAUT32.LIB",
+   "member": "OLEAUT32.dll",
+   "symbols": [
+    "_SysFreeString@4"
+   ],
+   "iat": "0x78535c",
+   "import_name": "#6",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x36d476",
+   "size": 6,
+   "library": "OLEAUT32.LIB",
+   "member": "OLEAUT32.dll",
+   "symbols": [
+    "_LoadTypeLib@8"
+   ],
+   "iat": "0x785358",
+   "import_name": "#161",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x36d47c",
+   "size": 6,
+   "library": "OLEAUT32.LIB",
+   "member": "OLEAUT32.dll",
+   "symbols": [
+    "_RevokeActiveObject@8"
+   ],
+   "iat": "0x785354",
+   "import_name": "#34",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x36d482",
+   "size": 6,
+   "library": "OLEAUT32.LIB",
+   "member": "OLEAUT32.dll",
+   "symbols": [
+    "_RegisterActiveObject@16"
+   ],
+   "iat": "0x785364",
+   "import_name": "#33",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x36d488",
+   "size": 6,
+   "library": "WINMM.LIB",
+   "member": "WINMM.dll",
+   "symbols": [
+    "_timeGetTime@0"
+   ],
+   "iat": "0x785524",
+   "import_name": "timeGetTime",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d48e",
+   "size": 6,
+   "library": "WINMM.LIB",
+   "member": "WINMM.dll",
+   "symbols": [
+    "_timeEndPeriod@4"
+   ],
+   "iat": "0x785520",
+   "import_name": "timeEndPeriod",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d494",
+   "size": 6,
+   "library": "WINMM.LIB",
+   "member": "WINMM.dll",
+   "symbols": [
+    "_timeKillEvent@4"
+   ],
+   "iat": "0x78551c",
+   "import_name": "timeKillEvent",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d49a",
+   "size": 6,
+   "library": "WINMM.LIB",
+   "member": "WINMM.dll",
+   "symbols": [
+    "_timeSetEvent@20"
+   ],
+   "iat": "0x785528",
+   "import_name": "timeSetEvent",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4a0",
+   "size": 6,
+   "library": "WINMM.LIB",
+   "member": "WINMM.dll",
+   "symbols": [
+    "_timeBeginPeriod@4"
+   ],
+   "iat": "0x78552c",
+   "import_name": "timeBeginPeriod",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4a6",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_htonl@4"
+   ],
+   "iat": "0x785544",
+   "import_name": "#8",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4ac",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_htons@4"
+   ],
+   "iat": "0x78553c",
+   "import_name": "#9",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4b2",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_ntohl@4"
+   ],
+   "iat": "0x785538",
+   "import_name": "#14",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4b8",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_ntohs@4"
+   ],
+   "iat": "0x785550",
+   "import_name": "#15",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4be",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_inet_ntoa@4"
+   ],
+   "iat": "0x785568",
+   "import_name": "#11",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4c4",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_WSAGetLastError@0"
+   ],
+   "iat": "0x78557c",
+   "import_name": "#111",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4ca",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_getsockopt@20"
+   ],
+   "iat": "0x78556c",
+   "import_name": "#7",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4d0",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_closesocket@4"
+   ],
+   "iat": "0x785534",
+   "import_name": "#3",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4d6",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_bind@12"
+   ],
+   "iat": "0x785578",
+   "import_name": "#2",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4dc",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_socket@12"
+   ],
+   "iat": "0x785574",
+   "import_name": "#23",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4e2",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_setsockopt@20"
+   ],
+   "iat": "0x785570",
+   "import_name": "#21",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4e8",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_recvfrom@24"
+   ],
+   "iat": "0x785548",
+   "import_name": "#17",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4ee",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_sendto@24"
+   ],
+   "iat": "0x785540",
+   "import_name": "#20",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4f4",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_WSACleanup@0"
+   ],
+   "iat": "0x78554c",
+   "import_name": "#116",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d4fa",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_WSAAsyncSelect@16"
+   ],
+   "iat": "0x785564",
+   "import_name": "#101",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d500",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_EnumProtocolsA@12"
+   ],
+   "iat": "0x785560",
+   "import_name": "#1111",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d506",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_WSAStartup@8"
+   ],
+   "iat": "0x78555c",
+   "import_name": "#115",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d50c",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_gethostname@8"
+   ],
+   "iat": "0x785558",
+   "import_name": "#57",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d512",
+   "size": 6,
+   "library": "WSOCK32.LIB",
+   "member": "WSOCK32.dll",
+   "symbols": [
+    "_gethostbyname@4"
+   ],
+   "iat": "0x785554",
+   "import_name": "#52",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d518",
+   "size": 6,
+   "library": "DDRAW.LIB",
+   "member": "DDRAW.dll",
+   "symbols": [
+    "_DirectDrawCreate@12"
+   ],
+   "iat": "0x785048",
+   "import_name": "DirectDrawCreate",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d51e",
+   "size": 6,
+   "library": "DSOUND.LIB",
+   "member": "DSOUND.dll",
+   "symbols": [
+    "_DirectSoundCreate@12"
+   ],
+   "iat": "0x785050",
+   "import_name": "#1",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d524",
+   "size": 6,
+   "library": "VERSION.LIB",
+   "member": "VERSION.dll",
+   "symbols": [
+    "_VerQueryValueA@16"
+   ],
+   "iat": "0x78550c",
+   "import_name": "VerQueryValueA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d52a",
+   "size": 6,
+   "library": "VERSION.LIB",
+   "member": "VERSION.dll",
+   "symbols": [
+    "_GetFileVersionInfoA@16"
+   ],
+   "iat": "0x785514",
+   "import_name": "GetFileVersionInfoA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d530",
+   "size": 6,
+   "library": "VERSION.LIB",
+   "member": "VERSION.dll",
+   "symbols": [
+    "_GetFileVersionInfoSizeA@8"
+   ],
+   "iat": "0x785510",
+   "import_name": "GetFileVersionInfoSizeA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d536",
+   "size": 6,
+   "library": "COMCTL32.LIB",
+   "member": "COMCTL32.dll",
+   "symbols": [
+    "_ImageList_DragEnter@12"
+   ],
+   "iat": "0x785034",
+   "import_name": "ImageList_DragEnter",
+   "how": "long import member"
+  },
+  {
+   "rva": "0x36d53c",
+   "size": 6,
+   "library": "COMCTL32.LIB",
+   "member": "COMCTL32.dll",
+   "symbols": [
+    "_ImageList_BeginDrag@16"
+   ],
+   "iat": "0x785038",
+   "import_name": "ImageList_BeginDrag",
+   "how": "long import member"
+  },
+  {
+   "rva": "0x36d542",
+   "size": 6,
+   "library": "COMCTL32.LIB",
+   "member": "COMCTL32.dll",
+   "symbols": [
+    "_ImageList_Destroy@4"
+   ],
+   "iat": "0x78503c",
+   "import_name": "ImageList_Destroy",
+   "how": "long import member"
+  },
+  {
+   "rva": "0x36d548",
+   "size": 6,
+   "library": "COMCTL32.LIB",
+   "member": "COMCTL32.dll",
+   "symbols": [
+    "_ImageList_EndDrag@0"
+   ],
+   "iat": "0x785040",
+   "import_name": "ImageList_EndDrag",
+   "how": "long import member"
+  },
+  {
+   "rva": "0x36d54e",
+   "size": 6,
+   "library": "COMCTL32.LIB",
+   "member": "COMCTL32.dll",
+   "symbols": [
+    "_ImageList_DragMove@8"
+   ],
+   "iat": "0x785030",
+   "import_name": "ImageList_DragMove",
+   "how": "long import member"
+  },
+  {
+   "rva": "0x36d554",
+   "size": 6,
+   "library": "COMCTL32.LIB",
+   "member": "COMCTL32.dll",
+   "symbols": [
+    "_ImageList_DragShowNolock@4"
+   ],
+   "iat": "0x785028",
+   "import_name": "ImageList_DragShowNolock",
+   "how": "long import member"
+  },
+  {
+   "rva": "0x36d55a",
+   "size": 6,
+   "library": "COMCTL32.LIB",
+   "member": "COMCTL32.dll",
+   "symbols": [
+    "_InitCommonControls@0"
+   ],
+   "iat": "0x78502c",
+   "import_name": "#17",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x36d560",
+   "size": 6,
+   "library": "IMM32.LIB",
+   "member": "IMM32.dll",
+   "symbols": [
+    "_ImmGetContext@4"
+   ],
+   "iat": "0x7850b8",
+   "import_name": "ImmGetContext",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d566",
+   "size": 6,
+   "library": "IMM32.LIB",
+   "member": "IMM32.dll",
+   "symbols": [
+    "_ImmNotifyIME@16"
+   ],
+   "iat": "0x7850b4",
+   "import_name": "ImmNotifyIME",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d56c",
+   "size": 6,
+   "library": "IMM32.LIB",
+   "member": "IMM32.dll",
+   "symbols": [
+    "_ImmGetCandidateListA@16"
+   ],
+   "iat": "0x7850c4",
+   "import_name": "ImmGetCandidateListA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d572",
+   "size": 6,
+   "library": "IMM32.LIB",
+   "member": "IMM32.dll",
+   "symbols": [
+    "_ImmGetCompositionStringA@16"
+   ],
+   "iat": "0x7850bc",
+   "import_name": "ImmGetCompositionStringA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d578",
+   "size": 6,
+   "library": "IMM32.LIB",
+   "member": "IMM32.dll",
+   "symbols": [
+    "_ImmSetOpenStatus@8"
+   ],
+   "iat": "0x7850c0",
+   "import_name": "ImmSetOpenStatus",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x36d57e",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkClose@4"
+   ],
+   "iat": "0x785598",
+   "import_name": "_BinkClose@4",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d584",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkDDSurfaceType@4"
+   ],
+   "iat": "0x78559c",
+   "import_name": "_BinkDDSurfaceType@4",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d58a",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkSetVolume@8"
+   ],
+   "iat": "0x785594",
+   "import_name": "_BinkSetVolume@8",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d590",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkGetError@0"
+   ],
+   "iat": "0x78558c",
+   "import_name": "_BinkGetError@0",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d596",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkOpen@8"
+   ],
+   "iat": "0x785590",
+   "import_name": "_BinkOpen@8",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d59c",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkSetSoundSystem@8"
+   ],
+   "iat": "0x785584",
+   "import_name": "_BinkSetSoundSystem@8",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d5a2",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkOpenDirectSound@4"
+   ],
+   "iat": "0x785588",
+   "import_name": "_BinkOpenDirectSound@4",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d5a8",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkGoto@12"
+   ],
+   "iat": "0x7855a0",
+   "import_name": "_BinkGoto@12",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d5ae",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkPause@8"
+   ],
+   "iat": "0x7855a4",
+   "import_name": "_BinkPause@8",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d5b4",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkNextFrame@4"
+   ],
+   "iat": "0x7855a8",
+   "import_name": "_BinkNextFrame@4",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d5ba",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkCopyToBuffer@28"
+   ],
+   "iat": "0x7855ac",
+   "import_name": "_BinkCopyToBuffer@28",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d5c0",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkDoFrame@4"
+   ],
+   "iat": "0x7855b0",
+   "import_name": "_BinkDoFrame@4",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x36d5c6",
+   "size": 6,
+   "library": "BINKW32.LIB",
+   "member": "binkw32.dll",
+   "symbols": [
+    "_BinkWait@4"
+   ],
+   "iat": "0x7855b4",
+   "import_name": "_BinkWait@4",
+   "how": "decorated import name (no VC6 import library: SDK library)"
+  },
+  {
+   "rva": "0x3750d2",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCurrentThreadId@0"
+   ],
+   "iat": "0x7851c4",
+   "import_name": "GetCurrentThreadId",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3750d8",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCurrentThread@0"
+   ],
+   "iat": "0x7852b4",
+   "import_name": "GetCurrentThread",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819b2",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_HeapFree@12"
+   ],
+   "iat": "0x785268",
+   "import_name": "HeapFree",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819b8",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_HeapAlloc@12"
+   ],
+   "iat": "0x785270",
+   "import_name": "HeapAlloc",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819be",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetTimeZoneInformation@4"
+   ],
+   "iat": "0x78527c",
+   "import_name": "GetTimeZoneInformation",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819c4",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetLocalTime@4"
+   ],
+   "iat": "0x78525c",
+   "import_name": "GetLocalTime",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819ca",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_RtlUnwind@16"
+   ],
+   "iat": "0x785280",
+   "import_name": "RtlUnwind",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819d0",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCommandLineA@0"
+   ],
+   "iat": "0x78526c",
+   "import_name": "GetCommandLineA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819d6",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetVersion@0"
+   ],
+   "iat": "0x785288",
+   "import_name": "GetVersion",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819dc",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FatalAppExitA@8"
+   ],
+   "iat": "0x785274",
+   "import_name": "FatalAppExitA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819e2",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_HeapCreate@12"
+   ],
+   "iat": "0x785278",
+   "import_name": "HeapCreate",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819e8",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_VirtualFree@12"
+   ],
+   "iat": "0x78528c",
+   "import_name": "VirtualFree",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819ee",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_VirtualAlloc@16"
+   ],
+   "iat": "0x785290",
+   "import_name": "VirtualAlloc",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819f4",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_HeapReAlloc@16"
+   ],
+   "iat": "0x785294",
+   "import_name": "HeapReAlloc",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x3819fa",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_IsBadWritePtr@8"
+   ],
+   "iat": "0x785298",
+   "import_name": "IsBadWritePtr",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a00",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_HeapSize@12"
+   ],
+   "iat": "0x78529c",
+   "import_name": "HeapSize",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a06",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_LCMapStringA@24"
+   ],
+   "iat": "0x7852a0",
+   "import_name": "LCMapStringA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a0c",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_LCMapStringW@24"
+   ],
+   "iat": "0x7852a4",
+   "import_name": "LCMapStringW",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a12",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_TlsSetValue@8"
+   ],
+   "iat": "0x7852a8",
+   "import_name": "TlsSetValue",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a18",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_TlsAlloc@0"
+   ],
+   "iat": "0x7852ac",
+   "import_name": "TlsAlloc",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a1e",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_TlsFree@4"
+   ],
+   "iat": "0x785340",
+   "import_name": "TlsFree",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a24",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetLastError@4"
+   ],
+   "iat": "0x7852b8",
+   "import_name": "SetLastError",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a2a",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_TlsGetValue@4"
+   ],
+   "iat": "0x7852b0",
+   "import_name": "TlsGetValue",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a30",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCurrentThread@0"
+   ],
+   "iat": "0x7852b4",
+   "import_name": "GetCurrentThread",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a36",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_RaiseException@16"
+   ],
+   "iat": "0x785338",
+   "import_name": "RaiseException",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a3c",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FlushFileBuffers@4"
+   ],
+   "iat": "0x7852bc",
+   "import_name": "FlushFileBuffers",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a42",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetHandleCount@4"
+   ],
+   "iat": "0x7852c0",
+   "import_name": "SetHandleCount",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a48",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetStdHandle@4"
+   ],
+   "iat": "0x7852c4",
+   "import_name": "GetStdHandle",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a4e",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetFileType@4"
+   ],
+   "iat": "0x7852c8",
+   "import_name": "GetFileType",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a54",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCPInfo@8"
+   ],
+   "iat": "0x7852cc",
+   "import_name": "GetCPInfo",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a5a",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetACP@0"
+   ],
+   "iat": "0x7852d0",
+   "import_name": "GetACP",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a60",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetOEMCP@0"
+   ],
+   "iat": "0x7852d4",
+   "import_name": "GetOEMCP",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a66",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetConsoleCtrlHandler@8"
+   ],
+   "iat": "0x7852d8",
+   "import_name": "SetConsoleCtrlHandler",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a6c",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetFileAttributesA@4"
+   ],
+   "iat": "0x7852dc",
+   "import_name": "GetFileAttributesA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a72",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetCurrentProcessId@0"
+   ],
+   "iat": "0x7852e0",
+   "import_name": "GetCurrentProcessId",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a78",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_UnhandledExceptionFilter@4"
+   ],
+   "iat": "0x7852e4",
+   "import_name": "UnhandledExceptionFilter",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a7e",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FreeEnvironmentStringsA@4"
+   ],
+   "iat": "0x7852e8",
+   "import_name": "FreeEnvironmentStringsA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a84",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_FreeEnvironmentStringsW@4"
+   ],
+   "iat": "0x7852ec",
+   "import_name": "FreeEnvironmentStringsW",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a8a",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetEnvironmentStrings@0"
+   ],
+   "iat": "0x7852f0",
+   "import_name": "GetEnvironmentStrings",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a90",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetEnvironmentStringsW@0"
+   ],
+   "iat": "0x7852f4",
+   "import_name": "GetEnvironmentStringsW",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a96",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_IsValidLocale@8"
+   ],
+   "iat": "0x7852fc",
+   "import_name": "IsValidLocale",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381a9c",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_IsValidCodePage@4"
+   ],
+   "iat": "0x785300",
+   "import_name": "IsValidCodePage",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381aa2",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetLocaleInfoA@16"
+   ],
+   "iat": "0x785304",
+   "import_name": "GetLocaleInfoA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381aa8",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_EnumSystemLocalesA@8"
+   ],
+   "iat": "0x785308",
+   "import_name": "EnumSystemLocalesA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381aae",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetUserDefaultLCID@0"
+   ],
+   "iat": "0x78530c",
+   "import_name": "GetUserDefaultLCID",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381ab4",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetStdHandle@8"
+   ],
+   "iat": "0x785310",
+   "import_name": "SetStdHandle",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381aba",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetStringTypeA@20"
+   ],
+   "iat": "0x785314",
+   "import_name": "GetStringTypeA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381ac0",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetStringTypeW@16"
+   ],
+   "iat": "0x785318",
+   "import_name": "GetStringTypeW",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381ac6",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_CompareStringA@24"
+   ],
+   "iat": "0x78531c",
+   "import_name": "CompareStringA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381acc",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_CompareStringW@24"
+   ],
+   "iat": "0x785320",
+   "import_name": "CompareStringW",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381ad2",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetEnvironmentVariableA@8"
+   ],
+   "iat": "0x785324",
+   "import_name": "SetEnvironmentVariableA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381ad8",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetEndOfFile@4"
+   ],
+   "iat": "0x78532c",
+   "import_name": "SetEndOfFile",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381ade",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetLocaleInfoW@16"
+   ],
+   "iat": "0x785330",
+   "import_name": "GetLocaleInfoW",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381ae4",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_lstrlenW@4"
+   ],
+   "iat": "0x785334",
+   "import_name": "lstrlenW",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381aea",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_LocalFree@4"
+   ],
+   "iat": "0x785328",
+   "import_name": "LocalFree",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x381af0",
+   "size": 6,
+   "library": "OLEAUT32.LIB",
+   "member": "OLEAUT32.dll",
+   "symbols": [
+    "_GetErrorInfo@8"
+   ],
+   "iat": "0x785350",
+   "import_name": "#200",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x381af6",
+   "size": 6,
+   "library": "OLEAUT32.LIB",
+   "member": "OLEAUT32.dll",
+   "symbols": [
+    "_SetErrorInfo@8"
+   ],
+   "iat": "0x785368",
+   "import_name": "#201",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x381afc",
+   "size": 6,
+   "library": "OLEAUT32.LIB",
+   "member": "OLEAUT32.dll",
+   "symbols": [
+    "_VariantChangeType@16"
+   ],
+   "iat": "0x78536c",
+   "import_name": "#12",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x381b02",
+   "size": 6,
+   "library": "OLEAUT32.LIB",
+   "member": "OLEAUT32.dll",
+   "symbols": [
+    "_CreateErrorInfo@4"
+   ],
+   "iat": "0x785370",
+   "import_name": "#202",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x381b08",
+   "size": 6,
+   "library": "OLEAUT32.LIB",
+   "member": "OLEAUT32.dll",
+   "symbols": [
+    "_VariantClear@4"
+   ],
+   "iat": "0x785374",
+   "import_name": "#9",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x381b0e",
+   "size": 6,
+   "library": "OLEAUT32.LIB",
+   "member": "OLEAUT32.dll",
+   "symbols": [
+    "_VariantInit@4"
+   ],
+   "iat": "0x785378",
+   "import_name": "#8",
+   "how": "long import member (ordinal in .idata$5)"
+  },
+  {
+   "rva": "0x382d12",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_ReadConsoleInputA@16"
+   ],
+   "iat": "0x78533c",
+   "import_name": "ReadConsoleInputA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x382d18",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_SetConsoleMode@8"
+   ],
+   "iat": "0x785284",
+   "import_name": "SetConsoleMode",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x382d1e",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetConsoleMode@8"
+   ],
+   "iat": "0x785264",
+   "import_name": "GetConsoleMode",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x382d24",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_PeekConsoleInputA@16"
+   ],
+   "iat": "0x785260",
+   "import_name": "PeekConsoleInputA",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x382d2a",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_GetNumberOfConsoleInputEvents@8"
+   ],
+   "iat": "0x785344",
+   "import_name": "GetNumberOfConsoleInputEvents",
+   "how": "short import member"
+  },
+  {
+   "rva": "0x382d30",
+   "size": 6,
+   "library": "KERNEL32.LIB",
+   "member": "KERNEL32.dll",
+   "symbols": [
+    "_WriteConsoleA@20"
+   ],
+   "iat": "0x785348",
+   "import_name": "WriteConsoleA",
+   "how": "short import member"
+  }
+ ]
+}

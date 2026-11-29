@@ -4,6 +4,8 @@
 // packets are resent until acknowledged, NOACK packets are sent once.
 // Class names come from RTTI (ConnectionClass vtable 0x788dcc, CommBufferClass vtable 0x788db4);
 // all method, field and variable names are provisional.
+#include "RECT.H"
+static RectangleStruct const RECT_NONE(0, 0, 0, 0);    // 0x839058, initializer 0x80ed0 (the rect header's internal-linkage copy, as in every module that included it)
 #include "GAMECONST.H"
 #include <string.h>
 
