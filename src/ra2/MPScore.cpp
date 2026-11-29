@@ -2,6 +2,11 @@
 // Multiplayer / skirmish score screen: collects one score record per player house, sorts the
 // records by score and shows them in dialog 0x108. Class names come from RTTI where available
 // (HouseClass, HouseTypeClass, VectorClass, DynamicVectorClass); all other names are provisional.
+#include "RECT.H"
+// Zero rectangle with its own dynamic initializer (0x5a7420, .bss 0xa59230), directly before the GAMECONST.H block; the same form as
+// GAUGE.CPP's and GDlgSupp.cpp's ZeroRect. Identical body, placed by source order (TU boundary); name provisional.
+static RectangleStruct const ZeroRect(0, 0, 0, 0);
+
 #include "GAMECONST.H"
 #include <windows.h>
 #include <stdlib.h>

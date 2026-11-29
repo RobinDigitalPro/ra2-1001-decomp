@@ -14,6 +14,11 @@
 // 0x84e338) starts the next TU.
 #include "RECT.H"
 
+// Zero rectangle with its own dynamic initializer (0x4ceb80, .bss 0x84e310), the first function of this TU; the same form as
+// GAUGE.CPP's and GDlgSupp.cpp's ZeroRect. Identical body, placed by source order (TU boundary); name provisional.
+static RectangleStruct const ZeroRect(0, 0, 0, 0);
+
+
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 

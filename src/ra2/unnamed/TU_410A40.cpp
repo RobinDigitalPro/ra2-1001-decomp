@@ -12,6 +12,11 @@
 //   the vtable load in the original (ctor: xor edx/xor eax instead of the zero in ebx). Not yet reproduced.
 // - Shift: original does not keep a zero register and does not tail-merge the Fill_Rect calls.
 #include <stdlib.h>
+#include "../RECT.H"
+// Zero rectangle with its own dynamic initializer (0x410a40, .bss 0x822090), the first function of this TU; the same form as
+// GAUGE.CPP's and GDlgSupp.cpp's ZeroRect. Identical body, placed by source order (TU boundary); name provisional.
+static RectangleStruct const ZeroRect(0, 0, 0, 0);
+
 #include "../SURFACE.H"
 
 // ---- local declarations (to be moved to headers by the integrator) ----

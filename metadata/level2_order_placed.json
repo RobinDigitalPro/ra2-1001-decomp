@@ -57,6 +57,104 @@
    "tu": "src/m85/src/palette.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-28 Claude agent gib4: identical bodies at 0x1fae20/0x1faf00; names swapped to follow gibbo101 cb43f59 palette.cpp source order (matched YR TU) after porting Set_Mode/Replace/~SchemeLibrary; name not independently proven"
+  },
+  {
+   "rva": "0x831f0",
+   "symbol": "_$E2",
+   "tu": "src/ra2/CONTROL.CPP",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x839460); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0xceb80",
+   "symbol": "_$E2",
+   "tu": "src/ra2/GADGET.CPP",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x84e310); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0xcf310",
+   "symbol": "_$E2",
+   "tu": "src/ra2/GameDlg.CPP",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x84e338); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0x1a7120",
+   "symbol": "_$E2",
+   "tu": "src/ra2/MPObserver.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59198); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0x1a7420",
+   "symbol": "_$E2",
+   "tu": "src/ra2/MPScore.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59230); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0x1a87b0",
+   "symbol": "_$E2",
+   "tu": "src/ra2/MPSiegeTeam.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59328); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0x1b64e0",
+   "symbol": "_$E2",
+   "tu": "src/ra2/NetDlg.CPP",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa596d0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0x263470",
+   "symbol": "_$E2",
+   "tu": "src/ra2/SerialEd.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa9ec58); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0x264c90",
+   "symbol": "_$E2",
+   "tu": "src/ra2/Session.CPP",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa9ecd0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0x2e03c0",
+   "symbol": "_$E2",
+   "tu": "src/ra2/TOGGLE.CPP",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xaa86e0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0x10a40",
+   "symbol": "_$E2",
+   "tu": "src/ra2/unnamed/TU_410A40.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x822090); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0x11400",
+   "symbol": "_$E2",
+   "tu": "src/m85/src/ahandle.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of _GeoZero (TU-static, .bss 0x8220a0; identical body, placed by source order); identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0x1b6d00",
+   "symbol": "_$E2",
+   "tu": "src/ra2/netdlg2.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59978); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+  },
+  {
+   "rva": "0x2e0200",
+   "symbol": "_$E13",
+   "tu": "src/m85/src/tmission.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of _RECT_NONE (TU-static, .bss 0xaa8670; identical body, placed by source order); identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   }
  ]
 }

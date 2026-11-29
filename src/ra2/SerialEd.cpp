@@ -9,6 +9,11 @@
 // precedes the next TU's GAMECONST block (0x264cb0) and is not claimed here.
 // Several small members (Build_Call_Wait_List, Update_Dial_Method, Show_Custom_Edit,
 // Call_Wait_Edit_Done) are auto-inlined into Init / Dialog_Proc and also emitted out of line.
+#include "RECT.H"
+// Zero rectangle with its own dynamic initializer (0x663470, .bss 0xa9ec58), directly before the GAMECONST.H block; the same form as
+// GAUGE.CPP's and GDlgSupp.cpp's ZeroRect. Identical body, placed by source order (TU boundary); name provisional.
+static RectangleStruct const ZeroRect(0, 0, 0, 0);
+
 #include "GAMECONST.H"
 #include <windows.h>
 #include <string.h>

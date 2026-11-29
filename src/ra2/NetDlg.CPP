@@ -3,6 +3,11 @@
 // name CRCs and list box clearing. Class names come from RTTI where a vtable exists
 // (IPXManagerClass, WinsockInterfaceClass, ListClass, HouseClass, MultiplayerGameMode);
 // all other class, method and variable names are provisional.
+#include "RECT.H"
+// Zero rectangle with its own dynamic initializer (0x5b64e0, .bss 0xa596d0), directly before the GAMECONST.H block; the same form as
+// GAUGE.CPP's and GDlgSupp.cpp's ZeroRect. Identical body, placed by source order (TU boundary); name provisional.
+static RectangleStruct const ZeroRect(0, 0, 0, 0);
+
 #include "GAMECONST.H"
 #include <windows.h>
 #include <string.h>

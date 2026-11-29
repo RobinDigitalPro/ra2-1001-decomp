@@ -5,6 +5,11 @@
 // all other names are provisional.
 #include <stddef.h>
 #include <stdlib.h>
+#include "RECT.H"
+// Zero rectangle with its own dynamic initializer (0x5a87b0, .bss 0xa59328), directly before the GAMECONST.H block; the same form as
+// GAUGE.CPP's and GDlgSupp.cpp's ZeroRect. Identical body, placed by source order (TU boundary); name provisional.
+static RectangleStruct const ZeroRect(0, 0, 0, 0);
+
 #include "GAMECONST.H"
 #include <windows.h>
 

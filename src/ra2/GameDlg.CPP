@@ -2,6 +2,11 @@
 // Game controls dialog: game speed, scroll rate, detail level, difficulty and three option
 // check boxes. The class name GameControlsClass follows the Westwood file name; it has no
 // vtable, so all class, method and variable names here are provisional.
+#include "RECT.H"
+// Zero rectangle with its own dynamic initializer (0x4cf310, .bss 0x84e338), directly before the GAMECONST.H block; the same form as
+// GAUGE.CPP's and GDlgSupp.cpp's ZeroRect. Identical body, placed by source order (TU boundary); name provisional.
+static RectangleStruct const ZeroRect(0, 0, 0, 0);
+
 #include "GAMECONST.H"
 #include <windows.h>
 #include <commctrl.h>

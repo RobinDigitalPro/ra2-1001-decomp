@@ -3,6 +3,11 @@
 // Class names come from RTTI (.?AVMegawealth@@, .?AVMultiplayerObserverTeam@@); all other names
 // (methods, members, the string classes and Map's method) are provisional.
 #include <stddef.h>
+#include "RECT.H"
+// Zero rectangle with its own dynamic initializer (0x5a7120, .bss 0xa59198), directly before the GAMECONST.H block; the same form as
+// GAUGE.CPP's and GDlgSupp.cpp's ZeroRect. Identical body, placed by source order (TU boundary); name provisional.
+static RectangleStruct const ZeroRect(0, 0, 0, 0);
+
 #include "GAMECONST.H"
 
 // ---- local declarations (to be moved to headers by the integrator) ----

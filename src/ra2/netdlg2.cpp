@@ -2,6 +2,11 @@
 // LAN network game dialogs: the game lobby, the host and join dialogs, and the lobby/chat
 // message handling. Class names come from RTTI where a vtable exists; all other class,
 // method and variable names are provisional (Westwood style).
+#include "RECT.H"
+// Zero rectangle with its own dynamic initializer (0x5b6d00, .bss 0xa59978), directly before the GAMECONST.H block; the same form as
+// GAUGE.CPP's and GDlgSupp.cpp's ZeroRect. Identical body, placed by source order (TU boundary); name provisional.
+static RectangleStruct const ZeroRect(0, 0, 0, 0);
+
 #include "GAMECONST.H"
 #include <windows.h>
 #include <string.h>
