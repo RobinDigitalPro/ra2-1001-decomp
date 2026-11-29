@@ -1342,7 +1342,7 @@ void ModemGuestDialogClass::Send_Info()
 // Dialog_Proc inlines Chat_Input and this function but calls Display_Message (inline level three),
 // while Chat_Input, Init_Dialog and Receive inline Display_Message. VC6 applies the inline depth in
 // effect where the inlined function is defined; a depth of two here reproduces the original.
-#pragma inline_depth(2)
+// level-2 1.001: (a #pragma inline_depth(2) steering pair was removed here 2026-11-30, AGENTS rule 20; Dialog_Proc 0x192f70 is near-equal again)
 void ModemGuestDialogClass::Send_Message(wchar_t const * text)
 {
     SerialPacketType packet;
@@ -1359,7 +1359,7 @@ void ModemGuestDialogClass::Send_Message(wchar_t const * text)
     }
 }
 
-#pragma inline_depth()
+// level-2 1.001: (end of the removed pragma pair)
 void ModemGuestDialogClass::Display_Message(wchar_t const * name, int color, wchar_t const * text)
 {
     wchar_t buffer[256];

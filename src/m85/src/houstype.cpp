@@ -125,7 +125,7 @@ HouseTypeClass::HouseTypeClass(char const * ininame) :
 /// This constructor is used by the load process, which fills the object in from the save
 /// stream rather than building it up from scratch.
 /// </summary>
-#pragma auto_inline(off) // level-2 1.001: Load calls the no-init constructor out of line
+// level-2 1.001: (a #pragma auto_inline steering pair was removed here 2026-11-30, AGENTS rule 20; Load 0xf9460 is near-equal again)
 HouseTypeClass::HouseTypeClass(NoInitClass const & x) :
 	BASECLASS(x), // RA2: the base is still built without initialization
 	VeteranInfantry(x), // RA2: the three veteran lists are built without initialization too
@@ -133,7 +133,7 @@ HouseTypeClass::HouseTypeClass(NoInitClass const & x) :
 	VeteranAircraft(x) // RA2: as above
 {
 }
-#pragma auto_inline(on) // level-2 1.001: as above
+// level-2 1.001: (end of the removed pragma pair)
 
 
 

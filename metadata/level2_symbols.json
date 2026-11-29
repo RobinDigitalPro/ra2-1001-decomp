@@ -25541,5 +25541,11 @@
   "evidence": "function_start",
   "note": "merge2 2026-11-29: m85 name of the function claimed as ?Send@CoopCampaignClass@@QAE_NPAVCoopCampaignListClass@@@Z in src/ra2/coopcamp.cpp (claim moved; the m85 same-body copy keeps this name for src/m85/src/mpcoop.cpp)",
   "source": "symbols_merge2_coopcamp.claims.json"
+ },
+ "?Dialog_Proc@ModemGuestDialogClass@@SGHPAUHWND__@@IIJ@Z": {
+  "address": "0x592f70",
+  "evidence": "aligned_start",
+  "note": "function start of ModemGuestDialogClass::Dialog_Proc (RVA 0x192f70); its claim was withdrawn 2026-11-30 after the #pragma inline_depth removal (now near-equal); callers still reference this address (aligned_start: 16-byte aligned code start after padding; not in the function maps)",
+  "source": "symbols_dialogproc.claims.json"
  }
 }

@@ -139,6 +139,24 @@
    "evidence": "batches 72-78 (job c5baf10a last): all normal-path regions CODEGEN_ONLY; 7 exceptional-path regions (list-size bound, failed allocation, missing profile, exhausted cursor with a one-user list) depend on the defunct WOL chat provider's contracts and cannot be decided statically",
    "meaning": "accepted as functionally equal by the user on 2026-11-26 ('Accept as functional equal'); the 7 exceptional paths are documented differences for the rework phase",
    "note_20261129": "1 byte after agent wol1 (meastes 885dbc0 body, 64-byte shared buffer): lea esi,[ebx+eax] vs [eax+ebx] at +0x5b9 inside the inlined ArrayList<User>::get, commutative order, count-type, end phase. The seven documented exceptional-path differences are gone: the source now reproduces 1.001 (three ORIGINAL BUG labels, REMATCH.md)"
+  },
+  {
+   "rva": "0xf9460",
+   "symbol": "?Load@HouseTypeClass@@UAGJPAUIStream@@@Z",
+   "tu": "houstype.cpp",
+   "diff_bytes": 361,
+   "status": "NEAR_EQUAL",
+   "verdict": "CODEGEN_ONLY",
+   "evidence": "2026-11-30 (user: remove the pragma steering): #pragma auto_inline steering around the NoInit constructor removed (rule 20): the constructor is now inlined where 1.001 calls it (about 361 bytes, plus 5 template constructor COMDATs); a pragma only changes inline decisions, not behaviour; measurement by agent prag1 (docs/level2/compare/pragma_audit_20261130.json). Open: a natural form (e.g. whether Westwood asserts count toward the 174-unit inline limit)."
+  },
+  {
+   "rva": "0x192f70",
+   "symbol": "?Dialog_Proc@ModemGuestDialogClass@@SGHPAUHWND__@@IIJ@Z",
+   "tu": "ModemGst.cpp",
+   "diff_bytes": 609,
+   "status": "NEAR_EQUAL",
+   "verdict": "CODEGEN_ONLY",
+   "evidence": "2026-11-30 (user: remove the pragma steering): #pragma inline_depth(2) steering removed (rule 20): Display_Message nested inline decisions differ (about 609 bytes); a pragma only changes inline decisions, not behaviour; measurement by agent prag1 (docs/level2/compare/pragma_audit_20261130.json). Open: a natural form (e.g. whether Westwood asserts count toward the 174-unit inline limit)."
   }
  ],
  "not_near_equal": [
