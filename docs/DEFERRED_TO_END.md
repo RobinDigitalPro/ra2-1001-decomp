@@ -238,3 +238,9 @@ The techtype.h Unused2 member, the script.h Detach override and the faithful que
 ## 2026-11-29 (agent small1) count-type, end phase
 - SidebarClass::Reposition_Sidebar 0x2770d0: 3 bytes, two commutative operand swaps (L76); 1 byte before the Recalc match, which removed a dead helper.
 - Create_Game_Channel 0x339df0: 3 bytes, two commutative operand swaps (L76). No more spelling searches.
+
+## End-phase review of code-free steering (user, 2026-11-29: "Ok for kind 1 steering. We'll see what happens in the end. Just make a clear note of it")
+Statements that VC6 deletes without emitting code, accepted as kind 1 for now, to be re-judged when the final exe is built
+(keep, replace by a natural form, or reclassify):
+- OwnerDraw::Adjust_Control_Position 0x1e1760 (ownrdraw.cpp): `if (kind == 0x102) { x += 0; }` gives the final height compare 1.001's operand order (meastes ab17dba form; agent own12). A NOP is not an alternative: it adds a byte and inline asm changes the whole function.
+- Same family, accepted earlier: the dead `= 0` / `= NULL` inits of GUIDE L77 and the redundant `continue` of L79 (Split_Region); see REMATCH.md.
