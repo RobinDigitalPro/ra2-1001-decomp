@@ -7,7 +7,7 @@
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
 
-#define RA2_VECTOR_UNSIGNED_INDEX // level-2 1.001: STEERING per-TU header form (kind 1): this TU uses the unsigned VectorClass index (vector.h); Dropship_Screen 0xa68a0 5 -> 2 without the six former count locals
+#define RA2_VECTOR_UNSIGNED_INDEX // level-2 1.001: STEERING-COUNT per-TU header form (kind 1): this TU uses the unsigned VectorClass index (vector.h); Dropship_Screen 0xa68a0 5 -> 2 without the six former count locals
 #include "always.h"
 
 #include "dropship.h"
@@ -335,7 +335,7 @@ void Dropship_Screen(void)
 	};
 
 	ShapeSet *green_shapes[ARRAY_SIZE(_green_btn_names)];
-	for (int i1 = 0; i1 < ARRAY_SIZE(_green_btn_names); ++i1) { // level-2 1.001: STEERING (kind 1) own setup-loop counters i1..j1 (meastes 91d10e4 form): count-type operand order of the scroll loop (+0x1171, +0x11c6) needs i1 and i2 at least; fragile, see REMATCH
+	for (int i1 = 0; i1 < ARRAY_SIZE(_green_btn_names); ++i1) { // level-2 1.001: STEERING-COUNT (kind 1) own setup-loop counters i1..j1 (meastes 91d10e4 form): count-type operand order of the scroll loop (+0x1171, +0x11c6) needs i1 and i2 at least; fragile, see REMATCH
 		CCFileClass file(_green_btn_names[i1]);
 		unsigned char *shape_buf = new unsigned char[file.Size()];
 		file.Read(shape_buf, file.Size());

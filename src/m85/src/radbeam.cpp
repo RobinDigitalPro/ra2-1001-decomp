@@ -329,7 +329,7 @@ void RadBeam::Compute_Pulse_Step(void) // RA2: 0x00635C30; level-2 1.001 RVA 0x2
 	double fraction2 = index2 / Steps;
 	double degrees2 = fraction2 * span; // RA2: as above
 	double wave2 = fastmath::sin(DEGREES_TO_RADIANS * degrees2) * Wave; // RA2: as above
-	Coord const &origin = Source; // level-2 1.001: STEERING Keep the source operand in the reference's register when forming Next.
+	Coord const &origin = Source; // level-2 1.001: STEERING Keep the source operand in the reference's register when forming Next (structural: count-neutral pair gauge negative, label1; one more reference alone costs 15 bytes).
 	Next = origin + StepDelta * (int)index2; // RA2: as above
 	Next.Z = Pulse_Elevation(Next.Z, wave2); // RA2: as above
 

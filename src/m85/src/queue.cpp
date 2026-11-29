@@ -430,7 +430,7 @@ struct SyncState { // RA2: the game state of one frame, kept for the sync log (2
 	char *Buffer; // RA2: +0x334, the records, allocated on first use
 	unsigned int BufferSize; // RA2: +0x338, grown in 64K steps
 
-	SyncState(); // RA2: 0x0061AD30; level-2 1.001: STEERING empty parameter lists on all four SyncState ctor/dtor spellings (TU-wide count: each "(void)" adds one unit and moves Print_CRCs 0x221b90 off its window)
+	SyncState(); // RA2: 0x0061AD30; level-2 1.001: STEERING-COUNT empty parameter lists on all four SyncState ctor/dtor spellings (TU-wide count: each "(void)" adds one unit and moves Print_CRCs 0x221b90 off its window)
 	~SyncState(); // RA2: 0x0061AD80
 };
 
@@ -3027,7 +3027,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 	// level-2 1.001: body ported from meastes/redalert2-decomp (RA2 1.006, src/queue.cpp, commit 8ec3839c, GPL-3.0-or-later):
 	// while (numunits) loops with stepped src/dest/from cursors, one saved-list index (slot + 8 * house) and a flat
 	// SavedUnitCounts; the new-run loop's split target copy is gibbo101's (src/queue.cpp @ef1ae67, GPL-3.0-or-later).
-	char *packet = (char *)buf; // level-2 1.001: STEERING one named packet view (TU-wide count: keeps Print_CRCs 0x221b90 exact)
+	char *packet = (char *)buf; // level-2 1.001: STEERING-COUNT one named packet view (TU-wide count: keeps Print_CRCs 0x221b90 exact)
 	int pos = 0;                // current buffer parsing position
 	int leftover = bufsize;     // # bytes left to process
 	EventClass *event;          // event ptr for parsing buffer
@@ -3655,7 +3655,7 @@ void __fastcall Spread_Units_Around_Cell(int start, int count) // RA2: 0x0062929
 	}
 	DynamicVectorClass<ObjectClass *> list;
 	int i;
-	ObjectClass *closest = NULL; // level-2 1.001: STEERING declared and cleared before the first loop (split history: the
+	ObjectClass *closest = NULL; // level-2 1.001: STEERING-COUNT declared and cleared before the first loop (split history: the
 	                             // early definition makes 0x220d4f reload start before closest, as 1.001 does; Claude gp4)
 	for (i = start; i < start + count; i++) {
 		TechnoClass *techno = ((TargetClass *)&MegaMissionQueue[i].Data.MegaMission.Whom)->As_Techno();
@@ -3834,11 +3834,11 @@ static void Print_CRCs(EventClass *ev)
 	Get_CPU_Type(cpu_type, mmx, NULL, 0);
 	fprintf(fp, "CPU %s, MMX %s, Vendor: %s\r\n", Get_CPU_Type_Name(), mmx ? "Yes" : "No", &VendorID); // level-2 1.001: CPU name as in Write_Sync_File
 
-	// level-2 1.001: STEERING report Frame directly to recover the original loop reload order.
+	// level-2 1.001: Frame is reported directly; plain form, not steering (a frames temporary costs 4 bytes; audit steer1).
 	fprintf(fp, "Frames: %d\n", Frame);
 
 	fprintf(fp, "Average FPS: %d\n", SecondsPassed != 0 ? TotalFrames / SecondsPassed : 0);
-	int const ahead = Session.MaxMaxAhead; // level-2 1.001: STEERING snapshot MaxMaxAhead to restore the loop reload order
+	int const ahead = Session.MaxMaxAhead; // level-2 1.001: STEERING-COUNT snapshot MaxMaxAhead to restore the loop reload order (Print_CRCs count window)
 	fprintf(fp, "Max MaxAhead: %d\n", ahead);
 	fprintf(fp, "Latency setting: %d\n", Session.LatencyFudge);
 	fprintf(fp, "Game speed setting: %d\n", Options.GameSpeed);
@@ -3879,7 +3879,7 @@ static void Print_CRCs(EventClass *ev)
 	//
 	// Houses
 	//
-	HousesType house; // level-2 1.001: STEERING declare the iterator at its first traversal.
+	HousesType house; // level-2 1.001: STEERING-COUNT declare the iterator at its first traversal (Print_CRCs count window).
 	for (house = HOUSE_FIRST; house < Houses.Count(); house++) {
 		GameCRC = 0;
 		HouseClass *housep = Houses[house];

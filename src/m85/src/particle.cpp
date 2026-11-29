@@ -483,7 +483,7 @@ static inline bool Spark_Ballistic_Step(Vector3 & position, Vector3 & velocity, 
 	}
 
 	blocked = false;
-	// level-2 1.001: STEERING test the descending crossing before the ascending crossing.
+	// level-2 1.001: the descending crossing is tested before the ascending one, as in the shared step (plain code, not steering).
 	if (!start_under_bridge && !end_under_bridge) {
 		if (position.Z >= (double)height_gl && position.Z - 150.0f < (double)height_gl) {
 			BuildingClass * building = cellptr->Cell_Building();

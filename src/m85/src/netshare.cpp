@@ -2356,7 +2356,7 @@ NodeNameType * __fastcall Find_Lobby_Name(wchar_t const * name) // RA2: 0x005C8B
 int __fastcall Find_Slot_By_Name(wchar_t const * name) // RA2: 0x005C8C30, the slots are compared by name; the executable has no Session member for the search, and the callers before it expand it inline
 {
 	for (int i = 0; i < 8; i++) { // RA2: as above
-		NodeNameType * node = Session.Slots[i]; // level-2 1.001: STEERING (kind 1) named slot pointer: shifts the scratch-register rotation (C2 rule R16; agent c2study5)
+		NodeNameType * node = Session.Slots[i]; // level-2 1.001: STEERING-COUNT (kind 1) named slot pointer (label1 pair gauge: another named local in its place is also exact, removal costs 2060): shifts the scratch-register rotation (C2 rule R16; agent c2study5)
 		if (wcsicmp(name, node->Name) == 0) { // level-2 1.001: no empty-slot test
 			return(i); // RA2: as above
 		}
@@ -3914,7 +3914,7 @@ void __fastcall Load_Lobby_Options(HWND dialog, SessionOptionsClass * options) /
 	int limit = 8; // RA2: as above
 	if (Is_Current_Channel_Tournament() && Session.Type == GAME_INTERNET) { // level-2 1.001: only a restricted channel limits the slots, and no observer slot is added
 		int restricted = Is_Current_Channel_Tournament() && !Is_Current_Channel_Flag_8() ? 2 : 4;
-		limit = restricted; // level-2 1.001: STEERING keep the channel limit in a temporary
+		limit = restricted; // level-2 1.001: STEERING keep the channel limit in a temporary (structural: count-neutral pair gauge negative, label1)
 	}
 	for (int slot = 1; slot < 8; slot++) { // RA2: as above
 		int id = Get_Slot_Control_Id(slot); // RA2: as above
@@ -4296,7 +4296,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 				Session.LocalSlot = slot; // RA2: as above
 				for (int i = 0; i < 8; i++) { // RA2: as above
 					HWND control;
-					EnableWindow(control = GetDlgItem(dialog, Get_Slot_Control_Id(i)), FALSE); // level-2 1.001: STEERING EnableWindow named before GetDlgItem (1.001 keeps EnableWindow in ebx, GetDlgItem in edi) while the handle is still fetched before FALSE is pushed
+					EnableWindow(control = GetDlgItem(dialog, Get_Slot_Control_Id(i)), FALSE); // level-2 1.001: STEERING EnableWindow named before GetDlgItem (1.001 keeps EnableWindow in ebx, GetDlgItem in edi) while the handle is still fetched before FALSE is pushed (structural: count-neutral pair gauge negative, label1)
 					Enable_Slot_Controls(dialog, i, false); // RA2: as above
 				}
 				int (__fastcall *lookup)(int) = Get_Slot_Control_Id; // level-2 1.001: STEERING retain the separate slot-control lookup
@@ -4521,7 +4521,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 			if (_stricmp(name, Session.Handle) == 0) { // RA2: as above
 				IsColorChangePending = 0; // RA2: as above
 			}
-			int assigned = 0; // level-2 1.001: STEERING preserve the integer return value through temporary destruction
+			int assigned = 0; // level-2 1.001: STEERING preserve the integer return value through temporary destruction (structural: count-neutral pair gauge negative, label1)
 			if (g_pChat != NULL) {
 				assigned = Assign_House_And_Color(name, country, color); // level-2 1.001: STEERING save the result before the temporary name is destroyed
 			}

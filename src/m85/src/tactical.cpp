@@ -1335,7 +1335,7 @@ void Tactical::Render(Surface * surface, bool fullredraw, int drawpass)
 			Draw_Timer(0, ColorSchemes[PlayerPtr->Scheme], Scen->MissionTimer / TICKS_PER_SECOND, Scen->MissionTimerTextCSF, NULL, NULL);
 			shown = 1;
 		}
-		int index = shown; // level-2 1.001: STEERING (meastes form) the super weapon lines count on in their own variable; counting on in `shown` costs 384 bytes
+		int index = shown; // level-2 1.001: STEERING (meastes form) the super weapon lines count on in their own variable; counting on in `shown` costs 384 bytes (structural: count-neutral pair gauge negative, label1)
 
 		int supers = TimedSuperWeapons.Count();
 		for (i = 0; i < supers; i++) {
@@ -1346,7 +1346,7 @@ void Tactical::Render(Surface * surface, bool fullredraw, int drawpass)
 			}
 		}
 
-		int line = index; // level-2 1.001: STEERING (meastes form) the blackout lines count on in a copy (1.001 moves the line to another frame slot here); without it 1646 bytes differ
+		int line = index; // level-2 1.001: STEERING (meastes form) the blackout lines count on in a copy (1.001 moves the line to another frame slot here); without it 1646 bytes differ (structural: count-neutral pair gauge negative, label1)
 		int houses = Houses.Count();
 		for (i = 0; i < houses; i++) {
 			int time = Houses[i]->PowerBlackoutTimer;

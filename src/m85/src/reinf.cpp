@@ -871,7 +871,7 @@ bool Do_Chrono_Reinforcements(TeamTypeClass const * teamtype, WAYPOINT wp)
 		origin = Scen->Get_Waypoint_Cell(wp);
 	}
 
-	FootClass * object = group; // level-2 1.001: STEERING
+	FootClass * object = group; // level-2 1.001: cursor copy of the group head for the placement walk (plain code, not steering)
 	FootClass * next = (FootClass *)(ObjectClass *)object->Next;
 	object->Next = NULL;
 	FootClass * placed = NULL;

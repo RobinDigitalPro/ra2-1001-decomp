@@ -1082,7 +1082,7 @@ bool MapRegionClass::Split_Region(void)
 {
 	int i;
 	int j;
-	MapRegionClass * region = NULL; // level-2 1.001: STEERING dead initial store; with the continue in loop 3 it gives 1.001's loop-2 latch reload order (this before i)
+	MapRegionClass * region = NULL; // level-2 1.001: STEERING-COUNT dead initial store; with the continue in loop 3 it gives 1.001's loop-2 latch reload order (this before i)
 
 	if (Unsplittable) {
 		return(false);
@@ -1283,7 +1283,7 @@ bool MapRegionClass::Split_Region(void)
 
 		if (region->CellCount > 100) {
 			int old_height = region->CellHeight;
-			unsigned int index = Pick_Random_UInt(0, (unsigned int)heights.Count() - 1); // level-2 1.001: STEERING no max_index local (one statement less keeps ~MapRegionClass out of line in the last loop)
+			unsigned int index = Pick_Random_UInt(0, (unsigned int)heights.Count() - 1); // level-2 1.001: plain form, not steering (an extra max_index local costs 2710 bytes: one statement more changes the ~MapRegionClass inline decision in the last loop)
 
 			region->CellHeight = heights[index];
 			int height_diff = region->CellHeight - old_height;

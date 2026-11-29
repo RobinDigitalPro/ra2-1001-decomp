@@ -5054,7 +5054,7 @@ BulletClass * TechnoClass::Fire_At(AbstractClass * target, int which) // level-2
 			bullet->MaxSpeed = weapon->MaxSpeed;
 		}
 
-		velocity.Z = 0.0; // level-2 1.001: STEERING a first, dead Z store: VC6 orders the later Speed() sums by first field reference (Z, Y, X gives X, Y, Z) while the live zero stores stay in the 1.001 order Y, Z, X
+		velocity.Z = 0.0; // level-2 1.001: STEERING-COUNT a first, dead Z store: VC6 orders the later Speed() sums by first field reference (Z, Y, X gives X, Y, Z) while the live zero stores stay in the 1.001 order Y, Z, X
 		velocity.Y = 0.0;
 		velocity.Z = 0.0;
 		velocity.X = 0.0;
@@ -9780,7 +9780,7 @@ void TechnoClass::Rock(Coord const & coord, float force)
 			Vector3 side = Vector3::Cross_Product(normal, facing);
 			float dist2 = Fire_Vector_Length(side);
 			// Keep the facing components for each reconstructed coordinate.
-			// level-2 1.001: STEERING: cosine_x/cosine_y and sine_x/sine_y are two copies of the same two values; the copies give Rock its 1.001 frame (kind 1, AGENTS.md rule 9).
+			// level-2 1.001: STEERING-COUNT: cosine_x/cosine_y and sine_x/sine_y are two copies of the same two values; the copies give Rock its 1.001 frame (kind 1, AGENTS.md rule 9).
 			float cosine_x = facing.X;
 			float sine_x = sangle;
 			float cosine_y = facing.X;

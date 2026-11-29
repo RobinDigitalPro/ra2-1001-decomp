@@ -1296,13 +1296,13 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 			}
 		}
 
-		for (int tube_index = 0; tube_index < Tubes.Count(); tube_index++) { // level-2 1.001: STEERING own loop counter (meastes lane O149); on the shared i any one of these four loops costs 1498 bytes
+		for (int tube_index = 0; tube_index < Tubes.Count(); tube_index++) { // level-2 1.001: STEERING-COUNT own loop counter (meastes lane O149; count-sensitive, GUIDE L130); on the shared i any one of these four loops costs 1498 bytes
 			Shift_Tube(Tubes[tube_index], offset);
 		}
 
 		Coord coord = Coord(offset, 0) - Coord(CELL_LEPTON_W / 2, CELL_LEPTON_H / 2, 0);
 
-		for (int object_index = 0; object_index < Objects.Count(); object_index++) { // level-2 1.001: STEERING own loop counter, as above
+		for (int object_index = 0; object_index < Objects.Count(); object_index++) { // level-2 1.001: STEERING-COUNT own loop counter, as above
 			ObjectClass *obj = Objects[object_index];
 			if (obj->RTTI != RTTI_ANIM) {
 				obj->Set_Coord(obj->Get_Coord() + coord);
@@ -1318,7 +1318,7 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 
 		ScenarioInit++;
 
-		for (int occupy_index = 0; occupy_index < Objects.Count(); occupy_index++) { // level-2 1.001: STEERING own loop counter, as above
+		for (int occupy_index = 0; occupy_index < Objects.Count(); occupy_index++) { // level-2 1.001: STEERING-COUNT own loop counter, as above
 			if (Objects[occupy_index]->RTTI != RTTI_PARTICLESYSTEM || ((ParticleSystemClass *)Objects[occupy_index])->Class->Behaves_Like() != PSYS_BEHAVIOR_GAS) {
 				Cell cell = Objects[occupy_index]->PositionCell;
 				const Cell *list = Objects[occupy_index]->Occupy_List();
@@ -1367,7 +1367,7 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 			freshcalled = true;
 		}
 
-		for (int mark_index = 0; mark_index < Objects.Count(); mark_index++) { // level-2 1.001: STEERING own loop counter, as above
+		for (int mark_index = 0; mark_index < Objects.Count(); mark_index++) { // level-2 1.001: STEERING-COUNT own loop counter, as above
 			Objects[mark_index]->Mark(MARK_DOWN);
 		}
 
@@ -11468,7 +11468,7 @@ bool MapClass::Build_Reachable_Subzones(CellClass * cptr, int subzone_level, Dyn
 
 		facing = FACING_N;
 		count--;
-		CellClass ** slot = &_subzone_flood_stack[count]; // level-2 1.001: STEERING name the pending stack slot to restore the loop reload order
+		CellClass ** slot = &_subzone_flood_stack[count]; // level-2 1.001: STEERING name the pending stack slot to restore the loop reload order (structural: count-neutral pair gauge negative, label1)
 		CellClass * cur = *slot;
 
 		while (true) {
@@ -11592,7 +11592,7 @@ void MapClass::Update_Cell_Subzones(Cell const & cell)
 			 */
 			for (y = bounds.Y; y < bounds.Y + bounds.Height; y++) {
 				for (x = bounds.X; x < bounds.Width + bounds.X; x++) {
-					CellSubzoneStruct * subptr = Subzone_Of(this, Cell(x, y)); // level-2 1.001: STEERING retain a separate Cell temporary for this lookup
+					CellSubzoneStruct * subptr = Subzone_Of(this, Cell(x, y)); // level-2 1.001: plain lookup, not steering (a named Cell cell(x, y) gives the same bytes; audit steer1)
 					unsigned short subid = subptr->SubzoneID[subzone];
 					if (subid != 0) {
 						int found;
@@ -11641,7 +11641,7 @@ void MapClass::Update_Cell_Subzones(Cell const & cell)
 
 					if (In_Local_Radar(Cell(x, y), true)) {
 
-						CellSubzoneStruct * subptr = Subzone_Of(this, Cell(x, y)); // level-2 1.001: STEERING retain a separate Cell temporary for this lookup
+						CellSubzoneStruct * subptr = Subzone_Of(this, Cell(x, y)); // level-2 1.001: plain lookup, not steering (as above)
 						int passability = Zone_Of(this, Cell(x, y))->Passability;
 						if (passability != PASSABLE_OUTSIDE && subptr->SubzoneID[subzone] == 0) {
 
@@ -11723,7 +11723,7 @@ void MapClass::Update_Cell_Subzones(Cell const & cell)
 			for (x = block.X; x < block.Width + block.X; x++) {
 				Cell probe(x, y);
 				if (In_Local_Radar(probe, true)) {
-					CellSubzoneStruct * subptr = Subzone_Of(this, Cell(x, y)); // level-2 1.001: STEERING retain a separate Cell temporary for this lookup
+					CellSubzoneStruct * subptr = Subzone_Of(this, Cell(x, y)); // level-2 1.001: plain lookup, not steering (as above)
 					for (int level = 0; level < SUBZONE_COUNT-1; level++) {
 						SubzoneTracking[level][subptr->SubzoneID[level]].ParentSubzoneID = subptr->SubzoneID[level + 1];
 					}

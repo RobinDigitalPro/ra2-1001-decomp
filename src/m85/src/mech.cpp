@@ -263,14 +263,14 @@ void MechLocomotionClass::Movement_AI(bool continue_moving)
 					LinkedTo->Path[CONQUER_PATH_MAX - 1] = FACING_NONE;
 
 					LinkedTo->CurrentTube = tube;
-					TPoint2D<short> const & enter = tubeptr->Enter; // level-2 1.001: STEERING use the entrance point to construct the two cell operands
+					TPoint2D<short> const & enter = tubeptr->Enter; // level-2 1.001: STEERING use the entrance point to construct the two cell operands (structural: count-neutral pair gauge negative, label1)
 					LinkedTo->CurrentTubeDir = FACING_FIRST;
 
 					Coord offset = Map[Adjacent_Cell(Cell(enter), tubeptr->Dirs[0])].Cell_Coord() - Coord(Cell(enter)); // level-2 1.001: STEERING form the entrance offset before adding the unit position
 					LinkedTo->LastTubeCoord = offset + LinkedTo->Get_Coord();
 
 					int start_h = Map.Get_Height_GL(LinkedTo->Get_Coord());
-					LinkedTo->LastTubeCoord.Z = start_h + Tube_Height_Step(Cell(tubeptr->Exit), tubeptr->Count, start_h); // level-2 1.001: STEERING preserve the exit cell temporary at the height call
+					LinkedTo->LastTubeCoord.Z = start_h + Tube_Height_Step(Cell(tubeptr->Exit), tubeptr->Count, start_h); // level-2 1.001: plain implicit conversion at the height call, not steering (explicit Coord(Cell(...)) gives the same bytes; audit steer1)
 					return;
 				}
 
