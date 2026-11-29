@@ -964,22 +964,22 @@ struct TargetSoundRange {
     TargetSoundRange(DynamicVectorClass<MSSfxEntry *> & vector, int index);
     SoundCursor Cursor;
 };
-// level-2 1.001: STEERING retain the out-of-line constructor at the playback site.
-#pragma auto_inline(off)
+// level-2 1.001: constructor of the playback-site cursor holder (a #pragma auto_inline steering pair was removed 2026-11-30, AGENTS rule 20).
+// (line kept so that later __LINE__ values do not move)
 TargetSoundRange::TargetSoundRange(DynamicVectorClass<MSSfxEntry *> & vector, int index)
     : Cursor(vector, index) {}
-#pragma auto_inline(on)
+//
 
 // level-2 1.001: INFERRED scoped holder for a territory traversal.
 struct TargetTerritoryRange {
     TargetTerritoryRange(DynamicVectorClass<rc_ptr<Territory> > & vector, int index);
     TerritoryCursor Cursor;
 };
-// level-2 1.001: STEERING preserve the opening cursor constructor call.
-#pragma auto_inline(off)
+// level-2 1.001: constructor of the territory cursor holder (a #pragma auto_inline steering pair was removed 2026-11-30, AGENTS rule 20).
+// (line kept so that later __LINE__ values do not move)
 TargetTerritoryRange::TargetTerritoryRange(DynamicVectorClass<rc_ptr<Territory> > & vector, int index)
     : Cursor(vector, index) {}
-#pragma auto_inline(on)
+//
 
 // level-2 1.001: INFERRED resolve an optional cached territory entry.
 static inline Territory * Target_Territory(TerritoryCursor const & cursor, rc_ptr<Territory> const * entry)

@@ -234,3 +234,7 @@ Scope: WDTSel.cpp, sidebar.cpp, wonline.cpp, building.cpp, bullet.cpp, isotype.c
   - building: Exit_Object facing 3126; nav, exitcellcoord and refinery each give exactly 3160 (threshold or COUNT-SENSITIVE flip; exitcellcoord also loses claim 0x518c0). Mission_Missile: heading_y (binding mismatch, 0 bytes), horizontal copy 1970, Yaw_Direction 10.
   - bullet: Magnitude 16, the speed limit 4228 plus three lost out-of-line COMDATs, the planar copy 1929/2468. RA2_VELOCITY_PLANAR is gibbo's constructor; it stays gated for queue.cpp Print_CRCs.
   - isotype: the image read-back costs 4087.
+
+## 2026-11-30 src/ra2/WDTSel.cpp: #pragma auto_inline steering removed (user: "Why keep it? Remove it")
+- The two `#pragma auto_inline(off/on)` pairs around the TargetSoundRange / TargetTerritoryRange constructors are removed (lines kept as comments so later __LINE__ values do not move). All 53 WDTSel.cpp claims exact; the near-equal Selection::Show_State loses about 1150 bytes and becomes a structural open item again.
+- Inventory of the other inline/optimize pragmas in the source: W/analysis/level2/pragma_inventory_20261130.txt (48 lines in 20 files): audited separately (some may reproduce an original compile property, e.g. unoptimized code in 1.001).
