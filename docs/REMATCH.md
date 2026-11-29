@@ -160,3 +160,7 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 
 ## 2026-11-29 Create_Game_Channel 0x339df0: STEERING `profile = g_PlayerProfile;` (agent tie1)
 - Instead of `profile = g_PlayerProfile.Get();`: the same Assign call with one inline return local fewer, so Length()'s ID drops below a 32-ID chunk boundary (R13) and the add operand order matches 1.001. Rework: either spelling.
+
+## 2026-11-29 Do_MISSION_MISSILE 0x480f0 and Net2DecodeGameopt 0x1beaf0 MATCHED (agent c2study5, C2 rules R15/R16)
+- building.cpp: file-local `Yaw_Direction(Coord,Coord)` copy of ::Direction for Mission_Missile's yaw (kind-1 STEERING; one copy tuple fewer keeps the WarheadPtr load inside the 81-tuple scheduler region). Do NOT change the shared ::Direction: Exit_Object goes 10 -> 3160. Rework: use ::Direction.
+- netshare.cpp: `NodeNameType * node = Session.Slots[i];` in Find_Slot_By_Name (kind-1 STEERING; shifts the scratch-register rotation). Rework: either spelling.

@@ -11077,6 +11077,12 @@
   "name": "BuildingClass::Do_MISSION_REPAIR"
  },
  {
+  "rva": "0x480f0",
+  "tu": "src/m85/src/building.cpp",
+  "symbol": "?Do_MISSION_MISSILE@BuildingClass@@UAEHXZ",
+  "name": "BuildingClass::Do_MISSION_MISSILE"
+ },
+ {
   "rva": "0x48cd0",
   "tu": "src/m85/src/building.cpp",
   "symbol": "?Revealed@BuildingClass@@UAE_NPAVHouseClass@@@Z",
@@ -57992,6 +57998,12 @@
   "tu": "src/ra2/netshare.cpp",
   "symbol": "?Set_Player_Has_Scenario@@YIXPBDH@Z",
   "name": "Set_Player_Has_Scenario"
+ },
+ {
+  "rva": "0x1beaf0",
+  "tu": "src/m85/src/netshare.cpp",
+  "symbol": "?Net2DecodeGameopt@@YI_NPBD0@Z",
+  "name": "Net2DecodeGameopt"
  },
  {
   "rva": "0x1c00d0",

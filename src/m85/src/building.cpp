@@ -6548,6 +6548,11 @@ struct NorthLaunchVelocity : TVelocity3D<double> {
 };
 }
 
+// level-2 1.001: STEERING (kind 1) file-local copy of ::Direction(Coord,Coord) for Mission_Missile's yaw: one copy tuple fewer keeps
+// the WarheadPtr load inside the scheduler region (81-tuple cap, C2 rule R15; agent c2study5). Rework: use ::Direction.
+static inline DirType Yaw_Direction(Coord const & coord1, Coord const & coord2)
+{ int x1 = coord1.X; int x2 = coord2.X; return DirType(fastmath::atan2((double)coord1.Y - (double)coord2.Y, (double)x2 - (double)x1)); }
+
 /***********************************************************************************************
  * BuildingClass::Mission_Missile -- State machine for nuclear missile launch.                 *
  *                                                                                             *
@@ -6706,7 +6711,7 @@ int BuildingClass::Do_MISSION_MISSILE(void)
 
 						Coord fire = Fire_Coord(0);
 						Map.Get_Height_GL(House->EMPDest); /// result discarded
-						DirType yaw = ::Direction(fire, House->EMPDest.As_Coord());
+						DirType yaw = Yaw_Direction(fire, House->EMPDest.As_Coord());
 						MPHType speed = Calculate_Projectile_Speed(Distance(targ), Rule->Gravity);
 
 						BulletClass * bullet = weap->Bullet->Create_Bullet(targ, this, weap->Attack, weap->WarheadPtr, 3 * speed / 4, weap->IsBright); // RA2: a BulletTypeClass member, no range

@@ -25442,5 +25442,20 @@
   "evidence": "data",
   "note": "TechnoClass::ActionLines bool, read by Tactical::Render +0xa1c before Draw_Action_Line(false,0)",
   "source": "w425_x.claims.json"
+ },
+ "?Net2SetAccept@@YIXPBDH@Z": {
+  "address": "0x5b7d80",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Net2GetAccept@@YIHPBD@Z": {
+  "address": "0x5b7e20",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Net2DisplayUsers@@YIXXZ": {
+  "address": "0x5b6fa0",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  }
 }

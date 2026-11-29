@@ -9,7 +9,6 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 | 2 | BuildingClass::Exit_Object | 0x402b0 | 6515 | 10 |
 | 3 | BulletClass::AI | 0x5f380 | 6382 | 6 (register tie, end phase) |
 | 5 | MapClass::Set_Map_Dimensions | 0x145970 | 5335 | 103 |
-| 10 (scheduler tie, end phase) | BuildingClass::Do_MISSION_MISSILE | 0x480f0 | 3036 | 10 (scheduler tie, end phase) |
 
 ## Other code (UI, network, render, platform), largest first
 
@@ -18,7 +17,6 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 | 1 | OwnerDraw::List_Proc | 0x1ee640 | UI/network/platform | 14526 | 11812 |
 | 2 | OwnerDraw::Control_Proc | 0x1e6550 | UI/network/platform | 7269 | 135 lines (size 7280 vs 7269; count-type rest) |
 | 3 | IsometricTileTypeClass::Draw_Tile | 0x12a490 | render | 6967 | 2580 |
-| 6 | Net2DecodeGameopt | 0x1beaf0 | UI/network/platform | 5591 | rd 37 instruction lines (register rotation, end phase) |
 | 7 | Send_Statistics_Packet | 0x28e3f0 | UI/network/platform | 5051 | 2 (count-type, end phase) |
 | 12 | Run_Online_Menu | 0x3474e0 | UI/network/platform | 2539 | 25 |
 | 13 | Create_Game_Channel | 0x339df0 | UI/network/platform | 2181 | 1 (count-type) |

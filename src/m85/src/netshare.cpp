@@ -2355,7 +2355,8 @@ NodeNameType * __fastcall Find_Lobby_Name(wchar_t const * name) // RA2: 0x005C8B
 int __fastcall Find_Slot_By_Name(wchar_t const * name) // RA2: 0x005C8C30, the slots are compared by name; the executable has no Session member for the search, and the callers before it expand it inline
 {
 	for (int i = 0; i < 8; i++) { // RA2: as above
-		if (wcsicmp(name, Session.Slots[i]->Name) == 0) { // level-2 1.001: no empty-slot test
+		NodeNameType * node = Session.Slots[i]; // level-2 1.001: STEERING (kind 1) named slot pointer: shifts the scratch-register rotation (C2 rule R16; agent c2study5)
+		if (wcsicmp(name, node->Name) == 0) { // level-2 1.001: no empty-slot test
 			return(i); // RA2: as above
 		}
 	}
