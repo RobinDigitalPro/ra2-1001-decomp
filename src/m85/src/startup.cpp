@@ -32,11 +32,6 @@
  *   main -- Initial startup routine (preps library systems).                                  *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-// level-2 1.001: INFERRED helper for the INI section used by WinMain.
-static inline char const * Intro_Section(void) // level-2 1.001: STEERING keep the configuration-file reload after depth-buffer allocation.
-{
-	return("Intro");
-}
 
 #define INCLUDE_COM
 #include "always.h"
@@ -1093,7 +1088,7 @@ int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , in
 		DiskID diskid = CD::Get_Current_Disk(60); // RA2: a 60 timeout; level-2 1.001: INFERRED name (was disk), see wolopt
 		Get_Performance_Profile(); // level-2 1.001: as above
 		if (!Special.IsFromInstall && diskid > DISK_ANY) { // level-2 1.001: one Play key for every disk
-			Special.IsFromInstall = ConfigINI.Get_Bool(Intro_Section(), "Play", true); // level-2 1.001: STEERING use the shared intro section.
+			Special.IsFromInstall = ConfigINI.Get_Bool("Intro", "Play", true);
 		}
 
 		/*
@@ -1113,7 +1108,7 @@ int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , in
 		*/
 		if (Special.IsFromInstall == true) {
 			if (diskid > DISK_ANY) {
-				Special.IsFromInstall = ConfigINI.Put_Bool(Intro_Section(), "Play", false); // level-2 1.001: STEERING use the shared intro section.
+				Special.IsFromInstall = ConfigINI.Put_Bool("Intro", "Play", false);
 			}
 			fileptr->Close();
 			fileptr->Open(FileClass::READ);

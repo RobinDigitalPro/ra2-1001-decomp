@@ -6463,13 +6463,6 @@ Cell HouseClass::Find_Cell_In_Zone(TechnoClass const * techno, ZoneType zone) co
 }
 
 
-// level-2 1.001: INFERRED rotate an unsigned quadrant direction back one facing.
-// level-2 1.001: STEERING separate the signed sector from the unsigned fine angle.
-static DirType Rotate_Zone_Angle(unsigned int const & angle)
-{
-    short previous = (short)((angle & 0xe000) - 1);
-    return DirType((previous & ~0x1fff) ^ ((short)angle & 0x1fff));
-}
 
 
 /***********************************************************************************************

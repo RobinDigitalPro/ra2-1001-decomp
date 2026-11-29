@@ -786,13 +786,12 @@ public:
 };
 
 // level-2 1.001: INFERRED copy of a cell sum into the map lookup argument.
-// level-2 1.001: STEERING pass the summed point by reference before copying it.
 inline CellStruct Place_Lookup_Cell(CellStruct const &sum)
 {
     return sum;
 }
 
-// level-2 1.001: STEERING use the converting smart-pointer constructor at this call boundary.
+// level-2 1.001: INFERRED converting smart-pointer constructor at this call boundary (this Place is an unclaimed duplicate of src/m85/src/super.cpp 0x292ef0; the wrapper decides this TU's COMDAT set, audit steer1 2026-11-30).
 inline PiggybackPtr Place_Piggyback(LocomotionPtr const &source)
 {
     return PiggybackPtr(source);
@@ -846,9 +845,8 @@ void SuperClass::Place(CellStruct const &cell, bool player)
                 new (storage) AnimClass(Rule->Anim28C, from + CoordStruct(0, 0, 5), 0, 1, 0x600, 0);
             }
         }
-        // level-2 1.001: STEERING Walk the nine offsets by address to align the later switch arms.
-        for (const CellStruct *p = CellOffsets; p != CellOffsets + 9; ++p) {
-            CellStruct const &offset = *p;
+        for (int i = 0; i < 9; i++) {
+            CellStruct const &offset = CellOffsets[i];
             ObjectClass *object;
             if (Map[Place_Lookup_Cell(offset + Cell)].Flags & 0x100) {
                 object = Map[Place_Lookup_Cell(Cell + offset)].AltOccupierPtr;
@@ -859,14 +857,11 @@ void SuperClass::Place(CellStruct const &cell, bool player)
                 if (object->Is_Foot() && !object->Is_In_Air()) {
                     FootClass *foot = (FootClass *)object;
                     TechnoTypeClass *type = foot->Techno_Type_Class();
-                    // level-2 1.001: STEERING Use the established foot receiver for the organic-unit checks and damage call.
-                    if (type->Organic && !foot->Techno_Type_Class()->Teleporter && !foot->Is_In_Air()) {
-                        int damage = foot->Techno_Type_Class()->MaxStrength;
+                    if (type->Organic && !type->Teleporter && !foot->Is_In_Air()) {
+                        int damage = type->MaxStrength;
                         foot->Take_Damage(&damage, 0, Rule->C4Warhead, 0, true, 0);
                     } else if (!foot->Unknown203() && !foot->IsImmobilized && !foot->Unknown111() && !foot->Unknown112()) {
-                        // level-2 1.001: STEERING keep a reference to the current locomotor across the warp calls.
-                        LocomotionPtr &locomotor = foot->Locomotor;
-                        PiggybackPtr piggyback(locomotor);
+                        PiggybackPtr piggyback(foot->Locomotor);
                         LocomotionPtr teleport(CLSID_TeleportLocomotionClass, 0, 7);
                         FootClass *unit = foot->Kind_Of() == 1 ? foot : 0;
                         CoordStruct coord = Map[Place_Lookup_Cell(offset + cell)].Center_Coord();
@@ -874,20 +869,18 @@ void SuperClass::Place(CellStruct const &cell, bool player)
                             coord.Z += I10;
                         }
                         if (unit != 0) {
-                            locomotor->Mark_All_Occupation_Bits(0);
-                            locomotor->Force_Track(-1, CoordStruct(coord));
+                            foot->Locomotor->Mark_All_Occupation_Bits(0);
+                            foot->Locomotor->Force_Track(-1, CoordStruct(coord));
                             foot->IsOccupyingCell = true;
                         }
                         teleport->Link_To_Object(foot);
                         piggyback = Place_Piggyback(teleport);
                         if (piggyback.GetInterfacePtr() != 0) {
-                            piggyback->Begin_Piggyback(locomotor);
-                            locomotor = teleport;
+                            piggyback->Begin_Piggyback(foot->Locomotor);
+                            foot->Locomotor = teleport;
                         }
-                        // level-2 1.001: STEERING Subtract the map center in the same expression as the foot position.
                         CoordStruct delta = foot->Center_Coord() - Map[Cell].Center_Coord();
                         if (unit == 0) {
-                            // level-2 1.001: STEERING Use the destination center as the left operand while forming the warp coordinate.
                             coord = Map[cell].Center_Coord() + delta;
                             if (Map[coord].Flags & 0x100) {
                                 coord.Z += I10;
@@ -1035,8 +1028,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
                 WeaponTypeClass *payload = Weapons[WeaponTypeClass::Index_From_Name("NukePayload")];
                 CellClass *target = &Map[coord];
                 CoordStruct sound = coord;
-                // level-2 1.001: STEERING Build the elevated launch point from its source coordinate before bullet creation.
-                CoordStruct launch(coord.X, coord.Y, coord.Z + 20000);
+                CoordStruct launch = coord + CoordStruct(0, 0, 20000);
                 BulletTypeClass *btype = payload->Projectile;
                 BulletClass *bullet = Create_Bullet(btype, target, 0, payload->Attack, payload->Warhead, payload->MaxSpeed, false);
                 bullet->Set_Weapon_Type(payload);

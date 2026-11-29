@@ -187,3 +187,36 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 ## 2026-11-29 MapClass::Set_Map_Dimensions 0x145970 MATCHED (agent mst9, meastes 2d0d8f8 body)
 - Four own loop counters (tube, object shift, occupy, mark down) instead of the shared function-wide `i` (kind-1 STEERING, labelled; each one alone costs 1498 bytes when put back) and the bridge loop walked on `cptr`; the old STEERING `iter` bridge loop is removed. Rework: either form.
 - CORRECTION 2026-11-30 (agent loop1, critical audit): the four Set_Map_Dimensions loop counters are COUNT-SENSITIVE (R13 named-local count, not separate webs; a single split or merge costs 1498 bytes, count-neutral pairs keep 0). Treat Set_Map_Dimensions as a victim-watch function: recheck it after every map.cpp change.
+
+## 2026-11-30 Steering audit, part 1 (agent steer1; full table docs/level2/compare/steering_audit_steer1_20261130.json)
+# REMATCH.md update text (agent steer1, steering audit 2026-11-30)
+
+Audit of 94 STEERING lines outside the excluded files; one sequential canonical level2_check per variant, every claim of the TU. Full table: W/analysis/level2/claude_agents/steer1/result/audit.json.
+
+## Removed or replaced (deliverables in steer1/result/<tu>/, every claim of the TU exact, symbol set unchanged)
+- netshare.cpp Net2DecodeGameopt 0x1beaf0: the four-lookup dialog chain (three STEERING lines) is now `HWND dialog = Find_Lobby_Dialog();`, the existing helper (L97). The bytes are the same, 64/64. Count sensitivity was not gauged: the helper brings its own named local. Lines 4292 and 4508 were plain code with a STEERING label; they are relabelled.
+- startup.cpp WinMain 0x283970: the Intro_Section() helper and its two STEERING uses are obsolete. The literal "Intro" gives the same bytes, 89/89.
+- house.cpp: Rotate_Zone_Angle (STEERING) is a dead static helper with no callers. It is removed, 283/283.
+- ra2/Super.CPP (8 lines): this SuperClass::Place has no claim; the claim 0x292ef0 is in src/m85/src/super.cpp. All 8 lines are obsolete. Four plain forms are applied and the labels are removed, 34/34. Two wrappers stay because removing them changes the COMDAT set of this unclaimed copy. Proposal: remove the duplicate under rule 10 (dedupe).
+
+## Kept: structural (inline, call list, control flow, code shape), with measured cost
+- missile 28/37/50/108: 189/257/209/113 bytes, and the operator COMDAT claims 0x190eb0/0x190ef0 disappear.
+- particle 459/490/517/537/541: 617/617/257/0 (relocations)/672.
+- mech 260/266/269: about 3,700.
+- bomb 300: 568. cell 5291: 1709. drive 506: 469. ship 463: 470. walk 224: 4118. planmgr 2691: 3079; planmgr 2831: 446. progress 443/500: 129. strtable 443: 309; strtable 485: 240.
+- mapgen 1306: 1389. map 4021/4022: 524. map 11061: 13. queue 3154: 6. Multiplayer 904: 410. UICmnds 1250: 389. voxel define: 25.
+- netshare 2359: 2060. netshare 4302: 2967. netshare 4533/4535: 1854.
+
+## Count-sensitive (mark "count-type, end phase"; real code, but it steers the R13 / TU-wide count)
+- map 1299/1305/1321/1370: 1498, proven by loop1 (L130).
+- queue 433/3030/3658/3841/3882: the 4-8 byte Print_CRCs window (L67).
+- mapgen 1085: 4. techno 5057: 4; techno 9783: 5. super.cpp 464: 4. wdtmap: 1. dropship 10: 5; dropship 338.
+- Likely count-sensitive, not gauged (named local or reference only): netshare 2359/3917/4299/4533, map 11471 (33), tactical 1338/1349 (384/1646), GDlgSupp 361 (128), radbeam 332 (20), mech 266.
+
+## Natural code with a misleading STEERING label (relabel only, no code change)
+- map 11595/11644/11726: `Cell cell(x, y)` is equally exact.
+- queue 3837: a temporary costs 4.
+- mech 273.
+- mapgen 1286: the label describes the plain form; adding max_index costs 2710.
+- particle 486: the code is identical to the shared step.
+- reinf 874: empty label.

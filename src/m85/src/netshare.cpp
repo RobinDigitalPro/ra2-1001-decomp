@@ -4289,7 +4289,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 	if (copy[0] == 'L') { // RA2: as above
 		WideWstring names = Wstring_ToWide(text + 1); // level-2 1.001: implicit conversion of the name list
 		Set_Slot_Names(names.get()); // RA2: as above
-		HWND dialog = WS_Find_Dialog(IDD_WOL_GUEST); // level-2 1.001: STEERING try the guest dialog if the WOL host is absent // RA2: as above
+		HWND dialog = WS_Find_Dialog(IDD_WOL_GUEST); // level-2 1.001: only the guest dialog is looked up here (natural code, not steering: audit steer1 2026-11-30)
 		if (dialog != NULL) { // RA2: as above
 			if (Find_First_Player_Slot() != Session.LocalSlot) { // level-2 1.001: no leave on a missing slot and no observer/side combo refill
 				int slot = Find_First_Player_Slot(); // RA2: as above
@@ -4459,16 +4459,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 	if (mode != NULL && !same) { // RA2: as above
 		mode->UnfixAlliances(); // RA2: as above
 	}
-	HWND dialog = WS_Find_Dialog(IDD_WOL_GAMEOPT); // level-2 1.001: STEERING keep the active dialog handle across the four ordered lookups
-	if (dialog == NULL) {
-		dialog = WS_Find_Dialog(IDD_WOL_GUEST);
-	}
-	if (dialog == NULL) {
-		dialog = WS_Find_Dialog(IDD_MPLAYER_HOST); // level-2 1.001: STEERING try the multiplayer host after both WOL dialogs
-	}
-	if (dialog == NULL) {
-		dialog = WS_Find_Dialog(IDD_MPLAYER_GUEST); // level-2 1.001: STEERING use the multiplayer guest as the final fallback
-	} // RA2: as above
+	HWND dialog = Find_Lobby_Dialog(); // RA2: as above
 	HWND mode_label = GetDlgItem(dialog, 1772);
 	SendMessageA(mode_label, OD_SETTEXTW, 0, (LPARAM)mode->UIName.text()); // RA2: as above
 	HWND scenario_label = GetDlgItem(dialog, IDC_SCENARIONAME);
@@ -4505,7 +4496,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 	}
 	{
 		for (token = strtok(NULL, ",:"); token != NULL; token = strtok(NULL, ",:")) {
-			char *name = token; // level-2 1.001: STEERING retain the name while the tokenizer advances through country and color
+			char *name = token; // level-2 1.001: the name is kept while the tokenizer advances through country and color (needed, not steering: audit steer1 2026-11-30)
 			if (strcmp(name, "@") == 0) { // RA2: as above
 				break; // RA2: as above
 			}
