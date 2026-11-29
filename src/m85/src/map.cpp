@@ -1164,8 +1164,9 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 	// level-2 1.001: the saved cells are indexed (cells[cellcount], cells_base[j]) instead of walked, the shift is a
 	// second Cell (offset), freshcalled is set before the restore block and the buffer is freed through cells.
 	// level-2: save/restore loops, cellcount init and the placement-new branch adopted from gibbo101 src/map.cpp @ef1ae67
-	// (YR 0x00565C10, GPL-3.0-or-later). NEAR MISS: 103 bytes, all in the 0x140 bitfield-copy chain of the restore
-	// (2-operand link at mask 0x80000 where 1.001 has it at 0x10000; count-type, GUIDE L76).
+	// (YR 0x00565C10, GPL-3.0-or-later).
+	// level-2: adopted from meastes src/map.cpp @2d0d8f8 (RA2 1.006 0x005484E0, exact there; GPL-3.0-or-later): the
+	// tube, object-shift, occupy and mark-down loops on their own counters and the bridge repair walked on cptr.
 	int i = 0;
 
 	int w = PlayRect.Width;
@@ -1295,14 +1296,14 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 			}
 		}
 
-		for (i = 0; i < Tubes.Count(); i++) {
-			Shift_Tube(Tubes[i], offset);
+		for (int tube_index = 0; tube_index < Tubes.Count(); tube_index++) { // level-2 1.001: STEERING own loop counter (meastes lane O149); on the shared i any one of these four loops costs 1498 bytes
+			Shift_Tube(Tubes[tube_index], offset);
 		}
 
 		Coord coord = Coord(offset, 0) - Coord(CELL_LEPTON_W / 2, CELL_LEPTON_H / 2, 0);
 
-		for (i = 0; i < Objects.Count(); i++) {
-			ObjectClass *obj = Objects[i];
+		for (int object_index = 0; object_index < Objects.Count(); object_index++) { // level-2 1.001: STEERING own loop counter, as above
+			ObjectClass *obj = Objects[object_index];
 			if (obj->RTTI != RTTI_ANIM) {
 				obj->Set_Coord(obj->Get_Coord() + coord);
 			}
@@ -1317,16 +1318,16 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 
 		ScenarioInit++;
 
-		for (i = 0; i < Objects.Count(); i++) {
-			if (Objects[i]->RTTI != RTTI_PARTICLESYSTEM || ((ParticleSystemClass *)Objects[i])->Class->Behaves_Like() != PSYS_BEHAVIOR_GAS) {
-				Cell cell = Objects[i]->PositionCell;
-				const Cell *list = Objects[i]->Occupy_List();
+		for (int occupy_index = 0; occupy_index < Objects.Count(); occupy_index++) { // level-2 1.001: STEERING own loop counter, as above
+			if (Objects[occupy_index]->RTTI != RTTI_PARTICLESYSTEM || ((ParticleSystemClass *)Objects[occupy_index])->Class->Behaves_Like() != PSYS_BEHAVIOR_GAS) {
+				Cell cell = Objects[occupy_index]->PositionCell;
+				const Cell *list = Objects[occupy_index]->Occupy_List();
 				while (*list != REFRESH_EOL) {
 					Cell ncell = cell + *list;
 					if (!In_Radar(ncell)) {
-						Objects[i]->Limbo();
-						delete Objects[i];
-						i--;
+						Objects[occupy_index]->Limbo();
+						delete Objects[occupy_index];
+						occupy_index--;
 						break;
 					}
 					list++;
@@ -1348,17 +1349,17 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 		}
 
 		Reset_Iterator();
-		CellClass *iter = Iterate(); // level-2 1.001: STEERING scope bridge repair to its own iterator.
-		while (iter) {
-			if (iter->IsBridgeDeck && iter->BridgeDeckCell == NULL) {
-				FacingType facing = iter->IsBridgeEastWest ? FACING_N : FACING_E;
-				if (iter->Overlay == OVERLAY_BRIDGE1 || iter->Overlay == OVERLAY_BRIDGE2) {
-					iter->Set_Under_Bridge(facing);
+		cptr = Iterate();
+		while (cptr != NULL) {
+			if (cptr->IsBridgeDeck && cptr->BridgeDeckCell == NULL) {
+				FacingType facing = cptr->IsBridgeEastWest ? FACING_N : FACING_E;
+				if (cptr->Overlay == OVERLAY_BRIDGE1 || cptr->Overlay == OVERLAY_BRIDGE2) {
+					cptr->Set_Under_Bridge(facing);
 				} else {
-					iter->Set_Under_Rail_Bridge(facing);
+					cptr->Set_Under_Rail_Bridge(facing);
 				}
 			}
-			iter = Iterate();
+			cptr = Iterate();
 		}
 
 		if (refresh_map) {
@@ -1366,8 +1367,8 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 			freshcalled = true;
 		}
 
-		for (i = 0; i < Objects.Count(); i++) {
-			Objects[i]->Mark(MARK_DOWN);
+		for (int mark_index = 0; mark_index < Objects.Count(); mark_index++) { // level-2 1.001: STEERING own loop counter, as above
+			Objects[mark_index]->Mark(MARK_DOWN);
 		}
 
 		Map.Flag_To_Redraw(GS_REDRAW_ALL);

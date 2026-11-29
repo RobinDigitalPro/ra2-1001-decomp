@@ -46288,6 +46288,12 @@
   "name": "?Init_Cells@MapClass@@UAEXXZ"
  },
  {
+  "rva": "0x145970",
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "?Set_Map_Dimensions@MapClass@@UAEXABV?$TRect@H@@_NH1@Z",
+  "name": "MapClass::Set_Map_Dimensions"
+ },
+ {
   "rva": "0x146e50",
   "tu": "src/m85/src/map.cpp",
   "symbol": "?Fresh_Map@MapClass@@QAEXXZ",

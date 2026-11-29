@@ -8,7 +8,6 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 |---:|---|---|---:|---:|
 | 2 | BuildingClass::Exit_Object | 0x402b0 | 6515 | 10 |
 | 3 | BulletClass::AI | 0x5f380 | 6382 | 6 (register tie, end phase) |
-| 5 | MapClass::Set_Map_Dimensions | 0x145970 | 5335 | 103 |
 
 ## Other code (UI, network, render, platform), largest first
 

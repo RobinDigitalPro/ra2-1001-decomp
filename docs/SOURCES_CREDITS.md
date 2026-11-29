@@ -106,3 +106,4 @@ Every external source used. Credit them in the final release, and notify their a
 - meastes/redalert2-decomp @885dbc0825 (GPL-3.0-or-later): src/wonline.cpp CChatEventSink::OnUserList body -> 0x34e040 1345 -> 1 byte (Claude agent wol1, 2026-11-29).
 - meastes/redalert2-decomp @885dbc0825 (GPL-3.0-or-later): src/ownrdraw.cpp Combo_Proc body (1.006 additions removed) -> 0x1ecc60 (matched) and Control_Proc shapes (owner/anim_state branch, else-arm rectangle, tooltip_rect order) (Claude agent own15, 2026-11-29).
 - meastes/redalert2-decomp @99768918db (GPL-3.0-or-later): src/isotype.cpp Draw_Tile body and the IsoBlitState/IsoDrawData declaration levers (notes O133, F146) -> 0x12a490 3422 -> 2580 bytes (Claude agent mst8, 2026-11-29).
+- meastes/redalert2-decomp @2d0d8f88f1 (GPL-3.0-or-later): src/map.cpp Set_Map_Dimensions body (own loop counters) -> 0x145970 (matched, Claude agent mst9, 2026-11-29).
