@@ -957,8 +957,10 @@ bool XSurface::Fill_Rect_Trans(Rect const & rect, RGBClass const & color, unsign
 /// <returns>bool; Was the ellipse drawn?</returns>
 bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, int color)
 {
-	Point2D pixel; // level-2 1.001: STEERING - use X for the right flat-arc coordinate.
+	// level-2: adopted from meastes_redalert2-decomp src/xsurface.cpp @9976891 (885dbc0 body); the two vertical-extreme
+	// tests are written out (opents TibSun code/xsurface.cpp form). Gives the 1.001 frame 0x38 (P form 0x44).
 	int pitch = Stride() >> 1;
+	Point2D pt;
 
 	/*
 	 * Plot the bottom and top points of the ellipse if they are visible.
@@ -973,14 +975,10 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 		Put_Pixel(Point2D(point.X, top), color);
 	}
 
-	/*
-	 * Set up the decision variables for the flat (low slope) arcs of the
-	 * ellipse that extend away from the vertical extreme points.
-	 */
-	int rady_squared = rady * rady;
 	int radx_squared = radx * radx;
+	int rady_squared = rady * rady;
 	int product = rady * radx_squared;
-	int y = rady;
+	pt.Y = rady;
 	int xterm = 0;
 	int yterm = 2 * product;
 	int decision = radx_squared / 4 - product;
@@ -989,20 +987,18 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 
 	int bottom_offset = pitch * bottom;
 	int top_offset = pitch * top;
-	int xleft = point.X;
-	pixel.X = point.X;
-	short * top_left = &buffer[top_offset + point.X];
-	// level-2 1.001: STEERING - initialize the second top cursor independently.
-	short * top_right = &buffer[point.X + top_offset];
-	short * bottom_left = &buffer[bottom_offset + point.X];
-	short * bottom_right = &buffer[bottom_offset + point.X];
+	int x = 0;
+	short * bottom_right = &buffer[bottom_offset + point.X + x];
+	short * top_left = &buffer[top_offset - x + point.X];
+	short * top_right = &buffer[top_offset + point.X + x];
+	short * bottom_left = &buffer[bottom_offset - x + point.X];
 
 	while (true) {
 		decision += rady_squared + xterm;
 		if (decision >= 0) {
-			y--;
 			yterm -= 2 * radx_squared;
 			decision -= yterm;
+			pt.Y--;
 
 			bottom_right -= pitch;
 			top_left += pitch;
@@ -1011,8 +1007,7 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 		}
 		xterm += 2 * rady_squared;
 
-		pixel.X++;
-		xleft--;
+		x++;
 
 		bottom_right++;
 		top_left--;
@@ -1022,98 +1017,93 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 		if (xterm >= yterm) {
 			break;
 		}
-		int ypos = y + point.Y;
-		if (pixel.X >= cliprect.X && pixel.X < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+		int ypos = pt.Y + point.Y;
+		if (cliprect.Is_Point_Within(Point2D(point.X + x, ypos))) {
 			*bottom_right = color;
 		}
-		ypos = point.Y - y;
-		if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+		ypos = point.Y - pt.Y;
+		if (cliprect.Is_Point_Within(Point2D(point.X - x, ypos))) {
 			*top_left = color;
 		}
-		ypos = point.Y - y;
-		if (pixel.X >= cliprect.X && pixel.X < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+		ypos = point.Y - pt.Y;
+		if (cliprect.Is_Point_Within(Point2D(point.X + x, ypos))) {
 			*top_right = color;
 		}
-		ypos = point.Y + y;
-		if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+		ypos = point.Y + pt.Y;
+		if (cliprect.Is_Point_Within(Point2D(point.X - x, ypos))) {
 			*bottom_left = color;
 		}
 	}
 
-	/*
-	 * Plot the right and left points of the ellipse if they are visible.
-	 */
 	int xright = point.X + radx;
-	if (xright >= cliprect.X && xright < cliprect.X + cliprect.Width && point.Y >= cliprect.Y && point.Y < cliprect.Y + cliprect.Height) {
-		pixel.X = xright;
-		pixel.Y = point.Y;
-		Put_Pixel(pixel, color);
+	if (cliprect.Is_Point_Within(Point2D(xright, point.Y))) {
+		pt.X = xright;
+		pt.Y = point.Y;
+		Put_Pixel(pt, color);
 	}
 
-	xleft = point.X - radx;
-	if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && point.Y >= cliprect.Y && point.Y < cliprect.Y + cliprect.Height) {
-		pixel.X = xleft;
-		pixel.Y = point.Y;
-		Put_Pixel(pixel, color);
+	int xleft = point.X - radx;
+	if (cliprect.Is_Point_Within(Point2D(xleft, point.Y))) {
+		pt.X = xleft;
+		pt.Y = point.Y;
+		Put_Pixel(pt, color);
 	}
 
-	/*
-	 * Set up the decision variables for the steep (high slope) arcs of the
-	 * ellipse that extend away from the horizontal extreme points.
-	 */
-	Point2D offset(radx, 0);
+	rady_squared = rady * rady;
+	radx_squared = radx * radx;
+	pt.Y = 0;
 	yterm = 0;
 	product = radx * rady_squared;
 	xterm = 2 * product;
-	decision = rady_squared / 4 - product;
+	pt.X = radx;
+	int steep_decision = rady_squared / 4 - product;
 
-	int left_offset = pitch * point.Y - offset.X;
-	int center_offset = pitch * point.Y;
+	bottom_offset = pitch * (point.Y + pt.Y);
+	top_offset = pitch * (point.Y - pt.Y);
 	xleft = point.X - radx;
-	// level-2 1.001: STEERING - keep the right endpoint live from the pixel call.
-	bottom_right = &buffer[center_offset + xright];
-	top_left = &buffer[point.X + center_offset - radx];
-	top_right = &buffer[point.X + center_offset + radx];
-	bottom_left = &buffer[point.X + left_offset];
+	bottom_right = &buffer[bottom_offset + point.X + pt.X];
+	top_left = &buffer[top_offset - pt.X + point.X];
+	top_right = &buffer[top_offset + point.X + pt.X];
+	xright = point.X + radx;
+	bottom_left = &buffer[bottom_offset - pt.X + point.X];
 
 	while (true) {
-		decision += radx_squared + yterm;
-		if (decision >= 0) {
+		steep_decision += radx_squared + yterm;
+		if (steep_decision >= 0) {
 			xterm -= 2 * rady_squared;
-			decision -= xterm;
-			// level-2 1.001: STEERING - step each horizontal coordinate with its two cursors.
+			steep_decision -= xterm;
 			bottom_right--;
-			top_right--;
 			xright--;
 			top_left++;
-			bottom_left++;
 			xleft++;
+			top_right--;
+			bottom_left++;
 		}
 		yterm += 2 * radx_squared;
+		pt.Y++;
 
 		bottom_right += pitch;
 		top_left -= pitch;
 		top_right -= pitch;
 		bottom_left += pitch;
-		offset.Y++; // level-2 1.001: STEERING - update the row with its four cursors.
 
 		if (yterm > xterm) {
 			break;
 		}
-		int ypos = offset.Y + point.Y;
-		if (xright >= cliprect.X && xright < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+		int ypos = pt.Y + point.Y;
+		if (cliprect.Is_Point_Within(Point2D(xright, ypos))) {
 			*bottom_right = color;
 		}
-		ypos = point.Y - offset.Y;
-		if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+		ypos = point.Y - pt.Y;
+		if (cliprect.Is_Point_Within(Point2D(xleft, ypos))) {
 			*top_left = color;
 		}
-		ypos = point.Y - offset.Y;
-		if (xright >= cliprect.X && xright < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+		ypos = point.Y - pt.Y;
+		if (cliprect.Is_Point_Within(Point2D(xright, ypos))) {
 			*top_right = color;
 		}
-		ypos = point.Y + offset.Y;
-		if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+		ypos = point.Y + pt.Y;
+		if (cliprect.Is_Point_Within(Point2D(xleft, ypos))) {
 			*bottom_left = color;
 		}
 	}

@@ -172,3 +172,6 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 ## 2026-11-29 OwnerDraw::Default_Dialog_Proc 0x1f77c0 MATCHED (agent own18; YR twin text form)
 - NCHITTEST keeps bounds and point in one scope (frame 0x28); Slide_Pending_Dialog via Control_Record (definition moved above it); one return per case, `!= 0` / `!= NULL` tests and a named WinData (YR twin form); four labelled STEERING temporaries (kind, brush, wcscmp result, text pointer) for the inline budget window (+46..+68 front-end units); the Show_Dialog inline twin stays (180 > 174 units). Rework: plain forms, one Show_Dialog.
 - Init_Control_Animation (99): Is_Animated_Control's 0x103 test and the art assignment in Control_Animation_Art and its twin rewritten (kind 1; the out-of-line copies stay exact).
+
+## 2026-11-29 XSurface::Draw_Ellipse 0x360000: meastes 9976891 body (agents web3, eq1)
+- New body with 1.001's frame 0x38 (two vertical-extreme tests in the opents TibSun form). Re-verified NEAR_EQUAL CODEGEN_ONLY (compare/draw_ellipse_verdict_20261129.json). ORIGINAL BUG (behaviour, no label needed in code): 1.001 loops forever for radx = rady = 0; the source reproduces it. Defined alternative: return early when both radii are 0.

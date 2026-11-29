@@ -73,11 +73,12 @@
    "rva": "0x360000",
    "symbol": "?Draw_Ellipse@XSurface@@UAE_NVPoint2D@@HHV?$TRect@H@@H@Z",
    "tu": "xsurface.cpp",
-   "diff_bytes": 1220,
+   "diff_bytes": 1253,
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch72_*.md and classification.json (batch 72, job 7c09a082): every differing region aligned and labelled CODEGEN_ONLY (register, scheduling, stack slot or frame, block layout with identical targets and conditions); 2026-11-28 Claude agent mst4: symbol corrected from the placeholder; meastes port 1254 bytes, isd 601 -> 375 (witness); register-allocation tie, as meastes also found",
-   "meaning": "functionally equivalent per region classification; byte match still open (normal near-miss work continues)"
+   "meaning": "functionally equivalent per region classification; byte match still open (normal near-miss work continues)",
+   "note_20261129b": "new body (agent web3, meastes 9976891, frame 0x38 as 1.001, isd 365) re-verified by agent eq1: NEAR_EQUAL CODEGEN_ONLY (257 hunks classified; Unicorn 1536/1536 identical vs 1.001, 6 meaning mutants detected); docs/level2/compare/draw_ellipse_verdict_20261129.json. 1.001 never terminates for radx = rady = 0 (reproduced)"
   },
   {
    "rva": "0x145970",

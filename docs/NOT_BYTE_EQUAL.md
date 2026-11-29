@@ -22,7 +22,7 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 | 13 | Create_Game_Channel | 0x339df0 | UI/network/platform | 2181 | 1 (count-type) |
 | 15 | CChatEventSink::OnUserList | 0x34e040 | UI/network/platform | 1989 | 1 (count-type, end phase) |
 | 19 | WorldDominationTour::Selection::Show_State | 0x323340 | UI/network/platform | 1531 | 12 (count-type, end phase) |
-| 20 | XSurface::Draw_Ellipse | 0x360000 | render | 1478 | 1198 |
+| 20 | XSurface::Draw_Ellipse | 0x360000 | render | 1478 | isd 365, frame equal (register colouring rest) |
 | 23 | SidebarClass::Reposition_Sidebar | 0x2770d0 | UI/network/platform | 1314 | 3 (count-type, end phase) |
 | 27 | SurfaceCacheClass::CachePCX | 0x281d00 | render | 1046 | 9 (count-type, end phase) |
 | 28 | OwnerDraw::Init_Control_Animation | 0x1e04d0 | UI/network/platform | 1021 | 99 |
