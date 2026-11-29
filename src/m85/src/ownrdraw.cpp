@@ -3870,6 +3870,9 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM) // RA2: as above
     HWND parent = GetParent(window);
     WinData *record = Get_Record(window); // RA2: as above; level-2 1.001: the record is held in a register
     // level-2 1.001: no null check on the record
+    // level-2 1.001: STEERING (own16) explicit temporaries for the image, the shape and the typing sound: together 15 front-end
+    // units (5 each, C2_RULES_3 R9), so C2's inline budget B = 2 x size(ICA) (R10) also expands Is_Image_Mode3_Control's
+    // getPointer as in 1.001 (GG|KKGGG, level2_inltrace). The code is unchanged by the temporaries themselves. For REMATCH.
     if (Is_Tested_Control((unsigned int)parent, window)) { // RA2: as above
         record->PictureMode = 1; // RA2: as above
         ((ControlAnimationState *)record->Animation)->IsPlaying = false; // RA2: as above
@@ -3877,25 +3880,28 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM) // RA2: as above
         ((ControlAnimationState *)record->Animation)->ControlHeight = OwnerDraw_Control_Height((unsigned int)parent, window); // RA2: as above
         ((ControlAnimationState *)record->Animation)->ControlKind = OwnerDraw_Control_Kind((unsigned int)parent, window); // RA2: as above
         ((ControlAnimationState *)record->Animation)->ControlFlags = OwnerDraw_Control_Flags((unsigned int)parent, window); // RA2: as above
-        record->TypingSound = Control_Typing_Sound((unsigned int)parent, window); // RA2: as above
+        int sound = Control_Typing_Sound((unsigned int)parent, window); // RA2: as above; level-2 1.001: STEERING temporary (see above)
+        record->TypingSound = sound; // RA2: as above
         return TRUE; // RA2: as above
     }
     bool animated = false; // RA2: as above
     if (Is_Image_Control((unsigned int)parent, window)) { // RA2: as above
         record->PictureMode = 2; // RA2: as above
         if (record->Image == 0) { // RA2: as above
-            record->Image = (Surface *)Control_Image((unsigned int)parent, window); // RA2: as above
+            Surface *image = (Surface *)Control_Image((unsigned int)parent, window); // RA2: as above; level-2 1.001: STEERING temporary (see above)
+            record->Image = image; // RA2: as above
         }
     } else {
         if (Is_Image_Mode3_Control((unsigned int)parent, window)) { // RA2: as above
             record->PictureMode = 3; // RA2: as above
         } else if (Is_Animated_Control((unsigned int)parent, window)) { // RA2: as above
+            animated = true; // RA2: as above; level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @885dbc0 (statement order; 1.001 stores the flag first)
             record->PictureMode = 4; // RA2: as above
-            animated = true; // RA2: as above
             if (((ControlAnimationState *)record->Animation)->Shape == 0) { // RA2: as above
                 bool allocated = false; // RA2: as above
                 void *art = Control_Animation_Art_Inline((unsigned int)parent, window); // RA2: as above
-                ((ControlAnimationState *)record->Animation)->Shape = Control_Animation_Shape((unsigned int)parent, window, allocated); // RA2: as above
+                void const *shape = Control_Animation_Shape((unsigned int)parent, window, allocated); // RA2: as above; level-2 1.001: STEERING temporary (see above)
+                ((ControlAnimationState *)record->Animation)->Shape = shape; // RA2: as above
                 record->Drawer = (int)art; // RA2: as above
                 ((ControlAnimationState *)record->Animation)->IsShapeAllocated = allocated; // RA2: as above
             }
@@ -6337,10 +6343,8 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 	WinData * data = Get_Record(window); // RA2: as above
 	// level-2 1.001: no null check on the record
 	int state = data->ItemState; // RA2: as above
-	// level-2 1.001: STEERING (own15) color is declared before style: keeps two frame slots (a TU count-type tie,
-	// GUIDE C6) after the Control_Proc/Combo_Proc changes (AGENTS rule 6 rematch). For REMATCH.
-	unsigned long color = Text_Color; // RA2: as above
 	LONG style = GetWindowLongA(window, GWL_STYLE); // RA2: as above
+	unsigned long color = Text_Color; // RA2: as above
 
 	switch (message) {
 		case WM_TIMER: // RA2: as above
@@ -9874,8 +9878,10 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
     int dragging = track->dragging; // RA2: as above
     int value = track->value; // RA2: as above
     int maximum;
-    int range = track->range; // RA2: as above
+    // level-2 1.001: STEERING (own16) thumb_pos is declared before range: a TU count-type frame-slot tie (GUIDE C6, L103)
+    // after the Init_Control_Animation temporaries (AGENTS rule 6 rematch, level2_swp). For REMATCH.
     int thumb_pos = track->thumb_pos; // RA2: as above
+    int range = track->range; // RA2: as above
     int minimum = track->minimum; // RA2: as above
     int step = track->step; // RA2: as above
     int show_numbers = track->show_numbers; // RA2: as above

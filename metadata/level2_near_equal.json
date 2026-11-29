@@ -135,13 +135,14 @@
    "rva": "0x1e04d0",
    "symbol": "?Init_Control_Animation@OwnerDraw@@YGHPAUHWND__@@J@Z",
    "tu": "ownrdraw.cpp",
-   "diff_bytes": 532,
+   "diff_bytes": 449,
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch75_* (batch 75, job f9598cbd): Init_Control_Animation: NEAR_EQUAL_CANDIDATE (timer-tail branch ordering)",
    "meaning": "functionally equivalent per region classification; byte match still open",
    "note_20261129": "600 by position (ours 800 of 1021): inline budget; Control_Animation_Art (uncalled in 1.001, L84) inlined in 1.001; agent own12",
-   "note_20261129b": "532 after agent own14: inline twin of Control_Animation_Art, calls 29/29, frame 0x1c; left: the getPointer site in Is_Image_Mode3_Control stays out of line (GG|KGGGG vs GG|KKGGG) plus a window/parent esi/edi swap"
+   "note_20261129b": "532 after agent own14: inline twin of Control_Animation_Art, calls 29/29, frame 0x1c; left: the getPointer site in Is_Image_Mode3_Control stays out of line (GG|KGGGG vs GG|KKGGG) plus a window/parent esi/edi swap",
+   "note_20261129c": "agent own16: 1.001 inline pattern GG|KKGGG reached with three explicit temporaries (+15 front-end units, C2 R10/R11); 291/291 instructions, mnemonic-diff 20; left: window/parent/record register assignment and art in ebx (count-type, end phase); open structural: Is_Listed_Dialog_Kind returns bool in 1.001 (conditional patch own16/result/is_listed_bool_conditional; size limit conflict with Assign_Control_Sounds)"
   },
   {
    "rva": "0x1f77c0",
@@ -152,7 +153,8 @@
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch75_* (batch 75, job f9598cbd): Standard_Dialog_Proc: NEAR_EQUAL_CANDIDATE (unsigned hit-test local order)",
    "meaning": "functionally equivalent per region classification; byte match still open",
-   "note_20261129": "agent own15: conditional patch only (isd 235->203, calls 29->19 diff, but 799 bytes by position); Show_Dialog flat is one statement over the auto-inline limit"
+   "note_20261129": "agent own15: conditional patch only (isd 235->203, calls 29->19 diff, but 799 bytes by position); Show_Dialog flat is one statement over the auto-inline limit",
+   "note_20261129b": "agent own16: 1.001 refuses Subclass_Dialog (102 units) in the lparam==0 arm while later larger sites are accepted: a non-budget refusal reason; Get_Record in the helpers improves DDP (isd 196) but breaks the Show_Dialog claim"
   },
   {
    "rva": "0x1e6550",

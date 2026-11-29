@@ -147,3 +147,6 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 ## 2026-11-29 Net2DecodeGameopt 0x1beaf0: ORIGINAL BUG char number[4] and one STEERING (agent net1)
 - `char number[4]` (two sites): 4 bytes proven by the frame (3 and 5-8 move the slot off esp+0x1C; dialog_id at +0x24 caps it at 8); "%d," overflows it for a country value outside -9..99 taken from the host's string. Defined alternative: number[16] with lists of at least 97 bytes.
 - `EnableWindow(control = GetDlgItem(...), FALSE)` (kind-1 STEERING): gives 1.001's ebx/edi assignment and keeps the push order. Rework: two statements.
+
+## 2026-11-29 Init_Control_Animation: three explicit temporaries (agent own16, C2 rule R10)
+- image, shape and typing-sound temporaries (kind-1 STEERING, +15 front-end units) so VC6's nested inline budget gives 1.001's pattern. Rework: inline the expressions. Owner_Button_Proc: original declaration order restored; Trackbar_Proc: thumb_pos before range (state-dependent).
