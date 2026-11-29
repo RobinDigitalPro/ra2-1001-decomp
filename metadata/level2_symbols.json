@@ -25457,5 +25457,65 @@
   "address": "0x5b6fa0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?XMP_DER_Decode@@YIXPAIPBEH@Z": {
+  "address": "0x5a42c0",
+  "evidence": "function_start",
+  "note": "merge1 2026-11-29: m85 int.h/mpmath.h name (digit = unsigned int) of the claimed TU_5A4120 function / PK.CPP data at this address",
+  "source": "symbols_merge1_pk.claims.json"
+ },
+ "?xmp_exponent_mod@@YIHPAIPBI11H@Z": {
+  "address": "0x5a6450",
+  "evidence": "function_start",
+  "note": "merge1 2026-11-29: m85 int.h/mpmath.h name (digit = unsigned int) of the claimed TU_5A4120 function / PK.CPP data at this address",
+  "source": "symbols_merge1_pk.claims.json"
+ },
+ "?XMP_Inverse_A_Mod_B@@YIXPAIPBI1H@Z": {
+  "address": "0x5a5690",
+  "evidence": "aligned_start",
+  "note": "merge1 2026-11-29: m85 int.h/mpmath.h name (digit = unsigned int) of the claimed TU_5A4120 function / PK.CPP data at this address",
+  "source": "symbols_merge1_pk.claims.json"
+ },
+ "?XMP_Randomize@@YIXPAIAAVStraw@@PBI2H@Z": {
+  "address": "0x5a6d90",
+  "evidence": "aligned_start",
+  "note": "merge1 2026-11-29: m85 int.h/mpmath.h name (digit = unsigned int) of the claimed TU_5A4120 function / PK.CPP data at this address",
+  "source": "symbols_merge1_pk.claims.json"
+ },
+ "?XMP_Add@@YI_NPAIPBI1_NH@Z": {
+  "address": "0x5a4980",
+  "evidence": "aligned_start",
+  "note": "merge1 2026-11-29: m85 int.h/mpmath.h name (digit = unsigned int) of the claimed TU_5A4120 function / PK.CPP data at this address",
+  "source": "symbols_merge1_pk.claims.json"
+ },
+ "?XMP_Add_Int@@YI_NPAIPBII_NH@Z": {
+  "address": "0x5a49f0",
+  "evidence": "aligned_start",
+  "note": "merge1 2026-11-29: m85 int.h/mpmath.h name (digit = unsigned int) of the claimed TU_5A4120 function / PK.CPP data at this address",
+  "source": "symbols_merge1_pk.claims.json"
+ },
+ "?XMP_Unsigned_Mult_Int@@YIHPAIPBIFH@Z": {
+  "address": "0x5a4ce0",
+  "evidence": "aligned_start",
+  "note": "merge1 2026-11-29: m85 int.h/mpmath.h name (digit = unsigned int) of the claimed TU_5A4120 function / PK.CPP data at this address",
+  "source": "symbols_merge1_pk.claims.json"
+ },
+ "?XMP_Shift_Left_Bits@@YIXPAIHH@Z": {
+  "address": "0x5a46f0",
+  "evidence": "function_start",
+  "note": "merge1 2026-11-29: m85 int.h/mpmath.h name (digit = unsigned int) of the claimed TU_5A4120 function / PK.CPP data at this address",
+  "source": "symbols_merge1_pk.claims.json"
+ },
+ "?XMP_Unsigned_Div_Int@@YIGPAIPBIGH@Z": {
+  "address": "0x5a5130",
+  "evidence": "aligned_start",
+  "note": "merge1 2026-11-29: m85 int.h/mpmath.h name (digit = unsigned int) of the claimed TU_5A4120 function / PK.CPP data at this address",
+  "source": "symbols_merge1_pk.claims.json"
+ },
+ "?Remainder@?$Int@$0EA@@@2V1@A": {
+  "address": "0xa29300",
+  "evidence": "data",
+  "note": "merge1 2026-11-29: Westwood INT.H name of the Int<64> quotient scratch (same address as ?Scratch@?$Int@$0EA@@@2V1@A)",
+  "source": "symbols_merge1_pk.claims.json"
  }
 }

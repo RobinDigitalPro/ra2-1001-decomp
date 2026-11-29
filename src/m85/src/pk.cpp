@@ -37,6 +37,9 @@
  *   PKey::PKey -- Construct a key using encoded strings.                                      *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
+// level-2 1.001: canonical PK TU (0x606920..0x60766c). merge1 2026-11-29: the bodies of src/ra2/PK.CPP were merged here, so
+// Generate (0x606a10) and the Int<64> / Int<64>::RemainderTable COMDATs it emits (0x607380..0x60766c) come from one TU;
+// src/ra2/PK.CPP no longer defines anything (it was the second half of the same original file).
 #include "always.h"
 
 #include "pk.h"
@@ -61,6 +64,13 @@
  * HISTORY:                                                                                    *
  *   07/08/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
+// level-2 1.001: 0x606920; body merged from src/ra2/PK.CPP (merge1: one canonical PK TU, Westwood text)
+PKey::PKey(void const * exponent, void const * modulus)
+{
+	Modulus.DERDecode((unsigned char const *)modulus);
+	Exponent.DERDecode((unsigned char const *)exponent);
+	BitPrecision = Modulus.BitCount()-1;
+}
 
 
 
@@ -80,6 +90,14 @@
  * HISTORY:                                                                                    *
  *   07/08/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
+// level-2 1.001: 0x606980; body merged from src/ra2/PK.CPP (merge1: one canonical PK TU, Westwood text)
+int PKey::Encode_Modulus(void * buffer) const
+{
+	if (buffer == NULL) {
+		return(0);
+	}
+	return(Modulus.DEREncode((unsigned char *)buffer));
+}
 
 
 
@@ -99,6 +117,14 @@
  * HISTORY:                                                                                    *
  *   07/08/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
+// level-2 1.001: 0x6069a0; body merged from src/ra2/PK.CPP (merge1: one canonical PK TU, Westwood text)
+int PKey::Encode_Exponent(void * buffer) const
+{
+	if (buffer == NULL) {
+		return(0);
+	}
+	return(Exponent.DEREncode((unsigned char *)buffer));
+}
 
 
 
@@ -117,6 +143,12 @@
  * HISTORY:                                                                                    *
  *   07/08/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
+// level-2 1.001: 0x6069c0; body merged from src/ra2/PK.CPP (merge1: one canonical PK TU, Westwood text)
+void PKey::Decode_Modulus(void * buffer)
+{
+	Modulus.DERDecode((unsigned char const *)buffer);
+	BitPrecision = Modulus.BitCount()-1;
+}
 
 
 
@@ -135,6 +167,11 @@
  * HISTORY:                                                                                    *
  *   07/08/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
+// level-2 1.001: 0x6069f0; body merged from src/ra2/PK.CPP (merge1: one canonical PK TU, Westwood text)
+void PKey::Decode_Exponent(void * buffer)
+{
+	Exponent.DERDecode((unsigned char const *)buffer);
+}
 
 
 
@@ -249,6 +286,36 @@ void PKey::Generate(Straw & random, int bits, PKey & fastkey, PKey & slowkey)
  * HISTORY:                                                                                    *
  *   07/05/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
+// level-2 1.001: 0x607100; body merged from src/ra2/PK.CPP (merge1: one canonical PK TU, Westwood text)
+int PKey::Encrypt(void const * source, int slen, void * dest) const
+{
+	int total = 0;
+
+	/*
+	**	Encrypt the source data in full blocks. Partial blocks are not processed and are not
+	**	copied to the destination buffer.
+	*/
+	while (slen >= Plain_Block_Size()) {
+
+		/*
+		**	Perform the encryption of the block.
+		*/
+		BigInt temp = 0;
+		memmove(&temp, source, Plain_Block_Size());
+		temp = temp.exp_b_mod_c(Exponent, Modulus);
+
+		/*
+		**	Move the cypher block to the destination.
+		*/
+		memmove(dest, &temp, Crypt_Block_Size());
+		slen -= Plain_Block_Size();
+		source = (char const *)source + Plain_Block_Size();
+		dest = (char *)dest + Crypt_Block_Size();
+		total += Crypt_Block_Size();
+	}
+
+	return(total);
+}
 
 
 
@@ -273,4 +340,34 @@ void PKey::Generate(Straw & random, int bits, PKey & fastkey, PKey & slowkey)
  * HISTORY:                                                                                    *
  *   07/05/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
+// level-2 1.001: 0x607230; body merged from src/ra2/PK.CPP (merge1: one canonical PK TU, Westwood text)
+int PKey::Decrypt(void const * source, int slen, void * dest) const
+{
+	int total = 0;
+	BigInt temp;
+
+	/*
+	**	Decrypt the source data in full blocks. Partial blocks are not processed in any way.
+	*/
+	while (slen >= Crypt_Block_Size()) {
+
+		/*
+		**	Perform the decryption of the block.
+		*/
+		temp = 0;
+		memmove(&temp, source, Crypt_Block_Size());
+		temp = temp.exp_b_mod_c(Exponent, Modulus);
+
+		/*
+		**	Move the plaintext block to the destination.
+		*/
+		memmove(dest, &temp, Plain_Block_Size());
+		slen -= Crypt_Block_Size();
+		source = (char const *)source + Crypt_Block_Size();
+		dest = (char *)dest + Plain_Block_Size();
+		total += Plain_Block_Size();
+	}
+
+	return(total);
+}
 

@@ -10,11 +10,14 @@
 // the helpers of UICmnds.cpp.
 //
 // Generated file: edit W/analysis/level2/commands/Init.tmpl.cpp or members.cpp and run gen.py there.
+// (level-2 1.001, merge1 2026-11-29: P is ahead of the template; apply claude_agents/merge1/result/commands/Init.tmpl.cpp
+// and the 2026-11-18 #line note before regenerating.)
 // Class names come from RTTI; all other names (slots 5..7, globals, helpers) are provisional.
 #include "GAMECONST.H"
 #include <stdio.h>
 #include <wchar.h>
 #include <string.h>
+#include <stdlib.h>
 #include <windows.h>
 #include "ABSTRACT.H"
 #include "POINT.H"
@@ -39,6 +42,11 @@ public:
 
     T & operator[](unsigned index) { return Vector[index]; }
     T const & operator[](unsigned index) const { return Vector[index]; }
+    // level-2 1.001: the int overloads, as in Westwood VECTOR.H (src/m85/include/vector.h): Add's (*this)[ActiveCount++]
+    // then needs no int -> unsigned conversion, which keeps Add at 141 front-end units; with 142 the 52 inline Add
+    // expansions of Init_Commands left too little inline growth for the ScreenCapture constructor (merge1).
+    T & operator[](int index) { return Vector[index]; }
+    T const & operator[](int index) const { return Vector[index]; }
     int Length() const { return VectorMax; }
 
     T * Vector;
@@ -76,14 +84,186 @@ template<class T> inline bool DynamicVectorClass<T>::Add(T const & object)
     return true;
 }
 
-// Index of (key, command) pairs, as in Options.CPP (only the declarations used here).
-template<class T, class U>
+// Index of (key, command) pairs: the Westwood INDEX.H / BSEARCH.H templates (text as in src/m85/include/index.h
+// and bsearch.h, EA GPL release). level-2 1.001: merge1 2026-11-29: Init_Commands is defined in this TU, so its
+// out-of-line IndexClass<int, CommandClass const *> members (Add_Index 0x51d8f0 and 0x510150, Remove_Index 0x51d9c0,
+// Is_Present 0x51daa0) are emitted here as COMDATs, as in the executable.
+template<class T>
+T * Binary_Search(T * A, int n, T const & target)
+{
+    const T * pointer = A;
+    int stride = n;
+
+    while (0 < stride) {
+        int const pivot = stride / 2;
+        T const * const tryptr = pointer + pivot;
+
+        if (target < *tryptr) {
+            stride = pivot;
+        } else {
+            if (*tryptr == target) {
+                return((T *) tryptr);
+            }
+            pointer = tryptr + 1;
+            stride -= pivot + 1;
+        }
+    }
+    return(NULL);
+}
+
+template<class INDEX, class T>
 class IndexClass {
 public:
-    bool Add_Index(T const & id, U const & data);
-    bool Remove_Index(T const & id);
-    bool Is_Present(T const & id) const;
+    bool Add_Index(INDEX const & id, T const & data);
+    bool Remove_Index(INDEX const & id);
+    bool Is_Present(INDEX const & id) const;
+
+private:
+    struct NodeElement {
+        NodeElement(void) {}        // Default constructor does nothing (by design).
+        INDEX ID;                   // ID number (must be first element in this structure).
+        T Data;                     // Data element assigned to this ID number.
+        bool operator == (NodeElement const & rvalue) const {return(ID == rvalue.ID);}
+        bool operator < (NodeElement const & rvalue) const {return(ID < rvalue.ID);}
+    };
+
+    NodeElement * IndexTable;
+    int IndexCount;
+    int IndexSize;
+    mutable bool IsSorted;
+    mutable NodeElement const * Archive;
+
+    bool Increase_Table_Size(int amount);
+    bool Is_Archive_Same(INDEX const & id) const;
+    void Invalidate_Archive(void) const;
+    void Set_Archive(NodeElement const * node) const;
+    NodeElement const * Search_For_Node(INDEX const & id) const;
+    static int __cdecl search_compfunc(void const * ptr, void const * ptr2);
 };
+
+template<class INDEX, class T>
+bool IndexClass<INDEX, T>::Increase_Table_Size(int amount)
+{
+    if (amount < 0) return(false);
+
+    NodeElement * table = new NodeElement[IndexSize + amount];
+    if (table) {
+        for (int index = 0; index < IndexCount; index++) {
+            table[index] = IndexTable[index];
+        }
+        delete [] IndexTable;
+        IndexTable = table;
+        IndexSize += amount;
+        Invalidate_Archive();
+        return(true);
+    }
+    return(false);
+}
+
+template<class INDEX, class T>
+bool IndexClass<INDEX, T>::Is_Present(INDEX const & id) const
+{
+    if (IndexCount == 0) {
+        return(false);
+    }
+    if (Is_Archive_Same(id)) {
+        return(true);
+    }
+    NodeElement const * nodeptr = Search_For_Node(id);
+    if (nodeptr != 0) {
+        Set_Archive(nodeptr);
+        return(true);
+    }
+    return(false);
+}
+
+template<class INDEX, class T>
+bool IndexClass<INDEX, T>::Is_Archive_Same(INDEX const & id) const
+{
+    if (Archive != 0 && Archive->ID == id) {
+        return(true);
+    }
+    return(false);
+}
+
+template<class INDEX, class T>
+void IndexClass<INDEX, T>::Invalidate_Archive(void) const
+{
+    Archive = 0;
+}
+
+template<class INDEX, class T>
+void IndexClass<INDEX, T>::Set_Archive(NodeElement const * node) const
+{
+    Archive = node;
+}
+
+template<class INDEX, class T>
+bool IndexClass<INDEX, T>::Add_Index(INDEX const & id, T const & data)
+{
+    if (IndexCount + 1 > IndexSize) {
+        if (!Increase_Table_Size(IndexSize == 0 ? 10 : IndexSize)) {
+            return(false);
+        }
+    }
+    IndexTable[IndexCount].ID = id;
+    IndexTable[IndexCount].Data = data;
+    IndexCount++;
+    IsSorted = false;
+    return(true);
+}
+
+template<class INDEX, class T>
+bool IndexClass<INDEX, T>::Remove_Index(INDEX const & id)
+{
+    NodeElement const * nodeptr = Search_For_Node(id);
+    if (!nodeptr) {
+        return(false);
+    }
+    int found_index = nodeptr - IndexTable;
+
+    if (found_index != -1) {
+        for (int index = found_index+1; index < IndexCount; index++) {
+            IndexTable[index-1] = IndexTable[index];
+        }
+        IndexCount--;
+        NodeElement fake;
+        fake.ID = 0;
+        fake.Data = T();
+        IndexTable[IndexCount] = fake;      // zap last (now unused) element
+        Invalidate_Archive();
+        return(true);
+    }
+    return(false);
+}
+
+template<class INDEX, class T>
+int __cdecl IndexClass<INDEX, T>::search_compfunc(void const * ptr1, void const * ptr2)
+{
+    if (*(int const *)ptr1 == *(int const *)ptr2) {
+        return(0);
+    }
+    if (*(int const *)ptr1 < *(int const *)ptr2) {
+        return(-1);
+    }
+    return(1);
+}
+
+template<class INDEX, class T>
+typename IndexClass<INDEX, T>::NodeElement const * IndexClass<INDEX, T>::Search_For_Node(INDEX const & id) const
+{
+    if (IndexCount == 0) {
+        return(0);
+    }
+    if (!IsSorted) {
+        qsort(&IndexTable[0], IndexCount, sizeof(IndexTable[0]), search_compfunc);
+        Invalidate_Archive();
+        IsSorted = true;
+    }
+    NodeElement node;
+    node.ID = id;
+    return(Binary_Search(IndexTable, IndexCount, node));
+}
 
 class TechnoTypeClass;
 class ObjectTypeClass;
@@ -267,7 +447,7 @@ extern bool CursorCheat;                        // 0xa292fc (name provisional)
 void Unselect_All();                            // 0x482960 (name provisional)
 void Options_Dialog();                          // 0x61b0e0 (name provisional)
 void Page_User_Dialog();                        // 0x61b190 (name provisional)
-void Load_Hotkeys();                            // 0x5187b0, reads KEYBOARD.INI (name provisional)
+bool Init_Hotkeys();                            // 0x5187b0, reads KEYBOARD.INI (src/m85/src/init.cpp)
 
 // Network game data used by the Taunt command (names provisional; probably members of Session).
 struct NodeNameType {
@@ -1462,129 +1642,131 @@ void TauntCommandClass::Execute(int) const
     }
 }
 
-extern DynamicVectorClass<CommandClass const *> Commands;   // 0x81a698 (name provisional)
-extern IndexClass<int, CommandClass const *> HotkeyIndex;  // 0x81a6c0, key number -> command (name provisional)
+extern DynamicVectorClass<CommandClass const *> AllCommands;   // 0x81a698 (defined in src/m85/src/_command.cpp)
+extern IndexClass<int, CommandClass const *> HotkeyCommands;  // 0x81a6c0, key number -> command (src/m85/src/_command.cpp)
 
-// 0x516930: creates the keyboard commands and binds the fixed keys (name provisional).
+// 0x516930: creates the keyboard commands and binds the fixed keys.
+// level-2 1.001: the one definition of Init_Commands (merge1 2026-11-29; src/m85/src/init.cpp only declares it): this TU
+// also emits the command classes' methods and the out-of-line Add/Add_Index/Remove_Index/Is_Present it calls.
 void Init_Commands()
 {
     if (Session.IsDebugAllowed) {
-        Commands.Add(new MultiplayerDebugCommandClass);
-        Commands.Add(new MultiplayerSyncCommandClass);
+        AllCommands.Add(new MultiplayerDebugCommandClass);
+        AllCommands.Add(new MultiplayerSyncCommandClass);
     }
-    Commands.Add(new FollowCommandClass);
-    Commands.Add(new View1CommandClass);
-    Commands.Add(new View2CommandClass);
-    Commands.Add(new View3CommandClass);
-    Commands.Add(new View4CommandClass);
-    Commands.Add(new SetView1CommandClass);
-    Commands.Add(new SetView2CommandClass);
-    Commands.Add(new SetView3CommandClass);
-    Commands.Add(new SetView4CommandClass);
+    AllCommands.Add(new FollowCommandClass);
+    AllCommands.Add(new View1CommandClass);
+    AllCommands.Add(new View2CommandClass);
+    AllCommands.Add(new View3CommandClass);
+    AllCommands.Add(new View4CommandClass);
+    AllCommands.Add(new SetView1CommandClass);
+    AllCommands.Add(new SetView2CommandClass);
+    AllCommands.Add(new SetView3CommandClass);
+    AllCommands.Add(new SetView4CommandClass);
     CommandClass const * options = new OptionsCommandClass;
-    Commands.Add(options);
-    Commands.Add(new SidebarUpCommandClass);
-    Commands.Add(new LSidebarUpCommandClass);
-    Commands.Add(new RSidebarUpCommandClass);
-    Commands.Add(new SidebarDownCommandClass);
-    Commands.Add(new LSidebarDownCommandClass);
-    Commands.Add(new RSidebarDownCommandClass);
-    Commands.Add(new SidebarPageUpCommandClass);
-    Commands.Add(new LSidebarPageUpCommandClass);
-    Commands.Add(new RSidebarPageUpCommandClass);
-    Commands.Add(new SidebarPageDownCommandClass);
-    Commands.Add(new LSidebarPageDownCommandClass);
-    Commands.Add(new RSidebarPageDownCommandClass);
+    AllCommands.Add(options);
+    AllCommands.Add(new SidebarUpCommandClass);
+    AllCommands.Add(new LSidebarUpCommandClass);
+    AllCommands.Add(new RSidebarUpCommandClass);
+    AllCommands.Add(new SidebarDownCommandClass);
+    AllCommands.Add(new LSidebarDownCommandClass);
+    AllCommands.Add(new RSidebarDownCommandClass);
+    AllCommands.Add(new SidebarPageUpCommandClass);
+    AllCommands.Add(new LSidebarPageUpCommandClass);
+    AllCommands.Add(new RSidebarPageUpCommandClass);
+    AllCommands.Add(new SidebarPageDownCommandClass);
+    AllCommands.Add(new LSidebarPageDownCommandClass);
+    AllCommands.Add(new RSidebarPageDownCommandClass);
     CommandClass const * radar = new CenterREventCommandClass;
-    Commands.Add(radar);
-    Commands.Add(new BeaconPlacementCommandClass);
-    Commands.Add(new ToggleSellCommandClass);
-    Commands.Add(new ToggleRepairCommandClass);
-    Commands.Add(new AllianceCommandClass);
-    Commands.Add(new CenterBaseCommandClass);
-    Commands.Add(new CenterViewCommandClass);
-    Commands.Add(new ScatterCommandClass);
-    Commands.Add(new GuardCommandClass);
-    Commands.Add(new StopCommandClass);
-    Commands.Add(new AllToCheerCommandClass);
-    Commands.Add(new DeployCommandClass);
-    Commands.Add(new PrevObjectCommandClass);
-    Commands.Add(new NextObjectCommandClass);
-    Commands.Add(new PlanningModeCommandClass);
-    Commands.Add(new CombatantSelectCommandClass);
-    Commands.Add(new TypeSelectCommandClass);
-    Commands.Add(new HealthNavCommandClass);
-    Commands.Add(new VeterancyNavCommandClass);
-    Commands.Add(new SetStructureTabCommandClass);
-    Commands.Add(new SetDefenseTabCommandClass);
-    Commands.Add(new SetUnitTabCommandClass);
-    Commands.Add(new SetInfantryTabCommandClass);
-    Commands.Add(new CreateTeamCommandClass(1));
-    Commands.Add(new CreateTeamCommandClass(2));
-    Commands.Add(new CreateTeamCommandClass(3));
-    Commands.Add(new CreateTeamCommandClass(4));
-    Commands.Add(new CreateTeamCommandClass(5));
-    Commands.Add(new CreateTeamCommandClass(6));
-    Commands.Add(new CreateTeamCommandClass(7));
-    Commands.Add(new CreateTeamCommandClass(8));
-    Commands.Add(new CreateTeamCommandClass(9));
-    Commands.Add(new CreateTeamCommandClass(10));
-    Commands.Add(new SelectTeamCommandClass(1));
-    Commands.Add(new SelectTeamCommandClass(2));
-    Commands.Add(new SelectTeamCommandClass(3));
-    Commands.Add(new SelectTeamCommandClass(4));
-    Commands.Add(new SelectTeamCommandClass(5));
-    Commands.Add(new SelectTeamCommandClass(6));
-    Commands.Add(new SelectTeamCommandClass(7));
-    Commands.Add(new SelectTeamCommandClass(8));
-    Commands.Add(new SelectTeamCommandClass(9));
-    Commands.Add(new SelectTeamCommandClass(10));
-    Commands.Add(new AddTeamCommandClass(1));
-    Commands.Add(new AddTeamCommandClass(2));
-    Commands.Add(new AddTeamCommandClass(3));
-    Commands.Add(new AddTeamCommandClass(4));
-    Commands.Add(new AddTeamCommandClass(5));
-    Commands.Add(new AddTeamCommandClass(6));
-    Commands.Add(new AddTeamCommandClass(7));
-    Commands.Add(new AddTeamCommandClass(8));
-    Commands.Add(new AddTeamCommandClass(9));
-    Commands.Add(new AddTeamCommandClass(10));
-    Commands.Add(new CenterTeamCommandClass(1));
-    Commands.Add(new CenterTeamCommandClass(2));
-    Commands.Add(new CenterTeamCommandClass(3));
-    Commands.Add(new CenterTeamCommandClass(4));
-    Commands.Add(new CenterTeamCommandClass(5));
-    Commands.Add(new CenterTeamCommandClass(6));
-    Commands.Add(new CenterTeamCommandClass(7));
-    Commands.Add(new CenterTeamCommandClass(8));
-    Commands.Add(new CenterTeamCommandClass(9));
-    Commands.Add(new CenterTeamCommandClass(10));
-    Commands.Add(new TauntCommandClass(1));
-    Commands.Add(new TauntCommandClass(2));
-    Commands.Add(new TauntCommandClass(3));
-    Commands.Add(new TauntCommandClass(4));
-    Commands.Add(new TauntCommandClass(5));
-    Commands.Add(new TauntCommandClass(6));
-    Commands.Add(new TauntCommandClass(7));
-    Commands.Add(new TauntCommandClass(8));
-    Commands.Add(new ScreenCaptureCommandClass);
-    Commands.Add(new PageUserCommandClass);
-    Commands.Add(new CursorPositionCommandClass);
+    AllCommands.Add(radar);
+    AllCommands.Add(new BeaconPlacementCommandClass);
+    AllCommands.Add(new ToggleSellCommandClass);
+    AllCommands.Add(new ToggleRepairCommandClass);
+    AllCommands.Add(new AllianceCommandClass);
+    AllCommands.Add(new CenterBaseCommandClass);
+    AllCommands.Add(new CenterViewCommandClass);
+    AllCommands.Add(new ScatterCommandClass);
+    AllCommands.Add(new GuardCommandClass);
+    AllCommands.Add(new StopCommandClass);
+    AllCommands.Add(new AllToCheerCommandClass);
+    AllCommands.Add(new DeployCommandClass);
+    AllCommands.Add(new PrevObjectCommandClass);
+    AllCommands.Add(new NextObjectCommandClass);
+    AllCommands.Add(new PlanningModeCommandClass);
+    AllCommands.Add(new CombatantSelectCommandClass);
+    AllCommands.Add(new TypeSelectCommandClass);
+    AllCommands.Add(new HealthNavCommandClass);
+    AllCommands.Add(new VeterancyNavCommandClass);
+    AllCommands.Add(new SetStructureTabCommandClass);
+    AllCommands.Add(new SetDefenseTabCommandClass);
+    AllCommands.Add(new SetUnitTabCommandClass);
+    AllCommands.Add(new SetInfantryTabCommandClass);
+    AllCommands.Add(new CreateTeamCommandClass(1));
+    AllCommands.Add(new CreateTeamCommandClass(2));
+    AllCommands.Add(new CreateTeamCommandClass(3));
+    AllCommands.Add(new CreateTeamCommandClass(4));
+    AllCommands.Add(new CreateTeamCommandClass(5));
+    AllCommands.Add(new CreateTeamCommandClass(6));
+    AllCommands.Add(new CreateTeamCommandClass(7));
+    AllCommands.Add(new CreateTeamCommandClass(8));
+    AllCommands.Add(new CreateTeamCommandClass(9));
+    AllCommands.Add(new CreateTeamCommandClass(10));
+    AllCommands.Add(new SelectTeamCommandClass(1));
+    AllCommands.Add(new SelectTeamCommandClass(2));
+    AllCommands.Add(new SelectTeamCommandClass(3));
+    AllCommands.Add(new SelectTeamCommandClass(4));
+    AllCommands.Add(new SelectTeamCommandClass(5));
+    AllCommands.Add(new SelectTeamCommandClass(6));
+    AllCommands.Add(new SelectTeamCommandClass(7));
+    AllCommands.Add(new SelectTeamCommandClass(8));
+    AllCommands.Add(new SelectTeamCommandClass(9));
+    AllCommands.Add(new SelectTeamCommandClass(10));
+    AllCommands.Add(new AddTeamCommandClass(1));
+    AllCommands.Add(new AddTeamCommandClass(2));
+    AllCommands.Add(new AddTeamCommandClass(3));
+    AllCommands.Add(new AddTeamCommandClass(4));
+    AllCommands.Add(new AddTeamCommandClass(5));
+    AllCommands.Add(new AddTeamCommandClass(6));
+    AllCommands.Add(new AddTeamCommandClass(7));
+    AllCommands.Add(new AddTeamCommandClass(8));
+    AllCommands.Add(new AddTeamCommandClass(9));
+    AllCommands.Add(new AddTeamCommandClass(10));
+    AllCommands.Add(new CenterTeamCommandClass(1));
+    AllCommands.Add(new CenterTeamCommandClass(2));
+    AllCommands.Add(new CenterTeamCommandClass(3));
+    AllCommands.Add(new CenterTeamCommandClass(4));
+    AllCommands.Add(new CenterTeamCommandClass(5));
+    AllCommands.Add(new CenterTeamCommandClass(6));
+    AllCommands.Add(new CenterTeamCommandClass(7));
+    AllCommands.Add(new CenterTeamCommandClass(8));
+    AllCommands.Add(new CenterTeamCommandClass(9));
+    AllCommands.Add(new CenterTeamCommandClass(10));
+    AllCommands.Add(new TauntCommandClass(1));
+    AllCommands.Add(new TauntCommandClass(2));
+    AllCommands.Add(new TauntCommandClass(3));
+    AllCommands.Add(new TauntCommandClass(4));
+    AllCommands.Add(new TauntCommandClass(5));
+    AllCommands.Add(new TauntCommandClass(6));
+    AllCommands.Add(new TauntCommandClass(7));
+    AllCommands.Add(new TauntCommandClass(8));
+    AllCommands.Add(new ScreenCaptureCommandClass);
+    AllCommands.Add(new PageUserCommandClass);
+    AllCommands.Add(new CursorPositionCommandClass);
     CommandClass const * del = new DeleteCommandClass;
-    Commands.Add(del);
+    AllCommands.Add(del);
 
-    Load_Hotkeys();
+    Init_Hotkeys();
 
-    if (HotkeyIndex.Is_Present(VK_DELETE)) {
-        HotkeyIndex.Remove_Index(VK_DELETE);
+    if (HotkeyCommands.Is_Present(VK_DELETE)) {
+        HotkeyCommands.Remove_Index(VK_DELETE);
     }
-    HotkeyIndex.Add_Index(VK_DELETE, del);
-    if (HotkeyIndex.Is_Present(VK_ESCAPE)) {
-        HotkeyIndex.Remove_Index(VK_ESCAPE);
+    HotkeyCommands.Add_Index(VK_DELETE, del);
+    if (HotkeyCommands.Is_Present(VK_ESCAPE)) {
+        HotkeyCommands.Remove_Index(VK_ESCAPE);
     }
-    HotkeyIndex.Add_Index(VK_ESCAPE, options);
-    if (HotkeyIndex.Is_Present(VK_SPACE)) {
-        HotkeyIndex.Remove_Index(VK_SPACE);
+    HotkeyCommands.Add_Index(VK_ESCAPE, options);
+    if (HotkeyCommands.Is_Present(VK_SPACE)) {
+        HotkeyCommands.Remove_Index(VK_SPACE);
     }
-    HotkeyIndex.Add_Index(VK_SPACE, radar);
+    HotkeyCommands.Add_Index(VK_SPACE, radar);
 }

@@ -589,7 +589,10 @@ static char CampaignBuffer[128];                // 0x839cf8
 static char const SaveFileName[] = "coopsave.ini";
 
 // 0x48dc40
-char Hex_Digit(int value)
+// level-2 1.001: LINK (merge1 2026-11-29) inline: this TU and its twin src/m85/src/coopcamp.cpp both expand Hex_Digit and
+// call it out of line, so both emit it; as inline both copies are COMDAT pick-any with the same 32 bytes, so the
+// final link keeps one (a normal definition next to an emitted inline copy is LNK2005). The code is unchanged.
+inline char Hex_Digit(int value)
 {
     if (value >= 0 && value <= 15) {
         if (value < 10) {

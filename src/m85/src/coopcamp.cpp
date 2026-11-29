@@ -47,7 +47,9 @@ char * Wide_To_Narrow(wchar_t const * text); // RA2: 0x006FA120, static buffer
 /// <summary>
 /// The hexadecimal digit for a value from 0 to 15, or 0 for any other value.
 /// </summary>
-char __fastcall Hex_Digit(int value) // RA2: 0x0048DE60
+// level-2 1.001: LINK ?Hex_Digit@@YIDH@Z is claimed in src/ra2/coopcamp.cpp (0x8dc40); both twins expand it and also call it out
+// of line, so both are inline: two identical COMDAT pick-any copies, one kept by the final link (merge1 2026-11-29)
+inline char __fastcall Hex_Digit(int value) // RA2: 0x0048DE60
 {
 	if (value < 0 || value > 15) return(0); // RA2: a value outside 0 to 15 has no digit and gives 0
 	if (value < 10) return(value + '0'); // RA2: 0 to 9 are '0' to '9'
