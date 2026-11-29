@@ -292,6 +292,14 @@ extern bool _special_dialog_flag;
 /*
  * These used to be defined in the header, polluting every module. Moved to globals.cpp to not do that.
  */
+// level-2 1.001: the geometry constants are per module in the executable: a module that holds its own copy (geometry.h,
+// whose modules define RA2_GEOMETRY_H before their first include, or geoconst1.h + geoconst2.h, where geoconst1.h or the
+// module defines RA2_GEOCONST_LOCAL) reads that copy at its own address. An external declaration that precedes the
+// definition makes the copy an external definition (LNK2005 in the final link), so these declarations are left out
+// there. The one module that defines RA2_GEOCONST_OWNER (wolstart.cpp) keeps them external for the modules that only
+// reference them (LEVEL_LEPTON_H below, aircraft.cpp). CELL_NONE and COORD_NONE stay declared everywhere: the default
+// arguments and inlines of later headers name them before their definition (open item, see data1 report).
+#if !defined(RA2_GEOMETRY_H) || defined(RA2_GEOCONST_OWNER)
 extern const double ONE_RAD;
 extern const double RAD_45;
 extern const double RAD_60;
@@ -300,6 +308,7 @@ extern const double RAD_90;
 extern const double CELL_LEPTON_DIAG;
 
 extern const double ISO_TILE_SIZE;
+#endif
 #ifndef RA2_GEOMETRY_H // geometry.h defines these itself
 const int ISO_TILE_PIXEL_W = 60; // RA2: fixed tile size, folded into the code
 const int ISO_TILE_PIXEL_H = 30;
@@ -307,10 +316,14 @@ const int ISO_TILE_PIXEL_H = 30;
 const int LEVEL_LEPTON_H = (int)(fastmath::tan(RAD_90 - RAD_60) * CELL_LEPTON_DIAG * 0.5); // RA2: computed in every module, as in the original
 #endif
 extern const int LEVEL_PIXEL_H;
+#if !(defined(RA2_GEOMETRY_H) || defined(RA2_GEOCONST_LOCAL)) || defined(RA2_GEOCONST_OWNER) // level-2 1.001: see above
 extern const double CELL_SLOPE_ANGLE;
 extern const double CELL_DIAG_SLOPE_ANGLE;
+#endif
 extern const int LEVEL_PIXEL_H_1;
+#if !(defined(RA2_GEOMETRY_H) || defined(RA2_GEOCONST_LOCAL)) || defined(RA2_GEOCONST_OWNER) // level-2 1.001: see above
 extern const int BRIDGE_LEPTON_HEIGHT;
+#endif
 
 
 extern const Cell CELL_NONE;

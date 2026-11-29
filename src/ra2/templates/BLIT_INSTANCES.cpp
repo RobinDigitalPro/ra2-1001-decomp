@@ -6,7 +6,7 @@
 // BlitTrans<unsigned char> and BlitTransXlat<unsigned short> were compiled without optimisation
 // (frame with saved this, ebx/esi/edi pushes, int3 padding in GAME.EXE).
 #pragma optimize("", off)
-template<> void BlitTrans<unsigned char>::BlitForward(void * dest, void const * src, int len, int, unsigned short *, unsigned short *, int, int) const
+void BlitTrans<unsigned char>::BlitForward(void * dest, void const * src, int len, int, unsigned short *, unsigned short *, int, int) const // level-2 1.001: member of the class specialization in BLIT.H
 {
     __asm {
         mov esi, [src]
@@ -94,7 +94,7 @@ template class BlitPlainXlat<unsigned short>;
 template class BlitPlainXlatAlpha<unsigned short>;
 template class BlitPlainXlatZRead<unsigned short>;
 template class BlitPlainXlatZReadWrite<unsigned short>;
-template class BlitTrans<unsigned char>;
+// level-2 1.001: BlitTrans<unsigned char> is a class specialization (BLIT.H); its vtable, BlitBackward and scalar deleting destructor are emitted by unnamed/TU_75F270.cpp, which constructs it
 template class BlitTrans<unsigned short>;
 template class BlitTransDarken<unsigned short>;
 template class BlitTransDarkenZRead<unsigned short>;

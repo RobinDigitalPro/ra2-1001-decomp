@@ -2,6 +2,7 @@
 // Copyright 2026 ra2-decomp contributors
 // RA2: modules including this hold their own copy of these constants; include before globals.h, which defines LEVEL_LEPTON_H after them.
 #pragma once
+#define RA2_GEOCONST_LOCAL // level-2 1.001: this module holds its own copies, with internal linkage (see globals.h)
 
 #include "geozero.h"
 

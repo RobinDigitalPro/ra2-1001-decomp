@@ -41,6 +41,7 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #define INCLUDE_COM
+#define RA2_GEOCONST_LOCAL // level-2 1.001: this module holds its own copies of the geoconst2.h constants, with internal linkage (see globals.h)
 #include "always.h"
 #include "assert.h"	// level-2 1.001: for the inferred asserts
 

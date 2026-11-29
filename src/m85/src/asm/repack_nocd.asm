@@ -82,14 +82,32 @@ PUBLIC	??_C@_0CF@MONL@GetVolumeInformation?$CI?$CJ?5?9?5failed?3@
 PUBLIC	??_C@_0CD@KBGG@VolumeCheck?$CI?$CJ?5?9?5GetVolInfo?5faile@
 PUBLIC	_?_last@?1??Force_Available@DiskSwap@@UAE_NW4DiskID@@@Z@4HA
 
-; repack delta (data): originally "%c:\\" (??_C@_04POLC@?$CFc?3?2?$AA@); shipped as ".\\" at 0x7BD334
-??_C@_02OFKN@?4?2?$AA@						db	".\", 0
-??_C@_04FIJC@RA?$CFd?$AA@					db	"RA%d", 0
-??_C@_0N@KIKC@?$CFc?3?2RA?$CFd?4dsk?$AA@			db	"%c:\RA%d.dsk", 0
-??_C@_0BP@MGCA@GetDiskFreeSpace?$CI?$CJ?5failed?3?5?$CFs?6?$AA@	db	"GetDiskFreeSpace() failed: %s", 10, 0
-??_C@_0CF@MONL@GetVolumeInformation?$CI?$CJ?5?9?5failed?3@	db	"GetVolumeInformation() - failed: %s", 10, 0
-??_C@_0CD@KBGG@VolumeCheck?$CI?$CJ?5?9?5GetVolInfo?5faile@	db	"VolumeCheck() - GetVolInfo failed", 10, 0
+_DATA		ENDS
 
+; level-2 1.001 (link readiness): each literal is a pick-any COMDAT (selection 2, ANY) named .data, as VC6 /GF emits it,
+; so the copies that cdcntrl.cpp and volinfo.cpp emit for the same pooled literal merge with these in the final link
+; (strong definitions here gave LNK2005 next to their COMDATs).
+; repack delta (data): originally "%c:\\" (??_C@_04POLC@?$CFc?3?2?$AA@); shipped as ".\\" at 0x7BD334
+_DATA$L1	SEGMENT BYTE COMDAT(2) FLAT 'DATA' ALIAS(".data")
+??_C@_02OFKN@?4?2?$AA@						db	".\", 0
+_DATA$L1	ENDS
+_DATA$L2	SEGMENT BYTE COMDAT(2) FLAT 'DATA' ALIAS(".data")
+??_C@_04FIJC@RA?$CFd?$AA@					db	"RA%d", 0
+_DATA$L2	ENDS
+_DATA$L3	SEGMENT BYTE COMDAT(2) FLAT 'DATA' ALIAS(".data")
+??_C@_0N@KIKC@?$CFc?3?2RA?$CFd?4dsk?$AA@			db	"%c:\RA%d.dsk", 0
+_DATA$L3	ENDS
+_DATA$L4	SEGMENT BYTE COMDAT(2) FLAT 'DATA' ALIAS(".data")
+??_C@_0BP@MGCA@GetDiskFreeSpace?$CI?$CJ?5failed?3?5?$CFs?6?$AA@	db	"GetDiskFreeSpace() failed: %s", 10, 0
+_DATA$L4	ENDS
+_DATA$L5	SEGMENT BYTE COMDAT(2) FLAT 'DATA' ALIAS(".data")
+??_C@_0CF@MONL@GetVolumeInformation?$CI?$CJ?5?9?5failed?3@	db	"GetVolumeInformation() - failed: %s", 10, 0
+_DATA$L5	ENDS
+_DATA$L6	SEGMENT BYTE COMDAT(2) FLAT 'DATA' ALIAS(".data")
+??_C@_0CD@KBGG@VolumeCheck?$CI?$CJ?5?9?5GetVolInfo?5faile@	db	"VolumeCheck() - GetVolInfo failed", 10, 0
+_DATA$L6	ENDS
+
+_DATA		SEGMENT DWORD PUBLIC FLAT 'DATA'
 ; static int _last = -1;   (function-local static of DiskSwap::Force_Available, 0x7C0D84)
 		ALIGN	4
 _?_last@?1??Force_Available@DiskSwap@@UAE_NW4DiskID@@@Z@4HA	dd	-1

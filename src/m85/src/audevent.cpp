@@ -1699,6 +1699,6 @@ int __fastcall AudioTypeApplyKeyword(unsigned int * type, char const * name) // 
 /// <summary>
 /// The release executable's debug print: nothing is printed, but the calls and their format strings stay.
 /// </summary>
-void __cdecl DebugString(char const *, ...) // RA2: 0x004068F0
+inline void __cdecl DebugString(char const *, ...) // RA2: 0x004068F0; level-2 1.001: inline (pick-any COMDAT), as the dbgprint.h release form that the other modules emit (link readiness)
 {
 }

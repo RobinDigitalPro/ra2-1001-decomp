@@ -120,6 +120,18 @@ BLIT_FORWARD(BlitTrans)
     }
 }
 
+// level-2 1.001: BlitTrans<unsigned char> has a hand-written BlitForward (templates/BLIT_INSTANCES.cpp). VC6 ignores a
+// member specialization declaration when it instantiates a vtable: the generic body above was still emitted as a
+// pick-any COMDAT next to the strong specialization (LNK2005 in the final link). A class specialization with the
+// same members avoids that; its BlitForward is an ordinary member.
+template<>
+class BlitTrans<unsigned char> : public Blitter {
+public:
+    BlitTrans() {}
+    BLIT_FORWARD_DECL
+    BLIT_BACKWARD_FORWARDS
+};
+
 // Translate the source through TranslateTable.
 template<class T>
 class BlitPlainXlat : public Blitter {
@@ -4208,8 +4220,7 @@ RLE_BLIT(RLEBlitTransZRemapXlatZReadWrite)
     }
 }
 
-// Hand-written assembly versions (defined in templates/BLIT_INSTANCES.cpp).
-template<> void BlitTrans<unsigned char>::BlitForward(void * dest, void const * source, int length, int zmin, unsigned short * zbuf, unsigned short * abuf, int alvl, int warp) const;
+// Hand-written assembly versions (defined in templates/BLIT_INSTANCES.cpp; BlitTrans<unsigned char> is a class specialization above).
 template<> void BlitTransXlat<unsigned short>::BlitForward(void * dest, void const * source, int length, int zmin, unsigned short * zbuf, unsigned short * abuf, int alvl, int warp) const;
 template<> void BlitTransLucent50<unsigned short>::BlitForward(void * dest, void const * source, int length, int zmin, unsigned short * zbuf, unsigned short * abuf, int alvl, int warp) const;
 

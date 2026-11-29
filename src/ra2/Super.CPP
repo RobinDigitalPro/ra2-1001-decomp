@@ -1425,7 +1425,7 @@ void SuperClass::Compute_CRC(CRCEngine & crc) const
 
 
 
-int __stdcall SuperClass::What_Am_I() const
+inline int __stdcall SuperClass::What_Am_I() const // level-2 1.001: inline, as in the m85 super.h class body; both copies are pick-any COMDATs (link readiness)
 {
     return 0x39;
 }

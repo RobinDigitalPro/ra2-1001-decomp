@@ -106206,22 +106206,10 @@
   "name": "BlitPlain<unsigned short>::scalar deleting destructor"
  },
  {
-  "rva": "0x361330",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "??_G?$BlitTrans@E@@UAEPAXI@Z",
-  "name": "BlitTrans<unsigned char>::scalar deleting destructor"
- },
- {
   "rva": "0x361350",
   "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
   "symbol": "??_G?$BlitTrans@G@@UAEPAXI@Z",
   "name": "BlitTrans<unsigned short>::scalar deleting destructor"
- },
- {
-  "rva": "0x361370",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "?BlitBackward@?$BlitTrans@E@@UBEXPAXPBXHHPAG2H@Z",
-  "name": "BlitTrans<unsigned char>::BlitBackward"
  },
  {
   "rva": "0x3613a0",
@@ -107182,5 +107170,17 @@
   "tu": "src/m85/src/asm/winasm.asm",
   "symbol": "_Asm_Create_Palette_Interpolation_Table",
   "name": "Asm_Create_Palette_Interpolation_Table"
+ },
+ {
+  "rva": "0x361330",
+  "tu": "src/ra2/unnamed/TU_75F270.cpp",
+  "symbol": "??_G?$BlitTrans@E@@UAEPAXI@Z",
+  "name": "BlitTrans<unsigned char>::scalar deleting destructor"
+ },
+ {
+  "rva": "0x361370",
+  "tu": "src/ra2/unnamed/TU_75F270.cpp",
+  "symbol": "?BlitBackward@?$BlitTrans@E@@UBEXPAXPBXHHPAG2H@Z",
+  "name": "BlitTrans<unsigned char>::BlitBackward"
  }
 ]
