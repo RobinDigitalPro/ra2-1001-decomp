@@ -163,21 +163,8 @@ void BounceClass::Init(CoordStruct const & coord, double elasticity, double grav
     CurrentAngle = Build_Quaternion(q, matrix);
 }
 
-CoordStruct BounceClass::Get_Coord() const
-{
-    return CoordStruct(Coords.X, Coords.Y, Coords.Z);
-}
+// level-2 1.001: BounceClass::Get_Coord has the same body as ?Get_Bounce_Coord@BounceClass@@QBE?AVCoord@@XZ in src/m85/src/bounce.cpp (claimed 0x36e00); this unreferenced second copy is removed (dedupe twin1)
 
 
 
-double BounceClass::Impact_Speed() const
-{
-    CoordStruct coord(Coords.X, Coords.Y, Coords.Z);
-    int height = Coords.Z - Map.Get_Cell_Height(coord);
-    if ((Map[coord].Flags & 0x100) && height >= BridgeHeight) {
-        height -= BridgeHeight;
-    }
-    CoordStruct velocity(Velocity.X, Velocity.Y, height * Gravity + Velocity.Z);
-    // The Y, X, Z argument order reproduces the original load order (the result is symmetric).
-    return Distance(velocity.Y, velocity.X, velocity.Z);
-}
+// level-2 1.001: BounceClass::Impact_Speed has the same body as ?Get_Remaining_Motion@BounceClass@@QBENXZ in src/m85/src/bounce.cpp (claimed 0x36e70); this unreferenced second copy is removed (dedupe twin1)

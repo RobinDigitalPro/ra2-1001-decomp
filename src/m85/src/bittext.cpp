@@ -302,10 +302,7 @@ bool BitText::Draw_Bold(BitFont * font, Surface * surface, wchar_t const * text,
 }
 
 
-void Create_Font(void)
-{
-	BitFont::Instance = new BitFont("GAME.FNT");
-}
+// level-2 1.001: Create_Font has the same body as ?Load_Font@BitText@@QAEXXZ in src/ra2/unnamed/BitText.cpp (claimed 0x32b50); this unreferenced second copy is removed (dedupe twin1)
 
 
 void Destroy_Font(void)
@@ -314,7 +311,8 @@ void Destroy_Font(void)
 }
 
 
-void __stdcall Release_Font(BitFont * font)
+// level-2 1.001: LINK Release_Font is defined out of line once, as ?Delete_Font@BitText@@QAEXPAVBitFont@@@Z in src/ra2/unnamed/BitText.cpp (claimed 0x32bb0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void __stdcall Release_Font(BitFont * font)
 {
 	delete font;
 	if (font == BitFont::Instance) {

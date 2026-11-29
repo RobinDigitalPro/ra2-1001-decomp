@@ -129,7 +129,8 @@ unsigned short const * XMP_Fetch_Prime_Table(void)
 /// </summary>
 /// <param name="i">The integer value to compare the MP number against.</param>
 /// <returns>bool; Does the MP number equal the integer?</returns>
-bool XMP_Test_Eq_Int(digit const * r, int i, int p)
+// level-2 1.001: LINK XMP_Test_Eq_Int is defined out of line once, as ?XMP_Test_Eq_Int@@YI_NPBKHH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a4140); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool XMP_Test_Eq_Int(digit const * r, int i, int p)
 {
 	return( (*r == (digit)i ) && XMP_Significance(r,p) <= 1 );
 }
@@ -184,7 +185,8 @@ static int _Byte_Precision(unsigned int value)
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-int XMP_DER_Length_Encode(unsigned int length, unsigned char * output)
+// level-2 1.001: LINK XMP_DER_Length_Encode is defined out of line once, as ?XMP_DER_Length_Encode@@YIHKPAE@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a4180); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int XMP_DER_Length_Encode(unsigned int length, unsigned char * output)
 {
 	assert(output != NULL);
 
@@ -403,7 +405,8 @@ unsigned XMP_Encode(unsigned char * to, digit const * from, int precision)
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void XMP_Signed_Decode(digit * result, const unsigned char * from, int frombytes, int precision)
+// level-2 1.001: LINK XMP_Signed_Decode is defined out of line once, as ?XMP_Signed_Decode@@YIXPAKPBEHH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a4450); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void XMP_Signed_Decode(digit * result, const unsigned char * from, int frombytes, int precision)
 {
 	assert(result != NULL);
 	assert(from != NULL);
@@ -453,7 +456,8 @@ void XMP_Signed_Decode(digit * result, const unsigned char * from, int frombytes
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void XMP_Unsigned_Decode(digit * result, const unsigned char * from, int frombytes, int precision)
+// level-2 1.001: LINK XMP_Unsigned_Decode is defined out of line once, as ?XMP_Unsigned_Decode@@YIXPAKPBEHH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a44a0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void XMP_Unsigned_Decode(digit * result, const unsigned char * from, int frombytes, int precision)
 {
 	assert(result != NULL);
 	assert(from != NULL);
@@ -589,7 +593,8 @@ void XMP_Dec(digit * number, int precision)
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void XMP_Neg(digit * number, int precision)
+// level-2 1.001: LINK XMP_Neg is defined out of line once, as ?XMP_Neg@@YIXPAKH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a4540); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void XMP_Neg(digit * number, int precision)
 {
 	assert(number != NULL);
 	assert(precision > 0);
@@ -617,7 +622,8 @@ void XMP_Neg(digit * number, int precision)
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void XMP_Abs(digit * number, int precision)
+// level-2 1.001: LINK XMP_Abs is defined out of line once, as ?XMP_Abs@@YIXPAKH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a4570); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void XMP_Abs(digit * number, int precision)
 {
 	assert(number != NULL);
 	assert(precision > 0);
@@ -820,7 +826,8 @@ void XMP_Shift_Left_Bits(digit * number, int bits, int precision)
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XMP_Rotate_Left(digit * number, bool carry, int precision)
+// level-2 1.001: LINK XMP_Rotate_Left is defined out of line once, as ?XMP_Rotate_Left@@YI_NPAK_NH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a4830); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool XMP_Rotate_Left(digit * number, bool carry, int precision)
 {
 	assert(number != NULL);
 	assert(precision > 0);
@@ -1128,7 +1135,8 @@ bool XMP_Add_Int(digit * result, const digit * left_number, digit right_number, 
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XMP_Sub(digit * result, const digit * left_number, const digit * right_number, bool borrow, int precision)
+// level-2 1.001: LINK XMP_Sub is defined out of line once, as ?XMP_Sub@@YI_NPAKPBK1_NH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a4a50); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool XMP_Sub(digit * result, const digit * left_number, const digit * right_number, bool borrow, int precision)
 {
 	const unsigned short * left_number_ptr = (const unsigned short *)left_number;
 	const unsigned short * right_number_ptr = (const unsigned short *)right_number;
@@ -1305,7 +1313,8 @@ int XMP_Unsigned_Mult_Int(digit * prod, const digit * multiplicand, short multip
  * HISTORY:                                                                                    *
  *   07/02/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-int XMP_Signed_Mult_Int(digit * prod, const digit * multiplicand, signed short multiplier, int precision)
+// level-2 1.001: LINK XMP_Signed_Mult_Int is defined out of line once, as ?XMP_Signed_Mult_Int@@YIHPAKPBKFH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a4d20); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int XMP_Signed_Mult_Int(digit * prod, const digit * multiplicand, signed short multiplier, int precision)
 {
 	if (XMP_Is_Negative(multiplicand, precision)) {
 		digit abs_multiplicand[MAX_UNIT_PRECISION];
@@ -1535,7 +1544,8 @@ int XMP_Unsigned_Div(digit * remainder, digit * quotient, digit const * dividend
  * HISTORY:                                                                                    *
  *   07/02/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void XMP_Signed_Div(digit * remainder, digit * quotient, digit const * dividend, digit const * divisor, int precision)
+// level-2 1.001: LINK XMP_Signed_Div is defined out of line once, as ?XMP_Signed_Div@@YIXPAK0PBK1H@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a5470); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void XMP_Signed_Div(digit * remainder, digit * quotient, digit const * dividend, digit const * divisor, int precision)
 {
 	bool negative = false;
 
@@ -1693,7 +1703,8 @@ int XMP_Reciprocal(digit * quotient, const digit * divisor, int precision)
  * HISTORY:                                                                                    *
  *   07/02/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void XMP_Decode_ASCII(char const * str, digit * mpn, int precision)
+// level-2 1.001: LINK XMP_Decode_ASCII is defined out of line once, as ?XMP_Decode_ASCII@@YIXPBDPAKH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a5af0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void XMP_Decode_ASCII(char const * str, digit * mpn, int precision)
 {
 	/*
 	**	Initialize the multiprecision number to zero. From this point
@@ -2338,7 +2349,8 @@ static inline bool Fermat_Test(const digit * candidate_prime, const unsigned sho
 	return(true);
 }
 
-bool XMP_Fermat_Test(const digit * candidate_prime, unsigned rounds, int precision)
+// level-2 1.001: LINK XMP_Fermat_Test is defined out of line once, as ?XMP_Fermat_Test@@YI_NPBKIH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a68d0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool XMP_Fermat_Test(const digit * candidate_prime, unsigned rounds, int precision)
 {
 	assert(rounds < ARRAY_SIZE(primeTable));
 
@@ -2383,7 +2395,8 @@ bool XMP_Fermat_Test(const digit * candidate_prime, unsigned rounds, int precisi
  * HISTORY:                                                                                    *
  *   07/02/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XMP_Rabin_Miller_Test(Straw & rng, digit const * w, int rounds, int precision)
+// level-2 1.001: LINK XMP_Rabin_Miller_Test is defined out of line once, as ?XMP_Rabin_Miller_Test@@YI_NAAVStraw@@PBKHH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a6a00); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool XMP_Rabin_Miller_Test(Straw & rng, digit const * w, int rounds, int precision)
 {
 	digit wminus1[MAX_UNIT_PRECISION];
 	XMP_Sub_Int(wminus1, w, 1, 0, precision);
@@ -2455,7 +2468,8 @@ bool XMP_Rabin_Miller_Test(Straw & rng, digit const * w, int rounds, int precisi
  * HISTORY:                                                                                    *
  *   07/02/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void XMP_Randomize(digit * result, Straw & rng, int total_bits, int precision)
+// level-2 1.001: LINK XMP_Randomize is defined out of line once, as ?XMP_Randomize@@YIXPAKAAVStraw@@HH@Z in src/ra2/unnamed/TU_5A4120.cpp (claimed 0x1a6d20); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void XMP_Randomize(digit * result, Straw & rng, int total_bits, int precision)
 {
 	assert(XMP_Bits_To_Digits(total_bits) <= MAX_UNIT_PRECISION);
 

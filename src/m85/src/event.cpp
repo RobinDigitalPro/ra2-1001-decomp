@@ -202,19 +202,7 @@ char const * EventClass::EventNames[EventClass::LAST_EVENT] = {
  * HISTORY:                                                                                    *
  *   06/25/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-EventClass::EventClass(int index, SpecialClass data)
-{
-	if (index >= 0) {
-		ID = index;
-		Type = SPECIAL;
-		Data.Options.Data = data;
-		Frame = ::Frame;
-	} else {
-		ID = -1;
-		Type = EMPTY;
-		Frame = ::Frame;
-	}
-}
+// level-2 1.001: EventClass::EventClass has the same body as ??0EventClass@@QAE@HUSpecialClass@@@Z in src/ra2/Event.CPP (claimed 0xb5bc0); this unreferenced second copy is removed (dedupe twin1)
 
 
 /***********************************************************************************************
@@ -347,23 +335,7 @@ inline EventClass::EventClass(int index, unsigned char type)
  * HISTORY:                                                                                    *
  *   05/19/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-EventClass::EventClass(int index, AnimType anim, HousesType owner, Coord const & coord)
-{
-	DebugString("Adding event ANIMATION\n");
-
-	if (index >= 0) {
-		ID = index;
-		Type = ANIMATION;
-		Data.Anim.What = anim;
-		Data.Anim.Owner = owner;
-		Data.Anim.Where = coord;
-		Frame = ::Frame;
-	} else {
-		ID = -1;
-		Type = EMPTY;
-		Frame = ::Frame;
-	}
-}
+// level-2 1.001: EventClass::EventClass has the same body as ??0EventClass@@QAE@HHHABUPoint2D@@@Z in src/ra2/Event.CPP (claimed 0xb5e20); this unreferenced second copy is removed (dedupe twin1)
 
 
 
@@ -500,43 +472,10 @@ EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, B
  * HISTORY:                                                                                    *
  *   05/18/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-EventClass::EventClass(int index, unsigned char type, RTTIType object, Cell const & cell)
-{
-	DebugString("Adding event %s\n", EventNames[type]);
-
-	if (index >= 0) {
-		ID = index;
-		Type = type;
-		Data.Place.Type = object;
-		Data.Place.ID = -1; // RA2: as in YR; 0x4B62F0 matches only so
-		Data.Place.IsNaval = 0; // RA2: as above
-		Data.Place.Where = cell;
-		Frame = ::Frame;
-	} else {
-		ID = -1;
-		Type = EMPTY;
-		Frame = ::Frame;
-	}
-}
+// level-2 1.001: EventClass::EventClass has the same body as ??0EventClass@@QAE@HEW4RTTIType@@ABUCellStruct@@@Z in src/ra2/Event.CPP (claimed 0xb6000); this unreferenced second copy is removed (dedupe twin1)
 
 
-EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, Cell const & cell) // RA2: YR's, at 0x4B6370
-{
-	DebugString("Adding event %s\n", EventNames[type]);
-	if (index >= 0) {
-		ID = index;
-		Type = type;
-		Data.Place.Type = object;
-		Data.Place.ID = id;
-		Data.Place.IsNaval = 0;
-		Data.Place.Where = cell;
-		Frame = ::Frame;
-	} else {
-		ID = -1;
-		Type = EMPTY;
-		Frame = ::Frame;
-	}
-}
+// level-2 1.001: EventClass::EventClass has the same body as ??0EventClass@@QAE@HEW4RTTIType@@HABUCellStruct@@@Z in src/ra2/Event.CPP (claimed 0xb6080); this unreferenced second copy is removed (dedupe twin1)
 
 
 EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, BOOL naval, Cell const & cell) // RA2: YR's, at 0x4B63F0
@@ -603,22 +542,7 @@ EventClass::EventClass(int index, unsigned char type, int id, Cell const & cell)
 /// <summary>
 /// RA2
 /// </summary>
-EventClass::EventClass(int index, unsigned char type, RTTIType object, int id)
-{
-	DebugString("Adding event %s\n", EventNames[type]);
-
-	if (index >= 0) {
-		ID = index;
-		Type = type;
-		Data.Specific.Type = object;
-		Data.Specific.ID = id;
-		Frame = ::Frame;
-	} else {
-		ID = -1;
-		Type = EMPTY;
-		Frame = ::Frame;
-	}
-}
+// level-2 1.001: EventClass::EventClass has the same body as ??0EventClass@@QAE@HEHH@Z in src/ra2/Event.CPP (claimed 0xb6200); this unreferenced second copy is removed (dedupe twin1)
 
 
 EventClass::EventClass(int index, IPXAddressClass & addr, signed char value) // RA2: YR's, at 0x4B6560

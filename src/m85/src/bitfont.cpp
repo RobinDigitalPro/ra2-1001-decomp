@@ -165,12 +165,7 @@ loaded:
 }
 
 
-void BitFont::InternalData::Destroy(void)
-{
-	if (SymbolTable) delete SymbolTable;
-	if (Bitmaps) delete Bitmaps;
-	delete this;
-}
+// level-2 1.001: BitFont::InternalData::Destroy has the same body as ?Free_Font@BitFont@@SIXPAUFontHeader@@@Z in src/ra2/unnamed/BitFont.cpp (claimed 0x31280); this unreferenced second copy is removed (dedupe twin1)
 
 
 
@@ -291,17 +286,7 @@ bool BitFont::Text_Dimensions(wchar_t const * text, int * width, int * height, i
 
 
 
-int BitFont::Bold_String_Pixel_Width(wchar_t const * text, int maxwidth)
-{
-	if (IsBold) {
-		Spacing = 2;
-		Text_Dimensions(text, &maxwidth, 0, maxwidth);
-		Spacing = 1;
-	} else {
-		Text_Dimensions(text, &maxwidth, 0, maxwidth);
-	}
-	return maxwidth;
-}
+// level-2 1.001: BitFont::Bold_String_Pixel_Width has the same body as ?String_Pixel_Width_Bold@BitFont@@QAEHPBGH@Z in src/ra2/unnamed/BitFont.cpp (claimed 0x31570); this unreferenced second copy is removed (dedupe twin1)
 
 
 /*
@@ -354,16 +339,7 @@ int BitFont::Chars_In_Width(wchar_t const * text, int maxwidth, int maxchars, in
 }
 
 
-bool BitFont::Bold_Text_Dimensions(wchar_t const * text, int * width, int * height, int maxwidth)
-{
-	if (IsBold) {
-		Spacing = 2;
-		bool r = Text_Dimensions(text, width, height, maxwidth);
-		Spacing = 1;
-		return r;
-	}
-	return Text_Dimensions(text, width, height, maxwidth);
-}
+// level-2 1.001: BitFont::Bold_Text_Dimensions has the same body as ?String_Pixel_Rect_Bold@BitFont@@QAE_NPBGPAH1H@Z in src/ra2/unnamed/BitFont.cpp (claimed 0x31720); this unreferenced second copy is removed (dedupe twin1)
 
 
 
@@ -535,22 +511,7 @@ unsigned char * BitFont::Char_Data(wchar_t ch)
 /*
 **	Builds the glyph drawn for characters the font lacks: an inverted 'X'.
 */
-void BitFont::Make_Missing_Char(void)
-{
-	MissingChar = malloc(Data->FontHeight * Data->Stride + 2);
-	if (Data) {
-		unsigned char * src = Char_Data(0x58);
-		if (src) {
-			*(unsigned char *)MissingChar = *src++;
-			unsigned char * dst = (unsigned char *)MissingChar + 1;
-			for (unsigned y = 0; y < (unsigned)Data->FontHeight; y++) {
-				for (unsigned x = 0; x < (unsigned)Data->Stride; x++) {
-					*dst++ = ~*src++;
-				}
-			}
-		}
-	}
-}
+// level-2 1.001: BitFont::Make_Missing_Char has the same body as ?Build_Missing_Glyph@BitFont@@QAEXXZ in src/ra2/unnamed/BitFont.cpp (claimed 0x31d80); this unreferenced second copy is removed (dedupe twin1)
 
 
 void * BitFont::Missing_Char(unsigned short * color)
@@ -566,22 +527,7 @@ void * BitFont::Missing_Char(unsigned short * color)
 /*
 **	Gives the ideographic space (U+3000) twice the width of a space.
 */
-void BitFont::Set_Wide_Space(void)
-{
-	if (Data) {
-		LineHeight++;
-		unsigned char * space = 0;
-		int index = Data->SymbolTable[0x20];
-		if (index) space = (unsigned char *)(Data->SymbolDataSize * (index - 1) + Data->Bitmaps);
-		unsigned char * dest = 0;
-		index = Data->SymbolTable[0x3000];
-		if (index) dest = (unsigned char *)(Data->SymbolDataSize * (index - 1) + Data->Bitmaps);
-		if (dest) {
-			if (space) *dest = *space << 1;
-			else *dest = (unsigned char)Data->FontWidth;
-		}
-	}
-}
+// level-2 1.001: BitFont::Set_Wide_Space has the same body as ?Widen_Spaces@BitFont@@QAEXXZ in src/ra2/unnamed/BitFont.cpp (claimed 0x31e60); this unreferenced second copy is removed (dedupe twin1)
 
 
 /*
@@ -646,19 +592,4 @@ int BitFont::Char_Width(wchar_t ch)
 }
 
 
-void BitFont::Reset(void)
-{
-	Data = 0;
-	TabOrigin = 0;
-	Buffer = 0;
-	MissingChar = 0;
-	Color = 0x7FFF;
-	ShadowColor = 0x3555;
-	TabWidth = 0x40;
-	IsBold = true;
-	IsClipped = true;
-	Stride = 1;
-	LineHeight = 1;
-	SetRect((RECT *)&Bounds, 0, 0, 0, 0);
-	Spacing = 1;
-}
+// level-2 1.001: BitFont::Reset has the same body as ?Init@BitFont@@QAEXXZ in src/ra2/unnamed/BitFont.cpp (claimed 0x32070); this unreferenced second copy is removed (dedupe twin1)

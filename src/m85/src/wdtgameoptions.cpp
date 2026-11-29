@@ -47,16 +47,7 @@ bool GameOption::Is_User_Modifiable(rc_ptr<WDTTerritory> const & territory) cons
 /// <param name="territory">The territory the option is described for.</param>
 /// <param name="prefix">The text built up so far.</param>
 /// <returns>Returns with the text so far and the wording of the band.</returns>
-WideWstring RangedGameOption::Get_String(rc_ptr<WDTTerritory> const & territory, WideWstring const & prefix) const // RA2: returns the text so far with the label of the band number appended (0x00728690); the label is completed by the number, loaded as a counted wide text
-{
-	int range = Get_Range(territory); // RA2: as above
-	Wstring label = operator+(Label, Wstring_FromInt(range)); // RA2: as above
-	if (prefix.length() != 0) { // RA2: as above
-		WideWstring separator(L", "); // RA2: as above
-		return(operator+(prefix, separator) + StringTable::LoadString(label.get(), NULL, "C:\\RA2\\WDTGameOptions.cpp", 22)); // RA2: as above
-	}
-	return(WideWstring(StringTable::LoadString(label.get(), NULL, "C:\\RA2\\WDTGameOptions.cpp", 25))); // RA2: as above
-}
+// level-2 1.001: WorldDominationTour::RangedGameOption::Get_String has the same body as ?Describe@ThresholdGameOption@WorldDominationTour@@UBE?AVWideStringClass@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z in src/ra2/WDTGameOptions.cpp (claimed 0x31d250); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>
@@ -66,22 +57,7 @@ WideWstring RangedGameOption::Get_String(rc_ptr<WDTTerritory> const & territory,
 /// </summary>
 /// <param name="value">The setting to classify.</param>
 /// <returns>Returns with the band the value belongs to.</returns>
-int RangedGameOption::In_Range_Of(unsigned int value) const // RA2: const (0x00728770)
-{
-	if (value <= Range0) {
-		return(WDT_GAME_OPT_RANGE_VERY_LOW);
-	}
-	if (value <= Range1) {
-		return(WDT_GAME_OPT_RANGE_LOW);
-	}
-	if (value >= Range3) {
-		return(WDT_GAME_OPT_RANGE_VERY_HIGH);
-	}
-	if (value >= Range2) {
-		return(WDT_GAME_OPT_RANGE_HIGH);
-	}
-	return(WDT_GAME_OPT_RANGE_MIDDLE);
-}
+// level-2 1.001: WorldDominationTour::RangedGameOption::In_Range_Of has the same body as ?Classify_Value@ThresholdGameOption@WorldDominationTour@@QBEHI@Z in src/ra2/WDTGameOptions.cpp (claimed 0x31d330); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>
@@ -163,15 +139,7 @@ int NumberOfPlayersGameOption::Get_Display_Priority(rc_ptr<WDTTerritory> const &
 /// <param name="territory">The territory the option is described for.</param>
 /// <param name="prefix">The text built up so far.</param>
 /// <returns>Returns with the text so far and the wording of the restriction.</returns>
-WideWstring NumberOfPlayersGameOption::Get_String(rc_ptr<WDTTerritory> const & territory, WideWstring const & prefix) const // RA2: returns the text so far with the label of the two or four player restriction appended (0x00728980)
-{
-	Wstring label(territory->NumPlayers == 4 ? "WDT:FourPlayerOnly" : "WDT:TwoPlayerOnly"); // RA2: the labels of the string table
-	if (prefix.length() > 0) { // RA2: as above
-		WideWstring separator(L", "); // RA2: as above
-		return(operator+(prefix, separator) + StringTable::LoadString(label.get(), NULL, "C:\\RA2\\WDTGameOptions.cpp", 104)); // RA2: as above
-	}
-	return(WideWstring(StringTable::LoadString(label.get(), NULL, "C:\\RA2\\WDTGameOptions.cpp", 107))); // RA2: as above
-}
+// level-2 1.001: WorldDominationTour::NumberOfPlayersGameOption::Get_String has the same body as ?Describe@PlayerCountGameOption@WorldDominationTour@@UBE?AVWideStringClass@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z in src/ra2/WDTGameOptions.cpp (claimed 0x31d540); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>

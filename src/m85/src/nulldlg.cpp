@@ -38,56 +38,9 @@ bool Answer_Modem(SerialSettingsType *settings, bool reconnect);
 static char DialString[CWAITSTRBUF_MAX + PhoneEntryClass::PHONE_MAX_NUM - 1];
 SerialSettingsType *DialSettings;
 
-BOOL CALLBACK Select_Serial_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
-{
-	int *retval;
-	int rc = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
-	if (rc == 0) {
-		switch (message) {
-			case WM_COMMAND:
-				retval = (int *)GetWindowLong(window, DWL_USER);
-				if (wparam == 2 || wparam > IDC_DISCONNECT_MESSAGES && wparam <= IDC_SERIAL_NULLMODEM) {
-					*retval = wparam;
-				}
-				break;
+// level-2 1.001: Select_Serial_Dialog_Proc has the same body as ?Serial_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z in src/ra2/NullDlg.CPP (claimed 0x1c6fb0); this unreferenced second copy is removed (dedupe twin1)
 
-			case 0x497:
-				Select_Serial_On_INITDIALOG(window);
-				break;
-		}
-		return(0);
-	}
-	return(rc);
-}
-
-void Select_Serial_On_INITDIALOG(HWND window)
-{
-	HWND handle;
-
-	bool enabled = true;
-	if (Session.SerialDefaults.Port == 0) {
-		enabled = false;
-	} else if (Session.SerialDefaults.IRQ == -1) {
-		enabled = false;
-	} else if (Session.SerialDefaults.Baud == -1 || NullModem.Detect_Port(&Session.SerialDefaults)) {
-		enabled = false;
-	}
-
-	handle = GetDlgItem(window, IDC_SERIAL_DIAL);
-	if (handle) {
-		EnableWindow(handle, enabled);
-	}
-
-	handle = GetDlgItem(window, IDC_SERIAL_ANSWER);
-	if (handle) {
-		EnableWindow(handle, enabled);
-	}
-
-	handle = GetDlgItem(window, IDC_SERIAL_NULLMODEM);
-	if (handle) {
-		EnableWindow(handle, enabled);
-	}
-}
+// level-2 1.001: Select_Serial_On_INITDIALOG has the same body as ?Update_Serial_Buttons@@YIXPAUHWND__@@@Z in src/ra2/NullDlg.CPP (claimed 0x1c7020); this unreferenced second copy is removed (dedupe twin1)
 
 // level-2 1.001: defined in src/ra2/NullDlg.CPP (one definition per function)
 bool Init_Null_Modem( SerialSettingsType *settings );

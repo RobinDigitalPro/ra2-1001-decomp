@@ -234,7 +234,8 @@ void ProgressScreenClass::Set_Row_Width(int width)
 /// <summary>
 /// RA2: the size of the bar: the shape's first frame and a 3-pixel border.
 /// </summary>
-void ProgressScreenClass::Bar_Size(int * width, int * height)
+// level-2 1.001: LINK ProgressScreenClass::Bar_Size is defined out of line once, as ?Shape_Size@ProgressScreenClass@@QAEXAAH0@Z in src/ra2/unnamed/TU_6166B0.cpp (claimed 0x216d00); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ProgressScreenClass::Bar_Size(int * width, int * height)
 {
 	Rect rect = Shape->Get_Rect(0);
 	*width = rect.Width + 6;

@@ -1445,7 +1445,8 @@ bool Blit_Clip(Rect & drect, Rect const & dwindow, Rect & srect, Rect const & sw
  * HISTORY:                                                                                    *
  *   05/19/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XSurface::Prep_For_Blit(Surface & dest, Rect & drect, Surface const & source, Rect & srect, bool & overlapped, void * & dbuffer, void * & sbuffer)
+// level-2 1.001: LINK XSurface::Prep_For_Blit is defined out of line once, as ?Lock_Surfaces@@YI_NAAVSurface@@AAURectangleStruct@@01AA_NAAPAX3@Z in src/ra2/unnamed/TU_75F270.cpp (claimed 0x360ca0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool XSurface::Prep_For_Blit(Surface & dest, Rect & drect, Surface const & source, Rect & srect, bool & overlapped, void * & dbuffer, void * & sbuffer)
 {
 	return(XSurface::Prep_For_Blit(dest, dest.Get_Rect(), drect, source, source.Get_Rect(), srect, overlapped, dbuffer, sbuffer));
 #ifdef NEVER
@@ -1603,7 +1604,8 @@ bool XSurface::Prep_For_Blit(Surface & dest, Rect const & dcliprect, Rect & drec
  * HISTORY:                                                                                    *
  *   05/19/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XSurface::Blit_Plain(Surface & dest, Rect const & destrect, Surface const & source, Rect const & sourcerect)
+// level-2 1.001: LINK XSurface::Blit_Plain is defined out of line once, as ?Blit_Plain@@YI_NAAVSurface@@ABURectangleStruct@@01@Z in src/ra2/unnamed/TU_75F270.cpp (claimed 0x360ea0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool XSurface::Blit_Plain(Surface & dest, Rect const & destrect, Surface const & source, Rect const & sourcerect)
 {
 	if (dest.Bytes_Per_Pixel() == 1) {
 		return(Bit_Blit(dest, destrect, source, sourcerect, BlitPlain<unsigned char>()));
@@ -1633,7 +1635,8 @@ bool XSurface::Blit_Plain(Surface & dest, Rect const & destrect, Surface const &
  * HISTORY:                                                                                    *
  *   05/19/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XSurface::Blit_Trans(Surface & dest, Rect const & destrect, Surface const & source, Rect const & sourcerect)
+// level-2 1.001: LINK XSurface::Blit_Trans is defined out of line once, as ?Blit_Plain@@YI_NAAVSurface@@ABURectangleStruct@@01@Z in src/ra2/unnamed/TU_75F270.cpp (claimed 0x360ea0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool XSurface::Blit_Trans(Surface & dest, Rect const & destrect, Surface const & source, Rect const & sourcerect)
 {
 	if (dest.Bytes_Per_Pixel() == 1) {
 		return(Bit_Blit(dest, destrect, source, sourcerect, BlitTrans<unsigned char>()));
@@ -1781,7 +1784,8 @@ AGAIN:
 /// <param name="rect">The clipping rectangle to test the point against.</param>
 /// <returns>Returns with the CODE_ bits for every edge crossed, or CODE_INSIDE if the
 /// point lies within the rectangle.</returns>
-OutCode Compute_Code(double x, double y, Rect const & rect)
+// level-2 1.001: LINK Compute_Code is defined out of line once, as ?Line_Clip_Code@@YIHABURectangleStruct@@NN@Z in src/ra2/unnamed/TU_75F270.cpp (claimed 0x361230); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline OutCode Compute_Code(double x, double y, Rect const & rect)
 {
 	OutCode code = CODE_INSIDE;
 

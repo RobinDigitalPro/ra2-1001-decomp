@@ -1327,31 +1327,10 @@ DynamicVectorClass<char const *> * Collect_Selected_Names()
 }
 
 // 0x2ec640
-void For_Each_Of_Type(char const * name, TechnoActionFunc action, void const * data)
-{
-    TechnoFilterFunc test = Is_Type_Match;
-    DynamicVectorClass<TechnoClass *> * list;
-    if (SelectAcrossMap) {
-        list = Collect_Technos(test, name);
-    } else {
-        list = Collect_Visible(test, name);
-    }
-    For_Each(*list, action, data);
-    delete list;
-}
+// level-2 1.001: For_Each_Of_Type has the same body as ?For_Each_Of_Type@@YIXPBDP6IXPAVTechnoClass@@H@ZH@Z in src/m85/src/uicmnds.cpp (claimed 0x2ec640); this unreferenced second copy is removed (dedupe twin1)
 
 // 0x2ec7b0
-void Remove_From_Cycle(TechnoClass * techno)
-{
-    if (CycleList) {
-        for (int index = CycleList->Count() - 1; index >= 0; index--) {
-            if ((*CycleList)[index] == techno) {
-                CycleList->Delete(index);
-                break;
-            }
-        }
-    }
-}
+// level-2 1.001: Remove_From_Cycle has the same body as ?Detach_From_Command_List@@YIXPAVAbstractClass@@@Z in src/m85/src/uicmnds.cpp (claimed 0x2ec7b0); this unreferenced second copy is removed (dedupe twin1)
 
 // 0x2ec800
 void Build_Cycle_List()

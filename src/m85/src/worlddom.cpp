@@ -186,7 +186,8 @@ void WorldDominationTour::FactionSelectDialogControl::Update_Hover(HWND window, 
 /// <summary>
 /// Draws the picture of the side the mouse is over.
 /// </summary>
-void WorldDominationTour::FactionSelectDialogControl::Draw(int unused) // RA2: 0x00768940
+// level-2 1.001: LINK WorldDominationTour::FactionSelectDialogControl::Draw is defined out of line once, as ?Draw@FactionSelectDialogControl@WorldDominationTour@@QAEXPAUHWND__@@@Z in src/ra2/WorldDom.cpp (claimed 0x354ae0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void WorldDominationTour::FactionSelectDialogControl::Draw(int unused) // RA2: 0x00768940
 {
 	if (AlternateSurface != NULL && Current != NULL) { // RA2: the picture is blitted to the alternate surface over a black fill of its own rectangle (0x00768940)
 		Rect rect = Current->Get_Rect(); // RA2: as above
@@ -490,11 +491,7 @@ rc_ptr<WDTState> const & __fastcall Current_WDT_State(void) // RA2: 0x00769510
 /// object that the tour screens work through for the logged in player.
 /// </summary>
 /// <param name="state">The tour state to start the campaign from.</param>
-void __fastcall WDT_Store_Current(rc_ptr<WDTState> const & state) // RA2: 0x00769520
-{
-	g_WDTNewState = state;
-	g_WDTNewCampaign = Campaign::Create(g_NickName, CampaignProperties::Create(state)); // RA2: the campaign is created from the state by the counted constructors (0x00769520)
-}
+// level-2 1.001: WDT_Store_Current has the same body as ?Set_Current_State@@YIXABV?$rc_ptr@VWDTState@@@@@Z in src/ra2/WorldDom.cpp (claimed 0x3556c0); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>

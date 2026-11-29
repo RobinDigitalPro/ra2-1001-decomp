@@ -176,45 +176,7 @@ bool MapSelect::Advance_Progression(ScenarioClass * scen, Wstring const & map_na
 /// </summary>
 /// <param name="scenario">The scenario to advance. It is updated with the map chosen.</param>
 /// <returns>bool; Could the map choices be set up?</returns>
-bool MapSelect::Set_Next_Scenario(ScenarioClass * scenario) // RA2: 0x0058F900
-{
-	if (Init(scenario) == false) { // RA2: as above
-		return(false); // RA2: as above
-	}
-
-	ScenarioSaveNameSet = false; // RA2: 0x00A6EBD0; the save name is made again for the next map
-
-	MapStage * stage; // RA2: the stage of the scenario's current map
-	{
-		Wstring name(scenario->ScenarioName); // RA2: the lookup by scenario name takes a Wstring temporary (0x005B08A0)
-		stage = Choices.Find_Stage_By_Scenario(name); // RA2: the stage is found by the scenario's file name
-	}
-
-	DebugString("MapSelect: Stage: %s\n", *(char const * const *)&stage->Get_Stage_Label()); // RA2: the executable reads the label's string pointer in place without calling text(); Wstring's pointer is private and a new accessor in wstring.h unmatches wonline Draw_Player_List
-
-	if (stage->Get_Map_VQ_Name() != NULL) { // RA2: only a stage with a map movie picks the next map
-		Theme.Play_Song(Theme.From_Name("LOADING")); // RA2: the loading theme is played while the choices are worked out
-
-		char const * selected = stage->Get_Selection(0)->Get_Stage_Label().text(); // RA2: the label of the stage's first selection is a char pointer into its Wstring (0x0076E730 text)
-		if (selected != NULL) { // RA2: as above
-			DebugString("Selected %s\n", selected); // RA2: as above
-
-			{
-				Wstring name(selected); // RA2: the label is looked up through a Wstring temporary (0x005B07F0)
-				stage = Choices.Find_Stage_By_Name(name); // RA2: the stage the first selection names
-			}
-
-			Wstring scenario_name(stage->Get_Scenario_Name()); // RA2: a copy of the stage's scenario name
-			if (scenario_name.length() != 0) { // RA2: a stage without a scenario leaves the scenario unchanged
-				scenario->Set_Scenario_Name(scenario_name.get()); // RA2: the next map is the first selection's
-				scenario->Stage = (unsigned short)Choices.Get_Stage_ID(stage); // RA2: as in Advance_Progression
-			}
-		}
-	}
-
-	Deinit(); // RA2: as above
-	return(true); // RA2: as above
-}
+// level-2 1.001: MapSelect::Set_Next_Scenario has the same body as ?Run@MapSelect@@QAE_NPAVScenarioClass@@@Z in src/ra2/MapSel.CPP (claimed 0x18c700); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>
@@ -222,69 +184,7 @@ bool MapSelect::Set_Next_Scenario(ScenarioClass * scenario) // RA2: 0x0058F900
 /// </summary>
 /// <param name="scenario">The scenario whose side and stage select the choices.</param>
 /// <returns>bool; Was everything created?</returns>
-bool MapSelect::Init(ScenarioClass * scenario) // RA2: as above
-{
-	AnimDrawer = NULL; // RA2: as above
-	OverlayDrawer = NULL; // RA2: as above
-	Font = NULL; // RA2: as above
-
-	if (scenario == NULL) { // RA2: as above
-		DebugString("MapSelect: Invalid Scenario pointer!\n"); // RA2: as above
-		return(false); // RA2: as above
-	}
-
-	SideClass * side = Sides[HouseTypes[scenario->PlayerHouse]->Side]; // RA2: the choices belong to the side, not the house
-	if (side == NULL) { // RA2: the side is checked, as in Advance_Progression
-		DebugString("MapSelect: Invalid side!\n"); // RA2: the string is the executable's
-		return(false); // RA2: as above
-	}
-
-	DebugString("MapSelect: Side %s\n", (const char*)side->IniName); // RA2: the side's name, as in Advance_Progression
-
-	if (Choices.Initialize((const char*)side->IniName) == false) { // RA2: the side's name converts to a Wstring temporary that lives for the call
-		Choices.Deinit(); // RA2: as above
-		DebugString("MapSelect: Unable to initialize choices!\n"); // RA2: as above
-		return(false); // RA2: as above
-	}
-
-	MapStage * map_stage = Choices.Find_Stage_By_Scenario(scenario->ScenarioName); // RA2: the stage is found by the scenario's name, not its number
-
-	if (map_stage == NULL) { // RA2: as above
-		DebugString("MapSelect: Invalid stage!\n"); // RA2: as above
-		Deinit(); // RA2: as above
-		return(false); // RA2: as above
-	}
-
-	Font = new MSFont(true); // RA2: no animation or overlay drawers and no click map are made; only the font (0x0058FA20)
-
-	if (Font == NULL) { // RA2: as above
-		DebugString("MapSelect: Unable to create font!\n"); // RA2: as above
-		Deinit(); // RA2: as above
-		return(false); // RA2: as above
-	}
-
-	XOffset = ((HiddenSurface->Get_Width() - 640) / 2); // RA2: as above
-	YOffset = ((HiddenSurface->Get_Height() - 400) / 2); // RA2: as above
-
-	TextRect = *Choices.Get_Text_Rect(); // RA2: as above
-	TextRect.X += XOffset; // RA2: as above
-	TextRect.Y += YOffset; // RA2: as above
-
-	int i = 0; // RA2: as above
-
-	do { // RA2: as above
-		WideWstring description(map_stage->Get_Description()); // RA2: the wrap works on a copy
-		MSPrintAnim::Word_Wrap(description, Font, TextRect.Width); // RA2: the wrapped result is not used; the call pre-wraps a copy of each stage's text
-		i++; // RA2: as above
-		map_stage = Choices.Find_Stage_By_ID((unsigned short)i); // RA2: as above
-	} while (map_stage != NULL); // RA2: a do-while: the first stage is known to exist
-
-	VoiceName = (char const *)NULL; // RA2: Wstring::operator=(char const *) with zero (0x0076DBC0)
-	VoiceTimer = 0; // RA2: as above
-	VoiceHandle = -1; // RA2: as above
-
-	return(true); // RA2: as above
-}
+// level-2 1.001: MapSelect::Init has the same body as ?Init@MapSelect@@QAE_NPAVScenarioClass@@@Z in src/ra2/MapSel.CPP (claimed 0x18c820); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>
@@ -292,25 +192,7 @@ bool MapSelect::Init(ScenarioClass * scenario) // RA2: as above
 /// This routine may be called from a half finished initialization -- whatever was never
 /// created is simply skipped over.
 /// </summary>
-void MapSelect::Deinit(void) // RA2: as above
-{
-	if (Font != NULL) { // RA2: as above
-		delete Font; // RA2: as above
-		Font = NULL; // RA2: as above
-	}
-
-	if (OverlayDrawer != NULL) { // RA2: as above
-		delete OverlayDrawer; // RA2: as above
-		OverlayDrawer = NULL; // RA2: as above
-	}
-
-	if (AnimDrawer != NULL) { // RA2: as above
-		delete AnimDrawer; // RA2: as above
-		AnimDrawer = NULL; // RA2: as above
-	}
-
-	Choices.Deinit(); // RA2: as above
-}
+// level-2 1.001: MapSelect::Deinit has the same body as ?Cleanup@MapSelect@@QAEXXZ in src/ra2/MapSel.CPP (claimed 0x18ca60); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>
@@ -329,16 +211,7 @@ void MapSelect::Process_Idle(void) // RA2: as above
 /// Plays one of the map selection sound effects.
 /// </summary>
 /// <param name="name">Name of the sound effect entry to play.</param>
-void MapSelect::Play_Sound(Wstring const & name) // RA2: the name arrives as a Wstring (0x0058FD00)
-{
-	if (name != NULL) { // RA2: as above
-		MSSfxEntry * sfx = Choices.Find_Sound(name); // RA2: as above
-
-		if (sfx != NULL) { // RA2: as above
-			sfx->Play(); // RA2: as above
-		}
-	}
-}
+// level-2 1.001: MapSelect::Play_Sound has the same body as ?Play_Sound@MapSelect@@QAEXABVCharStringClass@@@Z in src/ra2/MapSel.CPP (claimed 0x18cb00); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>
@@ -346,8 +219,4 @@ void MapSelect::Play_Sound(Wstring const & name) // RA2: the name arrives as a W
 /// </summary>
 /// <param name="name">Name of the voice over sample.</param>
 /// <param name="delay">The delay, in timer ticks.</param>
-void MapSelect::Queue_Voice(Wstring const & name, int delay) // RA2: the name is kept as a Wstring; TibSun stopped a playing voice first, RA2 does not (0x0058FD30)
-{
-	VoiceName = name; // RA2: as above
-	VoiceTimer = delay; // RA2: as above
-}
+// level-2 1.001: MapSelect::Queue_Voice has the same body as ?Queue_Sound@MapSelect@@QAEXABVCharStringClass@@J@Z in src/ra2/MapSel.CPP (claimed 0x18cb30); this unreferenced second copy is removed (dedupe twin1)

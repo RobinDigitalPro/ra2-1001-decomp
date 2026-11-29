@@ -371,7 +371,8 @@ void IonStormClass::Ion_Storm_End(void)
 } // RA2: Ion_Storm_End at 0x51FBB0 has no Scen, DesiredAmbientLight, AmbientLight and 12 more
 
 
-void IonStormClass::Ion_Storm_Stop(void) // RA2: the storm is over (0x51FBD0)
+// level-2 1.001: LINK IonStormClass::Ion_Storm_Stop is defined out of line once, as ?Stop@LightningStormClass@@SIXXZ in src/ra2/Ion.cpp (claimed 0x11f110); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void IonStormClass::Ion_Storm_Stop(void) // RA2: the storm is over (0x51FBD0)
 {
 	if (IsActive) { // RA2: as above
 		IsActive = false; // RA2: as above
@@ -631,21 +632,11 @@ void IonStormClass::Apply_Secondary_Effect(void) // RA2: puts the lighting of a 
 }
 
 
-void IonStormClass::Start_Nuke_Flash(void) // RA2: nuke lighting for 30 frames (0x5208A0)
-{
-	NukeFlashState = 1; // RA2: as above
-	NukeFlashDelay = 30; // RA2: as above
-	NukeFlashStart = Frame; // RA2: as above
-	Scen->AmbientChangeTimer = 1; // RA2: as above
-	Scen->DesiredAmbientLight = Scen->NukeAmbient; // RA2: as above
-	Set_Lighting(Scen->NukeRedTint * 1000 / 100, // RA2: as above
-		Scen->NukeGreenTint * 1000 / 100, // RA2: as above
-		Scen->NukeBlueTint * 1000 / 100, true); // RA2: as above
-	Map.Flag_To_Redraw(GS_REDRAW_TACTICAL); // RA2: as above
-}
+// level-2 1.001: IonStormClass::Start_Nuke_Flash has the same body as ?Flash_Start@LightningStormClass@@SIXXZ in src/ra2/Ion.cpp (claimed 0x11fde0); this unreferenced second copy is removed (dedupe twin1)
 
 
-void IonStormClass::End_Nuke_Flash(void) // RA2: back to the storm light or the scenario light for 15 frames (0x520980)
+// level-2 1.001: LINK IonStormClass::End_Nuke_Flash is defined out of line once, as ?Flash_Fade@LightningStormClass@@SIXXZ in src/ra2/Ion.cpp (claimed 0x11fec0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void IonStormClass::End_Nuke_Flash(void) // RA2: back to the storm light or the scenario light for 15 frames (0x520980)
 {
 	NukeFlashState = 2; // RA2: as above
 	NukeFlashStart = Frame; // RA2: as above
@@ -663,7 +654,8 @@ void IonStormClass::End_Nuke_Flash(void) // RA2: back to the storm light or the 
 }
 
 
-void IonStormClass::Set_Scheme_Lighting(int red, int green, int blue, bool unknown4) // RA2: tints the converters of the color scheme lists (0x520A80)
+// level-2 1.001: LINK IonStormClass::Set_Scheme_Lighting is defined out of line once, as ?Adjust_Scheme_Set_Tints@@YIXHHH_N@Z in src/ra2/Ion.cpp (claimed 0x11ffc0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void IonStormClass::Set_Scheme_Lighting(int red, int green, int blue, bool unknown4) // RA2: tints the converters of the color scheme lists (0x520A80)
 {
 	SchemeListIterator iterator; // RA2: as above
 	for (DynamicVectorClass<ColorScheme *> * list = iterator.Next(); list != NULL; list = iterator.Next()) { // RA2: as above

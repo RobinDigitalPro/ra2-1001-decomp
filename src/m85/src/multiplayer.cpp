@@ -406,13 +406,7 @@ void MultiplayerGameMode::CreateMPTeams(DynamicVectorClass<MultiplayerTeam *> * 
 /// <summary>
 /// Deletes the teams.
 /// </summary>
-void MultiplayerGameMode::DeleteTeams(void) // RA2: 0x005B77E0
-{
-	for (int i = 0; i < MPTeams.Count(); i++) { // RA2: as above
-		delete MPTeams[i]; // RA2: as above
-	}
-	MPTeams.Clear(); // RA2: as above
-}
+// level-2 1.001: MultiplayerGameMode::DeleteTeams has the same body as ?Clear_Teams@MultiplayerGameMode@@QAEXXZ in src/ra2/Multiplayer.cpp (claimed 0x1b4280); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// The scenario's alliances may be changed.
@@ -723,15 +717,7 @@ bool MultiplayerGameMode::vt_entry_70(void) // RA2: 0x005B8420, slot 0x70 of the
 /// The team of the player that has a house (the player's team is -1 for an observer), or -1
 /// when no player has the house.
 /// </summary>
-int MultiplayerGameMode::TeamOfHouse(int house) // RA2: 0x005B8430
-{
-	for (int i = 0; i < Session.Players.Count(); i++) { // RA2: as above
-		if (Session.Players[i]->Slot.HouseIndex == house) { // RA2: as above
-			return(Session.Players[i]->Slot.SpectatorFlag); // RA2: as above
-		}
-	}
-	return(-1); // RA2: as above
-}
+// level-2 1.001: MultiplayerGameMode::TeamOfHouse has the same body as ?Player_Team@MultiplayerGameMode@@QAEHH@Z in src/ra2/Multiplayer.cpp (claimed 0x1b4cc0); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Nothing to do when the game starts.

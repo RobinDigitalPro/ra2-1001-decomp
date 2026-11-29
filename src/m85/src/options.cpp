@@ -120,7 +120,8 @@ inline int __fastcall Hotkey_To_Key(int hotkey) // RA2: not in TibSun, at 0x005D
 /// <summary>
 /// RA2
 /// </summary>
-int __fastcall Key_To_Hotkey(unsigned short key) // RA2: not in TibSun, at 0x005D8800
+// level-2 1.001: LINK Key_To_Hotkey is defined out of line once, as ?Key_To_Hotkey@@YIHH@Z in src/ra2/Options.CPP (claimed 0x1d0e90); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int __fastcall Key_To_Hotkey(unsigned short key) // RA2: not in TibSun, at 0x005D8800
 {
 	int mods = 0;
 	if (key & KN_ALT_BIT) {

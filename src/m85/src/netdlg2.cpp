@@ -390,27 +390,7 @@ bool Net2Init_Network(void) // RA2: as above
  * HISTORY:                                                                                    *
  *   02/14/1995 BR : Created.                                                                  *
  *=============================================================================================*/
-void Net2Shutdown_Network(void) // RA2: as above
-{
-//
-// Note: The thought behind this section of code was that if the program
-// terminates early, without an EventClass::EXIT event, it still needs to
-// tell the other systems that it's gone, so it would send a SIGN_OFF packet.
-// BUT, this causes a sync bug if the systems are running slow and this system
-// is running ahead of the others; it will send the NET_SIGN_OFF >>before<<
-// the other system execute their EventClass::EXIT event, and the other systems
-// will kill the connection at some random Frame # & turn my stuff over to
-// the computer possibly at different times.
-// BRR, 10/29/96
-//
-	Free_Lobby_Entries(); // RA2: no sign-off packet, the lobby entries are freed instead
-	Session.GameName[0] = 0;
-	if (PacketTransport != NULL) { // RA2: as above
-		delete PacketTransport; // RA2: as above
-	}
-	PacketTransport = NULL;
-
-}	/* end of Shutdown_Network */
+// level-2 1.001: Net2Shutdown_Network has the same body as ?Shutdown_Network_5B76A0@@YIXXZ in src/ra2/netdlg2.cpp (claimed 0x1b76a0); this unreferenced second copy is removed (dedupe twin1)	/* end of Shutdown_Network */
 
 
 /// <summary>

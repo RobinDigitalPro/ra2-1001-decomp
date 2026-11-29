@@ -886,7 +886,8 @@ void __fastcall Send_Lobby_Options(bool force, bool now) // RA2: 0x005C3810, RA2
 /// Reminds the guests that the host is about to start the game.
 /// A reminder packet goes to every other player of the lobby over the network layer.
 /// </summary>
-void Send_Start_Reminder(void) // RA2: 0x005C3AE0, TibSun has no such routine
+// level-2 1.001: LINK Send_Start_Reminder is defined out of line once, as ?Send_Lobby_Leave@@YIXXZ in src/ra2/netshare.cpp (claimed 0x1be620); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Send_Start_Reminder(void) // RA2: 0x005C3AE0, TibSun has no such routine
 {
 	GlobalPacketType packet;
 	memset(&packet, 0, sizeof(packet));
@@ -2682,7 +2683,8 @@ int __fastcall Get_Entry_Kind(NodeNameType * entry) // RA2: 0x005C9650, not in T
 	return(entry == LobbyEntries[6] ? 7 : 2); // RA2: as above
 }
 
-NodeNameType * __fastcall Get_Kind_Entry(int kind) // RA2: 0x005C96B0, not in TibSun; the fixed entry of a type (see Get_Entry_Kind), NULL for any other
+// level-2 1.001: LINK Get_Kind_Entry is defined out of line once, as ?Slot_Type_Node@@YIPAVMPPlayerNode@@H@Z in src/ra2/netshare.cpp (claimed 0x1c2fe0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline NodeNameType * __fastcall Get_Kind_Entry(int kind) // RA2: 0x005C96B0, not in TibSun; the fixed entry of a type (see Get_Entry_Kind), NULL for any other
 {
 	if (kind == 2) { // RA2: as above
 		return(LobbyEntries[0]); // RA2: as above
@@ -3821,12 +3823,7 @@ void LBSaveSelections(HWND listbox, Dictionary<WideWstring,bool> & lbdict)
     }
 }
 
-void __fastcall Select_Entry_Kind(HWND dialog, int id, int kind) // RA2: 0x005CC700, not in TibSun; picks the item of a type (see Get_Entry_Kind) in a slot's combo box and seats it
-{
-	NodeNameType * entry = Get_Kind_Entry(kind); // RA2: as above
-	Select_Combo_By_Data(dialog, id, (int)entry); // RA2: as above
-	Change_Slot_Type(dialog, id, (int)entry, 0); // RA2: as above
-}
+// level-2 1.001: Select_Entry_Kind has the same body as ?Select_Slot_Type@@YIXPAUHWND__@@HH@Z in src/ra2/netshare.cpp (claimed 0x1c5050); this unreferenced second copy is removed (dedupe twin1)
 
 void __fastcall Load_Random_Map_Preview(HWND dialog) // RA2: 0x005CC800, not in TibSun; the preview of a random map is read from RandMap.img, any other map's is drawn
 {

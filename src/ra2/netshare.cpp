@@ -719,7 +719,8 @@ unsigned long Compute_CRC(CharStringClass & string)
 }
 
 // 0x5bd780
-unsigned long Compute_CRC(WideStringClass const & string)
+// level-2 1.001: LINK Compute_CRC is defined out of line once, as ?Wstring_Hash@@YIIAAVWideWstring@@@Z in src/m85/src/netshare.cpp (claimed 0x1bd780); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline unsigned long Compute_CRC(WideStringClass const & string)
 {
     unsigned long crc = string.Get_Length();
     for (unsigned i = 0; i < string.Get_Length(); i++) {
@@ -730,7 +731,8 @@ unsigned long Compute_CRC(WideStringClass const & string)
 }
 
 // 0x5bd7d0
-HWND Find_Network_Dialog()
+// level-2 1.001: LINK Find_Network_Dialog is defined out of line once, as ?GameoptWindow@@YIPAUHWND__@@XZ in src/m85/src/netshare.cpp (claimed 0x1bd7d0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline HWND Find_Network_Dialog()
 {
     HWND dialog;
     if ((dialog = Find_Dialog(0xC2)) != NULL) return dialog;
@@ -760,24 +762,7 @@ void Lobby_Add_Message(int color, wchar_t const * format, ...)
 }
 
 // 0x5bd8a0
-void Add_Lobby_Message(int color, wchar_t const * format, ...)
-{
-    wchar_t buffer[1024];
-    memset(buffer, 0, sizeof(buffer));
-    va_list va;
-    va_start(va, format);
-    vswprintf(buffer, format, va);
-
-    if (Current_Dialog()) {
-        HWND dialog = Current_Dialog();
-        HWND list;
-        while ((list = GetDlgItem(dialog, IDC_LOBBY_LIST)) == NULL) {
-            dialog = Previous_Dialog(dialog);
-            if (dialog == NULL) return;
-        }
-        Add_Chat_Text(color, buffer, list);
-    }
-}
+// level-2 1.001: Add_Lobby_Message has the same body as ?SMessagePrintf@@YAXHPBGZZ in src/m85/src/netshare.cpp (claimed 0x1bd8a0); this unreferenced second copy is removed (dedupe twin1)
 
 static wchar_t ChatLine[512];                   // 0xa59a28
 
@@ -875,32 +860,7 @@ void Add_Chat_Text(int color, wchar_t const * text, HWND list)
 
 
 // 0x5bdc90
-int Count_Teams(HouseClass * exclude)
-{
-    int count = 0;
-    for (int i = 0; i < Houses.ActiveCount; i++) {
-        HouseClass * house = Houses[i];
-        if (house != NULL && !house->IsDefeated && house->Field134 && house != exclude) {
-            bool found = false;
-            for (int j = 0; j < Houses.ActiveCount; j++) {
-                if (j != i) {
-                    HouseClass * other = Houses[j];
-                    if (other != NULL && !other->IsDefeated && other->Field134 && other != exclude
-                        && house->Is_Ally(other) && other->Is_Ally(house)) {
-                        if (j > i && !found) {
-                            count++;
-                        }
-                        found = true;
-                    }
-                }
-            }
-            if (!found) {
-                count++;
-            }
-        }
-    }
-    return count;
-}
+// level-2 1.001: Count_Teams has the same body as ?CountAliveTeams@@YIHPAVHouseClass@@@Z in src/m85/src/netshare.cpp (claimed 0x1bdc90); this unreferenced second copy is removed (dedupe twin1)
 
 static BOOL CALLBACK Message_Box_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);
 
@@ -986,7 +946,8 @@ void Show_Game_Mode_Name(HWND dialog, MultiplayerGameMode * mode)
 }
 
 // 0x5bdfc0
-void Show_Scenario_Description(HWND dialog, int scenario)
+// level-2 1.001: LINK Show_Scenario_Description is defined out of line once, as ?Set_Scenario_Item_Text@@YIXPAUHWND__@@H@Z in src/m85/src/netshare.cpp (claimed 0x1bdfc0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Show_Scenario_Description(HWND dialog, int scenario)
 {
     MultiMission * mission = Session.Scenarios[scenario];
     HWND item = GetDlgItem(dialog, IDC_SCENARIO_NAME);
@@ -1011,67 +972,10 @@ MultiplayerGameMode * Current_Game_Mode()
 }
 
 // 0x5be030
-void Update_Game_Mode_Dialog()
-{
-    if (Current_Dialog_ID() == DLG_MAP_SELECTION) {
-        HWND dialog = Current_Dialog();
-        int index = SendDlgItemMessageA(dialog, IDC_GAME_MODE_LIST, LB_GETCURSEL, 0, 0);
-        if (index != -1) {
-            MultiplayerGameMode * mode = (MultiplayerGameMode *)SendDlgItemMessageA(dialog, IDC_GAME_MODE_LIST, LB_GETITEMDATA, index, 0);
-            if (mode != NULL) {
-                mode->Update_Dialog();
-            }
-        }
-    } else if (Session.GameMode != NULL) {
-        Session.GameMode->Update_Dialog();
-    }
-}
+// level-2 1.001: Update_Game_Mode_Dialog has the same body as ?Handle_Mode_Selection@@YIXXZ in src/m85/src/netshare.cpp (claimed 0x1be030); this unreferenced second copy is removed (dedupe twin1)
 
 // 0x5be090
-void Update_Option_Controls(HWND dialog, int init)
-{
-    int unit_count = Session.Options.UnitCount;
-    int credits = Session.Options.Credits;
-    int speed = Session.Options.GameSpeed;
-    if (init) {
-        rc_ptr<WDTTerritory> territory;
-        if (Session.Type == 4 && Session.Field00C == 2) {
-            territory = Conflict_Territory(Session.TerritoryID);
-        }
-        if (territory.Get() != NULL) {
-            EnableWindow(GetDlgItem(dialog, 0x544), FALSE);
-            EnableWindow(GetDlgItem(dialog, 0x6D4), FALSE);
-            if (!(territory->OptionFlags & 0x20000)) {
-                EnableWindow(GetDlgItem(dialog, 0x402), FALSE);
-            }
-            if (!(territory->OptionFlags & 0x8000)) {
-                EnableWindow(GetDlgItem(dialog, 0x54F), FALSE);
-            }
-            if (!(territory->OptionFlags & 0x400)) {
-                EnableWindow(GetDlgItem(dialog, 0x54E), FALSE);
-            }
-            if (!(territory->OptionFlags & 0x20)) {
-                EnableWindow(GetDlgItem(dialog, 0x3E8), FALSE);
-            }
-            if (!(territory->OptionFlags & 0x100)) {
-                EnableWindow(GetDlgItem(dialog, 0x54D), FALSE);
-            }
-        }
-        SendDlgItemMessageA(dialog, 0x529, TBM_SETRANGE, TRUE, MAKELONG(0, 6));
-        SendDlgItemMessageA(dialog, 0x402, TBM_SETRANGE, TRUE, MAKELONG(Rule->MinCredits, Rule->MaxCredits));
-        SendDlgItemMessageA(dialog, 0x402, WM_USER + 0xAB, 0, Rule->CreditStep);
-        SendDlgItemMessageA(dialog, 0x54F, TBM_SETRANGE, TRUE, MAKELONG(Rule->MinUnitCount, Rule->MaxUnitCount));
-    }
-    SendDlgItemMessageA(dialog, 0x529, TBM_SETPOS, TRUE, 6 - speed);
-    SendDlgItemMessageA(dialog, 0x402, TBM_SETPOS, TRUE, credits);
-    SendDlgItemMessageA(dialog, 0x54F, TBM_SETPOS, TRUE, unit_count);
-    int check[2] = {BST_UNCHECKED, BST_CHECKED};
-    SendDlgItemMessageA(dialog, 0x54E, BM_SETCHECK, check[Session.Options.ShortGame], 0);
-    SendDlgItemMessageA(dialog, 0x69A, BM_SETCHECK, check[Session.Options.SuperWeapons], 0);
-    SendDlgItemMessageA(dialog, 0x69D, BM_SETCHECK, check[Session.Options.BuildOffAlly], 0);
-    SendDlgItemMessageA(dialog, 0x3E8, BM_SETCHECK, check[Session.Options.MCVRedeploy], 0);
-    SendDlgItemMessageA(dialog, 0x54D, BM_SETCHECK, check[Session.Options.Crates], 0);
-}
+// level-2 1.001: Update_Option_Controls has the same body as ?Fill_Options_Dialog@@YIXPAUHWND__@@H@Z in src/m85/src/netshare.cpp (claimed 0x1be090); this unreferenced second copy is removed (dedupe twin1)
 
 // Last game options sent (initialised to "unknown").
 static int SentGameSpeed = -1;                  // 0x7d11a4
@@ -1292,7 +1196,8 @@ void Set_Player_Has_Scenario(char const * name, int has_scenario)
 }
 
 // 0x5c0600
-int Session_Max_Players()
+// level-2 1.001: LINK Session_Max_Players is defined out of line once, as ?Get_Lobby_Slot_Limit@@YIHXZ in src/m85/src/netshare.cpp (claimed 0x1c0600); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Session_Max_Players()
 {
     if (Session.Type == 4) {
         if (Is_Tournament_Server() && !Is_Tournament_Game()) {
@@ -1304,7 +1209,8 @@ int Session_Max_Players()
 }
 
 // 0x5c0630
-int Max_Players(int scenario)
+// level-2 1.001: LINK Max_Players is defined out of line once, as ?Get_Scenario_Slot_Limit@@YIHH@Z in src/m85/src/netshare.cpp (claimed 0x1c0630); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Max_Players(int scenario)
 {
     if (scenario == -1) {
         return 8;
@@ -1548,20 +1454,7 @@ bool Set_Scenario(int index)
 }
 
 // 0x5c1550
-void Setup_Network_Game()
-{
-    Scen->ScenarioIndex = Session.Options.Scenario;
-    NetworkEventMode = 0;
-    Session.NumPlayers = Session.Players.ActiveCount;
-    Debug_Printf("Pregame setup for %d players.\n", Session.Players.ActiveCount);
-    Options.GameSpeed = Session.Options.GameSpeed;
-    Session.Version = 2;
-    Special.Bit6 = true;
-    Special.Bit7 = true;
-    Special.IsHarvesterTruce = Session.Options.HarvesterTruce;
-    Special.IsBridgeDestruction = Session.Options.BridgeDestruction;
-    Special.Func_680B10();
-}
+// level-2 1.001: Setup_Network_Game has the same body as ?PregameSetup@@YIXXZ in src/m85/src/netshare.cpp (claimed 0x1c1550); this unreferenced second copy is removed (dedupe twin1)
 
 // Westwood checksum: rotate left by one and add the next (little endian) long.
 // 0xCRC
@@ -1699,14 +1592,7 @@ static wchar_t LobbyWide1[0x20];                // 0xa5a2b4 (meaning unknown)
 static wchar_t LobbyWide2[0x20];                // 0xa5a464 (meaning unknown)
 
 // 0x5c28e0
-void Reset_Game_Slots()
-{
-    Init_Slot_Nodes();
-    Session.Field27F8 = -1;
-    Session.Options.Clear_AI_Players();
-    LobbyWide2[0] = 0;
-    LobbyWide1[0] = 0;
-}
+// level-2 1.001: Reset_Game_Slots has the same body as ?Reset_Slots@@YIXXZ in src/m85/src/netshare.cpp (claimed 0x1c28e0); this unreferenced second copy is removed (dedupe twin1)
 
 // 0x5c2970
 MPPlayerNode * Find_Node(wchar_t const * name)
@@ -1856,7 +1742,8 @@ void Remove_From_Slot(IPXAddressClass & address)
 }
 
 // 0x5c2de0
-int Is_AI_Node(MPPlayerNode * node)
+// level-2 1.001: LINK Is_AI_Node is defined out of line once, as ?Is_AI_Entry@@YI_NPAUNodeNameType@@@Z in src/m85/src/netshare.cpp (claimed 0x1c2de0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Is_AI_Node(MPPlayerNode * node)
 {
     if (node != NULL && (node == EasyAINode || node == MediumAINode || node == HardAINode)) {
         return 1;
@@ -1883,7 +1770,8 @@ int Is_Occupied(MPPlayerNode * node)
 }
 
 // 0x5c2e40
-int AI_Node_Difficulty(MPPlayerNode * node)
+// level-2 1.001: LINK AI_Node_Difficulty is defined out of line once, as ?Get_AI_Difficulty@@YIHPAUNodeNameType@@@Z in src/m85/src/netshare.cpp (claimed 0x1c2e40); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int AI_Node_Difficulty(MPPlayerNode * node)
 {
     int difficulty = -1;
     if (node == EasyAINode) {
@@ -2030,7 +1918,8 @@ void Clear_Accept_States()
 }
 
 // 0x5c30c0
-int Slot_Control_ID(int slot)
+// level-2 1.001: LINK Slot_Control_ID is defined out of line once, as ?Get_Slot_Control_Id@@YIHH@Z in src/m85/src/netshare.cpp (claimed 0x1c30c0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Slot_Control_ID(int slot)
 {
     if (slot == 0) return 0x411;
     if (slot == 1) return 0x412;
@@ -2043,7 +1932,8 @@ int Slot_Control_ID(int slot)
 }
 
 // 0x5c3120
-int Slot_Control_Index(int id)
+// level-2 1.001: LINK Slot_Control_Index is defined out of line once, as ?Control_Slot@@YIHH@Z in src/m85/src/netshare.cpp (claimed 0x1c3120); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Slot_Control_Index(int id)
 {
     if (id == 0x411) return 0;
     if (id == 0x412) return 1;
@@ -2074,7 +1964,8 @@ wchar_t const * Slot_Node_Name(MPPlayerNode * node)
 }
 
 // 0x5c3250
-void Select_Combo_Data(HWND dialog, int id, int data)
+// level-2 1.001: LINK Select_Combo_Data is defined out of line once, as ?Select_Combo_By_Data@@YIXPAUHWND__@@HH@Z in src/m85/src/netshare.cpp (claimed 0x1c3250); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Select_Combo_Data(HWND dialog, int id, int data)
 {
     HWND combo = GetDlgItem(dialog, id);
     ShowWindow(combo, SW_HIDE);
@@ -2195,7 +2086,8 @@ int Slot_Color(int slot)
 }
 
 // 0x5c3d60
-int Slot_Name_Control_ID(int slot)
+// level-2 1.001: LINK Slot_Name_Control_ID is defined out of line once, as ?Slot_Color_Control_Id@@YIHH@Z in src/m85/src/netshare.cpp (claimed 0x1c3d60); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Slot_Name_Control_ID(int slot)
 {
     if (slot == 0) return 0x6D2;
     if (slot == 1) return 0x6D3;
@@ -2208,48 +2100,10 @@ int Slot_Name_Control_ID(int slot)
 }
 
 // 0x5c5140
-void Update_Scenario_Preview(HWND dialog)
-{
-    if (Session.Scenarios[Session.Options.Scenario]->Is_Random_Map()) {
-        delete MapPreview;
-        MapPreview = new MapPreviewClass;
-        MapPreview->Load("RandMap.img");
-        if (MapPreview->Image == NULL) {
-            Update_Map_Preview(dialog);
-        }
-        InvalidateRect(dialog, NULL, FALSE);
-    } else {
-        Update_Map_Preview(dialog);
-    }
-}
+// level-2 1.001: Update_Scenario_Preview has the same body as ?Load_Random_Map_Preview@@YIXPAUHWND__@@@Z in src/m85/src/netshare.cpp (claimed 0x1c5140); this unreferenced second copy is removed (dedupe twin1)
 
 // 0x5c5850
-WideStringClass Get_Name_Text(HWND window)
-{
-    WideStringClass text;
-    Window_Get_Text(window, text);
-    unsigned max = 120;
-    if (!text.Is_ANSI()) {
-        for (max = 0; max < text.Get_Length(); max++) {
-            if (text[max] > 0x100) {
-                break;
-            }
-        }
-        max--;
-        if (max <= 40) {
-            max = 40;
-        }
-    }
-    if (text.Get_Length() > max) {
-        text.Truncate(max);
-        SendMessageA(window, WM_SET_TEXT_WIDE, 0, (LPARAM)(wchar_t *)text);
-    }
-    {
-        WideStringClass characters(L"\n\r");
-        text.Trim_Right(characters);
-    }
-    return text;
-}
+// level-2 1.001: Get_Name_Text has the same body as ?Limit_Name_Text@@YI?AVWideWstring@@PAUHWND__@@@Z in src/m85/src/netshare.cpp (claimed 0x1c5850); this unreferenced second copy is removed (dedupe twin1)
 
 // 0x5c5930
 void Enable_Host_Controls(HWND dialog, bool enable)

@@ -534,7 +534,8 @@ bool MPCooperative::vt_entry_50(void) // RA2: 0x005A38D0
 /// <summary>
 /// Sets the colors of the eight slots to random (-2) and then the colors the players of the session chose.
 /// </summary>
-void MPCooperative::Fill_Player_Colors(void) // RA2: 0x005A3920; the executable expands it in vt_entry_54 and keeps this copy
+// level-2 1.001: LINK MPCooperative::Fill_Player_Colors is defined out of line once, as ?Init_Coop_Player_Colors@@YIXXZ in src/ra2/MPCoop.cpp (claimed 0x1a0650); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void MPCooperative::Fill_Player_Colors(void) // RA2: 0x005A3920; the executable expands it in vt_entry_54 and keeps this copy
 {
 	int i; // RA2: as above
 	for (i = 0; i < 8; i++) { // RA2: as above

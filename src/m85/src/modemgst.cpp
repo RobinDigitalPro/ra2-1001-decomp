@@ -404,7 +404,8 @@ void ModemGuest::SendCurrentMessage(void)
 	}
 }
 
-void ModemGuest::SetHouse(void)
+// level-2 1.001: LINK ModemGuest::SetHouse is defined out of line once, as ?House_Changed@ModemGuestDialogClass@@QAEXXZ in src/ra2/ModemGst.cpp (claimed 0x193dc0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemGuest::SetHouse(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_YOURSIDE);
 	if (handle) {
@@ -438,7 +439,8 @@ void ModemGuest::SetColor(void)
 	}
 }
 
-void ModemGuest::SetName(bool update)
+// level-2 1.001: LINK ModemGuest::SetName is defined out of line once, as ?Name_Changed@ModemGuestDialogClass@@QAEX_N@Z in src/ra2/ModemGst.cpp (claimed 0x193eb0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemGuest::SetName(bool update)
 {
 	wchar_t namebuf[21];
 	HWND handle = GetDlgItem(_Dialog, IDC_NAME);
@@ -582,7 +584,8 @@ void ModemGuest::SetSettings(void)
 	VocClass::PlayGlobal(Rule->OptionsChanged, 1.0f, 0x2000);
 }
 
-void ModemGuest::AcceptOptions(void)
+// level-2 1.001: LINK ModemGuest::AcceptOptions is defined out of line once, as ?Accept@ModemGuestDialogClass@@QAEXXZ in src/ra2/ModemGst.cpp (claimed 0x1942f0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemGuest::AcceptOptions(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDOK);
 	if (handle) {

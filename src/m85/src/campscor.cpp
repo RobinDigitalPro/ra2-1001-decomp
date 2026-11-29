@@ -223,7 +223,8 @@ void CampaignScoreClass::Tally_Scores(void) // RA2: 0x00465D10
 /// <summary>
 /// Orders the session's score table by score, the best first, into CampaignSortedScores.
 /// </summary>
-void Campaign_Score_Sort(void) // RA2: 0x00465EE0
+// level-2 1.001: LINK Campaign_Score_Sort is defined out of line once, as ?Sort_Scores@CampaignScoreClass@@SIXXZ in src/ra2/CampScor.cpp (claimed 0x65b10); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Campaign_Score_Sort(void) // RA2: 0x00465EE0
 {
 	int count = Session.NumScores; // RA2: as above
 	for (int index = 0; index < count; index++) { // RA2: as above
@@ -256,7 +257,8 @@ int __cdecl Campaign_Score_Compare(void const * left, void const * right) // RA2
 /// Marks every row ready, then the first rows not ready.
 /// </summary>
 /// <param name="count">How many rows start as not ready.</param>
-void __fastcall Campaign_Score_Reset_Ready(int count) // RA2: 0x00465F50
+// level-2 1.001: LINK Campaign_Score_Reset_Ready is defined out of line once, as ?Clear_Flags@CampaignScoreClass@@SIXH@Z in src/ra2/CampScor.cpp (claimed 0x65b80); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void __fastcall Campaign_Score_Reset_Ready(int count) // RA2: 0x00465F50
 {
 	memset(ScoreReady, true, sizeof(ScoreReady)); // RA2: as above
 	for (int index = 0; index < count; index++) { // RA2: as above
@@ -495,17 +497,7 @@ int __stdcall Campaign_Score_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 /// game service.
 /// </summary>
 /// <returns>bool; whatever the network service of the game type returns, false for other games.</returns>
-bool Campaign_Score_Service(void) // RA2: 0x00466A20
-{
-	if (Session.Type == GAME_IPX) { // RA2: as above
-		return Net2Callback(); // RA2: the lobby's service of a LAN game
-	}
-	if (Session.Type == GAME_INTERNET) { // RA2: as above
-		return WOL_Wait_Callback(); // RA2: the service of an Internet game
-	}
-	Call_Back(); // RA2: as above
-	return false; // RA2: as above
-}
+// level-2 1.001: Campaign_Score_Service has the same body as ?Func_66670@CampaignScoreClass@@SI_NXZ in src/ra2/CampScor.cpp (claimed 0x66670); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>
@@ -655,7 +647,8 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPlayerScoreType *> sco
 /// <param name="dialog">The dialog that holds the control.</param>
 /// <param name="id">The control's resource id.</param>
 /// <param name="value">The number to show.</param>
-void __fastcall Campaign_End_Score_Set_Number(HWND dialog, int id, int value) // RA2: 0x00467240
+// level-2 1.001: LINK Campaign_End_Score_Set_Number is defined out of line once, as ?Set_Dialog_Number@CampaignScoreClass@@SIXPAUHWND__@@HH@Z in src/ra2/CampScor.cpp (claimed 0x658f0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void __fastcall Campaign_End_Score_Set_Number(HWND dialog, int id, int value) // RA2: 0x00467240
 {
 	wchar_t text[32]; // RA2: as above
 	swprintf(text, L"%d", value); // RA2: as above
@@ -839,7 +832,8 @@ void Campaign_End_Score_Sort(void) // RA2: 0x00467A00
 /// <param name="difficulty">The difficulty, 0 to 2, or -1 when it is not known.</param>
 /// <param name="campaign">The number of the campaign.</param>
 /// <param name="name">The name of the campaign.</param>
-void CampaignEndScoreClass::Presentation(DynamicVectorClass<MPlayerScoreType *> scores, int time, int difficulty, int campaign, wchar_t const * name) // RA2: 0x00467A20
+// level-2 1.001: LINK CampaignEndScoreClass::Presentation is defined out of line once, as ?Presentation@CampaignEndScoreClass@@UAEXV?$DynamicVectorClass@PAUMPScoreRecord@@@@HHHPBG@Z in src/ra2/CampScor.cpp (claimed 0x67650); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void CampaignEndScoreClass::Presentation(DynamicVectorClass<MPlayerScoreType *> scores, int time, int difficulty, int campaign, wchar_t const * name) // RA2: 0x00467A20
 {
 	EndScoreCount = scores.Count(); // RA2: as above
 	wcscpy(EndScoreName, name); // RA2: as above

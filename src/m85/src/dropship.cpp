@@ -112,7 +112,8 @@ static inline int Dropship_Allowable_Index(TechnoTypeClass * ttype)
 /// <param name="ttype">The unit to look up.</param>
 /// <returns>Returns with the index into the allowable unit list, or -1 if the scenario
 /// places no limit on this unit.</returns>
-int DropshipLoadoutClass::Get_Allowable_Index(TechnoTypeClass * ttype)
+// level-2 1.001: LINK DropshipLoadoutClass::Get_Allowable_Index is defined out of line once, as ?Type_Index@DropshipLoadoutClass@@SIHPAVTechnoTypeClass@@@Z in src/ra2/Dropship.cpp (claimed 0xa6860); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int DropshipLoadoutClass::Get_Allowable_Index(TechnoTypeClass * ttype)
 {
 	if (Scen->AllowableUnits.Count()) {
 		for (int i = 0; i < Scen->AllowableUnits.Count(); ++i) {

@@ -101,7 +101,8 @@ void ABuffer::Release_Surface(void)
 /// <param name="value">The alpha value to fill with.</param>
 /// <remarks>The run is not wrapped. The caller must split any fill that would otherwise
 /// run off the end of the buffer.</remarks>
-void ABuffer::Set(unsigned int dst, int size, unsigned short value)
+// level-2 1.001: LINK ABuffer::Set is defined out of line once, as ?Set@ZBuffer@@QAEXIHG@Z in src/m85/src/zbuffer.cpp (claimed 0x361640); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ABuffer::Set(unsigned int dst, int size, unsigned short value)
 {
 	/// Write a single pixel to bring the address up to an int boundary.
 	if ((unsigned int)dst & 2) {

@@ -209,7 +209,8 @@ int PowerClass::Desired_Power_Height(void)
 /// animation so that a tall bar takes its time while a short one settles quickly.
 /// </summary>
 /// <returns>Returns with the delay in game frames before the next pip adjustment.</returns>
-int PowerClass::Update_Delay(void)
+// level-2 1.001: LINK PowerClass::Update_Delay is defined out of line once, as ?Animation_Delay@PowerClass@@QAEHXZ in src/ra2/Power.CPP (claimed 0x214270); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int PowerClass::Update_Delay(void)
 {
 	int desired_pips = Desired_Power_Height();
 
@@ -374,7 +375,8 @@ void PowerClass::Draw_It(bool complete)
 /// This routine trims whichever color band carries more pips than it should, so that the
 /// bar shrinks toward the level the player's power warrants.
 /// </summary>
-void PowerClass::Remove_Pip(void)
+// level-2 1.001: LINK PowerClass::Remove_Pip is defined out of line once, as ?Shrink_Segment@PowerClass@@QAEXXZ in src/ra2/Power.CPP (claimed 0x214730); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void PowerClass::Remove_Pip(void)
 {
 	int green;
 	int red;
@@ -397,7 +399,8 @@ void PowerClass::Remove_Pip(void)
 /// This routine grows whichever color band falls short of the level the player's power
 /// warrants. It is used by the power bar logic to animate the bar one pip at a time.
 /// </summary>
-void PowerClass::Add_Pip(void)
+// level-2 1.001: LINK PowerClass::Add_Pip is defined out of line once, as ?Grow_Segment@PowerClass@@QAEXXZ in src/ra2/Power.CPP (claimed 0x2147a0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void PowerClass::Add_Pip(void)
 {
 	int green;
 	int red;

@@ -257,31 +257,7 @@ bool TriggerTypeClass::Is_Linked_To_Local(int local) const
  * HISTORY:                                                                                    *
  *   07/09/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void TriggerTypeClass::Detach(AbstractClass const * target, bool all)
-{
-	if (LinkedTo != NULL && LinkedTo == target) {
-		LinkedTo = LinkedTo->LinkedTo;
-	}
-
-	TActionClass * taction = FirstAction;
-	while (taction != NULL) {
-		taction->Detach(target);
-		taction = taction->Next;
-	}
-	if (FirstAction == target) {
-		FirstAction = FirstAction->Next;
-	}
-
-	TEventClass * tevent = FirstEvent;
-	while (tevent != NULL) {
-		tevent->Detach(target);
-		tevent = tevent->Next;
-	}
-	if (FirstEvent == target) {
-		FirstEvent = FirstEvent->Next;
-	}
-
-}
+// level-2 1.001: TriggerTypeClass::Detach has the same body as ?Pointer_Expired@TriggerTypeClass@@UAEXPAVAbstractClass@@_N@Z in src/ra2/unnamed/TU_6E2F80.cpp (claimed 0x2e3580); this unreferenced second copy is removed (dedupe twin1)
 
 
 /***********************************************************************************************
@@ -319,15 +295,7 @@ static char const * PersistentName[3] = {
 /// </summary>
 /// <returns>Returns with the persistence type of that name. A name that is not
 /// recognized is taken to mean VOLATILE.</returns>
-PersistentType Persistence_From_Name(char const * name)
-{
-	for (int index = 0; index < ARRAY_SIZE(PersistentName); index++) {
-		if (stricmp(name, PersistentName[index]) == 0) {
-			return(PersistentType(index));
-		}
-	}
-	return(VOLATILE);
-}
+// level-2 1.001: Persistence_From_Name has the same body as ?Quarry_From_Name@@YI?AW4QuarryType@@PBD@Z in src/m85/src/quarry.cpp (claimed 0x219c20); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>

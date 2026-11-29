@@ -134,7 +134,8 @@ unsigned short WWKeyboardClass::Buff_Get(void)
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool WWKeyboardClass::Is_Mouse_Key(unsigned short key)
+// level-2 1.001: LINK WWKeyboardClass::Is_Mouse_Key is defined out of line once, as ?Is_Mouse_Key@WWKeyboardClass@@SI_NG@Z in src/ra2/unnamed/TU_5301B0.cpp (claimed 0x1304f0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool WWKeyboardClass::Is_Mouse_Key(unsigned short key)
 {
 	key &= 0xFF;
 	return(key == VK_LBUTTON || key == VK_MBUTTON || key == VK_RBUTTON);
@@ -311,7 +312,8 @@ bool WWKeyboardClass::Put_Mouse_Message(unsigned short vk_key, int x, int y, boo
 /// RA2: queues a typed character: a wheel key (VK 0x0A) followed by the character's code, which Buff_Get stores in
 /// MouseWheel for To_Char.
 /// </summary>
-bool WWKeyboardClass::Put_Char(char character) // RA2: not in TibSun, at 0x5326A0
+// level-2 1.001: LINK WWKeyboardClass::Put_Char is defined out of line once, as ?Put_Char_Message@WWKeyboardClass@@QAE_ND@Z in src/ra2/unnamed/TU_5301B0.cpp (claimed 0x130900); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool WWKeyboardClass::Put_Char(char character) // RA2: not in TibSun, at 0x5326A0
 {
 	if (IgnoreInput) {
 		return(true);
@@ -419,7 +421,8 @@ char WWKeyboardClass::To_Char(unsigned short key) // RA2: not in TibSun, at 0x53
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-unsigned short WWKeyboardClass::Fetch_Element(void)
+// level-2 1.001: LINK WWKeyboardClass::Fetch_Element is defined out of line once, as ?Fetch_Element@WWKeyboardClass@@QAEGXZ in src/ra2/unnamed/TU_5301B0.cpp (claimed 0x130b40); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline unsigned short WWKeyboardClass::Fetch_Element(void)
 {
 	unsigned short val = 0;
 	if (Head != Tail) {
@@ -547,7 +550,8 @@ bool WWKeyboardClass::Is_Buffer_Empty(void) const
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void WWKeyboardClass::Fill_Buffer_From_System(void)
+// level-2 1.001: LINK WWKeyboardClass::Fill_Buffer_From_System is defined out of line once, as ?Fill_Buffer_From_System@WWKeyboardClass@@QAEXXZ in src/ra2/unnamed/TU_5301B0.cpp (claimed 0x130c20); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void WWKeyboardClass::Fill_Buffer_From_System(void)
 {
 	if (!Is_Buffer_Full()) {
 		Windows_Message_Handler();

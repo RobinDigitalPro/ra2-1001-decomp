@@ -99,19 +99,13 @@ LoadProgressManager * LoadProgressManager::Create(void) // RA2: 0x00535910
 /// <summary>
 /// Releases and deletes the loading screen.
 /// </summary>
-void LoadProgressManager::Destroy(void) // RA2: 0x00535970
-{
-	if (Instance != NULL) { // RA2: nothing to do when the screen was never made
-		Instance->Release(); // RA2: as above
-		delete Instance; // RA2: as above
-	}
-	Instance = NULL; // RA2: as above
-}
+// level-2 1.001: LoadProgressManager::Destroy has the same body as ?Load_Progress_Shutdown@@YIXXZ in src/ra2/LdPrgMgr.cpp (claimed 0x133bd0); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Starts with nothing loaded.
 /// </summary>
-LoadProgressManager::LoadProgressManager(void) // RA2: 0x005359A0
+// level-2 1.001: LINK LoadProgressManager::LoadProgressManager is defined out of line once, as ??0LoadProgressMgr@@QAE@XZ in src/ra2/LdPrgMgr.cpp (claimed 0x133c00); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline LoadProgressManager::LoadProgressManager(void) // RA2: 0x005359A0
 {
 	LoadMix = NULL; // RA2: nothing is loaded yet
 	LoadMessage = NULL; // RA2: as above

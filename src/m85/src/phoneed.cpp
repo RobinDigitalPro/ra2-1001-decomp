@@ -68,7 +68,8 @@ BOOL CALLBACK Edit_Phone_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 /// phone book is written back with the multiplayer settings when the dialog closes.
 /// </summary>
 /// <returns>bool; Was a phone book entry chosen to be dialed?</returns>
-bool PhoneEdit::Dialog(void)
+// level-2 1.001: LINK PhoneEdit::Dialog is defined out of line once, as ?Process@PhoneBookDialogClass@@QAE_NXZ in src/ra2/PhoneEd.cpp (claimed 0x205550); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool PhoneEdit::Dialog(void)
 {
 	_Dialog = OwnerDraw::Begin_Dialog(IDD_SERIAL_PHONE_LIST, (DLGPROC)Phone_Dialog_Proc);
 	if (_Dialog) {
@@ -351,26 +352,7 @@ New phone listing selected.
 /// The chosen entry becomes the current one and its number is placed in the edit box, ready
 /// for the user to dial or amend.
 /// </summary>
-void PhoneEdit::Select(void)
-{
-	HWND handle = GetDlgItem(_Dialog, IDC_PHONE_LIST);
-
-	/*...............................................................
-	Detect a change in the selected item; update CurPhoneIdx, and
-	the edit box buffer.
-	...............................................................*/
-
-	if (handle != 0) {
-		if (ListBox_GetCount(handle) > 0) {
-			Session.CurPhoneIdx = ListBox_GetCurSel(handle);
-			if (Session.CurPhoneIdx > -1) {
-				handle = GetDlgItem(_Dialog, IDC_PHONE_NAME);
-				Edit_SetText(handle, Session.PhoneBook[Session.CurPhoneIdx]->Number);
-				SetFocus(handle);
-			}
-		}
-	}
-}
+// level-2 1.001: PhoneEdit::Select has the same body as ?Selection_Changed@PhoneBookDialogClass@@QAEXXZ in src/ra2/PhoneEd.cpp (claimed 0x205cc0); this unreferenced second copy is removed (dedupe twin1)
 
 
 /*------------------------------------------------------------------
@@ -517,7 +499,8 @@ Delete the current entry
 /// The list box is rebuilt afterward so that the deletion shows up, and the number edit box
 /// is cleared if nothing is left to select.
 /// </summary>
-void PhoneEdit::Delete(void)
+// level-2 1.001: LINK PhoneEdit::Delete is defined out of line once, as ?Delete_Entry@PhoneBookDialogClass@@QAEXXZ in src/ra2/PhoneEd.cpp (claimed 0x206000); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void PhoneEdit::Delete(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_PHONE_LIST);
 	if (handle == 0) {

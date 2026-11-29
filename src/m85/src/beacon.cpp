@@ -410,18 +410,7 @@ bool BeaconManagerClass::Select_Beacon(Coord coord) // RA2: 0x0042E740
 /// <summary>
 /// Stops editing every beacon.
 /// </summary>
-void BeaconManagerClass::Clear_Selection(void) // RA2: 0x0042E830
-{
-	if (AllocatedCount) { // RA2: as above
-		for (int house = 0; house < 8; house++) { // RA2: as above
-			for (int slot = 0; slot < 3; slot++) { // RA2: as above
-				if (Beacons[house][slot]) { // RA2: as above
-					Beacons[house][slot]->IsFlashing = 0; // RA2: as above
-				}
-			}
-		}
-	}
-}
+// level-2 1.001: BeaconManagerClass::Clear_Selection has the same body as ?Unselect_All@BeaconManagerClass@@QAEXXZ in src/ra2/Beacon.CPP (claimed 0x2e7e0); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Finds a beacon within 128 leptons of the position.

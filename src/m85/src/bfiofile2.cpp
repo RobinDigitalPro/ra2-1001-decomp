@@ -150,7 +150,8 @@ bool BinkHandle::Open(char const * name)
 /// <summary>
 /// Closes the movie, its subtitles and the file it was read from.
 /// </summary>
-void BinkHandle::Close(void)
+// level-2 1.001: LINK BinkHandle::Close is defined out of line once, as ??1BinkMovieClass@@QAE@XZ in src/ra2/unnamed/TU_42FD50.cpp (claimed 0x2fde0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void BinkHandle::Close(void)
 {
 	if (Subtitles != NULL) {
 		delete Subtitles;
@@ -366,7 +367,8 @@ void BinkHandle::Redraw(void)
 /// <summary>
 /// Draws the current frame and its subtitle again at the position specified.
 /// </summary>
-void BinkHandle::Redraw_Frame(Surface * surface, int x, int y)
+// level-2 1.001: LINK BinkHandle::Redraw_Frame is defined out of line once, as ?Draw_To@BinkMovieClass@@QAEXPAVSurface@@HH@Z in src/ra2/unnamed/TU_42FD50.cpp (claimed 0x30800); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void BinkHandle::Redraw_Frame(Surface * surface, int x, int y)
 {
 	Erase_Subtitle(surface);
 	void * buffer = surface->Lock(Point2D(0, 0));

@@ -81,14 +81,7 @@ Selection::~Selection(void)
 /// </summary>
 /// <param name="ini">The map database to fetch the voice overs from.</param>
 /// <param name="section">The section that describes the voice overs.</param>
-void Selection::Init_Voices(INIClass & ini, Wstring const & section) // RA2: the INI and the section are the screen's own string types
-{
-	VoicePlayer.Load(ini, section); // RA2: RA2 voice player loads its lists from the section
-	WinningThreshold = ini.Get_Int(section, "WinningThreshold", WinningThreshold);
-	MegaWinningThreshold = ini.Get_Int(section, "MegaWinningThreshold", MegaWinningThreshold);
-	LosingThreshold = ini.Get_Int(section, "LosingThreshold", LosingThreshold);
-	MegaLosingThreshold = ini.Get_Int(section, "MegaLosingThreshold", MegaLosingThreshold);
-}
+// level-2 1.001: WorldDominationTour::Selection::Init_Voices has the same body as ?Load_Voice_Overs@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z in src/ra2/WDTSel.cpp (claimed 0x3227e0); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Creates the sound effect table for the selection screen.
@@ -98,26 +91,7 @@ void Selection::Init_Voices(INIClass & ini, Wstring const & section) // RA2: the
 /// <param name="ini">The map database to fetch the sound list from.</param>
 /// <param name="section">The section that lists the sound effects.</param>
 
-void Selection::Init_Sounds(INIClass & ini, Wstring const & section) // RA2: takes the INI and the section as RA2 string types
-{
-	Wstring value; // RA2: RA2 reads the entries as Wstring values; a "Theme" entry names the music
-	int count = ini.Entry_Count(section);
-	for (int i = 0; i < count; i++) {
-		Wstring entry = ini.Get_Entry(section, i); // RA2: RA2 reads the entries as Wstring values; a "Theme" entry names the music
-		if (entry != 0 && ini.Get_String(section, entry, NULL, value) > 0) { // RA2: as above
-			if (entry == "Theme") { // RA2: the "Theme" entry names the music instead of a sound
-				ThemeName = value; // RA2: as above
-				break;
-			}
-			MSSfxEntry * sfx = new MSSfxEntry(entry, value); // RA2: RA2 reads the entries as Wstring values; a "Theme" entry names the music
-			if (sfx->Get_Name() == 0) { // RA2: as above
-				delete sfx;
-			} else if (sfx != NULL) { // RA2: RA2 reads the entries as Wstring values; a "Theme" entry names the music
-				SfxEntries.Add(sfx); // RA2: as above
-			}
-		}
-	}
-}
+// level-2 1.001: WorldDominationTour::Selection::Init_Sounds has the same body as ?Load_Sounds@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z in src/ra2/WDTSel.cpp (claimed 0x3228d0); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>
@@ -282,7 +256,8 @@ bool Selection::Select_Territory_At(Point2D const & point) // RA2: refreshes the
 }
 
 
-void Selection::Update_Hovered_Territory(Point2D const & point) // RA2: the click map holds territory numbers
+// level-2 1.001: LINK WorldDominationTour::Selection::Update_Hovered_Territory is defined out of line once, as ?Update_Hover@Selection@WorldDominationTour@@QAEXABUPoint2D@@@Z in src/ra2/WDTSel.cpp (claimed 0x3232e0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Selection::Update_Hovered_Territory(Point2D const & point) // RA2: the click map holds territory numbers
 {
 	int id = WorldMap->Territory_At(point); // RA2: the map keeps its territories as counted pointers
 	if (id != HoveredTerritoryID) { // RA2: as above
@@ -478,7 +453,8 @@ bool Selection::Select_Territory(rc_ptr<Territory> const & territory) // RA2: co
 /// <summary>
 /// Removes the target marker animation from every territory on the map.
 /// </summary>
-void Selection::Remove_Target_Anims(void)
+// level-2 1.001: LINK WorldDominationTour::Selection::Remove_Target_Anims is defined out of line once, as ?Clear_Pending@Selection@WorldDominationTour@@QAEXXZ in src/ra2/WDTSel.cpp (claimed 0x323d40); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Selection::Remove_Target_Anims(void)
 {
 	for (TERRITORY_ITER it(WorldMap->Territories, 0); it; ++it) { // RA2: the map keeps its territories as counted pointers
 		MSAnim * anim = (*it)->Remove_Target_Anim(); // RA2: as above
@@ -494,7 +470,8 @@ void Selection::Remove_Target_Anims(void)
 /// <summary>
 /// Removes the target marker animation from every territory on the map.
 /// </summary>
-void Selection::Remove_Target_Anims2(void)
+// level-2 1.001: LINK WorldDominationTour::Selection::Remove_Target_Anims2 is defined out of line once, as ?Clear_Pending@Selection@WorldDominationTour@@QAEXXZ in src/ra2/WDTSel.cpp (claimed 0x323d40); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Selection::Remove_Target_Anims2(void)
 {
 	for (TERRITORY_ITER it(WorldMap.Get()->Territories, 0); it; ++it) { // RA2: the map is reached through the plain getter here: its operator-> expanded inline in the destructor only so (the executable has all of the destructor's calls expanded)
 		MSAnim * anim = (*it)->Remove_Target_Anim(); // RA2: as above
@@ -508,7 +485,8 @@ void Selection::Remove_Target_Anims2(void)
 /// <summary>
 /// Handles the mouse entering the campaign map.
 /// </summary>
-void Selection::On_Map_Enter(void)
+// level-2 1.001: LINK WorldDominationTour::Selection::On_Map_Enter is defined out of line once, as ?Enter_Map@Selection@WorldDominationTour@@QAEXXZ in src/ra2/WDTSel.cpp (claimed 0x323e40); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Selection::On_Map_Enter(void)
 {
 	Play_SFX("MapEnter");
 }
@@ -518,7 +496,8 @@ void Selection::On_Map_Enter(void)
 /// Handles the mouse leaving the campaign map.
 /// This routine drops the territory highlight along with the caption that went with it.
 /// </summary>
-void Selection::On_Map_Leave(void)
+// level-2 1.001: LINK WorldDominationTour::Selection::On_Map_Leave is defined out of line once, as ?Leave_Map@Selection@WorldDominationTour@@QAEXXZ in src/ra2/WDTSel.cpp (claimed 0x323f00); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Selection::On_Map_Leave(void)
 {
 	Play_SFX("MapLeave");
 	HoveredTerritoryID = -1;
@@ -732,7 +711,8 @@ bool Selection::Present_History(int tick_from, int tick_to) // RA2: the voice-ov
 /// This routine drains the keyboard and latches the breakout flag if ESC was pressed.
 /// The presentation routines poll it between animation steps.
 /// </summary>
-void Selection::Check_For_Breakout(void)
+// level-2 1.001: LINK WorldDominationTour::Selection::Check_For_Breakout is defined out of line once, as ?Poll_Input@Selection@WorldDominationTour@@QAEXXZ in src/ra2/WDTSel.cpp (claimed 0x324840); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Selection::Check_For_Breakout(void)
 {
 	Wait_For_Focus();
 	while (Keyboard->Check()) {
@@ -885,7 +865,8 @@ bool __fastcall Selection::Choose_Conflict(rc_ptr<Campaign> const & campaign, in
 /// This routine fades the music out, clears the screen back to the menu backdrop, and
 /// hands the mouse back to the owner draw system.
 /// </summary>
-void Selection::End(void)
+// level-2 1.001: LINK WorldDominationTour::Selection::End is defined out of line once, as ?Stop@Selection@WorldDominationTour@@QAEXXZ in src/ra2/WDTSel.cpp (claimed 0x324df0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Selection::End(void)
 {
 	MouseCursor->Hide_Mouse(); // RA2: RA2 start and end of the screen: input, mouse and theme
 	Theme.Queue_Song((ThemeType)-3); // RA2: as above

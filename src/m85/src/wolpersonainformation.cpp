@@ -168,36 +168,12 @@ void __fastcall WOL_Set_Auto_Login(bool value) // RA2: 0x00738DA0
 /// <summary>
 /// Whether the player's matches add their opponents as buddies: [Ask] AddMatchBuddies of wolinfo.ini, true when the file exists and has no such entry, false without the file.
 /// </summary>
-bool __fastcall WOL_Get_Add_Match_Buddies(void) // RA2: 0x00738EB0
-{
-	CDFileClass file("wolinfo.ini"); // RA2: as above
-	if (!file.Is_Available()) { // RA2: as above
-		return false; // RA2: as above
-	}
-	INIClass ini; // RA2: as above
-	ini.Load(file, false); // RA2: as above
-	file.Close(); // RA2: as above
-	return ini.Get_Bool("Ask", "AddMatchBuddies", true); // RA2: as above, for the other [Ask] entry
-}
+// level-2 1.001: WOL_Get_Add_Match_Buddies has the same body as ?Get_Auto_Login@@YI_NXZ in src/ra2/WOLPersonaInformation.cpp (claimed 0x32d870); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Writes [Ask] AddMatchBuddies of wolinfo.ini, making the file when it is missing.
 /// </summary>
-void __fastcall WOL_Set_Add_Match_Buddies(bool value) // RA2: 0x00738FA0
-{
-	CDFileClass file("wolinfo.ini"); // RA2: as above
-	if (!file.Is_Available()) { // RA2: as above
-		file.Create(); // RA2: as above
-		file.Close(); // RA2: as above
-		file.Open("wolinfo.ini", 1); // RA2: as above
-	}
-	INIClass ini; // RA2: as above
-	if (file.Is_Available()) { // RA2: as above
-		ini.Load(file, false); // RA2: as above
-		ini.Put_Bool("Ask", "AddMatchBuddies", value); // RA2: as above, for the other [Ask] entry
-		ini.Save(file); // RA2: as above
-	}
-}
+// level-2 1.001: WOL_Set_Add_Match_Buddies has the same body as ?Set_Auto_Login@@YIX_N@Z in src/ra2/WOLPersonaInformation.cpp (claimed 0x32d960); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// The persona that logs in automatically: [DefaultPersona] AutoLogin of wolinfo.ini, empty without the file.

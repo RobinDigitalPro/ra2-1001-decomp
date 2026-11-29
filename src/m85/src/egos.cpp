@@ -116,7 +116,8 @@ wchar_t CreditsText[5120]; // RA2: 0x85311C, the current credits line as wide te
  * HISTORY:                                                                                    *
  *    9/9/96 11:53PM ST : Created                                                              *
  *=============================================================================================*/
-EgoClass::EgoClass (int x, int y, unsigned short *text, TextPrintType flags) // RA2: wide text
+// level-2 1.001: LINK EgoClass::EgoClass is defined out of line once, as ??0EgoClass@@QAE@HHPBGH@Z in src/ra2/Egos.CPP (claimed 0xb3330); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline EgoClass::EgoClass (int x, int y, unsigned short *text, TextPrintType flags) // RA2: wide text
 {
 	XPos = x;
 	YPos = y;

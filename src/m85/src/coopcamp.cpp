@@ -94,7 +94,8 @@ char * __fastcall Quoted_Printable_Encode(char const * input) // RA2: 0x0048DEC0
 /// <summary>
 /// Undoes Quoted_Printable_Encode. The result is in a static buffer.
 /// </summary>
-char * __fastcall Quoted_Printable_Decode(char const * input) // RA2: 0x0048DF70
+// level-2 1.001: LINK Quoted_Printable_Decode is defined out of line once, as ?Decode_Name@@YIPADPBD@Z in src/ra2/coopcamp.cpp (claimed 0x8dd50); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline char * __fastcall Quoted_Printable_Decode(char const * input) // RA2: 0x0048DF70
 {
 	char * output = DecodedBuffer; // RA2: the decoded text is made in the buffer at 0x00851570
 	while (*input) { // RA2: as above
@@ -509,28 +510,12 @@ bool CoopCampaignClass::Get_Map_Name(char * * name, int index) // RA2: 0x0048FB4
 /// <summary>
 /// The house and color of the local player.
 /// </summary>
-bool CoopCampaignClass::Get_First_Player_Settings(int * house, int * color) // RA2: 0x0048FB90
-{
-	if (Initialized) { // RA2: as above
-		*house = FirstHouse; // RA2: as above
-		*color = FirstColor; // RA2: as above
-		return(true); // RA2: as above
-	}
-	return(false); // RA2: as above
-}
+// level-2 1.001: CoopCampaignClass::Get_First_Player_Settings has the same body as ?Get_Player1@CoopCampaignClass@@QAE_NPAH0@Z in src/ra2/coopcamp.cpp (claimed 0x8f970); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// The house and color of the partner.
 /// </summary>
-bool CoopCampaignClass::Get_Second_Player_Settings(int * house, int * color) // RA2: 0x0048FBC0
-{
-	if (Initialized) { // RA2: as above
-		*house = SecondHouse; // RA2: as above
-		*color = SecondColor; // RA2: as above
-		return(true); // RA2: as above
-	}
-	return(false); // RA2: as above
-}
+// level-2 1.001: CoopCampaignClass::Get_Second_Player_Settings has the same body as ?Get_Player2@CoopCampaignClass@@QAE_NPAH0@Z in src/ra2/coopcamp.cpp (claimed 0x8f9a0); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Whether coopsave.ini has a section for this pair of players.

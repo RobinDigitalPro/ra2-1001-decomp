@@ -63,7 +63,8 @@
 /// </summary>
 /// <param name="string">The text to convert.</param>
 /// <returns>Returns with the value as a fraction, such that "100%" becomes one.</returns>
-float _Parse_Percentage(const char * string)
+// level-2 1.001: LINK _Parse_Percentage is defined out of line once, as ?Percent_Value@@YINPBD@Z in src/ra2/unnamed/TU_714AB0.cpp (claimed 0x314c80); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline float _Parse_Percentage(const char * string)
 {
 	if (strchr(string, '%')) {
 		return((double)atoi(string) / 100);

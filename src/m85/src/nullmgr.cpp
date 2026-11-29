@@ -990,7 +990,8 @@ bool NullModemClass::Detect_Modem( SerialSettingsType *settings, bool reconnect 
  *   06/02/1995 DRD : Created.                                             *
  *   8/2/96      ST : Win32 support                                        *
  *=========================================================================*/
-DialStatusType NullModemClass::Dial_Modem( char *string, DialMethodType method, bool reconnect )
+// level-2 1.001: LINK NullModemClass::Dial_Modem is defined out of line once, as ?Dial_Modem@NullModemClass@@QAEHPADW4DialMethodType@@_N@Z in src/ra2/NullMgr.CPP (claimed 0x1c99e0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline DialStatusType NullModemClass::Dial_Modem( char *string, DialMethodType method, bool reconnect )
 {
 	/*------------------------------------------------------------------------
 	Dialog variables
@@ -1391,7 +1392,8 @@ DialStatusType NullModemClass::Answer_Modem( bool reconnect )
  * HISTORY:                                                                                    *
  *    8/2/96 12:52PM ST : Documented                                                           *
  *=============================================================================================*/
-int NullModemClass::Abort_Modem( PORT * )
+// level-2 1.001: LINK NullModemClass::Abort_Modem is defined out of line once, as ?Abort_Modem@NullModemClass@@SIHXZ in src/ra2/NullMgr.CPP (claimed 0x1ca440); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int NullModemClass::Abort_Modem( PORT * )
 {
 	/*
 	**	Invoke game callback
@@ -1508,7 +1510,8 @@ int NullModemClass::Abort_Modem( PORT * )
  * HISTORY:                                                                                    *
  *    8/2/96 3:09PM ST : Documented / Win32 support added                                      *
  *=============================================================================================*/
-int NullModemClass::Send_Modem_Command( char const *command, char terminator, char *buffer, int buflen, int delay, int retries )
+// level-2 1.001: LINK NullModemClass::Send_Modem_Command is defined out of line once, as ?Send_Modem_Command@NullModemClass@@QAEHPADD0HHH@Z in src/ra2/NullMgr.CPP (claimed 0x1ca530); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int NullModemClass::Send_Modem_Command( char const *command, char terminator, char *buffer, int buflen, int delay, int retries )
 {
 	return(SerialPort->Send_Command_To_Modem(command, terminator, buffer, buflen, delay, retries, -1));
 }

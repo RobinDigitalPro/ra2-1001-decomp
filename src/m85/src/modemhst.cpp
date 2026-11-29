@@ -633,7 +633,8 @@ void ModemHost::SendCurrentMessage(void)
 	}
 }
 
-void ModemHost::SetHouse(void)
+// level-2 1.001: LINK ModemHost::SetHouse is defined out of line once, as ?Side_Changed@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197820); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetHouse(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_YOURSIDE);
 	if (handle) {
@@ -649,7 +650,8 @@ void ModemHost::SetHouse(void)
 	}
 }
 
-void ModemHost::SetColor(void)
+// level-2 1.001: LINK ModemHost::SetColor is defined out of line once, as ?Color_Changed@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197880); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetColor(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_YOURCOLOR);
 	if (handle) {
@@ -663,7 +665,8 @@ void ModemHost::SetColor(void)
 	}
 }
 
-void ModemHost::SetName(bool update)
+// level-2 1.001: LINK ModemHost::SetName is defined out of line once, as ?Name_Changed@ModemHostDialogClass@@AAEX_N@Z in src/ra2/ModemHst.cpp (claimed 0x1978f0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetName(bool update)
 {
 	wchar_t namebuf[20];
 	HWND handle = GetDlgItem(_Dialog, IDC_NAME);
@@ -701,7 +704,8 @@ void ModemHost::SetOther(const wchar_t * name, int color, int house)
 	Transmit = true;
 }
 
-void ModemHost::SetUnitCount(void)
+// level-2 1.001: LINK ModemHost::SetUnitCount is defined out of line once, as ?Unit_Count_Changed@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197a80); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetUnitCount(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_UNITCOUNT);
 	if (handle) {
@@ -755,7 +759,8 @@ void ModemHost::SetAIDifficulty(void)
 	}
 }
 
-void ModemHost::SetMCVRedeploy(void)
+// level-2 1.001: LINK ModemHost::SetMCVRedeploy is defined out of line once, as ?MCV_Redeploy_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197bb0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetMCVRedeploy(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_REDEPLOY_MCV);
 	if (handle) {
@@ -764,7 +769,8 @@ void ModemHost::SetMCVRedeploy(void)
 	}
 }
 
-void ModemHost::SetBases(void)
+// level-2 1.001: LINK ModemHost::SetBases is defined out of line once, as ?Bases_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197bf0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetBases(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_BASES);
 	if (handle) {
@@ -780,7 +786,8 @@ void ModemHost::SetBases(void)
 	}
 }
 
-void ModemHost::SetGoodies(void)
+// level-2 1.001: LINK ModemHost::SetGoodies is defined out of line once, as ?Crates_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197c60); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetGoodies(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_GOODIES);
 	if (handle) {
@@ -789,7 +796,8 @@ void ModemHost::SetGoodies(void)
 	}
 }
 
-void ModemHost::SetFogOfWar(void)
+// level-2 1.001: LINK ModemHost::SetFogOfWar is defined out of line once, as ?Fog_Of_War_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197ca0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetFogOfWar(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_FOG);
 	if (handle) {
@@ -798,7 +806,8 @@ void ModemHost::SetFogOfWar(void)
 	}
 }
 
-void ModemHost::SetBridgeDestruction(void)
+// level-2 1.001: LINK ModemHost::SetBridgeDestruction is defined out of line once, as ?Bridge_Destruction_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197ce0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetBridgeDestruction(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_BRIDGE_DESTROY);
 	if (handle) {
@@ -807,7 +816,8 @@ void ModemHost::SetBridgeDestruction(void)
 	}
 }
 
-void ModemHost::SetHarvTruce(void)
+// level-2 1.001: LINK ModemHost::SetHarvTruce is defined out of line once, as ?Harvester_Truce_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197d20); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetHarvTruce(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_HARVTRUCE);
 	if (handle) {
@@ -816,7 +826,8 @@ void ModemHost::SetHarvTruce(void)
 	}
 }
 
-void ModemHost::SetShortGame(void)
+// level-2 1.001: LINK ModemHost::SetShortGame is defined out of line once, as ?Short_Game_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197d60); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetShortGame(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_SHORT_GAME);
 	if (handle) {
@@ -832,7 +843,8 @@ void ModemHost::SetShortGame(void)
 	}
 }
 
-void ModemHost::SetSWAllowed(void)
+// level-2 1.001: LINK ModemHost::SetSWAllowed is defined out of line once, as ?Super_Weapons_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197dd0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetSWAllowed(void)
 {
 	HWND handle = GetDlgItem(_Dialog, 0x69a);
 	if (handle) {
@@ -841,7 +853,8 @@ void ModemHost::SetSWAllowed(void)
 	}
 }
 
-void ModemHost::SetBuildOffAlly(void)
+// level-2 1.001: LINK ModemHost::SetBuildOffAlly is defined out of line once, as ?Build_Off_Ally_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197e10); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetBuildOffAlly(void)
 {
 	HWND handle = GetDlgItem(_Dialog, 0x69d);
 	if (handle) {
@@ -850,7 +863,8 @@ void ModemHost::SetBuildOffAlly(void)
 	}
 }
 
-void ModemHost::SetCrapEngineers(void)
+// level-2 1.001: LINK ModemHost::SetCrapEngineers is defined out of line once, as ?Crap_Engineers_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197e50); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::SetCrapEngineers(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MULTI_ENGINEER);
 	if (handle) {
@@ -1218,7 +1232,8 @@ void ModemHost::SendAMessage(const wchar_t * message)
 	}
 }
 
-void ModemHost::DrawMessage(const wchar_t * name, int color, const wchar_t * message)
+// level-2 1.001: LINK ModemHost::DrawMessage is defined out of line once, as ?Display_Message@ModemGuestDialogClass@@QAEXPBGH0@Z in src/ra2/ModemGst.cpp (claimed 0x195310); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void ModemHost::DrawMessage(const wchar_t * name, int color, const wchar_t * message)
 {
 	wchar_t buf[256];
 

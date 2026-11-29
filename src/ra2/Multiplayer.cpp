@@ -899,16 +899,7 @@ int MultiplayerGameMode::Game_Mode_Count()
     return Game_Modes().Count();
 }
 
-MultiplayerGameMode * MultiplayerGameMode::Game_Mode_From_ID(int id)
-{
-    for (int index = 0; index < Game_Mode_Count(); index++) {
-        MultiplayerGameMode * mode = Game_Modes()[index];
-        if (mode->ID == id) {
-            return mode;
-        }
-    }
-    return NULL;
-}
+// level-2 1.001: MultiplayerGameMode::Game_Mode_From_ID has the same body as ?Get@MultiplayerGameMode@@SIPAV1@H@Z in src/m85/src/multiplayer.cpp (claimed 0x1b3af0); this unreferenced second copy is removed (dedupe twin1)
 
 // level-2 1.001: STEERING Game_Mode_Name/Game_Mode_ID are one-line inline accessors (form of the matched
 // YR twins in gibbo101 multiplayer.cpp). Together with the placement-new VectorClass constructor they use

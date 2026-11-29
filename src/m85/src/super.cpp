@@ -158,7 +158,8 @@ Cell const CellAndNeighbors[9] = { // RA2: 0x00ABD7A0, built by the initializer 
  * HISTORY:                                                                                    *
  *   07/28/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-void SuperClass::Detach_Animation() // RA2: drops the animation and its tracker entries (0x0069CA70)
+// level-2 1.001: LINK SuperClass::Detach_Animation is defined out of line once, as ?Remove_Animation@SuperClass@@QAEXXZ in src/ra2/Super.CPP (claimed 0x292110); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void SuperClass::Detach_Animation() // RA2: drops the animation and its tracker entries (0x0069CA70)
 {
 	if (Animation != NULL) { // RA2: as above
 		Animation->Loops = 0; // RA2: as above

@@ -263,25 +263,7 @@ void __cdecl Command_Cheer(void) // RA2: 0x006F5C50
 /// <summary>
 /// Orders the selected objects that can move to scatter.
 /// </summary>
-void __cdecl Command_Scatter(void) // RA2: 0x006F5D10
-{
-	if (CurrentObject.Count() > 0) { // RA2: as above
-		bool agreed = true; // RA2: every selected techno that can move gets the scatter event; the scatter sound plays when all agreed
-		int count = CurrentObject.Count(); // RA2: as above
-		for (int index = 0; index < count; index++) { // RA2: as above
-			ObjectClass * object = CurrentObject[index]; // RA2: as above
-			if (object != NULL && (object->AbstractFlags & 1) && object->Can_Player_Move()) { // RA2: as above
-				agreed = ((TechnoClass *)object)->ClickedEvent(EventClass::SCATTER); // RA2: as above
-				if (!agreed) { // RA2: as above
-					break; // RA2: as above
-				}
-			}
-		}
-		if (agreed) { // RA2: as above
-			VocClass::PlayGlobal(Rule->ScatterSound, 1.0f, 0x2000); // RA2: as above
-		}
-	}
-}
+// level-2 1.001: Command_Scatter has the same body as ?Scatter_Command@@YIXXZ in src/ra2/UICmnds.cpp (claimed 0x2eacf0); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Makes the selected objects the control group, taking them out of any other group first.
@@ -405,19 +387,7 @@ void __fastcall Group_Reselect(int group) // RA2: 0x006F60D0
 /// <summary>
 /// Adds the control group to the selection.
 /// </summary>
-void __fastcall Group_Select_Members(int group) // RA2: 0x006F61F0
-{
-	Cancel_Click_Modes(); // RA2: the same selection loop as Group_Select, without unselecting first and without the radar flash
-	AllowVoice = true; // RA2: as above
-	for (int index = 0; index < Technos.Count(); index++) { // RA2: as above
-		TechnoClass * techno = Technos[index]; // RA2: as above
-		if (techno != NULL && !techno->IsInLimbo && techno->Group == group - 1 && Is_Player_Side(techno) && !techno->IsSelected) { // RA2: as above
-			techno->Select(); // RA2: as above
-			AllowVoice = false; // RA2: as above
-		}
-	}
-	AllowVoice = true; // RA2: as above
-}
+// level-2 1.001: Group_Select_Members has the same body as ?Add_Team_Command@@YIXH@Z in src/ra2/UICmnds.cpp (claimed 0x2eb060); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Sends an alliance event for a house in a multiplayer game that allows changing alliances.
@@ -432,17 +402,7 @@ void __fastcall Send_Ally_Event(unsigned long house) // RA2: 0x006F62D0
 /// <summary>
 /// Asks for an alliance with the owner of the selected object when that owner is another human player.
 /// </summary>
-void __cdecl Command_Ally(void) // RA2: 0x006F6380
-{
-	if (CurrentObject.Count() != 0 && !PlayerPtr->IsDefeated) { // RA2: as above
-		if (CurrentObject[0]->Owner_HouseClass() != PlayerPtr && CurrentObject[0]->Owner_HouseClass()->IsHuman) { // RA2: as above
-			unsigned long owner = CurrentObject[0]->Owner(); // RA2: a defeated player cannot ask; the owner must be another human player (IsHuman at +0x134)
-			if (Session.Type != GAME_NORMAL && !Scen->Special.IsAllianceFixed && Rule->AlliesAllowed) { // RA2: as above
-				OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::ALLY, owner)); // RA2: as above
-			}
-		}
-	}
-}
+// level-2 1.001: Command_Ally has the same body as ?Alliance_Command@@YIXXZ in src/ra2/UICmnds.cpp (claimed 0x2eb1f0); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>
@@ -501,17 +461,7 @@ bool __fastcall Is_Planning_Mode_On(void) // RA2: 0x006F6510
 /// <summary>
 /// Whether every selected object can attack while moving.
 /// </summary>
-bool __fastcall Selection_Can_Attack_Move(void) // RA2: 0x006F6520
-{
-	int count = CurrentObject.Count(); // RA2: vtable slot 275 (offset 1100) of the object, CanAttackOnTheMove
-	for (int index = 0; index < count; index++) { // RA2: as above
-		ObjectClass * object = CurrentObject[index]; // RA2: as above
-		if (object != NULL && object->Is_Techno() && !((TechnoClass *)object)->CanAttackOnTheMove()) { // RA2: as above
-			return false; // RA2: as above
-		}
-	}
-	return true; // RA2: as above
-}
+// level-2 1.001: Selection_Can_Attack_Move has the same body as ?All_Can_Attack_Move@@YI_NXZ in src/ra2/UICmnds.cpp (claimed 0x2eb380); this unreferenced second copy is removed (dedupe twin1)
 
 bool AttackMoveMode; // RA2: 0x00AC1330; the next order the player gives is an attack move
 
@@ -622,7 +572,8 @@ bool SelectAcrossMap; // RA2: 0x00AC133C; a selection by type or state reaches o
 /// <summary>
 /// Puts the message that says what the last selection by type or state covered in the buffer.
 /// </summary>
-void __fastcall Get_Selection_Scope_Text(wchar_t * buffer) // RA2: 0x006F6790
+// level-2 1.001: LINK Get_Selection_Scope_Text is defined out of line once, as ?Selection_Scope_Message@@YIXPAG@Z in src/ra2/UICmnds.cpp (claimed 0x2eb5f0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void __fastcall Get_Selection_Scope_Text(wchar_t * buffer) // RA2: 0x006F6790
 {
 	if (CurrentObject.Count() == 0) { // RA2: as above
 		wcscpy(buffer, StringTable::LoadString("MSG:NothingSelected", NULL, "C:\\RA2\\UICmnds.cpp", 817)); // level-2 1.001: lines 817, 819, 821 (1.006: 898, 900, 902). RA2: MSG:NothingSelected, MSG:SelAcrossMap or MSG:SelAcrossScreen by UICmnds.cpp lines 898, 900 and 902
@@ -667,7 +618,8 @@ void __fastcall Get_Selection_Info_Text(wchar_t * buffer, wchar_t const * name) 
 /// <summary>
 /// Collects every object of the game that passes the test.
 /// </summary>
-TechnoList * __fastcall Collect_Technos(TechnoTest test, int argument) // RA2: 0x006F6930
+// level-2 1.001: LINK Collect_Technos is defined out of line once, as ?Collect_Technos@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@PBX@Z1@Z in src/ra2/UICmnds.cpp (claimed 0x2eb790); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline TechnoList * __fastcall Collect_Technos(TechnoTest test, int argument) // RA2: 0x006F6930
 {
 	TechnoList * list = new TechnoList(0, NULL); // RA2: the same walk as the group functions: the test decides, nothing is skipped here
 	int count = Technos.Count(); // RA2: as above
@@ -718,18 +670,13 @@ TechnoList * Collect_Selected_Technos(void) // RA2: 0x006F6AD0
 /// <summary>
 /// Applies the action to every object of the list.
 /// </summary>
-void __fastcall For_Each_Techno(TechnoList * list, TechnoAction action, int argument) // RA2: 0x006F6B90
-{
-	int count = list->Count(); // RA2: calls the action for each object of the list in order
-	for (int index = 0; index < count; index++) { // RA2: as above
-		action((*list)[index], argument); // RA2: as above
-	}
-}
+// level-2 1.001: For_Each_Techno has the same body as ?For_Each@@YIXAAV?$DynamicVectorClass@PAVTechnoClass@@@@P6IXPAVTechnoClass@@PBX@Z2@Z in src/ra2/UICmnds.cpp (claimed 0x2eb9f0); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Applies the action to every object of the list that passes the test.
 /// </summary>
-void __fastcall For_Each_Techno_If(TechnoList * list, TechnoTest test, TechnoAction action, int test_argument, int argument) // RA2: 0x006F6BC0
+// level-2 1.001: LINK For_Each_Techno_If is defined out of line once, as ?For_Each_If@@YIXAAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@PBX@ZP6IX12@Z22@Z in src/ra2/UICmnds.cpp (claimed 0x2eba20); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void __fastcall For_Each_Techno_If(TechnoList * list, TechnoTest test, TechnoAction action, int test_argument, int argument) // RA2: 0x006F6BC0
 {
 	int count = list->Count(); // RA2: the test runs first, the action only for objects that pass it
 	for (int index = 0; index < count; index++) { // RA2: as above
@@ -743,7 +690,8 @@ void __fastcall For_Each_Techno_If(TechnoList * list, TechnoTest test, TechnoAct
 /// <summary>
 /// Whether every object of the list passes the test.
 /// </summary>
-bool __fastcall All_Technos_Pass(TechnoList * list, TechnoTest test, int argument) // RA2: 0x006F6C10
+// level-2 1.001: LINK All_Technos_Pass is defined out of line once, as ?All_Of@@YI_NAAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@PBX@Z2@Z in src/ra2/UICmnds.cpp (claimed 0x2eba70); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool __fastcall All_Technos_Pass(TechnoList * list, TechnoTest test, int argument) // RA2: 0x006F6C10
 {
 	int count = list->Count(); // RA2: stops at the first object that fails the test
 	for (int index = 0; index < count; index++) { // RA2: as above
@@ -757,16 +705,7 @@ bool __fastcall All_Technos_Pass(TechnoList * list, TechnoTest test, int argumen
 /// <summary>
 /// Whether any object of the list passes the test.
 /// </summary>
-bool __fastcall Any_Techno_Passes(TechnoList * list, TechnoTest test, int argument) // RA2: 0x006F6C50
-{
-	int count = list->Count(); // RA2: stops at the first object that passes the test
-	for (int index = 0; index < count; index++) { // RA2: as above
-		if (test((*list)[index], argument)) { // RA2: as above
-			return true; // RA2: as above
-		}
-	}
-	return false; // RA2: as above
-}
+// level-2 1.001: Any_Techno_Passes has the same body as ?Any_Of@@YI_NAAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@PBX@Z2@Z in src/ra2/UICmnds.cpp (claimed 0x2ebab0); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Finds a name in a list of names; -1 when it is not there.
@@ -916,17 +855,7 @@ void __fastcall Select_Type(char const * name) // RA2: 0x006F71E0
 /// <summary>
 /// Whether the object is of any of the kinds in the list.
 /// </summary>
-bool __fastcall Matches_Any_Name(TechnoClass * techno, DynamicVectorClass<char const *> const & names) // RA2: 0x006F7610
-{
-	int count = names.Count(); // RA2: a loop over the names; the name goes through a local before Is_Type_Named, which the executable needs
-	for (int index = 0; index < count; index++) { // RA2: as above
-		char const * name = names[index]; // RA2: the name goes through a local first
-		if (techno->Is_Type_Named(name)) { // RA2: as above
-			return true; // RA2: as above
-		}
-	}
-	return false; // RA2: as above
-}
+// level-2 1.001: Matches_Any_Name has the same body as ?Has_Type_Name@@YI_NPAVTechnoClass@@PAV?$DynamicVectorClass@PBD@@@Z in src/ra2/UICmnds.cpp (claimed 0x2ec450); this unreferenced second copy is removed (dedupe twin1)
 
 bool TypeSelectKeyHeld; // RA2: 0x00AC133D; the type select key is down (set by Type_Select_Key_Down)
 unsigned long TypeSelectKeyTime; // RA2: 0x00AC1340; timeGetTime when the type select key went down
@@ -944,7 +873,8 @@ bool Is_Type_Select_Key_Held(void) // RA2: 0x006F76B0
 /// <summary>
 /// Collects the type names of the selected objects, each once.
 /// </summary>
-DynamicVectorClass<char const *> * Collect_Selected_Type_Names(void) // RA2: 0x006F76C0
+// level-2 1.001: LINK Collect_Selected_Type_Names is defined out of line once, as ?Collect_Selected_Names@@YIPAV?$DynamicVectorClass@PBD@@XZ in src/ra2/UICmnds.cpp (claimed 0x2ec500); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline DynamicVectorClass<char const *> * Collect_Selected_Type_Names(void) // RA2: 0x006F76C0
 {
 	DynamicVectorClass<char const *> * names = new DynamicVectorClass<char const *>(0, NULL); // RA2: the kind names of the selected objects, each once; Find_Name_Index and Add are expanded here
 	int count = CurrentObject.Count(); // RA2: as above
@@ -1151,7 +1081,8 @@ void __fastcall Select_By_Cost(bool clear)
 /// <summary>
 /// Collects the type names of a list of objects, each once.
 /// </summary>
-DynamicVectorClass<char const *> * __fastcall Collect_Type_Names(TechnoList const & objects) // RA2: 0x006F84A0
+// level-2 1.001: LINK Collect_Type_Names is defined out of line once, as ?Collect_Type_Names@@YIPAV?$DynamicVectorClass@PBD@@PAV?$DynamicVectorClass@PAVTechnoClass@@@@@Z in src/ra2/UICmnds.cpp (claimed 0x2ed2c0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline DynamicVectorClass<char const *> * __fastcall Collect_Type_Names(TechnoList const & objects) // RA2: 0x006F84A0
 {
 	DynamicVectorClass<char const *> * names = new DynamicVectorClass<char const *>(0, NULL); // RA2: the same walk as Collect_Selected_Type_Names over a list the caller gives
 	int count = objects.Count(); // RA2: as above

@@ -147,7 +147,8 @@ public:
 };
 
 // 0x68fe20, the dialog's integer formatting helper.
-void __fastcall STL_Score_Set_Number(HWND dialog, int id, int value)
+// level-2 1.001: LINK STL_Score_Set_Number is defined out of line once, as ?Campaign_Score_Set_Number@@YIXPAUHWND__@@HH@Z in src/m85/src/campscor.cpp (claimed 0x28fe20); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void __fastcall STL_Score_Set_Number(HWND dialog, int id, int value)
 {
     wchar_t text[32];
     swprintf(text, L"%d", value);

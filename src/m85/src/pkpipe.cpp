@@ -99,7 +99,8 @@
  * HISTORY:                                                                                    *
  *   07/07/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void PKPipe::Key(PKey const * key)
+// level-2 1.001: LINK PKPipe::Key is defined out of line once, as ?Key@PKPipe@@QAEXPAVPKey@@@Z in src/ra2/PKPIPE.CPP (claimed 0x207720); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void PKPipe::Key(PKey const * key)
 {
 	if (key == NULL) {
 		Flush();
@@ -226,7 +227,8 @@ int PKPipe::Put(void const * source, int length)
  * HISTORY:                                                                                    *
  *   07/11/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-int PKPipe::Encrypted_Key_Length(void) const
+// level-2 1.001: LINK PKPipe::Encrypted_Key_Length is defined out of line once, as ?Encrypted_Key_Length@PKPipe@@QBEHXZ in src/ra2/PKPIPE.CPP (claimed 0x2078f0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int PKPipe::Encrypted_Key_Length(void) const
 {
 	if (CipherKey == NULL) return(0);
 	return(CipherKey->Block_Count(BLOWFISH_KEY_SIZE) * CipherKey->Crypt_Block_Size());
@@ -250,7 +252,8 @@ int PKPipe::Encrypted_Key_Length(void) const
  * HISTORY:                                                                                    *
  *   07/11/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-int PKPipe::Plain_Key_Length(void) const
+// level-2 1.001: LINK PKPipe::Plain_Key_Length is defined out of line once, as ?Plain_Key_Length@PKPipe@@QBEHXZ in src/ra2/PKPIPE.CPP (claimed 0x207920); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int PKPipe::Plain_Key_Length(void) const
 {
 	if (CipherKey == NULL) return(0);
 	return(CipherKey->Block_Count(BLOWFISH_KEY_SIZE) * CipherKey->Plain_Block_Size());

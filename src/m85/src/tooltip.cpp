@@ -211,7 +211,8 @@ bool ToolTipManager::Add(ToolTip const * tooltip)
 /// <param name="id">Identifier of the tooltip to look for.</param>
 /// <param name="tooltip">Optional destination to copy the tooltip found into.</param>
 /// <returns>bool; Was a tooltip with that identifier registered?</returns>
-bool ToolTipManager::Find(unsigned id, ToolTip * tooltip)
+// level-2 1.001: LINK ToolTipManager::Find is defined out of line once, as ?Get@ToolTipManager@@QAE_NIPAVToolTip@@@Z in src/ra2/ToolTip.cpp (claimed 0x2e0e60); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool ToolTipManager::Find(unsigned id, ToolTip * tooltip)
 {
 	if (!ToolTipIndex.Is_Present(id)) {
 		return(false);
@@ -231,7 +232,8 @@ bool ToolTipManager::Find(unsigned id, ToolTip * tooltip)
 /// </summary>
 /// <param name="xy">The point, in client coordinates, to test the regions against.</param>
 /// <returns>Returns with a pointer to the tooltip found, or NULL if the point is bare.</returns>
-ToolTip const * ToolTipManager::Find_From_Pos(Point2D &xy)
+// level-2 1.001: LINK ToolTipManager::Find_From_Pos is defined out of line once, as ?Find@ToolTipManager@@QAEPBVToolTip@@ABUtagPOINT@@@Z in src/ra2/ToolTip.cpp (claimed 0x2e0fd0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline ToolTip const * ToolTipManager::Find_From_Pos(Point2D &xy)
 {
 	for (int i = 0; i < ToolTips.Count(); i++) {
 		Rect const & region = ToolTips[i]->Region;

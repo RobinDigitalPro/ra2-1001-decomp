@@ -554,7 +554,8 @@ void SerialEdit::Build_Baud_Rate_Listbox(void)
 	}
 }
 
-void SerialEdit::Build_Call_Wait_Listbox(void)
+// level-2 1.001: LINK SerialEdit::Build_Call_Wait_Listbox is defined out of line once, as ?Build_Call_Wait_List@SerialSettingsDialogClass@@AAEXXZ in src/ra2/SerialEd.cpp (claimed 0x264520); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void SerialEdit::Build_Call_Wait_Listbox(void)
 {
 	int index;
 
@@ -592,7 +593,8 @@ void SerialEdit::Build_Init_String_Listbox(void)
 	}
 }
 
-void SerialEdit::Set_Dial_Method(void)
+// level-2 1.001: LINK SerialEdit::Set_Dial_Method is defined out of line once, as ?Update_Dial_Method@SerialSettingsDialogClass@@AAEXXZ in src/ra2/SerialEd.cpp (claimed 0x264660); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void SerialEdit::Set_Dial_Method(void)
 {
 	HWND handle;
 
@@ -607,7 +609,8 @@ void SerialEdit::Set_Dial_Method(void)
 	}
 }
 
-void SerialEdit::Set_String(int id)
+// level-2 1.001: LINK SerialEdit::Set_String is defined out of line once, as ?Show_Custom_Edit@SerialSettingsDialogClass@@AAEXH@Z in src/ra2/SerialEd.cpp (claimed 0x2646d0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void SerialEdit::Set_String(int id)
 {
 	HWND handle = GetDlgItem(_Dialog, id);
 	if (handle) {
@@ -690,7 +693,8 @@ void SerialEdit::Set_Port(void)
 	}
 }
 
-void SerialEdit::Set_Init_String(void)
+// level-2 1.001: LINK SerialEdit::Set_Init_String is defined out of line once, as ?Call_Wait_Edit_Done@SerialSettingsDialogClass@@AAEXXZ in src/ra2/SerialEd.cpp (claimed 0x2648e0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void SerialEdit::Set_Init_String(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_SERIAL_CALLWAITING_EDIT);
 	if (handle) {
