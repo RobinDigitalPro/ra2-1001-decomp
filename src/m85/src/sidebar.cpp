@@ -2505,47 +2505,39 @@ bool SidebarClass::StripClass::Recalc(void)
 		}
 	}
 
-	int const column_id = ID; // level-2 1.001: STEERING
-	Map.Column_Availability(column_id); // level-2 1.001: the expanded Update_Column_Availability (inline twin above)
+	Map.Column_Availability(ID); // level-2 1.001: the expanded Update_Column_Availability (inline twin above)
 
 	if (scroll) {
 		bool got_old = false;
 
 		int pos; // level-2 1.001: one scan position for both searches (the old list, then the new one)
 		for (pos = 0; pos < max_visible; pos++) {
-			BuildType const & entry = unshifted[pos]; // level-2 1.001: STEERING
-			if (entry != BuildType(0, RTTI_NONE)) {
+			if (unshifted[pos] != BuildType(0, RTTI_NONE)) {
 				got_old = true;
 				break;
 			}
 		}
 
-		bool const can_scroll = got_old && BuildableCount != 0; // level-2 1.001: STEERING
-		// A successful first scan leaves pos within the visible range.
-		if (can_scroll) {
+				// A successful first scan leaves pos within the visible range.
+		if (got_old && BuildableCount != 0) {
 			int oldpos = pos; // level-2 1.001: the old position is kept while pos walks the new list
 			bool got_new = false;
 			for (pos = 0; pos < BuildableCount; pos++) {
-				BuildType const & new_entry = Buildables[pos]; // level-2 1.001: STEERING
-				if (new_entry == unshifted[oldpos]) {
+				if (Buildables[pos] == unshifted[oldpos]) {
 					got_new = true;
 					break;
 				}
 			}
 
 			if (got_new) {
-				int const row_shift = (oldpos - pos) / 2; // level-2 1.001: STEERING
-				TopIndex = TopIndex - row_shift; // level-2 1.001: TopIndex counts rows of two
-				int const last_row = (BuildableCount - max_visible) / 2; // level-2 1.001: STEERING
-				// level-2 1.001: STEERING keep the donor clamp expression so VC6 repeats the signed upper bound.
-				TopIndex = MAX(0, MIN(TopIndex, last_row));
+				TopIndex = TopIndex - (oldpos - pos) / 2; // level-2 1.001: TopIndex counts rows of two
+				TopIndex = MAX(0, MIN(TopIndex, (BuildableCount - max_visible) / 2));
 			} else {
 				TopIndex = 0;
 			}
 		} else {
 			TopIndex = 0;
-			GadgetClass & empty_tab = Map.TabButton[ID]; // level-2 1.001: STEERING
-			empty_tab.GadgetClass::Disable(); // level-2 1.001: the strip is empty
+			Map.TabButton[ID].GadgetClass::Disable(); // level-2 1.001: the strip is empty
 		}
 		Map.IsForceCompleteRedraw = true; // level-2 1.001
 	}
@@ -2818,7 +2810,7 @@ int SidebarClass::StripClass::SelectClass::Action(unsigned flags, KeyNumType & k
 					OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::PRODUCE, Strip->Buildables[index].BuildableType, Strip->Buildables[index].BuildableID, naval));
 					Strip->Buildables[index].Unknown_10 = 1;
 					Strip->Buildables[index].Progress.Set_Stage(Strip->Get_Progress(index));
-					Strip->Buildables[index].Progress.Set_Rate(factory->Build_Rate() + 1); // level-2 1.001: STEERING use the rate directly to preserve the following sidebar code generation
+					Strip->Buildables[index].Progress.Set_Rate(factory->Build_Rate() + 1);
 					Strip->Flag_To_Redraw();
 					Map.IsForceCompleteRedraw = true;
 				}

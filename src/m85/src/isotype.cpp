@@ -1718,13 +1718,10 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 					unsigned short * shortp = (unsigned short *)&((char *)_iso_row_offsets)[loop_pos];
 					int base = *lut;
 					int startcol = first_col;
-					// level-2 1.001: STEERING while instead of do-while: identical loop code, but the form moves VC6's symbol-chunk
-					// numbering (C2 R13) so height * set->Height and the alpha end check get 1.001's operand order
-					while (col < ISO_DRAW_WIDTH) {
+					// level-2 1.001: count-sensitive loop form: a do-while here costs 631 bytes in Draw_Tile (C2 R13 symbol-chunk numbering).
+					for (; col < ISO_DRAW_WIDTH; ++col, --startcol) {
 						_iso_start_cols[cell_offset + col] = max(0, startcol);
 						*shortp++ = (unsigned short)(base + max(0, col - first_col));
-						++col;
-						--startcol;
 					}
 				}
 				{

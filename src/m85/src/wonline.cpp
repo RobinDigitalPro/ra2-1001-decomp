@@ -11518,8 +11518,7 @@ int __fastcall Run_Online_Menu(bool first_time) // level-2 1.001: 0x007474E0, th
 				return 0;
 			}
 			case 5: {
-				// level-2 1.001: STEERING keep the name temporary alive through guest cleanup.
-				Wstring const &name = Wstring((char *)buddy.name);
+				Wstring name((char *)buddy.name);
 				if (!Find_Channel(name, g_GameChannelList, game)) {
 					// level-2 1.001: STEERING bind the retry result for the original boolean materialization.
 					bool const & found = Request_Buddy_Game_List() ? Find_Channel(name, g_GameChannelList, game) : false;

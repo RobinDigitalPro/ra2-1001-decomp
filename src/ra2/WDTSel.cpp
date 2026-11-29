@@ -755,7 +755,7 @@ template class VectorClass<MSSfxEntry *>;
 
 using namespace WorldDominationTour;
 
-// level-2 1.001: STEERING share the source coordinate and filename lookup used by both buttons.
+// level-2 1.001: the source coordinate and filename lookup shared by both buttons (the same file-local helper shape as gibbo101/meastes Load_Selection_Text, wdtsel.cpp); writing Fetch_String inline at both sites costs 656 bytes in Selection::Selection.
 static inline WideStringClass Selection_Text(char const * label, int line)
 {
     return WideStringClass(Fetch_String(label, NULL, "C:\\RA2\\WDTSel.cpp", line));
@@ -1011,9 +1011,8 @@ void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, boo
     TerritoryCursor & territories = region.Cursor;
     for (TerritoryCursor & cursor = territories; cursor.Is_Valid(); ++cursor) {
         rc_ptr<Territory> & current = *cursor;
-        WorldDominationTour::State * previous = State.Get(); // level-2 1.001: STEERING capture the previous state before the territory ID.
         int id = current->ID;
-        int oldowner = previous->Get_Owner(id);
+        int oldowner = State->Get_Owner(id);
         int owner = state->Get_Owner(id);
         if (owner != oldowner) {
             Poll_Input();
@@ -1048,16 +1047,13 @@ void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, boo
     AnimCursor & zoomcursor = zoom_iterator; // level-2 1.001: STEERING use the cursor reference for playback virtual dispatch.
     AnimCursor target_iterator(targets); // level-2 1.001: STEERING share the target cursor between entry and continuation.
     AnimCursor & target = target_iterator; // level-2 1.001: STEERING use reference dispatch for the continuation test.
-    if (target.Is_Valid()) { // level-2 1.001: STEERING entry test through the cursor reference: VC6 folds the freshly stored vptr into call [vtable+4] (meastes 1.006 form, no member pointer).
-        do {
+    while (target.Is_Valid()) {
+        {
             Poll_Input();
             if (zoomcursor.Is_Valid()) {
                 if (Aborted) {
                     // level-2 1.001: STEERING retain the explicit cancellation null check.
-                    MSAnim * anim = *zoomcursor;
-                    if (anim != NULL) {
-                        delete anim;
-                    }
+                    delete *zoomcursor;
                 } else {
                     {
                         // level-2 1.001: STEERING expand Play_Sound here to preserve its cursor constructor call.
@@ -1078,7 +1074,7 @@ void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, boo
             }
             Add_Anim(*target);
             ++target;
-        } while (target.Is_Valid()); // level-2 1.001: STEERING recheck the advanced cursor by reference.
+        }
     }
     State = state;
 }

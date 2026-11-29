@@ -220,3 +220,17 @@ Audit of 94 STEERING lines outside the excluded files; one sequential canonical 
 - mapgen 1286: the label describes the plain form; adding max_index costs 2710.
 - particle 486: the code is identical to the shared step.
 - reinf 874: empty label.
+
+## 2026-11-30 Steering audit, part 2 (agent steer2; full table docs/level2/compare/steering_audit_steer2_20261130.json)
+## 2026-11-30 critical STEERING audit, second file set (Claude agent steer2)
+Scope: WDTSel.cpp, sidebar.cpp, wonline.cpp, building.cpp, bullet.cpp, isotype.cpp (59 lines; srfcache/stats/xsurface have none). One compile per test; every claim of each TU stays exact with an unchanged symbol set; the NEAR_EQUAL values are unchanged. Per-line data: claude_agents/steer2/result/audit.json.
+- REMOVED as obsolete (14): WDTSel Show_State `previous` capture, the explicit cancellation null check (`delete *zoomcursor;`), and the `if (...) do {} while` entry/recheck pair (now a plain `while`); sidebar Recalc `column_id`, `entry`, `can_scroll`, `new_entry`, `row_shift`, `last_row` plus the clamp comment, `empty_tab`, and SelectClass::Action's Set_Rate label (a named rate local is also exact); wonline Run_Online_Menu `Wstring const &name = Wstring(...)` (now `Wstring name(...)`).
+- NATURAL replacement / relabel (2): WDTSel Selection_Text is the gibbo101/meastes Load_Selection_Text helper shape (inline Fetch_String costs 656); isotype Draw_Tile's `while` is now a `for (; col < W; ++col, --startcol)` loop (same 1459; do-while 2090, count-sensitive R13).
+- KEPT, with the measured cost of the plain form:
+  - WDTSel Selection::Selection colour helpers 656 (casts and the wingdi macro form give the same 656; probably count-sensitive). Show_State (NEAR_EQUAL 12): TargetArtFile 501 plus a lost ??1CDFileClass COMDAT, TargetTerritoryRange 1047-1197, Target_Territory 1034, member-pointer accessors 1199-1241, reference cursors 401/497, Play_Sound expansion 54.
+  - OPEN CONFLICT: TargetSoundRange and TargetTerritoryRange use `#pragma auto_inline(off)`, which the AGENTS rule 20 clarification lists as rejected. Also, the wrapper constructor's call binds to 0x724f30 (the VectorCursor ctor) only by address, so Show_State cannot become a claim in this form.
+  - sidebar: the Column_Availability twin 1235 (L84); the Draw_It print styles and `onhold` cost 22 each, and also 22 with all four removed (COUNT-SENSITIVE); abandon object_type/object_id 1115; the declaration position of `choice` costs 4 (order-sensitive).
+  - wonline: Pick_Lobby placement 4 (0x3384e0); profile assignment 3 vs 1 (COUNT-SENSITIVE); leave expansion 1369; `found` reference 273; independent event ifs (else-if chain moves 0x34e810 by 4, count-type); `goto guest_done` 34; Set_Buddy_Refresh_Enabled 1337.
+  - building: Exit_Object facing 3126; nav, exitcellcoord and refinery each give exactly 3160 (threshold or COUNT-SENSITIVE flip; exitcellcoord also loses claim 0x518c0). Mission_Missile: heading_y (binding mismatch, 0 bytes), horizontal copy 1970, Yaw_Direction 10.
+  - bullet: Magnitude 16, the speed limit 4228 plus three lost out-of-line COMDATs, the planar copy 1929/2468. RA2_VELOCITY_PLANAR is gibbo's constructor; it stays gated for queue.cpp Print_CRCs.
+  - isotype: the image read-back costs 4087.
