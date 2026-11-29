@@ -244,3 +244,5 @@ Statements that VC6 deletes without emitting code, accepted as kind 1 for now, t
 (keep, replace by a natural form, or reclassify):
 - OwnerDraw::Adjust_Control_Position 0x1e1760 (ownrdraw.cpp): `if (kind == 0x102) { x += 0; }` gives the final height compare 1.001's operand order (meastes ab17dba form; agent own12). A NOP is not an alternative: it adds a byte and inline asm changes the whole function.
 - Same family, accepted earlier: the dead `= 0` / `= NULL` inits of GUIDE L77 and the redundant `continue` of L79 (Split_Region); see REMATCH.md.
+- SurfaceCacheClass::CachePCX 0x281d00: 9 bytes, reload-order tie of this/bpp at the bpp==2 join (C2 rule R2); 16 variants flat (agent small2, 2026-11-29).
+- WorldDominationTour::Selection::Show_State 0x323340: 12 bytes, scratch-register pick for `state` (+0xf5) and a commutative add (+0x1b7) (agent small2, 2026-11-29).

@@ -42,17 +42,8 @@
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch56_RESIDUES.md; W/analysis/level2/aistation_up/batch56_out/result/residue_classes.json (batch 56, job c4d44fe7); 2026-11-28 Claude agent gib4: body already equals gibbo; one swapped reload pair at +0x1da (this/bpp), codegen only; YR has an 8-byte larger frame; 12 variants flat",
-   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)"
-  },
-  {
-   "rva": "0x2ee430",
-   "symbol": "Read_Text_File",
-   "tu": "strtable.cpp",
-   "diff_bytes": 6,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch64_target_08_*.md (batch 64, job 58776dd1): all six residual bytes belong to one instruction scheduling swap; 14 calls, eight jump targets and the selector table exact; 2026-11-28 Claude agent mst3: one `mov bl,al` scheduling swap; ~40 forms flat; meastes while form costs 240",
-   "meaning": "functionally equivalent: one scheduling swap of independent instructions (codegen only); fix in the end phase with the complete file linked"
+   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)",
+   "note_20261129": "9 = reload-order tie of this/bpp at the bpp==2 join (C2 rule R2); 16 variants flat; count-type, end phase (agent small2)"
   },
   {
    "rva": "0x480f0",
@@ -93,7 +84,8 @@
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch72_*.md and classification.json (batch 72, job 7c09a082): every differing region aligned and labelled CODEGEN_ONLY (register, scheduling, stack slot or frame, block layout with identical targets and conditions); 2026-11-28 Claude agent meastes1: 183 -> 12 bytes (meastes 1.006 entry-test form; docs/level2/batch_reports/claude_meastes1_REPORT.md); residue two codegen-only register ties (+0xf5, +0x1b7)",
-   "meaning": "functionally equivalent per region classification; byte match still open (normal near-miss work continues)"
+   "meaning": "functionally equivalent per region classification; byte match still open (normal near-miss work continues)",
+   "note_20261129": "12 = eax vs ecx for the state load (+0xf5; R4 rotation suspected) and a commutative add order (+0x1b7, L76); count-type, end phase (agent small2)"
   },
   {
    "rva": "0x360000",

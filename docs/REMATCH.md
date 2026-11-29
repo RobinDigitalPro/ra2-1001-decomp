@@ -119,3 +119,6 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 ## 2026-11-29 OwnerDraw::Adjust_Control_Position 0x1e1760: STEERING deleted statement (agent own12, meastes ab17dba form)
 - `if (kind == 0x102) { x += 0; }` emits no code; with it the closing height compare gets 1.001's operand order (cmp eax,ecx). Classified kind 1 like the dead init (L77) and redundant continue (L79); remove it in the rework.
 - Update 2026-11-29: the user accepted the Adjust_Control_Position `x += 0` line as kind-1 steering ("We'll see what happens in the end"); it is on the end-phase review list in DEFERRED_TO_END.md.
+
+## 2026-11-29 Read_Text_File 0x2ee430: STEERING `char first = *text;` (agent small2, meastes 885dbc0 Translate_Copy form)
+- A separate copy of the first byte before the do-while jabber loop in Convert_String (kind 1, labelled). Rework: fold it into the loop.

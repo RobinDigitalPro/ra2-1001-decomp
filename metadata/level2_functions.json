@@ -92711,6 +92711,12 @@
   "name": "?ReadFile@StringTable@@SIHPBD@Z"
  },
  {
+  "rva": "0x2ee430",
+  "tu": "src/m85/src/strtable.cpp",
+  "symbol": "?Read_Text_File@@YIHXZ",
+  "name": "Read_Text_File"
+ },
+ {
   "rva": "0x2ee9f0",
   "tu": "src/m85/src/strtable.cpp",
   "symbol": "?Reverse_String@StringTable@@SIXPAD0@Z",

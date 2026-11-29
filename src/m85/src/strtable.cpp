@@ -440,12 +440,6 @@ int StringTable::ReadFile(char const * name) // RA2: 0x006F9400
 	return 1; // RA2: as above
 }
 
-// level-2 1.001: INFERRED from the repeated ASCII range checks in the word-reversal loop.
-static inline bool Is_ASCII_Letter(char c)
-{
-	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
-}
-
 // level-2 1.001: STEERING expand white-space collapse at this reader without changing its other caller.
 static __forceinline void Collapse_Text_Line(wchar_t * string)
 {
@@ -479,42 +473,46 @@ static __forceinline void Collapse_Text_Line(wchar_t * string)
 }
 
 // level-2 1.001: Convert_String adapted from meastes/redalert2-decomp, src/recovered/uicmnds2.cpp (1.006).
+// level-2: jabber loop adopted from meastes_redalert2-decomp src/strtable.cpp @885dbc0 (Translate_Copy, GPL-3.0-or-later):
+// entered on its first character and run as a do-while; the letter tests are written out (a helper costs 621 bytes).
 static void Convert_String(wchar_t *wide, char *text)
 {
 	int escape = 0;
 	if (JabberOption != 0) {
-		char *run = 0;
-		char *reversed = ReversedText;
-		char *next = text;
-		char first = *next++; // level-2 1.001: STEERING keep the first byte live separately from the loop byte.
-		for (char c = first; c != 0; c = *next++) {
-			if (Is_ASCII_Letter(c)) {
-				if (run == 0) {
-					run = reversed;
+		char *firstLetter = NULL, *lastLetter;
+		char *b = ReversedText;
+		char ch;
+		char first = *text; // level-2 1.001: STEERING a separate copy of the first byte: VC6 tests it, copies it to the loop byte and only then stores the advanced input, as 1.001 does
+		ch = *text++;
+		if (first != 0) do {
+			if (!((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))) {
+				if (firstLetter) {
+					lastLetter = b - 1;
+					StringTable::Reverse_String(firstLetter, lastLetter);
+					firstLetter = NULL;
 				}
-				*reversed++ = c;
-			} else {
-				if (run != 0) {
-					StringTable::Reverse_String(run, reversed - 1);
-					run = 0;
+				*b++ = ch;
+				if (ch == '\\') {
+					*b++ = *text++;
 				}
-				*reversed++ = c;
-				if (c == '\\') {
-					*reversed++ = *next++;
-				} else if (c == '%') {
-					char f = *next++;
-					while (f != 0 && !Is_ASCII_Letter(f)) {
-						*reversed++ = f;
-						f = *next++;
+				if (ch == '%') {
+					while ((ch = *text++) != 0 && !((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))) {
+						*b++ = ch;
 					}
-					*reversed++ = f;
+					*b++ = ch;
 				}
+			} else {
+				if (!firstLetter) {
+					firstLetter = b;
+				}
+				*b++ = ch;
 			}
+		} while ((ch = *text++) != 0);
+		if (firstLetter) {
+			lastLetter = b - 1;
+			StringTable::Reverse_String(firstLetter, lastLetter);
 		}
-		if (run != 0) {
-			StringTable::Reverse_String(run, reversed - 1);
-		}
-		*reversed = 0;
+		*b++ = 0;
 		text = ReversedText;
 	}
 	while (*text != 0) {
