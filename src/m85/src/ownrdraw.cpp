@@ -235,7 +235,7 @@ bool __fastcall Has_Visible_Default_Button(HWND dialog); // RA2: as above
 BOOL __stdcall Assign_Button_Kind(HWND window, LPARAM); // RA2: as above
 void __fastcall Assign_Button_Kinds(HWND window); // RA2: as above
 BOOL __stdcall Init_Control_Animation(HWND window, LPARAM); // RA2: as above
-BOOL __fastcall Is_Listed_Dialog_Kind(int kind); // RA2: as above
+bool __fastcall Is_Listed_Dialog_Kind(int kind); // RA2: as above
 void __fastcall Init_Control_Animations(HWND window); // RA2: as above
 BOOL __stdcall Reset_Tested_Control(HWND window, LPARAM); // RA2: as above
 BOOL __stdcall Assign_Control_Sounds(HWND window, LPARAM); // RA2: as above
@@ -3195,16 +3195,17 @@ bool __fastcall Play_Dialog_Move_In(HWND dialog) // RA2: as above
 // other caller is 0x5C0C99 in another unit), with the record lookup called out of line. For REMATCH.
 // level-2 1.001: STEERING the twin is split into two top-level expansions (_Ready: session check, record lookup and
 // tests; _Run: sound and slide). C2 R20: the escaped record and key leave the call classes at the end of _Ready, so
-// Control_Proc's frame slots equal 1.001 (key shares Get_Record's key slot, enabled shares index's slot). Residue: a
-// reload of the dialog at _Run's start and the GetParent/GetWindowLongA load order (R13). For REMATCH.
+// Control_Proc's frame slots equal 1.001 (key shares Get_Record's key slot, enabled shares index's slot). Control_Proc
+// passes both halves one dialog copy (see there), so 1.001 keeps it in esi through the whole move-in. For REMATCH.
 static inline bool Play_Dialog_Move_In_Ready(HWND dialog)
 {
     if (Session.Is_In_Game()) { // RA2: as above
         return false; // RA2: as above
     }
     char (Dictionary<unsigned int, WinData>::*lookup)(unsigned int const &, WinData **) = &Dictionary<unsigned int, WinData>::getPointer; // level-2 1.001: STEERING member pointer: 1.001 calls getPointer (0x5F93C0) here
+    unsigned int key = (unsigned int)dialog; // level-2 1.001: key before record (1.001 stores the key first)
     WinData *record = 0; // RA2: as above
-    (Control_Table.*lookup)((unsigned int)dialog, &record); // RA2: as above
+    (Control_Table.*lookup)(key, &record); // RA2: as above
     // level-2 1.001: no null check on the record
     bool active = record->IsHidden && record->ButtonKind == 1; // RA2: as above
     bool visible = IsWindowVisible(dialog) != 0; // RA2: as above
@@ -3949,22 +3950,17 @@ done: // RA2: as above
 
 namespace OwnerDraw { // RA2: as above
 
-BOOL __fastcall Is_Listed_Dialog_Kind(int kind) // RA2: as above
+// level-2 1.001: bool (Init_Control_Animation tests al after both out-of-line calls, 0x1E06BB and 0x1E084A); the int ?: keeps
+// the 1.001 body's eax results (xor eax,eax / mov eax,1).
+bool __fastcall Is_Listed_Dialog_Kind(int kind) // RA2: as above
 {
-    if (((((((kind != 0x94) && (kind != 0xd8)) && (kind != 0xf5)) && // RA2: as above
-                ((kind != 0xe2 && (kind != 0xd5)))) && (kind != 0x101)) && // RA2: as above
-            (((((kind != 0x129 && (kind != 0xd7)) && // RA2: as above
-                  ((kind != 0xbb && (((kind != 0x100 && (kind != 0xd6)) && (kind != 0x125)))))) // RA2: as above
-                && ((kind != 0x122 && (kind != 0x112)))) && (kind != 0xe7)))) && // RA2: as above
-          ((((kind != 0x116 && (kind != 0x11d)) && // RA2: as above
-              ((kind != 0x11c && (((kind != 0xfe && (kind != 0x10f)) && (kind != 0x117)))))) && // RA2: as above
-            (((kind != 0x114 && (kind != 0xe6)) && // RA2: as above
-              ((kind != 0xf3 && // RA2: as above
-                (((kind != 0xf4 && (kind != 700)) && // RA2: as above
-                  ((kind != 0x10e && ((kind != 0xbc6 && (kind != 0xbc7)))))))))))))) { // RA2: as above
-        return 0; // RA2: as above
-    }
-    return 1; // RA2: as above
+	int value = kind; // level-2 1.001: STEERING named copy: +5 front-end units (C2 R9) keep the size in the 166..174 window that
+	                  // gives Assign_Control_Sounds 1.001's inline decisions (163 without it). For REMATCH.
+	return (value == 0x94 || value == 0xd8 || value == 0xf5 || value == 0xe2 || value == 0xd5 || value == 0x101 ||
+		value == 0x129 || value == 0xd7 || value == 0xbb || value == 0x100 || value == 0xd6 || value == 0x125 ||
+		value == 0x122 || value == 0x112 || value == 0xe7 || value == 0x116 || value == 0x11d || value == 0x11c ||
+		value == 0xfe || value == 0x10f || value == 0x117 || value == 0x114 || value == 0xe6 || value == 0xf3 ||
+		value == 0xf4 || value == 700 || value == 0x10e || value == 0xbc6 || value == 0xbc7) ? 1 : 0; // RA2: as above
 }
 
 }
@@ -5692,7 +5688,6 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 	BOOL show_tooltip = 0; // RA2: as above
     BOOL allow_proc = 1; // RA2: as above
 	int anim_state = 0;
-	WinData *data; // level-2 1.001: STEERING defined here, assigned below (symbol order: 1.001 hoists the GetParent import before GetWindowLongA in the owner walk, C2 R13)
 
 	static Dictionary<MessageKey, bool> ctrlmessages((unsigned int (__fastcall *)(MessageKey &))Product); // RA2: as above
 
@@ -5710,9 +5705,10 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 
 	static ArrayList<HWND> hwndarray;
 
-	if (hwndarray.length() != 0) {
+	int count = hwndarray.length(); // level-2 1.001: STEERING named count (C2 R13 symbol-ID pools: gives 1.001's load order of the hoisted GetParent/GetWindowLongA imports in the owner walk)
+	if (count != 0) {
 		HWND topwindow = 0; // RA2: as above
-		hwndarray.get(topwindow, hwndarray.length() - 1); // RA2: as above
+		hwndarray.get(topwindow, count - 1); // RA2: as above
 
 	/*
 	 * When a window has been pushed to the top (modal) via OD_SETTOP, swallow
@@ -5804,7 +5800,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		update_rect.bottom += disp_rect.top;
 	}
 
-	data = Get_Record(window); // RA2: as above
+	WinData *data = Get_Record(window); // RA2: as above
 
 	if (message == 0x4a0) { // RA2: as above
 		result = (data->ScrollBar != 0); // RA2: as above
@@ -6021,11 +6017,12 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
         allow_proc = false; // RA2: as above
     } else if (message == 0x4B2) { // RA2: as above
         wchar_t const *text = data->Text; // RA2: as above
-        wchar_t const *new_text = (wchar_t const *)lparam; // RA2: as above
-        bool either = text != 0 || new_text != 0; // RA2: as above
-        bool added = text == 0 && new_text != 0; // RA2: as above
-        bool removed = text != 0 && new_text == 0; // RA2: as above
-        bool changed = added || removed || (either && wcscmp(text, new_text) != 0); // RA2: as above
+        // level-2 1.001: STEERING the new text is read from lparam directly (no named copy): keeps the TU label count that
+        // fixes the count-type frame-slot ties of Owner_Button_Proc and Trackbar_Proc (GUIDE C6). For REMATCH.
+        bool either = text != 0 || lparam != 0; // RA2: as above
+        bool added = text == 0 && lparam != 0; // RA2: as above
+        bool removed = text != 0 && lparam == 0; // RA2: as above
+        bool changed = added || removed || (either && wcscmp(text, (wchar_t const *)lparam) != 0); // RA2: as above
         data->Set_Wide_Text((wchar_t const *)lparam); // RA2: as above
         data->Reserved_2C = 0; // RA2: as above
         if (changed && data->PictureMode == 1 && data->Reserved_94[0xA8 - 0x94]) { // RA2: as above
@@ -6071,8 +6068,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 				tooltip_rect.right = ODTooltip.bounds.Width + ODTooltip.bounds.X + 1;
 				tooltip_rect.bottom = ODTooltip.bounds.Height + ODTooltip.bounds.Y + 1;
 				if (num_rect_updates == 1) {
-					RECT &tooltip_intersection = intersect; // level-2 1.001: STEERING
-					if (IntersectRect(&tooltip_intersection, &disp_rect, &tooltip_rect)) {
+					if (IntersectRect(&intersect, &disp_rect, &tooltip_rect)) {
 						if (ODTooltip.isActive && ODTooltip.isHidden != 1 && ODTooltip.background != 0) { // RA2: as above
 							Rect drect = ODTooltip.bounds;
 							Rect srect(0, 0, ODTooltip.bounds.Width, ODTooltip.bounds.Height);
@@ -6225,7 +6221,8 @@ cleanup:
                 Rect destination(source); // RA2: as above
                 if (*(int *)((char *)data + 0x1FC) == 1) { // RA2: as above
                     *(int *)((char *)data + 0x1FC) = 2;
-                    if (GetWindowLongA(window, 4) && Play_Dialog_Move_In_Ready(window) && Play_Dialog_Move_In_Run(window)) { // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @885dbc0
+                    HWND dialog; // level-2 1.001: STEERING one dialog copy for both move-in halves (1.001 holds it in esi; a second parameter copy reloads it)
+                    if (GetWindowLongA(window, 4) && Play_Dialog_Move_In_Ready(dialog = window) && Play_Dialog_Move_In_Run(dialog)) { // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @885dbc0
                         *(int *)((char *)data + 0x1FC) = 3;
                     }
                     Rect whole(min_update_rect.x, min_update_rect.y, max_update_rect.x - min_update_rect.x, max_update_rect.y - min_update_rect.y); // RA2: as above

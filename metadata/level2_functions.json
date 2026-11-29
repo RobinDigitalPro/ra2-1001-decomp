@@ -37629,6 +37629,12 @@
   "name": "??0?$IndexClass@HPAUINISection@INIClass@@@@QAE@XZ"
  },
  {
+  "rva": "0x110150",
+  "tu": "src/ra2/Init.CPP",
+  "symbol": "?Add_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABHABQBVCommandClass@@@Z",
+  "name": "?Add_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABHABQBVCommandClass@@@Z"
+ },
+ {
   "rva": "0x110220",
   "tu": "src/m85/src/ini.cpp",
   "symbol": "?Is_Present@?$IndexClass@HPAUINIEntry@INIClass@@@@QBE_NABH@Z",
@@ -37993,6 +37999,12 @@
   "tu": "src/m85/src/init.cpp",
   "symbol": "?Init_Unused_Stub@@YIXXZ",
   "name": "Init_Unused_Stub"
+ },
+ {
+  "rva": "0x116930",
+  "tu": "src/ra2/Init.CPP",
+  "symbol": "?Init_Commands@@YIXXZ",
+  "name": "?Init_Commands@@YIXXZ"
  },
  {
   "rva": "0x1187b0",
@@ -40291,6 +40303,30 @@
   "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
   "symbol": "?ID@?$DynamicVectorClass@PAVCCINIClass@@@@UAEHABQAVCCINIClass@@@Z",
   "name": "DynamicVectorClass<CCINIClass *> slot 4 (template instance)"
+ },
+ {
+  "rva": "0x11d8a0",
+  "tu": "src/ra2/Init.CPP",
+  "symbol": "?Add@?$DynamicVectorClass@PBVCommandClass@@@@QAE_NABQBVCommandClass@@@Z",
+  "name": "?Add@?$DynamicVectorClass@PBVCommandClass@@@@QAE_NABQBVCommandClass@@@Z"
+ },
+ {
+  "rva": "0x11d8f0",
+  "tu": "src/ra2/Init.CPP",
+  "symbol": "?Add_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABHABQBVCommandClass@@@Z",
+  "name": "?Add_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABHABQBVCommandClass@@@Z"
+ },
+ {
+  "rva": "0x11d9c0",
+  "tu": "src/ra2/Init.CPP",
+  "symbol": "?Remove_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABH@Z",
+  "name": "?Remove_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABH@Z"
+ },
+ {
+  "rva": "0x11daa0",
+  "tu": "src/ra2/Init.CPP",
+  "symbol": "?Is_Present@?$IndexClass@HPBVCommandClass@@@@QBE_NABH@Z",
+  "name": "?Is_Present@?$IndexClass@HPBVCommandClass@@@@QBE_NABH@Z"
  },
  {
   "rva": "0x11db40",
@@ -61446,7 +61482,7 @@
  {
   "rva": "0x1e08d0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "?Is_Listed_Dialog_Kind@OwnerDraw@@YIHH@Z",
+  "symbol": "?Is_Listed_Dialog_Kind@OwnerDraw@@YI_NH@Z",
   "name": "?Is_Listed_Dialog_Kind@OwnerDraw@@YIHH@Z"
  },
  {
@@ -61772,6 +61808,12 @@
   "tu": "src/m85/src/ownrdraw.cpp",
   "symbol": "?End_Tooltip@OwnerDraw@@YI_NXZ",
   "name": "?End_Tooltip@OwnerDraw@@YI_NXZ"
+ },
+ {
+  "rva": "0x1e6550",
+  "tu": "src/m85/src/ownrdraw.cpp",
+  "symbol": "?Control_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+  "name": "?Control_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z"
  },
  {
   "rva": "0x1e81c0",
@@ -64012,16 +64054,112 @@
   "name": "PixelFXClass scalar deleting dtor"
  },
  {
+  "rva": "0x206920",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "??0PKey@@QAE@PBX0@Z",
+  "name": "PKey::PKey"
+ },
+ {
+  "rva": "0x206980",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "?Encode_Modulus@PKey@@QBEHPAX@Z",
+  "name": "PKey::Encode_Modulus"
+ },
+ {
+  "rva": "0x2069a0",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "?Encode_Exponent@PKey@@QBEHPAX@Z",
+  "name": "PKey::Encode_Exponent"
+ },
+ {
+  "rva": "0x2069c0",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "?Decode_Modulus@PKey@@QAEXPAX@Z",
+  "name": "PKey::Decode_Modulus"
+ },
+ {
+  "rva": "0x2069f0",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "?Decode_Exponent@PKey@@QAEXPAX@Z",
+  "name": "PKey::Decode_Exponent"
+ },
+ {
   "rva": "0x206a10",
   "tu": "src/m85/src/pk.cpp",
   "symbol": "?Generate@PKey@@SIXAAVStraw@@HAAV1@1@Z",
   "name": "?Generate@PKey@@SIXAAVStraw@@HAAV1@1@Z"
  },
  {
+  "rva": "0x207100",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "?Encrypt@PKey@@QBEHPBXHPAX@Z",
+  "name": "PKey::Encrypt"
+ },
+ {
+  "rva": "0x207230",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "?Decrypt@PKey@@QBEHPBXHPAX@Z",
+  "name": "PKey::Decrypt"
+ },
+ {
+  "rva": "0x207380",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "??G?$Int@$0EA@@@QBE?AV0@G@Z",
+  "name": "Int<64>::operator-(unsigned short)"
+ },
+ {
+  "rva": "0x2073e0",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "?Inverse@?$Int@$0EA@@@QBE?AV1@ABV1@@Z",
+  "name": "Int<64>::Inverse"
+ },
+ {
+  "rva": "0x207430",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "?Randomize@?$Int@$0EA@@@QAEXAAVStraw@@ABV1@1@Z",
+  "name": "Int<64>::Randomize"
+ },
+ {
+  "rva": "0x207460",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "??Y?$Int@$0EA@@@QAEAAV0@ABV0@@Z",
+  "name": "Int<64>::operator+="
+ },
+ {
+  "rva": "0x207480",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "??H?$Int@$0EA@@@QBE?AV0@G@Z",
+  "name": "Int<64>::operator+(unsigned short)"
+ },
+ {
+  "rva": "0x2074e0",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "??D?$Int@$0EA@@@QBE?AV0@G@Z",
+  "name": "Int<64>::operator*(unsigned short)"
+ },
+ {
+  "rva": "0x207530",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "??6?$Int@$0EA@@@QBE?AV0@H@Z",
+  "name": "Int<64>::operator<<"
+ },
+ {
   "rva": "0x207580",
   "tu": "src/m85/src/pk.cpp",
   "symbol": "??O?$Int@$0EA@@@QBE_NABV0@@Z",
   "name": "??O?$Int@$0EA@@@QBE_NABV0@@Z"
+ },
+ {
+  "rva": "0x2075a0",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "??0RemainderTable@?$Int@$0EA@@@QAE@ABV1@@Z",
+  "name": "Int<64>::RemainderTable::RemainderTable"
+ },
+ {
+  "rva": "0x207600",
+  "tu": "src/m85/src/pk.cpp",
+  "symbol": "?Increment@RemainderTable@?$Int@$0EA@@@QAEXG@Z",
+  "name": "Int<64>::RemainderTable::Increment"
  },
  {
   "rva": "0x207670",
@@ -107044,137 +107182,5 @@
   "tu": "src/m85/src/asm/winasm.asm",
   "symbol": "_Asm_Create_Palette_Interpolation_Table",
   "name": "Asm_Create_Palette_Interpolation_Table"
- },
- {
-  "rva": "0x206920",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "??0PKey@@QAE@PBX0@Z",
-  "name": "PKey::PKey"
- },
- {
-  "rva": "0x206980",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "?Encode_Modulus@PKey@@QBEHPAX@Z",
-  "name": "PKey::Encode_Modulus"
- },
- {
-  "rva": "0x2069a0",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "?Encode_Exponent@PKey@@QBEHPAX@Z",
-  "name": "PKey::Encode_Exponent"
- },
- {
-  "rva": "0x2069c0",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "?Decode_Modulus@PKey@@QAEXPAX@Z",
-  "name": "PKey::Decode_Modulus"
- },
- {
-  "rva": "0x2069f0",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "?Decode_Exponent@PKey@@QAEXPAX@Z",
-  "name": "PKey::Decode_Exponent"
- },
- {
-  "rva": "0x207100",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "?Encrypt@PKey@@QBEHPBXHPAX@Z",
-  "name": "PKey::Encrypt"
- },
- {
-  "rva": "0x207230",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "?Decrypt@PKey@@QBEHPBXHPAX@Z",
-  "name": "PKey::Decrypt"
- },
- {
-  "rva": "0x207380",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "??G?$Int@$0EA@@@QBE?AV0@G@Z",
-  "name": "Int<64>::operator-(unsigned short)"
- },
- {
-  "rva": "0x2073e0",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "?Inverse@?$Int@$0EA@@@QBE?AV1@ABV1@@Z",
-  "name": "Int<64>::Inverse"
- },
- {
-  "rva": "0x207430",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "?Randomize@?$Int@$0EA@@@QAEXAAVStraw@@ABV1@1@Z",
-  "name": "Int<64>::Randomize"
- },
- {
-  "rva": "0x207460",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "??Y?$Int@$0EA@@@QAEAAV0@ABV0@@Z",
-  "name": "Int<64>::operator+="
- },
- {
-  "rva": "0x207480",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "??H?$Int@$0EA@@@QBE?AV0@G@Z",
-  "name": "Int<64>::operator+(unsigned short)"
- },
- {
-  "rva": "0x2074e0",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "??D?$Int@$0EA@@@QBE?AV0@G@Z",
-  "name": "Int<64>::operator*(unsigned short)"
- },
- {
-  "rva": "0x207530",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "??6?$Int@$0EA@@@QBE?AV0@H@Z",
-  "name": "Int<64>::operator<<"
- },
- {
-  "rva": "0x2075a0",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "??0RemainderTable@?$Int@$0EA@@@QAE@ABV1@@Z",
-  "name": "Int<64>::RemainderTable::RemainderTable"
- },
- {
-  "rva": "0x207600",
-  "tu": "src/m85/src/pk.cpp",
-  "symbol": "?Increment@RemainderTable@?$Int@$0EA@@@QAEXG@Z",
-  "name": "Int<64>::RemainderTable::Increment"
- },
- {
-  "rva": "0x116930",
-  "tu": "src/ra2/Init.CPP",
-  "symbol": "?Init_Commands@@YIXXZ",
-  "name": "?Init_Commands@@YIXXZ"
- },
- {
-  "rva": "0x11d8a0",
-  "tu": "src/ra2/Init.CPP",
-  "symbol": "?Add@?$DynamicVectorClass@PBVCommandClass@@@@QAE_NABQBVCommandClass@@@Z",
-  "name": "?Add@?$DynamicVectorClass@PBVCommandClass@@@@QAE_NABQBVCommandClass@@@Z"
- },
- {
-  "rva": "0x110150",
-  "tu": "src/ra2/Init.CPP",
-  "symbol": "?Add_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABHABQBVCommandClass@@@Z",
-  "name": "?Add_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABHABQBVCommandClass@@@Z"
- },
- {
-  "rva": "0x11d8f0",
-  "tu": "src/ra2/Init.CPP",
-  "symbol": "?Add_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABHABQBVCommandClass@@@Z",
-  "name": "?Add_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABHABQBVCommandClass@@@Z"
- },
- {
-  "rva": "0x11d9c0",
-  "tu": "src/ra2/Init.CPP",
-  "symbol": "?Remove_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABH@Z",
-  "name": "?Remove_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABH@Z"
- },
- {
-  "rva": "0x11daa0",
-  "tu": "src/ra2/Init.CPP",
-  "symbol": "?Is_Present@?$IndexClass@HPBVCommandClass@@@@QBE_NABH@Z",
-  "name": "?Is_Present@?$IndexClass@HPBVCommandClass@@@@QBE_NABH@Z"
  }
 ]

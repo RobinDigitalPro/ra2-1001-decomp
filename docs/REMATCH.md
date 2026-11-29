@@ -179,3 +179,7 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 ## 2026-11-29 Run_Online_Menu 0x3474e0 MATCHED and Control_Proc frame (agent slot1)
 - wonline.cpp: case 4 does `g_LobbyNumber = i; return 0;` instead of `break;` (structural: 1.001's extra exit path); the STEERING local `bool refreshed` removed (no longer needed).
 - ownrdraw.cpp Control_Proc: Play_Dialog_Move_In split into `Play_Dialog_Move_In_Ready(window) && Play_Dialog_Move_In_Run(window)` top-level inlines (kind-1 STEERING; ends the record/key escape after the lookup). Rework: one helper.
+
+## 2026-11-29 OwnerDraw::Control_Proc 0x1e6550 MATCHED (agent own19)
+- `key` before `record` in Play_Dialog_Move_In_Ready (1.001 store order); one `HWND dialog` copy for both move-in halves, called as `Ready(dialog = window) && Run(dialog)` (STEERING); a named hwndarray `count` local (STEERING, C2 R13 hoist order); the new text read from `lparam` directly (STEERING, TU label count for the Owner_Button_Proc / Trackbar_Proc victims). Removed: the `WinData *data;` hoist and `RECT &tooltip_intersection`. Rework: plain forms. All state-dependent: recheck the victims after every ownrdraw.cpp change.
+- Is_Listed_Dialog_Kind 0x1e08d0 returns bool (`int value = kind; return (...) ? 1 : 0;`): 1.001 tests al at its callers; claim renamed to ?Is_Listed_Dialog_Kind@OwnerDraw@@YI_NH@Z (same bytes).

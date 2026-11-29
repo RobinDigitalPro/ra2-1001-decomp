@@ -117,7 +117,7 @@
    "rva": "0x1e04d0",
    "symbol": "?Init_Control_Animation@OwnerDraw@@YGHPAUHWND__@@J@Z",
    "tu": "ownrdraw.cpp",
-   "diff_bytes": 99,
+   "diff_bytes": 96,
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch75_* (batch 75, job f9598cbd): Init_Control_Animation: NEAR_EQUAL_CANDIDATE (timer-tail branch ordering)",
@@ -126,20 +126,8 @@
    "note_20261129b": "532 after agent own14: inline twin of Control_Animation_Art, calls 29/29, frame 0x1c; left: the getPointer site in Is_Image_Mode3_Control stays out of line (GG|KGGGG vs GG|KKGGG) plus a window/parent esi/edi swap",
    "note_20261129c": "agent own16: 1.001 inline pattern GG|KKGGG reached with three explicit temporaries (+15 front-end units, C2 R10/R11); 291/291 instructions, mnemonic-diff 20; left: window/parent/record register assignment and art in ebx (count-type, end phase); open structural: Is_Listed_Dialog_Kind returns bool in 1.001 (conditional patch own16/result/is_listed_bool_conditional; size limit conflict with Assign_Control_Sounds)",
    "note_20261129d": "agent own17: no natural bool Is_Listed_Dialog_Kind form of 166-174 units (158/159/162/163/166/171 measured)",
-   "note_20261129e": "agent own18: 449 -> 99 (Is_Animated_Control 0x103 test and the art assignment rewritten, both out-of-line copies exact); left: window/parent/record register cycle; open: bool Is_Listed_Dialog_Kind"
-  },
-  {
-   "rva": "0x1e6550",
-   "symbol": "?Control_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
-   "tu": "ownrdraw.cpp",
-   "diff_bytes": 582,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "batch 76 (job a29c828f): Control_Proc: all 326 regions classified; two HWND key-storage repairs (MEANING fixed)",
-   "meaning": "functionally equivalent per region classification; byte match still open",
-   "note_20261129": "agent own15: ours 7280 B vs 7269, 135 instruction lines off (was 453), calls 156/156 in order; left: one key temporary slot (0x78 vs 0x54), the message reload not hoisted (11-byte block), four scheduling swaps: count-type, end phase",
-   "note_20261129c": "agent own18: instruction diff 135 -> 123; left: stack-slot order (key temporary 0x78 vs 0x54), frame size equal; needs a C2 frame-slot allocator study",
-   "note_20261129d": "agent slot1: 3497 -> 582, every frame slot equal to 1.001 (tooltip_rect block removed; Play_Dialog_Move_In split into _Ready && _Run top-level inlines, kind-1 STEERING); left: a 7-byte dialog reload at the start of _Run (from the split), GetParent/GetWindowLongA load order (count-type), a store-order pair at 0x1937"
+   "note_20261129e": "agent own18: 449 -> 99 (Is_Animated_Control 0x103 test and the art assignment rewritten, both out-of-line copies exact); left: window/parent/record register cycle; open: bool Is_Listed_Dialog_Kind",
+   "note_20261129f": "agent own19: Is_Listed_Dialog_Kind returns bool (int value = kind; return (...) ? 1 : 0;, 168 units), claim renamed to ?Is_Listed_Dialog_Kind@OwnerDraw@@YI_NH@Z; left 96 bytes: register priority gap (webprio window 146, record 115, parent 108; 1.001 needs parent > window > record)"
   },
   {
    "rva": "0x1ee640",
