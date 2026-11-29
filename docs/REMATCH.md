@@ -122,3 +122,6 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 
 ## 2026-11-29 Read_Text_File 0x2ee430: STEERING `char first = *text;` (agent small2, meastes 885dbc0 Translate_Copy form)
 - A separate copy of the first byte before the do-while jabber loop in Convert_String (kind 1, labelled). Rework: fold it into the loop.
+
+## 2026-11-29 ProgressScreenClass::Draw_Player 0x2177c0: two STEERING forms (agent gp9, gibbo YR shape)
+- File-local `Name_Width(pt, namept, width)` one-line helper and the `Point2D(namept.X, namept.Y)` temporary passed to Draw_Name: two inline expansions after the inlined Draw_Flag (L94). Rework: compute the width inline and pass namept directly. The member-pointer STEERING and three INFERRED helpers were removed.

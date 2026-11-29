@@ -436,37 +436,13 @@ void ProgressScreenClass::Draw_Name(Point2D pt, wchar_t const * name, ColorSchem
 }
 
 
-// level-2 1.001: INFERRED Construct the rectangle at the player-row blit boundary.
-static inline Rect Player_Flag_Rect(Point2D pt, int w, int h)
+// level-2 1.001: the name column's width: from the name to the right edge of the row, less a 3-pixel margin.
+// level-2 1.001: STEERING (kind 1) a one-line helper for Draw_Player's last argument; with the point temporary
+// below it gives the two inline expansions after the flag that make VC6 inline Draw_Flag with 1.001's nested
+// decisions (Flag_Size and the TRect constructor out of line, the magenta pixel inline; Claude gp9).
+static inline int Name_Width(Point2D const & pt, Point2D const & namept, int width)
 {
-	return Rect(pt.X, pt.Y, w, h);
-}
-
-// level-2 1.001: INFERRED Build the magenta transparency key for the flag.
-static inline short Player_Flag_Key()
-{
-	return (short)DSurface::Build_Hicolor_Pixel(255, 0, 255);
-}
-
-// level-2 1.001: INFERRED Check the destination surface before drawing the flag.
-static inline void Draw_Player_Transparent(Rect const & rect, Surface * flag, short trans)
-{
-	if (HiddenSurface != NULL && !((DSurface *)HiddenSurface)->Is_Lost()) {
-		SurfaceCache.DrawTrans(rect, *HiddenSurface, *flag, trans);
-	}
-}
-
-// level-2 1.001: INFERRED measure and draw the player flag.
-static inline void Draw_Player_Flag(ProgressScreenClass * screen, Point2D pt, Surface * flag)
-{
-	int width = 0;
-	int height = 0;
-	// level-2 1.001: STEERING retain the flag size call boundary.
-	void (ProgressScreenClass::*measure)(int *, int *) = &ProgressScreenClass::Flag_Size;
-	(screen->*measure)(&width, &height);
-	Rect rect = Player_Flag_Rect(pt, width, height);
-	short trans = (short)Player_Flag_Key();
-	Draw_Player_Transparent(rect, flag, trans);
+	return(pt.X - namept.X + width - 3);
 }
 
 /// <summary>
@@ -494,7 +470,7 @@ void ProgressScreenClass::Draw_Player(ColorScheme * scheme, wchar_t const * name
 	Point2D barpt = pt;
 	int bary = Bar_Offset(flags);
 	barpt.X += 5;
-	bary += y;
+	barpt.Y = bary + y;
 	Point2D itempt(pt.X, pt.Y);
 	itempt.X += barwidth + 15;
 	Point2D flagpt = itempt;
@@ -510,15 +486,15 @@ void ProgressScreenClass::Draw_Player(ColorScheme * scheme, wchar_t const * name
 		namept.X = itempt.X + flagwidth + 10;
 	}
 	namept.Y = y + textoffset;
-	Draw_Bar(Point2D(barpt.X, bary), fraction, HiddenSurface, scheme);
+	Draw_Bar(barpt, fraction, HiddenSurface, scheme);
 	if (flags) {
 		int country = Session.Players[player]->Get_Country();
 		Surface * image = Country_Flag(country);
 		if (image != NULL) {
-			Draw_Player_Flag(this, flagpt, image);
+			Draw_Flag(flagpt, image); // level-2 1.001: inlined here as in 1.001 (its out-of-line copy 0x217650 has no caller)
 		}
 	}
-	Draw_Name(namept, name, scheme, pt.X - namept.X + width - 3);
+	Draw_Name(Point2D(namept.X, namept.Y), name, scheme, Name_Width(pt, namept, width)); // level-2 1.001: STEERING (kind 1) the point passed as a temporary copy (see Name_Width)
 }
 
 

@@ -7,9 +7,9 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 | # | Function | RVA | Size | Diff |
 |---:|---|---|---:|---:|
 | 2 | BuildingClass::Exit_Object | 0x402b0 | 6515 | 10 |
-| 3 | BulletClass::AI | 0x5f380 | 6382 | 6 |
+| 3 | BulletClass::AI | 0x5f380 | 6382 | 6 (register tie, end phase) |
 | 5 | MapClass::Set_Map_Dimensions | 0x145970 | 5335 | 103 |
-| 10 | BuildingClass::Do_MISSION_MISSILE | 0x480f0 | 3036 | 10 |
+| 10 (scheduler tie, end phase) | BuildingClass::Do_MISSION_MISSILE | 0x480f0 | 3036 | 10 (scheduler tie, end phase) |
 
 ## Other code (UI, network, render, platform), largest first
 
@@ -29,7 +29,6 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 | 20 | XSurface::Draw_Ellipse | 0x360000 | render | 1478 | 1198 |
 | 22 | Standard_Dialog_Proc | 0x1f77c0 | UI/network/platform | 1450 | 695 |
 | 23 | SidebarClass::Reposition_Sidebar | 0x2770d0 | UI/network/platform | 1314 | 3 (count-type, end phase) |
-| 26 | ProgressScreenClass::Draw_Player | 0x2177c0 | UI/network/platform | 1048 | 132 |
 | 27 | SurfaceCacheClass::CachePCX | 0x281d00 | render | 1046 | 9 (count-type, end phase) |
 | 28 | OwnerDraw::Init_Control_Animation | 0x1e04d0 | UI/network/platform | 1021 | 600 |
 

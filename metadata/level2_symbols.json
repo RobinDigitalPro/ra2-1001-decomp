@@ -25425,5 +25425,10 @@
   "address": "0x534de0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Flag_Size@ProgressScreenClass@@QAEXPAH0@Z": {
+  "address": "0x616d70",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  }
 }

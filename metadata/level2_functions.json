@@ -66718,6 +66718,12 @@
   "name": "?Draw_Name@ProgressScreenClass@@QAEXVPoint2D@@PBGPAVColorScheme@@H@Z"
  },
  {
+  "rva": "0x2177c0",
+  "tu": "src/m85/src/progress.cpp",
+  "symbol": "?Draw_Player@ProgressScreenClass@@QAEXPAVColorScheme@@PBGAAVPoint2D@@H_N@Z",
+  "name": "ProgressScreenClass::Draw_Player"
+ },
+ {
   "rva": "0x217be0",
   "tu": "src/m85/src/progress.cpp",
   "symbol": "?Display_Progress@ProgressScreenClass@@QAEXVPoint2D@@@Z",

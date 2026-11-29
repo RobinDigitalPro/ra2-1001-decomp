@@ -101,3 +101,4 @@ Every external source used. Credit them in the final release, and notify their a
 - meastes/redalert2-decomp @ab17dba6f1 (GPL-3.0-or-later): src/ownrdraw.cpp Adjust_Control_Position form -> 0x1e1760 (matched, Claude agent own12, 2026-11-29).
 - meastes/redalert2-decomp @885dbc0825 (GPL-3.0-or-later): src/tactical.cpp Draw_Radial_Indicators body and the building.h/.cpp Draw_Radial_Ellipse parameter order (notes F143-F145) -> Tactical::Draw_Radial_Indicators 0x2a1a70 (matched, Claude agent mst7, 2026-11-29); gibbo101/ra2-decomp YR twin as the origin of that order.
 - meastes/redalert2-decomp @885dbc0825 (GPL-3.0-or-later): src/strtable.cpp Translate_Copy jabber loop (do-while form) -> Read_Text_File 0x2ee430 (matched, Claude agent small2, 2026-11-29).
+- gibbo101/ra2-decomp @ef1ae67 (GPL-3.0-or-later): src/progress.cpp Draw_Player shape with a plain Draw_Flag call -> ProgressScreenClass::Draw_Player 0x2177c0 (matched, Claude agent gp9, 2026-11-29).
