@@ -164,3 +164,7 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 ## 2026-11-29 Do_MISSION_MISSILE 0x480f0 and Net2DecodeGameopt 0x1beaf0 MATCHED (agent c2study5, C2 rules R15/R16)
 - building.cpp: file-local `Yaw_Direction(Coord,Coord)` copy of ::Direction for Mission_Missile's yaw (kind-1 STEERING; one copy tuple fewer keeps the WarheadPtr load inside the 81-tuple scheduler region). Do NOT change the shared ::Direction: Exit_Object goes 10 -> 3160. Rework: use ::Direction.
 - netshare.cpp: `NodeNameType * node = Session.Slots[i];` in Find_Slot_By_Name (kind-1 STEERING; shifts the scratch-register rotation). Rework: either spelling.
+
+## 2026-11-29 Draw_Tile 0x12a490 (agent web2): two STEERING lines and one structural split
+- Structural: `Point2D work(x, y)` is two ints work_x / work_y (1.001 slots esp-0x1c and esp-8 are not adjacent).
+- STEERING: `image = (unsigned char *)IsoDrawData.SrcPixel` placed after the FillDepth choice with `ImageBase = image` (spill position); the builder column loop as `while` instead of `do-while` (one more temp entry, R13, restores two operand orders). Rework: natural order and loop form.
