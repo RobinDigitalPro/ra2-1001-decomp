@@ -2546,7 +2546,7 @@ ProdFailType HouseClass::Begin_Production(RTTIType type, int id, bool naval, boo
 	FactoryClass * fptr;
 	int category = Build_Category(type, id); // RA2: the factory is found by kind, ship flag and build category
 	bool was_pending = Is_Production_Pending(type, naval, category); // RA2: the pending state is remembered, then cleared
-	Assign_Production_Pending(type, naval, category, false); // RA2: as above
+	void (HouseClass::* assign)(RTTIType, bool, int, bool) = &HouseClass::Assign_Production_Pending; (this->*assign)(type, naval, category, false); // level-2 1.001: STEERING member-pointer local: the executable calls Assign_Production_Pending (0x4EB810) out of line here (replaces a pragma auto_inline pair)
 	TechnoTypeClass const * tech = Fetch_Techno_Type(type, id);
 
 	BuildingClass *who = tech->Who_Can_Build_Me(false, true, true, this);
@@ -5760,7 +5760,7 @@ bool HouseClass::Is_Production_Pending(RTTIType type, bool naval, int category) 
 /// <param name="naval">Whether the object is a naval one.</param>
 /// <param name="category">The build category of the object (5 is the defense category).</param>
 /// <param name="value">The new state.</param>
-#pragma auto_inline(off) // level-2 1.001: Begin_Production calls it out of line
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site; was: level-2 1.001: Begin_Production calls it out of line
 void HouseClass::Assign_Production_Pending(RTTIType type, bool naval, int category, bool value) // RA2: 0x4EB810; not in TibSun
 {
 	switch (type) { // RA2: as above
@@ -5792,7 +5792,7 @@ void HouseClass::Assign_Production_Pending(RTTIType type, bool naval, int catego
 			break; // RA2: as above
 	}
 }
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 
 

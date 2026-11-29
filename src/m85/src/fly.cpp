@@ -1108,7 +1108,7 @@ public:
 static inline bool Fly_Is_Complete_Turn(DirType const &dir, DirType const &towards, FlyTurnLimit const &by)
 {
 	DirType difference(dir - towards);
-	if (by.Magnitude_At_Least(difference)) {
+	bool (FlyTurnLimit::* at_least)(DirType const &) const = &FlyTurnLimit::Magnitude_At_Least; if ((by.*at_least)(difference)) { // level-2 1.001: STEERING member-pointer local: 1.001 calls the standalone comparison at 0x4BF7A0 (replaces a pragma auto_inline pair)
 		return true;
 	}
 	return false;
@@ -1267,12 +1267,12 @@ int FlyLocomotionClass::Nearing_Target(bool stage_approach, CoordStruct coord)
 	return(dist);
 }
 
-#pragma auto_inline(off) // 1.001 calls the standalone signed-magnitude comparison at 0x4BF7A0.
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site; was: 1.001 calls the standalone signed-magnitude comparison at 0x4BF7A0.
 bool FlyTurnLimit::Magnitude_At_Least(DirType const &other) const
 {
 	return abs(Facing) >= abs(other.Facing);
 }
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 
 

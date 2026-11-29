@@ -1201,7 +1201,7 @@ int MPCooperative::Slot10()
 bool MPCooperative::Slot18(int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1)
 {
     if (Current == NULL) {
-        New_Campaign();
+        { bool (MPCooperative::* start)() = &MPCooperative::New_Campaign; (this->*start)(); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
         NeedsRefresh = true;
     }
     if (Current && CampaignList) {
@@ -1803,9 +1803,9 @@ void MPCooperative::Fill_Scenario_List(HWND list, DynamicVectorClass<MultiMissio
     SendMessageA(list, LB_SETCURSEL, 0, 0);
 }
 
-// Not inlined into Slot18 in the original although VC6 would auto-inline it here; the pragma
-// reproduces that decision (cause unknown, see the claims file).
-#pragma auto_inline(off)
+// Not inlined into Slot18 in the original although VC6 would auto-inline it here; Slot18's STEERING
+// member-pointer local reproduces that decision (cause unknown, see the claims file).
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 bool MPCooperative::New_Campaign()
 {
     delete Current;
@@ -1817,7 +1817,7 @@ bool MPCooperative::New_Campaign()
     }
     return Current ? true : false;
 }
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 void MPCooperative::Slot33()
 {

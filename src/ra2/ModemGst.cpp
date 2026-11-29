@@ -630,7 +630,7 @@ BOOL CALLBACK ModemGuestDialogClass::Dialog_Proc(HWND dialog, UINT message, WPAR
 
                 case IDC_GUEST_COLOR:
                     if (HIWORD(wparam) == CBN_SELCHANGE) {
-                        self->Color_Changed();
+                        { void (ModemGuestDialogClass::* changed)() = &ModemGuestDialogClass::Color_Changed; (self->*changed)(); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
                     }
                     break;
 
@@ -887,8 +887,8 @@ void ModemGuestDialogClass::House_Changed()
 }
 
 // The original never inlines this function (Dialog_Proc, Set_Host), although -Ob2 would; the
-// cause is unknown. auto_inline(off) reproduces the original code (as in PhoneEd.cpp).
-#pragma auto_inline(off)
+// cause is unknown. STEERING member-pointer locals at both call sites reproduce the original code (as in PhoneEd.cpp).
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 void ModemGuestDialogClass::Color_Changed()
 {
     HWND item = GetDlgItem(Dialog, IDC_GUEST_COLOR);
@@ -910,7 +910,7 @@ void ModemGuestDialogClass::Color_Changed()
     }
 }
 
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 void ModemGuestDialogClass::Name_Changed(bool typing)
 {
@@ -940,7 +940,7 @@ void ModemGuestDialogClass::Set_Host(wchar_t const * name, int color, int house)
     if (item) {
         int index = SendMessageA(item, CB_GETCURSEL, 0, 0);
         if (index != -1 && index == HostColor) {
-            Color_Changed();
+            { void (ModemGuestDialogClass::* changed)() = &ModemGuestDialogClass::Color_Changed; (this->*changed)(); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
         }
     }
 

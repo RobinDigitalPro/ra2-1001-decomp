@@ -71,7 +71,7 @@ static inline AnimTypeClass const * Get_Anim_Type(CCINIClass const & ini, char c
 { // RA2: as above
 	char buffer[128]; // RA2: as above
 	if (ini.Get_String(section, entry, "", buffer, sizeof(buffer)) != 0) { // RA2: as above
-		return(Find_Or_Make_Type(buffer, (TypeList<AnimTypeClass *> &)AnimTypes)); // RA2: as above
+		AnimTypeClass * (__fastcall * find)(char const *, TypeList<AnimTypeClass *> &) = Find_Or_Make_Type; return(find(buffer, (TypeList<AnimTypeClass *> &)AnimTypes)); // level-2 1.001: STEERING function-pointer local: the executable calls the TFind_Or_Make instance 0x426890 out of line here (replaces a pragma auto_inline pair)
 	} // RA2: as above
 	return(defvalue); // RA2: as above
 } // RA2: as above
@@ -721,11 +721,11 @@ void AnimTypeClass::Free_Image(void)
 // level-2 1.001: the out-of-line TFind_Or_Make<AnimTypeClass> instance of the executable (0x426890), which
 // Get_Anim_Type calls under the provisional name Find_Or_Make_Type. The body is the findmake.h template
 // (EA/OpenTS source); it is given here under that name so that the existing callers keep their binding.
-// auto_inline(off): the executable calls it out of line from Read_INI (INFERRED mechanism).
-#pragma auto_inline(off)
+// Get_Anim_Type calls it through a STEERING function-pointer local: the executable calls it out of line from Read_INI (INFERRED mechanism).
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 AnimTypeClass * __fastcall Find_Or_Make_Type(char const * name, TypeList<AnimTypeClass *> & list)
 {
 	return(TFind_Or_Make<AnimTypeClass>(name, list));
 }
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 

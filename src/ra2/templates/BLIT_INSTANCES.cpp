@@ -5,7 +5,7 @@
 // Hand-written assembly originals. The parameters are renamed because LENGTH is a MASM operator.
 // BlitTrans<unsigned char> and BlitTransXlat<unsigned short> were compiled without optimisation
 // (frame with saved this, ebx/esi/edi pushes, int3 padding in GAME.EXE).
-#pragma optimize("", off)
+#pragma optimize("", off) // level-2 1.001: ORIGINAL COMPILE PROPERTY: Westwood's TibSun blitblit.h compiles these asm blitters with optimisation off (OpenTS code/blitblit.h:2319); GAME.EXE 0x85fa0/0x3612c0 have the unoptimised frame (push ebp; mov ebp,esp; this saved at [ebp-8]/[ebp-4]); without the pragma both claims are lost (prag1 2026-11-30)
 void BlitTrans<unsigned char>::BlitForward(void * dest, void const * src, int len, int, unsigned short *, unsigned short *, int, int) const // level-2 1.001: member of the class specialization in BLIT.H
 {
     __asm {
@@ -53,7 +53,7 @@ again:
 done:
     }
 }
-#pragma optimize("", on)
+#pragma optimize("", on) // level-2 1.001: ORIGINAL COMPILE PROPERTY, as above
 
 template<> void BlitTransLucent50<unsigned short>::BlitForward(void * dest, void const * src, int len, int, unsigned short *, unsigned short *, int, int) const
 {

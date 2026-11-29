@@ -99,7 +99,7 @@ extern "C" { // RA2: as above
 /***********************************************************************************************
  * Get_CPU_Type -- the CPU class as a CPUType value                                            *
  *=============================================================================================*/
-#pragma auto_inline(off) // RA2: Get_CPU_Type_Name (0x004D2B80) calls this one out of line
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site; was: RA2: Get_CPU_Type_Name (0x004D2B80) calls this one out of line
 int Get_CPU_Type(void) // RA2: not in TibSun (0x004D2A60); classifies the result of the detection code above
 {
 	int family; // RA2: as above
@@ -149,7 +149,7 @@ int Get_CPU_Type(void) // RA2: not in TibSun (0x004D2A60); classifies the result
 	}
 }
 
-#pragma auto_inline(on) // RA2: as above
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 char const * Get_CPU_Type_Name(void) // RA2: not in TibSun (0x004D2B80)
 {
@@ -165,7 +165,7 @@ char const * Get_CPU_Type_Name(void) // RA2: not in TibSun (0x004D2B80)
 		"Cyrix" // RA2: as above
 	};
 
-	int type = Get_CPU_Type(); // RA2: as above
+	int (* classify)(void) = Get_CPU_Type; int type = classify(); // level-2 1.001: STEERING function-pointer local: the executable calls Get_CPU_Type (0x4D2130) out of line here (replaces a pragma auto_inline pair)
 	if (type > CPU_UNKNOWN && type < CPU_COUNT) { // RA2: as above
 		return names[type]; // RA2: as above
 	}

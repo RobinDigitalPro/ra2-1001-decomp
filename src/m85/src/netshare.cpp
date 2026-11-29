@@ -3208,8 +3208,8 @@ inline void Show_Slot(HWND dialog, int slot) // RA2: not in TibSun; shows the co
 	ShowWindow(side_combo, SW_SHOW); // RA2: as above
 }
 
-// RA2: the executable calls Show_Slot_Controls (Change_Slot_Count does not expand it); written with the per-slot helper it compiles to the executable's size, but its small source tree would be expanded into Change_Slot_Count, so automatic inlining is off for it (debt: the original source got the call without this)
-#pragma auto_inline(off) // RA2: as above
+// RA2: the executable calls Show_Slot_Controls (Change_Slot_Count does not expand it); written with the per-slot helper it compiles to the executable's size, but its small source tree would be expanded into Change_Slot_Count, so Change_Slot_Count and Change_Slot_Range call it through a STEERING function-pointer local (debt: the original source got the call without this)
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 void __fastcall Show_Slot_Controls(HWND dialog, int first, int count) // RA2: 0x005CAE00, not in TibSun; shows the controls of count slots from the first one on
 {
 	int end = first + count; // RA2: as above
@@ -3217,7 +3217,7 @@ void __fastcall Show_Slot_Controls(HWND dialog, int first, int count) // RA2: 0x
 		Show_Slot(dialog, slot); // RA2: as above
 	}
 }
-#pragma auto_inline() // RA2: as above
+// level-2 1.001: `pragma auto_inline()` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 void __fastcall Show_Observer_Slot_Controls(HWND dialog) // RA2: 0x005CAFD0, not in TibSun; shows the controls of the observer's slot (the last one when the observer is the first), the color box stays hidden for an observer
 {
@@ -3288,8 +3288,8 @@ void __fastcall Show_Observer_Slot_Controls(HWND dialog) // RA2: 0x005CAFD0, not
 	}
 }
 
-// RA2: as for Show_Slot_Controls: the executable calls Hide_Slot_Controls; the loop written with while compiles to the executable's size, but it would be expanded into the callers, so automatic inlining is off for it (debt)
-#pragma auto_inline(off) // RA2: as above
+// RA2: as for Show_Slot_Controls: the executable calls Hide_Slot_Controls; the loop written with while compiles to the executable's size, but it would be expanded into the callers, so Change_Slot_Count calls it through a STEERING function-pointer local (debt)
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 void __fastcall Hide_Slot_Controls(HWND dialog, int first) // RA2: 0x005CB170, not in TibSun; hides the controls of the slots from the first one on, except the observer's
 {
 	for (int slot = first; slot < 8; slot++) { // level-2 1.001: no observer slot is skipped
@@ -3345,7 +3345,7 @@ void __fastcall Hide_Slot_Controls(HWND dialog, int first) // RA2: 0x005CB170, n
 		ShowWindow(shade, SW_HIDE); // RA2: as above
 	}
 }
-#pragma auto_inline() // RA2: as above
+// level-2 1.001: `pragma auto_inline()` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 void __fastcall Change_Slot_Count(HWND dialog, int old_count, int count, MultiplayerGameMode * mode) // RA2: 0x005CB300, not in TibSun; shows or hides the controls of the slots that were added or removed, both counts limited to the lobby's
 {
@@ -3363,11 +3363,11 @@ void __fastcall Change_Slot_Count(HWND dialog, int old_count, int count, Multipl
 	}
 	int added = count - old_count; // RA2: as above
 	if (added > 0) { // RA2: as above
-		Show_Slot_Controls(dialog, old_count, added); // RA2: as above
+		void (__fastcall * show)(HWND, int, int) = Show_Slot_Controls; show(dialog, old_count, added); // level-2 1.001: STEERING function-pointer local: the executable calls Show_Slot_Controls out of line here (replaces a pragma auto_inline pair)
 		Show_Observer_Slot_Controls(dialog); // RA2: as above
 	} else {
 		if (added < 0) { // RA2: as above
-			Hide_Slot_Controls(dialog, count); // RA2: as above
+			void (__fastcall * hide)(HWND, int) = Hide_Slot_Controls; hide(dialog, count); // level-2 1.001: STEERING function-pointer local: the executable calls Hide_Slot_Controls out of line here (replaces a pragma auto_inline pair)
 		}
 		Show_Observer_Slot_Controls(dialog); // RA2: as above
 	}
@@ -3398,7 +3398,7 @@ void __fastcall Change_Slot_Range(HWND dialog, int first, int count) // RA2: 0x0
 			}
 		}
 	}
-	Show_Slot_Controls(dialog, first, count); // RA2: as above
+	void (__fastcall * show)(HWND, int, int) = Show_Slot_Controls; show(dialog, first, count); // level-2 1.001: STEERING function-pointer local: the executable calls Show_Slot_Controls out of line here (replaces a pragma auto_inline pair)
 	Net2DisplayUsers(); // RA2: as above
 	Send_Lobby_Options(true, false); // RA2: as above
 }

@@ -820,7 +820,7 @@ int PlanningNodeClass::Node_Color(void) // RA2: 0x006125D0
 		return Color; // RA2: as above
 	}
 	TechnoClass * owner = PlanningMembers[0]->Owner; // RA2: as above
-	Color = Planning_Adjusted_Pixel(Planning_House_Color(owner), BlackColor, 0x50); // RA2: as above
+	int (__fastcall * adjusted)(RGBClass const &, RGBClass const &, int) = Planning_Adjusted_Pixel; Color = adjusted(Planning_House_Color(owner), BlackColor, 0x50); // level-2 1.001: STEERING function-pointer local: the executable calls Planning_Adjusted_Pixel (0x619E00) out of line here (replaces a pragma auto_inline pair)
 	int count = PlanningBranches.Count(); // RA2: as above
 	for (int i = 0; i < count; i++) { // RA2: as above
 		if (PlanningBranches[i]->Get_Color() == Color) { // RA2: as above
@@ -1265,7 +1265,7 @@ static inline void Planning_Reset_Command_Flags(void) // level-2 1.001: no funct
 
 void __fastcall Planning_Update(void) // RA2: 0x00614010; the per frame update: drops the steps whose target is gone and shows a pending refusal; level-2 1.001: near miss, 736 bytes like the executable with 4 differing bytes (after the inner loop the spilled index and count are reloaded in the other order)
 {
-	Planning_Hover(); // RA2: as above
+	void (__cdecl * hover)(void) = Planning_Hover; hover(); // level-2 1.001: STEERING function-pointer local: the executable calls the hover (0x615C00) out of line here (replaces a pragma auto_inline pair)
 	if (PlanningSelectedNode && CurrentObject.Count() > 0) { // RA2: as above
 		PlanningSelectedNode = NULL; // RA2: as above
 	}
@@ -1828,7 +1828,7 @@ void __cdecl Planning_Clear_Drawn(void) // RA2: 0x00615BC0; empties the list of 
 	PlanningNodeClass::DrawnNodes.Clear(); // RA2: as above
 }
 
-#pragma auto_inline(off) // level-2 1.001: Planning_Update calls the hover out of line
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site; was: level-2 1.001: Planning_Update calls the hover out of line
 void __cdecl Planning_Hover(void) // RA2: 0x00615C00; the planning mode's mouse hover: the drawn node under the mouse, unless it is not the player's to use
 {
 	if (PlanningDragging) { // RA2: as above
@@ -1851,7 +1851,7 @@ void __cdecl Planning_Hover(void) // RA2: 0x00615C00; the planning mode's mouse 
 		}
 	}
 }
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 static inline PlanningNodeClass * Planning_Hit_Node(PlanningNodeClass * const & node, int x, int y) // level-2 1.001: no function of its own; the node (read again through the reference) when the point is inside its box
 {
@@ -2978,14 +2978,14 @@ int __fastcall Planning_Bright_Color(TechnoClass * techno) // RA2: 0x00619D50; t
 }
 
 // level-2 1.001: definition added (1.001 0x2119e0); declared in planning.h but not defined upstream; called out of line
-#pragma auto_inline(off)
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 int __fastcall Planning_Adjusted_Pixel(RGBClass const & rgb, RGBClass const & target, int ratio) // RA2: 0x00619E00; the pixel of a color brought ratio/256 toward target
 {
 	RGBClass color = rgb;
 	color.Adjust(ratio, target);
 	return ((color.Get_Red() >> DSurface::RedLeft) << DSurface::RedRight) | ((color.Get_Green() >> DSurface::GreenLeft) << DSurface::GreenRight) | ((color.Get_Blue() >> DSurface::BlueLeft) << DSurface::BlueRight);
 }
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 int __fastcall Planning_Techno_Color(TechnoClass * techno) // RA2: 0x00619E80; black, or white for a techno that is selected (or a member of the selected node)
 {

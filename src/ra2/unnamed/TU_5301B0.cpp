@@ -140,7 +140,7 @@ inline bool WWKeyboardClass::Put(unsigned short key)
     return Put_Element(key);
 }
 
-#pragma auto_inline(off)
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 bool WWKeyboardClass::Put_Key_Message(unsigned short vk_key, bool release)
 {
     if (Flag_A28984 && vk_key != VK_ESCAPE) {
@@ -161,13 +161,13 @@ bool WWKeyboardClass::Put_Key_Message(unsigned short vk_key, bool release)
     return Put(vk_key);
 }
 
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 bool WWKeyboardClass::Put_Mouse_Message(unsigned short vk_key, int x, int y, bool release)
 {
     if (Flag_A28984) return true;
     if (Available_Buffer_Room() >= 3 && Is_Mouse_Key(vk_key)) {
-        Put_Key_Message(vk_key, release);
+        { bool (WWKeyboardClass::* put)(unsigned short, bool) = &WWKeyboardClass::Put_Key_Message; (this->*put)(vk_key, release); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
         Put(x);
         Put(y);
         return true;
@@ -179,7 +179,7 @@ bool WWKeyboardClass::Put_Char_Message(char character)
 {
     if (Flag_A28984) return true;
     if (Available_Buffer_Room() >= 2) {
-        Put_Key_Message(KN_CHAR, false);
+        { bool (WWKeyboardClass::* put)(unsigned short, bool) = &WWKeyboardClass::Put_Key_Message; (this->*put)(KN_CHAR, false); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
         Put(character & 0xff);
         return true;
     }
@@ -296,12 +296,12 @@ bool WWKeyboardClass::Message_Handler(HWND window, UINT message, UINT wParam, LO
         case WM_KEYDOWN:
             if (wParam == VK_SCROLL) break;
             if (lParam & 0x40000000) break;
-            Put_Key_Message(wParam, false);
+            { bool (WWKeyboardClass::* put)(unsigned short, bool) = &WWKeyboardClass::Put_Key_Message; (this->*put)(wParam, false); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
             break;
 
         case WM_SYSKEYUP:
         case WM_KEYUP:
-            Put_Key_Message(wParam, true);
+            { bool (WWKeyboardClass::* put)(unsigned short, bool) = &WWKeyboardClass::Put_Key_Message; (this->*put)(wParam, true); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
             break;
 
         case WM_CHAR:

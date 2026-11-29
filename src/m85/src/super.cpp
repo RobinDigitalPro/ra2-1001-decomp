@@ -139,9 +139,9 @@ Cell const CellAndNeighbors[9] = { // RA2: 0x00ABD7A0, built by the initializer 
 /// This routine unhooks the super weapon from the global super weapon list and from the
 /// trackers that watch its weapon type and its owning house.
 /// </summary>
-#pragma auto_inline(off) // RA2: the scalar deleting destructor (0x0069ECD0) calls this one out of line
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); it did not change the generated code; was: RA2: the scalar deleting destructor (0x0069ECD0) calls this one out of line
 
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); it did not change the generated code
 
 
 /***********************************************************************************************

@@ -1482,7 +1482,7 @@ static inline unsigned long Calculate_CRC(void const * buffer, int length)
 }
 
 // Not expanded inline in Select_Random_Map in the original.
-#pragma auto_inline(off)
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 // 0x5c22e0
 char * Random_Map_Digest()
 {
@@ -1495,7 +1495,7 @@ char * Random_Map_Digest()
     memcpy(RandomMap.Params.FileName, filename, sizeof(filename));
     return digest;
 }
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 // 0x5c2520
 int Is_Game_Name(wchar_t const * name)
@@ -2481,7 +2481,7 @@ int Select_Random_Map()
             return index;
         }
     }
-    char * digest = Random_Map_Digest();
+    char * (* make_digest)() = Random_Map_Digest; char * digest = make_digest(); // level-2 1.001: STEERING function-pointer local: the executable calls Random_Map_Digest (0x5c22e0) out of line here (replaces a pragma auto_inline pair)
     MultiMission * mission = new MultiMission("RandMap.Sed", RandomMap.Params.FileName, digest, true);
     Session.Scenarios.Add(mission);
     delete digest;

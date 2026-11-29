@@ -4006,7 +4006,7 @@ void Add_Test_Player_Potato_Too(void) // RA2: 0x007515B0, not in TibSun: a test 
 	Session.HostAddress = player->Address; // RA2: the host
 }
 
-#pragma auto_inline(off) // RA2: as above
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); it did not change the generated code
 
 // level-2 1.001: the event sink handlers (0x34A9C0..0x351E90), merged from the wol_c proposal (W/analysis/level2/agents/wol_c_wonline.claims.json)
 extern int WestwoodOnline_Tournament;
@@ -4860,7 +4860,7 @@ STDMETHODIMP CChatEventSink::OnUpdateList(HRESULT res, Update *updates)
 }
 
 
-#pragma auto_inline(on) // RA2: as above
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); it did not change the generated code
 
 
 

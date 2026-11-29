@@ -372,7 +372,7 @@ void PhoneBookDialogClass::New_Entry()
         ShowWindow(Dialog, SW_HIDE);
         UpdateWindow(MainWindow);
 
-        if (dialog.Process(entry) == true) {
+        bool (PhoneEntryDialogClass::* process)(PhoneEntryClass *) = &PhoneEntryDialogClass::Process; if ((dialog.*process)(entry) == true) { // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
             Session.PhoneBook.Add(entry);
             Changed = true;
             Fill_List();
@@ -412,7 +412,7 @@ void PhoneBookDialogClass::Edit_Entry()
             ShowWindow(Dialog, SW_HIDE);
             UpdateWindow(MainWindow);
 
-            if (dialog.Process(copy) == true) {
+            bool (PhoneEntryDialogClass::* process)(PhoneEntryClass *) = &PhoneEntryDialogClass::Process; if ((dialog.*process)(copy) == true) { // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
                 Changed = true;
                 *entry = *copy;
                 Fill_List();
@@ -452,8 +452,8 @@ void PhoneBookDialogClass::Delete_Entry()
 
 // The original does not inline this function into New_Entry/Edit_Entry, although -Ob2 would
 // (it does inline Selection_Changed and Delete_Entry of similar size). The cause is unknown;
-// auto_inline(off) reproduces the original code.
-#pragma auto_inline(off)
+// the STEERING member-pointer locals in New_Entry/Edit_Entry reproduce the original code.
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 bool PhoneEntryDialogClass::Process(PhoneEntryClass * entry)
 {
     if (!entry) {
@@ -477,7 +477,7 @@ bool PhoneEntryDialogClass::Process(PhoneEntryClass * entry)
     }
     return (Result == 1) ? true : false;
 }
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 BOOL CALLBACK PhoneEntryDialogClass::Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {

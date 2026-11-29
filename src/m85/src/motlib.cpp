@@ -252,7 +252,7 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 		if (page != NULL && DebugVisible) {
 			if (CurrentDebugPage != page) {
 				CurrentDebugPage = page;
-				page->Reset();
+				void (DebugPage::* reset)(void) = &DebugPage::Reset; (page->*reset)(); // level-2 1.001: STEERING member-pointer local: Reset out of line (replaces a pragma auto_inline pair)
 			}
 			page->Refresh(0, 0, 80, 25);
 		}
@@ -348,19 +348,19 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 		case 'A':
 		case 'a':
 			CurrentDebugPage = DebugPages[5];
-			CurrentDebugPage->Reset();
+			{ void (DebugPage::* reset)(void) = &DebugPage::Reset; (CurrentDebugPage->*reset)(); } // level-2 1.001: STEERING member-pointer local: Reset out of line (replaces a pragma auto_inline pair)
 			CurrentDebugPage->Refresh(0, 0, 80, 25);
 			return FALSE;
 		case 'I':
 		case 'i':
 			CurrentDebugPage = DebugPages[7];
-			CurrentDebugPage->Reset();
+			{ void (DebugPage::* reset)(void) = &DebugPage::Reset; (CurrentDebugPage->*reset)(); } // level-2 1.001: STEERING member-pointer local: Reset out of line (replaces a pragma auto_inline pair)
 			CurrentDebugPage->Refresh(0, 0, 80, 25);
 			return FALSE;
 		case 'M':
 		case 'm':
 			CurrentDebugPage = DebugPages[6];
-			CurrentDebugPage->Reset();
+			{ void (DebugPage::* reset)(void) = &DebugPage::Reset; (CurrentDebugPage->*reset)(); } // level-2 1.001: STEERING member-pointer local: Reset out of line (replaces a pragma auto_inline pair)
 			CurrentDebugPage->Refresh(0, 0, 80, 25);
 			return FALSE;
 		case ',':
@@ -401,14 +401,14 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 }
 
 
-#pragma auto_inline(off) // level-2 1.001: the executable calls Reset out of line from the window procedure
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site; was: level-2 1.001: the executable calls Reset out of line from the window procedure
 void DebugPage::Reset(void) // level-2 1.001: 0x19B080, adopted from gibbo101 (DebugPage::Reset)
 {
 	Blank();
 	Dirty = true;
 	Refresh(0, 0, 80, 25);
 }
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 
 /// <summary>

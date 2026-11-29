@@ -2316,7 +2316,7 @@ class BlitTranslucentWriteAlpha : public Blitter {
 */
 #if defined(_MSC_VER)
 
-#pragma optimize("", off)
+#pragma optimize("", off) // level-2 1.001: ORIGINAL COMPILE PROPERTY: Westwood's own TibSun text (OpenTS code/blitblit.h:2319, same pragma pair); the GAME.EXE asm blitters (0x85fa0, 0x3612c0) carry the unoptimised frame
 
 template <>
 inline void BlitTrans<unsigned char>::BlitForward(void * dest, void const * source, int len, int z_min, void *z_buff, void *a_buff, int alpha_level, int warp_offset) const
@@ -2483,4 +2483,4 @@ again:
 #endif
 #endif
 
-#pragma optimize("", on)
+#pragma optimize("", on) // level-2 1.001: ORIGINAL COMPILE PROPERTY, as above

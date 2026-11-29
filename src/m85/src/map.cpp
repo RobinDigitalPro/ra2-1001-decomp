@@ -9670,7 +9670,7 @@ bool MapClass::Damage_Low_Bridge2_EW(Cell const & cell) // RA2: 0x55F020, as Dam
 			kill = true; // RA2: as above
 			Damage_Low_Bridge2_Piece_EW(cell + Cell(-1, 0)); // RA2: as above
 			Damage_Low_Bridge2_Piece_EW(cell + Cell(1, 0)); // RA2: as above
-			Spring_Low_Bridge2_Destroyed_EW(cell); // RA2: as above
+			{ void (MapClass::* spring)(Cell) = &MapClass::Spring_Low_Bridge2_Destroyed_EW; (this->*spring)(cell); } // level-2 1.001: STEERING member-pointer local: the executable calls the bridge trigger routine out of line here (replaces a pragma auto_inline pair)
 			didwork = true; // RA2: as above
 			recalc_rect = Rect(cell.X - 1, cell.Y - 1, 3, 3); // RA2: as above
 		} else { // RA2: as above
@@ -9740,7 +9740,7 @@ bool MapClass::Damage_Low_Bridge2_NS(Cell const & cell) // RA2: 0x55F540, as Dam
 			kill = true; // RA2: as above
 			Damage_Low_Bridge2_Piece_NS(cell + Cell(0, -1)); // RA2: as above
 			Damage_Low_Bridge2_Piece_NS(cell + Cell(0, 1)); // RA2: as above
-			Spring_Low_Bridge2_Destroyed_NS(cell); // RA2: as above
+			{ void (MapClass::* spring)(Cell) = &MapClass::Spring_Low_Bridge2_Destroyed_NS; (this->*spring)(cell); } // level-2 1.001: STEERING member-pointer local: the executable calls the bridge trigger routine out of line here (replaces a pragma auto_inline pair)
 			didwork = true; // RA2: as above
 			recalc_rect = Rect(cell.X - 1, cell.Y - 1, 3, 3); // RA2: as above
 		} else { // RA2: as above
@@ -9770,7 +9770,7 @@ bool MapClass::Damage_Low_Bridge2_NS(Cell const & cell) // RA2: 0x55F540, as Dam
 }
 
 
-#pragma auto_inline(off) // level-2 1.001: the low bridge 2 damage routines call these instead of inlining them
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site; was: level-2 1.001: the low bridge 2 damage routines call these instead of inlining them
 void MapClass::Spring_Low_Bridge2_Destroyed_NS(Cell cell) // RA2: 0x55FA60, as Spring_Low_Bridge_Destroyed_NS for the second low bridge kind
 {
 	Cell tmp = cell; // RA2: as above
@@ -9809,7 +9809,7 @@ void MapClass::Spring_Low_Bridge2_Destroyed_EW(Cell cell) // RA2: 0x55FB90, as S
 
 	Spring_Bridge_Destruction_Triggers(start, end); // RA2: as above
 }
-#pragma auto_inline(on)
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 
 /// <summary>
