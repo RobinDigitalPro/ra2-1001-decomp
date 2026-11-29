@@ -62080,6 +62080,12 @@
   "name": "?Show_Dialog@@YIXPAUHWND__@@H@Z"
  },
  {
+  "rva": "0x1f77c0",
+  "tu": "src/m85/src/ownrdraw.cpp",
+  "symbol": "?Default_Dialog_Proc@OwnerDraw@@YIHPAUHWND__@@IIJ@Z",
+  "name": "OwnerDraw::Default_Dialog_Proc (near-equal record name ?Standard_Dialog_Proc@@YIHPAUHWND__@@IIJ@Z was a placeholder; decorated name from the compiled object, W13)"
+ },
+ {
   "rva": "0x1f7d70",
   "tu": "src/m85/src/ownrdraw.cpp",
   "symbol": "?Dialog_Message_Handler@OwnerDraw@@YI_NXZ",

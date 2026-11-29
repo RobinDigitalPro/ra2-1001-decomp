@@ -127,7 +127,7 @@
    "rva": "0x1e04d0",
    "symbol": "?Init_Control_Animation@OwnerDraw@@YGHPAUHWND__@@J@Z",
    "tu": "ownrdraw.cpp",
-   "diff_bytes": 449,
+   "diff_bytes": 99,
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch75_* (batch 75, job f9598cbd): Init_Control_Animation: NEAR_EQUAL_CANDIDATE (timer-tail branch ordering)",
@@ -135,20 +135,8 @@
    "note_20261129": "600 by position (ours 800 of 1021): inline budget; Control_Animation_Art (uncalled in 1.001, L84) inlined in 1.001; agent own12",
    "note_20261129b": "532 after agent own14: inline twin of Control_Animation_Art, calls 29/29, frame 0x1c; left: the getPointer site in Is_Image_Mode3_Control stays out of line (GG|KGGGG vs GG|KKGGG) plus a window/parent esi/edi swap",
    "note_20261129c": "agent own16: 1.001 inline pattern GG|KKGGG reached with three explicit temporaries (+15 front-end units, C2 R10/R11); 291/291 instructions, mnemonic-diff 20; left: window/parent/record register assignment and art in ebx (count-type, end phase); open structural: Is_Listed_Dialog_Kind returns bool in 1.001 (conditional patch own16/result/is_listed_bool_conditional; size limit conflict with Assign_Control_Sounds)",
-   "note_20261129d": "agent own17: no natural bool Is_Listed_Dialog_Kind form of 166-174 units (158/159/162/163/166/171 measured)"
-  },
-  {
-   "rva": "0x1f77c0",
-   "symbol": "?Standard_Dialog_Proc@@YIHPAUHWND__@@IIJ@Z",
-   "tu": "ownrdraw.cpp",
-   "diff_bytes": 766,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch75_* (batch 75, job f9598cbd): Standard_Dialog_Proc: NEAR_EQUAL_CANDIDATE (unsigned hit-test local order)",
-   "meaning": "functionally equivalent per region classification; byte match still open",
-   "note_20261129": "agent own15: conditional patch only (isd 235->203, calls 29->19 diff, but 799 bytes by position); Show_Dialog flat is one statement over the auto-inline limit",
-   "note_20261129b": "agent own16: 1.001 refuses Subclass_Dialog (102 units) in the lparam==0 arm while later larger sites are accepted: a non-budget refusal reason; Get_Record in the helpers improves DDP (isd 196) but breaks the Show_Dialog claim",
-   "note_20261129c": "agent own17: instruction diff 235 -> 123, calls 70/70 (diff 3, one only the wcscmp import name); WM_INITDIALOG before WM_NCHITTEST, Control_Tooltip, Get_Record (<=40 units) in the helpers, meastes Show_Dialog exact standalone + inline twin in DDP (180 > 174 units); open: second arm inlines Update_Lobby_Frame where 1.001 inlines Update_Lobby_Art: 1.001 DDP likely has one more inline-candidate call (about +64 units)"
+   "note_20261129d": "agent own17: no natural bool Is_Listed_Dialog_Kind form of 166-174 units (158/159/162/163/166/171 measured)",
+   "note_20261129e": "agent own18: 449 -> 99 (Is_Animated_Control 0x103 test and the art assignment rewritten, both out-of-line copies exact); left: window/parent/record register cycle; open: bool Is_Listed_Dialog_Kind"
   },
   {
    "rva": "0x1e6550",
@@ -159,7 +147,8 @@
    "verdict": "CODEGEN_ONLY",
    "evidence": "batch 76 (job a29c828f): Control_Proc: all 326 regions classified; two HWND key-storage repairs (MEANING fixed)",
    "meaning": "functionally equivalent per region classification; byte match still open",
-   "note_20261129": "agent own15: ours 7280 B vs 7269, 135 instruction lines off (was 453), calls 156/156 in order; left: one key temporary slot (0x78 vs 0x54), the message reload not hoisted (11-byte block), four scheduling swaps: count-type, end phase"
+   "note_20261129": "agent own15: ours 7280 B vs 7269, 135 instruction lines off (was 453), calls 156/156 in order; left: one key temporary slot (0x78 vs 0x54), the message reload not hoisted (11-byte block), four scheduling swaps: count-type, end phase",
+   "note_20261129c": "agent own18: instruction diff 135 -> 123; left: stack-slot order (key temporary 0x78 vs 0x54), frame size equal; needs a C2 frame-slot allocator study"
   },
   {
    "rva": "0x1ee640",

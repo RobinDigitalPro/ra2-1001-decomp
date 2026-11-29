@@ -1180,10 +1180,8 @@ bool __fastcall Is_Animated_Control(unsigned int key, HWND window) // RA2: as ab
             return true; // RA2: as above
         }
     }
-    else if (kind == 0x103) { // RA2: as above
-        if (id == 0x72b) { // RA2: as above
-            return true; // RA2: as above
-        }
+    else if ((kind == 0x103) && (id == 0x72b)) { // RA2: as above; level-2 1.001: one condition (inlined in Init_Control_Animation 1.001 tests the id with jne/jmp; out-of-line bytes unchanged, agent own18)
+        return true; // RA2: as above
     }
     else if ((kind == 0xbc7) && (id == 0x72b)) { // RA2: as above
         return true; // RA2: as above
@@ -1311,14 +1309,14 @@ void *__fastcall Control_Animation_Art(unsigned int key, HWND window) // RA2: as
     }
     if (kind == 0x94) { // RA2: as above
         if (id == 0x6ea || id == 0x6eb || id == 0x6ec) { // RA2: as above
-            return Get_Slot_Art(); // RA2: as above
+            art = Get_Slot_Art(); // RA2: as above; level-2 1.001: assigned to art with one return (1.001 keeps art in a frame slot in Init_Control_Animation; out-of-line 0x1d9d70 bytes unchanged, agent own18)
         }
     } else if (kind == 0x103) { // RA2: as above
         if (id == 0x72b) { // RA2: as above
-            return Get_Chat_Art(); // RA2: as above
+            art = Get_Chat_Art(); // RA2: as above
         }
     } else if (kind == 0xbc7 && id == 0x72b) { // RA2: as above
-        return Get_Chat_Art(); // RA2: as above
+        art = Get_Chat_Art(); // RA2: as above
     }
     return art; // RA2: as above
 }
@@ -1337,14 +1335,14 @@ inline void *__fastcall Control_Animation_Art_Inline(unsigned int key, HWND wind
     }
     if (kind == 0x94) { // RA2: as above
         if (id == 0x6ea || id == 0x6eb || id == 0x6ec) { // RA2: as above
-            return Get_Slot_Art(); // RA2: as above
+            art = Get_Slot_Art(); // RA2: as above; level-2 1.001: assigned to art with one return (1.001 keeps art in a frame slot in Init_Control_Animation; out-of-line 0x1d9d70 bytes unchanged, agent own18)
         }
     } else if (kind == 0x103) { // RA2: as above
         if (id == 0x72b) { // RA2: as above
-            return Get_Chat_Art(); // RA2: as above
+            art = Get_Chat_Art(); // RA2: as above
         }
     } else if (kind == 0xbc7 && id == 0x72b) { // RA2: as above
-        return Get_Chat_Art(); // RA2: as above
+        art = Get_Chat_Art(); // RA2: as above
     }
     return art; // RA2: as above
 }
@@ -3101,10 +3099,22 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse) // RA2: as above
 }
 
 
+// level-2 1.001: Control_Record defined before its first user Slide_Pending_Dialog (moved from below Centre_Dialog, agent own18).
+namespace OwnerDraw { // RA2: as above
+
+inline WinData *__cdecl Control_Record(HWND control) // RA2: as above
+{
+    unsigned int key = (unsigned int)control; // RA2: as above
+    WinData *record = 0; // RA2: as above
+    Control_Table.getPointer(key, &record); // RA2: as above
+    return record; // RA2: as above
+}
+
+}
+
 void __fastcall Slide_Pending_Dialog(HWND window) // RA2: as above
 {
-    OwnerDraw::WinData *record = 0; // RA2: as above
-    Control_Table.getPointer((unsigned int)window, &record); // RA2: as above
+    OwnerDraw::WinData *record = OwnerDraw::Control_Record(window); // RA2: as above; level-2 1.001: through Control_Record (key stored before the record, the returned record held in edi in Default_Dialog_Proc)
     if (record->IsNotifyPending) { // RA2: as above; level-2 1.001: no null check on the record
         HWND item = GetDlgItem(window, 0x71a); // RA2: as above
         if (item) { // RA2: as above
@@ -4490,14 +4500,6 @@ bool __fastcall Is_Framed_Dialog(HWND dialog) // RA2: as above
 
 namespace OwnerDraw { // RA2: as above
 
-inline WinData *__cdecl Control_Record(HWND control) // RA2: as above
-{
-    unsigned int key = (unsigned int)control; // RA2: as above
-    WinData *record = 0; // RA2: as above
-    Control_Table.getPointer(key, &record); // RA2: as above
-    return record; // RA2: as above
-}
-
 bool __fastcall Centre_Dialog(HWND control) // RA2: as above
 {
     WinData *record = 0; // RA2: as above
@@ -5681,6 +5683,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 	BOOL show_tooltip = 0; // RA2: as above
     BOOL allow_proc = 1; // RA2: as above
 	int anim_state = 0;
+	WinData *data; // level-2 1.001: STEERING defined here, assigned below (symbol order: 1.001 hoists the GetParent import before GetWindowLongA in the owner walk, C2 R13)
 
 	static Dictionary<MessageKey, bool> ctrlmessages((unsigned int (__fastcall *)(MessageKey &))Product); // RA2: as above
 
@@ -5792,7 +5795,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		update_rect.bottom += disp_rect.top;
 	}
 
-	WinData *data = Get_Record(window); // RA2: as above
+	data = Get_Record(window); // RA2: as above
 
 	if (message == 0x4a0) { // RA2: as above
 		result = (data->ScrollBar != 0); // RA2: as above
@@ -5912,8 +5915,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		 */
 		if (message == 0x2) { // RA2: as above
 			HWND found = 0; // RA2: as above
-			int scan = 0;
-			for (int index = 0; index < hwndarray.length(); index++) {
+			for (int index = 0, scan = 0; index < hwndarray.length(); index++) { // level-2 1.001: index before scan as in the OD_SETTOP loop (1.001 store order found, index, scan)
 				hwndarray.get(found, scan);
 				if (found == window) {
 					hwndarray.remove(scan);
@@ -6127,8 +6129,8 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 					ArrayList<HWND> children;
 					EnumChildWindows(window, (WNDENUMPROC)Add_Window, (LPARAM)&children); // RA2: as above
 
+					HWND child = 0; // RA2: as above; level-2 1.001: child before combo_owner (1.001 clears ecx before ebx)
 					HWND combo_owner = 0; // RA2: as above
-					HWND child = 0; // RA2: as above
 					for (int index = 0; index < children.length(); index++) {
 						children.get(child, index);
 
@@ -6161,8 +6163,8 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 
 			}
 
+			HWND sibling = owner; // level-2 1.001: defined before the anim_state test (1.001 loads it before the jle)
 			if (anim_state > 0) {
-				HWND sibling = owner;
 				while (window == owner || num_rect_updates == 1) {
 					if (sibling == 0) { // RA2: as above
 						break;
@@ -11387,12 +11389,15 @@ int OwnerDraw::Default_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPA
 {
     // level-2 1.001: case order of the YR twin UI::StandardWndProc (gibbo101_ra2-decomp @ef1ae67, meastes @885dbc0): WM_INITDIALOG
     // before WM_NCHITTEST. The block layout is unchanged; the order decides the inline sites (C2 R10).
+    // level-2 1.001: the twin's text form (a return per case, `!= 0` / `!= NULL` tests, a named record in WM_PAINT, bounds and point
+    // in one scope) plus the labelled STEERING temporaries below: together they give Default_Dialog_Proc the front-end size at which
+    // VC6 makes 1.001's inline decisions in both WM_INITDIALOG arms (Update_Lobby_Art_Dialog inline in the second; C2 R10, agent own18).
     switch (message) {
     case WM_DESTROY:
         Remove_Modeless_Dialog(window);
         --_dialog_count;
         SetFocus(MainWindow);
-        break;
+        return FALSE;
 
     case WM_DRAWITEM:
         ::Dialog_On_WM_DRAWITEM(lparam);
@@ -11401,25 +11406,28 @@ int OwnerDraw::Default_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPA
     case WM_ERASEBKGND:
         return TRUE;
 
-    case WM_PAINT:
-        if (Get_Record(window)->IsDisabled) {
+    case WM_PAINT: {
+        WinData *data = Get_Record(window);
+        if (data->IsDisabled) {
             ValidateRect(window, 0);
             return TRUE;
         }
         Dialog_On_WM_PAINT(window);
         Slide_Pending_Dialog(window);
         ValidateRect(window, 0);
-        break;
+        return FALSE;
+    }
 
     case WM_INITDIALOG:
         ++_dialog_count;
-        if (lparam) {
-            Show_Dialog_Inline(window, *(WORD *)lparam);
+        if (lparam != 0) {
+            int kind = *(WORD *)lparam; // level-2 1.001: STEERING named kind (front-end size for the C2 R10 inline budget; no code)
+            Show_Dialog_Inline(window, kind);
         } else {
             Show_Dialog_Inline(window, 0);
         }
         SetFocus(window);
-        break;
+        return FALSE;
 
     case WM_CTLCOLORMSGBOX:
     case WM_CTLCOLOREDIT:
@@ -11428,41 +11436,43 @@ int OwnerDraw::Default_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPA
     case WM_CTLCOLORDLG:
     case WM_CTLCOLORSCROLLBAR:
     case WM_CTLCOLORSTATIC:
-        return (int)GetStockObject(BLACK_BRUSH);
+        {
+            HGDIOBJ brush = GetStockObject(BLACK_BRUSH); // level-2 1.001: STEERING named brush (front-end size for the C2 R10 inline budget; no code)
+            return (int)brush;
+        }
 
     case WM_NCHITTEST: {
         HWND status = GetDlgItem(window, 0x695);
-        if (status) {
+        if (status != NULL) {
             unsigned int x = LOWORD(lparam);
             unsigned int y = HIWORD(lparam);
-            // level-2 1.001: STEERING declare x first, keep the point live and release bounds before text construction.
-            POINT local = { x, y };
-            {
-                RECT bounds;
-                GetWindowRect(window, &bounds);
-                local.x -= bounds.left;
-                local.y -= bounds.top;
-            }
+            RECT bounds; // level-2 1.001: bounds and point in one scope as in the YR twin (gibbo101_ra2-decomp @ef1ae67): 1.001's 0x28 frame
+            GetWindowRect(window, &bounds);
+            POINT local;
+            local.x = x - bounds.left;
+            local.y = y - bounds.top;
             WideWstring text;
             HWND item = ChildWindowFromPointEx(window, local, CWP_SKIPINVISIBLE);
-            if (item) {
+            if (item != NULL) {
                 text = Get_Item_Tip_Text_At(window, item, x, y);
-                if (wcscmp(text.get(), L"") == 0) {
+                int compare = wcscmp(text.get(), L""); // level-2 1.001: STEERING named result (front-end size for the C2 R10 inline budget; no code)
+                if (compare == 0) {
                     text = Control_Tooltip((unsigned int)window, item); // level-2 1.001: Control_Tooltip 0x1DA710 has no caller (auto-inlined; its LoadString line 0x747 appears here)
                 }
             }
-            SendMessageA(status, 0x4b2, 0, (LPARAM)text.text());
+            const unsigned short *tip = text.text(); // level-2 1.001: STEERING named text pointer (front-end size for the C2 R10 inline budget; no code)
+            SendMessageA(status, 0x4b2, 0, (LPARAM)tip);
         }
-        break;
+        return FALSE;
     }
 
     case 0x497:
         SendMessageA(window, 0x4a9, (WPARAM)window, 1);
-        break;
+        return FALSE;
 
     case 0x4ec:
         Dialog_On_OD_4EC(window);
-        break;
+        return FALSE;
     }
     return FALSE;
 }

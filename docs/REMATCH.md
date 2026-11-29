@@ -168,3 +168,7 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 ## 2026-11-29 Draw_Tile 0x12a490 (agent web2): two STEERING lines and one structural split
 - Structural: `Point2D work(x, y)` is two ints work_x / work_y (1.001 slots esp-0x1c and esp-8 are not adjacent).
 - STEERING: `image = (unsigned char *)IsoDrawData.SrcPixel` placed after the FillDepth choice with `ImageBase = image` (spill position); the builder column loop as `while` instead of `do-while` (one more temp entry, R13, restores two operand orders). Rework: natural order and loop form.
+
+## 2026-11-29 OwnerDraw::Default_Dialog_Proc 0x1f77c0 MATCHED (agent own18; YR twin text form)
+- NCHITTEST keeps bounds and point in one scope (frame 0x28); Slide_Pending_Dialog via Control_Record (definition moved above it); one return per case, `!= 0` / `!= NULL` tests and a named WinData (YR twin form); four labelled STEERING temporaries (kind, brush, wcscmp result, text pointer) for the inline budget window (+46..+68 front-end units); the Show_Dialog inline twin stays (180 > 174 units). Rework: plain forms, one Show_Dialog.
+- Init_Control_Animation (99): Is_Animated_Control's 0x103 test and the art assignment in Control_Animation_Art and its twin rewritten (kind 1; the out-of-line copies stay exact).
