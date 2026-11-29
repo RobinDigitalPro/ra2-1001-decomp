@@ -4155,52 +4155,59 @@ static inline void World_To_View_Pixel(Tactical const & view, Coord const & coor
 /// This routine is used by the tactical map render pass to show the effect radius of any
 /// currently selected object whose type asks for one.
 /// </summary>
-void Tactical::Draw_Radial_Indicators(void)
+// level-2: adopted from meastes src/tactical.cpp @885dbc0 (GPL-3.0-or-later; ra2-decomp's YR twin less its super weapon branch); with the Draw_Radial_Ellipse parameter order of building.h (center, color, radius, ...) the 1.001 bytes match (zero in ebx, frame 0x38)
+void Tactical::Draw_Radial_Indicators(void) // RA2: 1.001 0x006A1A70
 {
 	int count = CurrentObject.Count(); // RA2: the count is read once, before the loop (0x6AC42B)
-	for (int i = 0; i < count; i++) { // RA2: as above
-		ObjectClass * obj = CurrentObject[i];
-		if (obj->Class_Of() && obj->Class_Of()->IsHasRadialIndicator) {
-			obj->Draw_Radial_Indicator(1); // RA2: an argument (1, as 0x6AC420 passes)
+	for (int i = 0; i < count; ++i) {
+		ObjectClass * object = CurrentObject[i];
+		if (object->Class_Of() && object->Class_Of()->IsHasRadialIndicator) {
+			object->Draw_Radial_Indicator(1); // RA2: an argument (1, as 0x6AC420 passes)
 		}
 	}
 
-	// RA2: the rest of 0x6AC420: while the placement cursor carries a building with a radial range, its range ring pulses and the nearest like building in reach is marked
-	// level-2 1.001: the early return, the nested range test, the named zone cell, int distances and separate loop counters follow gibbo101/ra2-decomp src/tactical.cpp @719fcc7 (YR 0x6DBE20, GPL-3.0-or-later); this gives the 1.001 frame (0x38) and slots. Still open: 1.001 keeps 0 in ebx up to the ring call
-	bool actionLinesOff = !Options.ActionLines; // level-2 1.001: STEERING retain the option result through the ring call
-	if (actionLinesOff) return; // level-2 1.001: STEERING only the enabled path reaches the ring; RA2: Options byte +0x1A, tested at 0x6AC474
+	if (!Options.ActionLines) { // RA2: Options byte +0x1A, tested at 0x6AC474
+		return;
+	}
 	BuildingClass * pending = (BuildingClass *)Map.PendingObjectPtr; // RA2: the object on the placement cursor (0x833680)
 	if (pending && pending->Fetch_RTTI() == RTTI_BUILDING) {
 		if (pending->GetRadialIndicatorRange() > 0) { // RA2: 0x451930 is called twice
-			Cell zone = Map.ZoneCell; // RA2: center of the cell under the cursor
-			Coord center = Map[zone].Cell_Coord(); // RA2: as above
+			Cell zone = Map.ZoneCell;
+			Coord center = Map[zone].Cell_Coord(); // RA2: center of the cell under the cursor
 			static RGBClass black(0, 0, 0); // RA2: function-local static with a guard bit, 0xABE54C
 			static int pulse = 0; // RA2: 0xABFD78
-			static int pulse_dir = 1; // RA2: 0x7F6974
-			pulse += pulse_dir * 10;
-			if (pulse <= 0 || pulse >= 100) { // level-2 1.001: STEERING share the two pulse endpoints
-				pulse_dir = pulse <= 0 ? 1 : -1; // level-2 1.001: STEERING select the inward direction at either endpoint
+			static int direction = 1; // RA2: 0x7F6974
+			pulse += direction * 10; // RA2: the ring color pulses 0..100
+			if (pulse >= 100) {
+				direction = -1;
+			} else if (pulse <= 0) {
+				direction = 1;
 			}
 			RGBClass color = pending->House->RemapColorRGB; // RA2: house color at +0x55E9
-			color.Adjust(pulse, black); // RA2: as above
-			int range = pending->GetRadialIndicatorRange(); // RA2: as above
-			Draw_Radial_Ellipse(range, false, center, color, true, actionLinesOff); // level-2 1.001: STEERING reuse the checked false option; RA2: 0x451BF0 with these flags
+			color.Adjust(pulse, black);
+			int range = pending->GetRadialIndicatorRange();
+			Draw_Radial_Ellipse(center, color, range, false, true, false); // RA2: 0x451BF0 with these flags
+
 			int nearest = 0x7FFFFFFF; // RA2: first pass finds the shortest distance within twice the range
-			int houses = PlayerPtr->Buildings.Count(); // RA2: read once, for both passes (0x6AC5B8)
-			for (int j = 0; j < houses; j++) { // RA2: as above
-				BuildingClass * other = PlayerPtr->Buildings[j]; // RA2: as above
-				if (other && other->IsActive && other != pending && other->Class == pending->Class) { // RA2: as above
-					Cell zone = Map.ZoneCell; // RA2: as above
-					int dist = zone.Distance_To(Cell(other->Center_Coord())); // RA2: as above
-					if (dist <= range * 2 && dist < nearest) nearest = dist; // RA2: as above
+			int buildings = PlayerPtr->Buildings.Count(); // RA2: read once, for both passes (0x6AC5B8)
+			for (int j = 0; j < buildings; ++j) {
+				BuildingClass * building = PlayerPtr->Buildings[j];
+				if (building && building->IsActive && building != pending && building->Class == pending->Class) {
+					Cell zone = Map.ZoneCell;
+					int distance = zone.Distance_To(building->Center_Coord().As_Cell());
+					if (distance <= range * 2 && distance < nearest) {
+						nearest = distance;
+					}
 				}
 			}
-			for (int k = 0; k < houses; k++) { // RA2: second pass marks the building at that distance
-				BuildingClass * other = PlayerPtr->Buildings[k]; // RA2: as above
-				if (other && other->IsActive && other != pending && other->Class == pending->Class) { // RA2: as above
-					Cell zone = Map.ZoneCell; // RA2: as above
-					int dist = zone.Distance_To(Cell(other->Center_Coord())); // RA2: as above
-					if (dist == nearest) other->Draw_Radial_Indicator(0); // RA2: as above
+			for (int k = 0; k < buildings; ++k) { // RA2: second pass marks the building at that distance
+				BuildingClass * building = PlayerPtr->Buildings[k];
+				if (building && building->IsActive && building != pending && building->Class == pending->Class) {
+					Cell zone = Map.ZoneCell;
+					int distance = zone.Distance_To(building->Center_Coord().As_Cell());
+					if (distance == nearest) {
+						building->Draw_Radial_Indicator(0);
+					}
 				}
 			}
 		}

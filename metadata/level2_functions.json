@@ -11722,8 +11722,8 @@
  {
   "rva": "0x518d0",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?Draw_Radial_Ellipse@@YIXI_NVCoord@@VRGBClass@@00@Z",
-  "name": "?Draw_Radial_Ellipse@@YIXI_NVCoord@@VRGBClass@@00@Z"
+  "symbol": "?Draw_Radial_Ellipse@@YIXVCoord@@VRGBClass@@I_N22@Z",
+  "name": "Draw_Radial_Ellipse"
  },
  {
   "rva": "0x51d40",
@@ -82647,6 +82647,12 @@
   "tu": "src/m85/src/tactical.cpp",
   "symbol": "?Save@Tactical@@UAGJPAUIStream@@H@Z",
   "name": "?Save@Tactical@@UAGJPAUIStream@@H@Z"
+ },
+ {
+  "rva": "0x2a1a70",
+  "tu": "src/m85/src/tactical.cpp",
+  "symbol": "?Draw_Radial_Indicators@Tactical@@QAEXXZ",
+  "name": "Tactical::Draw_Radial_Indicators"
  },
  {
   "rva": "0x2a1df0",

@@ -11122,16 +11122,16 @@ void BuildingClass::Draw_Radial_Indicator(DWORD sweep) // RA2: takes an argument
 				if (!(phase & 0x100)) { // RA2: and fades in during the first quarter
 					color.Adjust(~phase & 0xFF, white); // RA2: as above
 				}
-				Draw_Radial_Ellipse(radius, false, Center_Coord(), color, false, false); // RA2: as above
+				Draw_Radial_Ellipse(Center_Coord(), color, radius, false, false, false); // RA2: as above
 			}
 			double scaled = (double)radius + 0.5; // RA2: the range in pixels, from half cells
 			unsigned pixels = (unsigned)(int)(scaled / fastmath::sqrt(2.0) * 60.0); // RA2: as above
 			pixels = (pixels * phase) >> 10; // RA2: the growing ellipse
 			if (pixels > 32) { // RA2: it shows only once it is large enough
-				Draw_Radial_Ellipse(pixels, false, Center_Coord(), House->RemapColorRGB, false, true); // RA2: as above
+				Draw_Radial_Ellipse(Center_Coord(), House->RemapColorRGB, pixels, false, false, true); // RA2: as above
 			}
 		} else {
-			Draw_Radial_Ellipse(radius, *(bool *)&sweep, Center_Coord(), House->RemapColorRGB, true, false); // RA2: the plain ellipse; the low byte of the argument is passed on as it is (no bool normalisation)
+			Draw_Radial_Ellipse(Center_Coord(), House->RemapColorRGB, radius, *(bool *)&sweep, true, false); // RA2: the plain ellipse; the low byte of the argument is passed on as it is (no bool normalisation)
 		}
 	}
 }
@@ -11148,7 +11148,7 @@ void BuildingClass::Draw_Radial_Indicator(DWORD sweep) // RA2: takes an argument
 /// <param name="color">The color of the indicator.</param>
 /// <param name="faded">Should the ellipse be drawn at half brightness?</param>
 /// <param name="in_pixels">Is the radius in pixels already?</param>
-void Draw_Radial_Ellipse(unsigned radius, bool sweep, Coord center, RGBClass color, bool faded, bool in_pixels) // RA2: not in TibSun, at 0x451BF0
+void Draw_Radial_Ellipse(Coord center, RGBClass color, unsigned radius, bool sweep, bool faded, bool in_pixels) // RA2: not in TibSun, at 0x451BF0; level-2: parameter order adopted from meastes src/building.cpp @885dbc0 (the order of ra2-decomp's YR twin; one fastcall ABI either way, the callers' evaluation order tells them apart)
 {
 	static double _transparencies[] = { 0.05, 0.2, 0.4, 1.0 };
 

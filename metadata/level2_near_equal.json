@@ -82,7 +82,8 @@
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch72_*.md and classification.json (batch 72, job 7c09a082): every differing region aligned and labelled CODEGEN_ONLY (register, scheduling, stack slot or frame, block layout with identical targets and conditions); 2026-11-28 Claude agent mst3: one frame-order swap (title at +0x14 vs control at +0x14 in 1.001); helper/temporary/name/scope/gauge variants flat",
-   "meaning": "functionally equivalent per region classification; byte match still open (normal near-miss work continues)"
+   "meaning": "functionally equivalent per region classification; byte match still open (normal near-miss work continues)",
+   "note_20261129": "25: frame-order tie (control/title slots swapped); meastes 885dbc0 forms flat; count-type-like (one extra real reference to control flips it); agent mst7"
   },
   {
    "rva": "0x323340",
@@ -112,16 +113,6 @@
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch72_*.md and classification.json (batch 72, job 7c09a082): every differing region aligned and labelled CODEGEN_ONLY (register, scheduling, stack slot or frame, block layout with identical targets and conditions); 2026-11-28 Claude agent gib5: 1.001 inlines Build_Hicolor_Pixel(255,0,255); every form tried calls it out of line (124 bytes); 2026-11-28 Claude agent ldp2: no form gives 1.001's inline combination (Flag_Size and the Rect constructor out of line, the magenta pixel inline); closest witnesses 154/156 bytes",
-   "meaning": "functionally equivalent per region classification; byte match still open (normal near-miss work continues)"
-  },
-  {
-   "rva": "0x2a1a70",
-   "symbol": "Tactical::Draw_Radial_Indicators",
-   "tu": "tactical.cpp",
-   "diff_bytes": 250,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch72_*.md and classification.json (batch 72, job 7c09a082): every differing region aligned and labelled CODEGEN_ONLY (register, scheduling, stack slot or frame, block layout with identical targets and conditions); 2026-11-28 Claude agent gib5: 1.001 keeps 0 in ebx (zero-register tie); unchanged at 250",
    "meaning": "functionally equivalent per region classification; byte match still open (normal near-miss work continues)"
   },
   {
@@ -216,7 +207,8 @@
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "batch 77 (job f415f739): Net2DecodeGameopt: all 176 regions statically equivalent (Session+0x14 and decoding fixes integrated); 2026-11-28 Claude agent mst4: witness (mst4/result/netshare_with_decode, NOT integrated) with every frame slot exact (two-call K switch, `char number[4]`, 36-byte before/after lists; isd 126 -> 62) but positional bytes 2064 (one byte-register choice lengthens an instruction); the narrowed buffer reproduces 1.001's 4-byte frame slot and needs a behaviour review before any use",
-   "meaning": "functionally equivalent per region classification; byte match still open"
+   "meaning": "functionally equivalent per region classification; byte match still open",
+   "note_20261129": "agent mst7 near miss 452 (isd 44) with mst4 buffer sizes, NOT integrated: char number[4] needs a behaviour review first (W/analysis/level2/claude_agents/mst7/result/netshare_nearmiss)"
   },
   {
    "rva": "0x1ecc60",
