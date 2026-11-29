@@ -186,3 +186,4 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 
 ## 2026-11-29 MapClass::Set_Map_Dimensions 0x145970 MATCHED (agent mst9, meastes 2d0d8f8 body)
 - Four own loop counters (tube, object shift, occupy, mark down) instead of the shared function-wide `i` (kind-1 STEERING, labelled; each one alone costs 1498 bytes when put back) and the bridge loop walked on `cptr`; the old STEERING `iter` bridge loop is removed. Rework: either form.
+- CORRECTION 2026-11-30 (agent loop1, critical audit): the four Set_Map_Dimensions loop counters are COUNT-SENSITIVE (R13 named-local count, not separate webs; a single split or merge costs 1498 bytes, count-neutral pairs keep 0). Treat Set_Map_Dimensions as a victim-watch function: recheck it after every map.cpp change.
