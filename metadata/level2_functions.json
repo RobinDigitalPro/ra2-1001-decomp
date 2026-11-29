@@ -61780,6 +61780,12 @@
   "name": "?Button_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z"
  },
  {
+  "rva": "0x1ecc60",
+  "tu": "src/m85/src/ownrdraw.cpp",
+  "symbol": "?Combo_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+  "name": "OwnerDraw::Combo_Proc"
+ },
+ {
   "rva": "0x1f1f00",
   "tu": "src/m85/src/ownrdraw.cpp",
   "symbol": "?Scroll_Bar_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",

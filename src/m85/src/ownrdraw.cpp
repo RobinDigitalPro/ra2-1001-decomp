@@ -3182,6 +3182,33 @@ bool __fastcall Play_Dialog_Move_In(HWND dialog) // RA2: as above
     return true; // RA2: as above
 }
 
+// level-2 1.001: STEERING inline twin of Play_Dialog_Move_In (GUIDE L84): 1.001 expands it in Control_Proc (its only
+// other caller is 0x5C0C99 in another unit), with the record lookup called out of line. For REMATCH.
+static inline bool Play_Dialog_Move_In_Inline(HWND dialog)
+{
+    if (Session.Is_In_Game()) { // RA2: as above
+        return false; // RA2: as above
+    }
+    char (Dictionary<unsigned int, WinData>::*lookup)(unsigned int const &, WinData **) = &Dictionary<unsigned int, WinData>::getPointer; // level-2 1.001: STEERING member pointer: 1.001 calls getPointer (0x5F93C0) here
+    WinData *record = 0; // RA2: as above
+    (Control_Table.*lookup)((unsigned int)dialog, &record); // RA2: as above
+    // level-2 1.001: no null check on the record
+    bool active = record->IsHidden && record->ButtonKind == 1; // RA2: as above
+    bool visible = IsWindowVisible(dialog) != 0; // RA2: as above
+    if (!active || !visible) { // RA2: as above
+        return false; // RA2: as above
+    }
+    VocClass::PlayGlobal(Rule->GUIMoveInSound, 1.0f, 0x2000, 0); // RA2: as above
+    bool enabled = IsWindowEnabled(dialog) != 0; // RA2: as above
+    EnableWindow(dialog, FALSE); // RA2: as above
+    EnumChildWindows(dialog, Enable_Animated_Control, 1); // RA2: as above
+    Slide_Dialog(dialog, true); // RA2: as above
+    EnumChildWindows(dialog, Enable_Animated_Control, 0); // RA2: as above
+    EnableWindow(dialog, enabled); // RA2: as above
+    InvalidateRect(dialog, 0, FALSE); // RA2: as above
+    return true; // RA2: as above
+}
+
 }
 
 
@@ -6025,8 +6052,8 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 			{
 				RECT tooltip_rect;
 				tooltip_rect.left = ODTooltip.bounds.X;
-				tooltip_rect.right = ODTooltip.bounds.Width + ODTooltip.bounds.X + 1;
 				tooltip_rect.top = ODTooltip.bounds.Y;
+				tooltip_rect.right = ODTooltip.bounds.Width + ODTooltip.bounds.X + 1;
 				tooltip_rect.bottom = ODTooltip.bounds.Height + ODTooltip.bounds.Y + 1;
 				if (num_rect_updates == 1) {
 					RECT &tooltip_intersection = intersect; // level-2 1.001: STEERING
@@ -6072,33 +6099,23 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 				Control_Table.getPointer((unsigned int const &)owner, &ownerdata); // RA2: as above
 			}
 
-			int state;
-			if (owner == window) {
-				if ((*(int *)((char *)ownerdata + 0x1FC)) < 1) { // RA2: as above
-					state = 1;
-					anim_state = 1;
-					goto call_proc_paint;
+			if (owner != window) { // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @885dbc0
+				if (ownerdata != 0) { // RA2: as above
+					anim_state = (*(int *)((char *)ownerdata + 0x1FC)); // RA2: as above
 				}
-				state = (*(int *)((char *)ownerdata + 0x1FC)); // RA2: as above
+			} else if ((*(int *)((char *)ownerdata + 0x1FC)) < 1) { // RA2: as above
+				anim_state = 1;
 			} else {
-				if (ownerdata == 0) { // RA2: as above
-					goto skip_paint; // RA2: as above
-				}
-				state = (*(int *)((char *)ownerdata + 0x1FC)); // RA2: as above
+				anim_state = (*(int *)((char *)ownerdata + 0x1FC)); // RA2: as above
 			}
 
-			anim_state = state;
-			if (state < 1) {
-			skip_paint: // RA2: as above
-				state = anim_state;
+			if (anim_state < 1) {
 				ValidateRect(window, 0);
 				result = 1;
 			} else {
-
-			call_proc_paint:
 				result = CallWindowProcA(specific_proc, window, message, wparam, lparam); // RA2: as above
 				if (ownerdata != 0) { // RA2: as above
-					(*(int *)((char *)ownerdata + 0x1FC)) = state; // RA2: as above
+					(*(int *)((char *)ownerdata + 0x1FC)) = anim_state; // RA2: as above
 				}
 
 				{
@@ -6137,11 +6154,9 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 					}
 				}
 
-				state = anim_state;
 			}
 
-		finalize_paint:
-			if (state > 0) {
+			if (anim_state > 0) {
 				HWND sibling = owner;
 				while (window == owner || num_rect_updates == 1) {
 					if (sibling == 0) { // RA2: as above
@@ -6196,22 +6211,8 @@ cleanup:
                 Rect destination(source); // RA2: as above
                 if (*(int *)((char *)data + 0x1FC) == 1) { // RA2: as above
                     *(int *)((char *)data + 0x1FC) = 2;
-                    if (GetWindowLongA(window, 4) && !Session.Is_In_Game()) {
-                        WinData *record = 0;
-                        Control_Table.getPointer((unsigned int)window, &record);
-                        allow_proc = record->IsHidden && record->ButtonKind == 1; // level-2 1.001: STEERING reuse the expired dispatch flag for the animation predicate.
-                        // level-2 1.001: STEERING query visibility before testing the saved active flag.
-                        if (IsWindowVisible(window) && allow_proc) {
-                            VocClass::PlayGlobal(Rule->GUIMoveInSound, 1.0f, 0x2000, 0);
-                            anim_state = IsWindowEnabled(window) != 0; // level-2 1.001: STEERING retain the window state across the slide.
-                            EnableWindow(window, FALSE);
-                            EnumChildWindows(window, Enable_Animated_Control, 1);
-                            Slide_Dialog(window, true);
-                            EnumChildWindows(window, Enable_Animated_Control, 0);
-                            EnableWindow(window, anim_state);
-                            InvalidateRect(window, 0, FALSE);
-                            *(int *)((char *)data + 0x1FC) = 3;
-                        }
+                    if (GetWindowLongA(window, 4) && Play_Dialog_Move_In_Inline(window)) { // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @885dbc0
+                        *(int *)((char *)data + 0x1FC) = 3;
                     }
                     Rect whole(min_update_rect.x, min_update_rect.y, max_update_rect.x - min_update_rect.x, max_update_rect.y - min_update_rect.y); // RA2: as above
                     destination = whole;
@@ -6229,7 +6230,8 @@ cleanup:
                         SendMessageA(child, 0x4AF, 0, 0); // RA2: as above
                     }
                 } else {
-                    destination = Offset_Rect(source, offset_x, offset_y); // RA2: as above
+                    destination = source; // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @885dbc0
+                    destination += Point2D(offset_x, offset_y); // RA2: as above
                     char class_name[128];
                     GetClassNameA(window, class_name, sizeof(class_name)); // RA2: as above
                     if (strcmp(class_name, "ComboBox") == 0) {
@@ -6335,8 +6337,10 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 	WinData * data = Get_Record(window); // RA2: as above
 	// level-2 1.001: no null check on the record
 	int state = data->ItemState; // RA2: as above
-	LONG style = GetWindowLongA(window, GWL_STYLE); // RA2: as above
+	// level-2 1.001: STEERING (own15) color is declared before style: keeps two frame slots (a TU count-type tie,
+	// GUIDE C6) after the Control_Proc/Combo_Proc changes (AGENTS rule 6 rematch). For REMATCH.
 	unsigned long color = Text_Color; // RA2: as above
+	LONG style = GetWindowLongA(window, GWL_STYLE); // RA2: as above
 
 	switch (message) {
 		case WM_TIMER: // RA2: as above
@@ -7958,492 +7962,554 @@ namespace OwnerDraw { // level-2 1.001: as above
 **	their item data; the drop list is a separate "ComboDropWin" window (record +0xF4) and the
 **	current selection is kept in the record (+0xF8).
 */
-LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // level-2 1.001: as above
+static inline int Line_Height(BitFont * font)
 {
-	static wchar_t text[256 + 2]; // room for the clipped caption and its ellipsis; the shown item's text (0xA5AF98)
+	return font->LineHeight;
+}
 
-	bool pass_on = true; // level-2 1.001: STEERING Order the initialized locals as a group to keep the three switch tables at their native offsets.
-	int wide = 1; // level-2 1.001: the item messages take wide text unless noted
-	LRESULT result = 0; // level-2 1.001: as above
-	WNDPROC proc = 0; // level-2 1.001: as above
-	wchar_t wide_text[0x1400]; // Buffer for the narrow search messages that fall through to wide search.
-	Window_Proc_Table.getValue(window, proc); // level-2 1.001: as above
-	RECT display; // level-2 1.001: as above
-	Get_Display_Rect(window, &display); // level-2 1.001: as above
-	RECT client;
-	GetClientRect(window, &client);
+LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @885dbc0
+{
+	static wchar_t _buffer[256 + 2]; // level-2 1.001: room for the clipped caption and its ellipsis; the shown item's text (0xA5AF98)
+	LRESULT result = 0;
+	int wide = 1;
+	bool pass_on = true;
+	WNDPROC proc = NULL;
+	::Window_Proc_Table.getValue(window, proc);
+
+	RECT display_rect;
+	Get_Display_Rect(window, &display_rect);
+	RECT client_rect;
+	GetClientRect(window, &client_rect);
 	RECT window_rect;
 	GetWindowRect(window, &window_rect);
-	WinData * data = Get_Record(window); // level-2 1.001: no null check on the record
 
-	if (message - WM_DESTROY > 0x4e8U - WM_DESTROY) { // level-2 1.001: STEERING Forward the unhandled message range.
-		goto forward_combo_message; // level-2 1.001: STEERING Share the measured return or forwarding path.
-	}
+	OwnerDraw::WinData * data = Get_Record(window); // level-2 1.001: no null check on the record
+
 	switch (message) {
 		case WM_DESTROY:
-			SendMessageA(window, CB_SHOWDROPDOWN, FALSE, 0); // level-2 1.001: as above
+			SendMessageA(window, CB_SHOWDROPDOWN, FALSE, 0);
 			break;
 
-		case WM_COMMAND:
-			if (HIWORD(wparam) == EN_CHANGE) { // level-2 1.001: as above
-				if ((GetWindowLongA(window, GWL_STYLE) & 3) == CBS_DROPDOWNLIST) { // level-2 1.001: as above
-					break;
+		case CB_GETITEMDATA:
+		case CB_SETITEMDATA:
+		case 0x199:
+		case 0x19A: {
+			result = CallWindowProcA(proc, window, CB_GETITEMDATA, wparam, 0);
+			pass_on = false;
+			if (result != CB_ERR) {
+				if (result == 0) {
+					result = CB_ERR;
+				} else {
+					TextNode * item = (TextNode *)result;
+					if (message == CB_GETITEMDATA || message == 0x199) {
+						result = item->Reserved_04;
+					} else {
+						item->Reserved_04 = lparam;
 				}
-				SendMessageA(GetParent(window), message, MAKEWPARAM(GetDlgCtrlID(window), CBN_EDITCHANGE), (LPARAM)window); // level-2 1.001: as above
-				goto combo_return; // level-2 1.001: STEERING Preserve the shared result exit.
+			}
+		}
+		break;
+	}
+
+		case CB_GETCURSEL:
+			result = data->HadTabStop;
+			pass_on = false;
+			break;
+
+		case CB_SETCURSEL: {
+			data->HadTabStop = wparam;
+			if (wparam != CB_ERR) {
+				TextNode * item = (TextNode *)CallWindowProcA(proc, window, CB_GETITEMDATA, wparam, 0);
+				if (item != (TextNode *)CB_ERR && item != NULL) {
+					if (item->Reserved_0C) {
+						SendMessageA(window, 0x4B2, 0, (LPARAM)item->Data);
+					} else {
+						char buffer[128];
+						OwnerDraw::WideToCharString(buffer, item->Data, -1);
+						SendMessageA(window, 0x4B4, 0, (LPARAM)buffer);
+				}
+			}
+			} else {
+				SendMessageA(window, 0x4B4, 0, (LPARAM) "");
+		}
+			if ((GetWindowLongA(window, GWL_STYLE) & 3) == CBS_DROPDOWN) {
+				pass_on = false;
+			}
+			InvalidateRect(window, NULL, FALSE);
+			break;
+		}
+
+		case CB_SHOWDROPDOWN: {
+			result = 1;
+			pass_on = false;
+			if (wparam == 0) {
+				if (data->IsEditFocus != 0) {
+					ReleaseCapture();
+					SendMessageA(GetParent(window), OD_SETTOP, (WPARAM)(HWND)data->IsEditFocus, 0);
+
+					HWND dropdown_window = (HWND)data->IsEditFocus;
+					DestroyWindow(dropdown_window);
+
+					OwnerDraw::WinData * dropdown_data = Get_Record(dropdown_window);
+					if (dropdown_data != NULL && dropdown_data->Back != NULL) {
+						delete dropdown_data->Back;
+						dropdown_data->Back = NULL;
+						::Surface_Count--;
+					}
+
+					::Control_Table.remove((unsigned int const &)dropdown_window);
+					data->IsEditFocus = 0;
+				}
+				break;
+			}
+
+			if (data->IsEditFocus != 0) {
+				break;
+			}
+
+			RECT parent_rect;
+			Get_Display_Rect(GetParent(window), &parent_rect);
+
+			RECT drop_rect;
+			SendMessageA(window, CB_GETDROPPEDCONTROLRECT, 0, (LPARAM)&drop_rect);
+			if (drop_rect.bottom > parent_rect.bottom) {
+				drop_rect.bottom = parent_rect.bottom;
+			}
+
+			int item_height = SendMessageA(window, CB_GETITEMHEIGHT, 0, 0);
+			int height = drop_rect.bottom - drop_rect.top;
+			int visible = (height - 1) / item_height;
+			int count = SendMessageA(window, CB_GETCOUNT, 0, 0);
+			if (count < 1) {
+				count = 1;
+			}
+			if (data->ComboStyle > 0) {
+				if (count >= data->ComboStyle) {
+					count = data->ComboStyle;
+				}
+				height = count * item_height + 1;
+			} else if (visible > count) {
+				height = count * item_height + 1;
+			}
+
+			if (display_rect.bottom + height > parent_rect.bottom) {
+				height = parent_rect.bottom - display_rect.bottom;
+				if (height < item_height) {
+					height = parent_rect.bottom - display_rect.bottom;
+				}
+			}
+
+			RECT parent_display;
+			RECT combo_display;
+			HWND parent = GetParent(window);
+			Get_Display_Rect(parent, &parent_display);
+			Get_Display_Rect(window, &combo_display);
+
+			int x = combo_display.left - parent_display.left;
+			int y = combo_display.top - parent_display.top;
+			HWND dropdown_window = CreateWindowExA(
+				0,
+				"ComboDropWin",
+				NULL,
+				WS_CHILD,
+				x,
+				client_rect.bottom + y + 1,
+				client_rect.right,
+				height - height % item_height,
+				GetParent(window),
+				NULL,
+				ProgramInstance,
+				window);
+
+			OwnerDraw::WinData * dropdown_data = NULL;
+			if (!::Control_Table.getPointer((unsigned int const &)dropdown_window, &dropdown_data)) {
+				OwnerDraw::WinData tmp;
+				::Control_Table.add((unsigned int const &)dropdown_window, tmp);
+			}
+
+			Add_Audio_File_Window(dropdown_window);
+			Add_Audio_File_Window(dropdown_window);
+			SendMessageA(dropdown_window, 0x7E8, 0, 0);
+			SendMessageA(GetParent(window), OD_SETTOP, (WPARAM)dropdown_window, 1);
+			SetCapture(dropdown_window);
+			ShowWindow(dropdown_window, SW_SHOWNORMAL);
+
+			data->IsEditFocus = (int)dropdown_window;
+			break;
+		}
+
+		case WM_COMMAND:
+			if (HIWORD(wparam) == EN_CHANGE) {
+				if ((GetWindowLongA(window, GWL_STYLE) & 3) != 3) {
+					SendMessageA(GetParent(window), message, MAKEWPARAM(GetDlgCtrlID(window), CBN_EDITCHANGE), (LPARAM)window);
+					pass_on = false;
+				}
 			}
 			break;
 
 		case WM_DELETEITEM: {
-			DELETEITEMSTRUCT * item = (DELETEITEMSTRUCT *)lparam; // level-2 1.001: as above
-			((NodeList *)data)->Remove_Node((TextNode *)item->itemData); // level-2 1.001: as above
-			if (data->HadTabStop == (int)item->itemID) { // level-2 1.001: the selection field (+0xF8)
-				data->HadTabStop = -1; // level-2 1.001: as above
+			DELETEITEMSTRUCT * item = (DELETEITEMSTRUCT *)lparam;
+			((NodeList *)data)->Remove_Node((TextNode *)item->itemData);
+			if (data->HadTabStop == (int)item->itemID) {
+				data->HadTabStop = -1;
 			}
 			break;
 		}
-
-		case CB_GETITEMDATA:
-		case CB_SETITEMDATA:
-		case LB_GETITEMDATA:
-		case LB_SETITEMDATA: {
-			result = CallWindowProcA(proc, window, CB_GETITEMDATA, wparam, 0); // level-2 1.001: as above
-			if (result == CB_ERR) { // level-2 1.001: as above
-				goto combo_return; // level-2 1.001: STEERING Preserve the shared result exit.
-			}
-			if (!result) { // level-2 1.001: as above
-				result = CB_ERR; // level-2 1.001: STEERING Carry the original value to the shared exit.
-				goto combo_return; // level-2 1.001: STEERING Preserve the shared result exit.
-			}
-			TextNode * node = (TextNode *)result; // level-2 1.001: as above
-			if (message == CB_GETITEMDATA) { // level-2 1.001: STEERING Give each condition its own return path.
-				result = node->Reserved_04; // level-2 1.001: STEERING Carry the original value to the shared exit.
-				goto combo_return; // level-2 1.001: STEERING Preserve the shared result exit.
-			}
-			if (message == LB_GETITEMDATA) { // level-2 1.001: STEERING Give each condition its own return path.
-				result = node->Reserved_04; // level-2 1.001: STEERING Carry the original value to the shared exit.
-				goto combo_return; // level-2 1.001: STEERING Preserve the shared result exit.
-			}
-			node->Reserved_04 = lparam; // level-2 1.001: as above
-			goto combo_return; // level-2 1.001: STEERING Preserve the shared result exit.
-		}
-
-		case CB_GETCURSEL:
-			return(data->HadTabStop); // level-2 1.001: as above
-
-		case CB_SETCURSEL:
-			data->HadTabStop = wparam; // level-2 1.001: as above
-			if (wparam != CB_ERR) { // level-2 1.001: as above
-				TextNode * node = (TextNode *)CallWindowProcA(proc, window, CB_GETITEMDATA, wparam, 0); // level-2 1.001: as above
-				if (node != (TextNode *)CB_ERR && node) { // level-2 1.001: as above
-					if (node->Reserved_0C) { // level-2 1.001: a wide item
-						SendMessageA(window, 0x4b2, 0, (LPARAM)node->Data); // level-2 1.001: as above
-					} else {
-						char buffer[128]; // level-2 1.001: as above
-						WideToCharString(buffer, node->Data, -1); // level-2 1.001: as above
-						SendMessageA(window, 0x4b4, 0, (LPARAM)buffer); // level-2 1.001: as above
-					}
-				}
-			} else {
-				SendMessageA(window, 0x4b4, 0, (LPARAM)NullString); // level-2 1.001: as above
-			}
-			if ((GetWindowLongA(window, GWL_STYLE) & 3) == CBS_DROPDOWN) { // level-2 1.001: as above
-				pass_on = false; // level-2 1.001: as above
-			}
-			InvalidateRect(window, 0, FALSE);
-			break; // level-2 1.001: pass_on is tested after the switch
-
-		case CB_SHOWDROPDOWN:
-			result = TRUE; // level-2 1.001: as above
-			if (!wparam) { // level-2 1.001: as above
-				if (data->IsEditFocus) { // level-2 1.001: the drop list window (+0xF4)
-					ReleaseCapture();
-					const WPARAM notify_drop = data->IsEditFocus;
-					SendMessageA(GetParent(window), 0x4a9, notify_drop, 0); // level-2 1.001: as above
-					HWND drop = (HWND)data->IsEditFocus; // level-2 1.001: as above
-					DestroyWindow(drop);
-					Free_Control_Surface((unsigned int)drop); // level-2 1.001: as above
-					Control_Table.remove((unsigned int const &)drop); // level-2 1.001: as above
-					data->IsEditFocus = 0; // level-2 1.001: as above
-				}
-				return(result);
-			}
-			if (!data->IsEditFocus) { // level-2 1.001: as above
-				RECT parent_display; // level-2 1.001: as above
-				Get_Display_Rect(GetParent(window), &parent_display); // level-2 1.001: as above
-				RECT drop_rect; // level-2 1.001: as above
-				SendMessageA(window, CB_GETDROPPEDCONTROLRECT, 0, (LPARAM)&drop_rect); // level-2 1.001: as above
-				if (drop_rect.bottom > parent_display.bottom) { // level-2 1.001: as above
-					drop_rect.bottom = parent_display.bottom; // level-2 1.001: as above
-				}
-				int item_height = SendMessageA(window, CB_GETITEMHEIGHT, 0, 0); // level-2 1.001: as above
-				int height = drop_rect.bottom - drop_rect.top; // level-2 1.001: as above
-				int visible = (height - 1) / item_height; // level-2 1.001: as above
-				int count = SendMessageA(window, CB_GETCOUNT, 0, 0); // level-2 1.001: as above
-				if (count < 1) { // level-2 1.001: as above
-					count = 1; // level-2 1.001: as above
-				}
-				if (data->ComboStyle > 0) { // level-2 1.001: the most items shown (message 0x4DE)
-					if (count > data->ComboStyle) { // level-2 1.001: as above
-						count = data->ComboStyle; // level-2 1.001: as above
-					}
-					height = count * item_height + 1; // level-2 1.001: as above
-				} else if (visible > count) { // level-2 1.001: as above
-					height = count * item_height + 1; // level-2 1.001: as above
-				}
-				if (display.bottom + height > parent_display.bottom) { // level-2 1.001: as above
-					height = parent_display.bottom - display.bottom; // level-2 1.001: as above
-				}
-				RECT owner_display; // level-2 1.001: as above
-				Get_Display_Rect(GetParent(window), &owner_display); // level-2 1.001: as above
-				RECT box_display; // level-2 1.001: as above
-				Get_Display_Rect(window, &box_display); // level-2 1.001: as above
-				int x = box_display.left - owner_display.left; // level-2 1.001: as above
-				int y = box_display.top - owner_display.top; // level-2 1.001: as above
-				HWND drop = CreateWindowExA(0, "ComboDropWin", 0, WS_CHILD, x, y + client.bottom + 1, client.right, // level-2 1.001: as above
-					height - height % item_height, GetParent(window), 0, ProgramInstance, window); // level-2 1.001: as above
-				WinData * drop_data = 0; // level-2 1.001: as above
-				if (!Control_Table.getPointer((unsigned int const &)drop, &drop_data)) { // level-2 1.001: as above
-					WinData temp; // level-2 1.001: as above
-					Control_Table.add((unsigned int const &)drop, temp); // level-2 1.001: as above
-				}
-				Add_Audio_File_Window(drop); // level-2 1.001: as above
-				Add_Audio_File_Window(drop); // level-2 1.001: filed twice
-				SendMessageA(drop, 0x7e8, 0, 0); // level-2 1.001: as above
-				SendMessageA(GetParent(window), 0x4a9, (WPARAM)drop, 1); // level-2 1.001: as above
-				SetCapture(drop);
-				ShowWindow(drop, SW_SHOWNORMAL);
-				data->IsEditFocus = (int)drop; // level-2 1.001: as above
-			}
-			return(result);
 
 		case WM_LBUTTONDOWN:
 		case WM_LBUTTONDBLCLK:
-			pass_on = false;
-			VocClass::PlayGlobal(Rule->GUIComboOpenSound, 1.0f, 0x2000, 0); // level-2 1.001: as above
-			if ((int)(lparam & 0xffff) > client.right - 20) { // level-2 1.001: a click on the arrow
-				PostMessageA(window, CB_SHOWDROPDOWN, SendMessageA(window, CB_GETDROPPEDSTATE, 0, 0) != TRUE, 0); // level-2 1.001: as above
+			VocClass::PlayGlobal(Rule->GUIComboOpenSound, 1.0f, 0x2000); // RA2: the rules member at +0x19C (0x5F5E04)
+			if ((unsigned short)LOWORD(lparam) > client_rect.right - 20) {
+				BOOL show = (SendMessageA(window, CB_GETDROPPEDSTATE, 0, 0) != 1);
+				PostMessageA(window, CB_SHOWDROPDOWN, show, 0);
 			}
 			result = 0;
+			pass_on = false;
 			break;
 
-		case 0x4da:
-		case 0x4db:
-			SendMessageA(GetParent(window), message, wparam, lparam); // level-2 1.001: as above
+		case 0x4DA:
+		case 0x4DB: {
+			HWND parent = GetParent(window);
+			SendMessageA(parent, message, wparam, lparam);
 			break;
-
-		case 0x4b8:
-		case 0x4b9:
-		case 0x4ba: {
-			Char_To_Wide(wide_text, (char const *)lparam, 0x1400); // level-2 1.001: as above
-			lparam = (LPARAM)wide_text; // level-2 1.001: as above
 		}
-		case 0x4be:
-		case 0x4bf:
-		case 0x4c0: {
-			int count = CallWindowProcA(proc, window, CB_GETCOUNT, 0, 0); // level-2 1.001: as above
-			int found = 0; // level-2 1.001: as above
-			if (count == CB_ERR) { // level-2 1.001: as above
-				return(result);
+
+		case 0x4B8:
+		case 0x4B9:
+		case 0x4BA: {
+			wchar_t converted[0x1400];
+			Char_To_Wide(converted, (char const *)lparam, 0x1400);
+			lparam = (LPARAM)converted;
+		}
+
+		case 0x4BE:
+		case 0x4BF:
+		case 0x4C0: {
+			int count = CallWindowProcA(proc, window, CB_GETCOUNT, 0, 0);
+			int found_it = 0;
+			pass_on = false;
+			if (count == CB_ERR) {
+				break;
 			}
-			for (int index = wparam; index < count; index++) { // level-2 1.001: as above
-				if (found) { // level-2 1.001: as above
+			for (int i = wparam; i < count && !found_it; i++) {
+				result = CallWindowProcA(proc, window, CB_GETITEMDATA, i, 0);
+				if (result != CB_ERR) {
+					TextNode * item = (TextNode *)result;
+					if (message == 0x4B9 || message == 0x4BF) {
+						found_it = (_wcsicmp((wchar_t const *)lparam, item->Data) == 0);
+					} else {
+						found_it = (_wcsnicmp((wchar_t const *)lparam, item->Data, wcslen((wchar_t const *)lparam)) == 0);
+					}
+					result = i;
+				}
+			}
+			if (!found_it) {
+				result = CB_ERR;
+			} else if (message == 0x4BA || message == 0x4C0) {
+				result = CallWindowProcA((WNDPROC)OwnerDraw::Combo_Proc, window, CB_SETCURSEL, result, 0);
+			}
+			break;
+		}
+
+		case 0x4BB:
+		case 0x4BC:
+			wide = 0;
+
+		case 0x4C1:
+		case 0x4C2: {
+			if (message == 0x4BC || message == 0x4C2) {
+				if (!wide) {
+					result = CallWindowProcA(proc, window, CB_ADDSTRING, 0, lparam);
+				} else {
+					result = CallWindowProcA(proc, window, CB_ADDSTRING, 0, (LPARAM)Wide_To_Narrow((wchar_t const *)lparam));
+				}
+			} else {
+				if (!wide) {
+					result = CallWindowProcA(proc, window, CB_INSERTSTRING, wparam, lparam);
+				} else {
+					result = CallWindowProcA(proc, window, CB_INSERTSTRING, wparam, (LPARAM)Wide_To_Narrow((wchar_t const *)lparam));
+				}
+			}
+			pass_on = false;
+			if (result == CB_ERR || result == CB_ERRSPACE) {
+			break;
+			}
+			int index = result;
+			int length;
+			if (wide) {
+				length = wcslen((wchar_t const *)lparam);
+		} else {
+				length = strlen((char const *)lparam);
+		}
+			TextNode * node = ((NodeList *)data)->Add_Node(length);
+			if (node != NULL) {
+				node->Reserved_0C = wide;
+				if (wide) {
+					wcscpy(node->Data, (wchar_t const *)lparam);
+				} else {
+					Char_To_Wide(node->Data, (char const *)lparam, -1);
+				}
+				result = CallWindowProcA(proc, window, CB_SETITEMDATA, index, (LPARAM)node);
+				if (result != CB_ERR && result != CB_ERRSPACE) {
+					result = index;
 					break;
 				}
-				TextNode * node = (TextNode *)CallWindowProcA(proc, window, CB_GETITEMDATA, index, 0); // level-2 1.001: as above
-				if (node != (TextNode *)CB_ERR) { // level-2 1.001: as above
-					if (message == 0x4b9 || message == 0x4bf) { // level-2 1.001: the exact search
-						found = !_wcsicmp((wchar_t const *)lparam, node->Data); // level-2 1.001: as above
-					} else {
-						found = !_wcsnicmp((wchar_t const *)lparam, node->Data, wcslen((wchar_t const *)lparam)); // level-2 1.001: as above
-					}
-					result = index; // level-2 1.001: as above
-				}
-			}
-			if (!found) { // level-2 1.001: as above
-				return(CB_ERR);
-			}
-			if (message == 0x4ba) { // level-2 1.001: STEERING Give each condition its own return path.
-				return(CallWindowProcA(Combo_Proc, window, CB_SETCURSEL, result, 0)); // level-2 1.001: STEERING Give each condition its own return path.
-			}
-			if (message == 0x4c0) { // level-2 1.001: STEERING Give each condition its own return path.
-				return(CallWindowProcA(Combo_Proc, window, CB_SETCURSEL, result, 0)); // level-2 1.001: STEERING Give each condition its own return path.
-			}
-			return(result);
+			} else {
+				result = CB_ERRSPACE;
 		}
+			CallWindowProcA(proc, window, CB_DELETESTRING, index, 0);
+			if (node != NULL) {
+				((NodeList *)data)->Remove_Node(node);
+			}
+			break;
+	}
 
 		case WM_SETFOCUS:
 		case WM_SETTEXT:
 		case WM_GETTEXT:
 		case WM_GETTEXTLENGTH:
 		case CB_LIMITTEXT:
-		case 0x4b2:
-		case 0x4b3:
-		case 0x4b4:
-		case 0x4b5: {
-			if ((GetWindowLongA(window, GWL_STYLE) & 3) == CBS_DROPDOWNLIST) { // level-2 1.001: as above
+		case 0x4B2:
+		case 0x4B3:
+		case 0x4B4:
+		case 0x4B5: {
+			if ((GetWindowLongA(window, GWL_STYLE) & 3) == 3) {
 				break;
-			}
-			for (HWND child = GetWindow(window, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT)) { // level-2 1.001: the edit part
-				char name[16]; // level-2 1.001: as above
-				GetClassNameA(child, name, sizeof(name));
-				if (!_stricmp(name, "listbox")) { // level-2 1.001: Replace_Edit made the edit part a NewEdit list box
-					if (message == WM_SETFOCUS) { // level-2 1.001: as above
-						SetFocus(child);
-						result = 0; // level-2 1.001: as above
-					} else {
-						result = SendMessageA(child, message == CB_LIMITTEXT ? EM_LIMITTEXT : message, wparam, lparam); // level-2 1.001: as above
-					}
-				}
-			}
-			return(result);
 		}
-
-		case 0x4bd:
-			wide = 0; // level-2 1.001: narrow text
-		case CB_GETLBTEXTLEN:
-		case 0x4c3:
-		case 0x4d0: {
-			if (lparam && message != CB_GETLBTEXTLEN && message != 0x4d0) { // level-2 1.001: as above
-				if (wide) { // level-2 1.001: as above
-					*(wchar_t *)lparam = 0; // level-2 1.001: as above
-				} else {
-					*(char *)lparam = 0; // level-2 1.001: as above
-				}
-			}
-			result = wparam; // level-2 1.001: as above
-			if (result != CB_ERR) { // level-2 1.001: as above
-				result = CallWindowProcA(proc, window, CB_GETITEMDATA, wparam, 0); // level-2 1.001: as above
-				if (result != CB_ERR) { // level-2 1.001: as above
-					if (!result) { // level-2 1.001: as above
-						return(result);
-					}
-					TextNode * node = (TextNode *)result; // level-2 1.001: as above
-					if (message == 0x4d0) { // level-2 1.001: is the item wide
-						result = node->Reserved_0C; // level-2 1.001: as above
+			HWND child = GetWindow(window, GW_CHILD);
+			while (child) {
+				char class_name[16];
+				GetClassNameA(child, class_name, sizeof(class_name));
+				if (stricmp(class_name, "listbox") == 0) {
+					if (message == WM_SETFOCUS) {
+						SetFocus(child);
+						result = 0;
+					} else if (message == CB_LIMITTEXT) {
+						result = SendMessageA(child, EM_LIMITTEXT, wparam, lparam);
 					} else {
-						result = wcslen(node->Data); // level-2 1.001: as above
-						if (message == 0x4c3 || message == 0x4bd) { // level-2 1.001: the text copies
-							if (wide) { // level-2 1.001: as above
-								wcscpy((wchar_t *)lparam, node->Data); // level-2 1.001: as above
+						result = SendMessageA(child, message, wparam, lparam);
+					}
+				}
+				child = GetWindow(child, GW_HWNDNEXT);
+		}
+			pass_on = false;
+			break;
+	}
+
+		case 0x4BD:
+			wide = 0;
+
+		case CB_GETLBTEXTLEN:
+		case 0x4C3:
+		case 0x4D0: {
+			if (lparam != 0 && message != CB_GETLBTEXTLEN && message != 0x4D0) {
+				if (wide) {
+					*(wchar_t *)lparam = 0;
+				} else {
+					*(char *)lparam = 0;
+				}
+			}
+			pass_on = false;
+			result = wparam;
+			if (result != CB_ERR) {
+				result = CallWindowProcA(proc, window, CB_GETITEMDATA, wparam, 0);
+				if (result != CB_ERR && result != 0) {
+					TextNode * item = (TextNode *)result;
+					if (message == 0x4D0) {
+						result = item->Reserved_0C;
+					} else {
+						result = wcslen(item->Data);
+						if (message == 0x4C3 || message == 0x4BD) {
+							if (wide) {
+								wcscpy((wchar_t *)lparam, item->Data);
 							} else {
-								WideToCharString((char *)lparam, node->Data, -1); // level-2 1.001: as above
+								OwnerDraw::WideToCharString((char *)lparam, item->Data, -1);
 							}
-						}
 					}
 				}
 			}
-			if (result >= 0) { // level-2 1.001: as above
-				return(result);
 			}
-		}	// level-2 1.001: an error falls into the next case's return(0)
+			if (result < 0) {
+				result = 0;
+			}
+			break;
+	}
 
 		case WM_ERASEBKGND:
-			return(0);
+			result = 0;
+			pass_on = false;
+		break;
 
-		case OD_SETCOLOR:
-			if (wparam <= 50) { // level-2 1.001: as above
-				memcpy(reinterpret_cast<unsigned char *>(data) + offsetof(WinData, ItemColors) + wparam * sizeof(lparam), &lparam, sizeof(lparam)); // level-2 1.001: as above
+	case OD_SETCOLOR:
+			/*
+			 * RA2: one test and the store (0x5F6367); index 50 writes one past the table. The
+			 * second test and the copy to +0x1D8 are Yuri's Revenge's.
+			 */
+			if ((unsigned int)wparam <= 50) {
+			data->ItemColors[wparam] = lparam;
 			}
 			break;
 
-		case 0x4dd:
-			data->IsItemFilled = (lparam == 1); // level-2 1.001: as above
+		case 0x4DD:
+			data->IsItemFilled = (lparam == 1);
+		break;
+
+		case 0x4DE:
+			data->ComboStyle = lparam;
 			break;
 
-		case 0x4de:
-			data->ComboStyle = lparam; // level-2 1.001: as above
-			break;
-
-		case 0x4e8: {
-			HWND drop = (HWND)data->IsEditFocus; // level-2 1.001: as above
-			if (!drop) {
-				return(-1);
-			}
-			RECT box_rect; // level-2 1.001: as above
-			GetWindowRect(window, &box_rect);
-			RECT drop_rect; // level-2 1.001: as above
-			GetWindowRect(drop, &drop_rect);
-			lparam = MAKELPARAM(LOWORD(lparam) + box_rect.left - drop_rect.left, HIWORD(lparam) - drop_rect.top + box_rect.top);
-			return(SendMessageA(drop, 0x4e8, 0, lparam)); // level-2 1.001: as above
+		case 0x4E8: {
+			HWND dropdown_window = (HWND)data->IsEditFocus;
+			LRESULT drop_result = CB_ERR;
+			if (dropdown_window != NULL) {
+				RECT combo_window;
+				RECT drop_window;
+				GetWindowRect(window, &combo_window);
+				GetWindowRect(dropdown_window, &drop_window);
+				lparam = MAKELPARAM(combo_window.left - drop_window.left + lparam, HIWORD(lparam) - drop_window.top + combo_window.top);
+				drop_result = SendMessageA(dropdown_window, 0x4E8, 0, lparam);
 		}
+			return(drop_result);
+	}
 
-		case OD_SUBCLASSED: {
-			int & heights_set = ((int *)data->Reserved_18)[1];
-			const int saved_height = heights_set ? data->Font->LineHeight : 0;
-			if (!heights_set || SendMessageA(window, CB_GETITEMHEIGHT, 0, 0) != saved_height + 6) {
-				SendMessageA(window, CB_SETITEMHEIGHT, (WPARAM)-1, data->Font->LineHeight + 2); // level-2 1.001: as above
-				SendMessageA(window, CB_SETITEMHEIGHT, 0, data->Font->LineHeight + 6); // level-2 1.001: as above
-				heights_set = 1; // level-2 1.001: as above
+	case OD_SUBCLASSED: {
+			int initialized;
+			memcpy(&initialized, data->Reserved_18 + 4, sizeof(initialized));
+			if (!initialized || SendMessageA(window, CB_GETITEMHEIGHT, 0, 0) != Line_Height(data->Font) + 6) {
+				SendMessageA(window, CB_SETITEMHEIGHT, (WPARAM)-1, Line_Height(data->Font) + 2);
+				SendMessageA(window, CB_SETITEMHEIGHT, 0, Line_Height(data->Font) + 6);
+				initialized = 1;
+				memcpy(data->Reserved_18 + 4, &initialized, sizeof(initialized));
 			}
-			data->HadTabStop = -1; // level-2 1.001: as above
+			data->HadTabStop = -1;
 			for (int i = 0; i < sizeof(data->ItemColors) / sizeof(data->ItemColors[0]); ++i) {
 				data->ItemColors[i] = -1;
-			} // level-2 1.001: as above
-			return(result);
-		}
-		// level-2 1.001: STEERING Keep the insertion cases together here to reproduce VC6 case layout.
-		case 0x4bb:
-		case 0x4bc:
-			wide = 0; // level-2 1.001: narrow text
-		case 0x4c1:
-		case 0x4c2: {
-			wchar_t const * string = (wchar_t const *)lparam; // level-2 1.001: as above
-			if (message == 0x4bc || message == 0x4c2) { // level-2 1.001: the add variants
-				if (!wide) { // level-2 1.001: as above
-					result = CallWindowProcA(proc, window, CB_ADDSTRING, 0, lparam); // level-2 1.001: as above
-				} else {
-					result = CallWindowProcA(proc, window, CB_ADDSTRING, 0, (LPARAM)Wide_To_Narrow(string)); // level-2 1.001: as above
-				}
-			} else {
-				if (!wide) { // level-2 1.001: as above
-					result = CallWindowProcA(proc, window, CB_INSERTSTRING, wparam, lparam); // level-2 1.001: as above
-				} else {
-					result = CallWindowProcA(proc, window, CB_INSERTSTRING, wparam, (LPARAM)Wide_To_Narrow(string)); // level-2 1.001: as above
-				}
 			}
-			if (result == CB_ERR || result == CB_ERRSPACE) { // level-2 1.001: as above
-				return(result);
-			}
-			int index = result; // level-2 1.001: as above
-			int length; // level-2 1.001: as above
-			if (wide) { // level-2 1.001: as above
-				length = wcslen(string); // level-2 1.001: as above
-			} else {
-				length = strlen((char const *)string); // level-2 1.001: as above
-			}
-			TextNode * node = ((NodeList *)data)->Add_Node(length); // level-2 1.001: as above
-			if (node) { // level-2 1.001: as above
-				node->Reserved_0C = wide; // level-2 1.001: as above
-				if (wide) { // level-2 1.001: as above
-					wcscpy(node->Data, string); // level-2 1.001: as above
-				} else {
-					Char_To_Wide(node->Data, (char const *)string, -1); // level-2 1.001: as above
-				}
-				result = CallWindowProcA(proc, window, CB_SETITEMDATA, index, (LPARAM)node); // level-2 1.001: as above
-				if (result != CB_ERR && result != CB_ERRSPACE) { // level-2 1.001: as above
-					return(index);
-				}
-			} else {
-				result = CB_ERRSPACE; // level-2 1.001: as above
-			}
-			CallWindowProcA(proc, window, CB_DELETESTRING, index, 0); // level-2 1.001: as above
-			if (node) { // level-2 1.001: as above
-				((NodeList *)data)->Remove_Node(node); // level-2 1.001: as above
-			}
-			return(result);
-		}
+			pass_on = false;
+		break;
+	}
 
-		case WM_PAINT: { // level-2 1.001: INFERRED source position: the last case. Case bodies are laid out by dispatch group, so this moves no code, but VC6 spends the inline budget from the end: with paint after CB_SHOWDROPDOWN, its remove/WinData/expand calls go out of line as in 1.001
-			BitFont * font = data->Font; // level-2 1.001: as above
-			int dropped = SendMessageA(window, CB_GETDROPPEDSTATE, 0, 0); // level-2 1.001: as above
-			RECT paint_rect;
-			GetWindowRect(window, &paint_rect);
-			RECT drop_rect;
-			SendMessageA(window, CB_GETDROPPEDCONTROLRECT, 0, (LPARAM)&drop_rect); // level-2 1.001: as above
-			int height = display.bottom - display.top; // level-2 1.001: STEERING Order the measured dimensions around the drop-rectangle adjustment.
-			drop_rect.top += height + 1; // level-2 1.001: STEERING Order the measured dimensions around the drop-rectangle adjustment.
-			drop_rect.bottom -= height + 1; // level-2 1.001: STEERING Order the measured dimensions around the drop-rectangle adjustment.
-			int width = display.right - display.left; // level-2 1.001: STEERING Order the measured dimensions around the drop-rectangle adjustment.
-			Rect rect(display.left, display.top, width, 24); // level-2 1.001: the closed box
-			Rect destination = rect;
-			destination.X = destination.Y = 0;
-			destination.Height = height; // level-2 1.001: as above
+		case WM_PAINT: {
+			BitFont * font = data->Font;
+			LRESULT dropped = SendMessageA(window, CB_GETDROPPEDSTATE, 0, 0);
+			RECT wrect;
+			GetWindowRect(window, &wrect);
+			RECT dropped_rect;
+			SendMessageA(window, CB_GETDROPPEDCONTROLRECT, 0, (LPARAM)&dropped_rect);
 
-			HWND parent = GetParent(window);
-			WinData * parent_data = 0; // level-2 1.001: as above
+			dropped_rect.top += (display_rect.bottom - display_rect.top + 1);
+			dropped_rect.bottom = dropped_rect.bottom + display_rect.top - display_rect.bottom - 1;
+
+			Rect rect(display_rect.left, display_rect.top, display_rect.right - display_rect.left, 24);
+
+			int width = display_rect.right - display_rect.left;
+			int height = display_rect.bottom - display_rect.top;
+			Rect dst_rect(0, 0, width, height);
+
+		HWND parent = GetParent(window);
+			OwnerDraw::WinData * parent_data = NULL;
 			if (parent) {
-				Control_Table.getPointer((unsigned int const &)parent, &parent_data); // level-2 1.001: as above
-			}
-			RECT parent_display; // level-2 1.001: as above
-			Get_Display_Rect(parent, &parent_display); // level-2 1.001: as above
-			Rect source = destination; // level-2 1.001: as above
-			if (parent_data && parent_data->Back) { // level-2 1.001: as above
-				source.X += display.left - parent_display.left; // level-2 1.001: STEERING Expand the inferred Offset_Rect adjustment.
-				source.Y += display.top - parent_display.top; // level-2 1.001: STEERING Expand the inferred Offset_Rect adjustment.
+				::Control_Table.getPointer((unsigned int const &)parent, &parent_data);
 			}
 
-			if (!data->Back) { // level-2 1.001: as above
-				BSurface * surface = new BSurface(width, height, 2); // level-2 1.001: as above
-				data->Back = surface; // level-2 1.001: as above
-				++Surface_Count; // level-2 1.001: as above
-				if (parent_data && parent_data->Back) { // level-2 1.001: as above
-					surface->Blit_From(destination, *parent_data->Back, source, false, true); // level-2 1.001: as above
+			RECT parent_rect;
+			Get_Display_Rect(parent, &parent_rect);
+
+			Rect src_rect = dst_rect;
+			if (parent_data != NULL && parent_data->Back != NULL) {
+				src_rect.X = display_rect.left + src_rect.X - parent_rect.left;
+				src_rect.Y += display_rect.top - parent_rect.top;
+			}
+
+			if (data->Back == NULL) {
+				Surface * surface = new BSurface(width, height, 2);
+				data->Back = surface;
+				::Surface_Count++;
+
+				if (parent_data != NULL && parent_data->Back != NULL) {
+					surface->Blit_From(dst_rect, *parent_data->Back, src_rect, false, true);
 				}
-				int total = width * height; // level-2 1.001: as above
-				unsigned short * pixels = (unsigned short *)surface->Lock(); // level-2 1.001: as above
-				unsigned short * cursor = pixels;
-				for (; total > 0; --total) { // level-2 1.001: as above
-					unsigned short pixel = *cursor; // level-2 1.001: as above
-					*cursor++ = Blend_Color(pixel, 0, data->TextStyle); // level-2 1.001: as above
+
+				int total = width * height;
+				unsigned short * surfptr = (unsigned short *)surface->Lock();
+				if (total > 0) {
+					for (int i = 0; i < total; ++i) {
+						surfptr[i] = Blend_Color(surfptr[i], 0, data->TextStyle);
+					}
 				}
-				if (pixels) { // level-2 1.001: as above
+				if (surfptr != NULL) {
 					surface->Unlock();
 				}
 			}
 
-			Draw_Dimmed_Back(rect, window, data->TextStyle); // level-2 1.001: as above
-			Blend_Rect(&rect, AlternateSurface, 0, data->TextStyle); // level-2 1.001: as above
-			LONG style = GetWindowLongA(window, GWL_STYLE); // level-2 1.001: as above
-			int color = Color_To_Pixel(Default_Frame_Color); // level-2 1.001: as above
-			int disabled = style & WS_DISABLED; // level-2 1.001: as above
-			if (disabled) { // level-2 1.001: as above
-				color = Color_To_Pixel(Frame_Color); // level-2 1.001: as above
+			OwnerDraw::Draw_Dimmed_Back(rect, window, data->TextStyle);
+			Blend_Rect(&rect, AlternateSurface, 0, data->TextStyle);
+
+			LONG style = GetWindowLongA(window, GWL_STYLE);
+			int color = Color_To_Pixel(Default_Frame_Color); // level-2 1.001: no alternate colours (a 1.006 addition)
+			if (style & WS_DISABLED) {
+				color = Color_To_Pixel(Frame_Color);
 			}
-			Draw_Frame(AlternateSurface, rect, 1, color); // level-2 1.001: as above
-			Rect arrow;
-			arrow.Set(display.right - 19, rect.Y + 1, rect.Width, rect.Height); // level-2 1.001: as above
-			Rect text_rect(rect.Top_Left(), rect.Width - 20, rect.Height); // level-2 1.001: as above
-			Draw_Arrow(AlternateSurface, arrow, dropped, dropped); // level-2 1.001: as above
-			if (disabled) { // level-2 1.001: as above
-				Blend_Rect(&rect, AlternateSurface, 0, data->TextStyle); // level-2 1.001: as above
+			OwnerDraw::Draw_Frame(AlternateSurface, rect, 1, color); // RA2: one pixel (push 1 at 0x5F51DD); Yuri's Revenge draws two
+
+			Rect text_area = rect;
+			text_area.Width = rect.Width - 20;
+
+			Rect arrow_rect = rect;
+			arrow_rect.X = display_rect.right - 19;
+			arrow_rect.Y += 1;
+			Draw_Arrow(AlternateSurface, arrow_rect, dropped, dropped); // level-2 1.001: no prefixed argument
+
+			if (style & WS_DISABLED) {
+				Blend_Rect(&rect, AlternateSurface, 0, data->TextStyle);
 			}
 
-			if ((style & 3) == CBS_DROPDOWNLIST) { // level-2 1.001: as above
-				int selected = CallWindowProcA(proc, window, CB_GETCURSEL, 0, 0); // level-2 1.001: as above
-				Get_Item_Text(window, selected, text, 256); // level-2 1.001: as above
-				unsigned long text_color = Text_Color; // level-2 1.001: as above
-				if (disabled) { // level-2 1.001: as above
-					text_color = Disabled_Text_Color; // level-2 1.001: as above
+			if ((style & 3) == 3) {
+				int sel = CallWindowProcA(proc, window, CB_GETCURSEL, 0, 0);
+				Get_Item_Text(window, sel, _buffer, 256);
+
+				int text_color = Text_Color; // level-2 1.001: no alternate colours (a 1.006 addition)
+				if (style & WS_DISABLED) {
+					text_color = Disabled_Text_Color;
 				}
-				if (data->IsItemFilled && selected >= 0 && selected < 50 && data->ItemColors[selected] >= 0) { // level-2 1.001: as above
-					Rect fill(text_rect.Top_Left(), text_rect.Width, text_rect.Height); // level-2 1.001: as above
-					Inflate_Rect(fill, 2); // level-2 1.001: as above
-					text_color = data->ItemColors[selected]; // level-2 1.001: as above
-					AlternateSurface->Fill_Rect(fill, Color_To_Pixel(text_color)); // level-2 1.001: as above
+
+				if (data->IsItemFilled && sel >= 0 && sel < 50 && data->ItemColors[sel] >= 0) {
+					Rect fill = text_area;
+					Inflate_Rect(fill, 2);
+					text_color = data->ItemColors[sel];
+					AlternateSurface->Fill_Rect(fill, Color_To_Pixel(text_color));
 				}
-				int max_width = client.right - 20; // level-2 1.001: as above
-				int length = wcslen(text); // level-2 1.001: as above
-				while (font->String_Pixel_Width(text, 0) > max_width && length) { // level-2 1.001: as above
-					length--; // level-2 1.001: as above
-					text[length] = 0; // level-2 1.001: as above
-					wcscat(text, L"..."); // level-2 1.001: as above
+
+				int max_width = client_rect.right - 20;
+				int len = wcslen(_buffer);
+				int text_width = font->String_Pixel_Width(_buffer, 0);
+				while (len != 0 && text_width > max_width) {
+					_buffer[--len] = 0;
+					wcscat(_buffer, L"...");
+					text_width = font->String_Pixel_Width(_buffer, 0);
 				}
-				RECT area = display; // level-2 1.001: as above
-				area.left += 2; // level-2 1.001: as above
-				Draw_Text_In_Rect_Ex(AlternateSurface, text, &area, font, text_color, 4, 12, 0, 0, 0); // level-2 1.001: as above
-				ValidateRect(window, 0);
-				return(0);
-			}
-			ValidateRect(window, 0);
-			return(result);
+
+				RECT text_rect = display_rect;
+				text_rect.left += 2;
+				OwnerDraw::Draw_Text_In_Rect_Ex(AlternateSurface, _buffer, &text_rect, font, text_color, 4, 0xc, 0, 0, 0);
+				ValidateRect(window, NULL);
+				result = 0;
+				pass_on = false;
+				break;
 		}
 
+			ValidateRect(window, NULL);
+			pass_on = false;
+		break;
+	}
 	}
 
-	/*
-	**	level-2 1.001: one pass_on test after the switch. VC6 threads every other break past it
-	**	(pass_on is still the constant true there), so the test and the CallWindowProc block sit
-	**	right after CB_SETCURSEL, its only real predecessor, as in 1.001.
-	*/
-forward_combo_message: // level-2 1.001: STEERING Share the measured return or forwarding path.
-	if (pass_on) { // level-2 1.001: as above
-		WNDPROC previous = 0; // level-2 1.001: as above
-		Window_Proc_Table.getValue(window, previous); // level-2 1.001: as above
-		result = CallWindowProcA(previous, window, message, wparam, lparam); // level-2 1.001: as above
+	if (pass_on) {
+		WNDPROC original = NULL;
+		::Window_Proc_Table.getValue(window, original);
+		result = CallWindowProcA(original, window, message, wparam, lparam);
 	}
-combo_return: // level-2 1.001: STEERING Share the measured return or forwarding path.
-	return(result); // level-2 1.001: as above
+	return(result);
 }
 
 }
@@ -9808,10 +9874,8 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
     int dragging = track->dragging; // RA2: as above
     int value = track->value; // RA2: as above
     int maximum;
-    // level-2 1.001: STEERING (own14) thumb_pos is declared before range: keeps the frame slots of range and minimum
-    // (a TU count-type tie, GUIDE C6) after the Init_Control_Animation change (AGENTS rule 6 rematch). For REMATCH.
-    int thumb_pos = track->thumb_pos; // RA2: as above
     int range = track->range; // RA2: as above
+    int thumb_pos = track->thumb_pos; // RA2: as above
     int minimum = track->minimum; // RA2: as above
     int step = track->step; // RA2: as above
     int show_numbers = track->show_numbers; // RA2: as above

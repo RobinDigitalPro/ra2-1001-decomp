@@ -138,3 +138,8 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 - The one-user test reads `user->name` after the search loop left `user` NULL (exhausted cursor). Defined alternative: test the list's first element (or skip the test when user is NULL).
 - 0x0074E72F: the profile is used without a null check before Session.Set_Side. Defined alternative: `if (profile != NULL)`.
 - The unbounded index needs no label: the user was just added to the list, so the lookup always finds it.
+
+## 2026-11-29 ownrdraw.cpp (agent own15)
+- Combo_Proc 0x1ecc60 MATCHED: meastes 885dbc0 body minus three 1.006 additions (record null check, the 0x4F1 alternate-colour message and its colour branches) and Draw_Arrow's fifth argument. No steering.
+- Control_Proc 0x1e6550 (near miss): inline twin of Play_Dialog_Move_In whose getPointer goes through a member pointer (kind-1 STEERING, labelled). Rework: plain call.
+- Owner_Button_Proc 0x1e8420 victim: `color` declared before `style` (kind-1 STEERING, natural order). Trackbar_Proc: own14's swap removed, original order back. Both are state-dependent: recheck after any ownrdraw.cpp change.

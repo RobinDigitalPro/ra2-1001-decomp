@@ -16,9 +16,8 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 | # | Function | RVA | Domain | Size | Diff |
 |---:|---|---|---|---:|---:|
 | 1 | OwnerDraw::List_Proc | 0x1ee640 | UI/network/platform | 14526 | 11812 |
-| 2 | OwnerDraw::Control_Proc | 0x1e6550 | UI/network/platform | 7269 | 3674 |
+| 2 | OwnerDraw::Control_Proc | 0x1e6550 | UI/network/platform | 7269 | 135 lines (size 7280 vs 7269; count-type rest) |
 | 3 | IsometricTileTypeClass::Draw_Tile | 0x12a490 | render | 6967 | 3422 |
-| 4 | OwnerDraw::Combo_Proc | 0x1ecc60 | UI/network/platform | 6618 | 4342 |
 | 6 | Net2DecodeGameopt | 0x1beaf0 | UI/network/platform | 5591 | 509 |
 | 7 | Send_Statistics_Packet | 0x28e3f0 | UI/network/platform | 5051 | 2 (kind-3 read removed) |
 | 12 | Run_Online_Menu | 0x3474e0 | UI/network/platform | 2539 | 25 |
