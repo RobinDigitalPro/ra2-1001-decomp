@@ -21,7 +21,8 @@
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch56_RESIDUES.md; W/analysis/level2/aistation_up/batch56_out/result/residue_classes.json (batch 56, job c4d44fe7); 2026-11-28 Claude agent gib5: the P source held a kind-3 `const volatile &` read (V11) that gave 1 byte; REMOVED (rule 8); now 2 bytes (operation width of the IsShadowGrow load: 1.001 loads the whole dword), CODEGEN_ONLY",
-   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)"
+   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)",
+   "note_20261129": "agent net1: 1.001 loads the whole SpecialClass bitfield dword (initialised by Init) and uses the low byte: no original uninitialised read; 2 bytes operand width, count-type, end phase"
   },
   {
    "rva": "0x339df0",
@@ -178,12 +179,13 @@
    "rva": "0x1beaf0",
    "symbol": "?Net2DecodeGameopt@@YI_NPBD0@Z",
    "tu": "netshare.cpp",
-   "diff_bytes": null,
+   "diff_bytes": 2060,
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "batch 77 (job f415f739): Net2DecodeGameopt: all 176 regions statically equivalent (Session+0x14 and decoding fixes integrated); 2026-11-28 Claude agent mst4: witness (mst4/result/netshare_with_decode, NOT integrated) with every frame slot exact (two-call K switch, `char number[4]`, 36-byte before/after lists; isd 126 -> 62) but positional bytes 2064 (one byte-register choice lengthens an instruction); the narrowed buffer reproduces 1.001's 4-byte frame slot and needs a behaviour review before any use",
    "meaning": "functionally equivalent per region classification; byte match still open",
-   "note_20261129": "agent mst7 near miss 452 (isd 44) with mst4 buffer sizes, NOT integrated: char number[4] needs a behaviour review first (W/analysis/level2/claude_agents/mst7/result/netshare_nearmiss)"
+   "note_20261129": "agent mst7 near miss 452 (isd 44) with mst4 buffer sizes, NOT integrated: char number[4] needs a behaviour review first (W/analysis/level2/claude_agents/mst7/result/netshare_nearmiss)",
+   "note_20261129b": "agent net1: structural fixes (K switch, L loop); instruction diff (rd) 109 -> 37, mnemonic profile equal except one trailing padding nop, call list and frame equal; positional count 2060 because one register choice adds a byte early; rest = scratch-register rotation, count-type, end phase. char number[4] is ORIGINAL BUG (frame-proven, overflows for country values outside -9..99)"
   },
   {
    "rva": "0x34e040",

@@ -4297,8 +4297,8 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 				int slot = Find_First_Player_Slot(); // RA2: as above
 				Session.LocalSlot = slot; // RA2: as above
 				for (int i = 0; i < 8; i++) { // RA2: as above
-					HWND control = GetDlgItem(dialog, Get_Slot_Control_Id(i));
-					EnableWindow(control, FALSE); // RA2: as above
+					HWND control;
+					EnableWindow(control = GetDlgItem(dialog, Get_Slot_Control_Id(i)), FALSE); // level-2 1.001: STEERING EnableWindow named before GetDlgItem (1.001 keeps EnableWindow in ebx, GetDlgItem in edi) while the handle is still fetched before FALSE is pushed
 					Enable_Slot_Controls(dialog, i, false); // RA2: as above
 				}
 				int (__fastcall *lookup)(int) = Get_Slot_Control_Id; // level-2 1.001: STEERING retain the separate slot-control lookup
@@ -4327,13 +4327,14 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 	}
 	if (copy[0] == 'K') { // RA2: as above
 		if (WS_Find_Dialog(IDD_WOL_GAMEOPT) != 0 || WS_Find_Dialog(IDD_MPLAYER_HOST) != 0) { // RA2: as above
-			int state = 0;
-			switch (copy[1]) {
+			switch (copy[1]) { // level-2 1.001: one call in each arm (the compiler merges them into one call with the state in edx); 1.001 has no map-transfer state 2
 			case '1':
-				state = 1;
+				Set_Player_Has_Scenario(sender, 1);
+				break;
+			default:
+				Set_Player_Has_Scenario(sender, 0);
 				break;
 			}
-			Set_Player_Has_Scenario(sender, state);
 		}
 		free(copy); // RA2: as above
 		return(false); // RA2: as above
@@ -4543,10 +4544,10 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 		}
 	}
 	{
-		char before[32]; // level-2 1.001: 32 bytes
+		char before[36]; // level-2 1.001: 33 to 36 bytes by the frame layout (32 and 37+ move the list slots); eight country numbers of at most three characters fit
 		before[0] = 0; // RA2: as above
 		for (int i = 0; i < 8; i++) { // RA2: as above
-			char number[8]; // level-2 1.001: 8 bytes
+			char number[4]; // level-2 1.001: ORIGINAL BUG 4 bytes by the frame layout (3 and 5-8 move the slot off esp+0x1C, just below dialog_id at +0x24); "%d," overflows it for a country value outside -9..99 taken from the host's string (defined alternative: char number[16] and 104-byte lists, since "-2147483648," needs 13 bytes)
 			sprintf(number, "%d,", Session.Options.AISlots.Countries[i]); // RA2: as above
 			strcat(before, number); // RA2: as above
 		}
@@ -4572,10 +4573,10 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 			}
 		}
 		Session.Options.AIPlayers = count; // RA2: as above
-		char after[32]; // level-2 1.001: 32 bytes
+		char after[36]; // level-2 1.001: as before
 		after[0] = 0; // RA2: as above
 		for (int k = 0; k < 8; k++) { // RA2: as above
-			char number[8]; // level-2 1.001: 8 bytes
+			char number[4]; // level-2 1.001: ORIGINAL BUG as above (4-byte slot, overflows for a country value outside -9..99)
 			sprintf(number, "%d,", Session.Options.AISlots.Countries[k]); // RA2: as above
 			strcat(after, number); // RA2: as above
 		}

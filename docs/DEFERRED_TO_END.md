@@ -250,3 +250,5 @@ Statements that VC6 deletes without emitting code, accepted as kind 1 for now, t
 - BuildingClass::Do_MISSION_MISSILE 0x480f0: 10 bytes, scheduler/register-pressure tie; gibbo's text equals ours; >800 forms flat (agent gp9, 2026-11-29).
 - IsometricTileTypeClass::Draw_Tile 0x12a490 (3422) and XSurface::Draw_Ellipse 0x360000 (1198): register web-priority (R6) residues with call list and frame equal; hand variants exhausted (agent port1, 2026-11-29). Reopen only with a web-priority tool or a matched twin.
 - CChatEventSink::OnUserList 0x34e040: 1 byte, commutative lea operand order inside the inlined ArrayList<User>::get (agent wol1, 2026-11-29).
+- Net2DecodeGameopt 0x1beaf0: scratch-register rotation from 0x4fe (one pick behind), structure equal (agent net1, 2026-11-29).
+- Send_Statistics_Packet 0x28e3f0: 2 bytes operand width; no original uninitialised read (agent net1, 2026-11-29).

@@ -143,3 +143,7 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 - Combo_Proc 0x1ecc60 MATCHED: meastes 885dbc0 body minus three 1.006 additions (record null check, the 0x4F1 alternate-colour message and its colour branches) and Draw_Arrow's fifth argument. No steering.
 - Control_Proc 0x1e6550 (near miss): inline twin of Play_Dialog_Move_In whose getPointer goes through a member pointer (kind-1 STEERING, labelled). Rework: plain call.
 - Owner_Button_Proc 0x1e8420 victim: `color` declared before `style` (kind-1 STEERING, natural order). Trackbar_Proc: own14's swap removed, original order back. Both are state-dependent: recheck after any ownrdraw.cpp change.
+
+## 2026-11-29 Net2DecodeGameopt 0x1beaf0: ORIGINAL BUG char number[4] and one STEERING (agent net1)
+- `char number[4]` (two sites): 4 bytes proven by the frame (3 and 5-8 move the slot off esp+0x1C; dialog_id at +0x24 caps it at 8); "%d," overflows it for a country value outside -9..99 taken from the host's string. Defined alternative: number[16] with lists of at least 97 bytes.
+- `EnableWindow(control = GetDlgItem(...), FALSE)` (kind-1 STEERING): gives 1.001's ebx/edi assignment and keeps the push order. Rework: two statements.
