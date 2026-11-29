@@ -1051,6 +1051,7 @@ void Tactical::Render_Terrain(Rect const & xpanrect, Rect const & ypanrect, bool
 /// <param name="surface">The composite surface the foreground objects are drawn onto.</param>
 /// <param name="fullredraw">Redraw the whole view rather than just the scrolled strips?</param>
 /// <param name="drawpass">Which rendering pass to perform. See DrawPassType.</param>
+// level-2: adopted from meastes src/tactical.cpp @885dbc0 (GPL-3.0-or-later); the 1.006 body compiles to the 1.001 bytes of 0x699BE0 unchanged
 void Tactical::Render(Surface * surface, bool fullredraw, int drawpass)
 {
 	/*
@@ -1083,9 +1084,6 @@ void Tactical::Render(Surface * surface, bool fullredraw, int drawpass)
 		}
 	}
 
-	/*
-	 * Either the whole view, or just the strips the pan exposed.
-	 */
 	if (fullredraw) {
 		xoffset = 0;
 		yoffset = 0;
@@ -1097,147 +1095,150 @@ void Tactical::Render(Surface * surface, bool fullredraw, int drawpass)
 	 * frame has been rendered, a pan is only honoured if the world coordinate also changed. The
 	 * foreground pass never rebuilds the cached layers.
 	 */
-	// level-2 1.001: STEERING - express the shared redraw test in both eligible branches.
-	bool render = false;
 	if (drawpass != DRAW_PASS_FOREGROUND) {
-		if (fullredraw) {
-			render = true;
-		} else if (IsFirstRender) {
-			render = has_selectable_buildings || IsToRedraw || DirtyAreas.Count() != 0 || TacPixelX != LastTacPixelX || TacPixelY != LastTacPixelY;
-		} else if (has_selectable_buildings) {
-			render = true;
-		} else if (DirtyAreas.Count() == 0 && IsToRedraw) {
-			render = true;
-		} else if (DirtyAreas.Count() || TacticalCoord.X != LastTacticalCoord.X || TacticalCoord.Y != LastTacticalCoord.Y) {
-			render = IsToRedraw || DirtyAreas.Count() != 0 || TacPixelX != LastTacPixelX || TacPixelY != LastTacPixelY;
-		}
-	}
-	if (render) {
-
-		/*
-		 * The magnitude of the pan, and the source/destination rectangles for shifting the
-		 * still-valid portion of the cached surface across by that amount.
-		 */
-		unsigned panwidth = abs(xoffset);
-		unsigned panheight = abs(yoffset);
-		int height = TacticalDimensions.Height - panheight;
-		int width = TacticalDimensions.Width - panwidth;
-		int xstart = (xoffset < 0) ? -xoffset : 0;
-		int ystart = (yoffset < 0) ? -yoffset : 0;
-
-		Rect sourcerect(TacticalDimensions.X + xstart, TacticalDimensions.Y + ystart, width, height);
-		Rect destrect(TacticalDimensions.X + ((xoffset <= 0) ? 0 : xoffset),
-					TacticalDimensions.Y + ((yoffset <= 0) ? 0 : yoffset),
-					width, height);
-
-		if (xoffset != 0 || yoffset != 0) {
-			if (drawpass == DRAW_PASS_PAN || drawpass == DRAW_PASS_FULL) {
-				CompositeSurface->Blit_From(destrect, *TileSurface, sourcerect);
+		bool render = fullredraw;
+		bool moved = true;
+		if (!render) {
+			if (IsFirstRender) {
+				render = has_selectable_buildings;
+			} else if (has_selectable_buildings) {
+				render = true;
+			} else if (DirtyAreas.Count() == 0) {
+				if (IsToRedraw) {
+					render = true;
+				} else {
+					moved = TacticalCoord.X != LastTacticalCoord.X || TacticalCoord.Y != LastTacticalCoord.Y;
+				}
 			}
-			if (drawpass == DRAW_PASS_PAN || drawpass == DRAW_PASS_FULL) {
-				DepthBuffer->Pan(-xoffset, -yoffset, 0xFFFFu);
-			}
-			if (drawpass == DRAW_PASS_PAN || drawpass == DRAW_PASS_FULL) {
-				AlphaBuffer->Pan(-xoffset, -yoffset, 0x7Fu);
-			}
-			if (drawpass == DRAW_PASS_PAN || drawpass == DRAW_PASS_FULL) {
-
-				/*
-				 * Swap the composite and tile surfaces so the freshly-panned image becomes the
-				 * render target.
-				 */
-				Surface * panned = TileSurface;
-				TileSurface = CompositeSurface;
-				CompositeSurface = panned;
-				surface = CompositeSurface; // level-2 1.001: the swapped surface is written back into the argument
-				LogicalSurface = CompositeSurface;
-			}
-		} else {
-			if (fullredraw && (drawpass == DRAW_PASS_PAN || drawpass == DRAW_PASS_FULL)) {
-				DepthBuffer->Fill(0xFFFFu);
-				AlphaBuffer->Fill(127u);
+			if (!render && moved) {
+				render = IsToRedraw || DirtyAreas.Count() != 0 || TacPixelX != LastTacPixelX || TacPixelY != LastTacPixelY;
 			}
 		}
 
-		if (drawpass == DRAW_PASS_PAN) {
-			return;
-		}
-
-		if (!Debug_Map) {
-			Register_Dirty_Buildings(Rect(TacticalRect.X - 64, TacticalRect.Y - 64, TacticalRect.Width + 128, TacticalRect.Height + 128));
-		}
-
-		Surface * prevlogical = LogicalSurface;
-		LogicalSurface = TileSurface;
-		LogicalSurface->Lock();
-
-		if (drawpass == DRAW_PASS_BACKGROUND || drawpass == DRAW_PASS_FULL) {
+		if (render) {
 
 			/*
-			 * Build the two redraw strips that the pan exposed. 'xpanrect' is the full-height strip
-			 * revealed by horizontal scrolling (left edge if scrolled right, right edge if scrolled
-			 * left), 'ypanrect' the strip revealed by vertical scrolling. 'bounds' is the region
-			 * that the blit above preserved, used to clip the depth wipe and shroud.
+			 * The magnitude of the pan, and the source/destination rectangles for shifting the
+			 * still-valid portion of the cached surface across by that amount.
 			 */
-			bool scrolled_left = LastTacPixelX > TacPixelX;
-			bool scrolled_right = LastTacPixelX < TacPixelX;
-			bool scrolled_up = LastTacPixelY > TacPixelY;
-			bool scrolled_down = LastTacPixelY < TacPixelY;
+			unsigned panwidth = abs(xoffset);
+			int width = TacticalDimensions.Width - panwidth;
+			unsigned panheight = abs(yoffset);
+			int height = TacticalDimensions.Height - panheight;
 
-			Rect leftstrip(TacticalRect.X, TacticalRect.Y, panwidth, TacticalRect.Height);
-			Rect rightstrip(TacticalRect.X + TacticalRect.Width - panwidth, TacticalRect.Y, panwidth, TacticalRect.Height);
-			Rect leftclip = Intersect(leftstrip, TacticalRect);
-			Rect rightclip = Intersect(rightstrip, TacticalRect);
+			Rect sourcerect(TacticalDimensions.X + ((xoffset < 0) ? -xoffset : 0), TacticalDimensions.Y + ((yoffset < 0) ? -yoffset : 0), width, height);
+			Rect destrect(TacticalDimensions.X + ((xoffset <= 0) ? 0 : xoffset), TacticalDimensions.Y + ((yoffset <= 0) ? 0 : yoffset), width, height);
 
-			int exposed_width = TacticalRect.Width - panwidth;
-			Rect topstrip;
-			Rect bottomstrip;
-			if (scrolled_left) {
-				topstrip = Rect(TacticalRect.X + panwidth, TacticalRect.Y, exposed_width, panheight); // level-2 1.001: one branch per direction
-				bottomstrip = Rect(TacticalRect.X + panwidth, TacticalRect.Y + TacticalRect.Height - panheight, exposed_width, panheight);
-			} else if (scrolled_right) {
-				topstrip = Rect(TacticalRect.X, TacticalRect.Y, exposed_width, panheight);
-				bottomstrip = Rect(TacticalRect.X, TacticalRect.Y + TacticalRect.Height - panheight, exposed_width, panheight);
+			if (xoffset != 0 || yoffset != 0) {
+				if (drawpass == DRAW_PASS_PAN || drawpass == DRAW_PASS_FULL) {
+					CompositeSurface->Blit_From(destrect, *TileSurface, sourcerect);
+				}
+				if (drawpass == DRAW_PASS_PAN || drawpass == DRAW_PASS_FULL) {
+					DepthBuffer->Pan(-xoffset, -yoffset, 0xFFFF);
+				}
+				if (drawpass == DRAW_PASS_PAN || drawpass == DRAW_PASS_FULL) {
+					AlphaBuffer->Pan(-xoffset, -yoffset, 0x7F);
+				}
+				if (drawpass == DRAW_PASS_PAN || drawpass == DRAW_PASS_FULL) {
+
+					/*
+					 * Swap the composite and tile surfaces so the freshly-panned image becomes the
+					 * render target.
+					 */
+					Surface * oldcomp = CompositeSurface;
+					CompositeSurface = TileSurface;
+					TileSurface = oldcomp;
+					surface = CompositeSurface; // level-2 1.001: the swapped surface is written back into the argument
+					LogicalSurface = surface;
+				}
 			} else {
-				topstrip = Rect(TacticalRect.X, TacticalRect.Y, TacticalRect.Width, panheight);
-				bottomstrip = Rect(TacticalRect.X, TacticalRect.Y + TacticalRect.Height - panheight, TacticalRect.Width, panheight);
+				if (fullredraw && (drawpass == DRAW_PASS_PAN || drawpass == DRAW_PASS_FULL)) {
+					DepthBuffer->Fill(0xFFFF);
+					AlphaBuffer->Fill(0x7F);
+				}
 			}
-			Rect topclip = Intersect(topstrip, TacticalRect);
-			Rect bottomclip = Intersect(bottomstrip, TacticalRect);
 
-			Rect bounds(TacticalRect.X + (scrolled_left ? panwidth : 0),
-					TacticalRect.Y + (scrolled_up ? panheight : 0),
+			if (drawpass == DRAW_PASS_PAN) {
+				return;
+			}
+
+			if (!Debug_Map) {
+				Register_Dirty_Buildings(Rect(TacticalRect.X - 64, TacticalRect.Y - 64, TacticalRect.Width + 128, TacticalRect.Height + 128));
+			}
+
+			Surface * prevlogical = LogicalSurface;
+			LogicalSurface = TileSurface;
+			TileSurface->Lock();
+
+			if (drawpass == DRAW_PASS_BACKGROUND || drawpass == DRAW_PASS_FULL) {
+
+				/*
+				 * Build the two redraw strips that the pan exposed. 'xpanrect' is the full-height strip
+				 * revealed by horizontal scrolling (left edge if scrolled right, right edge if scrolled
+				 * left), 'ypanrect' the strip revealed by vertical scrolling. 'bounds' is the region
+				 * that the blit above preserved, used to clip the depth wipe and shroud.
+				 */
+				bool scrolled_left = LastTacPixelX > TacPixelX;
+				bool scrolled_right = LastTacPixelX < TacPixelX;
+				bool scrolled_up = LastTacPixelY > TacPixelY;
+				bool scrolled_down = LastTacPixelY < TacPixelY;
+
+				Rect leftstrip(TacticalRect.X, TacticalRect.Y, panwidth, TacticalRect.Height);
+				Rect rightstrip(TacticalRect.X + TacticalRect.Width - panwidth, TacticalRect.Y, panwidth, TacticalRect.Height);
+				Rect leftclip = Intersect(leftstrip, TacticalRect);
+				Rect rightclip = Intersect(rightstrip, TacticalRect);
+
+				Rect topstrip;
+				Rect bottomstrip;
+				if (scrolled_left) {
+					topstrip = Rect(TacticalRect.X + panwidth, TacticalRect.Y, TacticalRect.Width - panwidth, panheight);
+					bottomstrip = Rect(TacticalRect.X + panwidth, TacticalRect.Y + TacticalRect.Height - panheight, TacticalRect.Width - panwidth, panheight);
+				} else if (scrolled_right) {
+					topstrip = Rect(TacticalRect.X, TacticalRect.Y, TacticalRect.Width - panwidth, panheight);
+					bottomstrip = Rect(TacticalRect.X, TacticalRect.Y + TacticalRect.Height - panheight, TacticalRect.Width - panwidth, panheight);
+				} else {
+					topstrip = Rect(TacticalRect.X, TacticalRect.Y, TacticalRect.Width, panheight);
+					bottomstrip = Rect(TacticalRect.X, TacticalRect.Y + TacticalRect.Height - panheight, TacticalRect.Width, panheight);
+				}
+				Rect topclip = Intersect(topstrip, TacticalRect);
+				Rect bottomclip = Intersect(bottomstrip, TacticalRect);
+
+				Point2D offset; // level-2 1.001: STEERING (meastes form) the origin of the preserved region is built Y first in a named point; inline ternaries cost 1366 bytes
+				offset.Y = scrolled_up ? panheight : 0;
+				offset.X = scrolled_left ? panwidth : 0;
+				Rect bounds(TacticalRect.X + offset.X, TacticalRect.Y + offset.Y,
 					TacticalRect.Width - panwidth, TacticalRect.Height - panheight);
 
-			Rect xpanrect(0, 0, 0, 0);
-			if (scrolled_left) {
-				xpanrect = leftclip;
-			} else if (scrolled_right) {
-				xpanrect = rightclip;
-			}
-			Rect ypanrect(0, 0, 0, 0);
-			if (scrolled_up) {
-				ypanrect = topclip;
-			} else if (scrolled_down) {
-				ypanrect = bottomclip;
-			}
+				Rect xpanrect(0, 0, 0, 0);
+				Rect ypanrect(0, 0, 0, 0);
+				if (scrolled_left) {
+					xpanrect = leftclip;
+				} else if (scrolled_right) {
+					xpanrect = rightclip;
+				}
+				if (scrolled_up) {
+					ypanrect = topclip;
+				} else if (scrolled_down) {
+					ypanrect = bottomclip;
+				}
 
-			Wipe_Depth(fullredraw, xoffset, yoffset, bounds);
-			Render_Shroud(xpanrect, ypanrect, bounds, fullredraw);
-			Render_Tiles(xpanrect, ypanrect, fullredraw);
-			Render_Fogged_Objects(xpanrect, ypanrect, fullredraw);
-			Render_Overlays(xpanrect, ypanrect, fullredraw);
-			Render_Terrain(xpanrect, ypanrect, fullredraw);
-			Render_Tile_Shadows(xpanrect, ypanrect, fullredraw);
-			Render_Buildings(xpanrect, ypanrect, fullredraw);
+				Wipe_Depth(fullredraw, xoffset, yoffset, bounds);
+				Render_Shroud(xpanrect, ypanrect, bounds, fullredraw);
+				Render_Tiles(xpanrect, ypanrect, fullredraw);
+				Render_Fogged_Objects(xpanrect, ypanrect, fullredraw);
+				Render_Overlays(xpanrect, ypanrect, fullredraw);
+				Render_Terrain(xpanrect, ypanrect, fullredraw);
+				Render_Tile_Shadows(xpanrect, ypanrect, fullredraw);
+				Render_Buildings(xpanrect, ypanrect, fullredraw);
 
-			for (int index = DirtyAreas.Count() - 1; index >= 0; index--) {
-				DirtyAreas.Delete_Index(index);
+				for (int index = DirtyAreas.Count() - 1; index >= 0; index--) {
+					DirtyAreas.Delete_Index(index);
+				}
+
+				LogicalSurface->Unlock();
+				LogicalSurface = prevlogical;
+				CellRedrawCount = 0;
 			}
-
-			LogicalSurface->Unlock();
-			LogicalSurface = prevlogical;
-			CellRedrawCount = 0;
 		}
 	}
 
@@ -1251,12 +1252,14 @@ void Tactical::Render(Surface * surface, bool fullredraw, int drawpass)
 
 	if (drawpass == DRAW_PASS_BACKGROUND || drawpass == DRAW_PASS_FULL) {
 		LogicalSurface->Blit_From(TacticalRect, *TileSurface, TacticalRect);
-		if (drawpass == DRAW_PASS_BACKGROUND) { // level-2 1.001: STEERING - the background pass exits after the blit.
+		if (drawpass == DRAW_PASS_BACKGROUND) {
 			return;
 		}
 	}
 
 	if (drawpass == DRAW_PASS_FOREGROUND || drawpass == DRAW_PASS_FULL) {
+		int i;
+
 		Add_Buildings_To_Selectable(TacticalRect);
 		surface->Lock();
 		Surface * savedlogical = LogicalSurface;
@@ -1275,12 +1278,12 @@ void Tactical::Render(Surface * surface, bool fullredraw, int drawpass)
 		Draw_Objects(true);
 		SpotLightClass::Draw_All();
 		LaserDrawClass::Draw_All();
+
 		EBolt::Update_All(); // level-2 1.001: the electric bolts, line trails and radiation beams are drawn here
 		LineTrail::Process_All(); // level-2 1.001: as above
 		RadBeam::Update_All(); // level-2 1.001: as above
-		Draw_Radial_Indicators(); // level-2 1.001: the radial indicators of the selection are drawn by their own function (0x6A1A70); 1.001 passes this (a non-static member, header change)
-		BeaconManager.Draw(LogicalSurface, TacticalRect); // level-2 1.001: the beacons the player may see
-
+		Draw_Radial_Indicators(); // level-2 1.001: the radial indicators of the selection are drawn by their own function (0x6A1A70)
+		BeaconManager.Draw(LogicalSurface, TacticalRect); // level-2 1.001: the beacons the player may see (0x42E280)
 		Draw_Rubber_Band();
 		Draw_Waypoints(true);
 		Draw_Rally_Points(true);
@@ -1302,34 +1305,23 @@ void Tactical::Render(Surface * surface, bool fullredraw, int drawpass)
 		 * its action line as well.
 		 */
 		int count = Technos.Count();
-		for (int i = 0; i < count;) { // level-2 1.001: STEERING advance on the owner exit and after the detector path to preserve the timer layout.
+		for (i = 0; i < count; i++) {
 			TechnoClass * techno = Technos[i];
 			if (techno->House->Is_Player_Control()) {
-				if (techno->IsSelected && !planning) { // level-2 1.001: STEERING - test the selected flag first.
+				if (!planning && techno->IsSelected) {
 					if (TechnoClass::ActionLines) {
 						techno->Draw_Action_Line(false, 0);
 					}
-					CaptureManagerClass * capture = techno->CaptureManager;
-					if (capture != NULL && capture->Unit != NULL) {
-						capture->Draw_Link();
+					if (techno->CaptureManager && techno->CaptureManager->Unit) {
+						techno->CaptureManager->Draw_Link();
 					}
 				}
-				i++;
-				continue;
-			} else if (Psychic_Detector_Covers_Techno(techno)) {
-				if (techno->Is_Foot() && !techno->IsInLimbo) {
-					((FootClass *)techno)->Draw_Action_Line();
-				}
+			} else if (Psychic_Detector_Covers_Techno(techno) && techno->Is_Foot() && !techno->IsInLimbo) {
+				((FootClass *)techno)->Draw_Action_Line();
 			}
-			i++;
 		}
-
-		if (planning) {
-			Planning_Draw_Remembered();
-		}
-
+		if (planning) Planning_Draw_Remembered();
 		Draw_Pixel_Effects(TacticalRect, TacticalRect); // level-2 1.001: the pixel effects are drawn here
-
 		LogicalSurface = savedlogical;
 		surface->Unlock();
 
@@ -1338,29 +1330,32 @@ void Tactical::Render(Surface * surface, bool fullredraw, int drawpass)
 		 * mission timer, the timers of the super weapons that show one, and the power blackout
 		 * of every house.
 		 */
-		int line = 0;
+		int shown = 0;
 		if (Scen->MissionTimer.Is_Active()) {
-			Draw_Timer(line, ColorSchemes[PlayerPtr->Scheme], Scen->MissionTimer / TICKS_PER_SECOND, Scen->MissionTimerTextCSF, NULL, NULL);
-			line++;
+			Draw_Timer(0, ColorSchemes[PlayerPtr->Scheme], Scen->MissionTimer / TICKS_PER_SECOND, Scen->MissionTimerTextCSF, NULL, NULL);
+			shown = 1;
 		}
+		int index = shown; // level-2 1.001: STEERING (meastes form) the super weapon lines count on in their own variable; counting on in `shown` costs 384 bytes
 
-		int supercount = TimedSuperWeapons.Count();
-		for (int index = 0; index < supercount; index++) {
-			// level-2 1.001: the element is re-read for every use, and the line advances after the call
-			if (TimedSuperWeapons[index]->Is_Suspended() && Session.Type == GAME_NORMAL && TimedSuperWeapons[index]->Control == TimedSuperWeapons[index]->Class->RechargeTime) continue;
-			Draw_Timer(line, ColorSchemes[TimedSuperWeapons[index]->House->Scheme], TimedSuperWeapons[index]->Control / TICKS_PER_SECOND, TimedSuperWeapons[index]->Class->UIName, (unsigned __int64 *)&TimedSuperWeapons[index]->BlinkInfo.Data0, &TimedSuperWeapons[index]->BlinkInfo.State);
-			line++;
-		}
-
-		int housecount = Houses.Count();
-		for (int house = 0; house < housecount; house++) {
-			int time = Houses[house]->PowerBlackoutTimer;
-			if (time > 0) {
-				Draw_Timer(line, ColorSchemes[Houses[house]->Scheme], time / TICKS_PER_SECOND, StringTable::LoadString("MSG:BlackoutTimer", NULL, "C:\\RA2\\Tactical.CPP", 444), NULL, NULL);
-				line++; // level-2 1.001: after the call
+		int supers = TimedSuperWeapons.Count();
+		for (i = 0; i < supers; i++) {
+			if (!TimedSuperWeapons[i]->Is_Suspended() || Session.Type != GAME_NORMAL || TimedSuperWeapons[i]->Control != TimedSuperWeapons[i]->Class->RechargeTime) {
+				Draw_Timer(index, ColorSchemes[TimedSuperWeapons[i]->House->Scheme], TimedSuperWeapons[i]->Control / TICKS_PER_SECOND, TimedSuperWeapons[i]->Class->UIName,
+					(unsigned __int64 *)&TimedSuperWeapons[i]->BlinkInfo.Data0, &TimedSuperWeapons[i]->BlinkInfo.State);
+				index++;
 			}
 		}
 
+		int line = index; // level-2 1.001: STEERING (meastes form) the blackout lines count on in a copy (1.001 moves the line to another frame slot here); without it 1646 bytes differ
+		int houses = Houses.Count();
+		for (i = 0; i < houses; i++) {
+			int time = Houses[i]->PowerBlackoutTimer;
+			if (time > 0) {
+				Draw_Timer(line, ColorSchemes[Houses[i]->Scheme], time / TICKS_PER_SECOND,
+					StringTable::LoadString("MSG:BlackoutTimer", NULL, "C:\\RA2\\Tactical.CPP", 444), NULL, NULL);
+				line++;
+			}
+		}
 		Draw_Screen_Text(ScreenText);
 
 		IsFirstRender = false;

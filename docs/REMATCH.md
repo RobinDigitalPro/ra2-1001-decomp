@@ -125,3 +125,10 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 
 ## 2026-11-29 ProgressScreenClass::Draw_Player 0x2177c0: two STEERING forms (agent gp9, gibbo YR shape)
 - File-local `Name_Width(pt, namept, width)` one-line helper and the `Point2D(namept.X, namept.Y)` temporary passed to Draw_Name: two inline expansions after the inlined Draw_Flag (L94). Rework: compute the width inline and pass namept directly. The member-pointer STEERING and three INFERRED helpers were removed.
+
+## 2026-11-29 Tactical::Render 0x299be0: three STEERING forms (agent rend3, meastes 885dbc0 body)
+- `Point2D offset` built Y first, `int index = shown` and `int line = index` (the blackout loop's second counter). Rework: plain forms.
+
+## 2026-11-29 ownrdraw.cpp: Init_Control_Animation near miss (532) and Trackbar_Proc victim (agent own14)
+- Init_Control_Animation 0x1e04d0: inline twin of Control_Animation_Art; the cast `((ControlAnimationState *)record->Animation)->` at 16 uses and `Animation(record)->` at the two TimerInterval uses before the timer test (kind-1 STEERING). Rework: one accessor.
+- Trackbar_Proc 0x1f30a0: `thumb_pos` declared before `range` (kind-1 STEERING, natural order); state-dependent: recheck after any later ownrdraw.cpp change.

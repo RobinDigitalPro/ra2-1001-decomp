@@ -25430,5 +25430,17 @@
   "address": "0x616d70",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Draw@BeaconManagerClass@@QAEXPAVSurface@@V?$TRect@H@@@Z": {
+  "address": "0x42e280",
+  "evidence": "function_start",
+  "note": "m85 mangling (Rect = TRect<int>) of BeaconManagerClass::Draw, claimed at 0x2e280 in src/ra2 as ?Draw@BeaconManagerClass@@QAEXPAVSurface@@URectangleStruct@@@Z; called from Tactical::Render +0x9a4",
+  "source": "w425_x.claims.json"
+ },
+ "?ActionLines@TechnoClass@@2_NA": {
+  "address": "0x7e09a0",
+  "evidence": "data",
+  "note": "TechnoClass::ActionLines bool, read by Tactical::Render +0xa1c before Draw_Action_Line(false,0)",
+  "source": "w425_x.claims.json"
  }
 }

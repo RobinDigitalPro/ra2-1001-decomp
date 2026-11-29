@@ -82217,6 +82217,12 @@
   "name": "Tactical::Render_Terrain"
  },
  {
+  "rva": "0x299be0",
+  "tu": "src/m85/src/tactical.cpp",
+  "symbol": "?Render@Tactical@@QAEXPAVSurface@@_NH@Z",
+  "name": "Tactical::Render"
+ },
+ {
   "rva": "0x29a8c0",
   "tu": "src/m85/src/tactical.cpp",
   "symbol": "?Draw_Timer@@YIXHPAVColorScheme@@HPBGPA_KPA_N@Z",

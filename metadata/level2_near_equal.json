@@ -57,16 +57,6 @@
    "note_20261129": "10 = scheduler/register-pressure tie, end phase; gibbo text equals ours; >800 forms flat over d1/gp1/gp3/gp7/gp9"
   },
   {
-   "rva": "0x299be0",
-   "symbol": "?Render@Tactical@@QAEXPAVSurface@@_NH@Z",
-   "tu": "tactical.cpp",
-   "diff_bytes": 1868,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch72_*.md and classification.json (batch 72, job 7c09a082): every differing region aligned and labelled CODEGEN_ONLY (register, scheduling, stack slot or frame, block layout with identical targets and conditions); 2026-11-28 Claude agent mst3: symbol corrected (PAV, not AAV); meastes shapes match 1.001 instruction for instruction (instruction distance 408 -> 264) but bytes rise to 2347-2382 because of one register choice (1.001 keeps `surface` in ebx and `planning` in memory; ours puts planning in bl); witness edit sets claude_agents/mst3/work/v_r6.json and v_r10.json",
-   "meaning": "functionally equivalent per region classification; byte match still open (normal near-miss work continues)"
-  },
-  {
    "rva": "0x3474e0",
    "symbol": "?Run_Online_Menu@@YIH_N@Z",
    "tu": "wonline.cpp",
@@ -144,12 +134,13 @@
    "rva": "0x1e04d0",
    "symbol": "?Init_Control_Animation@OwnerDraw@@YGHPAUHWND__@@J@Z",
    "tu": "ownrdraw.cpp",
-   "diff_bytes": 600,
+   "diff_bytes": 532,
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch75_* (batch 75, job f9598cbd): Init_Control_Animation: NEAR_EQUAL_CANDIDATE (timer-tail branch ordering)",
    "meaning": "functionally equivalent per region classification; byte match still open",
-   "note_20261129": "600 by position (ours 800 of 1021): inline budget; Control_Animation_Art (uncalled in 1.001, L84) inlined in 1.001; agent own12"
+   "note_20261129": "600 by position (ours 800 of 1021): inline budget; Control_Animation_Art (uncalled in 1.001, L84) inlined in 1.001; agent own12",
+   "note_20261129b": "532 after agent own14: inline twin of Control_Animation_Art, calls 29/29, frame 0x1c; left: the getPointer site in Is_Image_Mode3_Control stays out of line (GG|KGGGG vs GG|KKGGG) plus a window/parent esi/edi swap"
   },
   {
    "rva": "0x1f77c0",
@@ -217,12 +208,6 @@
   }
  ],
  "not_near_equal": [
-  {
-   "rva": "0x220ac0",
-   "symbol": "?Spread_Units_Around_Cell@@YIXHH@Z",
-   "verdict": "MIXED",
-   "diff_bytes": 4
-  },
   {
    "rva": "0x480f0",
    "symbol": "?Do_MISSION_MISSILE@BuildingClass@@UAEHXZ",

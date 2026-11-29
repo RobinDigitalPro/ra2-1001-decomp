@@ -1324,6 +1324,32 @@ void *__fastcall Control_Animation_Art(unsigned int key, HWND window) // RA2: as
     return art; // RA2: as above
 }
 
+// level-2 1.001: STEERING inline twin of Control_Animation_Art (same body): 1.001 expands it in Init_Control_Animation
+// (the out-of-line copy 0x1d9d70 has no caller in GAME.EXE); our VC6 does not auto-inline it there (GUIDE L84).
+inline void *__fastcall Control_Animation_Art_Inline(unsigned int key, HWND window)
+{
+    WinData *record = 0; // RA2: as above
+    Control_Table.getPointer(key, &record); // RA2: as above
+    int kind = record->Kind; // RA2: as above; level-2 1.001: no null check on the record
+    int id = GetDlgCtrlID(window); // RA2: as above
+    void *art = Get_Drawer(); // RA2: as above
+    if (Is_Listed_Dialog_Kind(kind) && id == 0x71c) { // RA2: as above
+        art = Get_Listed_Drawer(); // RA2: as above
+    }
+    if (kind == 0x94) { // RA2: as above
+        if (id == 0x6ea || id == 0x6eb || id == 0x6ec) { // RA2: as above
+            return Get_Slot_Art(); // RA2: as above
+        }
+    } else if (kind == 0x103) { // RA2: as above
+        if (id == 0x72b) { // RA2: as above
+            return Get_Chat_Art(); // RA2: as above
+        }
+    } else if (kind == 0xbc7 && id == 0x72b) { // RA2: as above
+        return Get_Chat_Art(); // RA2: as above
+    }
+    return art; // RA2: as above
+}
+
 }
 
 
@@ -3808,6 +3834,10 @@ static inline void __cdecl Get_Animation_Record(unsigned int const &key, WinData
 {
     Control_Table.getPointer(key, &record); // RA2: as above
 }
+// level-2 1.001: STEERING (own14) the animation fields are written through the cast of record->Animation; the two
+// TimerInterval uses before the timer test (the Control_Animation_Loops store and the test) go through the one-line Animation() wrapper. Together with the
+// inline twin of Control_Animation_Art this gives 1.001's call list (29/29) and frame, and all getPointer inline sites but
+// Is_Image_Mode3_Control's. For REMATCH.
 BOOL __stdcall Init_Control_Animation(HWND window, LPARAM) // RA2: as above
 {
     HWND parent = GetParent(window);
@@ -3815,11 +3845,11 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM) // RA2: as above
     // level-2 1.001: no null check on the record
     if (Is_Tested_Control((unsigned int)parent, window)) { // RA2: as above
         record->PictureMode = 1; // RA2: as above
-        Animation(record)->IsPlaying = false; // RA2: as above
-        Animation(record)->IsTestedControl = 1; // RA2: as above
-        Animation(record)->ControlHeight = OwnerDraw_Control_Height((unsigned int)parent, window); // RA2: as above
-        Animation(record)->ControlKind = OwnerDraw_Control_Kind((unsigned int)parent, window); // RA2: as above
-        Animation(record)->ControlFlags = OwnerDraw_Control_Flags((unsigned int)parent, window); // RA2: as above
+        ((ControlAnimationState *)record->Animation)->IsPlaying = false; // RA2: as above
+        ((ControlAnimationState *)record->Animation)->IsTestedControl = 1; // RA2: as above
+        ((ControlAnimationState *)record->Animation)->ControlHeight = OwnerDraw_Control_Height((unsigned int)parent, window); // RA2: as above
+        ((ControlAnimationState *)record->Animation)->ControlKind = OwnerDraw_Control_Kind((unsigned int)parent, window); // RA2: as above
+        ((ControlAnimationState *)record->Animation)->ControlFlags = OwnerDraw_Control_Flags((unsigned int)parent, window); // RA2: as above
         record->TypingSound = Control_Typing_Sound((unsigned int)parent, window); // RA2: as above
         return TRUE; // RA2: as above
     }
@@ -3835,30 +3865,30 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM) // RA2: as above
         } else if (Is_Animated_Control((unsigned int)parent, window)) { // RA2: as above
             record->PictureMode = 4; // RA2: as above
             animated = true; // RA2: as above
-            if (Animation(record)->Shape == 0) { // RA2: as above
+            if (((ControlAnimationState *)record->Animation)->Shape == 0) { // RA2: as above
                 bool allocated = false; // RA2: as above
-                void *art = Control_Animation_Art((unsigned int)parent, window); // RA2: as above
-                Animation(record)->Shape = Control_Animation_Shape((unsigned int)parent, window, allocated); // RA2: as above
+                void *art = Control_Animation_Art_Inline((unsigned int)parent, window); // RA2: as above
+                ((ControlAnimationState *)record->Animation)->Shape = Control_Animation_Shape((unsigned int)parent, window, allocated); // RA2: as above
                 record->Drawer = (int)art; // RA2: as above
-                Animation(record)->IsShapeAllocated = allocated; // RA2: as above
+                ((ControlAnimationState *)record->Animation)->IsShapeAllocated = allocated; // RA2: as above
             }
         } else {
             goto done; // RA2: as above
         }
     }
-    Animation(record)->Frame = 0; // RA2: as above
-    Animation(record)->LastTick = GetTickCount(); // RA2: as above
+    ((ControlAnimationState *)record->Animation)->Frame = 0; // RA2: as above
+    ((ControlAnimationState *)record->Animation)->LastTick = GetTickCount(); // RA2: as above
     Animation(record)->TimerInterval = Control_Animation_Loops((unsigned int)parent, window); // RA2: as above
 done: // RA2: as above
     // level-2 1.001: the positive timer arm precedes the frame-count load.
     if (Animation(record)->TimerInterval > 0) {
-        SetTimer(window, 0, Animation(record)->TimerInterval, 0);
+        SetTimer(window, 0, ((ControlAnimationState *)record->Animation)->TimerInterval, 0);
         if (animated) {
-            Animation(record)->IsPlaying = true;
+            ((ControlAnimationState *)record->Animation)->IsPlaying = true;
         }
-    } else if (animated && Animation(record)->Shape) {
-        Animation(record)->FrameCount = ((short const *)Animation(record)->Shape)[3];
-        Animation(record)->IsPlaying = false;
+    } else if (animated && ((ControlAnimationState *)record->Animation)->Shape) {
+        ((ControlAnimationState *)record->Animation)->FrameCount = ((short const *)((ControlAnimationState *)record->Animation)->Shape)[3];
+        ((ControlAnimationState *)record->Animation)->IsPlaying = false;
     }
     return TRUE; // RA2: as above
 }
@@ -9778,8 +9808,10 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
     int dragging = track->dragging; // RA2: as above
     int value = track->value; // RA2: as above
     int maximum;
-    int range = track->range; // RA2: as above
+    // level-2 1.001: STEERING (own14) thumb_pos is declared before range: keeps the frame slots of range and minimum
+    // (a TU count-type tie, GUIDE C6) after the Init_Control_Animation change (AGENTS rule 6 rematch). For REMATCH.
     int thumb_pos = track->thumb_pos; // RA2: as above
+    int range = track->range; // RA2: as above
     int minimum = track->minimum; // RA2: as above
     int step = track->step; // RA2: as above
     int show_numbers = track->show_numbers; // RA2: as above
