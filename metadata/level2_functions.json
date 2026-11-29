@@ -103212,6 +103212,12 @@
   "name": "Find_Channel"
  },
  {
+  "rva": "0x3474e0",
+  "tu": "src/m85/src/wonline.cpp",
+  "symbol": "?Run_Online_Menu@@YIH_N@Z",
+  "name": "Run_Online_Menu"
+ },
+ {
   "rva": "0x347ed0",
   "tu": "src/m85/src/wonline.cpp",
   "symbol": "?Set_Match_State@@YIXHHH@Z",

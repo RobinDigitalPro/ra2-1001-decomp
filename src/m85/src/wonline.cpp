@@ -11512,7 +11512,7 @@ int __fastcall Run_Online_Menu(bool first_time) // level-2 1.001: 0x007474E0, th
 					g_UserChannels.get(game, i);
 					if (!stricmp((char *)game.name, (char *)buddy.name)) {
 						g_LobbyNumber = i;
-						break;
+						return 0;
 					}
 				}
 				return 0;
@@ -11521,10 +11521,8 @@ int __fastcall Run_Online_Menu(bool first_time) // level-2 1.001: 0x007474E0, th
 				// level-2 1.001: STEERING keep the name temporary alive through guest cleanup.
 				Wstring const &name = Wstring((char *)buddy.name);
 				if (!Find_Channel(name, g_GameChannelList, game)) {
-					// level-2 1.001: STEERING name the refresh result to preserve later TU code generation.
-					bool refreshed = Request_Buddy_Game_List();
 					// level-2 1.001: STEERING bind the retry result for the original boolean materialization.
-					bool const & found = refreshed ? Find_Channel(name, g_GameChannelList, game) : false;
+					bool const & found = Request_Buddy_Game_List() ? Find_Channel(name, g_GameChannelList, game) : false;
 					if (!found) {
 						DebugString("Buddy List Guest Find Channel by name failed\n");
 						goto guest_done;

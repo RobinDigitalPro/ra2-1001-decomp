@@ -175,3 +175,7 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 
 ## 2026-11-29 XSurface::Draw_Ellipse 0x360000: meastes 9976891 body (agents web3, eq1)
 - New body with 1.001's frame 0x38 (two vertical-extreme tests in the opents TibSun form). Re-verified NEAR_EQUAL CODEGEN_ONLY (compare/draw_ellipse_verdict_20261129.json). ORIGINAL BUG (behaviour, no label needed in code): 1.001 loops forever for radx = rady = 0; the source reproduces it. Defined alternative: return early when both radii are 0.
+
+## 2026-11-29 Run_Online_Menu 0x3474e0 MATCHED and Control_Proc frame (agent slot1)
+- wonline.cpp: case 4 does `g_LobbyNumber = i; return 0;` instead of `break;` (structural: 1.001's extra exit path); the STEERING local `bool refreshed` removed (no longer needed).
+- ownrdraw.cpp Control_Proc: Play_Dialog_Move_In split into `Play_Dialog_Move_In_Ready(window) && Play_Dialog_Move_In_Run(window)` top-level inlines (kind-1 STEERING; ends the record/key escape after the lookup). Rework: one helper.

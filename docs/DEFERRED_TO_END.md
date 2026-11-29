@@ -252,3 +252,14 @@ Statements that VC6 deletes without emitting code, accepted as kind 1 for now, t
 - CChatEventSink::OnUserList 0x34e040: 1 byte, commutative lea operand order inside the inlined ArrayList<User>::get (agent wol1, 2026-11-29).
 - Net2DecodeGameopt 0x1beaf0: scratch-register rotation from 0x4fe (one pick behind), structure equal (agent net1, 2026-11-29).
 - Send_Statistics_Packet 0x28e3f0: 2 bytes operand width; no original uninitialised read (agent net1, 2026-11-29).
+
+## Final-exe list (user, 2026-11-29: "Wait for final exe"): traced count ties that need a labelled kind-2 dummy
+Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude_web2_*, claude_web3_*, claude_net1_REPORT.
+- BuildingClass::Exit_Object 0x402b0 (10): sort, AdjacentCell[5].X ID 2508 over As_Cell 2088 (IDs above 2048 fold).
+- MapClass::Set_Map_Dimensions 0x145970 (103): bitfield xor sort.
+- BulletClass::AI 0x5f380 (6): scheduler order coupled with web colouring.
+- SidebarClass::Reposition_Sidebar 0x2770d0 (3), Selection::Show_State 0x323340 (12): sort + scratch pick order.
+- SurfaceCacheClass::CachePCX 0x281d00 (9): splitter reload order.
+- CChatEventSink::OnUserList 0x34e040 (1), Create_Game_Channel 0x339df0 (1): induction-temp lea sort.
+- Send_Statistics_Packet 0x28e3f0 (2): load/shift operand width.
+- Draw_Tile 0x12a490 (1459) and Draw_Ellipse 0x360000 (isd 365): web colouring plateaus.

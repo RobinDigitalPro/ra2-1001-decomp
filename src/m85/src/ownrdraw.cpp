@@ -3193,7 +3193,11 @@ bool __fastcall Play_Dialog_Move_In(HWND dialog) // RA2: as above
 
 // level-2 1.001: STEERING inline twin of Play_Dialog_Move_In (GUIDE L84): 1.001 expands it in Control_Proc (its only
 // other caller is 0x5C0C99 in another unit), with the record lookup called out of line. For REMATCH.
-static inline bool Play_Dialog_Move_In_Inline(HWND dialog)
+// level-2 1.001: STEERING the twin is split into two top-level expansions (_Ready: session check, record lookup and
+// tests; _Run: sound and slide). C2 R20: the escaped record and key leave the call classes at the end of _Ready, so
+// Control_Proc's frame slots equal 1.001 (key shares Get_Record's key slot, enabled shares index's slot). Residue: a
+// reload of the dialog at _Run's start and the GetParent/GetWindowLongA load order (R13). For REMATCH.
+static inline bool Play_Dialog_Move_In_Ready(HWND dialog)
 {
     if (Session.Is_In_Game()) { // RA2: as above
         return false; // RA2: as above
@@ -3207,6 +3211,11 @@ static inline bool Play_Dialog_Move_In_Inline(HWND dialog)
     if (!active || !visible) { // RA2: as above
         return false; // RA2: as above
     }
+    return true;
+}
+
+static inline bool Play_Dialog_Move_In_Run(HWND dialog)
+{
     VocClass::PlayGlobal(Rule->GUIMoveInSound, 1.0f, 0x2000, 0); // RA2: as above
     bool enabled = IsWindowEnabled(dialog) != 0; // RA2: as above
     EnableWindow(dialog, FALSE); // RA2: as above
@@ -6056,7 +6065,6 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 			 * If this paint overlaps the tooltip, hide the tooltip first and re-show it
 			 * once painting is finished.
 			 */
-			{
 				RECT tooltip_rect;
 				tooltip_rect.left = ODTooltip.bounds.X;
 				tooltip_rect.top = ODTooltip.bounds.Y;
@@ -6074,7 +6082,6 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 						}
 					}
 				}
-			}
 
 			if (min_update_rect.x >= disp_rect.left) {
 				min_update_rect.x = disp_rect.left;
@@ -6218,7 +6225,7 @@ cleanup:
                 Rect destination(source); // RA2: as above
                 if (*(int *)((char *)data + 0x1FC) == 1) { // RA2: as above
                     *(int *)((char *)data + 0x1FC) = 2;
-                    if (GetWindowLongA(window, 4) && Play_Dialog_Move_In_Inline(window)) { // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @885dbc0
+                    if (GetWindowLongA(window, 4) && Play_Dialog_Move_In_Ready(window) && Play_Dialog_Move_In_Run(window)) { // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @885dbc0
                         *(int *)((char *)data + 0x1FC) = 3;
                     }
                     Rect whole(min_update_rect.x, min_update_rect.y, max_update_rect.x - min_update_rect.x, max_update_rect.y - min_update_rect.y); // RA2: as above
