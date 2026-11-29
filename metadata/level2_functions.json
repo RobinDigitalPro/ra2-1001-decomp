@@ -67528,6 +67528,12 @@
   "name": "?Add_Compressed_Events@@YIHPAXHHHHAAH@Z"
  },
  {
+  "rva": "0x21fa40",
+  "tu": "src/m85/src/queue.cpp",
+  "symbol": "?Extract_Compressed_Events@@YIHPAXH@Z",
+  "name": "Extract_Compressed_Events"
+ },
+ {
   "rva": "0x21fff0",
   "tu": "src/m85/src/queue.cpp",
   "symbol": "?Execute_DoList@@YIHHW4HousesType@@PAVConnManClass@@PAV?$CDTimerClass@VFrameTimerClass@@@@PAUFrameSyncStruct@@@Z",

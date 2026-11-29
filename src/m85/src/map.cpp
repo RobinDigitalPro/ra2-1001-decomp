@@ -1161,8 +1161,11 @@ static inline void Shift_Tube(TubeClass * tube, Cell const & offset)
 
 void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_height, bool refresh_map)
 {
-	// level-2 1.001: the saved cells are indexed (cells[cellcount], cells_base[i]) instead of walked, the shift is a
+	// level-2 1.001: the saved cells are indexed (cells[cellcount], cells_base[j]) instead of walked, the shift is a
 	// second Cell (offset), freshcalled is set before the restore block and the buffer is freed through cells.
+	// level-2: save/restore loops, cellcount init and the placement-new branch adopted from gibbo101 src/map.cpp @ef1ae67
+	// (YR 0x00565C10, GPL-3.0-or-later). NEAR MISS: 103 bytes, all in the 0x140 bitfield-copy chain of the restore
+	// (2-operand link at mask 0x80000 where 1.001 has it at 0x10000; count-type, GUIDE L76).
 	int i = 0;
 
 	int w = PlayRect.Width;
@@ -1174,8 +1177,8 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 
 	Cell cell(CELL_NONE);
 
-	for (int object_index = 0; object_index < Objects.Count(); object_index++) {
-		Objects[object_index]->Mark(MARK_UP);
+	for (i = 0; i < Objects.Count(); i++) {
+		Objects[i]->Mark(MARK_UP);
 	}
 
 	for (i = 0; i < Array.Length(); i++) {
@@ -1187,18 +1190,16 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 		}
 	}
 
-	int cellcount;
+	int cellcount = 0;
 
 	if (!reset_cells) {
-		cellcount = 0;
 		cells = (CellClass *) new char[sizeof(CellClass) * w * h];//new CellClass[w * h];
 		cells_base = cells;
 		Reset_Iterator();
 		cptr = Iterate();
-		cell = cptr->Fetch_CellID();
+		cell = cptr->CellID;
 		while (cptr != NULL) {
-			CellClass const &source = *cptr;
-			cells[cellcount] = source;
+			cells[cellcount] = *cptr;
 			cells[cellcount].BridgeDeckCell = NULL;
 			cells[cellcount].UnusedCell = NULL;
 			cptr = Iterate();
@@ -1228,13 +1229,12 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 			Cell cell(x, y);
 			if (In_Radar(cell)) {
 				int idx = (MAP_CELL_H * y) + x;
-				CellClass *c = Array[idx];
-				if (c == NULL) {
+				if (Array[idx] == NULL) {
 					CellClass *cc = new CellClass;
 					cc->Set_CellID(cell);
 					Array[idx] = cc;
 				} else {
-					c = new(c) CellClass;
+					CellClass *c = new(Array[idx]) CellClass;
 					c->Set_CellID(cell);
 				}
 				Array[idx]->Height = cell_height;
@@ -1246,24 +1246,22 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 
 	if (!reset_cells) {
 		Reset_Iterator();
-		Cell icell(Iterate()->Fetch_CellID());
-		Cell cellpos = Cell(rect.Y + rect.X, rect.Y - rect.X);
-		Cell offset = (icell - cell) - cellpos; // level-2 1.001: its own slot ([esp+0x2c]); cell's slot then holds the saved cell's ID
+		Cell icell = Iterate()->Fetch_CellID();
+		Cell offset = Cell((icell - cell) - Cell(rect.Y + rect.X, rect.Y - rect.X));
 
-		for (i = 0; i < cellcount; i++) {
-			CellClass *saved = cells_base + i;
-			Cell scell = saved->Fetch_CellID();
-			Cell shifted = scell + offset;
-			cptr = saved;
+		for (int j = 0; j < cellcount; j++) {
+			CellClass & saved = cells_base[j];
+			Cell scell = saved.Fetch_CellID();
+			Cell shifted = Cell(scell + offset);
 
 			CellClass *c = &(*this)[shifted];
 
 			Cell dcell = c->Fetch_CellID();
 			if (c != NULL) {
-				CellClass const &from = *cptr; // level-2 1.001: STEERING keep the restore source alive through assignment.
-				*c = from;
+				*c = saved;
 				c->Set_CellID(dcell);
 			}
+
 		}
 
 		Reset_Iterator();

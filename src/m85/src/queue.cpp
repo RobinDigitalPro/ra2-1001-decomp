@@ -3026,7 +3026,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 {
 	// level-2 1.001: body ported from meastes/redalert2-decomp (RA2 1.006, src/queue.cpp, commit 8ec3839c, GPL-3.0-or-later):
 	// while (numunits) loops with stepped src/dest/from cursors, one saved-list index (slot + 8 * house) and a flat
-	// SavedUnitCounts. 6 bytes remain (one store order in the new-run loop, see own7 REPORT).
+	// SavedUnitCounts; the new-run loop's split target copy is gibbo101's (src/queue.cpp @ef1ae67, GPL-3.0-or-later).
 	char *packet = (char *)buf; // level-2 1.001: STEERING one named packet view (TU-wide count: keeps Print_CRCs 0x221b90 exact)
 	int pos = 0;                // current buffer parsing position
 	int leftover = bufsize;     // # bytes left to process
@@ -3150,14 +3150,19 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 								if (!DoList.Add(eventdata)) {
 									return(-1);
 								}
-								eventdata.Data.MegaMission.Whom = *src;
+								// level-2: adopted from gibbo101 src/queue.cpp @ef1ae67 (YR 0x0064BDD0): the packed target is read once and its two
+								// fields are stored apart. level-2 1.001: STEERING split field copy (RTTI before count++, ID after numunits--) gives
+								// 1.001's store order; same values under any compiler.
+								xTargetClass const next = *src;
+								eventdata.Data.MegaMission.Whom.RTTI = next.RTTI;
 								count++;
 								numunits--;
+								eventdata.Data.MegaMission.Whom.ID = next.ID;
 								units++;
 								memcpy(dest++, &eventdata.Data.MegaMission.Whom, sizeof(xTargetClass)); // RA2: save the decoded target in this run
 								SavedUnitCounts[index] = units;
 								if (numunits == 1) {
-									datasize -= size_of(EventClass, Type); // level-2 1.001: STEERING size_of spelling (TU-wide count, Print_CRCs)
+									datasize -= sizeof(eventdata.Type);
 									DebugString("Got new unit list for player %d with %d units in slot %d\n", house, units, (char)eventdata.Data.MegaMission.Unused_6);
 									break;
 								} else {

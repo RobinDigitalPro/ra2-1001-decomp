@@ -88,7 +88,7 @@ class CCINIClass;
 class xTargetClass
 {
 	friend class CCINIClass;
-	protected:
+	public: // level-2 1.001: fields public as in gibbo101 include/target.h @ef1ae67 (Extract_Compressed_Events stores ID and RTTI apart)
 
 		/*
 		 * This specifies what kind of thing the target names, and so how the ID is to be
