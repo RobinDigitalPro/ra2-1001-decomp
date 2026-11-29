@@ -1169,9 +1169,12 @@ class VectorCursor
 
 		VectorCursor & operator = (const VectorCursor & that)
 		{
-			VectorCursor tmp(*that.Vector, that.Cursor);
-			Vector = tmp.Vector;
-			Cursor = tmp.Cursor;
+			// level-2 1.001: plain member copies, as gibbo101/ra2-decomp include/vector.h @ef1ae67 and meastes/redalert2-decomp
+			// include/vector.h @ab17dba: the store of Vector comes before the load of that.Cursor (VC6 keeps that order for a possible
+			// alias); 1.001's folded copy at 0x71fb10 (wdtconflict GameOption cursor, also called by WDT_Write_Map_Ini 0x31f440) has it.
+			// The former tmp-copy form loaded both first in wdtmap.cpp (small1, 2026-11-29).
+			Vector = that.Vector;
+			Cursor = that.Cursor;
 			return(*this);
 		}
 

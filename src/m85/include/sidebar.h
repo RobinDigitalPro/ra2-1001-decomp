@@ -137,6 +137,11 @@ class SidebarClass : public PowerClass
 		void Update_Build_Buttons(void); // RA2: 0x67C850; the scroll buttons are on while the active strip holds more than the sidebar shows
 		void Enable_Column_Button(int column); // RA2: 0x67C910
 		void Update_Column_Availability(int column); // RA2: 0x67CA50; the tab of an emptied strip is disabled and another tab selected
+#ifdef RA2_SIDEBAR_INLINE_COLUMN_AVAILABILITY
+		// level-2 1.001: STEERING per-TU header form (kind 1, sidebar.cpp only): the body of Update_Column_Availability as an inline
+		// member; the out-of-line member calls it and StripClass::Recalc 0x275a60 expands it, as 1.001 does
+		inline void Column_Availability(int column);
+#endif
 		void Activate_Tab(int tab); // RA2: 0x67D7E0
 		void Start_Tab_Flash(int tab); // RA2: 0x67DC00
 		// level-2 1.001: no Stop_Tab_Flash (1.006 0x67DC70); 1.001 stops the tab button directly

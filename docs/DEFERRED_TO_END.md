@@ -234,3 +234,7 @@ The techtype.h Unused2 member, the script.h Detach override and the faithful que
 
 ## HouseClass::Random_Cell_In_Zone 0xebf50 (2026-11-28, Claude agents gib3, sm2, sm4, sm6, sm7): defined-behaviour floor 141 bytes
 - 1.001 writes the 16-bit Facing and then reads the whole Raw dword whose upper half was never written; only the low word reaches the result. Every defined form needs one extra store (+4 bytes) that 1.001 does not have. Witness sm7/work/E6.cpp: function-scope dir + tail block, frame 0x34, all five cases exact relative to their position; without the defining 4-byte init it would differ by 5 bytes only. Byte equality needs a USER ruling: accept 1.001's uninitialised upper-half read as a labelled exception (kind 3 is rejected by AGENTS rule 9), or the matched-asm fallback in the end phase.
+
+## 2026-11-29 (agent small1) count-type, end phase
+- SidebarClass::Reposition_Sidebar 0x2770d0: 3 bytes, two commutative operand swaps (L76); 1 byte before the Recalc match, which removed a dead helper.
+- Create_Game_Channel 0x339df0: 3 bytes, two commutative operand swaps (L76). No more spelling searches.

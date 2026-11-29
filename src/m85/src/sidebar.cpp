@@ -72,6 +72,7 @@
  *   SidebarClass::Zoom_Mode_Control -- Handles the zoom mode toggle operation.                *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
+#define RA2_SIDEBAR_INLINE_COLUMN_AVAILABILITY // level-2 1.001: STEERING per-TU header form (kind 1): sidebar.h declares the inline twin Column_Availability; StripClass::Recalc 0x275a60 3 -> 0
 #define RA2_HICOLOR_RGB_VIA_INTS // level-2 1.001: per-TU switch (dsurface.h): Build_Hicolor_Pixel(RGBClass) expands through the (red, green, blue) form, as in gibbo101/meastes; StripClass::Draw_It 0x274f90
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants (sidebar's own CELL_NONE copy at 0xaa1198)
@@ -865,6 +866,35 @@ void SidebarClass::Update_Column_Availability(int index) // RA2: as above
 			}
 		} else {
 			Select_Tab(first); // RA2: as above
+		}
+	}
+}
+
+
+// level-2 1.001: STEERING (kind 1) the same body as an inline member (sidebar.h, RA2_SIDEBAR_INLINE_COLUMN_AVAILABILITY).
+// 1.001 expands Update_Column_Availability in StripClass::Recalc 0x275a60 and also keeps the plain member at 0x272210, which
+// nothing calls; under VC6 8168 the plain member is over the automatic inline limit, so Recalc calls this inline twin.
+inline void SidebarClass::Column_Availability(int index)
+{
+	if (Column[index].BuildableCount > 0) {
+		Update_Build_Buttons();
+	} else {
+		TabButton[index].Disable();
+		int first = -1;
+		for (int i = 0; i < 4; i++) {
+			if (Column[i].BuildableCount > 0) {
+				first = i;
+				break;
+			}
+		}
+		if (first == -1) {
+			Update_Build_Buttons();
+			if (SidebarShapes[SBSHAPE_SHUTTER_BACK]) {
+				ShutterStep = -1;
+				ShutterFrame = (SidebarShapes[SBSHAPE_SHUTTER_BACK])->Get_Count();
+			}
+		} else {
+			Select_Tab(first);
 		}
 	}
 }
@@ -2375,41 +2405,6 @@ void SidebarClass::StripClass::Draw_It(bool complete)
  *   01/19/1995 JLB : Created.                                                                 *
  *   06/26/1995 JLB : Doesn't collapse sidebar when buildables removed.                        *
  *=============================================================================================*/
-// level-2 1.001: STEERING inline the count predicate at both checks.
-template <class Strip>
-static inline bool Recalc_Has_Buildables(Strip const & strip)
-{
-	return strip.BuildableCount > 0;
-}
-
-// level-2 1.001: INFERRED target-local equivalent of Update_Column_Availability; the original expands it in Recalc.
-static inline void Recalc_Column_Availability(int index)
-{
-	if (Recalc_Has_Buildables(Map.Column[index])) {
-		Map.Update_Build_Buttons();
-	} else {
-		GadgetClass & button = Map.TabButton[index]; // level-2 1.001: STEERING
-		button.GadgetClass::Disable();
-		int first = -1;
-		SidebarClass::StripClass const * column = Map.Column;
-		for (int i = 0; i * int(sizeof(*column)) < int(sizeof(Map.Column)); i++, ++column) {
-			if (Recalc_Has_Buildables(*column)) {
-				first = i;
-				break;
-			}
-		}
-		if (first == -1) {
-			Map.Update_Build_Buttons();
-			if (Map.SidebarShapes[SidebarClass::SBSHAPE_SHUTTER_BACK]) {
-				Map.ShutterStep = -1;
-				Map.ShutterFrame = (Map.SidebarShapes[SidebarClass::SBSHAPE_SHUTTER_BACK])->Get_Count();
-			}
-		} else {
-			Map.Select_Tab(first);
-		}
-	}
-}
-
 bool SidebarClass::StripClass::Recalc(void)
 {
 	int ok;
@@ -2511,7 +2506,7 @@ bool SidebarClass::StripClass::Recalc(void)
 	}
 
 	int const column_id = ID; // level-2 1.001: STEERING
-	Recalc_Column_Availability(column_id);
+	Map.Column_Availability(column_id); // level-2 1.001: the expanded Update_Column_Availability (inline twin above)
 
 	if (scroll) {
 		bool got_old = false;

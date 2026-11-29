@@ -307,6 +307,19 @@ static inline int Coord_Dist(Coord const & a, Coord const & b);
  * TVelocity3D<double>::operator+=, Coord(int,int,int), Vector3(float,float,float) and Vector3::operator*= out of
  * line here, as this compile does.
  */
+/*
+ * level-2 1.001: the speed of a velocity, summed with each square in its own parentheses as in gibbo101/ra2-decomp
+ * @cb43f59 include/velocity.h TVelocity3D::Magnitude, which BulletClass::AI uses for its cruise speed and its
+ * half-speed arrival distance (src/bullet.cpp). Same value as TVelocity3D::Speed().
+ * level-2 1.001: STEERING (kind 1) TU-local stand-in for that header method: the parenthesised sum makes VC6
+ * schedule the max_speed store after the Z * Z multiply as 1.001 does (GUIDE L59); the rework can move it into
+ * velocity.h as Magnitude().
+ */
+static inline double Magnitude(TVelocity3D<double> const & velocity)
+{
+	return(fastmath::sqrt((velocity.X * velocity.X) + (velocity.Y * velocity.Y) + (velocity.Z * velocity.Z)));
+}
+
 static inline bool Ballistic_Move(TVelocity3D<double> & position, TVelocity3D<double> & velocity, double gravity, double elasticity, double max_velocity, TechnoClass * payback)
 {
 	/*
@@ -530,7 +543,7 @@ void BulletClass::AI(void) // level-2 1.001: at 0x45F380; whole-branch port of g
 	 */
 	if (Class->ROT > 0) {
 		int max_speed = MaxSpeed;
-		double speed = Velocity.Speed();
+		double speed = Magnitude(Velocity); // level-2 1.001: gibbo101's Velocity.Magnitude() (see Magnitude)
 
 		/*
 		 * The projectile stays in its launch phase until it has worked up to
@@ -627,7 +640,7 @@ void BulletClass::AI(void) // level-2 1.001: at 0x45F380; whole-branch port of g
 		 * is seen on the victim. An airburst projectile is left where it is,
 		 * since it is meant to go off overhead.
 		 */
-		double half_speed = Velocity.Speed() * 0.5;
+		double half_speed = Magnitude(Velocity) * 0.5; // level-2 1.001: gibbo101's Velocity.Magnitude() (see Magnitude)
 		if (distance <= half_speed || HeightAGL <= 0) {
 			forced = true;
 			impact = IMPACT_NORMAL;

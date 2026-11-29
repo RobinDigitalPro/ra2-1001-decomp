@@ -75713,6 +75713,12 @@
   "name": "SidebarClass::StripClass::Draw_It"
  },
  {
+  "rva": "0x275a60",
+  "tu": "src/m85/src/sidebar.cpp",
+  "symbol": "?Recalc@StripClass@SidebarClass@@QAE_NXZ",
+  "name": "SidebarClass::StripClass::Recalc"
+ },
+ {
   "rva": "0x276150",
   "tu": "src/m85/src/sidebar.cpp",
   "symbol": "??0SelectClass@StripClass@SidebarClass@@QAE@XZ",
@@ -98812,6 +98818,12 @@
   "tu": "src/m85/src/wdtmap.cpp",
   "symbol": "?Territory_Of_Color@@YIII@Z",
   "name": "?Territory_Of_Color@@YIII@Z"
+ },
+ {
+  "rva": "0x31f440",
+  "tu": "src/m85/src/wdtmap.cpp",
+  "symbol": "?WDT_Write_Map_Ini@@YIXABVWstring@@0@Z",
+  "name": "WDT_Write_Map_Ini"
  },
  {
   "rva": "0x31fac0",

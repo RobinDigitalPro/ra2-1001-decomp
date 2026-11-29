@@ -6,11 +6,12 @@
    "rva": "0x2770d0",
    "symbol": "?Reposition_Sidebar@SidebarClass@@UAEXXZ",
    "tu": "sidebar.cpp",
-   "diff_bytes": 1,
+   "diff_bytes": 3,
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch56_RESIDUES.md; W/analysis/level2/aistation_up/batch56_out/result/residue_classes.json (batch 56, job c4d44fe7); 2026-11-28 Claude agent gib5: count-type, invariant under 127 natural forms (meastes calibrated the same twin): end phase",
-   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)"
+   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)",
+   "note_20261129": "3 after the Recalc inline-twin match (two commutative operand swaps, count-type, end phase; agent small1)"
   },
   {
    "rva": "0x28e3f0",
@@ -30,7 +31,8 @@
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch56_RESIDUES.md; W/analysis/level2/aistation_up/batch56_out/result/residue_classes.json (batch 56, job c4d44fe7); 2026-11-28 Claude agent own11: two operand-order residues (+0x4a2 add ecx,eax vs ours add eax,ecx; +0x68e [edx+edi] vs [edi+edx]); the 1.006 binary has OUR order at both sites, so this is 1.001-specific; count probes, CPU flags, ~14 rewrites flat: tie; 2026-11-28 Claude agent c2study: COUNT-TYPE, not an order tie: C2.DLL sorts commutative operands by a rank key (low 16 bits hash symbol IDs; only the function's own initialized locals move it); both 1.001 forms appear together at K=78..86 dead locals: end phase (kind 2) (docs/level2/lessons/C2_RULES_20261128.md)",
-   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)"
+   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)",
+   "note_20261129": "3 bytes = two commutative operand swaps (count-type, end phase, L76; agent small1)"
   },
   {
    "rva": "0x1e1760",
@@ -50,16 +52,6 @@
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch56_RESIDUES.md; W/analysis/level2/aistation_up/batch56_out/result/residue_classes.json (batch 56, job c4d44fe7); 2026-11-28 Claude agent gib4: body already equals gibbo; one swapped reload pair at +0x1da (this/bpp), codegen only; YR has an 8-byte larger frame; 12 variants flat",
-   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)"
-  },
-  {
-   "rva": "0x31f440",
-   "symbol": "?WDT_Write_Map_Ini@@YIXABVWstring@@0@Z",
-   "tu": "wdtmap.cpp",
-   "diff_bytes": 0,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch56_RESIDUES.md; W/analysis/level2/aistation_up/batch56_out/result/residue_classes.json (batch 56, job c4d44fe7); 2026-11-28 Claude agent hdr1: bytes exact with the per-TU RA2_VECTOR_UNSIGNED_INDEX switch; claim blocked by two unverified bindings: the original calls ?Clear@?$VectorClass@V?$TRect@H@@@@UAEXXZ at 0x58b490 (a copy in another TU) while this TU claims its own copy at 0x720110, and the TU-local VectorCursor operator= copy at 0x71fb10 (per-TU COMDAT copies, same checker C-item as SuperClass::Place); 2026-11-28 tool1: the Clear binding (0x58b490) is now verified by the new checker rule (local COMDAT copy at another TU's claimed address, verify_copy); only the VectorCursor operator= at 0x71fb10 remains (source difference)",
    "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)"
   },
   {
@@ -163,24 +155,15 @@
    "meaning": "functionally equivalent per region classification; byte match still open"
   },
   {
-   "rva": "0x275a60",
-   "symbol": "?Recalc@StripClass@SidebarClass@@QAE_NXZ",
-   "tu": "sidebar.cpp",
-   "diff_bytes": 3,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch74_* (batch 74, job 53ece6d9): StripClass::Recalc: all 14 undecided regions CODEGEN_ONLY; redundant bounds check removed; 2026-11-28 Claude agent mst4: 188 -> 3 bytes (one scan position `pos` reused for both searches with `int oldpos = pos;` saved before the second reproduces 1.001's register copy); residue: two loop initialisations in swapped order",
-   "meaning": "functionally equivalent per region classification; byte match still open"
-  },
-  {
    "rva": "0x5f380",
    "symbol": "BulletClass::AI",
    "tu": "bullet.cpp",
-   "diff_bytes": 16,
+   "diff_bytes": 6,
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch75_* (batch 75, job f9598cbd): BulletClass::AI: closure floating-point addition order restored (a 16,416-unit difference on a concrete input fixed); remaining regions CODEGEN_ONLY; 2026-11-28 Claude agent bullet1: 4760 -> 1939 bytes, isd 16, call list equal (docs/level2/batch_reports/claude_bullet1_REPORT.md); residue: register-weight tie across __ftol (+0x1043) and an early max_speed store (+0x218), not count-type; 2026-11-28 Claude agent sm1: 1939 -> 695 bytes, POSITIONAL gain (isd 16 -> 66): a named `bool under_bridge = cellptr->IsUnderBridge;` makes VC6 test the bits with shr/test instead of a shared 0x100 mask; that step is 4 bytes longer and cancels the -4 at +0x1043, so 0x1080 onward aligns; stores, 115 calls and 359 x87 ops equal and in order; one Vector3 slot moves (+0x40 -> +0x38). Next: pair the planar `TPoint2D<int> & planar = coord;` hold (1946, isd 21) with a natural hold of Y; CORRECTION 2026-11-28 ~13:35Z: the sm1 change (695) was never applied to P (its edits.json sat one folder higher; the integrator rewrote the TU unchanged). Claude agent sm4 (applied, verified by a scratch-claim check): 1939 -> 16 bytes: the planar part converted into its own TPoint2D<int> and copied in after the height (`static_cast<TPoint2D<int> &>(coord) = planar;`), so VC6 holds X/Y in esi/edi as 1.001 (fixes +0x1043 at its cause); left: max_speed store at +0x218 (10) and Z stored before X/Y in a stack local (6); sm1's under_bridge line must NOT be added (2597+)",
-   "meaning": "functionally equivalent per region classification; byte match still open"
+   "meaning": "functionally equivalent per region classification; byte match still open",
+   "note_20261129": "6 after agent bullet2 (Magnitude stand-in): Z stored before X/Y; every form that holds Z in a register flips bridge_height edi->ebx (not count-type, K 0-40 flat)"
   },
   {
    "rva": "0x12a490",
