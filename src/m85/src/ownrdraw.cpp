@@ -380,7 +380,6 @@ extern unsigned short IMECompositionString[256]; // RA2: as above
 extern int IMECompositionStringLength; // RA2: as above
 bool Is_In_Main_Loop(); // RA2: as above
 bool __fastcall Main_Loop(); // RA2: as above
-void __stdcall Set_Paint_Disabled_Children(struct HWND__ *window, int unknown2); // RA2: as above
 extern void* DialogControl_Vtable; // RA2: as above
 extern char const *Dialog_Back_Name; // RA2: as above
 
@@ -4549,7 +4548,7 @@ namespace OwnerDraw { // RA2: as above
 
 bool __fastcall Update_Lobby_Frame_Dialog(HWND control) // RA2: as above
 {
-    WinData *record = Control_Record(control); // RA2: as above
+    WinData *record = Get_Record(control); // RA2: as above
     // level-2 1.001: no null check on the record
     return record->IsLobbyFrame = record->Kind == 0xbc || record->Kind == 0xbd || record->Kind == 0x102 || record->Kind == 0xc2 || record->Kind == 0xc9; // RA2: as above
 }
@@ -4597,7 +4596,7 @@ namespace OwnerDraw { // RA2: as above
 
 bool __fastcall Update_Lobby_Art_Dialog(HWND control) // RA2: as above
 {
-    WinData *record = Control_Record(control); // RA2: as above
+    WinData *record = Get_Record(control); // RA2: as above
     // level-2 1.001: no null check on the record
     return record->IsLobbyArt = record->Kind == 0xbc || record->Kind == 0xbd || record->Kind == 0x102 || record->Kind == 0xc2 || record->Kind == 0xc9 || record->Kind == 0x105 || record->Kind == 0x6b || record->Kind == 0x113; // RA2: as above
 }
@@ -4645,7 +4644,7 @@ namespace OwnerDraw { // RA2: as above
 
 bool __fastcall Update_Chat_Dialog(HWND control) // RA2: as above
 {
-    WinData *record = Control_Record(control); // RA2: as above
+    WinData *record = Get_Record(control); // RA2: as above
     // level-2 1.001: no null check on the record
     return record->IsChat = record->Kind == 0x103 || record->Kind == 0xbc7; // RA2: as above
 }
@@ -4669,7 +4668,7 @@ namespace OwnerDraw { // RA2: as above
 
 bool __fastcall Update_Setup_Dialog(HWND control) // RA2: as above
 {
-    WinData *record = Control_Record(control); // RA2: as above
+    WinData *record = Get_Record(control); // RA2: as above
     // level-2 1.001: no null check on the record
     return record->IsSetup = record->Kind == 0x108 || record->Kind == 0xbc6; // RA2: as above
 }
@@ -4752,7 +4751,7 @@ namespace OwnerDraw { // RA2: as above
 
 void __fastcall Set_Dialog_Kind(HWND control, int value) // RA2: as above
 {
-    WinData *record = Control_Record(control); // RA2: as above
+    WinData *record = Get_Record(control); // RA2: as above
     record->Kind = value; // RA2: as above; level-2 1.001: no null check on the record
 }
 
@@ -6343,8 +6342,10 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 	WinData * data = Get_Record(window); // RA2: as above
 	// level-2 1.001: no null check on the record
 	int state = data->ItemState; // RA2: as above
-	LONG style = GetWindowLongA(window, GWL_STYLE); // RA2: as above
+	// level-2 1.001: STEERING color is declared before style: TU count-type frame-slot tie (GUIDE L103, AGENTS rule 6
+	// rematch after the Default_Dialog_Proc edits; also own15). For REMATCH.
 	unsigned long color = Text_Color; // RA2: as above
+	LONG style = GetWindowLongA(window, GWL_STYLE); // RA2: as above
 
 	switch (message) {
 		case WM_TIMER: // RA2: as above
@@ -9878,10 +9879,8 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
     int dragging = track->dragging; // RA2: as above
     int value = track->value; // RA2: as above
     int maximum;
-    // level-2 1.001: STEERING (own16) thumb_pos is declared before range: a TU count-type frame-slot tie (GUIDE C6, L103)
-    // after the Init_Control_Animation temporaries (AGENTS rule 6 rematch, level2_swp). For REMATCH.
-    int thumb_pos = track->thumb_pos; // RA2: as above
     int range = track->range; // RA2: as above
+    int thumb_pos = track->thumb_pos; // RA2: as above
     int minimum = track->minimum; // RA2: as above
     int step = track->step; // RA2: as above
     int show_numbers = track->show_numbers; // RA2: as above
@@ -11325,49 +11324,29 @@ void __fastcall Display_Dialog(HWND window) // RA2: as above
 }
 
 
-namespace OwnerDraw { // RA2: as above
-
-
-inline void __cdecl Prepare_Dialog(HWND dialog, int kind) // RA2: as above
-{
-    Resize_Dialogs(dialog); // RA2: as above
-    Set_Dialog_Kind(dialog, kind); // RA2: as above
-    if (!Session.Is_In_Game()) { // RA2: as above
-        Set_Control_Art((unsigned int)dialog); // RA2: as above
-    }
-    Update_Lobby_Art_Dialog(dialog); // RA2: as above
-    Update_Lobby_Frame_Dialog(dialog); // RA2: as above
-    Update_Chat_Dialog(dialog); // RA2: as above
-    Update_Setup_Dialog(dialog); // RA2: as above
-    EnumChildWindows(dialog, Assign_Control_Sounds, 0); // RA2: as above
-    if (Is_Framed_Dialog(dialog)) { // RA2: as above
-        Point2D size; // RA2: as above
-        size.X = ScreenWidths[0]; // RA2: as above
-        size.Y = ScreenHeights[0]; // RA2: as above
-        Resize_Dialog_To_Screen(dialog, &size); // RA2: as above
-    } else {
-        Centre_Dialog(dialog); // RA2: as above
-    }
-    EnumChildWindows(dialog, Assign_Button_Kind, 0); // RA2: as above
-    EnumChildWindows(dialog, Init_Control_Animation, 0); // RA2: as above
-    Center_Window_Within_Window(dialog); // RA2: as above
-}
-
-}
-
-void __fastcall Show_Dialog(HWND dialog, int kind) // RA2: as above
+void __fastcall Show_Dialog(HWND dialog, int kind) // RA2: as above; level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @885dbc0 (YR UI::RegisterWindow twin, gibbo101_ra2-decomp @ef1ae67)
 {
     using namespace OwnerDraw;
-    Register_Window_Classes(); // RA2: as above
-    Current_Dialog = dialog; // RA2: as above
-    EnumChildWindows(dialog, (WNDENUMPROC)Set_Paint_Disabled_Children, 1); // RA2: as above
-    Set_Paint_Disabled_Children(dialog, 1); // RA2: as above
-    EnumChildWindows(dialog, Replace_Edit, 1); // RA2: as above
-    EnumChildWindows(dialog, Subclass_Control, 0); // RA2: as above
-    Subclass_Control(dialog, 0); // RA2: as above
-    EnumChildWindows(dialog, (WNDENUMPROC)Set_Paint_Disabled_Children, 0); // RA2: as above
-    Set_Paint_Disabled_Children(dialog, 0); // RA2: as above
-    Prepare_Dialog(dialog, kind); // RA2: as above
+    Subclass_Dialog(dialog, 0);
+    Resize_Dialogs(dialog);
+    Set_Dialog_Kind(dialog, kind);
+    if (!Session.Is_In_Game()) {
+        Set_Control_Art((unsigned int)dialog);
+    }
+    Update_Lobby_Art_Dialog(dialog);
+    Update_Lobby_Frame_Dialog(dialog);
+    Update_Chat_Dialog(dialog);
+    Update_Setup_Dialog(dialog);
+    Assign_All_Control_Sounds(dialog);
+    if (Is_Framed_Dialog(dialog)) {
+        int layout[2] = { ScreenWidths[0], ScreenHeights[0] };
+        Resize_Dialog_To_Screen(dialog, (Point2D *)layout);
+    } else {
+        Centre_Dialog(dialog);
+    }
+    Assign_Button_Kinds(dialog);
+    Init_Control_Animations(dialog);
+    Center_Window_Within_Window(dialog);
 }
 
 
@@ -11377,29 +11356,37 @@ void __fastcall Show_Dialog(HWND dialog, int kind) // RA2: as above
 */
 namespace OwnerDraw { // RA2: as above
 
-// level-2 1.001: INFERRED zero-kind dialog initialization phase.
-static inline void Update_Default_Dialog_Art(HWND window)
+// level-2 1.001: STEERING inline twin of Show_Dialog (same body, GUIDE L84). 1.001 expands Show_Dialog in both WM_INITDIALOG
+// arms of Default_Dialog_Proc (Subclass_Dialog inline in the first, out of line in the second; its only call 0x5F7BC1), but this
+// body is 180 front-end units, over VC6's auto-inline limit 174 (C2_RULES_3 R9). For REMATCH.
+static inline void Show_Dialog_Inline(HWND dialog, int kind)
 {
-    Update_Lobby_Art_Dialog(window);
-    Update_Lobby_Frame_Dialog(window);
-    Update_Chat_Dialog(window);
-    Update_Setup_Dialog(window);
-    EnumChildWindows(window, Assign_Control_Sounds, 0);
-    if (Is_Framed_Dialog(window)) {
-        Point2D size;
-        size.X = ScreenWidths[0];
-        size.Y = ScreenHeights[0];
-        Resize_Dialog_To_Screen(window, &size);
-    } else {
-        Centre_Dialog(window);
+    Subclass_Dialog(dialog, 0);
+    Resize_Dialogs(dialog);
+    Set_Dialog_Kind(dialog, kind);
+    if (!Session.Is_In_Game()) {
+        Set_Control_Art((unsigned int)dialog);
     }
-    EnumChildWindows(window, Assign_Button_Kind, 0);
-    EnumChildWindows(window, Init_Control_Animation, 0);
-    Center_Window_Within_Window(window);
+    Update_Lobby_Art_Dialog(dialog);
+    Update_Lobby_Frame_Dialog(dialog);
+    Update_Chat_Dialog(dialog);
+    Update_Setup_Dialog(dialog);
+    Assign_All_Control_Sounds(dialog);
+    if (Is_Framed_Dialog(dialog)) {
+        int layout[2] = { ScreenWidths[0], ScreenHeights[0] };
+        Resize_Dialog_To_Screen(dialog, (Point2D *)layout);
+    } else {
+        Centre_Dialog(dialog);
+    }
+    Assign_Button_Kinds(dialog);
+    Init_Control_Animations(dialog);
+    Center_Window_Within_Window(dialog);
 }
 
 int OwnerDraw::Default_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
+    // level-2 1.001: case order of the YR twin UI::StandardWndProc (gibbo101_ra2-decomp @ef1ae67, meastes @885dbc0): WM_INITDIALOG
+    // before WM_NCHITTEST. The block layout is unchanged; the order decides the inline sites (C2 R10).
     switch (message) {
     case WM_DESTROY:
         Remove_Modeless_Dialog(window);
@@ -11424,6 +11411,25 @@ int OwnerDraw::Default_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPA
         ValidateRect(window, 0);
         break;
 
+    case WM_INITDIALOG:
+        ++_dialog_count;
+        if (lparam) {
+            Show_Dialog_Inline(window, *(WORD *)lparam);
+        } else {
+            Show_Dialog_Inline(window, 0);
+        }
+        SetFocus(window);
+        break;
+
+    case WM_CTLCOLORMSGBOX:
+    case WM_CTLCOLOREDIT:
+    case WM_CTLCOLORLISTBOX:
+    case WM_CTLCOLORBTN:
+    case WM_CTLCOLORDLG:
+    case WM_CTLCOLORSCROLLBAR:
+    case WM_CTLCOLORSTATIC:
+        return (int)GetStockObject(BLACK_BRUSH);
+
     case WM_NCHITTEST: {
         HWND status = GetDlgItem(window, 0x695);
         if (status) {
@@ -11442,39 +11448,13 @@ int OwnerDraw::Default_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPA
             if (item) {
                 text = Get_Item_Tip_Text_At(window, item, x, y);
                 if (wcscmp(text.get(), L"") == 0) {
-                    char const *label = Control_Tooltip_Label((unsigned int)window, item);
-                    text = WideWstring(label ? StringTable::LoadString(label, 0, "C:\\RA2\\ownrdraw.cpp", 0x747) : L"");
+                    text = Control_Tooltip((unsigned int)window, item); // level-2 1.001: Control_Tooltip 0x1DA710 has no caller (auto-inlined; its LoadString line 0x747 appears here)
                 }
             }
             SendMessageA(status, 0x4b2, 0, (LPARAM)text.text());
         }
         break;
     }
-
-    case WM_INITDIALOG:
-        ++_dialog_count;
-        if (lparam) {
-            Show_Dialog(window, *(WORD *)lparam);
-        } else {
-            Subclass_Dialog(window, 0);
-            Resize_Dialogs(window);
-            Set_Dialog_Kind(window, 0);
-            if (!Session.Is_In_Game()) {
-                Set_Control_Art((unsigned int)window);
-            }
-            Update_Default_Dialog_Art(window);
-        }
-        SetFocus(window);
-        break;
-
-    case WM_CTLCOLORMSGBOX:
-    case WM_CTLCOLOREDIT:
-    case WM_CTLCOLORLISTBOX:
-    case WM_CTLCOLORBTN:
-    case WM_CTLCOLORDLG:
-    case WM_CTLCOLORSCROLLBAR:
-    case WM_CTLCOLORSTATIC:
-        return (int)GetStockObject(BLACK_BRUSH);
 
     case 0x497:
         SendMessageA(window, 0x4a9, (WPARAM)window, 1);

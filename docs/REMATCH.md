@@ -150,3 +150,7 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 
 ## 2026-11-29 Init_Control_Animation: three explicit temporaries (agent own16, C2 rule R10)
 - image, shape and typing-sound temporaries (kind-1 STEERING, +15 front-end units) so VC6's nested inline budget gives 1.001's pattern. Rework: inline the expressions. Owner_Button_Proc: original declaration order restored; Trackbar_Proc: thumb_pos before range (state-dependent).
+
+## 2026-11-29 ownrdraw.cpp (agent own17)
+- Default_Dialog_Proc 0x1f77c0: inline twin Show_Dialog_Inline (kind-1 STEERING, L84: the body is 180 units, over the 174 auto-inline limit); meastes' Show_Dialog is exact standalone. Rework: one Show_Dialog.
+- Owner_Button_Proc: `color` declared before `style` (kind-1 STEERING); Trackbar_Proc back to the original order (own16's entry superseded). State-dependent: recheck after every ownrdraw.cpp change.
