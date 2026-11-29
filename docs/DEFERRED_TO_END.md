@@ -248,3 +248,5 @@ Statements that VC6 deletes without emitting code, accepted as kind 1 for now, t
 - WorldDominationTour::Selection::Show_State 0x323340: 12 bytes, scratch-register pick for `state` (+0xf5) and a commutative add (+0x1b7) (agent small2, 2026-11-29).
 - BulletClass::AI 0x5f380: 6 bytes, R6 register-priority tie (bridge_height edi vs ebx); X,Y,Z store order reachable only with the flip (agents bullet2, gp9, 2026-11-29).
 - BuildingClass::Do_MISSION_MISSILE 0x480f0: 10 bytes, scheduler/register-pressure tie; gibbo's text equals ours; >800 forms flat (agent gp9, 2026-11-29).
+- IsometricTileTypeClass::Draw_Tile 0x12a490 (3422) and XSurface::Draw_Ellipse 0x360000 (1198): register web-priority (R6) residues with call list and frame equal; hand variants exhausted (agent port1, 2026-11-29). Reopen only with a web-priority tool or a matched twin.
+- CChatEventSink::OnUserList 0x34e040: 1 byte, commutative lea operand order inside the inlined ArrayList<User>::get (agent wol1, 2026-11-29).

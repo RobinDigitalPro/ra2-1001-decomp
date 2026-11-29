@@ -132,3 +132,9 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 ## 2026-11-29 ownrdraw.cpp: Init_Control_Animation near miss (532) and Trackbar_Proc victim (agent own14)
 - Init_Control_Animation 0x1e04d0: inline twin of Control_Animation_Art; the cast `((ControlAnimationState *)record->Animation)->` at 16 uses and `Animation(record)->` at the two TimerInterval uses before the timer test (kind-1 STEERING). Rework: one accessor.
 - Trackbar_Proc 0x1f30a0: `thumb_pos` declared before `range` (kind-1 STEERING, natural order); state-dependent: recheck after any later ownrdraw.cpp change.
+
+## 2026-11-29 CChatEventSink::OnUserList 0x34e040: three ORIGINAL BUG reproductions (agent wol1, meastes 885dbc0 body; AGENTS rule 20 clarification)
+- 0x0074E3F9: the `new NodeNameType` result is not checked before the memset. Defined alternative: `if (player != NULL)` around the memset and its uses.
+- The one-user test reads `user->name` after the search loop left `user` NULL (exhausted cursor). Defined alternative: test the list's first element (or skip the test when user is NULL).
+- 0x0074E72F: the profile is used without a null check before Session.Set_Side. Defined alternative: `if (profile != NULL)`.
+- The unbounded index needs no label: the user was just added to the list, so the lookup always finds it.

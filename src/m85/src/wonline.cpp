@@ -11803,120 +11803,118 @@ void Dictionary<Wstring,Channel>::expand(void)
 	delete[](oldtable);
 }
 
-// Adapted from meastes/redalert2-decomp 7c68e23b61, recovered/wonline.cpp,
-// CChatEventSink::OnUserList (1.006 VA 0x00760C00), GPL-3.0-or-later.
-// The 1.001 callback builds a country/color reply and queues individual squad lookups.
-STDMETHODIMP CChatEventSink::OnUserList(HRESULT result, Channel *channel, User *users)
+// level-2: adopted from meastes_redalert2-decomp src/wonline.cpp @885dbc0 (CChatEventSink::OnUserList, 1.006 VA 0x00760C00), GPL-3.0-or-later;
+// level-2 1.001: 0x0074E040; the 1.006 additions (squad ladder lookup, observer side, chosen-house fallback, address in the reply) are absent in 1.001.
+STDMETHODIMP CChatEventSink::OnUserList(HRESULT result, Channel *channel, User *user)
 {
-	if (g_PlayingNetGame) return S_OK;
-	static char ladder_names[512]; // level-2 1.001: writable buffer at VA 0x00B108A0
-	memset(ladder_names, 0, sizeof(ladder_names));
-	Wstring key;
-	if (FAILED(result)) return S_OK;
-
+	if (g_PlayingNetGame) return(S_OK);
+	static char ladder_request_keys[512]; // level-2 1.001: writable buffer at VA 0x00B108A0
+	memset(ladder_request_keys, 0, sizeof(ladder_request_keys));
+	Wstring ladder_name;
+	if (FAILED(result)) return(S_OK);
 	SendDlgItemMessage(WS_Top_Window(), 0x53E, LB_RESETCONTENT, 0, 0);
 	g_UserList.setEmpty();
 	int batch_count = 0;
 	int user_count = 0;
 	bool saw_owner = false;
-	for (; users; users = users->next) {
-		++user_count;
-		if (users->squadID && strlen((const char *)users->squadabbrev) == 0) {
-			++g_SquadInfoRequests;
-			g_pChat->RequestSquadInfo(users->squadID);
+	while (user != NULL) {
+		char buffer[64];
+		user_count++;
+		if ((user->squadID != 0) && (strlen((char *)user->squadabbrev) == 0)) {
+			g_SquadInfoRequests++;
+			g_pChat->RequestSquadInfo(user->squadID);
 		}
-		unsigned long is_owner = users->flags & 1;
-		const char *nickname = (const char *)users->name;
-		const char *session_name = nickname; // level-2 1.001: STEERING alias the live callback name to preserve sibling code generation
-		User entry = *users;
+		unsigned int flags = user->flags;
+		strcpy(buffer, (char *)user->name);
+		User entry = *user;
 		entry.next = NULL;
 		g_UserList.addTail(entry);
-
-		if (is_owner) saw_owner = true;
-		key.set(nickname);
-		key.toLower();
-		if (Session.Type == GAME_INTERNET && Online_Session_State == 2 && !g_WDTTeams.contains(key)) {
-			g_WDTTeamLookupQueue.addHead(key);
+		if (flags & 1) saw_owner = true;
+		ladder_name.set((char *)user->name);
+		ladder_name.toLower();
+		if (Session.Type == GAME_INTERNET && Online_Session_State == 2 && !g_WDTTeams.contains(ladder_name)) {
+			g_WDTTeamLookupQueue.addHead(ladder_name);
 		}
-		if (!g_UserLocales.contains(key)) g_UserLocaleLookupQueue.addHead(key);
-		if (!g_ActiveLadder->contains(key) && user_count < 100) {
-			key.set(nickname); // level-2 1.001: STEERING rebuild the key before appending, as in the callback
-			key.toLower();
-			strcat(ladder_names, key.get());
-			strcat(ladder_names, ":");
-			++batch_count;
+		if (!g_UserLocales.contains(ladder_name)) {
+			g_UserLocaleLookupQueue.addHead(ladder_name);
+		}
+		if ((g_ActiveLadder->contains(ladder_name) == FALSE) && (user_count < 100)) {
+			ladder_name.set((char *)user->name);
+			ladder_name.toLower();
+			strcat(ladder_request_keys, ladder_name.get());
+			strcat(ladder_request_keys, ":");
+			batch_count++;
 		}
 		if (batch_count > 20) {
-			g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, ladder_names, g_GameSKU & 0xFFFF00, -1, 0, 0);
+			g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, ladder_request_keys, g_GameSKU & 0xFFFF00, -1, 0, 0);
 			batch_count = 0;
-			memset(ladder_names, 0, sizeof(ladder_names));
+			memset(ladder_request_keys, 0, sizeof(ladder_request_keys));
 		}
-		if (g_CurrentChannel.type && !g_IsChannelCreator) {
-			Wstring slot_name = User_Name(users);
-			int index = Player_Name_To_Index(slot_name);
-			if ((unsigned int)index >= 16U) continue;
-			ChannelUserInfo &slot = g_UserInfo[index];
-			memset(&slot, 0, sizeof(slot));
-			strcpy(slot.name, nickname);
-			if (stricmp(nickname, g_NickName.get()) != 0) {
-				if (Session.Players.Count() == 1) wcscpy(Session.GameName, Narrow_To_Wide(session_name));
-				NodeNameType *node = new NodeNameType;
-				if (node) {
-					memset(node, 0, sizeof(NodeNameType));
-					WideWstring wide_name = Wstring_ToWide(nickname);
-					wcscpy(node->Name, wide_name.get());
-					node->Address = User_To_IPX_Address(users);
-					node->Set_Country(-2);
-					node->Set_Color(-2);
-					Session.Players.Add(node);
+		if ((g_CurrentChannel.type != 0) && !g_IsChannelCreator) {
+			Wstring name((char *)user->name);
+			int index = Player_Name_To_Index(name); // level-2 1.001: not range-checked; the user was just added to g_UserList, so it is found
+			memset(&g_UserInfo[index], 0, sizeof(ChannelUserInfo));
+			strcpy((char *)g_UserInfo[index].name, (char *)user->name);
+			if (stricmp((char *)user->name, g_NickName.get()) != 0) {
+				if (Session.Players.Count() == 1) wcscpy(Session.GameName, Narrow_To_Wide((char *)user->name));
+				NodeNameType * player = new NodeNameType;
+				memset(player, 0, sizeof(NodeNameType)); // level-2 1.001: ORIGINAL BUG the allocation is not checked before the memset (0x0074E3F9)
+				WideWstring player_name = Wstring_ToWide((char *)user->name);
+				wcscpy(player->Name, player_name.get());
+				player->Address = User_To_IPX_Address(user);
+				player->Set_Country(-2);
+				player->Set_Color(-2);
+				Session.Players.Add(player);
+			}
+		}
+		user = user->next;
+	}
+	if (strlen(ladder_request_keys)) {
+		g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, ladder_request_keys, g_GameSKU & 0xFFFF00, -1, 0, 0);
+	}
+	if (g_CurrentChannel.type != 0) {
+		if (saw_owner == false) {
+			User entry;
+			for (int i = 0; i < g_UserList.length(); i++) {
+				if ((g_UserList.get(entry, i)) && (stricmp((char *)entry.name, g_NickName.get()) == 0)) {
+					Handle_User_Leave(entry);
+					break;
 				}
 			}
 		}
-	}
-	if (strlen(ladder_names)) {
-		g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, ladder_names, g_GameSKU & 0xFFFF00, -1, 0, 0);
-	}
-	if (g_CurrentChannel.type && !saw_owner) {
-		for (int i = 0; i < g_UserList.length(); ++i) {
-			User entry;
-			if (g_UserList.get(entry, i) && !stricmp((const char *)entry.name, g_NickName.get())) {
-				Handle_User_Leave(entry);
-				break;
+		if (g_CurrentChannel.type != 0) {
+			if (!g_IsChannelCreator && g_UserList.length() == 1 && (stricmp((char *)user->name, g_NickName.get()) == 0)) { // level-2 1.001: ORIGINAL BUG the loop leaves user NULL; 1.001 reads its name here (0x0074E670)
+				Handle_User_Leave(*user);
+			}
+			if (g_CurrentChannel.type != 0) {
+				IsColorChangePending = 1;
+				if (!g_IsChannelCreator) {
+					HWND guest = WS_Find_Dialog(0xC9);
+					Enable_Host_Controls(guest, true);
+				}
+				Clear_Accept_States();
+				WOLOptionsClass options;
+				options.Load();
+				rc_ptr<PlayerProfile> profile;
+				if (options.Is_Bit1_Clear()) {
+					profile = PlayerProfile::Load(g_NickName);
+				} else {
+					profile = g_PlayerProfile.Get();
+				}
+				Session.Set_Side(profile->Country, false); // level-2 1.001: ORIGINAL BUG the profile is used without a null check (0x0074E72F)
+				Session.Set_Color(profile->Color, false);
+				char options_text[64];
+				sprintf(options_text, "R%d,%d", profile->Country, profile->Color);
+				User host;
+				if (g_UserList.get(host, 0)) g_pChat->RequestPrivateGameOptions(&host, options_text);
 			}
 		}
 	}
-	if (g_CurrentChannel.type && !g_IsChannelCreator && g_UserList.length() == 1) {
-		User sole_user;
-		if (g_UserList.getHead(sole_user) && !stricmp((const char *)sole_user.name, g_NickName.get())) {
-			Handle_User_Leave(sole_user);
-		}
-	}
-	if (g_CurrentChannel.type) {
-		IsColorChangePending = 1;
-		if (!g_IsChannelCreator) Enable_Host_Controls(WS_Find_Dialog(0xC9), true);
-		Clear_Accept_States();
-		WOLOptionsClass options;
-		options.Load();
-		rc_ptr<PlayerProfile> profile;
-		if (options.Is_Bit1_Clear()) profile = PlayerProfile::Load(g_NickName);
-		else profile = g_PlayerProfile.Get();
-		PlayerProfile *active_profile = profile.Get();
-		if (active_profile) {
-			Session.Set_Side(profile->Country, false);
-			Session.Set_Color(active_profile->Color, false);
-			char reply[64];
-			sprintf(reply, "R%d,%d", profile->Country, profile->Color);
-			User host;
-			if (g_UserList.getHead(host)) {
-				g_pChat->RequestPrivateGameOptions(&host, reply);
-			}
-		}
-	}
-	if ((Online_Session_State == 2 || Online_Session_State == 1) && !g_CurrentChannel.type && !Send_Match_Request()) {
+	if ((Online_Session_State == 2 || Online_Session_State == 1) && g_CurrentChannel.type == 0 && !Send_Match_Request()) {
 		SetEvent(g_WaitEventHandles[EV_ERROR]);
 	}
 	Draw_Player_List(0, false);
-	return S_OK;
+	return(S_OK);
 }
 
 // level-2 1.001: IChatEvent slot 23, 0x00750070.

@@ -103,3 +103,4 @@ Every external source used. Credit them in the final release, and notify their a
 - meastes/redalert2-decomp @885dbc0825 (GPL-3.0-or-later): src/strtable.cpp Translate_Copy jabber loop (do-while form) -> Read_Text_File 0x2ee430 (matched, Claude agent small2, 2026-11-29).
 - gibbo101/ra2-decomp @ef1ae67 (GPL-3.0-or-later): src/progress.cpp Draw_Player shape with a plain Draw_Flag call -> ProgressScreenClass::Draw_Player 0x2177c0 (matched, Claude agent gp9, 2026-11-29).
 - meastes/redalert2-decomp @885dbc0825 (GPL-3.0-or-later): src/tactical.cpp Tactical::Render body (ported verbatim with our headers) -> 0x299be0 (matched, Claude agent rend3, 2026-11-29).
+- meastes/redalert2-decomp @885dbc0825 (GPL-3.0-or-later): src/wonline.cpp CChatEventSink::OnUserList body -> 0x34e040 1345 -> 1 byte (Claude agent wol1, 2026-11-29).
