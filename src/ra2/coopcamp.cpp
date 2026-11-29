@@ -589,10 +589,10 @@ static char CampaignBuffer[128];                // 0x839cf8
 static char const SaveFileName[] = "coopsave.ini";
 
 // 0x48dc40
-// level-2 1.001: LINK (merge1 2026-11-29) inline: this TU and its twin src/m85/src/coopcamp.cpp both expand Hex_Digit and
-// call it out of line, so both emit it; as inline both copies are COMDAT pick-any with the same 32 bytes, so the
-// final link keeps one (a normal definition next to an emitted inline copy is LNK2005). The code is unchanged.
-inline char Hex_Digit(int value)
+// level-2 1.001: LINK (merge2 2026-11-29) the one strong definition of ?Hex_Digit@@YIDH@Z. The twin half
+// src/m85/src/coopcamp.cpp keeps a file-local (static) copy for its own expansions and calls, so it emits no
+// external Hex_Digit (merge1's interim: inline in both TUs). The code is unchanged.
+char Hex_Digit(int value)
 {
     if (value >= 0 && value <= 15) {
         if (value < 10) {
@@ -619,7 +619,10 @@ int Hex_Value(char digit)
 }
 
 // 0x48dca0: every character that is not alphanumeric becomes "=XX".
-char * Encode_Name(char const * string)
+// level-2 1.001: LINK (merge2 2026-11-29) the out-of-line function at 0x48dca0 is claimed as
+// ?Quoted_Printable_Encode@@YIPADPBD@Z in src/m85/src/coopcamp.cpp. This copy is inline: it only feeds the
+// expansions in this TU (every caller here expands it) and emits no second definition.
+inline char * Encode_Name(char const * string)
 {
     int index = 0;
     for (; *string; string++) {
@@ -911,30 +914,18 @@ bool CoopCampaignClass::Get_Scores(DynamicVectorClass<MPScoreRecord *> & list, i
     return true;
 }
 
-// 0x48e650: remove the saved state of this player pair.
-bool CoopCampaignClass::Clear_Saved()
+// Opens COOPSAVE.INI for writing (through FileClass &, so both calls are virtual as in 1.001).
+// level-2 1.001: form of Prepare_Campaign_Save_File in src/m85/src/coopcamp.cpp (merge2 2026-11-29)
+inline void Prepare_Campaign_Save_File(FileClass & file)
 {
-    if (Players[0].Name[0] != '\0' && Players[1].Name[0] != '\0') {
-        char section[100];
-        CCFileClass file(SaveFileName);
-        CCINIClass ini;
-        ini.Load(file, false, false);
-        file.Close();
-
-        strcpy(section, Encode_Name(Players[0].Name));
-        strcat(section, Encode_Name(Players[1].Name));
-
-        {
-            CCFileClass wfile;
-            wfile.Set_Name(SaveFileName);
-            wfile.Open(WRITE);
-            ini.Clear(section);
-            ini.Save(wfile, false);
-            wfile.Close();
-        }
-    }
-    return true;
+    file.Set_Name(SaveFileName);
+    file.Open(WRITE);
 }
+
+// 0x48e650 CoopCampaignClass::Clear_Saved
+// level-2 1.001: LINK (merge2 2026-11-29) one definition per function: 0x48e650 is claimed as
+// ?Clear_Saved_Campaign@CoopCampaignClass@@QAE_NXZ in src/m85/src/coopcamp.cpp; nothing in this TU calls it, so the
+// second (non-matching) copy that stood here is removed.
 
 // 0x48e910: restore the saved state of this player pair.
 bool CoopCampaignClass::Load()
@@ -987,64 +978,62 @@ bool CoopCampaignClass::Load()
 }
 
 // 0x48ee20: save the state of this player pair.
+// level-2 1.001: statement form of CoopCampaignClass::Save_Campaign in src/m85/src/coopcamp.cpp (merge2 2026-11-29: byte-exact
+// here; the claim moved to this TU, the m85 copy stays a same-body twin for the m85 names until the end-phase name unification)
 bool CoopCampaignClass::Save()
 {
-    if (!IsActive || Players[0].Name[0] == '\0' || Players[1].Name[0] == '\0') return false;
-
-    CoopCampaignListClass * list = new CoopCampaignListClass;
-    if (CampaignType >= 0 && CampaignType < list->Count) {
-    CoopCampaignType * campaign = &list->Campaigns[CampaignType];
-    {
-    CCFileClass file(SaveFileName);
-    CCINIClass ini;
-    ini.Load(file, false, false);
-    file.Close();
-
-    char section[100];
-    strcpy(section, Encode_Name(Players[0].Name));
-    strcat(section, Encode_Name(Players[1].Name));
-
-    CCFileClass outfile;
-    outfile.Set_Name(SaveFileName);
-    outfile.Open(WRITE);
-    ini.Clear(section);
-    ini.Put_Int(section, "CurrentMap", CurrentMap);
-    ini.Put_Int(section, "CampaignType", CampaignType);
-    int index;
-    for (index = 0; index < campaign->MapCount; index++) {
-        char entry[32];
-        sprintf(entry, "Map%d", index + 1);
-        ini.Put_String(section, entry, Maps[index]);
-    }
-
-    if (Session.Players.ActiveCount != 0) {
-        ini.Put_HousesType(section, "House1", Session.Players[0]->Side());
-        ini.Put_Int(section, "Color1", Session.Players[0]->Color());
-    }
-    for (index = 1; index < Session.Players.ActiveCount; index++) {
-        if (Session.AIHouses[index] == -1) {
-            ini.Put_HousesType(section, "House2", Session.Players[index]->Side());
-            ini.Put_Int(section, "Color2", Session.Players[index]->Color());
-            break;
+    if (IsActive && Players[0].Name[0] != '\0' && Players[1].Name[0] != '\0') {
+        CoopCampaignListClass * list = new CoopCampaignListClass;
+        CoopCampaignType * campaign;
+        if (!list->Get_Campaign(CampaignType, &campaign)) {
+            delete list;
+            return false;
         }
+        {
+            CCFileClass file(SaveFileName);
+            CCINIClass ini;
+            ini.Load(file, false, false);
+            file.Close();
+            char section[100];
+            strcpy(section, Encode_Name(Players[0].Name));
+            strcat(section, Encode_Name(Players[1].Name));
+            CCFileClass outfile;
+            Prepare_Campaign_Save_File(outfile);
+            ini.Clear(section, 0);
+            ini.Put_Int(section, "CurrentMap", CurrentMap);
+            ini.Put_Int(section, "CampaignType", CampaignType);
+            for (int index = 0; index < (signed char)campaign->MapCount; ++index) {
+                char entry[32];
+                sprintf(entry, "Map%d", index + 1);
+                ini.Put_String(section, entry, Maps[index]);
+            }
+            if (Session.Players.Count()) {
+                ini.Put_HousesType(section, "House1", Session.Players[0]->Side());
+                ini.Put_Int(section, "Color1", Session.Players[0]->Color());
+            }
+            for (int player = 1; player < Session.Players.Count(); ++player) {
+                if (Session.AIHouses[player] == -1) {
+                    ini.Put_HousesType(section, "House2", Session.Players[player]->Side());
+                    ini.Put_Int(section, "Color2", Session.Players[player]->Color());
+                    break;
+                }
+            }
+            ini.Put_Int(section, "Time", Time);
+            ini.Put_Int(section, "Kills1", Kills[0]);
+            ini.Put_Int(section, "Kills2", Kills[1]);
+            ini.Put_Int(section, "Built1", Built[0]);
+            ini.Put_Int(section, "Built2", Built[1]);
+            ini.Put_Int(section, "Lost1", Lost[0]);
+            ini.Put_Int(section, "Lost2", Lost[1]);
+            ini.Put_Int(section, "Score1", Score[0]);
+            ini.Put_Int(section, "Score2", Score[1]);
+            ini.Save(outfile, false);
+            outfile.Close();
+        }
+        delete list;
+        IsActive = true;
+        return true;
     }
-    ini.Put_Int(section, "Time", Time);
-    ini.Put_Int(section, "Kills1", Kills[0]);
-    ini.Put_Int(section, "Kills2", Kills[1]);
-    ini.Put_Int(section, "Built1", Built[0]);
-    ini.Put_Int(section, "Built2", Built[1]);
-    ini.Put_Int(section, "Lost1", Lost[0]);
-    ini.Put_Int(section, "Lost2", Lost[1]);
-    ini.Put_Int(section, "Score1", Score[0]);
-    ini.Put_Int(section, "Score2", Score[1]);
-    ini.Save(outfile, false);
-    outfile.Close();
-    }
-    delete list;
-    IsActive = true;
-    return true;
-    }
-    delete list;
     return false;
 }
 
@@ -1094,25 +1083,29 @@ bool CoopCampaignClass::Start(int campaign)
 }
 
 // 0x48f510
+// level-2 1.001: statement form of CoopCampaignClass::Add_Score in src/m85/src/coopcamp.cpp (merge2 2026-11-29: byte-exact
+// here; the claim moved to this TU, the m85 copy stays a same-body twin for the m85 names until the end-phase name unification)
 bool CoopCampaignClass::Set_Progress(int map, int time, MPScoreRecord score1, MPScoreRecord score2)
 {
     if (map >= 0 && map < MapCount) {
-        CurrentMap = map;
-        Kills[0] = score1.Kills + Kills[0];
-        Kills[1] = score2.Kills + Kills[1];
-        Built[0] = score1.Built + Built[0];
-        Built[1] = score2.Built + Built[1];
-        Lost[0] = score1.Lost + Lost[0];
-        Lost[1] = score2.Lost + Lost[1];
-        Score[0] = score1.Score + Score[0];
-        Score[1] = score2.Score + Score[1];
+        Kills[0] += score1.Kills;
+        Kills[1] += score2.Kills;
+        Built[0] += score1.Built;
+        Built[1] += score2.Built;
+        Lost[0] += score1.Lost;
+        Lost[1] += score2.Lost;
+        Score[0] += score1.Score;
+        Score[1] += score2.Score;
         Time = time;
+        CurrentMap = map;
         return true;
     }
     return false;
 }
 
 // 0x48f5b0: set up the campaign received from the partner.
+// level-2 1.001: statement form of CoopCampaignClass::Set_Campaign_Info in src/m85/src/coopcamp.cpp (merge2 2026-11-29: byte-exact
+// here; the claim moved to this TU, the m85 copy stays a same-body twin for the m85 names until the end-phase name unification)
 bool CoopCampaignClass::Setup(CoopCampaignListClass * list, int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1)
 {
     if (campaign >= 0 && campaign < list->Count) {
@@ -1127,26 +1120,24 @@ bool CoopCampaignClass::Setup(CoopCampaignListClass * list, int campaign, Dynami
         Score[0] = 0;
         Score[1] = 0;
         Time = 0;
-        if (type->MapCount != picks.ActiveCount) return false;
+        if ((signed char)type->MapCount != picks.Count()) return false;
 
         CampaignType = campaign;
         IsActive = true;
         if (Maps != NULL) {
-            for (int index = 0; index < MapCount; index++) {
-                if (Maps[index] != NULL) {
-                    delete Maps[index];
-                }
+            for (int index = 0; index < MapCount; ++index) {
+                if (Maps[index] != NULL) delete [] Maps[index];
             }
-            delete Maps;
+            delete [] Maps;
         }
         Maps = NULL;
         MapCount = 0;
-        Maps = new char * [picks.ActiveCount];
-        for (int index = 0; index < picks.ActiveCount; index++) {
-            Maps[index] = new char[0x104];
-            strncpy(Maps[index], type->Maps[picks[index] + index * 3], 0x103);
+        Maps = new char * [picks.Count()];
+        for (int index = 0; index < picks.Count(); ++index) {
+            Maps[index] = new char[260];
+            strncpy(Maps[index], type->Maps[index * 3 + picks[index]], 259);
         }
-        MapCount = picks.ActiveCount;
+        MapCount = picks.Count();
         CurrentMap = 0;
 
         if (name1 != NULL) {
@@ -1255,20 +1246,20 @@ bool CoopCampaignClass::Is_Finished(char * buffer)
 }
 
 // 0x48ff30: send the campaign state as game option string to the partner.
+// level-2 1.001: statement form of CoopCampaignClass::Send_Campaign_Options in src/m85/src/coopcamp.cpp (merge2 2026-11-29: byte-exact
+// here; the claim moved to this TU, the m85 copy stays a same-body twin for the m85 names until the end-phase name unification)
 bool CoopCampaignClass::Send(CoopCampaignListClass * list)
 {
     if (!IsActive) return false;
-    if (CampaignType >= 0 && CampaignType < list->Count) {
-
-    CoopCampaignType * type = &list->Campaigns[CampaignType];
+    CoopCampaignType * type;
+    if (!list->Get_Campaign(CampaignType, &type)) return false;
     char buffer[400];
     sprintf(buffer, "C0,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d", CampaignType, CurrentMap, Time,
         Kills[0], Built[0], Lost[0], Score[0], Kills[1], Built[1], Lost[1], Score[1]);
-
-    for (int index = 0; index < MapCount; index++) {
+    for (int index = 0; index < MapCount; ++index) {
         int pick = 0;
-        for (int alt = 0; alt < 3; alt++) {
-            if (_stricmp(type->Maps[index * 3 + alt], Maps[index]) == 0) {
+        for (int alt = 0; alt < 3; ++alt) {
+            if (_stricmp((char *)type->Maps + index * 0x30C + alt * 0x104, Maps[index]) == 0) {
                 pick = alt;
                 break;
             }
@@ -1285,8 +1276,6 @@ bool CoopCampaignClass::Send(CoopCampaignListClass * list)
     Send_Campaign_Settings(buffer);
     Debug_Printf("@@@@ Sent\n");
     return true;
-    }
-    return false;
 }
 
 // 0x490280: house type index of a campaign house name, -2 for "<random>", -1 when unknown.

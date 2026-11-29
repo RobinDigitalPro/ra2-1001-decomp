@@ -25517,5 +25517,29 @@
   "evidence": "data",
   "note": "merge1 2026-11-29: Westwood INT.H name of the Int<64> quotient scratch (same address as ?Scratch@?$Int@$0EA@@@2V1@A)",
   "source": "symbols_merge1_pk.claims.json"
+ },
+ "?Save_Campaign@CoopCampaignClass@@QAE_NXZ": {
+  "address": "0x48ee20",
+  "evidence": "function_start",
+  "note": "merge2 2026-11-29: m85 name of the function claimed as ?Save@CoopCampaignClass@@QAE_NXZ in src/ra2/coopcamp.cpp (claim moved; the m85 same-body copy keeps this name for src/m85/src/mpcoop.cpp)",
+  "source": "symbols_merge2_coopcamp.claims.json"
+ },
+ "?Add_Score@CoopCampaignClass@@QAE_NHHUMPlayerScoreType@@0@Z": {
+  "address": "0x48f510",
+  "evidence": "function_start",
+  "note": "merge2 2026-11-29: m85 name of the function claimed as ?Set_Progress@CoopCampaignClass@@QAE_NHHUMPScoreRecord@@0@Z in src/ra2/coopcamp.cpp (claim moved; the m85 same-body copy keeps this name for src/m85/src/mpcoop.cpp)",
+  "source": "symbols_merge2_coopcamp.claims.json"
+ },
+ "?Set_Campaign_Info@CoopCampaignClass@@QAE_NABVCoopCampListClass@@HV?$DynamicVectorClass@H@@PBD2@Z": {
+  "address": "0x48f5b0",
+  "evidence": "function_start",
+  "note": "merge2 2026-11-29: m85 name of the function claimed as ?Setup@CoopCampaignClass@@QAE_NPAVCoopCampaignListClass@@HV?$DynamicVectorClass@H@@PBD2@Z in src/ra2/coopcamp.cpp (claim moved; the m85 same-body copy keeps this name for src/m85/src/mpcoop.cpp)",
+  "source": "symbols_merge2_coopcamp.claims.json"
+ },
+ "?Send_Campaign_Options@CoopCampaignClass@@QAE_NAAVCoopCampListClass@@@Z": {
+  "address": "0x48ff30",
+  "evidence": "function_start",
+  "note": "merge2 2026-11-29: m85 name of the function claimed as ?Send@CoopCampaignClass@@QAE_NPAVCoopCampaignListClass@@@Z in src/ra2/coopcamp.cpp (claim moved; the m85 same-body copy keeps this name for src/m85/src/mpcoop.cpp)",
+  "source": "symbols_merge2_coopcamp.claims.json"
  }
 }

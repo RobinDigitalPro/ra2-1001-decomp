@@ -19707,9 +19707,9 @@
  },
  {
   "rva": "0x8ee20",
-  "tu": "src/m85/src/coopcamp.cpp",
-  "symbol": "?Save_Campaign@CoopCampaignClass@@QAE_NXZ",
-  "name": "?Save_Campaign@CoopCampaignClass@@QAE_NXZ"
+  "tu": "src/ra2/coopcamp.cpp",
+  "symbol": "?Save@CoopCampaignClass@@QAE_NXZ",
+  "name": "?Save@CoopCampaignClass@@QAE_NXZ"
  },
  {
   "rva": "0x8f370",
@@ -19719,15 +19719,15 @@
  },
  {
   "rva": "0x8f510",
-  "tu": "src/m85/src/coopcamp.cpp",
-  "symbol": "?Add_Score@CoopCampaignClass@@QAE_NHHUMPlayerScoreType@@0@Z",
-  "name": "?Add_Score@CoopCampaignClass@@QAE_NHHUMPlayerScoreType@@0@Z"
+  "tu": "src/ra2/coopcamp.cpp",
+  "symbol": "?Set_Progress@CoopCampaignClass@@QAE_NHHUMPScoreRecord@@0@Z",
+  "name": "?Set_Progress@CoopCampaignClass@@QAE_NHHUMPScoreRecord@@0@Z"
  },
  {
   "rva": "0x8f5b0",
-  "tu": "src/m85/src/coopcamp.cpp",
-  "symbol": "?Set_Campaign_Info@CoopCampaignClass@@QAE_NABVCoopCampListClass@@HV?$DynamicVectorClass@H@@PBD2@Z",
-  "name": "?Set_Campaign_Info@CoopCampaignClass@@QAE_NABVCoopCampListClass@@HV?$DynamicVectorClass@H@@PBD2@Z"
+  "tu": "src/ra2/coopcamp.cpp",
+  "symbol": "?Setup@CoopCampaignClass@@QAE_NPAVCoopCampaignListClass@@HV?$DynamicVectorClass@H@@PBD2@Z",
+  "name": "?Setup@CoopCampaignClass@@QAE_NPAVCoopCampaignListClass@@HV?$DynamicVectorClass@H@@PBD2@Z"
  },
  {
   "rva": "0x8f920",
@@ -19761,9 +19761,9 @@
  },
  {
   "rva": "0x8ff30",
-  "tu": "src/m85/src/coopcamp.cpp",
-  "symbol": "?Send_Campaign_Options@CoopCampaignClass@@QAE_NAAVCoopCampListClass@@@Z",
-  "name": "?Send_Campaign_Options@CoopCampaignClass@@QAE_NAAVCoopCampListClass@@@Z"
+  "tu": "src/ra2/coopcamp.cpp",
+  "symbol": "?Send@CoopCampaignClass@@QAE_NPAVCoopCampaignListClass@@@Z",
+  "name": "?Send@CoopCampaignClass@@QAE_NPAVCoopCampaignListClass@@@Z"
  },
  {
   "rva": "0x90280",
@@ -106206,10 +106206,22 @@
   "name": "BlitPlain<unsigned short>::scalar deleting destructor"
  },
  {
+  "rva": "0x361330",
+  "tu": "src/ra2/unnamed/TU_75F270.cpp",
+  "symbol": "??_G?$BlitTrans@E@@UAEPAXI@Z",
+  "name": "BlitTrans<unsigned char>::scalar deleting destructor"
+ },
+ {
   "rva": "0x361350",
   "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
   "symbol": "??_G?$BlitTrans@G@@UAEPAXI@Z",
   "name": "BlitTrans<unsigned short>::scalar deleting destructor"
+ },
+ {
+  "rva": "0x361370",
+  "tu": "src/ra2/unnamed/TU_75F270.cpp",
+  "symbol": "?BlitBackward@?$BlitTrans@E@@UBEXPAXPBXHHPAG2H@Z",
+  "name": "BlitTrans<unsigned char>::BlitBackward"
  },
  {
   "rva": "0x3613a0",
@@ -107170,17 +107182,5 @@
   "tu": "src/m85/src/asm/winasm.asm",
   "symbol": "_Asm_Create_Palette_Interpolation_Table",
   "name": "Asm_Create_Palette_Interpolation_Table"
- },
- {
-  "rva": "0x361330",
-  "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "??_G?$BlitTrans@E@@UAEPAXI@Z",
-  "name": "BlitTrans<unsigned char>::scalar deleting destructor"
- },
- {
-  "rva": "0x361370",
-  "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?BlitBackward@?$BlitTrans@E@@UBEXPAXPBXHHPAG2H@Z",
-  "name": "BlitTrans<unsigned char>::BlitBackward"
  }
 ]
