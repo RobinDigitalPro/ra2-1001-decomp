@@ -28,12 +28,13 @@
    "rva": "0x339df0",
    "symbol": "?Create_Game_Channel@@YI_NXZ",
    "tu": "wonline.cpp",
-   "diff_bytes": 3,
+   "diff_bytes": 1,
    "status": "NEAR_EQUAL",
    "verdict": "CODEGEN_ONLY",
    "evidence": "docs/level2/batch_reports/batch56_RESIDUES.md; W/analysis/level2/aistation_up/batch56_out/result/residue_classes.json (batch 56, job c4d44fe7); 2026-11-28 Claude agent own11: two operand-order residues (+0x4a2 add ecx,eax vs ours add eax,ecx; +0x68e [edx+edi] vs [edi+edx]); the 1.006 binary has OUR order at both sites, so this is 1.001-specific; count probes, CPU flags, ~14 rewrites flat: tie; 2026-11-28 Claude agent c2study: COUNT-TYPE, not an order tie: C2.DLL sorts commutative operands by a rank key (low 16 bits hash symbol IDs; only the function's own initialized locals move it); both 1.001 forms appear together at K=78..86 dead locals: end phase (kind 2) (docs/level2/lessons/C2_RULES_20261128.md)",
    "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)",
-   "note_20261129": "3 bytes = two commutative operand swaps (count-type, end phase, L76; agent small1)"
+   "note_20261129": "3 bytes = two commutative operand swaps (count-type, end phase, L76; agent small1)",
+   "note_20261129b": "agent tie1: +0x4a2 closed (profile = g_PlayerProfile; one inline return local fewer: Length() ID 512 -> 223 below GrowthStep 411); +0x68e = the same lea as OnUserList (induction temp ID 956 above Vector_ 407)"
   },
   {
    "rva": "0x281d00",

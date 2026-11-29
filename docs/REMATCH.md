@@ -157,3 +157,6 @@ Claims stay while their functions are listed here; an entry is closed when a nat
 
 ## 2026-11-29 IsometricTileTypeClass::Draw_Tile 0x12a490 (agent mst8, meastes 9976891 body): SUPERSEDES the 2026-11-28 tile2 entry
 - The old body (with its STEERING lines `row != SpanHeight` and the `pixel` local, "P's lines 738/740") is replaced by meastes' body verbatim; those steering lines no longer exist. IsoBlitState lost `#pragma pack(1)` and IsoDrawData is `static` (1.001 evidence: 549 operands in 0xA3AB40..0xA3ABAB, all inside Draw_Tile). One labelled 1.001 order: the Z fog halfbright loop steps ++SrcPixel, ++DestPtr, ++DepthPtr as its non-Z twin. 3422 -> 2580 bytes, isd 237.
+
+## 2026-11-29 Create_Game_Channel 0x339df0: STEERING `profile = g_PlayerProfile;` (agent tie1)
+- Instead of `profile = g_PlayerProfile.Get();`: the same Assign call with one inline return local fewer, so Length()'s ID drops below a 32-ID chunk boundary (R13) and the add operand order matches 1.001. Rework: either spelling.

@@ -21,7 +21,7 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 | 6 | Net2DecodeGameopt | 0x1beaf0 | UI/network/platform | 5591 | rd 37 instruction lines (register rotation, end phase) |
 | 7 | Send_Statistics_Packet | 0x28e3f0 | UI/network/platform | 5051 | 2 (count-type, end phase) |
 | 12 | Run_Online_Menu | 0x3474e0 | UI/network/platform | 2539 | 25 |
-| 13 | Create_Game_Channel | 0x339df0 | UI/network/platform | 2181 | 3 (count-type, end phase) |
+| 13 | Create_Game_Channel | 0x339df0 | UI/network/platform | 2181 | 1 (count-type) |
 | 15 | CChatEventSink::OnUserList | 0x34e040 | UI/network/platform | 1989 | 1 (count-type, end phase) |
 | 19 | WorldDominationTour::Selection::Show_State | 0x323340 | UI/network/platform | 1531 | 12 (count-type, end phase) |
 | 20 | XSurface::Draw_Ellipse | 0x360000 | render | 1478 | 1198 |
