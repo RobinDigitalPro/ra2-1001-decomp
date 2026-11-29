@@ -25395,5 +25395,35 @@
   "address": "0x4a92d0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Get_Side@ProgressScreenClass@@QAEHXZ": {
+  "address": "0x616a30",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Side_Scheme@ProgressScreenClass@@QAEPAVColorScheme@@XZ": {
+  "address": "0x616a40",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Text_Scheme@ProgressScreenClass@@QAEPAVColorScheme@@XZ": {
+  "address": "0x616a70",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Get_Briefing_Area@@YI?AV?$TRect@H@@XZ": {
+  "address": "0x534d60",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Draw_Area_Text@@YIXPBGPAVSurface@@ABV?$TRect@H@@GH@Z": {
+  "address": "0x534f10",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Get_Loading_Text_Area@@YI?AV?$TRect@H@@XZ": {
+  "address": "0x534de0",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  }
 }

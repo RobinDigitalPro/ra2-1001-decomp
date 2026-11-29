@@ -62,7 +62,7 @@ namespace OwnerDraw { // RA2: as above
 using OwnerDraw::Draw_Text_In_Rect_Ex; // RA2: as above
 Rect __fastcall Get_Briefing_Area(void); // RA2: 0x00536B80, defined below
 Rect __fastcall Get_Loading_Text_Area(void); // RA2: 0x00536C00, defined below
-void __fastcall Shade_Text_Area(wchar_t const * text, Surface * surface, int x, int y, int width, int flags, bool fill); // RA2: 0x00536C70, defined below
+inline void __fastcall Shade_Text_Area(wchar_t const * text, Surface * surface, Point2D point, int width, int flags, bool fill); // RA2: 0x00536C70, defined below (level-2: inline, as meastes src/ldprgmgr.cpp @ab17dba declares it)
 void __fastcall Draw_Area_Text(wchar_t const * text, Surface * surface, Rect const & area, unsigned short color, int flags); // RA2: 0x00536D30, defined below
 
 char const * UKShapeName = "ls%sukingdom.shp"; // RA2: 0x007DF370, the picture of the British
@@ -254,55 +254,62 @@ inline void Loading_Filename(char * filename, int side, char const * suffix) // 
 }
 
 /// <summary>
+/// Moves an area laid out for 800 by 600 to the middle of a larger screen.
+/// </summary>
+inline void Center_Area(Rect & area) // RA2: centres an area on screens past 800 by 600
+{
+	if (VideoModeWidth >= ScreenWidths[1]) { // RA2: as above
+		area.X += (VideoModeWidth - ScreenWidths[1]) / 2; // RA2: as above
+		area.Y += (VideoModeHeight - ScreenHeights[1]) / 2; // RA2: as above
+	}
+}
+
+/// <summary>
 /// The area of the country's name, 200 by 20 at the bottom, centred on screens past 800 by 600.
 /// </summary>
-inline Rect Name_Area(void) // level-2 1.001: STEERING construct the country rectangle after centering its origin.
+inline Rect Name_Area(void) // RA2: built field by field like the unit's area (level-2 mst6: the rectangle form 1.001's code shows; meastes @ab17dba builds it in place)
 {
-	int x;
-	int y;
+	Rect area; // RA2: the result
 	if (VideoModeWidth == ScreenWidths[0]) { // RA2: the area depends on the screen size
-		x = 385; // RA2: as above
-		y = 436; // RA2: as above
+		area.X = 385; // RA2: as above
+		area.Y = 436; // RA2: as above
 	} else {
-		x = 533; // RA2: as above
-		y = 545; // RA2: as above
+		area.X = 533; // RA2: as above
+		area.Y = 545; // RA2: as above
 	}
-	if (VideoModeWidth >= ScreenWidths[1]) { // RA2: centred on screens past 800 by 600
-		x += (VideoModeWidth - ScreenWidths[1]) / 2; // RA2: as above
-		y += (VideoModeHeight - ScreenHeights[1]) / 2; // RA2: as above
-	}
-	return Rect(x, y, 200, 20);
+	area.Width = 200; // RA2: as above
+	area.Height = 20; // RA2: as above
+	Center_Area(area); // RA2: centred on screens past 800 by 600
+	return area; // RA2: as above
 }
 
 /// <summary>
 /// The area of the name of the country's unit, 200 by 20 at the top, centred on screens past 800 by 600.
 /// </summary>
-inline Rect Unit_Area(void) // level-2 1.001: STEERING initialize the unit rectangle before applying screen offsets.
+inline Rect Unit_Area(void) // RA2: as above
 {
-	int x, y;
-	if (VideoModeWidth == ScreenWidths[0]) {
-		x = 16;
-		y = 72;
+	Rect area; // RA2: the result
+	if (VideoModeWidth == ScreenWidths[0]) { // RA2: the area depends on the screen size
+		area.X = 16; // RA2: as above
+		area.Y = 72; // RA2: as above
 	} else {
-		x = 20;
-		y = 90;
+		area.X = 20; // RA2: as above
+		area.Y = 90; // RA2: as above
 	}
-	if (VideoModeWidth >= ScreenWidths[1]) {
-		x += (VideoModeWidth - ScreenWidths[1]) / 2;
-		y += (VideoModeHeight - ScreenHeights[1]) / 2;
-	}
-	return Rect(x, y, 200, 20);
+	area.Width = 200; // RA2: as above
+	area.Height = 20; // RA2: as above
+	Center_Area(area); // RA2: centred on screens past 800 by 600
+	return area; // RA2: as above
 }
 
 /// <summary>
 /// Changes the lower case letters of a text to capitals, those of the Latin-1 letters from 0xE0 to 0xFE too.
 /// </summary>
-inline void Upper_Case(wchar_t * string) // level-2 1.001: STEERING walk a character pointer for the unit label's case conversion.
+inline void Upper_Case(wchar_t * text) // RA2: as above (level-2: adopted from meastes src/ldprgmgr.cpp @ab17dba, with 1.001's joined test)
 {
-	for (wchar_t *p = string; *p; ++p) {
-		wchar_t ch = *p;
-		if ((ch >= 'a' && ch <= 'z') || (ch >= 0xE0 && ch <= 0xFE)) {
-			*p = ch - 0x20;
+	for (; *text; text++) {
+		if ((*text >= 'a' && *text <= 'z') || (*text >= 0xe0 && *text <= 0xfe)) {
+			*text -= 0x20;
 		}
 	}
 }
@@ -420,9 +427,6 @@ inline wchar_t const * Briefing(int side) // RA2: as above
 /// </summary>
 void LoadProgressManager::Draw(void) // RA2: 0x00535BF0
 {
-	wchar_t text[2048]; // RA2: the briefing, copied for drawing
-	wchar_t unit_name[128]; // RA2: the name of the country's unit, in capitals
-	char filename[32]; // RA2: the picture's file name
 
 	bool low_res = VideoModeWidth == ScreenWidths[0]; // RA2: 640 wide uses the first size of each table
 	ProgressSurface = new BSurface(VideoModeWidth, VideoModeHeight, 2); // RA2: a surface the size of the screen, two bytes a pixel
@@ -485,6 +489,7 @@ void LoadProgressManager::Draw(void) // RA2: 0x00535BF0
 					point.X = Scen->LS800BriefLocX + PictureRect.X; // RA2: as above
 					point.Y = Scen->LS800BriefLocY + PictureRect.Y; // RA2: as above
 				}
+				wchar_t text[2048]; // RA2: the briefing, copied for drawing
 				wcscpy(text, LoadBriefing); // RA2: as above
 				RGBClass pixel_color = scheme->HSV; // RA2: the scheme's base color
 				int pixel = DSurface::Build_Hicolor_Pixel(pixel_color); // RA2: as a pixel
@@ -493,7 +498,7 @@ void LoadProgressManager::Draw(void) // RA2: 0x00535BF0
 				BitFont::Instance->Text_Dimensions(text, &width, &height, 400); // RA2: as above
 				Rect text_area; // RA2: the area the briefing takes
 				text_area = Rect(point, width, height); // RA2: as above
-				Shade_Text_Area(text, ProgressSurface, point.X, point.Y, 400, 0, false); // RA2: as above
+				Shade_Text_Area(text, ProgressSurface, point, 400, 0, false); // RA2: as above
 				Draw_Area_Text(text, ProgressSurface, text_area, pixel, 0); // RA2: as above
 			}
 		}
@@ -502,6 +507,7 @@ void LoadProgressManager::Draw(void) // RA2: 0x00535BF0
 
 	{
 		int side = Session.Players[0]->Get_Country(); // RA2: a multiplayer game shows the player's country
+		char filename[32]; // RA2: the picture's file name
 		char const * suffix = VideoModeWidth == ScreenWidths[0] ? Suffix640 : Suffix800; // RA2: the picture follows the screen size
 		Loading_Filename(filename, side, suffix); // RA2: as above
 		PictureShape = Load_Alloc_Data(filename, PictureShapeLoaded); // RA2: the picture
@@ -514,28 +520,30 @@ void LoadProgressManager::Draw(void) // RA2: 0x00535BF0
 		int pixel = DSurface::Build_Hicolor_Pixel(pixel_color); // RA2: as above
 
 		wchar_t const * country_name = Country_Name(side); // RA2: the country's name sits at the bottom
-		Rect area = Name_Area(); // level-2 1.001: STEERING receive the country rectangle by value.
+		Rect area = Name_Area(); // RA2: as above
 		point = Copy_Point((Point2D const *)&area); // RA2: as above
-		Shade_Text_Area(country_name, ProgressSurface, point.X, point.Y, area.Width, 2, false); // RA2: as above
+		Shade_Text_Area(country_name, ProgressSurface, point, area.Width, 2, false); // RA2: as above
 		Draw_Area_Text(country_name, ProgressSurface, area, pixel, 2); // RA2: as above
 
 		{ // level-2 1.001: no observer test; the unit and the briefing are always drawn
+			wchar_t unit_name[128]; // RA2: the name of the country's unit, in capitals
 			wcscpy(unit_name, Unit_Name(side)); // RA2: the unit's name, in capitals, at the top left in black
 			Upper_Case(unit_name); // RA2: as above
-			area = Unit_Area(); // RA2: the unit's name reuses the area (1.001 stores it into the country rectangle's slot)
-			Draw_Area_Text(unit_name, ProgressSurface, area, DSurface::Build_Hicolor_Pixel(BlackColor), 0); // RA2: as above
+			area = Unit_Area(); // RA2: as above
+			int black = DSurface::Build_Hicolor_Pixel(BlackColor); // RA2: the unit's name is black
+			Draw_Area_Text(unit_name, ProgressSurface, area, black, 0); // RA2: as above
 
 			wchar_t const * brief = Briefing(side); // RA2: the country's briefing is drawn in an area of its own
 			area = Get_Briefing_Area(); // RA2: as above
 			point = Copy_Point((Point2D const *)&area); // RA2: as above
-			Shade_Text_Area(brief, ProgressSurface, point.X, point.Y, area.Width, 0, true); // RA2: as above
+			Shade_Text_Area(brief, ProgressSurface, point, area.Width, 0, true); // RA2: as above
 			Draw_Area_Text(brief, ProgressSurface, area, pixel, 0); // RA2: as above
 		}
 
 		wchar_t const * loading = StringTable::LoadString("GUI:LoadingEx", NULL, "C:\\RA2\\LdPrgMgr.cpp", 714); // RA2: the word for loading
 		area = Get_Loading_Text_Area(); // RA2: as above
-		Point2D loading_point = Copy_Point((Point2D const *)&area); // level-2 1.001: STEERING keep the loading origin local to the loading text.
-		Shade_Text_Area(loading, ProgressSurface, loading_point.X, loading_point.Y, area.Width, 0, false); // RA2: as above
+		point = Copy_Point((Point2D const *)&area); // RA2: as above
+		Shade_Text_Area(loading, ProgressSurface, point, area.Width, 0, false); // RA2: as above
 		Draw_Area_Text(loading, ProgressSurface, area, pixel, 0); // RA2: as above
 	}
 }
@@ -580,7 +588,7 @@ Rect __fastcall Get_Loading_Text_Area(void) // RA2: 0x00536C00
 /// Darkens the area behind a text: the area the text takes from a corner and a width (flags 1 centres it, 2
 /// aligns it to the right, fill makes it as wide as the width), moved in by four pixels.
 /// </summary>
-void __fastcall Shade_Text_Area(wchar_t const * text, Surface * surface, int x, int y, int width, int flags, bool fill) // RA2: 0x00536C70
+void __fastcall Shade_Text_Area(wchar_t const * text, Surface * surface, Point2D point, int width, int flags, bool fill) // RA2: 0x00536C70 (level-2: the corner by value, adopted from meastes src/ldprgmgr.cpp @ab17dba)
 {
 	int text_width = 0; // RA2: the size of the text
 	int text_height = 0; // RA2: as above
@@ -589,11 +597,11 @@ void __fastcall Shade_Text_Area(wchar_t const * text, Surface * surface, int x, 
 		text_width = width; // RA2: as above
 	}
 	Rect area; // RA2: as above
-	area = Rect(x, y, text_width, text_height); // RA2: as above
+	area = Rect(point.X, point.Y, text_width, text_height); // RA2: as above
 	if (flags & 1) { // RA2: centred in the width
-		area.X = (width - text_width) / 2 + x; // RA2: as above
+		area.X = (width - text_width) / 2 + point.X; // RA2: as above
 	} else if (flags & 2) { // RA2: aligned to the right
-		area.X = x - text_width + width; // RA2: as above
+		area.X = point.X - text_width + width; // RA2: as above
 	}
 	Inflate_Rect(area, -4); // RA2: as above
 	Blend_Rect(&area, surface, 0, 159); // RA2: a veil of black, 159 of 255
@@ -604,7 +612,7 @@ void __fastcall Shade_Text_Area(wchar_t const * text, Surface * surface, int x, 
 /// </summary>
 void __fastcall Draw_Area_Text(wchar_t const * text, Surface * surface, Rect const & area, unsigned short color, int flags) // RA2: 0x00536D30
 {
-	BitFont * font = BitFont::Instance; // level-2 1.001: STEERING read the game font before the colour conversion (1.001 keeps it across the out-of-line RGB call in Draw's inlined copies: frame 0x1184).
+	BitFont * font = BitFont::Instance; // RA2: the game font, read first (as meastes src/ldprgmgr.cpp @ab17dba has it; 1.001 keeps it across the out-of-line RGB call in Draw's inlined copies)
 	RECT rect; // RA2: the area as a window rectangle
 	rect.left = area.X; // RA2: as above
 	rect.top = area.Y; // RA2: as above

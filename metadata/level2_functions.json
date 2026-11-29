@@ -43780,6 +43780,12 @@
   "name": "LoadProgressMgr::Init (opens LOAD.MIX)"
  },
  {
+  "rva": "0x133e50",
+  "tu": "src/m85/src/ldprgmgr.cpp",
+  "symbol": "?Draw@LoadProgressManager@@QAEXXZ",
+  "name": "LoadProgressManager::Draw"
+ },
+ {
   "rva": "0x134d60",
   "tu": "src/ra2/LdPrgMgr.cpp",
   "symbol": "?Brief_Rect@@YI?AURectangleStruct@@XZ",
