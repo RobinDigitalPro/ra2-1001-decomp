@@ -1389,23 +1389,7 @@ HRESULT __stdcall SuperClass::GetClassID(CLSID * pClassID)
     return S_OK;
 }
 
-HRESULT __stdcall SuperClass::Load(IStream * pStm)
-{
-    HRESULT hr = AbstractClass::Load(pStm);
-    if (FAILED(hr)) {
-        return hr;
-    }
-    new (this) SuperClass(NoInitClass());
-    if (Animation) {
-        SuperAnimList.Add(this);
-    }
-    SwizzleManager.Swizzle((void **)&Class);
-    SwizzleManager.Swizzle((void **)&House);
-    SwizzleManager.Swizzle((void **)&Animation);
-    State.Field40 = 0;
-    State.Field44 = 0;
-    return S_OK;
-}
+// level-2 1.001: HRESULT __stdcall SuperClass::Load(IStream * pStm) is defined once, in src/m85/src/super.cpp (claimed 0x294050); duplicate definition removed (dedupe dup1)
 
 
 

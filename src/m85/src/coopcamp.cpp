@@ -57,7 +57,8 @@ char __fastcall Hex_Digit(int value) // RA2: 0x0048DE60
 /// <summary>
 /// The value of a hexadecimal digit, or 0 when the character is none.
 /// </summary>
-int __fastcall Hex_Value(char value) // RA2: 0x0048DE80
+// level-2 1.001: LINK ?Hex_Value@@YIHD@Z is defined out of line once, in src/ra2/coopcamp.cpp (claimed 0x8dc60); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
+inline int __fastcall Hex_Value(char value) // RA2: 0x0048DE80
 {
 	if (value <= '9' && value >= '0') return(value - '0'); // RA2: a digit; the three ranges are tested high end first, as written here
 	if (value <= 'f' && value >= 'a') return(value - 'a' + 10); // RA2: lower case letters a to f are 10 to 15

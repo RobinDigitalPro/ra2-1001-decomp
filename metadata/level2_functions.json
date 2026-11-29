@@ -43210,12 +43210,6 @@
   "name": "?Get@WWKeyboardClass@@QAEGXZ"
  },
  {
-  "rva": "0x1306f0",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Put@WWKeyboardClass@@QAE_NG@Z",
-  "name": "WWKeyboardClass::Put"
- },
- {
   "rva": "0x130730",
   "tu": "src/ra2/unnamed/TU_5301B0.cpp",
   "symbol": "?Put_Key_Message@WWKeyboardClass@@QAE_NG_N@Z",
@@ -81293,12 +81287,6 @@
   "name": "SuperClass::GetClassID"
  },
  {
-  "rva": "0x294050",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "?Load@SuperClass@@UAGJPAUIStream@@@Z",
-  "name": "SuperClass::Load"
- },
- {
   "rva": "0x294130",
   "tu": "src/m85/src/super.cpp",
   "symbol": "?Save@SuperClass@@UAGJPAUIStream@@H@Z",
@@ -107158,5 +107146,17 @@
   "tu": "src/m85/src/asm/winasm.asm",
   "symbol": "_Asm_Create_Palette_Interpolation_Table",
   "name": "Asm_Create_Palette_Interpolation_Table"
+ },
+ {
+  "rva": "0x294050",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "?Load@SuperClass@@UAGJPAUIStream@@@Z",
+  "name": "SuperClass::Load"
+ },
+ {
+  "rva": "0x1306f0",
+  "tu": "src/m85/src/keyboard.cpp",
+  "symbol": "?Put@WWKeyboardClass@@QAE_NG@Z",
+  "name": "WWKeyboardClass::Put"
  }
 ]

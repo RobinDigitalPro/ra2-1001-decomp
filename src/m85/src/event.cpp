@@ -277,7 +277,8 @@ EventClass::EventClass(int index, unsigned char type, Cell const & cell)
  * HISTORY:                                                                                    *
  *   12/27/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-EventClass::EventClass(int index, unsigned char type)
+// level-2 1.001: LINK ??0EventClass@@QAE@HE@Z is defined out of line once, in src/ra2/Event.CPP (claimed 0xb5ce0); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
+inline EventClass::EventClass(int index, unsigned char type)
 {
 	DebugString("Adding event %s\n", EventNames[type]);
 

@@ -96,7 +96,8 @@ char const * const OptionsClass::HotkeyName = "WinHotkeys";
 /// <summary>
 /// RA2
 /// </summary>
-int __fastcall Hotkey_To_Key(int hotkey) // RA2: not in TibSun, at 0x005D87D0
+// level-2 1.001: LINK ?Hotkey_To_Key@@YIHH@Z is defined out of line once, in src/ra2/Options.CPP (claimed 0x1d0e60); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
+inline int __fastcall Hotkey_To_Key(int hotkey) // RA2: not in TibSun, at 0x005D87D0
 {
 	int key = hotkey & 0xFF;
 	unsigned int mods = (hotkey >> 8) & 0xFF;

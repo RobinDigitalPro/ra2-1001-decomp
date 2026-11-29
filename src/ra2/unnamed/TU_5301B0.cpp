@@ -134,7 +134,8 @@ unsigned short WWKeyboardClass::Check()
 
 
 
-bool WWKeyboardClass::Put(unsigned short key)
+// level-2 1.001: LINK ?Put@WWKeyboardClass@@QAE_NG@Z is defined out of line once, in src/m85/src/keyboard.cpp (claimed 0x1306f0); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
+inline bool WWKeyboardClass::Put(unsigned short key)
 {
     return Put_Element(key);
 }

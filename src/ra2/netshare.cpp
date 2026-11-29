@@ -1936,7 +1936,8 @@ int Is_Slot_Tag(CharStringClass const & name)
 }
 
 // 0x5c2e70
-int Count_AI_Slots()
+// level-2 1.001: LINK ?Count_AI_Slots@@YIHXZ is defined out of line once, in src/m85/src/netshare.cpp (claimed 0x1c2e70); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
+inline int Count_AI_Slots()
 {
     int count = 0;
     for (int i = 0; i < 8; i++) {

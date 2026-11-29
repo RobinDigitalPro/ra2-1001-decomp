@@ -793,7 +793,8 @@ int WWKeyboardClass::Available_Buffer_Room(void) const
 /// point of it is to be somewhere convenient to hang a breakpoint, so that the game can
 /// be stopped from the keyboard at an interesting moment.
 /// </summary>
-void Stop_Execution (void)
+// level-2 1.001: LINK ?Stop_Execution@@YIXXZ is defined out of line once, in src/ra2/unnamed/TU_5301B0.cpp (claimed 0x130380); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
+inline void Stop_Execution (void)
 {
 	//	__asm nop			// Is this line needed?
 }

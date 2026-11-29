@@ -705,7 +705,8 @@ bool TriggerTypeClass::Delete_Event(TEventClass const * tevent)
 /// referred to before its own declaration has been processed.
 /// </summary>
 /// <returns>Returns with a pointer to the trigger type that goes by that name.</returns>
-TriggerTypeClass * TriggerTypeClass::Find_Or_Make(char const * name)
+// level-2 1.001: LINK ?Find_Or_Make@TriggerTypeClass@@SIPAV1@PBD@Z is defined out of line once, in src/ra2/unnamed/TU_6E2F80.cpp (claimed 0x2e3f80); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
+inline TriggerTypeClass * TriggerTypeClass::Find_Or_Make(char const * name)
 {
 	return(TFind_Or_Make<TriggerTypeClass>(name, TriggerTypes));
 }

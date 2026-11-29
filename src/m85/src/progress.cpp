@@ -74,7 +74,8 @@ ProgressScreenClass::ProgressScreenClass(void) : // RA2: ProgressScreenClass at 
 /// <summary>
 /// Destroys the progress screen object.
 /// </summary>
-ProgressScreenClass::~ProgressScreenClass(void)
+// level-2 1.001: LINK ??1ProgressScreenClass@@QAE@XZ is defined out of line once, in src/ra2/unnamed/TU_6166B0.cpp (claimed 0x216930); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
+inline ProgressScreenClass::~ProgressScreenClass(void)
 {
 	if (BufferOwned) { // RA2: the shape is freed when it was loaded here
 		delete [] (char *)Shape; // RA2: as above
@@ -160,7 +161,8 @@ ColorScheme * ProgressScreenClass::Text_Scheme(void)
 /// RA2: the colour scheme of a player's row: the observer colour for an observer in a network game, else the
 /// player's colour.
 /// </summary>
-ColorScheme * ProgressScreenClass::Player_Scheme(int index)
+// level-2 1.001: LINK ?Player_Scheme@ProgressScreenClass@@QAEPAVColorScheme@@H@Z is defined out of line once, in src/ra2/unnamed/TU_6166B0.cpp (claimed 0x216aa0); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
+inline ColorScheme * ProgressScreenClass::Player_Scheme(int index)
 {
 	ColorScheme * scheme = NULL; // level-2 1.001: no observer scheme (the network observer test is 1.006)
 	if (index >= 0 && index < MAX_PLAYERS) {

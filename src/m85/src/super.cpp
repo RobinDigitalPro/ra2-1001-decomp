@@ -225,7 +225,8 @@ bool SuperClass::Enable(bool one_time, bool announce, bool on_hold) // RA2: gran
 }
 
 
-bool SuperClass::Remove() // RA2: takes the weapon away and leaves the timer list (0x0069CF40)
+// level-2 1.001: LINK ?Remove@SuperClass@@QAE_NXZ is defined out of line once, in src/ra2/Super.CPP (claimed 0x2925e0); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
+inline bool SuperClass::Remove() // RA2: takes the weapon away and leaves the timer list (0x0069CF40)
 {
 	if (IsPresent) {
 		IsReady = false;
