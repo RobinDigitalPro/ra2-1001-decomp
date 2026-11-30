@@ -9450,10 +9450,8 @@ template<> inline char ArrayList<OwnerDraw::CellData>::replace(OwnerDraw::CellDa
 		pos = Entries_ - 1;
 
 
-int distance = pos * sizeof(OwnerDraw::CellData);
-(reinterpret_cast<OwnerDraw::CellData *>(reinterpret_cast<char *>(Vector_) + distance))->~CellData();
-
-Copy_List_Cell_0(reinterpret_cast<OwnerDraw::CellData *>(reinterpret_cast<char *>(Vector_) + distance), node);
+	(Vector_ + pos)->~CellData(); // level-2 1.001: STEERING-COUNT plain element pointer (Codex build12964 form, lp12): P's byte-distance form costs OD_SETCELL 6 lines (0x251d) under this List_Proc
+	Copy_List_Cell_0(Vector_ + pos, node);
 
 	return(TRUE);
 }
@@ -9474,7 +9472,6 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 	int need_scrollbar = -1; // level-2 1.001: as above
 	int max_top = 0; // level-2 1.001: as above
 	bool pass_on = true; // level-2 1.001: as above
-	int text_width;
 LRESULT result = 0; // level-2 1.001: as above
 	WinData * record = Control_Record(window); // level-2 1.001: no null check on the record
 	int scrollbar_width = 2 * Border_Width + 18; // level-2 1.001: as above
@@ -9550,7 +9547,7 @@ if (!count || !height) break;
 int visible = (client.bottom - client.top) / height;
 if (top < 0) top = 0;
 if (count-visible > 0) { if (top > count-visible) top=count-visible; } else top=0;
-if (top == record->Position) goto list_mouse_zero;
+if (top == record->Position) goto list_mouse_zero; // level-2 1.001: STEERING share the zero return for the unchanged mouse position.
 record->Position=top;
 InvalidateRect(window, 0, FALSE);
 return 0;
@@ -9607,7 +9604,7 @@ return 0;
 			int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0); // level-2 1.001: as above
 			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
 			if (!columns) { // level-2 1.001: as above
-				goto list_tip_zero;
+				goto list_tip_zero; // level-2 1.001: STEERING share the zero return among tooltip exits.
 			}
 			int x = LOWORD(wparam); // level-2 1.001: as above
 			ColumnData * column = 0; // level-2 1.001: as above
@@ -9625,14 +9622,14 @@ return 0;
                 }
 			}
 			if (best == -1) { // level-2 1.001: as above
-				goto list_tip_zero;
+				goto list_tip_zero; // level-2 1.001: STEERING share the zero return among tooltip exits.
 			}
 			if (row < 0 || row >= count) { // level-2 1.001: as above
-				goto list_tip_zero;
+				goto list_tip_zero; // level-2 1.001: STEERING share the zero return among tooltip exits.
 			}
 			columns->getPointer(&column, best); // level-2 1.001: as above
 			if (!column) { // level-2 1.001: as above
-				goto list_tip_zero;
+				goto list_tip_zero; // level-2 1.001: STEERING share the zero return among tooltip exits.
 			}
 			CellData * cell = 0; // level-2 1.001: as above
 			column->cells.getPointer(&cell, row); // level-2 1.001: as above
@@ -9643,7 +9640,7 @@ return 0;
                     if (!wcslen(cell->hint.get())) return(1);
                 }
             }
-            goto list_tip_zero;
+            goto list_tip_zero; // level-2 1.001: STEERING share the zero return among tooltip exits.
 		}
 
 		case 0x4c4:
@@ -9709,7 +9706,7 @@ if (found) break;
 				break;
 			}
 			int index = result; 
-			int length; // level-2 1.001: as above
+			int length; // level-2 1.001: narrow length by strlen, inlined as 1.001's repne scasb at 0x2791 (lp11 form; Codex's counted loop was a size compensation, lp12)
 			if (wide) { // level-2 1.001: as above
 				length = wcslen(string); // level-2 1.001: as above
 			} else {
@@ -9817,7 +9814,7 @@ if (index == -1) { // level-2 1.001: every row
 			}
 			parent = GetParent(window); // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @326ef7b (the function-level parent)
 			SendMessageA(parent, WM_COMMAND, MAKEWPARAM(GetWindowLongA(window, GWL_ID), LBN_SELCHANGE), (LPARAM)window); // level-2 1.001: as above
-			goto invalidate_selection_done;
+			goto invalidate_selection_done; // level-2 1.001: STEERING share the selection invalidation and return.
 			
 		}
 
@@ -9856,9 +9853,9 @@ if (index == -1) { // level-2 1.001: every row
 			}
 			if (Surface *back = record->Back) { // level-2 1.001: both virtual calls use the same surface.
 				if ((int)(lparam & 0xffff) != back->Get_Width() || (int)((unsigned int)lparam >> 16) != back->Get_Height()) { // level-2 1.001: as above
-					HWND surface_key = window;
+					unsigned int surface_key = (unsigned int)window;
 					WinData *surface_record = 0;
-					Control_Table.getPointer((unsigned int const &)surface_key, &surface_record);
+					Control_Table.getPointer(surface_key, &surface_record);
 					if (surface_record && surface_record->Back) {
 						delete surface_record->Back;
 						surface_record->Back = 0;
@@ -9962,7 +9959,7 @@ SendMessageA(parent, WM_COMMAND, MAKEWPARAM(GetWindowLongA(window,GWL_ID),LBN_SE
 					return(lparam);
 				}
 			}
-			goto list_column_error;
+			goto list_column_error; // level-2 1.001: STEERING share the negative return among invalid cell and column paths.
 		}
 
 		case OD_SUBCLASSED:
@@ -9990,7 +9987,7 @@ SendMessageA(parent, WM_COMMAND, MAKEWPARAM(GetWindowLongA(window,GWL_ID),LBN_SE
 				return(-1);
 			}
 			if (row < 0 || row >= SendMessageA(window, LB_GETCOUNT, 0, 0)) { // level-2 1.001: one || test; both arms jump to a shared -1 exit
-				goto list_column_error;
+				goto list_column_error; // level-2 1.001: STEERING share the negative return among invalid cell and column paths.
 			}
 
 			CellData filler; // level-2 1.001: as above
@@ -10017,18 +10014,28 @@ InvalidateRect(window, 0, FALSE);
 			break;
 
 case LB_GETITEMRECT: {
-int row = (int)wparam;
-if (row < record->Position) { return LB_ERR; }
-if (row >= SendMessageA(window, LB_GETCOUNT, 0, 0)) { return LB_ERR; }
-int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0);
-if (row - record->Position > (client.bottom - client.top) / height) { return LB_ERR; } // level-2 1.001: difference written in the test (no relative local): 1.001's row copy and register picks at 0x18eb..0x1906 (lp8)
-RECT *r=(RECT*)lparam;
-r->top = (row - record->Position) * height;
-r->bottom = r->top + height;
-r->left=client.left;
-r->right=client.right-client.left;
-return 0;
-}
+            int row = (int)wparam;
+            if (row < record->Position) return LB_ERR;
+            if (row >= SendMessageA(window, LB_GETCOUNT, 0, 0)) return LB_ERR;
+            int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0);
+            if (row - record->Position > (client.bottom - client.top) / height) return LB_ERR;
+
+            RECT *r = (RECT*)lparam;
+            int relative = row - record->Position;
+            // level-2 1.001: STEERING-COUNT row and height reused for the stride and the lower edge (Codex build12964 form, lp12): a
+            // separate top local or P's `r->top = (row - record->Position) * height` form gives 1.001's LB_GETITEMRECT tail
+            // (isd2 -4 there) but moves the WM_PAINT 0x07a9 reload (+3) and the drift before 0x1918 (linked 10469 -> 3044);
+            // re-gauge in the end phase. The former unsigned casts here were object-identical and are dropped.
+            row = height;
+            height = relative * height;
+            row = row + height;
+
+            r->top = height;
+            r->bottom = row;
+            r->left = client.left;
+            r->right = client.right - client.left;
+            return 0;
+        }
 		case 0x4b5:
 		case 0x4b7:
 			wide = 0; // level-2 1.001: narrow text
@@ -10048,17 +10055,20 @@ return 0;
 				if (message == 0x4cf) {
 					result = node->Reserved_0C;
 				} else {
-					result = wcslen(node->Data);
+					wchar_t * text = node->Data; // level-2 1.001: STEERING-COUNT one copy of node->Data (Codex build12964 form): 1.001 reloads it
+					// through lea esi,[node+8] before each use (0x2d60/0x2d6e); the plain node->Data form (lp11) has those reloads but
+					// shifts counts in the 0x4e8 case (isd2 +5, lp12 hunk g14); re-gauge in the end phase
+					result = wcslen(text);
 					if (message != LB_GETTEXTLEN) {
 						if (wide) {
-							wcscpy((wchar_t *)lparam, node->Data);
+							wcscpy((wchar_t *)lparam, text);
 						} else {
-							WideToCharString((char *)lparam, node->Data, -1);
+							WideToCharString((char *)lparam, text, -1);
 						}
 					}
 				}
 				} else {
-					result = 0; // level-2 1.001: STEERING redundant store (result is already 0 here, lp8): together with the parent reuse in LB_SELITEMRANGE the node stays in result's register (no reload at 0x2d3a, R26). lp9: the code size 0x3730 is a compensation (insert-case wide reloads +10 bytes against this unsplit message web -11); the plain meastes `break` form is the structural witness (lp9 witness_w1_gettext.cpp, 0x3740). The former `break;` after this store was object-identical and is dropped (lp9).
+					break; // level-2 1.001: a NULL node leaves through the common break (meastes @326ef7b form)
 				}
 			}
 			if (result < 0) {
@@ -10083,7 +10093,8 @@ return 0;
 if (x >= 0 && y >= 0 && x < client.right && y < client.bottom) {wparam = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0);
         int count = SendMessageA(window, LB_GETCOUNT, 0, 0);
         row = y / (int)wparam + record->Position;
-    if (row < 0 || row > count - 1) goto list_column_error;}
+    if (row < 0 || row > count - 1) goto list_column_error; // level-2 1.001: STEERING share the negative return among invalid cell and column paths.
+}
 
 return row;
 }
@@ -10142,7 +10153,7 @@ Window_Proc_Table.getValue(item_window, text_proc);
 											if (item != -1 && item != 0) {
 												wcsncpy(text, ((ListItemData *)item)->text, 0x200);
 												text[0x200 - 1] = 0;
-												wcslen(text);
+												wcslen(text); // level-2 1.001: STEERING expanded Get_Item_Text return expression; native +0xb5a discards EAX after the bounded copy.
 											}
 										}
 									}

@@ -13,7 +13,7 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 
 | # | Function | RVA | Domain | Size | Diff |
 |---:|---|---|---|---:|---:|
-| 1 | OwnerDraw::List_Proc | 0x1ee640 | UI/network/platform | 14526 | isd2 90, size/frame/calls equal (valid Claude line, 2026-11-30) |
+| 1 | OwnerDraw::List_Proc | 0x1ee640 | UI/network/platform | 14526 | isd2 74, 10,503 positional bytes, size 14,544 (frame/calls equal; Codex build12964 + Claude lp11 combined by agent lp12, 2026-11-30) |
 | 3 | IsometricTileTypeClass::Draw_Tile | 0x12a490 | render | 6967 | 136 (count-type rest) |
 | 7 | Send_Statistics_Packet | 0x28e3f0 | UI/network/platform | 5051 | 2 (count-type, end phase) |
 | 13 | Create_Game_Channel | 0x339df0 | UI/network/platform | 2181 | 1 (count-type) |
