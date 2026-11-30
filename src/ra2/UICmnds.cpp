@@ -263,7 +263,7 @@ extern HouseClass * PlayerPtr;                  // 0xa1e0e4
 class ObjectTypeClass : public AbstractClass {
 public:
     virtual void Load_Theater_Art(int theater);
-    virtual bool Read_INI(CCINIClass & ini);
+    virtual bool Read_INI(CCINIClass const & ini);
     virtual bool Write_INI(CCINIClass & ini) const;
     virtual void Slot_027(); virtual void Slot_028(); virtual void Slot_029(); virtual void Slot_030();
     virtual void Slot_031(); virtual void Slot_032();
@@ -480,17 +480,17 @@ public:
     bool AllowAlliances;                        // +0x111d (name provisional)
 };
 extern RulesClass * Rule;                       // 0x821b88
-
+class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 class MessageListClass {
 public:
-    void * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
-        int style, int timeout, bool flag);     // 0x5b1980
+    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
+        TextPrintType style, int timeout, bool flag);     // 0x5b1980
 };
 extern MessageListClass SessionMessages;        // 0xa25fa0  (Session + 0x9d8)
-
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 class GScreenClass {
 public:
-    virtual void Flag_To_Redraw(int complete);  // 0x4e0030
+    virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
 };
 class MouseClass : public GScreenClass {
 public:
@@ -614,7 +614,7 @@ void Show_Command_Message(wchar_t const * text, int timeout = -1)
     if (PlayerPtr) {
         color = PlayerPtr->ColorScheme;
     }
-    SessionMessages.Add_Message(NULL, 0, text, color, 0x4046, timeout, true);
+    SessionMessages.Add_Message(NULL, 0, text, color, TextPrintType(0x4046), timeout, true);
 }
 
 // 0x2ea910
@@ -828,7 +828,7 @@ void Center_Team_Command(int team)
         }
     }
     Map.Func_49E0E0();
-    Map.Flag_To_Redraw(true);
+    Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
     AllowVoice = true;
 }
 
@@ -1301,7 +1301,7 @@ void Type_Select_Key_Up()
         TypeSelectDown = false;
         if (abs((int)(timeGetTime() - TypeSelectTime)) <= 500) {
             Type_Select_Command();
-            Map.Flag_To_Redraw(true);
+            Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
         }
     }
 }

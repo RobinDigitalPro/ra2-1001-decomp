@@ -14,7 +14,7 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 void Strtrim(char * buffer);                    // 0x6e41d0 (removes leading/trailing blanks, provisional)
 void Wcstrim(wchar_t * buffer);                 // 0x6e4240 (wide version, provisional)
 
@@ -24,7 +24,7 @@ namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
 namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
 namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
-void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs (meaning unknown)
+void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog runs (name: m85 init.cpp)
 
 extern HWND MainWindow;                         // 0xb0de50 (name provisional)
 extern char NullString[];                       // 0x8248a4 (.bss), shared empty string (name provisional)
@@ -171,7 +171,7 @@ bool PhoneBookDialogClass::Process()
             if (OwnerDraw::Dialog_Message_Handler() == true) {
                 break;
             }
-            Call_Back_5168E0(false);
+            Title_Screen_Restore(false);
         }
         OwnerDraw::End_Dialog(Dialog);
         if (Changed == true) {
@@ -471,7 +471,7 @@ bool PhoneEntryDialogClass::Process(PhoneEntryClass * entry)
             if (OwnerDraw::Dialog_Message_Handler() == true) {
                 break;
             }
-            Call_Back_5168E0(false);
+            Title_Screen_Restore(false);
         }
         OwnerDraw::End_Dialog(Dialog);
     }
@@ -569,13 +569,13 @@ void PhoneEntryDialogClass::Save_Controls()
             wcscpy(Entry->Name, StringTable::LoadString("TXT_NONAME", NULL, __FILE__, __LINE__));
         }
     }
-    Debug_Printf("Name: %ls\n", Entry->Name);
+    DebugString("Name: %ls\n", Entry->Name);
 
     HWND number = GetDlgItem(Dialog, IDC_PHONE_ENTRY_NUMBER);
     if (number) {
         SendMessageA(number, WWM_GET_TEXT, PhoneEntryClass::PHONE_MAX_NUM, (LPARAM)Entry->Number);
     }
-    Debug_Printf("Number: %s\n", Entry->Number);
+    DebugString("Number: %s\n", Entry->Number);
 
     bool custom = false;
     HWND button = GetDlgItem(Dialog, IDC_PHONE_CUSTOM);
@@ -593,7 +593,7 @@ void PhoneEntryDialogClass::Save_Controls()
         Entry->Settings.CallWaitStringIndex = CALL_WAIT_CUSTOM;
         Entry->Settings.CallWaitString[0] = 0;
     }
-    Debug_Printf("Settings: Port %d, Baud %d\n", Entry->Settings.Port, Entry->Settings.Baud);
+    DebugString("Settings: Port %d, Baud %d\n", Entry->Settings.Port, Entry->Settings.Baud);
 }
 
 void PhoneEntryDialogClass::Init_Controls()

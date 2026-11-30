@@ -26,8 +26,8 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
-void Speak(char const * name, int arg2 = -1, int arg3 = -1);  // 0x70a700 (see Super.CPP)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void Queue_Speech(char const * name, int arg2 = -1, int arg3 = -1);  // 0x70a700 (see Super.CPP)
 int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names provisional, as in Options.CPP)
 char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0
 wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20
@@ -181,11 +181,11 @@ public:
     int Type;                                   // +0x0000
 };
 extern SessionClass Session;                    // 0xa255c8
-
+class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 class MessageListClass {
 public:
-    void * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
-        int style, int timeout, bool flag);     // 0x5b1980
+    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
+        TextPrintType style, int timeout, bool flag);     // 0x5b1980
     char Unknown00[0x19];
     bool IsEditing;                             // +0x19, a message is being typed (provisional)
 };
@@ -290,13 +290,13 @@ public:
 };
 extern TacticalClass * TacticalMap;             // 0x821cac
 
-void Unselect_All();                            // 0x482960 (Conquer.CPP Clear_Object_List_482960)
+void Unselect_All();                            // 0x482960 (Conquer.CPP)
 
 // Bitmap font (RTTI .?AVBitFont@@, see LdPrgMgr.cpp).
 class BitFont {
 public:
     virtual ~BitFont();
-    int Get_Text_Size(wchar_t const * text, int * width, int * height, int max_width);  // 0x431370
+    bool Text_Dimensions(wchar_t const * text, int * width, int * height, int max_width);  // 0x431370
     bool Set_Wrap(bool wrap);                   // 0x431310 (+0x41, provisional)
     void Set_Clip(RECT const * rect);           // 0x431320 (+0x30..0x3c)
     unsigned short Set_Color(unsigned short color);   // 0x4312f0 (+0x24)
@@ -402,7 +402,7 @@ void BeaconClass::Draw(Surface * surface, RectangleStruct window)
             BitFont * font = TextFont;
             int width = 0;
             int height = 0;
-            font->Get_Text_Size(text, &width, &height, 200);
+            font->Text_Dimensions(text, &width, &height, 200);
             RectangleStruct box(pixel.X - width / 2 - 4, pixel.Y + 32, width + 8, height + 8);
             RGBClass rgb = scheme->BaseColor.To_RGB();
             RectangleStruct clip = Intersect(box, window);
@@ -527,7 +527,7 @@ void BeaconManagerClass::Init()
         BeaconHeight = BeaconShape->Height;
         BeaconFrames = BeaconShape->Count;
     } else {
-        Debug_Printf("Failed to load BeaconArt");
+        DebugString("Failed to load BeaconArt");
     }
 
     RawFileClass radarfile("RDRBEACN.SHP");
@@ -541,7 +541,7 @@ void BeaconManagerClass::Init()
         RadarFrames = RadarBeaconShape->Count;
         BlinkRate = RadarFrames * 4;
     } else {
-        Debug_Printf("Failed to load RadarBeaconArt");
+        DebugString("Failed to load RadarBeaconArt");
     }
 }
 
@@ -596,9 +596,9 @@ void BeaconManagerClass::Place(int owner, CoordStruct coord, int slot)
     if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH) {
         if (owner == PlayerPtr->ArrayIndex) {
 #line 810 "C:\\RA2\\Beacon.CPP"
-            SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP1", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, 0x4046, 225, false);
-            SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP2", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, 0x4046, 225, false);
-            Speak("EVA_BeaconPlaced");
+            SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP1", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, TextPrintType(0x4046), 225, false);
+            SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP2", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, TextPrintType(0x4046), 225, false);
+            Queue_Speech("EVA_BeaconPlaced");
             Play_Sound(Rule->BeaconSound, 1.0f, 0x2000, 0);
             GlobalPacketType packet;
             packet.Command = NET_BEACON_PLACE;
@@ -609,12 +609,12 @@ void BeaconManagerClass::Place(int owner, CoordStruct coord, int slot)
             packet.Location.B = slot;
             packet.Location.A = owner;
             for (int index = 1; index < SessionPlayers.ActiveCount; index++) {
-                Debug_Printf("Sending beacon placement to %s\n", SessionPlayers[index]->Name);
+                DebugString("Sending beacon placement to %s\n", SessionPlayers[index]->Name);
                 Ipx.Send_Global_Message(&packet, 0x3d, 1, &SessionPlayers[index]->Address);
             }
         } else if (beacon->Is_Visible()) {
             Radar_Event(1, Coord_Cell(coord));
-            Speak("EVA_BeaconDetected");
+            Queue_Speech("EVA_BeaconDetected");
         }
     }
 }
@@ -727,7 +727,7 @@ void BeaconManagerClass::Delete(int owner, int slot)
                         packet.Location.A = house;
                         packet.Location.B = index;
                         for (int player = 1; player < SessionPlayers.ActiveCount; player++) {
-                            Debug_Printf("Sending beacon delete to %s\n", SessionPlayers[player]->Name);
+                            DebugString("Sending beacon delete to %s\n", SessionPlayers[player]->Name);
                             Ipx.Send_Global_Message(&packet, 0x3d, 1, &SessionPlayers[player]->Address);
                         }
                     }
@@ -769,7 +769,7 @@ void BeaconManagerClass::Set_Text(wchar_t const * text, int owner, int slot, boo
                 }
                 if (packet.Raw.B != -1) {
                     for (int player = 1; player < SessionPlayers.ActiveCount; player++) {
-                        Debug_Printf("Sending beacon text to %s\n", SessionPlayers[player]->Name);
+                        DebugString("Sending beacon text to %s\n", SessionPlayers[player]->Name);
                         Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &SessionPlayers[player]->Address);
                     }
                 }

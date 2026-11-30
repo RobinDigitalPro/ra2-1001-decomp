@@ -102,7 +102,7 @@ public:
 extern SwizzleManagerClass SwizzleManager;
 
 // Sound effect / EVA speech by name (0x70a700, __fastcall, three arguments).
-void Speak(char const * name, int arg2 = -1, int arg3 = -1);
+void Queue_Speech(char const * name, int arg2 = -1, int arg3 = -1);
 bool Func_51F170();                             // 0x51f170, meaning unknown (checked before a lightning storm)
 void Func_520130();                             // 0x520130, meaning unknown (player message)
 
@@ -895,7 +895,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
             }
         }
         if (!MuteSWLaunches) {
-            Speak("EVA_ChronosphereActivated", -1, -1);
+            Queue_Speech("EVA_ChronosphereActivated", -1, -1);
         }
         if (player) {
             SuperTargetMode = -1;
@@ -909,7 +909,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
         if (IsReady) {
             Start_Lightning_Storm(Rule->LightningStormDuration, Rule->LightningDeferment, cell, House);
             if (!MuteSWLaunches) {
-                Speak("EVA_LightningStormCreated", -1, -1);
+                Queue_Speech("EVA_LightningStormCreated", -1, -1);
             }
             if (player) {
                 SuperTargetMode = -1;
@@ -929,7 +929,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
                 }
             }
             if (!MuteSWLaunches) {
-                Speak("EVA_IronCurtainActivated", -1, -1);
+                Queue_Speech("EVA_IronCurtainActivated", -1, -1);
             }
 
             for (int index = 0; index < 9; index++) {
@@ -1043,7 +1043,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
                     velocity.Z = Place_Sin(1.5707483884323126) * -100.0;
                     bullet->Launch(launch, velocity);
                     if (!MuteSWLaunches) {
-                        Speak("EVA_NuclearMissileLaunched", -1, -1);
+                        Queue_Speech("EVA_NuclearMissileLaunched", -1, -1);
                     }
                     Voc_Static_Add(Rule->DigSound, sound, 0);
                 }
@@ -1069,7 +1069,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
                         site->SuperWeaponFired = Class->Type;
                         Voc_Static_Add(Rule->DigSound, sound, 0);
                         if (!MuteSWLaunches) {
-                            Speak("EVA_NuclearMissileLaunched", -1, -1);
+                            Queue_Speech("EVA_NuclearMissileLaunched", -1, -1);
                         }
                     }
                     break;
@@ -1227,20 +1227,20 @@ bool SuperClass::AI(bool player)
         if (player) {
             switch (Class->Type) {
                 case SUPER_NUKE:
-                    Speak("EVA_NuclearMissileReady");
+                    Queue_Speech("EVA_NuclearMissileReady");
                     break;
                 case SUPER_IRON_CURTAIN:
-                    Speak("EVA_IronCurtainReady");
+                    Queue_Speech("EVA_IronCurtainReady");
                     break;
                 case SUPER_LIGHTNING_STORM:
-                    Speak("EVA_LightningStormReady");
+                    Queue_Speech("EVA_LightningStormReady");
                     break;
                 case SUPER_CHRONOSPHERE:
-                    Speak("EVA_ChronosphereReady");
+                    Queue_Speech("EVA_ChronosphereReady");
                     break;
                 case SUPER_PARADROP:
                 case SUPER_AMERICAN_PARADROP:
-                    Speak("EVA_ReinforcementsReady");
+                    Queue_Speech("EVA_ReinforcementsReady");
                     break;
             }
         }
@@ -1294,20 +1294,20 @@ void SuperClass::Forced_Charge(bool announce)
         if (announce) {
             switch (Class->Type) {
                 case SUPER_NUKE:
-                    Speak("EVA_NuclearMissileReady");
+                    Queue_Speech("EVA_NuclearMissileReady");
                     break;
                 case SUPER_IRON_CURTAIN:
-                    Speak("EVA_IronCurtainReady");
+                    Queue_Speech("EVA_IronCurtainReady");
                     break;
                 case SUPER_LIGHTNING_STORM:
-                    Speak("EVA_LightningStormReady");
+                    Queue_Speech("EVA_LightningStormReady");
                     break;
                 case SUPER_CHRONOSPHERE:
-                    Speak("EVA_ChronosphereReady");
+                    Queue_Speech("EVA_ChronosphereReady");
                     break;
                 case SUPER_PARADROP:
                 case SUPER_AMERICAN_PARADROP:
-                    Speak("EVA_ReinforcementsReady");
+                    Queue_Speech("EVA_ReinforcementsReady");
                     break;
             }
         }

@@ -111,11 +111,11 @@ private:
     int UnitCount;
     int InNetworkFormat;
 };
-
+enum ThemeType {};                              // m85 theme.h (values passed as numbers)
 class ThemeClass {
 public:
-    int From_Name(char const * name);
-    void Play_Song(int index);
+    ThemeType From_Name(char const * name) const;
+    int Play_Song(ThemeType index);
 };
 extern ThemeClass Theme;
 

@@ -13,7 +13,7 @@ static RectangleStruct const RECT_NONE(0, 0, 0, 0);    // 0x8390d0, initializer 
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 enum SourceType { SOURCE_NONE = -1, SOURCE_FIRST = 0, SOURCE_COUNT = 5 };
 enum TheaterType { THEATER_NONE = -1, THEATER_FIRST = 0, THEATER_COUNT = 3 };
@@ -198,7 +198,7 @@ extern ModemGameType SessionModemGameToPlay;    // 0xa27e64  (Session + 0x289c),
 class NullModemClass {
 public:
     int Get_Message(void * buf, int * buflen);  // 0x5c8cc0
-    int Service();                              // 0x5c8cf0
+    virtual int Service();                              // 0x5c8cf0 (virtual: claim in NullMgr.CPP)
 };
 extern NullModemClass NullModem;                // 0xa28668
 
@@ -331,11 +331,11 @@ extern bool SessionFlag1E87;                    // 0xa2744f  (Session + 0x1e87, 
 extern wchar_t SessionLastMessage[];            // 0xa27450  (Session + 0x1e88, meaning provisional)
 extern DynamicVectorClass<NodeNameType *> SessionPlayers;  // 0xa27da8 (Session + 0x27e0)
 extern bool SessionHostMigration;               // 0xa27ed4  (Session + 0x290c, meaning provisional)
-
+class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 class MessageListClass {
 public:
-    void * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
-        int style, int timeout, bool flag);     // 0x5b1980
+    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
+        TextPrintType style, int timeout, bool flag);     // 0x5b1980
 };
 extern MessageListClass SessionMessages;        // 0xa25fa0  (Session + 0x9d8)
 
@@ -354,10 +354,10 @@ public:
     double MessageDelay;                        // +0x1128, minutes
 };
 extern RulesClass * Rule;                       // 0x821b88
-
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 class GScreenClass {
 public:
-    virtual void Flag_To_Redraw(int complete);  // 0x4e0030
+    virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
 };
 class MouseClass : public GScreenClass {
 public:
@@ -534,7 +534,7 @@ void Func_68F7D0();                             // 0x68f7d0 (meaning unknown)
 void Func_6E81A0();                             // 0x6e81a0 (meaning unknown)
 void Func_5C7120();                             // 0x5c7120 (modem game end, meaning provisional)
 void Func_5B6730();                             // 0x5b6730 (IPX game end, meaning provisional)
-void Call_Back_5168E0(bool flag);               // 0x5168e0 (see GameDlg.CPP)
+void Title_Screen_Restore(bool flag);               // 0x5168e0 (see GameDlg.CPP)
 
 // ---- end of local declarations ----
 
@@ -695,8 +695,8 @@ void Main_Game()
         mov ExceptionReturnAddress, eax
     }
 ExceptionReturn:
-    Debug_Printf("ExceptionReturnStack = %08X\n", ExceptionReturnStack);
-    Debug_Printf("ExceptionReturnAddress = %08X\n", ExceptionReturnAddress);
+    DebugString("ExceptionReturnStack = %08X\n", ExceptionReturnStack);
+    DebugString("ExceptionReturnAddress = %08X\n", ExceptionReturnAddress);
 
     while (Select_Game(fade)) {
         Global_A283C4 = 0;
@@ -740,13 +740,13 @@ ExceptionReturn:
         Session.Leave_Game();
         Flag_A28944 = false;
         Flag_A27FD0 = false;
-        Debug_Printf("Game loop finished. Average FPS = %d\n", Average_FPS());
+        DebugString("Game loop finished. Average FPS = %d\n", Average_FPS());
         Write_MPStats();
 
         if (!Flag_7B8F98) {
             Fade_Palette_To(Palette_81F850, 30, NULL);
         }
-        Call_Back_5168E0(true);
+        Title_Screen_Restore(true);
 
         if (SessionRecord.IsRecording || SessionRecord.IsPlayback) {
             SessionRecordFile.Close();
@@ -858,7 +858,7 @@ void Process_Global_Packets()
                 case NET_IM_STILL_HERE: {
                     for (int index = 0; index < Ipx.Num_Connections(); index++) {
                         if (Ipx.Connection_ID(index) == SessionGPacket.ID) {
-                            Debug_Printf("Got NET_IM_STILL_HERE packet from %s\n",
+                            DebugString("Got NET_IM_STILL_HERE packet from %s\n",
                                 Wide_To_Narrow(Ipx.Connection_Name(SessionGPacket.ID)));
                             Func_61AE90(index);
                             break;
@@ -900,10 +900,10 @@ void Process_Global_Packets()
                         break;
                     }
                     SessionMessages.Add_Message(Narrow_To_Wide(SessionGPacket.Name), SessionGPacket.Message.ID,
-                        SessionGPacket.Message.Text, Session.Color_Index_To_Scheme(SessionGPacket.Message.ID), 0x4046,
+                        SessionGPacket.Message.Text, Session.Color_Index_To_Scheme(SessionGPacket.Message.ID), TextPrintType(0x4046),
                         Rule->MessageDelay * 900.0, false);
                     Sound_Effect_708970(Rule->IncomingMessage, 0x2000, 1.0f, 0);
-                    Map.Flag_To_Redraw(2);
+                    Map.Flag_To_Redraw(GS_REDRAW_ALL);
                     wcscpy(SessionLastMessage, SessionGPacket.Message.Text);
                     break;
 
@@ -1004,7 +1004,7 @@ FacingType KN_To_Facing(int input)
     return FACING_NONE;
 }
 
-void Clear_Object_List_482960()
+void Unselect_All()                 // 0x482960 (Westwood RA1 conquer.cpp / m85 conquer.h name)
 {
     while (ObjectList_A288A0.ActiveCount) {
         ObjectList_A288A0[0]->Remove_This();
@@ -1040,28 +1040,28 @@ typedef bool (__stdcall * GetDiskFreeSpaceExType)(char const * dir, ULARGE_INTEG
 
 unsigned Disk_Space_Available()
 {
-    Debug_Printf("Checking available disk space\n");
+    DebugString("Checking available disk space\n");
 
     HMODULE kernel = GetModuleHandleA("KERNEL32.DLL");
     if (kernel != NULL) {
         GetDiskFreeSpaceExType get_free = (GetDiskFreeSpaceExType)GetProcAddress(kernel, "GetDiskFreeSpaceExA");
         if (get_free != NULL) {
-            Debug_Printf("Using GetDiskFreeSpaceEx\n");
+            DebugString("Using GetDiskFreeSpaceEx\n");
             ULARGE_INTEGER avail;
             ULARGE_INTEGER total;
             ULARGE_INTEGER free;
             if (!get_free(NULL, &avail, &total, &free)) {
-                Debug_Printf("GetDiskFreeSpaceEx failed with error code %d - %s\n", GetLastError(), NULL);
+                DebugString("GetDiskFreeSpaceEx failed with error code %d - %s\n", GetLastError(), NULL);
             } else {
                 unsigned kbytes = (unsigned)(((int)avail.HighPart * 4294967296.0 + (int)avail.LowPart) / 1024.0);
-                Debug_Printf("Free disk space is %d Mb\n", kbytes >> 10);
+                DebugString("Free disk space is %d Mb\n", kbytes >> 10);
                 return kbytes;
             }
         } else {
-            Debug_Printf("GetProcAddress failed with error code %d - %s\n", GetLastError(), NULL);
+            DebugString("GetProcAddress failed with error code %d - %s\n", GetLastError(), NULL);
         }
     } else {
-        Debug_Printf("Failed to get module handle for KERNEL32.DLL\n");
+        DebugString("Failed to get module handle for KERNEL32.DLL\n");
     }
 
     DWORD sectors_per_cluster;
@@ -1070,7 +1070,7 @@ unsigned Disk_Space_Available()
     DWORD total_clusters;
     if (GetDiskFreeSpaceA(NULL, &sectors_per_cluster, &bytes_per_sector, &free_clusters, &total_clusters)) {
         unsigned kbytes = ((sectors_per_cluster * bytes_per_sector) >> 10) * free_clusters;
-        Debug_Printf("Free disk space is %d Mb\n", kbytes >> 10);
+        DebugString("Free disk space is %d Mb\n", kbytes >> 10);
         return kbytes;
     }
     return 0;

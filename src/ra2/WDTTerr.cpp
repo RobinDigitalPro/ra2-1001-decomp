@@ -151,7 +151,7 @@ public:
 
 class Buffer {
 public:
-    Buffer(void * buffer = NULL, long size = 0);   // 0x438140
+    Buffer(void * buffer = NULL, int size = 0);   // 0x438140
     ~Buffer();                                     // 0x438290
 private:
     void * BufferPtr;

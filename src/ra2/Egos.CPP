@@ -215,9 +215,9 @@ template<class T> inline int DynamicVectorClass<T>::Delete(int index)
 // Colour schemes (RTTI vector element type "ColorScheme").
 class ColorScheme {
 public:
-    static ColorScheme * Find(char const * name, int shades);  // 0x65ace0
+    // 0x65ace0 Fetch_Scheme_By_Name (a free function in m85 scheme.cpp) is declared after the class
 };
-
+ColorScheme * Fetch_Scheme_By_Name(char const * name, int shades);    // 0x65ace0
 // Variadic text printer (cdecl, 0x497920; vsprintf of text and the extra arguments).
 Point2D __cdecl Fancy_Text_Print(char const * text, Surface * surface, RectangleStruct const & rect,
     Point2D const & xy, ColorScheme * fore, unsigned back, int flags, ...);
@@ -284,12 +284,12 @@ public:
     void Clear();                           // 0x530c50
 };
 extern WWKeyboardClass * Keyboard;          // 0x81a7a8
-
+enum ThemeType {};                              // m85 theme.h (values passed as numbers)
 class ThemeClass {
 public:
-    void Queue_Song(int theme);             // 0x6dd0e0
+    void Queue_Song(ThemeType theme);             // 0x6dd0e0
     void Stop(bool fade = false);           // 0x6dd460
-    int From_Name(char const * name);       // 0x6dd7d0
+    ThemeType From_Name(char const * name) const;       // 0x6dd7d0
 };
 extern ThemeClass Theme;                    // 0xa1e0a8
 
@@ -304,7 +304,7 @@ extern OptionsClass Options;                // 0xa28758
 
 class SystemTimerClass {
 public:
-    long operator()() const;                // 0x68fad0
+    int operator()() const;                // 0x68fad0
 };
 
 template<class T>
@@ -523,7 +523,7 @@ void Show_Who_Was_Responsible()
 
         MessageColorName = "Green";
         Point2D point(0, 0);
-        Fancy_Text_Print(" ", LogicalSurface, LogicalSurface->Get_Rect(), point, ColorScheme::Find("LightGold", 1), 0, 0x148);
+        Fancy_Text_Print(" ", LogicalSurface, LogicalSurface->Get_Rect(), point, Fetch_Scheme_By_Name("LightGold", 1), 0, 0x148);
 
         int remaining = file.Size();
         int row = 0;

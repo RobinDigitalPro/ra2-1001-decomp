@@ -37,8 +37,8 @@ namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
 namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
 namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
-void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs outside a game (meaning unknown)
-void Func_514F50(int a, bool b);        // 0x514f50 (provisional, see CampScor.cpp)
+void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog runs outside a game (name: m85 init.cpp)
+class Surface; void Darken_Surface(Surface * surface, bool flag);        // 0x514f50 (m85 init.cpp)
 
 // Owner-draw control registry (see GDlgSupp.cpp, Set_Control_Image 0x5da440): true when the
 // control window has a registered owner-draw entry (hash table at 0xa5b1a0). Provisional.
@@ -759,7 +759,7 @@ bool Skirmish_Dialog()
             if (OwnerDraw::Dialog_Message_Handler() == true) {
                 break;
             }
-            Call_Back_5168E0(false);
+            Title_Screen_Restore(false);
         }
         OwnerDraw::End_Dialog(dialog);
         SkirmishDialog = NULL;
@@ -771,7 +771,7 @@ bool Skirmish_Dialog()
     }
     Session.Write_MultiPlayer_Settings();
     if (result == IDC_BACK) {
-        Func_514F50(0, true);
+        Darken_Surface(NULL, true);
     }
     if (result == IDC_START_GAME) {
         return true;

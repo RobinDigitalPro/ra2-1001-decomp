@@ -24,7 +24,7 @@
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names provisional)
-void Speak(char const * name, int arg2 = -1, int arg3 = -1);  // 0x70a700 (see Super.CPP)
+void Queue_Speech(char const * name, int arg2 = -1, int arg3 = -1);  // 0x70a700 (see Super.CPP)
 void Sound_Effect(int voc, CoordStruct const & coord, int arg = 0);  // 0x708a20 (name provisional)
 int Pixel_To_Lepton(int pixel);                 // 0x697ff0 (name provisional)
 extern int Frame;                               // 0xa2896c, game frame counter
@@ -55,7 +55,7 @@ public:
 // Pointer swizzling while loading (object 0xaa5370); see Super.CPP.
 class SwizzleManagerClass {
 public:
-    HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170
+    virtual HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170 (virtual: m85 swizzle.cpp)
 };
 extern SwizzleManagerClass SwizzleManager;
 
@@ -99,11 +99,11 @@ public:
     int Field2B0;                               // +0x2b0 (0xa25878), meaning unknown
 };
 extern SessionClass Session;                    // 0xa255c8
-
+class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 class MessageListClass {
 public:
-    void * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
-        int style, int timeout, bool flag);     // 0x5b1980
+    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
+        TextPrintType style, int timeout, bool flag);     // 0x5b1980
 };
 extern MessageListClass SessionMessages;        // 0xa25fa0 (Session + 0x9d8)
 
@@ -118,7 +118,7 @@ class CCINIClass;
 class ObjectTypeClass : public AbstractClass {
 public:
     virtual void Load_Theater_Art(int theater);
-    virtual bool Read_INI(CCINIClass & ini);
+    virtual bool Read_INI(CCINIClass const & ini);
     virtual bool Write_INI(CCINIClass & ini) const;
     virtual void Slot_027(); virtual void Slot_028(); virtual void Slot_029(); virtual void Slot_030();
     virtual void Slot_031(); virtual void Slot_032(); virtual void Slot_033(); virtual void Slot_034();
@@ -190,10 +190,10 @@ inline CellStruct Coord_Cell(CoordStruct const & coord)
 {
     return CellStruct((short)(coord.X / 256), (short)(coord.Y / 256));
 }
-
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 class GScreenClass {
 public:
-    virtual void Flag_To_Redraw(int complete);  // 0x4e0030
+    virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
 };
 class MapClass : public GScreenClass {
 public:
@@ -514,9 +514,9 @@ void LightningStormClass::Start(int duration, int deferment, CellStruct cell, Ho
         }
         Play_Sound(Rule->StormSound, 1.0f, 0x2000, 0);
 #line 462 "C:\\RA2\\Ion.cpp"
-        SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_LIGHTNING_STORM", NULL, __FILE__, __LINE__), color, 0x4046, 0x96, false);
+        SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_LIGHTNING_STORM", NULL, __FILE__, __LINE__), color, TextPrintType(0x4046), 0x96, false);
     }
-    Map.Flag_To_Redraw(1);
+    Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
 }
 
 // 0x11f0f0
@@ -537,7 +537,7 @@ void LightningStormClass::Stop()
         if (FlashStatus != 1) {
             Scen->CurrentAmbient = Scen->NormalAmbient;
             Adjust_Tints(-1, -1, -1, false);
-            Map.Flag_To_Redraw(1);
+            Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
         }
     }
 }
@@ -657,7 +657,7 @@ void LightningStormClass::AI()
                 Scen->CurrentAmbient = Scen->NormalAmbient;
                 Adjust_Tints(-1, -1, -1, false);
             }
-            Map.Flag_To_Redraw(1);
+            Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
         }
     } else if (FlashStatus == 2) {
         if (FlashDuration != -1 && FlashStart + FlashDuration < Frame) {
@@ -744,9 +744,9 @@ void LightningStormClass::AI()
                 if (PlayerPtr) {
                     color = PlayerPtr->ColorScheme;
                 }
-                Speak("EVA_LightningStormCreated");
+                Queue_Speech("EVA_LightningStormCreated");
 #line 901 "C:\\RA2\\Ion.cpp"
-                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_LIGHTNING_STORM_APPROACHING", NULL, __FILE__, __LINE__), color, 0x46, 0x96, false);
+                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_LIGHTNING_STORM_APPROACHING", NULL, __FILE__, __LINE__), color, TextPrintType(0x46), 0x96, false);
             }
         }
     }
@@ -774,7 +774,7 @@ void LightningStormClass::Flash_Start()
     Scen->AmbientTimer = 1;
     Scen->CurrentAmbient = Scen->NukeAmbient;
     Adjust_Tints(Scen->NukeRed * 1000 / 100, Scen->NukeGreen * 1000 / 100, Scen->NukeBlue * 1000 / 100, true);
-    Map.Flag_To_Redraw(1);
+    Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
 }
 
 // 0x11fec0
@@ -790,7 +790,7 @@ void LightningStormClass::Flash_Fade()
         Scen->CurrentAmbient = Scen->NormalAmbient;
         Adjust_Tints(-1, -1, -1, false);
     }
-    Map.Flag_To_Redraw(1);
+    Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
 }
 
 // 0x11ffc0
@@ -832,5 +832,5 @@ void LightningStormClass::Print_Message()
     if (PlayerPtr) {
         color = PlayerPtr->ColorScheme;
     }
-    SessionMessages.Add_Message(NULL, 0, text, color, 0x4046, 0x96, false);
+    SessionMessages.Add_Message(NULL, 0, text, color, TextPrintType(0x4046), 0x96, false);
 }

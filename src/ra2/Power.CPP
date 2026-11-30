@@ -18,7 +18,7 @@
 // Timer source returning timeGetTime() >> 4 (0x68fad0); see MPScore.cpp.
 class SystemTimerClass {
 public:
-    long operator()() const;                // 0x68fad0
+    int operator()() const;                // 0x68fad0
 };
 
 // Count-down timer (three dwords: start, timer source, delay). Started == -1 means stopped.
@@ -57,7 +57,7 @@ void CC_Draw_Shape(Surface * surface, ConvertClass * convert, void const * shape
 
 // Mix file / disk file loader (0x495050): returns the data and sets allocated when it was read
 // from disk into a new buffer. Name provisional.
-void * Load_File_Data(char const * filename, bool & allocated);
+void * Load_Alloc_Data(char const * filename, bool & allocated);
 
 // Tool tips (RTTI .?AVToolTipManager@@, .?AVCCToolTip@@); only the two methods used here.
 struct ToolTip {
@@ -130,7 +130,7 @@ extern bool Flag_AA488C;                    // 0xaa488c, set when the power bar 
 struct __declspec(novtable) IGameMap : IUnknown {
     virtual HRESULT __stdcall Virtual_03(int arg) = 0;
 };
-
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 // RTTI .?AVGScreenClass@@, vtable 0x78dc3c (22 slots). Names follow the Westwood screen classes
 // where the slot is evidenced (debug strings or use); the rest are placeholders.
 class GScreenClass : public IGameMap {
@@ -148,7 +148,7 @@ public:
     virtual void Virtual_11(int arg);                                       // slot 11: 0x4e0130
     virtual void Virtual_12(int arg);                                       // slot 12: 0x4e0150
     virtual void Virtual_13(int arg);                                       // slot 13: 0x4e0190
-    virtual void Flag_To_Redraw(int complete);                              // slot 14: 0x4e0030
+    virtual void Flag_To_Redraw(GScreenRedrawFlags flags);                              // slot 14: 0x4e0030
     virtual void Virtual_15();                                              // slot 15: 0x4e01c0
     virtual void Draw_It(bool complete);                                    // slot 16
     virtual void Virtual_17();                                              // slot 17: 0x4e02e0
@@ -323,7 +323,7 @@ void PowerClass::One_Time()
 void PowerClass::Init_For_House()
 {
     RadarClass::Init_For_House();
-    PowerShape = Load_File_Data("POWERP.SHP", PowerShapeAllocated);
+    PowerShape = Load_Alloc_Data("POWERP.SHP", PowerShapeAllocated);
 }
 
 void PowerClass::Free_Shapes()
@@ -446,14 +446,14 @@ void PowerClass::AI(int & input, Point2D const & xy)
             IsToRedraw = true;
             FlashCount--;
             Map.IsToRedraw = true;
-            Map.Flag_To_Redraw(false);
+            Map.Flag_To_Redraw(GS_REDRAW_DIRTY);
             FlashTimer = 3;
         }
 
         if (PlayerPtr->Power_Drain() != RecordedDrain || PlayerPtr->Power_Output() != RecordedOutput || IsAnimating) {
             IsToRedraw = true;
             Map.IsToRedraw = true;
-            Map.Flag_To_Redraw(false);
+            Map.Flag_To_Redraw(GS_REDRAW_DIRTY);
 
             if (PlayerPtr->Power_Drain() != RecordedDrain || PlayerPtr->Power_Output() != RecordedOutput) {
                 IsAnimating = true;

@@ -46,8 +46,8 @@ class MultiplayerTeam {
 public:
     MultiplayerTeam(WideWstring const & name, int id);   // 0x5b63b0
     virtual ~MultiplayerTeam();                              // 0x5b63e0
-    virtual bool Is_Valid_Index(int index);                  // slot 1: 0x5b63f0
-    virtual bool Can_Join(int index);                        // slot 2: 0x5b6410
+    virtual bool IsTeamIncluded(int index);                  // slot 1: 0x5b63f0
+    virtual bool SetPlayerTeam(int index);                        // slot 2: 0x5b6410
 
     WideWstring Name;   // +0x04
     int ID;                 // +0x08
@@ -168,8 +168,8 @@ public:
 class MultiplayerBattleTeam : public MultiplayerTeam {
 public:
     MultiplayerBattleTeam(WideWstring const & name, int id);    // 0x59f2f0
-    virtual bool Is_Valid_Index(int index);                 // 0x59f370
-    virtual bool Can_Join(int index);                       // 0x59f390
+    virtual bool IsTeamIncluded(int index);                 // 0x59f370
+    virtual bool SetPlayerTeam(int index);                       // 0x59f390
 };
 
 MultiplayerTeam * Create_Battle_Team(int index);    // 0x59f310 (name provisional, as in Multiplayer.cpp)
@@ -202,12 +202,12 @@ MultiplayerTeam * Create_Battle_Team(int index)
     return new MultiplayerBattleTeam(WideWstring_FromInt(index), index);
 }
 
-bool MultiplayerBattleTeam::Is_Valid_Index(int index)
+bool MultiplayerBattleTeam::IsTeamIncluded(int index)
 {
-    return MultiplayerTeam::Is_Valid_Index(index) ? true : false;
+    return MultiplayerTeam::IsTeamIncluded(index) ? true : false;
 }
 
-bool MultiplayerBattleTeam::Can_Join(int index)
+bool MultiplayerBattleTeam::SetPlayerTeam(int index)
 {
-    return MultiplayerTeam::Can_Join(index) ? true : false;
+    return MultiplayerTeam::SetPlayerTeam(index) ? true : false;
 }

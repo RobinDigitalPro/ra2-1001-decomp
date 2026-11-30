@@ -24,7 +24,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Dialog support (see also NullDlg.CPP / GameDlg.CPP).
 namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
@@ -32,7 +32,7 @@ namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
 namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
 namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
-void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs (meaning unknown)
+void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog runs (name: m85 init.cpp)
 
 // Returns the index of the first combo box item from 'start' on whose item data equals 'data',
 // or -1 (CB_GETCOUNT / CB_GETITEMDATA loop). Name provisional.
@@ -185,7 +185,7 @@ bool SerialSettingsDialogClass::Process(SerialSettingsType * settings)
             if (OwnerDraw::Dialog_Message_Handler() == true) {
                 break;
             }
-            Call_Back_5168E0(false);
+            Title_Screen_Restore(false);
         }
         OwnerDraw::End_Dialog(Dialog);
         if (Result == RESULT_OK) {
@@ -341,7 +341,7 @@ BOOL CALLBACK SerialSettingsDialogClass::Dialog_Proc(HWND dialog, UINT message, 
 
 bool SerialSettingsDialogClass::Read_Settings()
 {
-    Debug_Printf("Reading serial settings dialog\n");
+    DebugString("Reading serial settings dialog\n");
 
     HWND item = GetDlgItem(Dialog, IDC_PORT);
     if (item) {
@@ -385,8 +385,8 @@ bool SerialSettingsDialogClass::Read_Settings()
         }
     }
 
-    Debug_Printf("Port: %lx\n", Settings.Port);
-    Debug_Printf("Modem: %s\n", Settings.ModemName);
+    DebugString("Port: %lx\n", Settings.Port);
+    DebugString("Modem: %s\n", Settings.ModemName);
 
     item = GetDlgItem(Dialog, IDC_BAUD);
     if (item) {
@@ -394,7 +394,7 @@ bool SerialSettingsDialogClass::Read_Settings()
         int data = SendMessageA(item, CB_GETITEMDATA, index, 0);
         swscanf(BaudNames[data], L"%d", &Settings.Baud);
     }
-    Debug_Printf("Baud: %ld\n", Settings.Baud);
+    DebugString("Baud: %ld\n", Settings.Baud);
 
     item = GetDlgItem(Dialog, IDC_INIT_STRINGS);
     if (item) {
@@ -428,7 +428,7 @@ bool SerialSettingsDialogClass::Read_Settings()
             Settings.DialMethod = DIAL_PULSE;
         }
     }
-    Debug_Printf("DialMethod: %s\n", (Settings.DialMethod == DIAL_TOUCH_TONE) ? "Tone" : "Pulse");
+    DebugString("DialMethod: %s\n", (Settings.DialMethod == DIAL_TOUCH_TONE) ? "Tone" : "Pulse");
 
     item = GetDlgItem(Dialog, IDC_OPTION_3EA);
     if (item) {

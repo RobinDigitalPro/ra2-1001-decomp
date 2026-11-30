@@ -21,7 +21,7 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);        // 0x4068f0 (empty in this build)
+void DebugString(char const * format, ...);        // 0x4068f0 (empty in this build)
 
 // Copy of VECTOR.H plus the constructors, copy constructor and assignment that VECTOR.H does not
 // have yet (as in Egos.CPP/ToolTip.cpp).
@@ -232,20 +232,20 @@ template<class T> inline int DynamicVectorClass<T>::Delete(int index)
     return false;
 }
 
-// One-pointer string classes (provisional names, as in MPObserver.cpp).
-class WideStringClass {
+// One-pointer string classes Wstring / WideWstring (m85 wstring.h names, claimed in src/m85/src/wstring.cpp).
+class WideWstring {
 public:
-    WideStringClass(wchar_t const * string);
-    WideStringClass(WideStringClass const & string);
-    ~WideStringClass();
+    WideWstring(wchar_t const * string);
+    WideWstring(WideWstring const & string);
+    ~WideWstring();
 private:
     wchar_t * Buffer;
 };
 
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass(CharStringClass const & string);
-    ~CharStringClass();
+    Wstring(Wstring const & string);
+    ~Wstring();
 private:
     char * Buffer;
 };
@@ -309,7 +309,7 @@ public:
 
 class Buffer {
 public:
-    Buffer(void * buffer = NULL, long size = 0);   // 0x438140
+    Buffer(void * buffer = NULL, int size = 0);   // 0x438140
     ~Buffer();                                     // 0x438290
 private:
     void * BufferPtr;
@@ -544,7 +544,7 @@ int Coop_Selected_Campaign();                           // 0x5c0830 (provisional
 // Timers (as in MPScore.cpp).
 class SystemTimerClass {
 public:
-    long operator()() const;                // 0x68fad0
+    int operator()() const;                // 0x68fad0
 };
 
 template<class T>
@@ -589,11 +589,11 @@ extern ScenarioClass * Scen;                // 0xa255c0
 void Send_Campaign_Settings(char const * text);         // 0x5be7a0 (provisional)
 
 extern int TechLevel;                           // 0x7c3978 (.data, initial 10; name provisional)
-
+class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 class MessageListClass {
 public:
-    void * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
-        int style, int timeout, bool flag);     // 0x5b1980
+    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
+        TextPrintType style, int timeout, bool flag);     // 0x5b1980
 };
 extern MessageListClass SessionMessages;        // 0xa25fa0  (Session + 0x9d8)
 
@@ -638,14 +638,14 @@ struct MPScoreData {
 extern MPScoreData ScoreData;
 
 // Dialog support.
-HWND Current_Dialog();                          // 0x72a6d0
+HWND WS_Top_Window();                          // 0x72a6d0
 void Coop_Dialog_Func_5BDF90(HWND dialog, class MPCooperative * mode);   // 0x5bdf90 (meaning unknown)
 void Coop_Dialog_Func_5BDFF0(HWND dialog);      // 0x5bdff0 (meaning unknown)
 void Coop_Dialog_Func_5C15D0(HWND dialog);      // 0x5c15d0 (meaning unknown)
 void Coop_Func_5BE350(bool a, bool b);          // 0x5be350 (meaning unknown)
 void __cdecl Coop_Message(int id, wchar_t const * text);    // 0x5bd810 (provisional)
-HWND Find_Dialog(int id);                       // 0x72a500, NULL when not open
-int Current_Dialog_ID();                        // 0x72a6e0
+HWND WS_Find_Dialog(int id);                       // 0x72a500, NULL when not open
+int WS_Top_Window_ID();                        // 0x72a6e0
 HWND Get_Coop_Dialog();                         // 0x5bd7d0 (provisional)
 
 // House type index of a campaign house name, -2 for "<random>", -1 when unknown (coopcamp.cpp).
@@ -736,8 +736,8 @@ class MultiplayerTeam;
 // RTTI .?AVMultiplayerGameMode@@, vtable 0x792188 (44 slots). Slot names provisional.
 class MultiplayerGameMode {
 public:
-    MultiplayerGameMode(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_name, CharStringClass const & ini_file, bool flag, int value);  // 0x5b37e0
+    MultiplayerGameMode(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_name, Wstring const & ini_file, bool flag, int value);  // 0x5b37e0
     virtual ~MultiplayerGameMode();                     // 0x5b3930
     virtual bool Slot01();                              // 0x59f150
     virtual bool Slot02();                              // 0x59f160
@@ -785,11 +785,11 @@ public:
 
     bool Field04;                                       // +0x04
     char Teams[0x18];                                   // +0x08 DynamicVectorClass<MultiplayerTeam *>
-    char Name[4];                                       // +0x20 WideStringClass
-    char Description[4];                                // +0x24 WideStringClass
+    char Name[4];                                       // +0x20 WideWstring
+    char Description[4];                                // +0x24 WideWstring
     int Value;                                          // +0x28
-    char IniName[4];                                    // +0x2c CharStringClass
-    char IniFile[4];                                    // +0x30 CharStringClass
+    char IniName[4];                                    // +0x2c Wstring
+    char IniFile[4];                                    // +0x30 Wstring
     bool Flag;                                          // +0x34
     void * INI;                                         // +0x38 CCINIClass *
     int Field3C;                                        // +0x3c
@@ -799,8 +799,8 @@ public:
 // RTTI .?AVMPCooperative@@ : MultiplayerGameMode, vtable 0x791764.
 class MPCooperative : public MultiplayerGameMode {
 public:
-    MPCooperative(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_name, CharStringClass const & ini_file, bool flag, int value);
+    MPCooperative(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_name, Wstring const & ini_file, bool flag, int value);
     virtual ~MPCooperative();
     virtual bool Slot01() { return true; }
     virtual bool Slot02() { return true; }
@@ -908,22 +908,7 @@ int Map_Player_Count(char const * filename)
     return count;
 }
 
-MPCooperative::MPCooperative(WideStringClass const & name, WideStringClass const & description,
-    CharStringClass const & ini_name, CharStringClass const & ini_file, bool flag, int value) :
-    MultiplayerGameMode(name, description, ini_name, ini_file, false, value)
-{
-    CampaignList = new CoopCampaignListClass;
-    Current = NULL;
-    Field48 = 0;
-    CampaignIndex = 0;
-    Score = NULL;
-    Field04 = false;
-    Field4C = false;
-    SaveListed = false;
-    Field50 = 0;
-    NeedsRefresh = true;
-    Init();
-}
+// MPCooperative::MPCooperative 0x59f720 is defined (and claimed) in src/m85/src/mpcoop.cpp: one definition per function (end phase, link3).
 
 MPCooperative::~MPCooperative()
 {
@@ -1027,7 +1012,7 @@ void MPCooperative::Slot08()
     if (CampaignList == NULL) {
         return;
     }
-    if (Find_Dialog(0xc2) || Find_Dialog(0xbc)) {
+    if (WS_Find_Dialog(0xc2) || WS_Find_Dialog(0xbc)) {
         if (Current) {
             int campaign;
             Current->Get_Campaign_Type(&campaign);
@@ -1075,7 +1060,7 @@ void MPCooperative::Slot08()
             CampaignList->Get_Campaign(index, &campaign);
             name = NULL;
             Current->Get_Map(&name, 0);
-            Debug_Printf("@@@ Looking for %s", Session.Scenarios[Session.ScenarioIdx]->FileName);
+            DebugString("@@@ Looking for %s", Session.Scenarios[Session.ScenarioIdx]->FileName);
             while (!Is_Same_Map(Session.Scenarios[Session.ScenarioIdx]->FileName, name)) {
                 Current->Start(index == 0);
                 Current->Start(index);
@@ -1153,7 +1138,7 @@ bool MPCooperative::Slot06()
             return false;
         }
         Field4C = true;
-    } else if (Current_Dialog_ID() == 0x6b) {
+    } else if (WS_Top_Window_ID() == 0x6b) {
         delete Current;
         Current = Campaigns[index];
         Campaigns[index] = new CoopCampaignClass;
@@ -1380,9 +1365,9 @@ bool MPCooperative::Slot21()
             strcat(buffer, text);
         }
     }
-    Debug_Printf("@@@@ Sending campaign game AI settings: %s\n", buffer);
+    DebugString("@@@@ Sending campaign game AI settings: %s\n", buffer);
     Send_Campaign_Settings(buffer);
-    Debug_Printf("@@@@ Sent\n");
+    DebugString("@@@@ Sent\n");
     return true;
 }
 
@@ -1513,7 +1498,7 @@ bool MPCooperative::Slot27(bool flag)
     for (int index = 0; index < Houses.Count(); index++) {
         HouseClass * house = Houses[index];
         if (!house->Class->IsMultiplayPassive) {
-            Debug_Printf("Assigning Starting Points for house %d (%s)\n", index, house->Class->ID);
+            DebugString("Assigning Starting Points for house %d (%s)\n", index, house->Class->ID);
             Cell cell = Pick_Start_Cell(index, cells, used);
             house->StartCoord = CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
         }
@@ -1524,7 +1509,7 @@ bool MPCooperative::Slot27(bool flag)
 bool MPCooperative::Slot22()
 {
     int ai = Scenario_Max_Players(Session.ScenarioIdx) - 2;
-    Debug_Printf("@@@@ Adding %d AI players\n", ai);
+    DebugString("@@@@ Adding %d AI players\n", ai);
     if (ai <= 0) {
         return false;
     }
@@ -1540,7 +1525,7 @@ bool MPCooperative::Slot22()
     }
     for (int slot = 2; slot < 8; slot++) {
         if (added < ai) {
-            Debug_Printf("@@@@ Setting slot %d for AI\n", slot);
+            DebugString("@@@@ Setting slot %d for AI\n", slot);
             if (strcmp(campaign->AI, "Normal") == 0) {
                 Session.AIDifficulties[slot] = 1;
             } else if (strcmp(campaign->AI, "Hard") == 0) {
@@ -1548,7 +1533,7 @@ bool MPCooperative::Slot22()
             } else {
                 Session.AIDifficulties[slot] = 2;
             }
-            Debug_Printf("@@@@     AI difficulty: %d\n", Session.AIDifficulties[slot]);
+            DebugString("@@@@     AI difficulty: %d\n", Session.AIDifficulties[slot]);
             Session.AIHouses[slot] = -2;
             Session.AIColors[slot] = -2;
             added++;
@@ -1564,16 +1549,16 @@ bool MPCooperative::Slot22()
 // 0x1a10f0: makes all human houses allies of each other.
 bool MPCooperative::Slot28()
 {
-    Debug_Printf("@@@@ Making Alliances\n");
+    DebugString("@@@@ Making Alliances\n");
     for (int index = 0; index < Houses.Count(); index++) {
         HouseClass * house1 = Houses[index];
-        Debug_Printf("@@@@     House1 = %s\n", Wide_To_Narrow(house1->IniName));
+        DebugString("@@@@     House1 = %s\n", Wide_To_Narrow(house1->IniName));
         if (!house1->Class->IsMultiplayPassive && house1->IsHuman) {
             for (int other = index + 1; other < Houses.Count(); other++) {
                 HouseClass * house2 = Houses[other];
-                Debug_Printf("@@@@         House2 = %s\n", Wide_To_Narrow(house2->IniName));
+                DebugString("@@@@         House2 = %s\n", Wide_To_Narrow(house2->IniName));
                 if (!house2->Class->IsMultiplayPassive && house2->IsHuman) {
-                    Debug_Printf("@@@@ Making Allies of %s(%d/%d/%d) and %s(%d/%d/%d)\n",
+                    DebugString("@@@@ Making Allies of %s(%d/%d/%d) and %s(%d/%d/%d)\n",
                         Wide_To_Narrow(house1->IniName), house1->Class->FieldB8, house1->Class->FieldBC, house1->Class->FieldC0,
                         Wide_To_Narrow(house2->IniName), house2->Class->FieldB8, house2->Class->FieldBC, house2->Class->FieldC0);
                     house1->Make_Ally(house2, false);
@@ -1603,7 +1588,7 @@ int MPCooperative::Slot23()
             }
         }
     } while (!found);
-    Debug_Printf("@@@@ Choosing a random player house: %d(%s)\n", house, Wide_To_Narrow(HouseTypes[house]->UIName));
+    DebugString("@@@@ Choosing a random player house: %d(%s)\n", house, Wide_To_Narrow(HouseTypes[house]->UIName));
     return house;
 }
 
@@ -1625,7 +1610,7 @@ int MPCooperative::Slot24()
             }
         }
     } while (!found);
-    Debug_Printf("@@@@ Choosing a random AI house: %d(%s)\n", house, Wide_To_Narrow(HouseTypes[house]->UIName));
+    DebugString("@@@@ Choosing a random AI house: %d(%s)\n", house, Wide_To_Narrow(HouseTypes[house]->UIName));
     return house;
 }
 
@@ -1649,17 +1634,17 @@ void MPCooperative::Slot34(bool won)
             alive = true;
         }
     }
-    Debug_Printf("@@@@ End-of-Game: PlayerWins:%d, win:%d\n", won, alive);
+    DebugString("@@@@ End-of-Game: PlayerWins:%d, win:%d\n", won, alive);
     if (alive) {
         int color = Message_Color();
         if (Current) {
             Current->Next_Map();
             if (Current->Save()) {
 #line 1048
-                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_SUCCESS", NULL, __FILE__, __LINE__), color, 0x16, Rule->MessageDelay * 900.0, false);
+                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_SUCCESS", NULL, __FILE__, __LINE__), color, TextPrintType(0x16), Rule->MessageDelay * 900.0, false);
             } else {
 #line 1050
-                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_FAILED", NULL, __FILE__, __LINE__), color, 0x16, Rule->MessageDelay * 900.0, false);
+                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_FAILED", NULL, __FILE__, __LINE__), color, TextPrintType(0x16), Rule->MessageDelay * 900.0, false);
             }
         }
     }
@@ -1773,7 +1758,7 @@ void MPCooperative::Fill_Scenario_List(HWND list, DynamicVectorClass<MultiMissio
                 SendMessageA(list, 0x4cd, 0, (LPARAM)text);
                 SendMessageA(list, LB_SETITEMDATA, index, (LPARAM)found);
             } else {
-                Debug_Printf("@@@@ Could not find %s for %s\n", filename, names[index]);
+                DebugString("@@@@ Could not find %s for %s\n", filename, names[index]);
             }
             delete names[index];
         }
@@ -1838,9 +1823,9 @@ void MPCooperative::Slot33()
 // 0x1a1ca0
 void MPCooperative::Slot30()
 {
-    if (Current_Dialog_ID() == 0x6b) {
+    if (WS_Top_Window_ID() == 0x6b) {
         if (SaveListed) {
-            HWND list = GetDlgItem(Current_Dialog(), 0x553);
+            HWND list = GetDlgItem(WS_Top_Window(), 0x553);
             int count = SendMessageA(list, LB_GETCOUNT, 0, 0);
             if (count == -1) {
                 if (Current) {
@@ -1909,7 +1894,7 @@ void MPCooperative::Slot31()
     if (!Current->Is_Saved()) {
         return;
     }
-    if (Current_Dialog_ID() == 0x6b) {
+    if (WS_Top_Window_ID() == 0x6b) {
         if (SaveListed) {
             return;
         }
@@ -1928,7 +1913,7 @@ void MPCooperative::Slot31()
             }
         }
         if (found) {
-            HWND list = GetDlgItem(Current_Dialog(), 0x553);
+            HWND list = GetDlgItem(WS_Top_Window(), 0x553);
             int item = SendMessageA(list, LB_GETCOUNT, 0, 0);
             if (item != -1) {
 #line 1466

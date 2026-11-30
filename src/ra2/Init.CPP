@@ -385,11 +385,11 @@ inline bool operator != (CoordStruct const & a, CoordStruct const & b)
 {
     return a.X != b.X || a.Y != b.Y || a.Z != b.Z;
 }
-
+class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 class MessageListClass {
 public:
-    void * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
-        int style, int timeout, bool flag);     // 0x5b1980
+    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
+        TextPrintType style, int timeout, bool flag);     // 0x5b1980
 };
 extern MessageListClass SessionMessages;        // 0xa25fa0  (Session + 0x9d8)
 
@@ -402,10 +402,10 @@ public:
 
 class Object_A28E20;
 extern Object_A28E20 Object_A28E20_Instance;    // 0xa28e20 (meaning unknown)
-
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 class GScreenClass {
 public:
-    virtual void Flag_To_Redraw(int complete);  // 0x4e0030
+    virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
 };
 class MouseClass : public GScreenClass {
 public:
@@ -444,7 +444,7 @@ extern DynamicVectorClass<ObjectClass *> CurrentObjects;    // 0xa288a0 (name pr
 extern CellStruct RadarEventCell;               // 0xa9e2e0, last radar event (name provisional)
 extern bool ExtraSyncInfo;                      // 0xa9de44 (name provisional)
 extern bool CursorCheat;                        // 0xa292fc (name provisional)
-void Unselect_All();                            // 0x482960 (name provisional)
+void Unselect_All();                            // 0x482960 (Conquer.CPP)
 void Options_Dialog();                          // 0x61b0e0 (name provisional)
 void Page_User_Dialog();                        // 0x61b190 (name provisional)
 bool Init_Hotkeys();                            // 0x5187b0, reads KEYBOARD.INI (src/m85/src/init.cpp)
@@ -844,7 +844,7 @@ public:
             Unselect_All();
             object->Select();
             Map.Func_49E0E0();
-            Map.Flag_To_Redraw(1);
+            Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
         }
     }
 };
@@ -958,7 +958,7 @@ public:
             Unselect_All();
             object->Select();
             Map.Func_49E0E0();
-            Map.Flag_To_Redraw(1);
+            Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
         }
     }
 };
@@ -1042,7 +1042,7 @@ public:
     {
         if (CurrentObjects.Count() > 0) {
             Map.Func_49E0E0();
-            Map.Flag_To_Redraw(1);
+            Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
         }
     }
 };
@@ -1474,9 +1474,9 @@ public:
     {
         ExtraSyncInfo = !ExtraSyncInfo;
         if (ExtraSyncInfo) {
-            SessionMessages.Add_Message(NULL, 0, Narrow_To_Wide("Extra sync info ON"), 3, 0x4046, 150, false);
+            SessionMessages.Add_Message(NULL, 0, Narrow_To_Wide("Extra sync info ON"), 3, TextPrintType(0x4046), 150, false);
         } else {
-            SessionMessages.Add_Message(NULL, 0, Narrow_To_Wide("Extra sync info OFF"), 3, 0x4046, 150, false);
+            SessionMessages.Add_Message(NULL, 0, Narrow_To_Wide("Extra sync info OFF"), 3, TextPrintType(0x4046), 150, false);
         }
     }
 };
@@ -1563,7 +1563,7 @@ void CenterBaseCommandClass::Execute(int) const
         Map.Func_4992B0(Object_A28E20_Instance);
     }
     Map.Follow(NULL);
-    Map.Flag_To_Redraw(1);
+    Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
 }
 
 // 0x51cab0: copies the game window to the primary surface and saves it as the next free SCRNnnnn.pcx.

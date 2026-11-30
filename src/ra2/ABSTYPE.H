@@ -17,7 +17,7 @@ public:
 
     virtual void Compute_CRC(CRCEngine & crc) const;
     virtual void Load_Theater_Art(int theater);
-    virtual bool Read_INI(CCINIClass & ini);
+    virtual bool Read_INI(CCINIClass const & ini);
     virtual bool Write_INI(CCINIClass & ini) const;
 
     FixedString<0x18> ID;            // +0x24

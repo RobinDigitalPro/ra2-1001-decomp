@@ -52,7 +52,7 @@ public:
     static void * Retrieve(char const * filename);          // 0x5924c0
 };
 
-void Detach_This_From_All(AbstractClass * object, bool all);    // 0x6e1e50 (name provisional)
+void Detach_This_From_All(AbstractClass const * object, bool all);    // 0x6e1e50 (m85 tracker.cpp)
 
 struct RGBStruct {
     RGBStruct() {}
@@ -91,7 +91,7 @@ public:
 
     virtual HRESULT __stdcall Load(IStream * pStm);                    // 0x5d02c0
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);  // 0x5d04f0
-    virtual bool Read_INI(CCINIClass & ini);    // 0x5cfea0
+    virtual bool Read_INI(CCINIClass const & ini);    // 0x5cfea0
 
     virtual CoordStruct Fixup_Coord(CoordStruct const & coord) const;   // slot 27 (+0x6c)
     virtual void Slot_028();
@@ -107,8 +107,8 @@ public:
     virtual void Slot_038();
     virtual ShapeFileStruct const * Get_Image() const;                 // slot 39 (+0x9c)
 
-    void Load_Fixup_5CEDC0();                   // 0x5cedc0 (meaning unknown)
-    void Load_Fixup_5CFCC0();                   // 0x5cfcc0 (meaning unknown)
+    void Fetch_Voxel_Image();                     // 0x5cedc0 (m85 objtype.cpp)
+    void Fetch_Normal_Image();                    // 0x5cfcc0 (m85 objtype.cpp)
 
     char Unknown98[0x9C - 0x98];
     int Armor;                                  // +0x9c
@@ -156,7 +156,7 @@ public:
     virtual int Size_Of() const;
     virtual void Compute_CRC(CRCEngine & crc) const;
     virtual int Array_Index() const;
-    virtual bool Read_INI(CCINIClass & ini);
+    virtual bool Read_INI(CCINIClass const & ini);
     virtual bool Create_And_Place(CellStruct const & cell, HouseClass * house) const;
     virtual ObjectClass * Create_One_Of(HouseClass * house) const;
 
@@ -244,7 +244,7 @@ ObjectClass * SmudgeTypeClass::Create_One_Of(HouseClass *) const
     return (ObjectClass *)new SmudgeClass(this, EmptyCoord);
 }
 
-bool SmudgeTypeClass::Read_INI(CCINIClass & ini)
+bool SmudgeTypeClass::Read_INI(CCINIClass const & ini)
 {
     if (ObjectTypeClass::Read_INI(ini)) {
         IsCrater = ini.Get_Bool(ID, "Crater", IsCrater);
@@ -278,8 +278,8 @@ HRESULT __stdcall SmudgeTypeClass::Load(IStream * pStm)
     HRESULT hr = ObjectTypeClass::Load(pStm);
     if (SUCCEEDED(hr)) {
         new (this) SmudgeTypeClass(NoInitClass());
-        Load_Fixup_5CEDC0();
-        Load_Fixup_5CFCC0();
+        Fetch_Voxel_Image();
+        Fetch_Normal_Image();
         hr = S_OK;
     }
     return hr;

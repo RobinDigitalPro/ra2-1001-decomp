@@ -5755,7 +5755,7 @@ void WOL_Kick_User(Wstring const & name) // RA2: 1.001 0x0074A240, has the chat 
 	}
 }
 
-class MPPlayerNode; // RA2: the name src/ra2 uses for NodeNameType; its wide name comes first
+typedef NodeNameType MPPlayerNode; // RA2: the name src/ra2 used for NodeNameType (m85 session.h); same decorated names. level-2 1.001: STEERING-COUNT a typedef, not struct NodeNameType;, keeps the symbol count of the former class MPPlayerNode declaration (OnGameStart 0x34e810 swaps two loads otherwise; link3)
 
 void WOL_Kick_Player(MPPlayerNode * node) // RA2: 1.001 0x0074A2C0 (1.006 Kick_Channel_User 0x0075CAE0), kicks the channel user of this lobby entry
 {
@@ -9293,7 +9293,7 @@ void __fastcall Send_Private_Game_Options(char const * name, char const * option
 void __fastcall Enable_Host_Controls(HWND dialog, bool enable); // RA2: 1.001 0x005C5930 (netshare.cpp)
 void __fastcall Set_Item_Text(HWND dialog, MultiplayerGameMode * mode); // RA2: 1.001 0x005BDF90, the name of the game mode (netshare.cpp)
 void __fastcall Set_Skirmish_Dialog_Text(HWND dialog); // RA2: 1.001 0x005BDFF0 (netshare.cpp)
-void __fastcall Update_Preview(HWND dialog); // RA2: 1.001 0x005C15D0 (netshare.cpp)
+void __fastcall Update_Network_Dialog_Preview(HWND dialog); // RA2: 1.001 0x005C15D0 (netshare.cpp)
 namespace OwnerDraw { char const * __fastcall Control_Tooltip_Label(unsigned int key, HWND window); } // RA2: 1.001 0x005DA760, defined in ownrdraw.cpp
 extern bool Flag_A5A8BE; // RA2: 1.001 0x00A5A8BE, netdlg2.cpp's LobbyDialogFlag, cleared when the dialog of a joined player is set up
 struct WOLToolTipTextRequest { // level-2 1.001: what a combo box asks for with message 0x4E9 (netdlg2.cpp's ToolTipTextRequest)
@@ -9716,7 +9716,7 @@ BOOL CALLBACK WOL_Game_Setup_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 				if (cancelled) {
 					Session.Options.ScenarioIndex = old;
 					Set_Scenario_Info_From_Index(old);
-					Update_Preview(window);
+					Update_Network_Dialog_Preview(window);
 					IsRandomMap = true;
 					ShowWindow(window, SW_SHOW);
 					OwnerDraw::Set_Paint_Disabled(window, 0);
@@ -9833,7 +9833,7 @@ BOOL CALLBACK WOL_Game_Setup_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 		Set_Item_Text(window, Session.MPGameMode);
 		Set_Skirmish_Dialog_Text(window);
 		Load_Random_Map_Preview(window);
-		Update_Preview(window);
+		Update_Network_Dialog_Preview(window);
 		Session.PlayingAgainstVersion = VerNum.Version_Number();
 		Refresh_Slot_Settings(window, true);
 		SetFocus(GetDlgItem(window, 0x540));
@@ -10105,7 +10105,7 @@ BOOL CALLBACK WOL_Guest_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LP
 		Flag_A5A8BE = false;
 		Session.ScenarioMaxPlayers = 8;
 		Set_Skirmish_Dialog_Text(window);
-		Update_Preview(window);
+		Update_Network_Dialog_Preview(window);
 		Fill_Options_Dialog(window, 1);
 		Draw_Player_List(0, false);
 		break;

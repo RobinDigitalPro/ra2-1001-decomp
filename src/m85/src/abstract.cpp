@@ -53,15 +53,7 @@
 
 
 
-/// <summary>
-/// No-initialization constructor for abstract objects.
-/// Use this constructor when the object is about to be overwritten wholesale by
-/// the load process. It deliberately leaves every member untouched.
-/// </summary>
-AbstractClass::AbstractClass(NoInitClass const & x)
-{
-	x(); /// referenced so the compiler does not warn about it
-}
+// AbstractClass::AbstractClass(NoInitClass const &) 0x40ff60 is defined (and claimed) in src/ra2/Abstract.cpp: one definition per function (end phase, link3).
 
 
 

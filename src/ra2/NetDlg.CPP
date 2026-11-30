@@ -17,7 +17,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 void Add_CRC(unsigned long * crc, unsigned long val);  // 0x621b70, crc = rol(crc,1) + val
 
 typedef unsigned char NetNumType[4];
@@ -132,12 +132,12 @@ public:
     virtual void Virtual_11();
     virtual bool Announce_Last_Player();        // slot 12 (meaning provisional)
 };
-
+class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 // Message list at 0xa25fa0 (Session + 0x9d8).
 class MessageListClass {
 public:
-    void * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
-        int style, int timeout, bool flag);     // 0x5b1980
+    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
+        TextPrintType style, int timeout, bool flag);     // 0x5b1980
 };
 
 // Session object at 0xa255c8. Members used here are kept as separate globals below; their
@@ -183,11 +183,11 @@ public:
     double MessageDelay;                        // +0x1128, minutes
 };
 extern RulesClass * Rule;                       // 0x821b88
-
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 // The display object at 0x81a820 (MouseClass vtable); Flag_To_Redraw is 0x4e0030.
 class GScreenClass {
 public:
-    virtual void Flag_To_Redraw(int complete);
+    virtual void Flag_To_Redraw(GScreenRedrawFlags flags);
 };
 class MouseClass : public GScreenClass {
 };
@@ -251,7 +251,7 @@ void Destroy_Connection(int id, int error)
     wchar_t txt[80];
 
     if (DebugNetwork) {
-        Debug_Printf("Destroying connection for house %d (%ls)\n", id, housep->UIName);
+        DebugString("Destroying connection for house %d (%ls)\n", id, housep->UIName);
     }
 
     if (!housep || !housep->IsHuman) {
@@ -268,9 +268,9 @@ void Destroy_Connection(int id, int error)
     }
 
     if (wcslen(txt)) {
-        SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, 0x4046,
+        SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
             (int)(Rule->MessageDelay * 900), false);
-        Map.Flag_To_Redraw(false);
+        Map.Flag_To_Redraw(GS_REDRAW_DIRTY);
     }
 
     Ipx.Delete_Connection(id);
@@ -311,7 +311,7 @@ void Destroy_Connection(int id, int error)
                     Ipx.Set_Host_Address(&SessionHostAddress);
                 }
                 wcscpy(SessionHostName, hostp->UIName);
-                Debug_Printf("New game host is %ls\n", SessionHostName);
+                DebugString("New game host is %ls\n", SessionHostName);
                 SessionHostID = newhost;
                 if (Session.Am_I_Master(NULL)) {
                     HostManager.Func_636520();
@@ -336,9 +336,9 @@ void Destroy_Connection(int id, int error)
         if (!SessionGameMode || SessionGameMode->Announce_Last_Player()) {
 #line 630
             swprintf(txt, L"%s", StringTable::LoadString("TXT_JUST_YOU_AND_ME", NULL, __FILE__, __LINE__));
-            SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, 0x4046,
+            SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
                 (int)(Rule->MessageDelay * 900), false);
-            Map.Flag_To_Redraw(false);
+            Map.Flag_To_Redraw(GS_REDRAW_DIRTY);
         }
     }
 }

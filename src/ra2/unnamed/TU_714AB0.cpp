@@ -23,12 +23,12 @@ public:
 
 class SwizzleManagerClass {
 public:
-    HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170
+    virtual HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170 (virtual: m85 swizzle.cpp)
     HRESULT __stdcall Here_I_Am(LONG id, void * pointer);   // 0x6951f0
 };
 extern SwizzleManagerClass SwizzleManager;                  // 0xaa5370
 
-void Detach_This_From_All(AbstractClass * object, bool all);    // 0x6e1e50 (name provisional)
+void Detach_This_From_All(AbstractClass const * object, bool all);    // 0x6e1e50 (m85 tracker.cpp)
 
 class AnimTypeClass;
 class ParticleTypeClass;
@@ -78,7 +78,7 @@ public:
     virtual int Kind_Of() const;
     virtual int Size_Of() const;
     virtual void Compute_CRC(CRCEngine & crc) const;
-    virtual bool Read_INI(CCINIClass & ini);
+    virtual bool Read_INI(CCINIClass const & ini);
 
     static WarheadTypeClass * Find_Or_Make(char const * name);
     static WarheadTypeClass * From_Name(char const * name);

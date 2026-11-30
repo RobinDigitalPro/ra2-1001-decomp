@@ -12,24 +12,24 @@ static RectangleStruct const ZeroRectA(0, 0, 0, 0);
 
 class ColorScheme {
 public:
-    static ColorScheme * Find(char const * name, int shades);  // 0x65ace0
+    // 0x65ace0 Fetch_Scheme_By_Name (a free function in m85 scheme.cpp) is declared after the class
 };
 extern DynamicVectorClass<ColorScheme *> ColorSchemes;   // 0xa9ea00
-
+ColorScheme * Fetch_Scheme_By_Name(char const * name, int shades);    // 0x65ace0
 extern Surface * HiddenSurface;                         // 0x821c94
-void * Load_File_Data(char const * name, bool & allocated);   // 0x495050
+void * Load_Alloc_Data(char const * name, bool & allocated);   // 0x495050
 void * Side_Flag_Image(int side);                        // 0x4d0b50 (returns a Surface)
 void Set_Load_Palette(void * palette, bool redraw);      // 0x515020 (fastcall; name provisional)
 
-struct MPPlayerNode {
-    int Color() const;                                   // 0x664e90
+struct NodeNameType {
+    int Get_Color();                                         // 0x664e90
 };
 
 class SessionClass {
 public:
     int Color_Index_To_Scheme(int color);                         // 0x667a20
     char Pad[0x27e0];
-    DynamicVectorClass<MPPlayerNode *> Players;          // +0x27e0 (0xa27da8)
+    DynamicVectorClass<NodeNameType *> Players;          // +0x27e0 (0xa27da8)
 };
 extern SessionClass Session;                             // 0xa255c8
 
@@ -162,24 +162,24 @@ int ProgressScreenClass::Get_Side(void) const
 ColorScheme * ProgressScreenClass::Text_Scheme(void) const
 {
     if (Side == 0) {
-        return ColorScheme::Find("AlliedLoad", 1);
+        return Fetch_Scheme_By_Name("AlliedLoad", 1);
     }
-    return ColorScheme::Find("SovietLoad", 1);
+    return Fetch_Scheme_By_Name("SovietLoad", 1);
 }
 
 ColorScheme * ProgressScreenClass::Bar_Scheme(void) const
 {
     if (Side == 0) {
-        return ColorScheme::Find("AlliedLoad", 1);
+        return Fetch_Scheme_By_Name("AlliedLoad", 1);
     }
-    return ColorScheme::Find("SovietLoad", 1);
+    return Fetch_Scheme_By_Name("SovietLoad", 1);
 }
 
 ColorScheme * ProgressScreenClass::Player_Scheme(int index)
 {
     ColorScheme * scheme = 0;
     if (index >= 0 && index < 8) {
-        scheme = ColorSchemes[Session.Color_Index_To_Scheme(Session.Players[index]->Color())];
+        scheme = ColorSchemes[Session.Color_Index_To_Scheme(Session.Players[index]->Get_Color())];
     }
     return scheme;
 }
@@ -190,7 +190,7 @@ void ProgressScreenClass::Set_Shape(char const * name, void * palette, int x74)
         if (Shape != 0) {
             Free_Shape();
         }
-        Shape = (ShapeFileStruct *)Load_File_Data(name, IsShapeAllocated);
+        Shape = (ShapeFileStruct *)Load_Alloc_Data(name, IsShapeAllocated);
         if (Shape != 0) {
             if (palette != 0) {
                 Palette = palette;

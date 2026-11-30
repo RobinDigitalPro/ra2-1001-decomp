@@ -237,7 +237,7 @@ template<class T> inline void Delete_All(DynamicVectorClass<T> & vector)
 }
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Simple owned narrow string, one pointer (library code near 0x759250; name provisional).
 class Wstring {
@@ -329,7 +329,7 @@ public:
 // Owned or borrowed memory block (0x438140 constructor, 0x438290 destructor).
 class Buffer {
 public:
-    Buffer(void * buffer = NULL, long size = 0);
+    Buffer(void * buffer = NULL, int size = 0);
     ~Buffer();
 private:
     void * BufferPtr;
@@ -993,7 +993,7 @@ bool MultiplayerSiege::Assign_Start_Positions(bool flag)
     if (defender->Class->IsMultiplayPassive) {
         return false;
     }
-    Debug_Printf("Assigning Starting Points for Defending house %d (%s)\n", id, defender->Class->ID);
+    DebugString("Assigning Starting Points for Defending house %d (%s)\n", id, defender->Class->ID);
     Cell cell = cells[0];
     used[0] = true;
     defender->StartCoord = CoordStruct(Siege_Cell_Center_Lepton(cell.X), Siege_Cell_Center_Lepton(cell.Y), 0);
@@ -1001,7 +1001,7 @@ bool MultiplayerSiege::Assign_Start_Positions(bool flag)
     for (int house = 0; house < Houses.Count(); house++) {
         HouseClass * attacker = Houses[house];
         if (!attacker->Class->IsMultiplayPassive && attacker != defender) {
-            Debug_Printf("Assigning Starting Points for Attacking house %d (%s)\n", house, attacker->Class->ID);
+            DebugString("Assigning Starting Points for Attacking house %d (%s)\n", house, attacker->Class->ID);
             Cell start = Pick_Start_Cell(house, cells, used);
             attacker->StartCoord = CoordStruct(Siege_Cell_Center_Lepton(start.X), Siege_Cell_Center_Lepton(start.Y), 0);
         }

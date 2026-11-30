@@ -147,7 +147,9 @@ public:
     ControlClass(ControlClass const & control); // 0x483260
     virtual unsigned Get_ID() const;            // slot 17 (+0x44, 0x483300)
     virtual int Draw_Me(int forced = false);    // slot 27 (0x483310)
-    virtual int Action(unsigned flags, KeyNumType & key);  // slot 31 (0x483290)
+protected:
+    virtual int Action(unsigned flags, KeyNumType & key);  // slot 31 (0x483290), protected as in Westwood control.h / toggle.h
+public:
     virtual void Make_Peer(GadgetClass & gadget);       // slot 33 (+0x84, 0x4832f0)
 
     unsigned ID;                                // +0x24
@@ -158,7 +160,9 @@ public:
 class ToggleClass : public ControlClass {
 public:
     ToggleClass(unsigned id, int x, int y, int w, int h);   // 0x6e03e0
-    virtual int Action(unsigned flags, KeyNumType & key);  // slot 31 (0x6e0440)
+protected:
+    virtual int Action(unsigned flags, KeyNumType & key);  // slot 31 (0x6e0440), protected as in Westwood control.h / toggle.h
+public:
 
     void Turn_On();                             // 0x6e0420
     void Turn_Off();                            // 0x6e0430

@@ -270,7 +270,7 @@ public:
 
 class Buffer {
 public:
-    Buffer(void * buffer = NULL, long size = 0);
+    Buffer(void * buffer = NULL, int size = 0);
     ~Buffer();                          // 0x438290
 private:
     void * BufferPtr;
@@ -392,11 +392,11 @@ private:
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0
-void Debug_Printf(char const * format, ...);    // 0x4068f0 (empty in this build)
+void DebugString(char const * format, ...);    // 0x4068f0 (empty in this build)
 void Send_Campaign_Settings(char const * text); // 0x5be7a0 (see MPCoop.cpp)
 
 // House build counters (see CampScor.cpp).
-class UnitTrackerClass : public VectorClass<int> {
+class CounterClass : public VectorClass<int> {
 public:
     int Total() const;                  // 0x491b70
 };
@@ -430,7 +430,7 @@ public:
     char Unknown53B8[0x5418 - 0x53b8];
     int Points;                         // +0x5418
     char Unknown541C[0x5460 - 0x541c];
-    UnitTrackerClass Trackers5460[4];   // +0x5460..+0x5490
+    CounterClass Trackers5460[4];   // +0x5460..+0x5490
     char Unknown54A0[0x15f16 - 0x54a0];
     wchar_t IniName[21];                // +0x15f16
     int ColorSchemeIndex;               // +0x15f40
@@ -460,7 +460,7 @@ public:
 };
 class SystemTimerClass {
 public:
-    long operator()() const;                    // 0x68fad0
+    int operator()() const;                    // 0x68fad0
 };
 template<class T>
 class TTimerClass {
@@ -792,7 +792,7 @@ void Fill_Coop_Score(MPScoreRecord * record, bool second)
         if (house->Points > 0) {
             record->Score += house->Points;
         }
-        Debug_Printf("@@@@ %s: %s\n Scheme: %d\n Lost = %d\n Kills = %d\n Built = %d\n Score = %d\n",
+        DebugString("@@@@ %s: %s\n Scheme: %d\n Lost = %d\n Kills = %d\n Built = %d\n Score = %d\n",
             Wide_To_Narrow(record->Name), record->Wins > 0 ? "Winner" : "Loser",
             record->Scheme, record->Lost, record->Kills, record->Built, record->Score);
         return;
@@ -818,14 +818,14 @@ bool CoopCampaignClass::Next_Map()
 {
     if (!IsActive) return false;
 
-    Debug_Printf("@@@@ NextMap\n");
+    DebugString("@@@@ NextMap\n");
     MPScoreRecord score1;
     MPScoreRecord score2;
     Fill_Coop_Score(&score1, false);
     Fill_Coop_Score(&score2, true);
 
     if (strcmp(Players[0].Name, Wide_To_Narrow(score1.Name)) == 0) {
-        Debug_Printf("@@@@ %s is local\n", Wide_To_Narrow(score1.Name));
+        DebugString("@@@@ %s is local\n", Wide_To_Narrow(score1.Name));
         Kills[0] += score1.Kills;
         Kills[1] += score2.Kills;
         Built[0] += score1.Built;
@@ -835,7 +835,7 @@ bool CoopCampaignClass::Next_Map()
         Score[0] += score1.Score;
         Score[1] += score2.Score;
     } else {
-        Debug_Printf("@@@@ Assuming %s is local\n", Wide_To_Narrow(score2.Name));
+        DebugString("@@@@ Assuming %s is local\n", Wide_To_Narrow(score2.Name));
         Kills[1] += score1.Kills;
         Kills[0] += score2.Kills;
         Built[1] += score1.Built;
@@ -851,7 +851,7 @@ bool CoopCampaignClass::Next_Map()
     Format_Time(gametime, Scen->ElapsedTimer.Value() / 60);
     Time += Scen->ElapsedTimer.Value();
     Format_Time(totaltime, Time);
-    Debug_Printf("@@@@ Game Time: %s, Total Time: %s\n", gametime, totaltime);
+    DebugString("@@@@ Game Time: %s, Total Time: %s\n", gametime, totaltime);
     CurrentMap++;
     return true;
 }
@@ -1150,7 +1150,7 @@ bool CoopCampaignClass::Setup(CoopCampaignListClass * list, int campaign, Dynami
         } else {
             Players[1].Name[0] = '\0';
         }
-        Debug_Printf("@@@@ SetCampaignInfo saw campaign_type %d\n", CampaignType);
+        DebugString("@@@@ SetCampaignInfo saw campaign_type %d\n", CampaignType);
     }
     return IsActive;
 }
@@ -1272,9 +1272,9 @@ bool CoopCampaignClass::Send(CoopCampaignListClass * list)
     strcat(buffer, Encode_Name(Players[0].Name));
     strcat(buffer, ",");
     strcat(buffer, Encode_Name(Players[1].Name));
-    Debug_Printf("@@@@ Sending campaign game option string: %s\n", buffer);
+    DebugString("@@@@ Sending campaign game option string: %s\n", buffer);
     Send_Campaign_Settings(buffer);
-    Debug_Printf("@@@@ Sent\n");
+    DebugString("@@@@ Sent\n");
     return true;
 }
 

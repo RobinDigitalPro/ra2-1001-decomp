@@ -19,15 +19,15 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Windows_Message_Handler();                               // 0x5b29f0 (provisional)
 void Call_Back();                             // 0x4821e0 (provisional; see CampScor.cpp)
-void Func_514F50(int a, bool b);                // 0x514f50 (provisional, see CampScor.cpp)
+class Surface; void Darken_Surface(Surface * surface, bool flag);                // 0x514f50 (m85 init.cpp)
 
 class SystemTimerClass {
 public:
-    long operator()() const;                    // 0x68fad0
+    int operator()() const;                    // 0x68fad0
 };
 
 template<class T>
@@ -117,7 +117,7 @@ public:
 
 class Buffer {
 public:
-    Buffer(void * buffer = NULL, long size = 0);
+    Buffer(void * buffer = NULL, int size = 0);
     ~Buffer();                          // 0x438290
 private:
     void * BufferPtr;
@@ -268,7 +268,7 @@ class IPXManagerClass {
 public:
     int Send_Global_Message(void * buf, int buflen, int ack_req, IPXAddressClass * address);   // 0x524560
     int Get_Global_Message(void * buf, int * buflen, IPXAddressClass * address, unsigned short * product_id);  // 0x5245e0
-    int Global_Num_Send();                      // 0x524ce0 (name provisional)
+    virtual int Global_Num_Send();                      // 0x524ce0 (virtual: m85 ipxmgr.cpp)
 };
 extern IPXManagerClass Ipx;                     // 0xa285c8
 
@@ -336,9 +336,9 @@ bool Get_Scenario(char * name, int commtype, bool show)
     SerialPacketType sendserial;
     SerialPacketType receiveserial;
 
-    Debug_Printf("Getting file from host\n");
+    DebugString("Getting file from host\n");
     CDTimerClass<SystemTimerClass> timer;
-    Debug_Printf("Requesting file download\n");
+    DebugString("Requesting file download\n");
 
     timer = 60 * 60;
     if (commtype == GAME_MODEM || commtype == GAME_NULL_MODEM) {
@@ -357,7 +357,7 @@ bool Get_Scenario(char * name, int commtype, bool show)
         }
     }
     if (!timer) {
-        Debug_Printf("Timeout waiting for REQ_SCENARIO packet send\n");
+        DebugString("Timeout waiting for REQ_SCENARIO packet send\n");
         return false;
     }
 
@@ -386,15 +386,15 @@ bool Get_Scenario(char * name, int commtype, bool show)
         } while (timer);
     }
     if (found) {
-        Debug_Printf("Host responded with file info\n");
-        Debug_Printf("File name is %s\n", name);
+        DebugString("Host responded with file info\n");
+        DebugString("File name is %s\n", name);
     }
     if (!timer) {
-        Debug_Printf("Timeout waiting for host to respond to file info request\n");
+        DebugString("Timeout waiting for host to respond to file info request\n");
         return false;
     }
 
-    Debug_Printf("Sending file info received ack\n");
+    DebugString("Sending file info received ack\n");
     timer = 60 * 60;
     if (commtype == GAME_MODEM || commtype == GAME_NULL_MODEM) {
         memset(&sendserial, 0, sizeof(sendserial));
@@ -412,12 +412,12 @@ bool Get_Scenario(char * name, int commtype, bool show)
         }
     }
     if (!timer) {
-        Debug_Printf("Timeout waiting for FILE_INFO_ACK send\n");
+        DebugString("Timeout waiting for FILE_INFO_ACK send\n");
         return false;
     }
 
     bool result = Receive_Remote_File(name, file_length, commtype, show);
-    Debug_Printf("Receive_Remote_File returned %s\n", result ? "true" : "false");
+    DebugString("Receive_Remote_File returned %s\n", result ? "true" : "false");
     return result;
 }
 
@@ -445,7 +445,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
     SerialPacketType receiveserial;
     FileChunkType chunk;
 
-    Debug_Printf("Send file %s to clients\n", name);
+    DebugString("Send file %s to clients\n", name);
     CCFileClass file(name);
     if (!file.Is_Available()) {
         return false;
@@ -453,7 +453,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
     int remaining = file.Size();
 
     timer = 60 * 60;
-    Debug_Printf("Sending file info to clients\n");
+    DebugString("Sending file info to clients\n");
     if (commtype == GAME_MODEM || commtype == GAME_NULL_MODEM) {
         sendserial.Command = SERIAL_FILE_INFO;
         strcpy(sendserial.ShortFileName, name);
@@ -476,7 +476,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
             for (int i = 0; i < SessionRecipientCount; i++) {
                 do {
                     Call_Back();
-                    Debug_Printf("Sending file info packet to player %d\n", SessionPlayers[SessionRecipients[i]]->Name);
+                    DebugString("Sending file info packet to player %d\n", SessionPlayers[SessionRecipients[i]]->Name);
                 } while (!Ipx.Send_Global_Message(&sendpacket, sizeof(sendpacket), 1, &SessionPlayers[SessionRecipients[i]]->Address) && timer);
             }
         }
@@ -485,7 +485,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
         }
     }
     if (!timer) {
-        Debug_Printf("File info send timed out\n");
+        DebugString("File info send timed out\n");
         return false;
     }
 
@@ -502,7 +502,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
         do {
             Call_Back();
             if (NullModem.Get_Message(&receiveserial, &seriallen) > 0 && receiveserial.Command == SERIAL_FILE_INFO_ACK) {
-                Debug_Printf("Client responded with file info ack\n");
+                DebugString("Client responded with file info ack\n");
                 break;
             }
         } while (timer && responses < expected);
@@ -526,7 +526,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
         ObjectA5E540.Func_616AE0("PROGBARM.SHP", 0, 0);
 #line 559
         ObjectA5E540.Func_616B40(Point2DStruct(-1, -1), StringTable::LoadString("GUI:Generating", NULL, __FILE__, __LINE__), 0, 1);
-        Func_514F50(0, true);
+        Darken_Surface(NULL, true);
         ObjectA5E540.Func_617BE0();
         ObjectA5E540.Func_617D70(0, 0.0);
     }
@@ -547,7 +547,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
                     }
                     remaining -= chunk.BlockLength;
                     if (file.Read(chunk.Data, chunk.BlockLength) == chunk.BlockLength) {
-                        Debug_Printf("Sending file chunk %d\n", block);
+                        DebugString("Sending file chunk %d\n", block);
                         NullModem.Send_Message(&chunk, sizeof(chunk), 1);
                     }
                     block++;
@@ -576,7 +576,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
                     }
                     remaining -= chunk.BlockLength;
                     if (file.Read(chunk.Data, chunk.BlockLength) == chunk.BlockLength) {
-                        Debug_Printf("Sending file chunk %d\n", block);
+                        DebugString("Sending file chunk %d\n", block);
                         if (toall) {
                             for (int i = 1; i < SessionPlayers.ActiveCount; i++) {
                                 int sent;
@@ -618,7 +618,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
         }
     }
 
-    Debug_Printf("File upload completed\n");
+    DebugString("File upload completed\n");
     return result;
 }
 

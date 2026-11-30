@@ -92,16 +92,7 @@
 
 
 
-/// <summary>
-/// Creates a smudge type object without initializing it.
-/// The load process uses this constructor to give the object its virtual function table
-/// back; every value is about to be overwritten with what the save file holds.
-/// </summary>
-SmudgeTypeClass::SmudgeTypeClass(NoInitClass const & x) :
-	BASECLASS(x)
-{
-
-}
+// SmudgeTypeClass::SmudgeTypeClass(NoInitClass const &) 0x67d5e0 is defined (and claimed) in src/ra2/unnamed/TU_67D300.cpp: one definition per function (end phase, link3).
 
 
 
@@ -246,32 +237,7 @@ void SmudgeTypeClass::Draw_It(Point2D const & point, Rect const & cliprect, int 
 }
 
 
-/// <summary>
-/// Fetches this smudge type's settings from the rules.
-/// This routine picks up the size of the smudge and whether it counts as a crater or a
-/// scorch, and it loads the artwork for the type as well.
-/// </summary>
-/// <returns>bool; Was an entry for this smudge type found and read?</returns>
-bool SmudgeTypeClass::Read_INI(CCINIClass const & ini)
-{
-	if (BASECLASS::Read_INI(ini)) {
-		IsCrater = ini.Get_Bool(Name(), "Crater", IsCrater);
-		IsScorch = ini.Get_Bool(Name(), "Burn", IsScorch);
-		Width = ini.Get_Int(Name(), "Width", Width);
-		Height = ini.Get_Int(Name(), "Height", Height);
-
-		char fullname[_MAX_FNAME+_MAX_EXT];
-		if (!IsTheater) {
-			_makepath(fullname, NULL, NULL, (char const *)Graphic_Name(), ".SHP");
-			ImageData = (ShapeSet const *)MFCD::Retrieve(fullname);
-		} else {
-			_makepath(fullname, NULL, NULL, (char const *)Graphic_Name(), Theaters[Scen->Theater].Suffix);
-			ImageData = (ShapeSet const *)MFCD::Retrieve(fullname);
-		}
-		return(true);
-	}
-	return(false);
-}
+// SmudgeTypeClass::Read_INI 0x67d8e0 is defined (and claimed) in src/ra2/unnamed/TU_67D300.cpp: one definition per function (end phase, link3).
 
 
 

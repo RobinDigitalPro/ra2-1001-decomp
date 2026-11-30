@@ -60,7 +60,7 @@
 char * __fastcall Wide_To_Narrow(wchar_t const * text); // RA2: 0x6FA120, static buffer
 wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x6FA180, static buffer
 void __cdecl Lobby_Chat_Printf(int color, wchar_t const * format, ...); // RA2: 0x005C2C80, prints a line in the lobby's chat list
-unsigned int __fastcall Compute_Name_CRC(wchar_t const * name); // RA2: 0x005BBA50, the wide form of netdlg.h's
+unsigned long __fastcall Compute_Name_CRC(wchar_t * name); // RA2: 0x005BBA50, the wide form of netdlg.h's
 void __fastcall Net2DisplayUsersFull(bool full); // RA2: 0x005BBDD0
 void __fastcall Refresh_Slot_Settings(HWND dialog, bool full); // RA2: 0x005CA000, the slot rows of the lobby dialogs
 Surface * __fastcall Country_Flag(int country); // RA2: the flag picture of a country

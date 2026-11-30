@@ -44,7 +44,7 @@ public:
 // Pointer swizzling while loading (object 0xaa5370); see Super.CPP.
 class SwizzleManagerClass {
 public:
-    long __stdcall Swizzle(void ** pointer);             // 0x695170
+    virtual long __stdcall Swizzle(void ** pointer);             // 0x695170 (virtual: m85 swizzle.cpp)
 };
 extern SwizzleManagerClass SwizzleManager;
 
@@ -119,9 +119,9 @@ BitFont * Font_Ptr(int flags);                  // 0x497830, returns TextFont (0
 
 class ColorScheme {
 public:
-    static ColorScheme * Find(char const * name, int shades);  // 0x65ace0
+    // 0x65ace0 Fetch_Scheme_By_Name (a free function in m85 scheme.cpp) is declared after the class
 };
-
+ColorScheme * Fetch_Scheme_By_Name(char const * name, int shades);    // 0x65ace0
 // Variadic text printer (cdecl, 0x497920); see LdPrgMgr.cpp.
 Point2D __cdecl Fancy_Text_Print(wchar_t const * text, Surface * surface, RectangleStruct const & rect,
     Point2D const & xy, ColorScheme * fore, unsigned back, int flags, ...);
@@ -301,7 +301,7 @@ void Draw_Counter(int value, int old_value, Surface * background, Point2D const 
     source.X -= (HiddenSurface->Get_Width() - background->Get_Width()) / 2;
     source.Y -= (HiddenSurface->Get_Height() - background->Get_Height()) / 2;
     Blit_Surface(HiddenSurface, drawer, background, source, Point2D(0, 0), rect, 0, arg6, 0, 0, 1000, 0);
-    Fancy_Text_Print(CounterText, HiddenSurface, HiddenSurface->Get_Rect(), point, ColorScheme::Find("Yellow", 1), 0, flags);
+    Fancy_Text_Print(CounterText, HiddenSurface, HiddenSurface->Get_Rect(), point, Fetch_Scheme_By_Name("Yellow", 1), 0, flags);
 }
 
 // 0xa94c0: information panel of a unit type (name, armament, armor, cost).
@@ -331,7 +331,7 @@ void Draw_Type_Info(Surface * background, ConvertClass * drawer, TechnoTypeClass
             swprintf(armament, L"Armament: NONE");
         }
         swprintf(armor, L"Armor: %s", ArmorNames[type->Armor]);
-        ColorScheme * scheme = ColorScheme::Find(affordable ? "Green" : "Red", 1);
+        ColorScheme * scheme = Fetch_Scheme_By_Name(affordable ? "Green" : "Red", 1);
         Fancy_Text_Print(name, HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 300), scheme, 0, 0x46);
         Fancy_Text_Print(armament, HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 315), scheme, 0, 0x46);
         Fancy_Text_Print(armor, HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 330), scheme, 0, 0x46);

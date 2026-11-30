@@ -14,7 +14,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Dialog support (see also Restate.cpp).
 namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
@@ -23,7 +23,7 @@ namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
 namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 
-void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs outside a game (meaning unknown)
+void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog runs outside a game (name: m85 init.cpp)
 void Set_Flag_7E09A0(bool flag);        // 0x6ccf30, stores flag at 0x7e09a0 (meaning unknown)
 BOOL Is_Pointer_819778_Set();           // 0x406f30, returns pointer at 0x819778 != NULL; enables button 0x52d
 
@@ -92,12 +92,12 @@ public:
     bool ToolTips;                              // +0x1c, check box 0x602
 };
 extern OptionsClass Options;                    // 0xa28758
-
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 // The display object at 0x81a820 (MouseClass vtable, see Restate.cpp); 0x49e2a0 is a
 // non-virtual method called after the detail level changes.
 class GScreenClass {
 public:
-    virtual void Flag_To_Redraw(int complete);  // 0x4e0030
+    virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
 };
 class MouseClass : public GScreenClass {
 public:
@@ -166,7 +166,7 @@ void GameControlsClass::Process()
 {
     int result = -1;
 
-    Debug_Printf("GameControls: GameSpeed = %d, ScrollRate = %d, Detail = %d\n",
+    DebugString("GameControls: GameSpeed = %d, ScrollRate = %d, Detail = %d\n",
         Options.GameSpeed, Options.ScrollRate, Options.Detail);
 
     if (Flag_A285A8 == true) {
@@ -182,7 +182,7 @@ void GameControlsClass::Process()
                 result = 2;
             }
             if (!Flag_A285A8) {
-                Call_Back_5168E0(false);
+                Title_Screen_Restore(false);
             }
         }
         if (result == 1) {
@@ -192,7 +192,7 @@ void GameControlsClass::Process()
         OwnerDraw::End_Dialog(Dialog);
     }
 
-    Debug_Printf("GameControls: GameSpeed = %d, ScrollRate = %d, Detail = %d\n",
+    DebugString("GameControls: GameSpeed = %d, ScrollRate = %d, Detail = %d\n",
         Options.GameSpeed, Options.ScrollRate, Options.Detail);
 }
 

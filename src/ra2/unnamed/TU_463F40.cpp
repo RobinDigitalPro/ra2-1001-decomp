@@ -41,7 +41,7 @@ public:
 // Pointer swizzling while loading (object 0xaa5370), see Super.CPP.
 class SwizzleManagerClass {
 public:
-    HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170
+    virtual HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170 (virtual: m85 swizzle.cpp)
 };
 extern SwizzleManagerClass SwizzleManager;      // 0xaa5370
 
@@ -53,7 +53,7 @@ class MouseClass : public MapClass {
 };
 extern MouseClass Map;                          // 0x81a820
 
-void Detach_This_From_All(AbstractClass * object, bool all);    // 0x6e1e50 (name provisional)
+void Detach_This_From_All(AbstractClass const * object, bool all);    // 0x6e1e50 (m85 tracker.cpp)
 extern DynamicVectorClass<AbstractClass *> AbstractList87B8;     // 0xaa87b8 (meaning unknown, see Super.CPP)
 
 class AnimTypeClass {
@@ -74,7 +74,7 @@ public:
 
     virtual HRESULT __stdcall Load(IStream * pStm);                    // 0x5d02c0
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);  // 0x5d04f0
-    virtual bool Read_INI(CCINIClass & ini);    // 0x5cfea0
+    virtual bool Read_INI(CCINIClass const & ini);    // 0x5cfea0
 
     virtual CoordStruct Fixup_Coord(CoordStruct const & coord) const;   // slot 27 (+0x6c)
     virtual void Slot_028();
@@ -90,8 +90,8 @@ public:
     virtual void Slot_038();
     virtual void Slot_039();
 
-    void Load_Fixup_5CEDC0();                   // 0x5cedc0 (meaning unknown)
-    void Load_Fixup_5CFCC0();                   // 0x5cfcc0 (meaning unknown)
+    void Fetch_Voxel_Image();                     // 0x5cedc0 (m85 objtype.cpp)
+    void Fetch_Normal_Image();                    // 0x5cfcc0 (m85 objtype.cpp)
 
     char Unknown98[0x1C8 - 0x98];             // AbstractTypeClass ends at 0x98 (Name is 0x31 bytes)
     char GraphicName[0x1FC - 0x1C8];            // +0x1c8
@@ -123,7 +123,7 @@ public:
     virtual int Kind_Of() const;
     virtual int Size_Of() const;
     virtual void Compute_CRC(CRCEngine & crc) const;
-    virtual bool Read_INI(CCINIClass & ini);
+    virtual bool Read_INI(CCINIClass const & ini);
     virtual CoordStruct Fixup_Coord(CoordStruct const & coord) const;
     virtual bool Create_And_Place(CellStruct const & cell, HouseClass * house) const;
     virtual ObjectClass * Create_One_Of(HouseClass * house) const;
@@ -250,7 +250,7 @@ BulletTypeClass::~BulletTypeClass()
     BulletTypes.Delete(this);
 }
 
-bool BulletTypeClass::Read_INI(CCINIClass & ini)
+bool BulletTypeClass::Read_INI(CCINIClass const & ini)
 {
     if (ObjectTypeClass::Read_INI(ini)) {
         Arm = ini.Get_Int(ID, "Arm", Arm);
@@ -313,10 +313,10 @@ bool BulletTypeClass::Read_INI(CCINIClass & ini)
         IsAnimPalette = ArtINI.Get_Bool(GraphicName, "AnimPalette", IsAnimPalette);
 
         if (!IsInviso) {
-            Load_Fixup_5CFCC0();
+            Fetch_Normal_Image();
         }
         if (IsFlag206) {
-            Load_Fixup_5CEDC0();
+            Fetch_Voxel_Image();
         }
         return true;
     }
@@ -383,8 +383,8 @@ HRESULT __stdcall BulletTypeClass::Load(IStream * pStm)
     HRESULT hr = ObjectTypeClass::Load(pStm);
     if (SUCCEEDED(hr)) {
         new (this) BulletTypeClass(NoInitClass());
-        Load_Fixup_5CEDC0();
-        Load_Fixup_5CFCC0();
+        Fetch_Voxel_Image();
+        Fetch_Normal_Image();
         SwizzleManager.Swizzle((void **)&Trailer);
         SwizzleManager.Swizzle((void **)&AirburstWeapon);
         SwizzleManager.Swizzle((void **)&ShrapnelWeapon);

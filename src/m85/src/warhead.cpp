@@ -93,15 +93,7 @@ inline float _Parse_Percentage(const char * string)
 
 
 
-/// <summary>
-/// Constructor for warhead objects that skips initialization.
-/// Use this routine when the warhead is about to be filled in from a save game, since
-/// every value would only be overwritten by the data read from the stream.
-/// </summary>
-WarheadTypeClass::WarheadTypeClass(NoInitClass const & x) :
-	BASECLASS(x)
-{
-}
+// WarheadTypeClass::WarheadTypeClass(NoInitClass const &) 0x714f20 is defined (and claimed) in src/ra2/unnamed/TU_714AB0.cpp: one definition per function (end phase, link3).
 
 
 

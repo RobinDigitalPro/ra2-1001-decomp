@@ -55,10 +55,10 @@ void List_Get_Text(HWND list, int index, WideWstring & text);  // 0x5f8bb0
 void Window_Get_Text(HWND window, WideWstring & text);  // 0x5f8af0
 
 // Dialog stack (pairs of window and resource id at 0xb0d630; see netdlg2.cpp).
-HWND Find_Dialog(int id);                       // 0x72a500, NULL when not open
+HWND WS_Find_Dialog(int id);                       // 0x72a500, NULL when not open
 HWND Previous_Dialog(HWND dialog);              // 0x72a570, the dialog below on the stack
-HWND Current_Dialog();                          // 0x72a6d0
-int Current_Dialog_ID();                        // 0x72a6e0
+HWND WS_Top_Window();                          // 0x72a6d0
+int WS_Top_Window_ID();                        // 0x72a6e0
 void Get_Child_Rect(HWND window, RECT * rect);  // 0x72a250
 
 // GDlgSupp.cpp
@@ -140,7 +140,7 @@ extern RulesClass * Rule;                       // 0x821b88
 class BitFont {
 public:
     virtual ~BitFont();
-    int Get_Text_Size(wchar_t const * text, int * width, int * height, int max_width);    // 0x431370
+    bool Text_Dimensions(wchar_t const * text, int * width, int * height, int max_width);    // 0x431370
 };
 extern BitFont * TextFont;                      // 0x836d30 (provisional)
 
@@ -152,13 +152,13 @@ void Close_Dialog(HWND dialog, int result);     // 0x72a3a0
 int Run_Dialog(HWND dialog, bool (*callback)(), int a, int b, int c);   // 0x72a5a0 (argument meanings unknown)
 void Prepare_Dialog(HWND dialog, int resource_id);  // 0x5f74a0
 void Set_Default_Button(HWND button);           // 0x5e12d0 (provisional)
-void Func_5F6060(LPARAM lparam);                // 0x5f6060 (provisional, WM_DRAWITEM)
-void Func_5F6B50(HWND dialog);                  // 0x5f6b50 (provisional, WM_PAINT)
-void Func_5DE390(HWND dialog);                  // 0x5de390 (provisional, WM_PAINT)
+void Dialog_On_WM_DRAWITEM(LPARAM lparam);                // 0x5f6060 (provisional, WM_DRAWITEM)
+void Dialog_On_WM_PAINT(HWND dialog);                  // 0x5f6b50 (provisional, WM_PAINT)
+void Slide_Pending_Dialog(HWND dialog);                  // 0x5de390 (provisional, WM_PAINT)
 typedef bool (*MessageCallback)();
-void Func_514F50(int a, bool b);                // 0x514f50 (provisional, see CampScor.cpp)
+class Surface; void Darken_Surface(Surface * surface, bool flag);                // 0x514f50 (m85 init.cpp)
 bool Net_Service_Callback();                    // 0x5b6ef0 (netdlg2.cpp)
-bool Func_732A40();                             // 0x732a40, session type 4 (provisional)
+bool WOL_Wait_Callback();                             // 0x732a40, session type 4 (provisional)
 bool Func_482310();                             // 0x482310, returns false (provisional)
 bool Host_Func_5B7610(int first);               // 0x5b7610 (netdlg2.cpp, declared there with an int result)
 bool WOL_Func_74A220(int first);                // 0x74a220 (meaning unknown)
@@ -261,11 +261,11 @@ struct GlobalPacketType {
 
 // Multiplayer player list entry (see netdlg2.cpp / LdPrgMgr.cpp); only the fields used here.
 // No destructor (plain operator delete).
-class MPPlayerNode {
+struct NodeNameType {
 public:
-    int Side() const;                           // 0x664e80: SideIndex unless SidePref is -2
-    int Color() const;                          // 0x664e90: ColorIndex unless ColorPref is -2
-    void Set_Side(int side);                    // 0x664ec0
+    int Get_Country();                                 // 0x664e80: SideIndex unless SidePref is -2
+    int Get_Color();                                // 0x664e90: ColorIndex unless ColorPref is -2
+    void Set_Country(int side);                    // 0x664ec0
     void Set_Color(int color);                  // 0x664ef0
 
     wchar_t Name[20];                           // +0x00
@@ -288,19 +288,19 @@ enum NetCommandType {                           // provisional names
 class IPXManagerClass {
 public:
     void Set_Timing(unsigned long retrydelta, unsigned long maxretries, unsigned long timeout, bool global);  // 0x524160 (name provisional)
-    int Global_Num_Send();                      // 0x524ce0
+    virtual int Global_Num_Send();                      // 0x524ce0 (virtual: m85 ipxmgr.cpp)
     int Send_Global_Message(void * buf, int buflen, int ack_req, IPXAddressClass * address);   // 0x524560
 };
 extern IPXManagerClass Ipx;                     // 0xa285c8
 
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20, rotating buffers (name provisional)
 char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0, rotating buffers (name provisional)
 void Call_Back();                             // 0x4821e0 (provisional; see CampScor.cpp)
 unsigned long Compute_Name_CRC(wchar_t * name); // 0x5b6c30 (NetDlg.CPP)
 void Host_Update_Start_Button();                // 0x5bd470 (netdlg2.cpp)
 void Host_Clear_Start_Button();                 // 0x5bd4d0 (netdlg2.cpp)
-void Delete_All(DynamicVectorClass<MPPlayerNode *> & vector);   // 0x5a4070 (MPLayer.CPP; other files use NodeNameType)
+void Delete_All(DynamicVectorClass<NodeNameType *> & vector);   // 0x5a4070 (MPLayer.CPP; other files use NodeNameType)
 
 // COM objects of Westwood Online (interfaces not bound; see Conquer.CPP).
 struct IChatLike : public IUnknown {
@@ -328,8 +328,8 @@ void WOL_Func_74A1F0();                         // 0x74a1f0
 void WOL_Func_7359A0();                         // 0x7359a0 (meaning unknown)
 void WOL_Func_730F50();                         // 0x730f50 (meaning unknown)
 void WOL_Func_73CE40();                         // 0x73ce40 (meaning unknown)
-void WOL_Kick_Player(MPPlayerNode * node);      // 0x74a2c0 (name provisional)
-void Send_Reject(MPPlayerNode * node);          // 0x5b75c0 (netdlg2.cpp, declared there with NodeNameType)
+void WOL_Kick_Player(NodeNameType * node);      // 0x74a2c0 (name provisional)
+void Send_Reject(NodeNameType * node);          // 0x5b75c0 (netdlg2.cpp, declared there with NodeNameType)
 void Send_Chat_Announce();                      // 0x5b6f00 (netdlg2.cpp)
 void Func_5B6FA0();                             // 0x5b6fa0 (netdlg2.cpp, meaning unknown)
 void Update_Game_Options(bool force, bool flag);    // 0x5be350
@@ -400,7 +400,7 @@ public:
 
 class Buffer {
 public:
-    Buffer(void * buffer = NULL, long size = 0);   // 0x438140
+    Buffer(void * buffer = NULL, int size = 0);   // 0x438140
     ~Buffer();                                     // 0x438290
 private:
     void * BufferPtr;
@@ -451,7 +451,7 @@ private:
     char LZOData[0x28 - 0x0C];
 };
 
-bool Get_File_From_Host(char * filename, int flag, int unknown);   // 0x661e50 (see ModemGst.cpp)
+bool Get_File_From_Host(char * filename, int flag, bool unknown);   // 0x661e50 (see ModemGst.cpp)
 
 class GenericNode {
 public:
@@ -676,9 +676,9 @@ public:
     char Unknown2565[0x256C - 0x2565];
     IPXAddressClass GAddress;                   // +0x256c (0xa27b34)
     char Unknown2576[0x27E0 - 0x2576];
-    DynamicVectorClass<MPPlayerNode *> Players; // +0x27e0 (0xa27da8)
+    DynamicVectorClass<NodeNameType *> Players; // +0x27e0 (0xa27da8)
     int Field27F8;                              // +0x27f8 (0xa27dc0, meaning unknown)
-    MPPlayerNode * Slots[8];                    // +0x27fc (0xa27dc4, meaning provisional)
+    NodeNameType * Slots[8];                    // +0x27fc (0xa27dc4, meaning provisional)
     bool Flag281C;                              // +0x281c (0xa27de4, meaning unknown)
 };
 extern SessionClass Session;                    // 0xa255c8
@@ -735,10 +735,10 @@ inline unsigned long Compute_CRC(WideWstring const & string)
 inline HWND Find_Network_Dialog()
 {
     HWND dialog;
-    if ((dialog = Find_Dialog(0xC2)) != NULL) return dialog;
-    if ((dialog = Find_Dialog(0xC9)) != NULL) return dialog;
-    if ((dialog = Find_Dialog(0xBC)) != NULL) return dialog;
-    return Find_Dialog(0xBD);
+    if ((dialog = WS_Find_Dialog(0xC2)) != NULL) return dialog;
+    if ((dialog = WS_Find_Dialog(0xC9)) != NULL) return dialog;
+    if ((dialog = WS_Find_Dialog(0xBC)) != NULL) return dialog;
+    return WS_Find_Dialog(0xBD);
 }
 
 // 0x5bd810
@@ -750,8 +750,8 @@ void Lobby_Add_Message(int color, wchar_t const * format, ...)
     va_start(va, format);
     vswprintf(buffer, format, va);
 
-    if (Current_Dialog()) {
-        HWND dialog = Current_Dialog();
+    if (WS_Top_Window()) {
+        HWND dialog = WS_Top_Window();
         HWND list;
         while ((list = GetDlgItem(dialog, IDC_CHAT_LIST)) == NULL) {
             dialog = Previous_Dialog(dialog);
@@ -827,7 +827,7 @@ void Add_Chat_Text(int color, wchar_t const * text, HWND list)
         copy[length] = 0;
         int width;
         int height;
-        TextFont->Get_Text_Size(copy, &width, &height, 0);
+        TextFont->Text_Dimensions(copy, &width, &height, 0);
         free(copy);
 
         int avail = rect.right - rect.left - margin;
@@ -915,13 +915,13 @@ static BOOL CALLBACK Message_Box_Proc(HWND dialog, UINT message, WPARAM wparam, 
             return TRUE;
 
         case WM_PAINT:
-            Func_5F6B50(dialog);
-            Func_5DE390(dialog);
+            Dialog_On_WM_PAINT(dialog);
+            Slide_Pending_Dialog(dialog);
             ValidateRect(dialog, NULL);
             return TRUE;
 
         case WM_DRAWITEM:
-            Func_5F6060(lparam);
+            Dialog_On_WM_DRAWITEM(lparam);
             return TRUE;
 
         case WM_COMMAND:
@@ -1132,8 +1132,8 @@ void Send_Public_Game_Options(char const * options)
     packet.UniqueID = Session.UniqueID;
     packet.NameCRC = Compute_Name_CRC(Session.GameName);
     for (int i = 1; i < Session.Players.ActiveCount; i++) {
-        MPPlayerNode * node = Session.Players[i];
-        Debug_Printf("Sending public game options to %s\n", Wide_To_Narrow(node->Name));
+        NodeNameType * node = Session.Players[i];
+        DebugString("Sending public game options to %s\n", Wide_To_Narrow(node->Name));
         Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &node->Address);
         Call_Back();
     }
@@ -1159,7 +1159,7 @@ void Send_Private_Game_Options(char const * name, char const * options)
     Session.GPacket.NameCRC = Compute_Name_CRC(Session.GameName);
     for (int i = 1; i < Session.Players.ActiveCount; i++) {
         if (_stricmp(Wide_To_Narrow(Session.Players[i]->Name), name) == 0) {
-            Debug_Printf("Sending private game options to %ls\n", Session.Players[i]->Name);
+            DebugString("Sending private game options to %ls\n", Session.Players[i]->Name);
             Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[i]->Address);
             Call_Back();
         }
@@ -1322,7 +1322,7 @@ bool Map_Dialog_Callback()
         return Net_Service_Callback();
     }
     if (Session.Type == 4) {
-        return Func_732A40();
+        return WOL_Wait_Callback();
     }
     if (Session.Type == 1 || Session.Type == 2) {
         return ModemHostDialogClass::Message_Callback();
@@ -1336,7 +1336,7 @@ BOOL CALLBACK Map_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM l
 // 0x5c09f0
 int Map_Selection_Dialog(HWND parent)
 {
-    Func_514F50(0, true);
+    Darken_Surface(NULL, true);
     MapDialog = Create_Modeless_Dialog(ProgramInstance, DLG_MAP_SELECTION, parent, Map_Dialog_Proc, 0);
     Prepare_Dialog(MapDialog, DLG_MAP_SELECTION);
     SendMessageA(MapDialog, WM_USER + 0xA9, 0, 1);
@@ -1369,49 +1369,49 @@ void Download_Map_Preview()
     GlobalPacketType packet;
 
     Ipx.Set_Timing(50, (unsigned long)-1, 5000, true);
-    Debug_Printf("Starting map preview download\n");
+    DebugString("Starting map preview download\n");
     memset(&packet, 0, sizeof(packet));
     packet.Command = NET_PREVIEW_ACK;
-    Debug_Printf("Sending preview mode acks\n");
+    DebugString("Sending preview mode acks\n");
     while (!Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.HostAddress)) {
         Call_Back();
     }
     while (Ipx.Global_Num_Send()) {
         Call_Back();
     }
-    Debug_Printf("Preview mode acks sent\n");
+    DebugString("Preview mode acks sent\n");
     Session.GAddress = Session.HostAddress;
 
-    Debug_Printf("Calling Get_File_From_Host to receive the file download\n");
+    DebugString("Calling Get_File_From_Host to receive the file download\n");
     if (!Get_File_From_Host(filename, 3, 0)) {
-        Debug_Printf("got_file is false. Download failed\n");
+        DebugString("got_file is false. Download failed\n");
         Ipx.Set_Timing(30, (unsigned long)-1, 600, true);
         return;
     }
 
-    Debug_Printf("Loading the compressed preview image\n");
+    DebugString("Loading the compressed preview image\n");
     RawFileClass file(filename);
     int size = file.Size();
     char * buffer = new char[size];
     file.Read(buffer, size);
     int length = *(int *)buffer;
 
-    Debug_Printf("Decompressing the preview image\n");
+    DebugString("Decompressing the preview image\n");
     BufferStraw bstraw(buffer + 4, size);
     LZOStraw lzo(LZOStraw::DECOMPRESS, 0x2000);
     lzo.Get_From(&bstraw);
     char * image = new char[length * 2];
     lzo.Get(image, length);
 
-    Debug_Printf("Creating the new preview surface\n");
+    DebugString("Creating the new preview surface\n");
     if (MapPreview) {
         delete MapPreview;
     }
     MapPreview = new MapPreviewClass;
     MapPreview->Set_Image(image);
-    InvalidateRect(Current_Dialog(), NULL, FALSE);
+    InvalidateRect(WS_Top_Window(), NULL, FALSE);
 
-    Debug_Printf("Cleaning up the temporary decompression buffers\n");
+    DebugString("Cleaning up the temporary decompression buffers\n");
     delete [] image;
     delete [] buffer;
     Ipx.Set_Timing(30, (unsigned long)-1, 600, true);
@@ -1523,12 +1523,12 @@ int Is_Me(wchar_t const * name)
 }
 
 // Place holder nodes of the player slots (names from the strings at 0x7d11c8).
-static MPPlayerNode * OpenNode;                 // 0xa5a89c "@Open@"
-static MPPlayerNode * ClosedNode;               // 0xa5a8a0 "@Closed@"
-static MPPlayerNode * EasyAINode;               // 0xa5a8a4 "@EasyAI@"
-static MPPlayerNode * MediumAINode;             // 0xa5a8a8 "@MediumAI@"
-static MPPlayerNode * HardAINode;               // 0xa5a8ac "@HardAI@"
-static MPPlayerNode * WaitingNode;              // 0xa5a8b0 "@Waiting@"
+static NodeNameType * OpenNode;                 // 0xa5a89c "@Open@"
+static NodeNameType * ClosedNode;               // 0xa5a8a0 "@Closed@"
+static NodeNameType * EasyAINode;               // 0xa5a8a4 "@EasyAI@"
+static NodeNameType * MediumAINode;             // 0xa5a8a8 "@MediumAI@"
+static NodeNameType * HardAINode;               // 0xa5a8ac "@HardAI@"
+static NodeNameType * WaitingNode;              // 0xa5a8b0 "@Waiting@"
 
 // 0x5c27c0
 void Free_Slot_Nodes()
@@ -1595,7 +1595,7 @@ static wchar_t LobbyWide2[0x20];                // 0xa5a464 (meaning unknown)
 // level-2 1.001: Reset_Game_Slots has the same body as ?Reset_Slots@@YIXXZ in src/m85/src/netshare.cpp (claimed 0x1c28e0); this unreferenced second copy is removed (dedupe twin1)
 
 // 0x5c2970
-MPPlayerNode * Find_Node(wchar_t const * name)
+NodeNameType * Find_Node(wchar_t const * name)
 {
     if (!wcscmp((wchar_t *)OpenNode, name)) return OpenNode;
     if (!wcscmp((wchar_t *)ClosedNode, name)) return ClosedNode;
@@ -1605,7 +1605,7 @@ MPPlayerNode * Find_Node(wchar_t const * name)
     if (!wcscmp((wchar_t *)WaitingNode, name)) return WaitingNode;
     int count = Session.Players.ActiveCount;
     for (int i = 0; i < count; i++) {
-        MPPlayerNode * node = Session.Players[i];
+        NodeNameType * node = Session.Players[i];
         if (!wcscmp(node->Name, name)) {
             return node;
         }
@@ -1617,7 +1617,7 @@ MPPlayerNode * Find_Node(wchar_t const * name)
 int Find_Slot(wchar_t const * name)
 {
     for (int i = 0; i < 8; i++) {
-        MPPlayerNode * node = Session.Slots[i];
+        NodeNameType * node = Session.Slots[i];
         if (!_wcsicmp(name, node->Name)) {
             return i;
         }
@@ -1635,7 +1635,7 @@ int Find_Host_Slot()
 }
 
 // 0x5c2af0
-void Set_Slot(int slot, MPPlayerNode * node)
+void Set_Slot(int slot, NodeNameType * node)
 {
     Session.Slots[slot] = node;
 }
@@ -1658,7 +1658,7 @@ static char * SlotTags[6] = {
 };
 
 // 0x5c2da0
-int Is_Real_Player(MPPlayerNode * node)
+int Is_Real_Player(NodeNameType * node)
 {
     if (node == NULL || node == OpenNode || node == ClosedNode || node == WaitingNode
         || node == EasyAINode || node == MediumAINode || node == HardAINode) {
@@ -1667,15 +1667,15 @@ int Is_Real_Player(MPPlayerNode * node)
     return 1;
 }
 
-Wstring Slot_Tag(MPPlayerNode * node);
-MPPlayerNode * Slot_Tag_Node(WideWstring const & tag);
+Wstring Slot_Tag(NodeNameType * node);
+NodeNameType * Slot_Tag_Node(WideWstring const & tag);
 
 // 0x5c2b20
 void Build_Player_Text(wchar_t * buffer)
 {
     buffer[0] = 0;
     for (int i = 0; i < 8; i++) {
-        MPPlayerNode * node = Session.Slots[i];
+        NodeNameType * node = Session.Slots[i];
         WideWstring name;
         if (Is_Real_Player(node)) {
             name = node->Name;
@@ -1700,7 +1700,7 @@ void Parse_Player_Text(wchar_t const * text)
     wchar_t * token = wcstok(buffer, L",");
     int i = 0;
     while (token != NULL) {
-        MPPlayerNode * node;
+        NodeNameType * node;
         {
             WideWstring tag(token);
             node = Slot_Tag_Node(tag);
@@ -1717,7 +1717,7 @@ void Parse_Player_Text(wchar_t const * text)
 }
 
 // 0x5c2cf0
-int Add_To_Open_Slot(MPPlayerNode * node)
+int Add_To_Open_Slot(NodeNameType * node)
 {
     for (int i = 0; i < 8; i++) {
         if (Session.Slots[i] == OpenNode) {
@@ -1733,7 +1733,7 @@ void Remove_From_Slot(IPXAddressClass & address)
 {
     int max = Session_Max_Players();
     for (int i = 0; i < 8; i++) {
-        MPPlayerNode * node = Session.Slots[i];
+        NodeNameType * node = Session.Slots[i];
         if (node->Address == address) {
             Session.Slots[i] = (i < max) ? OpenNode : ClosedNode;
             return;
@@ -1743,7 +1743,7 @@ void Remove_From_Slot(IPXAddressClass & address)
 
 // 0x5c2de0
 // level-2 1.001: LINK Is_AI_Node is defined out of line once, as ?Is_AI_Entry@@YI_NPAUNodeNameType@@@Z in src/m85/src/netshare.cpp (claimed 0x1c2de0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline int Is_AI_Node(MPPlayerNode * node)
+inline int Is_AI_Node(NodeNameType * node)
 {
     if (node != NULL && (node == EasyAINode || node == MediumAINode || node == HardAINode)) {
         return 1;
@@ -1752,7 +1752,7 @@ inline int Is_AI_Node(MPPlayerNode * node)
 }
 
 // The same test with a bool result (inlined into Set_Slot_Node).
-static inline bool Is_AI(MPPlayerNode * node)
+static inline bool Is_AI(NodeNameType * node)
 {
     if (node != NULL && (node == EasyAINode || node == MediumAINode || node == HardAINode)) {
         return true;
@@ -1761,7 +1761,7 @@ static inline bool Is_AI(MPPlayerNode * node)
 }
 
 // 0x5c2e10
-int Is_Occupied(MPPlayerNode * node)
+int Is_Occupied(NodeNameType * node)
 {
     if (node == NULL || node == OpenNode || node == ClosedNode || node == WaitingNode) {
         return 0;
@@ -1771,7 +1771,7 @@ int Is_Occupied(MPPlayerNode * node)
 
 // 0x5c2e40
 // level-2 1.001: LINK AI_Node_Difficulty is defined out of line once, as ?Get_AI_Difficulty@@YIHPAUNodeNameType@@@Z in src/m85/src/netshare.cpp (claimed 0x1c2e40); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline int AI_Node_Difficulty(MPPlayerNode * node)
+inline int AI_Node_Difficulty(NodeNameType * node)
 {
     int difficulty = -1;
     if (node == EasyAINode) {
@@ -1787,7 +1787,7 @@ inline int AI_Node_Difficulty(MPPlayerNode * node)
 }
 
 // 0x5c59d0
-Wstring Slot_Tag(MPPlayerNode * node)
+Wstring Slot_Tag(NodeNameType * node)
 {
     if (node == OpenNode) return Wstring(SlotTags[0]);
     if (node == ClosedNode) return Wstring(SlotTags[1]);
@@ -1799,7 +1799,7 @@ Wstring Slot_Tag(MPPlayerNode * node)
 }
 
 // 0x5c5a80
-MPPlayerNode * Slot_Tag_Node(WideWstring const & tag)
+NodeNameType * Slot_Tag_Node(WideWstring const & tag)
 {
     if (tag.Is_Narrow()) {
         Wstring name = Wstring_Narrow(tag);
@@ -1866,8 +1866,8 @@ bool Is_Color_Used(int color)
     if (color != -2) {
         int i;
         for (i = 0; i < 8; i++) {
-            MPPlayerNode * node = Session.Slots[i];
-            if (Is_Real_Player(node) && node->Color() == color) {
+            NodeNameType * node = Session.Slots[i];
+            if (Is_Real_Player(node) && node->Get_Color() == color) {
                 return true;
             }
         }
@@ -1881,7 +1881,7 @@ bool Is_Color_Used(int color)
 }
 
 // 0x5c2f90
-int Slot_Node_Type(MPPlayerNode * node)
+int Slot_Node_Type(NodeNameType * node)
 {
     if (node == OpenNode) return 2;
     if (node == ClosedNode) return 3;
@@ -1891,7 +1891,7 @@ int Slot_Node_Type(MPPlayerNode * node)
 }
 
 // 0x5c2fe0
-MPPlayerNode * Slot_Type_Node(int type)
+NodeNameType * Slot_Type_Node(int type)
 {
     if (type == 2) return OpenNode;
     if (type == 3) return ClosedNode;
@@ -1903,13 +1903,13 @@ MPPlayerNode * Slot_Type_Node(int type)
 // 0x5c3020
 void Clear_Accept_States()
 {
-    if (Current_Dialog_ID() != 0xBC) {
+    if (WS_Top_Window_ID() != 0xBC) {
         EnableWindow(GetDlgItem(Find_Network_Dialog(), 0x59F), TRUE);
     }
     int count = Session.Players.ActiveCount;
     for (int i = 0; i < count; i++) {
         if (wcscmp(Session.Players[i]->Name, Session.GameName) != 0) {
-            MPPlayerNode * node = Session.Players[i];
+            NodeNameType * node = Session.Players[i];
             if (node->AcceptState) {
                 node->AcceptState = 0;
             }
@@ -1946,7 +1946,7 @@ inline int Slot_Control_Index(int id)
 }
 
 // 0x5c3190
-wchar_t const * Slot_Node_Name(MPPlayerNode * node)
+wchar_t const * Slot_Node_Name(NodeNameType * node)
 {
     if (node == OpenNode) {
 #line 3931 "C:\\RA2\\netshare.cpp"
@@ -1995,7 +1995,7 @@ void Slot_Side_Changed(HWND dialog, int id)
     int slot = Player_Side_Slot(id);
     if (slot == Session.Field27F8) {
         Session.Set_Side(side, false);
-        Session.Players[0]->Set_Side(side);
+        Session.Players[0]->Set_Country(side);
     } else {
         Session.Options.Side[slot] = side;
     }
@@ -2047,7 +2047,7 @@ void Reset_Slot_Controls(HWND dialog, int slot)
 // 0x5c3c50
 int Is_Slot_Ready(int slot)
 {
-    MPPlayerNode * node = Session.Slots[slot];
+    NodeNameType * node = Session.Slots[slot];
     int ready = 0;
     if (Is_AI_Node(node) || node->AcceptState == 1) {
         ready = 1;
@@ -2059,7 +2059,7 @@ int Is_Slot_Ready(int slot)
 int Slot_Side(int slot)
 {
     int side = -2;
-    MPPlayerNode * node = Session.Slots[slot];
+    NodeNameType * node = Session.Slots[slot];
     if (Session.GameMode != NULL && (Session.Type == 3 || Session.Type == 4)) {
         side = Session.GameMode->Fixed_Side();
     }
@@ -2067,7 +2067,7 @@ int Slot_Side(int slot)
         return Session.Options.Side[slot];
     }
     if (node != OpenNode && node != ClosedNode && node != WaitingNode) {
-        side = node->Side();
+        side = node->Get_Country();
     }
     return side;
 }
@@ -2075,12 +2075,12 @@ int Slot_Side(int slot)
 // 0x5c3d10
 int Slot_Color(int slot)
 {
-    MPPlayerNode * node = Session.Slots[slot];
+    NodeNameType * node = Session.Slots[slot];
     if (Is_AI_Node(node)) {
         return Session.Options.Color[slot];
     }
     if (node != OpenNode && node != ClosedNode && node != WaitingNode) {
-        return node->Color();
+        return node->Get_Color();
     }
     return -2;
 }
@@ -2143,7 +2143,7 @@ void Update_Slot_Icons(HWND dialog)
     for (int i = 0; i < 8; i++) {
         HWND window = GetDlgItem(dialog, Slot_Name_Control_ID(i));
         void * image = NULL;
-        MPPlayerNode * node = Session.Slots[i];
+        NodeNameType * node = Session.Slots[i];
         if (Is_Real_Player(node) && !wcscmp(node->Name, Session.GameName)) {
             image = ImageCache.Find(HostIconName, 0);
         } else if (Is_Slot_Ready(i)) {
@@ -2153,7 +2153,7 @@ void Update_Slot_Icons(HWND dialog)
     }
 }
 
-void Set_Slot_Node(HWND dialog, int id, MPPlayerNode * node, int mode);    // 0x5c4d30
+void Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int mode);    // 0x5c4d30
 
 // Name and button control ids of a player slot.
 static inline void Slot_IDs(int slot, int & name_id, int & control_id)
@@ -2313,7 +2313,7 @@ bool Any_Players_From(HWND dialog, int first)
 {
     for (int i = first; i < 8; i++) {
         int id = Slot_Control_ID(i);
-        MPPlayerNode * node = (MPPlayerNode *)Get_Combo_Data(dialog, id, -1);
+        NodeNameType * node = (NodeNameType *)Get_Combo_Data(dialog, id, -1);
         if (Is_Occupied(node)) {
             return true;
         }
@@ -2324,7 +2324,7 @@ bool Any_Players_From(HWND dialog, int first)
 // 0x5c5050
 void Select_Slot_Type(HWND dialog, int id, int type)
 {
-    MPPlayerNode * node = Slot_Type_Node(type);
+    NodeNameType * node = Slot_Type_Node(type);
     Select_Combo_Data(dialog, id, (int)node);
     Set_Slot_Node(dialog, id, node, false);
 }
@@ -2336,7 +2336,7 @@ bool Clear_AI_Slots(HWND dialog)
     int max = Session_Max_Players();
     for (int i = 0; i < 8; i++) {
         int id = Slot_Control_ID(i);
-        MPPlayerNode * node = (MPPlayerNode *)Get_Combo_Data(dialog, id, -1);
+        NodeNameType * node = (NodeNameType *)Get_Combo_Data(dialog, id, -1);
         if (Is_AI_Node(node)) {
             if (i < max) {
                 Session.Slots[i] = OpenNode;
@@ -2358,7 +2358,7 @@ void Save_Skirmish_Settings(HWND dialog, SkirmishSettingsType * settings)
     settings->Scenario = Session.Options.Scenario;
     for (int i = 1; i < 8; i++) {
         int id = Slot_Control_ID(i);
-        settings->AI[i - 1].Type = Slot_Node_Type((MPPlayerNode *)Get_Combo_Data(dialog, id, -1));
+        settings->AI[i - 1].Type = Slot_Node_Type((NodeNameType *)Get_Combo_Data(dialog, id, -1));
         id = Player_Side_ID(i);
         settings->AI[i - 1].Side = Get_Side_Data(dialog, id, -1);
         id = Player_Color_ID(i);
@@ -2375,10 +2375,10 @@ void Save_Skirmish_Settings(HWND dialog, SkirmishSettingsType * settings)
 }
 
 // 0x5c4d30
-void Set_Slot_Node(HWND dialog, int id, MPPlayerNode * node, int mode)
+void Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int mode)
 {
     int slot = Slot_Control_Index(id);
-    MPPlayerNode * old = Session.Slots[slot];
+    NodeNameType * old = Session.Slots[slot];
     if (node == old) {
         return;
     }
@@ -2459,7 +2459,7 @@ int Select_Random_Map()
     if (Session.Type == 3) {
         callback = Net_Service_Callback;
     } else if (Session.Type == 4) {
-        callback = Func_732A40;
+        callback = WOL_Wait_Callback;
     } else if (Session.Type == 1 || Session.Type == 2) {
         callback = ModemHostDialogClass::Message_Callback;
     } else {
@@ -2556,13 +2556,13 @@ changed:
     mode->Slot_06();
     mode->Slot_26();
     Close_Dialog(dialog, 1);
-    HWND net_dialog = Find_Dialog(0xC2);
+    HWND net_dialog = WS_Find_Dialog(0xC2);
     if (net_dialog == NULL) {
-        net_dialog = Find_Dialog(0xC9);
+        net_dialog = WS_Find_Dialog(0xC9);
         if (net_dialog == NULL) {
-            net_dialog = Find_Dialog(0xBC);
+            net_dialog = WS_Find_Dialog(0xBC);
             if (net_dialog == NULL) {
-                net_dialog = Find_Dialog(0xBD);
+                net_dialog = WS_Find_Dialog(0xBD);
             }
         }
     }
@@ -2593,27 +2593,27 @@ void Create_Slot_Nodes()
         WaitingText = StringTable::LoadString("GUI:Waiting", NULL, __FILE__, __LINE__);
     }
     if (OpenNode == NULL) {
-        OpenNode = new MPPlayerNode;
+        OpenNode = new NodeNameType;
         wcscpy(OpenNode->Name, OpenText);
     }
     if (ClosedNode == NULL) {
-        ClosedNode = new MPPlayerNode;
+        ClosedNode = new NodeNameType;
         wcscpy(ClosedNode->Name, ClosedText);
     }
     if (EasyAINode == NULL) {
-        EasyAINode = new MPPlayerNode;
+        EasyAINode = new NodeNameType;
         wcscpy(EasyAINode->Name, EasyAIText);
     }
     if (MediumAINode == NULL) {
-        MediumAINode = new MPPlayerNode;
+        MediumAINode = new NodeNameType;
         wcscpy(MediumAINode->Name, MediumAIText);
     }
     if (HardAINode == NULL) {
-        HardAINode = new MPPlayerNode;
+        HardAINode = new NodeNameType;
         wcscpy(HardAINode->Name, HardAIText);
     }
     if (WaitingNode == NULL) {
-        WaitingNode = new MPPlayerNode;
+        WaitingNode = new NodeNameType;
         wcscpy(WaitingNode->Name, WaitingText);
     }
 }
@@ -2716,15 +2716,15 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 {
 	switch (message) {
 		case WM_DRAWITEM:
-			Func_5F6060(lparam);
+			Dialog_On_WM_DRAWITEM(lparam);
 		// Fall through: both messages have been handled.
 		case WM_ERASEBKGND:
 			return(TRUE);
 
 		case WM_PAINT:
-			Func_5F6B50(window); // RA2: the dialog is painted by the owner draw paint (0x005FEE70), not OwnerDraw::Draw_Dialog_Back
+			Dialog_On_WM_PAINT(window); // RA2: the dialog is painted by the owner draw paint (0x005FEE70), not OwnerDraw::Draw_Dialog_Back
 			if (MapPreview) MapPreview->Draw(window);
-			Func_5DE390(window); // RA2: a dialog waiting to slide in does so now (0x005E5F20)
+			Slide_Pending_Dialog(window); // RA2: a dialog waiting to slide in does so now (0x005E5F20)
 			ValidateRect(window, NULL);
 			break;
 
@@ -2752,7 +2752,7 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 						Session.Options.Scenario = MapDialogStartScenario;
 						Set_Scenario(MapDialogStartScenario);
 						bool accepted = Map_Dialog_Accept(window);
-						Func_514F50(0, true);
+						Darken_Surface(NULL, true);
 						if (accepted) break;
 			}
 					Play_Dialog_Move_In(window);

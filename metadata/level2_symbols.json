@@ -167,24 +167,6 @@
   "note": "ReferenceCounted dtor body; deleting dtor 0x630cf0 is vtable 0x793cd4 slot 0",
   "source": "WDTProps.claims.json"
  },
- "??0WideStringClass@@QAE@PBG@Z": {
-  "address": "0x75b300",
-  "evidence": "function_start",
-  "note": "wide string ctor from wchar_t const* (provisional class name)",
-  "source": "WDTProps.claims.json"
- },
- "??1WideStringClass@@QAE@XZ": {
-  "address": "0x75b390",
-  "evidence": "function_start",
-  "note": "wide string dtor (provisional class name)",
-  "source": "WDTProps.claims.json"
- },
- "??0CharStringClass@@QAE@PBD@Z": {
-  "address": "0x759260",
-  "evidence": "function_start",
-  "note": "narrow string ctor from char const* (provisional class name)",
-  "source": "WDTProps.claims.json"
- },
  "?NullString@@3PADA": {
   "address": "0x8248a4",
   "evidence": "data",
@@ -215,12 +197,6 @@
   "note": "string \"WDT:DefaultLongDescription\" including the quote characters",
   "source": "WDTProps.claims.json"
  },
- "??0MultiplayerGameMode@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z": {
-  "address": "0x5b37e0",
-  "evidence": "function_start",
-  "note": "MultiplayerGameMode ctor, stores vtable 0x792188 (RTTI MultiplayerGameMode); parameter types provisional: copies arg1/arg2 via 0x75b350, arg3/arg4 via 0x7592c0, byte arg5 to +0x34, arg6 to +0x28",
-  "source": "MPObserver.claims.json"
- },
  "??1MultiplayerGameMode@@UAE@XZ": {
   "address": "0x5b3930",
   "evidence": "function_start",
@@ -237,12 +213,6 @@
   "address": "0x556fe0",
   "evidence": "function_start",
   "note": "thiscall on Map; sets [PlayerPtr 0xa1e0e4]+0x188=1 and visits every cell with 0x49a150; name and owning class provisional",
-  "source": "MPObserver.claims.json"
- },
- "??0MultiplayerTeam@@QAE@ABVWideStringClass@@H@Z": {
-  "address": "0x5b63b0",
-  "evidence": "function_start",
-  "note": "copies name to +4 via 0x75b350, id to +8, vtable 0x7922e4 (RTTI MultiplayerTeam)",
   "source": "MPObserver.claims.json"
  },
  "??1MultiplayerTeam@@UAE@XZ": {
@@ -1246,30 +1216,6 @@
   "note": "\"New game host is %ls\\n\" (shared literal)",
   "source": "NetDlg.claims.json"
  },
- "?Int_To_String@@YI?AVCharStringClass@@H@Z": {
-  "address": "0x75aec0",
-  "evidence": "function_start",
-  "note": "__fastcall, sprintf %d into a new narrow string; provisional name",
-  "source": "WDTGameOptions.claims.json"
- },
- "??H@YI?AVCharStringClass@@ABV0@0@Z": {
-  "address": "0x75b110",
-  "evidence": "function_start",
-  "note": "__fastcall concatenation of two narrow strings; provisional",
-  "source": "WDTGameOptions.claims.json"
- },
- "??1CharStringClass@@QAE@XZ": {
-  "address": "0x759320",
-  "evidence": "function_start",
-  "note": "narrow string dtor",
-  "source": "WDTGameOptions.claims.json"
- },
- "?Get_Length@WideStringClass@@QBEIXZ": {
-  "address": "0x75bde0",
-  "evidence": "function_start",
-  "note": "wcslen, 0 for a null buffer; provisional name",
-  "source": "WDTGameOptions.claims.json"
- },
  "??_C@_15MHMA@?$AA?0?$AA?5?$AA?$AA@": {
   "address": "0x7dfdb0",
   "evidence": "data",
@@ -1280,42 +1226,6 @@
   "address": "0x7e5464",
   "evidence": "data",
   "note": "string C:\\RA2\\WDTGameOptions.cpp",
-  "source": "WDTGameOptions.claims.json"
- },
- "??BCharStringClass@@QAEPADXZ": {
-  "address": "0x75a030",
-  "evidence": "function_start",
-  "note": "non-const conversion to char* (same code as the const accessor at 0x75a070); provisional",
-  "source": "WDTGameOptions.claims.json"
- },
- "??H@YI?AVWideStringClass@@ABV0@0@Z": {
-  "address": "0x75cda0",
-  "evidence": "function_start",
-  "note": "__fastcall concatenation of two wide strings; provisional",
-  "source": "WDTGameOptions.claims.json"
- },
- "??HWideStringClass@@QBE?AV0@PBG@Z": {
-  "address": "0x75b810",
-  "evidence": "function_start",
-  "note": "member concatenation with wchar_t const*; provisional",
-  "source": "WDTGameOptions.claims.json"
- },
- "??0CharStringClass@@QAE@ABV0@@Z": {
-  "address": "0x7592c0",
-  "evidence": "function_start",
-  "note": "narrow string copy ctor",
-  "source": "WDTGameOptions.claims.json"
- },
- "?Get_Length@CharStringClass@@QBEIXZ": {
-  "address": "0x75a0e0",
-  "evidence": "function_start",
-  "note": "strlen, 0 for a null buffer; provisional name",
-  "source": "WDTGameOptions.claims.json"
- },
- "??0WideStringClass@@QAE@ABV0@@Z": {
-  "address": "0x75b350",
-  "evidence": "function_start",
-  "note": "wide string copy ctor",
   "source": "WDTGameOptions.claims.json"
  },
  "??_C@_0BD@FFMC@WDT?3FourPlayerOnly?$AA@": {
@@ -1858,72 +1768,6 @@
   "note": "Service_Send_Queue bad connection",
   "source": "Connect.claims.json"
  },
- "??0CharStringClass@@QAE@XZ": {
-  "address": "0x759250",
-  "evidence": "function_start",
-  "note": "class name provisional",
-  "source": "WDTTerr.claims.json"
- },
- "??4CharStringClass@@QAEAAV0@ABV0@@Z": {
-  "address": "0x759570",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTTerr.claims.json"
- },
- "??HCharStringClass@@QBE?AV0@PBD@Z": {
-  "address": "0x7599d0",
-  "evidence": "function_start",
-  "note": "string + const char*",
-  "source": "WDTTerr.claims.json"
- },
- "?Peek_Buffer@CharStringClass@@QBEPBDXZ": {
-  "address": "0x75a030",
-  "evidence": "function_start",
-  "note": "returns Buffer or NullString 0x8248a4",
-  "source": "WDTTerr.claims.json"
- },
- "?Int_To_String@@YI?AVCharStringClass@@HH@Z": {
-  "address": "0x75af50",
-  "evidence": "function_start",
-  "note": "fastcall (value, width), zero-padded",
-  "source": "WDTTerr.claims.json"
- },
- "??H@YI?AVCharStringClass@@PBDABV0@@Z": {
-  "address": "0x75aff0",
-  "evidence": "function_start",
-  "note": "fastcall const char* + string",
-  "source": "WDTTerr.claims.json"
- },
- "??0WideStringClass@@QAE@XZ": {
-  "address": "0x75b2f0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTTerr.claims.json"
- },
- "??4WideStringClass@@QAEAAV0@PBG@Z": {
-  "address": "0x75b4b0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTTerr.claims.json"
- },
- "?Get_Point@INIClass@@QBE?AUPoint2D@@ABVCharStringClass@@0ABU2@@Z": {
-  "address": "0x50ec50",
-  "evidence": "function_start",
-  "note": "class and name provisional",
-  "source": "WDTTerr.claims.json"
- },
- "??0CCFileClass@@QAE@ABVCharStringClass@@@Z": {
-  "address": "0x468bb0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTTerr.claims.json"
- },
- "??0MSOverlayAnim@@QAE@ABVCharStringClass@@HHPAXHPAV?$DynamicVectorClass@PAVMSAnim@@@@_NH3@Z": {
-  "address": "0x5a9f50",
-  "evidence": "function_start",
-  "note": "final vptr 0x791d88 (MSOverlayAnim), size 0x4c; parameter meanings provisional",
-  "source": "WDTTerr.claims.json"
- },
  "?Reset@MSOverlayAnim@@QAEXXZ": {
   "address": "0x5aa3f0",
   "evidence": "function_start",
@@ -1965,11 +1809,6 @@
   "evidence": "function_start",
   "note": "name provisional",
   "source": "WDTTerr.claims.json"
- },
- "??0Territory@WorldDominationTour@@QAE@HAAVINIClass@@ABVCharStringClass@@11@Z": {
-  "address": "0x7257a0",
-  "evidence": "function_start",
-  "note": "Territory constructor (bytes still open)"
  },
  "?Options@@3VOptionsClass@@A": {
   "address": "0xa28758",
@@ -3219,42 +3058,6 @@
   "evidence": "function_start",
   "note": "RGBClass::Difference; name provisional"
  },
- "??8CharStringClass@@QBE_NPBD@Z": {
-  "address": "0x759340",
-  "evidence": "function_start",
-  "note": "true when both null; name provisional",
-  "source": "MapSel.claims.json"
- },
- "??8CharStringClass@@QBE_NABV0@@Z": {
-  "address": "0x7593b0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "MapSel.claims.json"
- },
- "??9CharStringClass@@QBE_NPBD@Z": {
-  "address": "0x759420",
-  "evidence": "function_start",
-  "note": "false when both null",
-  "source": "MapSel.claims.json"
- },
- "??4CharStringClass@@QAEAAV0@PBD@Z": {
-  "address": "0x759500",
-  "evidence": "function_start",
-  "note": "",
-  "source": "MapSel.claims.json"
- },
- "??BCharStringClass@@QBEPBDXZ": {
-  "address": "0x75a070",
-  "evidence": "function_start",
-  "note": "const conversion to char const *, same code as 0x75a030; provisional",
-  "source": "MapSel.claims.json"
- },
- "?To_Lower@CharStringClass@@QAEXXZ": {
-  "address": "0x75a760",
-  "evidence": "function_start",
-  "note": "lower-cases A..Z in place; provisional",
-  "source": "MapSel.claims.json"
- },
  "??0MSEngine@@QAE@XZ": {
   "address": "0x5af7c0",
   "evidence": "function_start",
@@ -3279,28 +3082,10 @@
   "note": "",
   "source": "MapSel.claims.json"
  },
- "?Init@MapChoiceClass@@QAE_NABVCharStringClass@@@Z": {
-  "address": "0x5acc10",
-  "evidence": "function_start",
-  "note": "argument is the side ID",
-  "source": "MapSel.claims.json"
- },
  "?Clear@MapChoiceClass@@QAEXXZ": {
   "address": "0x5ad310",
   "evidence": "function_start",
   "note": "",
-  "source": "MapSel.claims.json"
- },
- "?Find_Stage@MapChoiceClass@@QAEPAVMapStage@@ABVCharStringClass@@@Z": {
-  "address": "0x5ad3d0",
-  "evidence": "function_start",
-  "note": "case-insensitive compare with MapStage+0",
-  "source": "MapSel.claims.json"
- },
- "?Find_Scenario@MapChoiceClass@@QAEPAVMapStage@@ABVCharStringClass@@@Z": {
-  "address": "0x5ad480",
-  "evidence": "function_start",
-  "note": "case-insensitive compare with MapStage+4",
   "source": "MapSel.claims.json"
  },
  "?Get_Stage@MapChoiceClass@@QAEPAVMapStage@@G@Z": {
@@ -3315,12 +3100,6 @@
   "note": "Stages.ID (vtable slot 4)",
   "source": "MapSel.claims.json"
  },
- "?Find_Sfx@MapChoiceClass@@QAEPAVMSSfxEntry@@ABVCharStringClass@@@Z": {
-  "address": "0x5ad560",
-  "evidence": "aligned_start",
-  "note": "searches DynamicVectorClass<MSSfxEntry*> at +0x44",
-  "source": "MapSel.claims.json"
- },
  "?Play@MSSfxEntry@@QAEXXZ": {
   "address": "0x5ae2b0",
   "evidence": "function_start",
@@ -3331,12 +3110,6 @@
   "address": "0x5b0b20",
   "evidence": "function_start",
   "note": "stores vtable 0x79208c (RTTI MSFont); object size 0x20",
-  "source": "MapSel.claims.json"
- },
- "?Format_Stage_Text@@YIXAAVWideStringClass@@PAVMSFont@@H@Z": {
-  "address": "0x5ab580",
-  "evidence": "function_start",
-  "note": "__fastcall (text, font, width), ret 4; meaning provisional",
   "source": "MapSel.claims.json"
  },
  "?Set_Scenario_Name@ScenarioClass@@QAEXPBD@Z": {
@@ -4854,18 +4627,6 @@
   "note": "",
   "source": "WorldDom.claims.json"
  },
- "??4WideStringClass@@QAEAAV0@ABV0@@Z": {
-  "address": "0x75b510",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "??BWideStringClass@@QBEPBGXZ": {
-  "address": "0x75bd30",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
  "??_C@_02CNFA@XX?$AA@": {
   "address": "0x7e8ad8",
   "evidence": "data",
@@ -4998,18 +4759,6 @@
   "note": "",
   "source": "WorldDom.claims.json"
  },
- "?CampaignName@WorldDominationTour@@3VCharStringClass@@A": {
-  "address": "0xb0e5f0",
-  "evidence": "data",
-  "note": "global CharStringClass (operator= 0x359570 and Get_Length 0x35a0e0 are called on it elsewhere); name provisional",
-  "source": "WorldDom.claims.json"
- },
- "?Create@Campaign@WorldDominationTour@@SI?AV?$rc_ptr@VCampaign@WorldDominationTour@@@@ABVCharStringClass@@ABV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@Z": {
-  "address": "0x71aaa0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
  "?CurrentCampaign2@WorldDominationTour@@3V?$rc_ptr@VCampaign@WorldDominationTour@@@@A": {
   "address": "0xb10220",
   "evidence": "data",
@@ -5082,12 +4831,6 @@
   "note": "",
   "source": "WorldDom.claims.json"
  },
- "?Load@GraphicMenu@@SIPAV1@ABVCharStringClass@@0@Z": {
-  "address": "0x4dd8f0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
  "?Message_Box@@YIHPBGHP6I_NXZ_N@Z": {
   "address": "0x5bdd70",
   "evidence": "function_start",
@@ -5138,66 +4881,6 @@
  },
  "?WDTUnknownB100A4@@3HA": {
   "address": "0xb100a4",
-  "evidence": "data",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "_?$S40@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4EA": {
-  "address": "0xb10168",
-  "evidence": "data",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "_?$S45@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4EA": {
-  "address": "0xb10190",
-  "evidence": "data",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "_?all@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B": {
-  "address": "0xb101b8",
-  "evidence": "data",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "_?as@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B": {
-  "address": "0xb101cc",
-  "evidence": "data",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "_?dis@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B": {
-  "address": "0xb101d0",
-  "evidence": "data",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "_?eu@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B": {
-  "address": "0xb1017c",
-  "evidence": "data",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "_?na@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B": {
-  "address": "0xb10178",
-  "evidence": "data",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "_?sov@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B": {
-  "address": "0xb101e0",
-  "evidence": "data",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "_?unknown@?4??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B": {
-  "address": "0xb1016c",
-  "evidence": "data",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "_?unknown@?4??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B": {
-  "address": "0xb101a0",
   "evidence": "data",
   "note": "",
   "source": "WorldDom.claims.json"
@@ -5481,12 +5164,6 @@
   "address": "0x5d6f90",
   "evidence": "function_start",
   "note": "owner-draw list column item ctor (ownrdraw.cpp), name provisional",
-  "source": "PhoneEd.claims.json"
- },
- "?Set@WideStringClass@@QAEGPBG@Z": {
-  "address": "0x75c230",
-  "evidence": "function_start",
-  "note": "replace text, returns 1 in ax; name provisional",
   "source": "PhoneEd.claims.json"
  },
  "?Strtrim@@YIXPAD@Z": {
@@ -8111,40 +7788,10 @@
   "note": "Restate.cpp declares the same address as CCINIClass::Find_Section",
   "source": "WOLPersonaInformation.claims.json"
  },
- "?Put_Int@INIClass@@QAE_NABVCharStringClass@@0HH@Z": {
-  "address": "0x50cbb0",
-  "evidence": "function_start",
-  "note": "CharStringClass wrapper of 0x50cb30",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "?Get_Int@INIClass@@QAEHABVCharStringClass@@0H@Z": {
-  "address": "0x50ce20",
-  "evidence": "function_start",
-  "note": "CharStringClass wrapper of 0x50cc40",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "?Put_String@INIClass@@QAEHABVCharStringClass@@00@Z": {
-  "address": "0x50ddc0",
-  "evidence": "function_start",
-  "note": "CharStringClass wrapper of 0x50da40",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "?Get_String@INIClass@@QAEHABVCharStringClass@@00AAV2@@Z": {
-  "address": "0x50df90",
-  "evidence": "function_start",
-  "note": "(section, entry, default, buffer), returns length",
-  "source": "WOLPersonaInformation.claims.json"
- },
  "?Put_Bool@INIClass@@QAE_NPBD0_N@Z": {
   "address": "0x50e7d0",
   "evidence": "function_start",
   "note": "Options.cpp declares the same address on CCINIClass",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "?Put_Bool@INIClass@@QAE_NABVCharStringClass@@0_N@Z": {
-  "address": "0x50e810",
-  "evidence": "function_start",
-  "note": "CharStringClass wrapper",
   "source": "WOLPersonaInformation.claims.json"
  },
  "?Get_Bool@INIClass@@QAE_NPBD0_N@Z": {
@@ -8157,12 +7804,6 @@
   "address": "0x6307a0",
   "evidence": "function_start",
   "note": "vtable slot 3",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "??BWideStringClass@@QAEPAGXZ": {
-  "address": "0x75bd70",
-  "evidence": "function_start",
-  "note": "non-const conversion (same code as 0x75bd30)",
   "source": "WOLPersonaInformation.claims.json"
  },
  "??_C@_05HIMK@Color?$AA@": {
@@ -8283,24 +7924,6 @@
   "address": "0xb0de80",
   "evidence": "data",
   "note": "16-byte static zeroed by 0x32d010, defined here",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "?DefaultPersonaName@@3VCharStringClass@@A": {
-  "address": "0xb0de90",
-  "evidence": "data",
-  "note": "\"_Default_\", defined here (initializer 0x32d200)",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "?To_WideString@@YI?AVWideStringClass@@ABVCharStringClass@@@Z": {
-  "address": "0x75cb00",
-  "evidence": "function_start",
-  "note": "fastcall narrow-to-wide conversion returning a new WideStringClass; name provisional (used by unmatched 0x32e730)",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "?Int_To_WideString@@YI?AVWideStringClass@@H@Z": {
-  "address": "0x75ca00",
-  "evidence": "function_start",
-  "note": "fastcall swprintf \"%d\" into a new WideStringClass; name provisional (used by unmatched 0x32e730)",
   "source": "WOLPersonaInformation.claims.json"
  },
  "??_C@_0M@BAMJ@GUI?3Default?$AA@": {
@@ -8635,36 +8258,6 @@
   "note": "thiscall(Point2DStruct(-1,-1)), ret 8",
   "source": "SendFile.claims.json"
  },
- "??YWideStringClass@@QAEAAV0@PBG@Z": {
-  "address": "0x75b710",
-  "evidence": "function_start",
-  "note": "operator+=(wchar_t const*)",
-  "source": "WDTSel.claims.json"
- },
- "??YWideStringClass@@QAEAAV0@ABV0@@Z": {
-  "address": "0x75b790",
-  "evidence": "function_start",
-  "note": "operator+=(WideStringClass const&)",
-  "source": "WDTSel.claims.json"
- },
- "??HWideStringClass@@QBE?AV0@ABV0@@Z": {
-  "address": "0x75b8e0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?Int_To_WideString@@YI?AVWideStringClass@@HH@Z": {
-  "address": "0x75ca70",
-  "evidence": "function_start",
-  "note": "fastcall (value, width); name provisional",
-  "source": "WDTSel.claims.json"
- },
- "??H@YI?AVWideStringClass@@PBGABV0@@Z": {
-  "address": "0x75ccc0",
-  "evidence": "function_start",
-  "note": "fastcall wchar_t const* + string",
-  "source": "WDTSel.claims.json"
- },
  "?WWMouse@@3PAVWWMouseClass@@A": {
   "address": "0x821fa8",
   "evidence": "data",
@@ -8767,48 +8360,6 @@
   "note": "",
   "source": "WDTSel.claims.json"
  },
- "?Entry_Count@INIClass@@QBEHABVCharStringClass@@@Z": {
-  "address": "0x50c020",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?Get_Entry@INIClass@@QBE?AVCharStringClass@@ABV2@H@Z": {
-  "address": "0x50c320",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?Get_Int@INIClass@@QBEHABVCharStringClass@@0H@Z": {
-  "address": "0x50ce20",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?Get_String@INIClass@@QBEHABVCharStringClass@@00AAV2@@Z": {
-  "address": "0x50df90",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "??0MSShapeName@@QAE@ABVCharStringClass@@@Z": {
-  "address": "0x5ae0a0",
-  "evidence": "function_start",
-  "note": "class name unknown (size 0x10)",
-  "source": "WDTSel.claims.json"
- },
- "?Load_Palette@@YIPAVMSPalette@@ABVCharStringClass@@@Z": {
-  "address": "0x5a9140",
-  "evidence": "function_start",
-  "note": "fastcall; name provisional",
-  "source": "WDTSel.claims.json"
- },
- "??0MSShapeAnim@@QAE@ABVCharStringClass@@HHPAVMSPalette@@HHH@Z": {
-  "address": "0x5a9280",
-  "evidence": "function_start",
-  "note": "vptr 0x791d38",
-  "source": "WDTSel.claims.json"
- },
  "?Set_Frame@MSShapeAnim@@QAEXH@Z": {
   "address": "0x5a9340",
   "evidence": "function_start",
@@ -8827,18 +8378,6 @@
   "note": "+0x30",
   "source": "WDTSel.claims.json"
  },
- "??0MSFadeAnim@@QAE@ABVCharStringClass@@HHPAVMSPalette@@HHPAV?$DynamicVectorClass@PAVMSAnim@@@@@Z": {
-  "address": "0x5a9990",
-  "evidence": "function_start",
-  "note": "size 0x48",
-  "source": "WDTSel.claims.json"
- },
- "??0MSBitPrintAnim@@QAE@ABVWideStringClass@@ABURectangleStruct@@_N@Z": {
-  "address": "0x5ab060",
-  "evidence": "function_start",
-  "note": "vptr 0x791e00, size 0x34",
-  "source": "WDTSel.claims.json"
- },
  "?Set_Centered@MSBitPrintAnim@@QAEX_N@Z": {
   "address": "0x5ab0f0",
   "evidence": "function_start",
@@ -8849,12 +8388,6 @@
   "address": "0x5b0b20",
   "evidence": "function_start",
   "note": "vptr 0x79208c",
-  "source": "WDTSel.claims.json"
- },
- "??0MSSfxEntry@@QAE@ABVCharStringClass@@0@Z": {
-  "address": "0x5ae190",
-  "evidence": "function_start",
-  "note": "",
   "source": "WDTSel.claims.json"
  },
  "??1MSSfxEntry@@QAE@XZ": {
@@ -8917,12 +8450,6 @@
   "note": "",
   "source": "WDTSel.claims.json"
  },
- "?Describe@Conflict@WorldDominationTour@@QBE?AVWideStringClass@@XZ": {
-  "address": "0x71c520",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
  "?Map_Variant@Campaign@WorldDominationTour@@QAEHH@Z": {
   "address": "0x71af30",
   "evidence": "function_start",
@@ -8961,12 +8488,6 @@
  },
  "??1Voices@WorldDominationTour@@QAE@XZ": {
   "address": "0x726240",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?Load@Voices@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z": {
-  "address": "0x726360",
   "evidence": "function_start",
   "note": "",
   "source": "WDTSel.claims.json"
@@ -9045,11 +8566,6 @@
  },
  "?Select@Selection@WorldDominationTour@@QAE_NABV?$rc_ptr@VTerritory@WorldDominationTour@@@@@Z": {
   "address": "0x723940",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Set_Title@Selection@WorldDominationTour@@QAEXABVWideStringClass@@H@Z": {
-  "address": "0x724890",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -10637,12 +10153,6 @@
   "note": "names provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
  },
- "?Chat_Edit_Text@@YI?AVWideStringClass@@PAUHWND__@@@Z": {
-  "address": "0x5c5850",
-  "evidence": "function_start",
-  "note": "returns WideStringClass by value (result discarded); name provisional",
-  "source": "netdlg2.claims.json"
- },
  "?Join_Func_5C5930@@YIXPAUHWND__@@_N@Z": {
   "address": "0x5c5930",
   "evidence": "function_start",
@@ -10925,36 +10435,6 @@
   "note": "provisional name",
   "source": "Multiplayer.claims.json"
  },
- "??0MultiplayerBattle@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z": {
-  "address": "0x59f0f0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Multiplayer.claims.json"
- },
- "??0MultiplayerSiege@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z": {
-  "address": "0x5a8180",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Multiplayer.claims.json"
- },
- "??0UnholyAlliance@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z": {
-  "address": "0x5a8f10",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Multiplayer.claims.json"
- },
- "??0FreeForAll@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z": {
-  "address": "0x5a3c60",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Multiplayer.claims.json"
- },
- "??0MPCooperative@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z": {
-  "address": "0x59f720",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Multiplayer.claims.json"
- },
  "_MPDialogSettings": {
   "address": "0x792140",
   "evidence": "data",
@@ -10989,12 +10469,6 @@
   "address": "0x668bb0",
   "evidence": "aligned_start",
   "note": "provisional name; start after padding, missed by function_map (0x268b40 ends at 0x268ba7)",
-  "source": "Multiplayer.claims.json"
- },
- "?Is_Game_Mode_Allowed@MultiMission@@QBE_NABVCharStringClass@@@Z": {
-  "address": "0x668390",
-  "evidence": "function_start",
-  "note": "provisional name",
   "source": "Multiplayer.claims.json"
  },
  "?Get_Start_Cells@@YI?AV?$DynamicVectorClass@VCell@@@@_N@Z": {
@@ -11045,40 +10519,11 @@
   "note": "out-of-line inline copy",
   "source": "Multiplayer.claims.json"
  },
- "?Trim_Left@CharStringClass@@QAEXABV1@@Z": {
-  "address": "0x759e00",
-  "evidence": "function_start",
-  "note": "provisional name",
-  "source": "Multiplayer.claims.json"
- },
- "?Trim_Right@CharStringClass@@QAEXABV1@@Z": {
-  "address": "0x759e60",
-  "evidence": "function_start",
-  "note": "provisional name",
-  "source": "Multiplayer.claims.json"
- },
- "?Get_Token@CharStringClass@@QBEHHPBDAAV1@@Z": {
-  "address": "0x75ab40",
-  "evidence": "function_start",
-  "note": "provisional name",
-  "source": "Multiplayer.claims.json"
- },
- "?As_Int@CharStringClass@@QBEHXZ": {
-  "address": "0x75aeb0",
-  "evidence": "function_start",
-  "note": "provisional name",
-  "source": "Multiplayer.claims.json"
- },
  "___RTDynamicCast": {
   "address": "0x76f624",
   "evidence": "function_start",
   "note": "TechnoClass from ObjectClass",
   "source": "Multiplayer.claims.json"
- },
- "?Read_Game_Modes@MultiplayerGameMode@@SIXABVCharStringClass@@ABVInitializerBase@1@@Z": {
-  "address": "0x5b4d20",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "_Get_CPU_Clock": {
   "address": "0x76abb4",
@@ -12030,12 +11475,6 @@
   "note": "",
   "source": "netshare.claims.json"
  },
- "?List_Get_Text@@YIXPAUHWND__@@HAAVWideStringClass@@@Z": {
-  "address": "0x5f8bb0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
  "?Create_Modeless_Dialog@@YIPAUHWND__@@PAUHINSTANCE__@@HPAU1@P6GH1IIJ@ZJ@Z": {
   "address": "0x72a2c0",
   "evidence": "function_start",
@@ -12210,45 +11649,9 @@
   "note": "",
   "source": "netshare.claims.json"
  },
- "?Window_Get_Text@@YIXPAUHWND__@@AAVWideStringClass@@@Z": {
-  "address": "0x5f8af0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?Is_ANSI@WideStringClass@@QBE_NXZ": {
-  "address": "0x75c9c0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "??AWideStringClass@@QBEGI@Z": {
-  "address": "0x75bdb0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?Truncate@WideStringClass@@QAEXI@Z": {
-  "address": "0x75c500",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?Trim_Right@WideStringClass@@QAEXABV1@@Z": {
-  "address": "0x75bb70",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
  "_SlotTags": {
   "address": "0x7d11c8",
   "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?To_CharString@@YI?AVCharStringClass@@ABVWideStringClass@@@Z": {
-  "address": "0x75cbc0",
-  "evidence": "function_start",
   "note": "",
   "source": "netshare.claims.json"
  },
@@ -25351,11 +24754,6 @@
   "evidence": "function_start",
   "note": "sidebar.cpp name for the claimed SuperClass status-text function at RVA 0x292e10 (same address; call target of the matched StripClass::Draw_It, Claude agent gib5 2026-11-28)"
  },
- "?Load_Layout@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z": {
-  "address": "0x722a60",
-  "evidence": "function_start",
-  "note": "src/ra2 WDTSel.cpp name for the claimed ?Init_Target@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z at RVA 0x322a60 (m85 wdtsel.cpp; same address; call target of the matched Selection constructor, Claude agent wdt2 2026-11-28)"
- },
  "?Side_Combo_Data@@YIHPAUHWND__@@HH@Z": {
   "address": "0x4d14f0",
   "evidence": "function_start",
@@ -26089,5 +25487,65 @@
   "address": "0x722a60",
   "evidence": "function_start",
   "note": "src/ra2 WDTSel.cpp name for the claimed ?Init_Target@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z at RVA 0x322a60 (m85 wdtsel.cpp; same address; call target of the matched Selection constructor, Claude agent wdt2 2026-11-28) (link2 2026-11-30: name of ?Load_Layout@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z)"
+ },
+ "??0ObjectTypeClass@@QAE@ABVNoInitClass@@@Z": {
+  "address": "0x5ce110",
+  "evidence": "function_start",
+  "note": "link3 2026-11-30: new name from the compiled object (W13)"
+ },
+ "?Delete_All@@YIXAAV?$DynamicVectorClass@PAUNodeNameType@@@@@Z": {
+  "address": "0x5a4070",
+  "evidence": "function_start",
+  "note": "same function as ?Delete_All@@YIXAAV?$DynamicVectorClass@PAUNodeNameType@@@@@Z (MPLayer.CPP); this TU types Session.Players as MPPlayerNode*, integrator must unify"
+ },
+ "?IsTeamIncluded@MultiplayerTeam@@UAE_NH@Z": {
+  "address": "0x5b63f0",
+  "evidence": "function_start",
+  "note": "vtable slot 1 of MultiplayerTeam: 0 <= index < [0xa27db8]; name provisional"
+ },
+ "?MPPlayers@@3V?$DynamicVectorClass@PAUNodeNameType@@@@A": {
+  "address": "0xa27da8",
+  "evidence": "data",
+  "note": "see MPSiegeTeam.cpp (CampScor.cpp calls it SessionPlayers)"
+ },
+ "?Read_INI@ObjectTypeClass@@UAE_NABVCCINIClass@@@Z": {
+  "address": "0x5cfea0",
+  "evidence": "function_start",
+  "note": "link3 2026-11-30: new name from the compiled object (W13)"
+ },
+ "?Send_Reject@@YIXPAUNodeNameType@@@Z": {
+  "address": "0x5b75c0",
+  "evidence": "function_start",
+  "note": "link3 2026-11-30: new name from the compiled object (W13)"
+ },
+ "?SetPlayerTeam@MultiplayerTeam@@UAE_NH@Z": {
+  "address": "0x5b6410",
+  "evidence": "function_start",
+  "note": "vtable slot 2 (referenced by the observer vtable only); name provisional"
+ },
+ "?Set_Color@NodeNameType@@QAEXH@Z": {
+  "address": "0x664ef0",
+  "evidence": "function_start",
+  "note": "names provisional unless bound elsewhere"
+ },
+ "?Set_Country@NodeNameType@@QAEXH@Z": {
+  "address": "0x664ec0",
+  "evidence": "function_start",
+  "note": "names provisional unless bound elsewhere"
+ },
+ "?Set_Slot_Node@@YIXPAUHWND__@@HPAUNodeNameType@@H@Z": {
+  "address": "0x5c4d30",
+  "evidence": "function_start",
+  "note": "names provisional unless bound elsewhere"
+ },
+ "?Slot_Node_Name@@YIPBGPAUNodeNameType@@@Z": {
+  "address": "0x5c3190",
+  "evidence": "function_start",
+  "note": "names provisional unless bound elsewhere"
+ },
+ "?WOL_Kick_Player@@YIXPAUNodeNameType@@@Z": {
+  "address": "0x74a2c0",
+  "evidence": "function_start",
+  "note": "link3 2026-11-30: new name from the compiled object (W13)"
  }
 }

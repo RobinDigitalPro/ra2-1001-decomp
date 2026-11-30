@@ -12,7 +12,7 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);        // 0x4068f0 (empty in this build)
+void DebugString(char const * format, ...);        // 0x4068f0 (empty in this build)
 
 // Simple owned narrow string, one pointer (library code near 0x759250; RTTI of its vectors calls it
 // Wstring; provisional name as in WDTTerr.cpp).
@@ -53,7 +53,7 @@ public:
 
 class SystemTimerClass {
 public:
-    long operator()() const;                    // 0x68fad0
+    int operator()() const;                    // 0x68fad0
 };
 
 // Count-down timer (start, timer source, delay); same as Power.CPP.
@@ -79,12 +79,12 @@ public:
     T Timer;
     long DelayTime;
 };
-
+enum ThemeType {};                              // m85 theme.h (values passed as numbers)
 // Music.
 class ThemeClass {
 public:
-    int From_Name(char const * name);       // 0x6dd7d0
-    void Play_Song(int theme);              // 0x6dd170
+    ThemeType From_Name(char const * name) const;       // 0x6dd7d0
+    int Play_Song(ThemeType theme);              // 0x6dd170
 };
 extern ThemeClass Theme;                    // 0xa1e0a8
 
@@ -241,7 +241,7 @@ char const * Map_Selection(ScenarioClass * scen)
         WWMessageBox().Process(StringTable::LoadString("MSG:UnableMapSelect", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
         return NULL;
     }
-    Debug_Printf("MapSelect: Scenario - %s, Stage - %ld\n", scen->ScenarioName, scen->Stage);
+    DebugString("MapSelect: Scenario - %s, Stage - %ld\n", scen->ScenarioName, scen->Stage);
     return strlen(scen->ScenarioName) ? scen->ScenarioName : NULL;
 }
 
@@ -269,21 +269,21 @@ bool MapSelect::Select_Scenario(ScenarioClass * scen, Wstring const & scenario)
 
     SideClass * side = Sides[HouseTypes[scen->HouseType]->Side];
     if (side == NULL) {
-        Debug_Printf("MapSelect: Invalid side!\n");
+        DebugString("MapSelect: Invalid side!\n");
         return false;
     }
-    Debug_Printf("MapSelect: Side %s\n", side->ID);
+    DebugString("MapSelect: Side %s\n", side->ID);
 
     if (!Choices.Init(side->ID)) {
         Choices.Clear();
-        Debug_Printf("MapSelect: Unable to initialize choices!\n");
+        DebugString("MapSelect: Unable to initialize choices!\n");
         return false;
     }
 
     MapStage * stage = Choices.Get_Stage(scen->Stage);
     if (stage == NULL) {
         Choices.Clear();
-        Debug_Printf("MapSelect: Invalid stage!\n");
+        DebugString("MapSelect: Invalid stage!\n");
         return false;
     }
 
@@ -315,12 +315,12 @@ bool MapSelect::Run(ScenarioClass * scen)
 
     MapSelectFlag = false;
     MapStage * stage = Choices.Find_Scenario(scen->ScenarioName);
-    Debug_Printf("MapSelect: Stage: %s\n", stage->Name);
+    DebugString("MapSelect: Stage: %s\n", stage->Name);
     if (stage->Field08 != NULL) {
         Theme.Play_Song(Theme.From_Name("LOADING"));
         char const * selected = stage->Selections[0]->Stage.text();
         if (selected != NULL) {
-            Debug_Printf("Selected %s\n", selected);
+            DebugString("Selected %s\n", selected);
             MapStage * next = Choices.Find_Stage(selected);
             Wstring name = next->Scenario;
             if (name.length()) {
@@ -340,33 +340,33 @@ bool MapSelect::Init(ScenarioClass * scen)
     Font = NULL;
 
     if (scen == NULL) {
-        Debug_Printf("MapSelect: Invalid Scenario pointer!\n");
+        DebugString("MapSelect: Invalid Scenario pointer!\n");
         return false;
     }
 
     SideClass * side = Sides[HouseTypes[scen->HouseType]->Side];
     if (side == NULL) {
-        Debug_Printf("MapSelect: Invalid side!\n");
+        DebugString("MapSelect: Invalid side!\n");
         return false;
     }
-    Debug_Printf("MapSelect: Side %s\n", side->ID);
+    DebugString("MapSelect: Side %s\n", side->ID);
 
     if (!Choices.Init(side->ID)) {
         Choices.Clear();
-        Debug_Printf("MapSelect: Unable to initialize choices!\n");
+        DebugString("MapSelect: Unable to initialize choices!\n");
         return false;
     }
 
     MapStage * stage = Choices.Find_Scenario(scen->ScenarioName);
     if (stage == NULL) {
-        Debug_Printf("MapSelect: Invalid stage!\n");
+        DebugString("MapSelect: Invalid stage!\n");
         Cleanup();
         return false;
     }
 
     Font = new MSFont(1);
     if (Font == NULL) {
-        Debug_Printf("MapSelect: Unable to create font!\n");
+        DebugString("MapSelect: Unable to create font!\n");
         Cleanup();
         return false;
     }

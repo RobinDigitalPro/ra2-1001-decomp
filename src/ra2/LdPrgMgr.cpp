@@ -66,7 +66,7 @@ inline int RGB_Value(RGBClass const & rgb)
 class BitFont {
 public:
     virtual ~BitFont();
-    int Get_Text_Size(wchar_t const * text, int * width, int * height, int max_width);  // 0x431370
+    bool Text_Dimensions(wchar_t const * text, int * width, int * height, int max_width);  // 0x431370
 };
 extern BitFont * TextFont;                  // 0x836d30 (provisional)
 
@@ -85,7 +85,7 @@ class ConvertClass;
 void CC_Draw_Shape(Surface * surface, ConvertClass * convert, void const * shape, int frame,
     Point2D const * point, RectangleStruct const * window, int flags, int arg8, int arg9, int arg10,
     int arg11, int arg12, int arg13, Point2D offset);
-void * Load_File_Data(char const * filename, bool & allocated);  // 0x495050
+void * Load_Alloc_Data(char const * filename, bool & allocated);  // 0x495050
 
 // Mix files (RTTI .?AVMixFileClass@@, vtable 0x791458: scalar deleting destructor).
 class PKey;
@@ -119,11 +119,11 @@ public:
 extern PlayerSideClass PlayerSide;          // 0xa5e540
 
 // Multiplayer player list (see MPSiegeTeam.cpp).
-class MPPlayerNode {
+struct NodeNameType {
 public:
-    int Side() const;                       // 0x664e80: +0x49 unless +0x4d is -2
+    int Get_Country();                             // 0x664e80: +0x49 unless +0x4d is -2
 };
-extern DynamicVectorClass<MPPlayerNode *> MPPlayers;   // 0xa27da8
+extern DynamicVectorClass<NodeNameType *> MPPlayers;   // 0xa27da8
 
 class ScenarioClass {
 public:
@@ -466,9 +466,9 @@ void LoadProgressMgr::Draw_It()
             int side = PlayerSide.Get_Side();
             char const * title = Load_Screen_Title_Name(ScreenWidth, ScreenHeight, side);
             char const * bar = Load_Screen_Bar_Name(ScreenWidth, ScreenHeight, side);
-            TitleShape = Load_File_Data(title, TitleAllocated);
-            BarShape = Load_File_Data(bar, BarAllocated);
-            ImageShape = Load_File_Data(image, ImageAllocated);
+            TitleShape = Load_Alloc_Data(title, TitleAllocated);
+            BarShape = Load_Alloc_Data(bar, BarAllocated);
+            ImageShape = Load_Alloc_Data(image, ImageAllocated);
             ConvertClass * title_drawer = Load_Screen_Title_Drawer();
             ConvertClass * image_drawer = Load_Screen_Image_Drawer();
             ConvertClass * bar_drawer = Load_Screen_Bar_Drawer();
@@ -508,7 +508,7 @@ void LoadProgressMgr::Draw_It()
                 unsigned color = RGB_To_Pixel(rgb);
                 int width = 0;
                 int height = 0;
-                TextFont->Get_Text_Size(text, &width, &height, 400);
+                TextFont->Text_Dimensions(text, &width, &height, 400);
                 rect = RectangleStruct(xy.X, xy.Y, width, height);
                 Draw_Text_Box(text, Surface, xy.X, xy.Y, 400, 0, false);
                 Draw_Text(text, Surface, rect, color, 0);
@@ -517,7 +517,7 @@ void LoadProgressMgr::Draw_It()
         return;
     }
 
-    const int side = MPPlayers[0]->Side();
+    const int side = MPPlayers[0]->Get_Country();
     char const * res = (ScreenWidth == LoadScreenWidths[0]) ? LoadScreenRes640 : LoadScreenRes800;
     char filename[32];
     if (side == 0) {
@@ -539,7 +539,7 @@ void LoadProgressMgr::Draw_It()
     } else if (side == 8) {
         sprintf(filename, LoadScreenRussia, res);
     }
-    ImageShape = Load_File_Data(filename, ImageAllocated);
+    ImageShape = Load_Alloc_Data(filename, ImageAllocated);
     ConvertClass * drawer = Load_Screen_MP_Drawer();
     Point2D xy = Rect_XY(ImageRect);
     CC_Draw_Shape(Surface, drawer, ImageShape, 0, &xy, &screen, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
@@ -608,7 +608,7 @@ void Draw_Text_Box(wchar_t const * text, Surface * surface, int x, int y, int wi
     RectangleStruct rect;
     int w = 0;
     int h = 0;
-    TextFont->Get_Text_Size(text, &w, &h, width);
+    TextFont->Text_Dimensions(text, &w, &h, width);
     if (full_width) {
         w = width;
     }

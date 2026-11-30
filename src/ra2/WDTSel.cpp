@@ -183,13 +183,13 @@ extern WWMouseClass * WWMouse;              // 0x821fa8
 extern Surface * AlternateSurface;          // 0x821c98
 extern Surface * HiddenSurface;            // 0x821c94
 extern Surface * VisibleSurface;             // 0x821c90 (name provisional)
-
+enum ThemeType {};                              // m85 theme.h (values passed as numbers)
 // Music (see Egos.CPP, MPScore.cpp).
 class ThemeClass {
 public:
-    void Queue_Song(int theme);             // 0x6dd0e0
-    void Play_Song(int theme);              // 0x6dd170
-    int From_Name(char const * name);       // 0x6dd7d0
+    void Queue_Song(ThemeType theme);             // 0x6dd0e0
+    int Play_Song(ThemeType theme);              // 0x6dd170
+    ThemeType From_Name(char const * name) const;       // 0x6dd7d0
     char Unknown00[0x10];
     bool Field10;                           // +0x10 (0xa1e0b8); meaning unknown
 };
@@ -205,7 +205,7 @@ extern BitFont * TextFont;                  // 0x836d30 (provisional)
 
 extern int WDTTextColor;                    // 0xa5af44 (RGB value; name provisional)
 extern bool Flag_A28984;                    // 0xa28984 (see Restate.cpp)
-bool Func_732A40();                         // 0x732a40 (see CampScor.cpp/WorldDom.cpp)
+bool WOL_Wait_Callback();                         // 0x732a40 (see CampScor.cpp/WorldDom.cpp)
 
 // Game setup globals written for the chosen battle (Session fields 0xa255c8 + n; names provisional).
 extern int WDTScenarioID;                   // 0xa255d0
@@ -867,7 +867,7 @@ rc_ptr<Territory> Selection::Choose_Territory()
     bool canceled = false;
     Keyboard->Clear();
     do {
-        Func_732A40();
+        WOL_Wait_Callback();
         Process();
         Point2D mouse(WWMouse->Get_Mouse_X(), WWMouse->Get_Mouse_Y());
         if (Keyboard->Check()) {
@@ -1481,7 +1481,7 @@ void Selection::Start()
 void Selection::Stop()
 {
     WWMouse->Hide_Mouse();
-    Theme.Queue_Song(-3);
+    Theme.Queue_Song(ThemeType(-3));
     AlternateSurface->Fill(0);
     HiddenSurface->Fill(0);
     while (WWMouse->Get_Mouse_State() < 0) {

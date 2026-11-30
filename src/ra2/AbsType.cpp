@@ -40,7 +40,7 @@ int AbstractTypeClass::operator == (char const * name) const
     return stricmp(name, ID) == 0;
 }
 
-bool AbstractTypeClass::Read_INI(CCINIClass & ini)
+bool AbstractTypeClass::Read_INI(CCINIClass const & ini)
 {
     char buffer[1024];
     if (ini.Find_Section(ID) != NULL) {

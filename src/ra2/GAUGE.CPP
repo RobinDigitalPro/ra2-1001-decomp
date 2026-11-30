@@ -172,7 +172,9 @@ public:
     virtual unsigned Get_ID() const;            // slot 17
     virtual void Peer_To_Peer(unsigned flags, KeyNumType & key, ControlClass & whom);  // slot 19
     virtual int Draw_Me(int forced = false);    // slot 27 (0x483310)
-    virtual int Action(unsigned flags, KeyNumType & key);  // slot 31 (0x483290)
+protected:
+    virtual int Action(unsigned flags, KeyNumType & key);  // slot 31 (0x483290), protected as in Westwood control.h / toggle.h
+public:
     virtual void Make_Peer(GadgetClass & gadget);       // slot 33 (+0x84)
 
     unsigned ID;                                // +0x24

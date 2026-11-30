@@ -64,7 +64,7 @@ public:
     static void * Retrieve(char const * filename);          // 0x5924c0
 };
 
-void Detach_This_From_All(AbstractClass * object, bool all);    // 0x6e1e50 (name provisional)
+void Detach_This_From_All(AbstractClass const * object, bool all);    // 0x6e1e50 (m85 tracker.cpp)
 
 struct RGBStruct {
     RGBStruct() {}
@@ -103,7 +103,7 @@ public:
 
     virtual HRESULT __stdcall Load(IStream * pStm);                    // 0x5d02c0
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);  // 0x5d04f0
-    virtual bool Read_INI(CCINIClass & ini);    // 0x5cfea0
+    virtual bool Read_INI(CCINIClass const & ini);    // 0x5cfea0
 
     virtual CoordStruct Fixup_Coord(CoordStruct const & coord) const;   // slot 27 (+0x6c)
     virtual void Slot_028();
@@ -119,8 +119,8 @@ public:
     virtual void Slot_038();
     virtual ShapeFileStruct const * Get_Image() const;                 // slot 39 (+0x9c)
 
-    void Load_Fixup_5CEDC0();                   // 0x5cedc0 (meaning unknown)
-    void Load_Fixup_5CFCC0();                   // 0x5cfcc0 (meaning unknown)
+    void Fetch_Voxel_Image();                     // 0x5cedc0 (m85 objtype.cpp)
+    void Fetch_Normal_Image();                    // 0x5cfcc0 (m85 objtype.cpp)
 
     char Unknown98[0x9C - 0x98];
     int Armor;                                  // +0x9c
@@ -140,7 +140,7 @@ public:
     bool IsFlag205;                             // +0x205
     char Unknown206[0x264 - 0x206];
 };
-
+enum TheaterType {};                            // m85 / Westwood defines.h (values passed as numbers)
 class TerrainTypeClass;
 
 class TerrainClass {
@@ -163,13 +163,13 @@ public:
     virtual int Size_Of() const;
     virtual void Compute_CRC(CRCEngine & crc) const;
     virtual int Array_Index() const;
-    virtual bool Read_INI(CCINIClass & ini);
+    virtual bool Read_INI(CCINIClass const & ini);
     virtual CoordStruct Fixup_Coord(CoordStruct const & coord) const;
     virtual bool Create_And_Place(CellStruct const & cell, HouseClass * house) const;
     virtual ObjectClass * Create_One_Of(HouseClass * house) const;
     virtual CellStruct const * Occupy_List(bool placement = false) const;
 
-    static void Init(int theater);
+    static void Init(TheaterType theater);
     static int Find_Index(char const * name);
     static TerrainTypeClass * From_Name(char const * name);
 
@@ -253,7 +253,7 @@ TerrainTypeClass::~TerrainTypeClass()
     TerrainTypes.Delete(this);
 }
 
-void TerrainTypeClass::Init(int theater)
+void TerrainTypeClass::Init(TheaterType theater)
 {
     if (!ForceTheaterReload && theater == LastTheater) {
         return;
@@ -307,7 +307,7 @@ CellStruct const * TerrainTypeClass::Occupy_List(bool) const
     return FoundationList;
 }
 
-bool TerrainTypeClass::Read_INI(CCINIClass & ini)
+bool TerrainTypeClass::Read_INI(CCINIClass const & ini)
 {
     if (ObjectTypeClass::Read_INI(ini)) {
         if (Strength == -1) {
@@ -376,8 +376,8 @@ HRESULT __stdcall TerrainTypeClass::Load(IStream * pStm)
     HRESULT hr = ObjectTypeClass::Load(pStm);
     if (SUCCEEDED(hr)) {
         new (this) TerrainTypeClass(NoInitClass());
-        Load_Fixup_5CEDC0();
-        Load_Fixup_5CFCC0();
+        Fetch_Voxel_Image();
+        Fetch_Normal_Image();
         FoundationList = Foundations[Foundation];
         hr = S_OK;
     }

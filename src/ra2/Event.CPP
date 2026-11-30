@@ -23,7 +23,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 bool Save_Game(char const * file_name, wchar_t const * description, bool flag);   // 0x64c540 (provisional)
 void Call_Back();                             // 0x4821e0 (provisional; see CampScor.cpp)
@@ -447,10 +447,10 @@ public:
     char Unknown11D[0x140 - 0x11D];
     int Flags;                                  // +0x140 (bit 8 tested; meaning unknown)
 };
-
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 class GScreenClass {
 public:
-    virtual void Flag_To_Redraw(int complete);  // 0x4e0030
+    virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
     virtual void Virtual_15();                  // 0x4e01c0 (slot 15; called directly here)
 };
 class MapClass : public GScreenClass {
@@ -501,7 +501,7 @@ public:
 
 class SystemTimerClass {
 public:
-    long operator()() const;                    // 0x68fad0
+    int operator()() const;                    // 0x68fad0
 };
 
 template<class T>
@@ -620,7 +620,7 @@ EventClass::EventClass(int house, SpecialClass data)
 
 EventClass::EventClass(int house, EventType type, TargetClass whom)
 {
-    Debug_Printf("Adding event %s\n", EventNames[type]);
+    DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
         HouseID = house;
         Type = type;
@@ -634,7 +634,7 @@ EventClass::EventClass(int house, EventType type, TargetClass whom)
 
 EventClass::EventClass(int house, EventType type, CellStruct const & cell)
 {
-    Debug_Printf("Adding event %s\n", EventNames[type]);
+    DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
         HouseID = house;
         Type = type;
@@ -649,7 +649,7 @@ EventClass::EventClass(int house, EventType type, CellStruct const & cell)
 
 EventClass::EventClass(int house, EventType type)
 {
-    Debug_Printf("Adding event %s\n", EventNames[type]);
+    DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
         HouseID = house;
         Type = type;
@@ -662,7 +662,7 @@ EventClass::EventClass(int house, EventType type)
 
 EventClass::EventClass(int house, EventType type, int id)
 {
-    Debug_Printf("Adding event %s\n", EventNames[type]);
+    DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
         HouseID = house;
         Type = type;
@@ -676,7 +676,7 @@ EventClass::EventClass(int house, EventType type, int id)
 
 EventClass::EventClass(int house, EventType type, TargetClass src, TargetClass dest)
 {
-    Debug_Printf("Adding event %s\n", EventNames[type]);
+    DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
         HouseID = house;
         Type = type;
@@ -691,7 +691,7 @@ EventClass::EventClass(int house, EventType type, TargetClass src, TargetClass d
 
 EventClass::EventClass(int house, int anim, int owner, Point2D const & where)
 {
-    Debug_Printf("Adding event ANIMATION\n");
+    DebugString("Adding event ANIMATION\n");
     if (house >= 0) {
         HouseID = house;
         Type = EVENT_ANIMATION;
@@ -726,7 +726,7 @@ EventClass::EventClass(int house, TargetClass whom, MissionType mission, TargetC
 
 EventClass::EventClass(int house, TargetClass whom, MissionType mission, TargetClass target, TargetClass destination, int speed, int maxspeed)
 {
-    Debug_Printf("Adding event MEGAMISSION_F\n");
+    DebugString("Adding event MEGAMISSION_F\n");
     if (house >= 0) {
         HouseID = house;
         Type = EVENT_MEGAMISSION_F;
@@ -745,7 +745,7 @@ EventClass::EventClass(int house, TargetClass whom, MissionType mission, TargetC
 
 EventClass::EventClass(int house, EventType type, int rtti, int id, int flag)
 {
-    Debug_Printf("Adding event %s\n", EventNames[type]);
+    DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
         HouseID = house;
         Type = type;
@@ -761,7 +761,7 @@ EventClass::EventClass(int house, EventType type, int rtti, int id, int flag)
 
 EventClass::EventClass(int house, EventType type, RTTIType rtti, CellStruct const & cell)
 {
-    Debug_Printf("Adding event %s\n", EventNames[type]);
+    DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
         HouseID = house;
         Type = type;
@@ -779,7 +779,7 @@ EventClass::EventClass(int house, EventType type, RTTIType rtti, CellStruct cons
 
 EventClass::EventClass(int house, EventType type, RTTIType rtti, int id, CellStruct const & cell)
 {
-    Debug_Printf("Adding event %s\n", EventNames[type]);
+    DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
         HouseID = house;
         Type = type;
@@ -797,7 +797,7 @@ EventClass::EventClass(int house, EventType type, RTTIType rtti, int id, CellStr
 
 EventClass::EventClass(int house, EventType type, RTTIType rtti, int id, int flag, CellStruct const & cell)
 {
-    Debug_Printf("Adding event %s\n", EventNames[type]);
+    DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
         HouseID = house;
         Type = type;
@@ -815,7 +815,7 @@ EventClass::EventClass(int house, EventType type, RTTIType rtti, int id, int fla
 
 EventClass::EventClass(int house, EventType type, int id, CellStruct const & cell)
 {
-    Debug_Printf("Adding event %s\n", EventNames[type]);
+    DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
         HouseID = house;
         Type = type;
@@ -831,7 +831,7 @@ EventClass::EventClass(int house, EventType type, int id, CellStruct const & cel
 
 EventClass::EventClass(int house, EventType type, int a, int b)
 {
-    Debug_Printf("Adding event %s\n", EventNames[type]);
+    DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
         HouseID = house;
         Type = type;

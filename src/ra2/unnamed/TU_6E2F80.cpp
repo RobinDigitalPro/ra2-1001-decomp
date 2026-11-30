@@ -17,12 +17,12 @@ static RectangleStruct const ZeroRectB(0, 0, 0, 0);
 
 class SwizzleManagerClass {
 public:
-    HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170
+    virtual HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170 (virtual: m85 swizzle.cpp)
     HRESULT __stdcall Here_I_Am(LONG id, void * pointer);   // 0x6951f0
 };
 extern SwizzleManagerClass SwizzleManager;                  // 0xaa5370
 
-void Detach_This_From_All(AbstractClass * object, bool all);    // 0x6e1e50 (name provisional)
+void Detach_This_From_All(AbstractClass const * object, bool all);    // 0x6e1e50 (m85 tracker.cpp)
 
 // Trigger event / action list nodes (AbstractClass based; only the fields used here).
 class TEventClass : public AbstractClass {
@@ -62,7 +62,7 @@ public:
     virtual int Size_Of() const;
     virtual void Compute_CRC(CRCEngine & crc) const;
     virtual int Array_Index() const;
-    virtual bool Read_INI(CCINIClass & ini);
+    virtual bool Read_INI(CCINIClass const & ini);
     virtual bool Write_INI(CCINIClass & ini) const;
 
     bool Has_Event_1A() const;

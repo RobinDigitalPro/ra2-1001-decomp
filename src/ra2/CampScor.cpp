@@ -12,10 +12,10 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);        // 0x4068f0 (empty in this build)
+void DebugString(char const * format, ...);        // 0x4068f0 (empty in this build)
 
 // Per-house build counters (four at HouseClass+0x54a0); see MPScore.cpp.
-class UnitTrackerClass : public VectorClass<int> {
+class CounterClass : public VectorClass<int> {
 public:
     int Total() const;                      // 0x491b70
 };
@@ -42,11 +42,11 @@ public:
     char Unknown53B8[0x5418 - 0x53b8];
     int Points;                             // +0x5418
     char Unknown541C[0x5460 - 0x541c];
-    UnitTrackerClass Trackers5460[4];       // +0x5460..+0x5490, meaning unknown (summed into the score line)
-    UnitTrackerClass AircraftTotals;        // +0x54a0
-    UnitTrackerClass InfantryTotals;        // +0x54b0
-    UnitTrackerClass UnitTotals;            // +0x54c0
-    UnitTrackerClass BuildingTotals;        // +0x54d0
+    CounterClass Trackers5460[4];       // +0x5460..+0x5490, meaning unknown (summed into the score line)
+    CounterClass AircraftTotals;        // +0x54a0
+    CounterClass InfantryTotals;        // +0x54b0
+    CounterClass UnitTotals;            // +0x54c0
+    CounterClass BuildingTotals;        // +0x54d0
     char Unknown54E0[0x15f16 - 0x54e0];
     wchar_t IniName[21];                    // +0x15f16
     int ColorSchemeIndex;                   // +0x15f40
@@ -147,8 +147,8 @@ namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM pa
 namespace OwnerDraw { void Display_Dialog(HWND dialog); }              // 0x5f7480
 namespace OwnerDraw { void End_Dialog(HWND dialog); }               // 0x5f73a0
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
-void Func_5F6B50(HWND dialog);              // 0x5f6b50 (provisional, WM_PAINT)
-void Func_5DE390(HWND dialog);              // 0x5de390 (provisional, WM_PAINT)
+void Dialog_On_WM_PAINT(HWND dialog);              // 0x5f6b50 (provisional, WM_PAINT)
+void Slide_Pending_Dialog(HWND dialog);              // 0x5de390 (provisional, WM_PAINT)
 void __stdcall Func_5E5050(HWND dialog, int value);   // 0x5e5050 (provisional)
 
 class ScenarioClass {
@@ -163,9 +163,9 @@ void Score_Screen_Begin(int flag);          // 0x6e7a20
 void Score_Screen_End();                    // 0x6e7aa0
 void Score_Screen_Prepare(int flag);        // 0x6e7700 (provisional)
 void Score_Screen_Finish();                 // 0x6e7740 (provisional)
-void Func_514F50(int a, bool b);            // 0x514f50 (provisional)
+class Surface; void Darken_Surface(Surface * surface, bool flag);            // 0x514f50 (m85 init.cpp)
 bool Func_5B6EF0();                         // 0x5b6ef0, session type 3 (provisional)
-bool Func_732A40();                         // 0x732a40, session type 4 (provisional)
+bool WOL_Wait_Callback();                         // 0x732a40, session type 4 (provisional)
 void Call_Back();                         // 0x4821e0 (provisional)
 
 class CampaignScoreClass {
@@ -345,7 +345,7 @@ void CampaignScoreClass::Compute_Scores()
         if (house->Points > 0) {
             ScoreData.Records[player].Score += house->Points;
         }
-        Debug_Printf("%s: %s\n Scheme: %d\n Lost = %d\n Kills = %d\n Built = %d\n Score = %d\n",
+        DebugString("%s: %s\n Scheme: %d\n Lost = %d\n Kills = %d\n Built = %d\n Score = %d\n",
             ScoreData.Records[player].Name, ScoreData.Records[player].Wins > 0 ? "Winner" : "Loser",
             ScoreData.Records[player].Scheme, ScoreData.Records[player].Lost, ScoreData.Records[player].Kills,
             ScoreData.Records[player].Built, ScoreData.Records[player].Score);
@@ -521,8 +521,8 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
         }
 
         case WM_PAINT:
-            Func_5F6B50(dialog);
-            Func_5DE390(dialog);
+            Dialog_On_WM_PAINT(dialog);
+            Slide_Pending_Dialog(dialog);
             return FALSE;
 
         case WM_COMMAND:
@@ -587,7 +587,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
             break;
 
         case WM_CAMPAIGN_HIDE:
-            Func_514F50(0, true);
+            Darken_Surface(NULL, true);
             Func_5E5050(dialog, 1);
             ShowWindow(dialog, SW_HIDE);
             break;
@@ -598,7 +598,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
 bool CampaignScoreClass::Func_66670()
 {
     if (Session.Type == 3) return Func_5B6EF0();
-    if (Session.Type == 4) return Func_732A40();
+    if (Session.Type == 4) return WOL_Wait_Callback();
     Call_Back();
     return false;
 }
@@ -627,7 +627,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
     Compute_Scores();
     Sort_Scores();
     Score_Screen_Prepare(!Scen->Field2239);
-    Func_514F50(0, true);
+    Darken_Surface(NULL, true);
 
     HWND dialog = OwnerDraw::Begin_Dialog(IDD_CAMPAIGN_SCORE, Dialog_Proc, 0);
     int result = 0;
@@ -718,9 +718,9 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                 }
             }
         }
-        Func_514F50(0, true);
+        Darken_Surface(NULL, true);
         OwnerDraw::End_Dialog(dialog);
-        Func_514F50(0, true);
+        Darken_Surface(NULL, true);
     }
     Score_Screen_Finish();
 }
@@ -871,8 +871,8 @@ BOOL CALLBACK CampaignEndScoreClass::Dialog_Proc(HWND dialog, UINT message, WPAR
             break;
 
         case WM_PAINT:
-            Func_5F6B50(dialog);
-            Func_5DE390(dialog);
+            Dialog_On_WM_PAINT(dialog);
+            Slide_Pending_Dialog(dialog);
             break;
 
         case WM_DIALOG_INIT:
@@ -891,7 +891,7 @@ BOOL CALLBACK CampaignEndScoreClass::Dialog_Proc(HWND dialog, UINT message, WPAR
             break;
 
         case WM_CAMPAIGN_HIDE:
-            Func_514F50(0, true);
+            Darken_Surface(NULL, true);
             ShowWindow(dialog, SW_HIDE);
             Func_5E5050(dialog, 1);
             break;
@@ -922,7 +922,7 @@ void CampaignEndScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> rec
     int flag = !Scen->Field2239;
     Score_Screen_Prepare(flag);
     Score_Screen_Begin(flag);
-    Func_514F50(0, true);
+    Darken_Surface(NULL, true);
     Do_Modal_Dialog(0xbc7, Dialog_Proc, 0);
     Score_Screen_End();
     Score_Screen_Finish();

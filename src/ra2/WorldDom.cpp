@@ -165,9 +165,9 @@ extern WDTUnknownA57980 WDTObjectA57980;   // 0xa57980
 
 typedef bool (*MessageCallback)();
 int Message_Box(wchar_t const * text, int buttons, MessageCallback callback, bool flag);   // 0x5bdd70 (6 = yes)
-bool Func_732A40();                     // 0x732a40 (see CampScor.cpp), used as a message box callback
+bool WOL_Wait_Callback();                     // 0x732a40 (see CampScor.cpp), used as a message box callback
 bool Set_Resolution(int width, int height);   // 0x540f00
-void Func_514F50(int a, bool b);        // 0x514f50 (provisional, see CampScor.cpp)
+class Surface; void Darken_Surface(Surface * surface, bool flag);        // 0x514f50 (m85 init.cpp)
 void Play_Movie(char const * name, int theme, bool a, bool b, bool c, bool d);   // 0x59d0c0
 bool Func_740520();                     // 0x740520
 int Start_Quick_Match();                // 0x747f00 (wonline.cpp)
@@ -178,9 +178,9 @@ struct DialogInitParam {
     LPARAM Param;
 };
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
-void Func_5F6B50(HWND dialog);          // 0x5f6b50 (provisional, WM_PAINT)
-void Func_5DE390(HWND dialog);          // 0x5de390 (provisional, WM_PAINT)
-void Func_5F6060(LPARAM lparam);        // 0x5f6060 (provisional, WM_DRAWITEM)
+void Dialog_On_WM_PAINT(HWND dialog);          // 0x5f6b50 (provisional, WM_PAINT)
+void Slide_Pending_Dialog(HWND dialog);          // 0x5de390 (provisional, WM_PAINT)
+void Dialog_On_WM_DRAWITEM(LPARAM lparam);        // 0x5f6060 (provisional, WM_DRAWITEM)
 
 namespace OwnerDraw {
 
@@ -465,13 +465,13 @@ static BOOL CALLBACK Faction_Select_Dialog_Proc(HWND dialog, UINT message, WPARA
         }
 
         case WM_DRAWITEM:
-            Func_5F6060(lparam);
+            Dialog_On_WM_DRAWITEM(lparam);
             return TRUE;
 
         case WM_PAINT:
-            Func_5F6B50(dialog);
+            Dialog_On_WM_PAINT(dialog);
             control->Draw(dialog);
-            Func_5DE390(dialog);
+            Slide_Pending_Dialog(dialog);
             ValidateRect(dialog, NULL);
             return TRUE;
 
@@ -522,7 +522,7 @@ static BOOL CALLBACK Faction_Select_Dialog_Proc(HWND dialog, UINT message, WPARA
 // 0x354e10 (no direct callers; inlined into Main)
 int WorldDominationTour::Faction_Select()
 {
-    Func_514F50(0, true);
+    Darken_Surface(NULL, true);
     FactionSelectDialogControl control;
     OwnerDraw::Do_Dialog(0x125, Faction_Select_Dialog_Proc, &control);
     return control.Side;
@@ -564,7 +564,7 @@ int WorldDominationTour::Main(bool resume)
     if (ScreenWidth > 640) {
 #line 385
         WideWstring text(StringTable::LoadString("WOL:WDTResolutionQuery", NULL, __FILE__, __LINE__));
-        if (Message_Box(text.get(), 4, Func_732A40, true) != 6) {
+        if (Message_Box(text.get(), 4, WOL_Wait_Callback, true) != 6) {
             return 0;
         }
         if (!Set_Resolution(640, 480)) {

@@ -43,7 +43,7 @@ static NullMgrUnknownStruct NullMgrUnknown;
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 void Delay(int duration);                       // 0x496800 (name provisional)
 void Call_Back();                             // 0x4821e0 (provisional; see CampScor.cpp)
 void Windows_Message_Handler();                               // 0x5b29f0 (provisional)
@@ -52,9 +52,9 @@ void Windows_Message_Handler();                               // 0x5b29f0 (provi
 namespace OwnerDraw { void Display_Dialog(HWND dialog); }                  // 0x5f7480
 namespace OwnerDraw { void End_Dialog(HWND dialog); }                   // 0x5f73a0
 namespace OwnerDraw { bool Dialog_Message_Handler(); }                      // 0x5f7d70, pumps messages, true when the dialog must close
-HWND Create_Cancel_Dialog(wchar_t const * text, wchar_t const * button, bool * cancelled);  // 0x5f7e80 (provisional)
+namespace OwnerDraw { HWND Custom_Message_Box(wchar_t const * text, wchar_t const * button, bool * cancelled); }  // 0x5f7e80
 void Set_Cancel_Dialog_Text(HWND dialog, wchar_t const * text);     // 0x5f7f60 (name provisional)
-void Call_Back_5168E0(bool flag);               // 0x5168e0, called while the dialog runs (meaning unknown)
+void Title_Screen_Restore(bool flag);               // 0x5168e0, called while the dialog runs (name: m85 init.cpp)
 
 // Message box with an inline constructor that stores the caption (L" " at 0x7c1624).
 class WWMessageBox {
@@ -377,7 +377,7 @@ int NullModemClass::Init(int port, int irq, char * dev_name, int baud, char pari
     static char _portnames[9][5] = {"COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9"};
     char * portname;
 
-    Debug_Printf("NullModemClass::Init\n");
+    DebugString("NullModemClass::Init\n");
 
     if (SerialPort) {
         PortHandle = SerialPort->Get_Port_Handle();
@@ -386,7 +386,7 @@ int NullModemClass::Init(int port, int irq, char * dev_name, int baud, char pari
     }
 
     if (!Connection) {
-        Debug_Printf("Creating connection class\n");
+        DebugString("Creating connection class\n");
         Connection = new NullModemConnClass(NumSend, NumReceive, MaxLen, MagicNum);
         Connection->RetryDelta = RetryDelta;
         Connection->MaxRetries = MaxRetries;
@@ -396,7 +396,7 @@ int NullModemClass::Init(int port, int irq, char * dev_name, int baud, char pari
         SendBuf = new char[MaxLen];
         EchoBuf = new char[EchoSize];
     } else {
-        Debug_Printf("Connection already exists\n");
+        DebugString("Connection already exists\n");
     }
 
     RecvBufPos = 0;
@@ -451,7 +451,7 @@ int NullModemClass::Init(int port, int irq, char * dev_name, int baud, char pari
         return false;
     }
 
-    Debug_Printf("Ready to initialise connection\n");
+    DebugString("Ready to initialise connection\n");
     Connection->Init(PortHandle);
     NumConnections = 1;
     return true;
@@ -643,7 +643,7 @@ int NullModemClass::Service()
 
     length = header->Length;
     if (length > MaxLen) {
-        Debug_Printf("Serial packet length too long by %d bytes\n", length - MaxLen);
+        DebugString("Serial packet length too long by %d bytes\n", length - MaxLen);
         pos += 2;
         memmove(RecvBuf, RecvBuf + pos, RecvBufPos - pos);
         RecvBufPos -= pos;
@@ -662,7 +662,7 @@ int NullModemClass::Service()
     crc = (int *)(RecvBuf + pos + sizeof(SerialHeaderType) + length);
     if (NullModemConnClass::Compute_CRC((char *)(header + 1), length) != *crc) {
         CRCErrors++;
-        Debug_Printf("Serial packet failed CRC check\n");
+        DebugString("Serial packet failed CRC check\n");
         pos += 2;
         memmove(RecvBuf, RecvBuf + pos, RecvBufPos - pos);
         RecvBufPos -= pos;
@@ -747,7 +747,7 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
     wchar_t const * text;
     char buffer[240];
 
-    Debug_Printf("Dial_Modem\n");
+    DebugString("Dial_Modem\n");
 
     if (reconnect == true) {
 #line 1409
@@ -759,23 +759,23 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
 
     ConnectCancelled = false;
 #line 1415
-    HWND dialog = Create_Cancel_Dialog(text, StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
+    HWND dialog = OwnerDraw::Custom_Message_Box(text, StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
 
-        Debug_Printf("Setting modem dial type\n");
+        DebugString("Setting modem dial type\n");
         SerialPort->Set_Modem_Dial_Type(method);
 
-        Debug_Printf("Clearing results buffer\n");
+        DebugString("Clearing results buffer\n");
         SerialPort->Get_Modem_Result(60, buffer, 81, -1);
 
-        Debug_Printf("Calling dial function\n");
+        DebugString("Calling dial function\n");
         SerialPort->Dial_Modem(string);
 
         Setup_Abort_Modem();
 
         delay = ModemWaitCarrier;
-        Debug_Printf("Waiting for dial result\n");
+        DebugString("Waiting for dial result\n");
 
         while (process == true) {
             if (OwnerDraw::Dialog_Message_Handler() == true || ConnectCancelled) {
@@ -784,11 +784,11 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
                     char abortbuf[3] = "\r";
                     SerialPort->Write_To_Serial_Port(abortbuf, 2);
                 }
-                Debug_Printf("Dialling cancelled\n");
+                DebugString("Dialling cancelled\n");
                 break;
             }
 
-            Call_Back_5168E0(false);
+            Title_Screen_Restore(false);
 
             memset(buffer, 0, sizeof(buffer));
             delay = SerialPort->Get_Modem_Result(delay, buffer, 81, 15);
@@ -799,43 +799,43 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
                     char abortbuf[3] = "\r";
                     SerialPort->Write_To_Serial_Port(abortbuf, 2);
                 }
-                Debug_Printf("Dialling cancelled\n");
+                DebugString("Dialling cancelled\n");
                 break;
             }
 
             _strupr(buffer);
             if (strlen(buffer)) {
-                Debug_Printf("From Modem: %s\n", buffer);
+                DebugString("From Modem: %s\n", buffer);
             }
 
             if (strstr(buffer, "CON")) {
                 memset(ModemConnectString, 0, sizeof(ModemConnectString));
                 strncpy(ModemConnectString, buffer, sizeof(ModemConnectString) - 1);
                 status = DIAL_CONNECTED;
-                Debug_Printf("Dial result is %s\n", buffer);
+                DebugString("Dial result is %s\n", buffer);
                 process = false;
             } else if (!strncmp(buffer, "BUSY", 4)) {
                 status = DIAL_BUSY;
-                Debug_Printf("Dial result is %s\n", buffer);
+                DebugString("Dial result is %s\n", buffer);
                 process = false;
             } else if (!strncmp(buffer, "NO C", 4)) {
                 status = DIAL_NO_CARRIER;
-                Debug_Printf("Dial result is %s\n", buffer);
+                DebugString("Dial result is %s\n", buffer);
                 process = false;
             } else if (!strncmp(buffer, "NO D", 4)) {
                 status = DIAL_NO_DIAL_TONE;
-                Debug_Printf("Dial result is %s\n", buffer);
+                DebugString("Dial result is %s\n", buffer);
                 process = false;
             } else if (!strncmp(buffer, "ERRO", 4)) {
                 status = DIAL_ERROR;
-                Debug_Printf("Dial result is %s\n", buffer);
+                DebugString("Dial result is %s\n", buffer);
                 process = false;
             }
 
             if (delay <= 0) {
-                Debug_Printf("NullModemClass::Dial_Modem has timed out\n");
+                DebugString("NullModemClass::Dial_Modem has timed out\n");
                 if (strlen(buffer)) {
-                    Debug_Printf("Dial result is %s\n", buffer);
+                    DebugString("Dial result is %s\n", buffer);
                 }
                 if (SerialPort) {
                     char abortbuf[3] = "\r";
@@ -871,12 +871,12 @@ int NullModemClass::Answer_Modem(bool reconnect)
         text = StringTable::LoadString("TXT_WAITING_FOR_CALL", NULL, __FILE__, __LINE__);
     }
 
-    Debug_Printf("Waiting for ring\n");
+    DebugString("Waiting for ring\n");
 
     process = true;
     ConnectCancelled = false;
 #line 1589
-    HWND dialog = Create_Cancel_Dialog(text, StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
+    HWND dialog = OwnerDraw::Custom_Message_Box(text, StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
 
@@ -887,7 +887,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
         while (process == true) {
             if (OwnerDraw::Dialog_Message_Handler() == true || ConnectCancelled) {
                 status = DIAL_CANCELLED;
-                Debug_Printf("Answering cancelled\n");
+                DebugString("Answering cancelled\n");
                 if (SerialPort) {
                     char abortbuf[3] = "\r";
                     SerialPort->Write_To_Serial_Port(abortbuf, 2);
@@ -895,15 +895,15 @@ int NullModemClass::Answer_Modem(bool reconnect)
                 break;
             }
 
-            Call_Back_5168E0(false);
+            Title_Screen_Restore(false);
 
             memset(buffer, 0, sizeof(buffer));
             delay = SerialPort->Get_Modem_Result(delay, buffer, 81, ring ? 15 : -1);
-            Debug_Printf("Get_Modem_Result returned %d\n", delay);
+            DebugString("Get_Modem_Result returned %d\n", delay);
 
             if (delay == ASYNC_ABORT) {
                 status = DIAL_CANCELLED;
-                Debug_Printf("Answering cancelled\n");
+                DebugString("Answering cancelled\n");
                 if (SerialPort) {
                     char abortbuf[3] = "\r";
                     SerialPort->Write_To_Serial_Port(abortbuf, 2);
@@ -913,14 +913,14 @@ int NullModemClass::Answer_Modem(bool reconnect)
 
             _strupr(buffer);
             if (strlen(buffer)) {
-                Debug_Printf("Get_Modem_Result returned string:%s\n", buffer);
+                DebugString("Get_Modem_Result returned string:%s\n", buffer);
             }
 
             if (!strncmp(buffer, "RING", 4)) {
-                Debug_Printf("RING\n");
+                DebugString("RING\n");
 #line 1647
                 Set_Cancel_Dialog_Text(dialog, StringTable::LoadString("TXT_ANSWERING", NULL, __FILE__, __LINE__));
-                Debug_Printf("Answering with ATA\n");
+                DebugString("Answering with ATA\n");
                 SerialPort->Write_To_Serial_Port("ATA\r", strlen("ATA\r"));
                 ring = true;
                 delay = ModemWaitCarrier;
@@ -928,19 +928,19 @@ int NullModemClass::Answer_Modem(bool reconnect)
                 memset(ModemConnectString, 0, sizeof(ModemConnectString));
                 strncpy(ModemConnectString, buffer, sizeof(ModemConnectString) - 1);
                 status = DIAL_CONNECTED;
-                Debug_Printf("Result is %s\n", buffer);
+                DebugString("Result is %s\n", buffer);
                 process = false;
             } else if (!strncmp(buffer, "BUSY", 4)) {
                 status = DIAL_BUSY;
-                Debug_Printf("Result is %s\n", buffer);
+                DebugString("Result is %s\n", buffer);
                 process = false;
             } else if (!strncmp(buffer, "NO C", 4)) {
                 status = DIAL_NO_CARRIER;
-                Debug_Printf("Result is %s\n", buffer);
+                DebugString("Result is %s\n", buffer);
                 process = false;
             } else if (!strncmp(buffer, "ERRO", 4)) {
                 status = DIAL_ERROR;
-                Debug_Printf("Result is %s\n", buffer);
+                DebugString("Result is %s\n", buffer);
 #line 1671
                 WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_ERROR", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                 process = false;
@@ -953,15 +953,15 @@ int NullModemClass::Answer_Modem(bool reconnect)
                     if (SerialPort->Get_Modem_Status() & CD_SET) {
                         sprintf(ModemConnectString, "%s", "Connected");
                         status = DIAL_CONNECTED;
-                        Debug_Printf("Connected\n");
+                        DebugString("Connected\n");
                     } else {
-                        Debug_Printf("NullModemClass::Answer_Modem has timed out\n");
+                        DebugString("NullModemClass::Answer_Modem has timed out\n");
                         if (strlen(buffer)) {
-                            Debug_Printf("Answer result is %s\n", buffer);
+                            DebugString("Answer result is %s\n", buffer);
                         }
 #line 1687
                         WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_TIMEOUT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
-                        Debug_Printf("Not connected\n");
+                        DebugString("Not connected\n");
                         status = DIAL_TIMEOUT;
                     }
                     process = false;

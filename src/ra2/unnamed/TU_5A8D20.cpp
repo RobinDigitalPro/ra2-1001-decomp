@@ -236,7 +236,7 @@ template<class T> inline void Delete_All(DynamicVectorClass<T> & vector)
 }
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Simple owned narrow string, one pointer (library code near 0x759250; name provisional).
 class Wstring {
@@ -328,7 +328,7 @@ public:
 // Owned or borrowed memory block (0x438140 constructor, 0x438290 destructor).
 class Buffer {
 public:
-    Buffer(void * buffer = NULL, long size = 0);
+    Buffer(void * buffer = NULL, int size = 0);
     ~Buffer();
 private:
     void * BufferPtr;

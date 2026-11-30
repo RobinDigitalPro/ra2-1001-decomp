@@ -48,8 +48,8 @@ class MultiplayerTeam {
 public:
     MultiplayerTeam(WideWstring const & name, int id);   // 0x5b63b0
     virtual ~MultiplayerTeam();                              // 0x5b63e0 (slot 0: 0x1b64b0)
-    virtual bool Is_Valid_Index(int index);                  // slot 1: 0x5b63f0, 0 <= index < [0xa27db8]
-    virtual bool Can_Join(int index);                        // slot 2: 0x5b6410
+    virtual bool IsTeamIncluded(int index);                  // slot 1: 0x5b63f0, 0 <= index < [0xa27db8]
+    virtual bool SetPlayerTeam(int index);                        // slot 2: 0x5b6410
 
     WideWstring Name;   // +0x04
     int ID;                 // +0x08
@@ -119,7 +119,7 @@ public:
 class MultiplayerObserverTeam : public MultiplayerTeam {
 public:
     MultiplayerObserverTeam();
-    virtual bool Is_Valid_Index(int index);
+    virtual bool IsTeamIncluded(int index);
 };
 
 // ---- end of local declarations ----
@@ -147,7 +147,7 @@ MultiplayerObserverTeam::MultiplayerObserverTeam() :
 {
 }
 
-bool MultiplayerObserverTeam::Is_Valid_Index(int index)
+bool MultiplayerObserverTeam::IsTeamIncluded(int index)
 {
-    return MultiplayerTeam::Is_Valid_Index(index);
+    return MultiplayerTeam::IsTeamIncluded(index);
 }

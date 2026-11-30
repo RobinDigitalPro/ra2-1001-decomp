@@ -249,7 +249,7 @@ template<class T> inline void Delete_All(DynamicVectorClass<T> & vector)
 }
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Simple owned narrow string, one pointer (library code near 0x759250; name provisional).
 class Wstring {
@@ -340,7 +340,7 @@ public:
 // Owned or borrowed memory block (0x438140 constructor, 0x438290 destructor).
 class Buffer {
 public:
-    Buffer(void * buffer = NULL, long size = 0);
+    Buffer(void * buffer = NULL, int size = 0);
     ~Buffer();
 private:
     void * BufferPtr;
@@ -1157,7 +1157,7 @@ bool MultiplayerGameMode::Assign_Start_Positions(bool flag)
     for (int index = 0; index < Houses.Count(); index++) {
         HouseClass * house = Houses[index];
         if (!house->Class->IsMultiplayPassive) {
-            Debug_Printf("Assigning Starting Points for house %d (%s)\n", index, house->Class->ID);
+            DebugString("Assigning Starting Points for house %d (%s)\n", index, house->Class->ID);
             Cell cell = Pick_Start_Cell(index, cells, used);
             house->StartCoord = CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
         }
@@ -1225,7 +1225,7 @@ bool MultiplayerGameMode::Create_Starting_Forces()
             house->List54B0.Clear();
         }
     }
-    Debug_Printf("Finished unit generation. Random number is %d\n", Scen->RandomNumber(0, 0xFFFF));
+    DebugString("Finished unit generation. Random number is %d\n", Scen->RandomNumber(0, 0xFFFF));
     return true;
 }
 
@@ -1264,7 +1264,7 @@ static inline bool Is_Base_Unit(UnitTypeClass * type)
 // level-2 1.001: INFERRED helper for successful unit deployment.
 static inline void On_Starting_Unit_Placed(TechnoClass * techno, TechnoTypeClass * type, HouseClass * house, int & budget)
 {
-    Debug_Printf("House %s deployed object %s\n", house->Class->ID, house->IniName);
+    DebugString("House %s deployed object %s\n", house->Class->ID, house->IniName);
     budget -= type->Cost_Of();
     if (Scen->Flags & 0x200) {
         techno->Veterancy.Set_Elite(true);

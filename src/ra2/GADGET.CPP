@@ -148,7 +148,9 @@ public:
     ControlClass(ControlClass const & control); // 0x483260
     virtual unsigned Get_ID() const;            // slot 17 (+0x44, 0x483300)
     virtual int Draw_Me(int forced = false);    // slot 27 (0x483310)
-    virtual int Action(unsigned flags, KeyNumType & key);  // slot 31 (0x483290)
+protected:
+    virtual int Action(unsigned flags, KeyNumType & key);  // slot 31 (0x483290), protected as in Westwood control.h / toggle.h
+public:
     virtual void Make_Peer(GadgetClass & gadget);       // slot 33 (+0x84, 0x4832f0)
 
     unsigned ID;                                // +0x24
@@ -159,7 +161,9 @@ public:
 class ToggleClass : public ControlClass {
 public:
     ToggleClass(unsigned id, int x, int y, int w, int h);   // 0x6e03e0
-    virtual int Action(unsigned flags, KeyNumType & key);  // slot 31 (0x6e0440)
+protected:
+    virtual int Action(unsigned flags, KeyNumType & key);  // slot 31 (0x6e0440), protected as in Westwood control.h / toggle.h
+public:
 
     void Turn_On();                             // 0x6e0420
     void Turn_Off();                            // 0x6e0430
@@ -172,11 +176,11 @@ public:
 // RTTI-less colour scheme (vector element type "ColorScheme"); only what is used here.
 class ColorScheme {
 public:
-    static ColorScheme * Find(char const * name, int shades);  // 0x65ace0 (see Egos.CPP)
+    // 0x65ace0 Fetch_Scheme_By_Name (a free function in m85 scheme.cpp) is declared after the class
     int ID;                                     // +0x00, index in ColorSchemes (name provisional)
 };
 extern char const * MessageColorName;           // 0x7c34a4 (provisional; see Egos.CPP)
-
+ColorScheme * Fetch_Scheme_By_Name(char const * name, int shades);    // 0x65ace0
 class WWKeyboardClass {
 public:
     unsigned short Check();                     // 0x530530
@@ -202,7 +206,7 @@ GadgetClass * GadgetClass::MouseOver;           // 0x84e32c, gadget under the mo
 // 0x4ceba0
 int GadgetClass::Get_Color_Scheme()
 {
-    ColorScheme * scheme = ColorScheme::Find(MessageColorName, 1);
+    ColorScheme * scheme = Fetch_Scheme_By_Name(MessageColorName, 1);
     if (scheme) {
         return scheme->ID;
     }

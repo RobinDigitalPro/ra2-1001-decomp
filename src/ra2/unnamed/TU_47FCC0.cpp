@@ -18,7 +18,7 @@ static RectangleStruct const ZeroRectA(0, 0, 0, 0); // level-2 1.001: zeroing in
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Monochrome debug screen. Not polymorphic; layout not reconstructed.
 class MonoClass {
@@ -245,10 +245,10 @@ int CommBufferClass::Queue_Send(void * buf, int buflen, void * extrabuf, int ext
 
     if (SendCount == MaxSend || buflen > MaxPacketSize) {
         if (SendCount == MaxSend) {
-            Debug_Printf("Queue_Send - No room in send queue\n");
+            DebugString("Queue_Send - No room in send queue\n");
             return 0;
         }
-        Debug_Printf("buflen > MaxPacketSize by %d bytes\n", MaxPacketSize - buflen);
+        DebugString("buflen > MaxPacketSize by %d bytes\n", MaxPacketSize - buflen);
         return 0;
     }
 
@@ -347,7 +347,7 @@ int CommBufferClass::Queue_Receive(void * buf, int buflen, void * extrabuf, int 
         }
     }
     if (index == -1) {
-        Debug_Printf("Can't queue incoming packet - Unable to find free slot in array.\n");
+        DebugString("Can't queue incoming packet - Unable to find free slot in array.\n");
         return 0;
     }
 

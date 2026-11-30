@@ -4460,7 +4460,7 @@
  {
   "rva": "0xff60",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "??0AbstractClass@@QAE@ABUNoInitClass@@@Z",
+  "symbol": "??0AbstractClass@@QAE@ABVNoInitClass@@@Z",
   "name": "AbstractClass::AbstractClass(NoInitClass const &)"
  },
  {
@@ -4724,7 +4724,7 @@
  {
   "rva": "0x106e0",
   "tu": "src/ra2/AbsType.cpp",
-  "symbol": "??0AbstractTypeClass@@QAE@ABUNoInitClass@@@Z",
+  "symbol": "??0AbstractTypeClass@@QAE@ABVNoInitClass@@@Z",
   "name": "AbstractTypeClass::AbstractTypeClass(NoInitClass const &)"
  },
  {
@@ -4742,7 +4742,7 @@
  {
   "rva": "0x107e0",
   "tu": "src/ra2/AbsType.cpp",
-  "symbol": "?Read_INI@AbstractTypeClass@@UAE_NAAVCCINIClass@@@Z",
+  "symbol": "?Read_INI@AbstractTypeClass@@UAE_NABVCCINIClass@@@Z",
   "name": "AbstractTypeClass::Read_INI"
  },
  {
@@ -13360,7 +13360,7 @@
  {
   "rva": "0x64330",
   "tu": "src/ra2/unnamed/TU_463F40.cpp",
-  "symbol": "??0BulletTypeClass@@QAE@ABUNoInitClass@@@Z",
+  "symbol": "??0BulletTypeClass@@QAE@ABVNoInitClass@@@Z",
   "name": "BulletTypeClass::BulletTypeClass(NoInitClass const &)"
  },
  {
@@ -13372,7 +13372,7 @@
  {
   "rva": "0x64430",
   "tu": "src/ra2/unnamed/TU_463F40.cpp",
-  "symbol": "?Read_INI@BulletTypeClass@@UAE_NAAVCCINIClass@@@Z",
+  "symbol": "?Read_INI@BulletTypeClass@@UAE_NABVCCINIClass@@@Z",
   "name": "BulletTypeClass::Read_INI"
  },
  {
@@ -17590,7 +17590,7 @@
  {
   "rva": "0x82960",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "?Clear_Object_List_482960@@YIXXZ",
+  "symbol": "?Unselect_All@@YIXXZ",
   "name": "Clear_Object_List_482960"
  },
  {
@@ -17782,7 +17782,7 @@
  {
   "rva": "0x83290",
   "tu": "src/ra2/CONTROL.CPP",
-  "symbol": "?Action@ControlClass@@UAEHIAAW4KeyNumType@@@Z",
+  "symbol": "?Action@ControlClass@@MAEHIAAW4KeyNumType@@@Z",
   "name": "ControlClass::Action (slot 31)"
  },
  {
@@ -53076,13 +53076,13 @@
  {
   "rva": "0x19f370",
   "tu": "src/ra2/MPBattle.cpp",
-  "symbol": "?Is_Valid_Index@MultiplayerBattleTeam@@UAE_NH@Z",
+  "symbol": "?IsTeamIncluded@MultiplayerBattleTeam@@UAE_NH@Z",
   "name": "MultiplayerBattleTeam::Is_Valid_Index"
  },
  {
   "rva": "0x19f390",
   "tu": "src/ra2/MPBattle.cpp",
-  "symbol": "?Can_Join@MultiplayerBattleTeam@@UAE_NH@Z",
+  "symbol": "?SetPlayerTeam@MultiplayerBattleTeam@@UAE_NH@Z",
   "name": "MultiplayerBattleTeam::Can_Join"
  },
  {
@@ -53645,7 +53645,7 @@
  },
  {
   "rva": "0x1a3890",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "??_G?$DynamicVectorClass@PAUNodeNameType@@@@UAEPAXI@Z",
   "name": "DynamicVectorClass<NodeNameType *> scalar deleting destructor"
  },
@@ -53657,7 +53657,7 @@
  },
  {
   "rva": "0x1a3930",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "??_G?$DynamicVectorClass@PAVCoopCampaignClass@@@@UAEPAXI@Z",
   "name": "DynamicVectorClass<CoopCampaignClass *> scalar deleting destructor"
  },
@@ -54348,7 +54348,7 @@
  {
   "rva": "0x1a73f0",
   "tu": "src/ra2/MPObserver.cpp",
-  "symbol": "?Is_Valid_Index@MultiplayerObserverTeam@@UAE_NH@Z",
+  "symbol": "?IsTeamIncluded@MultiplayerObserverTeam@@UAE_NH@Z",
   "name": "MultiplayerObserverTeam::Is_Valid_Index (vtable slot 1)"
  },
  {
@@ -54720,7 +54720,7 @@
  {
   "rva": "0x1a8a00",
   "tu": "src/ra2/MPSiegeTeam.cpp",
-  "symbol": "?Is_Valid_Index@MultiplayerSiegeDefenderTeam@@UAE_NH@Z",
+  "symbol": "?IsTeamIncluded@MultiplayerSiegeDefenderTeam@@UAE_NH@Z",
   "name": "MultiplayerSiegeDefenderTeam::Is_Valid_Index (vtable slot 1)"
  },
  {
@@ -58188,7 +58188,7 @@
  {
   "rva": "0x1c2970",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Find_Node@@YIPAVMPPlayerNode@@PBG@Z",
+  "symbol": "?Find_Node@@YIPAUNodeNameType@@PBG@Z",
   "name": "Find_Node"
  },
  {
@@ -58206,7 +58206,7 @@
  {
   "rva": "0x1c2af0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Set_Slot@@YIXHPAVMPPlayerNode@@@Z",
+  "symbol": "?Set_Slot@@YIXHPAUNodeNameType@@@Z",
   "name": "Set_Slot"
  },
  {
@@ -58230,7 +58230,7 @@
  {
   "rva": "0x1c2cf0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Add_To_Open_Slot@@YIHPAVMPPlayerNode@@@Z",
+  "symbol": "?Add_To_Open_Slot@@YIHPAUNodeNameType@@@Z",
   "name": "Add_To_Open_Slot"
  },
  {
@@ -58242,7 +58242,7 @@
  {
   "rva": "0x1c2da0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Is_Real_Player@@YIHPAVMPPlayerNode@@@Z",
+  "symbol": "?Is_Real_Player@@YIHPAUNodeNameType@@@Z",
   "name": "Is_Real_Player"
  },
  {
@@ -58254,7 +58254,7 @@
  {
   "rva": "0x1c2e10",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Is_Occupied@@YIHPAVMPPlayerNode@@@Z",
+  "symbol": "?Is_Occupied@@YIHPAUNodeNameType@@@Z",
   "name": "Is_Occupied"
  },
  {
@@ -58290,13 +58290,13 @@
  {
   "rva": "0x1c2f90",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Slot_Node_Type@@YIHPAVMPPlayerNode@@@Z",
+  "symbol": "?Slot_Node_Type@@YIHPAUNodeNameType@@@Z",
   "name": "Slot_Node_Type"
  },
  {
   "rva": "0x1c2fe0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Slot_Type_Node@@YIPAVMPPlayerNode@@H@Z",
+  "symbol": "?Slot_Type_Node@@YIPAUNodeNameType@@H@Z",
   "name": "Slot_Type_Node"
  },
  {
@@ -58320,7 +58320,7 @@
  {
   "rva": "0x1c3190",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Slot_Node_Name@@YIPBGPAVMPPlayerNode@@@Z",
+  "symbol": "?Slot_Node_Name@@YIPBGPAUNodeNameType@@@Z",
   "name": "Slot_Node_Name"
  },
  {
@@ -58458,7 +58458,7 @@
  {
   "rva": "0x1c4d30",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Set_Slot_Node@@YIXPAUHWND__@@HPAVMPPlayerNode@@H@Z",
+  "symbol": "?Set_Slot_Node@@YIXPAUHWND__@@HPAUNodeNameType@@H@Z",
   "name": "Set_Slot_Node"
  },
  {
@@ -58500,13 +58500,13 @@
  {
   "rva": "0x1c59d0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Slot_Tag@@YI?AVWstring@@PAVMPPlayerNode@@@Z",
+  "symbol": "?Slot_Tag@@YI?AVWstring@@PAUNodeNameType@@@Z",
   "name": "Slot_Tag"
  },
  {
   "rva": "0x1c5a80",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Slot_Tag_Node@@YIPAVMPPlayerNode@@ABVWideWstring@@@Z",
+  "symbol": "?Slot_Tag_Node@@YIPAUNodeNameType@@ABVWideWstring@@@Z",
   "name": "Slot_Tag_Node"
  },
  {
@@ -76765,7 +76765,7 @@
  {
   "rva": "0x27d5e0",
   "tu": "src/ra2/unnamed/TU_67D300.cpp",
-  "symbol": "??0SmudgeTypeClass@@QAE@ABUNoInitClass@@@Z",
+  "symbol": "??0SmudgeTypeClass@@QAE@ABVNoInitClass@@@Z",
   "name": "SmudgeTypeClass::SmudgeTypeClass(NoInitClass const &)"
  },
  {
@@ -76807,7 +76807,7 @@
  {
   "rva": "0x27d8e0",
   "tu": "src/ra2/unnamed/TU_67D300.cpp",
-  "symbol": "?Read_INI@SmudgeTypeClass@@UAE_NAAVCCINIClass@@@Z",
+  "symbol": "?Read_INI@SmudgeTypeClass@@UAE_NABVCCINIClass@@@Z",
   "name": "SmudgeTypeClass::Read_INI"
  },
  {
@@ -88915,7 +88915,7 @@
  {
   "rva": "0x2da670",
   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
-  "symbol": "??0TerrainTypeClass@@QAE@ABUNoInitClass@@@Z",
+  "symbol": "??0TerrainTypeClass@@QAE@ABVNoInitClass@@@Z",
   "name": "TerrainTypeClass::TerrainTypeClass(NoInitClass const &)"
  },
  {
@@ -88927,7 +88927,7 @@
  {
   "rva": "0x2da720",
   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
-  "symbol": "?Init@TerrainTypeClass@@SIXH@Z",
+  "symbol": "?Init@TerrainTypeClass@@SIXW4TheaterType@@@Z",
   "name": "TerrainTypeClass::Init"
  },
  {
@@ -88963,7 +88963,7 @@
  {
   "rva": "0x2da8f0",
   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
-  "symbol": "?Read_INI@TerrainTypeClass@@UAE_NAAVCCINIClass@@@Z",
+  "symbol": "?Read_INI@TerrainTypeClass@@UAE_NABVCCINIClass@@@Z",
   "name": "TerrainTypeClass::Read_INI"
  },
  {
@@ -90085,7 +90085,7 @@
  {
   "rva": "0x2e0440",
   "tu": "src/ra2/TOGGLE.CPP",
-  "symbol": "?Action@ToggleClass@@UAEHIAAW4KeyNumType@@@Z",
+  "symbol": "?Action@ToggleClass@@MAEHIAAW4KeyNumType@@@Z",
   "name": "ToggleClass::Action (slot 31)"
  },
  {
@@ -97112,7 +97112,7 @@
  {
   "rva": "0x314f20",
   "tu": "src/ra2/unnamed/TU_714AB0.cpp",
-  "symbol": "??0WarheadTypeClass@@QAE@ABUNoInitClass@@@Z",
+  "symbol": "??0WarheadTypeClass@@QAE@ABVNoInitClass@@@Z",
   "name": "WarheadTypeClass::WarheadTypeClass(NoInitClass const &)"
  },
  {
@@ -103340,7 +103340,7 @@
  {
   "rva": "0x34a2c0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "?WOL_Kick_Player@@YIXPAVMPPlayerNode@@@Z",
+  "symbol": "?WOL_Kick_Player@@YIXPAUNodeNameType@@@Z",
   "name": "WOL_Kick_Player"
  },
  {

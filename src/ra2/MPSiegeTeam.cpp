@@ -35,8 +35,8 @@ class MultiplayerTeam {
 public:
     MultiplayerTeam(WideWstring const & name, int id);   // 0x5b63b0
     virtual ~MultiplayerTeam();                              // 0x5b63e0 (slot 0: 0x1b64b0)
-    virtual bool Is_Valid_Index(int index);                  // slot 1: 0x5b63f0, 0 <= index < Players.ActiveCount
-    virtual bool Can_Join(int index);                        // slot 2: 0x5b6410
+    virtual bool IsTeamIncluded(int index);                  // slot 1: 0x5b63f0, 0 <= index < Players.ActiveCount
+    virtual bool SetPlayerTeam(int index);                        // slot 2: 0x5b6410
 
     WideWstring Name;   // +0x04
     int ID;                 // +0x08
@@ -45,22 +45,22 @@ public:
 // Element of the multiplayer player list (provisional name and layout); only the dword at +0x59
 // is used here. It is compared with 1, the ID passed by both siege team constructors.
 #pragma pack(push, 1)
-struct MPPlayerNode {
+struct NodeNameType {
     char Unknown00[0x59];
     int Team;                   // +0x59 (unaligned)
 };
 #pragma pack(pop)
 
 // DynamicVectorClass at 0xa27da8 (Vector 0xa27dac, ActiveCount 0xa27db8); also read by
-// MultiplayerTeam::Is_Valid_Index. Its owner (a session object or a global) is not bound.
-extern DynamicVectorClass<MPPlayerNode *> MPPlayers;
+// MultiplayerTeam::IsTeamIncluded. Its owner (a session object or a global) is not bound.
+extern DynamicVectorClass<NodeNameType *> MPPlayers;
 
 // RTTI .?AVMultiplayerSiegeDefenderTeam@@ : MultiplayerTeam, vtable 0x791c2c.
 class MultiplayerSiegeDefenderTeam : public MultiplayerTeam {
 public:
     MultiplayerSiegeDefenderTeam();
     virtual ~MultiplayerSiegeDefenderTeam();
-    virtual bool Is_Valid_Index(int index);
+    virtual bool IsTeamIncluded(int index);
 };
 
 // RTTI .?AVMultiplayerSiegeAttackerTeam@@ : MultiplayerTeam, vtable 0x791c3c (slots 1 and 2 inherited).
@@ -90,7 +90,7 @@ MultiplayerSiegeDefenderTeam::~MultiplayerSiegeDefenderTeam()
 }
 
 // Only one player may be on the defender team.
-bool MultiplayerSiegeDefenderTeam::Is_Valid_Index(int index)
+bool MultiplayerSiegeDefenderTeam::IsTeamIncluded(int index)
 {
     int count = MPPlayers.ActiveCount;
     for (int i = 0; i < count; i++) {

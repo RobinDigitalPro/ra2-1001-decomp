@@ -14,7 +14,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Sound stream/channel record; 0x407080 sets its volume field (+0x08) and marks it changed.
 struct SoundChannelStruct;
@@ -29,7 +29,7 @@ int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names 
 // Music.
 class ThemeClass {
 public:
-    bool Still_Playing();                       // 0x6dd590
+    bool Still_Playing() const;                 // 0x6dd590
     void Set_Repeat(bool on) { IsRepeat = on; }
     void Set_Shuffle(bool on) { IsShuffle = on; }
 
@@ -110,7 +110,7 @@ public:
 
 class Buffer {
 public:
-    Buffer(void * buffer = NULL, long size = 0);
+    Buffer(void * buffer = NULL, int size = 0);
     ~Buffer();                          // 0x438290
 private:
     void * BufferPtr;
@@ -402,7 +402,7 @@ namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
 namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
 namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
-void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs outside a game (meaning unknown)
+void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog runs outside a game (name: m85 init.cpp)
 extern bool GameInProgress;             // 0xa285a8, true while a game is in progress (GameDlg.CPP: Flag_A285A8)
 
 // ---- end of local declarations ----
@@ -547,14 +547,14 @@ void OptionsClass::Set_Shuffle(bool on)
 {
     IsScoreShuffle = on;
     Theme.Set_Shuffle(on);
-    Debug_Printf("ScoreShuffle is %s\n", IsScoreShuffle == true ? "ON" : "OFF");
+    DebugString("ScoreShuffle is %s\n", IsScoreShuffle == true ? "ON" : "OFF");
 }
 
 void OptionsClass::Set_Repeat(bool on)
 {
     IsScoreRepeat = on;
     Theme.Set_Repeat(on);
-    Debug_Printf("ScoreRepeat is %s\n", IsScoreRepeat == true ? "ON" : "OFF");
+    DebugString("ScoreRepeat is %s\n", IsScoreRepeat == true ? "ON" : "OFF");
 }
 
 void OptionsClass::Set_Score_Volume(float volume, bool feedback)
@@ -564,7 +564,7 @@ void OptionsClass::Set_Score_Volume(float volume, bool feedback)
     if (feedback && !Theme.Still_Playing()) {
         Play_Sound(Rule->OptionsTestSound, ScoreVolume, 0x2000, 0);
     }
-    Debug_Printf("ScoreVolume = %f\n", ScoreVolume);
+    DebugString("ScoreVolume = %f\n", ScoreVolume);
 }
 
 void OptionsClass::Set_Sound_Volume(float volume, bool feedback)
@@ -574,7 +574,7 @@ void OptionsClass::Set_Sound_Volume(float volume, bool feedback)
     if (feedback) {
         Play_Sound(Rule->OptionsTestSound, 1.0f, 0x2000, 0);
     }
-    Debug_Printf("SoundVolume = %f\n", SoundVolume);
+    DebugString("SoundVolume = %f\n", SoundVolume);
 }
 
 void OptionsClass::Set_Voice_Volume(float volume, bool feedback)
@@ -585,60 +585,60 @@ void OptionsClass::Set_Voice_Volume(float volume, bool feedback)
     if (feedback) {
         Play_Sound(Rule->OptionsTestSound, VoiceVolume, 0x2000, 0);
     }
-    Debug_Printf("VoiceVolume = %f\n", VoiceVolume);
+    DebugString("VoiceVolume = %f\n", VoiceVolume);
 }
 
 void OptionsClass::Load_Settings()
 {
-    Debug_Printf("--------- Loading SUN.INI settings ---------------\n");
+    DebugString("--------- Loading SUN.INI settings ---------------\n");
 
     GameSpeed = SettingsINI.Get_Int("Options", "GameSpeed", GameSpeed);
-    Debug_Printf("GameSpeed = %d\n", GameSpeed);
+    DebugString("GameSpeed = %d\n", GameSpeed);
 
     Difficulty = SettingsINI.Get_Int("Options", "Difficulty", Difficulty);
     Difficulty = (Difficulty < 4) ? Difficulty : 4;
     Difficulty = (Difficulty > 0) ? Difficulty : 0;
-    Debug_Printf("Difficulty = %d\n", Difficulty);
+    DebugString("Difficulty = %d\n", Difficulty);
 
     ScrollMethod = SettingsINI.Get_Int("Options", "ScrollMethod", ScrollMethod);
-    Debug_Printf("ScrollMethod = %d\n", ScrollMethod);
+    DebugString("ScrollMethod = %d\n", ScrollMethod);
 
     ScrollRate = SettingsINI.Get_Int("Options", "ScrollRate", ScrollRate);
-    Debug_Printf("ScrollRate = %d\n", ScrollRate);
+    DebugString("ScrollRate = %d\n", ScrollRate);
 
     AutoScroll = SettingsINI.Get_Bool("Options", "AutoScroll", AutoScroll);
-    Debug_Printf("AutoScroll is %s\n", AutoScroll == true ? "ON" : "OFF");
+    DebugString("AutoScroll is %s\n", AutoScroll == true ? "ON" : "OFF");
 
     DetailLevel = SettingsINI.Get_Int("Options", "DetailLevel", DetailLevel);
     DetailLevel = (DetailLevel < 2) ? DetailLevel : 2;
     DetailLevel = (DetailLevel > 0) ? DetailLevel : 0;
-    Debug_Printf("DetailLevel = %d\n", DetailLevel);
+    DebugString("DetailLevel = %d\n", DetailLevel);
 
     SidebarOnRight = true;
-    Debug_Printf("SideBar on %s\n", SidebarOnRight ? "RIGHT" : "LEFT");
+    DebugString("SideBar on %s\n", SidebarOnRight ? "RIGHT" : "LEFT");
 
     SidebarCameoText = SettingsINI.Get_Bool("Options", "SidebarCameoText", SidebarCameoText);
-    Debug_Printf("Sidebar Text is %s\n", SidebarCameoText == true ? "ON" : "OFF");
+    DebugString("Sidebar Text is %s\n", SidebarCameoText == true ? "ON" : "OFF");
 
     UnitActionLines = SettingsINI.Get_Bool("Options", "UnitActionLines", UnitActionLines);
-    Debug_Printf("ActionLines are %s\n", UnitActionLines == true ? "ON" : "OFF");
+    DebugString("ActionLines are %s\n", UnitActionLines == true ? "ON" : "OFF");
 
     ShowHidden = SettingsINI.Get_Bool("Options", "ShowHidden", ShowHidden);
-    Debug_Printf("ShowHidden is %s\n", ShowHidden == true ? "ON" : "OFF");
+    DebugString("ShowHidden is %s\n", ShowHidden == true ? "ON" : "OFF");
 
     ToolTips = SettingsINI.Get_Bool("Options", "ToolTips", ToolTips);
-    Debug_Printf("ToolTips are %s\n", ToolTips == true ? "ON" : "OFF");
+    DebugString("ToolTips are %s\n", ToolTips == true ? "ON" : "OFF");
 
     ScreenWidth = SettingsINI.Get_Int("Video", "ScreenWidth", ScreenWidth);
     ScreenHeight = SettingsINI.Get_Int("Video", "ScreenHeight", ScreenHeight);
-    Debug_Printf("Resolution = %d X %d\n", ScreenWidth, ScreenHeight);
+    DebugString("Resolution = %d X %d\n", ScreenWidth, ScreenHeight);
 
     StretchMovies = SettingsINI.Get_Bool("Video", "StretchMovies", StretchMovies);
     StretchMovies = (StretchMovies == true && MovieStretchAllowed == true);
-    Debug_Printf("StretchMovies is %s\n", StretchMovies == true ? "ON" : "OFF");
+    DebugString("StretchMovies is %s\n", StretchMovies == true ? "ON" : "OFF");
 
     AllowHiResModes = SettingsINI.Get_Bool("Video", "AllowHiResModes", AllowHiResModes);
-    Debug_Printf("AllowHiRes is %s\n", AllowHiResModes == true ? "ON" : "OFF");
+    DebugString("AllowHiRes is %s\n", AllowHiResModes == true ? "ON" : "OFF");
 
     AllowModeToggle = SettingsINI.Get_Bool("Video", "AllowModeToggle", AllowModeToggle);
     AllowVRAMSidebar = SettingsINI.Get_Bool("Video", "AllowVRAMSidebar", AllowVRAMSidebar);
@@ -675,13 +675,13 @@ void OptionsClass::Load_Settings()
     if (AlliedMovies < -1 || AlliedMovies >= 12) AlliedMovies = -1;
 
     SoundLatency = SettingsINI.Get_Int("Audio", "SoundLatency", SoundLatency);
-    Debug_Printf("Emulated sound card latency default = %d\n", SoundLatency);
+    DebugString("Emulated sound card latency default = %d\n", SoundLatency);
 
     Socket = SettingsINI.Get_Int("Network", "Socket", Socket);
     NetCard = SettingsINI.Get_Int("Network", "NetCard", NetCard);
     SettingsINI.Get_String("Network", "DestNet", NullString, DestNet, sizeof(DestNet));
 
-    Debug_Printf("--------- Complete -------------------------------\n");
+    DebugString("--------- Complete -------------------------------\n");
 
     Map.Set_Cameo_Text(SidebarCameoText);
     Set_Action_Lines(UnitActionLines);
@@ -692,7 +692,7 @@ void OptionsClass::Save_Settings()
 {
     CCFileClass file("RA2.INI");
 
-    Debug_Printf("Saving game settings\n");
+    DebugString("Saving game settings\n");
 
     SettingsINI.Put_Int("Options", "GameSpeed", GameSpeed);
     SettingsINI.Put_Int("Options", "Difficulty", Difficulty);
@@ -1000,7 +1000,7 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 
                 case IDC_KEY_DEFAULTS:
                     if (HIWORD(wparam) == BN_CLICKED) {
-                        Debug_Printf("Deleting users KEYBOARD.INI\n");
+                        DebugString("Deleting users KEYBOARD.INI\n");
                         CCFileClass file("KEYBOARD.INI");
                         file.Delete();
                         Load_Hotkeys();
@@ -1059,7 +1059,7 @@ bool OptionsClass::Keyboard_Options()
                 result = 2;
             }
             if (!GameInProgress) {
-                Call_Back_5168E0(false);
+                Title_Screen_Restore(false);
             }
         }
         OwnerDraw::End_Dialog(dialog);

@@ -18,7 +18,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);        // 0x4068f0 (empty in this build)
+void DebugString(char const * format, ...);        // 0x4068f0 (empty in this build)
 
 // Dialog support (see also Restate.cpp).
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
@@ -37,12 +37,12 @@ void Score_Screen_End();                    // 0x6e7aa0
 void Clear_Surface_Rect(Surface * surface, RectangleStruct & rect);           // 0x6e8cc0
 void Show_Surface(bool flag, Surface * surface, int value);                   // 0x4e0320
 void Draw_Score_Frame(RectangleStruct & rect, Surface * surface, int a, int b);  // 0x5f6840
-
+enum ThemeType {};                              // m85 theme.h (values passed as numbers)
 // Music.
 class ThemeClass {
 public:
-    int From_Name(char const * name);       // 0x6dd7d0
-    void Play_Song(int theme);              // 0x6dd170
+    ThemeType From_Name(char const * name) const;       // 0x6dd7d0
+    int Play_Song(ThemeType theme);              // 0x6dd170
 };
 extern ThemeClass Theme;                    // 0xa1e0a8
 
@@ -55,7 +55,7 @@ public:
 
 class SystemTimerClass {
 public:
-    long operator()() const;                // 0x68fad0
+    int operator()() const;                // 0x68fad0
 };
 
 template<class T>
@@ -114,7 +114,7 @@ public:
 extern DynamicVectorClass<ColorSchemeClass *> ColorSchemes;   // 0xa9ea00
 
 // Per-house build counters (four at HouseClass+0x54a0).
-class UnitTrackerClass : public VectorClass<int> {
+class CounterClass : public VectorClass<int> {
 public:
     int Total() const;                      // 0x491b70
 };
@@ -141,10 +141,10 @@ public:
     char Unknown53B8[0x5418 - 0x53b8];
     int Points;                             // +0x5418
     char Unknown541C[0x54a0 - 0x541c];
-    UnitTrackerClass AircraftTotals;        // +0x54a0
-    UnitTrackerClass InfantryTotals;        // +0x54b0
-    UnitTrackerClass UnitTotals;            // +0x54c0
-    UnitTrackerClass BuildingTotals;        // +0x54d0
+    CounterClass AircraftTotals;        // +0x54a0
+    CounterClass InfantryTotals;        // +0x54b0
+    CounterClass UnitTotals;            // +0x54c0
+    CounterClass BuildingTotals;        // +0x54d0
     char Unknown54E0[0x15f16 - 0x54e0];
     wchar_t IniName[21];                    // +0x15f16
     int ColorSchemeIndex;                   // +0x15f40
@@ -307,7 +307,7 @@ void Compute_Scores()
             int score = ScoreData.Records[player].Score;
             ScoreData.Records[player].Score = Scen->RandomNumber(score / 2, score) + score / 2 + score;
         }
-        Debug_Printf("%s: %s\n Scheme: %d\n Lost = %d\n Kills = %d\n Built = %d\n Score = %d\n",
+        DebugString("%s: %s\n Scheme: %d\n Lost = %d\n Kills = %d\n Built = %d\n Score = %d\n",
             ScoreData.Records[player].Name, ScoreData.Records[player].Wins > 0 ? "Winner" : "Loser",
             ScoreData.Records[player].Scheme, ScoreData.Records[player].Lost, ScoreData.Records[player].Kills,
             ScoreData.Records[player].Built, ScoreData.Records[player].Score);

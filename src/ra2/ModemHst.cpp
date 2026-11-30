@@ -31,7 +31,7 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 namespace OwnerDraw { void WideToCharString(char * dest, wchar_t const * src, int length); }      // 0x6eed90 (see NullDlg.CPP)
 void Char_To_Wide(wchar_t * dest, char const * src, int length);      // 0x6eed60 (name provisional)
 char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0, rotating buffers
@@ -47,8 +47,8 @@ namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
 namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
 namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
-void Call_Back_5168E0(bool flag);       // 0x5168e0
-HWND Create_Cancel_Dialog(wchar_t const * text, wchar_t const * button, bool * cancelled);  // 0x5f7e80
+void Title_Screen_Restore(bool flag);       // 0x5168e0
+namespace OwnerDraw { HWND Custom_Message_Box(wchar_t const * text, wchar_t const * button, bool * cancelled); }  // 0x5f7e80
 void Set_Cancel_Dialog_Text(HWND dialog, wchar_t const * text);    // 0x5f7f60 (name provisional)
 int Find_Item_Data(HWND combo, int start, int data);    // 0x72b9d0
 
@@ -56,7 +56,7 @@ int Find_Item_Data(HWND combo, int start, int data);    // 0x72b9d0
 int Scenario_Max_Players(int index);    // 0x5c0690
 int Select_Map_Dialog(HWND parent);     // 0x5c09f0, 2 = cancelled (provisional)
 bool Set_Scenario(int index);           // 0x5c1bd0
-void Update_Preview(HWND dialog);       // 0x5c15d0
+void Update_Network_Dialog_Preview(HWND dialog);       // 0x5c15d0
 char * Random_Map_Digest();             // 0x5c22e0, allocated with new
 void Add_Chat_Text(int color, wchar_t const * text, HWND list);     // 0x5bd930
 typedef bool (*DialogCallbackType)();
@@ -80,7 +80,7 @@ public:
 
 class SystemTimerClass {
 public:
-    long operator()() const;                    // 0x68fad0
+    int operator()() const;                    // 0x68fad0
 };
 
 template<class T>
@@ -193,7 +193,7 @@ public:
 
 class Buffer {
 public:
-    Buffer(void * buffer = NULL, long size = 0);
+    Buffer(void * buffer = NULL, int size = 0);
     ~Buffer();                          // 0x438290
 private:
     void * BufferPtr;
@@ -261,7 +261,7 @@ public:
     void Func_5C8A50();                         // 0x5c8a50 (meaning unknown)
     int Send_Message(void * buf, int buflen, int ack_req);  // 0x5c8c80
     int Get_Message(void * buf, int * buflen);  // 0x5c8cc0
-    int Service();                              // 0x5c8cf0
+    virtual int Service();                              // 0x5c8cf0 (virtual: claim in NullMgr.CPP)
     int Num_Send();                             // 0x5c8f30
     unsigned long Response_Time();              // 0x5c8f70
     void Func_5C8F90(int value);                // 0x5c8f90 (meaning unknown)
@@ -677,7 +677,7 @@ bool ModemHostDialogClass::Process()
 {
     bool retval = false;
 
-    Debug_Printf("ModemHost.Dialog(enter)\n");
+    DebugString("ModemHost.Dialog(enter)\n");
     Result = RESULT_NONE;
     Dialog = OwnerDraw::Begin_Dialog(IDD_MODEM_HOST, Dialog_Proc, 0);
     if (Dialog) {
@@ -712,7 +712,7 @@ bool ModemHostDialogClass::Process()
                 if (Get_Message(false) == true) {
                     break;
                 }
-                Call_Back_5168E0(false);
+                Title_Screen_Restore(false);
             }
             if (Result != RESULT_START) {
                 break;
@@ -735,7 +735,7 @@ bool ModemHostDialogClass::Process()
     if (Result == RESULT_CANCEL) {
         Sign_Off();
     }
-    Debug_Printf("ModemHost.Dialog(exit %s)\n", (retval == true) ? "true" : "false");
+    DebugString("ModemHost.Dialog(exit %s)\n", (retval == true) ? "true" : "false");
     return retval;
 }
 
@@ -878,7 +878,7 @@ void ModemHostDialogClass::Init_Dialog()
 {
     wchar_t message[0x400];
 
-    Debug_Printf("ModemHost.InitDialog(enter)\n");
+    DebugString("ModemHost.InitDialog(enter)\n");
 
     if (FirstTime == true) {
         FirstTime = false;
@@ -901,7 +901,7 @@ void ModemHostDialogClass::Init_Dialog()
         SendMessageA(item, EM_LIMITTEXT, 0x13, 0);
         SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)Narrow_To_Wide(Session.Handle));
     }
-    Debug_Printf("Name: %ls\n", Session.Handle);
+    DebugString("Name: %ls\n", Session.Handle);
 
     item = GetDlgItem(Dialog, IDC_COLOR);
     if (item) {
@@ -921,7 +921,7 @@ void ModemHostDialogClass::Init_Dialog()
         Session.ColorIdx = Session.Color;
         SendMessageA(item, CB_SETCURSEL, Session.Color, 0);
     }
-    Debug_Printf("Color: %d\n", Session.ColorIdx);
+    DebugString("Color: %d\n", Session.ColorIdx);
 
     item = GetDlgItem(Dialog, IDC_SIDE);
     if (item) {
@@ -944,7 +944,7 @@ void ModemHostDialogClass::Init_Dialog()
         SendMessageA(item, TBM_SETRANGE, TRUE, MAKELONG(Rule->MinUnitCount, Rule->MaxUnitCount));
         SendMessageA(item, TBM_SETPOS, TRUE, value);
     }
-    Debug_Printf("UnitCount: %d\n", Session.UnitCount);
+    DebugString("UnitCount: %d\n", Session.UnitCount);
 
     item = GetDlgItem(Dialog, IDC_TECH_LEVEL);
     if (item) {
@@ -952,7 +952,7 @@ void ModemHostDialogClass::Init_Dialog()
         SendMessageA(item, TBM_SETRANGE, TRUE, MAKELONG(1, 10));
         SendMessageA(item, TBM_SETPOS, TRUE, value);
     }
-    Debug_Printf("TechLevel: %d\n", TechLevel);
+    DebugString("TechLevel: %d\n", TechLevel);
 
     item = GetDlgItem(Dialog, IDC_CREDITS);
     if (item) {
@@ -961,7 +961,7 @@ void ModemHostDialogClass::Init_Dialog()
         SendMessageA(item, TBM_SETPOS, TRUE, value);
         SendMessageA(item, WM_SET_PAGE_SIZE, 0, 250);
     }
-    Debug_Printf("Credits: %d\n", Session.Credits);
+    DebugString("Credits: %d\n", Session.Credits);
 
     item = GetDlgItem(Dialog, IDC_AI_PLAYERS);
     if (item) {
@@ -969,14 +969,14 @@ void ModemHostDialogClass::Init_Dialog()
         SendMessageA(item, TBM_SETRANGE, TRUE, MAKELONG(0, 6));
         SendMessageA(item, TBM_SETPOS, TRUE, value);
     }
-    Debug_Printf("AIPlayers: %d\n", Session.AIPlayers);
+    DebugString("AIPlayers: %d\n", Session.AIPlayers);
 
     item = GetDlgItem(Dialog, IDC_GAME_SPEED);
     if (item) {
         SendMessageA(item, TBM_SETRANGE, TRUE, MAKELONG(0, 6));
         SendMessageA(item, TBM_SETPOS, TRUE, 6 - Options.GameSpeed);
     }
-    Debug_Printf("Game Speed: %d\n", Session.GameSpeed);
+    DebugString("Game Speed: %d\n", Session.GameSpeed);
 
     item = GetDlgItem(Dialog, IDC_AI_DIFFICULTY);
     if (item) {
@@ -984,67 +984,67 @@ void ModemHostDialogClass::Init_Dialog()
         SendMessageA(item, TBM_SETRANGE, TRUE, MAKELONG(0, 2));
         SendMessageA(item, TBM_SETPOS, TRUE, value);
     }
-    Debug_Printf("AIDifficulty: %d\n", Session.AIDifficulty);
+    DebugString("AIDifficulty: %d\n", Session.AIDifficulty);
 
     item = GetDlgItem(Dialog, IDC_MCV_REDEPLOY);
     if (item) {
         SendMessageA(item, BM_SETCHECK, Session.MCVRedeploy == true, 0);
     }
-    Debug_Printf("MCV Redeploy: %s\n", (Session.MCVRedeploy == true) ? "ON" : "OFF");
+    DebugString("MCV Redeploy: %s\n", (Session.MCVRedeploy == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_BASES);
     if (item) {
         SendMessageA(item, BM_SETCHECK, Session.Bases == true, 0);
     }
-    Debug_Printf("Bases: %s\n", (Session.Bases == true) ? "ON" : "OFF");
+    DebugString("Bases: %s\n", (Session.Bases == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_CRATES);
     if (item) {
         SendMessageA(item, BM_SETCHECK, Session.Crates == true, 0);
     }
-    Debug_Printf("Crates: %s\n", (Session.Crates == true) ? "ON" : "OFF");
+    DebugString("Crates: %s\n", (Session.Crates == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_FOG_OF_WAR);
     if (item) {
         SendMessageA(item, BM_SETCHECK, Session.FogOfWar == true, 0);
     }
-    Debug_Printf("FogOfWar: %s\n", (Session.FogOfWar == true) ? "ON" : "OFF");
+    DebugString("FogOfWar: %s\n", (Session.FogOfWar == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_BRIDGE_DESTRUCTION);
     if (item) {
         SendMessageA(item, BM_SETCHECK, Session.BridgeDestruction == true, 0);
     }
-    Debug_Printf("BridgeDestroy: %s\n", (Session.BridgeDestruction == true) ? "ON" : "OFF");
+    DebugString("BridgeDestroy: %s\n", (Session.BridgeDestruction == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_HARVESTER_TRUCE);
     if (item) {
         SendMessageA(item, BM_SETCHECK, Session.HarvesterTruce == true, 0);
     }
-    Debug_Printf("Harvester Truce: %s\n", (Session.HarvesterTruce == true) ? "ON" : "OFF");
+    DebugString("Harvester Truce: %s\n", (Session.HarvesterTruce == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_SHORT_GAME);
     if (item) {
         SendMessageA(item, BM_SETCHECK, Session.ShortGame == true, 0);
     }
-    Debug_Printf("Short Game: %s\n", (Session.ShortGame == true) ? "ON" : "OFF");
+    DebugString("Short Game: %s\n", (Session.ShortGame == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_SUPER_WEAPONS);
     if (item) {
         SendMessageA(item, BM_SETCHECK, Session.SuperWeapons == true, 0);
     }
-    Debug_Printf("SuperWeapons: %s\n", (Session.SuperWeapons == true) ? "ON" : "OFF");
+    DebugString("SuperWeapons: %s\n", (Session.SuperWeapons == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_BUILD_OFF_ALLY);
     if (item) {
         SendMessageA(item, BM_SETCHECK, Session.BuildOffAlly == true, 0);
     }
-    Debug_Printf("BuildOffAlly: %s\n", (Session.BuildOffAlly == true) ? "ON" : "OFF");
+    DebugString("BuildOffAlly: %s\n", (Session.BuildOffAlly == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_CRAP_ENGINEERS);
     if (item) {
         SendMessageA(item, BM_SETCHECK, Session.CrapEngineers == true, 0);
     }
-    Debug_Printf("Crap Engineers: %s\n", (Session.CrapEngineers == true) ? "ON" : "OFF");
+    DebugString("Crap Engineers: %s\n", (Session.CrapEngineers == true) ? "ON" : "OFF");
 
     VerNum.Init();
     srand(NonCriticalRandomNumber(1, 0x7FFF));
@@ -1082,7 +1082,7 @@ void ModemHostDialogClass::Init_Dialog()
         EnableWindow(item, FALSE);
     }
     NullModem.Func_5C8F90(1);
-    Debug_Printf("ModemHost.InitDialog(exit)\n");
+    DebugString("ModemHost.InitDialog(exit)\n");
 }
 
 bool ModemHostDialogClass::Read_Dialog()
@@ -1090,7 +1090,7 @@ bool ModemHostDialogClass::Read_Dialog()
     wchar_t name[20];
     wchar_t buffer[0x100];
 
-    Debug_Printf("ModemHost.ReadDialog(enter)\n");
+    DebugString("ModemHost.ReadDialog(enter)\n");
 
     int maxplayers = Scenario_Max_Players(Session.ScenarioIdx);
     int players = 2;
@@ -1110,13 +1110,13 @@ bool ModemHostDialogClass::Read_Dialog()
         SendMessageA(item, WM_GET_TEXT_WIDE, 20, (LPARAM)name);
         OwnerDraw::WideToCharString(Session.Handle, name, -1);
     }
-    Debug_Printf("Name: %ls\n", Session.Handle);
+    DebugString("Name: %ls\n", Session.Handle);
 
     item = GetDlgItem(Dialog, IDC_COLOR);
     if (item) {
         Session.ColorIdx = SendMessageA(item, CB_GETCURSEL, 0, 0);
     }
-    Debug_Printf("Color: %d\n", Session.ColorIdx);
+    DebugString("Color: %d\n", Session.ColorIdx);
 
     item = GetDlgItem(Dialog, IDC_SIDE);
     if (item) {
@@ -1128,99 +1128,99 @@ bool ModemHostDialogClass::Read_Dialog()
     if (item) {
         Session.UnitCount = SendMessageA(item, TBM_GETPOS, 0, 0);
     }
-    Debug_Printf("UnitCount: %d\n", Session.UnitCount);
+    DebugString("UnitCount: %d\n", Session.UnitCount);
 
     item = GetDlgItem(Dialog, IDC_TECH_LEVEL);
     if (item) {
         TechLevel = SendMessageA(item, TBM_GETPOS, 0, 0);
     }
-    Debug_Printf("TechLevel: %d\n", TechLevel);
+    DebugString("TechLevel: %d\n", TechLevel);
 
     item = GetDlgItem(Dialog, IDC_CREDITS);
     if (item) {
         Session.Credits = SendMessageA(item, TBM_GETPOS, 0, 0);
     }
-    Debug_Printf("Credits: %d\n", Session.Credits);
+    DebugString("Credits: %d\n", Session.Credits);
 
     item = GetDlgItem(Dialog, IDC_AI_PLAYERS);
     if (item) {
         Session.AIPlayers = SendMessageA(item, TBM_GETPOS, 0, 0);
     }
-    Debug_Printf("AIPlayers: %d\n", Session.AIPlayers);
+    DebugString("AIPlayers: %d\n", Session.AIPlayers);
 
     item = GetDlgItem(Dialog, IDC_GAME_SPEED);
     if (item) {
         Session.GameSpeed = 6 - SendMessageA(item, TBM_GETPOS, 0, 0);
     }
-    Debug_Printf("Game Speed: %d\n", Session.GameSpeed);
+    DebugString("Game Speed: %d\n", Session.GameSpeed);
 
     item = GetDlgItem(Dialog, IDC_AI_DIFFICULTY);
     if (item) {
         Session.AIDifficulty = SendMessageA(item, TBM_GETPOS, 0, 0);
     }
-    Debug_Printf("AIDifficulty: %d\n", Session.AIDifficulty);
+    DebugString("AIDifficulty: %d\n", Session.AIDifficulty);
 
     item = GetDlgItem(Dialog, IDC_MCV_REDEPLOY);
     if (item) {
         Session.MCVRedeploy = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED) ? true : false;
     }
-    Debug_Printf("MCVRedeploy: %s\n", (Session.MCVRedeploy == true) ? "ON" : "OFF");
+    DebugString("MCVRedeploy: %s\n", (Session.MCVRedeploy == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_BASES);
     if (item) {
         Session.Bases = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED) ? true : false;
     }
-    Debug_Printf("Bases: %s\n", (Session.Bases == true) ? "ON" : "OFF");
+    DebugString("Bases: %s\n", (Session.Bases == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_CRATES);
     if (item) {
         Session.Crates = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED) ? true : false;
     }
-    Debug_Printf("Crates: %s\n", (Session.Crates == true) ? "ON" : "OFF");
+    DebugString("Crates: %s\n", (Session.Crates == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_FOG_OF_WAR);
     if (item) {
         Session.FogOfWar = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED) ? true : false;
     }
-    Debug_Printf("FogOfWar: %s\n", (Session.FogOfWar == true) ? "ON" : "OFF");
+    DebugString("FogOfWar: %s\n", (Session.FogOfWar == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_BRIDGE_DESTRUCTION);
     if (item) {
         Session.BridgeDestruction = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED) ? true : false;
     }
-    Debug_Printf("BridgeDestroy: %s\n", (Session.BridgeDestruction == true) ? "ON" : "OFF");
+    DebugString("BridgeDestroy: %s\n", (Session.BridgeDestruction == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_HARVESTER_TRUCE);
     if (item) {
         Session.HarvesterTruce = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED) ? true : false;
     }
-    Debug_Printf("Harvester Truce: %s\n", (Session.HarvesterTruce == true) ? "ON" : "OFF");
+    DebugString("Harvester Truce: %s\n", (Session.HarvesterTruce == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_SHORT_GAME);
     if (item) {
         Session.ShortGame = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED) ? true : false;
     }
-    Debug_Printf("Short Game: %s\n", (Session.ShortGame == true) ? "ON" : "OFF");
+    DebugString("Short Game: %s\n", (Session.ShortGame == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_SUPER_WEAPONS);
     if (item) {
         Session.SuperWeapons = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED) ? true : false;
     }
-    Debug_Printf("Short Game: %s\n", (Session.ShortGame == true) ? "ON" : "OFF");
+    DebugString("Short Game: %s\n", (Session.ShortGame == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_BUILD_OFF_ALLY);
     if (item) {
         Session.BuildOffAlly = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED) ? true : false;
     }
-    Debug_Printf("Short Game: %s\n", (Session.ShortGame == true) ? "ON" : "OFF");
+    DebugString("Short Game: %s\n", (Session.ShortGame == true) ? "ON" : "OFF");
 
     item = GetDlgItem(Dialog, IDC_CRAP_ENGINEERS);
     if (item) {
         Session.CrapEngineers = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED) ? true : false;
     }
-    Debug_Printf("Crap Engineers: %s\n", (Session.CrapEngineers == true) ? "ON" : "OFF");
+    DebugString("Crap Engineers: %s\n", (Session.CrapEngineers == true) ? "ON" : "OFF");
 
-    Debug_Printf("ModemHost.ReadDialog(exit)\n");
+    DebugString("ModemHost.ReadDialog(exit)\n");
     return true;
 }
 
@@ -1463,7 +1463,7 @@ void ModemHostDialogClass::Select_Multi_Map()
     char oldfile[0x84];
     wchar_t oldname[0x80];
 
-    Debug_Printf("ModemHost.SelectMultiMap(enter)\n");
+    DebugString("ModemHost.SelectMultiMap(enter)\n");
 
     int oldindex = Session.ScenarioIdx;
     strcpy(oldfile, Session.ScenarioFile);
@@ -1473,18 +1473,18 @@ void ModemHostDialogClass::Select_Multi_Map()
     if (Select_Map_Dialog(MainWindow) == 2) {
         Session.ScenarioIdx = oldindex;
         Set_Scenario(oldindex);
-        Update_Preview(Dialog);
+        Update_Network_Dialog_Preview(Dialog);
         ShowWindow(Dialog, SW_SHOW);
         if (!stricmp(Session.Scenarios[Session.ScenarioIdx]->FileName, "RandMap.Sed")) {
             delete Preview;
             Preview = new PreviewClass;
             Preview->Load_Image("RandMap.img");
             if (!Preview->Data) {
-                Update_Preview(Dialog);
+                Update_Network_Dialog_Preview(Dialog);
             }
             InvalidateRect(Dialog, NULL, FALSE);
         } else {
-            Update_Preview(Dialog);
+            Update_Network_Dialog_Preview(Dialog);
         }
         InvalidateRect(Dialog, NULL, FALSE);
     } else {
@@ -1499,11 +1499,11 @@ void ModemHostDialogClass::Select_Multi_Map()
                     Preview->Load_Image("RandMap.img");
                 }
                 if (!Preview->Data) {
-                    Update_Preview(Dialog);
+                    Update_Network_Dialog_Preview(Dialog);
                 }
                 InvalidateRect(Dialog, NULL, FALSE);
             } else {
-                Update_Preview(Dialog);
+                Update_Network_Dialog_Preview(Dialog);
             }
         } else {
             Session.ScenarioIdx = oldindex;
@@ -1511,12 +1511,12 @@ void ModemHostDialogClass::Select_Multi_Map()
     }
 
     OptionsChanged = true;
-    Debug_Printf("ModemHost.SelectMultiMap(exit)\n");
+    DebugString("ModemHost.SelectMultiMap(exit)\n");
 }
 
 void ModemHostDialogClass::Select_Random_Map()
 {
-    Debug_Printf("ModemHost.SelectRandomMap(enter)\n");
+    DebugString("ModemHost.SelectRandomMap(enter)\n");
 
     RandomMapIdle = false;
     if (Random_Map_Dialog(Message_Callback) == 1) {
@@ -1561,7 +1561,7 @@ void ModemHostDialogClass::Select_Random_Map()
     }
 
     RandomMapIdle = true;
-    Debug_Printf("ModemHost.SelectMultiMap(exit)\n");
+    DebugString("ModemHost.SelectMultiMap(exit)\n");
 }
 
 void ModemHostDialogClass::Send_Timing(bool force)
@@ -1598,7 +1598,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
 
         if (packet.Command >= SERIAL_CONNECT && packet.Command < SERIAL_LAST && packet.Command != SERIAL_MESSAGE
             && packet.ID == Session.ModemGameToPlay) {
-            Debug_Printf("Received our own packet back\n");
+            DebugString("Received our own packet back\n");
             if (!quiet) {
 #line 2018
                 WWMessageBox().Process(StringTable::LoadString("TXT_SYSTEM_NOT_RESPONDING", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
@@ -1609,7 +1609,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
         switch (packet.Command) {
             case SERIAL_SIGNOFF:
             {
-                Debug_Printf("Received SignOff!\n");
+                DebugString("Received SignOff!\n");
                 unsigned long starttime = TickCount;
                 while ((unsigned long)TickCount - starttime < 60) {
                     Call_Back();
@@ -1626,7 +1626,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
 
             case SERIAL_GAME_OPTIONS:
             {
-                Debug_Printf("Received game options\n");
+                DebugString("Received game options\n");
                 int version = VerNum.Verify(packet.Options.MinVersion, packet.Options.MaxVersion);
                 if (version == 0) {
                     if (!quiet) {
@@ -1669,12 +1669,12 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
             }
 
             case SERIAL_ACCEPT_OPTIONS:
-                Debug_Printf("Received Accept Options\n");
+                DebugString("Received Accept Options\n");
                 EnableWindow(GetDlgItem(Dialog, IDOK), TRUE);
                 break;
 
             case SERIAL_MESSAGE:
-                Debug_Printf("Received serial message\n");
+                DebugString("Received serial message\n");
                 Display_Message(Narrow_To_Wide(packet.Name), packet.ID, packet.Message);
                 if (!quiet) {
                     Play_Sound(Rule->ChatSound, 1.0f, 0x2000, 0);
@@ -1682,7 +1682,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
                 break;
 
             case SERIAL_TIMING:
-                Debug_Printf("Received timing packet\n");
+                DebugString("Received timing packet\n");
                 ResponseTime = packet.ResponseTime;
                 if (!GuestKnown) {
                     OptionsChanged = true;
@@ -1690,7 +1690,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
                 break;
 
             case SERIAL_SCORE_SCREEN:
-                Debug_Printf("Received score screen packet\n");
+                DebugString("Received score screen packet\n");
                 break;
 
             case SERIAL_PREVIEW_REQUEST:
@@ -1699,14 +1699,14 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
                 break;
 
             default:
-                Debug_Printf("Received packet\n");
+                DebugString("Received packet\n");
                 break;
         }
     }
 
     unsigned long elapsed = (unsigned long)TickCount - LastMessageTime;
     if (elapsed > MessageTimeout) {
-        Debug_Printf("Timeout! %d ticks since last incoming message\n", elapsed);
+        DebugString("Timeout! %d ticks since last incoming message\n", elapsed);
         if (!quiet) {
 #line 2197
             WWMessageBox().Process(StringTable::LoadString("TXT_SYSTEM_NOT_RESPONDING", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
@@ -1720,7 +1720,7 @@ void ModemHostDialogClass::Send_Game_Options()
 {
     SerialPacketType packet;
 
-    Debug_Printf("Sending game options packet\n");
+    DebugString("Sending game options packet\n");
     EnableWindow(GetDlgItem(Dialog, IDOK), FALSE);
 
     memset(&packet, 0, sizeof(packet));
@@ -1805,7 +1805,7 @@ void ModemHostDialogClass::Sign_Off()
     NullModem.Send_Message(&packet, sizeof(packet), 1);
 
 #line 2398
-    HWND dialog = Create_Cancel_Dialog(StringTable::LoadString("TXT_SIGNING_OFF", NULL, __FILE__, __LINE__), NULL, NULL);
+    HWND dialog = OwnerDraw::Custom_Message_Box(StringTable::LoadString("TXT_SIGNING_OFF", NULL, __FILE__, __LINE__), NULL, NULL);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
     }
@@ -1836,8 +1836,8 @@ bool ModemHostDialogClass::Start_Game(bool loadgame)
     SerialPacketType packet;
     SerialPacketType receivepacket;
 
-    Debug_Printf("ModemHost.StartGame(enter)\n");
-    Debug_Printf("LoadGame = %s\n", (loadgame == true) ? "true" : "false");
+    DebugString("ModemHost.StartGame(enter)\n");
+    DebugString("LoadGame = %s\n", (loadgame == true) ? "true" : "false");
     if (loadgame == true) {
         return false;
     }
@@ -1900,7 +1900,7 @@ bool ModemHostDialogClass::Start_Game(bool loadgame)
     NullModem.Send_Message(&packet, sizeof(packet), 1);
 
 #line 2540
-    HWND dialog = Create_Cancel_Dialog(StringTable::LoadString("TXT_SENDING_GO", NULL, __FILE__, __LINE__), NULL, NULL);
+    HWND dialog = OwnerDraw::Custom_Message_Box(StringTable::LoadString("TXT_SENDING_GO", NULL, __FILE__, __LINE__), NULL, NULL);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
     }
@@ -1917,27 +1917,27 @@ bool ModemHostDialogClass::Start_Game(bool loadgame)
         Set_Cancel_Dialog_Text(dialog, StringTable::LoadString("TXT_WAITING_GO", NULL, __FILE__, __LINE__));
     }
 
-    Debug_Printf("Waiting for 'GO' response.\n");
+    DebugString("Waiting for 'GO' response.\n");
     starttime = TickCount;
     do {
         Call_Back();
         Windows_Message_Handler();
         NullModem.Service();
         if (NullModem.Get_Message(&receivepacket, &packetlen) > 0) {
-            Debug_Printf("Received message\n");
+            DebugString("Received message\n");
             if (receivepacket.Command == SERIAL_READY_TO_GO) {
-                Debug_Printf("Received GO message\n");
+                DebugString("Received GO message\n");
                 break;
             }
             if (receivepacket.Command == SERIAL_NO_SCENARIO) {
 #line 2582
                 WWMessageBox().Process(StringTable::LoadString("TXT_NO_EXPANSION_SCENARIO", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__));
                 LastMessageTime = TickCount;
-                Debug_Printf("***Guest doesn't have scenario!\n");
+                DebugString("***Guest doesn't have scenario!\n");
                 return false;
             }
             if (receivepacket.Command == SERIAL_REQ_SCENARIO) {
-                Debug_Printf("About to call 'Send_Remote_File'.\n");
+                DebugString("About to call 'Send_Remote_File'.\n");
                 Send_Remote_File(Scen->ScenarioName, 1, 0, 0);
                 break;
             }
@@ -1960,7 +1960,7 @@ bool ModemHostDialogClass::Start_Game(bool loadgame)
     Scen->Bit10 = false;
     Session.Flag0A4 = true;
     Special.Apply_To_Game();
-    Debug_Printf("ModemHost.StartGame(exit)\n");
+    DebugString("ModemHost.StartGame(exit)\n");
     return true;
 }
 
@@ -1986,7 +1986,7 @@ void ModemHostDialogClass::Send_Preview()
         return;
     }
 
-    Debug_Printf("Starting map preview upload\n");
+    DebugString("Starting map preview upload\n");
     memset(&packet, 0, sizeof(packet));
     packet.Command = SERIAL_PREVIEW;
     NullModem.Send_Message(&packet, sizeof(packet), 1);
@@ -2005,20 +2005,20 @@ void ModemHostDialogClass::Send_Preview()
         }
     } while (!acknowledged && timer);
     if (!acknowledged) {
-        Debug_Printf("Failed to get SERIAL_PREVIEW_ACK\n");
+        DebugString("Failed to get SERIAL_PREVIEW_ACK\n");
         return;
     }
 
     size = 0;
     void * image = Preview->Get_Data(0x40, &size);
-    Debug_Printf("Preview size is %d bytes\n", size);
+    DebugString("Preview size is %d bytes\n", size);
     char * buffer = new char [size * 4];
     BufferPipe bpipe(buffer, size * 4);
     LZOPipe lpipe(LZOPipe::COMPRESS, 0x2000);
     lpipe.Put_To(&bpipe);
     int compressed = lpipe.Put(image, size);
     compressed += lpipe.End();
-    Debug_Printf("Compressed preview image is %d bytes\n", compressed);
+    DebugString("Compressed preview image is %d bytes\n", compressed);
 
     RawFileClass file("Preview.bin");
     if (file.Is_Available()) {
@@ -2030,6 +2030,6 @@ void ModemHostDialogClass::Send_Preview()
     file.Close();
     delete [] buffer;
 
-    Debug_Printf("Calling Send_Remote_File to send the preview\n");
+    DebugString("Calling Send_Remote_File to send the preview\n");
     Send_Remote_File("Preview.bin", 1, 0, 0);
 }

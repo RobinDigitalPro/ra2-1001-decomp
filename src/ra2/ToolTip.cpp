@@ -15,7 +15,7 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0
+void DebugString(char const * format, ...);    // 0x4068f0
 
 // Copy of VECTOR.H plus the constructors (and Count) that VECTOR.H does not have yet. The
 // constructors are inlined into ToolTipManager::ToolTipManager (0x2e05a0); member code unchanged.
@@ -510,7 +510,7 @@ void ToolTipManager::Set_Active(bool on)
             KillTimer(Window, TOOLTIP_TIMER);
             Hide();
         }
-        Debug_Printf("Tooltips are %s.\n", (IsActive == true) ? "on" : "off");
+        DebugString("Tooltips are %s.\n", (IsActive == true) ? "on" : "off");
     }
 }
 
@@ -696,7 +696,7 @@ void ToolTipManager::Draw(bool update)
 
 void ToolTipManager::Draw_Tip(ToolTipText & info)
 {
-    Debug_Printf("ToolTip: %s\n", info.Text);
+    DebugString("ToolTip: %s\n", info.Text);
 }
 
 wchar_t const * ToolTipManager::Get_Text(int)

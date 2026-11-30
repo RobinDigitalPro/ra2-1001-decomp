@@ -14,7 +14,7 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 namespace OwnerDraw { void WideToCharString(char * dest, wchar_t const * src, int length); }  // 0x6eed90 (name provisional)
 
 // Dialog support (see also Restate.cpp / GameDlg.CPP).
@@ -24,8 +24,8 @@ namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
 namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 void Move_Window(HWND dialog, int x, int y);    // 0x5f7dc0, defined in ownrdraw.cpp (x = -1: centre)
-HWND Create_Cancel_Dialog(wchar_t const * text, wchar_t const * button, bool * cancelled);  // 0x5f7e80 (provisional)
-void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs (meaning unknown)
+namespace OwnerDraw { HWND Custom_Message_Box(wchar_t const * text, wchar_t const * button, bool * cancelled); }  // 0x5f7e80
+void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog runs (name: m85 init.cpp)
 
 // Main window and surface used to position the dialog.
 extern HWND MainWindow;                         // 0xb0de50 (name provisional)
@@ -42,7 +42,7 @@ public:
 
 class SystemTimerClass {
 public:
-    long operator()() const;                    // 0x68fad0
+    int operator()() const;                    // 0x68fad0
 };
 
 template<class T>
@@ -147,7 +147,7 @@ public:
     void Shutdown();                            // 0x5c8c00
     int Send_Message(void * buf, int buflen, int ack_req);  // 0x5c8c80
     int Get_Message(void * buf, int * buflen);  // 0x5c8cc0
-    int Service();                              // 0x5c8cf0
+    virtual int Service();                              // 0x5c8cf0 (virtual: claim in NullMgr.CPP)
     int Num_Send();                             // 0x5c8f30 (name provisional)
     bool Detect_Modem(SerialSettingsType * settings, bool reconnect);   // 0x5c9030
     int Dial_Modem(char * string, DialMethodType method, bool reconnect);   // 0x5c99e0
@@ -223,11 +223,11 @@ extern DynamicVectorClass<HouseClass *> Houses; // 0xa1a5c8
 struct NodeNameType {
     wchar_t Name[20];                           // +0x00 (assumed)
 };
-
+class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 class MessageListClass {
 public:
-    void * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
-        int style, int timeout, bool flag);     // 0x5b1980
+    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
+        TextPrintType style, int timeout, bool flag);     // 0x5b1980
 };
 
 class RulesClass {
@@ -236,10 +236,10 @@ public:
     double MessageDelay;                        // +0x1128, minutes
 };
 extern RulesClass * Rule;                       // 0x821b88
-
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 class GScreenClass {
 public:
-    virtual void Flag_To_Redraw(int complete);  // 0x4e0030
+    virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
     virtual void Virtual_15();                  // 0x4e01c0 (slot 15; called directly here)
 };
 class MouseClass : public GScreenClass {
@@ -364,7 +364,7 @@ static int Test_Serial_Cable()
         if (process) {
             ConnectCancelled = false;
 #line 6293 "C:\\RA2\\NullDlg.CPP"
-            HWND waitdialog = Create_Cancel_Dialog(StringTable::LoadString("TXT_WAITING_CONNECT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
+            HWND waitdialog = OwnerDraw::Custom_Message_Box(StringTable::LoadString("TXT_WAITING_CONNECT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
             if (waitdialog) {
                 OwnerDraw::Display_Dialog(waitdialog);
                 starttime = TickCount;
@@ -373,7 +373,7 @@ static int Test_Serial_Cable()
                         result = 0;
                         break;
                     }
-                    Call_Back_5168E0(false);
+                    Title_Screen_Restore(false);
                     NullModem.Service();
                     if (NullModem.Num_Send() == 0) {
                         if (NullModem.Get_Message(&receivepacket, &packetlen) > 0) {
@@ -439,7 +439,7 @@ int Select_Serial_Dialog()
                 if (OwnerDraw::Dialog_Message_Handler() == true) {
                     break;
                 }
-                Call_Back_5168E0(false);
+                Title_Screen_Restore(false);
             }
 
             switch (selection) {
@@ -727,9 +727,9 @@ void Destroy_Null_Connection(int id, int error)
     }
 
     if (wcslen(txt)) {
-        SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, 0x4046,
+        SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
             (int)(Rule->MessageDelay * 900), false);
-        Map.Flag_To_Redraw(false);
+        Map.Flag_To_Redraw(GS_REDRAW_DIRTY);
     }
 
     for (int i = 0; i < SessionPlayers.ActiveCount; i++) {
@@ -746,9 +746,9 @@ void Destroy_Null_Connection(int id, int error)
     if (SessionNumPlayers == 1) {
 #line 6453
         swprintf(txt, L"%s", StringTable::LoadString("TXT_JUST_YOU_AND_ME", NULL, __FILE__, __LINE__));
-        SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, 0x4046,
+        SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
             (int)(Rule->MessageDelay * 900), false);
-        Map.Flag_To_Redraw(false);
+        Map.Flag_To_Redraw(GS_REDRAW_DIRTY);
     }
 }
 
@@ -764,7 +764,7 @@ bool Test_Null_Modem()
 
     ConnectCancelled = false;
 #line 6489
-    HWND dialog = Create_Cancel_Dialog(StringTable::LoadString("TXT_NULL_CONNERR_CHECK_CABLES", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
+    HWND dialog = OwnerDraw::Custom_Message_Box(StringTable::LoadString("TXT_NULL_CONNERR_CHECK_CABLES", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
 
@@ -826,17 +826,17 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
     int status;
     int modemstatus;
 
-    Debug_Printf("Dial Modem\n");
+    DebugString("Dial Modem\n");
 
     SessionModemFlags.ModemService = false;
     DialSettings = settings;
 
     modemstatus = NullModem.Get_Modem_Status();
-    Debug_Printf("Get_Modem_Status indicates the following...\n");
-    Debug_Printf("CTS: %s\n", (modemstatus & CTS_SET) ? "SET" : "CLEAR");
-    Debug_Printf("DSR: %s\n", (modemstatus & DSR_SET) ? "SET" : "CLEAR");
-    Debug_Printf(" RI: %s\n", (modemstatus & RI_SET) ? "SET" : "CLEAR");
-    Debug_Printf(" CD: %s\n", (modemstatus & CD_SET) ? "SET" : "CLEAR");
+    DebugString("Get_Modem_Status indicates the following...\n");
+    DebugString("CTS: %s\n", (modemstatus & CTS_SET) ? "SET" : "CLEAR");
+    DebugString("DSR: %s\n", (modemstatus & DSR_SET) ? "SET" : "CLEAR");
+    DebugString(" RI: %s\n", (modemstatus & RI_SET) ? "SET" : "CLEAR");
+    DebugString(" CD: %s\n", (modemstatus & CD_SET) ? "SET" : "CLEAR");
 
     if (reconnect) {
         if (modemstatus & CD_SET) {
@@ -844,7 +844,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
             return true;
         }
     } else if (modemstatus & CD_SET) {
-        Debug_Printf("Modem already on-line - hanging up\n");
+        DebugString("Modem already on-line - hanging up\n");
         NullModem.Hangup_Modem();
         SessionModemFlags.ModemService = false;
     }
@@ -853,20 +853,20 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
 
     status = NullModem.Detect_Modem(settings, reconnect);
     if (!status) {
-        Debug_Printf("Detect_Modem failed\n");
+        DebugString("Detect_Modem failed\n");
         NullModem.Remove_Modem_Echo();
         NullModem.Print_EchoBuf();
         NullModem.Reset_EchoBuf();
 
         switch (settings->Baud) {
             case 14400:
-                Debug_Printf("Upshifting to 19200\n");
+                DebugString("Upshifting to 19200\n");
                 settings->Baud = 19200;
                 Shutdown_Modem();
                 Init_Null_Modem(settings);
                 NullModem.Setup_Modem_Echo(Modem_Echo);
                 if (!NullModem.Detect_Modem(settings, reconnect)) {
-                    Debug_Printf("Detect_Modem failed at 19200\n");
+                    DebugString("Detect_Modem failed at 19200\n");
                     NullModem.Remove_Modem_Echo();
                     NullModem.Print_EchoBuf();
                     NullModem.Reset_EchoBuf();
@@ -878,13 +878,13 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
                 break;
 
             case 28800:
-                Debug_Printf("Upshifting to 38400\n");
+                DebugString("Upshifting to 38400\n");
                 settings->Baud = 38400;
                 Shutdown_Modem();
                 Init_Null_Modem(settings);
                 NullModem.Setup_Modem_Echo(Modem_Echo);
                 if (!NullModem.Detect_Modem(settings, reconnect)) {
-                    Debug_Printf("Detect_Modem failed at 38400\n");
+                    DebugString("Detect_Modem failed at 38400\n");
                     NullModem.Remove_Modem_Echo();
                     NullModem.Print_EchoBuf();
                     NullModem.Reset_EchoBuf();
@@ -911,57 +911,57 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
         return false;
     }
 
-    Debug_Printf("Ready to dial\n");
+    DebugString("Ready to dial\n");
     status = NullModem.Dial_Modem(DialString, settings->DialMethod, reconnect);
 
     if (reconnect) {
-        Map.Flag_To_Redraw(2);
+        Map.Flag_To_Redraw(GS_REDRAW_ALL);
         Map.Virtual_15();
     }
 
     switch (status) {
         case DIAL_CONNECTED:
-            Debug_Printf("Dial_Modem returned 'DIAL_CONNECTED'\n");
+            DebugString("Dial_Modem returned 'DIAL_CONNECTED'\n");
             connected = true;
             break;
 
         case DIAL_NO_CARRIER:
-            Debug_Printf("Dial_Modem returned 'DIAL_NO_CARRIER'\n");
+            DebugString("Dial_Modem returned 'DIAL_NO_CARRIER'\n");
 #line 6758
             WWMessageBox().Process(StringTable::LoadString("TXT_NO_CARRIER", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_BUSY:
-            Debug_Printf("Dial_Modem returned 'DIAL_BUSY'\n");
+            DebugString("Dial_Modem returned 'DIAL_BUSY'\n");
 #line 6764
             WWMessageBox().Process(StringTable::LoadString("TXT_LINE_BUSY", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_ERROR:
-            Debug_Printf("Dial_Modem returned 'DIAL_ERROR'\n");
+            DebugString("Dial_Modem returned 'DIAL_ERROR'\n");
 #line 6770
             WWMessageBox().Process(StringTable::LoadString("TXT_NUMBER_INVALID", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_TIMEOUT:
-            Debug_Printf("Dial_Modem returned 'DIAL_TIMEOUT'\n");
+            DebugString("Dial_Modem returned 'DIAL_TIMEOUT'\n");
 #line 6776
             WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_TIMEOUT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_NO_DIAL_TONE:
-            Debug_Printf("Dial_Modem returned 'DIAL_NO_DIAL_TONE'\n");
+            DebugString("Dial_Modem returned 'DIAL_NO_DIAL_TONE'\n");
 #line 6782
             WWMessageBox().Process(StringTable::LoadString("TXT_NO_DIAL_TONE", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_CANCELLED:
-            Debug_Printf("Dial_Modem returned 'DIAL_CANCELLED'\n");
+            DebugString("Dial_Modem returned 'DIAL_CANCELLED'\n");
             NullModem.Hangup_Modem();
             SessionModemFlags.ModemService = false;
 #line 6790
@@ -984,17 +984,17 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
     int status;
     int modemstatus;
 
-    Debug_Printf("Answer Modem\n");
+    DebugString("Answer Modem\n");
 
     SessionModemFlags.ModemService = false;
     DialSettings = settings;
 
     modemstatus = NullModem.Get_Modem_Status();
-    Debug_Printf("Get_Modem_Status indicates the following...\n");
-    Debug_Printf("CTS: %s\n", (modemstatus & CTS_SET) ? "SET" : "CLEAR");
-    Debug_Printf("DSR: %s\n", (modemstatus & DSR_SET) ? "SET" : "CLEAR");
-    Debug_Printf(" RI: %s\n", (modemstatus & RI_SET) ? "SET" : "CLEAR");
-    Debug_Printf(" CD: %s\n", (modemstatus & CD_SET) ? "SET" : "CLEAR");
+    DebugString("Get_Modem_Status indicates the following...\n");
+    DebugString("CTS: %s\n", (modemstatus & CTS_SET) ? "SET" : "CLEAR");
+    DebugString("DSR: %s\n", (modemstatus & DSR_SET) ? "SET" : "CLEAR");
+    DebugString(" RI: %s\n", (modemstatus & RI_SET) ? "SET" : "CLEAR");
+    DebugString(" CD: %s\n", (modemstatus & CD_SET) ? "SET" : "CLEAR");
 
     if (reconnect) {
         if (modemstatus & CD_SET) {
@@ -1002,7 +1002,7 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
             return true;
         }
     } else if (modemstatus & CD_SET) {
-        Debug_Printf("Modem already on-line - hanging up\n");
+        DebugString("Modem already on-line - hanging up\n");
         NullModem.Hangup_Modem();
         SessionModemFlags.ModemService = false;
     }
@@ -1011,20 +1011,20 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
 
     status = NullModem.Detect_Modem(settings, reconnect);
     if (!status) {
-        Debug_Printf("Detect_Modem failed\n");
+        DebugString("Detect_Modem failed\n");
         NullModem.Remove_Modem_Echo();
         NullModem.Print_EchoBuf();
         NullModem.Reset_EchoBuf();
 
         switch (settings->Baud) {
             case 14400:
-                Debug_Printf("Upshifting to 19200\n");
+                DebugString("Upshifting to 19200\n");
                 settings->Baud = 19200;
                 Shutdown_Modem();
                 Init_Null_Modem(settings);
                 NullModem.Setup_Modem_Echo(Modem_Echo);
                 if (!NullModem.Detect_Modem(settings, reconnect)) {
-                    Debug_Printf("Detect_Modem failed at 19200\n");
+                    DebugString("Detect_Modem failed at 19200\n");
                     NullModem.Remove_Modem_Echo();
                     NullModem.Print_EchoBuf();
                     NullModem.Reset_EchoBuf();
@@ -1036,13 +1036,13 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
                 break;
 
             case 28800:
-                Debug_Printf("Upshifting to 38400\n");
+                DebugString("Upshifting to 38400\n");
                 settings->Baud = 38400;
                 Shutdown_Modem();
                 Init_Null_Modem(settings);
                 NullModem.Setup_Modem_Echo(Modem_Echo);
                 if (!NullModem.Detect_Modem(settings, reconnect)) {
-                    Debug_Printf("Detect_Modem failed at 38400\n");
+                    DebugString("Detect_Modem failed at 38400\n");
                     NullModem.Remove_Modem_Echo();
                     NullModem.Print_EchoBuf();
                     NullModem.Reset_EchoBuf();
@@ -1069,38 +1069,38 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
         return false;
     }
 
-    Debug_Printf("Ready to answer\n");
+    DebugString("Ready to answer\n");
     status = NullModem.Answer_Modem(reconnect);
 
     switch (status) {
         case DIAL_CONNECTED:
-            Debug_Printf("Answer_Modem returned 'DIAL_CONNECTED'\n");
+            DebugString("Answer_Modem returned 'DIAL_CONNECTED'\n");
             connected = true;
             break;
 
         case DIAL_NO_CARRIER:
-            Debug_Printf("Answer_Modem returned 'DIAL_NO_CARRIER'\n");
+            DebugString("Answer_Modem returned 'DIAL_NO_CARRIER'\n");
 #line 6941
             WWMessageBox().Process(StringTable::LoadString("TXT_NO_CARRIER", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_ERROR:
-            Debug_Printf("Answer_Modem returned 'DIAL_ERROR'\n");
+            DebugString("Answer_Modem returned 'DIAL_ERROR'\n");
 #line 6947
             WWMessageBox().Process(StringTable::LoadString("TXT_NUMBER_INVALID", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_TIMEOUT:
-            Debug_Printf("Answer_Modem returned 'DIAL_TIMEOUT'\n");
+            DebugString("Answer_Modem returned 'DIAL_TIMEOUT'\n");
 #line 6953
             WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_TIMEOUT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_CANCELLED:
-            Debug_Printf("Answer_Modem returned 'DIAL_CANCELLED'\n");
+            DebugString("Answer_Modem returned 'DIAL_CANCELLED'\n");
 #line 6959
             WWMessageBox().Process(StringTable::LoadString("TXT_ANSWERING_CANCELED", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;

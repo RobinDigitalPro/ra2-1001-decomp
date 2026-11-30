@@ -66,7 +66,7 @@ public:
 // Owned or borrowed memory block (0x438140 constructor, 0x438290 destructor).
 class Buffer {
 public:
-    Buffer(void * buffer = NULL, long size = 0);
+    Buffer(void * buffer = NULL, int size = 0);
     ~Buffer();
 private:
     void * BufferPtr;
@@ -169,12 +169,12 @@ public:
     void Clear();
 };
 extern WWKeyboardClass * Keyboard;      // 0x81a7a8
-
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 // The display object at 0x81a820 has the MouseClass vtable; Flag_To_Redraw is the
 // GScreenClass virtual 0x4e0030 (not overridden).
 class GScreenClass {
 public:
-    virtual void Flag_To_Redraw(int complete);
+    virtual void Flag_To_Redraw(GScreenRedrawFlags flags);
 };
 class MouseClass : public GScreenClass {
 };
@@ -247,7 +247,7 @@ void Restate_Mission(ScenarioClass * scenario)
         }
         Keyboard->Clear();
         Flag_A28984 = Scen->Field2306;
-        Map.Flag_To_Redraw(2);
+        Map.Flag_To_Redraw(GS_REDRAW_ALL);
     }
 
     Flag_A28944 = oldflag;

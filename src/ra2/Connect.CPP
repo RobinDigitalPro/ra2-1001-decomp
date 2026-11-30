@@ -11,11 +11,11 @@ static RectangleStruct const RECT_NONE(0, 0, 0, 0);    // 0x839058, initializer 
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 class SystemTimerClass {
 public:
-    long operator()() const;                    // 0x68fad0
+    int operator()() const;                    // 0x68fad0
 };
 
 template<class T>
@@ -196,7 +196,7 @@ int ConnectionClass::Send_Packet(void * buf, int buflen, int ack_req, unsigned c
     if (ack_req) {
         ((CommHeaderType *)PacketBuf)->Code = PACKET_DATA_ACK;
         ((CommHeaderType *)PacketBuf)->PacketID = NumSendAck;
-        Debug_Printf("NumSendAck = %d\n", NumSendAck);
+        DebugString("NumSendAck = %d\n", NumSendAck);
     } else {
         ((CommHeaderType *)PacketBuf)->Code = PACKET_DATA_NOACK;
         ((CommHeaderType *)PacketBuf)->PacketID = NumSendNoAck;
@@ -207,8 +207,8 @@ int ConnectionClass::Send_Packet(void * buf, int buflen, int ack_req, unsigned c
     }
 
     if (MaxPacketLen < buflen) {
-        Debug_Printf("MaxPacketLen = %d\n", MaxPacketLen);
-        Debug_Printf("buflen = %d\n", buflen);
+        DebugString("MaxPacketLen = %d\n", MaxPacketLen);
+        DebugString("buflen = %d\n", buflen);
     } else {
         memcpy(PacketBuf + sizeof(CommHeaderType), buf, buflen);
         if (Queue->Queue_Send(PacketBuf, buflen + sizeof(CommHeaderType), NULL, 0)) {
@@ -254,12 +254,12 @@ int ConnectionClass::Receive_Packet(void * buf, int buflen)
     if (packet->Code == PACKET_DATA_NOACK) {
         if (Queue->Max_Receive() - Queue->Num_Receive() <= 1) {
             ReceiveErrors++;
-            Debug_Printf("Error - ConnectClass::Receive_Packet Queue full on PACKET_DATA_NOACK\n");
+            DebugString("Error - ConnectClass::Receive_Packet Queue full on PACKET_DATA_NOACK\n");
             return 0;
         }
         if (!Queue->Queue_Receive(buf, buflen, NULL, 0)) {
 #line 330 "C:\\RA2\\Connect.CPP"
-            Debug_Printf("Error - unable to queue incoming packet. %s %s\n", __FILE__, __LINE__);
+            DebugString("Error - unable to queue incoming packet. %s %s\n", __FILE__, __LINE__);
             ReceiveErrors++;
             return 0;
         }
@@ -284,11 +284,11 @@ int ConnectionClass::Receive_Packet(void * buf, int buflen)
                 }
             }
             if (Queue->Max_Receive() - Queue->Num_Receive() <= 1 && packet->PacketID != LastSeqID + 1) {
-                Debug_Printf("Error - ConnectClass::Receive_Packet Queue full on PACKET_DATA_ACK\n");
+                DebugString("Error - ConnectClass::Receive_Packet Queue full on PACKET_DATA_ACK\n");
                 return 0;
             }
             if (!Queue->Queue_Receive(buf, buflen, NULL, 0)) {
-                Debug_Printf("Error - ConnectClass::Receive_Packet Queue->Queue_Receive error\n");
+                DebugString("Error - ConnectClass::Receive_Packet Queue->Queue_Receive error\n");
                 return 0;
             }
             NumRecAck++;
@@ -322,7 +322,7 @@ send_ack:
         return 1;
     }
 
-    Debug_Printf("Error - ConnectClass::Receive_Packet did not understand packet->Code\n");
+    DebugString("Error - ConnectClass::Receive_Packet did not understand packet->Code\n");
     return 0;
 }
 
@@ -420,7 +420,7 @@ int ConnectionClass::Service_Send_Queue()
     }
 
     if (bad_conn) {
-        Debug_Printf("ConnectionClass::Service_Send_Queue bad connection\n");
+        DebugString("ConnectionClass::Service_Send_Queue bad connection\n");
         return 0;
     }
     return 1;

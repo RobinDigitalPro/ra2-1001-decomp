@@ -67,7 +67,7 @@ int Net2SetHouseAndColor(char const * who, int house, int color); // RA2: 0x005B
 rc_ptr<WDTTerritory> Find_WDT_Territory(int index); // RA2: 0x00769690, the tour's territory with this index (defined in worlddom.cpp)
 char * __fastcall Wide_To_Narrow(wchar_t const * text); // RA2: 0x006FA120, static buffer
 wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x006FA180, static buffer
-unsigned int __fastcall Compute_Name_CRC(wchar_t const * name); // RA2: 0x005BBA50, the wide form of netdlg.h's
+unsigned long __fastcall Compute_Name_CRC(wchar_t * name); // RA2: 0x005BBA50, the wide form of netdlg.h's
 void Join_Lobby_Start_Reminder(void); // RA2: 0x005C28E0, defined in netdlg2.cpp
 void __cdecl Join_Lobby_Reset_Ready(void); // RA2: 0x005C2940, defined in netdlg2.cpp
 void Wol_Send_Start_Reminder(void); // RA2: 0x0075C960, sends the game option "G" through the chat service (the counterpart of Send_Start_Reminder)
@@ -3864,8 +3864,8 @@ void __fastcall Save_Lobby_Options(HWND dialog, SessionOptionsClass * options) /
 	options->CratesAppear = Session.Options.Goodies; // RA2: as above
 }
 
-class MPPlayerNode;
-void __fastcall Set_Slot_Node(HWND dialog, int id, MPPlayerNode * node, int kind); // level-2 1.001: src/ra2/netshare.cpp, RVA 0x1c4d30
+struct NodeNameType;
+void __fastcall Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int kind); // level-2 1.001: src/ra2/netshare.cpp, RVA 0x1c4d30
 
 void __fastcall Load_Lobby_Options(HWND dialog, SessionOptionsClass * options) // RA2: 0x005CCA30, not in TibSun; the saved game mode, map and settings are made current again (a restricted channel takes the first game mode if the saved one is not allowed) and every slot but the first is set to its saved type, side and color
 {
@@ -3929,7 +3929,7 @@ void __fastcall Load_Lobby_Options(HWND dialog, SessionOptionsClass * options) /
 		}
 		NodeNameType * entry = Get_Kind_Entry(kind);
 		Select_Combo_By_Data(dialog, id, (int)entry);
-		Set_Slot_Node(dialog, id, reinterpret_cast<MPPlayerNode *>(entry), 0);
+		Set_Slot_Node(dialog, id, reinterpret_cast<NodeNameType *>(entry), 0);
 		int side_id = Player_Side_Combo_ID(slot); // RA2: as above
 		int color_id = Player_Color_Combo_ID(slot); // RA2: as above
 		if (kind != 2 && kind != 3) { // RA2: as above
