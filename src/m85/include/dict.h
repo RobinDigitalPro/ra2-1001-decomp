@@ -41,6 +41,9 @@ class Dictionary
 	char			iterate(int &index,int &offset, V &value) const;
 
 private:
+#ifdef RA2_DICT_LISTPROC_CLEANUP // level-2 1.001: per-TU (L62), OwnerDraw::List_Proc child-window cleanup (ownrdraw.cpp)
+	friend struct WindowChildCleanup;
+#endif
 	void			shrink(void);
 	void			expand(void);
 

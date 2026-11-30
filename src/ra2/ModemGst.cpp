@@ -195,10 +195,10 @@ private:
 extern int PlayerColorRGB[8];                   // 0x7d1178
 extern int DefaultColorRGB;                     // 0x79233c (.data, 0x40ffff; name provisional)
 
-inline int Color_RGB(int color)
-{
-    return (color >= 0 && color < 8) ? PlayerColorRGB[color] : DefaultColorRGB;
-}
+// level-2 1.001: the colour lookup is written out where it is used (gibbo101 YR / meastes 1.006 text, no helper):
+// (color >= 0 && color < 8) ? PlayerColorRGB[color] : DefaultColorRGB. With it Color_Changed is over VC6's 174-unit
+// auto-inline limit (C2 R9), so Dialog_Proc and Set_Host call it out of line as 1.001 does.
+//
 
 // RTTI .?AVHouseTypeClass@@; only the fields used here.
 class HouseTypeClass {
@@ -630,7 +630,7 @@ BOOL CALLBACK ModemGuestDialogClass::Dialog_Proc(HWND dialog, UINT message, WPAR
 
                 case IDC_GUEST_COLOR:
                     if (HIWORD(wparam) == CBN_SELCHANGE) {
-                        { void (ModemGuestDialogClass::* changed)() = &ModemGuestDialogClass::Color_Changed; (self->*changed)(); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
+                        self->Color_Changed();
                     }
                     break;
 
@@ -886,9 +886,9 @@ void ModemGuestDialogClass::House_Changed()
     }
 }
 
-// The original never inlines this function (Dialog_Proc, Set_Host), although -Ob2 would; the
-// cause is unknown. STEERING member-pointer locals at both call sites reproduce the original code (as in PhoneEd.cpp).
-// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
+// The original never inlines this function (Dialog_Proc, Set_Host): with the colour lookup written out (community text)
+// its front-end size is over VC6's 174-unit auto-inline limit (C2 R9; 166 with a Color_RGB helper), so no pragma or
+// pointer local is needed (level-2 nat1 2026-11-30).
 void ModemGuestDialogClass::Color_Changed()
 {
     HWND item = GetDlgItem(Dialog, IDC_GUEST_COLOR);
@@ -905,12 +905,12 @@ void ModemGuestDialogClass::Color_Changed()
             Session.ColorIdx = index;
             SendInfo = true;
             Changed = true;
-            SendMessageA(item, WWM_SET_ITEM_COLOR, 0, Color_RGB(index));
+            SendMessageA(item, WWM_SET_ITEM_COLOR, 0, (index >= 0 && index < 8) ? PlayerColorRGB[index] : DefaultColorRGB); // level-2: adopted from meastes_redalert2-decomp src/modemgst.cpp @326ef7b (SetColor)
         }
     }
 }
 
-// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
+//
 
 void ModemGuestDialogClass::Name_Changed(bool typing)
 {
@@ -940,7 +940,7 @@ void ModemGuestDialogClass::Set_Host(wchar_t const * name, int color, int house)
     if (item) {
         int index = SendMessageA(item, CB_GETCURSEL, 0, 0);
         if (index != -1 && index == HostColor) {
-            { void (ModemGuestDialogClass::* changed)() = &ModemGuestDialogClass::Color_Changed; (this->*changed)(); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
+            Color_Changed();
         }
     }
 
@@ -949,7 +949,7 @@ void ModemGuestDialogClass::Set_Host(wchar_t const * name, int color, int house)
     if (item) {
         swprintf(buffer, L"%s [%s]", name, HouseTypes[house]->UIName);
         SendMessageA(item, WWM_SET_TEXT_WIDE, 0, (LPARAM)buffer);
-        SendMessageA(item, WWM_SET_ITEM_COLOR, 0, Color_RGB(color));
+        SendMessageA(item, WWM_SET_ITEM_COLOR, 0, (color >= 0 && color < 8) ? PlayerColorRGB[color] : DefaultColorRGB); // level-2: adopted from meastes_redalert2-decomp src/modemgst.cpp @326ef7b (SetOther)
     }
 }
 
@@ -1339,15 +1339,15 @@ void ModemGuestDialogClass::Send_Info()
     NullModem.Send_Message(&packet, sizeof(packet), 1);
 }
 
-// Dialog_Proc inlines Chat_Input and this function but calls Display_Message (inline level three),
-// while Chat_Input, Init_Dialog and Receive inline Display_Message. VC6 applies the inline depth in
-// effect where the inlined function is defined; a depth of two here reproduces the original.
-// level-2 1.001: (a #pragma inline_depth(2) steering pair was removed here 2026-11-30, AGENTS rule 20; Dialog_Proc 0x192f70 is near-equal again)
+// Dialog_Proc inlines Chat_Input and this function but calls Display_Message (inline level three), while Chat_Input,
+// Init_Dialog and Receive inline Display_Message. That is the C2 inline budget (R10): in Dialog_Proc the pool left for the
+// third level is 110-111 front-end units; Display_Message in the community text form below is 112 (94 with a Color_RGB helper).
+// level-2 1.001: STEERING-COUNT budget-sensitive community text (nat1 2026-11-30): re-gauge with nat1/gauge_mg.py after edits of Chat_Input, Send_Message or Display_Message.
 void ModemGuestDialogClass::Send_Message(wchar_t const * text)
 {
     SerialPacketType packet;
 
-    if (text) {
+    if (text != NULL) { // level-2: adopted from meastes_redalert2-decomp src/modemgst.cpp @326ef7b (SendAMessage); STEERING-COUNT as above
         memset(&packet, 0, sizeof(packet));
         packet.Command = SERIAL_MESSAGE;
         strcpy(packet.Name, Session.Handle);
@@ -1359,15 +1359,15 @@ void ModemGuestDialogClass::Send_Message(wchar_t const * text)
     }
 }
 
-// level-2 1.001: (end of the removed pragma pair)
+// level-2: Display_Message adopted from meastes_redalert2-decomp src/modemgst.cpp @326ef7b (DrawMessage; gibbo101 YR has the same text)
 void ModemGuestDialogClass::Display_Message(wchar_t const * name, int color, wchar_t const * text)
 {
     wchar_t buffer[256];
 
-    if (text) {
+    if (text != NULL) { // level-2 1.001: STEERING-COUNT (front-end size, see Send_Message)
         HWND item = GetDlgItem(Dialog, IDC_GUEST_MESSAGES);
         if (item) {
-            int rgb = Color_RGB(color);
+            COLORREF rgb = (color >= 0 && color < 8) ? PlayerColorRGB[color] : DefaultColorRGB; // level-2 1.001: STEERING-COUNT (front-end size, see Send_Message)
             swprintf(buffer, L"[%s] %s", name, text);
             Add_Chat_Text(rgb, buffer, item);
         }

@@ -38,7 +38,7 @@
  *   HouseTypeClass::operator delete -- Returns a house type object back to the heap.          *
  *   HouseTypeClass::operator new -- Allocates a house type class object from special heap.    *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_HOUSTYPE_NOINIT_NAME // level-2 1.001: this TU sees CountryName's NoInit constructor (houstype.h per-TU form)
 #define INCLUDE_COM
 #include "always.h"
 
@@ -125,15 +125,15 @@ HouseTypeClass::HouseTypeClass(char const * ininame) :
 /// This constructor is used by the load process, which fills the object in from the save
 /// stream rather than building it up from scratch.
 /// </summary>
-// level-2 1.001: (a #pragma auto_inline steering pair was removed here 2026-11-30, AGENTS rule 20; Load 0xf9460 is near-equal again)
 HouseTypeClass::HouseTypeClass(NoInitClass const & x) :
 	BASECLASS(x), // RA2: the base is still built without initialization
+	ParentCountry(x), // level-2: adopted from gibbo101_ra2-decomp src/houstype.cpp @9892237 (meastes_redalert2-decomp src/houstype.cpp @326ef7b)
 	VeteranInfantry(x), // RA2: the three veteran lists are built without initialization too
 	VeteranUnits(x), // RA2: as above
 	VeteranAircraft(x) // RA2: as above
 {
 }
-// level-2 1.001: (end of the removed pragma pair)
+// level-2 1.001: with the country name's NoInit constructor (gibbo101 YR / meastes 1.006 form) this constructor is over VC6's 174-unit auto-inline limit (C2 R9; exactly 174 without it), so Load 0xf9460 calls it out of line as 1.001 does (no pragma).
 
 
 

@@ -264,3 +264,4 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
 - Send_Statistics_Packet 0x28e3f0 (2): load/shift operand width.
 - Draw_Tile 0x12a490 (1459) and Draw_Ellipse 0x360000 (isd 365): web colouring plateaus.
 - XSurface::Draw_Ellipse 0x360000 (isd 365): add to the final-exe list (web colouring needs decision about 90 above top/bottom/pitch; agent web4).
+- OwnerDraw::List_Proc 0x1ee640 (when it is integrated): the latch-versus-edge reload at 0x07a9 is count-type (C2 R28/R29, agent c2study9).

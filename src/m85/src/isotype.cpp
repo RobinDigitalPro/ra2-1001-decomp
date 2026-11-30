@@ -1553,7 +1553,7 @@ struct IsoBlitState {
 	signed int SpanWidth;
 	signed int SpanHeight;
 	unsigned int ClipLeft;
-	unsigned int ClipTop;
+	signed int ClipTop; // level-2: adopted from meastes src/isotype.cpp @4ced910 (signed: 1.001 clamps it with jle)
 	unsigned int BaseDepth;
 	unsigned int DepthWidth;
 	unsigned int AlphaWidth;
@@ -1610,7 +1610,7 @@ void __cdecl Iso_Blit_Asm2(IsoBlitState *state);
 /// At most one of fill, depth_only and fog may be set on any one call. With none of them
 /// set, the tile is drawn normally.
 /// </remarks>
-// level-2: adopted from meastes src/isotype.cpp @9976891 (body ported verbatim; 1.001 changes marked below)
+// level-2: adopted from meastes src/isotype.cpp @4ced910 (body ported verbatim, lane O160; 1.001 notes marked below)
 void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, Surface & surface, int x, int y, Rect cliprect, int height, int brightness, bool use_z, int cell_variation, bool fill, bool depth_only, bool fog, signed int fog_color) const
 {
 	static int const _iso_row_bases[ISO_HEIGHT] = {
@@ -1656,28 +1656,28 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 	#undef __
 	#undef XX
 
-	IsometricTileTypeClass const * tileptr = this;
 	if (drawer != NULL) {
 		IsoDrawData.HalfbrightMask = DSurface::Get_Halfbright_Mask();
 		if (cell_variation != 0) {
 			int variation = cell_variation;
-			if (variation > tileptr->NumTileTypesInSet - 1) {
-				variation %= tileptr->NumTileTypesInSet;
+			int num = NumTileTypesInSet;
+			if (variation > num - 1) {
+				variation %= num;
 			}
+			IsometricTileTypeClass const * next = this; // level-2 1.001: STEERING defined ahead of the variation test (meastes O160 [compiler-local]); inside the test this keeps ecx (isd 36 -> 285)
 			if (variation != 0) {
-				IsometricTileTypeClass const * next = tileptr;
 				do {
 					next = next->NextTileTypeInSet;
 				} while (--variation != 0);
-				if (next != tileptr) {
+				if (next != this) {
 					next->Draw_Tile(drawer, subtile, surface, x, y, cliprect, height, brightness, use_z, 0, fill, depth_only, fog, fog_color);
 					return;
 				}
 			}
 		}
-		// level-2 1.001: two scalars, not a Point2D: the 1.001 frame keeps work_x at esp-0x1c and work_y at esp-8 (not adjacent)
-		int work_x = x;
-		int work_y = y;
+		Point2D work = Point2D(x, y); // level-2 1.001: STEERING lock_x/lock_y taken from a copy-initialized point (meastes O147); plain scalars cost isd 36 -> 46, 1700 bytes by position
+		int lock_x = work.X;
+		int lock_y = work.Y;
 		bool clipped_out = false;
 		AlphaLightingRemapClass * aremap = AlphaLightingRemapInit.Init(drawer->IntensityLevels);
 		IsoDrawData.LightRemap = aremap->Get_Table(brightness);
@@ -1718,18 +1718,19 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 					unsigned short * shortp = (unsigned short *)&((char *)_iso_row_offsets)[loop_pos];
 					int base = *lut;
 					int startcol = first_col;
-					// level-2 1.001: count-sensitive loop form: a do-while here costs 631 bytes in Draw_Tile (C2 R13 symbol-chunk numbering).
-					for (; col < ISO_DRAW_WIDTH; ++col, --startcol) {
+					do {
 						_iso_start_cols[cell_offset + col] = max(0, startcol);
-						*shortp++ = (unsigned short)(base + max(0, col - first_col));
-					}
+						*shortp++ = (unsigned short)(base + MAX(0, col - first_col)); // level-2 1.001: STEERING the MAX macro here and in the run clamp below (meastes O157): the max template keeps cell_offset in edx
+						++col;
+						--startcol;
+					} while (col < ISO_DRAW_WIDTH);
 				}
 				{
 					unsigned char * runp = &_iso_run_lengths[ISO_DRAW_WIDTH-1][cell_offset];
 					int left_clip = span_count + first_col - ISO_DRAW_WIDTH;
 					for (int rowcount = ISO_DRAW_WIDTH; rowcount != 0; --rowcount) {
 						for (int i = 0; i < ISO_DRAW_WIDTH; ++i) {
-							int run = span_count - max(0, i - first_col) - max(0, left_clip);
+							int run = span_count - MAX(0, i - first_col) - max(0, left_clip);
 							runp[i] = max(0, run);
 						}
 						runp -= (ISO_DRAW_WIDTH*ISO_DRAW_HEIGHT);
@@ -1756,40 +1757,38 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 					return;
 				}
 				int spanw = ISO_DRAW_WIDTH;
-				int clip_top = 0;
-				int right_clip = ISO_DRAW_WIDTH - 1;
 
 				IsoDrawData.SpanWidth = spanw;
 				IsoDrawData.SpanHeight = ISO_DRAW_HEIGHT;
 				IsoDrawData.ClipLeft = 0;
-				IsoDrawData.ClipTop = clip_top;
+				IsoDrawData.ClipTop = 0;
 				IsoDrawData.RowSrcOffset = _iso_row_offsets;
 				IsoDrawData.RowStartCol = _iso_start_cols;
 				IsoDrawData.RowRunLength = _iso_run_lengths[0];
+				int right_clip = ISO_DRAW_WIDTH - 1; // level-2 1.001: STEERING declared after the init stores (meastes O157/O160 [compiler-local]); 1.001 sets edi = 59 after the y clip, but there the web is lost (isd 36 -> 244..252)
 
 				if (x < cliprect.X) {
 					spanw = x - cliprect.X + spanw;
 					IsoDrawData.ClipLeft = cliprect.X - x;
 					IsoDrawData.SpanWidth = spanw;
-					work_x = cliprect.X;
+					lock_x = cliprect.X;
 					if (spanw <= 0) {
 						clipped_out = true;
 					}
 				}
 				if (y < cliprect.Y) {
-					work_y = cliprect.Y;
-					int spanh = y - work_y + ISO_DRAW_HEIGHT;
-					clip_top = work_y - y;
+					lock_y = cliprect.Y;
+					int spanh = y - lock_y + ISO_DRAW_HEIGHT;
 					IsoDrawData.SpanHeight = spanh;
-					IsoDrawData.ClipTop = clip_top;
+					IsoDrawData.ClipTop = lock_y - y;
 					if (spanh <= 0) {
 						clipped_out = true;
 					}
 				}
 
 				int clip_right = cliprect.Width + cliprect.X;
-				if (work_x + spanw > clip_right) {
-					int overhang = spanw - cliprect.Width - cliprect.X + work_x;
+				if (lock_x + spanw > clip_right) {
+					int overhang = spanw - cliprect.Width - cliprect.X + lock_x;
 					spanw -= overhang;
 					right_clip -= overhang;
 					IsoDrawData.SpanWidth = spanw;
@@ -1798,8 +1797,8 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 					}
 				}
 				int clip_bottom = cliprect.Y + cliprect.Height;
-				if (IsoDrawData.SpanHeight + work_y > clip_bottom) {
-					IsoDrawData.SpanHeight = cliprect.Height - work_y + cliprect.Y;
+				if (IsoDrawData.SpanHeight + lock_y > clip_bottom) {
+					IsoDrawData.SpanHeight = cliprect.Height - lock_y + cliprect.Y;
 					if (IsoDrawData.SpanHeight <= 0) {
 						clipped_out = true;
 					}
@@ -1813,17 +1812,16 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 							clip_x = ISO_DRAW_WIDTH-1;
 							IsoDrawData.ClipLeft = clip_x;
 						}
-						if (clip_top > ISO_DRAW_HEIGHT - 1) {
-							clip_top = ISO_DRAW_HEIGHT - 1;
-							IsoDrawData.ClipTop = clip_top;
+						if (IsoDrawData.ClipTop > ISO_DRAW_HEIGHT - 1) {
+							IsoDrawData.ClipTop = ISO_DRAW_HEIGHT - 1;
 						}
-						int table_off = clip_x + ISO_DRAW_WIDTH * clip_top;
-						IsoDrawData.RowSrcOffset = &_iso_row_offsets[table_off];
+						IsoDrawData.RowSrcOffset = &_iso_row_offsets[clip_x + ISO_DRAW_WIDTH * IsoDrawData.ClipTop];
+						int table_off = clip_x + ISO_DRAW_WIDTH * IsoDrawData.ClipTop;
 						IsoDrawData.RowStartCol = &_iso_start_cols[table_off];
 						IsoDrawData.RowRunLength = &_iso_run_lengths[MAX(0, right_clip)][table_off];
 					}
 					IsoDrawData.SurfacePitch = surface.Stride();
-					IsoDrawData.DestPtr = (unsigned short *)surface.Lock(Point2D(work_x, work_y));
+					IsoDrawData.DestPtr = (unsigned short *)surface.Lock(Point2D(lock_x, lock_y));
 					if (IsoDrawData.DestPtr == NULL) {
 						skip_extra = true;
 					} else {
@@ -1831,10 +1829,10 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 						if (!record->IsHasZData) {
 							use_z = 0;
 						} else if (use_z) {
-							IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Get_Buffer_Offset(Point2D(work_x, work_y - TacticalRect.Y));
+							IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Get_Buffer_Offset(Point2D(lock_x, lock_y - TacticalRect.Y));
 							IsoDrawData.DepthWidth = DepthBuffer->BufferWidth;
 						}
-						IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(work_x, work_y - TacticalRect.Y));
+						IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(lock_x, lock_y - TacticalRect.Y));
 						IsoDrawData.AlphaWidth = AlphaBuffer->Get_Buffer_Width();
 						IsoDrawData.SrcPixel = (int)(record + 1);
 						if (fill || fog) {
@@ -1842,8 +1840,8 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 						} else {
 							IsoDrawData.FillDepth = 0xFFFF;
 						}
-						// level-2 1.001: STEERING image read back from SrcPixel after the FillDepth choice: 1.001 keeps record + 1 in ecx
-						// for ImageBase, spills image to its own slot and reloads ImageBase in the fog loops
+						// level-2 1.001: STEERING image read back from SrcPixel after the FillDepth choice: 1.001 stores its slot at the
+						// SrcPixel store, but defined there the register web is lost (isd 36 -> 232); count-type residue, end phase
 						unsigned char * image = (unsigned char *)IsoDrawData.SrcPixel;
 						IsoDrawData.FogColor = IsoDrawData.HalfbrightMask & (fog_color >> 1);
 						if (use_z && record->IsHasZData) {

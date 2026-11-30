@@ -25547,5 +25547,11 @@
   "evidence": "aligned_start",
   "note": "function start of ModemGuestDialogClass::Dialog_Proc (RVA 0x192f70); its claim was withdrawn 2026-11-30 after the #pragma inline_depth removal (now near-equal); callers still reference this address (aligned_start: 16-byte aligned code start after padding; not in the function maps)",
   "source": "symbols_dialogproc.claims.json"
+ },
+ "?Set_Target_Anim@Territory@WorldDominationTour@@QAEXPAVMSAnim@@@Z": {
+  "address": "0x725d50",
+  "evidence": "function_start",
+  "note": "function_map start 0x325d50; body mov eax,[esp+4] / mov [ecx+0x2c],eax / ret 4 sets Territory+0x2C (meastes wdtnet.h Set_Target_Anim; src/ra2/WDTSel.cpp declares it as Set_Pending 0x325d50); called by 1.001 Show_State/Do_Target_Anim at +0x320 (Claude nat1)",
+  "source": "w456_x.claims.json"
  }
 }

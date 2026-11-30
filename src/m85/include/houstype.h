@@ -37,6 +37,9 @@ class HouseTypeClass : public AbstractTypeClass
 		{
 			char Buffer[25];
 			CountryName() {}
+#ifdef RA2_HOUSTYPE_NOINIT_NAME // level-2 1.001: per-TU header form (kind 1, like RA2_DYNVEC_USER_ASSIGN): only houstype.cpp sees the NoInit form; the extra declaration moves count-sensitive Print_CRCs 0x221b90 / WinMain 0x283970 elsewhere
+			CountryName(NoInitClass const &) {} // level-2: adopted from gibbo101_ra2-decomp include/houstype.h @9892237 (meastes 1.006 TStringID has the same NoInit constructor)
+#endif
 			explicit CountryName(char const * source);
 		};
 		CountryName ParentCountry; // RA2: +0x98

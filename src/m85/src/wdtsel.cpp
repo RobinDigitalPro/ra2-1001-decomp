@@ -272,6 +272,7 @@ inline void Selection::Update_Hovered_Territory(Point2D const & point) // RA2: t
 /// </summary>
 /// <param name="point">The point to look up, relative to the campaign map.</param>
 /// <returns>bool; Is there a conflict waiting on the territory selected?</returns>
+// level-2: Do_Target_Anim body adopted verbatim from meastes_redalert2-decomp src/wdtsel.cpp @326ef7b (L97: newest community body; 0x323340 byte-exact, no pragma, no steering; Claude nat1 2026-11-30)
 void Selection::Do_Target_Anim(rc_ptr<State> const & state, bool show_targets, bool silent) // RA2: counted state; no sound effects, the owner changes are shown unless Escape was pressed (and the player has not asked for silence)
 {
 	Remove_Target_Anims();
@@ -279,67 +280,62 @@ void Selection::Do_Target_Anim(rc_ptr<State> const & state, bool show_targets, b
 	MS_ANIM_LIST zoom_anims;
 	MS_ANIM_LIST throb_anims;
 
-	/*
-	 * Walk each territory and advance any whose state has changed, playing the
-	 * matching occupation sound effect. When requested, queue the zoom/throb
-	 * target animations for newly disputed territories.
-	 */
-	for (TERRITORY_ITER it = Walk_Territories(WorldMap->Territories); it; it++) { // RA2: the map keeps its territories as counted pointers
-		int id = (*it)->Get_ID(); // RA2: as above
-		int old_state = CurrentState->Owner_Of(id); // RA2: as above
-		int new_state = state->Owner_Of(id); // RA2: as above
+	for (TERRITORY_ITER it = Walk_Territories(WorldMap->Territories); it; it++) {
+		rc_ptr<Territory> const & territory = it.Cur_Ref();
+		int id = territory->Get_ID();
+		State * previous = CurrentState.operator->();
+		int old_state = previous->Owner_Of(id);
+		State * incoming = state.operator->();
+		int new_state = incoming->Owner_Of(id);
 
 		if (new_state != old_state) {
 			Check_For_Breakout();
-			(*it)->Set_Owner_State(new_state, this, !Brokeout || silent); // RA2: the map keeps its territories as counted pointers
+			it->Set_Owner_State(new_state, this, !Brokeout || silent);
 		}
 
-		if (show_targets && new_state == 1) { // RA2: the zoom and throb animations are made only when their files exist
-			Point2D target = WorldMap->Origin + (*it)->Get_Target(); // RA2: as above
-			int x = target.X; // RA2: as above
-			int y = target.Y; // RA2: as above
+		if (!show_targets || new_state != 1) {
+			continue;
+		}
+		Point2D const & target = WorldMap->Origin + it->Get_Target();
 
-			if (ZoomingTarget != NULL) {
-				CCFileClass file(ZoomingTarget->Get_Filename()); // RA2: the zoom and throb animations are made only when their files exist
-				if (file.Is_Available()) { // RA2: as above
-					MSFadeAnim * fade = new MSFadeAnim(ZoomingTarget->Get_Filename(), x, y, TargetDrawer, 3, SHAPE_CENTER, &Anims); // RA2: as above
-					zoom_anims.Add(fade);
-				}
+		if (ZoomingTarget != NULL) {
+			CCFileClass file(ZoomingTarget->Get_Filename());
+			if (file.Is_Available()) {
+				MSFadeAnim * fade = new MSFadeAnim(ZoomingTarget->Get_Filename(), target.X, target.Y, TargetDrawer, 3, SHAPE_CENTER, &Anims);
+				zoom_anims.Add(fade);
 			}
+		}
 
-			CCFileClass file(ThrobbingTarget->Get_Filename()); // RA2: the zoom and throb animations are made only when their files exist
-			if (file.Is_Available()) { // RA2: as above
-				MSShapeAnim * shape = new MSShapeAnim(ThrobbingTarget->Get_Filename(), x, y, TargetDrawer, 5, true, SHAPE_CENTER); // RA2: as above
-				shape->Set_Stop_Frame(ThrobbingTargetDividingFrame - 1);
-				shape->Set_Start_Frame(0);
-				shape->Set_Frame(0);
-				(*it)->Set_Target_Anim(shape); // RA2: the map keeps its territories as counted pointers
-				throb_anims.Add(shape);
-			}
+		CCFileClass file(ThrobbingTarget->Get_Filename());
+		if (file.Is_Available()) {
+			MSShapeAnim * shape = new MSShapeAnim(ThrobbingTarget->Get_Filename(), target.X, target.Y, TargetDrawer, 5, true, SHAPE_CENTER);
+			shape->Set_Stop_Frame(ThrobbingTargetDividingFrame - 1);
+			shape->Set_Start_Frame(0);
+			shape->Set_Frame(0);
+			it->Set_Target_Anim(shape);
+			throb_anims.Add(shape);
 		}
 	}
 
-	/*
-	 * Play the queued target animations. On abort, discard the zoom animations;
-	 * otherwise play the zoom SFX and wait for each to complete.
-	 */
-	MS_ANIM_ITER zoom_iter(zoom_anims, 0); // RA2: the zoom and throb animations are made only when their files exist
-	for (MS_ANIM_ITER throb_iter(throb_anims, 0); throb_iter; throb_iter++) { // RA2: as above
+	MS_ANIM_ITER zoom_iter(zoom_anims);
+	for (MS_ANIM_ITER throb_iter(throb_anims); throb_iter; throb_iter++) {
 		Check_For_Breakout();
 
 		if (zoom_iter) {
 			if (Brokeout) {
-				MSAnim * anim = *zoom_iter; // RA2: the zoom and throb animations are made only when their files exist
-				delete anim;
+				MSAnim * anim = zoom_iter.Cur();
+				if (anim != NULL) {
+					delete anim;
+				}
 			} else {
 				Play_SFX("TargetZoom");
-				Add_Animation(*zoom_iter); // RA2: the zoom and throb animations are made only when their files exist
-				Wait_For_Anim(*zoom_iter, 300000); // RA2: as above
+				Add_Animation(zoom_iter.Cur());
+				Wait_For_Anim(zoom_iter.Cur(), 300000);
 			}
 			zoom_iter++;
 		}
 
-		Add_Animation(*throb_iter); // RA2: the zoom and throb animations are made only when their files exist
+		Add_Animation(throb_iter.Cur());
 	}
 
 	CurrentState = state;

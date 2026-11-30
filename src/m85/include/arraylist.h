@@ -75,6 +75,53 @@ private:
 
 	char			growVector(void);
 	char			shrinkVector(void);
+#ifdef RA2_ARRAYLIST_LISTPROC_FORMS // level-2 1.001: per-TU forms (L62) used only by OwnerDraw::List_Proc (ownrdraw.cpp)
+public:
+inline char resizeSelection0(int newsize, T &filler) { int oldEntries = Entries_; if (newsize < 0) return(false); Entries_ = newsize;
+while (newsize > Slots_)
+		growVector();
+
+	for (int i = oldEntries; i < Entries_; i++)
+	{
+
+		new((void*)(Vector_ + i)) T(filler);
+	}
+
+	if ((Entries_ * 3) <= Slots_)
+		shrinkVector();
+
+	return(true);
+}
+inline char resizeSelection2(int newsize, T &filler) { int oldEntries = Entries_; if (newsize >= 0) { Entries_ = newsize;
+while (newsize > Slots_)
+		growVector();
+
+	for (int i = oldEntries; i < Entries_; i++)
+	{
+
+		new((void*)(Vector_ + i)) T(filler);
+	}
+
+	if ((Entries_ * 3) <= Slots_)
+		shrinkVector();
+
+	return(true);
+} return(false); }
+inline char replaceSelectionRef0ByRef(T& node, int &pos) {
+	if (!Entries_)
+		return(FALSE);
+	if (pos < 0)
+		pos = 0;
+	if (pos >= Entries_)
+		pos = Entries_ - 1;
+
+	(Vector_ + pos)->~T();
+
+	new((void*)(Vector_ + pos)) T(node);
+
+	return(TRUE);
+}
+#endif
 };
 
 template <class T>

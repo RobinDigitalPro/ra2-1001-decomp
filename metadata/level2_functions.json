@@ -35319,6 +35319,12 @@
   "name": "?IsDirty@HouseTypeClass@@UAGJXZ"
  },
  {
+  "rva": "0xf9460",
+  "tu": "src/m85/src/houstype.cpp",
+  "symbol": "?Load@HouseTypeClass@@UAGJPAUIStream@@@Z",
+  "name": "HouseTypeClass::Load"
+ },
+ {
   "rva": "0xf9650",
   "tu": "src/m85/src/houstype.cpp",
   "symbol": "?Save@HouseTypeClass@@UAGJPAUIStream@@H@Z",
@@ -51380,6 +51386,12 @@
   "tu": "src/ra2/ModemGst.cpp",
   "symbol": "?Process@ModemGuestDialogClass@@QAE_NXZ",
   "name": "ModemGuestDialogClass::Process"
+ },
+ {
+  "rva": "0x192f70",
+  "tu": "src/ra2/ModemGst.cpp",
+  "symbol": "?Dialog_Proc@ModemGuestDialogClass@@SGHPAUHWND__@@IIJ@Z",
+  "name": "ModemGuestDialogClass::Dialog_Proc"
  },
  {
   "rva": "0x193340",
@@ -99772,6 +99784,12 @@
   "tu": "src/ra2/WDTSel.cpp",
   "symbol": "?Update_Hover@Selection@WorldDominationTour@@QAEXABUPoint2D@@@Z",
   "name": "WorldDominationTour::Selection::Update_Hover"
+ },
+ {
+  "rva": "0x323340",
+  "tu": "src/m85/src/wdtsel.cpp",
+  "symbol": "?Do_Target_Anim@Selection@WorldDominationTour@@QAEXABV?$rc_ptr@VState@WorldDominationTour@@@@_N1@Z",
+  "name": "WorldDominationTour::Selection::Do_Target_Anim (src/ra2/WDTSel.cpp twin: Show_State)"
  },
  {
   "rva": "0x323940",

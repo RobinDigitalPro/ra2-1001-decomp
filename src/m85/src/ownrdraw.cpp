@@ -10,6 +10,8 @@
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
 
+#define RA2_ARRAYLIST_LISTPROC_FORMS // level-2 1.001: per-TU ArrayList forms for List_Proc (arraylist.h gate, L62)
+#define RA2_DICT_LISTPROC_CLEANUP // level-2 1.001: per-TU Dictionary friend for List_Proc (dict.h gate, L62)
 #include "always.h"
 
 #include "ownrdraw.h"
@@ -474,8 +476,8 @@ OwnerDraw::CellData::CellData(void)
 {
 	type = CellData::INVALID;
 	color = -1;
-	pingtime = -1;
 	surf = NULL;
+	pingtime = -1;
 }
 
 
@@ -6348,10 +6350,10 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 	WinData * data = Get_Record(window); // RA2: as above
 	// level-2 1.001: no null check on the record
 	int state = data->ItemState; // RA2: as above
-	// level-2 1.001: STEERING color is declared before style: TU count-type frame-slot tie (GUIDE L103, AGENTS rule 6
-	// rematch after the Default_Dialog_Proc edits; also own15). For REMATCH.
-	unsigned long color = Text_Color; // RA2: as above
+	// level-2 1.001: STEERING style is declared before color: TU count-type frame-slot tie (GUIDE L103, AGENTS rule 6;
+	// rematched again after the List_Proc edits, agent lp1). For REMATCH.
 	LONG style = GetWindowLongA(window, GWL_STYLE); // RA2: as above
+	unsigned long color = Text_Color; // RA2: as above
 
 	switch (message) {
 		case WM_TIMER: // RA2: as above
@@ -8557,893 +8559,7 @@ inline void __cdecl Notify_Parent(HWND window, int code) // level-2 1.001: as ab
 **	current selection and selection flags instead of the system list box's, draws its rows
 **	(optionally in columns of text, image or ping cells) and attaches its own scroll bar.
 */
-LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // level-2 1.001: as above
-{
-	// level-2 1.001: INFERRED case order. Case bodies are laid out by dispatch group, but VC6 spends the inline budget
-	// from the end of the source, so the order between groups steers the inline decisions. This order came from a
-	// constrained variant search (sdiff hunks 617 -> 465, calls aligned 121 -> 132 of 151, all helper claims kept).
-	// Not yet a match: see agents/m85fix_ownrdraw_g2.claims.json.
-	int wide = 1; // level-2 1.001: the text messages take wide text unless noted
-	WNDPROC proc = 0; // level-2 1.001: as above
-	Window_Proc_Table.getValue(window, proc); // level-2 1.001: as above
-	HWND parent = GetParent(window);
-	int need_scrollbar = -1; // level-2 1.001: as above
-	int max_top = 0; // level-2 1.001: as above
-	bool pass_on = true; // level-2 1.001: as above
-	LRESULT result = 0; // level-2 1.001: as above
-	WinData * record = Control_Record(window); // level-2 1.001: no null check on the record
-	int scrollbar_width = 2 * Border_Width + 18; // level-2 1.001: as above
-	RECT client;
-	GetClientRect(window, &client);
-	RECT display; // level-2 1.001: as above
-	Get_Display_Rect(window, &display); // level-2 1.001: as above
-	client.right -= 2 * Border_Width; // level-2 1.001: as above
-	client.bottom -= 2 * Border_Width; // level-2 1.001: as above
-	display.left += Border_Width; // level-2 1.001: as above
-	display.top += Border_Width; // level-2 1.001: as above
-	display.right -= Border_Width; // level-2 1.001: as above
-	display.bottom -= Border_Width; // level-2 1.001: as above
-	Rect rect;
-	rect.X = display.left;
-	rect.Y = display.top;
-	rect.Width = client.right - client.left;
-	rect.Height = client.bottom - client.top;
 
-	/*
-	**	level-2 1.001: keep the attached scroll bar in step with the list. This is skipped for the
-	**	messages queried while computing the scroll state.
-	*/
-	if (message != LB_GETCOUNT && message != LB_GETITEMHEIGHT && message != WM_VSCROLL) { // level-2 1.001: as above
-		int item_count = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
-		int item_height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0); // level-2 1.001: as above
-		if (item_height <= 1) { // level-2 1.001: as above
-			item_height = 1; // level-2 1.001: as above
-		}
-		int visible_height = client.bottom - client.top;
-		need_scrollbar = item_count * item_height > visible_height; // level-2 1.001: as above
-		max_top = item_count - visible_height / item_height; // level-2 1.001: as above
-		if ((unsigned int)record->ScrollBar > 1) { // level-2 1.001: as above
-			ScrollBarInfo info; // level-2 1.001: as above
-			info.fMask = 5; // level-2 1.001: as above
-			info.nMin = 0; // level-2 1.001: as above
-			info.nMax = max_top; // level-2 1.001: as above
-			info.nPos = record->Position; // level-2 1.001: the top index
-			info.cbSize = 0x1c; // level-2 1.001: as above
-			SendMessageA(record->ScrollBar, 0xe9, 0, (LPARAM)&info); // level-2 1.001: as above
-		}
-	}
-
-	wchar_t wide_text[0x1400]; // Used by both narrow and wide message handlers.
-	switch (message) {
-		case LB_GETSEL: {
-			int selected = 0; // level-2 1.001: as above
-			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
-			if (!selections) { // level-2 1.001: as above
-				return(selected);
-			}
-			if ((int)wparam >= selections->length()) { // level-2 1.001: as above
-				return(0);
-			}
-			selections->get(selected, wparam); // level-2 1.001: as above
-			return(selected);
-		}
-
-		case OD_SETCOLOR: {
-			ArrayList<int> * colors = List_Row_Colors(record); // level-2 1.001: as above
-			if (!colors) { // level-2 1.001: as above
-				colors = new ArrayList<int>; // level-2 1.001: as above
-				List_Row_Colors(record) = colors; // level-2 1.001: as above
-			}
-			if ((int)wparam >= colors->length()) { // level-2 1.001: as above
-				int none = -1; // level-2 1.001: the default colour
-				int new_size = (int)(wparam + 1);
-				if (new_size >= 0) { // level-2 1.001: reject a negative size before changing the array length.
-					colors->setSize(new_size, none);
-				}
-			}
-			colors->replace((int &)lparam, wparam); // level-2 1.001: as above
-			InvalidateRect(window, 0, FALSE);
-			break;
-		}
-
-		case LB_SETSEL: {
-			int index = lparam; // level-2 1.001: as above
-			if (index < -1) { // level-2 1.001: as above
-				return(LB_ERR);
-			}
-			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
-			if (!selections) { // level-2 1.001: as above
-				selections = new ArrayList<int>; // level-2 1.001: as above
-				List_Selections(record) = selections; // level-2 1.001: as above
-			}
-			index = MIN(index, SendMessageA(window, LB_GETCOUNT, 0, 0) - 1); // level-2 1.001: as above
-			if (index >= selections->length()) { // level-2 1.001: as above
-				int clear = 0; // level-2 1.001: as above
-				int new_size = (int)((unsigned int)index + 1);
-				if (new_size >= 0) { // level-2 1.001: reject a negative size before changing the array length.
-					selections->setSize(new_size, clear);
-				}
-			}
-			if (index == -1) { // level-2 1.001: every row
-				for (int row = 0; row < selections->length(); row++) { // level-2 1.001: as above
-					selections->replace((int &)wparam, row); // level-2 1.001: as above
-				}
-			} else {
-				selections->replace((int &)wparam, index); // level-2 1.001: as above
-			}
-			Notify_Parent(window, LBN_SELCHANGE); // level-2 1.001: as above
-			InvalidateRect(window, 0, FALSE);
-			return(0);
-		}
-
-		case LB_GETSELCOUNT: {
-			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
-			if (!selections) { // level-2 1.001: as above
-				return(0);
-			}
-			int selected = 0; // level-2 1.001: as above
-			int count = 0; // level-2 1.001: as above
-			for (int row = 0; row < selections->length(); row++) { // level-2 1.001: as above
-				selections->get(selected, row); // level-2 1.001: as above
-				if (selected) { // level-2 1.001: as above
-					count++; // level-2 1.001: as above
-				}
-			}
-			return(count);
-		}
-
-		case LB_SELITEMRANGE: {
-			int first = LOWORD(lparam); // level-2 1.001: as above
-			int last = HIWORD(lparam); // level-2 1.001: as above
-			int count = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
-			if (first < 0 || last < 0 || last < first) { // level-2 1.001: as above
-				return(LB_ERR);
-			}
-			if (last >= count) { // level-2 1.001: as above
-				last = count - 1; // level-2 1.001: as above
-			}
-			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
-			if (!selections) { // level-2 1.001: as above
-				selections = new ArrayList<int>; // level-2 1.001: as above
-				List_Selections(record) = selections; // level-2 1.001: as above
-			}
-			if (last >= selections->length()) { // level-2 1.001: as above
-				int clear = 0; // level-2 1.001: as above
-				int new_size = (int)((unsigned int)last + 1);
-				if (new_size >= 0) { // level-2 1.001: reject a negative size before changing the array length.
-					selections->setSize(new_size, clear);
-				}
-			}
-			for (int row = first; row <= last; row++) { // level-2 1.001: as above
-				selections->replace((int &)wparam, row); // level-2 1.001: as above
-			}
-			Notify_Parent(window, LBN_SELCHANGE); // level-2 1.001: as above
-			return(0);
-		}
-
-		case LB_GETTOPINDEX:
-			return(record->Position); // level-2 1.001: as above
-
-		case OD_GETCELLTIP: {
-			int count = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
-			int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0); // level-2 1.001: as above
-			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
-			if (!columns) { // level-2 1.001: as above
-				return(0);
-			}
-			int x = LOWORD(wparam); // level-2 1.001: as above
-			int row = HIWORD(wparam) / height + record->Position; // level-2 1.001: as above
-			ColumnData * column = 0; // level-2 1.001: as above
-			int best_x = 0; // level-2 1.001: as above
-			int best = -1; // level-2 1.001: the column under the point
-			for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
-				columns->getPointer(&column, index); // level-2 1.001: as above
-				if (column->xPos <= x && column->xPos > best_x) { // level-2 1.001: as above
-					best_x = column->xPos; // level-2 1.001: as above
-					best = index; // level-2 1.001: as above
-				}
-			}
-			if (best == -1) { // level-2 1.001: as above
-				return(0);
-			}
-			if (row < 0 || row >= count) { // level-2 1.001: as above
-				return(0);
-			}
-			columns->getPointer(&column, best); // level-2 1.001: as above
-			if (!column) { // level-2 1.001: as above
-				return(0);
-			}
-			CellData * cell = 0; // level-2 1.001: as above
-			column->cells.getPointer(&cell, row); // level-2 1.001: as above
-			if (!cell) { // level-2 1.001: as above
-				return(0);
-			}
-			wchar_t * tip = (wchar_t *)lparam; // level-2 1.001: as above
-			if (!tip) { // level-2 1.001: as above
-				return(0);
-			}
-			wcscpy(tip, cell->hint.get()); // level-2 1.001: as above
-			if (wcslen(cell->hint.get())) { // level-2 1.001: as above
-				return(0);
-			}
-			return(1);
-		}
-
-		case 0x4e8: {
-			int x = LOWORD(lparam); // level-2 1.001: as above
-			int y = HIWORD(lparam); // level-2 1.001: as above
-			int row = -1; // level-2 1.001: the row at the point
-			if (x >= 0 && y >= 0 && x < client.right && y < client.bottom) { // level-2 1.001: as above
-				int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0); // level-2 1.001: as above
-				int count = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
-				row = y / height + record->Position; // level-2 1.001: as above
-				if (row < 0) { // level-2 1.001: STEERING separate the two row bounds for VC6 branch layout.
-					return(LB_ERR);
-				}
-				if (row > count - 1) {
-					return(LB_ERR);
-				}
-			}
-			return(row);
-		}
-
-		case WM_VSCROLL: { // level-2 1.001: STEERING place scroll forwarding next to the list deletion handler for VC6 block placement.
-			pass_on = false; // level-2 1.001: as above
-			int top = SendMessageA(record->ScrollBar, SBM_GETPOS, 0, 0); // level-2 1.001: as above
-			if (top != SendMessageA(window, LB_GETTOPINDEX, 0, 0)) { // level-2 1.001: as above
-				SendMessageA(window, LB_SETTOPINDEX, top, 0); // level-2 1.001: as above
-			}
-			break;
-		}
-
-		case LB_DELETESTRING: { // level-2 1.001: STEERING position the delete handler before column insertion.
-			ArrayList<int> * colors = List_Row_Colors(record); // level-2 1.001: as above
-			if (colors && colors->length() > (int)wparam) { // level-2 1.001: as above
-				colors->remove(wparam); // level-2 1.001: as above
-			}
-			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
-			if (selections && selections->length() > (int)wparam) { // level-2 1.001: as above
-				selections->remove(wparam); // level-2 1.001: as above
-			}
-			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
-			if (columns) { // level-2 1.001: as above
-				ColumnData * column = 0; // level-2 1.001: as above
-				for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
-					columns->getPointer(&column, index); // level-2 1.001: as above
-					ArrayList<CellData> &cells = column->cells; // level-2 1.001: STEERING name the cell array used for deletion.
-					cells.remove(wparam); // level-2 1.001: as above
-				}
-			}
-			break;
-		}
-
-		case OD_ADDCOLUMN: {
-			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
-			if (!columns) { // level-2 1.001: as above
-				columns = new ArrayList<ColumnData>; // level-2 1.001: as above
-				List_Columns(record) = columns; // level-2 1.001: as above
-			}
-			ColumnData * column = 0; // level-2 1.001: as above
-			for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
-				columns->getPointer(&column, index); // level-2 1.001: as above
-				if (column->xPos == lparam) { // level-2 1.001: already there
-					return(lparam);
-				}
-			}
-			ColumnData added; // level-2 1.001: as above
-			added.xPos = lparam; // level-2 1.001: as above
-			added.width = wparam; // level-2 1.001: as above
-			columns->addTail(added); // level-2 1.001: as above
-			return(lparam);
-		}
-
-		case WM_DELETEITEM: {
-			DELETEITEMSTRUCT * item = (DELETEITEMSTRUCT *)lparam; // level-2 1.001: as above
-			((NodeList *)record)->Remove_Node((TextNode *)item->itemData); // level-2 1.001: as above
-			result = TRUE; // level-2 1.001: as above
-			break;
-		}
-
-		case WM_SIZE:
-			if ((int)record->ScrollBar > 1) { // level-2 1.001: as above
-				RECT parent_display; // level-2 1.001: as above
-				Get_Display_Rect(GetParent(window), &parent_display); // level-2 1.001: as above
-				RECT list_display; // level-2 1.001: as above
-				Get_Display_Rect(window, &list_display); // level-2 1.001: as above
-				MoveWindow(record->ScrollBar, list_display.right - parent_display.left, list_display.top - parent_display.top, // level-2 1.001: as above
-					scrollbar_width, list_display.bottom - list_display.top, TRUE); // level-2 1.001: as above
-			}
-			if (Surface *back = record->Back) { // level-2 1.001: both virtual calls use the same surface.
-				if ((int)(lparam & 0xffff) != back->Get_Width() || (int)((unsigned int)lparam >> 16) != back->Get_Height()) { // level-2 1.001: as above
-					Free_Control_Surface((unsigned int)window); // level-2 1.001: the size changed
-				}
-			}
-			break;
-
-		case WM_SETFONT: {
-			HDC dc = GetDC(window);
-			TEXTMETRICA metrics; // level-2 1.001: as above
-			GetTextMetricsA(dc, &metrics);
-			ReleaseDC(window, dc);
-			SendMessageA(window, LB_SETITEMHEIGHT, (WPARAM)-1, MAKELPARAM(metrics.tmHeight + 2, 0)); // level-2 1.001: as above
-			List_Font(record) = wparam; // level-2 1.001: as above
-			return(0);
-		}
-
-		case WM_ERASEBKGND:
-			return(0);
-
-		case LB_GETCURSEL:
-			return(List_Current(record)); // level-2 1.001: as above
-
-		case LB_GETITEMRECT: {
-			int row = (int)wparam;
-			if (row < record->Position || row >= SendMessageA(window, LB_GETCOUNT, 0, 0)) return LB_ERR;
-			int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0);
-			row -= record->Position;
-			if (row > (client.bottom - client.top) / height) return LB_ERR;
-			RECT *r = (RECT*)lparam;
-			r->top = row * height;
-			r->bottom = r->top + height;
-			r->left = client.left;
-			r->right = client.right - client.left;
-			return 0;
-		}
-
-		case WM_LBUTTONDBLCLK:
-			PostMessageA(parent, WM_COMMAND, MAKEWPARAM(GetWindowLongA(window, GWL_ID), LBN_DBLCLK), (LPARAM)window); // level-2 1.001: as above
-			return(0);
-
-		case WM_LBUTTONDOWN: {
-			int top = SendMessageA(window, LB_GETTOPINDEX, 0, 0); // level-2 1.001: as above
-			int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0); // level-2 1.001: as above
-			int index = HIWORD(lparam) / height + top; // level-2 1.001: the clicked row
-			LONG style = GetWindowLongA(window, GWL_STYLE); // level-2 1.001: as above
-			SetFocus(window);
-			int disabled = SendMessageA(window, OD_DISABLEPAINT, 0, TRUE); // level-2 1.001: as above
-			if (style & LBS_MULTIPLESEL) { // level-2 1.001: as above
-				int selected = SendMessageA(window, LB_GETSEL, index, 0); // level-2 1.001: as above
-				VocClass::PlayGlobal(Rule->GenericClick, 1.0f, 0x2000, 0); // level-2 1.001: as above
-				SendMessageA(window, LB_SETSEL, !selected, index); // level-2 1.001: as above
-			} else if (!(style & LBS_NOSEL)) { // level-2 1.001: as above
-				VocClass::PlayGlobal(Rule->GenericClick, 1.0f, 0x2000, 0); // level-2 1.001: as above
-				SendMessageA(window, LB_SETCURSEL, index, 0); // level-2 1.001: as above
-			}
-			SendMessageA(window, OD_DISABLEPAINT, 0, disabled); // level-2 1.001: as above
-			InvalidateRect(window, 0, FALSE);
-			Notify_Parent(window, LBN_SELCHANGE); // level-2 1.001: as above
-			return(0);
-		}
-
-		case OD_SETCELL: {
-			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
-			if (!columns) { // level-2 1.001: as above
-				return(-1);
-			}
-			int id = LOWORD(wparam); // level-2 1.001: the column's x position
-			int row = HIWORD(wparam); // level-2 1.001: as above
-			ColumnData * column = 0; // level-2 1.001: as above
-			int found = -1; // level-2 1.001: as above
-			for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
-				columns->getPointer(&column, index); // level-2 1.001: as above
-				if (column->xPos == id) { // level-2 1.001: as above
-					found = index; // level-2 1.001: as above
-					break;
-				}
-			}
-			if (found == -1) { // level-2 1.001: as above
-				return(-1);
-			}
-			if (row < 0 || row >= SendMessageA(window, LB_GETCOUNT, 0, 0)) { // level-2 1.001: one || test; both arms jump to a shared -1 exit
-				return(-1);
-			}
-
-			CellData filler; // level-2 1.001: as above
-			if (found == 0) { // level-2 1.001: the first column shows the item's own text
-				filler.type = CellData::PRIMARY; // level-2 1.001: as above
-			}
-			if (row >= column->cells.length()) { // level-2 1.001: as above
-				column->cells.setSize(row + 1, filler); // level-2 1.001: as above
-			}
-			column->cells.replace(*(CellData *)lparam, row); // level-2 1.001: as above
-			return(id);
-		}
-
-		case 0x4c4:
-		case 0x4c5:
-		case 0x4c6: {
-			Char_To_Wide(wide_text, (char const *)lparam, 0x1400); // level-2 1.001: as above
-			lparam = (LPARAM)wide_text; // level-2 1.001: as above
-		}
-		case 0x4c9:
-		case 0x4ca:
-		case 0x4cb: {
-			wchar_t const * string = (wchar_t const *)lparam; // level-2 1.001: as above
-			pass_on = false; // level-2 1.001: as above
-			int count = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
-			int found = 0; // level-2 1.001: as above
-			if (count == LB_ERR) { // level-2 1.001: as above
-				break;
-			}
-			for (int index = wparam; index < count; index++) { // level-2 1.001: as above
-				if (found) { // level-2 1.001: as above
-					break;
-				}
-				result = CallWindowProcA(proc, window, LB_GETITEMDATA, index, 0); // level-2 1.001: as above
-				if (result != LB_ERR) { // level-2 1.001: as above
-					TextNode * node = (TextNode *)result; // level-2 1.001: as above
-					if (message == 0x4c5 || message == 0x4ca) { // level-2 1.001: the exact search
-						found = !_wcsicmp(string, node->Data); // level-2 1.001: as above
-					} else {
-						found = !_wcsnicmp(string, node->Data, wcslen(string)); // level-2 1.001: as above
-					}
-					result = index; // level-2 1.001: as above
-				}
-			}
-			if (!found) { // level-2 1.001: as above
-				result = LB_ERR; // level-2 1.001: as above
-				break;
-			}
-			if (message == 0x4c6) { // level-2 1.001: the narrow select variant
-				result = SendMessageA(window, LB_SETCURSEL, result, 0); // level-2 1.001: as above
-			}
-			break;
-		}
-
-		case CB_GETITEMDATA:
-		case CB_SETITEMDATA:
-		case LB_GETITEMDATA:
-		case LB_SETITEMDATA: {
-			pass_on = false; // level-2 1.001: as above
-			result = CallWindowProcA(proc, window, LB_GETITEMDATA, wparam, 0); // level-2 1.001: as above
-			if (result == LB_ERR) { // level-2 1.001: as above
-				break;
-			}
-			if (!result) { // level-2 1.001: as above
-				result = LB_ERR; // level-2 1.001: as above
-				break;
-			}
-			TextNode * node = (TextNode *)result; // level-2 1.001: as above
-			if (message == LB_GETITEMDATA || message == CB_GETITEMDATA) { // level-2 1.001: as above
-				result = node->Reserved_04; // level-2 1.001: as above
-			} else {
-				node->Reserved_04 = lparam; // level-2 1.001: as above
-			}
-			break;
-		}
-
-		case LB_GETSELITEMS: {
-			int selected = 0; // level-2 1.001: as above
-			int count = 0; // level-2 1.001: as above
-			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
-			if (!selections) { // level-2 1.001: as above
-				return(count);
-			}
-			int * items = (int *)lparam; // level-2 1.001: as above
-			for (int row = 0; row < selections->length(); row++) { // level-2 1.001: as above
-				selections->get(selected, row); // level-2 1.001: as above
-				if (selected) { // level-2 1.001: as above
-					*items++ = row; // level-2 1.001: as above
-					count++; // level-2 1.001: as above
-				}
-				if (count >= (int)wparam) { // level-2 1.001: the buffer is full
-					return(count);
-				}
-			}
-			return(count);
-		}
-
-		case OD_SUBCLASSED:
-			List_Current(record) = -1; // level-2 1.001: as above
-			SendMessageA(window, LB_SETITEMHEIGHT, (WPARAM)-1, MAKELPARAM(record->Font->LineHeight + 2, 0)); // level-2 1.001: as above
-			break;
-
-		case OD_REMOVECOLUMN: {
-			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
-			if (!columns) { // level-2 1.001: as above
-				return(-1);
-			}
-			ColumnData * column = 0; // level-2 1.001: as above
-			for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
-				columns->getPointer(&column, index); // level-2 1.001: as above
-				if (column->xPos == lparam) { // level-2 1.001: as above
-					columns->remove(index); // level-2 1.001: as above
-					return(lparam);
-				}
-			}
-			return(-1);
-		}
-
-		case WM_PAINT: {
-			pass_on = false; // level-2 1.001: as above
-			BitFont * font = record->Font; // level-2 1.001: as above
-			Draw_Dimmed_Back(rect, window, record->TextStyle); // level-2 1.001: as above
-			Draw_Frame(AlternateSurface, rect, 1, -1); // level-2 1.001: as above
-			int fill = Color_To_Pixel(Fill_Color); // level-2 1.001: the selected rows
-			RECT update; // level-2 1.001: as above
-			if (GetUpdateRect(window, &update, FALSE)) { // level-2 1.001: as above
-				int count = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
-				LONG style = GetWindowLongA(window, GWL_STYLE); // level-2 1.001: as above
-				for (int position = SendMessageA(window, LB_GETTOPINDEX, 0, 0); position < count; ++position) { // level-2 1.001: STEERING keep the row index separate from the cell byte offset.
-					const int row = position; // level-2 1.001: STEERING use the signed index for both bounds checks.
-					RECT item; // level-2 1.001: as above
-					if (SendMessageA(window, LB_GETITEMRECT, row, (LPARAM)&item) == LB_ERR) { // level-2 1.001: as above
-						continue;
-					}
-					if (item.bottom + client.top > client.bottom) { // level-2 1.001: the rest is below the list
-						break;
-					}
-					wchar_t text[0x200]; // level-2 1.001: as above
-					Get_Item_Text(window, row, text, 0x200); // level-2 1.001: as above
-					ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
-					if (columns) { // level-2 1.001: as above
-						if (SendMessageA(window, LB_GETSEL, row, 0) > 0) { // level-2 1.001: as above
-							Rect selected(item.left + display.left, item.top + display.top, item.right - item.left, item.bottom - item.top); // level-2 1.001: as above
-							AlternateSurface->Fill_Rect(selected, fill); // level-2 1.001: as above
-						}
-						HDC dc = GetDC(window);
-						ColumnData * column; // level-2 1.001: as above
-						for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
-							columns->getPointer(&column, index); // level-2 1.001: as above
-							CellData * cell = 0; // level-2 1.001: as above
-							column->cells.getPointer(&cell, row); // level-2 1.001: as above
-							if (cell && cell->type != CellData::INVALID) { // level-2 1.001: as above
-								if (cell->type == CellData::TEXT || cell->type == CellData::PRIMARY) { // level-2 1.001: as above
-									Rect area(column->xPos + item.left + display.left, item.top + display.top, item.right - item.left, item.bottom - item.top); // level-2 1.001: as above
-									if (cell->type == CellData::TEXT) { // level-2 1.001: as above
-										wcscpy(text, cell->string.get()); // level-2 1.001: as above
-									} else if (cell->type == CellData::PRIMARY) { // level-2 1.001: the item's own text
-										Get_Item_Text(window, row, text, 0x200); // level-2 1.001: as above
-									}
-									int color = cell->color; // level-2 1.001: as above
-									if (color == -1) { // level-2 1.001: as above
-										color = Text_Color; // level-2 1.001: as above
-									}
-									if (style & WS_DISABLED) { // level-2 1.001: as above
-										color = Disabled_Text_Color; // level-2 1.001: as above
-									}
-									if (column->width) { // level-2 1.001: as above
-										area.Width = column->width; // level-2 1.001: as above
-									}
-									int limit = area.Width; // level-2 1.001: as above
-									if (!limit) { // level-2 1.001: as above
-										limit = 0xffff; // level-2 1.001: as above
-									}
-									int room = display.right - column->xPos - limit - item.left - display.left; // level-2 1.001: clip at the list's right edge
-									if (room < 0) { // level-2 1.001: as above
-										limit += room; // level-2 1.001: as above
-									}
-									SendMessageA(window, OD_RESTOREDC, 0, (LPARAM)dc); // level-2 1.001: as above
-									int length = wcslen(text); // level-2 1.001: as above
-									int width; // level-2 1.001: as above
-									int height; // level-2 1.001: as above
-									font->Text_Dimensions(text, &width, &height, 0); // level-2 1.001: as above
-									while (length && width > limit) { // level-2 1.001: as above
-										length--; // level-2 1.001: as above
-										text[length] = 0; // level-2 1.001: as above
-										wcscat(text, L"..."); // level-2 1.001: as above
-										font->Text_Dimensions(text, &width, &height, 0); // level-2 1.001: as above
-									}
-									OD_Draw_Text(color, font, area, text, wcslen(text), 0, 0, 0, 0); // level-2 1.001: as above
-								} else if (cell->type == CellData::SURFACE) { // level-2 1.001: as above
-									if (cell->surf) { // level-2 1.001: as above
-										int height = cell->surf->Get_Height(); // level-2 1.001: as above
-										int width = cell->surf->Get_Width(); // level-2 1.001: as above
-										Rect image(column->xPos + item.left + display.left, (item.bottom - item.top - height) / 2 + item.top + display.top, width, height); // level-2 1.001: centred in the row
-										SurfaceCache.DrawTrans(image, *AlternateSurface, *cell->surf, DSurface::Build_Hicolor_Pixel(0xff, 0, 0xff)); // level-2 1.001: magenta is clear
-									}
-								} else if (cell->type == CellData::PING) { // level-2 1.001: as above
-									Rect bar(column->xPos + item.left + display.left, item.top + display.top, 32, 12); // level-2 1.001: as above
-									int ping = cell->pingtime; // level-2 1.001: as above
-									int color; // level-2 1.001: as above
-									if (ping < 0) { // level-2 1.001: no ping: a full blue bar
-										color = DSurface::Build_Hicolor_Pixel(0, 0, 0xc0); // level-2 1.001: as above
-										ping = 1000; // level-2 1.001: as above
-									} else if (ping < 300) { // level-2 1.001: as above
-										color = DSurface::Build_Hicolor_Pixel(0, 0xc0, 0); // level-2 1.001: as above
-									} else if (ping < 500) { // level-2 1.001: as above
-										color = DSurface::Build_Hicolor_Pixel(0xc0, 0xc0, 0); // level-2 1.001: as above
-									} else {
-										color = DSurface::Build_Hicolor_Pixel(0xc0, 0, 0); // level-2 1.001: as above
-									}
-									Draw_Progress_Fill(bar, AlternateSurface, color, (ping << 16) / 1000); // level-2 1.001: as above
-								}
-							}
-						}
-						ReleaseDC(window, dc);
-					} else {
-						int color = -1; // level-2 1.001: as above
-						ArrayList<int> * colors = List_Row_Colors(record); // level-2 1.001: as above
-						if (colors) { // level-2 1.001: as above
-							colors->get(color, row); // level-2 1.001: as above
-						}
-						if (color == -1) { // level-2 1.001: as above
-							color = Text_Color; // level-2 1.001: as above
-						}
-						if (style & WS_DISABLED) { // level-2 1.001: as above
-							color = Disabled_Text_Color; // level-2 1.001: as above
-						}
-						if (SendMessageA(window, LB_GETSEL, row, 0) > 0) { // level-2 1.001: as above
-							Rect selected(item.left + display.left, item.top + display.top, item.right - item.left, item.bottom - item.top); // level-2 1.001: as above
-							AlternateSurface->Fill_Rect(selected, fill); // level-2 1.001: as above
-						}
-						Rect area(item.left + display.left + 2, item.top + display.top, item.right - item.left, item.bottom - item.top); // level-2 1.001: as above
-						OD_Draw_Text(color, font, area, text, wcslen(text), 0, 0, 0, 0); // level-2 1.001: as above
-					}
-				}
-				ValidateRect(window, &update);
-				if (record->ScrollBar) { // level-2 1.001: as above
-					InvalidateRect(record->ScrollBar, 0, FALSE); // level-2 1.001: as above
-				}
-			}
-			break;
-		}
-
-		case WM_RBUTTONDOWN:
-			if (GetWindowLongA(window, GWL_STYLE) & LBS_MULTIPLESEL) { // level-2 1.001: clears the selection
-				SendMessageA(window, LB_SETSEL, FALSE, -1); // level-2 1.001: as above
-				SendMessageA(window, LB_SETCURSEL, (WPARAM)-1, 0); // level-2 1.001: as above
-				Notify_Parent(window, LBN_SELCHANGE); // level-2 1.001: as above
-				InvalidateRect(window, 0, FALSE);
-				return(0);
-			}
-			break;
-
-		case LB_SETTOPINDEX: {
-			int top = wparam; // level-2 1.001: as above
-			int count = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
-			int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0); // level-2 1.001: as above
-			if (!count || !height) { // level-2 1.001: as above
-				break;
-			}
-			int visible = (client.bottom - client.top) / height; // level-2 1.001: as above
-			if (top < 0) { // level-2 1.001: as above
-				top = 0; // level-2 1.001: as above
-			}
-			int last = count - visible; // level-2 1.001: as above
-			if (last > 0) { // level-2 1.001: as above
-				if (top > last) { // level-2 1.001: as above
-					top = last; // level-2 1.001: as above
-				}
-			} else {
-				top = 0; // level-2 1.001: as above
-			}
-			if (top != record->Position) { // level-2 1.001: as above
-				record->Position = top; // level-2 1.001: as above
-				InvalidateRect(window, 0, FALSE);
-			}
-			return(0);
-		}
-
-		case LB_SETCURSEL: { // level-2 1.001: STEERING keep selection and cell text exits adjacent for VC6 block placement.
-			int index = wparam; // level-2 1.001: as above
-			if (index >= -1 && index < SendMessageA(window, LB_GETCOUNT, 0, 0)) { // level-2 1.001: as above
-				if (List_Current(record) != -1) { // level-2 1.001: as above
-					SendMessageA(window, LB_SETSEL, FALSE, List_Current(record)); // level-2 1.001: as above
-				}
-				List_Current(record) = index; // level-2 1.001: as above
-				if (index != -1) { // level-2 1.001: as above
-					SendMessageA(window, LB_SETSEL, TRUE, index); // level-2 1.001: as above
-				}
-			}
-			Notify_Parent(window, LBN_SELCHANGE); // level-2 1.001: as above
-			InvalidateRect(window, 0, FALSE);
-			return(0);
-		}
-
-		case 0x4c7:
-		case 0x4c8:
-			wide = 0; // level-2 1.001: narrow text
-		case 0x4cc:
-		case 0x4cd: {
-			pass_on = false; // level-2 1.001: as above
-			wchar_t const * string = (wchar_t const *)lparam; // level-2 1.001: as above
-			if (message == 0x4c8 || message == 0x4cd) { // level-2 1.001: the add variants
-				if (!wide) { // level-2 1.001: as above
-					result = CallWindowProcA(proc, window, LB_ADDSTRING, 0, lparam); // level-2 1.001: as above
-				} else {
-					result = CallWindowProcA(proc, window, LB_ADDSTRING, 0, (LPARAM)Wide_To_Narrow(string)); // level-2 1.001: as above
-				}
-			} else {
-				if (!wide) { // level-2 1.001: as above
-					result = CallWindowProcA(proc, window, LB_INSERTSTRING, wparam, lparam); // level-2 1.001: as above
-				} else {
-					result = CallWindowProcA(proc, window, LB_INSERTSTRING, wparam, (LPARAM)Wide_To_Narrow(string)); // level-2 1.001: as above
-				}
-			}
-			if (result == LB_ERR || result == LB_ERRSPACE) { // level-2 1.001: as above
-				break;
-			}
-			int index = result; // level-2 1.001: as above
-			int length; // level-2 1.001: as above
-			if (wide) { // level-2 1.001: as above
-				length = wcslen(string); // level-2 1.001: as above
-			} else {
-				length = strlen((char const *)string); // level-2 1.001: as above
-			}
-			TextNode * node = ((NodeList *)record)->Add_Node(length); // level-2 1.001: as above
-			if (node) { // level-2 1.001: as above
-				node->Reserved_0C = wide; // level-2 1.001: as above
-				if (wide) { // level-2 1.001: as above
-					wcscpy(node->Data, string); // level-2 1.001: as above
-				} else {
-					Char_To_Wide(node->Data, (char const *)string, -1); // level-2 1.001: as above
-				}
-				result = CallWindowProcA(proc, window, LB_SETITEMDATA, index, (LPARAM)node); // level-2 1.001: as above
-				if (result != LB_ERR && result != LB_ERRSPACE) { // level-2 1.001: as above
-					result = index; // level-2 1.001: as above
-					int row = index; // level-2 1.001: where the cells go
-					if (message != 0x4c8) { // level-2 1.001: an insert moves the later rows down
-						if (index != -1) { // level-2 1.001: as above
-							ArrayList<int> * colors = List_Row_Colors(record); // level-2 1.001: as above
-							if (colors && index < colors->length()) { // level-2 1.001: as above
-								int none = -1; // level-2 1.001: as above
-								colors->add(none, index); // level-2 1.001: as above
-							}
-							ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
-							if (selections && index < selections->length()) { // level-2 1.001: as above
-								int clear = 0; // level-2 1.001: as above
-								selections->add(clear, index); // level-2 1.001: as above
-							}
-						}
-					}
-					if (message == 0x4c8 || row < 0) { // level-2 1.001: as above
-						row = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
-					}
-					ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
-					CellData filler; // level-2 1.001: as above
-					if (columns) { // level-2 1.001: as above
-						ColumnData * column = 0; // level-2 1.001: as above
-						for (int column_index = 0; column_index < columns->length(); column_index++) { // level-2 1.001: as above
-							columns->getPointer(&column, column_index); // level-2 1.001: as above
-							filler.type = column_index ? CellData::INVALID : CellData::PRIMARY; // level-2 1.001: as above
-							column->cells.add(filler, row); // level-2 1.001: as above
-						}
-					}
-					break;
-				}
-			} else {
-				result = LB_ERRSPACE; // level-2 1.001: as above
-			}
-			CallWindowProcA(proc, window, LB_DELETESTRING, index, 0); // level-2 1.001: as above
-			if (node) { // level-2 1.001: as above
-				((NodeList *)record)->Remove_Node(node); // level-2 1.001: as above
-			}
-			break;
-		}
-
-		case 0x4ef:
-			return((LRESULT)record->ScrollBar); // level-2 1.001: as above
-		case WM_NCDESTROY:
-		case LB_RESETCONTENT: {
-			delete List_Row_Colors(record); // level-2 1.001: as above
-			delete List_Selections(record); // level-2 1.001: as above
-			List_Row_Colors(record) = 0; // level-2 1.001: as above
-			List_Selections(record) = 0; // level-2 1.001: as above
-			record->Position = 0; // level-2 1.001: as above
-			List_Current(record) = -1; // level-2 1.001: as above
-			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
-			if (columns) { // level-2 1.001: as above
-				ColumnData * column = 0; // level-2 1.001: as above
-				for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
-					columns->getPointer(&column, index); // level-2 1.001: as above
-					column->cells.clear(); // level-2 1.001: as above
-				}
-			}
-			if (message == WM_NCDESTROY) { // level-2 1.001: as above
-				delete columns; // level-2 1.001: as above
-				List_Columns(record) = 0; // level-2 1.001: as above
-				break;
-			}
-			Notify_Parent(window, LBN_SELCHANGE); // level-2 1.001: as above
-			break;
-		}
-
-		case 0x4b5:
-		case 0x4b7:
-			wide = 0; // level-2 1.001: narrow text
-		case LB_GETTEXTLEN:
-		case 0x4b3:
-		case 0x4b6:
-		case 0x4cf: {
-			pass_on = false; // level-2 1.001: as above
-			if (lparam && message != LB_GETTEXTLEN && message != 0x4cf) { // level-2 1.001: as above
-				if (wide) { // level-2 1.001: as above
-					*(wchar_t *)lparam = 0; // level-2 1.001: as above
-				} else {
-					*(char *)lparam = 0; // level-2 1.001: as above
-				}
-			}
-			result = CallWindowProcA(proc, window, LB_GETITEMDATA, wparam, 0); // level-2 1.001: as above
-			if (result != LB_ERR) { // level-2 1.001: as above
-				if (!result) { // level-2 1.001: as above
-					break;
-				}
-				TextNode * node = (TextNode *)result; // level-2 1.001: as above
-				if (message == 0x4cf) { // level-2 1.001: is the item wide
-					result = node->Reserved_0C; // level-2 1.001: as above
-				} else {
-					result = wcslen(node->Data); // level-2 1.001: as above
-					if (message != LB_GETTEXTLEN) { // level-2 1.001: the text copies
-						if (wide) { // level-2 1.001: as above
-							wcscpy((wchar_t *)lparam, node->Data); // level-2 1.001: as above
-						} else {
-							WideToCharString((char *)lparam, node->Data, -1); // level-2 1.001: as above
-						}
-					}
-				}
-			}
-			if (result < 0) { // level-2 1.001: as above
-				result = 0; // level-2 1.001: as above
-			}
-			break;
-		}
-
-	}
-
-	if (need_scrollbar == 1) { // level-2 1.001: as above
-		if (!record->ScrollBar) { // level-2 1.001: as above
-			record->ScrollBar = (HWND)1; // level-2 1.001: as above
-			GetWindowLongA(window, GWL_ID); // level-2 1.001: the result is not used
-			HWND owner = GetParent(window); // level-2 1.001: as above
-			RECT parent_display; // level-2 1.001: as above
-			Get_Display_Rect(owner, &parent_display); // level-2 1.001: as above
-			RECT list_display; // level-2 1.001: as above
-			Get_Display_Rect(window, &list_display); // level-2 1.001: as above
-			int left = list_display.left - parent_display.left; // level-2 1.001: as above
-			int top = list_display.top - parent_display.top; // level-2 1.001: as above
-			record->ScrollBar = CreateWindowExA(0, "Scrollbar", 0, 0x50010001, left - scrollbar_width + client.right + 1, top + client.top, // level-2 1.001: as above
-				scrollbar_width, list_display.bottom - list_display.top, owner, 0, ProgramInstance, 0); // level-2 1.001: as above
-			record->ScrollWidth = scrollbar_width; // level-2 1.001: as above
-			Subclass_Control(record->ScrollBar, 0); // level-2 1.001: as above
-			WinData * scroll_data = 0; // level-2 1.001: as above
-			Control_Table.getPointer((unsigned int const &)record->ScrollBar, &scroll_data); // level-2 1.001: as above
-			scroll_data->ScrollOwner = window; // level-2 1.001: as above
-			ScrollBarInfo info; // level-2 1.001: as above
-			info.nMax = max_top; // level-2 1.001: as above
-			info.fMask = 5; // level-2 1.001: as above
-			info.nMin = 0; // level-2 1.001: as above
-			info.nPos = record->Position; // level-2 1.001: as above
-			info.cbSize = 0x1c; // level-2 1.001: as above
-			SendMessageA(record->ScrollBar, 0xe9, 0, (LPARAM)&info); // level-2 1.001: as above
-			SetWindowPos(window, 0, 0, 0, list_display.right - list_display.left - scrollbar_width, list_display.bottom - list_display.top, SWP_NOMOVE); // level-2 1.001: as above
-			ShowWindow(record->ScrollBar, SW_SHOW); // level-2 1.001: as above
-			BringWindowToTop(record->ScrollBar); // level-2 1.001: as above
-			InvalidateRect(record->ScrollBar, 0, FALSE); // level-2 1.001: as above
-			UpdateWindow(record->ScrollBar); // level-2 1.001: as above
-			RECT validate; // level-2 1.001: as above
-			validate.left = left; // level-2 1.001: as above
-			validate.top = top; // level-2 1.001: as above
-			validate.right = left + client.right + 1; // level-2 1.001: as above
-			validate.bottom = top + client.bottom + 1; // level-2 1.001: as above
-			ValidateRect(owner, &validate); // level-2 1.001: as above
-		}
-	} else if (need_scrollbar == 0 && record->ScrollBar && !record->SkipCheckPaint) { // level-2 1.001: as above
-		DestroyWindow(record->ScrollBar); // level-2 1.001: as above
-		Restore_Child(record->ScrollBar, 0); // level-2 1.001: as above
-		record->ScrollBar = 0; // level-2 1.001: as above
-		record->ScrollWidth = 0; // level-2 1.001: as above
-		SetWindowPos(window, 0, 0, 0, client.right - client.left + Border_Width + scrollbar_width + 1, client.bottom - client.top + 2 * Border_Width, SWP_NOMOVE); // level-2 1.001: as above
-		HWND owner = GetParent(window); // level-2 1.001: as above
-		RECT parent_display; // level-2 1.001: as above
-		Get_Display_Rect(owner, &parent_display); // level-2 1.001: as above
-		RECT validate; // level-2 1.001: as above
-		validate.left = display.left - parent_display.left - 1; // level-2 1.001: as above
-		validate.top = display.top - parent_display.top - 1; // level-2 1.001: as above
-		validate.right = display.left - parent_display.left + client.right + scrollbar_width; // level-2 1.001: as above
-		validate.bottom = display.top - parent_display.top + client.bottom + 1; // level-2 1.001: as above
-		ValidateRect(owner, &validate); // level-2 1.001: as above
-	}
-
-	if (pass_on) { // level-2 1.001: as above
-		result = CallWindowProcA(proc, window, message, wparam, lparam); // level-2 1.001: as above
-	}
-	if (message == WM_NCDESTROY) { // level-2 1.001: as above
-		delete List_Row_Colors(record); // level-2 1.001: (already freed by the case above)
-		delete List_Selections(record); // level-2 1.001: as above
-	}
-	return(result); // level-2 1.001: as above
-}
 
 }
 
@@ -10202,7 +9318,1046 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 }
 
 
+struct WindowChildCleanup { static inline char Remove_Window_Child(Dictionary<HWND,WNDPROC> &dict,HWND const &key)
+{
+ WNDPROC value;
+	int offset;
+	DNode<HWND,WNDPROC> *node,*last,*temp;
+	float percent;
+
+	if (dict.entries==0)
+		return(FALSE);
+
+	percent=(float)(dict.entries-1);
+	percent/=(float)dict.getSize();
+
+	offset=dict.keyHash(key);
+	node=dict.table[offset];
+
+	last=node;
+	if (node==NULL) return(FALSE);
+
+	#ifdef KEY_MEM_OPS
+	if (0==memcmp(&(node->key),&key,sizeof(HWND)))
+	#else
+	if ((node->key)==key)
+	#endif
+	{
+		#ifdef VALUE_MEM_OPS
+		memcpy(&value,&(node->value),sizeof(WNDPROC));
+		#else
+		value=node->value;
+		#endif
+		temp=dict.table[offset]->hashNext;
+		delete(dict.table[offset]);
+		dict.table[offset]=temp;
+		dict.entries--;
+		if (percent <= dict.SHRINK_THRESHOLD)
+			{
+	int i;
+	int oldsize;
+	unsigned int offset;
+	DNode<HWND,WNDPROC> **oldtable,*temp,*first,*next;
+
+	if ((dict.size>(unsigned int)dict.MIN_TABLE_SIZE)&&(dict.keepSize!=TRUE)) {
+
+	oldtable=dict.table;
+	oldsize=dict.size;
+	dict.size/=2;
+	dict.tableBits--;
+
+	dict.table=(DNode<HWND,WNDPROC> **)new DNode<HWND,WNDPROC>*[dict.size];
+	assert(dict.table!=NULL);
+	memset((void *)dict.table,0,dict.size*sizeof(void *));
+
+	for (i=0; i<oldsize; i++)
+	{
+		temp=oldtable[i];
+		while (temp!=NULL)
+		{
+			unsigned int (Dictionary<HWND,WNDPROC>::*hash)(HWND const &) = &Dictionary<HWND,WNDPROC>::keyHash;
+ offset=(dict.*hash)(temp->key);
+			first=dict.table[offset];
+			dict.table[offset]=temp;
+			next=temp->hashNext;
+			temp->hashNext=first;
+			temp=next;
+		}
+	}
+	delete[](oldtable);
+}
+}
+		return(TRUE);
+	}
+	node=node->hashNext;
+
+	char retval=FALSE;
+
+	while (node!=NULL)
+	{
+		#ifdef KEY_MEM_OPS
+		if (0==memcmp(&(node->key),&key,sizeof(HWND)))
+		#else
+		if (node->key==key)
+		#endif
+		{
+			#ifdef VALUE_MEM_OPS
+				memcpy(&value,&(node->value),sizeof(WNDPROC));
+			#else
+				value=node->value;
+			#endif
+			last->hashNext=node->hashNext;
+			dict.entries--;
+			delete(node);
+			retval=TRUE;
+			break;
+		}
+		last=node;
+		node=node->hashNext;
+	}
+
+	if (percent <= dict.SHRINK_THRESHOLD)
+		dict.shrink();
+	return(retval);
+}
+};
 namespace OwnerDraw { // RA2: as above
+
+inline void Restore_List_Child(HWND child)
+{
+Window_Proc_Table.remove(child);
+Control_Table.remove((unsigned int const &)child); // level-2 1.001: removed directly, as the inline decisions of the DNode deleting destructor at the end of List_Proc need (lp2)
+WindowChildCleanup::Remove_Window_Child(Window_Table,child);
+void *data = (void *)GetWindowLongA(child, -21);
+if (data) operator delete(data);
+SetWindowLongA(child, -21, 0);
+Remove_Audio_File_Window(child);
+}
+
+}
+// level-2 1.001: CellData uses the header ArrayList::growVector (Vector_ stored before Slots_, as 1.001's List_Proc); the earlier
+// file-local specialization with the stores swapped was removed (agent lp5).
+inline void Copy_List_Cell_0(OwnerDraw::CellData *slot, OwnerDraw::CellData &value) {
+ new((void*)slot) OwnerDraw::CellData(value);
+}
+template<> inline char ArrayList<OwnerDraw::CellData>::replace(OwnerDraw::CellData& node, int pos)
+{
+	if (!Entries_)
+		return(FALSE);
+	if (pos < 0)
+		pos = 0;
+	if (pos >= Entries_)
+		pos = Entries_ - 1;
+
+
+int distance = pos * sizeof(OwnerDraw::CellData);
+(reinterpret_cast<OwnerDraw::CellData *>(reinterpret_cast<char *>(Vector_) + distance))->~CellData();
+
+Copy_List_Cell_0(reinterpret_cast<OwnerDraw::CellData *>(reinterpret_cast<char *>(Vector_) + distance), node);
+
+	return(TRUE);
+}
+
+
+namespace OwnerDraw {
+static __forceinline void Set_List_Font_Height(HWND window, const BitFont *font, WPARAM item) { SendMessageA(window, LB_SETITEMHEIGHT, item, ((font->LineHeight + 2) & 65535U)); }
+LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // level-2 1.001: as above
+{
+	// level-2 1.001: INFERRED case order. Case bodies are laid out by dispatch group, but VC6 spends the inline budget
+	// from the end of the source, so the order between groups steers the inline decisions. This order came from a
+	// constrained variant search (sdiff hunks 617 -> 465, calls aligned 121 -> 132 of 151, all helper claims kept).
+	// Not yet a match: see agents/m85fix_ownrdraw_g2.claims.json.
+	int wide = 1; // level-2 1.001: the text messages take wide text unless noted
+	WNDPROC proc = 0; // level-2 1.001: as above
+	Window_Proc_Table.getValue(window, proc); // level-2 1.001: as above
+	HWND parent = GetParent(window);
+	int need_scrollbar = -1; // level-2 1.001: as above
+	int max_top = 0; // level-2 1.001: as above
+	bool pass_on = true; // level-2 1.001: as above
+	int text_width;
+LRESULT result = 0; // level-2 1.001: as above
+	WinData * record = Control_Record(window); // level-2 1.001: no null check on the record
+	int scrollbar_width = 2 * Border_Width + 18; // level-2 1.001: as above
+	RECT client;
+	GetClientRect(window, &client);
+	RECT display; // level-2 1.001: as above
+	Get_Display_Rect(window, &display); // level-2 1.001: as above
+	Rect rect;
+	client.bottom -= 2 * Border_Width;
+	client.right -= 2 * Border_Width;
+	display.left += Border_Width;
+	display.right -= Border_Width;
+	display.top += Border_Width;
+	display.bottom -= Border_Width; // level-2 1.001: STEERING-COUNT bottom adjusted after left/right/top (statement order of Codex's listproc_learned candidate, lp11): 1.001's head store order (lp9 G1 0x0181 scheduler tie, isd2 -2). For REMATCH.
+	rect.X = display.left;
+	rect.Y = display.top;
+	rect.Width = client.right - client.left;
+	rect.Height = client.bottom - client.top;
+
+	/*
+	**	level-2 1.001: keep the attached scroll bar in step with the list. This is skipped for the
+	**	messages queried while computing the scroll state.
+	*/
+	if (message != LB_GETCOUNT && message != LB_GETITEMHEIGHT && message != WM_VSCROLL) { // level-2 1.001: as above
+		int item_count = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
+		int item_height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0); // level-2 1.001: as above
+		if (item_height <= 1) { // level-2 1.001: as above
+			item_height = 1; // level-2 1.001: as above
+		}
+		int visible_height = client.bottom - client.top;
+		need_scrollbar = item_count * item_height > visible_height; // level-2 1.001: as above
+		max_top = item_count - visible_height / item_height; // level-2 1.001: as above
+		if ((unsigned int)record->ScrollBar > 1) { // level-2 1.001: as above
+			ScrollBarInfo info; // level-2 1.001: as above
+			info.fMask = 5; // level-2 1.001: as above
+			info.nMin = 0; // level-2 1.001: as above
+			info.nMax = max_top; // level-2 1.001: as above
+			info.nPos = record->Position; // level-2 1.001: the top index
+			info.cbSize = 0x1c; // level-2 1.001: as above
+			SendMessageA(record->ScrollBar, 0xe9, 0, (LPARAM)&info); // level-2 1.001: as above
+		}
+	}
+
+	wchar_t wide_text[0x1400]; // Used by both narrow and wide message handlers.
+	switch (message) {
+		case CB_GETITEMDATA:
+		case CB_SETITEMDATA:
+		case LB_GETITEMDATA:
+		case LB_SETITEMDATA: {
+			pass_on = false; // level-2 1.001: as above
+			result = CallWindowProcA(proc, window, LB_GETITEMDATA, wparam, 0); // level-2 1.001: as above
+			if (result == LB_ERR) { // level-2 1.001: as above
+				break;
+			}
+			if (!result) { // level-2 1.001: as above
+				result = LB_ERR; // level-2 1.001: as above
+				break;
+			}
+			TextNode * node = (TextNode *)result; // level-2 1.001: as above
+			if (message == LB_GETITEMDATA || message == CB_GETITEMDATA) { // level-2 1.001: as above
+				result = node->Reserved_04; // level-2 1.001: as above
+			} else {
+				node->Reserved_04 = lparam; // level-2 1.001: as above
+			}
+			break;
+		}
+
+		case LB_SETTOPINDEX: {
+int top = (int)wparam;
+int count = SendMessageA(window, LB_GETCOUNT, 0, 0);
+int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0);
+if (!count || !height) break;
+int visible = (client.bottom - client.top) / height;
+if (top < 0) top = 0;
+if (count-visible > 0) { if (top > count-visible) top=count-visible; } else top=0;
+if (top == record->Position) goto list_mouse_zero;
+record->Position=top;
+InvalidateRect(window, 0, FALSE);
+return 0;
+}
+		case LB_GETTOPINDEX:
+			return(record->Position); // level-2 1.001: as above
+
+		case LB_GETSELCOUNT: {
+			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
+			if (!selections) { // level-2 1.001: as above
+				return(0);
+			}
+			int selected = 0; // level-2 1.001: as above
+			int count = 0; // level-2 1.001: as above
+			for (int row = 0; row < selections->length(); row++) { // level-2 1.001: as above
+				selections->get(selected, row); // level-2 1.001: as above
+				if (selected) { // level-2 1.001: as above
+					count++; // level-2 1.001: as above
+				}
+			}
+			return(count);
+		}
+
+		case LB_SELITEMRANGE: {
+						int first = LOWORD(lparam); // level-2 1.001: as above
+			int last = HIWORD(lparam); // level-2 1.001: as above
+			int count = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
+			if (first < 0 || last < 0 || last < first) { // level-2 1.001: as above
+				return(LB_ERR);
+			}
+			if (last >= count) { // level-2 1.001: as above
+				last = count - 1; // level-2 1.001: as above
+			}
+			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
+			if (!selections) { // level-2 1.001: as above
+				selections = new ArrayList<int>; // level-2 1.001: as above
+				List_Selections(record) = selections; // level-2 1.001: as above
+			}
+			if (last >= selections->length()) { // level-2 1.001: as above
+				int clear = 0; // level-2 1.001: as above
+				int new_size = (int)((unsigned int)last + 1);
+				selections->resizeSelection0(new_size, clear);
+			}
+			for (int row = first; row <= last; row++) { // level-2 1.001: as above
+				selections->replace((int &)wparam, row); // level-2 1.001: as above
+			}
+			parent = GetParent(window); // level-2 1.001: STEERING-COUNT notification written out at the case with the nested GetWindowLongA (lp8; the old Notify_List_Selection helper gave isd2 +15): this tail is 1.001's code at 0x1af7..0x1b2f. The function-level parent and a block-scoped recipient are byte-identical here, a case-level local (meastes' owner) is not, and reverting three of the five parent reuses flips the paint loop (count-type, R13); re-gauge in the end phase
+			SendMessageA(parent, WM_COMMAND, MAKEWPARAM(GetWindowLongA(window, GWL_ID), LBN_SELCHANGE), (LPARAM)window); // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @326ef7b (nested GetWindowLongA)
+			return(0);
+		}
+
+		case OD_GETCELLTIP: {
+			int count = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
+			int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0); // level-2 1.001: as above
+			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
+			if (!columns) { // level-2 1.001: as above
+				goto list_tip_zero;
+			}
+			int x = LOWORD(wparam); // level-2 1.001: as above
+			ColumnData * column = 0; // level-2 1.001: as above
+			int best_x = 0; // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @2d0d8f8 (own local, not result)
+			int best = -1; // level-2 1.001: the column under the point
+			int row = HIWORD(wparam) / height + record->Position; // level-2 1.001: as above
+
+			for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
+				columns->getPointer(&column, index); // level-2 1.001: as above
+                if (column->xPos <= x) {
+                    if (column->xPos > best_x) {
+                        best = index;
+                        best_x = column->xPos;
+                    }
+                }
+			}
+			if (best == -1) { // level-2 1.001: as above
+				goto list_tip_zero;
+			}
+			if (row < 0 || row >= count) { // level-2 1.001: as above
+				goto list_tip_zero;
+			}
+			columns->getPointer(&column, best); // level-2 1.001: as above
+			if (!column) { // level-2 1.001: as above
+				goto list_tip_zero;
+			}
+			CellData * cell = 0; // level-2 1.001: as above
+			column->cells.getPointer(&cell, row); // level-2 1.001: as above
+            if (cell) {
+                wchar_t *tip = (wchar_t *)lparam;
+                if (tip) {
+                    wcscpy(tip, cell->hint.get());
+                    if (!wcslen(cell->hint.get())) return(1);
+                }
+            }
+            goto list_tip_zero;
+		}
+
+		case 0x4c4:
+		case 0x4c5:
+		case 0x4c6: {
+			Char_To_Wide(wide_text, (char const *)lparam, 0x1400); // level-2 1.001: as above
+			lparam = (LPARAM)wide_text; // level-2 1.001: as above
+		}
+		case 0x4c9:
+		case 0x4ca:
+		case 0x4cb: {
+			pass_on = 0;
+			
+ wchar_t const *needle = (wchar_t *)lparam;
+int count = SendMessageA(window, LB_GETCOUNT, 0, 0);
+			int found = 0; // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @326ef7b (declared before the count test): 1.001's xor esi,esi placement at 0x25e2 (lp8)
+			if (count == -1) break;
+			for (int index = (int)wparam; index < count; ++index) {
+if (found) break;
+				result = CallWindowProcA(proc, window, LB_GETITEMDATA, index, 0);
+				if (result != -1) {
+					TextNode *node = (TextNode *)result;
+					if (message == 0x4c5 || message == 0x4ca) {
+						found = (_wcsicmp(needle, node->Data) == 0);
+					} else {
+						found = (_wcsnicmp(needle, node->Data, wcslen(needle)) == 0);
+					}
+					result = index;
+				}
+			}
+			if (!found) {
+				result = -1;
+			} else if (message == 0x4c6) {
+				result = SendMessageA(window, LB_SETCURSEL, result, 0);
+			}
+			break;
+		}
+
+		// level-2 1.001: STEERING case order (lp8, C2_RULES_8 R25): the insert case stands before OD_ADDCOLUMN so its three growVector stores are field-split
+		// (before the List_Proc alias cap, no mWAW edge), which gives 1.001's store order at 0x28f1/0x29eb/0x2bdc; earlier positions change the inline decisions (calldiff 32)
+		case 0x4c7:
+		case 0x4c8:
+			wide = 0; 
+		case 0x4cc:
+		case 0x4cd: {
+			pass_on = false; 
+			wchar_t const * string = (wchar_t const *)lparam; 
+			if (message == 0x4c8 || message == 0x4cd) { 
+				if (!wide) { 
+					result = CallWindowProcA(proc, window, LB_ADDSTRING, 0, lparam); 
+				} else {
+					result = CallWindowProcA(proc, window, LB_ADDSTRING, 0, (LPARAM)Wide_To_Narrow(string)); 
+				}
+			} else {
+				if (!wide) { 
+					result = CallWindowProcA(proc, window, LB_INSERTSTRING, wparam, lparam); 
+				} else {
+					result = CallWindowProcA(proc, window, LB_INSERTSTRING, wparam, (LPARAM)Wide_To_Narrow(string)); 
+				}
+			}
+			
+			if (result == LB_ERR || result == LB_ERRSPACE) { // level-2 1.001: as above
+				break;
+			}
+			int index = result; 
+			int length; // level-2 1.001: as above
+			if (wide) { // level-2 1.001: as above
+				length = wcslen(string); // level-2 1.001: as above
+			} else {
+				length = strlen((const char *)string); // level-2 1.001: as above
+			}
+TextNode * node = ((NodeList *)record)->Add_Node(length); 
+if (node) {
+				node->Reserved_0C = wide; 
+				if (wide) { 
+					wcscpy(node->Data, string); 
+				} else {
+					Char_To_Wide(node->Data, (char const *)string, -1); 
+				}
+				result = CallWindowProcA(proc, window, LB_SETITEMDATA, index, (LPARAM)node); 
+			} else {
+				result = LB_ERRSPACE;
+			}
+			if (result == LB_ERR || result == LB_ERRSPACE) {
+				CallWindowProcA(proc, window, LB_DELETESTRING, index, 0); 
+				if (node) { 
+					((NodeList *)record)->Remove_Node(node); 
+				}
+			} else {
+result = index; 
+					 
+					if (message != 0x4c8) { 
+						if (index != -1) { 
+							ArrayList<int> * colors = List_Row_Colors(record); 
+							if (colors && colors->length() > index) { // level-2: operand order as meastes_redalert2-decomp src/ownrdraw.cpp @2d0d8f8 (keeps 1.001's inlined ArrayList::add pos clamp) 
+								int none = -1; 
+								colors->add(none, index); 
+							}
+							ArrayList<int> * selections = List_Selections(record); 
+							if (selections && selections->length() > index) { // level-2: as above 
+								int clear = 0; 
+								selections->add(clear, index); 
+							}
+						}
+					}
+					if (message == 0x4c8 || index < 0) { 
+						index = SendMessageA(window, LB_GETCOUNT, 0, 0); 
+					}
+					
+{
+ArrayList<ColumnData> * columns = List_Columns(record); 
+					CellData filler; 
+					if (columns) { 
+						ColumnData * column = 0; 
+						int column_index=0;
+for (;;) {
+if (column_index >= columns->length()) break; 
+							columns->getPointer(&column, column_index); 
+							if (!column_index) filler.type = CellData::PRIMARY; else filler.type = CellData::INVALID;
+							column->cells.add(filler, index);
+++column_index; 
+						}
+					}
+					}
+}
+break;
+}
+		case OD_ADDCOLUMN: {
+			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
+			if (!columns) { // level-2 1.001: as above
+				columns = new ArrayList<ColumnData>; // level-2 1.001: as above
+				List_Columns(record) = columns; // level-2 1.001: as above
+			}
+			ColumnData * column = 0; // level-2 1.001: as above
+			for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
+				columns->getPointer(&column, index); // level-2 1.001: as above
+				if (column->xPos == lparam) { // level-2 1.001: already there
+					return(lparam);
+				}
+			}
+			ColumnData added; // level-2 1.001: as above
+			added.xPos = lparam; // level-2 1.001: as above
+			added.width = wparam; // level-2 1.001: as above
+			columns->addTail(added); // level-2 1.001: as above
+			return(lparam);
+		}
+
+		case LB_SETSEL: {
+			int index = lparam; // level-2 1.001: as above
+			if (index < -1) { // level-2 1.001: as above
+				return(LB_ERR);
+			}
+			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
+			if (!selections) { // level-2 1.001: as above
+				selections = new ArrayList<int>; // level-2 1.001: as above
+				List_Selections(record) = selections; // level-2 1.001: as above
+			}
+			index = MIN(index, SendMessageA(window, LB_GETCOUNT, 0, 0) - 1); // level-2 1.001: as above
+			int previous=selections->length();
+if (index >= (int)previous) {
+int clear=0;
+int new_size=(int)((unsigned int)index+1);
+selections->resizeSelection0((int)new_size,clear);
+}
+if (index == -1) { // level-2 1.001: every row
+				for (int row = 0; row < selections->length(); row++) { // level-2 1.001: as above
+					selections->replace((int &)wparam, row); // level-2 1.001: as above
+				}
+			} else {
+				selections->replaceSelectionRef0ByRef((int &)wparam, index); // level-2 1.001: as above
+			}
+			parent = GetParent(window); // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @326ef7b (the function-level parent)
+			SendMessageA(parent, WM_COMMAND, MAKEWPARAM(GetWindowLongA(window, GWL_ID), LBN_SELCHANGE), (LPARAM)window); // level-2 1.001: as above
+			goto invalidate_selection_done;
+			
+		}
+
+		case OD_SETCOLOR: {
+			ArrayList<int> * colors = List_Row_Colors(record); // level-2 1.001: as above
+			if (!colors) { // level-2 1.001: as above
+				colors = new ArrayList<int>; // level-2 1.001: as above
+				List_Row_Colors(record) = colors; // level-2 1.001: as above
+			}
+			if ((int)wparam >= colors->length()) { // level-2 1.001: as above
+				int none = -1; // level-2 1.001: the default colour
+				int new_size = (int)(wparam + 1);
+				colors->resizeSelection0(new_size, none);
+			}
+			colors->replace((int &)lparam, wparam); // level-2 1.001: as above
+			InvalidateRect(window, 0, FALSE);
+			break;
+		}
+
+		case WM_DELETEITEM: {
+			DELETEITEMSTRUCT * item = (DELETEITEMSTRUCT *)lparam; // level-2 1.001: as above
+			((NodeList *)record)->Remove_Node((TextNode *)item->itemData); // level-2 1.001: as above
+			result = TRUE; // level-2 1.001: as above
+			break;
+		}
+
+		case WM_SIZE:
+			if ((int)record->ScrollBar > 1) { // level-2 1.001: as above
+				RECT parent_display;
+				RECT list_display;
+				HWND list_parent = GetParent(window);
+				Get_Display_Rect(list_parent, &parent_display);
+				Get_Display_Rect(window, &list_display);
+				MoveWindow(record->ScrollBar, list_display.right - parent_display.left, list_display.top - parent_display.top, // level-2 1.001: as above
+					scrollbar_width, list_display.bottom - list_display.top, TRUE); // level-2 1.001: as above
+			}
+			if (Surface *back = record->Back) { // level-2 1.001: both virtual calls use the same surface.
+				if ((int)(lparam & 0xffff) != back->Get_Width() || (int)((unsigned int)lparam >> 16) != back->Get_Height()) { // level-2 1.001: as above
+					HWND surface_key = window;
+					WinData *surface_record = 0;
+					Control_Table.getPointer((unsigned int const &)surface_key, &surface_record);
+					if (surface_record && surface_record->Back) {
+						delete surface_record->Back;
+						surface_record->Back = 0;
+						--Surface_Count;
+					} // level-2 1.001: the size changed
+				}
+			}
+			break;
+
+		case LB_GETSELITEMS: {
+			int selected = 0; // level-2 1.001: as above
+			int count = 0; // level-2 1.001: as above
+			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
+			if (!selections) { // level-2 1.001: as above
+				return(count);
+			}
+			int * items = (int *)lparam; // level-2 1.001: as above
+			for (int row = 0; row < selections->length(); row++) { // level-2 1.001: as above
+				selections->get(selected, row); // level-2 1.001: as above
+				if (selected) { // level-2 1.001: as above
+					items[count++] = row; // level-2 1.001: as above
+				}
+				if (count >= (int)wparam) { // level-2 1.001: the buffer is full
+					return(count);
+				}
+			}
+			return(count);
+		}
+
+		case LB_GETSEL: {
+			int selected = 0; // level-2 1.001: as above
+			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
+			if (!selections) { // level-2 1.001: as above
+				return(selected);
+			}
+			if ((int)wparam >= selections->length()) { // level-2 1.001: as above
+				return(0);
+			}
+			selections->get(selected, wparam); // level-2 1.001: as above
+			return(selected);
+		}
+
+		case WM_LBUTTONDBLCLK:
+			PostMessageA(parent, WM_COMMAND, MAKEWPARAM(GetWindowLongA(window, GWL_ID), LBN_DBLCLK), (LPARAM)window); // level-2 1.001: as above
+			return(0);
+
+		case LB_SETCURSEL: { // level-2 1.001: STEERING place selection before item geometry for VC6 block order.
+			int index = wparam; // level-2 1.001: as above
+			if (index >= -1 && index < SendMessageA(window, LB_GETCOUNT, 0, 0)) { // level-2 1.001: as above
+				if (List_Current(record) != -1) { // level-2 1.001: as above
+					SendMessageA(window, LB_SETSEL, FALSE, List_Current(record)); // level-2 1.001: as above
+				}
+				List_Current(record) = index; // level-2 1.001: as above
+				if (index != -1) { // level-2 1.001: as above
+					SendMessageA(window, LB_SETSEL, TRUE, index); // level-2 1.001: as above
+				}
+			}
+			{
+parent = GetParent(window);
+SendMessageA(parent, WM_COMMAND, MAKEWPARAM(GetWindowLongA(window,GWL_ID),LBN_SELCHANGE),(LPARAM)window);
+} // level-2 1.001: as above
+			InvalidateRect(window, 0, FALSE);
+			return(0);
+		}
+
+		case LB_GETCURSEL:
+			return(List_Current(record)); // level-2 1.001: as above
+
+		case WM_LBUTTONDOWN: {
+			int top = SendMessageA(window, LB_GETTOPINDEX, 0, 0); // level-2 1.001: as above
+			int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0); // level-2 1.001: as above
+			int index = HIWORD(lparam) / height + top; // level-2 1.001: the clicked row
+			LONG style = GetWindowLongA(window, GWL_STYLE); // level-2 1.001: as above
+			SetFocus(window);
+			int paint_disabled = SendMessageA(window, OD_DISABLEPAINT, 0, TRUE); // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @326ef7b (own local; 1.001 slot esp+0x28)
+			if (style & LBS_MULTIPLESEL) { // level-2 1.001: as above
+				int selected = (SendMessageA(window, LB_GETSEL, index, 0) == 0); // level-2 1.001: as above
+				VocClass::PlayGlobal(Rule->GenericClick, 1.0f, 0x2000, 0); // level-2 1.001: as above
+				SendMessageA(window, LB_SETSEL, selected, index); // level-2 1.001: as above
+			} else if (!(style & LBS_NOSEL)) { // level-2 1.001: as above
+				VocClass::PlayGlobal(Rule->GenericClick, 1.0f, 0x2000, 0); // level-2 1.001: as above
+				SendMessageA(window, LB_SETCURSEL, index, 0); // level-2 1.001: as above
+			}
+			SendMessageA(window, OD_DISABLEPAINT, 0, paint_disabled); // level-2 1.001: as above
+			InvalidateRect(window, 0, FALSE);
+			parent = GetParent(window); // level-2 1.001: STEERING-COUNT the function-level parent as in LB_SETSEL/LB_SETCURSEL (lp6): at least three of these four reuses before WM_PAINT give the paint-loop rect operand order (symbol-ID pools, R13); re-gauge in the end phase
+			SendMessageA(parent, WM_COMMAND, MAKEWPARAM(GetWindowLongA(window, GWL_ID), LBN_SELCHANGE), (LPARAM)window); // level-2 1.001: as above
+			return(0);
+		}
+
+		case OD_REMOVECOLUMN: {
+			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
+			if (!columns) { // level-2 1.001: as above
+				return(-1);
+			}
+			ColumnData * column = 0; // level-2 1.001: as above
+			for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
+				columns->getPointer(&column, index); // level-2 1.001: as above
+				if (column->xPos == lparam) { // level-2 1.001: as above
+					columns->remove(index); // level-2 1.001: as above
+					return(lparam);
+				}
+			}
+			goto list_column_error;
+		}
+
+		case OD_SUBCLASSED:
+			List_Current(record) = -1; // level-2 1.001: as above
+			Set_List_Font_Height(window, record->Font, (WPARAM)-1); // level-2 1.001: as above
+			break;
+
+		case OD_SETCELL: {
+			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
+			if (!columns) { // level-2 1.001: as above
+				return(-1);
+			}
+			int id = LOWORD(wparam); // level-2 1.001: the column's x position
+			int row = HIWORD(wparam); // level-2 1.001: as above
+			ColumnData * column = 0; // level-2 1.001: as above
+			int found = -1; // level-2 1.001: as above
+			for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
+				columns->getPointer(&column, index); // level-2 1.001: as above
+				if (column->xPos == id) { // level-2 1.001: as above
+					found = index; // level-2 1.001: as above
+					break;
+				}
+			}
+			if (found == -1) { // level-2 1.001: as above
+				return(-1);
+			}
+			if (row < 0 || row >= SendMessageA(window, LB_GETCOUNT, 0, 0)) { // level-2 1.001: one || test; both arms jump to a shared -1 exit
+				goto list_column_error;
+			}
+
+			CellData filler; // level-2 1.001: as above
+			if (found == 0) { // level-2 1.001: the first column shows the item's own text
+				filler.type = CellData::PRIMARY; // level-2 1.001: as above
+			}
+			if (row >= column->cells.length()) { // level-2 1.001: as above
+				column->cells.resizeSelection2(row + 1, filler); // level-2 1.001: as above
+			}
+			column->cells.replace(*(CellData *)lparam, row); // level-2 1.001: as above
+			return(id);
+		}
+
+		case WM_RBUTTONDOWN:
+			if (GetWindowLongA(window, GWL_STYLE) & LBS_MULTIPLESEL) { // level-2 1.001: clears the selection
+				SendMessageA(window, LB_SETSEL, FALSE, -1); // level-2 1.001: as above
+				SendMessageA(window, LB_SETCURSEL, (WPARAM)-1, 0); // level-2 1.001: as above
+				parent = GetParent(window); // level-2 1.001: STEERING-COUNT the function-level parent as in LB_SETSEL/LB_SETCURSEL (lp6): at least three of these four reuses before WM_PAINT give the paint-loop rect operand order (symbol-ID pools, R13); re-gauge in the end phase
+				SendMessageA(parent, WM_COMMAND, MAKEWPARAM(GetWindowLongA(window, GWL_ID), LBN_SELCHANGE), (LPARAM)window); // level-2 1.001: as above
+				invalidate_selection_done:
+InvalidateRect(window, 0, FALSE);
+				list_mouse_zero: return(0);
+			}
+			break;
+
+case LB_GETITEMRECT: {
+int row = (int)wparam;
+if (row < record->Position) { return LB_ERR; }
+if (row >= SendMessageA(window, LB_GETCOUNT, 0, 0)) { return LB_ERR; }
+int height = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0);
+if (row - record->Position > (client.bottom - client.top) / height) { return LB_ERR; } // level-2 1.001: difference written in the test (no relative local): 1.001's row copy and register picks at 0x18eb..0x1906 (lp8)
+RECT *r=(RECT*)lparam;
+r->top = (row - record->Position) * height;
+r->bottom = r->top + height;
+r->left=client.left;
+r->right=client.right-client.left;
+return 0;
+}
+		case 0x4b5:
+		case 0x4b7:
+			wide = 0; // level-2 1.001: narrow text
+		case LB_GETTEXTLEN:
+		case 0x4b3:
+		case 0x4b6:
+		case 0x4cf: {
+			pass_on = false; // level-2 1.001: as above
+			if (lparam && message != LB_GETTEXTLEN && message != 0x4cf) { // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @2d0d8f8
+				if (wide) *(wchar_t *)lparam = 0;
+				else *(char *)lparam = 0;
+			}
+			result = CallWindowProcA(proc, window, LB_GETITEMDATA, wparam, 0);
+			if (result != LB_ERR) {
+				if (result) {
+				TextNode * node = (TextNode *)result;
+				if (message == 0x4cf) {
+					result = node->Reserved_0C;
+				} else {
+					result = wcslen(node->Data);
+					if (message != LB_GETTEXTLEN) {
+						if (wide) {
+							wcscpy((wchar_t *)lparam, node->Data);
+						} else {
+							WideToCharString((char *)lparam, node->Data, -1);
+						}
+					}
+				}
+				} else {
+					result = 0; // level-2 1.001: STEERING redundant store (result is already 0 here, lp8): together with the parent reuse in LB_SELITEMRANGE the node stays in result's register (no reload at 0x2d3a, R26). lp9: the code size 0x3730 is a compensation (insert-case wide reloads +10 bytes against this unsplit message web -11); the plain meastes `break` form is the structural witness (lp9 witness_w1_gettext.cpp, 0x3740). The former `break;` after this store was object-identical and is dropped (lp9).
+				}
+			}
+			if (result < 0) {
+				result = 0;
+			}
+			break;
+}
+		case WM_SETFONT: {
+			HDC dc = GetDC(window);
+			TEXTMETRICA metrics; // level-2 1.001: as above
+			GetTextMetricsA(dc, &metrics);
+			ReleaseDC(window, dc);
+			SendMessageA(window, LB_SETITEMHEIGHT, (WPARAM)-1, MAKELPARAM(metrics.tmHeight + 2, 0)); // level-2 1.001: as above
+			List_Font(record) = wparam; return 0; // level-2 1.001: as above
+			
+		}
+
+		case WM_ERASEBKGND:
+			list_tip_zero: return(0);
+
+		case 0x4e8: {int x = LOWORD(lparam); int y = HIWORD(lparam); int row = -1;
+if (x >= 0 && y >= 0 && x < client.right && y < client.bottom) {wparam = SendMessageA(window, LB_GETITEMHEIGHT, 0, 0);
+        int count = SendMessageA(window, LB_GETCOUNT, 0, 0);
+        row = y / (int)wparam + record->Position;
+    if (row < 0 || row > count - 1) goto list_column_error;}
+
+return row;
+}
+list_column_error: return -1;
+		case WM_PAINT: { // level-2 1.001: STEERING place paint before 0x4ef for native frame allocation.
+			pass_on = false; // level-2 1.001: as above
+			BitFont * font = record->Font; // level-2 1.001: as above
+			Draw_Dimmed_Back(rect, window, record->TextStyle); // level-2 1.001: as above
+			Draw_Frame(AlternateSurface, rect, 1, -1); // level-2 1.001: as above
+			int fill = Color_To_Pixel(Fill_Color); // level-2 1.001: the selected rows
+			RECT update; // level-2 1.001: as above
+			if (GetUpdateRect(window, &update, FALSE)) { // level-2 1.001: as above
+				int count = SendMessageA(window, LB_GETCOUNT, 0, 0); // level-2 1.001: as above
+				LONG style = GetWindowLongA(window, GWL_STYLE); // level-2 1.001: as above
+				for (int position = SendMessageA(window, LB_GETTOPINDEX, 0, 0); position < count; ++position) { // level-2 1.001: STEERING keep the row index separate from the cell byte offset.
+					const int row = position; // level-2 1.001: STEERING use the signed index for both bounds checks.
+					RECT item; // level-2 1.001: as above
+					if (SendMessageA(window, LB_GETITEMRECT, row, (LPARAM)&item) == LB_ERR) { // level-2 1.001: as above
+						continue;
+					}
+					if (item.bottom + client.top > client.bottom) { // level-2 1.001: the rest is below the list
+						break;
+					}
+					wchar_t text[0x200]; // level-2 1.001: as above
+					Get_Item_Text(window, position, text, 0x200); // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @9976891
+					ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
+					if (columns) {
+						if (SendMessageA(window, LB_GETSEL, row, 0) > 0) { // level-2 1.001: as above
+							Rect selected(item.left + display.left, item.top + display.top, item.right - item.left, item.bottom - item.top); // level-2 1.001: as above
+							AlternateSurface->Fill_Rect(selected, fill); // level-2 1.001: as above
+						}
+						ColumnData * column = 0;
+int index;
+HDC dc = GetDC(window);
+						 // level-2 1.001: as above
+						for (index = 0; index < columns->length(); index++) { // level-2 1.001: as above
+							columns->getPointer(&column, index); // level-2 1.001: as above
+							CellData * cell = 0; // level-2 1.001: as above
+							const int &paint_row_ref = position; // level-2 1.001: STEERING a named reference to the row index decides its storage (replaces a kind-3 volatile form; lp1). For REMATCH.
+column->cells.getPointer(&cell, paint_row_ref); // level-2 1.001: as above
+							if (cell && cell->type != CellData::INVALID) { // level-2 1.001: as above
+								if (cell->type == CellData::TEXT || cell->type == CellData::PRIMARY) { // level-2 1.001: as above
+									Rect area(column->xPos + item.left + display.left, item.top + display.top, item.right - item.left, item.bottom - item.top); // level-2 1.001: as above
+									if (cell->type == CellData::TEXT) { // level-2 1.001: as above
+										wcscpy(text, cell->string.get()); // level-2 1.001: as above
+									} else if (cell->type == CellData::PRIMARY) { // level-2 1.001: the item's own text
+										{
+											WNDPROC text_proc = 0;
+											HWND item_window = window;
+Window_Proc_Table.getValue(item_window, text_proc);
+											text[0] = 0;
+											int item = CallWindowProcA(text_proc, item_window, 0x199, row, 0);
+											if (item == -1 || item == 0) {
+												item = CallWindowProcA(text_proc, item_window, 0x150, row, 0);
+											}
+											if (item != -1 && item != 0) {
+												wcsncpy(text, ((ListItemData *)item)->text, 0x200);
+												text[0x200 - 1] = 0;
+												wcslen(text);
+											}
+										}
+									}
+									int color = cell->color; // level-2 1.001: as above
+									if (color == -1) { // level-2 1.001: as above
+										color = Text_Color; // level-2 1.001: as above
+									}
+									if (style & WS_DISABLED) { // level-2 1.001: as above
+										color = Disabled_Text_Color; // level-2 1.001: as above
+									}
+									if (column->width) { // level-2 1.001: as above
+										area.Width = column->width; // level-2 1.001: as above
+									}
+									int limit = area.Width; // level-2 1.001: as above
+									if (!limit) { // level-2 1.001: as above
+										limit = 0xffff; // level-2 1.001: as above
+									}
+									int room = display.right - column->xPos - limit - item.left - display.left; // level-2 1.001: clip at the list's right edge
+									if (room < 0) { // level-2 1.001: as above
+										limit += room; // level-2 1.001: as above
+									}
+									SendMessageA(window, OD_RESTOREDC, 0, (LPARAM)dc); // level-2 1.001: as above
+									int length = wcslen(text); // level-2 1.001: as above
+									Point2D text_dimensions; // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @9976891
+									font->Text_Dimensions(text, &text_dimensions.X, &text_dimensions.Y, 0);
+									while (length && text_dimensions.X > limit) { // level-2 1.001: as above
+										length--; // level-2 1.001: as above
+										text[length] = 0; // level-2 1.001: truncate, then append the ellipsis (1.001 calls wcscat)
+										wcscat(text, L"...");
+										font->Text_Dimensions(text, &text_dimensions.X, &text_dimensions.Y, 0);
+										
+									}
+									OD_Draw_Text(color, font, area, text, wcslen(text), 0, 0, 0, 0); // level-2 1.001: as above
+								} else if (cell->type == CellData::SURFACE) { // level-2 1.001: as above
+									if (cell->surf) { // level-2 1.001: as above
+										int height = cell->surf->Get_Height(); // level-2 1.001: as above
+										int width = cell->surf->Get_Width(); // level-2 1.001: as above
+										Rect image(column->xPos + item.left + display.left, (item.bottom - item.top - height) / 2 + item.top + display.top, width, height); // level-2 1.001: centred in the row
+										SurfaceCache.DrawTrans(image, *AlternateSurface, *cell->surf, DSurface::Build_Hicolor_Pixel(0xff, 0, 0xff)); // level-2 1.001: magenta is clear
+									}
+								} else if (cell->type == CellData::PING) { // level-2 1.001: as above
+									Rect bar(column->xPos + item.left + display.left, item.top + display.top, 32, 12); // level-2 1.001: as above
+									int ping = cell->pingtime; // level-2 1.001: as above
+									int color; // level-2 1.001: as above
+									if (ping < 0) { // level-2 1.001: no ping: a full blue bar
+										color = DSurface::Build_Hicolor_Pixel(0, 0, 0xc0); // level-2 1.001: as above
+										ping = 1000; // level-2 1.001: as above
+									} else if (ping < 300) { // level-2 1.001: as above
+										color = DSurface::Build_Hicolor_Pixel(0, 0xc0, 0); // level-2 1.001: as above
+									} else if (ping < 500) { // level-2 1.001: as above
+										color = DSurface::Build_Hicolor_Pixel(0xc0, 0xc0, 0); // level-2 1.001: as above
+									} else {
+										color = DSurface::Build_Hicolor_Pixel(0xc0, 0, 0); // level-2 1.001: as above
+									}
+									Draw_Progress_Fill(bar, AlternateSurface, color, (ping << 16) / 1000); // level-2 1.001: as above
+								}
+							}
+						}
+						ReleaseDC(window, dc);
+						continue;
+					}
+					{
+						ArrayList<int> * colors = List_Row_Colors(record); // level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @2d0d8f8
+						int color;
+						int value; // level-2 1.001: 1.001 loads the stored colour into a temp, compares it and copies it (0x0cf3; lp5 lead, lp6)
+						if (colors == NULL || !colors->get(value, row) || value == -1) {
+							color = Text_Color;
+						} else {
+							color = value;
+						}
+						if (style & WS_DISABLED) { // level-2 1.001: as above
+							color = Disabled_Text_Color; // level-2 1.001: as above
+						}
+						if (SendMessageA(window, LB_GETSEL, row, 0) > 0) { // level-2 1.001: as above
+							Rect selected(item.left + display.left, item.top + display.top, item.right - item.left, item.bottom - item.top); // level-2 1.001: as above
+							AlternateSurface->Fill_Rect(selected, fill); // level-2 1.001: as above
+						}
+						Rect area(item.left + display.left + 2, item.top + display.top, item.right - item.left, item.bottom - item.top); // level-2 1.001: as above
+						OD_Draw_Text(color, font, area, text, wcslen(text), 0, 0, 0, 0); // level-2 1.001: as above
+					}
+				}
+				ValidateRect(window, &update);
+				if (record->ScrollBar) { // level-2 1.001: as above
+					InvalidateRect(record->ScrollBar, 0, FALSE); // level-2 1.001: as above
+				}
+			}
+			break;
+		}
+
+		case 0x4ef:
+			return((LRESULT)record->ScrollBar); // level-2 1.001: as above
+
+		case WM_VSCROLL: {
+			pass_on = false; // level-2 1.001: as above
+			int top = SendMessageA(record->ScrollBar, SBM_GETPOS, 0, 0); // level-2 1.001: as above
+			if (top != SendMessageA(window, LB_GETTOPINDEX, 0, 0)) { // level-2 1.001: as above
+				SendMessageA(window, LB_SETTOPINDEX, top, 0); // level-2 1.001: as above
+			}
+			break;
+}
+		case LB_DELETESTRING: { // level-2 1.001: STEERING position the delete handler before column insertion.
+			ArrayList<int> * colors = List_Row_Colors(record); // level-2 1.001: as above
+			if (colors && colors->length() > (int)wparam) { // level-2 1.001: as above
+				colors->remove(wparam); // level-2 1.001: as above
+			}
+			ArrayList<int> * selections = List_Selections(record); // level-2 1.001: as above
+			if (selections && selections->length() > (int)wparam) { // level-2 1.001: as above
+				selections->remove(wparam); // level-2 1.001: as above
+			}
+			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
+			if (columns) { // level-2 1.001: as above
+				ColumnData * column = 0; // level-2 1.001: as above
+				for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
+					columns->getPointer(&column, index); // level-2 1.001: as above
+					ArrayList<CellData> &cells = column->cells; // level-2 1.001: STEERING name the cell array used for deletion.
+					cells.remove(wparam); // level-2 1.001: as above
+				}
+			}
+			break;
+}
+		case WM_NCDESTROY:
+		case LB_RESETCONTENT: {
+			delete List_Row_Colors(record); // level-2 1.001: as above
+			delete List_Selections(record); // level-2 1.001: as above
+			List_Row_Colors(record) = 0; // level-2 1.001: as above
+			List_Selections(record) = 0; // level-2 1.001: as above
+			record->Position = 0; // level-2 1.001: as above
+			List_Current(record) = -1; // level-2 1.001: as above
+			ArrayList<ColumnData> * columns = List_Columns(record); // level-2 1.001: as above
+			if (columns) { // level-2 1.001: as above
+				ColumnData * column = 0; // level-2 1.001: as above
+				for (int index = 0; index < columns->length(); index++) { // level-2 1.001: as above
+					columns->getPointer(&column, index); // level-2 1.001: as above
+					column->cells.clear(); // level-2 1.001: as above
+				}
+			}
+			if (message == WM_NCDESTROY) { // level-2 1.001: as above
+				delete columns; // level-2 1.001: as above
+				List_Columns(record) = 0; // level-2 1.001: as above
+				break;
+			}
+			{ HWND owner = GetParent(window);
+SendMessageA(owner, WM_COMMAND, MAKEWPARAM(GetWindowLongA(window, GWL_ID), LBN_SELCHANGE), (LPARAM)window); } // level-2 1.001: as above
+			break;
+		}
+
+
+	}
+
+
+	if (need_scrollbar == 1) { // level-2 1.001: as above
+		if (!record->ScrollBar) { // level-2 1.001: as above
+			record->ScrollBar = (HWND)1; // level-2 1.001: as above
+			GetWindowLongA(window, GWL_ID); // level-2 1.001: the result is not used
+			HWND owner = GetParent(window); // level-2 1.001: as above
+			RECT parent_display; // level-2 1.001: as above
+			Get_Display_Rect(owner, &parent_display); // level-2 1.001: as above
+			RECT list_display; // level-2 1.001: as above
+			Get_Display_Rect(window, &list_display); // level-2 1.001: as above
+			int left = list_display.left - parent_display.left; // level-2 1.001: as above
+			int top = list_display.top - parent_display.top; // level-2 1.001: as above
+			record->ScrollBar = CreateWindowExA(0, "Scrollbar", 0, 0x50010001, left - scrollbar_width + client.right + 1, top + client.top, // level-2 1.001: as above
+				scrollbar_width, list_display.bottom - list_display.top, owner, 0, ProgramInstance, 0); // level-2 1.001: as above
+			record->ScrollWidth = scrollbar_width; // level-2 1.001: as above
+			Subclass_Control(record->ScrollBar, 0); // level-2 1.001: as above
+			WinData * scroll_data = 0; // level-2 1.001: as above
+			Control_Table.getPointer((unsigned int const &)record->ScrollBar, &scroll_data); // level-2 1.001: as above
+			scroll_data->ScrollOwner = window; // level-2 1.001: as above
+			ScrollBarInfo info; // level-2 1.001: as above
+			info.nMax = max_top; // level-2 1.001: as above
+			info.fMask = 5; // level-2 1.001: as above
+			info.nMin = 0; // level-2 1.001: as above
+			info.nPos = record->Position; // level-2 1.001: as above
+			info.cbSize = 0x1c; // level-2 1.001: as above
+			SendMessageA(record->ScrollBar, 0xe9, 0, (LPARAM)&info); // level-2 1.001: as above
+			SetWindowPos(window, 0, 0, 0, list_display.right - list_display.left - scrollbar_width, list_display.bottom - list_display.top, SWP_NOMOVE); // level-2 1.001: as above
+			ShowWindow(record->ScrollBar, SW_SHOW); // level-2 1.001: as above
+			BringWindowToTop(record->ScrollBar); // level-2 1.001: as above
+			InvalidateRect(record->ScrollBar, 0, FALSE); // level-2 1.001: as above
+			UpdateWindow(record->ScrollBar); // level-2 1.001: as above
+			RECT validate; // level-2 1.001: as above
+			validate.left = left; // level-2 1.001: as above
+			validate.top = top; // level-2 1.001: as above
+			validate.right = left + client.right + 1; // level-2 1.001: as above
+			validate.bottom = top + client.bottom + 1; // level-2 1.001: as above
+			ValidateRect(owner, &validate); // level-2 1.001: as above
+		}
+	} else if (need_scrollbar == 0 && record->ScrollBar && !record->SkipCheckPaint) { // level-2 1.001: as above
+		DestroyWindow(record->ScrollBar); // level-2 1.001: as above
+		Restore_List_Child(record->ScrollBar); // level-2 1.001: as above
+		record->ScrollBar = 0; // level-2 1.001: as above
+		record->ScrollWidth = 0; // level-2 1.001: as above
+		SetWindowPos(window, 0, 0, 0, client.right - client.left + Border_Width + scrollbar_width + 1, client.bottom - client.top + 2 * Border_Width, SWP_NOMOVE); // level-2 1.001: as above
+		HWND owner = GetParent(window); // level-2 1.001: as above
+		RECT parent_display; // level-2 1.001: as above
+		Get_Display_Rect(owner, &parent_display); // level-2 1.001: as above
+		RECT validate;
+int base_x = display.left - parent_display.left;
+int base_y = display.top - parent_display.top;
+validate.left = base_x - 1;
+validate.top = base_y - 1;
+validate.right = base_x + client.right + scrollbar_width;
+validate.bottom = base_y + client.bottom + 1;
+ValidateRect(owner, &validate); // level-2 1.001: as above
+	}
+
+	if (pass_on) { // level-2 1.001: as above
+		result = CallWindowProcA(proc, window, message, wparam, lparam); // level-2 1.001: as above
+	}
+	if (message == WM_NCDESTROY) { // level-2 1.001: as above
+		delete List_Row_Colors(record); // level-2 1.001: (already freed by the case above)
+		delete List_Selections(record); // level-2 1.001: as above
+	}
+	return(result); // level-2 1.001: as above
+}
 
 LRESULT __stdcall Group_Box_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: as above
 {
@@ -12200,3 +12355,5 @@ template<> inline Dictionary<unsigned int, OwnerDraw::WinData>::~Dictionary()
     }
     delete [] table;
 }
+
+// Dictionary input 45d4c80353b73f907aca34cdaa21c902ee3d71e90c2fe95f5428af51594552dc

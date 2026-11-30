@@ -957,8 +957,8 @@ bool XSurface::Fill_Rect_Trans(Rect const & rect, RGBClass const & color, unsign
 /// <returns>bool; Was the ellipse drawn?</returns>
 bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, int color)
 {
-	// level-2: adopted from meastes_redalert2-decomp src/xsurface.cpp @9976891 (885dbc0 body); the two vertical-extreme
-	// tests are written out (opents TibSun code/xsurface.cpp form). Gives the 1.001 frame 0x38 (P form 0x44).
+	// level-2: adopted from meastes src/xsurface.cpp @4ced910 (lane O158 body, verbatim): the 1.001 size 1478 and frame 0x38,
+	// 7 of 7 calls; behaviour equal to 1.001 in 1024 emulated cases (agent mst10, eq1 emu.py mixed + boundary).
 	int pitch = Stride() >> 1;
 	Point2D pt;
 
@@ -966,13 +966,17 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	 * Plot the bottom and top points of the ellipse if they are visible.
 	 */
 	int bottom = point.Y + rady;
-	if (point.X >= cliprect.X && point.X < cliprect.X + cliprect.Width && bottom >= cliprect.Y && bottom < cliprect.Y + cliprect.Height) {
-		Put_Pixel(Point2D(point.X, bottom), color);
+	if (cliprect.Is_Point_Within(Point2D(point.X, bottom))) {
+		pt.X = point.X;
+		pt.Y = bottom;
+		Put_Pixel(pt, color);
 	}
 
 	int top = point.Y - rady;
-	if (point.X >= cliprect.X && point.X < cliprect.X + cliprect.Width && top >= cliprect.Y && top < cliprect.Y + cliprect.Height) {
-		Put_Pixel(Point2D(point.X, top), color);
+	if (cliprect.Is_Point_Within(Point2D(point.X, top))) {
+		pt.X = point.X;
+		pt.Y = top;
+		Put_Pixel(pt, color);
 	}
 
 	int radx_squared = radx * radx;
@@ -985,13 +989,11 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 
 	short * buffer = (short *)Lock();
 
-	int bottom_offset = pitch * bottom;
-	int top_offset = pitch * top;
 	int x = 0;
-	short * bottom_right = &buffer[bottom_offset + point.X + x];
-	short * top_left = &buffer[top_offset - x + point.X];
-	short * top_right = &buffer[top_offset + point.X + x];
-	short * bottom_left = &buffer[bottom_offset - x + point.X];
+	short * bottom_right = &buffer[pitch * bottom + point.X + x];
+	short * top_left = &buffer[pitch * top - x + point.X];
+	short * top_right = &buffer[pitch * top + point.X + x];
+	short * bottom_left = &buffer[pitch * bottom - x + point.X];
 
 	while (true) {
 		decision += rady_squared + xterm;
@@ -1058,34 +1060,35 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	pt.X = radx;
 	int steep_decision = rady_squared / 4 - product;
 
-	bottom_offset = pitch * (point.Y + pt.Y);
-	top_offset = pitch * (point.Y - pt.Y);
-	xleft = point.X - radx;
+	int bottom_offset = pitch * (point.Y + pt.Y);
+	int top_offset = pitch * (point.Y - pt.Y);
 	bottom_right = &buffer[bottom_offset + point.X + pt.X];
-	top_left = &buffer[top_offset - pt.X + point.X];
 	top_right = &buffer[top_offset + point.X + pt.X];
-	xright = point.X + radx;
+	top_left = &buffer[top_offset - pt.X + point.X];
 	bottom_left = &buffer[bottom_offset - pt.X + point.X];
 
 	while (true) {
 		steep_decision += radx_squared + yterm;
+		// level-2 1.001: STEERING the row step is written into both arms (diagonal pitch -+ 1 in the decision arm, pitch in the
+		// else arm). 1.001 has the one-pixel steps in the arm and the row step after the join; that text gives pitch ebp here
+		// (isd 356 -> 420, size +16). Statement order of the arm found by meastes' random draws (search, not evidence).
 		if (steep_decision >= 0) {
+			bottom_right += pitch - 1;
+			top_left -= pitch - 1;
+			xleft++;
+			xright--;
+			bottom_left += pitch + 1;
+			top_right -= pitch + 1;
 			xterm -= 2 * rady_squared;
 			steep_decision -= xterm;
-			bottom_right--;
-			xright--;
-			top_left++;
-			xleft++;
-			top_right--;
-			bottom_left++;
+		} else {
+			bottom_right += pitch;
+			top_left -= pitch;
+			top_right -= pitch;
+			bottom_left += pitch;
 		}
 		yterm += 2 * radx_squared;
 		pt.Y++;
-
-		bottom_right += pitch;
-		top_left -= pitch;
-		top_right -= pitch;
-		bottom_left += pitch;
 
 		if (yterm > xterm) {
 			break;
