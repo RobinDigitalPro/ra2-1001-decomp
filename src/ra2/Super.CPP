@@ -1098,35 +1098,35 @@ void SuperClass::Set_Animation(CoordStruct coord)
 
 
 
-bool SuperClass::Grant(bool onetime, bool announce, bool onhold)
-{
-    if (!IsPresent) {
-        IsPresent = true;
-        IsOneTime = onetime;
-        State.Flag3C = false;
-        UIName = Class->UIName;
-        bool ready = false;
-        Suspend(false);
-        if (Class->ShowTimer && !House->Class->IsMultiplayPassive) {
-            SuperShowTimers.Add(this);
-        }
-        if (Class->IsPowered) {
-            ReadinessFrame = -1;
-            Control = Class->RechargeTime;
-            Control.Stop();
-        } else {
-            ready = Recharge(false);
-        }
-        if (onhold) {
-            Suspend(true);
-        }
-        if (IsOneTime) {
-            Forced_Charge(announce);
-        }
-        return ready;
-    }
-    return false;
-}
+// level-2 1.001: REMOVED SuperClass::Grant - no 1.001 counterpart (every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool SuperClass::Remove()
 {
@@ -1146,55 +1146,55 @@ void SuperClass::Set_Ready(bool ready)
 
 
 
-bool SuperClass::Discharge(bool player, CellStruct const & cell)
-{
-    if (Class->IsToggle) {
-        if (House->Is_Human_Player()) {
-            if (CameoState == 2) {
-                CameoState = 1;
-                Control = (int)(Class->RechargeTime - Control / Rule->ToggleRate);
-                return false;
-            }
-            if (CameoState != 1) {
-                return false;
-            }
-            CameoState = 2;
-            Control = (int)((Class->RechargeTime - Control) * Rule->ToggleRate);
-        } else if (House->Flag142) {
-            return false;
-        }
-        Place(cell, player);
-        return false;
-    }
+// level-2 1.001: REMOVED SuperClass::Discharge - no 1.001 counterpart (every 1.001 function of this range is claimed); no caller
 
-    if (!(Control.Is_Active() && IsPresent && IsReady) && !Class->FlagE1) {
-        return false;
-    }
-    if (Class->Type == SUPER_LIGHTNING_STORM && Func_51F170()) {
-        if (player) {
-            LightningStormClass::Print_Message();
-        }
-        return false;
-    }
-    Place(cell, player);
-    if (!Class->FlagE1) {
-        IsReady = false;
-    }
-    if (IsOneTime) {
-        IsOneTime = false;
-        return Remove();
-    }
-    if (Class->IsPowered) {
-        ReadinessFrame = -1;
-        Control = Class->RechargeTime;
-        Control.Stop();
-        return false;
-    }
-    if (!Class->FlagE0 && !Class->FlagE1) {
-        Recharge(false);
-    }
-    return false;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool SuperClass::AI(bool player)
 {

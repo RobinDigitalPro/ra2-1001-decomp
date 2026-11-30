@@ -160,131 +160,131 @@ int BitText::Print_Fade(BitFont * font, Surface * surface, wchar_t const * text,
 
 // 0x432350: prints text wrapped at width (0 = no wrapping) and aligned (flags 1 = centre,
 // 2 = right); stops below maxheight (0 = none).
-bool BitText::Print_Wrapped(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int width, int maxheight, int flags, int fadecount, int fadelen)
-{
-    if (font == NULL || text == NULL) {
-        return false;
-    }
-    font->Lock(surface);
-    font->Set_Tab_Origin(x);
+// level-2 1.001: REMOVED BitText::Print_Wrapped - no 1.001 counterpart (every 1.001 function of this range is claimed); its only callers are removed with it
 
-    unsigned short color = font->Color;
-    wchar_t prev = 0;
-    int linewidth = 0;
-    int chars = 0;
-    int height = 0;
-    int spacewidth = 0;
-    wchar_t const * space = NULL;
-    int printed = 0;
-    wchar_t const * start = text;
 
-    wchar_t c = *text;
-    while (c) {
-        switch (c) {
-            case '\n':
-            case '\r':
-                if (prev != '\r') {
-                    PRINT_LINE();
-                    linewidth = 0;
-                    chars = 0;
-                    height += font->LineHeight;
-                    if (maxheight && height >= maxheight) {
-                        font->Unlock(surface);
-                        return true;
-                    }
-                    y += font->LineHeight;
-                }
-                start++;
-                break;
 
-            case '\t':
-                linewidth += font->TabWidth;
-                linewidth -= linewidth % font->TabWidth;
-                break;
 
-            case ' ':
-                spacewidth = linewidth;
-                space = text;
-                // fall through
 
-            default:
-            {
-                unsigned char const * data = font->Get_Char_Data(c);
-                if (data == NULL) {
-                    data = font->Get_Char_Data('?');
-                    if (data == NULL) {
-                        break;
-                    }
-                }
-                chars++;
-                int w = font->Spacing + *data;
-                linewidth += w;
-                if (width && linewidth > width) {
-                    if (space) {
-                        if (chars > 1) {
-                            linewidth = spacewidth;
-                            text = space;
-                        }
-                    } else if (chars > 1) {
-                        linewidth -= w;
-                        text--;
-                    }
-                    PRINT_LINE();
-                    if (text == space) {
-                        space = NULL;
-                        start++;
-                    }
-                    linewidth = 0;
-                    chars = 0;
-                    height += font->LineHeight;
-                    if (maxheight && height >= maxheight) {
-                        font->Unlock(surface);
-                        return true;
-                    }
-                    y += font->LineHeight;
-                }
-                break;
-            }
-        }
-        prev = c;
-        c = *++text;
-    }
 
-    PRINT_LINE();
-    font->Unlock(surface);
-    return true;
-}
 
-// 0x4329c0: prints the text a pixel down and right in the background colour, then normally.
-bool BitText::Print_Shadow(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int width, int maxheight, int flags, int fadecount, int fadelen)
-{
-    if (font == NULL) {
-        return false;
-    }
-    font->Set_Tab_Origin(x);
-    unsigned short old = font->Set_Color(font->Background);
-    Print_Wrapped(font, surface, text, x + 1, y + 1, width, maxheight, flags, fadecount, fadelen);
-    font->Set_Color(old);
-    return Print_Wrapped(font, surface, text, x, y, width, maxheight, flags, fadecount, fadelen);
-}
 
-// 0x432a70
-bool BitText::Print_Wrapped_Bold(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int width, int maxheight, int flags, int fadecount, int fadelen)
-{
-    if (font == NULL) {
-        return false;
-    }
-    font->Set_Tab_Origin(x);
-    if (font->IsBold) {
-        font->Spacing = 2;
-        Print_Wrapped(font, surface, text, x, y, width, maxheight, flags, fadecount, fadelen);
-        x++;
-        bool result = Print_Wrapped(font, surface, text, x, y, width, maxheight, flags, fadecount, fadelen);
-        font->Spacing = 1;
-        return result;
-    }
-    return Print_Wrapped(font, surface, text, x, y, width, maxheight, flags, fadecount, fadelen);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED BitText::Print_Shadow - twin of the claim ?Draw_Shadow@BitText@@QAE_NPAVBitFont@@PAVSurface@@PBGHHHHHHH@Z at 0x329c0 (src/m85/src/bittext.cpp); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED BitText::Print_Wrapped_Bold - twin of the claim ?Draw_Bold@BitText@@QAE_NPAVBitFont@@PAVSurface@@PBGHHHHHHH@Z at 0x32a70 (src/m85/src/bittext.cpp); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x432b50
 void BitText::Load_Font()

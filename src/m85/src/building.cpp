@@ -12239,87 +12239,87 @@ void BuildingClass::Debug_Dump(MonoClass * mono) const
  * HISTORY:                                                                                    *
  *   07/29/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void BuildingClass::Charging_AI(void)
-{
-	if (PrimaryWeapon != NULL && PrimaryWeapon->IsElectric && BState != BSTATE_CONSTRUCTION) {
-		if (TarCom != NULL && House->Power_Fraction() >= 1 && IsOn) {
-			if (!IsCharged) {
-				if (IsCharging) {
-					BuildingStage.Graphic_Logic();
-//					if (stagechange) {
-						if (BuildingStage.Fetch_Stage() >= (Anims[BANIM_TURRET] != NULL ? Anims[BANIM_TURRET]->Class->LoopEnd : 12)) {
-							IsCharged = true;
-							IsCharging = false;
-							Set_Rate(0);
-							BuildingStage.Set_Rate(0);
-						}
-//					}
-				} else if (!Arm) {
-					if (Can_Fire(TarCom, 0) < FIRE_ILLEGAL || Can_Fire(TarCom, 1) < FIRE_ILLEGAL) {
-						Charge_Turret();
-						Sound_Effect(Rule->TeslaCharge, PositionCoord); // RA2: no TurretChargeAnimRate (not in RA2's layout)
-					}
-					return;
-				}
-			}
-		} else {
-			if (IsCharging || IsCharged) {
-				Discharge_Turret();
-			}
-		}
-	}
-}
+// level-2 1.001: REMOVED BuildingClass::Charging_AI - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
 
-/// <summary>
-/// Fetches the extra damage this building deals when it is destroyed.
-/// Any tiberium sitting in the building's storage adds to the blast, which is why a full
-/// refinery makes such a spectacular wreck.
-/// </summary>
-/// <returns>Returns with the collateral damage to inflict on the surroundings.</returns>
-int BuildingClass::Get_Collateral_Damage(void) const
-{
-	int damage = 0;
-
-	if (Storage.Get_Total_Amount() > 0) {
-		for (int i = 0; i < Tiberiums.Count(); i++) {
-			damage += Storage.Get_Amount(i) * Tiberiums[i]->Power;
-		}
-	}
-	damage += BASECLASS::Get_Collateral_Damage();
-
-	return(damage);
-}
 
 
-/// <summary>
-/// Starts this building's turret charging up.
-/// A building with a charge up weapon plays its turret animation while the charge builds,
-/// which is what warns everyone nearby that the obelisk is about to fire. The request is
-/// ignored if the turret is already charged.
-/// </summary>
-void BuildingClass::Charge_Turret(void)
-{
-	if (!IsCharged) {
-		Begin_Anim(BANIM_TURRET, HealthRatio <= Rule->ConditionYellow);
-		BuildingStage.Set_Stage(Anims[BANIM_TURRET]->Class->Start);
-		Set_Turret_Frame();
-		IsCharging = true;
-	} // RA2: no IsTurretAnimExclusive (not in RA2's layout)
-}
 
 
-/// <summary>
-/// Dumps whatever charge this building's turret was holding.
-/// This routine is called once the charged weapon has fired, or when the charge up must
-/// be abandoned. Buildings whose turret animation locks out the active animation have
-/// that animation started up again here.
-/// </summary>
-void BuildingClass::Discharge_Turret(void)
-{
-	IsCharging = false;
-	IsCharged = false;
-	BuildingStage.Set_Stage(0);
-	BuildingStage.Set_Rate(0);
-} // RA2: no IsTurretAnimExclusive (not in RA2's layout)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED BuildingClass::Get_Collateral_Damage - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED BuildingClass::Charge_Turret - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED BuildingClass::Discharge_Turret - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
 

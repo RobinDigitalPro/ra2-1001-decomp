@@ -127,25 +127,25 @@ int __stdcall Campaign_End_Score_Dialog_Proc(HWND window, UINT message, WPARAM w
 
 
 
-/// <summary>
-/// Formats a duration as hours, minutes and seconds.
-/// The hours are capped at 99, so the longest time shown is 99:59:59.
-/// </summary>
-/// <param name="buffer">Receives the text; nothing is done when it is NULL.</param>
-/// <param name="time">The duration in seconds.</param>
-void __fastcall Campaign_Score_Format_Time(wchar_t * buffer, int time) // RA2: 0x00465C20
-{
-	if (buffer != NULL) { // RA2: the caller may pass no buffer
-		if (time / 3600 > 99) { // RA2: more than 99 hours
-			time = 359999; // RA2: 99:59:59
-		}
-		int hours = time / 3600; // RA2: as above
-		time -= hours * 3600; // RA2: as above
-		int minutes = time / 60; // RA2: as above
-		time -= minutes * 60; // RA2: as above
-		swprintf(buffer, StringTable::LoadString("TXT_TIME_FORMAT_HOURS", NULL, "C:\\RA2\\CampScor.cpp", 102), hours, minutes, time); // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Campaign_Score_Format_Time - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -199,42 +199,42 @@ inline void __fastcall Campaign_Score_Reset_Ready(int count) // RA2: 0x00465F50
 }
 
 
-/// <summary>
-/// Tells whether every row is ready.
-/// </summary>
-/// <returns>bool; true when all eight rows are ready.</returns>
-bool Campaign_Score_All_Ready(void) // RA2: 0x00465F80
-{
-	int index;
-	for (index = 0; index < 8; index++) { // RA2: as above
-		if (!ScoreReady[index]) { // RA2: as above
-			break; // RA2: as above
-		}
-	}
-	return index == 8; // RA2: as above
-}
+// level-2 1.001: REMOVED Campaign_Score_All_Ready - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
 
-/// <summary>
-/// Sets whether a row is ready.
-/// </summary>
-/// <param name="index">The row.</param>
-/// <param name="ready">Whether the row is ready for the next map.</param>
-void __fastcall Campaign_Score_Set_Ready(int index, bool ready) // RA2: 0x00465FA0
-{
-	ScoreReady[index] = ready; // RA2: as above
-}
 
 
-/// <summary>
-/// Tells whether a row is ready.
-/// </summary>
-/// <param name="index">The row.</param>
-/// <returns>bool; true when the row is ready for the next map.</returns>
-bool __fastcall Campaign_Score_Is_Ready(int index) // RA2: 0x00465FB0
-{
-	return ScoreReady[index]; // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Campaign_Score_Set_Ready - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Campaign_Score_Is_Ready - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -291,160 +291,160 @@ inline void __fastcall Campaign_End_Score_Set_Number(HWND dialog, int id, int va
 }
 
 
-/// <summary>
-/// Formats a duration as hours, minutes and seconds.
-/// This is the end screen's own copy of Campaign_Score_Format_Time.
-/// </summary>
-/// <param name="buffer">Receives the text; nothing is done when it is NULL.</param>
-/// <param name="time">The duration in seconds.</param>
-void __fastcall Campaign_End_Score_Format_Time(wchar_t * buffer, int time) // RA2: 0x00467290
-{
-	if (buffer != NULL) { // RA2: as above
-		if (time / 3600 > 99) { // RA2: as above
-			time = 359999; // RA2: as above
-		}
-		int hours = time / 3600; // RA2: as above
-		time -= hours * 3600; // RA2: as above
-		int minutes = time / 60; // RA2: as above
-		time -= minutes * 60; // RA2: as above
-		swprintf(buffer, StringTable::LoadString("TXT_TIME_FORMAT_HOURS", NULL, "C:\\RA2\\CampScor.cpp", 700), hours, minutes, time); // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Campaign_End_Score_Format_Time - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
 
-/// <summary>
-/// Message handler of the end screen dialog of a campaign.
-/// Fills the screen once the dialog is up (the campaign, difficulty, time, a row per player and the
-/// two best players on the podium) and ends the dialog when the continue button is pressed.
-/// </summary>
-/// <param name="window">The dialog.</param>
-/// <param name="message">The message.</param>
-/// <param name="wparam">The message's first parameter.</param>
-/// <param name="lparam">The message's second parameter.</param>
-/// <returns>int; 0 unless the common dialog handler handled the message.</returns>
-int __stdcall Campaign_End_Score_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00467330
-{
-	int rc = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: the common owner draw handling comes first
-	if (rc != 0) { // RA2: as above
-		return rc; // RA2: as above
-	}
 
-	int * done = (int *)GetWindowLong(window, DWL_USER); // RA2: the flag that ends the dialog
-	switch (message) { // RA2: as above
-		case WM_PAINT: // RA2: 0x0F
-			Dialog_On_WM_PAINT(window); // RA2: as above
-			Slide_Pending_Dialog(window); // RA2: as above
-			break;
 
-		case WM_INITDIALOG: // RA2: 0x110
-		{
-			HWND item;
-			wchar_t text[32]; // RA2: as above
-			text[0] = 0; // RA2: as above
-			item = GetDlgItem(window, CAMPSCORE_NAME); // RA2: as above
-			SendMessage(item, CAMPSCORE_SET_TEXT, 0, (LPARAM)EndScoreName); // RA2: as above
-			swprintf(text, StringTable::LoadString("GUI:CampaignLabel", NULL, "C:\\RA2\\CampScor.cpp", 722), EndScoreCampaign); // RA2: as above
-			item = GetDlgItem(window, CAMPSCORE_END_CAMPAIGN); // RA2: as above
-			SendMessage(item, CAMPSCORE_SET_TEXT, 0, (LPARAM)text); // RA2: as above
-			if (EndScoreDifficulty == 0) { // RA2: as above
-				swprintf(text, StringTable::LoadString("GUI:DifficultyString", NULL, "C:\\RA2\\CampScor.cpp", 726), StringTable::LoadString("TXT_DIFFICULTY_EASY", NULL, "C:\\RA2\\CampScor.cpp", 726)); // RA2: as above
-			} else if (EndScoreDifficulty == 1) { // RA2: as above
-				swprintf(text, StringTable::LoadString("GUI:DifficultyString", NULL, "C:\\RA2\\CampScor.cpp", 728), StringTable::LoadString("TXT_DIFFICULTY_MEDIUM", NULL, "C:\\RA2\\CampScor.cpp", 728)); // RA2: as above
-			} else if (EndScoreDifficulty == 2) { // RA2: as above
-				swprintf(text, StringTable::LoadString("GUI:DifficultyString", NULL, "C:\\RA2\\CampScor.cpp", 730), StringTable::LoadString("TXT_DIFFICULTY_BRUTAL", NULL, "C:\\RA2\\CampScor.cpp", 730)); // RA2: as above
-			} else { // RA2: as above
-				swprintf(text, StringTable::LoadString("GUI:Blank", NULL, "C:\\RA2\\CampScor.cpp", 732)); // RA2: as above
-			}
-			item = GetDlgItem(window, CAMPSCORE_DIFFICULTY); // RA2: as above
-			SendMessage(item, CAMPSCORE_SET_TEXT, 0, (LPARAM)text); // RA2: as above
-			Campaign_End_Score_Format_Time(text, EndScoreTime / 60); // RA2: as above
-			item = GetDlgItem(window, CAMPSCORE_TIME); // RA2: as above
-			SendMessage(item, CAMPSCORE_SET_TEXT, 0, (LPARAM)text); // RA2: as above
-			for (int row = 0; row < EndScoreCount; row++) { // RA2: as above
-				ColorScheme * scheme = ColorSchemes[EndScores[row]->Scheme]; // RA2: as above
-				RGBClass color = scheme->HSV; // RA2: HSVClass converts to RGBClass
-				unsigned long rgb = color.Get_Red() | (color.Get_Green() << 8) | (color.Get_Blue() << 16); // RA2: a COLORREF
-				int id = CampScoreControls[row][0]; // RA2: the name
-				wchar_t const * name = EndScores[row]->Name; // RA2: as above
-				item = GetDlgItem(window, id); // RA2: as above
-				SendMessage(item, CAMPSCORE_SET_TEXT, 0, (LPARAM)name); // RA2: as above
-				item = GetDlgItem(window, id); // RA2: as above
-				SendMessage(item, CAMPSCORE_SET_COLOR, 0, rgb); // RA2: as above
-				id = CampScoreControls[row][1]; // RA2: the kills
-				Campaign_End_Score_Set_Number(window, id, EndScores[row]->Kills[0]); // RA2: as above
-				item = GetDlgItem(window, id); // RA2: as above
-				SendMessage(item, CAMPSCORE_SET_COLOR, 0, rgb); // RA2: as above
-				id = CampScoreControls[row][2]; // RA2: the losses
-				Campaign_End_Score_Set_Number(window, id, EndScores[row]->Lost[0]); // RA2: as above
-				item = GetDlgItem(window, id); // RA2: as above
-				SendMessage(item, CAMPSCORE_SET_COLOR, 0, rgb); // RA2: as above
-				id = CampScoreControls[row][3]; // RA2: the buildings built
-				Campaign_End_Score_Set_Number(window, id, EndScores[row]->Built[0]); // RA2: as above
-				item = GetDlgItem(window, id); // RA2: as above
-				SendMessage(item, CAMPSCORE_SET_COLOR, 0, rgb); // RA2: as above
-				id = CampScoreControls[row][4]; // RA2: the score
-				Campaign_End_Score_Set_Number(window, id, EndScores[row]->Score[0]); // RA2: as above
-				item = GetDlgItem(window, id); // RA2: as above
-				SendMessage(item, CAMPSCORE_SET_COLOR, 0, rgb); // RA2: as above
-				if (row == 0) { // RA2: the winner on the podium
-					name = EndScores[0]->Name; // RA2: as above
-					item = GetDlgItem(window, CAMPSCORE_FIRST_NAME); // RA2: as above
-					SendMessage(item, CAMPSCORE_SET_TEXT, 0, (LPARAM)name); // RA2: as above
-					item = GetDlgItem(window, CAMPSCORE_FIRST_NAME); // RA2: as above
-					SendMessage(item, CAMPSCORE_SET_COLOR, 0, rgb); // RA2: as above
-					swprintf(text, L"%d", EndScores[0]->Score[0]); // RA2: as above
-					item = GetDlgItem(window, CAMPSCORE_FIRST_SCORE); // RA2: as above
-					SendMessage(item, CAMPSCORE_SET_TEXT, 0, (LPARAM)text); // RA2: as above
-					item = GetDlgItem(window, CAMPSCORE_FIRST_SCORE); // RA2: as above
-					SendMessage(item, CAMPSCORE_SET_COLOR, 0, rgb); // RA2: as above
-				} else if (row == 1) { // RA2: the second place
-					name = EndScores[1]->Name; // RA2: as above
-					item = GetDlgItem(window, CAMPSCORE_SECOND_NAME); // RA2: as above
-					SendMessage(item, CAMPSCORE_SET_TEXT, 0, (LPARAM)name); // RA2: as above
-					item = GetDlgItem(window, CAMPSCORE_SECOND_NAME); // RA2: as above
-					SendMessage(item, CAMPSCORE_SET_COLOR, 0, rgb); // RA2: as above
-					swprintf(text, L"%d", EndScores[1]->Score[0]); // RA2: as above
-					item = GetDlgItem(window, CAMPSCORE_SECOND_SCORE); // RA2: as above
-					SendMessage(item, CAMPSCORE_SET_TEXT, 0, (LPARAM)text); // RA2: as above
-					item = GetDlgItem(window, CAMPSCORE_SECOND_SCORE); // RA2: as above
-					SendMessage(item, CAMPSCORE_SET_COLOR, 0, rgb); // RA2: as above
-				}
-			}
-			break;
-		}
 
-		case WM_COMMAND: // RA2: 0x111
-			if ((unsigned short)wparam == CAMPSCORE_CONTINUE) { // RA2: as above
-				*done = 1; // RA2: as above
-				break;
-			}
-			break;
 
-		case WM_USER + 0x97: // RA2: 0x497, sent to the dialog once it is up
-		{
-			HWND item = GetDlgItem(window, CAMPSCORE_END_ANIM); // RA2: as above
-			PostMessage(item, WM_USER + 0xD7, 0, (LPARAM)window); // RA2: as above
-		}
-			break;
 
-		case WM_USER + 0xD8: // RA2: 0x4D8
-			if (wparam == 0) { // RA2: as above
-				SendDlgItemMessage(window, CAMPSCORE_END_ANIM, WM_USER + 0xD5, wparam, 0x1D); // RA2: as above
-			}
-			break;
 
-		case WM_USER + 0xEC: // RA2: 0x4EC
-			SendDlgItemMessage(window, CAMPSCORE_END_ANIM, WM_USER + 0xD3, 0, 0); // RA2: as above
-			break;
 
-		case WM_USER + 0xED: // RA2: 0x4ED, the dialog is closing
-			Darken_Surface(NULL, true); // RA2: as above
-			ShowWindow(window, SW_HIDE); // RA2: as above
-			OwnerDraw::Set_Paint_Disabled(window, 1); // RA2: as above
-			break;
-	}
-	return(0); // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Campaign_End_Score_Dialog_Proc - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // level-2 1.001: LINK (merge2 2026-11-29) dead second copy removed: Campaign_End_Score_Sort = ?Sort_Scores@CampaignEndScoreClass@@SIXXZ in src/ra2/CampScor.cpp (claimed 0x67630); nothing references this copy

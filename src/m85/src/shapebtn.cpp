@@ -226,7 +226,7 @@ bool ShapeButtonClass::Is_Flashing(void) // RA2: flashing while a flash period i
 }
 
 
-bool ShapeButtonClass::Is_Flash_On(void) // RA2: lit in this flash period
-{
-	return(IsFlashOn);
-}
+// level-2 1.001: REMOVED ShapeButtonClass::Is_Flash_On - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+

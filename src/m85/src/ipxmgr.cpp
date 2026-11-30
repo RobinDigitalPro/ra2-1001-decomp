@@ -769,24 +769,24 @@ int IPXManagerClass::Connection_Index(int id)
 	return CONNECTION_NONE; // RA2: RA2's form, as in YR's body; TibSun's form does not match
 }
 
-int IPXManagerClass::Index_Of_Connection(IPXConnClass * connection) // RA2: 0x005257B0 vtable slot 19
-{
-	for (int i = 0; i < NumConnections; i++) { // RA2: as above
-		if (Connection[i] == connection) { // RA2: as above
-			return i; // RA2: as above
-		}
-	}
-	if (connection == MulticastChannel) { // RA2: as above
-		return -4; // RA2: as above
-	}
-	if (connection == LobbyChannel) { // RA2: as above
-		return -3; // RA2: as above
-	}
-	if (connection == GlobalChannel) { // RA2: as above
-		return -2; // RA2: as above
-	}
-	return -1; // RA2: as above
-}
+// level-2 1.001: REMOVED IPXManagerClass::Index_Of_Connection - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -866,20 +866,20 @@ int IPXManagerClass::Send_Global_Message(void *buf, int buflen,
 
 
 
-int IPXManagerClass::Send_Global_Message_To_Player(void *buf, int buflen, int ack_req, int id) // RA2: 0x005258B0
-{
-	int count = Session.Players.Count(); // RA2: as above
-	if (count && Session.Players[0]->Player.ID == id) { // RA2: as above
-		return(0); // RA2: as above
-	}
-	for (int i = 1; i < count; i++) { // RA2: as above
-		if (Session.Players[i]->Player.ID == id) { // RA2: as above
-			IPXAddressClass address = Session.Players[i]->Address; // RA2: as above
-			return Send_Global_Message(buf, buflen, ack_req, &address); // level-2 1.001: no port/packet ID
-		}
-	}
-	return(0); // RA2: as above
-}
+// level-2 1.001: REMOVED IPXManagerClass::Send_Global_Message_To_Player - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 int IPXManagerClass::Send_Global_Message_To_Name(void *buf, int buflen, int ack_req, wchar_t const *name) // RA2: 0x005259A0

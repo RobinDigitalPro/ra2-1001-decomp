@@ -1750,12 +1750,12 @@ bool Get_Savefile_Info(char const * name, SaveVersionInfo * info)
  * HISTORY:                                                                *
  *   09/29/1995 BRR : Created.                                             *
  *=========================================================================*/
-/// <summary>
-/// RA2
-/// </summary>
-void Unused_Saveload_Stub(void) // RA2: at 0x658040, empty and unreferenced (name chosen here)
-{
-}
+// level-2 1.001: REMOVED Unused_Saveload_Stub - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
 
 
 /***************************************************************************
@@ -1773,8 +1773,8 @@ void Unused_Saveload_Stub(void) // RA2: at 0x658040, empty and unreferenced (nam
  * HISTORY:                                                                *
  *   10/30/1995 BRR : Created.                                             *
  *=========================================================================*/
-void MPlayer_Save_Message(void)
-{
-	//char *txt = Text_String(
-}
+// level-2 1.001: REMOVED MPlayer_Save_Message - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
 

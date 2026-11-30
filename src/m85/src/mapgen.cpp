@@ -10598,77 +10598,77 @@ double MapGeneratorClass::Get_Tile_Patch_Score(const Cell & cell1, const Cell & 
 }
 
 
-/// <summary>
-/// Sets up one of the map generation sliders.
-/// This routine is used by Set_Settings to point a slider at the span of values its setting
-/// is permitted to take. A setting with nothing left to choose between is shown disabled
-/// rather than hidden, so the dialog keeps its shape.
-/// </summary>
-/// <param name="handle">The slider control to set up.</param>
-/// <param name="min">The lowest value the slider may be dragged to.</param>
-/// <param name="max">The highest value the slider may be dragged to.</param>
-/// <param name="position">Where the thumb should sit.</param>
-/// <param name="enable">Should the player be allowed to move this slider?</param>
-void MapSeedClass::Set_Scroll_Bar(HWND handle, unsigned int min, unsigned int max, int position, bool enable)
-{
-	if (max <= min) {
-		EnableWindow(handle, FALSE);
-		Slider_SetRange(handle, 0, 100);
-		Slider_SetPos(handle, position);
-	} else {
-		EnableWindow(handle, enable);
-		Slider_SetRange(handle, min, max);
-		Slider_SetPos(handle, position);
-	}
-}
+// level-2 1.001: REMOVED MapSeedClass::Set_Scroll_Bar - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
 
-/// <summary>
-/// Sets up one of the map generation checkboxes.
-/// This routine is the companion of Set_Scroll_Bar, and is used by Set_Settings to show a
-/// setting the dialog offers as a simple yes or no. A setting the player is not allowed to
-/// touch is shown disabled rather than hidden, so the dialog keeps its shape.
-/// </summary>
-/// <param name="handle">The checkbox control to set up.</param>
-/// <param name="state">Should the box be shown checked?</param>
-/// <param name="enable">Should the player be allowed to change this setting?</param>
-void MapSeedClass::Set_Checkbox(HWND handle, bool state, bool enable)
-{
-	Button_SetCheck(handle, state != 0);
-	Button_Enable(handle, enable);
-}
 
 
-/// <summary>
-/// Forces a setting back within its legal range.
-/// This routine is used to hold a single map generation setting to the limits imposed upon
-/// it. A setting that is already legal is left exactly as it is.
-/// </summary>
-/// <param name="setting">The setting to police. It is only written when found out of range.</param>
-/// <param name="min">The lowest legal value.</param>
-/// <param name="max">The highest legal value.</param>
-/// <param name="use_midpoint">Should an illegal value land in the middle of the range rather
-/// than on the boundary it broke?</param>
-void MapSeedClass::Clamp_Setting(int & setting, int min, int max, bool use_midpoint) const
-{
-	int value = setting;
 
-	if (value > max) {
-		if (use_midpoint) {
-			value = (max + min) >> 1;
-		} else {
-			value = max;
-		}
-		setting = value;
-	} else if (value < min) {
-		if (use_midpoint) {
-			value = (max + min) >> 1;
-		} else {
-			value = min;
-		}
-		setting = value;
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED MapSeedClass::Set_Checkbox - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED MapSeedClass::Clamp_Setting - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -11066,426 +11066,426 @@ double MapGeneratorClass::Get_Ice_Score(const Cell & cell1, const Cell & cell2, 
 }
 
 
-/// <summary>
-/// Draws a wandering "river of ice" polyline of Ice1Set tiles across the map.
-/// Each step perturbs the heading and length, occasionally recurses to spawn a
-/// branch, and finally scatters ice-edge variants via Seed_Ice. This is the
-/// arctic sibling of Seed_River.
-/// </summary>
-/// <param name="cell">Seed cell, or Cell(0, 0) to pick a random edge seed.</param>
-/// <param name="start_angle">Initial heading angle in radians (used when cell is given).</param>
-/// <returns>True if enough ice was painted, false otherwise.</returns>
-bool MapGeneratorClass::Seed_Arctic_River(const Cell & cell, double start_angle)
-{
-	bool success = true;
-
-	Cell seed_cell;
-	double angle;
-
-	if (cell == Cell(0, 0)) {
-		Cell corner(1, Map.PlayRect.Width);
-		Cell far_corner = corner + Cell(Map.PlayRect.Width, -Map.PlayRect.Width) + Cell(Map.PlayRect.Height, Map.PlayRect.Height) + Cell(-2, 0);
-
-		int dir4 = (int)Pick_Random_UInt(0, 3);
-		int x = (int)Pick_Random_UInt(0, Map.PlayRect.Width - 1);
-		int y = (int)Pick_Random_UInt(0, Map.PlayRect.Height - 1);
-
-		Cell candidates[4];
-		candidates[0] = corner + Cell(x, -x);
-		candidates[1] = far_corner - Cell(y, y);
-		candidates[2] = far_corner - Cell(x, -x);
-		candidates[3] = corner + Cell(y, y);
-
-		double base_angle = DEG_TO_RAD(315) - (double)dir4 * M_PI_2;
-
-		seed_cell = candidates[dir4];
-		angle = Sample_Truncated_Normal(base_angle, DEG_TO_RAD(60),
-				base_angle - M_PI_2, base_angle + M_PI_2);
-	} else {
-		seed_cell = cell;
-		angle = start_angle;
-	}
-
-	if (!My_In_Radar(seed_cell)) {
-		return(false);
-	}
-
-	int seeded_count = 0;
-
-	double length_d = (double)SeedData.WaterAmount * 0.09;
-	if (4.0 > length_d) {
-		length_d = 4.0;
-	}
-	int length_top = (int)length_d;
-	double length = (double)Pick_Random_UInt(3, length_top);
-	int half = (int)length / 2;
-
-	double cur_angle = angle;
-	double length_hi = length + (double)half;
-	double length_lo = length - (double)half;
-	double cur_x = (double)seed_cell.X + 0.5;
-	double cur_y = (double)seed_cell.Y + 0.5;
-	double angle_hi = angle + M_PI_2;
-	double angle_lo = angle - M_PI_2;
-
-	double stop_roll = 1.0;
-
-	DynamicVectorClass<Cell> *ice_cells = new DynamicVectorClass<Cell>();
-	ice_cells->Set_Growth_Step(5000);
-
-	while (My_In_Radar(Cell((int)cur_x, (int)cur_y)) && success) {
-
-		double step_y = fastmath::cos(cur_angle);
-		double step_x = fastmath::sin(cur_angle);
-
-		int span = (int)(length + 0.5);
-		double px = cur_x - step_x * (double)(span - 1) * 0.5;
-		double py = cur_y - step_y * (double)(span - 1) * 0.5;
-
-		for (int i = span; i > 0; i--) {
-			if (My_In_Radar(Cell((int)px, (int)py))) {
-				if (RMGCellData != NULL) {
-					MapRegionClass::Get_Cell_Data(Cell((int)px, (int)py)).RegionID = WorkingRegionID;
-				}
-
-				CellClass *cellptr = &Map[Cell((int)px, (int)py)];
-				Cell id = cellptr->CellID;
-				cellptr->ITType = IsometricTileTypeClass::Ice1Set;
-				cellptr->SubTile = 0;
-				ice_cells->Add(id);
-			}
-
-			px += step_x;
-			py += step_y;
-		}
-
-		cur_x += step_y;
-		cur_y -= step_x;
-
-		if (Random_Fraction() < 0.01) {
-			double branch_base = cur_angle + M_PI_2;
-			double branch_angle = Sample_Truncated_Normal(branch_base, DEG_TO_RAD(30),
-					cur_angle + DEG_TO_RAD(30), cur_angle + DEG_TO_RAD(150));
-
-			Cell branch_cell((int)px, (int)py);
-			success = Seed_Arctic_River(branch_cell, branch_angle);
-		}
-
-		double delta_angle = Sample_Truncated_Normal(0.0, DEG_TO_RAD(18),
-				angle_lo - cur_angle, angle_hi - cur_angle);
-		cur_angle += delta_angle;
-
-		if (half > 0) {
-			double delta_len = Sample_Truncated_Normal(0.0, 0.5,
-					length_lo - length, length_hi - length);
-			length += delta_len;
-		}
-
-		stop_roll = Random_Fraction();
-		seeded_count++;
-		if (stop_roll < 0.005) {
-			break;
-		}
-	}
-
-	if (seeded_count < 40) {
-		success = false;
-	}
-
-	if (stop_roll < 0.005) {
-		if (My_In_Radar(Cell((int)cur_x, (int)cur_y)) && success) {
-			Seed_Arctic_Lake(Cell((int)cur_x, (int)cur_y));
-		}
-	}
-
-	if (success) {
-		Seed_Ice(*ice_cells, (IsometricTileType)(IsometricTileTypeClass::Ice1Set + ICE_CRACKED));
-		Seed_Ice(*ice_cells, (IsometricTileType)(IsometricTileTypeClass::Ice1Set + ICE_EDGE));
-	}
-
-	delete ice_cells;
-
-	if (success) {
-		SeededWaterAmount += seeded_count;
-		return(true);
-	}
-
-	Clear_Region_Cells(WorkingRegionID, 0, -1, ISOTILE_CLEAR); // RA2: the fourth argument
-	return(false);
-}
-
-
-/// <summary>
-/// Grows one patch of blue mold on a mutated map.
-/// This routine hunts for an unobstructed spot, spreads mold outward from it, then blends the
-/// patch into the surrounding ground and dresses it with a little foliage. If nowhere suitable
-/// turns up it does nothing rather than force a patch into a bad place.
-/// </summary>
-void MapGeneratorClass::Generate_Mold(void)
-{
-	Cell mold_origin = CELL_NONE;
-	int tries = 0;
-
-	DebugString("Generating mold\n");
-
-	while (mold_origin == CELL_NONE) {
-		Cell c = MapRegionClass::Pick_Random_Clear_Map_Cell();
-		if (Is_Cell_Area_Clear(Rect(c.X - 1, c.Y - 1, 3, 3), true)) {
-			mold_origin = c;
-		}
-		if (++tries >= 200) {
-			break;
-		}
-	}
-
-	if (mold_origin == CELL_NONE) {
-		return;
-	}
-
-	DynamicVectorClass<Cell> cells;
-	cells.Set_Growth_Step(500);
-
-	int spread_count = Pick_Random_UInt(30, 150);
-	int heap_size = MAX(100, 6 * spread_count);
-
-	CellNode * nodes = new CellNode[heap_size];
-	PriorityQueueClass<CellNode> * queue = new PriorityQueueClass<CellNode>(heap_size);
-	queue->Clear();
-
-	int marker_index = 1;
-	nodes[0].Element = mold_origin;
-	nodes[0].Score = 0;
-	queue->Insert(nodes[0]);
-
-	CellNode * node = queue->Extract_Min();
-	int spread_step = 0;
-	while (spread_step < spread_count && node != NULL) {
-		CellClass * cptr = &Map[node->Element];
-		cptr->ITType = IsometricTileTypeClass::BlueMoldTile;
-		cptr->SubTile = 0;
-		cells.Add(cptr->CellID);
-
-		CellNode * newnode = &nodes[marker_index];
-		for (FacingType dir = FACING_FIRST; dir < FACING_COUNT; dir = FacingType(dir + FACING_90)) {
-			Cell newcell = Adjacent_Cell(node->Element, dir);
-			if (My_In_Radar(newcell)) {
-				MapRegionClass::CellData & data = MapRegionClass::Get_Cell_Data(newcell);
-
-				bool can_spread = true;
-				for (FacingType dir2 = FACING_FIRST; dir2 < FACING_COUNT; dir2 = FacingType(dir2 + FACING_90)) {
-					Cell adj = Adjacent_Cell(newcell, dir2);
-					CellClass * adjptr = &Map[adj];
-					if (!adjptr->Is_Tile_Clear() && adjptr->ITType != IsometricTileTypeClass::BlueMoldTile) {
-						can_spread = false;
-						break;
-					}
-				}
-
-				if (can_spread && !data.Inviolate && marker_index < heap_size) {
-					newnode->Element = newcell;
-					newnode->Score = Get_Spread_Score(mold_origin, newcell, spread_step);
-					data.SpreadID = WorkingRegionID;
-					marker_index++;
-					queue->Insert(*newnode++);
-				}
-			}
-		}
-
-		spread_step++;
-		node = queue->Extract_Min();
-	}
-
-	int i;
-	for (i = 0; i < cells.Count(); i++) {
-		Map[cells[i]].Fixup_LAT();
-	}
-
-	int foliage_count = Pick_Random_UInt(0, 4);
-	for (i = 0; i < foliage_count; i++) {
-		Cell c = CELL_NONE;
-		int local_tries = 0;
-		while (c == CELL_NONE) {
-			c = cells[Pick_Random_UInt(0, cells.Count() - 1)];
-			if (Map[c].ITType != IsometricTileTypeClass::BlueMoldTile) {
-				c = CELL_NONE;
-			}
-			if (++local_tries >= 200) {
-				break;
-			}
-		}
-
-		if (c == CELL_NONE) {
-			break;
-		}
-
-		if (Map[c].Cell_Terrain(false) == NULL && Map[c].Overlay == OVERLAY_NONE) {
-			if (Random_Fraction() < 0.75) {
-				char terrain_name[8];
-				int terrain_index = Pick_Random_UInt(1, 5);
-				sprintf(terrain_name, "FONA0%d", terrain_index);
-				new TerrainClass(TerrainTypes[TerrainTypeClass::From_Name(terrain_name)], c);
-			} else {
-				Map[c].Overlay = OVERLAY_LARGE_TIBERIUM01;
-				Map[c].OverlayData = 0;
-			}
-		}
-	}
-
-	DebugString("Mold heap size: %d -- Marker Index: %d\n", heap_size, marker_index);
-
-	delete queue;
-	delete[] nodes;
-}
-
-
-/// <summary>
-/// Grows one crystal deposit on a mutated map.
-/// The seed may be open ground or a cliff face; on a cliff the routine hangs a crystal
-/// formation off the rock and spreads out from the foot of it. The finished patch is blended
-/// into its surroundings and dressed with a little foliage.
-/// </summary>
-/// <param name="cell">The cell to seed the deposit at.</param>
-void MapGeneratorClass::Generate_Crystals(const Cell & cell)
-{
-	bool on_cliff = false;
-
-	Cell cliff_seed = CELL_NONE;
-	Cell crystal_origin;
-
-	DebugString("Generating crystal\n");
-
-	if (!Map[cell].Is_Tile_Clear()) {
-		on_cliff = true;
-
-		int cliff = Map[cell].ITType - IsometricTileTypeClass::CliffSet;
-		if (cliff >= 4 && cliff <= 6) {
-			if (Is_Cell_Area_Clear(Rect(cell.X, cell.Y - 1, 2, 1), false) && Pick_Random_UInt(0, 1) == 0) {
-				Place_Tile((IsometricTileType)(IsometricTileTypeClass::CrystalCliff), cell, -1, Map[Cell(cell.X, cell.Y + 1)].Height + 4);
-				crystal_origin = Cell(cell.X, cell.Y - 1);
-				cliff_seed = Cell(cell.X + 1, cell.Y - 1);
-			} else {
-				if (!Is_Cell_Area_Clear(Rect(cell.X, cell.Y + 2, 2, 1), false)) {
-					return;
-				}
-				Place_Tile((IsometricTileType)(IsometricTileTypeClass::CrystalCliff + 1), cell, -1, Map[Cell(cell.X, cell.Y + 1)].Height + 4);
-				crystal_origin = Cell(cell.X, cell.Y + 2);
-				cliff_seed = Cell(cell.X + 1, cell.Y + 2);
-			}
-		} else if (cliff >= 14 && cliff <= 16) {
-			if (Is_Cell_Area_Clear(Rect(cell.X - 1, cell.Y, 1, 2), false) && Pick_Random_UInt(0, 1) == 0) {
-				Place_Tile((IsometricTileType)(IsometricTileTypeClass::CrystalCliff + 4), cell, -1, Map[Cell(cell.X + 1, cell.Y)].Height + 4);
-				crystal_origin = Cell(cell.X - 1, cell.Y);
-				cliff_seed = Cell(cell.X - 1, cell.Y + 1);
-			} else {
-				if (!Is_Cell_Area_Clear(Rect(cell.X + 2, cell.Y, 1, 2), false)) {
-					return;
-				}
-				Place_Tile((IsometricTileType)(IsometricTileTypeClass::CrystalCliff + 5), cell, -1, Map[Cell(cell.X + 1, cell.Y)].Height + 4);
-				crystal_origin = Cell(cell.X + 2, cell.Y);
-				cliff_seed = Cell(cell.X + 2, cell.Y + 1);
-			}
-		} else {
-			return;
-		}
-	} else {
-		crystal_origin = cell;
-	}
-
-	if (crystal_origin == CELL_NONE) {
-		return;
-	}
-
-	DynamicVectorClass<Cell> cells;
-	cells.Set_Growth_Step(500);
-	int spread_count = Pick_Random_UInt(30, 150);
-	int heap_size = 6 * spread_count;
-	if (heap_size < 100) {
-		heap_size = 100;
-	}
-
-	CellNode *nodes = new CellNode[heap_size];
-	PriorityQueueClass<CellNode> *queue = new PriorityQueueClass<CellNode>(heap_size);
-	queue->Clear();
-
-	int marker_index = 0;
-	if (on_cliff) {
-		nodes[0].Element = cliff_seed;
-		nodes[0].Score = 0;
-		marker_index = 1;
-		queue->Insert(nodes[0]);
-	}
-
-	CellNode *seed = &nodes[marker_index++];
-	seed->Element = crystal_origin;
-	seed->Score = 0;
-	queue->Insert(*seed);
-
-	CellNode *node = queue->Extract_Min();
-	int spread_step = 0;
-	while (spread_step < spread_count) {
-		if (node == NULL) {
-			break;
-		}
-		CellClass *cptr = &Map[node->Element];
-		cptr->ITType = IsometricTileTypeClass::CrystalTile;
-		cptr->SubTile = 0;
-		cells.Add(cptr->CellID);
-
-		CellNode *newnode = &nodes[marker_index];
-		for (FacingType dir = FACING_FIRST; dir < FACING_COUNT; dir = FacingType(dir + FACING_90)) {
-			Cell newcell = Adjacent_Cell(node->Element, dir);
-			if (My_In_Radar(newcell)) {
-				MapRegionClass::CellData & data = MapRegionClass::Get_Cell_Data(newcell);
-				if (Map[newcell].Is_Tile_Clear() && Map[newcell].Overlay == OVERLAY_NONE && marker_index < heap_size) {
-					newnode->Element = newcell;
-					newnode->Score = Get_Spread_Score(crystal_origin, newcell, spread_step);
-					data.SpreadID = WorkingRegionID;
-					marker_index++;
-					queue->Insert(*newnode++);
-				}
-			}
-		}
-
-		spread_step++;
-		node = queue->Extract_Min();
-	}
-
-	int i;
-	for (i = 0; i < cells.Count(); i++) {
-		Map[cells[i]].Fixup_LAT();
-	}
-
-	int foliage_count = Pick_Random_UInt(0, 5);
-	for (i = 0; i < foliage_count; i++) {
-		Cell c = CELL_NONE;
-		int local_tries = 0;
-		while (c == CELL_NONE) {
-			c = cells[Pick_Random_UInt(0, cells.Count() - 1)];
-			if (Map[c].ITType != IsometricTileTypeClass::CrystalTile || MapRegionClass::Get_Cell_Data(c).Inviolate) {
-				c = CELL_NONE;
-			}
-			if (++local_tries >= 200) {
-				break;
-			}
-		}
-
-		if (c == CELL_NONE) {
-			break;
-		}
-
-		if (Map[c].Cell_Terrain(false) == NULL) {
-			char terrain_name[8];
-			int terrain_index = Pick_Random_UInt(6, 15);
-			sprintf(terrain_name, "FONA%d%d", terrain_index / 10, terrain_index % 10);
-			new TerrainClass(TerrainTypes[TerrainTypeClass::From_Name(terrain_name)], c);
-		}
-	}
-
-	DebugString("Mold heap size: %d -- Marker Index: %d\n", heap_size, marker_index);
-
-	delete queue;
-	delete[] nodes;
-}
+// level-2 1.001: REMOVED MapGeneratorClass::Seed_Arctic_River - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED MapGeneratorClass::Generate_Mold - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED MapGeneratorClass::Generate_Crystals - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -11523,45 +11523,45 @@ bool MapGeneratorClass::Is_Cell_Area_Clear(Rect const & rect, bool check_data)
 }
 
 
-/// <summary>
-/// Blends the edges of the ice laid down on the map.
-/// This routine runs once the ice is in place, so that every sheet of it meets the ground
-/// around it with the proper transition tiles rather than a hard edge.
-/// </summary>
-void MapGeneratorClass::Smooth_Ice(void)
-{
-	int frst = IsometricTileTypeClass::Ice1Set;
-	int last = IsometricTileTypeClass::Ice3Set + ICE_COUNT-1;
-	Map.Reset_Iterator();
-	CellClass * cptr = Map.Iterate();
-	while (cptr != NULL) {
-		int ittype = cptr->ITType;
-		if (ittype >= frst && ittype <= last) {
-			Cell cell = cptr->CellID;
-			Map.Smoothen_Ice(cell, true);
-		}
-		cptr = Map.Iterate();
-	}
-}
+// level-2 1.001: REMOVED MapGeneratorClass::Smooth_Ice - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
 
-/// <summary>
-/// Plants the veinhole monsters the map calls for.
-/// This routine looks for flat open ground with room for a monster and the patch of veins
-/// it starts out with. A crowded map simply gets fewer monsters rather than holding the
-/// generator up.
-/// </summary>
-void MapGeneratorClass::Generate_Veinholes(void)
-{
-	int tries = 0;
-	int placed = 0;
-
-	int save_init = ScenarioInit; // RA2: no VeinholeMonsters, count (TibSun's use does not compile against RA2's declaration)
-	ScenarioInit = 0;
 
 
-	ScenarioInit = save_init; // RA2: no count (TibSun's use does not compile against RA2's declaration)
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED MapGeneratorClass::Generate_Veinholes - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // level-2 1.001: INFERRED playable-diamond check for the first merge candidate.

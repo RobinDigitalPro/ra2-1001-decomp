@@ -241,50 +241,50 @@ LoadProgressMgr::LoadProgressMgr()
     Surface = NULL;
 }
 
-void LoadProgressMgr::Calc_Rects()
-{
-    bool is640 = (VideoModeWidth == 640);
-    int width = is640 ? LoadScreenWidths[0] : LoadScreenWidths[1];
-    if (Session.Type == 0) {
-        int height = (is640 ? LoadScreenHeights[0] : LoadScreenHeights[1]) - 80;
-        int x = (VideoModeWidth - width) / 2;
-        int y = (VideoModeHeight - height - 80) / 2;
-        TitleRect.X = x;
-        TitleRect.Y = y;
-        TitleRect.Width = width;
-        TitleRect.Height = 40;
-        ImageRect.X = x;
-        ImageRect.Y = y + 40;
-        ImageRect.Width = width;
-        ImageRect.Height = height;
-        BarRect.X = x;
-        BarRect.Y = y + 40 + height;
-        BarRect.Width = width;
-        BarRect.Height = 40;
-    } else {
-        int height = is640 ? LoadScreenHeights[0] : LoadScreenHeights[1];
-        ImageRect.X = (VideoModeWidth - width) / 2;
-        ImageRect.Y = (VideoModeHeight - height) / 2;
-        ImageRect.Width = width;
-        ImageRect.Height = height;
-    }
-}
+// level-2 1.001: REMOVED LoadProgressMgr::Calc_Rects - no 1.001 counterpart (every 1.001 function of this range is claimed); no caller
 
-Point2D LoadProgressMgr::Bar_Position()
-{
-    Point2D xy;
-    if (Session.Type == 0) {
-        if (VideoModeWidth == LoadScreenWidths[0]) {
-            return Point2D(BarRect.X + 0x54, BarRect.Y + 7);
-        }
-        return Point2D(BarRect.X + 0xa4, BarRect.Y + 7);
-    }
-    xy = Rect_XY(ImageRect);
-    if (VideoModeWidth == LoadScreenWidths[0]) {
-        return Point2D(xy.X + 0xc, xy.Y + 0x100);
-    }
-    return Point2D(xy.X + 0x10, xy.Y + 0x141);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED LoadProgressMgr::Bar_Position - no 1.001 counterpart (every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 int Load_Progress_Bar_Width()
 {

@@ -1332,24 +1332,24 @@ DynamicVectorClass<char const *> * Collect_Selected_Names()
 // 0x2ec7b0
 // level-2 1.001: Remove_From_Cycle has the same body as ?Detach_From_Command_List@@YIXPAVAbstractClass@@@Z in src/m85/src/uicmnds.cpp (claimed 0x2ec7b0); this unreferenced second copy is removed (dedupe twin1)
 
-// 0x2ec800
-void Build_Cycle_List()
-{
-    Clear_Cycle_List();
-    CycleList = Collect_Selected();
-    if (CycleList->Count() == 0) {
-        Clear_Cycle_List();
-        DynamicVectorClass<TechnoClass *> * list = new DynamicVectorClass<TechnoClass *>;
-        int count = TacticalMap->Selectable_Count();
-        for (int index = 0; index < count; index++) {
-            ObjectClass * object = TacticalMap->Selectable_Object(index);
-            if (Is_Techno(object) && object->IsActive && ((TechnoClass *)object)->Is_Owned_By_Human() && object->Kind_Of() != RTTI_BUILDING) {
-                list->Add((TechnoClass *)object);
-            }
-        }
-        CycleList = list;
-    }
-}
+// level-2 1.001: REMOVED Build_Cycle_List - twin of the claim ?Refresh_Type_Select_List@@YAXXZ at 0x2ec800 (src/m85/src/uicmnds.cpp); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool Is_Own_Active_Unit(TechnoClass * techno, void const * data);
 wchar_t const * Health_Name(int state);

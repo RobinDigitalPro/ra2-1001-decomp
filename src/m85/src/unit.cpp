@@ -7095,115 +7095,115 @@ plain:
  * HISTORY:                                                                                    *
  *   07/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void UnitClass::Reload_AI(void)
-{
-} // RA2: no IsNoFireWhileMoving (not in RA2's layout)
+// level-2 1.001: REMOVED UnitClass::Reload_AI - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
 
-/// <summary>
-/// Handles the per frame logic for a jellyfish.
-/// This routine lets the jellyfish sting anything hostile that drifts into the cells
-/// around it, and drives its animation between the idle and stinging states.
-/// </summary>
-void UnitClass::Jellyfish_AI(void)
-{
-	Cell pos = PositionCell;
-	WeaponTypeClass const * weapon = Class->Get_Weapon(0)->Weapon;
-	WarheadTypeClass const * warhead = weapon ? weapon->WarheadPtr : NULL;
-	int stage = Fetch_Stage();
 
-	bool time_to_attack = (stage % 8 == 0) || stage == 32;
-	bool attacked = false;
 
-	if (warhead != NULL && time_to_attack) {
-		Cell cell = (Cell)Center_Coord();
-		CellClass * cellptr = &Map[cell];
-		for (int x = -1; x <= 1; x++) {
-			for (int y = -1; y <= 1; y++) {
-				Cell newcell = cell + Cell(x, y);
-				CellClass * newcellptr = &Map[newcell];
-				if (newcellptr != NULL) {
-					Coord cell_crd = newcellptr->Cell_Coord();
-					if (abs(cell_crd.Z - PositionCoord.Z) < 3.0 * CELL_LEPTON / 2.0) {
-						ObjectClass * occupier = newcellptr->Cell_Occupier(newcellptr->IsUnderBridge && (!cellptr->IsUnderBridge || IsOnBridge));
-						while (occupier != NULL) {
-							ObjectClass * next = occupier->Next;
-							if (occupier->IsActive && occupier->IsDown && !occupier->IsInLimbo && occupier->Is_Techno() && occupier != this) {
-								TechnoClass * techno = dynamic_cast<TechnoClass *>(occupier);
-								if (techno != NULL && techno != this && techno->Strength > 0) {
-									UnitClass * unit = dynamic_cast<UnitClass *>(techno);
-									bool visceroid = (unit != NULL && (unit->Class->IsSmallVisceroid || unit->Class->IsLargeVisceroid));
+// level-2 1.001: REMOVED UnitClass::Jellyfish_AI - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
-									bool invisible;
-									if (unit == NULL) {
-										BuildingClass * building = dynamic_cast<BuildingClass *>(techno);
-										invisible = (building != NULL && (building->Class->IsInvisibleInGame));
-									} else {
-										invisible = false;
-									}
 
-									if (!visceroid && !invisible && !House->Is_Ally(techno)) {
-										int damage = weapon->Attack * warhead->Modifier[techno->TClass->Armor];
-										techno->Take_Damage(damage, 0, warhead, this);
-										attacked = true;
-									}
-								}
-							}
-							occupier = next;
-						}
-					}
-					if (attacked) {
-						Sound_Effect((VocType)weapon->Sound.Pick(Scen->RandomNumber));
-					}
-				}
-			}
-		}
-	}
 
-	switch (stage - 1) {
 
-		case 15:
-			if (attacked) {
-				Set_Stage(16);
-				Just_Set_Rate(3);
-			} else {
-				Set_Stage(0);
-				Just_Set_Rate(1);
-			}
-			break;
 
-		case 31:
-			if (!time_to_attack || attacked) {
-				Set_Stage(16);
-				Just_Set_Rate(3);
-			}
-			break;
 
-		case 32:
-			if (time_to_attack && attacked) {
-				Set_Stage(16);
-				Just_Set_Rate(3);
-			} else {
-				Set_Stage(0);
-				Just_Set_Rate(1);
-			}
-			break;
 
-		default:
-			if (stage >= 32 || stage < 0) {
-				if (attacked) {
-					Set_Stage(16);
-					Just_Set_Rate(3);
-				} else {
-					Set_Stage(0);
-					Just_Set_Rate(1);
-				}
-			}
-			break;
-	}
 
-	Locomotion->Is_Moving();
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -7220,13 +7220,13 @@ void UnitClass::Jellyfish_AI(void)
  * HISTORY:                                                                                    *
  *   03/17/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-double UnitClass::Weed_Load(void) const
-{
-	if (Class->IsToVeinHarvest) {
-		return((double)Storage.Get_Total_Amount() / Class->Capacity);
-	}
-	return(0.0);
-}
+// level-2 1.001: REMOVED UnitClass::Weed_Load - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
 
 
 /// <summary>
@@ -7241,12 +7241,12 @@ int UnitClass::Get_Max_Speed(void) const
 }
 
 
-/// <summary>
-/// Discharges this unit's stored EM pulse charge.
-/// This routine is used by the mobile EM pulse cannon once it has built up a full charge.
-/// The pulse goes off at the vehicle's own position and the charge is spent.
-/// </summary>
-void UnitClass::EMPulse_Blast(void)
-{
-} // RA2: no MaxCharge, ProjectileRange (not in RA2's layout)
+// level-2 1.001: REMOVED UnitClass::EMPulse_Blast - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
 

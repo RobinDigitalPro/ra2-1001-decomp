@@ -1165,94 +1165,94 @@ void SessionClass::Write_Chat_Settings(void) // RA2: RA2's signature
 
 
 
-void __fastcall Read_Map_Header(char const * filename, wchar_t * description, char * digest, char * game_modes, bool * official, int * min_players, int * max_players) // RA2: 0x006707D0, reads the [Basic] and [Digest] sections of a map file
-{
-	CCFileClass file(filename); // RA2: as above
-	if (!file.Is_Available() || !file.Open(FileClass::READ)) { // RA2: as above
-		return; // RA2: as above
-	}
+// level-2 1.001: REMOVED Read_Map_Header - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
-	int percent = 0; // RA2: as above
-	int size; // RA2: as above
-	char * head = NULL; // RA2: as above
-	char * end; // RA2: as above
-	do { // RA2: as above
-		percent += 5; // RA2: reads 5% steps of the file until the [Basic] section is complete
-		size = file.Size() * percent / 100; // RA2: as above
-		if (head) { // RA2: as above
-			delete head; // RA2: as above
-		}
-		head = new char[size + 1]; // RA2: as above
-		if (!head) { // RA2: as above
-			return; // RA2: as above
-		}
-		file.Seek(0, SEEK_SET); // RA2: as above
-		file.Read(head, size); // RA2: as above
-		head[size] = '\0'; // RA2: as above
-		char * start = strstr(head, "[Basic]"); // RA2: as above
-		if (start) { // RA2: as above
-			end = strstr(start + 5, "\n["); // RA2: as above
-			if (end > start) { // RA2: as above
-				break; // RA2: as above
-			}
-		}
-		if (percent >= 100) { // RA2: as above
-			delete head; // RA2: as above
-			return; // RA2: as above
-		}
-	} while (true); // RA2: as above
-	end[1] = '\0'; // RA2: as above
-	DebugString("Read first %d%% of file looking for [Basic] section\n", percent); // RA2: as above
 
-	percent = 0; // RA2: as above
-	char * tail = NULL; // RA2: as above
-	int length; // RA2: as above
-	do { // RA2: as above
-		percent++; // RA2: reads 1% steps from the end of the file until the [Digest] section is complete
-		length = file.Size() * percent / 100; // RA2: as above
-		if (tail) { // RA2: as above
-			delete tail; // RA2: as above
-		}
-		tail = new char[length + 1]; // RA2: as above
-		if (!tail) { // RA2: as above
-			return; // RA2: as above
-		}
-		file.Seek(-length, SEEK_END); // RA2: as above
-		file.Read(tail, length); // RA2: as above
-		tail[length] = '\0'; // RA2: as above
-		if (strstr(tail, "[Digest]")) { // RA2: as above
-			break; // RA2: as above
-		}
-		if (percent >= 100) { // RA2: as above
-			delete head; // RA2: as above
-			delete tail; // RA2: as above
-			return; // RA2: as above
-		}
-	} while (true); // RA2: as above
-	DebugString("Read last  %d%% of file looking for [Digest] section\n", percent); // RA2: as above
 
-	CCINIClass ini; // RA2: as above
-	BufferStraw straw(head, end - head); // RA2: as above
-	ini.Load(straw, false, false); // RA2: as above
-	CCINIClass digest_ini; // RA2: as above
-	BufferStraw digest_straw(tail, strlen(tail) + 1); // RA2: as above
-	digest_ini.Load(digest_straw, false, false); // RA2: as above
 
-	int min = ini.Get_Int("Basic", "MinPlayers", *min_players); // RA2: as above
-	*min_players = min; // RA2: as above
-	int max = ini.Get_Int("Basic", "MaxPlayers", *max_players); // RA2: as above
-	*max_players = max; // RA2: as above
-	ini.Get_String("Basic", "GameMode", "", game_modes, 0x100); // RA2: as above
-	char name[0x40]; // RA2: as above
-	ini.Get_String("Basic", "Name", "No Name", name, 0x40); // RA2: as above
-	Char_To_Wide(description, name, -1); // RA2: as above
-	digest_ini.Get_String("Digest", "1", "No Digest", digest, 0x20); // RA2: as above
-	*official = ini.Get_Bool("Basic", "Official", false); // RA2: as above
-	DebugString("MPR %s (%d/%d): official: %d, desc: %s\n", filename, *min_players, *max_players, *official, name); // RA2: as above
-	DebugString("\t\tGameModes: %s\n", game_modes); // RA2: as above
-	delete head; // RA2: as above
-	delete tail; // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***************************************************************************
@@ -2152,23 +2152,23 @@ bool SessionClass::Is_In_Game(void) const // RA2: RA2's signature
 	return CurrentlyInGame; // RA2: 0x00672F10
 }
 
-void SessionClass::Remove_Player_Port(int index) // RA2: RA2's signature
-{
-	for (int i = index; i < MAX_PLAYERS - 1; i++) { // RA2: 0x00672F20
-		PlayerPorts[i] = PlayerPorts[i + 1]; // RA2: RA2's form of SessionClass::Remove_Player_Port
-	}
-}
+// level-2 1.001: REMOVED SessionClass::Remove_Player_Port - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
-unsigned short SessionClass::Player_Port(int connection_id) // RA2: RA2's signature
-{
-	int count = Session.Players.Count(); // RA2: 0x00672F50
-	for (int i = 0; i < count; i++) { // RA2: RA2's form of SessionClass::Player_Port
-		if (Session.Players[i]->Player.ID == connection_id) { // RA2: as above
-			return PlayerPorts[i]; // RA2: as above
-		}
-	}
-	return 0; // RA2: as above
-}
+
+
+
+
+
+// level-2 1.001: REMOVED SessionClass::Player_Port - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
 
 int SessionClass::Player_To_Slot(int index) // RA2: RA2's signature
 {
@@ -2201,17 +2201,17 @@ int SessionClass::Name_To_Slot(char const * name) // RA2: RA2's signature
 	return 0; // RA2: as above
 }
 
-int SessionClass::Slot_To_Player(int slot) // RA2: RA2's signature
-{
-	for (int i = 0; i < Session.Players.Count(); i++) { // RA2: 0x00673030
-		NodeNameType * node = Session.Slots[slot]; // RA2: RA2's form of SessionClass::Slot_To_Player
-		char * a = Wide_To_Narrow(Session.Players[i]->Name); // RA2: as above
-		if (stricmp(a, Wide_To_Narrow(node->Name)) == 0) { // RA2: as above
-			return i; // RA2: as above
-		}
-	}
-	return 0; // RA2: as above
-}
+// level-2 1.001: REMOVED SessionClass::Slot_To_Player - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
 
 
 struct SessionPortAllocator : public SessionClass { // RA2: file-local home of Allocate_Player_Ports (0x00673090), no data: same code as a SessionClass member

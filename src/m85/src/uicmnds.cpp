@@ -970,19 +970,19 @@ wchar_t const * __fastcall Health_Message(int kind) // RA2: 0x006F7E40
 	return L""; // RA2: as above
 }
 
-/// <summary>
-/// The health state the next selection by health picks: the one after the last, -1 stands for none yet.
-/// </summary>
-int __fastcall Next_Health_Kind(int last) // RA2: 0x006F7EA0
-{
-	if (last == -1) { // RA2: -1 gives 0, 0 gives 1, 1 gives 2, anything else 0
-		return 0; // RA2: as above
-	}
-	if (last == 0) { // RA2: as above
-		return 1; // RA2: as above
-	}
-	return last == 1 ? 2 : 0; // RA2: as above
-}
+// level-2 1.001: REMOVED Next_Health_Kind - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -1002,19 +1002,19 @@ wchar_t const * __fastcall Rank_Message(int kind) // RA2: 0x006F8130
 	return L""; // RA2: as above
 }
 
-/// <summary>
-/// The rank the next selection by rank picks: the one after the last, -1 stands for none yet.
-/// </summary>
-int __fastcall Next_Rank_Kind(int last) // RA2: 0x006F8190
-{
-	if (last == -1) { // RA2: the same steps as Next_Health_Kind, at its own address
-		return 0; // RA2: as above
-	}
-	if (last == 0) { // RA2: as above
-		return 1; // RA2: as above
-	}
-	return last == 1 ? 2 : 0; // RA2: as above
-}
+// level-2 1.001: REMOVED Next_Rank_Kind - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 char * __fastcall Pick_Type_By_Cost(TechnoList const & objects, char const * name, int limit, int * best);

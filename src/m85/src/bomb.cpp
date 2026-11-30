@@ -389,14 +389,14 @@ void BombListClass::Add_Detector(TechnoClass * detector) // RA2: 0x00436680
 }
 
 
-/// <summary>
-/// Takes a unit out of the list of detectors.
-/// </summary>
-/// <param name="detector">The unit to remove.</param>
-void BombListClass::Remove_Detector(TechnoClass * detector) // RA2: 0x004366D0
-{
-	Detectors.Delete(detector); // RA2: as above
-}
+// level-2 1.001: REMOVED BombListClass::Remove_Detector - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
 
 
 /// <summary>

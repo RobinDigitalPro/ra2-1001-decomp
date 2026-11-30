@@ -231,15 +231,15 @@ void ProgressScreenClass::Flag_Size(int & width, int & height)
     height = flag->Get_Height();
 }
 
-bool ProgressScreenClass::Has_X64(void) const
-{
-    return X64 != 0;
-}
+// level-2 1.001: REMOVED ProgressScreenClass::Has_X64 - no 1.001 counterpart (every 1.001 function of this range is claimed); no caller
 
-void ProgressScreenClass::Clear_X64(void)
-{
-    X64 = 0;
-}
+
+
+
+// level-2 1.001: REMOVED ProgressScreenClass::Clear_X64 - no 1.001 counterpart (every 1.001 function of this range is claimed); no caller
+
+
+
 
 void ProgressScreenClass::Set_Notice(int value)
 {

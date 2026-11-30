@@ -174,11 +174,11 @@ loaded:
 
 
 
-unsigned short BitFont::Set_Shadow_Color(unsigned short color)
-{
-	ShadowColor = color;
-	return Color;
-}
+// level-2 1.001: REMOVED BitFont::Set_Shadow_Color - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
 
 
 bool BitFont::Set_Clip(bool clipped)

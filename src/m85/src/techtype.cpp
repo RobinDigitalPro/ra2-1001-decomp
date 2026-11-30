@@ -1729,12 +1729,12 @@ bool TechnoTypeClass::In_Range(Coord const & coord, AbstractClass * target, Weap
 }
 
 
-/// <summary>
-/// Sets one of this object type's weapon slots.
-/// </summary>
-/// <param name="which">The weapon slot to fill in.</param>
-void TechnoTypeClass::Set_Weapon(WeaponDataStruct const & weapon, int which)
-{
-	Weapons[which] = weapon;
-}
+// level-2 1.001: REMOVED TechnoTypeClass::Set_Weapon - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
 

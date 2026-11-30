@@ -11821,59 +11821,59 @@ bool TechnoClass::TargetingTimerFinished(void) // RA2: 0x6D9710 (YR's name)
  *   07/18/1995 JLB : Created.                                                                 *
  *   08/13/1995 JLB : Recognizes the "IsLeader" method of building preference.                 *
  *=============================================================================================*/
-BuildingClass * TechnoClass::Find_Docking_Bay(BuildingTypeClass const * b, bool friendly, bool evenoccupied) const
-{
-	BuildingClass * best = 0;
-
-	/*
-	**	First check to see if there are ANY buildings of the specified
-	**	type in this house's inventory. If not, then don't bother to scan
-	**	for one.
-	*/
-	if (House->BQuantity.Value(b->HeapID) != 0) {
-		int bestval = -1;
-
-		/*
-		**	Loop through all the buildings and find the one that matches the specification
-		**	and is willing to dock with this object.
-		*/
-		for (int index = 0; index < Buildings.Count(); index++) {
-			BuildingClass * building = Buildings[index];
-
-			/*
-			**	Check to see if the building qualifies (preliminary scan).
-			*/
-			if (building != NULL &&
-				(friendly ? building->House->Is_Ally(this) : building->House == House) &&
-				!building->IsInLimbo &&
-				building->Class == b &&
-				(!evenoccupied || !building->In_Radio_Contact()) &&
-				(RTTI == RTTI_AIRCRAFT || Map.Is_Same_Cell_Zone(Destination_Coord().As_Cell(), building->Center_Coord().As_Cell(), TClass->MZone, Is_Moving_Onto_Bridge(), false, false)) &&
-				((TechnoClass *)this)->Transmit_Message(RADIO_CAN_LOAD, building) == RADIO_ROGER) {
-
-				/*
-				**	If the building qualifies and this building is better than the
-				**	last qualifying building (as rated by distance), then record
-				**	this building and keep scanning.
-				*/
-				int dist = Relative_Distance(building);
-				if (bestval == -1 || dist < bestval || building->IsLeader) {
-					best = building;
-					bestval = dist;
-				}
-			}
-		}
-	}
-	return(best);
-} // RA2: last, no copy in game.exe
+// level-2 1.001: REMOVED TechnoClass::Find_Docking_Bay - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
 
-/// <summary>
-/// Returns the object's current weed (tiberium weed) load.
-/// Base implementation always returns 0; overridden by derived classes that carry weed.
-/// </summary>
-/// <returns>Current weed load (always 0.0 in this base implementation).</returns>
-double TechnoClass::Weed_Load(void) const
-{
-	return(0.0);
-} // RA2: last, no copy in game.exe
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED TechnoClass::Weed_Load - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+

@@ -323,103 +323,103 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show);
 /***********************************************************************************************
  * Get_Scenario -- requests the scenario file from the host and receives it.                   *
  *=============================================================================================*/
-bool Get_Scenario(char * name, int commtype, bool show)
-{
-    unsigned file_length = 0;
-    IPXAddressClass sender;
-    bool found = false;
-    int packetlen;
-    int seriallen;
-    unsigned short product_id;
-    GlobalPacketType sendpacket;
-    GlobalPacketType receivepacket;
-    SerialPacketType sendserial;
-    SerialPacketType receiveserial;
+// level-2 1.001: REMOVED Get_Scenario - no 1.001 counterpart (every 1.001 function of this range is claimed); no caller
 
-    DebugString("Getting file from host\n");
-    CDTimerClass<SystemTimerClass> timer;
-    DebugString("Requesting file download\n");
 
-    timer = 60 * 60;
-    if (commtype == GAME_MODEM || commtype == GAME_NULL_MODEM) {
-        memset(&sendserial, 0, sizeof(sendserial));
-        sendserial.Command = SERIAL_REQ_SCENARIO;
-        NullModem.Send_Message(&sendserial, sizeof(sendserial), 1);
-        while (NullModem.Num_Send() > 0 && timer) {
-            Call_Back();
-        }
-    } else {
-        memset(&sendpacket, 0, sizeof(sendpacket));
-        sendpacket.Command = NET_REQ_SCENARIO;
-        Ipx.Send_Global_Message(&sendpacket, sizeof(sendpacket), 1, &SessionHostAddress);
-        while (Ipx.Global_Num_Send() > 0 && timer) {
-            Call_Back();
-        }
-    }
-    if (!timer) {
-        DebugString("Timeout waiting for REQ_SCENARIO packet send\n");
-        return false;
-    }
 
-    timer = 60 * 60;
-    if (commtype == GAME_MODEM || commtype == GAME_NULL_MODEM) {
-        do {
-            Call_Back();
-            if (NullModem.Get_Message(&receiveserial, &seriallen) > 0 && receiveserial.Command == SERIAL_FILE_INFO) {
-                strcpy(name, receiveserial.ShortFileName);
-                file_length = receiveserial.FileLength;
-                found = true;
-                break;
-            }
-        } while (timer);
-    } else {
-        do {
-            Call_Back();
-            packetlen = sizeof(receivepacket);
-            if (Ipx.Get_Global_Message(&receivepacket, &packetlen, &sender, &product_id)
-                && receivepacket.Command == NET_FILE_INFO && sender == SessionHostAddress) {
-                strcpy(name, receivepacket.ShortFileName);
-                file_length = receivepacket.FileLength;
-                found = true;
-                break;
-            }
-        } while (timer);
-    }
-    if (found) {
-        DebugString("Host responded with file info\n");
-        DebugString("File name is %s\n", name);
-    }
-    if (!timer) {
-        DebugString("Timeout waiting for host to respond to file info request\n");
-        return false;
-    }
 
-    DebugString("Sending file info received ack\n");
-    timer = 60 * 60;
-    if (commtype == GAME_MODEM || commtype == GAME_NULL_MODEM) {
-        memset(&sendserial, 0, sizeof(sendserial));
-        sendserial.Command = SERIAL_FILE_INFO_ACK;
-        NullModem.Send_Message(&sendserial, sizeof(sendserial), 1);
-        while (NullModem.Num_Send() > 0 && timer) {
-            Call_Back();
-        }
-    } else {
-        memset(&sendpacket, 0, sizeof(sendpacket));
-        sendpacket.Command = NET_FILE_INFO_ACK;
-        Ipx.Send_Global_Message(&sendpacket, sizeof(sendpacket), 1, &SessionHostAddress);
-        while (Ipx.Global_Num_Send() > 0 && timer) {
-            Call_Back();
-        }
-    }
-    if (!timer) {
-        DebugString("Timeout waiting for FILE_INFO_ACK send\n");
-        return false;
-    }
 
-    bool result = Receive_Remote_File(name, file_length, commtype, show);
-    DebugString("Receive_Remote_File returned %s\n", result ? "true" : "false");
-    return result;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

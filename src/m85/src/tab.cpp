@@ -955,30 +955,30 @@ char const * TabClass::Help_Text(int id)	// RA2: only the sidebar's
 }
 
 
-/// <summary>
-/// Draws the specified tab in its highlighted state.
-/// This routine is used to give the player some feedback while a tab is being pressed.
-/// The tab imagery and its label are redrawn in the highlight style.
-/// </summary>
-/// <param name="tab">The tab to highlight; zero for the controls tab, non-zero for the
-/// sidebar tab.</param>
-void TabClass::Hilite_Tab(int tab)
-{
-	int xpos = 0;
-	int text = TXT_TAB_BUTTON_CONTROLS;
-	int textx = (EVA_WIDTH/2) * 2;
+// level-2 1.001: REMOVED TabClass::Hilite_Tab - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
-	if (tab) {
-		xpos = (320-EVA_WIDTH) * 2;
-		//text = TXT_TAB_SIDEBAR;
-		//textx = (320-(EVA_WIDTH/2)) * 2;
-	} else {
-		xpos = Options.IsSidebarOnRight ? 0 : LogicalSurface->Get_Rect().Width - textx*2;
-	}
 
-	Draw_Shape(*LogicalSurface, *SidebarDrawer, TabShape, 1, Point2D(xpos, 0), VisibleRect);
-	Fancy_Text_Print(text, *LogicalSurface, LogicalSurface->Get_Rect(), Point2D(xpos + textx, 0), ColorSchemes[0], TBLACK, TextPrintType(TPF_METAL12 | TPF_CENTER | TPF_USE_GRAD_PAL));
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

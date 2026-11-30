@@ -985,10 +985,10 @@ bool Do_Chrono_Reinforcements(TeamTypeClass const * teamtype, WAYPOINT wp)
  * HISTORY:                                                                                    *
  *   07/04/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool Create_Special_Reinforcement(HouseClass * house, TechnoTypeClass const * type, TechnoTypeClass const * another, TeamMissionType mission, int argument)
-{
-	return false; // RA2: no IniName, IsReinforcable, IsTransient and 10 more (TibSun's use does not compile against RA2's declaration); not in RA2's reinf
-}
+// level-2 1.001: REMOVED Create_Special_Reinforcement - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
 
 
 /***********************************************************************************************
@@ -1007,7 +1007,7 @@ bool Create_Special_Reinforcement(HouseClass * house, TechnoTypeClass const * ty
  * HISTORY:                                                                                    *
  *   07/26/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool _Need_To_Take(AircraftClass const * air)
-{
-	return(false);
-}
+// level-2 1.001: REMOVED _Need_To_Take - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+

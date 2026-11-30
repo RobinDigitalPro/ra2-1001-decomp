@@ -125,28 +125,28 @@ void BeaconClass::Set_Coord_And_House(Coord coord, int house) // RA2: 0x0042DD60
 	}
 }
 
-/// <summary>
-/// Sets whether the beacon is being edited.
-/// </summary>
-void BeaconClass::Set_Flashing(bool flashing) // RA2: 0x0042DDB0
-{
-	IsFlashing = flashing; // RA2: as above
-}
+// level-2 1.001: REMOVED BeaconClass::Set_Flashing - twin of the claim ?Set_Selected@BeaconClass@@QAEX_N@Z at 0x2ddb0 (src/ra2/Beacon.CPP); no caller
 
-/// <summary>
-/// Does nothing (a stub the executable keeps).
-/// </summary>
-void Beacon_Stub(void) // RA2: 0x0042DDD0
-{
-}
 
-/// <summary>
-/// Makes the beacon inactive.
-/// </summary>
-void BeaconClass::Clear_Active(void) // RA2: 0x0042DDE0
-{
-	IsActive = 0; // RA2: as above
-}
+
+
+
+
+
+// level-2 1.001: REMOVED Beacon_Stub - twin of the claim ?Func_42DDD0@BeaconClass@@QAEXXZ at 0x2ddd0 (src/ra2/Beacon.CPP); no caller
+
+
+
+
+
+
+// level-2 1.001: REMOVED BeaconClass::Clear_Active - twin of the claim ?Deactivate@BeaconClass@@QAEXXZ at 0x2dde0 (src/ra2/Beacon.CPP); no caller
+
+
+
+
+
+
 
 
 
@@ -312,13 +312,13 @@ bool BeaconManagerClass::CanPlaceBeacon(int house) // RA2: 0x0042E700
 	return(false); // RA2: as above
 }
 
-/// <summary>
-/// Returns a zero point (a stub the executable keeps).
-/// </summary>
-Point2D __stdcall Beacon_Zero_Point(void) // RA2: 0x0042E730
-{
-	return(Point2D(0, 0)); // RA2: as above
-}
+// level-2 1.001: REMOVED Beacon_Zero_Point - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
 
 /// <summary>
 /// Starts editing the beacon near the position, if there is one.
@@ -426,19 +426,19 @@ void BeaconManagerClass::Remove_Beacon(int house, int id) // RA2: 0x0042E990
 	}
 }
 
-/// <summary>
-/// Removes every beacon of the house.
-/// </summary>
-void BeaconManagerClass::Remove_All_Beacons(int house) // RA2: 0x0042EBE0
-{
-	if (AllocatedCount) { // RA2: as above
-		for (int slot = 0; slot < 3; slot++) { // RA2: as above
-			if (Beacons[house][slot]) { // RA2: as above
-				Remove_Beacon(house, slot); // RA2: as above
-			}
-		}
-	}
-}
+// level-2 1.001: REMOVED BeaconManagerClass::Remove_All_Beacons - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Sets the text of a beacon: the one being edited when house and slot are both -1, else the one in the slot. A text the player typed is sent to the other players when it is done.

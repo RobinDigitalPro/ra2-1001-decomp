@@ -1261,11 +1261,11 @@ int Scenario_Max_Players(int scenario)
 
 static HWND MapDialog;                          // 0xa5a460 (name provisional)
 
-// 0x5c0830
-int Map_Dialog_Selection()
-{
-    return SendDlgItemMessageA(MapDialog, IDC_MAP_LIST, LB_GETCURSEL, 0, 0);
-}
+// level-2 1.001: REMOVED Map_Dialog_Selection - twin of the claim ?Get_Selected_Scenario_Row@@YIHXZ at 0x1c0830 (src/m85/src/netshare.cpp); no caller
+
+
+
+
 
 static int MapDialogScenario;                   // 0xa5a450 (name provisional)
 static wchar_t MapDialogDescription[0x2C];      // 0xa5a5e8 (name provisional)
@@ -1362,60 +1362,60 @@ int Select_Map_By_Data(HWND dialog, int data)
     return index;
 }
 
-// 0x5c1940
-void Download_Map_Preview()
-{
-    char filename[260];
-    GlobalPacketType packet;
+// level-2 1.001: REMOVED Download_Map_Preview - twin of the claim ?Receive_Random_Map_Preview@@YIXXZ at 0x1c1940 (src/m85/src/netshare.cpp); no caller
 
-    Ipx.Set_Timing(50, (unsigned long)-1, 5000, true);
-    DebugString("Starting map preview download\n");
-    memset(&packet, 0, sizeof(packet));
-    packet.Command = NET_PREVIEW_ACK;
-    DebugString("Sending preview mode acks\n");
-    while (!Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.HostAddress)) {
-        Call_Back();
-    }
-    while (Ipx.Global_Num_Send()) {
-        Call_Back();
-    }
-    DebugString("Preview mode acks sent\n");
-    Session.GAddress = Session.HostAddress;
 
-    DebugString("Calling Get_File_From_Host to receive the file download\n");
-    if (!Get_File_From_Host(filename, 3, 0)) {
-        DebugString("got_file is false. Download failed\n");
-        Ipx.Set_Timing(30, (unsigned long)-1, 600, true);
-        return;
-    }
 
-    DebugString("Loading the compressed preview image\n");
-    RawFileClass file(filename);
-    int size = file.Size();
-    char * buffer = new char[size];
-    file.Read(buffer, size);
-    int length = *(int *)buffer;
 
-    DebugString("Decompressing the preview image\n");
-    BufferStraw bstraw(buffer + 4, size);
-    LZOStraw lzo(LZOStraw::DECOMPRESS, 0x2000);
-    lzo.Get_From(&bstraw);
-    char * image = new char[length * 2];
-    lzo.Get(image, length);
 
-    DebugString("Creating the new preview surface\n");
-    if (MultiplayerMapPreview) {
-        delete MultiplayerMapPreview;
-    }
-    MultiplayerMapPreview = new MapPreviewClass;
-    MultiplayerMapPreview->Create_Preview_Surface(image);
-    InvalidateRect(WS_Top_Window(), NULL, FALSE);
 
-    DebugString("Cleaning up the temporary decompression buffers\n");
-    delete [] image;
-    delete [] buffer;
-    Ipx.Set_Timing(30, (unsigned long)-1, 600, true);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x5c1bd0
 bool Set_Scenario(int index)
@@ -1497,30 +1497,30 @@ char * Random_Map_Digest()
 }
 // level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
-// 0x5c2520
-int Is_Game_Name(wchar_t const * name)
-{
-    return !wcscmp(name, Session.GameName);
-}
+// level-2 1.001: REMOVED Is_Game_Name - twin of the claim ?Is_Host_Name@@YI_NPBG@Z at 0x1c2520 (src/m85/src/netshare.cpp); no caller
 
-// 0x5c2540
-int Is_Game_Host(int index)
-{
-    return !wcscmp(Session.Players[index]->Name, Session.GameName);
-}
 
-// 0x5c2560
-int Is_Hosting()
-{
-    wchar_t * name = Narrow_To_Wide(Session.Handle);
-    return !wcscmp(name, Session.GameName);
-}
 
-// 0x5c2580
-int Is_Me(wchar_t const * name)
-{
-    return !wcscmp(name, Narrow_To_Wide(Session.Handle));
-}
+
+
+// level-2 1.001: REMOVED Is_Game_Host - twin of the claim ?Is_Host_Player@UI@@YI_NH@Z at 0x1c2540 (src/m85/src/netshare.cpp); no caller
+
+
+
+
+
+// level-2 1.001: REMOVED Is_Hosting - twin of the claim ?Is_Host@@YI_NXZ at 0x1c2560 (src/m85/src/netshare.cpp); no caller
+
+
+
+
+
+
+// level-2 1.001: REMOVED Is_Me - twin of the claim ?Is_Local_Name@@YI_NPBG@Z at 0x1c2580 (src/m85/src/netshare.cpp); no caller
+
+
+
+
 
 // Place holder nodes of the player slots (names from the strings at 0x7d11c8).
 static NodeNameType * OpenNode;                 // 0xa5a89c "@Open@"
@@ -1579,14 +1579,14 @@ static char LobbyText2[0x24];                   // 0xa5a254 (meaning unknown)
 static char LobbyText3[0x24];                   // 0xa5a278 (meaning unknown)
 static char LobbyText4[0x24];                   // 0xa5a5c4 (meaning unknown)
 
-// 0x5c28c0
-void Clear_Lobby_Texts()
-{
-    LobbyText1[0] = 0;
-    LobbyText2[0] = 0;
-    LobbyText4[0] = 0;
-    LobbyText3[0] = 0;
-}
+// level-2 1.001: REMOVED Clear_Lobby_Texts - twin of the claim ?Clear_Slot_Lists@@YIXXZ at 0x1c28c0 (src/m85/src/netshare.cpp); no caller
+
+
+
+
+
+
+
 
 static wchar_t LobbyWide1[0x20];                // 0xa5a2b4 (meaning unknown)
 static wchar_t LobbyWide2[0x20];                // 0xa5a464 (meaning unknown)
@@ -1640,12 +1640,12 @@ void Set_Slot(int slot, NodeNameType * node)
     Session.Slots[slot] = node;
 }
 
-// 0x5c2b00
-void Set_Host_Slot(int slot)
-{
-    Session.Field27F8 = slot;
-    Session.Slots[slot] = Session.Players[0];
-}
+// level-2 1.001: REMOVED Set_Host_Slot - twin of the claim ?Seat_First_Player@@YIXH@Z at 0x1c2b00 (src/m85/src/netshare.cpp); no caller
+
+
+
+
+
 
 // Slot tags of the player slot list text (0x7d11c8).
 static char * SlotTags[6] = {

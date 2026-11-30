@@ -3598,13 +3598,13 @@ void SidebarClass::Reload_Sidebar(void)
  * HISTORY:                                                                                    *
  *   01/01/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-int SidebarClass::Which_Column(RTTIType type)
-{
-	if (type == RTTI_BUILDINGTYPE || type == RTTI_BUILDING) {
-		return(0);
-	}
-	return(1);
-}
+// level-2 1.001: REMOVED SidebarClass::Which_Column - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -3625,7 +3625,7 @@ int SidebarClass::Which_Column(RTTIType type)
  * HISTORY:                                                                                    *
  *   12/24/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool SidebarClass::Activate_Upgrade(int control)
-{
-	return(false); // RA2: RA2 has no upgrade button
-}
+// level-2 1.001: REMOVED SidebarClass::Activate_Upgrade - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+

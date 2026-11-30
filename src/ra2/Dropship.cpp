@@ -304,37 +304,37 @@ void Draw_Counter(int value, int old_value, Surface * background, Point2D const 
     Fancy_Text_Print(CounterText, *HiddenSurface, HiddenSurface->Get_Rect(), point, Fetch_Scheme_By_Name("Yellow", 1), 0, TextPrintType(flags));
 }
 
-// 0xa94c0: information panel of a unit type (name, armament, armor, cost).
-void Draw_Type_Info(Surface * background, ConvertClass * drawer, TechnoTypeClass * type, bool affordable)
-{
-    RectangleStruct rect = RectangleStruct(450, 300, 190, 80);
-    TPoint2D<int> offset((HiddenSurface->Get_Width() - background->Get_Width()) / 2,
-        (HiddenSurface->Get_Height() - background->Get_Height()) / 2);
-    TPoint2D<int> position = TPoint2D<int>(450, 300);
-    // 0x453ab0 receives the TPoint2D<int> sum itself.
-    RectangleStruct area = RectangleStruct(position + offset, 190, 80);
-    Blit_Surface(HiddenSurface, drawer, background, rect, Point2D(0, 0), area, 0, drawer->Func_485880(0), 0, 0, 1000, 0);
-    if (type != NULL) {
-        wchar_t name[40];
-        wchar_t cost[20];
-        wchar_t armament[40];
-        wchar_t armor[30];
-        swprintf(name, L"Name: %s", type->Name);
-        if (affordable) {
-            swprintf(cost, L"Cost: %d", type->Cost_Of());
-        } else {
-            swprintf(cost, L"Cost: N/A");
-        }
-        if (type->Get_Weapon(0).WeaponType != NULL) {
-            swprintf(armament, L"Armament: %s", type->Get_Weapon(0).WeaponType->Name);
-        } else {
-            swprintf(armament, L"Armament: NONE");
-        }
-        swprintf(armor, L"Armor: %s", ArmorNames[type->Armor]);
-        ColorScheme * scheme = Fetch_Scheme_By_Name(affordable ? "Green" : "Red", 1);
-        Fancy_Text_Print(name, *HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 300), scheme, 0, TextPrintType(0x46));
-        Fancy_Text_Print(armament, *HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 315), scheme, 0, TextPrintType(0x46));
-        Fancy_Text_Print(armor, *HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 330), scheme, 0, TextPrintType(0x46));
-        Fancy_Text_Print(cost, *HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 345), scheme, 0, TextPrintType(0x46));
-    }
-}
+// level-2 1.001: REMOVED Draw_Type_Info - twin of the claim ?Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z at 0xa94c0 (src/m85/src/dropship.cpp); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

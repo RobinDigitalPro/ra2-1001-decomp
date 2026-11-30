@@ -512,232 +512,232 @@ static wchar_t const * Expand_Labels(char const * text)
     return EgoText;
 }
 
-// 0xb34d0
-void Show_Who_Was_Responsible()
-{
-    LogicalSurface = AlternateSurface;
-    CCFileClass file("CREDITS.TXT");
-    if (file.Is_Available()) {
-        char * buffer = new char [file.Size() + 1];
-        file.Read(buffer, file.Size());
+// level-2 1.001: REMOVED Show_Who_Was_Responsible - twin of the claim ?Show_Credits@@YIXXZ at 0xb34d0 (src/m85/src/egos.cpp); no caller
 
-        MessageColorName = "Green";
-        Point2D point(0, 0);
-        Fancy_Text_Print(" ", LogicalSurface, LogicalSurface->Get_Rect(), point, Fetch_Scheme_By_Name("LightGold", 1), 0, 0x148);
 
-        int remaining = file.Size();
-        int row = 0;
-        int column = 0;
-        int ypos = HiddenSurface->Get_Height() + 2;
-        int lastrow = -2;
-        char * source = buffer;
-        do {
-            char ch = *source++;
-            remaining--;
-            switch (ch) {
-                case '\r':
-                    row++;
-                    ypos += 16;
-                    column = 0;
-                    break;
 
-                case '\n':
-                    break;
 
-                case ' ':
-                    column++;
-                    break;
 
-                case '\t':
-                    column = (column + 8) & ~7;
-                    break;
 
-                default: {
-                    char * start = source - 1;
-                    char * end = source + remaining;
-                    char * scan = start;
-                    char prev = ch;
-                    char next;
-                    bool stop = false;
-                    do {
-                        next = *scan++;
-                        switch (next) {
-                            case ' ':
-                                if (prev == ' ') stop = true;
-                                break;
 
-                            case '\t':
-                            case '\n':
-                            case '\r':
-                                stop = true;
-                                break;
-                        }
-                        if (scan >= end) stop = true;
-                        prev = next;
-                    } while (!stop);
 
-                    if (scan < end) {
-                        if (scan[-2] == ' ') {
-                            scan--;
-                        }
 
-                        int flags = 0x48;
-                        if (column > 3 && column < 8) {
-                            flags = 0x148;
-                        } else if (column > 8) {
-                            flags = 0x248;
-                        }
-                        if (column > 3 && column < 8 && row - lastrow > 1) {
-                            flags |= 0x80;
-                        } else {
-                            flags |= 0x20;
-                        }
-                        lastrow = row;
 
-                        char save = scan[-1];
-                        scan[-1] = 0;
-                        Egos.Add(new EgoClass(0, ypos, Expand_Labels(start), flags));
-                        column += scan - start;
-                        scan[-1] = save;
-                        remaining -= (scan - start) - 1;
-                        source = scan;
 
-                        if (next == '\r') {
-                            row++;
-                            ypos += 16;
-                            column = 0;
-                        } else if (next == '\t') {
-                            column = (column + 7) & ~7;
-                        }
-                    }
-                    break;
-                }
-            }
-        } while (remaining > 0);
 
-        Theme.Stop();
-        HiddenSurface->Fill(0);
-        Update_Visible_Surface(true, HiddenSurface, 0);
-        CreditSurface = new DSurface(DSurfaceWidth, DSurfaceHeight, false);
-        CreditSurface->Copy_From(*HiddenSurface, false, true);
-        Keyboard->Clear();
-        LogicalSurface = HiddenSurface;
-        float volume = Options.ScoreVolume;
-        if (volume == 0.0) {
-            Options.Set_Score_Volume(0.4f, false);
-        }
-        Theme.Queue_Song(Theme.From_Name("CREDITS"));
 
-        long starttime = TickCount.Value();
-        int counter = 0;
-        int speed = 0;
-        int frame = 0;
-        bool redraw = false;
-        WWMouse->Hide_Mouse();
 
-        while (Egos.Count() != 0) {
-            frame++;
-            if (SurfacesRestored) {
-                SurfacesRestored = false;
-                redraw = true;
-                if (!Flag_839FE0) {
-                    VisibleSurface->Fill(0);
-                    CreditSurface->Fill(0);
-                }
-                WWMouse->Show_Mouse();
-                WWMouse->Hide_Mouse();
-            }
 
-            if (++counter > 200 && speed < 16) {
-                speed++;
-                counter = 0;
-            }
 
-            int index;
-            for (index = Egos.Count() - 1; index >= 0; index--) {
-                if (Egos[index]->Scroll(2)) {
-                    delete Egos[index];
-                    Egos.Delete(index);
-                    break;
-                }
-            }
 
-            RectangleStruct to(0, 32, VideoModeWidth, VideoModeHeight - 66);
-            RectangleStruct from(0, 34, VideoModeWidth, VideoModeHeight - 66);
-            RectangleStruct top(0, 0, VideoModeWidth, 34);
-            RectangleStruct bottom(0, VideoModeHeight - 34, VideoModeWidth, 34);
-            CreditSurface->Fill_Rect(top, 0);
-            CreditSurface->Fill_Rect(bottom, 0);
 
-            for (index = Egos.Count() - 1; index >= 0; index--) {
-                Egos[index]->Render(redraw);
-            }
 
-            unsigned short * pixels = (unsigned short *)CreditSurface->Lock();
-            if (pixels) {
-                int pitch = CreditSurface->Get_Pitch() / 2;
-                int line = 0;
-                unsigned short * upper = pixels;
-                for (int fade = 256; fade > 0; fade -= 8) {
-                    int level = fade;
-                    if (level >= 255) level = 255;
-                    unsigned short * lower = pixels + (VideoModeHeight - line - 1) * pitch;
-                    unsigned short * up = upper;
-                    for (int x = 0; x < VideoModeWidth; x++) {
-                        *up = Fade_Pixel(*up, level);
-                        up++;
-                        *lower = Fade_Pixel(*lower, level);
-                        lower++;
-                    }
-                    line++;
-                    upper += pitch;
-                }
-                CreditSurface->Unlock();
-            }
 
-            if (GameInFocus) {
-                if (redraw) {
-                    VisibleSurface->Copy_From(*CreditSurface, false, true);
-                } else {
-                    VisibleSurface->Copy_From(top, *CreditSurface, top, false, true);
-                    VisibleSurface->Copy_From(to, *VisibleSurface, from, false, true);
-                    VisibleSurface->Copy_From(bottom, *CreditSurface, bottom, false, true);
-                }
-            }
-            redraw = false;
 
-            Call_Back();
-            while (TickCount.Value() - starttime < FrameDelay * frame && !Keyboard->Check()) {
-            }
-            if (Keyboard->Check() && Keyboard->Get() == 27) break;
-        }
 
-        while (counter <= 187) {
-            if (counter < 150 && counter > 47) {
-                counter = 150;
-            }
-            frame++;
-            counter++;
-            Call_Back();
-            while (TickCount.Value() - starttime < FrameDelay * frame && !Keyboard->Check()) {
-            }
-        }
 
-        HiddenSurface->Fill(0);
-        Update_Visible_Surface(true, HiddenSurface, 0);
-        WWMouse->Show_Mouse();
-        MessageColorName = "Blue";
-        Theme.Stop();
-        Options.Set_Score_Volume(volume, false);
-        delete CreditSurface;
-        delete [] buffer;
 
-        while (Egos.Count() > 0) {
-            delete Egos[0];
-            Egos.Delete(0);
-        }
-        Egos.Clear();
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // (integrator 2026-11-18: the code of the TU before 0xb3290 now lives in unnamed/TU_4B2C60.cpp)

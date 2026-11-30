@@ -173,9 +173,9 @@ bool SmudgeClass::Mark(MarkType mark)
  * HISTORY:                                                                                    *
  *   07/04/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-void SmudgeClass::Disown(Cell const & cell)
-{
-}
+// level-2 1.001: REMOVED SmudgeClass::Disown - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
 
 
 /***********************************************************************************************

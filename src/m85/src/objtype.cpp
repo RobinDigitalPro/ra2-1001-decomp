@@ -1181,38 +1181,38 @@ void ObjectTypeClass::Clear_Voxel_Indexes(void)
 }
 
 
-/// <summary>
-/// Converts an artwork name to the current theater's spelling.
-/// This routine handles the new theater naming convention, where the second letter of a
-/// structure's artwork name selects the temperate or the snow version of the art. Names
-/// that do not follow the convention are left untouched.
-/// </summary>
-/// <param name="name">The artwork name to adjust in place.</param>
-void ObjectTypeClass::Theater_Naming_Convention(char * name, TheaterType theater) const // RA2: defined here
-{
-	char prefix[4];
+// level-2 1.001: REMOVED ObjectTypeClass::Theater_Naming_Convention - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
-	if (theater != THEATER_NONE) {
-		strncpy(prefix, name, 2);
-		prefix[2] = 0;
-		if (stricmp(prefix, "ga") == 0 ||
-			stricmp(prefix, "na") == 0 ||
-			stricmp(prefix, "gt") == 0 ||
-			stricmp(prefix, "nt") == 0 ||
-			stricmp(prefix, "ca") == 0 ||
-			stricmp(prefix, "ct") == 0)
-		{
-			switch (theater) {
-				case THEATER_TEMPERATE:
-					name[1] = 'T';
-					break;
-				case THEATER_SNOW:
-					name[1] = 'A';
-					break;
-				default:
-					break;
-			}
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

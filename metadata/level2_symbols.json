@@ -9255,30 +9255,6 @@
   "note": "",
   "source": "netshare.claims.json"
  },
- "_LobbyText1": {
-  "address": "0xa5a230",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_LobbyText2": {
-  "address": "0xa5a254",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_LobbyText4": {
-  "address": "0xa5a5c4",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_LobbyText3": {
-  "address": "0xa5a278",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
  "_LobbyWide2": {
   "address": "0xa5a464",
   "evidence": "data",

@@ -872,10 +872,10 @@ int vqanoop1(void)
 	return(0);
 }
 
-void vqanoop2(void)
-{
-	return;
-}
+// level-2 1.001: REMOVED vqanoop2 - no 1.001 counterpart: its slot holds the claimed DebugString of the same TU (identical ret body); no caller
+
+
+
 
 void vqanoop3(void)
 {

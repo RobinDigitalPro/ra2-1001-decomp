@@ -280,17 +280,17 @@ HRESULT IonStormClass::Load(IStream * stream)
 }
 
 
-/// <summary>
-/// Records whether an ion storm is in progress.
-/// This routine is used by the storm start and end handlers. The rest of the game asks
-/// Is_Ion_Storm_Active rather than reaching for the flag itself.
-/// </summary>
-/// <remarks>This merely records the state. Use Ion_Storm_Begin and Ion_Storm_End to
-/// actually raise or lift a storm.</remarks>
-void IonStormClass::Set_Ion_Storm_Active(bool active)
-{
-	IsActive = active;
-}
+// level-2 1.001: REMOVED IonStormClass::Set_Ion_Storm_Active - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -412,10 +412,10 @@ bool NukeFlash::IsFadingIn(void) // RA2: nuke flash state 1 (0x51FC60)
 }
 
 
-bool NukeFlash::IsFadingOut(void) // RA2: nuke flash state 2 (0x51FC70)
-{
-	return(IonStormClass::NukeFlashState == 2); // RA2: as above
-}
+// level-2 1.001: REMOVED NukeFlash::IsFadingOut - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
 
 
 bool HouseClass::Ion_Sensitives_Should_Be_Offline(void) // RA2: always false (0x51FC80)

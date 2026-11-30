@@ -329,15 +329,15 @@ bool BinkHandle::Draw_Frame(Surface * surface, int x, int y)
 	return true;
 }
 
-/// <summary>
-/// Notes whether the next frame is due without drawing it.
-/// </summary>
-void BinkHandle::Check_Frame_Ready(void)
-{
-	if (BinkWait(Bink) == 0) {
-		Finished = true;
-	}
-}
+// level-2 1.001: REMOVED BinkHandle::Check_Frame_Ready - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Draws any frames that are due to the movie's own surface; true if a frame was drawn.

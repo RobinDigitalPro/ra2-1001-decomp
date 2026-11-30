@@ -301,63 +301,63 @@ inline int __fastcall Key_To_Hotkey(unsigned short key) // RA2: not in TibSun, a
 
 
 
-/// <summary>
-/// Sets up the network socket and destination address.
-/// This routine is called once the settings have been read in. It puts the IPX socket into
-/// service and, when a destination network was specified, arranges for the game to broadcast
-/// across the bridge to that network as well.
-/// </summary>
-void OptionsClass::Setup_Dest_Net(void)
-{
-	if (Socket == 0xFFFF) {
-		Ipx.Set_Socket(VIRGIN_SOCKET);
-	} else if (Socket < 0x4000) {
-		Ipx.Set_Socket(Socket + 0x4000);
-	}
+// level-2 1.001: REMOVED OptionsClass::Setup_Dest_Net - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
-	int len = strlen(DestNet);
-	if (len != 0) {
-		char *string = new char[len + 1];
-		strcpy(string, DestNet);
 
-		/*
-		**	Specify destination connection for network play
-		*/
-		NetNumType net;
-		NetNodeType node;
 
-		/*
-		**	Scan the command-line string, pulling off each address piece
-		*/
-		int i = 0;
-		char * p = strtok(string, ".");
-		if (p != NULL) {
-			while (p) {
-				int x;
 
-				sscanf(p, "%x", &x);			// convert from hex string to int
-				if (i < 4) {
-					net[i] = (char)x;			// fill NetNum
-				} else {
-					node[i-4] = (char)x;		// fill NetNode
-				}
-				i++;
-				p = strtok(NULL, ".");
-			}
 
-			/*
-			**	If all the address components were successfully read, fill in the
-			**	BridgeNet with a broadcast address to the network across the bridge.
-			*/
-			if (i >= 4) {
-				Session.IsBridge = true;
-				memset(node, 0xff, sizeof(node));
-				Session.BridgeNet = IPXAddressClass(net, node, 0); // RA2: IPXAddressClass has only the (net, node, port) constructor
-			}
-		}
 
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -417,10 +417,10 @@ void OptionsClass::Setup_Dest_Net(void)
  * HISTORY:                                                                                    *
  *   09/22/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-int OptionsClass::Normalize_Volume(int volume) const
-{
-	return(volume * SoundVolume);
-}
+// level-2 1.001: REMOVED OptionsClass::Normalize_Volume - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
 
 
 /*

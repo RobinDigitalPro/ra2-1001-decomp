@@ -582,53 +582,53 @@ void Clear_Radar_Events(void) // RA2: not in TibSun, at 0x0063C640
 }
 
 
-/// <summary>
-/// Remembers the cell of a radar event in the ring of recent event cells.
-/// </summary>
-void Record_Event_Cell(Cell const & cell) // RA2: not in TibSun, at 0x0063C6C0
-{
-	RecentRadarEventNewest = (RecentRadarEventNewest + 1) % 8; // RA2: as above
-	RecentRadarEventCells[RecentRadarEventNewest] = cell; // RA2: as above
-	RecentRadarEventCurrent = RecentRadarEventNewest; // RA2: as above
-}
+// level-2 1.001: REMOVED Record_Event_Cell - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
 
-/// <summary>
-/// Fetches the newest cell of the ring of recent event cells.
-/// Hands back the empty cell when no event has been recorded yet.
-/// </summary>
-Cell Recall_Radar_Event_Cell(void) // RA2: not in TibSun, at 0x0063C6F0
-{
-	if (RecentRadarEventNewest == -1) { // RA2: as above
-		return EmptyRadarEventCell; // RA2: as above
-	}
-	RecentRadarEventCurrent = RecentRadarEventNewest; // RA2: as above
-	return RecentRadarEventCells[RecentRadarEventNewest]; // RA2: as above
-}
 
 
-/// <summary>
-/// Steps back through the ring of recent event cells.
-/// Each call yields the cell recorded before the previous one; when the ring runs dry it starts again at the newest.
-/// </summary>
-Cell Recall_Previous_Radar_Event_Cell(void) // RA2: not in TibSun, at 0x0063C720
-{
-	if (RecentRadarEventNewest == -1) { // RA2: as above
-		return EmptyRadarEventCell; // RA2: as above
-	}
-	int previous = RecentRadarEventCurrent - 1; // RA2: as above
-	if (previous < 0) { // RA2: as above
-		previous += 8; // RA2: as above
-	}
-	if (RecentRadarEventCells[previous] == EmptyRadarEventCell) { // RA2: as above
-		Cell result = RecentRadarEventCells[RecentRadarEventNewest]; // RA2: as above
-		RecentRadarEventCurrent = RecentRadarEventNewest; // RA2: as above
-		return result; // RA2: as above
-	}
-	Cell result = RecentRadarEventCells[previous]; // RA2: as above
-	RecentRadarEventCurrent = previous; // RA2: as above
-	return result; // RA2: as above
-}
+
+
+
+
+
+
+// level-2 1.001: REMOVED Recall_Radar_Event_Cell - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Recall_Previous_Radar_Event_Cell - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

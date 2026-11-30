@@ -517,44 +517,44 @@ void __fastcall WDT_Store_Previous(rc_ptr<WDTState> const & state) // RA2: 0x007
 }
 
 
-/// <summary>
-/// Fetches the first of the tour's spare state pointers.
-/// </summary>
-/// <returns>Returns with the pointer held, or NULL if none was ever set.</returns>
-void * WDT_Get_Unused_Pointer1(void)
-{
-	return(*g_WDTUnusedPointer1);
-}
+// level-2 1.001: REMOVED WDT_Get_Unused_Pointer1 - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
 
-/// <summary>
-/// Sets the first of the tour's spare state pointers.
-/// </summary>
-/// <param name="p">The pointer to take ownership of.</param>
-void WDT_Set_Unused_Pointer1(void *p)
-{
-	g_WDTUnusedPointer1 = p;
-}
 
 
-/// <summary>
-/// Fetches the second of the tour's spare state pointers.
-/// </summary>
-/// <returns>Returns with the pointer held, or NULL if none was ever set.</returns>
-void * WDT_Get_Unused_Pointer2(void)
-{
-	return(*g_WDTUnusedPointer2);
-}
 
 
-/// <summary>
-/// Sets the second of the tour's spare state pointers.
-/// </summary>
-/// <param name="p">The pointer to take ownership of.</param>
-void WDT_Set_Unused_Pointer2(void *p)
-{
-	g_WDTUnusedPointer2 = p;
-}
+
+
+
+// level-2 1.001: REMOVED WDT_Set_Unused_Pointer1 - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED WDT_Get_Unused_Pointer2 - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED WDT_Set_Unused_Pointer2 - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -593,16 +593,16 @@ rc_ptr<WDTTerritory> Find_WDT_Territory(int index) // RA2: 0x00769690
 }
 
 
-/// <summary>
-/// Determines if the World Domination Tour is available.
-/// This routine guards every entry point into the tour. RA2 has no addon check: the tour is
-/// always available.
-/// </summary>
-/// <returns>bool; Is the tour available to the player?</returns>
-bool WDT_Is_Allowed(void)
-{
-	return(true); // RA2: the tour is always available (0x00769730)
-}
+// level-2 1.001: REMOVED WDT_Is_Allowed - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
 
 
 inline WorldDominationTour::FactionSelectDialogControl::FactionSelectDialogControl(void) // RA2: 0x00769790

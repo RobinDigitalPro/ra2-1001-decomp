@@ -115,100 +115,100 @@ void ABufferClass::Fill_Words(unsigned short * buffer, int count, unsigned short
     }
 }
 
-void ABufferClass::Shift(int dx, int dy, unsigned short value)
-{
-    int col = (BufferOffset / 2) % Width;
+// level-2 1.001: REMOVED ABufferClass::Shift - no 1.001 counterpart (every 1.001 function of this range is claimed); no caller
 
-    if (abs(dx) <= Width && abs(dy) <= Height) {
-        int newcol = col + dx;
-        RectangleStruct rect;
 
-        if (dx != 0) {
-            BufferOffset += dx * 2;
-            unsigned char * ptr = BufferStart + BufferOffset;
-            if (ptr < BufferStart) ptr += BufferSize;
-            if (ptr >= BufferEnd) ptr -= BufferSize;
-            BufferOffset = ptr - BufferStart;
 
-            if (dx < 0) {
-                if (newcol < 0) {
-                    rect.X = 0;
-                    rect.Y = 0;
-                    rect.Width = col;
-                    rect.Height = Height;
-                    BufferSurface->Fill_Rect(rect, value);
-                    newcol += Width;
-                    rect.X = newcol;
-                    rect.Y = 0;
-                    rect.Width = Width - newcol;
-                    rect.Height = Height;
-                    BufferSurface->Fill_Rect(rect, value);
-                } else {
-                    rect.X = newcol;
-                    rect.Y = 0;
-                    rect.Width = -dx;
-                    rect.Height = Height;
-                    BufferSurface->Fill_Rect(rect, value);
-                }
-            } else {
-                if (newcol >= Width) {
-                    rect.X = col;
-                    rect.Y = 0;
-                    rect.Width = Width - col;
-                    rect.Height = Height;
-                    BufferSurface->Fill_Rect(rect, value);
-                    rect.X = 0;
-                    rect.Y = 0;
-                    rect.Width = newcol - Width;
-                    rect.Height = Height;
-                    BufferSurface->Fill_Rect(rect, value);
-                } else {
-                    rect.X = col;
-                    rect.Y = 0;
-                    rect.Width = dx;
-                    rect.Height = Height;
-                    BufferSurface->Fill_Rect(rect, value);
-                }
-            }
-        }
 
-        if (dy != 0) {
-            int oldoffset = BufferOffset;
-            int row = (BufferOffset / 2) / Width;
-            MaxValue -= dy;
-            BufferOffset += Width * dy * 2;
-            int newrow = row + dy;
-            unsigned char * ptr = BufferStart + BufferOffset;
-            if (ptr < BufferStart) ptr += BufferSize;
-            if (ptr >= BufferEnd) ptr -= BufferSize;
-            BufferOffset = ptr - BufferStart;
 
-            if (dy < 0) {
-                if (newrow < 0) {
-                    Fill_Words((unsigned short *)BufferStart, oldoffset / 2, value);
-                    Fill_Words((unsigned short *)(BufferStart + BufferOffset), (Height * Width * 2 - BufferOffset) / 2, value);
-                } else {
-                    Fill_Words((unsigned short *)(BufferStart + BufferOffset), (oldoffset - BufferOffset) / 2, value);
-                }
-            } else {
-                if (newrow >= Height) {
-                    Fill_Words((unsigned short *)(BufferStart + oldoffset), (Height * Width * 2 - oldoffset) / 2, value);
-                    Fill_Words((unsigned short *)BufferStart, BufferOffset / 2, value);
-                } else {
-                    Fill_Words((unsigned short *)(BufferStart + oldoffset), (BufferOffset - oldoffset) / 2, value);
-                }
-            }
-        }
-    } else {
-        RectangleStruct rect;
-        rect.X = 0;
-        rect.Y = 0;
-        rect.Width = Width;
-        rect.Height = Height;
-        BufferSurface->Fill_Rect(rect, value);
-        MaxValue = 0x8000;
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void ABufferClass::Fill(unsigned short value)
 {

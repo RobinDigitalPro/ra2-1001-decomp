@@ -99,23 +99,23 @@ void __fastcall WideToCharString(char * dest, wchar_t const * src, int count); /
  * HISTORY:                                                                                    *
  *    8/22/96 3:06PM ST : Created                                                              *
  *=============================================================================================*/
-/// <summary>
-/// How long a file transfer waits for the next packet, in timer ticks. The debug texts of the executable call it GetTimeout. Internet games wait three times as long.
-/// </summary>
-int __fastcall Get_Timeout(int gametype) // RA2: 0x0066AEA0, not in TibSun
-{
-	//DebugString ("RA95 - In Get_Scenario_From_Host\n");
-	switch (gametype) { // RA2: as above
-	case GAME_IPX: // RA2: 3
-		DebugString("GetTimeout: GAME_IPX (%d)\n", RESPONSE_TIMEOUT); // RA2: as above
-		return(RESPONSE_TIMEOUT); // RA2: as above
-	case GAME_INTERNET: // RA2: 4
-		DebugString("GetTimeout: GAME_INTERNET (%d)\n", RESPONSE_TIMEOUT * 3); // RA2: as above
-		return(RESPONSE_TIMEOUT * 3); // RA2: as above
-	}
-	DebugString("GetTimeout: RESPONSE_TIMEOUT(%d)\n", RESPONSE_TIMEOUT); // RA2: as above
-	return(RESPONSE_TIMEOUT); // RA2: as above
-}
+// level-2 1.001: REMOVED Get_Timeout - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

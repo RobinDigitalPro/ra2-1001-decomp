@@ -13328,45 +13328,45 @@ int MapClass::Validate(void)
 }
 
 
-/// <summary>
-/// Deforms the terrain at a cell into a crater.
-/// This routine is used when a sizeable explosion goes off. One randomly chosen corner of
-/// the cell slumps at once and the rest is left to follow a few frames later, so the ground
-/// appears to cave in rather than snap into its new shape. Cells at the edge of the
-/// playable area are left well alone.
-/// </summary>
-/// <param name="forced">Should the ground be reshaped even where that is normally
-/// refused?</param>
-/// <returns>bool; Was the terrain deformed?</returns>
-bool MapClass::Deform_Terrain(Cell const & cell, bool forced)
-{
-	FacingType face = FACING_FIRST;
-	for (int i = 0; i < FACING_COUNT; i++) {
-		if (!Map.In_Radar(Adjacent_Cell(cell, face))) {
-			return(false);
-		}
-		face++;
-		face = Facing_Add(face, FACING_0);
-	}
-
-	int mask = 1 << Random_Pick(0, 3);
-
-	if (Deform_Cell(cell, -1, forced, mask)) {
-		return(true);
-	}
-	return(false);
-}
+// level-2 1.001: REMOVED MapClass::Deform_Terrain - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
 
-/// <summary>
-/// Handles the second half of a terrain deformation.
-/// This routine is called once per game frame. Deform_Terrain leaves the remainder of a
-/// crater to settle a few frames after the blast that started it, and this is where that
-/// deferred work is carried out.
-/// </summary>
-void MapClass::Terrain_Deformation_AI(void)
-{
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED MapClass::Terrain_Deformation_AI - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
 
 
 /*
@@ -13773,55 +13773,55 @@ void MapClass::Smoothen_Ice_Edge(Cell const & cell)
 }
 
 
-/// <summary>
-/// Cracks the ice at a cell.
-/// This is what the ice does the first time something heavy crosses it -- it splits, makes
-/// a suitably alarming noise, and is left to refreeze in its own time. Cross the same cell
-/// again before it has healed and the ice gives way altogether.
-/// </summary>
-/// <param name="cellptr">The cell being crossed.</param>
-/// <param name="object">The object crossing the ice. Nothing happens if it is riding a
-/// bridge over the top. May be NULL.</param>
-/// <returns>bool; Did the ice give way?</returns>
-bool MapClass::Crack_Ice(CellClass * cellptr, FootClass * object)
-{
-	if (Scen->Theater == THEATER_SNOW) {
-		if (object == NULL || !object->IsOnBridge) {
-			IsometricTileType tile = cellptr->ITType;
-			IsometricTileType ice1end = IsometricTileType(IsometricTileTypeClass::Ice1Set + ICE_CRACKED);
-			IsometricTileType ice2end = IsometricTileType(IsometricTileTypeClass::Ice2Set + ICE_CRACKED);
-			IsometricTileType ice3end = IsometricTileType(IsometricTileTypeClass::Ice3Set + ICE_CRACKED);
+// level-2 1.001: REMOVED MapClass::Crack_Ice - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
-			if (tile != ice1end && tile != ice2end && tile != ice3end) {
-				if ((tile >= IsometricTileTypeClass::Ice1Set && tile < ice1end) || (tile >= IsometricTileTypeClass::Ice2Set && tile < ice2end) || (tile >= IsometricTileTypeClass::Ice3Set && tile < ice3end)) {
-					cellptr->ITType = IsometricTileType(Pick_Ice_Tile_Set() + ICE_CRACKED);
-					cellptr->SubTile = 0;
-					cellptr->Recalc_Attributes();
 
-					Smoothen_Ice(cellptr->Fetch_CellID(), false);
-					cellptr->Recalc_Attributes();
 
-					CrackedIceStruct cracked_ice;
-					cracked_ice.CellID = cellptr->Fetch_CellID();
-					cracked_ice.SolidifyFrame = Frame + Rule->IceSolidifyDelay;
 
-					Rect dirty = cellptr->Cell_Render_Rect();
-					dirty.Y -= TacticalRect.Y;
-					TacticalMap->Register_Dirty_Area(dirty);
 
-					if (Rule->IceCrackSounds.Count() > 0) {
-						Sound_Effect((VocType)Rule->IceCrackSounds.Pick(Scen->RandomNumber()));
-					}
-				}
-				return(false);
-			}
 
-			return(Break_Ice(cellptr, object));
-		}
-	}
 
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -13939,73 +13939,73 @@ bool MapClass::Break_Ice(CellClass * cellptr, FootClass * object)
 }
 
 
-/// <summary>
-/// Handles the spread of ice across the water.
-/// This routine is called once per game frame. Where the scenario allows ice to grow, the
-/// thin tiles at the fringe of a sheet thicken into full ice and the surrounding tiles are
-/// re-dressed to suit, so the sheet creeps outward as the mission wears on.
-/// </summary>
-/// <returns>bool; Did any ice grow this frame?</returns>
-bool MapClass::Ice_Growth_AI(void)
-{
-	if (Scen->Theater == THEATER_SNOW && Scen->IsIceGrowth) {
-		IsometricTileType & ice1 = IsometricTileTypeClass::Ice1Set;
-		IsometricTileType & ice2 = IsometricTileTypeClass::Ice2Set;
-		IsometricTileType ice1_lat = IsometricTileType(ice1 + ICE_LAT);
-		IsometricTileType ice1_end = IsometricTileType(ice1 + ICE_COUNT-1);
-		IsometricTileType ice11 = ice1;
-		IsometricTileType ice2_end = IsometricTileType(ice2 + ICE_COUNT-1);
-		IsometricTileType ice2_lat = IsometricTileType(ice2 + ICE_LAT);
-		IsometricTileType ice1_cracked = IsometricTileType(ice1 + ICE_CRACKED);
-		IsometricTileType ice2_cracked = IsometricTileType(ice2 + ICE_CRACKED);
-
-		bool smoothed = false;
-
-		Reset_Iterator();
-		CellClass * iter = Iterate();
-		while (iter != NULL) {
-			IsometricTileType tile = iter->ITType;
-			if (iter->IsIceGrowthAllowed) {
-				if (tile != ice1_cracked && tile != ice2_cracked && (tile >= ice1_lat && tile < ice1_end || tile >= ice2_lat && tile < ice2_end)) {
-					iter->IsToGrowIce = true;
-				}
-			}
-			iter = Iterate();
-		}
-
-		Reset_Iterator();
-		iter = Iterate();
-		while (iter != NULL) {
-			if (iter->IsToGrowIce) {
-				IsometricTileType tile = iter->ITType;
-				if (tile > ice1_cracked && tile < ice2_lat || tile > ice2_cracked) {
-					iter->ITType = ice11;
-					Smoothen_Ice(iter->Fetch_CellID(), false);
-					smoothed = true;
-				}
-				iter->IsToGrowIce = false;
-			}
-			iter = Iterate();
-		}
-		return(smoothed);
-	}
-	return(false);
-}
+// level-2 1.001: REMOVED MapClass::Ice_Growth_AI - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
 
-/// <summary>
-/// Handles the refreezing of cracked ice.
-/// This routine is called once per game frame. Ice that was cracked by something crossing
-/// it heals back to solid after IceSolidifyDelay has passed, taking any cracked neighbors
-/// along with it. Away from the snow theater there is no ice to look after.
-/// </summary>
-void MapClass::Ice_Solidification_AI(void)
-{
-	if (Scen->Theater != THEATER_SNOW) {
-		return;
-	}
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED MapClass::Ice_Solidification_AI - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -14116,16 +14116,16 @@ void MapClass::Reset_Subzone(int subzone)
 }
 
 
-/// <summary>
-/// Brings the cells that have lost their ice up to date.
-/// Ice is broken a cell at a time, but the terrain and zone bookkeeping it disturbs is far
-/// cheaper to redo in one go. This routine is called once the damage for the frame has been
-/// tallied, and it clears the pending list as it goes.
-/// </summary>
-void MapClass::Recalc_Ice_Cells(void)
-{
-	Zone_Reset();
-}
+// level-2 1.001: REMOVED MapClass::Recalc_Ice_Cells - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
+
+
+
+
+
+
+
+
+
 
 
 /*
