@@ -389,24 +389,7 @@ int GadgetClass::Action(unsigned flags, KeyNumType &)
 
 
 
-GadgetClass * GadgetClass::Extract_Gadget_At(int x, int y) // RA2: the smallest enabled gadget whose rectangle holds the point
-{
-	GadgetClass * g = this;	// RA2
-	Rect best(0, 0, ScreenWidths[2], ScreenHeights[2]);
-	GadgetClass * found = NULL;
-
-	while (g != NULL) {
-		if (!g->IsDisabled) {
-			Rect rect(g->X, g->Y, g->Width, g->Height);
-			if (rect.Is_Point_Within(Point2D(x, y)) && rect.Width * rect.Height <= best.Width * best.Height) {
-				best = rect;
-				found = g;
-			}
-		}
-		g = (GadgetClass *)g->Get_Next();
-	}
-	return(found);
-}
+// level-2 1.001: Extract_Gadget_At moved to src/ra2/GADGET.CPP (its retail module, merge4)
 
 
 /***************************************************************************

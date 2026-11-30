@@ -18,6 +18,7 @@
 
 #define RA2_GEOMETRY_H // RA2: this module has no copy of the geometry constants: the executable runs only the zero rectangle and the list before its first function at 0x00467DB0
 #define INCLUDE_COM // RA2: the class identifier of GetClassID is declared with COM
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: no extern redeclaration of CELL_NONE / COORD_NONE after geometry.h (globals.h; merge4)
 #include "always.h" // RA2: the includes this file needs
 #include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_467770.cpp)
 #include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy follows COORD_NONE (merge2)

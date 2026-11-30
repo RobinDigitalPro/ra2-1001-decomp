@@ -6,7 +6,7 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_6328A0.cpp are this module's own
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_6328A0.cpp are this module's own
 #include "always.h"
 #include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_6328A0.cpp)
 #include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy follows COORD_NONE (merge2)
@@ -23,7 +23,7 @@
 #include "rules.h"
 #include "vector.h"
 
-Cell EmptyRadarEventCell(0,0); // RA2: at 0x00AB67A8, the empty cell the ring is filled with and compared against (static initializer 0x0063B4A0)
+// level-2 1.001: EmptyRadarEventCell (1.006 0x00AB67A8, part of the 1.006-only ring) has no 1.001 initializer and no user here (merge4)
 
 DynamicVectorClass<RadarEventClass *> RadarEventClass::RadarEvents;
 
@@ -33,9 +33,9 @@ Cell LastRadarEventCell(0,0);
 **	RA2: the cells of the last eight radar events form a ring (0x00AB6788), with the index of the
 **	newest cell (0x00AB67C8) and the cell the "previous event" hotkey is on (0x00AB6818).
 */
-Cell RecentRadarEventCells[8]; // RA2: at 0x00AB6788
-int RecentRadarEventNewest; // RA2: at 0x00AB67C8
-int RecentRadarEventCurrent; // RA2: at 0x00AB6818
+// level-2 1.001: RecentRadarEventCells / RecentRadarEventNewest / RecentRadarEventCurrent (the 1.006-only ring) removed:
+// no user in this 1.001 file (Record_Event_Cell is gone too); the ring array emitted an empty initializer (merge4)
+
 
 void Record_Event_Cell(Cell const & cell); // RA2: defined at the end of the file (0x0063C6C0), still expanded into the constructor
 

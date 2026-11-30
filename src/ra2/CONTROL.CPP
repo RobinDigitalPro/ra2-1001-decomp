@@ -123,7 +123,7 @@ public:
 
     static int Get_Color_Scheme();              // 0x4ceba0 (index into ColorSchemes; name provisional)
     int Is_Enabled() const;                     // 0x4ced40 (name provisional)
-    GadgetClass * Find_Gadget(int x, int y);    // 0x4cee70 (name provisional)
+    GadgetClass * Extract_Gadget_At(int x, int y);    // 0x4cee70 (name provisional)
 
     int X;                                      // +0x0c
     int Y;                                      // +0x10

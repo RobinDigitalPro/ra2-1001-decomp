@@ -12,7 +12,9 @@
 // 0x4ceba0..0x4cf26e and the scalar deleting destructors of GadgetClass (0x4cf280) and
 // LinkClass (0x4cf2f0, COMDAT chosen from this object). The zeroing initializer 0x4cf310 (.bss
 // 0x84e338) starts the next TU.
+#define RA2_RECT_IS_POINT_WITHIN // level-2 1.001: TRect::Is_Point_Within for Extract_Gadget_At (m85 rect.h; merge4)
 #include "RECT.H"
+typedef TRect<int> Rect;   // m85 rect.h spelling used by Extract_Gadget_At
 
 // Zero rectangle with its own dynamic initializer (0x4ceb80, .bss 0x84e310), the first function of this TU; the same form as
 // GAUGE.CPP's and GDlgSupp.cpp's ZeroRect. Identical body, placed by source order (TU boundary); name provisional.
@@ -124,7 +126,7 @@ public:
 
     static int Get_Color_Scheme();              // 0x4ceba0 (index into ColorSchemes; name provisional)
     int Is_Enabled() const;                     // 0x4ced40 (name provisional)
-    GadgetClass * Find_Gadget(int x, int y);    // 0x4cee70 (name provisional)
+    GadgetClass * Extract_Gadget_At(int x, int y);    // 0x4cee70 (name provisional)
 
     int X;                                      // +0x0c
     int Y;                                      // +0x10
@@ -384,21 +386,25 @@ void GadgetClass::Draw_All(bool forced)
 }
 
 
-// 0x4cee70
-GadgetClass * GadgetClass::Find_Gadget(int x, int y)
+// 0x4cee70 (merge4: the claimed body of src/m85/src/gadget.cpp, OpenTS / ra2-decomp, EA-derived; GPL-3.0-or-later,
+// EA GPL section 7 terms apply; it replaces the twin Find_Gadget)
+GadgetClass * GadgetClass::Extract_Gadget_At(int x, int y) // RA2: the smallest enabled gadget whose rectangle holds the point
 {
-    RectangleStruct best(0, 0, LoadScreenWidths[2], LoadScreenHeights[2]);
-    GadgetClass * found = 0;
+	GadgetClass * g = this;	// RA2
+	Rect best(0, 0, LoadScreenWidths[2], LoadScreenHeights[2]);
+	GadgetClass * found = NULL;
 
-    for (GadgetClass * gadget = this; gadget; gadget = (GadgetClass *)gadget->Get_Next()) {
-        RectangleStruct rect(gadget->X, gadget->Y, gadget->Width, gadget->Height);
-        if (!gadget->IsDisabled && x >= rect.X && x < rect.X + rect.Width && y >= rect.Y && y < rect.Y + rect.Height
-            && rect.Width * rect.Height <= best.Width * best.Height) {
-            best = rect;
-            found = gadget;
-        }
-    }
-    return found;
+	while (g != NULL) {
+		if (!g->IsDisabled) {
+			Rect rect(g->X, g->Y, g->Width, g->Height);
+			if (rect.Is_Point_Within(Point2D(x, y)) && rect.Width * rect.Height <= best.Width * best.Height) {
+				best = rect;
+				found = g;
+			}
+		}
+		g = (GadgetClass *)g->Get_Next();
+	}
+	return(found);
 }
 
 
@@ -433,7 +439,7 @@ KeyNumType GadgetClass::Input()
         mousey = WWMouse->Get_Mouse_Y();
     }
 
-    GadgetClass * over = Find_Gadget(mousex, mousey);
+    GadgetClass * over = Extract_Gadget_At(mousex, mousey);
     if (over != MouseOver) {
         if (MouseOver) {
             MouseOver->Mouse_Leave();

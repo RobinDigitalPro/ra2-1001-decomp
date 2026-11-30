@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright 2026 ra2-decomp contributors
+// Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
+// Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
 // C:\RA2\NullDlg.CPP (level-2 reconstruction of GAME.EXE 1.001)
 // Serial (null modem) and modem game support: the serial selection dialog, port checks,
 // modem dial/answer, connection test and teardown. Class names come from RTTI where a vtable exists (NullModemClass, WinModemClass, HouseClass); all other class, method and variable names are provisional (Westwood style).
@@ -254,6 +258,8 @@ public:
     void Write_MultiPlayer_Settings();          // 0x666d70 (name provisional)
 
     GameType Type;                              // +0x0000
+    char Unknown_0004[0x118];
+    int PrefColor;                              // +0x011c (m85 session.h; also bound as SessionUniqueID)
 };
 extern SessionClass Session;                    // 0xa255c8
 extern int SessionUniqueID;                     // 0xa256e4  (Session + 0x11c, meaning provisional)
@@ -276,12 +282,15 @@ enum { RECORD_PLAYBACK = 2 };
 // Globals of this file (probably defined here; kept extern until the data layout is bound).
 extern char DialString[];                       // 0xa5a8e0
 extern SerialSettingsType * DialSettings;       // 0xa5a92c
-extern bool ConnectCancelled;                   // 0xa5aa2c (set by the cancel dialog)
+extern bool ModemDialogIsOpen;                   // 0xa5aa2c (set by the cancel dialog)
 
 BOOL CALLBACK Serial_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);
 void Update_Serial_Buttons(HWND dialog);
 bool Init_Null_Modem(SerialSettingsType * settings);
-bool Test_Null_Modem();
+bool Reconnect_Null_Modem();
+#define PACKET_RETRANS_TIME 30   // m85 nulldlg.h / stimer.h (timing constants of Reconnect_Null_Modem)
+#define PACKET_CANCEL_TIMEOUT 900
+#define TIMER_SECOND 60
 void Modem_Echo(char c);
 bool Dial_Modem(SerialSettingsType * settings, bool reconnect);
 bool Answer_Modem(SerialSettingsType * settings, bool reconnect);
@@ -362,14 +371,14 @@ static int Test_Serial_Cable()
         }
 
         if (process) {
-            ConnectCancelled = false;
+            ModemDialogIsOpen = false;
 #line 6293 "C:\\RA2\\NullDlg.CPP"
-            HWND waitdialog = OwnerDraw::Custom_Message_Box(StringTable::LoadString("TXT_WAITING_CONNECT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
+            HWND waitdialog = OwnerDraw::Custom_Message_Box(StringTable::LoadString("TXT_WAITING_CONNECT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ModemDialogIsOpen);
             if (waitdialog) {
                 OwnerDraw::Display_Dialog(waitdialog);
                 starttime = TickCount;
                 while (true) {
-                    if (OwnerDraw::Dialog_Message_Handler() == true || ConnectCancelled) {
+                    if (OwnerDraw::Dialog_Message_Handler() == true || ModemDialogIsOpen) {
                         result = 0;
                         break;
                     }
@@ -673,12 +682,12 @@ bool Reconnect_Modem()
     switch (SessionModemGameToPlay) {
         case MODEM_NULL_HOST:
         case MODEM_NULL_JOIN:
-            retval = Test_Null_Modem();
+            retval = Reconnect_Null_Modem();
             break;
 
         case MODEM_DIALER:
             if (NullModem.Get_Modem_Status() & CD_SET) {
-                retval = Test_Null_Modem();
+                retval = Reconnect_Null_Modem();
             } else {
                 retval = Dial_Modem(DialSettings, true);
             }
@@ -686,7 +695,7 @@ bool Reconnect_Modem()
 
         case MODEM_ANSWERER:
             if (NullModem.Get_Modem_Status() & CD_SET) {
-                retval = Test_Null_Modem();
+                retval = Reconnect_Null_Modem();
             } else {
                 retval = Answer_Modem(DialSettings, true);
             }
@@ -752,72 +761,76 @@ void Destroy_Null_Connection(int id, int error)
     }
 }
 
-bool Test_Null_Modem()
+// level-2 1.001: MERGED (merge4): body moved verbatim from src/m85/src/nulldlg.cpp (gibbo101/ra2-decomp port, claim 0x1c7460);
+// the name follows EA TS nulldlg.cpp (Reconnect_Modem calls Reconnect_Null_Modem); this file called it Test_Null_Modem.
+bool Reconnect_Null_Modem(void)
 {
-    bool process = true;
-    bool retval = false;
-    unsigned long timer;
-    unsigned long starttime;
-    int packetlen;
-    SerialPacketType sendpacket;
-    SerialPacketType receivepacket;
+	bool retval = false;
+	bool process = true;
+	ModemDialogIsOpen = false;
 
-    ConnectCancelled = false;
-#line 6489
-    HWND dialog = OwnerDraw::Custom_Message_Box(StringTable::LoadString("TXT_NULL_CONNERR_CHECK_CABLES", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
-    if (dialog) {
-        OwnerDraw::Display_Dialog(dialog);
+	unsigned int starttime;
+	unsigned int lastmsgtime;
+	int packetlen;
+	SerialPacketType SendPacket;
+	SerialPacketType ReceivePacket;
 
-        timer = TickCount.Value();
-        starttime = timer;
-        while (process == true) {
-            if (OwnerDraw::Dialog_Message_Handler() == true || ConnectCancelled) {
-                retval = false;
-                break;
-            }
+	HWND dialog = OwnerDraw::Custom_Message_Box(StringTable::LoadString("TXT_NULL_CONNERR_CHECK_CABLES", NULL, "C:\\RA2\\NullDlg.CPP", 0x1959), StringTable::LoadString("TXT_CANCEL", NULL, "C:\\RA2\\NullDlg.CPP", 0x1959), &ModemDialogIsOpen);
 
-            NullModem.Service();
+	if (dialog != NULL) {
+		OwnerDraw::Display_Dialog(dialog);
 
-            if ((unsigned long)TickCount.Value() - starttime > 30) {
-                starttime = TickCount.Value();
-                memset(&sendpacket, 0, sizeof(SerialPacketType));
-                sendpacket.Command = SERIAL_CONNECT;
-                sendpacket.ID = SessionUniqueID;
-                NullModem.Send_Message(&sendpacket, sizeof(SerialPacketType), 0);
-            }
+		starttime = lastmsgtime = TickCount;
+		while (process == true) {
+			if (OwnerDraw::Dialog_Message_Handler() == true || ModemDialogIsOpen != false) {
+				retval = false;
+				break;
+			}
 
-            if (NullModem.Get_Message(&receivepacket, &packetlen) > 0) {
-                timer = TickCount.Value();
-                if (receivepacket.Command == SERIAL_CONNECT) {
-                    if (receivepacket.ID == SessionUniqueID) {
-#line 6530
-                        WWMessageBox().Process(StringTable::LoadString("TXT_SYSTEM_NOT_RESPONDING", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
-                        retval = false;
-                        break;
-                    }
-                    memset(&sendpacket, 0, sizeof(SerialPacketType));
-                    sendpacket.Command = SERIAL_CONNECT;
-                    sendpacket.ID = SessionUniqueID;
-                    NullModem.Send_Message(&sendpacket, sizeof(SerialPacketType), 1);
+			NullModem.Service();
 
-                    starttime = TickCount.Value();
-                    while ((unsigned long)TickCount.Value() - starttime < 60) {
-                        NullModem.Service();
-                    }
-                    retval = true;
-                    process = false;
-                }
-            }
+			if (TickCount - starttime > PACKET_RETRANS_TIME) {
+				starttime = TickCount;
+				memset(&SendPacket, 0, sizeof(SerialPacketType));
+				SendPacket.Command = SERIAL_CONNECT;
+				SendPacket.ID = Session.PrefColor;
+				NullModem.Send_Message(&SendPacket, sizeof(SendPacket), 0);
+			}
 
-            if ((unsigned long)TickCount.Value() - timer > 900) {
-                retval = false;
-                break;
-            }
-        }
+			if (NullModem.Get_Message(&ReceivePacket, &packetlen) > 0) {
+				lastmsgtime = TickCount;
 
-        OwnerDraw::End_Dialog(dialog);
-    }
-    return retval;
+				if (ReceivePacket.Command == SERIAL_CONNECT) {
+					if (ReceivePacket.ID == Session.PrefColor) {
+						WWMessageBox().Process(StringTable::LoadString("TXT_SYSTEM_NOT_RESPONDING", NULL, "C:\\RA2\\NullDlg.CPP", 0x1982), StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\NullDlg.CPP", 0x1982), NULL, NULL);
+						retval = false;
+						process = false;
+						break;
+					}
+
+					memset(&SendPacket, 0, sizeof(SerialPacketType));
+					SendPacket.Command = SERIAL_CONNECT;
+					SendPacket.ID = Session.PrefColor;
+					NullModem.Send_Message(&SendPacket, sizeof(SendPacket), 1);
+					starttime = TickCount;
+					while (TickCount - starttime < TIMER_SECOND) {
+						NullModem.Service();
+					}
+					retval = true;
+					process = false;
+				}
+			}
+
+			if (TickCount - lastmsgtime > PACKET_CANCEL_TIMEOUT) {
+				retval = false;
+				process = false;
+			}
+		}
+
+		OwnerDraw::End_Dialog(dialog);
+	}
+
+	return(retval);
 }
 
 bool Dial_Modem(SerialSettingsType * settings, bool reconnect)

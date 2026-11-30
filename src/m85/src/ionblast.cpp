@@ -9,7 +9,7 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
-
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: no extern redeclaration of CELL_NONE / COORD_NONE after geometry.h (globals.h; merge4)
 #include "always.h"
 #include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_5204E0.cpp)
 #include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy follows COORD_NONE (merge2)

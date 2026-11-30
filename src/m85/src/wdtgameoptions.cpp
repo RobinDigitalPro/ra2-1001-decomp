@@ -146,10 +146,7 @@ int NumberOfPlayersGameOption::Get_Display_Priority(rc_ptr<WDTTerritory> const &
 /// Creates a counted map size option.
 /// </summary>
 /// <returns>Returns with the new option.</returns>
-rc_ptr<MapSizeGameOption> __fastcall MapSizeGameOption::Create(unsigned int bitmask) // RA2: a counted option made from the bit (0x00728A60)
-{
-	return(rc_ptr<MapSizeGameOption>(new MapSizeGameOption(bitmask))); // RA2: as above
-}
+// level-2 1.001: MapSizeGameOption::Create has the same body as ?Create@MapSizeGameOption@WorldDominationTour@@SI?AV?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@I@Z in src/ra2/WDTGameOptions.cpp (claimed 0x31d620; its parameter is unsigned there now, W23); this second copy is removed and wdtconflict.cpp binds to that one (merge4)
 
 
 /// <summary>
@@ -160,14 +157,7 @@ rc_ptr<MapSizeGameOption> __fastcall MapSizeGameOption::Create(unsigned int bitm
 /// <param name="territory">The territory the option is described for.</param>
 /// <param name="prefix">The text built up so far.</param>
 /// <returns>Returns with the text so far and the wording of the map size.</returns>
-WideWstring MapSizeGameOption::Get_String(rc_ptr<WDTTerritory> const & territory, WideWstring const & prefix) const // RA2: returns the text so far with the label of the map size appended (0x00728AB0); one label per size step, read for the width after a comma and for the height otherwise
-{
-	static char const * const _labels[4] = { "WDT:SmallMap", "WDT:MediumMap", "WDT:LargeMap", "WDT:VeryLargeMap" }; // RA2: the labels of the string table (0x007AF140)
-	if (prefix.length() > 0) { // RA2: as above
-		return(operator+(prefix, L", ") + StringTable::LoadString(_labels[territory->Width], NULL, "C:\\RA2\\WDTGameOptions.cpp", 129)); // RA2: the separator is made from the text where the executable joins the two
-	}
-	return(WideWstring(StringTable::LoadString(_labels[territory->Height], NULL, "C:\\RA2\\WDTGameOptions.cpp", 131))); // RA2: as above
-}
+// level-2 1.001: MapSizeGameOption::Get_String moved to src/ra2/WDTGameOptions.cpp as MapSizeGameOption::Describe (merge4)
 
 
 /// <summary>
@@ -176,17 +166,7 @@ WideWstring MapSizeGameOption::Get_String(rc_ptr<WDTTerritory> const & territory
 /// left further down the summary.
 /// </summary>
 /// <returns>Returns with the display priority this option has earned.</returns>
-int MapSizeGameOption::Get_Display_Priority(rc_ptr<WDTTerritory> const & territory) const // RA2: no option is left to the player, so the size alone decides (0x00728B70)
-{
-	static int _table[4][4] = {
-		{ WDT_GAME_OPT_PRIORITY, WDT_GAME_OPT_PRIORITY,	 WDT_GAME_OPT_PRIORITY,	 WDT_GAME_OPT_PRIORITY },
-		{ WDT_GAME_OPT_PRIORITY, WDT_GAME_OPT_NORMAL,	 WDT_GAME_OPT_USER_MOD,	 WDT_GAME_OPT_PRIORITY },
-		{ WDT_GAME_OPT_PRIORITY, WDT_GAME_OPT_USER_MOD,	 WDT_GAME_OPT_NORMAL,	 WDT_GAME_OPT_PRIORITY },
-		{ WDT_GAME_OPT_PRIORITY, WDT_GAME_OPT_PRIORITY,	 WDT_GAME_OPT_PRIORITY,	 WDT_GAME_OPT_PRIORITY }
-	};
-
-	return(_table[territory->Width][territory->Height]);
-}
+// level-2 1.001: MapSizeGameOption::Get_Display_Priority has the same body as ?Get_Status@MapSizeGameOption@WorldDominationTour@@UBEHABV?$rc_ptr@VWDTTerritory@@@@@Z in src/ra2/WDTGameOptions.cpp (claimed 0x31d730); this unreferenced second copy is removed (merge4)
 
 
 /// <summary>

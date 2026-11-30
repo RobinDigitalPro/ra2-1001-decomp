@@ -988,12 +988,6 @@
   "note": "16-byte .bss static, only written by 0x31d820; type and name unknown",
   "source": "WDTGameOptions.claims.json"
  },
- "_MapSizeLabels": {
-  "address": "0x799fd0",
-  "evidence": "data",
-  "note": "TU-static char const * const[4] in .rdata: WDT:SmallMap/MediumMap/LargeMap/VeryLargeMap; only used by the mismatched 0x31d670, address from its disassembly",
-  "source": "WDTGameOptions.claims.json"
- },
  "?CompositeSurface@@3PAVSurface@@A": {
   "address": "0x821ca4",
   "evidence": "data",
@@ -2992,11 +2986,6 @@
   "evidence": "data",
   "note": "TXT_NO_CARRIER\\u0000",
   "source": "NullDlg.claims.json"
- },
- "?Test_Null_Modem@@YI_NXZ": {
-  "address": "0x5c7460",
-  "evidence": "function_start",
-  "note": "NullDlg Test_Null_Modem (bytes still open)"
  },
  "??_C@_0BD@HPCM@C?3?2RA2?2MPLayer?4CPP?$AA@": {
   "address": "0x7ce3b4",
@@ -9035,11 +9024,6 @@
   "evidence": "data",
   "note": "7 name pointers (MultiMissile .. AmerParaDrop), defined in this TU; loop end 0x7dfef4",
   "source": "TU_694440.claims.json"
- },
- "?Find_Gadget@GadgetClass@@QAEPAV1@HH@Z": {
-  "address": "0x4cee70",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "__makepath": {
   "address": "0x76eb30",
@@ -25279,5 +25263,23 @@
   "evidence": "data",
   "note": "its guard byte (renumbered: merge3 batch 8 RECT_NONE initializer added before it)",
   "source": "Multiplayer.claims.json"
+ },
+ "?Reconnect_Null_Modem@@YI_NXZ": {
+  "address": "0x5c7460",
+  "evidence": "function_start",
+  "note": "claimed body 0x1c7460 (moved from src/m85/src/nulldlg.cpp to src/ra2/NullDlg.CPP); name from EA TS nulldlg.cpp (Reconnect_Modem calls Reconnect_Null_Modem); was Test_Null_Modem here",
+  "source": "merge4 batch 1"
+ },
+ "_?_labels@?1??Describe@MapSizeGameOption@WorldDominationTour@@UBE?AVWideWstring@@ABV?$rc_ptr@VWDTTerritory@@@@ABV4@@Z@4QBQBDB": {
+  "address": "0x799fd0",
+  "evidence": "data",
+  "note": "function-local static char const * const _labels[4] of MapSizeGameOption::Describe (claimed body 0x31d670 moved from src/m85/src/wdtgameoptions.cpp); relocations at the same offsets (+59, +150) as the old _MapSizeLabels binding",
+  "source": "merge4 batch 3"
+ },
+ "?Extract_Gadget_At@GadgetClass@@QAEPAV1@HH@Z": {
+  "address": "0x4cee70",
+  "evidence": "function_start",
+  "note": "claimed body 0xcee70 (moved from src/m85/src/gadget.cpp to src/ra2/GADGET.CPP); name of mischa85 + gibbo101 (matched); was Find_Gadget in src/ra2",
+  "source": "merge4 batch 4"
  }
 }

@@ -127,11 +127,11 @@
  *   HouseClass::AI_Raise_Money -- Raise emergency cash by selling buildings.                  *
  *   HouseClass::Random_Cell_In_Zone -- Find a (technically) legal cell in the zone specified. *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_ZERO | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of House.CPP are this module's own
+#define RA2_GEO_DROP (GEO_ZERO) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of House.CPP are this module's own
 #define INCLUDE_COM
 #include "always.h"
+#include "rect.h" // level-2 1.001: this module's RECT_NONE copy opens its initializers (claim 0xe0a80; merge4)
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
-
 #include "house.h"
 
 #include "_logic.h"

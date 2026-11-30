@@ -2,10 +2,11 @@
 // Copyright 2026 ra2-decomp contributors
 // Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
 // Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
-#define RA2_GEO_DROP (GEO_SIZE_CELL_DIAGONAL | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_ANGLE_90 | GEO_LEVEL_LEPTON_H | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_BRIDGE_LEPTON_HEIGHT | GEO_CELL_NONE | GEO_COORD_NONE | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
-#define RA2_GEOMETRY_H // geometry.h follows the code
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_5A3A90.cpp are this module's own
+#define RA2_GEOMETRY_H // level-2 1.001: geometry.h follows rect.h: MERGED module start, its initializers open the module (merge4)
 #include "always.h"
 #include "rect.h"
+#include "geometry.h"
 #include "mpfreeforall.h"
 #include "session.h"
 #include <windows.h>
@@ -76,4 +77,3 @@ bool FreeForAll::IsSkirmishAllowed(void)
 }
 
 
-#include "geometry.h"

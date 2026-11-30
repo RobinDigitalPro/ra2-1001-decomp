@@ -10,6 +10,9 @@ public:
     TRect(T x, T y, T w, T h) : X(x), Y(y), Width(w), Height(h) {}
     TRect(TPoint2D<T> const & point, T w, T h);  // 0x453ab0 (int)
     TPoint2D<T> Top_Left(void) const;           // 0x435420 (int)
+#ifdef RA2_RECT_IS_POINT_WITHIN // level-2 1.001: m85 rect.h member, only for GADGET.CPP (merge4)
+    bool Is_Point_Within(Point2D const & point) const {return(point.X >= X && point.X < X+Width && point.Y >= Y && point.Y < Y+Height);}
+#endif
     T X;
     T Y;
     T Width;

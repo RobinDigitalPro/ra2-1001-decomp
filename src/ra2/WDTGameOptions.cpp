@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright 2026 OpenTS contributors (MapSizeGameOption::Describe body, from src/m85/src/wdtgameoptions.cpp)
+// See LICENSE.md for applicable additional terms and warranty disclaimers.
 // C:\RA2\WDTGameOptions.cpp (level-2 reconstruction of GAME.EXE 1.001)
 // WorldDominationTour game options: the conditions a World Domination Tour territory places on a
 // battle (map size, player count, flags) and their textual description. Class names GameOption,
@@ -155,7 +158,7 @@ public:
     virtual int Get_Status(rc_ptr<WDTTerritory> const & territory) const;    // 0x31d730
     virtual WideWstring Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const;  // 0x31d670
 
-    static rc_ptr<MapSizeGameOption> Create(int mask);                        // 0x31d620
+    static rc_ptr<MapSizeGameOption> Create(unsigned int mask);               // 0x31d620 (unsigned: m85 wdtnet.h, caller wdtconflict.cpp; merge4)
 };
 
 }
@@ -164,12 +167,12 @@ public:
 using namespace WorldDominationTour;
 
 // 0x799fd0 (.rdata)
-static char const * const MapSizeLabels[4] = {
-    "WDT:SmallMap",
-    "WDT:MediumMap",
-    "WDT:LargeMap",
-    "WDT:VeryLargeMap"
-};
+// level-2 1.001: MapSizeLabels moved into MapSizeGameOption::Describe as its function-local _labels
+// (merge4: the claimed body from src/m85/src/wdtgameoptions.cpp, OpenTS-derived; GPL-3.0-or-later,
+// see LICENSE.md for applicable additional terms). Identifiers follow this file: Get_String -> Describe,
+// Width -> MapSize, Height -> AlternateMapSize.
+
+
 
 // 0x7e53e0 (.data): status of the map size option, indexed by [MapSize][AlternateMapSize].
 static int MapSizeStatus[4][4] = {
@@ -272,20 +275,20 @@ WideWstring PlayerCountGameOption::Describe(rc_ptr<WDTTerritory> const & territo
 }
 
 // 0x31d620
-rc_ptr<MapSizeGameOption> MapSizeGameOption::Create(int mask)
+rc_ptr<MapSizeGameOption> MapSizeGameOption::Create(unsigned int mask)
 {
     return rc_ptr<MapSizeGameOption>(new MapSizeGameOption(mask));
 }
 
 // 0x31d670; the original __LINE__ values of the two Fetch_String calls are 129 and 131.
 #line 125
-WideWstring MapSizeGameOption::Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const
+WideWstring MapSizeGameOption::Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & prefix) const // RA2: returns the text so far with the label of the map size appended (0x00728AB0); one label per size step, read for the width after a comma and for the height otherwise
 {
-    if (text.length() > 0) {
-        WideWstring separator(L", ");
-        return text + separator + StringTable::LoadString(MapSizeLabels[territory->MapSize], NULL, __FILE__, __LINE__);
-    }
-    return WideWstring(StringTable::LoadString(MapSizeLabels[territory->AlternateMapSize], NULL, __FILE__, __LINE__));
+	static char const * const _labels[4] = { "WDT:SmallMap", "WDT:MediumMap", "WDT:LargeMap", "WDT:VeryLargeMap" }; // RA2: the labels of the string table (0x007AF140)
+	if (prefix.length() > 0) { // RA2: as above
+		return(operator+(prefix, L", ") + StringTable::LoadString(_labels[territory->MapSize], NULL, "C:\\RA2\\WDTGameOptions.cpp", 129)); // RA2: the separator is made from the text where the executable joins the two
+	}
+	return(WideWstring(StringTable::LoadString(_labels[territory->AlternateMapSize], NULL, "C:\\RA2\\WDTGameOptions.cpp", 131))); // RA2: as above
 }
 
 // 0x31d730
