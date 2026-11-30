@@ -70,3 +70,20 @@ library); /OPT:REF cannot be judged until every reference resolves (it dropped 2
   5 CRT / thunk order 1; 6 data layout 3-6; 7 .rsrc 0.5; 8 count anchors / near-equal 2-3 + decisions; 9 repack patches + header stamp + compare 0.25.
 - User decisions needed (steps 8 and 9): CELL_NONE / COORD_NONE (documented link-step localisation vs per-module names); TimeDateStamp / CheckSum
   as a "link stamp" entry in the patch table.
+
+## Priority change (user, 2026-11-30: byte equality mainly for game code; patch where needed, game code 100% faithful) - AGENTS rule 22
+- Priority 1: game code. Every game function byte-exact (relocation-masked, checked operand targets) in faithful C++: the remaining near-equal functions
+  (List_Proc, Draw_Tile 129, Init_Control_Animation 96, Show_State 12, Exit_Object 10, CachePCX 9, BulletClass::AI 6, Send_Statistics_Packet 2,
+  Draw_Ellipse 2, Create_Game_Channel 1, OnUserList 1, ... per NOT_BYTE_EQUAL.md) and the unclaimed game-code gaps; count anchors allowed (labelled).
+- Priority 2: a linkable whole-exe build (names / missing definitions, link list) as the vehicle for the final count anchors.
+- Non-game parts may use documented, labelled patches or link-step tools instead of source reconstruction: PE TimeDateStamp (Westwood link time
+  2000-10-26 05:45:32 UTC) and CheckSum (0x435fbb is Westwood's /RELEASE checksum of the unpatched 1.001: it matches neither the current file nor the file
+  with our 4 known repack patches reverted, so the repack changed more bytes than tabled - investigate, it may touch game code), section layout,
+  CRT / library order, thunks, .rsrc, data placement, CELL_NONE / COORD_NONE link duplicates (pure C++ form preferred if cheap: remove the 1.006 extern
+  declarations so each module's const has internal linkage, as in the original).
+- Refinement (user, 2026-11-30: placement is free, effective execution must be equal): the GOAL is (1) every game function byte-exact under the claim
+  criterion (relocation-masked, operands to the same symbols), wherever placed, and (2) a complete, linkable build whose execution equals 1.001.
+  Steps 2 (.text to retail size), 4 (asm alignment), 5 (CRT / thunk order), 6 (data layout order) and order-only merges are no longer goals; keep only
+  what a linkable, correctly behaving build needs (resolved names, missing definitions, real 1.006-only extras removed, repack behaviour).
+  New order: (a) near-equal game functions to byte-exact (count anchors on final TU state), (b) unclaimed game-code gaps, (c) link6 + remaining unresolved
+  names / definitions until the strict link resolves, (d) repack behaviour complete (header checksum shows more repack changes than tabled), (e) build.
