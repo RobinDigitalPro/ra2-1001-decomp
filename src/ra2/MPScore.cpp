@@ -22,8 +22,8 @@ void DebugString(char const * format, ...);        // 0x4068f0 (empty in this bu
 
 // Dialog support (see also Restate.cpp).
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
-int Do_Modal_Dialog(int resource_id, DLGPROC proc, LPARAM param);   // 0x5e2e40
-void Get_Child_Rect(HWND window, RECT * rect);                       // 0x72a250
+int Dialog_Box(int resource_id, DLGPROC proc, bool flag = false);   // 0x5e2e40 (m85 ownrdraw.h)
+int Get_Display_Rect(HWND window, RECT * rect);                       // 0x72a250
 void Adjust_Rect(RectangleStruct & rect, int dx, int dy);            // 0x6e6c10: X+=dx, Y+=dy, W-=2dx, H-=2dy
 
 // Score screen backdrop (names provisional).
@@ -32,8 +32,8 @@ extern Surface * HiddenSurface;            // 0x821c94
 extern Surface * AlternateSurface;          // 0x821c98
 extern int VideoModeWidth;                     // 0x83a710
 extern int VideoModeHeight;                    // 0x83a714
-void Score_Screen_Begin(int flag);          // 0x6e7a20
-void Score_Screen_End();                    // 0x6e7aa0
+void Load_MP_Score_Art(int flag);           // 0x6e7a20 (m85 name)
+void Free_MP_Score_Art();                   // 0x6e7aa0 (m85 name)
 void Clear_Surface_Rect(Surface * surface, RectangleStruct & rect);           // 0x6e8cc0
 void Show_Surface(bool flag, Surface * surface, int value);                   // 0x4e0320
 void Draw_Score_Frame(RectangleStruct & rect, Surface * surface, int a, int b);  // 0x5f6840
@@ -94,14 +94,14 @@ extern SessionClass Session;                // 0xa255c8
 extern int InternetGameID;                  // 0xb0fcd0 (provisional)
 
 // Colour schemes.
-struct RGBClass {
+class RGBClass { public:   // m85 rgb.h class
     unsigned char Red;
     unsigned char Green;
     unsigned char Blue;
 };
 class HSVClass {
 public:
-    RGBClass To_RGB() const;                // 0x4fe550
+    operator RGBClass () const;             // 0x4fe550 (m85 hsv.h)
     unsigned char Hue;
     unsigned char Saturation;
     unsigned char Value;
@@ -228,14 +228,14 @@ MPScoreClass::MPScoreClass()
 // 0x5a7630
 void MPScoreClass::Presentation()
 {
-    Score_Screen_Begin(!Scen->Field2239);
+    Load_MP_Score_Art(!Scen->Field2239);
     RectangleStruct rect(0, 0, VideoModeWidth, VideoModeHeight);
     Clear_Surface_Rect(HiddenSurface, rect);
     Show_Surface(true, HiddenSurface, 0);
-    Do_Modal_Dialog(IDD_MPSCORE, MPScore_Dialog_Proc, 0);
+    Dialog_Box(IDD_MPSCORE, MPScore_Dialog_Proc, false);
     Clear_Surface_Rect(HiddenSurface, rect);
     Show_Surface(true, HiddenSurface, 0);
-    Score_Screen_End();
+    Free_MP_Score_Art();
 }
 
 // 0x5a76d0 (also inlined into MPScore_Dialog_Proc); the original __LINE__ of the Fetch_String call is 129.
@@ -349,10 +349,10 @@ BOOL CALLBACK MPScore_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
             RECT first;
             RECT last;
             HWND item = GetDlgItem(dialog, IDC_MPSCORE_GAME);
-            Get_Child_Rect(item, &first);
+            Get_Display_Rect(item, &first);
             int id = ScoreControls[ScoreData.PlayerCount - 1][4];
             item = GetDlgItem(dialog, id);
-            Get_Child_Rect(item, &last);
+            Get_Display_Rect(item, &last);
             RectangleStruct rect(first.left, first.top, last.right - first.left, last.bottom - first.top);
             Adjust_Rect(rect, -4, -8);
             Draw_Score_Frame(rect, AlternateSurface, 0, 0x9f);
@@ -399,7 +399,7 @@ BOOL CALLBACK MPScore_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
 
             for (int index = 0; index < ScoreData.PlayerCount; index++) {
                 ColorSchemeClass * scheme = ColorSchemes[SortedScores[index]->Scheme];
-                RGBClass rgb = scheme->BaseColor.To_RGB();
+                RGBClass rgb = scheme->BaseColor;
                 COLORREF color = RGB(rgb.Red, rgb.Green, rgb.Blue);
 
                 int id = ScoreControls[index][0];

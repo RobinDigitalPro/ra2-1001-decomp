@@ -6,7 +6,7 @@
 
 class AITriggerTypeClass : public AbstractClass {
 public:
-    AITriggerTypeClass(void * a0 = 0);
+    AITriggerTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -18,7 +18,7 @@ template class TClassFactory<AITriggerTypeClass>;
 
 class AircraftClass : public AbstractClass {
 public:
-    AircraftClass(void * a0 = 0, void * a1 = 0);
+    AircraftClass(class AircraftTypeClass const * type = 0, class HouseClass * house = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -30,7 +30,7 @@ template class TClassFactory<AircraftClass>;
 
 class AircraftTypeClass : public AbstractClass {
 public:
-    AircraftTypeClass(void * a0 = 0);
+    AircraftTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -66,7 +66,7 @@ template class TClassFactory<AnimClass>;
 
 class AnimTypeClass : public AbstractClass {
 public:
-    AnimTypeClass(void * a0 = 0);
+    AnimTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -90,7 +90,7 @@ template class TClassFactory<BombClass>;
 
 class BuildingClass : public AbstractClass {
 public:
-    BuildingClass(void * a0 = 0, void * a1 = 0);
+    BuildingClass(class BuildingTypeClass const * type = 0, class HouseClass * house = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -102,7 +102,7 @@ template class TClassFactory<BuildingClass>;
 
 class BuildingLightClass : public AbstractClass {
 public:
-    BuildingLightClass(void * a0 = 0);
+    BuildingLightClass(class TechnoClass * a0 = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -114,7 +114,7 @@ template class TClassFactory<BuildingLightClass>;
 
 class BuildingTypeClass : public AbstractClass {
 public:
-    BuildingTypeClass(void * a0 = 0);
+    BuildingTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -138,7 +138,7 @@ template class TClassFactory<BulletClass>;
 
 class BulletTypeClass : public AbstractClass {
 public:
-    BulletTypeClass(void * a0 = 0);
+    BulletTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -162,7 +162,7 @@ template class TClassFactory<CStreamClass>;
 
 class CampaignClass : public AbstractClass {
 public:
-    CampaignClass(void * a0 = 0);
+    CampaignClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -270,7 +270,7 @@ template class TClassFactory<FoggedObjectClass>;
 
 class HouseClass : public AbstractClass {
 public:
-    HouseClass(void * a0 = 0);
+    HouseClass(class HouseTypeClass const * a0 = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -282,7 +282,7 @@ template class TClassFactory<HouseClass>;
 
 class HouseTypeClass : public AbstractClass {
 public:
-    HouseTypeClass(void * a0 = 0);
+    HouseTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -306,7 +306,7 @@ template class TClassFactory<HoverLocomotionClass>;
 
 class InfantryClass : public AbstractClass {
 public:
-    InfantryClass(void * a0 = 0, void * a1 = 0);
+    InfantryClass(class InfantryTypeClass const * type = 0, class HouseClass * house = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -318,7 +318,7 @@ template class TClassFactory<InfantryClass>;
 
 class InfantryTypeClass : public AbstractClass {
 public:
-    InfantryTypeClass(void * a0 = 0);
+    InfantryTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -328,9 +328,9 @@ public:
 };
 template class TClassFactory<InfantryTypeClass>;
 
-class IsometricTileTypeClass : public AbstractClass {
+enum IsometricTileType {}; class IsometricTileTypeClass : public AbstractClass {   // m85 isotile.h enum
 public:
-    IsometricTileTypeClass(void * a0 = 0, void * a1 = 0, void * a2 = 0, void * a3 = 0, void * a4 = 0);
+    IsometricTileTypeClass(IsometricTileType a0 = IsometricTileType(), int a1 = 0, unsigned char a2 = 0, char const * a3 = 0, bool a4 = false);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -390,7 +390,7 @@ template class TClassFactory<NeuronClass>;
 
 class OverlayTypeClass : public AbstractClass {
 public:
-    OverlayTypeClass(void * a0 = 0);
+    OverlayTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -438,7 +438,7 @@ template class TClassFactory<ParticleSystemClass>;
 
 class ParticleSystemTypeClass : public AbstractClass {
 public:
-    ParticleSystemTypeClass(void * a0 = 0);
+    ParticleSystemTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -450,7 +450,7 @@ template class TClassFactory<ParticleSystemTypeClass>;
 
 class ParticleTypeClass : public AbstractClass {
 public:
-    ParticleTypeClass(void * a0 = 0);
+    ParticleTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -486,7 +486,7 @@ template class TClassFactory<RocketLocomotionClass>;
 
 class ScriptClass : public AbstractClass {
 public:
-    ScriptClass(void * a0 = 0);
+    ScriptClass(class ScriptTypeClass * a0 = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -498,7 +498,7 @@ template class TClassFactory<ScriptClass>;
 
 class ScriptTypeClass : public AbstractClass {
 public:
-    ScriptTypeClass(void * a0 = 0);
+    ScriptTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -522,7 +522,7 @@ template class TClassFactory<ShipLocomotionClass>;
 
 class SideClass : public AbstractClass {
 public:
-    SideClass(void * a0 = 0);
+    SideClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -534,7 +534,7 @@ template class TClassFactory<SideClass>;
 
 class SmudgeTypeClass : public AbstractClass {
 public:
-    SmudgeTypeClass(void * a0 = 0);
+    SmudgeTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -570,7 +570,7 @@ template class TClassFactory<SuperClass>;
 
 class SuperWeaponTypeClass : public AbstractClass {
 public:
-    SuperWeaponTypeClass(void * a0 = 0);
+    SuperWeaponTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -618,7 +618,7 @@ template class TClassFactory<Tactical>;
 
 class TagClass : public AbstractClass {
 public:
-    TagClass(void * a0 = 0);
+    TagClass(class TagTypeClass * a0 = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -630,7 +630,7 @@ template class TClassFactory<TagClass>;
 
 class TagTypeClass : public AbstractClass {
 public:
-    TagTypeClass(void * a0 = 0);
+    TagTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -642,7 +642,7 @@ template class TClassFactory<TagTypeClass>;
 
 class TaskForceClass : public AbstractClass {
 public:
-    TaskForceClass(void * a0 = 0);
+    TaskForceClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -654,7 +654,7 @@ template class TClassFactory<TaskForceClass>;
 
 class TeamClass : public AbstractClass {
 public:
-    TeamClass(void * a0 = 0, void * a1 = 0, void * a2 = 0);
+    TeamClass(class TeamTypeClass const * type = 0, class HouseClass * house = 0, void * a2 = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -666,7 +666,7 @@ template class TClassFactory<TeamClass>;
 
 class TeamTypeClass : public AbstractClass {
 public:
-    TeamTypeClass(void * a0 = 0);
+    TeamTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -714,7 +714,7 @@ template class TClassFactory<TerrainClass>;
 
 class TerrainTypeClass : public AbstractClass {
 public:
-    TerrainTypeClass(void * a0 = 0);
+    TerrainTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -726,7 +726,7 @@ template class TClassFactory<TerrainTypeClass>;
 
 class TiberiumClass : public AbstractClass {
 public:
-    TiberiumClass(void * a0 = 0);
+    TiberiumClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -738,7 +738,7 @@ template class TClassFactory<TiberiumClass>;
 
 class TriggerClass : public AbstractClass {
 public:
-    TriggerClass(void * a0 = 0);
+    TriggerClass(class TriggerTypeClass * a0 = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -750,7 +750,7 @@ template class TClassFactory<TriggerClass>;
 
 class TriggerTypeClass : public AbstractClass {
 public:
-    TriggerTypeClass(void * a0 = 0);
+    TriggerTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -786,7 +786,7 @@ template class TClassFactory<TunnelLocomotionClass>;
 
 class UnitClass : public AbstractClass {
 public:
-    UnitClass(void * a0 = 0, void * a1 = 0);
+    UnitClass(class UnitTypeClass const * type = 0, class HouseClass * house = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -798,7 +798,7 @@ template class TClassFactory<UnitClass>;
 
 class UnitTypeClass : public AbstractClass {
 public:
-    UnitTypeClass(void * a0 = 0);
+    UnitTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -822,7 +822,7 @@ template class TClassFactory<VoxelAnimClass>;
 
 class VoxelAnimTypeClass : public AbstractClass {
 public:
-    VoxelAnimTypeClass(void * a0 = 0);
+    VoxelAnimTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -846,7 +846,7 @@ template class TClassFactory<WalkLocomotionClass>;
 
 class WarheadTypeClass : public AbstractClass {
 public:
-    WarheadTypeClass(void * a0 = 0);
+    WarheadTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -882,7 +882,7 @@ template class TClassFactory<WaypointPathClass>;
 
 class WeaponTypeClass : public AbstractClass {
 public:
-    WeaponTypeClass(void * a0 = 0);
+    WeaponTypeClass(char const * name = 0);
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);

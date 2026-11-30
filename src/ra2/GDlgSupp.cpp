@@ -32,7 +32,7 @@ extern DynamicVectorClass<HouseTypeClass *> HouseTypes;    // 0xa1e038
 // Image cache at 0xa5ded0; 0x682140 looks an image up by file name (hash table). Provisional.
 class SurfaceCacheClass {
 public:
-    void * Find(char const * name, int unknown);    // 0x682140
+    class Surface * GetSurface(char const * name, void * palette = 0);    // 0x682140
 };
 extern SurfaceCacheClass SurfaceCache;              // 0xa5ded0
 
@@ -40,7 +40,7 @@ extern SurfaceCacheClass SurfaceCache;              // 0xa5ded0
 extern char const * FlagImageNames[10];         // 0x7e1f28
 
 // Owner-draw control registry: attaches an image to a control window (0x5da440). Provisional.
-void Set_Control_Image(HWND window, void * image);  // 0x5da440
+namespace OwnerDraw { void Set_Control_Image(HWND window, class Surface * image); }   // 0x5da440 (m85 ownrdraw.h)
 
 // Session members (see NetDlg.CPP for the convention of separate globals).
 extern int SessionColor;                        // 0xa256f4 (Session + 0x12c)
@@ -73,7 +73,7 @@ static int PlayerColorRGB[MAX_COLORS] = {       // 0x7d1178
     0x0DE2DD, 0x1919FF, 0xE2742A, 0x2ED13E, 0x19A0FF, 0xE6D732, 0xBD2895, 0xEB9AFF
 };
 
-int Player_Flag_ID(int slot)
+int Player_Control_ID(int slot)
 {
     if (slot == 0) return 0x6DA;
     if (slot == 1) return 0x6DB;
@@ -99,44 +99,44 @@ int Player_Flag_Slot(int id)
     return -1;
 }
 
-void * Side_Flag_Image(int side)
+Surface * Country_Flag(int side)
 {
-    void * image = NULL;
+    Surface * image = NULL;
     if (side == SIDE_RANDOM) {
-        image = SurfaceCache.Find(FlagImageNames[0], 0);
+        image = SurfaceCache.GetSurface(FlagImageNames[0]);
     } else if (side == 0) {
-        image = SurfaceCache.Find(FlagImageNames[1], 0);
+        image = SurfaceCache.GetSurface(FlagImageNames[1]);
     } else if (side == 1) {
-        image = SurfaceCache.Find(FlagImageNames[2], 0);
+        image = SurfaceCache.GetSurface(FlagImageNames[2]);
     } else if (side == 2) {
-        image = SurfaceCache.Find(FlagImageNames[3], 0);
+        image = SurfaceCache.GetSurface(FlagImageNames[3]);
     } else if (side == 3) {
-        image = SurfaceCache.Find(FlagImageNames[4], 0);
+        image = SurfaceCache.GetSurface(FlagImageNames[4]);
     } else if (side == 4) {
-        image = SurfaceCache.Find(FlagImageNames[5], 0);
+        image = SurfaceCache.GetSurface(FlagImageNames[5]);
     } else if (side == 5) {
-        image = SurfaceCache.Find(FlagImageNames[6], 0);
+        image = SurfaceCache.GetSurface(FlagImageNames[6]);
     } else if (side == 6) {
-        image = SurfaceCache.Find(FlagImageNames[7], 0);
+        image = SurfaceCache.GetSurface(FlagImageNames[7]);
     } else if (side == 7) {
-        image = SurfaceCache.Find(FlagImageNames[8], 0);
+        image = SurfaceCache.GetSurface(FlagImageNames[8]);
     } else if (side == 8) {
-        image = SurfaceCache.Find(FlagImageNames[9], 0);
+        image = SurfaceCache.GetSurface(FlagImageNames[9]);
     }
     return image;
 }
 
-int Player_Side_ID(int slot);
-int Get_Side_Data(HWND dialog, int id, int index);
+int Player_Side_Combo_ID(int slot);
+int Side_Combo_Data(HWND dialog, int id, int index);
 
 void Update_Player_Flag(HWND dialog, int slot)
 {
-    HWND flag = GetDlgItem(dialog, Player_Flag_ID(slot));
-    int id = Player_Side_ID(slot);
-    Set_Control_Image(flag, Side_Flag_Image(Get_Side_Data(dialog, id, -1)));
+    HWND flag = GetDlgItem(dialog, Player_Control_ID(slot));
+    int id = Player_Side_Combo_ID(slot);
+    OwnerDraw::Set_Control_Image(flag, Country_Flag(Side_Combo_Data(dialog, id, -1)));
 }
 
-int Player_Side_ID(int slot)
+int Player_Side_Combo_ID(int slot)
 {
     if (slot == 0) return 0x6A1;
     if (slot == 1) return 0x510;
@@ -149,7 +149,7 @@ int Player_Side_ID(int slot)
     return -1;
 }
 
-int Player_Side_Slot(int id)
+int Side_Combo_Player(int id)
 {
     if (id == 0x6A1) return 0;
     if (id == 0x510) return 1;
@@ -216,11 +216,11 @@ void Fill_Side_List(HWND dialog, int id)
 void Fill_All_Side_Lists(HWND dialog)
 {
     for (int slot = 0; slot < MAX_SLOTS; slot++) {
-        Fill_Side_List(dialog, Player_Side_ID(slot));
+        Fill_Side_List(dialog, Player_Side_Combo_ID(slot));
     }
 }
 
-void Select_Side(HWND dialog, int id, int side);
+void Select_Side_Combo(HWND dialog, int id, int side);
 
 void Select_Player_Side(HWND dialog, int slot)
 {
@@ -228,10 +228,10 @@ void Select_Player_Side(HWND dialog, int slot)
     if (SessionSidePref == SIDE_RANDOM) {
         side = SIDE_RANDOM;
     }
-    Select_Side(dialog, Player_Side_ID(slot), side);
+    Select_Side_Combo(dialog, Player_Side_Combo_ID(slot), side);
 }
 
-void Select_Side(HWND dialog, int id, int side)
+void Select_Side_Combo(HWND dialog, int id, int side)
 {
     HWND list = GetDlgItem(dialog, id);
     bool hidden = (ShowWindow(list, SW_HIDE) == 0);
@@ -245,10 +245,10 @@ void Select_Side(HWND dialog, int id, int side)
     if (!hidden) {
         ShowWindow(list, SW_SHOW);
     }
-    Update_Player_Flag(dialog, Player_Side_Slot(id));
+    Update_Player_Flag(dialog, Side_Combo_Player(id));
 }
 
-int Get_Side_Data(HWND dialog, int id, int index)
+int Side_Combo_Data(HWND dialog, int id, int index)
 {
     if (index == -1) {
         index = SendDlgItemMessageA(dialog, id, CB_GETCURSEL, 0, 0);
@@ -256,7 +256,7 @@ int Get_Side_Data(HWND dialog, int id, int index)
     return SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, index, 0);
 }
 
-int Player_Color_ID(int slot)
+int Player_Color_Combo_ID(int slot)
 {
     if (slot == 0) return 0x6A2;
     if (slot == 1) return 0x522;
@@ -269,7 +269,7 @@ int Player_Color_ID(int slot)
     return -1;
 }
 
-int Player_Color_Slot(int id)
+int Color_Combo_Player(int id)
 {
     if (id == 0x6A2) return 0;
     if (id == 0x522) return 1;
@@ -326,7 +326,7 @@ void Init_Player_Colors()
 
 int Combo_Color(int id)
 {
-    int slot = Player_Color_Slot(id);
+    int slot = Color_Combo_Player(id);
     for (int color = 0; color < MAX_COLORS; color++) {
         if (PlayerColors[color].Owner == slot) {
             return color;
@@ -353,7 +353,7 @@ void Fill_Color_List(HWND dialog, int id)
     SendMessageA(list, CB_SETITEMDATA, index, COLOR_RANDOM);
     SendMessageA(list, WM_CB_SET_ITEM_COLOR, index, -1);
 
-    int slot = Player_Color_Slot(id);
+    int slot = Color_Combo_Player(id);
     int selection = 0;
     for (int color = 0; color < MAX_COLORS; color++) {
         bool mine = (PlayerColors[color].Owner == slot);
@@ -376,11 +376,11 @@ void Fill_Color_List(HWND dialog, int id)
 void Fill_All_Color_Lists(HWND dialog)
 {
     for (int slot = 0; slot < MAX_SLOTS; slot++) {
-        Fill_Color_List(dialog, Player_Color_ID(slot));
+        Fill_Color_List(dialog, Player_Color_Combo_ID(slot));
     }
 }
 
-void Select_Color(HWND dialog, int id, int color);
+void Select_Color_Combo(HWND dialog, int id, int color);
 
 void Select_Player_Color(HWND dialog, int slot)
 {
@@ -388,10 +388,10 @@ void Select_Player_Color(HWND dialog, int slot)
     if (SessionColorPref == COLOR_RANDOM) {
         color = COLOR_RANDOM;
     }
-    Select_Color(dialog, Player_Color_ID(slot), color);
+    Select_Color_Combo(dialog, Player_Color_Combo_ID(slot), color);
 }
 
-void Select_Color(HWND dialog, int id, int color)
+void Select_Color_Combo(HWND dialog, int id, int color)
 {
     HWND list = GetDlgItem(dialog, id);
     bool hidden = (ShowWindow(list, SW_HIDE) == 0);
@@ -407,7 +407,7 @@ void Select_Color(HWND dialog, int id, int color)
         if (data == color) {
             SendDlgItemMessageA(dialog, id, CB_SETCURSEL, index, 0);
             if (data != COLOR_RANDOM) {
-                PlayerColors[data].Owner = Player_Color_Slot(id);
+                PlayerColors[data].Owner = Color_Combo_Player(id);
             }
             break;
         }
@@ -418,23 +418,23 @@ void Select_Color(HWND dialog, int id, int color)
     Fill_All_Color_Lists(dialog);
 }
 
-int Get_Color_Data(HWND dialog, int id, int index);
+int Color_Combo_Data(HWND dialog, int id, int index);
 
-void Color_Changed(HWND dialog, int id)
+void Color_Combo_Changed(HWND dialog, int id)
 {
     int old = Combo_Color(id);
     if (old != -1) {
         PlayerColors[old].Owner = -1;
     }
-    int color = Get_Color_Data(dialog, id, -1);
-    int slot = Player_Color_Slot(id);
+    int color = Color_Combo_Data(dialog, id, -1);
+    int slot = Color_Combo_Player(id);
     if (color != COLOR_RANDOM) {
         PlayerColors[color].Owner = slot;
     }
     Fill_All_Color_Lists(dialog);
 }
 
-int Get_Color_Data(HWND dialog, int id, int index)
+int Color_Combo_Data(HWND dialog, int id, int index)
 {
     if (index == -1) {
         index = SendDlgItemMessageA(dialog, id, CB_GETCURSEL, 0, 0);

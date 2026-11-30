@@ -189,8 +189,8 @@ class MSOverlayAnim : public MSAnim {
 public:
     MSOverlayAnim(Wstring const & filename, int x, int y, void * palette, int unknown5,
         DynamicVectorClass<MSAnim *> * list, bool unknown7, int unknown8, bool unknown9);   // 0x5a9f50
-    void Reset();                    // 0x5aa3f0 clears +0x40
-    int Set_Frame(int frame);        // 0x5aa400
+    void Restart();                    // 0x5aa3f0 clears +0x40
+    void Set_Frame(int frame);       // 0x5aa400
     virtual void Virtual_04();       // 0x5aa030
     virtual void Virtual_05();       // 0x5aa290
     virtual TRect<int> Get_Rect() const;   // 0x5a98e0 (MSShapeAnim)
@@ -206,11 +206,11 @@ public:
     virtual ~MSEngine();
     virtual void Virtual_01();
     virtual void Virtual_02();
-    void Add_Anim(MSAnim * anim);                    // 0x5af940
-    void Remove_Anim_Later(MSAnim * anim, int delay);   // 0x5afb10
-    void Update();                                   // 0x5afb70
+    int Add_Animation(MSAnim * anim);                // 0x5af940 (m85 msengine.h)
+    void Wait_For_Anim(MSAnim * anim, unsigned delay);  // 0x5afb10 (m85 msengine.h)
+    void Restore_And_Advance();                                   // 0x5afb70
     void Redraw(bool force);                         // 0x5b0130
-    void Invalidate(TRect<int> const & rect);        // 0x5b03e0
+    void Restore_Anims(TRect<int> const & rect);        // 0x5b03e0
     int Unknown04[5];
     DynamicVectorClass<MSAnim *> Anims;              // +0x18
 };
@@ -233,7 +233,7 @@ public:
     rc_ptr_base(ReferenceCounted * pointer);     // 0x230a90
     rc_ptr_base(rc_ptr_base const & other);      // 0x230b00
     virtual ~rc_ptr_base();                      // 0x230ab0 (deleting 0x230b20)
-    void Set(ReferenceCounted * pointer);        // 0x230ad0
+    void Assign(void * pointer);              // 0x230ad0
 protected:
     ReferenceCounted * Pointer;
 };
@@ -242,8 +242,8 @@ template<class T>
 class rc_ptr : public rc_ptr_base {
 public:
     rc_ptr() {}
-    rc_ptr(T * pointer) { Set(pointer); }
-    rc_ptr(rc_ptr<T> const & other) { Set(other.Pointer); }
+    rc_ptr(T * pointer) { Assign(pointer); }
+    rc_ptr(rc_ptr<T> const & other) { Assign(other.Pointer); }
     virtual ~rc_ptr() {}
     T * Get() const { return (T *)Pointer; }
     T * operator -> () const { return (T *)Pointer; }
@@ -344,7 +344,7 @@ void Territory::Create_Overlay(MSEngine & engine, void * palette, Point2D const 
     if (file.Is_Available()) {
         OverlayAnim = new MSOverlayAnim(ShapeName, x, y, palette, 0, &engine.Anims, true, -1, false);
         OverlayAnim->Set_Visible(false);
-        engine.Add_Anim(OverlayAnim);
+        engine.Add_Animation(OverlayAnim);
     }
 }
 
@@ -357,7 +357,7 @@ void Territory::Create_Highlight(MSEngine & engine, void * palette, Point2D cons
     if (file.Is_Available()) {
         HighlightAnim = new MSOverlayAnim(ShapeName, x, y, palette, 0, &engine.Anims, true, 0, false);
         HighlightAnim->Set_Visible(false);
-        engine.Add_Anim(HighlightAnim);
+        engine.Add_Animation(HighlightAnim);
     }
 }
 
@@ -386,12 +386,12 @@ void Territory::Set_State(int state, MSEngine & engine, int)
         if (frame >= 0) {
             OverlayAnim->Set_Frame(frame);
             OverlayAnim->Set_Visible(true);
-            OverlayAnim->Reset();
+            OverlayAnim->Restart();
         } else {
             OverlayAnim->Set_Visible(false);
         }
-        engine.Invalidate(Union(OverlayAnim->Get_Rect(), oldrect));
-        engine.Update();
+        engine.Restore_Anims(Union(OverlayAnim->Get_Rect(), oldrect));
+        engine.Restore_And_Advance();
         engine.Redraw(true);
     }
 }
@@ -402,9 +402,9 @@ void Territory::Show_Highlight(bool show, MSEngine & engine)
     if (HighlightAnim != NULL) {
         HighlightAnim->Set_Visible(show);
         TRect<int> rect = HighlightAnim->Get_Rect();
-        engine.Invalidate(rect);
-        engine.Update();
-        engine.Remove_Anim_Later(HighlightAnim, 300000);
+        engine.Restore_Anims(rect);
+        engine.Restore_And_Advance();
+        engine.Wait_For_Anim(HighlightAnim, 300000);
     }
 }
 

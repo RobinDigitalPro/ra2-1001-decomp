@@ -78,14 +78,14 @@ struct MPScoreData {
 extern MPScoreData ScoreData;
 
 // Colour schemes (see MPScore.cpp).
-struct RGBClass {
+class RGBClass { public:   // m85 rgb.h class
     unsigned char Red;
     unsigned char Green;
     unsigned char Blue;
 };
 class HSVClass {
 public:
-    RGBClass To_RGB() const;                // 0x4fe550
+    operator RGBClass () const;             // 0x4fe550 (m85 hsv.h)
     unsigned char Hue;
     unsigned char Saturation;
     unsigned char Value;
@@ -123,7 +123,7 @@ class IPXManagerClass {
 public:
     int Send_Global_Message(void * buf, int buflen, int ack_req, IPXAddressClass * address);           // 0x524560
     int Get_Global_Message(void * buf, int * buflen, IPXAddressClass * address, unsigned short * product_id);  // 0x5245e0
-    void Service();                                                                                     // 0x524890
+    virtual int Service();                                                                              // 0x524890 (virtual: m85 ipxmgr.h)
 };
 extern IPXManagerClass Ipx;                     // 0xa285c8
 
@@ -158,13 +158,13 @@ public:
 };
 extern ScenarioClass * Scen;                // 0xa255c0
 
-int Do_Modal_Dialog(int resource_id, DLGPROC proc, LPARAM param);   // 0x5e2e40
-void Score_Screen_Begin(int flag);          // 0x6e7a20
-void Score_Screen_End();                    // 0x6e7aa0
-void Score_Screen_Prepare(int flag);        // 0x6e7700 (provisional)
-void Score_Screen_Finish();                 // 0x6e7740 (provisional)
+int Dialog_Box(int resource_id, DLGPROC proc, bool flag = false);   // 0x5e2e40 (m85 ownrdraw.h)
+void Load_MP_Score_Art(int flag);           // 0x6e7a20 (m85 name)
+void Free_MP_Score_Art();                   // 0x6e7aa0 (m85 name)
+void Load_Score_Art(int flag);              // 0x6e7700 (m85 name)
+void __cdecl Free_Score_Art();              // 0x6e7740 (m85 name; __cdecl)
 class Surface; void Darken_Surface(Surface * surface, bool flag);            // 0x514f50 (m85 init.cpp)
-bool Func_5B6EF0();                         // 0x5b6ef0, session type 3 (provisional)
+bool Net_Service_Callback();                         // 0x5b6ef0, session type 3 (provisional)
 bool WOL_Wait_Callback();                         // 0x732a40, session type 4 (provisional)
 void Call_Back();                         // 0x4821e0 (provisional)
 
@@ -462,7 +462,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
                     Set_Flag(index, false);
                 }
                 ColorSchemeClass * scheme = ColorSchemes[CampaignSortedScores[index]->Scheme];
-                RGBClass rgb = scheme->BaseColor.To_RGB();
+                RGBClass rgb = scheme->BaseColor;
                 COLORREF color = RGB(rgb.Red, rgb.Green, rgb.Blue);
 
                 int id = CampaignControls[index][0];
@@ -597,7 +597,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
 // 0x466670
 bool CampaignScoreClass::Func_66670()
 {
-    if (Session.Type == 3) return Func_5B6EF0();
+    if (Session.Type == 3) return Net_Service_Callback();
     if (Session.Type == 4) return WOL_Wait_Callback();
     Call_Back();
     return false;
@@ -626,7 +626,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
     }
     Compute_Scores();
     Sort_Scores();
-    Score_Screen_Prepare(!Scen->Field2239);
+    Load_Score_Art(!Scen->Field2239);
     Darken_Surface(NULL, true);
 
     HWND dialog = OwnerDraw::Begin_Dialog(IDD_CAMPAIGN_SCORE, Dialog_Proc, 0);
@@ -722,7 +722,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
         OwnerDraw::End_Dialog(dialog);
         Darken_Surface(NULL, true);
     }
-    Score_Screen_Finish();
+    Free_Score_Art();
 }
 
 // 0x466e30
@@ -806,7 +806,7 @@ BOOL CALLBACK CampaignEndScoreClass::Dialog_Proc(HWND dialog, UINT message, WPAR
 
             for (int index = 0; index < EndScoreCount; index++) {
                 ColorSchemeClass * scheme = ColorSchemes[EndSortedScores[index]->Scheme];
-                RGBClass rgb = scheme->BaseColor.To_RGB();
+                RGBClass rgb = scheme->BaseColor;
                 COLORREF color = RGB(rgb.Red, rgb.Green, rgb.Blue);
 
                 int id = CampaignControls[index][0];
@@ -920,10 +920,10 @@ void CampaignEndScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> rec
     EndDifficulty = difficulty;
     EndTime = time;
     int flag = !Scen->Field2239;
-    Score_Screen_Prepare(flag);
-    Score_Screen_Begin(flag);
+    Load_Score_Art(flag);
+    Load_MP_Score_Art(flag);
     Darken_Surface(NULL, true);
-    Do_Modal_Dialog(0xbc7, Dialog_Proc, 0);
-    Score_Screen_End();
-    Score_Screen_Finish();
+    Dialog_Box(0xbc7, Dialog_Proc, false);
+    Free_MP_Score_Art();
+    Free_Score_Art();
 }

@@ -382,7 +382,7 @@ public:
     rc_ptr_base(ReferenceCounted * pointer);     // 0x230a90
     rc_ptr_base(rc_ptr_base const & other);      // 0x230b00
     virtual ~rc_ptr_base();                      // 0x230ab0 (deleting 0x230b20)
-    void Set(ReferenceCounted * pointer);        // 0x230ad0
+    void Assign(void * pointer);              // 0x230ad0
 protected:
     ReferenceCounted * Pointer;
 };
@@ -395,11 +395,11 @@ template<class T>
 class rc_ptr : public rc_ptr_base {
 public:
     rc_ptr() {}
-    rc_ptr(T * pointer) { Set(pointer); }
-    rc_ptr(rc_ptr<T> const & other) { Set(other.Pointer); }
+    rc_ptr(T * pointer) { Assign(pointer); }
+    rc_ptr(rc_ptr<T> const & other) { Assign(other.Pointer); }
     virtual ~rc_ptr() {}
-    rc_ptr<T> & operator = (rc_ptr<T> const & other) { Set(other.Pointer); return *this; }
-    void Clear() { Set(NULL); }
+    rc_ptr<T> & operator = (rc_ptr<T> const & other) { Assign(other.Pointer); return *this; }
+    void Clear() { Assign(NULL); }
     T * Get() const { return (T *)Pointer; }
     T * operator -> () const { return (T *)Pointer; }
     T * operator -> ();
@@ -462,9 +462,9 @@ MSPalette * Load_Palette(Wstring const & filename);    // 0x5a9140
 class MSShapeAnim : public MSAnim {
 public:
     MSShapeAnim(Wstring const & filename, int x, int y, MSPalette * palette, int a, int b, int c);   // 0x5a9280
-    void Set_Frame(int frame);              // 0x5a9340
-    void Set_Start_Frame(int frame);        // 0x5a93f0 (+0x2c)
-    void Set_End_Frame(int frame);          // 0x5a9410 (+0x30)
+    void Set_Frame(unsigned frame);         // 0x5a9340
+    void Set_Start_Frame(unsigned frame);   // 0x5a93f0 (+0x2c)
+    void Set_Stop_Frame(unsigned frame);    // 0x5a9410 (+0x30)
     virtual void Virtual_04();
     virtual void Virtual_05();
     virtual void Virtual_06();
@@ -519,12 +519,12 @@ public:
     virtual ~MSEngine();                             // 0x5af850 (deleting 0x5b0420)
     virtual void Virtual_01();
     virtual void Virtual_02();
-    void Add_Anim(MSAnim * anim);                    // 0x5af940
+    int Add_Animation(MSAnim * anim);                // 0x5af940 (m85 msengine.h)
     void Remove_Anim(MSAnim * anim);                 // 0x5afaa0
-    void Remove_Anim_Later(MSAnim * anim, int delay);   // 0x5afb10
+    void Wait_For_Anim(MSAnim * anim, unsigned delay);  // 0x5afb10 (m85 msengine.h)
     void Add_Dirty(RectangleStruct const & rect);    // 0x5afcf0
-    void Redraw(int frames);                         // 0x5b0130 (WDTTerr.cpp declares bool)
-    void Process();                                  // 0x5b0250
+    void Wait_Delay(int frames);                         // 0x5b0130 (WDTTerr.cpp declares bool)
+    void Wait_For_Focus();                                  // 0x5b0250
     int Unknown04;
     VectorClass<void *> Unknown08;                   // +0x08
     DynamicVectorClass<MSAnim *> Anims;              // +0x18
@@ -572,20 +572,20 @@ class State : public ReferenceCounted {
 public:
     static rc_ptr<State> Create();          // 0x325350
     int Get_Owner(int territory) const;     // 0x325450
-    int Get_Score(int side) const;          // 0x3254c0
+    int Get_Score(int side);                // 0x3254c0
 };
 
 // RTTI .?AVHistory@WorldDominationTour@@, vtable 0x79a024.
 class History : public ReferenceCounted {
 public:
-    rc_ptr<State> Get_State(int stage);     // 0x31dac0
+    rc_ptr<State> Get_State(int stage) const;   // 0x31dac0
 };
 
 // RTTI .?AVConflict@WorldDominationTour@@, vtable 0x799f0c.
 class Conflict : public ReferenceCounted {
 public:
-    int Territory_ID() const;               // 0x31bfb0
-    WideWstring Describe() const;       // 0x31c520
+    int Get_Territory_Index() const;               // 0x31bfb0
+    WideWstring Describe_Options() const;       // 0x31c520
     rc_ptr<WDTTerritory> Territory;         // +08
 };
 
@@ -595,7 +595,7 @@ public:
     int Get_Faction() const { return Side; }
     int Map_Variant(int theater);           // 0x31af30
     int Stage(int theater);                 // 0x31af60
-    void Finish_Review(int theater);        // 0x31af70
+    void Save_Progress(int theater);        // 0x31af70
     rc_ptr<CampaignProperties> Properties;  // +08
     rc_ptr<History> History;                // +10
     DynamicVectorClass<rc_ptr<Conflict> > Conflicts;   // +18
@@ -631,9 +631,9 @@ public:
     ~Voices();                                                          // 0x326240
     void Load(INIClass & ini, Wstring const & section);         // 0x326360
     MSAnim * Create_Anim();                                             // 0x327610
-    void Play(int category, int type, bool flag, bool queue, int delay);   // 0x3270d0
+    void Say(int category, int type, bool flag, bool queue, int delay);    // 0x3270d0 (m85 name)
     void Play_Prompt(int type, int unknown, int delay);                 // 0x3272c0
-    bool Is_Playing();                                                  // 0x327600
+    bool Is_Speaking();                                                  // 0x327600
 private:
     char VoiceData[0x3dc];
 };
@@ -785,7 +785,7 @@ Selection::Selection(rc_ptr<WorldDominationTour::Campaign> const & campaign, int
     int color = WDTTextColor;
     int pixel = RGB_To_Pixel(Red_Component(color), Green_Component(color), Blue_Component(color));
     OldTextColor = TextFont->Set_Color(pixel);
-    Add_Anim(Voice.Create_Anim());
+    Add_Animation(Voice.Create_Anim());
 
     CCFileClass file("WDTMAP.INI");
     INIClass ini;
@@ -800,12 +800,12 @@ Selection::Selection(rc_ptr<WorldDominationTour::Campaign> const & campaign, int
     WideWstring play(Selection_Text("GUI:PlayWDT", 157));
     MSBitPrintAnim * anim = new MSBitPrintAnim(play, Map->PlayRect, true);
     anim->Set_Centered(true);
-    Add_Anim(anim);
+    Add_Animation(anim);
 
     WideWstring back(Selection_Text("TXT_BACK", 164));
     anim = new MSBitPrintAnim(back, Map->BackRect, true);
     anim->Set_Centered(true);
-    Add_Anim(anim);
+    Add_Animation(anim);
 
     Start();
 }
@@ -868,7 +868,7 @@ rc_ptr<Territory> Selection::Choose_Territory()
     Keyboard->Clear();
     do {
         WOL_Wait_Callback();
-        Process();
+        Wait_For_Focus();
         Point2D mouse(WWMouse->Get_Mouse_X(), WWMouse->Get_Mouse_Y());
         if (Keyboard->Check()) {
             int key = Keyboard->Get();
@@ -909,7 +909,7 @@ rc_ptr<Territory> Selection::Choose_Territory()
             }
             MouseState = state;
         }
-        Redraw(1);
+        Wait_Delay(1);
     } while (!canceled && !done);
     return done ? Selected : rc_ptr<Territory>();
 }
@@ -1034,7 +1034,7 @@ void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, boo
             TargetArtFile file(*Target);
             if (file.File.Is_Available()) {
                 MSShapeAnim * anim = new MSShapeAnim(*Target, x, y, Palette, 5, 1, 0x200);
-                anim->Set_End_Frame(TargetDividingFrame - 1);
+                anim->Set_Stop_Frame(TargetDividingFrame - 1);
                 anim->Set_Start_Frame(0);
                 anim->Set_Frame(0);
                 Target_Territory(cursor, &*cursor)->Set_Pending((int)anim); // level-2 1.001: STEERING resolve the pending slot through Target_Territory (folded element load, as at the other two sites).
@@ -1067,12 +1067,12 @@ void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, boo
                             }
                         }
                     }
-                    Add_Anim(*zoomcursor);
-                    Remove_Anim_Later(*zoomcursor, 300000);
+                    Add_Animation(*zoomcursor);
+                    Wait_For_Anim(*zoomcursor, 300000);
                 }
                 ++zoomcursor;
             }
-            Add_Anim(*target);
+            Add_Animation(*target);
             ++target;
         }
     }
@@ -1093,7 +1093,7 @@ bool Selection::Select(rc_ptr<Territory> const & territory)
         Selected->Show_Highlight(false, *this);
         MSShapeAnim * anim = (MSShapeAnim *)Selected->Pending;
         if (anim != NULL) {
-            anim->Set_End_Frame(TargetDividingFrame - 1);
+            anim->Set_Stop_Frame(TargetDividingFrame - 1);
             anim->Set_Start_Frame(0);
             anim->Set_Frame(0);
         }
@@ -1109,7 +1109,7 @@ bool Selection::Select(rc_ptr<Territory> const & territory)
     WideWstring description;
     WideWstring details;
     int owner = State->Get_Owner(Selected->ID);
-    Voice.Play(3, (owner == 1 || owner == 0) ? 2 : (Campaign->Side != owner), false, false, 30);
+    Voice.Say(3, (owner == 1 || owner == 0) ? 2 : (Campaign->Side != owner), false, false, 30);
     switch (owner) {
         case 2:
 #line 685
@@ -1132,16 +1132,16 @@ bool Selection::Select(rc_ptr<Territory> const & territory)
     if (Campaign->Properties->Last_Stage() == LastStage) {
         ConflictCursor conflicts(Campaign->Conflicts);
         ConflictCursor & cursor = conflicts;
-        for (; cursor.Is_Valid() && (*cursor)->Territory_ID() != Selected->ID; ++cursor) {
+        for (; cursor.Is_Valid() && (*cursor)->Get_Territory_Index() != Selected->ID; ++cursor) {
         }
         if (cursor.Is_Valid()) {
             result = true;
             Conflict = *cursor;
-            description = (*cursor)->Describe();
+            description = (*cursor)->Describe_Options();
             details = description;
             MSShapeAnim * anim = (MSShapeAnim *)territory->Pending;
             if (anim != NULL) {
-                anim->Set_End_Frame(-1);
+                anim->Set_Stop_Frame(-1);
                 anim->Set_Start_Frame(TargetDividingFrame);
                 anim->Set_Frame(TargetDividingFrame);
             }
@@ -1231,12 +1231,12 @@ void Selection::Review_History(int theater)
     } else {
         bool mega = false;
         int type = Classify(last, mega);
-        Voice.Play(2, type, mega, true, 0);
+        Voice.Say(2, type, mega, true, 0);
     }
     Set_Title(NULL, 0);
     Poll_Input();
     Show_State(Campaign->History->Get_State(last), true, fast);
-    Campaign->Finish_Review(theater);
+    Campaign->Save_Progress(theater);
 }
 
 // 0x3242a0
@@ -1280,10 +1280,10 @@ bool Selection::Play_Stages(int from, int to)
         Set_Title(text, first ? 0 : length);
         Show_State(Campaign->History->Get_State(stage), false, first);
         first = false;
-        Remove_Anim_Later(Title, 300000);
+        Wait_For_Anim(Title, 300000);
         int count = 5;
         while (!Aborted && count-- != 0) {
-            Redraw(5);
+            Wait_Delay(5);
             Poll_Input();
         }
         if (Aborted) {
@@ -1306,15 +1306,15 @@ void Selection::Play_Summary(int theater)
     if (state.Get() != NULL) {
         int score = state->Get_Score(Campaign->Side);
         if (score >= MegaWinningThreshold) {
-            Voice.Play(0, 0, score >= 30, true, 0);
+            Voice.Say(0, 0, score >= 30, true, 0);
         } else if (score <= MegaLosingThreshold) {
-            Voice.Play(0, 1, score <= 0, true, 0);
+            Voice.Say(0, 1, score <= 0, true, 0);
         } else {
-            Voice.Play(0, 2, true, true, 0);
+            Voice.Say(0, 2, true, true, 0);
         }
         Play_Stages(first, last);
-        while (Voice.Is_Playing() && !Aborted) {
-            Redraw(5);
+        while (Voice.Is_Speaking() && !Aborted) {
+            Wait_Delay(5);
             Poll_Input();
         }
     }
@@ -1341,14 +1341,14 @@ bool Selection::Play_Change(int from, int to)
         mega = false;
         mega = (Classify(to, mega) == 1 && mega);
     }
-    Voice.Play(1, type, mega, true, 0);
+    Voice.Say(1, type, mega, true, 0);
     return !Play_Stages(from, to);
 }
 
 // 0x324840
 void Selection::Poll_Input()
 {
-    Process();
+    Wait_For_Focus();
     while (Keyboard->Check()) {
         if (Keyboard->Get() == KN_ESC) {
             Aborted = true;
@@ -1369,7 +1369,7 @@ void Selection::Set_Title(WideWstring const & text, int)
         WideWstring string(text);
         Title = new MSBitPrintAnim(string, Map->TitleRect, true);
         Title->Set_Centered(true);
-        Add_Anim(Title);
+        Add_Animation(Title);
     }
 }
 
@@ -1387,7 +1387,7 @@ void Selection::Set_Text(WideWstring const & text)
         WideWstring string(text);
         Text = new MSBitPrintAnim(string, rect, false);
         Text->Set_Centered(true);
-        Add_Anim(Text);
+        Add_Animation(Text);
     }
 }
 

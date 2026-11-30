@@ -139,7 +139,7 @@ void Format_Stage_Text(WideWstring & text, MSFont * font, int width);
 // RTTI .?AVMSFont@@, vtable 0x79208c (5 slots), size 0x20.
 class MSFont {
 public:
-    MSFont(int style);                      // 0x5b0b20
+    MSFont(bool style);                     // 0x5b0b20 (m85 msfont.h)
     virtual ~MSFont();                      // slot 0: 0x5b1250
     char Unknown04[0x20 - 0x04];
 };
@@ -174,18 +174,18 @@ public:
     DynamicVectorClass<MapSelection *> Selections;   // +0x54
 };
 
-// Stage list of one side, 0x5c bytes; code in MSChoice.cpp (class name not in RTTI, provisional).
-class MapChoiceClass {
+// Stage list of one side, 0x5c bytes; code in MSChoice.cpp (m85 mschoice.cpp names).
+class MapChoice {
 public:
-    MapChoiceClass();                                           // 0x5acaf0
-    ~MapChoiceClass();                                          // 0x5acb80
-    bool Init(Wstring const & side);                    // 0x5acc10
-    void Clear();                                               // 0x5ad310
-    MapStage * Find_Stage(Wstring const & name);        // 0x5ad3d0, by MapStage::Name
-    MapStage * Find_Scenario(Wstring const & scenario); // 0x5ad480, by MapStage::Scenario
-    MapStage * Get_Stage(unsigned short index);                 // 0x5ad530
+    MapChoice();                                                // 0x5acaf0
+    ~MapChoice();                                               // 0x5acb80
+    bool Initialize(Wstring const & side);              // 0x5acc10
+    void Deinit();                                              // 0x5ad310
+    MapStage * Find_Stage_By_Name(Wstring const & name);        // 0x5ad3d0, by MapStage::Name
+    MapStage * Find_Stage_By_Scenario(Wstring const & scenario); // 0x5ad480, by MapStage::Scenario
+    MapStage * Find_Stage_By_ID(unsigned short index);          // 0x5ad530
     int Stage_Index(MapStage * stage);                          // 0x5ad550
-    MSSfxEntry * Find_Sfx(Wstring const & name);        // 0x5ad560
+    MSSfxEntry * Find_Sound(Wstring const & name);      // 0x5ad560
     TRect<int> Get_Rect() const { return Rect; }
 
     DynamicVectorClass<MapStage *> Stages;  // +0x00
@@ -221,7 +221,7 @@ public:
     void Unknown_58CB70(int value);
     void Unknown_58CB80(int value);
 
-    MapChoiceClass Choices;                         // +0x50
+    MapChoice Choices;                              // +0x50
     MSAnim * Anim1;                                 // +0xac
     MSAnim * Anim2;                                 // +0xb0
     MSFont * Font;                                  // +0xb4
@@ -274,15 +274,15 @@ bool MapSelect::Select_Scenario(ScenarioClass * scen, Wstring const & scenario)
     }
     DebugString("MapSelect: Side %s\n", side->ID);
 
-    if (!Choices.Init(side->ID)) {
-        Choices.Clear();
+    if (!Choices.Initialize(side->ID)) {
+        Choices.Deinit();
         DebugString("MapSelect: Unable to initialize choices!\n");
         return false;
     }
 
-    MapStage * stage = Choices.Get_Stage(scen->Stage);
+    MapStage * stage = Choices.Find_Stage_By_ID(scen->Stage);
     if (stage == NULL) {
-        Choices.Clear();
+        Choices.Deinit();
         DebugString("MapSelect: Invalid stage!\n");
         return false;
     }
@@ -291,7 +291,7 @@ bool MapSelect::Select_Scenario(ScenarioClass * scen, Wstring const & scenario)
     for (int index = 0; index < stage->Selections.ActiveCount; index++) {
         MapSelection * selection = stage->Selections[index];
         if (selection != NULL) {
-            MapStage * next = Choices.Find_Stage(selection->Stage);
+            MapStage * next = Choices.Find_Stage_By_Name(selection->Stage);
             Wstring name = next->Scenario;
             name.toLower();
             Wstring wanted = scenario;
@@ -303,7 +303,7 @@ bool MapSelect::Select_Scenario(ScenarioClass * scen, Wstring const & scenario)
             }
         }
     }
-    Choices.Clear();
+    Choices.Deinit();
     return strlen(scen->ScenarioName) > 0;
 }
 
@@ -314,14 +314,14 @@ bool MapSelect::Run(ScenarioClass * scen)
     }
 
     MapSelectFlag = false;
-    MapStage * stage = Choices.Find_Scenario(scen->ScenarioName);
+    MapStage * stage = Choices.Find_Stage_By_Scenario(scen->ScenarioName);
     DebugString("MapSelect: Stage: %s\n", stage->Name);
     if (stage->Field08 != NULL) {
         Theme.Play_Song(Theme.From_Name("LOADING"));
         char const * selected = stage->Selections[0]->Stage.text();
         if (selected != NULL) {
             DebugString("Selected %s\n", selected);
-            MapStage * next = Choices.Find_Stage(selected);
+            MapStage * next = Choices.Find_Stage_By_Name(selected);
             Wstring name = next->Scenario;
             if (name.length()) {
                 scen->Set_Scenario_Name(name.get());
@@ -351,20 +351,20 @@ bool MapSelect::Init(ScenarioClass * scen)
     }
     DebugString("MapSelect: Side %s\n", side->ID);
 
-    if (!Choices.Init(side->ID)) {
-        Choices.Clear();
+    if (!Choices.Initialize(side->ID)) {
+        Choices.Deinit();
         DebugString("MapSelect: Unable to initialize choices!\n");
         return false;
     }
 
-    MapStage * stage = Choices.Find_Scenario(scen->ScenarioName);
+    MapStage * stage = Choices.Find_Stage_By_Scenario(scen->ScenarioName);
     if (stage == NULL) {
         DebugString("MapSelect: Invalid stage!\n");
         Cleanup();
         return false;
     }
 
-    Font = new MSFont(1);
+    Font = new MSFont(true);
     if (Font == NULL) {
         DebugString("MapSelect: Unable to create font!\n");
         Cleanup();
@@ -381,7 +381,7 @@ bool MapSelect::Init(ScenarioClass * scen)
     do {
         WideWstring text = stage->Description;
         Format_Stage_Text(text, Font, Rect.Width);
-        stage = Choices.Get_Stage(++index);
+        stage = Choices.Find_Stage_By_ID(++index);
     } while (stage != NULL);
 
     SoundName = NULL;
@@ -404,7 +404,7 @@ void MapSelect::Cleanup()
         delete Anim1;
         Anim1 = NULL;
     }
-    Choices.Clear();
+    Choices.Deinit();
 }
 
 void MapSelect::Virtual_02()
@@ -421,7 +421,7 @@ int MapSelect::Unknown_58CAF0(int)
 void MapSelect::Play_Sound(Wstring const & name)
 {
     if (name != NULL) {
-        MSSfxEntry * sfx = Choices.Find_Sfx(name);
+        MSSfxEntry * sfx = Choices.Find_Sound(name);
         if (sfx != NULL) {
             sfx->Play();
         }

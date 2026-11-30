@@ -17272,13 +17272,13 @@
  {
   "rva": "0x80dc0",
   "tu": "src/m85/src/combuf2.cpp",
-  "symbol": "?FUN_0048BB40@@YI_NPBVCommandClass@@H@Z",
+  "symbol": "?Can_Assign_Hotkey@@YI_NPBVCommandClass@@H@Z",
   "name": "FUN_0048BB40"
  },
  {
   "rva": "0x80de0",
   "tu": "src/m85/src/combuf2.cpp",
-  "symbol": "?FUN_0048BB60@@YI_NH@Z",
+  "symbol": "?Can_Remap_Key@@YI_NH@Z",
   "name": "FUN_0048BB60"
  },
  {
@@ -17554,7 +17554,7 @@
  {
   "rva": "0x82310",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "?Func_482310@@YI_NXZ",
+  "symbol": "?MapGen_Call_Back@@YI_NXZ",
   "name": "Func_482310 (same body inlined, returns false)"
  },
  {
@@ -28325,7 +28325,7 @@
  {
   "rva": "0xd0a80",
   "tu": "src/ra2/GDlgSupp.cpp",
-  "symbol": "?Player_Flag_ID@@YIHH@Z",
+  "symbol": "?Player_Control_ID@@YIHH@Z",
   "name": "Player_Flag_ID"
  },
  {
@@ -28337,7 +28337,7 @@
  {
   "rva": "0xd0b50",
   "tu": "src/ra2/GDlgSupp.cpp",
-  "symbol": "?Side_Flag_Image@@YIPAXH@Z",
+  "symbol": "?Country_Flag@@YIPAVSurface@@H@Z",
   "name": "Side_Flag_Image"
  },
  {
@@ -28349,13 +28349,13 @@
  {
   "rva": "0xd0d70",
   "tu": "src/ra2/GDlgSupp.cpp",
-  "symbol": "?Player_Side_ID@@YIHH@Z",
+  "symbol": "?Player_Side_Combo_ID@@YIHH@Z",
   "name": "Player_Side_ID"
  },
  {
   "rva": "0xd0dd0",
   "tu": "src/ra2/GDlgSupp.cpp",
-  "symbol": "?Player_Side_Slot@@YIHH@Z",
+  "symbol": "?Side_Combo_Player@@YIHH@Z",
   "name": "Player_Side_Slot"
  },
  {
@@ -28385,25 +28385,25 @@
  {
   "rva": "0xd1310",
   "tu": "src/ra2/GDlgSupp.cpp",
-  "symbol": "?Select_Side@@YIXPAUHWND__@@HH@Z",
+  "symbol": "?Select_Side_Combo@@YIXPAUHWND__@@HH@Z",
   "name": "Select_Side"
  },
  {
   "rva": "0xd14f0",
   "tu": "src/ra2/GDlgSupp.cpp",
-  "symbol": "?Get_Side_Data@@YIHPAUHWND__@@HH@Z",
+  "symbol": "?Side_Combo_Data@@YIHPAUHWND__@@HH@Z",
   "name": "Get_Side_Data"
  },
  {
   "rva": "0xd1530",
   "tu": "src/ra2/GDlgSupp.cpp",
-  "symbol": "?Player_Color_ID@@YIHH@Z",
+  "symbol": "?Player_Color_Combo_ID@@YIHH@Z",
   "name": "Player_Color_ID"
  },
  {
   "rva": "0xd1590",
   "tu": "src/ra2/GDlgSupp.cpp",
-  "symbol": "?Player_Color_Slot@@YIHH@Z",
+  "symbol": "?Color_Combo_Player@@YIHH@Z",
   "name": "Player_Color_Slot"
  },
  {
@@ -28451,19 +28451,19 @@
  {
   "rva": "0xd1bb0",
   "tu": "src/ra2/GDlgSupp.cpp",
-  "symbol": "?Select_Color@@YIXPAUHWND__@@HH@Z",
+  "symbol": "?Select_Color_Combo@@YIXPAUHWND__@@HH@Z",
   "name": "Select_Color"
  },
  {
   "rva": "0xd1e00",
   "tu": "src/ra2/GDlgSupp.cpp",
-  "symbol": "?Color_Changed@@YIXPAUHWND__@@H@Z",
+  "symbol": "?Color_Combo_Changed@@YIXPAUHWND__@@H@Z",
   "name": "Color_Changed"
  },
  {
   "rva": "0xd1fd0",
   "tu": "src/ra2/GDlgSupp.cpp",
-  "symbol": "?Get_Color_Data@@YIHPAUHWND__@@HH@Z",
+  "symbol": "?Color_Combo_Data@@YIHPAUHWND__@@HH@Z",
   "name": "Get_Color_Data"
  },
  {
@@ -53892,7 +53892,7 @@
  {
   "rva": "0x1a4070",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "?Delete_All@@YIXAAV?$DynamicVectorClass@PAUNodeNameType@@@@@Z",
+  "symbol": "?Clear_Vector@@YIXPAV?$DynamicVectorClass@PAUNodeNameType@@@@@Z",
   "name": "Delete_All (provisional; called with the global vectors 0xa27d78/0xa27d90/0xa27da8 from ~20 sites)"
  },
  {
@@ -88999,7 +88999,7 @@
  {
   "rva": "0x2dace0",
   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
-  "symbol": "?From_Name@TerrainTypeClass@@SIPAV1@PBD@Z",
+  "symbol": "?Find_Or_Make@TerrainTypeClass@@SIPAV1@PBD@Z",
   "name": "TerrainTypeClass::From_Name"
  },
  {

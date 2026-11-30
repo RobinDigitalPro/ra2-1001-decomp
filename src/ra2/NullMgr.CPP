@@ -53,7 +53,7 @@ namespace OwnerDraw { void Display_Dialog(HWND dialog); }                  // 0x
 namespace OwnerDraw { void End_Dialog(HWND dialog); }                   // 0x5f73a0
 namespace OwnerDraw { bool Dialog_Message_Handler(); }                      // 0x5f7d70, pumps messages, true when the dialog must close
 namespace OwnerDraw { HWND Custom_Message_Box(wchar_t const * text, wchar_t const * button, bool * cancelled); }  // 0x5f7e80
-void Set_Cancel_Dialog_Text(HWND dialog, wchar_t const * text);     // 0x5f7f60 (name provisional)
+namespace OwnerDraw { void Set_Custom_Message_Box_Text(HWND dialog, wchar_t const * text); }   // 0x5f7f60 (m85 ownrdraw.h)
 void Title_Screen_Restore(bool flag);               // 0x5168e0, called while the dialog runs (name: m85 init.cpp)
 
 // Message box with an inline constructor that stores the caption (L" " at 0x7c1624).
@@ -919,7 +919,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
             if (!strncmp(buffer, "RING", 4)) {
                 DebugString("RING\n");
 #line 1647
-                Set_Cancel_Dialog_Text(dialog, StringTable::LoadString("TXT_ANSWERING", NULL, __FILE__, __LINE__));
+                OwnerDraw::Set_Custom_Message_Box_Text(dialog, StringTable::LoadString("TXT_ANSWERING", NULL, __FILE__, __LINE__));
                 DebugString("Answering with ATA\n");
                 SerialPort->Write_To_Serial_Port("ATA\r", strlen("ATA\r"));
                 ring = true;

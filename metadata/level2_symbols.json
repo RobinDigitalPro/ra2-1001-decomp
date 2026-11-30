@@ -149,12 +149,6 @@
   "note": "rc_ptr_base default ctor (other TU)",
   "source": "WDTProps.claims.json"
  },
- "?Set@rc_ptr_base@@QAEXPAVReferenceCounted@@@Z": {
-  "address": "0x630ad0",
-  "evidence": "function_start",
-  "note": "rc_ptr_base assignment from pointer (provisional name Set)",
-  "source": "WDTProps.claims.json"
- },
  "??1rc_ptr_base@@UAE@XZ": {
   "address": "0x630ab0",
   "evidence": "function_start",
@@ -466,24 +460,6 @@
   "note": "\"C:\\RA2\\MPSiegeTeam.cpp\", __LINE__ 6 (defender) and 22 (attacker)",
   "source": "MPSiegeTeam.claims.json"
  },
- "??0AITriggerTypeClass@@QAE@PAX@Z": {
-  "address": "0x41c5c0",
-  "evidence": "function_start",
-  "note": "constructor of AITriggerTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0AircraftClass@@QAE@PAX0@Z": {
-  "address": "0x413a40",
-  "evidence": "function_start",
-  "note": "constructor of AircraftClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0AircraftTypeClass@@QAE@PAX@Z": {
-  "address": "0x41bc90",
-  "evidence": "function_start",
-  "note": "constructor of AircraftTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
  "??0AlphaShapeClass@@QAE@XZ": {
   "address": "0x41ed70",
   "evidence": "function_start",
@@ -496,34 +472,10 @@
   "note": "constructor of AnimClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
- "??0AnimTypeClass@@QAE@PAX@Z": {
-  "address": "0x424e30",
-  "evidence": "function_start",
-  "note": "constructor of AnimTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
  "??0BombClass@@QAE@XZ": {
   "address": "0x435aa0",
   "evidence": "function_start",
   "note": "constructor of BombClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0BuildingClass@@QAE@PAX0@Z": {
-  "address": "0x438b60",
-  "evidence": "function_start",
-  "note": "constructor of BuildingClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0BuildingLightClass@@QAE@PAX@Z": {
-  "address": "0x432e80",
-  "evidence": "function_start",
-  "note": "constructor of BuildingLightClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0BuildingTypeClass@@QAE@PAX@Z": {
-  "address": "0x457740",
-  "evidence": "function_start",
-  "note": "constructor of BuildingTypeClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
  "??0BulletClass@@QAE@XZ": {
@@ -532,22 +484,10 @@
   "note": "constructor of BulletClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
- "??0BulletTypeClass@@QAE@PAX@Z": {
-  "address": "0x464110",
-  "evidence": "function_start",
-  "note": "constructor of BulletTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
  "??0CStreamClass@@QAE@XZ": {
   "address": "0x4945e0",
   "evidence": "function_start",
   "note": "constructor of CStreamClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0CampaignClass@@QAE@PAX@Z": {
-  "address": "0x465080",
-  "evidence": "function_start",
-  "note": "constructor of CampaignClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
  "??0CaptureManagerClass@@QAE@XZ": {
@@ -598,40 +538,10 @@
   "note": "constructor of FoggedObjectClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
- "??0HouseClass@@QAE@PAX@Z": {
-  "address": "0x4e0f50",
-  "evidence": "function_start",
-  "note": "constructor of HouseClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0HouseTypeClass@@QAE@PAX@Z": {
-  "address": "0x4f85f0",
-  "evidence": "function_start",
-  "note": "constructor of HouseTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
  "??0HoverLocomotionClass@@QAE@XZ": {
   "address": "0x4fadd0",
   "evidence": "function_start",
   "note": "constructor of HoverLocomotionClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0InfantryClass@@QAE@PAX0@Z": {
-  "address": "0x4feb40",
-  "evidence": "function_start",
-  "note": "constructor of InfantryClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0InfantryTypeClass@@QAE@PAX@Z": {
-  "address": "0x508f70",
-  "evidence": "function_start",
-  "note": "constructor of InfantryTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0IsometricTileTypeClass@@QAE@PAX0000@Z": {
-  "address": "0x527140",
-  "evidence": "function_start",
-  "note": "constructor of IsometricTileTypeClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
  "??0JumpjetLocomotionClass@@QAE@XZ": {
@@ -658,12 +568,6 @@
   "note": "constructor of NeuronClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
- "??0OverlayTypeClass@@QAE@PAX@Z": {
-  "address": "0x5d4c20",
-  "evidence": "function_start",
-  "note": "constructor of OverlayTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
  "??0ParasiteClass@@QAE@XZ": {
   "address": "0x5fdd80",
   "evidence": "function_start",
@@ -682,18 +586,6 @@
   "note": "constructor of ParticleSystemClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
- "??0ParticleSystemTypeClass@@QAE@PAX@Z": {
-  "address": "0x618190",
-  "evidence": "function_start",
-  "note": "constructor of ParticleSystemTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0ParticleTypeClass@@QAE@PAX@Z": {
-  "address": "0x618cb0",
-  "evidence": "function_start",
-  "note": "constructor of ParticleTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
  "??0RadSiteClass@@QAE@XZ": {
   "address": "0x62e840",
   "evidence": "function_start",
@@ -706,34 +598,10 @@
   "note": "constructor of RocketLocomotionClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
- "??0ScriptClass@@QAE@PAX@Z": {
-  "address": "0x65f6e0",
-  "evidence": "function_start",
-  "note": "constructor of ScriptClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0ScriptTypeClass@@QAE@PAX@Z": {
-  "address": "0x65f9d0",
-  "evidence": "function_start",
-  "note": "constructor of ScriptTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
  "??0ShipLocomotionClass@@QAE@XZ": {
   "address": "0x66af80",
   "evidence": "function_start",
   "note": "constructor of ShipLocomotionClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0SideClass@@QAE@PAX@Z": {
-  "address": "0x670790",
-  "evidence": "function_start",
-  "note": "constructor of SideClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0SmudgeTypeClass@@QAE@PAX@Z": {
-  "address": "0x67d4d0",
-  "evidence": "function_start",
-  "note": "constructor of SmudgeTypeClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
  "??0SpawnManagerClass@@QAE@XZ": {
@@ -746,12 +614,6 @@
   "address": "0x691d00",
   "evidence": "function_start",
   "note": "constructor of SuperClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0SuperWeaponTypeClass@@QAE@PAX@Z": {
-  "address": "0x694650",
-  "evidence": "function_start",
-  "note": "constructor of SuperWeaponTypeClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
  "??0TActionClass@@QAE@XZ": {
@@ -772,36 +634,6 @@
   "note": "constructor of Tactical (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
- "??0TagClass@@QAE@PAX@Z": {
-  "address": "0x6a8ec0",
-  "evidence": "function_start",
-  "note": "constructor of TagClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0TagTypeClass@@QAE@PAX@Z": {
-  "address": "0x6a9bc0",
-  "evidence": "function_start",
-  "note": "constructor of TagTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0TaskForceClass@@QAE@PAX@Z": {
-  "address": "0x6abea0",
-  "evidence": "function_start",
-  "note": "constructor of TaskForceClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0TeamClass@@QAE@PAX00@Z": {
-  "address": "0x6aca80",
-  "evidence": "function_start",
-  "note": "constructor of TeamClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0TeamTypeClass@@QAE@PAX@Z": {
-  "address": "0x6b4000",
-  "evidence": "function_start",
-  "note": "constructor of TeamTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
  "??0TeleportLocomotionClass@@QAE@XZ": {
   "address": "0x6d5210",
   "evidence": "function_start",
@@ -820,30 +652,6 @@
   "note": "constructor of TerrainClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
- "??0TerrainTypeClass@@QAE@PAX@Z": {
-  "address": "0x6da520",
-  "evidence": "function_start",
-  "note": "constructor of TerrainTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0TiberiumClass@@QAE@PAX@Z": {
-  "address": "0x6ddc60",
-  "evidence": "function_start",
-  "note": "constructor of TiberiumClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0TriggerClass@@QAE@PAX@Z": {
-  "address": "0x6e24e0",
-  "evidence": "function_start",
-  "note": "constructor of TriggerClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0TriggerTypeClass@@QAE@PAX@Z": {
-  "address": "0x6e3170",
-  "evidence": "function_start",
-  "note": "constructor of TriggerTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
  "??0TubeClass@@QAE@PAX0@Z": {
   "address": "0x6e4490",
   "evidence": "function_start",
@@ -856,40 +664,16 @@
   "note": "constructor of TunnelLocomotionClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
- "??0UnitClass@@QAE@PAX0@Z": {
-  "address": "0x6ef0a0",
-  "evidence": "function_start",
-  "note": "constructor of UnitClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0UnitTypeClass@@QAE@PAX@Z": {
-  "address": "0x6ff1c0",
-  "evidence": "function_start",
-  "note": "constructor of UnitTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
  "??0VoxelAnimClass@@QAE@XZ": {
   "address": "0x7018e0",
   "evidence": "function_start",
   "note": "constructor of VoxelAnimClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
- "??0VoxelAnimTypeClass@@QAE@PAX@Z": {
-  "address": "0x702d60",
-  "evidence": "function_start",
-  "note": "constructor of VoxelAnimTypeClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
  "??0WalkLocomotionClass@@QAE@XZ": {
   "address": "0x7129c0",
   "evidence": "function_start",
   "note": "constructor of WalkLocomotionClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0WarheadTypeClass@@QAE@PAX@Z": {
-  "address": "0x714cc0",
-  "evidence": "function_start",
-  "note": "constructor of WarheadTypeClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
  "??0WaveClass@@QAE@XZ": {
@@ -902,12 +686,6 @@
   "address": "0x7196d0",
   "evidence": "function_start",
   "note": "constructor of WaypointPathClass (stand-in declaration)",
-  "source": "FACTORY_INSTANCES.claims.json"
- },
- "??0WeaponTypeClass@@QAE@PAX@Z": {
-  "address": "0x727a60",
-  "evidence": "function_start",
-  "note": "constructor of WeaponTypeClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
  },
  "_IID_IClassFactory": {
@@ -946,22 +724,10 @@
   "note": "called on Ipx 0xa285c8; returns int success",
   "source": "NetDlg.claims.json"
  },
- "?Delete_Connection@IPXManagerClass@@QAEXH@Z": {
-  "address": "0x5243c0",
-  "evidence": "function_start",
-  "note": "thiscall(int id) on Ipx",
-  "source": "NetDlg.claims.json"
- },
  "?Set_Bridge@IPXManagerClass@@QAEXQAE@Z": {
   "address": "0x5259d0",
   "evidence": "function_start",
   "note": "thiscall(net) on Ipx",
-  "source": "NetDlg.claims.json"
- },
- "?Set_Host_Address@IPXManagerClass@@QAEXPAVIPXAddressClass@@@Z": {
-  "address": "0x525a60",
-  "evidence": "function_start",
-  "note": "thiscall(&0xa27ed5) on Ipx; name provisional",
   "source": "NetDlg.claims.json"
  },
  "?Ipx@@3VIPXManagerClass@@A": {
@@ -1090,24 +856,6 @@
   "note": "object of unknown class",
   "source": "NetDlg.claims.json"
  },
- "?Player_Left@HostManagerClass@@QAEXH@Z": {
-  "address": "0x636f30",
-  "evidence": "function_start",
-  "note": "thiscall(int id); name provisional",
-  "source": "NetDlg.claims.json"
- },
- "?Choose_New_Host@HostManagerClass@@QAEHXZ": {
-  "address": "0x636cf0",
-  "evidence": "function_start",
-  "note": "returns house index or -1; name provisional",
-  "source": "NetDlg.claims.json"
- },
- "?Func_636520@HostManagerClass@@QAEXXZ": {
-  "address": "0x636520",
-  "evidence": "function_start",
-  "note": "name unknown",
-  "source": "NetDlg.claims.json"
- },
  "?Houses@@3V?$DynamicVectorClass@PAVHouseClass@@@@A": {
   "address": "0xa1a5c8",
   "evidence": "data",
@@ -1118,18 +866,6 @@
   "address": "0xa1e0e4",
   "evidence": "data",
   "note": "local player's house",
-  "source": "NetDlg.claims.json"
- },
- "?Connection_Lost@HouseClass@@QAEXXZ": {
-  "address": "0x4e73d0",
-  "evidence": "function_start",
-  "note": "non-virtual thiscall on the departing house; name provisional",
-  "source": "NetDlg.claims.json"
- },
- "??0EventClass@@QAE@HHH@Z": {
-  "address": "0x4b5d40",
-  "evidence": "function_start",
-  "note": "EventClass(house index, type, id); record size 0x6f",
   "source": "NetDlg.claims.json"
  },
  "?OutList@@3V?$QueueClass@VEventClass@@$0IA@@@A": {
@@ -1258,18 +994,6 @@
   "note": "TU-static char const * const[4] in .rdata: WDT:SmallMap/MediumMap/LargeMap/VeryLargeMap; only used by the mismatched 0x31d670, address from its disassembly",
   "source": "WDTGameOptions.claims.json"
  },
- "?Score_Screen_Begin@@YIXH@Z": {
-  "address": "0x6e7a20",
-  "evidence": "function_start",
-  "note": "fastcall, int arg tested as full register; called with !Scen->[0x2239]; name provisional",
-  "source": "MPScore.claims.json"
- },
- "?Score_Screen_End@@YIXXZ": {
-  "address": "0x6e7aa0",
-  "evidence": "function_start",
-  "note": "counterpart of 0x6e7a20 (clears flag 0xaa8c04); name provisional",
-  "source": "MPScore.claims.json"
- },
  "?Clear_Surface_Rect@@YIXPAVSurface@@AAURectangleStruct@@@Z": {
   "address": "0x6e8cc0",
   "evidence": "function_start",
@@ -1280,12 +1004,6 @@
   "address": "0x4e0320",
   "evidence": "function_start",
   "note": "fastcall (bool cl, surface edx, int stack), ret 4; name provisional",
-  "source": "MPScore.claims.json"
- },
- "?Do_Modal_Dialog@@YIHHP6GHPAUHWND__@@IIJ@ZJ@Z": {
-  "address": "0x5e2e40",
-  "evidence": "function_start",
-  "note": "fastcall (resource id, DLGPROC, param), ret 4; Create_Dialog 0x5f72d0 + DWL_USER result loop; name provisional",
   "source": "MPScore.claims.json"
  },
  "?CompositeSurface@@3PAVSurface@@A": {
@@ -1324,12 +1042,6 @@
   "note": "Vector at 0xa9ea04; element+0x308 is the HSV colour; name provisional",
   "source": "MPScore.claims.json"
  },
- "?To_RGB@HSVClass@@QBE?AURGBClass@@XZ": {
-  "address": "0x4fe550",
-  "evidence": "function_start",
-  "note": "thiscall, hidden 3-byte return pointer; name provisional",
-  "source": "MPScore.claims.json"
- },
  "?Draw_Score_Frame@@YIXAAURectangleStruct@@PAVSurface@@HH@Z": {
   "address": "0x5f6840",
   "evidence": "function_start",
@@ -1340,12 +1052,6 @@
   "address": "0x6e6c10",
   "evidence": "function_start",
   "note": "fastcall: X+=dx, Y+=dy, W-=2dx, H-=2dy, ret 4; name provisional",
-  "source": "MPScore.claims.json"
- },
- "?Get_Child_Rect@@YIXPAUHWND__@@PAUtagRECT@@@Z": {
-  "address": "0x72a250",
-  "evidence": "function_start",
-  "note": "fastcall (hwnd, RECT*), uses import 0x785398; name provisional",
   "source": "MPScore.claims.json"
  },
  "?InternetGameID@@3HA": {
@@ -1756,44 +1462,8 @@
   "note": "Service_Send_Queue bad connection",
   "source": "Connect.claims.json"
  },
- "?Reset@MSOverlayAnim@@QAEXXZ": {
-  "address": "0x5aa3f0",
-  "evidence": "function_start",
-  "note": "clears +0x40",
-  "source": "WDTTerr.claims.json"
- },
- "?Set_Frame@MSOverlayAnim@@QAEHH@Z": {
-  "address": "0x5aa400",
-  "evidence": "function_start",
-  "note": "writes +0x28, clears +0x40",
-  "source": "WDTTerr.claims.json"
- },
- "?Add_Anim@MSEngine@@QAEXPAVMSAnim@@@Z": {
-  "address": "0x5af940",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTTerr.claims.json"
- },
- "?Remove_Anim_Later@MSEngine@@QAEXPAVMSAnim@@H@Z": {
-  "address": "0x5afb10",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "WDTTerr.claims.json"
- },
- "?Update@MSEngine@@QAEXXZ": {
-  "address": "0x5afb70",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "WDTTerr.claims.json"
- },
  "?Redraw@MSEngine@@QAEX_N@Z": {
   "address": "0x5b0130",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "WDTTerr.claims.json"
- },
- "?Invalidate@MSEngine@@QAEXABV?$TRect@H@@@Z": {
-  "address": "0x5b03e0",
   "evidence": "function_start",
   "note": "name provisional",
   "source": "WDTTerr.claims.json"
@@ -1822,12 +1492,6 @@
   "note": "OptionsClass thiscall on 0xa28758 after OK; name provisional",
   "source": "GameDlg.claims.json"
  },
- "?Detail_Changed@MouseClass@@QAEXXZ": {
-  "address": "0x49e2a0",
-  "evidence": "function_start",
-  "note": "non-virtual thiscall on Map after the detail level changes; name provisional",
-  "source": "GameDlg.claims.json"
- },
  "?Set_Flag_7E09A0@@YIX_N@Z": {
   "address": "0x6ccf30",
   "evidence": "function_start",
@@ -1844,12 +1508,6 @@
   "address": "0x6e0740",
   "evidence": "function_start",
   "note": "ToolTipManager::Set_Active (ToolTip.cpp)",
-  "source": "GameDlg.claims.json"
- },
- "?Is_Pointer_819778_Set@@YIHXZ": {
-  "address": "0x406f30",
-  "evidence": "function_start",
-  "note": "returns [0x819778] != NULL; name provisional",
   "source": "GameDlg.claims.json"
  },
  "_GameSpeedNames": {
@@ -1941,11 +1599,6 @@
   "note": "called as (0, true) around the score dialogs; meaning unknown",
   "source": "CampScor.claims.json"
  },
- "?Func_5B6EF0@@YI_NXZ": {
-  "address": "0x5b6ef0",
-  "evidence": "aligned_start",
-  "note": "called from CampScor.cpp; name provisional"
- },
  "?Func_5DE390@@YIXPAUHWND__@@@Z": {
   "address": "0x5de390",
   "evidence": "function_start",
@@ -1982,28 +1635,10 @@
   "note": "true when the packet was consumed elsewhere; name provisional",
   "source": "CampScor.claims.json"
  },
- "?Score_Screen_Finish@@YIXXZ": {
-  "address": "0x6e7740",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "CampScor.claims.json"
- },
- "?Score_Screen_Prepare@@YIXH@Z": {
-  "address": "0x6e7700",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "CampScor.claims.json"
- },
  "?Send_Global_Message@IPXManagerClass@@QAEHPAXHHPAVIPXAddressClass@@@Z": {
   "address": "0x524560",
   "evidence": "function_start",
   "note": "IPXManagerClass method (buffer, length, ack, address)",
-  "source": "CampScor.claims.json"
- },
- "?Service@IPXManagerClass@@QAEXXZ": {
-  "address": "0x524890",
-  "evidence": "function_start",
-  "note": "IPXManagerClass method",
   "source": "CampScor.claims.json"
  },
  "?To_Narrow@@YIPADPBG@Z": {
@@ -2245,12 +1880,6 @@
   "note": "returns bool (al); name provisional",
   "source": "Power.claims.json"
  },
- "?Remove@ToolTipManager@@QAEXH@Z": {
-  "address": "0x6e0cd0",
-  "evidence": "function_start",
-  "note": "remove by id; return type unverified",
-  "source": "Power.claims.json"
- },
  "?SidebarSurface@@3PAVSurface@@A": {
   "address": "0x821c88",
   "evidence": "data",
@@ -2405,12 +2034,6 @@
   "address": "0x4e0190",
   "evidence": "function_start",
   "note": "PowerClass vtable slot 13 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_15@GScreenClass@@UAEXXZ": {
-  "address": "0x4e01c0",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 15 (RTTI); placeholder name, argument count from ret N",
   "source": "Power.claims.json"
  },
  "?Virtual_17@GScreenClass@@UAEXXZ": {
@@ -2833,12 +2456,6 @@
   "note": "Session + 0x138, -2 = random",
   "source": "GDlgSupp.claims.json"
  },
- "?Set_Control_Image@@YIXPAUHWND__@@PAX@Z": {
-  "address": "0x5da440",
-  "evidence": "function_start",
-  "note": "owner-draw registry: attach image to control HWND; name provisional",
-  "source": "GDlgSupp.claims.json"
- },
  "_PlayerColorRGB": {
   "address": "0x7d1178",
   "evidence": "data",
@@ -2884,12 +2501,6 @@
   "address": "0x5f5e90",
   "evidence": "function_start",
   "note": "fastcall, 7 stack args (ret 0x1c); name provisional",
-  "source": "Egos.claims.json"
- },
- "??0DSurface@@QAE@HH_N@Z": {
-  "address": "0x4aa1b0",
-  "evidence": "function_start",
-  "note": "ret 0xc, vtable 0x78bbe4",
   "source": "Egos.claims.json"
  },
  "?Check@WWKeyboardClass@@QAEGXZ": {
@@ -3022,46 +2633,10 @@
   "note": "",
   "source": "MapSel.claims.json"
  },
- "??0MapChoiceClass@@QAE@XZ": {
-  "address": "0x5acaf0",
-  "evidence": "function_start",
-  "note": "stage list member MapSelect+0x50 (size 0x5c); class name provisional (not in RTTI)",
-  "source": "MapSel.claims.json"
- },
- "??1MapChoiceClass@@QAE@XZ": {
-  "address": "0x5acb80",
-  "evidence": "function_start",
-  "note": "",
-  "source": "MapSel.claims.json"
- },
- "?Clear@MapChoiceClass@@QAEXXZ": {
-  "address": "0x5ad310",
-  "evidence": "function_start",
-  "note": "",
-  "source": "MapSel.claims.json"
- },
- "?Get_Stage@MapChoiceClass@@QAEPAVMapStage@@G@Z": {
-  "address": "0x5ad530",
-  "evidence": "function_start",
-  "note": "index masked to 16 bits",
-  "source": "MapSel.claims.json"
- },
- "?Stage_Index@MapChoiceClass@@QAEHPAVMapStage@@@Z": {
-  "address": "0x5ad550",
-  "evidence": "function_start",
-  "note": "Stages.ID (vtable slot 4)",
-  "source": "MapSel.claims.json"
- },
  "?Play@MSSfxEntry@@QAEXXZ": {
   "address": "0x5ae2b0",
   "evidence": "function_start",
   "note": "name provisional",
-  "source": "MapSel.claims.json"
- },
- "??0MSFont@@QAE@H@Z": {
-  "address": "0x5b0b20",
-  "evidence": "function_start",
-  "note": "stores vtable 0x79208c (RTTI MSFont); object size 0x20",
   "source": "MapSel.claims.json"
  },
  "?Set_Scenario_Name@ScenarioClass@@QAEXPBD@Z": {
@@ -3112,12 +2687,6 @@
   "note": "thiscall(bool reconnect) on NullModem, returns DIAL_* status",
   "source": "NullDlg.claims.json"
  },
- "?Change_IRQ_Priority@NullModemClass@@QAEXH@Z": {
-  "address": "0x5ca4d0",
-  "evidence": "function_start",
-  "note": "thiscall(0) on NullModem after a failed modem/null-modem attempt; name provisional",
-  "source": "NullDlg.claims.json"
- },
  "?ConnectCancelled@@3_NA": {
   "address": "0xa5aa2c",
   "evidence": "data",
@@ -3128,12 +2697,6 @@
   "address": "0x5f7e80",
   "evidence": "function_start",
   "note": "fastcall(text, button text, bool *cancelled) -> HWND; name provisional",
-  "source": "NullDlg.claims.json"
- },
- "?Delete_Connection@NullModemClass@@QAEXXZ": {
-  "address": "0x5c89f0",
-  "evidence": "function_start",
-  "note": "thiscall() on NullModem, called for error -1",
   "source": "NullDlg.claims.json"
  },
  "?Detect_Modem@NullModemClass@@QAE_NPAUSerialSettingsType@@_N@Z": {
@@ -3166,12 +2729,6 @@
   "note": "thiscall(string, dial method, reconnect) on NullModem",
   "source": "NullDlg.claims.json"
  },
- "?Func_4F3570@HouseClass@@QAEXXZ": {
-  "address": "0x4f3570",
-  "evidence": "function_start",
-  "note": "non-virtual thiscall on the departing house in Destroy_Null_Connection; meaning unknown",
-  "source": "NullDlg.claims.json"
- },
  "?Get_Message@NullModemClass@@QAEHPAXPAH@Z": {
   "address": "0x5c8cc0",
   "evidence": "function_start",
@@ -3188,12 +2745,6 @@
   "address": "0x72a080",
   "evidence": "function_start",
   "note": "HANDLE passed to Set/ClearCommBreak and EscapeCommFunction",
-  "source": "NullDlg.claims.json"
- },
- "?Hangup_Modem@NullModemClass@@QAEXXZ": {
-  "address": "0x5ca200",
-  "evidence": "function_start",
-  "note": "thiscall() on NullModem",
   "source": "NullDlg.claims.json"
  },
  "?Init@NullModemClass@@QAEHHHPADHDHH@Z": {
@@ -3675,12 +3226,6 @@
   "note": "clamps to 255, stores 0x7e3438",
   "source": "Options.claims.json"
  },
- "?Play_Sound@@YIHHMHH@Z": {
-  "address": "0x708970",
-  "evidence": "function_start",
-  "note": "fastcall (voc, float volume, pan 0x2000, 0), ret 8",
-  "source": "Options.claims.json"
- },
  "?Still_Playing@ThemeClass@@QAE_NXZ": {
   "address": "0x6dd590",
   "evidence": "function_start",
@@ -3783,12 +3328,6 @@
   "note": "",
   "source": "Options.claims.json"
  },
- "?Set_Cameo_Text@MouseClass@@QAEX_N@Z": {
-  "address": "0x671200",
-  "evidence": "function_start",
-  "note": "empty (ret 4)",
-  "source": "Options.claims.json"
- },
  "?Set_Action_Lines@@YIX_N@Z": {
   "address": "0x6ccf30",
   "evidence": "function_start",
@@ -3839,18 +3378,6 @@
  },
  "?Can_Remap_Key@@YI_NH@Z": {
   "address": "0x480de0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Options.claims.json"
- },
- "?Load_Hotkeys@@YIXXZ": {
-  "address": "0x5187b0",
-  "evidence": "function_start",
-  "note": "reads KEYBOARD.INI",
-  "source": "Options.claims.json"
- },
- "?Hotkey_Name@@YIXGPAG@Z": {
-  "address": "0x5f4410",
   "evidence": "function_start",
   "note": "",
   "source": "Options.claims.json"
@@ -3920,12 +3447,6 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?Func_6530D0@@YIXXZ": {
-  "address": "0x6530d0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?Func_632630@ScenarioClass@@QAEXXZ": {
   "address": "0x632630",
   "evidence": "function_start",
@@ -3938,62 +3459,8 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?Func_4DCEA0@@YIXXZ": {
-  "address": "0x4dcea0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Process@SoundControlsClass@@QAEXXZ": {
-  "address": "0x67e400",
-  "evidence": "function_start",
-  "note": "one-byte stack object; class name provisional",
-  "source": "Conquer.claims.json"
- },
- "?Process@OptionsClass@@QAEXXZ": {
-  "address": "0x5d29e0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_4DD5B0@@YIHXZ": {
-  "address": "0x4dd5b0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "??0EventClass@@QAE@HH@Z": {
-  "address": "0x4b5ce0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_61B240@@YIXXZ": {
-  "address": "0x61b240",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Confirmation_Dialog@@YIHPBG@Z": {
-  "address": "0x5a4020",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_730D00@@YIXXZ": {
-  "address": "0x730d00",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?Func_669010@SessionClass@@QAEXXZ": {
   "address": "0x669010",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_6531C0@@YIXXZ": {
-  "address": "0x6531c0",
   "evidence": "function_start",
   "note": "",
   "source": "Conquer.claims.json"
@@ -4064,12 +3531,6 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?Func_68F7D0@@YIXXZ": {
-  "address": "0x68f7d0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?Flag_A29408@@3_NA": {
   "address": "0xa29408",
   "evidence": "data",
@@ -4093,12 +3554,6 @@
   "evidence": "function_start",
   "note": "Main_Loop (GameActive test, in-loop flag)",
   "source": "m85_layout_report.json (layout agent, 2026-11-18)"
- },
- "?Func_6E81A0@@YIXXZ": {
-  "address": "0x6e81a0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
  },
  "?Func_6690A0@SessionClass@@QAEXXZ": {
   "address": "0x6690a0",
@@ -4130,38 +3585,8 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?Func_5B6730@@YIXXZ": {
-  "address": "0x5b6730",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_5C7120@@YIXXZ": {
-  "address": "0x5c7120",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?Func_667120@SessionClass@@QAEXXZ": {
   "address": "0x667120",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?ObjectA5E540@@3VObject_A5E540@@A": {
-  "address": "0xa5e540",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_617D70@Object_A5E540@@QAEXHNUPoint2DStruct@@@Z": {
-  "address": "0x617d70",
-  "evidence": "function_start",
-  "note": "thiscall(int, double, 8-byte struct by value), ret 0x14",
-  "source": "Conquer.claims.json"
- },
- "?Func_406EA0@@YIXXZ": {
-  "address": "0x406ea0",
   "evidence": "function_start",
   "note": "",
   "source": "Conquer.claims.json"
@@ -4202,50 +3627,8 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?Num_Connections@IPXManagerClass@@QAEHXZ": {
-  "address": "0x524450",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Connection_ID@IPXManagerClass@@QAEHH@Z": {
-  "address": "0x524460",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?Connection_Name@IPXManagerClass@@QAEPAGH@Z": {
   "address": "0x524480",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_61AE90@@YIXH@Z": {
-  "address": "0x61ae90",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Object836C18@@3VObject_836C18@@A": {
-  "address": "0x836c18",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_42E340@Object_836C18@@QAEXHUCoordStruct@@H@Z": {
-  "address": "0x42e340",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_42E940@Object_836C18@@QAEXHH@Z": {
-  "address": "0x42e940",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_42EB70@Object_836C18@@QAEXPAXHHH@Z": {
-  "address": "0x42eb70",
   "evidence": "function_start",
   "note": "",
   "source": "Conquer.claims.json"
@@ -4260,12 +3643,6 @@
   "address": "0x522ae0",
   "evidence": "function_start",
   "note": "IPXAddressClass::operator==",
-  "source": "Conquer.claims.json"
- },
- "?Func_5B6760@@YIXHH@Z": {
-  "address": "0x5b6760",
-  "evidence": "function_start",
-  "note": "",
   "source": "Conquer.claims.json"
  },
  "?SessionFlag2373@@3_NA": {
@@ -4328,12 +3705,6 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?Func_70AB70@@YIXD@Z": {
-  "address": "0x70ab70",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?SourceName@@3PAPBDA": {
   "address": "0x785b50",
   "evidence": "data",
@@ -4343,18 +3714,6 @@
  "?Theaters@@3QBUTheaterDataType@@B": {
   "address": "0x785b68",
   "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_6EB5E0@@YIXH@Z": {
-  "address": "0x6eb5e0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_42E7E0@Object_836C18@@QAEXXZ": {
-  "address": "0x42e7e0",
-  "evidence": "function_start",
   "note": "",
   "source": "Conquer.claims.json"
  },
@@ -4687,12 +4046,6 @@
   "note": "",
   "source": "WorldDom.claims.json"
  },
- "?Is_Finished@Campaign@WorldDominationTour@@QAE_NXZ": {
-  "address": "0x71af10",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
  "?Message_Box@@YIHPBGHP6I_NXZ_N@Z": {
   "address": "0x5bdd70",
   "evidence": "function_start",
@@ -4707,24 +4060,6 @@
  },
  "?Read_PCX_File@@YIPAVSurface@@AAVFileClass@@PAX1J@Z": {
   "address": "0x604cf0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "?Run@GraphicMenu@@QAEHXZ": {
-  "address": "0x4de070",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "?Set_Resolution@@YI_NHH@Z": {
-  "address": "0x540f00",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "?Set_Side@Campaign@WorldDominationTour@@QAEXH@Z": {
-  "address": "0x71b380",
   "evidence": "function_start",
   "note": "",
   "source": "WorldDom.claims.json"
@@ -4786,90 +4121,6 @@
   "address": "0x432c30",
   "evidence": "function_start",
   "note": "inline RGBClass(r,g,b) ctor, out-of-line COMDAT copy",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Get_Side@PlayerSideClass@@QBEHXZ": {
-  "address": "0x616a30",
-  "evidence": "function_start",
-  "note": "returns +0x80 of the object at 0xa5e540",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Text_Scheme@PlayerSideClass@@QBEPAVColorScheme@@XZ": {
-  "address": "0x616a40",
-  "evidence": "function_start",
-  "note": "ColorScheme::Find by side (tail jump 0x65ace0)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Brief_Scheme@PlayerSideClass@@QBEPAVColorScheme@@XZ": {
-  "address": "0x616a70",
-  "evidence": "function_start",
-  "note": "ColorScheme::Find by side",
-  "source": "LdPrgMgr.claims.json"
- },
- "?PlayerSide@@3VPlayerSideClass@@A": {
-  "address": "0xa5e540",
-  "evidence": "data",
-  "note": "object with side index at +0x80; class and name provisional",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Load_Screen_Title_Name@@YIPBDHHH@Z": {
-  "address": "0x6e74e0",
-  "evidence": "function_start",
-  "note": "fastcall, ret 4",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Load_Screen_Bar_Name@@YIPBDHHH@Z": {
-  "address": "0x6e7500",
-  "evidence": "function_start",
-  "note": "fastcall, ret 4",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Load_Screen_Title_Drawer@@YIPAVConvertClass@@XZ": {
-  "address": "0x6e7530",
-  "evidence": "function_start",
-  "note": "returns [0xaa8bd4]",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Load_Screen_Image_Drawer@@YIPAVConvertClass@@XZ": {
-  "address": "0x6e7550",
-  "evidence": "function_start",
-  "note": "returns [0xaa8bdc]",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Load_Screen_Bar_Drawer@@YIPAVConvertClass@@XZ": {
-  "address": "0x6e7570",
-  "evidence": "function_start",
-  "note": "returns [0xaa8be4]",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Load_Screen_Campaign_Init@@YIXH@Z": {
-  "address": "0x6e7580",
-  "evidence": "function_start",
-  "note": "tail-called with !Scen->Field2239",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Load_Screen_Campaign_Free@@YIXXZ": {
-  "address": "0x6e75f0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Load_Screen_MP_Drawer@@YIPAVConvertClass@@XZ": {
-  "address": "0x6e7690",
-  "evidence": "function_start",
-  "note": "returns [0xaa8bec]",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Load_Screen_MP_Init@@YIXXZ": {
-  "address": "0x6e76a0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Load_Screen_MP_Free@@YIXXZ": {
-  "address": "0x6e76c0",
-  "evidence": "function_start",
-  "note": "",
   "source": "LdPrgMgr.claims.json"
  },
  "?Fancy_Text_Print@@YA?AUPoint2D@@PBGPAVSurface@@ABURectangleStruct@@ABU1@PAVColorScheme@@IHZZ": {
@@ -5014,18 +4265,6 @@
   "address": "0x5d6f90",
   "evidence": "function_start",
   "note": "owner-draw list column item ctor (ownrdraw.cpp), name provisional",
-  "source": "PhoneEd.claims.json"
- },
- "?Strtrim@@YIXPAD@Z": {
-  "address": "0x6e41d0",
-  "evidence": "function_start",
-  "note": "trims blanks in place, fastcall; name provisional",
-  "source": "PhoneEd.claims.json"
- },
- "?Wcstrim@@YIXPAG@Z": {
-  "address": "0x6e4240",
-  "evidence": "function_start",
-  "note": "wide version; name provisional",
   "source": "PhoneEd.claims.json"
  },
  "?Dialog_Proc@PhoneBookDialogClass@@SGHPAUHWND__@@IIJ@Z": {
@@ -5204,12 +4443,6 @@
   "address": "0x7dcca8",
   "evidence": "data",
   "note": "string literal",
-  "source": "SerialEd.claims.json"
- },
- "?Find_Item_Data@@YIHPAUHWND__@@HH@Z": {
-  "address": "0x72b9d0",
-  "evidence": "function_start",
-  "note": "fastcall(HWND combo, int start, int data): CB_GETCOUNT/CB_GETITEMDATA search, returns index or -1; name provisional",
   "source": "SerialEd.claims.json"
  },
  "?SessionInitStrings@@3V?$DynamicVectorClass@PAD@@A": {
@@ -5401,22 +4634,10 @@
   "note": "player message when the storm is refused; meaning unknown",
   "source": "Super.claims.json"
  },
- "?Func_4F47F0@HouseClass@@QBE_NXZ": {
-  "address": "0x4f47f0",
-  "evidence": "function_start",
-  "note": "HouseClass bool getter (+0x134/+0x135, global 0xa255c8)",
-  "source": "Super.claims.json"
- },
  "??0AnimClass@@QAE@PAVAnimTypeClass@@ABUCoordStruct@@HHHH@Z": {
   "address": "0x420110",
   "evidence": "function_start",
   "note": "AnimClass ctor (vtable 0x787084), operator new 0x1a8",
-  "source": "Super.claims.json"
- },
- "?Func_405FE0@AnimSoundClass@@QAEXXZ": {
-  "address": "0x405fe0",
-  "evidence": "function_start",
-  "note": "method on AnimClass+0x180; class name provisional",
   "source": "Super.claims.json"
  },
  "?Delete@?$DynamicVectorClass@PAVAbstractClass@@@@QAEHH@Z": {
@@ -5789,12 +5010,6 @@
   "address": "0x636c90",
   "evidence": "function_start",
   "note": "thiscall on HostManager (id, address); name provisional",
-  "source": "Event.claims.json"
- },
- "?Special@@3USpecialClass@@A": {
-  "address": "0xa28570",
-  "evidence": "data",
-  "note": "name provisional",
   "source": "Event.claims.json"
  },
  "?Suspend_Production@HouseClass@@QAEXHH_N@Z": {
@@ -6223,12 +5438,6 @@
   "note": "",
   "source": "NullMgr.claims.json"
  },
- "?Set_Cancel_Dialog_Text@@YIXPAUHWND__@@PBG@Z": {
-  "address": "0x5f7f60",
-  "evidence": "function_start",
-  "note": "fastcall(HWND, text) on the cancel dialog; name provisional",
-  "source": "NullMgr.claims.json"
- },
  "_?_portnames@?1??Detect_Port@NullModemClass@@QAEHPAUSerialSettingsType@@@Z@4PAY04DA": {
   "address": "0x7d1ad4",
   "evidence": "data",
@@ -6403,30 +5612,6 @@
   "note": "string literal",
   "source": "ModemGst.claims.json"
  },
- "?Func_649690@@YIHXZ": {
-  "address": "0x649690",
-  "evidence": "function_start",
-  "note": "",
-  "source": "ModemGst.claims.json"
- },
- "?Func_6497D0@@YIXXZ": {
-  "address": "0x6497d0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "ModemGst.claims.json"
- },
- "?Func_6497B0@@YIHXZ": {
-  "address": "0x6497b0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "ModemGst.claims.json"
- },
- "?Func_6497C0@@YIHXZ": {
-  "address": "0x6497c0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "ModemGst.claims.json"
- },
  "??_C@_04NCCD@true?$AA@": {
   "address": "0x7bd470",
   "evidence": "data",
@@ -6529,12 +5714,6 @@
   "note": "draws the empty preview area (name as in ModemHst.cpp)",
   "source": "ModemGst.claims.json"
  },
- "?Response_Time@NullModemClass@@QAEIXZ": {
-  "address": "0x5c8f70",
-  "evidence": "function_start",
-  "note": "",
-  "source": "ModemGst.claims.json"
- },
  "??_C@_0BK@DBKP@Received?5own?5packet?5back?6?$AA@": {
   "address": "0x7ccd20",
   "evidence": "data",
@@ -6569,12 +5748,6 @@
   "address": "0xa288c8",
   "evidence": "data",
   "note": "",
-  "source": "ModemGst.claims.json"
- },
- "?Clip_Version@VersionClass@@QAEHHH@Z": {
-  "address": "0x707d30",
-  "evidence": "function_start",
-  "note": "VersionClass version check, 0/-1 = outdated",
   "source": "ModemGst.claims.json"
  },
  "??_C@_0BG@LMNF@TXT_DESTGAME_OUTDATED?$AA@": {
@@ -6679,46 +5852,16 @@
   "note": "",
   "source": "ModemGst.claims.json"
  },
- "?Is_Equal@SpecialClass@@QBE_NPBU1@@Z": {
-  "address": "0x680af0",
-  "evidence": "function_start",
-  "note": "SpecialClass compare (provisional)",
-  "source": "ModemGst.claims.json"
- },
  "??_C@_0BH@OIIO@Decoding?5game?5options?6?$AA@": {
   "address": "0x7ccd54",
   "evidence": "data",
   "note": "string literal",
   "source": "ModemGst.claims.json"
  },
- "?Update@SpecialClass@@QAEXXZ": {
-  "address": "0x680b10",
-  "evidence": "function_start",
-  "note": "SpecialClass update (provisional)",
-  "source": "ModemGst.claims.json"
- },
  "??_C@_0BG@JFGK@Scenario?5has?5changed?6?$AA@": {
   "address": "0x7ccd3c",
   "evidence": "data",
   "note": "string literal",
-  "source": "ModemGst.claims.json"
- },
- "?Func_72C6B0@@YIHXZ": {
-  "address": "0x72c6b0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "ModemGst.claims.json"
- },
- "?Min_Version@VersionClass@@QAEHXZ": {
-  "address": "0x707d70",
-  "evidence": "function_start",
-  "note": "",
-  "source": "ModemGst.claims.json"
- },
- "?Max_Version@VersionClass@@QAEHXZ": {
-  "address": "0x707d80",
-  "evidence": "function_start",
-  "note": "",
   "source": "ModemGst.claims.json"
  },
  "??_C@_0BA@JILO@TXT_SIGNING_OFF?$AA@": {
@@ -6743,12 +5886,6 @@
   "address": "0x7ccd7c",
   "evidence": "data",
   "note": "string literal",
-  "source": "ModemGst.claims.json"
- },
- "?Reset_Response_Time@NullModemClass@@QAEXXZ": {
-  "address": "0x5c8a50",
-  "evidence": "function_start",
-  "note": "",
   "source": "ModemGst.claims.json"
  },
  "??_C@_0BP@HJOD@Starting?5map?5preview?5download?6?$AA@": {
@@ -6871,12 +6008,6 @@
   "note": "VersionClass method, name provisional; only Init_Dialog",
   "source": "ModemGst.claims.json"
  },
- "?Func_5C8F90@NullModemClass@@QAEXH@Z": {
-  "address": "0x5c8f90",
-  "evidence": "function_start",
-  "note": "meaning unknown; only Init_Dialog",
-  "source": "ModemGst.claims.json"
- },
  "?Init_Dialog@ModemGuestDialogClass@@QAEXXZ": {
   "address": "0x593340",
   "evidence": "function_start",
@@ -6946,18 +6077,6 @@
   "address": "0x632b40",
   "evidence": "function_start",
   "note": "fastcall(type=1, cell); provisional",
-  "source": "Beacon.claims.json"
- },
- "?Set_Wrap@BitFont@@QAE_N_N@Z": {
-  "address": "0x431310",
-  "evidence": "function_start",
-  "note": "sets byte +0x41, returns old; provisional",
-  "source": "Beacon.claims.json"
- },
- "?Set_Clip@BitFont@@QAEXPBUtagRECT@@@Z": {
-  "address": "0x431320",
-  "evidence": "function_start",
-  "note": "provisional",
   "source": "Beacon.claims.json"
  },
  "?Set_Color@BitFont@@QAEGG@Z": {
@@ -7086,68 +6205,8 @@
   "note": "",
   "source": "UICmnds.claims.json"
  },
- "?Delete@PlanningNodeClass@@QAEXXZ": {
-  "address": "0x60c680",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
  "?Down@WWKeyboardClass@@QAE_NH@Z": {
   "address": "0x530af0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_452F60@BuildingClass@@QBEHXZ": {
-  "address": "0x452f60",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_49C560@MouseClass@@QAEXH@Z": {
-  "address": "0x49c560",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_49C600@MouseClass@@QAEXHH@Z": {
-  "address": "0x49c600",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_49C720@MouseClass@@QAEXH@Z": {
-  "address": "0x49c720",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_49C7C0@MouseClass@@QAEXH@Z": {
-  "address": "0x49c7c0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_49C860@MouseClass@@QAEXH@Z": {
-  "address": "0x49c860",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_49E0E0@MouseClass@@QAEXXZ": {
-  "address": "0x49e0e0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_5084F0@InfantryClass@@QBE_NXZ": {
-  "address": "0x5084f0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_508520@InfantryClass@@QBE_NXZ": {
-  "address": "0x508520",
   "evidence": "function_start",
   "note": "",
   "source": "UICmnds.claims.json"
@@ -7158,44 +6217,8 @@
   "note": "",
   "source": "UICmnds.claims.json"
  },
- "?Func_60C340@@YIXXZ": {
-  "address": "0x60c340",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_60C390@@YIXXZ": {
-  "address": "0x60c390",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_60EA50@@YIXXZ": {
-  "address": "0x60ea50",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_60EAA0@@YIX_N0@Z": {
-  "address": "0x60eaa0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
  "?Func_6CCF00@@YIXXZ": {
   "address": "0x6ccf00",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Is_Planning_Active@@YI_NXZ": {
-  "address": "0x60c420",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Is_Type@ObjectClass@@QBE_NPBD@Z": {
-  "address": "0x5cae60",
   "evidence": "function_start",
   "note": "",
   "source": "UICmnds.claims.json"
@@ -7221,12 +6244,6 @@
  "?KeyForceMove2@@3HA": {
   "address": "0xa287f0",
   "evidence": "data",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Selected_Planning_Node@@YIPAVPlanningNodeClass@@XZ": {
-  "address": "0x60f5e0",
-  "evidence": "function_start",
   "note": "",
   "source": "UICmnds.claims.json"
  },
@@ -7410,26 +6427,8 @@
   "note": "",
   "source": "Skirmish.claims.json"
  },
- "?Draw@MapPreviewClass@@QAEXPAUHWND__@@@Z": {
-  "address": "0x615040",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
  "?Game_Mode_Count@@YIHXZ": {
   "address": "0x5b3a90",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?Game_Mode_From_ID@@YIPAVMultiplayerGameMode@@H@Z": {
-  "address": "0x5b3af0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?Is_Control_Registered@@YI_NPAUHWND__@@@Z": {
-  "address": "0x5dcb50",
   "evidence": "function_start",
   "note": "",
   "source": "Skirmish.claims.json"
@@ -7446,38 +6445,8 @@
   "note": "",
   "source": "Skirmish.claims.json"
  },
- "?Is_Scenario_Valid@@YI_NH@Z": {
-  "address": "0x5c1bd0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?Load@MapPreviewClass@@QAEXPBD@Z": {
-  "address": "0x615d50",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
  "?Map_Selection_Dialog@@YIHPAUHWND__@@@Z": {
   "address": "0x5c09f0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?Prepare_Map_Selection@@YIXPAUHWND__@@@Z": {
-  "address": "0x5de430",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?Read_Countries@RulesClass@@QAEXAAVCCINIClass@@@Z": {
-  "address": "0x642cc0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?Read_Sides@RulesClass@@QAEXAAVCCINIClass@@@Z": {
-  "address": "0x642b70",
   "evidence": "function_start",
   "note": "",
   "source": "Skirmish.claims.json"
@@ -7514,12 +6483,6 @@
  },
  "?Show_Scenario_Name@@YIXPAUHWND__@@@Z": {
   "address": "0x5bdff0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?Update_Map_Preview@@YIXPAUHWND__@@@Z": {
-  "address": "0x5c15d0",
   "evidence": "function_start",
   "note": "",
   "source": "Skirmish.claims.json"
@@ -7746,12 +6709,6 @@
   "note": "\"GUI:UserProfileLabel\" (used by unmatched 0x32e730)",
   "source": "WOLPersonaInformation.claims.json"
  },
- "?Select_Map_Dialog@@YIHPAUHWND__@@@Z": {
-  "address": "0x5c09f0",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "ModemHst.claims.json"
- },
  "?Set_Scenario@@YI_NH@Z": {
   "address": "0x5c1bd0",
   "evidence": "function_start",
@@ -7760,12 +6717,6 @@
  },
  "?Random_Map_Digest@@YIPADXZ": {
   "address": "0x5c22e0",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "ModemHst.claims.json"
- },
- "?Random_Map_Dialog@@YIHP6I_NXZ@Z": {
-  "address": "0x574280",
   "evidence": "function_start",
   "note": "name provisional",
   "source": "ModemHst.claims.json"
@@ -7818,26 +6769,8 @@
   "note": "",
   "source": "ModemHst.claims.json"
  },
- "?Func_5C8A50@NullModemClass@@QAEXXZ": {
-  "address": "0x5c8a50",
-  "evidence": "function_start",
-  "note": "",
-  "source": "ModemHst.claims.json"
- },
- "?Response_Time@NullModemClass@@QAEKXZ": {
-  "address": "0x5c8f70",
-  "evidence": "function_start",
-  "note": "",
-  "source": "ModemHst.claims.json"
- },
  "?Version_Number@VersionClass@@QAEHH@Z": {
   "address": "0x707cf0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "ModemHst.claims.json"
- },
- "?Init@VersionClass@@QAEXXZ": {
-  "address": "0x707d20",
   "evidence": "function_start",
   "note": "",
   "source": "ModemHst.claims.json"
@@ -7988,24 +6921,6 @@
   "note": "fastcall(int): RequiredCD = -2, or the argument unless byte 0x838b70 is 1; name provisional",
   "source": "SendFile.claims.json"
  },
- "?Func_46E0C0@@YIHH@Z": {
-  "address": "0x46e0c0",
-  "evidence": "function_start",
-  "note": "fastcall(int) wrapper: jmp 0x4981c0 with ecx=[0x838be4]; meaning unknown",
-  "source": "SendFile.claims.json"
- },
- "?Func_6681B0@MultiMission@@QAE_NH@Z": {
-  "address": "0x6681b0",
-  "evidence": "function_start",
-  "note": "MultiMission thiscall(int) bool, opens RawFileClass(this+0x58); meaning unknown",
-  "source": "SendFile.claims.json"
- },
- "?Func_668240@MultiMission@@QAEHXZ": {
-  "address": "0x668240",
-  "evidence": "function_start",
-  "note": "returns *(this+0x18c)",
-  "source": "SendFile.claims.json"
- },
  "?SessionScenarios@@3V?$DynamicVectorClass@PAVMultiMission@@@@A": {
   "address": "0xa25c08",
   "evidence": "data",
@@ -8034,30 +6949,6 @@
   "address": "0x524ce0",
   "evidence": "function_start",
   "note": "thiscall() int, queued global sends; name provisional",
-  "source": "SendFile.claims.json"
- },
- "?Func_616960@Object_A5E540@@QAEXNHH@Z": {
-  "address": "0x616960",
-  "evidence": "function_start",
-  "note": "thiscall(double 100.0, 1, 0), ret 0x10",
-  "source": "SendFile.claims.json"
- },
- "?Func_616AE0@Object_A5E540@@QAEXPBDHH@Z": {
-  "address": "0x616ae0",
-  "evidence": "function_start",
-  "note": "thiscall(\"PROGBARM.SHP\", 0, 0), ret 0xc",
-  "source": "SendFile.claims.json"
- },
- "?Func_616B40@Object_A5E540@@QAEXUPoint2DStruct@@PBGHH@Z": {
-  "address": "0x616b40",
-  "evidence": "function_start",
-  "note": "thiscall(Point2DStruct(-1,-1), text, 0, 1), ret 0x14",
-  "source": "SendFile.claims.json"
- },
- "?Func_617BE0@Object_A5E540@@QAEXUPoint2DStruct@@@Z": {
-  "address": "0x617be0",
-  "evidence": "function_start",
-  "note": "thiscall(Point2DStruct(-1,-1)), ret 8",
   "source": "SendFile.claims.json"
  },
  "?WWMouse@@3PAVWWMouseClass@@A": {
@@ -8162,24 +7053,6 @@
   "note": "",
   "source": "WDTSel.claims.json"
  },
- "?Set_Frame@MSShapeAnim@@QAEXH@Z": {
-  "address": "0x5a9340",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?Set_Start_Frame@MSShapeAnim@@QAEXH@Z": {
-  "address": "0x5a93f0",
-  "evidence": "function_start",
-  "note": "+0x2c",
-  "source": "WDTSel.claims.json"
- },
- "?Set_End_Frame@MSShapeAnim@@QAEXH@Z": {
-  "address": "0x5a9410",
-  "evidence": "function_start",
-  "note": "+0x30",
-  "source": "WDTSel.claims.json"
- },
  "?Set_Centered@MSBitPrintAnim@@QAEX_N@Z": {
   "address": "0x5ab0f0",
   "evidence": "function_start",
@@ -8210,18 +7083,6 @@
   "note": "",
   "source": "WDTSel.claims.json"
  },
- "?Redraw@MSEngine@@QAEXH@Z": {
-  "address": "0x5b0130",
-  "evidence": "function_start",
-  "note": "int argument (1 and 5 are passed); WDTTerr.cpp declares bool",
-  "source": "WDTSel.claims.json"
- },
- "?Process@MSEngine@@QAEXXZ": {
-  "address": "0x5b0250",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
  "?Create@State@WorldDominationTour@@SI?AV?$rc_ptr@VState@WorldDominationTour@@@@XZ": {
   "address": "0x725350",
   "evidence": "function_start",
@@ -8230,24 +7091,6 @@
  },
  "?Get_Owner@State@WorldDominationTour@@QBEHH@Z": {
   "address": "0x725450",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?Get_Score@State@WorldDominationTour@@QBEHH@Z": {
-  "address": "0x7254c0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?Get_State@History@WorldDominationTour@@QAE?AV?$rc_ptr@VState@WorldDominationTour@@@@H@Z": {
-  "address": "0x71dac0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?Territory_ID@Conflict@WorldDominationTour@@QBEHXZ": {
-  "address": "0x71bfb0",
   "evidence": "function_start",
   "note": "",
   "source": "WDTSel.claims.json"
@@ -8262,12 +7105,6 @@
   "address": "0x71af60",
   "evidence": "function_start",
   "note": "returns +0x34[theater]",
-  "source": "WDTSel.claims.json"
- },
- "?Finish_Review@Campaign@WorldDominationTour@@QAEXH@Z": {
-  "address": "0x71af70",
-  "evidence": "function_start",
-  "note": "name provisional",
   "source": "WDTSel.claims.json"
  },
  "?Find@Territory@WorldDominationTour@@SI?AV?$rc_ptr@VTerritory@WorldDominationTour@@@@AAV?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@H@Z": {
@@ -8300,20 +7137,8 @@
   "note": "",
   "source": "WDTSel.claims.json"
  },
- "?Play@Voices@WorldDominationTour@@QAEXHH_N0H@Z": {
-  "address": "0x7270d0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
  "?Play_Prompt@Voices@WorldDominationTour@@QAEXHHH@Z": {
   "address": "0x7272c0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?Is_Playing@Voices@WorldDominationTour@@QAE_NXZ": {
-  "address": "0x727600",
   "evidence": "function_start",
   "note": "",
   "source": "WDTSel.claims.json"
@@ -8407,12 +7232,6 @@
   "note": "GaugeClass ctor; call target after nop padding (function_map has no entry at 0xcfc90; 0xcfce0 entry lies inside it)",
   "source": "SLIDER.claims.json"
  },
- "??0ShapeButtonClass@@QAE@IPBXHHHHH@Z": {
-  "address": "0x66a9e0",
-  "evidence": "function_start",
-  "note": "ShapeButtonClass ctor, ret 0x1c (7 args; last three types provisional)",
-  "source": "SLIDER.claims.json"
- },
  "??1GadgetClass@@UAE@XZ": {
   "address": "0x4cec60",
   "evidence": "function_start",
@@ -8466,12 +7285,6 @@
   "evidence": "function_start",
   "note": "GaugeClass vtable slot 35",
   "source": "SLIDER.claims.json"
- },
- "??0ControlClass@@QAE@IHHHHIH@Z": {
-  "address": "0x483210",
-  "evidence": "function_start",
-  "note": "ControlClass ctor (as in SLIDER.CPP)",
-  "source": "GAUGE.claims.json"
  },
  "?Action@ControlClass@@UAEHIAAW4KeyNumType@@@Z": {
   "address": "0x483290",
@@ -9571,12 +8384,6 @@
   "note": "",
   "source": "COMMANDS.claims.json"
  },
- "?Activate_Tab@MouseClass@@QAEXH@Z": {
-  "address": "0x673150",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
  "?Buildings@@3V?$DynamicVectorClass@PAVBuildingClass@@@@A": {
   "address": "0xa28738",
   "evidence": "data",
@@ -9598,18 +8405,6 @@
  "?ExtraSyncInfo@@3_NA": {
   "address": "0xa9de44",
   "evidence": "data",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
- "?Follow@MouseClass@@QAEXPAVObjectClass@@@Z": {
-  "address": "0x49e990",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
- "?Following@MouseClass@@QBEPAVObjectClass@@XZ": {
-  "address": "0x49e970",
-  "evidence": "function_start",
   "note": "",
   "source": "COMMANDS.claims.json"
  },
@@ -9667,20 +8462,8 @@
   "note": "",
   "source": "COMMANDS.claims.json"
  },
- "?Options_Dialog@@YIXXZ": {
-  "address": "0x61b0e0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
  "?Page@MouseClass@@QAEX_NH@Z": {
   "address": "0x672650",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
- "?Page_User_Dialog@@YIXXZ": {
-  "address": "0x61b190",
   "evidence": "function_start",
   "note": "",
   "source": "COMMANDS.claims.json"
@@ -9757,46 +8540,10 @@
   "note": "names provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
  },
- "?Set_Timing@IPXManagerClass@@QAEXKKK_N@Z": {
-  "address": "0x524160",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Set_Timing_524210@IPXManagerClass@@QAEXKKK@Z": {
-  "address": "0x524210",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Service@IPXManagerClass@@QAEHXZ": {
-  "address": "0x524890",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Global_Response_Time@IPXManagerClass@@QAEKXZ": {
-  "address": "0x524ed0",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
  "?Delete_All@@YIXAAV?$DynamicVectorClass@PAVMPPlayerNode@@@@@Z": {
   "address": "0x5a4070",
   "evidence": "function_start",
   "note": "same function as ?Delete_All@@YIXAAV?$DynamicVectorClass@PAUNodeNameType@@@@@Z (MPLayer.CPP); this TU types Session.Players as MPPlayerNode*, integrator must unify",
-  "source": "netdlg2.claims.json"
- },
- "?Update_Player_List@@YIX_N@Z": {
-  "address": "0x5b6fb0",
-  "evidence": "function_start",
-  "note": "0x5b6fb0, defined in this TU but not reconstructed yet",
-  "source": "netdlg2.claims.json"
- },
- "?Net_Service@@YIXXZ": {
-  "address": "0x5bb510",
-  "evidence": "function_start",
-  "note": "0x5bb510, defined in this TU but not reconstructed yet",
   "source": "netdlg2.claims.json"
  },
  "?Lobby_Add_Message@@YAXHPBGZZ": {
@@ -9805,56 +8552,8 @@
   "note": "cdecl varargs (color, format, ...) in netshare.cpp; name provisional",
   "source": "netdlg2.claims.json"
  },
- "?Options_Func_5BE090@@YIXPAUHWND__@@H@Z": {
-  "address": "0x5be090",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Net_Func_5BE350@@YIX_N0@Z": {
-  "address": "0x5be350",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Send_Lobby_Command@@YIXPAD@Z": {
-  "address": "0x5be7a0",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Send_Player_Command@@YIXPBD0@Z": {
-  "address": "0x5be8d0",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Host_Func_5C2560@@YI_NXZ": {
-  "address": "0x5c2560",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
  "?Net_Func_5C25A0@@YIXXZ": {
   "address": "0x5c25a0",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Net_Func_5C27C0@@YIXXZ": {
-  "address": "0x5c27c0",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Net_Func_5C2860@@YIXXZ": {
-  "address": "0x5c2860",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Net_Func_5C28C0@@YIXXZ": {
-  "address": "0x5c28c0",
   "evidence": "function_start",
   "note": "names provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
@@ -9871,56 +8570,8 @@
   "note": "names provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
  },
- "?Join_Func_5C3120@@YIHH@Z": {
-  "address": "0x5c3120",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
  "?Join_Func_5C3190@@YIPBGH@Z": {
   "address": "0x5c3190",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Join_Func_5C32D0@@YIHPAUHWND__@@HH@Z": {
-  "address": "0x5c32d0",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Join_Func_5C3310@@YIXPAUHWND__@@H@Z": {
-  "address": "0x5c3310",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Join_Func_5C3360@@YIXPAUHWND__@@H@Z": {
-  "address": "0x5c3360",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Join_Func_5C35B0@@YIXPAUHWND__@@H@Z": {
-  "address": "0x5c35b0",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Host_Func_5C3740@@YIXPAUHWND__@@@Z": {
-  "address": "0x5c3740",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Host_Func_5C41A0@@YI_NPAUHWND__@@@Z": {
-  "address": "0x5c41a0",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Host_Func_5C4940@@YIXPAUHWND__@@HH@Z": {
-  "address": "0x5c4940",
   "evidence": "function_start",
   "note": "names provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
@@ -9937,12 +8588,6 @@
   "note": "names provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
  },
- "?Host_Func_5C5140@@YIXPAUHWND__@@@Z": {
-  "address": "0x5c5140",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
  "?Host_Func_5C51D0@@YIXPAUHWND__@@PAX@Z": {
   "address": "0x5c51d0",
   "evidence": "function_start",
@@ -9951,12 +8596,6 @@
  },
  "?Host_Func_5C5350@@YIXPAUHWND__@@PAX@Z": {
   "address": "0x5c5350",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Join_Func_5C5930@@YIXPAUHWND__@@_N@Z": {
-  "address": "0x5c5930",
   "evidence": "function_start",
   "note": "names provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
@@ -9975,18 +8614,6 @@
  },
  "?Func_5E0A50@@YIXPAUHWND__@@@Z": {
   "address": "0x5e0a50",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Func_617F70@Object_A5E540@@QAE_NXZ": {
-  "address": "0x617f70",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Func_617F80@Object_A5E540@@QAEXXZ": {
-  "address": "0x617f80",
   "evidence": "function_start",
   "note": "names provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
@@ -10041,12 +8668,6 @@
  },
  "?Current_Dialog_ID@@YIHXZ": {
   "address": "0x72a6e0",
-  "evidence": "function_start",
-  "note": "names provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?Host_Func_72BC20@@YIXPAUHWND__@@@Z": {
-  "address": "0x72bc20",
   "evidence": "function_start",
   "note": "names provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
@@ -10255,18 +8876,6 @@
   "note": "its guard byte",
   "source": "Multiplayer.claims.json"
  },
- "?Reset_Combo_Box@@YIXPAUHWND__@@@Z": {
-  "address": "0x5f8490",
-  "evidence": "function_start",
-  "note": "provisional name",
-  "source": "Multiplayer.claims.json"
- },
- "?Is_Tournament_Server@@YI_NXZ": {
-  "address": "0x730e40",
-  "evidence": "function_start",
-  "note": "provisional name",
-  "source": "Multiplayer.claims.json"
- },
  "?Random_Country@SessionClass@@QAEHXZ": {
   "address": "0x668bb0",
   "evidence": "aligned_start",
@@ -10285,20 +8894,8 @@
   "note": "provisional name",
   "source": "Multiplayer.claims.json"
  },
- "??0UnitClass@@QAE@PAVUnitTypeClass@@PAVHouseClass@@@Z": {
-  "address": "0x6ef0a0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Multiplayer.claims.json"
- },
  "?Pick_Unit@HouseClass@@QBEPAVUnitTypeClass@@ABV?$DynamicVectorClass@PAVUnitTypeClass@@@@@Z": {
   "address": "0x4eebf0",
-  "evidence": "function_start",
-  "note": "provisional name",
-  "source": "Multiplayer.claims.json"
- },
- "?Give_Money@HouseClass@@QAEXH@Z": {
-  "address": "0x4e4ae0",
   "evidence": "function_start",
   "note": "provisional name",
   "source": "Multiplayer.claims.json"
@@ -10445,11 +9042,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Send_Campaign_Settings@@YIXPBD@Z": {
-  "address": "0x5be7a0",
-  "evidence": "function_start",
-  "source": "coopcamp.claims.json"
- },
  "?Entry_Count@CCINIClass@@QAEHPBD@Z": {
   "address": "0x50bf50",
   "evidence": "function_start",
@@ -10508,12 +9100,6 @@
   "note": "relocation target in MPCooperative::Slot13 (slot 13)",
   "source": "MPCoop.claims.json"
  },
- "?Get_Coop_Dialog@@YIPAUHWND__@@XZ": {
-  "address": "0x5bd7d0",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot30 (slot 30)",
-  "source": "MPCoop.claims.json"
- },
  "?Slot05@MultiplayerGameMode@@UAE_NH@Z": {
   "address": "0x5b3e70",
   "evidence": "function_start",
@@ -10540,12 +9126,6 @@
  },
  "?Set_Side@NodeNameType@@QAEXH@Z": {
   "address": "0x664ec0",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Update_Dialog",
-  "source": "MPCoop.claims.json"
- },
- "?Update_Player_Slots@@YIXPAUHWND__@@H@Z": {
-  "address": "0x5c44c0",
   "evidence": "function_start",
   "note": "relocation target in MPCooperative::Update_Dialog",
   "source": "MPCoop.claims.json"
@@ -10586,12 +9166,6 @@
   "note": "relocation target in MPCooperative::Slot28 (slot 28, alliances)",
   "source": "MPCoop.claims.json"
  },
- "?Is_Human@HouseClass@@QBE_NXZ": {
-  "address": "0x4f47f0",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot34 (slot 34, end of mission)",
-  "source": "MPCoop.claims.json"
- },
  "?Message_Color@@YIHXZ": {
   "address": "0x4ceba0",
   "evidence": "function_start",
@@ -10610,12 +9184,6 @@
   "note": "relocation target in MPCooperative::Slot34 (slot 34, end of mission)",
   "source": "MPCoop.claims.json"
  },
- "??8IPXAddressClass@@QBE_NABV0@@Z": {
-  "address": "0x522ae0",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot34 (slot 34, end of mission)",
-  "source": "MPCoop.claims.json"
- },
  "?Func_498CF0@MapClass@@QAEXH@Z": {
   "address": "0x498cf0",
   "evidence": "function_start",
@@ -10628,40 +9196,10 @@
   "note": "relocation target in MPCooperative::Slot30 (slot 30)",
   "source": "MPCoop.claims.json"
  },
- "?Coop_Dialog_Func_5BDFF0@@YIXPAUHWND__@@@Z": {
-  "address": "0x5bdff0",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot30 (slot 30)",
-  "source": "MPCoop.claims.json"
- },
- "?Coop_Dialog_Func_5C15D0@@YIXPAUHWND__@@@Z": {
-  "address": "0x5c15d0",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot30 (slot 30)",
-  "source": "MPCoop.claims.json"
- },
- "?Coop_Func_5BE350@@YIX_N0@Z": {
-  "address": "0x5be350",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot30 (slot 30)",
-  "source": "MPCoop.claims.json"
- },
  "?Coop_Message@@YAXHPBG@Z": {
   "address": "0x5bd810",
   "evidence": "function_start",
   "note": "relocation target in MPCooperative::Slot31 (slot 31)",
-  "source": "MPCoop.claims.json"
- },
- "?Get_Address@IPXAddressClass@@QAEXPAE0@Z": {
-  "address": "0x522a60",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot38 (slot 38)",
-  "source": "MPCoop.claims.json"
- },
- "?Set_Address@IPXAddressClass@@QAEXPAE0@Z": {
-  "address": "0x5229e0",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot38 (slot 38)",
   "source": "MPCoop.claims.json"
  },
  "_atol": {
@@ -10830,18 +9368,6 @@
   "address": "0x5228e0",
   "evidence": "function_start",
   "note": "provisional name; fastcall (ecx key, dl release)",
-  "source": "TU_5301B0.claims.json"
- },
- "?Get_Key_State@@YIFH@Z": {
-  "address": "0x522910",
-  "evidence": "function_start",
-  "note": "provisional; fastcall, returns short (GetKeyState-like)",
-  "source": "TU_5301B0.claims.json"
- },
- "?Get_Async_Key_State@@YIFH@Z": {
-  "address": "0x522930",
-  "evidence": "function_start",
-  "note": "provisional; fastcall, returns short",
   "source": "TU_5301B0.claims.json"
  },
  "?Flag_A25FB9@@3_NA": {
@@ -11141,33 +9667,9 @@
   "note": "bound from matched function relocation",
   "source": "Ion.claims.json"
  },
- "?Func_4F4D40@HouseClass@@QAEXH@Z": {
-  "address": "0x4f4d40",
-  "evidence": "function_start",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?Next@SchemeSetIterator@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@XZ": {
-  "address": "0x5fb220",
-  "evidence": "function_start",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?Scheme_Set_Count@@YIHXZ": {
-  "address": "0x5fb7f0",
-  "evidence": "function_start",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
  "?Converts@@3V?$DynamicVectorClass@PAVConvertClass@@@@A": {
   "address": "0x81a6d8",
   "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?Func_49E310@MapClass@@QAEXXZ": {
-  "address": "0x49e310",
-  "evidence": "function_start",
   "note": "bound from matched function relocation",
   "source": "Ion.claims.json"
  },
@@ -11253,12 +9755,6 @@
   "note": "",
   "source": "netshare.claims.json"
  },
- "?Previous_Dialog@@YIPAUHWND__@@PAU1@@Z": {
-  "address": "0x72a570",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
  "_ChatLine": {
   "address": "0xa59a28",
   "evidence": "data",
@@ -11271,38 +9767,8 @@
   "note": "",
   "source": "netshare.claims.json"
  },
- "?Prepare_Dialog@@YIXPAUHWND__@@H@Z": {
-  "address": "0x5f74a0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?Set_Default_Button@@YIXPAUHWND__@@@Z": {
-  "address": "0x5e12d0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
  "?Run_Dialog@@YIHPAUHWND__@@P6I_NXZHHH@Z": {
   "address": "0x72a5a0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?Close_Dialog@@YIXPAUHWND__@@H@Z": {
-  "address": "0x72a3a0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?WOL_Func_74A150@@YIXXZ": {
-  "address": "0x74a150",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?WOL_Func_74A1F0@@YIXXZ": {
-  "address": "0x74a1f0",
   "evidence": "function_start",
   "note": "",
   "source": "netshare.claims.json"
@@ -11427,18 +9893,6 @@
   "note": "",
   "source": "netshare.claims.json"
  },
- "?Func_5B6FA0@@YIXXZ": {
-  "address": "0x5b6fa0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?WOL_Func_7359A0@@YIXXZ": {
-  "address": "0x7359a0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
  "_SlotTags": {
   "address": "0x7d11c8",
   "evidence": "data",
@@ -11453,18 +9907,6 @@
  },
  "?Send_Reject@@YIXPAVMPPlayerNode@@@Z": {
   "address": "0x5b75c0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?WOL_Func_730F50@@YIXXZ": {
-  "address": "0x730f50",
-  "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?WOL_Func_73CE40@@YIXXZ": {
-  "address": "0x73ce40",
   "evidence": "function_start",
   "note": "",
   "source": "netshare.claims.json"
@@ -11610,12 +10052,6 @@
  "_SentFlag880": {
   "address": "0x7d11b0",
   "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "?WOL_Build_Options_String@@YIXPAD@Z": {
-  "address": "0x731d10",
-  "evidence": "function_start",
   "note": "",
   "source": "netshare.claims.json"
  },
@@ -18991,12 +17427,6 @@
   "note": "LIBCMT wcsrchr",
   "source": "m85_layout_report.json (layout agent, 2026-11-18)"
  },
- "?Func_53D940@@YI_NXZ": {
-  "address": "0x53d940",
-  "evidence": "function_start",
-  "note": "routine formerly called Main_Loop; name open",
-  "source": "m85_layout_report.json (layout agent, 2026-11-18)"
- },
  "_CLSID_AircraftClass": {
   "address": "0x78cbd0",
   "evidence": "data",
@@ -24502,11 +22932,6 @@
   "evidence": "function_start",
   "note": "ra2 UICmnds.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, Claude agent own3 2026-11-28)"
  },
- "?Level@VeterancyClass@@QBEHXZ": {
-  "address": "0x708000",
-  "evidence": "function_start",
-  "note": "ra2 UICmnds.cpp name for the claimed ?Remaining_Levels@VeterancyClass@@QBEHXZ at RVA 0x308000 (same address; call target of the matched Veterancy_Nav_Command, Claude agent own3 2026-11-28)"
- },
  "?State_String@SuperClass@@QBEPBGXZ": {
   "address": "0x692e10",
   "evidence": "function_start",
@@ -24859,30 +23284,6 @@
   "note": "lower-cases A..Z in place; provisional (link2 2026-11-30: name of ?To_Lower@CharStringClass@@QAEXXZ)",
   "source": "MapSel.claims.json"
  },
- "?Init@MapChoiceClass@@QAE_NABVWstring@@@Z": {
-  "address": "0x5acc10",
-  "evidence": "function_start",
-  "note": "argument is the side ID (link2 2026-11-30: name of ?Init@MapChoiceClass@@QAE_NABVCharStringClass@@@Z)",
-  "source": "MapSel.claims.json"
- },
- "?Find_Stage@MapChoiceClass@@QAEPAVMapStage@@ABVWstring@@@Z": {
-  "address": "0x5ad3d0",
-  "evidence": "function_start",
-  "note": "case-insensitive compare with MapStage+0 (link2 2026-11-30: name of ?Find_Stage@MapChoiceClass@@QAEPAVMapStage@@ABVCharStringClass@@@Z)",
-  "source": "MapSel.claims.json"
- },
- "?Find_Scenario@MapChoiceClass@@QAEPAVMapStage@@ABVWstring@@@Z": {
-  "address": "0x5ad480",
-  "evidence": "function_start",
-  "note": "case-insensitive compare with MapStage+4 (link2 2026-11-30: name of ?Find_Scenario@MapChoiceClass@@QAEPAVMapStage@@ABVCharStringClass@@@Z)",
-  "source": "MapSel.claims.json"
- },
- "?Find_Sfx@MapChoiceClass@@QAEPAVMSSfxEntry@@ABVWstring@@@Z": {
-  "address": "0x5ad560",
-  "evidence": "aligned_start",
-  "note": "searches DynamicVectorClass<MSSfxEntry*> at +0x44 (link2 2026-11-30: name of ?Find_Sfx@MapChoiceClass@@QAEPAVMSSfxEntry@@ABVCharStringClass@@@Z)",
-  "source": "MapSel.claims.json"
- },
  "?Format_Stage_Text@@YIXAAVWideWstring@@PAVMSFont@@H@Z": {
   "address": "0x5ab580",
   "evidence": "function_start",
@@ -24983,24 +23384,6 @@
   "address": "0x50cbb0",
   "evidence": "function_start",
   "note": "CharStringClass wrapper of 0x50cb30 (link2 2026-11-30: name of ?Put_Int@INIClass@@QAE_NABVCharStringClass@@0HH@Z)",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "?Get_Int@INIClass@@QAEHABVWstring@@0H@Z": {
-  "address": "0x50ce20",
-  "evidence": "function_start",
-  "note": "CharStringClass wrapper of 0x50cc40 (link2 2026-11-30: name of ?Get_Int@INIClass@@QAEHABVCharStringClass@@0H@Z)",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "?Put_String@INIClass@@QAEHABVWstring@@00@Z": {
-  "address": "0x50ddc0",
-  "evidence": "function_start",
-  "note": "CharStringClass wrapper of 0x50da40 (link2 2026-11-30: name of ?Put_String@INIClass@@QAEHABVCharStringClass@@00@Z)",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "?Get_String@INIClass@@QAEHABVWstring@@00AAV2@@Z": {
-  "address": "0x50df90",
-  "evidence": "function_start",
-  "note": "(section, entry, default, buffer), returns length (link2 2026-11-30: name of ?Get_String@INIClass@@QAEHABVCharStringClass@@00AAV2@@Z)",
   "source": "WOLPersonaInformation.claims.json"
  },
  "?Put_Bool@INIClass@@QAE_NABVWstring@@0_N@Z": {
@@ -25117,12 +23500,6 @@
   "note": "(link2 2026-11-30: name of ??0MSSfxEntry@@QAE@ABVCharStringClass@@0@Z)",
   "source": "WDTSel.claims.json"
  },
- "?Describe@Conflict@WorldDominationTour@@QBE?AVWideWstring@@XZ": {
-  "address": "0x71c520",
-  "evidence": "function_start",
-  "note": "(link2 2026-11-30: name of ?Describe@Conflict@WorldDominationTour@@QBE?AVWideStringClass@@XZ)",
-  "source": "WDTSel.claims.json"
- },
  "?Load@Voices@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z": {
   "address": "0x726360",
   "evidence": "function_start",
@@ -25133,12 +23510,6 @@
   "address": "0x724890",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check (link2 2026-11-30: name of ?Set_Title@Selection@WorldDominationTour@@QAEXABVWideStringClass@@H@Z)"
- },
- "?Chat_Edit_Text@@YI?AVWideWstring@@PAUHWND__@@@Z": {
-  "address": "0x5c5850",
-  "evidence": "function_start",
-  "note": "returns WideStringClass by value (result discarded); name provisional (link2 2026-11-30: name of ?Chat_Edit_Text@@YI?AVWideStringClass@@PAUHWND__@@@Z)",
-  "source": "netdlg2.claims.json"
  },
  "??0MultiplayerBattle@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z": {
   "address": "0x59f0f0",
@@ -25251,11 +23622,6 @@
   "evidence": "function_start",
   "note": "link3 2026-11-30: new name from the compiled object (W13)"
  },
- "?Delete_All@@YIXAAV?$DynamicVectorClass@PAUNodeNameType@@@@@Z": {
-  "address": "0x5a4070",
-  "evidence": "function_start",
-  "note": "same function as ?Delete_All@@YIXAAV?$DynamicVectorClass@PAUNodeNameType@@@@@Z (MPLayer.CPP); this TU types Session.Players as MPPlayerNode*, integrator must unify"
- },
  "?IsTeamIncluded@MultiplayerTeam@@UAE_NH@Z": {
   "address": "0x5b63f0",
   "evidence": "function_start",
@@ -25322,97 +23688,17 @@
   "note": "data3 type/name unification: same target as ?Coord_To_Pixel@TacticalClass@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z; provisional",
   "source": "Beacon.claims.json"
  },
- "?Find@SurfaceCacheClass@@QAEPAXPBDH@Z": {
-  "address": "0x682140",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Find@ImageCacheClass@@QAEPAXPBDH@Z; image lookup by file name in hash table at 0xa5ded0; class/method names provisional",
-  "source": "GDlgSupp.claims.json"
- },
- "?Set_Image@MapPreviewClass@@QAEXPAX@Z": {
-  "address": "0x616510",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Set_Image@PreviewClass@@QAEXPAX@Z; ",
-  "source": "ModemGst.claims.json"
- },
- "?Load_Scenario@MapPreviewClass@@QAEXPBD@Z": {
-  "address": "0x615e80",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Load_Scenario@PreviewClass@@QAEXPBD@Z; ",
-  "source": "ModemHst.claims.json"
- },
- "?Load_Image@MapPreviewClass@@QAEXPBD@Z": {
-  "address": "0x615d50",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Load_Image@PreviewClass@@QAEXPBD@Z; ",
-  "source": "ModemHst.claims.json"
- },
- "?Func_575CC0@MapGeneratorClass@@QAEXPBD@Z": {
-  "address": "0x575cc0",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Func_575CC0@RandomMapClass@@QAEXPBD@Z; ",
-  "source": "ModemHst.claims.json"
- },
- "?Get_Data@MapPreviewClass@@QAEPAXHPAH@Z": {
-  "address": "0x616070",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Get_Data@PreviewClass@@QAEPAXHPAH@Z; ",
-  "source": "ModemHst.claims.json"
- },
- "?Set_Channel_Volume@@YIXPAUAudioAttribs@@H@Z": {
-  "address": "0x407080",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Set_Channel_Volume@@YIXPAUSoundChannelStruct@@H@Z; sets channel volume field +8, marks dirty",
-  "source": "Options.claims.json"
- },
  "?Unselect_All@Tactical@@QAEXXZ": {
   "address": "0x6a0380",
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ?Unselect_All@TacticalClass@@QAEXXZ; ",
   "source": "UICmnds.claims.json"
  },
- "?Visible_Count@Tactical@@QBEHXZ": {
-  "address": "0x6a1e00",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Visible_Count@TacticalClass@@QBEHXZ; ",
-  "source": "UICmnds.claims.json"
- },
- "?Visible_Object@Tactical@@QBEPAVObjectClass@@H@Z": {
-  "address": "0x6a1e10",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Visible_Object@TacticalClass@@QBEPAVObjectClass@@H@Z; ",
-  "source": "UICmnds.claims.json"
- },
- "?Func_6A03B0@Tactical@@QAEXXZ": {
-  "address": "0x6a03b0",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Func_6A03B0@TacticalClass@@QAEXXZ; ra2 UICmnds.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, Claude agent own3 2026-11-28)"
- },
- "?Func_5759B0@MapGeneratorClass@@QAEXXZ": {
-  "address": "0x5759b0",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Func_5759B0@WDTUnknownA57980@@QAEXXZ; ",
-  "source": "WorldDom.claims.json"
- },
  "?Set_Tactical_Position@Tactical@@QAEXABUCoordStruct@@@Z": {
   "address": "0x69bcf0",
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ?Set_Tactical_Position@TacticalClass@@QAEXABUCoordStruct@@@Z; ",
   "source": "COMMANDS.claims.json"
- },
- "?Connection_Name@IPXManagerClass@@QAEPBGH@Z": {
-  "address": "0x524480",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Connection_Name@ConnectionManagerClass@@QAEPBGH@Z; auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Connection_Address@IPXManagerClass@@QAEPAXH@Z": {
-  "address": "0x5244c0",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Connection_Address@ConnectionManagerClass@@QAEPAXH@Z; auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Send_Private_Message@IPXManagerClass@@QAEHPAXHH0@Z": {
-  "address": "0x524560",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Send_Private_Message@ConnectionManagerClass@@QAEHPAXHH0@Z; auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?Get_Tactical_Position@Tactical@@QBE?AUPoint2D@@XZ": {
   "address": "0x69be10",
@@ -25426,10 +23712,1459 @@
   "note": "data3 type/name unification: same target as ?Pixel_To_Cell@TacticalClass@@QBE?AUCellStruct@@ABUPoint2D@@@Z; ",
   "source": "COMMANDS.claims.json"
  },
- "?To_RGB@HSVClass@@QBE?AVRGBClass@@XZ": {
+ "?PlayGlobal@VocClass@@SIPAXHMHPAUAudioController@@@Z": {
+  "address": "0x708970",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Play_Sound@@YIHHMHH@Z; fastcall (voc, float volume, pan 0x2000, 0), ret 8",
+  "source": "Options.claims.json"
+ },
+ "?Assign@rc_ptr_base@@QAEXPAX@Z": {
+  "address": "0x630ad0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set@rc_ptr_base@@QAEXPAVReferenceCounted@@@Z; rc_ptr_base assignment from pointer (provisional name Set)",
+  "source": "WDTProps.claims.json"
+ },
+ "?Load_Score_Art@@YIXH@Z": {
+  "address": "0x6e7700",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Score_Screen_Prepare@@YIXH@Z; name provisional",
+  "source": "CampScor.claims.json"
+ },
+ "?Free_Score_Art@@YAXXZ": {
+  "address": "0x6e7740",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Score_Screen_Finish@@YIXXZ; name provisional",
+  "source": "CampScor.claims.json"
+ },
+ "?Load_MP_Score_Art@@YIXH@Z": {
+  "address": "0x6e7a20",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Score_Screen_Begin@@YIXH@Z; fastcall, int arg tested as full register; called with !Scen->[0x2239]; name provisional",
+  "source": "MPScore.claims.json"
+ },
+ "?Free_MP_Score_Art@@YIXXZ": {
+  "address": "0x6e7aa0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Score_Screen_End@@YIXXZ; counterpart of 0x6e7a20 (clears flag 0xaa8c04); name provisional",
+  "source": "MPScore.claims.json"
+ },
+ "?Place@BeaconManagerClass@@QAEXHUCoordStruct@@H@Z": {
+  "address": "0x42e340",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_42E340@Object_836C18@@QAEXHUCoordStruct@@H@Z; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Delete@BeaconManagerClass@@QAEXHH@Z": {
+  "address": "0x42e940",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_42E940@Object_836C18@@QAEXHH@Z; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Set_Text@BeaconManagerClass@@QAEXPBGHH_N@Z": {
+  "address": "0x42eb70",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_42EB70@Object_836C18@@QAEXPAXHHH@Z; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Unselect_All@BeaconManagerClass@@QAEXXZ": {
+  "address": "0x42e7e0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_42E7E0@Object_836C18@@QAEXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Send_Public_Game_Options@@YIXPBD@Z": {
+  "address": "0x5be7a0",
+  "evidence": "function_start",
+  "source": "coopcamp.claims.json",
+  "note": "data3 type/name unification: same target as ?Send_Campaign_Settings@@YIXPBD@Z; "
+ },
+ "?Get_Display_Rect@@YIHPAUHWND__@@PAUtagRECT@@@Z": {
+  "address": "0x72a250",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Get_Child_Rect@@YIXPAUHWND__@@PAUtagRECT@@@Z; fastcall (hwnd, RECT*), uses import 0x785398; name provisional",
+  "source": "MPScore.claims.json"
+ },
+ "?Get_Rule_Unique_ID@RulesClass@@SIHXZ": {
+  "address": "0x649690",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_649690@@YIHXZ; ",
+  "source": "ModemGst.claims.json"
+ },
+ "?Load_Art_INI@RulesClass@@SIXXZ": {
+  "address": "0x6497d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_6497D0@@YIXXZ; ",
+  "source": "ModemGst.claims.json"
+ },
+ "?Get_Art_Unique_ID@RulesClass@@SIHXZ": {
+  "address": "0x6497b0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_6497B0@@YIHXZ; ",
+  "source": "ModemGst.claims.json"
+ },
+ "?Get_AI_Unique_ID@RulesClass@@SIHXZ": {
+  "address": "0x6497c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_6497C0@@YIHXZ; ",
+  "source": "ModemGst.claims.json"
+ },
+ "?wcstrim@@YIPAGPAG@Z": {
+  "address": "0x6e4240",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Wcstrim@@YIXPAG@Z; wide version; name provisional",
+  "source": "PhoneEd.claims.json"
+ },
+ "?ComboBox_Find_Item_Data@@YIHPAUHWND__@@IJ@Z": {
+  "address": "0x72b9d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Find_Item_Data@@YIHPAUHWND__@@HH@Z; fastcall(HWND combo, int start, int data): CB_GETCOUNT/CB_GETITEMDATA search, returns index or -1; name provisional",
+  "source": "SerialEd.claims.json"
+ },
+ "?Reset_Response_Time@NullModemClass@@UAEXH@Z": {
+  "address": "0x5c8f90",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_5C8F90@NullModemClass@@QAEXH@Z; meaning unknown; only Init_Dialog",
+  "source": "ModemGst.claims.json"
+ },
+ "?Do_Random_Map_Dialog@@YIHP6I_NXZ@Z": {
+  "address": "0x574280",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Random_Map_Dialog@@YIHP6I_NXZ@Z; name provisional",
+  "source": "ModemHst.claims.json"
+ },
+ "?Set_Custom_Message_Box_Text@OwnerDraw@@YIXPAUHWND__@@PBG@Z": {
+  "address": "0x5f7f60",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Cancel_Dialog_Text@@YIXPAUHWND__@@PBG@Z; fastcall(HWND, text) on the cancel dialog; name provisional",
+  "source": "NullMgr.claims.json"
+ },
+ "?Is_Human_Player@HouseClass@@QBE_NXZ": {
+  "address": "0x4f47f0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_4F47F0@HouseClass@@QBE_NXZ; HouseClass bool getter (+0x134/+0x135, global 0xa255c8)",
+  "source": "Super.claims.json"
+ },
+ "?Render@GScreenClass@@UAEXXZ": {
+  "address": "0x4e01c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Virtual_15@GScreenClass@@UAEXXZ; PowerClass vtable slot 15 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?Add_Animation@MSEngine@@QAEHPAVMSAnim@@@Z": {
+  "address": "0x5af940",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Add_Anim@MSEngine@@QAEXPAVMSAnim@@@Z; ",
+  "source": "WDTTerr.claims.json"
+ },
+ "?Wait_For_Anim@MSEngine@@QAEXPAVMSAnim@@I@Z": {
+  "address": "0x5afb10",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Remove_Anim_Later@MSEngine@@QAEXPAVMSAnim@@H@Z; name provisional",
+  "source": "WDTTerr.claims.json"
+ },
+ "??BHSVClass@@QBE?AVRGBClass@@XZ": {
   "address": "0x4fe550",
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ?To_RGB@HSVClass@@QBE?AURGBClass@@XZ; thiscall, hidden 3-byte return pointer; name provisional",
   "source": "MPScore.claims.json"
+ },
+ "?Get@MultiplayerGameMode@@SIPAV1@H@Z": {
+  "address": "0x5b3af0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Game_Mode_From_ID@@YIPAVMultiplayerGameMode@@H@Z; ",
+  "source": "Skirmish.claims.json"
+ },
+ "?Default_Game_Mode@MultiplayerGameMode@@SIPAV1@XZ": {
+  "address": "0x5b39d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Default_Game_Mode@@YIPAVMultiplayerGameMode@@XZ; ",
+  "source": "Skirmish.claims.json"
+ },
+ "?Set_Control_Image@OwnerDraw@@YIXPAUHWND__@@PAVSurface@@@Z": {
+  "address": "0x5da440",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Control_Image@@YIXPAUHWND__@@PAX@Z; owner-draw registry: attach image to control HWND; name provisional",
+  "source": "GDlgSupp.claims.json"
+ },
+ "?Power_Mode_Control@DisplayClass@@QAEXH@Z": {
+  "address": "0x49c720",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_49C720@MouseClass@@QAEXH@Z; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Waypoint_Mode_Control@DisplayClass@@QAEXH_N@Z": {
+  "address": "0x49c600",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_49C600@MouseClass@@QAEXHH@Z; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Repair_Mode_Control@DisplayClass@@QAEXH@Z": {
+  "address": "0x49c7c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_49C7C0@MouseClass@@QAEXH@Z; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Sell_Mode_Control@DisplayClass@@QAEXH@Z": {
+  "address": "0x49c560",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_49C560@MouseClass@@QAEXH@Z; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Center_Map@DisplayClass@@QAEXXZ": {
+  "address": "0x49e0e0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_49E0E0@MouseClass@@QAEXXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "??0AITriggerTypeClass@@QAE@PBD@Z": {
+  "address": "0x41c5c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0AITriggerTypeClass@@QAE@PAX@Z; constructor of AITriggerTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0AircraftClass@@QAE@PBVAircraftTypeClass@@PAVHouseClass@@@Z": {
+  "address": "0x413a40",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0AircraftClass@@QAE@PAX0@Z; constructor of AircraftClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0AircraftTypeClass@@QAE@PBD@Z": {
+  "address": "0x41bc90",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0AircraftTypeClass@@QAE@PAX@Z; constructor of AircraftTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0AnimTypeClass@@QAE@PBD@Z": {
+  "address": "0x424e30",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0AnimTypeClass@@QAE@PAX@Z; constructor of AnimTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0BuildingClass@@QAE@PBVBuildingTypeClass@@PAVHouseClass@@@Z": {
+  "address": "0x438b60",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0BuildingClass@@QAE@PAX0@Z; constructor of BuildingClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0BuildingLightClass@@QAE@PAVTechnoClass@@@Z": {
+  "address": "0x432e80",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0BuildingLightClass@@QAE@PAX@Z; constructor of BuildingLightClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0BuildingTypeClass@@QAE@PBD@Z": {
+  "address": "0x457740",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0BuildingTypeClass@@QAE@PAX@Z; constructor of BuildingTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0BulletTypeClass@@QAE@PBD@Z": {
+  "address": "0x464110",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0BulletTypeClass@@QAE@PAX@Z; constructor of BulletTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0CampaignClass@@QAE@PBD@Z": {
+  "address": "0x465080",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0CampaignClass@@QAE@PAX@Z; constructor of CampaignClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0HouseClass@@QAE@PBVHouseTypeClass@@@Z": {
+  "address": "0x4e0f50",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0HouseClass@@QAE@PAX@Z; constructor of HouseClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0InfantryClass@@QAE@PBVInfantryTypeClass@@PAVHouseClass@@@Z": {
+  "address": "0x4feb40",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0InfantryClass@@QAE@PAX0@Z; constructor of InfantryClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0InfantryTypeClass@@QAE@PBD@Z": {
+  "address": "0x508f70",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0InfantryTypeClass@@QAE@PAX@Z; constructor of InfantryTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0IsometricTileTypeClass@@QAE@W4IsometricTileType@@HEPBD_N@Z": {
+  "address": "0x527140",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0IsometricTileTypeClass@@QAE@PAX0000@Z; constructor of IsometricTileTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0OverlayTypeClass@@QAE@PBD@Z": {
+  "address": "0x5d4c20",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0OverlayTypeClass@@QAE@PAX@Z; constructor of OverlayTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0ParticleSystemTypeClass@@QAE@PBD@Z": {
+  "address": "0x618190",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0ParticleSystemTypeClass@@QAE@PAX@Z; constructor of ParticleSystemTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0ParticleTypeClass@@QAE@PBD@Z": {
+  "address": "0x618cb0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0ParticleTypeClass@@QAE@PAX@Z; constructor of ParticleTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0ScriptClass@@QAE@PAVScriptTypeClass@@@Z": {
+  "address": "0x65f6e0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0ScriptClass@@QAE@PAX@Z; constructor of ScriptClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0ScriptTypeClass@@QAE@PBD@Z": {
+  "address": "0x65f9d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0ScriptTypeClass@@QAE@PAX@Z; constructor of ScriptTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0SideClass@@QAE@PBD@Z": {
+  "address": "0x670790",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0SideClass@@QAE@PAX@Z; constructor of SideClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0SmudgeTypeClass@@QAE@PBD@Z": {
+  "address": "0x67d4d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0SmudgeTypeClass@@QAE@PAX@Z; constructor of SmudgeTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0SuperWeaponTypeClass@@QAE@PBD@Z": {
+  "address": "0x694650",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0SuperWeaponTypeClass@@QAE@PAX@Z; constructor of SuperWeaponTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0TagClass@@QAE@PAVTagTypeClass@@@Z": {
+  "address": "0x6a8ec0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0TagClass@@QAE@PAX@Z; constructor of TagClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0TagTypeClass@@QAE@PBD@Z": {
+  "address": "0x6a9bc0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0TagTypeClass@@QAE@PAX@Z; constructor of TagTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0TaskForceClass@@QAE@PBD@Z": {
+  "address": "0x6abea0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0TaskForceClass@@QAE@PAX@Z; constructor of TaskForceClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0TeamClass@@QAE@PBVTeamTypeClass@@PAVHouseClass@@PAX@Z": {
+  "address": "0x6aca80",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0TeamClass@@QAE@PAX00@Z; constructor of TeamClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0TeamTypeClass@@QAE@PBD@Z": {
+  "address": "0x6b4000",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0TeamTypeClass@@QAE@PAX@Z; constructor of TeamTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0TerrainTypeClass@@QAE@PBD@Z": {
+  "address": "0x6da520",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0TerrainTypeClass@@QAE@PAX@Z; constructor of TerrainTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0TiberiumClass@@QAE@PBD@Z": {
+  "address": "0x6ddc60",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0TiberiumClass@@QAE@PAX@Z; constructor of TiberiumClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0TriggerClass@@QAE@PAVTriggerTypeClass@@@Z": {
+  "address": "0x6e24e0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0TriggerClass@@QAE@PAX@Z; constructor of TriggerClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0TriggerTypeClass@@QAE@PBD@Z": {
+  "address": "0x6e3170",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0TriggerTypeClass@@QAE@PAX@Z; constructor of TriggerTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0UnitClass@@QAE@PBVUnitTypeClass@@PAVHouseClass@@@Z": {
+  "address": "0x6ef0a0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0UnitClass@@QAE@PAX0@Z; constructor of UnitClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0UnitTypeClass@@QAE@PBD@Z": {
+  "address": "0x6ff1c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0UnitTypeClass@@QAE@PAX@Z; constructor of UnitTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0VoxelAnimTypeClass@@QAE@PBD@Z": {
+  "address": "0x702d60",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0VoxelAnimTypeClass@@QAE@PAX@Z; constructor of VoxelAnimTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0WarheadTypeClass@@QAE@PBD@Z": {
+  "address": "0x714cc0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0WarheadTypeClass@@QAE@PAX@Z; constructor of WarheadTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "??0WeaponTypeClass@@QAE@PBD@Z": {
+  "address": "0x727a60",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0WeaponTypeClass@@QAE@PAX@Z; constructor of WeaponTypeClass (stand-in declaration)",
+  "source": "FACTORY_INSTANCES.claims.json"
+ },
+ "?Set_Clipping@BitFont@@QAE_N_N@Z": {
+  "address": "0x431310",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Wrap@BitFont@@QAE_N_N@Z; sets byte +0x41, returns old; provisional",
+  "source": "Beacon.claims.json"
+ },
+ "?Set_Bounds@BitFont@@QAEXPBUtagRECT@@@Z": {
+  "address": "0x431320",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Clip@BitFont@@QAEXPBUtagRECT@@@Z; provisional",
+  "source": "Beacon.claims.json"
+ },
+ "?Net_Service_Callback@@YI_NXZ": {
+  "address": "0x5b6ef0",
+  "evidence": "aligned_start",
+  "note": "data3 type/name unification: same target as ?Func_5B6EF0@@YI_NXZ; called from CampScor.cpp; name provisional"
+ },
+ "?Pause_Scenario@@YIXXZ": {
+  "address": "0x6530d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_6530D0@@YIXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Game_Options_Dialog@@YIXXZ": {
+  "address": "0x4dcea0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_4DCEA0@@YIXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Abort_Dialog@@YIHXZ": {
+  "address": "0x4dd5b0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_4DD5B0@@YIHXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?OK_Cancel_Box@@YIHPBG@Z": {
+  "address": "0x5a4020",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Confirmation_Dialog@@YIHPBG@Z; ",
+  "source": "Conquer.claims.json"
+ },
+ "?DoFindPage@@YIXXZ": {
+  "address": "0x730d00",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_730D00@@YIXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Resume_Scenario@@YIXXZ": {
+  "address": "0x6531c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_6531C0@@YIXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Register_Game_Start_Time@@YIXXZ": {
+  "address": "0x68f7d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_68F7D0@@YIXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Process_Game_End@@YI_NXZ": {
+  "address": "0x53d940",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_53D940@@YI_NXZ; routine formerly called Main_Loop; name open",
+  "source": "m85_layout_report.json (layout agent, 2026-11-18)"
+ },
+ "?Reload_Art_Set@@YIXXZ": {
+  "address": "0x6e81a0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_6E81A0@@YIXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Shutdown_Network@@YIXXZ": {
+  "address": "0x5b6730",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_5B6730@@YIXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Modem_Signoff@@YIXXZ": {
+  "address": "0x5c7120",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_5C7120@@YIXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Audio_Service@@YIXXZ": {
+  "address": "0x406ea0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_406EA0@@YIXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Mark_Player_Heard@@YIXH@Z": {
+  "address": "0x61ae90",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_61AE90@@YIXH@Z; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Destroy_Connection@@YIXHH@Z": {
+  "address": "0x5b6760",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_5B6760@@YIXHH@Z; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Set_Last_Command@@YIXH@Z": {
+  "address": "0x6eb5e0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_6EB5E0@@YIXH@Z; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Begin_Radar_Blackout@HouseClass@@QAEXH@Z": {
+  "address": "0x4f4d40",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_4F4D40@HouseClass@@QAEXH@Z; bound from matched function relocation",
+  "source": "Ion.claims.json"
+ },
+ "?Scheme_List_Count@@YIHXZ": {
+  "address": "0x5fb7f0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Scheme_Set_Count@@YIHXZ; bound from matched function relocation",
+  "source": "Ion.claims.json"
+ },
+ "?Load_Loading_Screen_Palettes@@YIXH@Z": {
+  "address": "0x6e7580",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Screen_Campaign_Init@@YIXH@Z; tail-called with !Scen->Field2239",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Load_MP_Load_Palette@@YIXXZ": {
+  "address": "0x6e76a0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Screen_MP_Init@@YIXXZ; ",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Get_Title_Bar_File@@YIPBDHHH@Z": {
+  "address": "0x6e74e0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Screen_Title_Name@@YIPBDHHH@Z; fastcall, ret 4",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Get_Splash_Bar_File@@YIPBDHHH@Z": {
+  "address": "0x6e7500",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Screen_Bar_Name@@YIPBDHHH@Z; fastcall, ret 4",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Free_Loading_Screen_Palettes@@YIXXZ": {
+  "address": "0x6e75f0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Screen_Campaign_Free@@YIXXZ; ",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Free_MP_Load_Palette@@YIXXZ": {
+  "address": "0x6e76c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Screen_MP_Free@@YIXXZ; ",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?GameoptWindow@@YIPAUHWND__@@XZ": {
+  "address": "0x5bd7d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Get_Coop_Dialog@@YIPAUHWND__@@XZ; relocation target in MPCooperative::Slot30 (slot 30)",
+  "source": "MPCoop.claims.json"
+ },
+ "?Hide_Slot_Controls@@YIXPAUHWND__@@H@Z": {
+  "address": "0x5c44c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Update_Player_Slots@@YIXPAUHWND__@@H@Z; relocation target in MPCooperative::Update_Dialog",
+  "source": "MPCoop.claims.json"
+ },
+ "?Set_Skirmish_Dialog_Text@@YIXPAUHWND__@@@Z": {
+  "address": "0x5bdff0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Coop_Dialog_Func_5BDFF0@@YIXPAUHWND__@@@Z; relocation target in MPCooperative::Slot30 (slot 30)",
+  "source": "MPCoop.claims.json"
+ },
+ "?Send_Lobby_Options@@YIX_N0@Z": {
+  "address": "0x5be350",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Coop_Func_5BE350@@YIX_N0@Z; relocation target in MPCooperative::Slot30 (slot 30)",
+  "source": "MPCoop.claims.json"
+ },
+ "?Scenario_Dialog@@YIHPAUHWND__@@@Z": {
+  "address": "0x5c09f0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Select_Map_Dialog@@YIHPAUHWND__@@@Z; name provisional",
+  "source": "ModemHst.claims.json"
+ },
+ "?Refund_Money@HouseClass@@QAEXH@Z": {
+  "address": "0x4e4ae0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Give_Money@HouseClass@@QAEXH@Z; provisional name",
+  "source": "Multiplayer.claims.json"
+ },
+ "?AI_Takeover@HouseClass@@QAEXXZ": {
+  "address": "0x4f3570",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_4F3570@HouseClass@@QAEXXZ; non-virtual thiscall on the departing house in Destroy_Null_Connection; meaning unknown",
+  "source": "NullDlg.claims.json"
+ },
+ "?GetOccupantCount@BuildingClass@@QBEHXZ": {
+  "address": "0x452f60",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_452F60@BuildingClass@@QBEHXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Is_Deployer@InfantryClass@@QBE_NXZ": {
+  "address": "0x5084f0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_5084F0@InfantryClass@@QBE_NXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Is_Deploying@InfantryClass@@QBE_NXZ": {
+  "address": "0x508520",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_508520@InfantryClass@@QBE_NXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Planning_Refuse_Area_Guard@@YIXXZ": {
+  "address": "0x60ea50",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_60EA50@@YIXXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Planning_Selected_Node@@YIPAVPlanningNodeClass@@XZ": {
+  "address": "0x60f5e0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Selected_Planning_Node@@YIPAVPlanningNodeClass@@XZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Planning_Show_Help@@YIX_N0@Z": {
+  "address": "0x60eaa0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_60EAA0@@YIX_N0@Z; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Is_Type_Named@ObjectClass@@QBE_NPBD@Z": {
+  "address": "0x5cae60",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Is_Type@ObjectClass@@QBE_NPBD@Z; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Remaining_Levels@VeterancyClass@@QBEHXZ": {
+  "address": "0x708000",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Level@VeterancyClass@@QBEHXZ; ra2 UICmnds.cpp name for the claimed ?Remaining_Levels@VeterancyClass@@QBEHXZ at RVA 0x308000 (same address; call target of the matched Veterancy_Nav_Command, Claude agent own3 2026-11-28)"
+ },
+ "?Wait_For_Focus@MSEngine@@QAEXXZ": {
+  "address": "0x5b0250",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Process@MSEngine@@QAEXXZ; ",
+  "source": "WDTSel.claims.json"
+ },
+ "?Wait_Delay@MSEngine@@QAEXH@Z": {
+  "address": "0x5b0130",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Redraw@MSEngine@@QAEXH@Z; int argument (1 and 5 are passed); WDTTerr.cpp declares bool",
+  "source": "WDTSel.claims.json"
+ },
+ "?Get_Territory_Index@Conflict@WorldDominationTour@@QBEHXZ": {
+  "address": "0x71bfb0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Territory_ID@Conflict@WorldDominationTour@@QBEHXZ; ",
+  "source": "WDTSel.claims.json"
+ },
+ "?Describe_Options@Conflict@WorldDominationTour@@QBE?AVWideWstring@@XZ": {
+  "address": "0x71c520",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Describe@Conflict@WorldDominationTour@@QBE?AVWideWstring@@XZ; (link2 2026-11-30: name of ?Describe@Conflict@WorldDominationTour@@QBE?AVWideStringClass@@XZ)",
+  "source": "WDTSel.claims.json"
+ },
+ "?Save_Progress@Campaign@WorldDominationTour@@QAEXH@Z": {
+  "address": "0x71af70",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Finish_Review@Campaign@WorldDominationTour@@QAEXH@Z; name provisional",
+  "source": "WDTSel.claims.json"
+ },
+ "?Restart@MSOverlayAnim@@QAEXXZ": {
+  "address": "0x5aa3f0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Reset@MSOverlayAnim@@QAEXXZ; clears +0x40",
+  "source": "WDTTerr.claims.json"
+ },
+ "?Restore_Anims@MSEngine@@QAEXABV?$TRect@H@@@Z": {
+  "address": "0x5b03e0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Invalidate@MSEngine@@QAEXABV?$TRect@H@@@Z; name provisional",
+  "source": "WDTTerr.claims.json"
+ },
+ "?Restore_And_Advance@MSEngine@@QAEXXZ": {
+  "address": "0x5afb70",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Update@MSEngine@@QAEXXZ; name provisional",
+  "source": "WDTTerr.claims.json"
+ },
+ "?Test_Display_Mode_Dialog@@YI_NHH@Z": {
+  "address": "0x540f00",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Resolution@@YI_NHH@Z; ",
+  "source": "WorldDom.claims.json"
+ },
+ "?Set_Faction@Campaign@WorldDominationTour@@QAEXH@Z": {
+  "address": "0x71b380",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Side@Campaign@WorldDominationTour@@QAEXH@Z; ",
+  "source": "WorldDom.claims.json"
+ },
+ "?Get_Join_Responses@@YIXXZ": {
+  "address": "0x5bb510",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Net_Service@@YIXXZ; 0x5bb510, defined in this TU but not reconstructed yet",
+  "source": "netdlg2.claims.json"
+ },
+ "?Net2DisplayUsersFull@@YIX_N@Z": {
+  "address": "0x5b6fb0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Update_Player_List@@YIX_N@Z; 0x5b6fb0, defined in this TU but not reconstructed yet",
+  "source": "netdlg2.claims.json"
+ },
+ "?Free_Slot_Nodes@@YIXXZ": {
+  "address": "0x5c27c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Net_Func_5C27C0@@YIXXZ; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Enable_Host_Controls@@YIXPAUHWND__@@_N@Z": {
+  "address": "0x5c5930",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Join_Func_5C5930@@YIXPAUHWND__@@_N@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Limit_Name_Text@@YI?AVWideWstring@@PAUHWND__@@@Z": {
+  "address": "0x5c5850",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Chat_Edit_Text@@YI?AVWideWstring@@PAUHWND__@@@Z; returns WideStringClass by value (result discarded); name provisional (link2 2026-11-30: name of ?Chat_Edit_Text@@YI?AVWideStringClass@@PAUHWND__@@@Z)",
+  "source": "netdlg2.claims.json"
+ },
+ "?Is_Host@@YI_NXZ": {
+  "address": "0x5c2560",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Host_Func_5C2560@@YI_NXZ; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Get_Combo_Data@@YIHPAUHWND__@@HH@Z": {
+  "address": "0x5c32d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Join_Func_5C32D0@@YIHPAUHWND__@@HH@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Load_Random_Map_Preview@@YIXPAUHWND__@@@Z": {
+  "address": "0x5c5140",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Host_Func_5C5140@@YIXPAUHWND__@@@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Scenario_Changed@@YIXPAUHWND__@@HH@Z": {
+  "address": "0x5c4940",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Host_Func_5C4940@@YIXPAUHWND__@@HH@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Clear_AI_Slots@@YI_NPAUHWND__@@@Z": {
+  "address": "0x5c41a0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Host_Func_5C41A0@@YI_NPAUHWND__@@@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Slot_Color_Changed@@YIXPAUHWND__@@H@Z": {
+  "address": "0x5c3360",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Join_Func_5C3360@@YIXPAUHWND__@@H@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Slot_Side_Changed@@YIXPAUHWND__@@H@Z": {
+  "address": "0x5c3310",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Join_Func_5C3310@@YIXPAUHWND__@@H@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Center_Window_Within_Window@@YIXPAUHWND__@@@Z": {
+  "address": "0x72bc20",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Host_Func_72BC20@@YIXPAUHWND__@@@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Update_Slot_Icons@@YIXPAUHWND__@@@Z": {
+  "address": "0x5c3740",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Host_Func_5C3740@@YIXPAUHWND__@@@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Control_Slot@@YIHH@Z": {
+  "address": "0x5c3120",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Join_Func_5C3120@@YIHH@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Fill_Options_Dialog@@YIXPAUHWND__@@H@Z": {
+  "address": "0x5be090",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Options_Func_5BE090@@YIXPAUHWND__@@H@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Clear_Slot_Lists@@YIXXZ": {
+  "address": "0x5c28c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Net_Func_5C28C0@@YIXXZ; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Fill_Slots@@YIXXZ": {
+  "address": "0x5c2860",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Net_Func_5C2860@@YIXXZ; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Lock_Slot_Controls@@YIXPAUHWND__@@H@Z": {
+  "address": "0x5c35b0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Join_Func_5C35B0@@YIXPAUHWND__@@H@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Send_Private_Game_Options@@YIXPBD0@Z": {
+  "address": "0x5be8d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Send_Player_Command@@YIXPBD0@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?WS_Next_Lower_Dialog@@YIPAUHWND__@@PAU1@@Z": {
+  "address": "0x72a570",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Previous_Dialog@@YIPAUHWND__@@PAU1@@Z; ",
+  "source": "netshare.claims.json"
+ },
+ "?Wol_Send_Start_Reminder@@YIXXZ": {
+  "address": "0x74a150",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?WOL_Func_74A150@@YIXXZ; ",
+  "source": "netshare.claims.json"
+ },
+ "?Refresh_Player_List@@YIXXZ": {
+  "address": "0x5b6fa0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_5B6FA0@@YIXXZ; ",
+  "source": "netshare.claims.json"
+ },
+ "?Redraw_Player_List@@YIXXZ": {
+  "address": "0x7359a0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?WOL_Func_7359A0@@YIXXZ; ",
+  "source": "netshare.claims.json"
+ },
+ "?Send_Player_List@@YIXXZ": {
+  "address": "0x730f50",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?WOL_Func_730F50@@YIXXZ; ",
+  "source": "netshare.claims.json"
+ },
+ "?Update_Channel_Player_Limit@@YIXXZ": {
+  "address": "0x73ce40",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?WOL_Func_73CE40@@YIXXZ; ",
+  "source": "netshare.claims.json"
+ },
+ "?Response_Time@NullModemClass@@UAEKXZ": {
+  "address": "0x5c8f70",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Response_Time@NullModemClass@@QAEIXZ; ",
+  "source": "ModemGst.claims.json"
+ },
+ "?Clip_Version@VersionClass@@QAEIII@Z": {
+  "address": "0x707d30",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Clip_Version@VersionClass@@QAEHHH@Z; VersionClass version check, 0/-1 = outdated",
+  "source": "ModemGst.claims.json"
+ },
+ "?Change_IRQ_Priority@NullModemClass@@QAEHH@Z": {
+  "address": "0x5ca4d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Change_IRQ_Priority@NullModemClass@@QAEXH@Z; thiscall(0) on NullModem after a failed modem/null-modem attempt; name provisional",
+  "source": "NullDlg.claims.json"
+ },
+ "?Hangup_Modem@NullModemClass@@QAE_NXZ": {
+  "address": "0x5ca200",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Hangup_Modem@NullModemClass@@QAEXXZ; thiscall() on NullModem",
+  "source": "NullDlg.claims.json"
+ },
+ "?Delete_Connection@NullModemClass@@QAEHXZ": {
+  "address": "0x5c89f0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Delete_Connection@NullModemClass@@QAEXXZ; thiscall() on NullModem, called for error -1",
+  "source": "NullDlg.claims.json"
+ },
+ "?Remove@ToolTipManager@@QAEXI@Z": {
+  "address": "0x6e0cd0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Remove@ToolTipManager@@QAEXH@Z; remove by id; return type unverified",
+  "source": "Power.claims.json"
+ },
+ "?Set_Start_Frame@MSShapeAnim@@QAEXI@Z": {
+  "address": "0x5a93f0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Start_Frame@MSShapeAnim@@QAEXH@Z; +0x2c",
+  "source": "WDTSel.claims.json"
+ },
+ "?Set_Frame@MSShapeAnim@@QAEXI@Z": {
+  "address": "0x5a9340",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Frame@MSShapeAnim@@QAEXH@Z; ",
+  "source": "WDTSel.claims.json"
+ },
+ "?Get_State@History@WorldDominationTour@@QBE?AV?$rc_ptr@VState@WorldDominationTour@@@@H@Z": {
+  "address": "0x71dac0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Get_State@History@WorldDominationTour@@QAE?AV?$rc_ptr@VState@WorldDominationTour@@@@H@Z; ",
+  "source": "WDTSel.claims.json"
+ },
+ "?Get_Score@State@WorldDominationTour@@QAEHH@Z": {
+  "address": "0x7254c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Get_Score@State@WorldDominationTour@@QBEHH@Z; ",
+  "source": "WDTSel.claims.json"
+ },
+ "?Set_Frame@MSOverlayAnim@@QAEXH@Z": {
+  "address": "0x5aa400",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Frame@MSOverlayAnim@@QAEHH@Z; writes +0x28, clears +0x40",
+  "source": "WDTTerr.claims.json"
+ },
+ "?Put_String@INIClass@@QAE_NABVWstring@@00@Z": {
+  "address": "0x50ddc0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Put_String@INIClass@@QAEHABVWstring@@00@Z; CharStringClass wrapper of 0x50da40 (link2 2026-11-30: name of ?Put_String@INIClass@@QAEHABVCharStringClass@@00@Z)",
+  "source": "WOLPersonaInformation.claims.json"
+ },
+ "?Get_Key_State@@YIFI@Z": {
+  "address": "0x522910",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Get_Key_State@@YIFH@Z; provisional; fastcall, returns short (GetKeyState-like)",
+  "source": "TU_5301B0.claims.json"
+ },
+ "?Get_Async_Key_State@@YIFI@Z": {
+  "address": "0x522930",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Get_Async_Key_State@@YIFH@Z; provisional; fastcall, returns short",
+  "source": "TU_5301B0.claims.json"
+ },
+ "?Set_Progress_Percent@ProgressScreenClass@@QAEXHNUPoint2DStruct@@@Z": {
+  "address": "0x617d70",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_617D70@Object_A5E540@@QAEXHNUPoint2DStruct@@@Z; thiscall(int, double, 8-byte struct by value), ret 0x14",
+  "source": "Conquer.claims.json"
+ },
+ "?Next@SchemeListIterator@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@XZ": {
+  "address": "0x5fb220",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Next@SchemeSetIterator@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@XZ; bound from matched function relocation",
+  "source": "Ion.claims.json"
+ },
+ "?Get_Side@ProgressScreenClass@@QBEHXZ": {
+  "address": "0x616a30",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Get_Side@PlayerSideClass@@QBEHXZ; returns +0x80 of the object at 0xa5e540",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Text_Scheme@ProgressScreenClass@@QBEPAVColorScheme@@XZ": {
+  "address": "0x616a40",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Text_Scheme@PlayerSideClass@@QBEPAVColorScheme@@XZ; ColorScheme::Find by side (tail jump 0x65ace0)",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Bar_Scheme@ProgressScreenClass@@QBEPAVColorScheme@@XZ": {
+  "address": "0x616a70",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Brief_Scheme@PlayerSideClass@@QBEPAVColorScheme@@XZ; ColorScheme::Find by side",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "??0MapChoice@@QAE@XZ": {
+  "address": "0x5acaf0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0MapChoiceClass@@QAE@XZ; stage list member MapSelect+0x50 (size 0x5c); class name provisional (not in RTTI)",
+  "source": "MapSel.claims.json"
+ },
+ "??1MapChoice@@QAE@XZ": {
+  "address": "0x5acb80",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??1MapChoiceClass@@QAE@XZ; ",
+  "source": "MapSel.claims.json"
+ },
+ "?Initialize@MapChoice@@QAE_NABVWstring@@@Z": {
+  "address": "0x5acc10",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Init@MapChoiceClass@@QAE_NABVWstring@@@Z; argument is the side ID (link2 2026-11-30: name of ?Init@MapChoiceClass@@QAE_NABVCharStringClass@@@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "?Deinit@MapChoice@@QAEXXZ": {
+  "address": "0x5ad310",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Clear@MapChoiceClass@@QAEXXZ; ",
+  "source": "MapSel.claims.json"
+ },
+ "?Find_Stage_By_ID@MapChoice@@QAEPAVMapStage@@G@Z": {
+  "address": "0x5ad530",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Get_Stage@MapChoiceClass@@QAEPAVMapStage@@G@Z; index masked to 16 bits",
+  "source": "MapSel.claims.json"
+ },
+ "?Find_Stage_By_Name@MapChoice@@QAEPAVMapStage@@ABVWstring@@@Z": {
+  "address": "0x5ad3d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Find_Stage@MapChoiceClass@@QAEPAVMapStage@@ABVWstring@@@Z; case-insensitive compare with MapStage+0 (link2 2026-11-30: name of ?Find_Stage@MapChoiceClass@@QAEPAVMapStage@@ABVCharStringClass@@@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "?Stage_Index@MapChoice@@QAEHPAVMapStage@@@Z": {
+  "address": "0x5ad550",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Stage_Index@MapChoiceClass@@QAEHPAVMapStage@@@Z; Stages.ID (vtable slot 4)",
+  "source": "MapSel.claims.json"
+ },
+ "?Find_Stage_By_Scenario@MapChoice@@QAEPAVMapStage@@ABVWstring@@@Z": {
+  "address": "0x5ad480",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Find_Scenario@MapChoiceClass@@QAEPAVMapStage@@ABVWstring@@@Z; case-insensitive compare with MapStage+4 (link2 2026-11-30: name of ?Find_Scenario@MapChoiceClass@@QAEPAVMapStage@@ABVCharStringClass@@@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "?Find_Sound@MapChoice@@QAEPAVMSSfxEntry@@ABVWstring@@@Z": {
+  "address": "0x5ad560",
+  "evidence": "aligned_start",
+  "note": "data3 type/name unification: same target as ?Find_Sfx@MapChoiceClass@@QAEPAVMSSfxEntry@@ABVWstring@@@Z; searches DynamicVectorClass<MSSfxEntry*> at +0x44 (link2 2026-11-30: name of ?Find_Sfx@MapChoiceClass@@QAEPAVMSSfxEntry@@ABVCharStringClass@@@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "?Func_616960@ProgressScreenClass@@QAEXNHH@Z": {
+  "address": "0x616960",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_616960@Object_A5E540@@QAEXNHH@Z; thiscall(double 100.0, 1, 0), ret 0x10",
+  "source": "SendFile.claims.json"
+ },
+ "?Func_616AE0@ProgressScreenClass@@QAEXPBDHH@Z": {
+  "address": "0x616ae0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_616AE0@Object_A5E540@@QAEXPBDHH@Z; thiscall(\"PROGBARM.SHP\", 0, 0), ret 0xc",
+  "source": "SendFile.claims.json"
+ },
+ "?Func_616B40@ProgressScreenClass@@QAEXUPoint2DStruct@@PBGHH@Z": {
+  "address": "0x616b40",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_616B40@Object_A5E540@@QAEXUPoint2DStruct@@PBGHH@Z; thiscall(Point2DStruct(-1,-1), text, 0, 1), ret 0x14",
+  "source": "SendFile.claims.json"
+ },
+ "?Display_Progress@ProgressScreenClass@@QAEXUPoint2DStruct@@@Z": {
+  "address": "0x617be0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_617BE0@Object_A5E540@@QAEXUPoint2DStruct@@@Z; thiscall(Point2DStruct(-1,-1)), ret 8",
+  "source": "SendFile.claims.json"
+ },
+ "?End@AudioController@@QAEXXZ": {
+  "address": "0x405fe0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_405FE0@AnimSoundClass@@QAEXXZ; method on AnimClass+0x180; class name provisional",
+  "source": "Super.claims.json"
+ },
+ "?Has_Dialog@ProgressScreenClass@@QAE_NXZ": {
+  "address": "0x617f70",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_617F70@Object_A5E540@@QAE_NXZ; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Keyboard_Options@OptionsClass@@QAE_NXZ": {
+  "address": "0x5d29e0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Process@OptionsClass@@QAEXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Queue_Exit@@YI_NXZ": {
+  "address": "0x61b240",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_61B240@@YIXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Play_Taunt@@YIHD@Z": {
+  "address": "0x70ab70",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_70AB70@@YIXD@Z; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Queue_Options@@YI_NXZ": {
+  "address": "0x61b0e0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Options_Dialog@@YIXXZ; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Queue_PageUser@@YI_NXZ": {
+  "address": "0x61b190",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Page_User_Dialog@@YIXXZ; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Get_Load_Screen_Drawer@@YAPAVConvertClass@@XZ": {
+  "address": "0x6e7530",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Screen_Title_Drawer@@YIPAVConvertClass@@XZ; returns [0xaa8bd4]",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Get_Load_Screen_Side_Drawer@@YAPAVConvertClass@@XZ": {
+  "address": "0x6e7550",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Screen_Image_Drawer@@YIPAVConvertClass@@XZ; returns [0xaa8bdc]",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Get_Splash_Bar_Drawer@@YAPAVConvertClass@@XZ": {
+  "address": "0x6e7570",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Screen_Bar_Drawer@@YIPAVConvertClass@@XZ; returns [0xaa8be4]",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Get_MP_Load_Drawer@@YAPAVConvertClass@@XZ": {
+  "address": "0x6e7690",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Screen_MP_Drawer@@YIPAVConvertClass@@XZ; returns [0xaa8bec]",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Init_Send_Queue@NullModemClass@@QAEHXZ": {
+  "address": "0x5c8a50",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Reset_Response_Time@NullModemClass@@QAEXXZ; ",
+  "source": "ModemGst.claims.json"
+ },
+ "?Clear_ComboBox@@YIHPAUHWND__@@@Z": {
+  "address": "0x5f8490",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Reset_Combo_Box@@YIXPAUHWND__@@@Z; provisional name",
+  "source": "Multiplayer.claims.json"
+ },
+ "?Flag_To_Die@HouseClass@@QAE_NXZ": {
+  "address": "0x4e73d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Connection_Lost@HouseClass@@QAEXXZ; non-virtual thiscall on the departing house; name provisional",
+  "source": "NetDlg.claims.json"
+ },
+ "?Init_Hotkeys@@YI_NXZ": {
+  "address": "0x5187b0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Hotkeys@@YIXXZ; reads KEYBOARD.INI",
+  "source": "Options.claims.json"
+ },
+ "?Do_HouseTypes@RulesClass@@QAE_NABVCCINIClass@@@Z": {
+  "address": "0x642b70",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Read_Sides@RulesClass@@QAEXAAVCCINIClass@@@Z; ",
+  "source": "Skirmish.claims.json"
+ },
+ "?Do_Sides@RulesClass@@QAE_NABVCCINIClass@@@Z": {
+  "address": "0x642cc0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Read_Countries@RulesClass@@QAEXAAVCCINIClass@@@Z; ",
+  "source": "Skirmish.claims.json"
+ },
+ "?Planning_Begin@@YAXXZ": {
+  "address": "0x60c340",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_60C340@@YIXXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Planning_End@@YAXXZ": {
+  "address": "0x60c390",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_60C390@@YIXXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Set_Stop_Frame@MSShapeAnim@@QAEXI@Z": {
+  "address": "0x5a9410",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_End_Frame@MSShapeAnim@@QAEXH@Z; +0x30",
+  "source": "WDTSel.claims.json"
+ },
+ "?Is_Different_Cycle@Campaign@WorldDominationTour@@QBE_NXZ": {
+  "address": "0x71af10",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Is_Finished@Campaign@WorldDominationTour@@QAE_NXZ; ",
+  "source": "WorldDom.claims.json"
+ },
+ "?WS_Destroy_Dialog@@YI_NPAUHWND__@@H@Z": {
+  "address": "0x72a3a0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Close_Dialog@@YIXPAUHWND__@@H@Z; ",
+  "source": "netshare.claims.json"
+ },
+ "?Hotkey_Text@OwnerDraw@@YIXGPAG@Z": {
+  "address": "0x5f4410",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Hotkey_Name@@YIXGPAG@Z; ",
+  "source": "Options.claims.json"
+ },
+ "?Is_Control_Disabled@OwnerDraw@@YI_NPAUHWND__@@@Z": {
+  "address": "0x5dcb50",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Is_Control_Registered@@YI_NPAUHWND__@@@Z; ",
+  "source": "Skirmish.claims.json"
+ },
+ "?Place_Beacon_Mode_Control@DisplayClass@@QAEXH@Z": {
+  "address": "0x49c860",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_49C860@MouseClass@@QAEXH@Z; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Move_Default_Button_Owner@OwnerDraw@@YIXPAUHWND__@@@Z": {
+  "address": "0x5e12d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Default_Button@@YIXPAUHWND__@@@Z; ",
+  "source": "netshare.claims.json"
+ },
+ "??0EventClass@@QAE@HE@Z": {
+  "address": "0x4b5ce0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0EventClass@@QAE@HH@Z; ",
+  "source": "Conquer.claims.json"
+ },
+ "??0DSurface@@QAE@HHE@Z": {
+  "address": "0x4aa1b0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0DSurface@@QAE@HH_N@Z; ret 0xc, vtable 0x78bbe4",
+  "source": "Egos.claims.json"
+ },
+ "??0ControlClass@@QAE@IHHHHI_N@Z": {
+  "address": "0x483210",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0ControlClass@@QAE@IHHHHIH@Z; ControlClass ctor (as in SLIDER.CPP)",
+  "source": "GAUGE.claims.json"
+ },
+ "??0EventClass@@QAE@HEH@Z": {
+  "address": "0x4b5d40",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0EventClass@@QAE@HHH@Z; EventClass(house index, type, id); record size 0x6f",
+  "source": "NetDlg.claims.json"
+ },
+ "??0MSFont@@QAE@_N@Z": {
+  "address": "0x5b0b20",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0MSFont@@QAE@H@Z; stores vtable 0x79208c (RTTI MSFont); object size 0x20",
+  "source": "MapSel.claims.json"
+ },
+ "??8SpecialClass@@QBE_NABV0@@Z": {
+  "address": "0x680af0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Is_Equal@SpecialClass@@QBE_NPBU1@@Z; SpecialClass compare (provisional)",
+  "source": "ModemGst.claims.json"
+ },
+ "??0ShapeButtonClass@@QAE@IPBXHHHH_N@Z": {
+  "address": "0x66a9e0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ??0ShapeButtonClass@@QAE@IPBXHHHHH@Z; ShapeButtonClass ctor, ret 0x1c (7 args; last three types provisional)",
+  "source": "SLIDER.claims.json"
+ },
+ "?Dialog@SoundControlsClass@@QAEXXZ": {
+  "address": "0x67e400",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Process@SoundControlsClass@@QAEXXZ; one-byte stack object; class name provisional",
+  "source": "Conquer.claims.json"
+ },
+ "?Send_Delete_Event@PlanningNodeClass@@QAEXXZ": {
+  "address": "0x60c680",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Delete@PlanningNodeClass@@QAEXXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Say@Voices@WorldDominationTour@@QAEXHH_N0H@Z": {
+  "address": "0x7270d0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Play@Voices@WorldDominationTour@@QAEXHH_N0H@Z; ",
+  "source": "WDTSel.claims.json"
+ },
+ "?Presentation@GraphicMenu@@QAEHXZ": {
+  "address": "0x4de070",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Run@GraphicMenu@@QAEHXZ; ",
+  "source": "WorldDom.claims.json"
+ },
+ "?Dialog_Box@@YIHHP6GHPAUHWND__@@IIJ@Z_N@Z": {
+  "address": "0x5e2e40",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Do_Modal_Dialog@@YIHHP6GHPAUHWND__@@IIJ@ZJ@Z; fastcall (resource id, DLGPROC, param), ret 4; Create_Dialog 0x5f72d0 + DWL_USER result loop; name provisional",
+  "source": "MPScore.claims.json"
+ },
+ "?Reinit_Cell_Drawers@DisplayClass@@QAEXXZ": {
+  "address": "0x49e2a0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Detail_Changed@MouseClass@@QAEXXZ; non-virtual thiscall on Map after the detail level changes; name provisional",
+  "source": "GameDlg.claims.json"
+ },
+ "?Update_Cell_Colors@DisplayClass@@QAEXXZ": {
+  "address": "0x49e310",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_49E310@MapClass@@QAEXXZ; bound from matched function relocation",
+  "source": "Ion.claims.json"
+ },
+ "?Set_Cameo_Text@SidebarClass@@QAEX_N@Z": {
+  "address": "0x671200",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Cameo_Text@MouseClass@@QAEX_N@Z; empty (ret 4)",
+  "source": "Options.claims.json"
+ },
+ "?Get_Current_Disk@CD@@SI?AW4DiskID@@H@Z": {
+  "address": "0x46e0c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_46E0C0@@YIHH@Z; fastcall(int) wrapper: jmp 0x4981c0 with ecx=[0x838be4]; meaning unknown",
+  "source": "SendFile.claims.json"
+ },
+ "?Is_On_CD@MultiMission@@QBE_NW4DiskID@@@Z": {
+  "address": "0x6681b0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_6681B0@MultiMission@@QAE_NH@Z; MultiMission thiscall(int) bool, opens RawFileClass(this+0x58); meaning unknown",
+  "source": "SendFile.claims.json"
+ },
+ "?On_Which_CD@MultiMission@@QBE?AW4DiskID@@XZ": {
+  "address": "0x668240",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_668240@MultiMission@@QAEHXZ; returns *(this+0x18c)",
+  "source": "SendFile.claims.json"
+ },
+ "?Set_To_Follow@DisplayClass@@QAEXPAVObjectClass@@@Z": {
+  "address": "0x49e990",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Follow@MouseClass@@QAEXPAVObjectClass@@@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Select_Tab@SidebarClass@@QAEXH@Z": {
+  "address": "0x673150",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Activate_Tab@MouseClass@@QAEXH@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Object_To_Follow@DisplayClass@@QBEPAVObjectClass@@XZ": {
+  "address": "0x49e970",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Following@MouseClass@@QBEPAVObjectClass@@XZ; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Num_Connections@IPXManagerClass@@UAEHXZ": {
+  "address": "0x524450",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Num_Connections@IPXManagerClass@@QAEHXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Connection_ID@IPXManagerClass@@UAEHH@Z": {
+  "address": "0x524460",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Connection_ID@IPXManagerClass@@QAEHH@Z; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Blit_Preview@MapPreviewClass@@QAEXPAUHWND__@@@Z": {
+  "address": "0x615040",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Draw@MapPreviewClass@@QAEXPAUHWND__@@@Z; ",
+  "source": "Skirmish.claims.json"
+ },
+ "?Create_Preview_Surface@MapPreviewClass@@QAEXPAD@Z": {
+  "address": "0x616510",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Image@MapPreviewClass@@QAEXPAX@Z; data3 type/name unification: same target as ?Set_Image@PreviewClass@@QAEXPAX@Z; ",
+  "source": "ModemGst.claims.json"
+ },
+ "?Read_INI_Preview@MapPreviewClass@@QAE_NPBD@Z": {
+  "address": "0x615e80",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Scenario@MapPreviewClass@@QAEXPBD@Z; data3 type/name unification: same target as ?Load_Scenario@PreviewClass@@QAEXPBD@Z; ",
+  "source": "ModemHst.claims.json"
+ },
+ "?Read_PCX_Preview@MapPreviewClass@@QAE_NPBD@Z": {
+  "address": "0x615d50",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Image@MapPreviewClass@@QAEXPBD@Z; data3 type/name unification: same target as ?Load_Image@PreviewClass@@QAEXPBD@Z; ",
+  "source": "ModemHst.claims.json"
+ },
+ "?Save@MapSeedClass@@QAE_NPBD@Z": {
+  "address": "0x575cc0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_575CC0@MapGeneratorClass@@QAEXPBD@Z; data3 type/name unification: same target as ?Func_575CC0@RandomMapClass@@QAEXPBD@Z; ",
+  "source": "ModemHst.claims.json"
+ },
+ "?Create_Paletted_Preview@MapPreviewClass@@QAEPAIHAAH@Z": {
+  "address": "0x616070",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Get_Data@MapPreviewClass@@QAEPAXHPAH@Z; data3 type/name unification: same target as ?Get_Data@PreviewClass@@QAEPAXHPAH@Z; ",
+  "source": "ModemHst.claims.json"
+ },
+ "?Delete_Connection@IPXManagerClass@@QAEHH@Z": {
+  "address": "0x5243c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Delete_Connection@IPXManagerClass@@QAEXH@Z; thiscall(int id) on Ipx",
+  "source": "NetDlg.claims.json"
+ },
+ "?Set_Lobby_Address@IPXManagerClass@@QAEXPAVIPXAddressClass@@@Z": {
+  "address": "0x525a60",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Host_Address@IPXManagerClass@@QAEXPAVIPXAddressClass@@@Z; thiscall(&0xa27ed5) on Ipx; name provisional",
+  "source": "NetDlg.claims.json"
+ },
+ "?Global_Response_Time@IPXManagerClass@@QAEIXZ": {
+  "address": "0x524ed0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Global_Response_Time@IPXManagerClass@@QAEKXZ; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Set_Timing@IPXManagerClass@@UAEXIII_N@Z": {
+  "address": "0x524160",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Timing@IPXManagerClass@@QAEXKKK_N@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?Set_External_Timing@IPXManagerClass@@UAEXIII@Z": {
+  "address": "0x524210",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Timing_524210@IPXManagerClass@@QAEXKKK@Z; names provisional unless bound elsewhere",
+  "source": "netdlg2.claims.json"
+ },
+ "?AudioLevelSet@@YIXPAUAudioLevel@@H@Z": {
+  "address": "0x407080",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Channel_Volume@@YIXPAUAudioAttribs@@H@Z; data3 type/name unification: same target as ?Set_Channel_Volume@@YIXPAUSoundChannelStruct@@H@Z; sets channel volume field +8, marks dirty",
+  "source": "Options.claims.json"
+ },
+ "?Selectable_Count@Tactical@@QBEHXZ": {
+  "address": "0x6a1e00",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Visible_Count@Tactical@@QBEHXZ; data3 type/name unification: same target as ?Visible_Count@TacticalClass@@QBEHXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Selectable_Object@Tactical@@QBEPAVObjectClass@@H@Z": {
+  "address": "0x6a1e10",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Visible_Object@Tactical@@QBEPAVObjectClass@@H@Z; data3 type/name unification: same target as ?Visible_Object@TacticalClass@@QBEPAVObjectClass@@H@Z; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Unselect_Foreign_Object@Tactical@@QAE_NXZ": {
+  "address": "0x6a03b0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_6A03B0@Tactical@@QAEXXZ; data3 type/name unification: same target as ?Func_6A03B0@TacticalClass@@QAEXXZ; ra2 UICmnds.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, Claude agent own3 2026-11-28)"
+ },
+ "?Fixup_WDT_Settings@MapSeedClass@@QAEXXZ": {
+  "address": "0x5759b0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_5759B0@MapGeneratorClass@@QAEXXZ; data3 type/name unification: same target as ?Func_5759B0@WDTUnknownA57980@@QAEXXZ; ",
+  "source": "WorldDom.claims.json"
  }
 }

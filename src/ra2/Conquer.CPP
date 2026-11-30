@@ -98,17 +98,17 @@ public:
     virtual void Remove_This();                 // slot 81 (+0x144), meaning provisional
 };
 extern DynamicVectorClass<ObjectClass *> CurrentObject;  // 0xa288a0
-void Func_6EB5E0(int value);                    // 0x6eb5e0 (meaning unknown)
+void Set_Last_Command(int value);                    // 0x6eb5e0 (meaning unknown)
 
-// Object at 0x836c18 (class not bound); methods called from this TU.
-class Object_836C18 {
+// Beacon manager at 0x836c18 (defined in Beacon.CPP); methods called from this TU.
+class BeaconManagerClass {
 public:
-    void Func_42E340(int a, CoordStruct coord, int b);  // 0x42e340
-    void Func_42E7E0();                         // 0x42e7e0
-    void Func_42E940(int a, int b);             // 0x42e940
-    void Func_42EB70(void * data, int a, int b, int c); // 0x42eb70
+    void Place(int owner, CoordStruct coord, int slot);  // 0x42e340
+    void Unselect_All();                        // 0x42e7e0
+    void Delete(int owner, int slot);           // 0x42e940
+    void Set_Text(wchar_t const * text, int owner, int slot, bool send); // 0x42eb70
 };
-extern Object_836C18 Object836C18;              // 0x836c18
+extern BeaconManagerClass BeaconManager;       // 0x836c18
 
 // RTTI .?AVWinsockInterfaceClass@@ (vtable 0x79a8b4); slots up to 19.
 class WinsockInterfaceClass {
@@ -171,7 +171,7 @@ extern int NetworkEventMode;                    // 0xa2896c, printed as the fram
 
 class OptionsClass {
 public:
-    void Process();                             // 0x5d29e0, options dialog (provisional)
+    bool Keyboard_Options();                    // 0x5d29e0, options dialog (m85 name)
 
     int GameSpeed;                              // +0x00
     char Unknown04[0x1C - 0x04];
@@ -221,12 +221,12 @@ struct Point2DStruct {
     Point2DStruct(int x, int y) : X(x), Y(y) {}
 };
 
-// Object at 0xa5e540 (class not bound).
-class Object_A5E540 {
+// Progress screen object 0xa5e540 (m85 progress.h).
+class ProgressScreenClass {
 public:
-    void Func_617D70(int index, double value, Point2DStruct point = Point2DStruct(-1, -1));  // 0x617d70
+    void Set_Progress_Percent(int index, double value, Point2DStruct point = Point2DStruct(-1, -1));  // 0x617d70
 };
-extern Object_A5E540 ObjectA5E540;              // 0xa5e540
+extern ProgressScreenClass Progress;            // 0xa5e540
 
 class ScenarioClass {
 public:
@@ -305,12 +305,12 @@ enum { GLOBAL_PRODUCT_ID = 0xAA03 };
 // RTTI .?AVIPXManagerClass@@ (vtable 0x78f6d4); only the non-virtual methods used here.
 class IPXManagerClass {
 public:
-    int Num_Connections();                      // 0x524450
-    int Connection_ID(int index);               // 0x524460
+    virtual int Num_Connections();              // 0x524450 (virtual: m85 ipxmgr.h)
+    virtual int Connection_ID(int index);       // 0x524460 (virtual: m85 ipxmgr.h)
     wchar_t * Connection_Name(int id);          // 0x524480
     IPXAddressClass * Connection_Address(int id);   // 0x5244c0
     int Get_Global_Message(void * buf, int * buflen, IPXAddressClass * address, unsigned short * product_id);  // 0x5245e0
-    void Service();                             // 0x524890
+    virtual int Service();                      // 0x524890 (virtual: m85 ipxmgr.h)
 };
 extern IPXManagerClass Ipx;                     // 0xa285c8
 
@@ -371,12 +371,12 @@ char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0
 wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20, rotating buffers (name provisional)
 unsigned long Compute_Name_CRC(wchar_t const * name);   // 0x5b6c30 (name provisional)
 void Func_61E9D0(GlobalPacketType * packet, IPXAddressClass * address);  // 0x61e9d0
-void Func_61AE90(int index);                    // 0x61ae90, stores timeGetTime per connection
-void Func_5B6760(int id, int flag);             // 0x5b6760
-void Func_70AB70(char value);                   // 0x70ab70
+void Mark_Player_Heard(int index);                    // 0x61ae90, stores timeGetTime per connection
+void Destroy_Connection(int id, int flag);             // 0x5b6760
+int Play_Taunt(char value);                     // 0x70ab70 (m85 name)
 void Sound_Effect_708970(int voc, int flags, float volume, int priority);  // 0x708970 (provisional)
 
-void Func_406EA0();                             // 0x406ea0 (meaning unknown)
+void Audio_Service();                             // 0x406ea0 (meaning unknown)
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
@@ -421,7 +421,7 @@ extern HouseClass * PlayerPtr;                  // 0xa1e0e4
 #pragma pack(push, 1)
 class EventClass {
 public:
-    EventClass(int house, int type);            // 0x4b5ce0
+    EventClass(int house, unsigned char type);  // 0x4b5ce0
 private:
     unsigned char Data[0x6F];
 };
@@ -461,20 +461,20 @@ public:
 // One-byte dialog object whose Process is 0x67e400 (name provisional).
 class SoundControlsClass {
 public:
-    void Process();                             // 0x67e400
+    void Dialog();                              // 0x67e400 (m85 name)
 };
 
 extern bool Flag_7C3980;                        // 0x7c3980 (meaning unknown; cleared after an abort event)
 extern bool PlayerRestarts;                        // 0x84e580 (meaning unknown)
 extern HWND MainWindow;                         // 0xb0de50 (name provisional)
 
-void Func_6530D0();                             // 0x6530d0 (meaning unknown)
-void Func_6531C0();                             // 0x6531c0 (meaning unknown)
-void Func_4DCEA0();                             // 0x4dcea0 (dialog, meaning unknown)
-int Func_4DD5B0();                              // 0x4dd5b0 (dialog 0xb6, returns the button)
-void Func_730D00();                             // 0x730d00 (dialog 0xcf)
-void Func_61B240();                             // 0x61b240 (meaning unknown)
-int Confirmation_Dialog(wchar_t const * text);  // 0x5a4020 (name provisional)
+void Pause_Scenario();                             // 0x6530d0 (meaning unknown)
+void Resume_Scenario();                             // 0x6531c0 (meaning unknown)
+void Game_Options_Dialog();                             // 0x4dcea0 (dialog, meaning unknown)
+int Abort_Dialog();                              // 0x4dd5b0 (dialog 0xb6, returns the button)
+void DoFindPage();                             // 0x730d00 (dialog 0xcf)
+bool Queue_Exit();                              // 0x61b240 (m85 name)
+int OK_Cancel_Box(wchar_t const * text);  // 0x5a4020 (name provisional)
 void Process_Global_Packets();                  // 0x482440, defined below
 void Write_MPStats();                           // 0x482d80, defined below
 
@@ -529,11 +529,11 @@ extern bool Flag_7B8F98;                        // 0x7b8f98 (initially true, mea
 int Init_Game();                                // 0x510af0 (name provisional): <0 failed, >0 quit
 bool Select_Game(bool fade);                    // 0x512e00 (name provisional)
 bool Main_Loop();                             // 0x53dc10 (meaning unknown)
-bool Func_53D940();                               // 0x53d940 (name provisional), true when the game ends
-void Func_68F7D0();                             // 0x68f7d0 (meaning unknown)
-void Func_6E81A0();                             // 0x6e81a0 (meaning unknown)
-void Func_5C7120();                             // 0x5c7120 (modem game end, meaning provisional)
-void Func_5B6730();                             // 0x5b6730 (IPX game end, meaning provisional)
+bool Process_Game_End();                               // 0x53d940 (name provisional), true when the game ends
+void Register_Game_Start_Time();                             // 0x68f7d0 (meaning unknown)
+void Reload_Art_Set();                             // 0x6e81a0 (meaning unknown)
+void Modem_Signoff();                             // 0x5c7120 (modem game end, meaning provisional)
+void Shutdown_Network();                             // 0x5b6730 (IPX game end, meaning provisional)
 void Title_Screen_Restore(bool flag);               // 0x5168e0 (see GameDlg.CPP)
 
 // ---- end of local declarations ----
@@ -560,7 +560,7 @@ void Special_Dialog()
         }
     }
 
-    Func_6530D0();
+    Pause_Scenario();
     WWMouse->Release_Mouse();
     while (WWMouse->Get_Mouse_State()) {
         WWMouse->Show_Mouse();
@@ -583,7 +583,7 @@ void Special_Dialog()
                 break;
 
             case SDLG_1:
-                Func_4DCEA0();
+                Game_Options_Dialog();
                 if (ExitMode_A28988 == SDLG_1) {
                     ExitMode_A28988 = SDLG_NONE;
                 }
@@ -598,25 +598,25 @@ void Special_Dialog()
             }
 
             case SDLG_6: {
-                SoundControlsClass().Process();
+                SoundControlsClass().Dialog();
                 ExitMode_A28988 = SDLG_GAME_CONTROLS;
                 break;
             }
 
             case SDLG_OPTIONS:
-                Options.Process();
+                Options.Keyboard_Options();
                 ExitMode_A28988 = SDLG_GAME_CONTROLS;
                 break;
 
             case SDLG_3:
-                switch (Func_4DD5B0()) {
+                switch (Abort_Dialog()) {
                     case 3:
                         OutList.Add(EventClass(PlayerPtr->ArrayIndex, EVENT_8));
                         Flag_7C3980 = false;
                         // fall through
 
                     case 2:
-                        Func_61B240();
+                        Queue_Exit();
                         break;
 
                     case 4:
@@ -634,7 +634,7 @@ void Special_Dialog()
             case SDLG_SURRENDER:
                 if (!PlayerPtr->IsDefeated && !PlayerPtr->Field13F && !PlayerPtr->Field140 && !PlayerPtr->Field13E) {
 #line 470 "C:\\RA2\\Conquer.CPP"
-                    if (Confirmation_Dialog(StringTable::LoadString("TXT_SURRENDER", NULL, __FILE__, __LINE__))) {
+                    if (OK_Cancel_Box(StringTable::LoadString("TXT_SURRENDER", NULL, __FILE__, __LINE__))) {
                         OutList.Add(EventClass(PlayerPtr->ArrayIndex, EVENT_8));
                         Flag_7C3980 = false;
                     }
@@ -643,7 +643,7 @@ void Special_Dialog()
                 break;
 
             case SDLG_7:
-                Func_730D00();
+                DoFindPage();
                 ExitMode_A28988 = SDLG_NONE;
                 break;
         }
@@ -655,7 +655,7 @@ void Special_Dialog()
     }
     WWMouse->Capture_Mouse();
     Session.Resume();
-    Func_6531C0();
+    Resume_Scenario();
 }
 
 void Main_Game()
@@ -711,7 +711,7 @@ ExceptionReturn:
         }
 
         if (Session.Type == GAME_INTERNET) {
-            Func_68F7D0();
+            Register_Game_Start_Time();
             Flag_A29408 = false;
             Global_AA5038 = 0;
             Flag_AA5008 = false;
@@ -727,16 +727,16 @@ ExceptionReturn:
         Session.Resume();
 
         for (;;) {
-            if (Main_Loop() && Func_53D940()) {
+            if (Main_Loop() && Process_Game_End()) {
                 break;
             }
             Special_Dialog();
-            if (Func_53D940()) {
+            if (Process_Game_End()) {
                 break;
             }
         }
 
-        Func_6E81A0();
+        Reload_Art_Set();
         Session.Leave_Game();
         Flag_A28944 = false;
         TacticalActive = false;
@@ -754,11 +754,11 @@ ExceptionReturn:
 
         if (Session.Type == GAME_NULL_MODEM || Session.Type == GAME_MODEM) {
             if (!SessionRecord.IsPlayback) {
-                Func_5C7120();
+                Modem_Signoff();
             }
         } else if (Session.Type == GAME_IPX) {
             if (!SessionRecord.IsPlayback) {
-                Func_5B6730();
+                Shutdown_Network();
             }
         }
 
@@ -791,7 +791,7 @@ void Modem_Call_Back()
         if (Scen->Field22FC) {
             while (NullModem.Get_Message(&packet, &packetlen) > 0) {
                 if (packet.Command == SERIAL_COMMAND_6C && packet.ID != SessionModemGameToPlay) {
-                    ObjectA5E540.Func_617D70(1, packet.Value);
+                    Progress.Set_Progress_Percent(1, packet.Value);
                 }
             }
         }
@@ -800,7 +800,7 @@ void Modem_Call_Back()
 
 void Call_Back()
 {
-    Func_406EA0();
+    Audio_Service();
 
     if (Session.Type == GAME_IPX || Session.Type == GAME_INTERNET) {
         Process_Global_Packets();
@@ -823,7 +823,7 @@ void Call_Back()
     }
 }
 
-bool Func_482310()
+bool MapGen_Call_Back()
 {
     Call_Back();
     return false;
@@ -860,7 +860,7 @@ void Process_Global_Packets()
                         if (Ipx.Connection_ID(index) == SessionGPacket.ID) {
                             DebugString("Got NET_IM_STILL_HERE packet from %s\n",
                                 Wide_To_Narrow(Ipx.Connection_Name(SessionGPacket.ID)));
-                            Func_61AE90(index);
+                            Mark_Player_Heard(index);
                             break;
                         }
                     }
@@ -868,25 +868,25 @@ void Process_Global_Packets()
                 }
 
                 case NET_COMMAND_32:
-                    Object836C18.Func_42E340(SessionGPacket.Location.A,
+                    BeaconManager.Place(SessionGPacket.Location.A,
                         CoordStruct(SessionGPacket.Location.X, SessionGPacket.Location.Y, SessionGPacket.Location.Z),
                         SessionGPacket.Location.B);
                     break;
 
                 case NET_COMMAND_33:
-                    Object836C18.Func_42E940(SessionGPacket.Location.A, SessionGPacket.Location.B);
+                    BeaconManager.Delete(SessionGPacket.Location.A, SessionGPacket.Location.B);
                     break;
 
                 case NET_COMMAND_34:
-                    Object836C18.Func_42EB70(SessionGPacket.Raw.Data, SessionGPacket.Raw.A,
-                        SessionGPacket.Raw.B, 0);
+                    BeaconManager.Set_Text((wchar_t const *)SessionGPacket.Raw.Data, SessionGPacket.Raw.A,
+                        SessionGPacket.Raw.B, false);
                     break;
 
                 case NET_COMMAND_10: {
                     for (int index = 0; index < Ipx.Num_Connections(); index++) {
                         int id = Ipx.Connection_ID(index);
                         if (SessionGAddress == *Ipx.Connection_Address(id)) {
-                            Func_5B6760(id, 0);
+                            Destroy_Connection(id, 0);
                         }
                     }
                     break;
@@ -915,14 +915,14 @@ void Process_Global_Packets()
                         break;
                     }
                     if ((SessionFlag1E86 && Session.Type == GAME_IPX) || (SessionFlag1E87 && Session.Type == GAME_INTERNET)) {
-                        Func_70AB70(SessionGPacket.Signal.Value);
+                        Play_Taunt(SessionGPacket.Signal.Value);
                     }
                     break;
 
                 case NET_COMMAND_15: {
                     for (int index = 0; index < SessionPlayers.ActiveCount; index++) {
                         if (SessionPlayers[index]->Address == SessionGAddress) {
-                            ObjectA5E540.Func_617D70(index, SessionGPacket.ID);
+                            Progress.Set_Progress_Percent(index, SessionGPacket.ID);
                             break;
                         }
                     }
@@ -1009,8 +1009,8 @@ void Unselect_All()                 // 0x482960 (Westwood RA1 conquer.cpp / m85 
     while (CurrentObject.ActiveCount) {
         CurrentObject[0]->Remove_This();
     }
-    Func_6EB5E0(0);
-    Object836C18.Func_42E7E0();
+    Set_Last_Command(0);
+    BeaconManager.Unselect_All();
 }
 
 TechnoTypeClass * Fetch_Techno_Type(RTTIType type, int id)

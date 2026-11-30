@@ -171,7 +171,7 @@ public:
 
     static void Init(TheaterType theater);
     static int Find_Index(char const * name);
-    static TerrainTypeClass * From_Name(char const * name);
+    static TerrainTypeClass * Find_Or_Make(char const * name);
 
     int ArrayIndex;                             // +0x264
     int Foundation;                             // +0x268
@@ -402,7 +402,7 @@ HRESULT __stdcall TerrainTypeClass::GetClassID(CLSID * pClassID)
     return S_OK;
 }
 
-TerrainTypeClass * TerrainTypeClass::From_Name(char const * name)
+TerrainTypeClass * TerrainTypeClass::Find_Or_Make(char const * name)
 {
     if (stricmp("<none>", name) == 0 || stricmp("none", name) == 0) {
         return NULL;

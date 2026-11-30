@@ -615,7 +615,7 @@ class HouseClass;
 // RTTI .?AVUnitClass@@, 0x7d0 bytes.
 class UnitClass : public FootClass {
 public:
-    UnitClass(UnitTypeClass * type, HouseClass * house);   // 0x6ef0a0
+    UnitClass(UnitTypeClass const * type, HouseClass * house);   // 0x6ef0a0
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);

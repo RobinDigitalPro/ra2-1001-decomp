@@ -23,7 +23,7 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names provisional)
+struct AudioController; class VocClass { public: static void * PlayGlobal(int voc, float volume, int panning, AudioController * controller = 0); };   // 0x708970 (m85 voc.h)
 void Queue_Speech(char const * name, int arg2 = -1, int arg3 = -1);  // 0x70a700 (see Super.CPP)
 void Sound_Effect(int voc, CoordStruct const & coord, int arg = 0);  // 0x708a20 (name provisional)
 int Pixel_To_Lepton(int pixel);                 // 0x697ff0 (name provisional)
@@ -158,7 +158,7 @@ public:
 class HouseClass {
 public:
     bool Is_Ally(HouseClass const * house) const;   // 0x4e4be0
-    void Func_4F4D40(int duration);             // 0x4f4d40 (storm warning, meaning provisional)
+    void Begin_Radar_Blackout(int duration);             // 0x4f4d40 (storm warning, meaning provisional)
     char Unknown0[0x13D];
     bool IsDefeated;                            // +0x13d (name provisional)
     char Unknown13E[0x5669 - 0x13E];
@@ -200,13 +200,13 @@ public:
     CellClass & operator [] (CoordStruct const & coord);    // 0x545490
     CellClass & operator [] (CellStruct const & cell);      // 0x545500
     bool In_Radar(CellStruct const & cell) const;           // 0x547f40
-    void Func_49E310();                                     // 0x49e310 (meaning unknown)
+    // 0x49e310 is DisplayClass::Update_Cell_Colors (below; m85 display.h)
     char Unknown4[0x128 - 0x4];
     int MapCellWidth;                           // +0x128 (name provisional)
     int MapCellHeight;                          // +0x12c (name provisional)
 };
-class MouseClass : public MapClass {
-};
+class DisplayClass : public MapClass { public: void Update_Cell_Colors(); };   // 0x49e310 (m85 display.h)
+class MouseClass : public DisplayClass { };
 extern MouseClass Map;                          // 0x81a820
 
 class RulesClass {
@@ -254,15 +254,15 @@ public:
 extern DynamicVectorClass<ColorScheme *> ColorSchemes;   // 0xa9ea00
 
 // Iterator over extra colour scheme sets (0x5fb220 Next; set size from 0x5fb7f0). Provisional.
-class SchemeSetIterator {
+class SchemeListIterator {
 public:
-    SchemeSetIterator() : Bucket(0), Index(0), Done(false) {}
+    SchemeListIterator() : Bucket(0), Index(0), Done(false) {}
     DynamicVectorClass<ColorScheme *> * Next();  // 0x5fb220
     int Bucket;
     int Index;
     bool Done;
 };
-int Scheme_Set_Count();                         // 0x5fb7f0
+int Scheme_List_Count();                         // 0x5fb7f0
 
 void Adjust_Scheme_Set_Tints(int red, int green, int blue, bool flag);   // 0x51ffc0
 void Adjust_Tints(int red, int green, int blue, bool flag);              // 0x520040
@@ -496,7 +496,7 @@ void LightningStormClass::Start(int duration, int deferment, CellStruct cell, Ho
     for (int index = 0; index < Houses.Count(); index++) {
         if (Owner == NULL || !Owner->Is_Ally(Houses[index])) {
             if (!Houses[index]->IsDefeated && !Session.Field2B0) {
-                Houses[index]->Func_4F4D40(duration);
+                Houses[index]->Begin_Radar_Blackout(duration);
             }
         }
     }
@@ -512,7 +512,7 @@ void LightningStormClass::Start(int duration, int deferment, CellStruct cell, Ho
         if (PlayerPtr) {
             color = PlayerPtr->ColorScheme;
         }
-        Play_Sound(Rule->StormSound, 1.0f, 0x2000, 0);
+        VocClass::PlayGlobal(Rule->StormSound, 1.0f, 0x2000);
 #line 462 "C:\\RA2\\Ion.cpp"
         SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_LIGHTNING_STORM", NULL, __FILE__, __LINE__), color, TextPrintType(0x4046), 0x96, false);
     }
@@ -796,10 +796,10 @@ void LightningStormClass::Flash_Fade()
 // 0x11ffc0
 void Adjust_Scheme_Set_Tints(int red, int green, int blue, bool flag)
 {
-    SchemeSetIterator iter;
+    SchemeListIterator iter;
     DynamicVectorClass<ColorScheme *> * schemes = iter.Next();
     while (schemes) {
-        int count = Scheme_Set_Count();
+        int count = Scheme_List_Count();
         for (int index = 0; index < count; index++) {
             (*schemes)[index]->Convert->Adjust_Tint(red, green, blue, flag);
         }
@@ -820,7 +820,7 @@ void Adjust_Tints(int red, int green, int blue, bool flag)
         }
     }
     Adjust_Scheme_Set_Tints(red, green, blue, flag);
-    Map.Func_49E310();
+    Map.Update_Cell_Colors();
 }
 
 // 0x120130

@@ -168,7 +168,7 @@ public:
 // RTTI .?AVControlClass@@ (vtable 0x788ea4, 34 slots).
 class ControlClass : public GadgetClass {
 public:
-    ControlClass(unsigned id, int x, int y, int w, int h, unsigned flags = 0, int sticky = false);  // 0x483210
+    ControlClass(unsigned id, int x, int y, int w, int h, unsigned flags = 0, bool sticky = false); // 0x483210
     virtual unsigned Get_ID() const;            // slot 17
     virtual void Peer_To_Peer(unsigned flags, KeyNumType & key, ControlClass & whom);  // slot 19
     virtual int Draw_Me(int forced = false);    // slot 27 (0x483310)

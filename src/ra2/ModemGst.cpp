@@ -19,7 +19,7 @@ void DebugString(char const * format, ...);    // 0x4068f0, empty in this build 
 namespace OwnerDraw { void WideToCharString(char * dest, wchar_t const * src, int length); }      // 0x6eed90 (name provisional)
 void Char_To_Wide(wchar_t * dest, char const * src, int length);      // 0x6eed60 (name provisional)
 wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20, rotating buffers (name provisional)
-void Wcstrim(wchar_t * buffer);                 // 0x6e4240 (wide version, provisional)
+wchar_t * wcstrim(wchar_t * buffer);                 // 0x6e4240 (m85 name)
 
 // Dialog support (see also NullDlg.CPP / PhoneEd.cpp).
 namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
@@ -31,18 +31,18 @@ namespace OwnerDraw { HWND Custom_Message_Box(wchar_t const * text, wchar_t cons
 void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog runs (name: m85 init.cpp)
 void Windows_Message_Handler();                       // 0x5b29f0 (provisional)
 void Call_Back();                     // 0x4821e0 (provisional; see CampScor.cpp)
-int Find_Item_Data(HWND combo, int start, int data);    // 0x72b9d0
+int ComboBox_Find_Item_Data(HWND combo, unsigned start, long data);    // 0x72b9d0
 void Add_Chat_Text(int rgb, wchar_t const * text, HWND list);  // 0x5bd930 (name provisional)
 void Update_Network_Dialog_Preview(HWND dialog);       // 0x5c15d0 (name as in ModemHst.cpp)
 void Shutdown_Modem();                  // 0x5c70f0 (NullDlg.CPP)
-int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names provisional, as in Options.CPP)
+struct AudioController; class VocClass { public: static void * PlayGlobal(int voc, float volume, int panning, AudioController * controller = 0); };   // 0x708970 (m85 voc.h)
 bool Get_File_From_Host(char * filename, int flag, bool unknown);           // 0x661e50 (name from a debug string)
 bool Is_Scenario_Available(char const * filename, int crc, char const * name, bool random, int unknown);  // 0x663180 (provisional)
-int Func_649690();                      // 0x649690 (meaning unknown)
-void Func_6497D0();                     // 0x6497d0 (meaning unknown)
-int Func_6497B0();                      // 0x6497b0 (meaning unknown)
-int Func_6497C0();                      // 0x6497c0 (meaning unknown)
-int Func_72C6B0();                      // 0x72c6b0 (meaning unknown)
+// 0x649690 / 0x6497d0 / 0x6497b0 / 0x6497c0: static members of RulesClass, declared with the class below (m85 rules.h)
+
+
+
+unsigned Build_Number();                      // 0x72c6b0 (m85 winstub.cpp)
 
 extern wchar_t NullWString[];           // 0x82208c (.bss), shared empty wide string (name provisional)
 
@@ -215,16 +215,16 @@ class VersionClass {
 public:
     int Version_Protocol(int version);          // 0x707cf0 (name provisional)
     void Init_Clipping();                       // 0x707d20 (name provisional)
-    int Clip_Version(int minver, int maxver);   // 0x707d30, 0 = other side outdated, -1 = we are outdated
-    int Min_Version();                          // 0x707d70
-    int Max_Version();                          // 0x707d80
+    unsigned Clip_Version(unsigned minver, unsigned maxver);   // 0x707d30, 0 = other side outdated, -1 = we are outdated
+    unsigned Min_Version();                     // 0x707d70
+    unsigned Max_Version();                     // 0x707d80
 };
 extern VersionClass VerNum;                     // 0xa288c8
 
 // Special game flags (0xa28570), 32 bits; only the bits used here (names provisional).
-struct SpecialClass {
-    bool Is_Equal(SpecialClass const * other) const;   // 0x680af0 (name provisional)
-    void Update();                              // 0x680b10 (name provisional)
+class SpecialClass { public:   // m85 special.h class
+    bool operator == (SpecialClass const & other) const;   // 0x680af0 (m85 special.h)
+    void Apply_To_Game();                              // 0x680b10 (name provisional)
 
     unsigned Bits0 : 6;
     unsigned IsBit6 : 1;
@@ -260,8 +260,8 @@ class MapPreviewClass {
 public:
     MapPreviewClass();                             // 0x615010
     ~MapPreviewClass();                            // 0x615020
-    void Draw(HWND dialog);                     // 0x615040
-    void Set_Image(void * image);               // 0x616510
+    void Blit_Preview(HWND window);             // 0x615040
+    void Create_Preview_Surface(char * buffer); // 0x616510
     void * Data;
 };
 extern MapPreviewClass * MultiplayerMapPreview;           // 0xa5a860
@@ -358,13 +358,13 @@ enum SerialCommandType {
 // RTTI .?AVNullModemClass@@; the global object is called directly.
 class NullModemClass {
 public:
-    void Reset_Response_Time();                 // 0x5c8a50 (name provisional)
+    int Init_Send_Queue();                      // 0x5c8a50 (m85 nullmgr.h)
     int Send_Message(void * buf, int buflen, int ack_req);  // 0x5c8c80
     int Get_Message(void * buf, int * buflen);  // 0x5c8cc0
     virtual int Service();                              // 0x5c8cf0 (virtual: claim in NullMgr.CPP)
     int Num_Send();                             // 0x5c8f30 (name provisional)
-    unsigned Response_Time();                   // 0x5c8f70 (name provisional)
-    void Func_5C8F90(int flag);                 // 0x5c8f90 (meaning unknown)
+    virtual unsigned long Response_Time();      // 0x5c8f70 (virtual: m85 nullmgr.h)
+    virtual void Reset_Response_Time(int flag); // 0x5c8f90 (virtual: m85 nullmgr.h)
 };
 extern NullModemClass NullModem;                // 0xa28668
 
@@ -436,10 +436,10 @@ public:
 };
 extern SessionClass Session;                    // 0xa255c8
 
-void Delete_All(DynamicVectorClass<NodeNameType *> & vector);  // 0x5a4070 (MPLayer.CPP)
+void Clear_Vector(DynamicVectorClass<NodeNameType *> * vector);  // 0x5a4070 (MPLayer.CPP)
 
 class RulesClass {
-public:
+public: static int Get_Rule_Unique_ID(); static int Get_Art_Unique_ID(); static int Get_AI_Unique_ID(); static void Load_Art_INI();   // 0x649690 0x6497b0 0x6497c0 0x6497d0 (m85 rules.h)
     char Unknown0000[0x5CC];
     int IncomingMessage;                        // +0x5cc, sound played for a message (provisional)
     char Unknown05D0[0x5D4 - 0x5D0];
@@ -556,10 +556,10 @@ bool ModemGuestDialogClass::Process()
         HostName[0] = 0;
         HostColor = -1;
         HostHouse = -1;
-        Unknown50 = Func_649690();
-        Func_6497D0();
-        Unknown54 = Func_6497B0();
-        Unknown58 = Func_6497C0();
+        Unknown50 = RulesClass::Get_Rule_Unique_ID();
+        RulesClass::Load_Art_INI();
+        Unknown54 = RulesClass::Get_Art_Unique_ID();
+        Unknown58 = RulesClass::Get_AI_Unique_ID();
 
         while (Result < 0) {
             if (OwnerDraw::Dialog_Message_Handler() == true) {
@@ -608,7 +608,7 @@ BOOL CALLBACK ModemGuestDialogClass::Dialog_Proc(HWND dialog, UINT message, WPAR
 
         case WM_PAINT:
             if (MultiplayerMapPreview) {
-                MultiplayerMapPreview->Draw(dialog);
+                MultiplayerMapPreview->Blit_Preview(dialog);
             }
             ValidateRect(dialog, NULL);
             break;
@@ -703,7 +703,7 @@ void ModemGuestDialogClass::Init_Dialog()
                 SendMessageA(item, CB_SETITEMDATA, item_index, index);
             }
         }
-        index = Find_Item_Data(item, -1, Session.House);
+        index = ComboBox_Find_Item_Data(item, -1, Session.House);
         SendMessageA(item, CB_SETCURSEL, index, 0);
     }
 
@@ -824,9 +824,9 @@ void ModemGuestDialogClass::Init_Dialog()
         Display_Message(buffer, -1, NullWString);
     }
     PendingMessage[0] = 0;
-    NullModem.Func_5C8F90(1);
+    NullModem.Reset_Response_Time(1);
     Session.Flag2374 = true;
-    Delete_All(Session.Players);
+    Clear_Vector(&Session.Players);
     Session.ScenarioName[0] = 0;
     DebugString("ModemGuest.InitDialog(exit)\n");
 }
@@ -867,7 +867,7 @@ void ModemGuestDialogClass::Chat_Input()
         SendMessageA(item, WWM_GET_TEXT_WIDE, 256, (LPARAM)text);
         SendMessageA(item, WWM_SET_TEXT_WIDE, 0, (LPARAM)NullWString);
         if (wcslen(text) && text[0] != VK_RETURN) {
-            Wcstrim(text);
+            wcstrim(text);
             Send_Message(text);
         }
     }
@@ -919,7 +919,7 @@ void ModemGuestDialogClass::Name_Changed(bool typing)
     HWND item = GetDlgItem(Dialog, IDC_GUEST_NAME);
     if (item) {
         SendMessageA(item, WWM_GET_TEXT_WIDE, 21, (LPARAM)name);
-        Wcstrim(name);
+        wcstrim(name);
         if (!typing) {
             SendMessageA(item, WWM_SET_TEXT_WIDE, 0, (LPARAM)name);
         }
@@ -1034,7 +1034,7 @@ void ModemGuestDialogClass::Show_Options()
     if (item) {
         EnableWindow(item, TRUE);
     }
-    Play_Sound(Rule->OptionsChanged, 1.0f, 0x2000, 0);
+    VocClass::PlayGlobal(Rule->OptionsChanged, 1.0f, 0x2000);
 }
 
 void ModemGuestDialogClass::Accept()
@@ -1198,7 +1198,7 @@ bool ModemGuestDialogClass::Receive()
             case SERIAL_MESSAGE:
                 DebugString("Received serial message\n");
                 Display_Message(Narrow_To_Wide(packet.Name), packet.ID, packet.Message);
-                Play_Sound(Rule->IncomingMessage, 1.0f, 0x2000, 0);
+                VocClass::PlayGlobal(Rule->IncomingMessage, 1.0f, 0x2000);
                 break;
 
             case SERIAL_TIMING:
@@ -1247,7 +1247,7 @@ bool ModemGuestDialogClass::Decode_Options(SerialPacketType * packet)
         && Session.Credits == packet->Info.Credits
         && Session.UnitCount == packet->Info.UnitCount
         && Seed == packet->Info.Seed
-        && Special.Is_Equal(&packet->Info.Special)
+        && Special == packet->Info.Special
         && Session.GameSpeed == packet->Info.GameSpeed
         && Session.IsShortGame == (bool)packet->Info.IsShortGame
         && Session.IsSuperWeapons == (bool)packet->Info.IsSuperWeapons
@@ -1283,7 +1283,7 @@ bool ModemGuestDialogClass::Decode_Options(SerialPacketType * packet)
     Special.IsBit7 = true;
     Scen->Flags &= ~0x400;
     Session.UnknownA4 = true;
-    Special.Update();
+    Special.Apply_To_Game();
 
     if (_stricmp(Session.ScenarioFile, packet->Info.ScenarioFile)
         || _stricmp(Session.ScenarioDesc, packet->Info.ScenarioDesc)
@@ -1329,7 +1329,7 @@ void ModemGuestDialogClass::Send_Info()
     packet.Info.Unknown86 = Unknown50;
     packet.Info.UnknownD4 = Unknown54;
     packet.Info.UnknownD0 = Unknown58;
-    packet.Info.UnknownD8 = Func_72C6B0();
+    packet.Info.UnknownD8 = Build_Number();
     packet.Info.MinVersion = VerNum.Min_Version();
     packet.Info.MaxVersion = VerNum.Max_Version();
     packet.ID = Session.ModemGameToPlay;
@@ -1461,7 +1461,7 @@ bool ModemGuestDialogClass::Start_Game(bool load)
         OwnerDraw::End_Dialog(dialog);
     }
 
-    NullModem.Reset_Response_Time();
+    NullModem.Init_Send_Queue();
     Session.Flag2374 = false;
     Scen->Unknown834 = Session.Unknown1C;
     Session.NumPlayers = Session.Players.ActiveCount;
@@ -1471,7 +1471,7 @@ bool ModemGuestDialogClass::Start_Game(bool load)
     Session.CommProtocol = 2;
     Special.IsBit6 = true;
     Special.IsBit7 = true;
-    Special.Update();
+    Special.Apply_To_Game();
     return true;
 }
 
@@ -1518,7 +1518,7 @@ void ModemGuestDialogClass::Receive_Preview()
         delete MultiplayerMapPreview;
     }
     MultiplayerMapPreview = new MapPreviewClass;
-    MultiplayerMapPreview->Set_Image(image);
+    MultiplayerMapPreview->Create_Preview_Surface(image);
     InvalidateRect(Dialog, NULL, FALSE);
 
     DebugString("Cleaning up the temporary decompression buffers\n");

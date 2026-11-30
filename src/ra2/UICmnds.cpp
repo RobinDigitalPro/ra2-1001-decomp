@@ -20,7 +20,7 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names provisional)
+struct AudioController; class VocClass { public: static void * PlayGlobal(int voc, float volume, int panning, AudioController * controller = 0); };   // 0x708970 (m85 voc.h)
 
 // Copy of VECTOR.H plus the constructors that VECTOR.H does not have yet (as in Egos.CPP);
 // Add returns bool here (0x2ed7e0 returns al).
@@ -285,7 +285,7 @@ public:
 // Veterancy value (double) embedded in TechnoClass at +0x118.
 class VeterancyClass {
 public:
-    int Level() const;                          // 0x708000: 0, 1 or 2 (name provisional)
+    int Remaining_Levels() const;                          // 0x708000: 0, 1 or 2 (name provisional)
     double Value;
 };
 
@@ -324,7 +324,7 @@ public:
     virtual void Slot_112(); virtual void Slot_113(); virtual void Slot_114(); virtual void Slot_115();
 
     int Health_Status() const;                  // 0x5ccd40 (name provisional)
-    bool Is_Type(char const * name) const;      // 0x5cae60, Class_Of() == name (name provisional)
+    bool Is_Type_Named(char const * name) const;      // 0x5cae60, Class_Of() == name (name provisional)
 
     char Unknown24[0x6C - 0x24];
     int Strength;                               // +0x6c
@@ -415,13 +415,13 @@ public:
 
 class BuildingClass : public TechnoClass {
 public:
-    int Func_452F60() const;                    // 0x452f60 (meaning unknown)
+    int GetOccupantCount() const;                    // 0x452f60 (meaning unknown)
 };
 
 class InfantryClass : public TechnoClass {
 public:
-    bool Func_5084F0() const;                   // 0x5084f0 (meaning unknown)
-    bool Func_508520() const;                   // 0x508520 (meaning unknown)
+    bool Is_Deployer() const;                   // 0x5084f0 (meaning unknown)
+    bool Is_Deploying() const;                   // 0x508520 (meaning unknown)
 };
 
 enum { RTTI_BUILDING = 6, RTTI_INFANTRY = 15 };
@@ -492,14 +492,14 @@ class GScreenClass {
 public:
     virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
 };
-class MouseClass : public GScreenClass {
-public:
-    void Func_49C560(int a);                    // 0x49c560 (meaning unknown)
-    void Func_49C600(int a, int b);             // 0x49c600 (meaning unknown)
-    void Func_49C720(int a);                    // 0x49c720 (meaning unknown)
-    void Func_49C7C0(int a);                    // 0x49c7c0 (meaning unknown)
-    void Func_49C860(int a);                    // 0x49c860 (meaning unknown)
-    void Func_49E0E0();                         // 0x49e0e0 (meaning unknown)
+class DisplayClass : public GScreenClass { public:   // m85 display.h; only the methods called here
+    void Sell_Mode_Control(int control);        // 0x49c560 (-1 toggles sell mode)
+    void Waypoint_Mode_Control(int control, bool flag);   // 0x49c600
+    void Power_Mode_Control(int control);       // 0x49c720
+    void Repair_Mode_Control(int control);      // 0x49c7c0 (-1 toggles repair mode)
+    void Center_Map();                          // 0x49e0e0
+    void Place_Beacon_Mode_Control(int control);   // 0x49c860
+}; class MouseClass : public DisplayClass { public:
     void Func_59BF60(int shape, bool flag);     // 0x59bf60 (mouse shape; name provisional)
 };
 extern MouseClass Map;                          // 0x81a820
@@ -508,9 +508,9 @@ extern MouseClass Map;                          // 0x81a820
 class Tactical {
 public:
     void Unselect_All();                        // 0x6a0380 (name provisional)
-    void Func_6A03B0();                         // 0x6a03b0 (meaning unknown)
-    int Visible_Count() const;                  // 0x6a1e00 (name provisional)
-    ObjectClass * Visible_Object(int index) const;  // 0x6a1e10 (name provisional)
+    bool Unselect_Foreign_Object();             // 0x6a03b0 (m85 tactical.h)
+    int Selectable_Count() const;               // 0x6a1e00 (m85 tactical.h)
+    ObjectClass * Selectable_Object(int index) const;   // 0x6a1e10 (m85 tactical.h)
 };
 extern Tactical * TacticalMap;             // 0x821cac
 
@@ -531,20 +531,20 @@ void Func_6CCF00();                             // 0x6ccf00 (meaning unknown)
 // Planning mode (names provisional).
 class PlanningNodeClass {
 public:
-    void Delete();                              // 0x60c680
+    void Send_Delete_Event();                   // 0x60c680 (m85 name)
 };
-bool Is_Planning_Active();                      // 0x60c420
-void Func_60C340();                             // 0x60c340
-void Func_60C390();                             // 0x60c390
-void Func_60EA50();                             // 0x60ea50
-void Func_60EAA0(bool a, bool b);               // 0x60eaa0
-PlanningNodeClass * Selected_Planning_Node();   // 0x60f5e0
+bool Planning_Is_Active();                      // 0x60c420
+void __cdecl Planning_Begin();                  // 0x60c340 (m85 name; __cdecl)
+void __cdecl Planning_End();                    // 0x60c390 (m85 name; __cdecl)
+void Planning_Refuse_Area_Guard();                             // 0x60ea50
+void Planning_Show_Help(bool a, bool b);               // 0x60eaa0
+PlanningNodeClass * Planning_Selected_Node();   // 0x60f5e0
 
-class Object_836C18 {
+class BeaconManagerClass {
 public:
-    void Func_42E940(int a, int b);             // 0x42e940
+    void Delete(int owner, int slot);           // 0x42e940 (Beacon.CPP)
 };
-extern Object_836C18 Object836C18;              // 0x836c18
+extern BeaconManagerClass BeaconManager;       // 0x836c18
 
 extern wchar_t NullWString[];                   // 0x82208c
 
@@ -636,10 +636,10 @@ void Deploy_Command()
     if (CurrentObject.Count() > 0) {
         if (CurrentObject[0]) {
             ObjectClass * object = CurrentObject[0];
-            if (object && object->Kind_Of() == RTTI_BUILDING && ((BuildingClass *)object)->Func_452F60() > 0) {
+            if (object && object->Kind_Of() == RTTI_BUILDING && ((BuildingClass *)object)->GetOccupantCount() > 0) {
                 TechnoClass * techno = (TechnoClass *)CurrentObject[0];
                 if (techno && techno->Flag1 && techno->Can_Do_Command(9)) {
-                    Play_Sound(Rule->DeploySound, 1.0f, 0x2000, 0);
+                    VocClass::PlayGlobal(Rule->DeploySound, 1.0f, 0x2000);
                 }
                 return;
             }
@@ -650,8 +650,8 @@ void Deploy_Command()
         bool unready = false;
         for (int index = 0; index < count; index++) {
             ObjectClass * object = CurrentObject[index];
-            if (object && object->Kind_Of() == RTTI_INFANTRY && ((InfantryClass *)object)->Func_5084F0()) {
-                if (((InfantryClass *)object)->Func_508520()) {
+            if (object && object->Kind_Of() == RTTI_INFANTRY && ((InfantryClass *)object)->Is_Deployer()) {
+                if (((InfantryClass *)object)->Is_Deploying()) {
                     ready = true;
                 } else {
                     unready = true;
@@ -665,7 +665,7 @@ void Deploy_Command()
         for (index = 0; index < count; index++) {
             TechnoClass * techno = (TechnoClass *)CurrentObject[index];
             if (techno && (techno->Slot_039_Query() || techno->Slot_038_Query()) && techno->Flag1 && techno->Slot_185_Query() && techno->Slot_186_Query()) {
-                if (techno->Kind_Of() == RTTI_INFANTRY && ((InfantryClass *)techno)->Func_5084F0() && ready && unready && ((InfantryClass *)techno)->Func_508520()) {
+                if (techno->Kind_Of() == RTTI_INFANTRY && ((InfantryClass *)techno)->Is_Deployer() && ready && unready && ((InfantryClass *)techno)->Is_Deploying()) {
                     continue;
                 }
                 if (techno->Can_Do_Command(9)) {
@@ -674,7 +674,7 @@ void Deploy_Command()
             }
         }
         if (played) {
-            Play_Sound(Rule->DeploySound, 1.0f, 0x2000, 0);
+            VocClass::PlayGlobal(Rule->DeploySound, 1.0f, 0x2000);
         }
     }
 }
@@ -682,8 +682,8 @@ void Deploy_Command()
 // 0x2eab00 (GuardObject)
 void Guard_Command()
 {
-    if (Is_Planning_Active()) {
-        Func_60EA50();
+    if (Planning_Is_Active()) {
+        Planning_Refuse_Area_Guard();
         return;
     }
     if (CurrentObject.Count() > 0) {
@@ -699,7 +699,7 @@ void Guard_Command()
             }
         }
         if (ok) {
-            Play_Sound(Rule->GuardSound, 1.0f, 0x2000, 0);
+            VocClass::PlayGlobal(Rule->GuardSound, 1.0f, 0x2000);
         }
     }
 }
@@ -720,7 +720,7 @@ void Stop_Command()
             }
         }
         if (ok) {
-            Play_Sound(Rule->StopSound, 1.0f, 0x2000, 0);
+            VocClass::PlayGlobal(Rule->StopSound, 1.0f, 0x2000);
         }
     }
 }
@@ -750,7 +750,7 @@ void Scatter_Command()
             }
         }
         if (ok) {
-            Play_Sound(Rule->ScatterSound, 1.0f, 0x2000, 0);
+            VocClass::PlayGlobal(Rule->ScatterSound, 1.0f, 0x2000);
         }
     }
 }
@@ -786,11 +786,11 @@ void Clear_Team(int team)
 
 static inline void Reset_Mouse_Modes()
 {
-    Map.Func_49C720(0);
-    Map.Func_49C600(0, 0);
-    Map.Func_49C7C0(0);
-    Map.Func_49C560(0);
-    Map.Func_49C860(0);
+    Map.Power_Mode_Control(0);
+    Map.Waypoint_Mode_Control(0, 0);
+    Map.Repair_Mode_Control(0);
+    Map.Sell_Mode_Control(0);
+    Map.Place_Beacon_Mode_Control(0);
 }
 
 // 0x2eae60 (SelectTeam)
@@ -827,7 +827,7 @@ void Center_Team_Command(int team)
             AllowVoice = false;
         }
     }
-    Map.Func_49E0E0();
+    Map.Center_Map();
     Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
     AllowVoice = true;
 }
@@ -866,38 +866,38 @@ void Alliance_Command()
 // 0x2eb300 (Delete)
 void Delete_Command()
 {
-    PlanningNodeClass * node = Selected_Planning_Node();
+    PlanningNodeClass * node = Planning_Selected_Node();
     if (node) {
-        node->Delete();
+        node->Send_Delete_Event();
     } else {
-        Object836C18.Func_42E940(-1, -1);
+        BeaconManager.Delete(-1, -1);
     }
 }
 
 // 0x2eb320 (PlaceBeacon)
 void Place_Beacon_Command()
 {
-    Map.Func_49C860(-1);
+    Map.Place_Beacon_Mode_Control(-1);
 }
 
 // 0x2eb330
 void Planning_Mode_Begin(bool flag)
 {
-    Func_60C340();
-    Func_60EAA0(flag, true);
+    Planning_Begin();
+    Planning_Show_Help(flag, true);
 }
 
 // 0x2eb350
 void Planning_Mode_End(bool flag)
 {
-    Func_60C390();
-    Func_60EAA0(flag, false);
+    Planning_End();
+    Planning_Show_Help(flag, false);
 }
 
 // 0x2eb370
 bool Planning_Mode_Active()
 {
-    return Is_Planning_Active();
+    return Planning_Is_Active();
 }
 
 // 0x2eb380
@@ -1046,9 +1046,9 @@ DynamicVectorClass<TechnoClass *> * Collect_Technos(TechnoFilterFunc filter, voi
 DynamicVectorClass<TechnoClass *> * Collect_Visible(TechnoFilterFunc filter, void const * data)
 {
     DynamicVectorClass<TechnoClass *> * list = new DynamicVectorClass<TechnoClass *>;
-    int count = TacticalMap->Visible_Count();
+    int count = TacticalMap->Selectable_Count();
     for (int index = 0; index < count; index++) {
-        ObjectClass * object = TacticalMap->Visible_Object(index);
+        ObjectClass * object = TacticalMap->Selectable_Object(index);
         if (Is_Techno(object)) {
             TechnoClass * techno = (TechnoClass *)object;
             if (filter(techno, data)) {
@@ -1159,7 +1159,7 @@ static inline void Select_Techno(TechnoClass * techno, void const *)
 // Adapted from meastes/redalert2-decomp (7c68e23b61), 1.006 Select_All_Combatants 0x6F6D00, GPL-3.0-or-later.
 void Combatant_Select_Command(bool clear)
 {
-    TacticalMap->Func_6A03B0();
+    TacticalMap->Unselect_Foreign_Object();
     if (LastCommand != 1) {
         SelectAcrossMap = false;
     }
@@ -1201,7 +1201,7 @@ bool Is_Own_Active(TechnoClass * techno, void const *)
 // 0x2ebfe0
 bool Is_Type_Match(TechnoClass * techno, void const * name)
 {
-    return techno && techno->IsActive && techno->Is_Owned_By_Human() && techno->Is_Type((char const *)name);
+    return techno && techno->IsActive && techno->Is_Owned_By_Human() && techno->Is_Type_Named((char const *)name);
 }
 
 
@@ -1242,7 +1242,7 @@ void Type_Select_Command()
 {
     wchar_t buffer[256];
 
-    TacticalMap->Func_6A03B0();
+    TacticalMap->Unselect_Foreign_Object();
     if (LastCommand != 2) {
         SelectAcrossMap = false;
     }
@@ -1278,7 +1278,7 @@ bool Has_Type_Name(TechnoClass * techno, DynamicVectorClass<char const *> * name
     int count = names->Count();
     for (int index = 0; index < count; index++) {
         char const * name = (*names)[index];
-        if (techno->Is_Type(name)) {
+        if (techno->Is_Type_Named(name)) {
             return true;
         }
     }
@@ -1340,9 +1340,9 @@ void Build_Cycle_List()
     if (CycleList->Count() == 0) {
         Clear_Cycle_List();
         DynamicVectorClass<TechnoClass *> * list = new DynamicVectorClass<TechnoClass *>;
-        int count = TacticalMap->Visible_Count();
+        int count = TacticalMap->Selectable_Count();
         for (int index = 0; index < count; index++) {
-            ObjectClass * object = TacticalMap->Visible_Object(index);
+            ObjectClass * object = TacticalMap->Selectable_Object(index);
             if (Is_Techno(object) && object->IsActive && ((TechnoClass *)object)->Is_Owned_By_Human() && object->Kind_Of() != RTTI_BUILDING) {
                 list->Add((TechnoClass *)object);
             }
@@ -1475,7 +1475,7 @@ void Veterancy_Nav_Command(bool clear)
     int count = cycle->Count();
     for (int index = 0; index < count; index++) {
         TechnoClass * techno = (*cycle)[index];
-        if (techno->Veterancy.Level() == state) {
+        if (techno->Veterancy.Remaining_Levels() == state) {
             techno->Select();
         }
     }
@@ -1485,7 +1485,7 @@ void Veterancy_Nav_Command(bool clear)
     count = selected->Count();
     for (index = 0; index < count; index++) {
         TechnoClass * item = (*selected)[index];
-        if (item->Veterancy.Level() != state) {
+        if (item->Veterancy.Remaining_Levels() != state) {
 #line 1415
             text = StringTable::LoadString("MSG:Mixed", NULL, __FILE__, __LINE__);
             break;

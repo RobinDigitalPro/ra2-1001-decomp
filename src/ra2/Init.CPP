@@ -407,23 +407,23 @@ class GScreenClass {
 public:
     virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
 };
-class MouseClass : public GScreenClass {
-public:
-    void Func_49C560(int a);                    // 0x49c560 (meaning unknown; -1 toggles sell mode)
-    void Func_49C600(int a, int b);             // 0x49c600 (meaning unknown)
-    void Func_49C720(int a);                    // 0x49c720 (meaning unknown)
-    void Func_49C7C0(int a);                    // 0x49c7c0 (meaning unknown; -1 toggles repair mode)
-    void Func_49E0E0();                         // 0x49e0e0 (meaning unknown)
+class DisplayClass : public GScreenClass { public:   // m85 display.h; only the methods called here
+    void Sell_Mode_Control(int control);        // 0x49c560 (-1 toggles sell mode)
+    void Waypoint_Mode_Control(int control, bool flag);   // 0x49c600
+    ObjectClass * Object_To_Follow() const;     // 0x49e970
+    void Power_Mode_Control(int control);       // 0x49c720
+    void Repair_Mode_Control(int control);      // 0x49c7c0 (-1 toggles repair mode)
+    void Center_Map();                          // 0x49e0e0
+    void Set_To_Follow(ObjectClass * object);   // 0x49e990
+}; class SidebarClass : public DisplayClass { public: void Select_Tab(int tab); }; class MouseClass : public SidebarClass { public:   // Select_Tab 0x673150 (m85 sidebar.h)
     ObjectClass * Next_Object(ObjectClass * object);    // 0x49a3b0 (name provisional)
     ObjectClass * Prev_Object(ObjectClass * object);    // 0x49a450 (name provisional)
-    ObjectClass * Following() const;            // 0x49e970 (name provisional)
-    void Follow(ObjectClass * object);          // 0x49e990 (name provisional)
+    // 0x49e970 / 0x49e990 / 0x673150: DisplayClass::Object_To_Follow, Set_To_Follow and SidebarClass::Select_Tab (above)
     CellStruct Func_4992B0(Object_A28E20 & object);     // 0x4992b0 (meaning unknown)
     CellClass & operator [] (CoordStruct const & coord);    // 0x545490 (name provisional)
     int Get_Height(CoordStruct const & coord);  // 0x557070 (name provisional)
     void Scroll(bool up, int column);           // 0x672590, column -1 = both (name provisional)
     void Page(bool up, int column);             // 0x672650, column -1 = both (name provisional)
-    void Activate_Tab(int tab);                 // 0x673150 (name provisional)
 
     char Unknown4[0x11A4 - 0x4];
     int Field_11A4;                             // +0x11a4 (meaning unknown)
@@ -445,8 +445,8 @@ extern CellStruct RadarEventCell;               // 0xa9e2e0, last radar event (n
 extern bool ExtraSyncInfo;                      // 0xa9de44 (name provisional)
 extern bool CursorCheat;                        // 0xa292fc (name provisional)
 void Unselect_All();                            // 0x482960 (Conquer.CPP)
-void Options_Dialog();                          // 0x61b0e0 (name provisional)
-void Page_User_Dialog();                        // 0x61b190 (name provisional)
+bool Queue_Options();                           // 0x61b0e0 (m85 name)
+bool Queue_PageUser();                          // 0x61b190 (m85 name)
 bool Init_Hotkeys();                            // 0x5187b0, reads KEYBOARD.INI (src/m85/src/init.cpp)
 
 // Network game data used by the Taunt command (names provisional; probably members of Session).
@@ -489,12 +489,12 @@ extern HouseClass * PlayerPtr;                  // 0xa1e0e4
 // Network connection manager at 0xa285c8 (class name unknown; methods as in Westwood's IPX manager).
 class IPXManagerClass {
 public:
-    int Num_Connections();                      // 0x524450
-    int Connection_ID(int index);               // 0x524460
-    wchar_t const * Connection_Name(int id);    // 0x524480
-    void * Connection_Address(int id);          // 0x5244c0
-    int Send_Private_Message(void * buf, int buflen, int ack_req, void * address);  // 0x524560
-    void Service();                             // 0x524890
+    virtual int Num_Connections();              // 0x524450 (virtual: m85 ipxmgr.h)
+    virtual int Connection_ID(int index);       // 0x524460 (virtual: m85 ipxmgr.h)
+    wchar_t * Connection_Name(int id);          // 0x524480
+    class IPXAddressClass * Connection_Address(int id);   // 0x5244c0
+    int Send_Global_Message(void * buf, int buflen, int ack_req, IPXAddressClass * address);  // 0x524560
+    virtual int Service();                      // 0x524890 (virtual: m85 ipxmgr.h)
 };
 extern IPXManagerClass Ipx;              // 0xa285c8
 
@@ -669,7 +669,7 @@ public:
     virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5714
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_STRUCTURE_TAB_DESC", NULL, __FILE__, __LINE__); }
-    virtual void Execute(int) const { if (Map.Column[0].Is_Tab_Enabled()) Map.Activate_Tab(0); }
+    virtual void Execute(int) const { if (Map.Column[0].Is_Tab_Enabled()) Map.Select_Tab(0); }
 };
 
 // RTTI .?AVSetDefenseTabCommandClass@@, vtable 0x78ece4
@@ -682,7 +682,7 @@ public:
     virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5735
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_DEFENSE_TAB_DESC", NULL, __FILE__, __LINE__); }
-    virtual void Execute(int) const { if (Map.Column[1].Is_Tab_Enabled()) Map.Activate_Tab(1); }
+    virtual void Execute(int) const { if (Map.Column[1].Is_Tab_Enabled()) Map.Select_Tab(1); }
 };
 
 // RTTI .?AVSetInfantryTabCommandClass@@, vtable 0x78ec94
@@ -695,7 +695,7 @@ public:
     virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5756
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_INFANTRY_TAB_DESC", NULL, __FILE__, __LINE__); }
-    virtual void Execute(int) const { if (Map.Column[2].Is_Tab_Enabled()) Map.Activate_Tab(2); }
+    virtual void Execute(int) const { if (Map.Column[2].Is_Tab_Enabled()) Map.Select_Tab(2); }
 };
 
 // RTTI .?AVSetUnitTabCommandClass@@, vtable 0x78ecbc
@@ -708,7 +708,7 @@ public:
     virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5777
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_UNIT_TAB_DESC", NULL, __FILE__, __LINE__); }
-    virtual void Execute(int) const { if (Map.Column[3].Is_Tab_Enabled()) Map.Activate_Tab(3); }
+    virtual void Execute(int) const { if (Map.Column[3].Is_Tab_Enabled()) Map.Select_Tab(3); }
 };
 
 // RTTI .?AVSelectTeamCommandClass@@, vtable 0x78f414
@@ -835,15 +835,15 @@ public:
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_NEXT_OBJECT_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
-        Map.Func_49C720(0);
-        Map.Func_49C600(0, 0);
-        Map.Func_49C7C0(0);
-        Map.Func_49C560(0);
+        Map.Power_Mode_Control(0);
+        Map.Waypoint_Mode_Control(0, 0);
+        Map.Repair_Mode_Control(0);
+        Map.Sell_Mode_Control(0);
         ObjectClass * object = Map.Next_Object(CurrentObject.Count() ? CurrentObject[0] : NULL);
         if (object) {
             Unselect_All();
             object->Select();
-            Map.Func_49E0E0();
+            Map.Center_Map();
             Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
         }
     }
@@ -949,15 +949,15 @@ public:
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_PREV_OBJECT_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
-        Map.Func_49C720(0);
-        Map.Func_49C600(0, 0);
-        Map.Func_49C7C0(0);
-        Map.Func_49C560(0);
+        Map.Power_Mode_Control(0);
+        Map.Waypoint_Mode_Control(0, 0);
+        Map.Repair_Mode_Control(0);
+        Map.Sell_Mode_Control(0);
         ObjectClass * object = Map.Prev_Object(CurrentObject.Count() ? CurrentObject[0] : NULL);
         if (object) {
             Unselect_All();
             object->Select();
-            Map.Func_49E0E0();
+            Map.Center_Map();
             Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
         }
     }
@@ -1041,7 +1041,7 @@ public:
     virtual void Execute(int) const
     {
         if (CurrentObject.Count() > 0) {
-            Map.Func_49E0E0();
+            Map.Center_Map();
             Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
         }
     }
@@ -1083,7 +1083,7 @@ public:
     virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6650
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_REPAIR_MODE_DESC", NULL, __FILE__, __LINE__); }
-    virtual void Execute(int) const { Map.Func_49C7C0(-1); }
+    virtual void Execute(int) const { Map.Repair_Mode_Control(-1); }
 };
 
 // RTTI .?AVToggleSellCommandClass@@, vtable 0x78efb4
@@ -1096,7 +1096,7 @@ public:
     virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6676
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SELL_MODE_DESC", NULL, __FILE__, __LINE__); }
-    virtual void Execute(int) const { Map.Func_49C560(-1); }
+    virtual void Execute(int) const { Map.Sell_Mode_Control(-1); }
 };
 
 // RTTI .?AVBeaconPlacementCommandClass@@, vtable 0x78efdc
@@ -1308,7 +1308,7 @@ public:
     virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7096
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_OPTIONS_DESC", NULL, __FILE__, __LINE__); }
-    virtual void Execute(int) const { Options_Dialog(); }
+    virtual void Execute(int) const { Queue_Options(); }
 };
 
 // RTTI .?AVView1CommandClass@@, vtable 0x78f34c
@@ -1427,10 +1427,10 @@ public:
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_FOLLOW_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
-        if (CurrentObject.Count() && !Map.Following()) {
-            Map.Follow(CurrentObject[0]);
+        if (CurrentObject.Count() && !Map.Object_To_Follow()) {
+            Map.Set_To_Follow(CurrentObject[0]);
         } else {
-            Map.Follow(NULL);
+            Map.Set_To_Follow(NULL);
         }
     }
 };
@@ -1494,7 +1494,7 @@ public:
     virtual void Execute(int) const
     {
         if (Session.Type == 4) {
-            Page_User_Dialog();
+            Queue_PageUser();
         }
     }
 };
@@ -1562,7 +1562,7 @@ void CenterBaseCommandClass::Execute(int) const
     if (Map.Field_11A4) {
         Map.Func_4992B0(Object_A28E20_Instance);
     }
-    Map.Follow(NULL);
+    Map.Set_To_Follow(NULL);
     Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
 }
 
@@ -1631,7 +1631,7 @@ void TauntCommandClass::Execute(int) const
                         for (int j = 0; j < connections; j++) {
                             int id = Ipx.Connection_ID(j);
                             if (wcscmp(house->IniName, Ipx.Connection_Name(id)) == 0) {
-                                Ipx.Send_Private_Message(&packet, 0x39, 1, Ipx.Connection_Address(id));
+                                Ipx.Send_Global_Message(&packet, 0x39, 1, Ipx.Connection_Address(id));
                                 Ipx.Service();
                             }
                         }

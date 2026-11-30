@@ -25,13 +25,13 @@ namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM
 
 void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog runs outside a game (name: m85 init.cpp)
 void Set_Flag_7E09A0(bool flag);        // 0x6ccf30, stores flag at 0x7e09a0 (meaning unknown)
-BOOL Is_Pointer_819778_Set();           // 0x406f30, returns pointer at 0x819778 != NULL; enables button 0x52d
+BOOL AudioDeviceAvailable();           // 0x406f30, returns pointer at 0x819778 != NULL; enables button 0x52d
 
 // Event record, 0x6f bytes (constructor 0x4b5d40). Layout not reconstructed.
 #pragma pack(push, 1)
 class EventClass {
 public:
-    EventClass(int house, int type, int id);
+    EventClass(int house, unsigned char type, int id);
 private:
     unsigned char Data[0x6F];
 };
@@ -99,9 +99,9 @@ class GScreenClass {
 public:
     virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
 };
-class MouseClass : public GScreenClass {
-public:
-    void Detail_Changed();                      // 0x49e2a0 (name provisional)
+class DisplayClass : public GScreenClass { public:   // m85 display.h
+    void Reinit_Cell_Drawers();                 // 0x49e2a0
+}; class MouseClass : public DisplayClass {
 };
 extern MouseClass Map;                          // 0x81a820
 
@@ -215,7 +215,7 @@ void GameControlsClass::Apply_Settings()
         int detail = SendMessageA(item, TBM_GETPOS, 0, 0);
         if (Options.Detail != detail) {
             Options.Detail = detail;
-            Map.Detail_Changed();
+            Map.Reinit_Cell_Drawers();
         }
     }
     if (HWND item = GetDlgItem(Dialog, IDC_OPTION_601)) {
@@ -314,7 +314,7 @@ static BOOL CALLBACK Game_Controls_Dialog_Proc(HWND dialog, UINT message, WPARAM
             if (GameActive == true) {
                 item = GetDlgItem(dialog, IDC_BUTTON_52D);
                 if (item != NULL) {
-                    EnableWindow(item, Is_Pointer_819778_Set());
+                    EnableWindow(item, AudioDeviceAvailable());
                 }
             } else {
                 item = GetDlgItem(dialog, IDC_DIFFICULTY);

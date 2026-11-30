@@ -46,7 +46,7 @@ public:
     rc_ptr_base(ReferenceCounted * pointer);     // 0x230a90
     rc_ptr_base(rc_ptr_base const & other);      // 0x230b00
     virtual ~rc_ptr_base();                      // 0x230ab0 (deleting 0x230b20)
-    void Set(ReferenceCounted * pointer);        // 0x230ad0
+    void Assign(void * pointer);              // 0x230ad0
 protected:
     ReferenceCounted * Pointer;
 };
@@ -55,8 +55,8 @@ template<class T>
 class rc_ptr : public rc_ptr_base {
 public:
     rc_ptr() {}
-    rc_ptr(T * pointer) { Set(pointer); }
-    rc_ptr(rc_ptr<T> const & other) { Set(other.Pointer); }
+    rc_ptr(T * pointer) { Assign(pointer); }
+    rc_ptr(rc_ptr<T> const & other) { Assign(other.Pointer); }
     virtual ~rc_ptr() {}
     T * Get() const { return (T *)Pointer; }
     T * operator -> () const { return (T *)Pointer; }

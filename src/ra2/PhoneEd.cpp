@@ -15,8 +15,8 @@
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
-void Strtrim(char * buffer);                    // 0x6e41d0 (removes leading/trailing blanks, provisional)
-void Wcstrim(wchar_t * buffer);                 // 0x6e4240 (wide version, provisional)
+char * strtrim(char * buffer);                  // 0x6e41d0 (removes leading/trailing blanks; m85 name)
+wchar_t * wcstrim(wchar_t * buffer);                 // 0x6e4240 (m85 name)
 
 // Dialog support (see also NullDlg.CPP / GameDlg.CPP).
 namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
@@ -510,7 +510,7 @@ BOOL CALLBACK PhoneEntryDialogClass::Dialog_Proc(HWND dialog, UINT message, WPAR
                     if (HIWORD(wparam) == WWN_CHANGED || HIWORD(wparam) == EN_KILLFOCUS) {
                         char buffer[64];
                         SendMessageA((HWND)lparam, WWM_GET_TEXT, sizeof(buffer), (LPARAM)buffer);
-                        Strtrim(buffer);
+                        strtrim(buffer);
                         SendMessageA((HWND)lparam, WWM_SET_TEXT, 0, (LPARAM)buffer);
                         return FALSE;
                     }
@@ -520,7 +520,7 @@ BOOL CALLBACK PhoneEntryDialogClass::Dialog_Proc(HWND dialog, UINT message, WPAR
                     if (HIWORD(wparam) == WWN_CHANGED || HIWORD(wparam) == EN_KILLFOCUS) {
                         wchar_t buffer[64];
                         SendMessageA((HWND)lparam, WWM_GET_TEXT_WIDE, 64, (LPARAM)buffer);
-                        Wcstrim(buffer);
+                        wcstrim(buffer);
                         SendMessageA((HWND)lparam, WWM_SET_TEXT_WIDE, 0, (LPARAM)buffer);
                         return FALSE;
                     }

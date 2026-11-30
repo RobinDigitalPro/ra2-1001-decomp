@@ -27,7 +27,7 @@ class RGBClass { public:
 };
 class HSVClass {
 public:
-    RGBClass To_RGB() const;                // 0x4fe550
+    operator RGBClass () const;             // 0x4fe550 (m85 hsv.h)
     unsigned char Hue;
     unsigned char Saturation;
     unsigned char Value;
@@ -98,25 +98,25 @@ public:
 };
 
 // Loading screen resources (provisional names; module at 0x6e74e0..0x6e76c0).
-char const * Load_Screen_Title_Name(int width, int height, int side);   // 0x6e74e0
-char const * Load_Screen_Bar_Name(int width, int height, int side);     // 0x6e7500
-ConvertClass * Load_Screen_Title_Drawer();                              // 0x6e7530
-ConvertClass * Load_Screen_Image_Drawer();                              // 0x6e7550
-ConvertClass * Load_Screen_Bar_Drawer();                                // 0x6e7570
-void Load_Screen_Campaign_Init(int flag);                               // 0x6e7580
-ConvertClass * Load_Screen_MP_Drawer();                                 // 0x6e7690
-void Load_Screen_MP_Init();                                             // 0x6e76a0
-void Load_Screen_Campaign_Free();                                       // 0x6e75f0
-void Load_Screen_MP_Free();                                             // 0x6e76c0
+char const * Get_Title_Bar_File(int width, int height, int side);   // 0x6e74e0
+char const * Get_Splash_Bar_File(int width, int height, int side);     // 0x6e7500
+ConvertClass * __cdecl Get_Load_Screen_Drawer();                         // 0x6e7530 (m85 name; __cdecl)
+ConvertClass * __cdecl Get_Load_Screen_Side_Drawer();                    // 0x6e7550 (m85 name; __cdecl)
+ConvertClass * __cdecl Get_Splash_Bar_Drawer();                          // 0x6e7570 (m85 name; __cdecl)
+void Load_Loading_Screen_Palettes(int flag);                               // 0x6e7580
+ConvertClass * __cdecl Get_MP_Load_Drawer();                             // 0x6e7690 (m85 name; __cdecl)
+void Load_MP_Load_Palette();                                             // 0x6e76a0
+void Free_Loading_Screen_Palettes();                                       // 0x6e75f0
+void Free_MP_Load_Palette();                                             // 0x6e76c0
 
-// Player side information (object 0xa5e540; side index at +0x80). Provisional.
-class PlayerSideClass {
+// Loading screen progress object 0xa5e540 (side index at +0x80); m85 progress.h.
+class ProgressScreenClass {
 public:
     int Get_Side() const;                   // 0x616a30
     ColorScheme * Text_Scheme() const;      // 0x616a40
-    ColorScheme * Brief_Scheme() const;     // 0x616a70
+    ColorScheme * Bar_Scheme() const;       // 0x616a70
 };
-extern PlayerSideClass PlayerSide;          // 0xa5e540
+extern ProgressScreenClass Progress;        // 0xa5e540
 
 // Multiplayer player list (see MPSiegeTeam.cpp).
 struct NodeNameType {
@@ -304,9 +304,9 @@ void LoadProgressMgr::Init()
         }
     }
     if (Session.Type == 0) {
-        Load_Screen_Campaign_Init(!Scen->Field2239);
+        Load_Loading_Screen_Palettes(!Scen->Field2239);
     } else {
-        Load_Screen_MP_Init();
+        Load_MP_Load_Palette();
     }
 }
 
@@ -463,15 +463,15 @@ void LoadProgressMgr::Draw_It()
                 BriefText = StringTable::LoadString(Scen->BriefText, NULL, __FILE__, __LINE__);
             }
 
-            int side = PlayerSide.Get_Side();
-            char const * title = Load_Screen_Title_Name(VideoModeWidth, VideoModeHeight, side);
-            char const * bar = Load_Screen_Bar_Name(VideoModeWidth, VideoModeHeight, side);
+            int side = Progress.Get_Side();
+            char const * title = Get_Title_Bar_File(VideoModeWidth, VideoModeHeight, side);
+            char const * bar = Get_Splash_Bar_File(VideoModeWidth, VideoModeHeight, side);
             TitleShape = Load_Alloc_Data(title, TitleAllocated);
             BarShape = Load_Alloc_Data(bar, BarAllocated);
             ImageShape = Load_Alloc_Data(image, ImageAllocated);
-            ConvertClass * title_drawer = Load_Screen_Title_Drawer();
-            ConvertClass * image_drawer = Load_Screen_Image_Drawer();
-            ConvertClass * bar_drawer = Load_Screen_Bar_Drawer();
+            ConvertClass * title_drawer = Get_Load_Screen_Drawer();
+            ConvertClass * image_drawer = Get_Load_Screen_Side_Drawer();
+            ConvertClass * bar_drawer = Get_Splash_Bar_Drawer();
 
             Point2D xy(TitleRect.X, TitleRect.Y);
             if (TitleShape != NULL) {
@@ -490,7 +490,7 @@ void LoadProgressMgr::Draw_It()
 
             xy.X = TitleRect.X + 10;
             xy.Y = TitleRect.Y + 10;
-            ColorScheme * scheme = PlayerSide.Text_Scheme();
+            ColorScheme * scheme = Progress.Text_Scheme();
             if (BriefTitle != NULL) {
                 Fancy_Text_Print(BriefTitle, Surface, screen, xy, scheme, 0, 0x19);
             }
@@ -504,7 +504,7 @@ void LoadProgressMgr::Draw_It()
                 }
                 wchar_t text[2044];
                 wcscpy(text, BriefText);
-                RGBClass rgb = scheme->BaseColor.To_RGB();
+                RGBClass rgb = scheme->BaseColor.operator RGBClass();
                 unsigned color = RGB_To_Pixel(rgb);
                 int width = 0;
                 int height = 0;
@@ -540,12 +540,12 @@ void LoadProgressMgr::Draw_It()
         sprintf(filename, LoadScreenRussia, res);
     }
     ImageShape = Load_Alloc_Data(filename, ImageAllocated);
-    ConvertClass * drawer = Load_Screen_MP_Drawer();
+    ConvertClass * drawer = Get_MP_Load_Drawer();
     Point2D xy = Rect_XY(ImageRect);
     CC_Draw_Shape(Surface, drawer, ImageShape, 0, &xy, &screen, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
 
-    ColorScheme * brief_scheme = PlayerSide.Brief_Scheme();
-    RGBClass rgb = brief_scheme->BaseColor.To_RGB();
+    ColorScheme * brief_scheme = Progress.Bar_Scheme();
+    RGBClass rgb = brief_scheme->BaseColor.operator RGBClass();
     unsigned color = RGB_To_Pixel(rgb);
 
     wchar_t const * country = Country_Name(side);
@@ -650,8 +650,8 @@ void LoadProgressMgr::Free()
         delete BarShape;
     }
     BarShape = NULL;
-    Load_Screen_Campaign_Free();
-    Load_Screen_MP_Free();
+    Free_Loading_Screen_Palettes();
+    Free_MP_Load_Palette();
     if (LoadMix != NULL) {
         delete LoadMix;
         LoadMix = NULL;

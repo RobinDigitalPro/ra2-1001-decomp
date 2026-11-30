@@ -36,7 +36,7 @@ void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog
 
 // Returns the index of the first combo box item from 'start' on whose item data equals 'data',
 // or -1 (CB_GETCOUNT / CB_GETITEMDATA loop). Name provisional.
-int Find_Item_Data(HWND combo, int start, int data);    // 0x72b9d0
+int ComboBox_Find_Item_Data(HWND combo, unsigned start, long data);    // 0x72b9d0
 
 // Removes leading and trailing white space in place. Name provisional.
 char * strtrim(char * buffer);          // 0x6e41d0
@@ -538,7 +538,7 @@ void SerialSettingsDialogClass::Build_Port_List()
         if (strlen(Settings.ModemName)) {
             index = SendMessageA(item, CB_FINDSTRING_NARROW, -1, (LPARAM)Settings.ModemName);
             if (index == CB_ERR) {
-                index = Find_Item_Data(item, -1, PORT_CUSTOM);
+                index = ComboBox_Find_Item_Data(item, -1, PORT_CUSTOM);
                 if (index != -1) {
 #line 692
                     swprintf(buffer, L"%s %hs", StringTable::LoadString("TXT_CUSTOM", NULL, __FILE__, __LINE__), Settings.ModemName);
@@ -552,25 +552,25 @@ void SerialSettingsDialogClass::Build_Port_List()
         } else {
             switch (Settings.Port) {
                 case 0x3F8:
-                    index = Find_Item_Data(item, -1, 0);
+                    index = ComboBox_Find_Item_Data(item, -1, 0);
                     break;
 
                 case 0x2F8:
-                    index = Find_Item_Data(item, -1, 1);
+                    index = ComboBox_Find_Item_Data(item, -1, 1);
                     break;
 
                 case 0x3E8:
-                    index = Find_Item_Data(item, -1, 2);
+                    index = ComboBox_Find_Item_Data(item, -1, 2);
                     break;
 
                 case 0x2E8:
-                    index = Find_Item_Data(item, -1, 3);
+                    index = ComboBox_Find_Item_Data(item, -1, 3);
                     break;
 
                 default:
                 {
                     wchar_t custom[128];
-                    index = Find_Item_Data(item, -1, PORT_CUSTOM);
+                    index = ComboBox_Find_Item_Data(item, -1, PORT_CUSTOM);
                     if (index != -1) {
 #line 730
                         swprintf(custom, L"%s %x", StringTable::LoadString("TXT_CUSTOM", NULL, __FILE__, __LINE__), Settings.Port);
@@ -623,7 +623,7 @@ void SerialSettingsDialogClass::Build_Baud_List()
                 baud = 5;
                 break;
         }
-        int index = Find_Item_Data(item, -1, baud);
+        int index = ComboBox_Find_Item_Data(item, -1, baud);
         SendMessageA(item, CB_SETCURSEL, index, 0);
     }
 }
@@ -638,7 +638,7 @@ void SerialSettingsDialogClass::Build_Call_Wait_List()
             int index = SendMessageA(item, CB_ADDSTRING_WIDE, 0, (LPARAM)name);
             SendMessageA(item, CB_SETITEMDATA, index, i);
         }
-        int index = Find_Item_Data(item, -1, Settings.CallWaitStringIndex);
+        int index = ComboBox_Find_Item_Data(item, -1, Settings.CallWaitStringIndex);
         SendMessageA(item, CB_SETCURSEL, index, 0);
     }
 }
@@ -755,7 +755,7 @@ void SerialSettingsDialogClass::Port_Edit_Done()
             port = 0;
         }
 found:
-        int index = Find_Item_Data(combo, -1, port);
+        int index = ComboBox_Find_Item_Data(combo, -1, port);
         SendMessageA(combo, CB_SETCURSEL, index, 0);
     }
 }
@@ -780,7 +780,7 @@ void SerialSettingsDialogClass::Set_Custom_Item(int id, int data, char * text)
 
     HWND item = GetDlgItem(Dialog, id);
     if (item) {
-        int index = Find_Item_Data(item, -1, data);
+        int index = ComboBox_Find_Item_Data(item, -1, data);
         SendMessageA(item, CB_GETLBTEXT_NARROW, index, (LPARAM)buffer);
         char * old = strchr(buffer, '-');
         if (old) {

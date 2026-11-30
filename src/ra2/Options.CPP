@@ -17,14 +17,14 @@
 void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Sound stream/channel record; 0x407080 sets its volume field (+0x08) and marks it changed.
-struct AudioAttribs;
-void Set_Channel_Volume(AudioAttribs * channel, int volume);   // 0x407080 (name provisional)
+struct AudioLevel { unsigned flags; int level; int newLevel; int change; unsigned duration; unsigned lastTime; }; struct AudioAttribs { AudioLevel VolumeLevel; };   // m85 audlevel.h / audattr.h (VolumeLevel at +0x00)
+void AudioLevelSet(AudioLevel * level, int newLevel);   // 0x407080 (m85 audlevel.h)
 extern AudioAttribs * AudioVoiceAttribs;       // 0x819790 (name provisional)
 extern AudioAttribs * AudioScoreAttribs;       // 0x819794 (name provisional)
 extern AudioAttribs * AudioSoundAttribs;       // 0x819798 (name provisional)
 
 void Set_Speech_Volume(int volume);             // 0x70aab0, clamps to 255 (name provisional)
-int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names provisional)
+struct AudioController; class VocClass { public: static void * PlayGlobal(int voc, float volume, int panning, AudioController * controller = 0); };   // 0x708970 (m85 voc.h)
 
 // Music.
 class ThemeClass {
@@ -319,8 +319,8 @@ extern IndexClass<int, CommandClass const *> HotkeyIndex;  // 0x81a6c0, key numb
 
 bool Can_Assign_Hotkey(CommandClass const * command, int key);  // 0x480dc0 (name provisional)
 bool Can_Remap_Key(int key);            // 0x480de0 (name provisional)
-void Load_Hotkeys();                    // 0x5187b0, reads KEYBOARD.INI (name provisional)
-void Hotkey_Name(WORD hotkey, wchar_t * buffer);    // 0x5f4410, readable key name (name provisional)
+bool Init_Hotkeys();                    // 0x5187b0, reads KEYBOARD.INI (m85 name)
+namespace OwnerDraw { void Hotkey_Text(WORD hotkey, wchar_t * buffer); }   // 0x5f4410, readable key name (m85 ownrdraw.h)
 
 // INI database (see Restate.cpp). The methods are declared on CCINIClass as in CCINI.H and
 // Restate.cpp; in the Westwood design most of them belong to the INIClass base. Names provisional.
@@ -384,10 +384,10 @@ extern int SessionIsBridge;                     // 0xa2792c  (Session + 0x2364)
 extern IPXAddressClass SessionBridgeNet;        // 0xa27930  (Session + 0x2368)
 
 // The display object at 0x81a820 (MouseClass); 0x671200 is an empty method in this build.
-class MouseClass {
+class SidebarClass {
 public:
-    void Set_Cameo_Text(bool on);               // 0x671200 (name provisional)
-};
+    void Set_Cameo_Text(bool on);               // 0x671200 (m85 sidebar.h)
+}; class MouseClass : public SidebarClass { };
 extern MouseClass Map;                          // 0x81a820
 
 void Set_Action_Lines(bool on);                 // 0x6ccf30, stores into 0x7e09a0 (name provisional)
@@ -560,9 +560,9 @@ void OptionsClass::Set_Repeat(bool on)
 void OptionsClass::Set_Score_Volume(float volume, bool feedback)
 {
     ScoreVolume = (volume < 1.0) ? volume : 1.0;
-    Set_Channel_Volume(AudioScoreAttribs, ScoreVolume * 16384.0f);
+    AudioLevelSet(&AudioScoreAttribs->VolumeLevel, ScoreVolume * 16384.0f);
     if (feedback && !Theme.Still_Playing()) {
-        Play_Sound(Rule->OptionsTestSound, ScoreVolume, 0x2000, 0);
+        VocClass::PlayGlobal(Rule->OptionsTestSound, ScoreVolume, 0x2000);
     }
     DebugString("ScoreVolume = %f\n", ScoreVolume);
 }
@@ -570,9 +570,9 @@ void OptionsClass::Set_Score_Volume(float volume, bool feedback)
 void OptionsClass::Set_Sound_Volume(float volume, bool feedback)
 {
     SoundVolume = (volume < 1.0) ? volume : 1.0;
-    Set_Channel_Volume(AudioSoundAttribs, SoundVolume * 16384.0f);
+    AudioLevelSet(&AudioSoundAttribs->VolumeLevel, SoundVolume * 16384.0f);
     if (feedback) {
-        Play_Sound(Rule->OptionsTestSound, 1.0f, 0x2000, 0);
+        VocClass::PlayGlobal(Rule->OptionsTestSound, 1.0f, 0x2000);
     }
     DebugString("SoundVolume = %f\n", SoundVolume);
 }
@@ -581,9 +581,9 @@ void OptionsClass::Set_Voice_Volume(float volume, bool feedback)
 {
     VoiceVolume = (volume < 1.0) ? volume : 1.0;
     Set_Speech_Volume(VoiceVolume * 255.0);
-    Set_Channel_Volume(AudioVoiceAttribs, VoiceVolume * 16384.0f);
+    AudioLevelSet(&AudioVoiceAttribs->VolumeLevel, VoiceVolume * 16384.0f);
     if (feedback) {
-        Play_Sound(Rule->OptionsTestSound, VoiceVolume, 0x2000, 0);
+        VocClass::PlayGlobal(Rule->OptionsTestSound, VoiceVolume, 0x2000);
     }
     DebugString("VoiceVolume = %f\n", VoiceVolume);
 }
@@ -863,7 +863,7 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
             }
 
             HWND current = GetDlgItem(dialog, IDC_KEY_CURRENT);
-            Hotkey_Name(Key_To_Hotkey(key), buffer);
+            OwnerDraw::Hotkey_Text(Key_To_Hotkey(key), buffer);
             SendMessageA(current, WM_SET_TEXT_WIDE, 0, (LPARAM)buffer);
             HWND hotkey = GetDlgItem(dialog, IDC_KEY_HOTKEY);
             SendMessageA(hotkey, HKM_SETHOTKEY, 0, 0);
@@ -959,7 +959,7 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 
                 case IDCANCEL:
                     if (HIWORD(wparam) == BN_CLICKED) {
-                        Load_Hotkeys();
+                        Init_Hotkeys();
                         *retval = 2;
                         return TRUE;
                     }
@@ -1003,7 +1003,7 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
                         DebugString("Deleting users KEYBOARD.INI\n");
                         CCFileClass file("KEYBOARD.INI");
                         file.Delete();
-                        Load_Hotkeys();
+                        Init_Hotkeys();
                         SendMessageA(dialog, WM_KEY_FILL_CATEGORIES, 0, 0);
                         return TRUE;
                     }

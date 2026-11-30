@@ -141,7 +141,7 @@ class GraphicMenu {
 public:
     virtual ~GraphicMenu();
     static GraphicMenu * Load(Wstring const & ini, Wstring const & section);   // 0x4dd8f0
-    int Run();                                                                                  // 0x4de070
+    int Presentation();                                                                         // 0x4de070 (m85 name)
 };
 
 // Settings object (0xa28758); only the screen size fields are named.
@@ -156,17 +156,17 @@ extern OptionsClass Options;
 
 extern int WDTPlayingSoviet;            // 0xa256ec (Session + 0x124; name provisional)
 extern int WDTUnknownB100A4;            // 0xb100a4
-
+class MapSeedClass { public: void Fixup_WDT_Settings(); };   // 0x5759b0 (m85 mapgen.h)
 class MapGeneratorClass {
 public:
-    void Func_5759B0();                 // 0x5759b0
+    MapSeedClass SeedData;              // +0x00 (m85 mapgen.h)
 };
 extern MapGeneratorClass RandomMapGen;   // 0xa57980
 
 typedef bool (*MessageCallback)();
 int Message_Box(wchar_t const * text, int buttons, MessageCallback callback, bool flag);   // 0x5bdd70 (6 = yes)
 bool WOL_Wait_Callback();                     // 0x732a40 (see CampScor.cpp), used as a message box callback
-bool Set_Resolution(int width, int height);   // 0x540f00
+bool Test_Display_Mode_Dialog(int width, int height);   // 0x540f00
 class Surface; void Darken_Surface(Surface * surface, bool flag);        // 0x514f50 (m85 init.cpp)
 void Play_Movie(char const * name, int theme, bool a, bool b, bool c, bool d);   // 0x59d0c0
 bool Func_740520();                     // 0x740520
@@ -229,7 +229,7 @@ public:
     rc_ptr_base(ReferenceCounted * pointer);     // 0x230a90
     rc_ptr_base(rc_ptr_base const & other);      // 0x230b00
     virtual ~rc_ptr_base();                      // 0x230ab0 (deleting 0x230b20)
-    void Set(ReferenceCounted * pointer);        // 0x230ad0
+    void Assign(void * pointer);              // 0x230ad0
 protected:
     ReferenceCounted * Pointer;
 };
@@ -238,10 +238,10 @@ template<class T>
 class rc_ptr : public rc_ptr_base {
 public:
     rc_ptr() {}
-    rc_ptr(T * pointer) { Set(pointer); }
-    rc_ptr(rc_ptr<T> const & other) { Set(other.Pointer); }
+    rc_ptr(T * pointer) { Assign(pointer); }
+    rc_ptr(rc_ptr<T> const & other) { Assign(other.Pointer); }
     virtual ~rc_ptr() {}
-    rc_ptr<T> & operator = (rc_ptr<T> const & other) { Set(other.Pointer); return *this; }
+    rc_ptr<T> & operator = (rc_ptr<T> const & other) { Assign(other.Pointer); return *this; }
     T * Get() const { return (T *)Pointer; }
     T * operator -> () const { return (T *)Pointer; }
     bool operator == (rc_ptr<T> const & other) const { return Pointer == other.Pointer; }
@@ -288,9 +288,9 @@ typedef VectorCursor<rc_ptr<Conflict>, DynamicVectorClass<rc_ptr<Conflict> > > C
 class Campaign : public ReferenceCounted {
 public:
     static rc_ptr<Campaign> Create(Wstring const & name, rc_ptr<CampaignProperties> const & properties);   // 0x71aaa0
-    bool Is_Finished();                 // 0x71af10
+    bool Is_Different_Cycle() const;    // 0x71af10 (m85 name)
     ConflictCursor Find_Conflict(int id);   // 0x71b2f0
-    void Set_Side(int side);            // 0x71b380
+    void Set_Faction(int side);            // 0x71b380
     // +18: DynamicVectorClass<rc_ptr<Conflict> > Conflicts (read by Find_Conflict)
 };
 
@@ -538,7 +538,7 @@ int WorldDominationTour::Theater_Choice(int side)
         return 0;
     }
 
-    int choice = menu->Run();
+    int choice = menu->Presentation();
     delete menu;
     switch (choice) {
         case 1:
@@ -567,7 +567,7 @@ int WorldDominationTour::Main(bool resume)
         if (Message_Box(text.get(), 4, WOL_Wait_Callback, true) != 6) {
             return 0;
         }
-        if (!Set_Resolution(640, 480)) {
+        if (!Test_Display_Mode_Dialog(640, 480)) {
             return 0;
         }
         Options.ScreenWidth = 640;
@@ -630,17 +630,17 @@ int WorldDominationTour::Main(bool resume)
                 if (campaign.Get() == NULL) {
                     return 0;
                 }
-                campaign->Set_Side(CurrentSide);
-                if (campaign->Is_Finished()) {
+                campaign->Set_Faction(CurrentSide);
+                if (campaign->Is_Different_Cycle()) {
                     rc_ptr<Campaign> campaign2 = CurrentCampaign2;
-                    if (campaign2.Get() != NULL && !campaign2->Is_Finished()) {
+                    if (campaign2.Get() != NULL && !campaign2->Is_Different_Cycle()) {
                         Func_724B40(campaign2, CurrentTheater);
                     }
                 }
                 WDTPlayingSoviet = (CurrentSide == 3);
                 if (Func_724B80(campaign, CurrentTheater)) {
                     WDTUnknownB100A4 = 0;
-                    RandomMapGen.Func_5759B0();
+                    RandomMapGen.SeedData.Fixup_WDT_Settings();
                     state = 5;
                 } else {
                     state = 1;

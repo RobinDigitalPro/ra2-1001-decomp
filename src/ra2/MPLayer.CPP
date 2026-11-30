@@ -111,7 +111,7 @@ struct NodeNameType {
 };
 
 int OK_Cancel_Box(wchar_t const * message);
-void Delete_All(DynamicVectorClass<NodeNameType *> & vector);
+void Clear_Vector(DynamicVectorClass<NodeNameType *> * vector);
 
 // ---- end of local declarations ----
 
@@ -136,13 +136,13 @@ int OK_Cancel_Box(wchar_t const * message)
     return WWMessageBox().Process(message, StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__)) == 0;
 }
 
-// 0x5a4070: deletes every element, then clears the vector (virtual Clear).
-void Delete_All(DynamicVectorClass<NodeNameType *> & vector)
+// 0x5a4070: deletes every element, then clears the vector (virtual Clear); Westwood RA1 name and pointer form (m85 mplayer.h).
+void Clear_Vector(DynamicVectorClass<NodeNameType *> * vector)
 {
-    for (int index = 0; index < vector.ActiveCount; index++) {
-        delete vector[index];
+    for (int index = 0; index < vector->ActiveCount; index++) {
+        delete (*vector)[index];
     }
-    vector.Clear();
+    vector->Clear();
 }
 
 MultiplayerManBattle::MultiplayerManBattle(WideWstring const & name, WideWstring const & description,

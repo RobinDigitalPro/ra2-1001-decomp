@@ -145,7 +145,7 @@ public:
 // RTTI .?AVShapeButtonClass@@ (vtable 0x78b6a0, 35 slots); 0x60 bytes, layout not reconstructed.
 class ShapeButtonClass : public ToggleClass {
 public:
-    ShapeButtonClass(unsigned id, void const * shapes, int x, int y, int a5 = 0, int a6 = 0, int a7 = 0);  // 0x66a9e0
+    ShapeButtonClass(unsigned id, void const * shapes, int x, int y, int a5 = 0, int a6 = 0, bool a7 = false);  // 0x66a9e0
     char ShapeButtonData[0x24];                 // +0x3c
 };
 

@@ -54,11 +54,11 @@ public:
 };
 extern ScenarioClass * Scen;                // 0xa255c0
 
-void __fastcall Score_Screen_Prepare(int flag);                               // 0x6e7700 (provisional)
-void __fastcall Score_Screen_Finish(void);                                    // 0x6e7740 (provisional)
+void __fastcall Load_Score_Art(int flag);                                     // 0x6e7700 (m85 name)
+void __cdecl Free_Score_Art(void);                                            // 0x6e7740 (m85 name; __cdecl)
 void __fastcall Draw_Score_Screen(Surface * surface, RectangleStruct const & rect);   // 0x6e8be0 (provisional)
 void __fastcall Show_Surface(bool flag, Surface * surface, int unused);       // 0x4e0320
-int __fastcall Do_Modal_Dialog(int resource_id, int (__stdcall * proc)(HWND, UINT, UINT, LONG), LONG param);   // 0x5e2e40
+int __fastcall Dialog_Box(int resource_id, int (__stdcall * proc)(HWND, UINT, UINT, LONG), bool flag);   // 0x5e2e40 (m85 ownrdraw.h)
 int __stdcall STL_Score_Dialog_Proc(HWND window, UINT message, UINT wparam, LONG lparam);   // 0x68fe70
 
 class STLScoreScreen {
@@ -73,14 +73,14 @@ STLScoreScreen::STLScoreScreen(void)       // 0x68fce0
 
 void STLScoreScreen::Present(void)          // 0x68fcf0
 {
-    Score_Screen_Prepare(!Scen->Field2239);
+    Load_Score_Art(!Scen->Field2239);
     RectangleStruct rect(0, 0, VideoModeWidth, VideoModeHeight);
     Draw_Score_Screen(HiddenSurface, rect);
     Show_Surface(true, HiddenSurface, false);
-    Do_Modal_Dialog(0x103, STL_Score_Dialog_Proc, 0);
+    Dialog_Box(0x103, STL_Score_Dialog_Proc, false);
     Draw_Score_Screen(HiddenSurface, rect);
     Show_Surface(true, HiddenSurface, false);
-    Score_Screen_Finish();
+    Free_Score_Art();
 }
 
 void __fastcall STL_Score_Format_Time(HWND dialog, int id, int seconds)   // 0x68fd90

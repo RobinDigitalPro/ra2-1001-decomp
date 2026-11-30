@@ -357,11 +357,11 @@ enum NetCommandType {                           // provisional names
 class IPXManagerClass {
 public:
     int Init();                                 // 0x523fb0
-    void Set_Timing(unsigned long retrydelta, unsigned long maxretries, unsigned long timeout, bool flag);   // 0x524160 (names provisional)
-    void Set_Timing_524210(unsigned long a, unsigned long b, unsigned long c);   // 0x524210 (meaning unknown)
-    int Service();                              // 0x524890
+    virtual void Set_Timing(unsigned int retrydelta, unsigned int maxretries, unsigned int timeout, bool global);   // 0x524160 (m85 ipxmgr.h)
+    virtual void Set_External_Timing(unsigned int retrydelta, unsigned int maxretries, unsigned int timeout);   // 0x524210 (m85 ipxmgr.h)
+    virtual int Service();                      // 0x524890 (virtual: m85 ipxmgr.h)
     virtual int Global_Num_Send();                      // 0x524ce0 (virtual: m85 ipxmgr.cpp)
-    unsigned long Global_Response_Time();       // 0x524ed0 (name provisional)
+    unsigned int Global_Response_Time();        // 0x524ed0
     int Send_Global_Message(void * buf, int buflen, int ack_req, IPXAddressClass * address);   // 0x524560
     void Set_Bridge(NetNumType bridge);         // 0x5259d0
 };
@@ -488,7 +488,7 @@ extern MultiplayerGameMode * SessionGameMode;   // 0xa255cc  (Session + 0x4)
 
 extern bool Flag_A28944;                        // 0xa28944 (meaning unknown, see Restate.cpp)
 unsigned long Compute_Name_CRC(wchar_t * name); // 0x5b6c30 (NetDlg.CPP)
-void Delete_All(DynamicVectorClass<NodeNameType *> & vector);   // 0x5a4070 (MPLayer.CPP)
+void Clear_Vector(DynamicVectorClass<NodeNameType *> * vector);   // 0x5a4070 (MPLayer.CPP)
 
 // Message box with an inline constructor that stores the caption (see NullDlg.CPP).
 class WWMessageBox {
@@ -508,29 +508,29 @@ extern ScenarioClass * Scen;                    // 0xa255c0
 
 bool Is_Scenario_Available(char const * filename, int crc, char const * name, bool random, int unknown);  // 0x663180 (provisional)
 bool Get_File_From_Host(char * filename, int flag, bool unknown);           // 0x661e50 (name from a debug string)
-void Options_Func_5BE090(HWND dialog, int value);   // 0x5be090 (meaning unknown)
+void Fill_Options_Dialog(HWND dialog, int value);   // 0x5be090 (meaning unknown)
 
 extern wchar_t NullWString[];                   // 0x82208c (.bss), shared empty wide string (name provisional)
 // Dialog helpers used by the join dialog (see Skirmish.cpp, GDlgSupp.cpp, CampScor.cpp).
-int Player_Side_ID(int slot);                           // 0x4d0d70
-int Player_Side_Slot(int id);                           // 0x4d0dd0
+int Player_Side_Combo_ID(int slot);                           // 0x4d0d70
+int Side_Combo_Player(int id);                           // 0x4d0dd0
 wchar_t const * Side_Name(int side);                    // 0x4d0e40
 void Fill_All_Side_Lists(HWND dialog);                  // 0x4d1030
 void Select_Player_Side(HWND dialog, int slot);         // 0x4d10b0
-int Get_Side_Data(HWND dialog, int id, int index);      // 0x4d14f0
-int Player_Color_ID(int slot);                          // 0x4d1530
-int Player_Color_Slot(int id);                          // 0x4d1590
+int Side_Combo_Data(HWND dialog, int id, int index);      // 0x4d14f0
+int Player_Color_Combo_ID(int slot);                          // 0x4d1530
+int Color_Combo_Player(int id);                          // 0x4d1590
 wchar_t const * Color_Name(int color);                  // 0x4d1600
 void Init_Player_Colors();                              // 0x4d1700
 void Fill_All_Color_Lists(HWND dialog);                 // 0x4d1a80
 void Select_Player_Color(HWND dialog, int slot);        // 0x4d1b00
-int Get_Color_Data(HWND dialog, int id, int index);     // 0x4d1fd0
+int Color_Combo_Data(HWND dialog, int id, int index);     // 0x4d1fd0
 void Dialog_On_WM_DRAWITEM(LPARAM lparam);                        // 0x5f6060 (provisional, WM_DRAWITEM)
 void Dialog_On_WM_PAINT(HWND dialog);                          // 0x5f6b50 (provisional, WM_PAINT)
 void Slide_Pending_Dialog(HWND dialog);                          // 0x5de390 (provisional, WM_PAINT)
 void Func_5E0A50(HWND dialog);                          // 0x5e0a50 (provisional, message 0x4ec)
 char const * Control_Help_Label(HWND dialog, HWND control);  // 0x5da760 (provisional)
-bool Is_Scenario_Valid(int index);                      // 0x5c1bd0
+bool Set_Scenario_Info_From_Index(int index);                      // 0x5c1bd0
 
 // Tool tip text request sent to a dialog with message 0x4e9 (lparam); see Skirmish.cpp.
 struct ControlTipType {
@@ -543,7 +543,7 @@ struct ControlTipType {
 class MapPreviewClass {
 public:
     ~MapPreviewClass();                            // 0x615020
-    void Draw(HWND dialog);                     // 0x615040
+    void Blit_Preview(HWND window);             // 0x615040
     void * Data;
 };
 extern MapPreviewClass * MultiplayerMapPreview;                  // 0xa5a860
@@ -555,45 +555,45 @@ struct Point2DStruct {
     Point2DStruct(int x, int y) : X(x), Y(y) {}
 };
 
-// Object at 0xa5e540 (class not bound); see SendFile.CPP.
-class Object_A5E540 {
+// Progress screen object 0xa5e540 (m85 progress.h); see SendFile.CPP.
+class ProgressScreenClass {
 public:
-    void Func_617BE0(Point2DStruct point = Point2DStruct(-1, -1));              // 0x617be0
-    bool Func_617F70();                         // 0x617f70 (meaning unknown)
-    void Func_617F80();                         // 0x617f80 (meaning unknown)
+    void Display_Progress(Point2DStruct point = Point2DStruct(-1, -1));         // 0x617be0
+    bool Has_Dialog();                          // 0x617f70
+    void Clear_Dialog();                        // 0x617f80
 };
-extern Object_A5E540 ObjectA5E540;              // 0xa5e540
+extern ProgressScreenClass Progress;            // 0xa5e540
 
 // Join dialog helpers in netshare.cpp (names provisional).
-WideWstring Chat_Edit_Text(HWND edit);      // 0x5c5850, result unused here
-void Send_Lobby_Command(char * command);        // 0x5be7a0
-void Send_Player_Command(char const * name, char const * command);   // 0x5be8d0
-int Join_Func_5C3120(int id);                   // 0x5c3120
+WideWstring Limit_Name_Text(HWND edit);      // 0x5c5850, result unused here
+void Send_Public_Game_Options(char const * text);   // 0x5be7a0 (m85 name)
+void Send_Private_Game_Options(char const * name, char const * command);   // 0x5be8d0
+int Control_Slot(int id);                   // 0x5c3120
 wchar_t const * Slot_Node_Name(NodeNameType * node);    // 0x5c3190 (src/ra2/netshare.cpp)
-int Join_Func_5C32D0(HWND dialog, int id, int index);   // 0x5c32d0
-void Join_Func_5C3310(HWND dialog, int side);   // 0x5c3310
-void Join_Func_5C3360(HWND dialog, int color);  // 0x5c3360
-void Join_Func_5C35B0(HWND dialog, int value);  // 0x5c35b0
+int Get_Combo_Data(HWND dialog, int id, int index);   // 0x5c32d0
+void Slot_Side_Changed(HWND dialog, int side);   // 0x5c3310
+void Slot_Color_Changed(HWND dialog, int color);  // 0x5c3360
+void Lock_Slot_Controls(HWND dialog, int value);  // 0x5c35b0
 
 extern int DefaultColorRGB;                     // 0x79233c (.data, 0x40ffff; name provisional)
 extern int ChatRecipientsAll;                   // 0x792324 (.data, 0xf0f0; meaning provisional)
 void Func_5D75D0(LPARAM lparam, bool flag);     // 0x5d75d0 (provisional, message 0x4db)
 
 // Host dialog helpers (names from other files' claims where known; others provisional).
-void Prepare_Map_Selection(HWND dialog);        // 0x5de430
+namespace OwnerDraw { bool WS_Save_Dialog_Values(HWND dialog); }   // 0x5de430 (m85 ownrdraw.h)
 int Map_Selection_Dialog(HWND parent);          // 0x5c09f0
 void Update_Network_Dialog_Preview(HWND dialog);               // 0x5c15d0
 void Show_Game_Mode_Name(HWND dialog, MultiplayerGameMode * mode);   // 0x5bdf90
 void Show_Scenario_Name(HWND dialog);           // 0x5bdff0
-bool Host_Func_5C2560();                        // 0x5c2560
-void Host_Func_5C3740(HWND dialog);             // 0x5c3740
-bool Host_Func_5C41A0(HWND dialog);             // 0x5c41a0
-void Host_Func_5C4940(HWND dialog, int oldscenario, int scenario);   // 0x5c4940
+bool Is_Host();                        // 0x5c2560
+void Update_Slot_Icons(HWND dialog);             // 0x5c3740
+bool Clear_AI_Slots(HWND dialog);             // 0x5c41a0
+void Scenario_Changed(HWND dialog, int oldscenario, int scenario);   // 0x5c4940
 void Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int mode);     // 0x5c4d30 (src/ra2/netshare.cpp)
-void Host_Func_5C5140(HWND dialog);             // 0x5c5140
+void Load_Random_Map_Preview(HWND dialog);             // 0x5c5140
 void Host_Func_5C51D0(HWND dialog, void * data);    // 0x5c51d0
 void Host_Func_5C5350(HWND dialog, void * data);    // 0x5c5350
-void Host_Func_72BC20(HWND dialog);             // 0x72bc20
+void Center_Window_Within_Window(HWND dialog);             // 0x72bc20
 extern bool RandomMapIdle;                      // 0x7d11a0 (.data, initial true; see ModemHst.cpp)
 extern HWND MainWindow;                         // 0xb0de50
 
@@ -622,20 +622,20 @@ void Build_Player_Text(wchar_t * buffer);       // 0x5c2b20
 int Lobby_Func_5C4C60(HWND dialog, int value);  // 0x5c4c60
 void Lobby_Add_Message(int color, wchar_t const * text, ...);   // 0x5bd810
 void Net_Func_5C25A0();                         // 0x5c25a0
-void Net_Func_5C28C0();                         // 0x5c28c0
+void Clear_Slot_Lists();                         // 0x5c28c0
 void Net_Func_5C28E0();                         // 0x5c28e0
-void Net_Func_5C27C0();                         // 0x5c27c0
-void Net_Func_5C2860();                         // 0x5c2860
-void Net_Func_5BE350(bool a, bool b);           // 0x5be350
+void Free_Slot_Nodes();                         // 0x5c27c0
+void Fill_Slots();                         // 0x5c2860
+void Send_Lobby_Options(bool a, bool b);           // 0x5be350
 
-void Join_Func_5C5930(HWND dialog, bool flag);  // 0x5c5930
+void Enable_Host_Controls(HWND dialog, bool flag);  // 0x5c5930
 
 extern int SelectedGame;                        // 0xa59a10 (this file's .bss, name provisional)
 
-void Update_Player_List(bool flag);             // 0x5b6fb0, defined below
+void Net2DisplayUsersFull(bool flag);             // 0x5b6fb0, defined below
 void Update_Game_List();                        // 0x5b7960, defined below
 void Send_Chat_Message(HWND dialog, int color, int id);   // 0x5ba060, defined below
-void Net_Service();                             // 0x5bb510, defined below
+void Get_Join_Responses();                             // 0x5bb510, defined below
 int Player_Accept_State(char const * name);     // 0x5b7e20, defined below
 void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init);   // 0x5bae80, defined below
 
@@ -647,7 +647,7 @@ bool AllowGameSelect = true;                    // 0x7d0db0 (.data; name provisi
 bool Net_Service_Callback()
 {
     Call_Back();
-    Net_Service();
+    Get_Join_Responses();
     return false;
 }
 
@@ -671,10 +671,10 @@ void Send_Chat_Announce()
 // 0x5b6fa0
 void Refresh_Player_List()
 {
-    Update_Player_List(false);
+    Net2DisplayUsersFull(false);
 }
 
-// 0x5b6fb0 Update_Player_List(bool) is not reconstructed yet (it inlines a hash table template
+// 0x5b6fb0 Net2DisplayUsersFull(bool) is not reconstructed yet (it inlines a hash table template
 // that builds the owner-draw player list; see the claims file).
 
 // 0x5b75c0
@@ -697,7 +697,7 @@ int Host_Func_5B7610(int value)
 // 0x5b76a0
 void Shutdown_Network_5B76A0()   // provisional name; Shutdown_Network is 0x5b6730 (NetDlg.CPP), called by Emergency_Exit/Prog_End
 {
-    Net_Func_5C27C0();
+    Free_Slot_Nodes();
     Session.GameName[0] = 0;
     if (PacketTransport != NULL) {
         delete PacketTransport;
@@ -716,7 +716,7 @@ void Check_Timeouts()
                 Session.Games.Delete(Session.Games[i]);
                 Update_Game_List();
                 if (i <= SelectedGame) {
-                    Update_Player_List(false);
+                    Net2DisplayUsersFull(false);
                     Send_Join_Queries(0, 1, 0, 0);
                 }
             }
@@ -730,7 +730,7 @@ void Check_Timeouts()
         if (TickCount.Value() - Session.Chat[j]->Chat.LastTime > 360) {
             delete Session.Chat[j];
             Session.Chat.Delete(Session.Chat[j]);
-            Update_Player_List(false);
+            Net2DisplayUsersFull(false);
         } else if (TickCount.Value() - Session.Chat[j]->Chat.LastTime > 300 && !Session.Chat[j]->Chat.LastChance) {
             GlobalPacketType packet;
             memset(&packet, 0, sizeof(packet));
@@ -826,7 +826,7 @@ void Set_Player_Accept(char const * name, int state)
         name = Session.Handle;
         if (!state) {
             HWND dialog = WS_Find_Dialog(DLG_LAN_JOIN);
-            Join_Func_5C5930(dialog, true);
+            Enable_Host_Controls(dialog, true);
         }
     }
 
@@ -844,7 +844,7 @@ void Set_Player_Accept(char const * name, int state)
     if (index != -1) {
         Session.Players[index]->AcceptState = state;
     }
-    Update_Player_List(false);
+    Net2DisplayUsersFull(false);
 }
 
 // 0x5b7e20
@@ -900,7 +900,7 @@ int Set_Player_Side_Color(char const * name, int side, int color)
     if (Session.Slots[index]->Get_Color() != color) {
         node->Set_Color(color);
     }
-    Update_Player_List(false);
+    Net2DisplayUsersFull(false);
     return changed;
 }
 
@@ -1002,7 +1002,7 @@ bool Guest_Start_Game()
         resp = 20;
     }
     Ipx.Set_Timing(resp, -1, (resp * 8 < 120) ? 120 : resp * 8, true);
-    Ipx.Set_Timing_524210(60, -1, 600);
+    Ipx.Set_External_Timing(60, -1, 600);
     return true;
 }
 
@@ -1045,14 +1045,14 @@ BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM
                         if (strcmp(Wide_To_Narrow(name), Session.Handle) != 0) {
                             strcpy(Session.Handle, Wide_To_Narrow(name));
                             Send_Join_Queries(0, 0, 1, 0);
-                            Update_Player_List(false);
+                            Net2DisplayUsersFull(false);
                             return FALSE;
                         }
                     }
                     break;
 
                 case 0x540:
-                    Chat_Edit_Text((HWND)lparam);
+                    Limit_Name_Text((HWND)lparam);
                     if (HIWORD(wparam) == 0x501) {
                         Send_Chat_Message(dialog, DefaultColorRGB, ChatRecipientsAll);
                         return FALSE;
@@ -1068,11 +1068,11 @@ BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM
                             wcscpy(Session.GameName, Session.Games[sel]->Name);
                         }
                         if (HIWORD(wparam) == LBN_SELCHANGE) {
-                            Delete_All(Session.Players);
+                            Clear_Vector(&Session.Players);
                             if (oldgame != SelectedGame) {
                                 Send_Join_Queries(1, 1, 1, 0);
                             }
-                            Update_Player_List(false);
+                            Net2DisplayUsersFull(false);
                             return FALSE;
                         }
                         if (HIWORD(wparam) == LBN_DBLCLK) {
@@ -1148,9 +1148,9 @@ BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM
             Session.ScenarioName[0] = 0;
             Session.UniqueID = Session.Color;
             Session.Field120 = Session.ColorPref;
-            Delete_All(Session.Games);
-            Delete_All(Session.Players);
-            Delete_All(Session.Chat);
+            Clear_Vector(&Session.Games);
+            Clear_Vector(&Session.Players);
+            Clear_Vector(&Session.Chat);
 
             NodeNameType * node = new NodeNameType;
             wcscpy(node->Name, Narrow_To_Wide(Session.Handle));
@@ -1167,7 +1167,7 @@ BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM
 
             Send_Join_Queries(1, 0, 1, 1);
             Update_Game_List();
-            Update_Player_List(false);
+            Net2DisplayUsersFull(false);
             Dialog_On_WM_PAINT(dialog);
             SetFocus(GetDlgItem(dialog, 0x540));
             break;
@@ -1259,18 +1259,18 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
         case WM_PAINT:
             Dialog_On_WM_PAINT(dialog);
             if (MultiplayerMapPreview != NULL) {
-                MultiplayerMapPreview->Draw(dialog);
+                MultiplayerMapPreview->Blit_Preview(dialog);
             }
-            if (ObjectA5E540.Func_617F70()) {
-                ObjectA5E540.Func_617BE0();
+            if (Progress.Has_Dialog()) {
+                Progress.Display_Progress();
             }
             Slide_Pending_Dialog(dialog);
             ValidateRect(dialog, NULL);
             return FALSE;
 
         case WM_DESTROY:
-            if (ObjectA5E540.Func_617F70()) {
-                ObjectA5E540.Func_617F80();
+            if (Progress.Has_Dialog()) {
+                Progress.Clear_Dialog();
                 return FALSE;
             }
             break;
@@ -1281,8 +1281,8 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
             switch (id) {
                 case 0x411: case 0x412: case 0x413: case 0x414:
                 case 0x415: case 0x416: case 0x417: case 0x418:
-                    if (HIWORD(wparam) == CBN_SELCHANGE && !OptionsLocked && Host_Func_5C2560()) {
-                        int value = Join_Func_5C32D0(dialog, id, -1);
+                    if (HIWORD(wparam) == CBN_SELCHANGE && !OptionsLocked && Is_Host()) {
+                        int value = Get_Combo_Data(dialog, id, -1);
                         Set_Slot_Node(dialog, id, (NodeNameType *)value, 2);
                         return FALSE;
                     }
@@ -1308,7 +1308,7 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                     return FALSE;
 
                 case 0x540:
-                    Chat_Edit_Text((HWND)lparam);
+                    Limit_Name_Text((HWND)lparam);
                     if (HIWORD(wparam) == 0x501) {
                         Send_Chat_Message(dialog, DefaultColorRGB, ChatRecipientsAll);
                         return FALSE;
@@ -1319,31 +1319,31 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                     if (!OptionsLocked) {
                         int oldscenario = Session.ScenarioIdx;
                         bool oldmode = !SessionGameMode || SessionGameMode->Slot_12();
-                        Prepare_Map_Selection(dialog);
+                        OwnerDraw::WS_Save_Dialog_Values(dialog);
                         ShowWindow(dialog, SW_HIDE);
                         RandomMapIdle = false;
                         if (Map_Selection_Dialog(MainWindow) == 2) {
                             Session.ScenarioIdx = oldscenario;
-                            Is_Scenario_Valid(oldscenario);
+                            Set_Scenario_Info_From_Index(oldscenario);
                             Update_Network_Dialog_Preview(dialog);
                             RandomMapIdle = true;
                             ShowWindow(dialog, SW_SHOW);
-                            Host_Func_5C5140(dialog);
-                            Net_Func_5BE350(true, false);
+                            Load_Random_Map_Preview(dialog);
+                            Send_Lobby_Options(true, false);
                             InvalidateRect(dialog, NULL, FALSE);
                             return FALSE;
                         }
-                        if (!Is_Scenario_Valid(Session.ScenarioIdx)) {
+                        if (!Set_Scenario_Info_From_Index(Session.ScenarioIdx)) {
                             Session.ScenarioIdx = oldscenario;
                         } else {
-                            Host_Func_5C4940(dialog, oldscenario, Session.ScenarioIdx);
+                            Scenario_Changed(dialog, oldscenario, Session.ScenarioIdx);
                         }
                         RandomMapIdle = true;
                         ShowWindow(dialog, SW_SHOW);
                         Show_Scenario_Name(dialog);
-                        Host_Func_5C5140(dialog);
+                        Load_Random_Map_Preview(dialog);
                         bool newmode = !SessionGameMode || SessionGameMode->Slot_12();
-                        if (oldmode && !newmode && Host_Func_5C41A0(dialog)) {
+                        if (oldmode && !newmode && Clear_AI_Slots(dialog)) {
                             Session.AIPlayers = 0;
                             GlobalPacketType packet;
                             memset(&packet, 0, sizeof(packet));
@@ -1355,11 +1355,11 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                                 Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[i]->Address);
                                 Call_Back();
                             }
-                            Update_Player_List(false);
-                            Net_Func_5BE350(true, false);
+                            Net2DisplayUsersFull(false);
+                            Send_Lobby_Options(true, false);
                             return FALSE;
                         }
-                        Update_Player_List(true);
+                        Net2DisplayUsersFull(true);
                         return FALSE;
                     }
                     break;
@@ -1367,9 +1367,9 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                 case 0x510: case 0x513: case 0x514: case 0x51e: case 0x51f: case 0x520: case 0x521:
                 case 0x6a1:
                     if (HIWORD(wparam) == CBN_SELCHANGE && !OptionsLocked) {
-                        Join_Func_5C3310(dialog, id);
-                        Net_Func_5BE350(true, false);
-                        Update_Player_List(false);
+                        Slot_Side_Changed(dialog, id);
+                        Send_Lobby_Options(true, false);
+                        Net2DisplayUsersFull(false);
                         return FALSE;
                     }
                     break;
@@ -1377,9 +1377,9 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                 case 0x522: case 0x523: case 0x524: case 0x525: case 0x526: case 0x527: case 0x528:
                 case 0x6a2:
                     if (HIWORD(wparam) == CBN_SELCHANGE && !OptionsLocked) {
-                        Join_Func_5C3360(dialog, id);
-                        Net_Func_5BE350(true, false);
-                        Update_Player_List(false);
+                        Slot_Color_Changed(dialog, id);
+                        Send_Lobby_Options(true, false);
+                        Net2DisplayUsersFull(false);
                         return FALSE;
                     }
                     break;
@@ -1394,19 +1394,19 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
             VerNum.Init_Clipping();
             srand(NonCriticalRandomNumber(1, 0x7fff));
             Seed = rand();
-            Host_Func_72BC20(dialog);
+            Center_Window_Within_Window(dialog);
             Fill_All_Side_Lists(dialog);
             Init_Player_Colors();
             Fill_All_Color_Lists(dialog);
             Select_Player_Side(dialog, Session.Field27F8);
             Select_Player_Color(dialog, Session.Field27F8);
-            Update_Player_List(false);
+            Net2DisplayUsersFull(false);
             Host_Func_5C5350(dialog, &Session.Field1B8);
-            Host_Func_5C4940(dialog, -1, Session.ScenarioIdx);
-            Host_Func_5C3740(dialog);
+            Scenario_Changed(dialog, -1, Session.ScenarioIdx);
+            Update_Slot_Icons(dialog);
             Show_Game_Mode_Name(dialog, SessionGameMode);
             Show_Scenario_Name(dialog);
-            Host_Func_5C5140(dialog);
+            Load_Random_Map_Preview(dialog);
             Options_Dialog_Proc(dialog, message, wparam, lparam);
             Update_Game_List();
             return FALSE;
@@ -1438,19 +1438,19 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
             tip->Text = NULL;
             if (tip->Window != NULL && tip->Index != -1) {
                 int id = GetDlgCtrlID(tip->Window);
-                if (Join_Func_5C3120(id) == -1) {
-                    if (Player_Side_Slot(id) == -1) {
-                        if (Player_Color_Slot(id) != -1) {
-                            tip->Text = Color_Name(Get_Color_Data(dialog, id, tip->Index));
+                if (Control_Slot(id) == -1) {
+                    if (Side_Combo_Player(id) == -1) {
+                        if (Color_Combo_Player(id) != -1) {
+                            tip->Text = Color_Name(Color_Combo_Data(dialog, id, tip->Index));
                         }
                     } else {
-                        int side = Get_Side_Data(dialog, id, tip->Index);
+                        int side = Side_Combo_Data(dialog, id, tip->Index);
                         if (side != -1) {
                             tip->Text = Side_Name(side);
                         }
                     }
                 } else {
-                    tip->Text = Slot_Node_Name((NodeNameType *)Join_Func_5C32D0(dialog, id, tip->Index));
+                    tip->Text = Slot_Node_Name((NodeNameType *)Get_Combo_Data(dialog, id, tip->Index));
                 }
             }
         }
@@ -1469,7 +1469,7 @@ BOOL CALLBACK Options_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
     if (!OptionsLocked) {
         switch (message) {
             case 0x497:
-                Options_Func_5BE090(dialog, 1);
+                Fill_Options_Dialog(dialog, 1);
                 return FALSE;
 
             case WM_HSCROLL:
@@ -1559,9 +1559,9 @@ void Leave_Game(int game)
     }
 
     Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL);
-    Net_Func_5C28C0();
-    Net_Func_5C2860();
-    Delete_All(Session.Players);
+    Clear_Slot_Lists();
+    Fill_Slots();
+    Clear_Vector(&Session.Players);
     Session.GameName[0] = 0;
 }
 
@@ -1653,7 +1653,7 @@ bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address)
             reply.PlayerInfo.Value3 = Session.Field27F8;
             Ipx.Send_Global_Message(&reply, sizeof(reply), 1, address);
             if (stricmp(packet->Name, Wide_To_Narrow(Session.Players[0]->Name)) == 0) {
-                Net_Func_5BE350(true, true);
+                Send_Lobby_Options(true, true);
                 if (SessionGameMode) {
                     SessionGameMode->Slot_20();
                 }
@@ -1664,15 +1664,15 @@ bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address)
     return false;
 }
 
-// 0x5bb510 Net_Service() (6592 bytes, the global packet loop) is not reconstructed yet.
+// 0x5bb510 Get_Join_Responses() (6592 bytes, the global packet loop) is not reconstructed yet.
 
 // 0x5bced0
 BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
     switch (message) {
         case WM_DESTROY:
-            if (ObjectA5E540.Func_617F70()) {
-                ObjectA5E540.Func_617F80();
+            if (Progress.Has_Dialog()) {
+                Progress.Clear_Dialog();
             }
             if (MultiplayerMapPreview != NULL) {
                 delete MultiplayerMapPreview;
@@ -1689,10 +1689,10 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
         case WM_PAINT:
             Dialog_On_WM_PAINT(dialog);
             if (MultiplayerMapPreview != NULL) {
-                MultiplayerMapPreview->Draw(dialog);
+                MultiplayerMapPreview->Blit_Preview(dialog);
             }
-            if (ObjectA5E540.Func_617F70()) {
-                ObjectA5E540.Func_617BE0();
+            if (Progress.Has_Dialog()) {
+                Progress.Display_Progress();
             }
             Slide_Pending_Dialog(dialog);
             ValidateRect(dialog, NULL);
@@ -1728,16 +1728,16 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
             Fill_All_Side_Lists(dialog);
             Init_Player_Colors();
             Fill_All_Color_Lists(dialog);
-            Join_Func_5C35B0(dialog, Session.Field27F8);
+            Lock_Slot_Controls(dialog, Session.Field27F8);
             Select_Player_Side(dialog, Session.Field27F8);
             Select_Player_Color(dialog, Session.Field27F8);
             EnableWindow(GetDlgItem(dialog, 0x59f), FALSE);
             Flag_A5A8BE = false;
             Set_Player_Accept(NULL, 0);
-            Update_Player_List(false);
+            Net2DisplayUsersFull(false);
             Update_Game_List();
-            Options_Func_5BE090(dialog, 1);
-            Is_Scenario_Valid(-1);
+            Fill_Options_Dialog(dialog, 1);
+            Set_Scenario_Info_From_Index(-1);
             Session.Field884 = 8;
             return FALSE;
 
@@ -1753,7 +1753,7 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                     break;
 
                 case 0x540:
-                    Chat_Edit_Text((HWND)lparam);
+                    Limit_Name_Text((HWND)lparam);
                     if (HIWORD(wparam) == 0x501) {
                         Send_Chat_Message(dialog, DefaultColorRGB, ChatRecipientsAll);
                         return FALSE;
@@ -1765,14 +1765,14 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                     char buffer[0x40];
                     Session.Players[0]->AcceptState = 1;
                     sprintf(buffer, "A1");
-                    Send_Lobby_Command(buffer);
+                    Send_Public_Game_Options(buffer);
                     HWND item;
-                    Join_Func_5C5930(dialog, false);
+                    Enable_Host_Controls(dialog, false);
                     item = GetDlgItem(dialog, 0x59f);
                     EnableWindow(item, FALSE);
                     InvalidateRect(item, NULL, FALSE);
                     SendMessageA(item, 0x4dc, 0, 0);
-                    Update_Player_List(false);
+                    Net2DisplayUsersFull(false);
                     return FALSE;
                 }
 
@@ -1785,20 +1785,20 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                 case 0x6a2:
                     if (HIWORD(wparam) == CBN_SELCHANGE) {
                         char buffer[0x40];
-                        int sideslot = Player_Side_Slot(id);
-                        int colorslot = Player_Color_Slot(id);
+                        int sideslot = Side_Combo_Player(id);
+                        int colorslot = Color_Combo_Player(id);
                         int slot = (sideslot > colorslot) ? sideslot : colorslot;
-                        int side = Player_Side_ID(slot);
-                        int color = Player_Color_ID(slot);
+                        int side = Player_Side_Combo_ID(slot);
+                        int color = Player_Color_Combo_ID(slot);
                         if (slot == sideslot) {
-                            Join_Func_5C3310(dialog, side);
+                            Slot_Side_Changed(dialog, side);
                         } else {
-                            Join_Func_5C3360(dialog, color);
+                            Slot_Color_Changed(dialog, color);
                         }
-                        int sidedata = Get_Side_Data(dialog, side, -1);
-                        int colordata = Get_Color_Data(dialog, color, -1);
+                        int sidedata = Side_Combo_Data(dialog, side, -1);
+                        int colordata = Color_Combo_Data(dialog, color, -1);
                         sprintf(buffer, "R%d,%d", sidedata, colordata);
-                        Send_Player_Command(Wide_To_Narrow(Session.GameName), buffer);
+                        Send_Private_Game_Options(Wide_To_Narrow(Session.GameName), buffer);
                         return FALSE;
                     }
                     break;
@@ -1812,19 +1812,19 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
             tip->Text = NULL;
             if (tip->Window != NULL && tip->Index != -1) {
                 int id = GetDlgCtrlID(tip->Window);
-                if (Join_Func_5C3120(id) == -1) {
-                    if (Player_Side_Slot(id) == -1) {
-                        if (Player_Color_Slot(id) != -1) {
-                            tip->Text = Color_Name(Get_Color_Data(dialog, id, tip->Index));
+                if (Control_Slot(id) == -1) {
+                    if (Side_Combo_Player(id) == -1) {
+                        if (Color_Combo_Player(id) != -1) {
+                            tip->Text = Color_Name(Color_Combo_Data(dialog, id, tip->Index));
                         }
                     } else {
-                        int side = Get_Side_Data(dialog, id, tip->Index);
+                        int side = Side_Combo_Data(dialog, id, tip->Index);
                         if (side != -1) {
                             tip->Text = Side_Name(side);
                         }
                     }
                 } else {
-                    tip->Text = Slot_Node_Name((NodeNameType *)Join_Func_5C32D0(dialog, id, tip->Index));
+                    tip->Text = Slot_Node_Name((NodeNameType *)Get_Combo_Data(dialog, id, tip->Index));
                 }
             }
             return TRUE;

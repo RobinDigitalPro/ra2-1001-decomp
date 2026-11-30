@@ -12,11 +12,11 @@
 #include "index.h"
 #include "keyboard.h"
 
-bool __fastcall FUN_0048BB40(CommandClass const * command, int key);
-bool __fastcall FUN_0048BB60(int key);
+bool __fastcall Can_Assign_Hotkey(CommandClass const * command, int key);
+bool __fastcall Can_Remap_Key(int key);
 
 // level-2: adopted from gibbo101 combuf2.cpp (1.001: 0x480DC0)
-bool __fastcall FUN_0048BB40(CommandClass const * command, int key)
+bool __fastcall Can_Assign_Hotkey(CommandClass const * command, int key)
 {
 	key &= ~KN_RLSE_BIT;
 	int plain = key & ~(WWKEY_SHIFT_BIT|WWKEY_ALT_BIT|WWKEY_CTRL_BIT|WWKEY_VK_BIT);
@@ -27,7 +27,7 @@ bool __fastcall FUN_0048BB40(CommandClass const * command, int key)
 }
 
 // level-2: adopted from gibbo101 combuf2.cpp (1.001: 0x480DE0)
-bool __fastcall FUN_0048BB60(int input)
+bool __fastcall Can_Remap_Key(int input)
 {
 	int key = input & ~KN_RLSE_BIT;
 	int plain = key & ~(WWKEY_SHIFT_BIT|WWKEY_ALT_BIT|WWKEY_CTRL_BIT|WWKEY_VK_BIT);

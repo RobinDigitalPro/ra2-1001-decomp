@@ -142,7 +142,7 @@ class NullModemClass {
 public:
     virtual ~NullModemClass();
     int Init(int port, int irq, char * dev_name, int baud, char parity, int wordlength, int stopbits);  // 0x5c8770
-    void Delete_Connection();                   // 0x5c89f0
+    int Delete_Connection();                    // 0x5c89f0
     int Detect_Port(SerialSettingsType * settings);    // 0x5c8a70, 0 = valid
     void Shutdown();                            // 0x5c8c00
     int Send_Message(void * buf, int buflen, int ack_req);  // 0x5c8c80
@@ -152,12 +152,12 @@ public:
     bool Detect_Modem(SerialSettingsType * settings, bool reconnect);   // 0x5c9030
     int Dial_Modem(char * string, DialMethodType method, bool reconnect);   // 0x5c99e0
     int Answer_Modem(bool reconnect);           // 0x5c9d70
-    void Hangup_Modem();                        // 0x5ca200
+    bool Hangup_Modem();                        // 0x5ca200
     void Setup_Modem_Echo(void (*func)(char c));    // 0x5ca3b0
     void Remove_Modem_Echo();                   // 0x5ca3d0
     void Print_EchoBuf();                       // 0x5ca3e0
     void Reset_EchoBuf();                       // 0x5ca430
-    void Change_IRQ_Priority(int irq);          // 0x5ca4d0 (name provisional)
+    int Change_IRQ_Priority(int irq);           // 0x5ca4d0
     int Get_Modem_Status();                     // 0x5ca4e0
 
     char Unknown04[0x0C - 0x04];
@@ -209,7 +209,7 @@ public:
 };
 class HouseClass {
 public:
-    void Func_4F3570();                         // 0x4f3570 (meaning unknown, called on a departing house)
+    void AI_Takeover();                         // 0x4f3570 (meaning unknown, called on a departing house)
 
     char Unknown00[0x34];
     HouseTypeClass * Class;                     // +0x34
@@ -240,7 +240,7 @@ enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL }; 
 class GScreenClass {
 public:
     virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
-    virtual void Virtual_15();                  // 0x4e01c0 (slot 15; called directly here)
+    virtual void Render();                  // 0x4e01c0 (slot 15; called directly here)
 };
 class MouseClass : public GScreenClass {
 };
@@ -740,7 +740,7 @@ void Destroy_Null_Connection(int id, int error)
         }
     }
 
-    housep->Func_4F3570();
+    housep->AI_Takeover();
 
     SessionNumPlayers--;
     if (SessionNumPlayers == 1) {
@@ -916,7 +916,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
 
     if (reconnect) {
         Map.Flag_To_Redraw(GS_REDRAW_ALL);
-        Map.Virtual_15();
+        Map.Render();
     }
 
     switch (status) {

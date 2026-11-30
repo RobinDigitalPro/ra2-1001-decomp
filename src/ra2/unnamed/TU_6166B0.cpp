@@ -18,7 +18,7 @@ extern DynamicVectorClass<ColorScheme *> ColorSchemes;   // 0xa9ea00
 ColorScheme * Fetch_Scheme_By_Name(char const * name, int shades);    // 0x65ace0
 extern Surface * HiddenSurface;                         // 0x821c94
 void * Load_Alloc_Data(char const * name, bool & allocated);   // 0x495050
-void * Side_Flag_Image(int side);                        // 0x4d0b50 (returns a Surface)
+Surface * Country_Flag(int side);                        // 0x4d0b50 (m85 name)
 void Set_Load_Palette(void * palette, bool redraw);      // 0x515020 (fastcall; name provisional)
 
 struct NodeNameType {
@@ -221,7 +221,7 @@ void ProgressScreenClass::Shape_Size(int & width, int & height)
 
 void ProgressScreenClass::Flag_Size(int & width, int & height)
 {
-    Surface * flag = (Surface *)Side_Flag_Image(0);
+    Surface * flag = Country_Flag(0);
     if (flag == 0) {
         width = 0;
         height = 0;

@@ -8204,7 +8204,7 @@ done:
 
 // ---- level-2 1.001 (wol_k): the creation of a game channel 0x00739DF0 ----
 MultiplayerGameMode * Default_Game_Mode(void); // RA2: 1.001 0x005B39D0, the first game mode, as declared in src/ra2/netshare.cpp
-void Delete_All(DynamicVectorClass<NodeNameType *> & vector); // RA2: 1.001 0x005A4070, deletes the nodes of the list, defined in src/ra2/MPLayer.CPP
+void Clear_Vector(DynamicVectorClass <NodeNameType *> *vector); // RA2: 1.001 0x005A4070, deletes the nodes of the list, defined in src/ra2/MPLayer.CPP
 void Seat_First_Player(int slot); // RA2: 1.001 0x005C2B00, defined in netshare.cpp
 BOOL CALLBACK WOL_Game_Setup_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 1.001 0x0073D030, the game setup dialog (0xC2) of a game channel (provisional name)
 
@@ -8264,7 +8264,7 @@ bool Create_Game_Channel(void) // RA2: 1.001 0x00739DF0, not in TibSun: the new 
 	Session.Options.MPModeIndex = Session.MPGameMode->MPModeIndex;
 	Session.MPGameMode->vt_entry_20();
 	Set_Scenario_Info_From_Index(0);
-	Delete_All(Session.Players);
+	Clear_Vector(&Session.Players);
 	Clear_Slot_Lists();
 	Reset_Slots();
 	NodeNameType * player = new NodeNameType;
@@ -9273,12 +9273,12 @@ STDMETHODIMP CNetUtilEventSink::OnLadderList(HRESULT res, Ladder *list, int tota
 
 
 // ---- level-2 1.001 (wol_o): declarations of the game channel dialogs (setup 0x0073D030, guest 0x0073E420) ----
-int __fastcall Player_Side_Slot(int id); // RA2: 1.001 0x004D0DD0, the player a side combo box belongs to, or -1 (GDlgSupp.cpp)
-int __fastcall Player_Color_Slot(int id); // RA2: 1.001 0x004D1590, the player a color combo box belongs to, or -1 (GDlgSupp.cpp)
-int __fastcall Player_Side_ID(int slot); // RA2: 1.001 0x004D0D70, the side combo box of a player (GDlgSupp.cpp)
-int __fastcall Player_Color_ID(int slot); // RA2: 1.001 0x004D1530, the color combo box of a player (GDlgSupp.cpp)
-int __fastcall Get_Side_Data(HWND dialog, int id, int index); // RA2: 1.001 0x004D14F0 (GDlgSupp.cpp)
-int __fastcall Get_Color_Data(HWND dialog, int id, int index); // RA2: 1.001 0x004D1FD0 (GDlgSupp.cpp)
+int __fastcall Side_Combo_Player(int id); // RA2: 1.001 0x004D0DD0, the player a side combo box belongs to, or -1 (GDlgSupp.cpp)
+int __fastcall Color_Combo_Player(int id); // RA2: 1.001 0x004D1590, the player a color combo box belongs to, or -1 (GDlgSupp.cpp)
+int __fastcall Player_Side_Combo_ID(int slot); // RA2: 1.001 0x004D0D70, the side combo box of a player (GDlgSupp.cpp)
+int __fastcall Player_Color_Combo_ID(int slot); // RA2: 1.001 0x004D1530, the color combo box of a player (GDlgSupp.cpp)
+int __fastcall Side_Combo_Data(HWND dialog, int id, int index); // RA2: 1.001 0x004D14F0 (GDlgSupp.cpp)
+int __fastcall Color_Combo_Data(HWND dialog, int id, int index); // RA2: 1.001 0x004D1FD0 (GDlgSupp.cpp)
 wchar_t const * __fastcall Side_Name(int side); // RA2: 1.001 0x004D0E40 (GDlgSupp.cpp)
 wchar_t const * __fastcall Color_Name(int color); // RA2: 1.001 0x004D1600 (GDlgSupp.cpp)
 void __fastcall Fill_All_Side_Lists(HWND dialog); // RA2: 1.001 0x004D1030 (GDlgSupp.cpp)
@@ -9864,12 +9864,12 @@ BOOL CALLBACK WOL_Game_Setup_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 			if (request->Window && request->Item != -1) {
 				int id = GetDlgCtrlID(request->Window);
 				if (Control_Slot(id) == -1) {
-					if (Player_Side_Slot(id) == -1) {
-						if (Player_Color_Slot(id) != -1) {
-							text = Color_Name(Get_Color_Data(window, id, request->Item));
+					if (Side_Combo_Player(id) == -1) {
+						if (Color_Combo_Player(id) != -1) {
+							text = Color_Name(Color_Combo_Data(window, id, request->Item));
 						}
 					} else {
-						int side = Get_Side_Data(window, id, request->Item);
+						int side = Side_Combo_Data(window, id, request->Item);
 						if (side != -1) {
 							text = Side_Name(side);
 						}
@@ -10035,19 +10035,19 @@ BOOL CALLBACK WOL_Guest_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LP
 		case 0x6A2:
 			if (HIWORD(wparam) == CBN_SELCHANGE) {
 				int id = LOWORD(wparam);
-				int side_player = Player_Side_Slot(id);
-				int color_player = Player_Color_Slot(id);
+				int side_player = Side_Combo_Player(id);
+				int color_player = Color_Combo_Player(id);
 				int player = side_player > color_player ? side_player : color_player;
-				int side_id = Player_Side_ID(player);
-				int color_id = Player_Color_ID(player);
+				int side_id = Player_Side_Combo_ID(player);
+				int color_id = Player_Color_Combo_ID(player);
 				if (player == side_player) {
 					Slot_Side_Changed(window, side_id);
 				} else {
 					Slot_Color_Changed(window, color_id);
 				}
 				char text[64];
-				int side = Get_Side_Data(window, side_id, -1);
-				int color = Get_Color_Data(window, color_id, -1);
+				int side = Side_Combo_Data(window, side_id, -1);
+				int color = Color_Combo_Data(window, color_id, -1);
 				sprintf(text, "R%d,%d", side, color);
 				Wstring host = Wstring_Narrow(Session.GameName);
 				Send_Private_Game_Options(host.get(), text);
@@ -10068,13 +10068,13 @@ BOOL CALLBACK WOL_Guest_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LP
 			if (request->Window && request->Item != -1) {
 				int id = GetDlgCtrlID(request->Window);
 				if (Control_Slot(id) == -1) {
-					if (Player_Side_Slot(id) == -1) {
-						if (Player_Color_Slot(id) != -1) {
-							request->Text = Color_Name(Get_Color_Data(window, id, request->Item));
+					if (Side_Combo_Player(id) == -1) {
+						if (Color_Combo_Player(id) != -1) {
+							request->Text = Color_Name(Color_Combo_Data(window, id, request->Item));
 							return(1);
 						}
 					} else {
-						int side = Get_Side_Data(window, id, request->Item);
+						int side = Side_Combo_Data(window, id, request->Item);
 						if (side != -1) {
 							request->Text = Side_Name(side);
 							return(1);
@@ -11199,7 +11199,7 @@ STDMETHODIMP CChatEventSink::OnChannelJoin(HRESULT res, Channel *channel, User *
 			if (Session.MPGameMode) {
 				Session.MPGameMode->vt_entry_24();
 			}
-			Delete_All(Session.Players);
+			Clear_Vector(&Session.Players);
 			Clear_Slot_Lists();
 			Reset_Slots();
 			NodeNameType *node = new NodeNameType;

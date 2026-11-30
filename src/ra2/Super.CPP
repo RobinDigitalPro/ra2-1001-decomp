@@ -147,7 +147,7 @@ class WarheadTypeClass;
 class InfantryTypeClass;
 class HouseClass : public AbstractClass {
 public:
-    bool Func_4F47F0() const;                   // 0x4f47f0, meaning unknown
+    bool Is_Human_Player() const;               // 0x4f47f0 (m85 house.h)
     char Unknown24[0x34 - 0x24];
     HouseTypeClass * Class;                     // +0x34
     BuildingClass * Find_Building(int, int);
@@ -163,10 +163,10 @@ public:
 
 // RTTI .?AVAnimClass@@ (vtable 0x787084). Only what is used here.
 class AnimTypeClass;
-class AnimSoundClass {
+struct AudioController {                       // m85 audevent.cpp
 public:
-    void Func_405D50();                         // 0x405d50
-    void Func_405FE0();                         // 0x405fe0
+    void Stop();                                // 0x405d50
+    void End();                                 // 0x405fe0
 };
 class AnimClass : public AbstractClass {
 public:
@@ -182,7 +182,7 @@ public:
     char Unknown176[0x17d - 0x176];
     bool Flag17D;                               // +0x17d
     char Unknown17E[0x180 - 0x17e];
-    AnimSoundClass Sound;                       // +0x180
+    AudioController Sound;                      // +0x180
 };
 
 // RTTI .?AVRulesClass@@. Only the fields used here.
@@ -816,7 +816,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
             }
             if (Animation != 0) {
                 Animation->Flag17D = true;
-                Animation->Sound.Func_405D50();
+                Animation->Sound.Stop();
                 return;
             }
         }
@@ -1149,7 +1149,7 @@ void SuperClass::Set_Ready(bool ready)
 bool SuperClass::Discharge(bool player, CellStruct const & cell)
 {
     if (Class->IsToggle) {
-        if (House->Func_4F47F0()) {
+        if (House->Is_Human_Player()) {
             if (CameoState == 2) {
                 CameoState = 1;
                 Control = (int)(Class->RechargeTime - Control / Rule->ToggleRate);
@@ -1200,7 +1200,7 @@ bool SuperClass::AI(bool player)
 {
     if (SuperTargetMode != 4 && Animation) {
         Animation->Flag17D = true;
-        Animation->Sound.Func_405FE0();
+        Animation->Sound.End();
     }
     if (!IsPresent || (IsReady && !Class->IsToggle) || IsSuspended) {
         return false;

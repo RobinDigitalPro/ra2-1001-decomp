@@ -70,7 +70,7 @@ struct ToolTip {
 class ToolTipManager {
 public:
     bool Add(ToolTip const & tip);          // 0x6e0b20
-    void Remove(int id);                    // 0x6e0cd0
+    void Remove(unsigned id);               // 0x6e0cd0
 };
 extern ToolTipManager * ToolTipHandler;    // 0x821cf0
 
@@ -130,7 +130,7 @@ extern bool Flag_AA488C;                    // 0xaa488c, set when the power bar 
 struct __declspec(novtable) IGameMap : IUnknown {
     virtual HRESULT __stdcall Virtual_03(int arg) = 0;
 };
-enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL }; enum TheaterType {}; enum KeyNumType {}; enum FacingType {};    // m85 gscreen.h
 // RTTI .?AVGScreenClass@@, vtable 0x78dc3c (22 slots). Names follow the Westwood screen classes
 // where the slot is evidenced (debug strings or use); the rest are placeholders.
 class GScreenClass : public IGameMap {
@@ -140,18 +140,18 @@ public:
     virtual ULONG __stdcall Release();                                      // 0x40d110
     virtual ~GScreenClass();                                                // slot 4
     virtual void One_Time();                                                // slot 5
-    virtual void Virtual_06(int arg);                                       // slot 6: 0x4dfff0
+    virtual void Init(TheaterType theater);                                 // slot 6: 0x4dfff0
     virtual void Init_Clear();                                              // slot 7
-    virtual void Virtual_08();                                              // slot 8
-    virtual void Virtual_09(int arg1, int arg2, int arg3);                  // slot 9: 0x4e0060
+    virtual void Init_IO();                                              // slot 8
+    virtual void Input(KeyNumType & input, int & x, int & y);               // slot 9: 0x4e0060
     virtual void AI(int & input, Point2D const & xy);                       // slot 10
-    virtual void Virtual_11(int arg);                                       // slot 11: 0x4e0130
-    virtual void Virtual_12(int arg);                                       // slot 12: 0x4e0150
-    virtual void Virtual_13(int arg);                                       // slot 13: 0x4e0190
+    virtual bool SetButtons(class GadgetClass & list);                      // slot 11: 0x4e0130
+    virtual bool Add_A_Button(GadgetClass & gadget);                        // slot 12: 0x4e0150
+    virtual bool Remove_A_Button(GadgetClass & gadget);                     // slot 13: 0x4e0190
     virtual void Flag_To_Redraw(GScreenRedrawFlags flags);                              // slot 14: 0x4e0030
-    virtual void Virtual_15();                                              // slot 15: 0x4e01c0
+    virtual void Render();                                              // slot 15: 0x4e01c0
     virtual void Draw_It(bool complete);                                    // slot 16
-    virtual void Virtual_17();                                              // slot 17: 0x4e02e0
+    virtual void Blit_Display();                                              // slot 17: 0x4e02e0
     virtual void Virtual_18() = 0;
     virtual void Virtual_19() = 0;
     virtual void Virtual_20() = 0;
@@ -162,12 +162,12 @@ public:
 class MapClass : public GScreenClass {
 public:
     virtual HRESULT __stdcall Virtual_03(int arg);                          // 0x545430
-    virtual void Virtual_22();                                              // 0x545800
-    virtual void Virtual_23();                                              // 0x545860
-    virtual void Virtual_24();                                              // 0x545920
-    virtual void Virtual_25(int arg1, int arg2);                            // 0x556b70
-    virtual void Virtual_26();                                              // 0x49ea40
-    virtual void Virtual_27();                                              // 0x54b790
+    virtual void Alloc_Cells();                                              // 0x545800
+    virtual void Free_Cells();                                              // 0x545860
+    virtual void Init_Cells();                                              // 0x545920
+    virtual void Detach(AbstractClass const * target, bool all);            // 0x556b70
+    virtual bool Is_Scrolling() const;                                      // 0x49ea40
+    virtual void Logic();                                              // 0x54b790
     virtual void Virtual_28(int arg1, int arg2, int arg3, int arg4);
     virtual void Virtual_29(int arg);
 };
@@ -177,18 +177,18 @@ class DisplayClass : public MapClass {
 public:
     virtual void Virtual_30(int arg);
     virtual void Virtual_31(int arg);
-    virtual void Virtual_32(int arg);                                       // 0x49cd70
+    virtual void Read_INI(class CCINIClass const & ini);                    // 0x49cd70
     virtual wchar_t const * Help_Text(int gadget_id);                       // slot 33
     virtual void Set_Tool_Tips();                                           // slot 34
-    virtual void Virtual_35();                                              // 0x49e920
+    virtual void Abort_Drag_Select();                                              // 0x49e920
     virtual void Virtual_36(int arg1, int arg2);
     virtual void Virtual_37(int arg1, int arg2, int arg3);
     virtual void Virtual_38(int arg1, int arg2);                            // 0x499ed0
     virtual void Virtual_39(int arg1, int arg2);                            // 0x49a150
     virtual void Virtual_40() = 0;
-    virtual void Virtual_41(int arg1, int arg2, int arg3);                  // 0x499940
+    virtual bool Scroll_Map(FacingType facing, int & distance, bool really); // 0x499940
     virtual void Virtual_42(int arg);                                       // 0x498a60
-    virtual void Virtual_43(int arg);                                       // 0x40d120
+    virtual void Put_Place_Back(class TechnoClass * techno);                // 0x40d120
     virtual void Virtual_44(int arg);                                       // 0x49ad60
     virtual void Virtual_45(int arg);                                       // 0x49c240
     virtual void Virtual_46(int arg1, int arg2, int arg3, int arg4, int arg5);  // 0x49aed0
@@ -205,7 +205,7 @@ public:
     virtual ~RadarClass();                                                  // 0x626710
     virtual void One_Time();                                                // 0x626800 ("RadarClass::One_Time()")
     virtual void Init_Clear();                                              // 0x6268f0 ("RadarClass::Init_Clear()")
-    virtual void Virtual_08();                                              // 0x626b20
+    virtual void Init_IO();                                              // 0x626b20
     virtual void AI(int & input, Point2D const & xy);                       // 0x627350
     virtual void Draw_It(bool complete);                                    // 0x626c10
     virtual void Virtual_28(int arg1, int arg2, int arg3, int arg4);        // 0x627980

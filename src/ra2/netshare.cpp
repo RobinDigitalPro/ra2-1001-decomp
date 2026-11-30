@@ -56,30 +56,30 @@ void Window_Get_Text(HWND window, WideWstring & text);  // 0x5f8af0
 
 // Dialog stack (pairs of window and resource id at 0xb0d630; see netdlg2.cpp).
 HWND WS_Find_Dialog(int id);                       // 0x72a500, NULL when not open
-HWND Previous_Dialog(HWND dialog);              // 0x72a570, the dialog below on the stack
+HWND WS_Next_Lower_Dialog(HWND dialog);              // 0x72a570, the dialog below on the stack
 HWND WS_Top_Window();                          // 0x72a6d0
 int WS_Top_Window_ID();                        // 0x72a6e0
-void Get_Child_Rect(HWND window, RECT * rect);  // 0x72a250
+int Get_Display_Rect(HWND window, RECT * rect);  // 0x72a250
 
 // GDlgSupp.cpp
-int Player_Flag_ID(int slot);                           // 0x4d0a80
-int Player_Side_ID(int slot);                           // 0x4d0d70
-void Select_Side(HWND dialog, int id, int side);        // 0x4d1310
-int Get_Side_Data(HWND dialog, int id, int index);      // 0x4d14f0
-int Player_Side_Slot(int id);                           // 0x4d0dd0
-int Player_Color_ID(int slot);                          // 0x4d1530
-void Select_Color(HWND dialog, int id, int color);      // 0x4d1bb0
-int Get_Color_Data(HWND dialog, int id, int index);     // 0x4d1fd0
-int Player_Color_Slot(int id);                          // 0x4d1590
-void Color_Changed(HWND dialog, int id);                // 0x4d1e00
+int Player_Control_ID(int slot);                           // 0x4d0a80
+int Player_Side_Combo_ID(int slot);                           // 0x4d0d70
+void Select_Side_Combo(HWND dialog, int id, int side);        // 0x4d1310
+int Side_Combo_Data(HWND dialog, int id, int index);      // 0x4d14f0
+int Side_Combo_Player(int id);                           // 0x4d0dd0
+int Player_Color_Combo_ID(int slot);                          // 0x4d1530
+void Select_Color_Combo(HWND dialog, int id, int color);      // 0x4d1bb0
+int Color_Combo_Data(HWND dialog, int id, int index);     // 0x4d1fd0
+int Color_Combo_Player(int id);                          // 0x4d1590
+void Color_Combo_Changed(HWND dialog, int id);                // 0x4d1e00
 
 // Image cache at 0xa5ded0 (see GDlgSupp.cpp). Provisional.
 class SurfaceCacheClass {
 public:
-    void * Find(char const * name, int unknown);    // 0x682140
+    class Surface * GetSurface(char const * name, void * palette = 0);    // 0x682140
 };
 extern SurfaceCacheClass SurfaceCache;              // 0xa5ded0
-void Set_Control_Image(HWND window, void * image);  // 0x5da440
+namespace OwnerDraw { void Set_Control_Image(HWND window, class Surface * image); }   // 0x5da440 (m85 ownrdraw.h)
 
 // Reference counting (see WDTSel.cpp).
 // RTTI .?AVReferenceCounted@@, vtable 0x793cd4.
@@ -99,7 +99,7 @@ public:
     rc_ptr_base(ReferenceCounted * pointer);     // 0x630a90
     rc_ptr_base(rc_ptr_base const & other);      // 0x630b00
     virtual ~rc_ptr_base();                      // 0x630ab0
-    void Set(ReferenceCounted * pointer);        // 0x630ad0
+    void Assign(void * pointer);              // 0x630ad0
 protected:
     ReferenceCounted * Pointer;
 };
@@ -108,10 +108,10 @@ template<class T>
 class rc_ptr : public rc_ptr_base {
 public:
     rc_ptr() {}
-    rc_ptr(T * pointer) { Set(pointer); }
-    rc_ptr(rc_ptr<T> const & other) { Set(other.Pointer); }
+    rc_ptr(T * pointer) { Assign(pointer); }
+    rc_ptr(rc_ptr<T> const & other) { Assign(other.Pointer); }
     virtual ~rc_ptr() {}
-    rc_ptr<T> & operator = (rc_ptr<T> const & other) { Set(other.Pointer); return *this; }
+    rc_ptr<T> & operator = (rc_ptr<T> const & other) { Assign(other.Pointer); return *this; }
     T * Get() const { return (T *)Pointer; }
     T * operator -> () const { return (T *)Pointer; }
 };
@@ -148,10 +148,10 @@ extern BitFont * TextFont;                      // 0x836d30 (provisional)
 extern HWND MainWindow;                         // 0xb0de50
 extern HINSTANCE ProgramInstance;               // 0xb0dbf8 (name provisional)
 HWND Create_Modeless_Dialog(HINSTANCE instance, int resource_id, HWND parent, DLGPROC proc, LPARAM param);   // 0x72a2c0
-void Close_Dialog(HWND dialog, int result);     // 0x72a3a0
+bool WS_Destroy_Dialog(HWND dialog, int result);   // 0x72a3a0 (m85 name)
 int Run_Dialog(HWND dialog, bool (*callback)(), int a, int b, int c);   // 0x72a5a0 (argument meanings unknown)
-void Prepare_Dialog(HWND dialog, int resource_id);  // 0x5f74a0
-void Set_Default_Button(HWND button);           // 0x5e12d0 (provisional)
+void Show_Dialog(HWND dialog, int resource_id);  // 0x5f74a0
+namespace OwnerDraw { void Move_Default_Button_Owner(HWND button); }   // 0x5e12d0 (m85 ownrdraw.h)
 void Dialog_On_WM_DRAWITEM(LPARAM lparam);                // 0x5f6060 (provisional, WM_DRAWITEM)
 void Dialog_On_WM_PAINT(HWND dialog);                  // 0x5f6b50 (provisional, WM_PAINT)
 void Slide_Pending_Dialog(HWND dialog);                  // 0x5de390 (provisional, WM_PAINT)
@@ -159,7 +159,7 @@ typedef bool (*MessageCallback)();
 class Surface; void Darken_Surface(Surface * surface, bool flag);                // 0x514f50 (m85 init.cpp)
 bool Net_Service_Callback();                    // 0x5b6ef0 (netdlg2.cpp)
 bool WOL_Wait_Callback();                             // 0x732a40, session type 4 (provisional)
-bool Func_482310();                             // 0x482310, returns false (provisional)
+bool MapGen_Call_Back();                             // 0x482310, returns false (provisional)
 bool Host_Func_5B7610(int first);               // 0x5b7610 (netdlg2.cpp, declared there with an int result)
 bool WOL_Func_74A220(int first);                // 0x74a220 (meaning unknown)
 bool Any_AI_From(int slot);                     // 0x678060 (Skirmish.cpp)
@@ -172,7 +172,7 @@ public:
         wchar_t const * b3 = NULL, bool flag = false);     // 0x5b1290
     wchar_t const * Caption;
 };
-int Random_Map_Dialog(MessageCallback callback);    // 0x574280, 1 = accepted
+int Do_Random_Map_Dialog(MessageCallback callback);    // 0x574280, 1 = accepted
 
 class ModemHostDialogClass {
     friend bool Map_Dialog_Callback();
@@ -185,9 +185,9 @@ class MapPreviewClass {
 public:
     MapPreviewClass();                          // 0x615010
     ~MapPreviewClass();                         // 0x615020
-    void Draw(HWND dialog);                     // 0x615040
-    void Load(char const * name);               // 0x615d50
-    void Set_Image(void * image);               // 0x616510
+    void Blit_Preview(HWND window);             // 0x615040
+    bool Read_PCX_Preview(char const * filename);   // 0x615d50
+    void Create_Preview_Surface(char * buffer); // 0x616510
     void * Image;                               // +0x0
 };
 extern MapPreviewClass * MultiplayerMapPreview;            // 0xa5a860
@@ -206,7 +206,7 @@ extern DynamicVectorClass<HouseClass *> Houses; // 0xa1a5c8
 // RTTI .?AVMultiplayerGameMode@@ (vtable 0x792188, 44 slots); only up to slot 31 here.
 class MultiMission;
 class MultiplayerGameMode {
-public:
+public: static MultiplayerGameMode * Default_Game_Mode(); static MultiplayerGameMode * Get(int id);   // 0x5b39d0, 0x5b3af0 (Multiplayer.cpp)
     virtual ~MultiplayerGameMode();
     virtual void Slot_01(); virtual void Slot_02(); virtual bool Check_Start(WideWstring * error); virtual void Slot_04();
     virtual void Slot_05();
@@ -232,8 +232,8 @@ public:
     WideWstring Tooltip; // +0x24
     int ID;                                     // +0x28
 };
-MultiplayerGameMode * Default_Game_Mode();      // 0x5b39d0
-MultiplayerGameMode * Game_Mode_From_ID(int id);    // 0x5b3af0
+// 0x5b39d0 MultiplayerGameMode::Default_Game_Mode and 0x5b3af0 MultiplayerGameMode::Get are static members (declared above).
+
 
 typedef unsigned char NetNumType[4];
 typedef unsigned char NetNodeType[6];
@@ -287,7 +287,7 @@ enum NetCommandType {                           // provisional names
 // RTTI .?AVIPXManagerClass@@ (vtable 0x78f6d4); only the non-virtual methods used here.
 class IPXManagerClass {
 public:
-    void Set_Timing(unsigned long retrydelta, unsigned long maxretries, unsigned long timeout, bool global);  // 0x524160 (name provisional)
+    virtual void Set_Timing(unsigned int retrydelta, unsigned int maxretries, unsigned int timeout, bool global);  // 0x524160 (m85 ipxmgr.h)
     virtual int Global_Num_Send();                      // 0x524ce0 (virtual: m85 ipxmgr.cpp)
     int Send_Global_Message(void * buf, int buflen, int ack_req, IPXAddressClass * address);   // 0x524560
 };
@@ -300,7 +300,7 @@ void Call_Back();                             // 0x4821e0 (provisional; see Camp
 unsigned long Compute_Name_CRC(wchar_t * name); // 0x5b6c30 (NetDlg.CPP)
 void Host_Update_Start_Button();                // 0x5bd470 (netdlg2.cpp)
 void Host_Clear_Start_Button();                 // 0x5bd4d0 (netdlg2.cpp)
-void Delete_All(DynamicVectorClass<NodeNameType *> & vector);   // 0x5a4070 (MPLayer.CPP; other files use NodeNameType)
+void Clear_Vector(DynamicVectorClass<NodeNameType *> * vector);   // 0x5a4070 (MPLayer.CPP; other files use NodeNameType)
 
 // COM objects of Westwood Online (interfaces not bound; see Conquer.CPP).
 struct IChat : public IUnknown {
@@ -322,21 +322,21 @@ struct WOLUserType {
 };
 
 // Westwood Online dialog helpers (names provisional).
-void WOL_Func_74A150();                         // 0x74a150
+void Wol_Send_Start_Reminder();                         // 0x74a150
 void Wol_Handle_Start_Reminder();                         // 0x74a170
-void WOL_Func_74A1F0();                         // 0x74a1f0
-void WOL_Func_7359A0();                         // 0x7359a0 (meaning unknown)
-void WOL_Func_730F50();                         // 0x730f50 (meaning unknown)
-void WOL_Func_73CE40();                         // 0x73ce40 (meaning unknown)
+void Wol_Reset_Ready();                         // 0x74a1f0
+void Redraw_Player_List();                         // 0x7359a0 (meaning unknown)
+void Send_Player_List();                         // 0x730f50 (meaning unknown)
+void Update_Channel_Player_Limit();                         // 0x73ce40 (meaning unknown)
 void WOL_Kick_Player(NodeNameType * node);      // 0x74a2c0 (name provisional)
 void Send_Reject(NodeNameType * node);          // 0x5b75c0 (netdlg2.cpp, declared there with NodeNameType)
 void Send_Chat_Announce();                      // 0x5b6f00 (netdlg2.cpp)
-void Func_5B6FA0();                             // 0x5b6fa0 (netdlg2.cpp, meaning unknown)
+void Refresh_Player_List();                             // 0x5b6fa0 (netdlg2.cpp, meaning unknown)
 void Update_Game_Options(bool force, bool flag);    // 0x5be350
 void Build_Options_String(char * buffer);       // 0x5b7b10 (netdlg2.cpp)
-void WOL_Build_Options_String(char * buffer);   // 0x731d10 (name provisional)
+void Encode_Game_Options(char * buffer);   // 0x731d10 (name provisional)
 
-bool Is_Tournament_Server();                    // 0x730e40 (meaning provisional, see Multiplayer.cpp)
+bool Is_Current_Channel_Tournament();                    // 0x730e40 (meaning provisional, see Multiplayer.cpp)
 bool Is_Tournament_Game();                      // 0x730e70 (meaning provisional)
 
 // File and INI classes (as in MPCoop.cpp / WDTSel.cpp).
@@ -505,13 +505,13 @@ private:
 };
 
 // Multiplayer scenario description of the session list (see ModemHst.cpp).
-class MultiMission {
+enum DiskID {}; class MultiMission {   // DiskID: m85 cd.h, decoration only
 public:
     MultiMission(char const * filename, char const * description, char const * digest, bool official);   // 0x668020
     void Set_Description(char const * description); // 0x668250
     bool Is_Random_Map() const;                 // 0x668370 (name provisional)
-    bool Func_6681B0(int value);                // 0x6681b0 (meaning unknown, checks a file; see SendFile.CPP)
-    int Func_668240();                          // 0x668240, required CD
+    bool Is_On_CD(DiskID cd) const;             // 0x6681b0 (m85 session.h)
+    DiskID On_Which_CD() const;                 // 0x668240, required CD (m85 session.h)
 
     wchar_t Description[0x2C];                  // +0x00
     char FileName[0x104];                       // +0x58
@@ -522,7 +522,7 @@ public:
 
 // CD check object (RTTI .?AVCD@@, vtable 0x788868, three slots; see SendFile.CPP).
 class CD {
-public:
+public: static DiskID Get_Current_Disk(int timeout);   // 0x46e0c0 (m85 cd.h)
     CD() {}
     virtual bool Force_Available(int cd);       // 0x46e0f0
     virtual bool Virtual_01();                  // 0x46e120
@@ -530,7 +530,7 @@ public:
     int Unknown04;
 };
 extern int RequiredCD;                          // 0x7bd078 (.data, initial -1)
-int Func_46E0C0(int value);                     // 0x46e0c0 (meaning unknown)
+// 0x46e0c0 is CD::Get_Current_Disk (declared with CD above; m85 cd.h)
 
 // Special game flags (RA name), 0xa28570 (see ModemHst.cpp).
 class SpecialClass {
@@ -578,12 +578,12 @@ struct RandomMapParamsType {
     char Unknown00[0x40];
     char FileName[0x100];                       // +0x40 (0xa579f8, RandomMapName in other files)
 };
-class MapGeneratorClass {
+class MapSeedClass {                            // m85 mapgen.h; only the members used here
 public:
-    void Func_575CC0(char const * filename);    // 0x575cc0
+    bool Save(char const * name);               // 0x575cc0
     char Unknown00[0x38];
     RandomMapParamsType Params;                 // +0x38 (0xa579b8)
-};
+}; class MapGeneratorClass { public: MapSeedClass SeedData; };   // RandomMapGen.SeedData at +0x00 (m85 mapgen.h)
 extern MapGeneratorClass RandomMapGen;                // 0xa57980
 
 // Game options of the session being set up (Session + 0x18; see Skirmish.cpp). Field names
@@ -754,7 +754,7 @@ void Lobby_Add_Message(int color, wchar_t const * format, ...)
         HWND dialog = WS_Top_Window();
         HWND list;
         while ((list = GetDlgItem(dialog, IDC_CHAT_LIST)) == NULL) {
-            dialog = Previous_Dialog(dialog);
+            dialog = WS_Next_Lower_Dialog(dialog);
             if (dialog == NULL) return;
         }
         Add_Chat_Text(color, buffer, list);
@@ -806,7 +806,7 @@ void Add_Chat_Text(int color, wchar_t const * text, HWND list)
     int length = wcslen(text);
     int margin = 18;
     RECT rect;
-    Get_Child_Rect(list, &rect);
+    Get_Display_Rect(list, &rect);
     if (SendMessageA(list, LB_HAS_SCROLLBAR, 0, 0)) {
         margin = 1;
     }
@@ -887,12 +887,12 @@ int Message_Box(wchar_t const * text, int buttons, MessageCallback callback, boo
         id = (buttons == 4) ? 0x126 : 0xFB;
     }
     HWND dialog = Create_Modeless_Dialog(ProgramInstance, id, MainWindow, Message_Box_Proc, 0);
-    Prepare_Dialog(dialog, id);
+    Show_Dialog(dialog, id);
     if (buttons == 0) {
         HWND button = GetDlgItem(dialog, 1);
         SetWindowLongA(button, GWL_STYLE, GetWindowLongA(button, GWL_STYLE) | WS_VISIBLE);
         if (flag) {
-            Set_Default_Button(button);
+            OwnerDraw::Move_Default_Button_Owner(button);
         }
     } else if (buttons == 1) {
         Show_Button(dialog, 1);
@@ -930,7 +930,7 @@ static BOOL CALLBACK Message_Box_Proc(HWND dialog, UINT message, WPARAM wparam, 
                 case 2:
                 case 6:
                 case 7:
-                    Close_Dialog(dialog, LOWORD(wparam));
+                    WS_Destroy_Dialog(dialog, LOWORD(wparam));
                     return TRUE;
             }
             break;
@@ -964,9 +964,9 @@ void Show_Scenario_Name(HWND dialog)
 // 0x5be010
 MultiplayerGameMode * Current_Game_Mode()
 {
-    MultiplayerGameMode * mode = Game_Mode_From_ID(Session.Options.GameMode);
+    MultiplayerGameMode * mode = MultiplayerGameMode::Get(Session.Options.GameMode);
     if (mode == NULL) {
-        return Default_Game_Mode();
+        return MultiplayerGameMode::Default_Game_Mode();
     }
     return mode;
 }
@@ -1057,7 +1057,7 @@ void Update_Game_Options(bool force, bool now)
     char buffer[0x208];
     memset(buffer, 0, sizeof(buffer));
     if (g_pChat != NULL) {
-        WOL_Build_Options_String(buffer);
+        Encode_Game_Options(buffer);
         Send_Public_Game_Options(buffer);
     } else {
         Build_Options_String(buffer);
@@ -1087,7 +1087,7 @@ void Leave_Lobby()
             Send_Lobby_Leave();
             break;
         case 4:
-            WOL_Func_74A150();
+            Wol_Send_Start_Reminder();
             break;
     }
 }
@@ -1108,7 +1108,7 @@ void Clear_Flag281C()
 {
     Session.Flag281C = false;
     if (g_pChat != NULL) {
-        WOL_Func_74A1F0();
+        Wol_Reset_Ready();
     } else {
         Host_Clear_Start_Button();
     }
@@ -1200,7 +1200,7 @@ void Set_Player_Has_Scenario(char const * name, int has_scenario)
 inline int Session_Max_Players()
 {
     if (Session.Type == 4) {
-        if (Is_Tournament_Server() && !Is_Tournament_Game()) {
+        if (Is_Current_Channel_Tournament() && !Is_Tournament_Game()) {
             return 2;
         }
         return 4;
@@ -1225,7 +1225,7 @@ inline int Max_Players(int scenario)
     if (Session.Type == 4) {
         if (Is_Tournament_Game()) {
             max &= ~1;
-        } else if (Is_Tournament_Server()) {
+        } else if (Is_Current_Channel_Tournament()) {
             max = 2;
         }
     }
@@ -1270,7 +1270,7 @@ int Map_Dialog_Selection()
 static int MapDialogScenario;                   // 0xa5a450 (name provisional)
 static wchar_t MapDialogDescription[0x2C];      // 0xa5a5e8 (name provisional)
 static int MapDialogStartScenario;              // 0xa5a7f8 (name provisional)
-void Update_Map_Preview(HWND dialog);
+void Update_Network_Dialog_Preview(HWND dialog);
 bool Set_Scenario(int scenario);
 
 static inline int Scenario_Index(MultiMission * mission)
@@ -1295,13 +1295,13 @@ bool Map_Dialog_Callback()
             if (Session.Scenarios[scenario]->Is_Random_Map()) {
                 delete MultiplayerMapPreview;
                 MultiplayerMapPreview = new MapPreviewClass;
-                MultiplayerMapPreview->Load("RandMap.img");
+                MultiplayerMapPreview->Read_PCX_Preview("RandMap.img");
                 if (MultiplayerMapPreview->Image == NULL) {
-                    Update_Map_Preview(MapDialog);
+                    Update_Network_Dialog_Preview(MapDialog);
                 }
                 InvalidateRect(MapDialog, NULL, FALSE);
             } else {
-                Update_Map_Preview(MapDialog);
+                Update_Network_Dialog_Preview(MapDialog);
             }
             MapDialogScenario = scenario;
             Session.Options.Scenario = MapDialogStartScenario;
@@ -1338,7 +1338,7 @@ int Map_Selection_Dialog(HWND parent)
 {
     Darken_Surface(NULL, true);
     MapDialog = Create_Modeless_Dialog(ProgramInstance, DLG_MAP_SELECTION, parent, Map_Dialog_Proc, 0);
-    Prepare_Dialog(MapDialog, DLG_MAP_SELECTION);
+    Show_Dialog(MapDialog, DLG_MAP_SELECTION);
     SendMessageA(MapDialog, WM_USER + 0xA9, 0, 1);
     ShowWindow(MapDialog, SW_SHOWNORMAL);
     return Run_Dialog(MapDialog, Map_Dialog_Callback, 0, 1, 1);
@@ -1408,7 +1408,7 @@ void Download_Map_Preview()
         delete MultiplayerMapPreview;
     }
     MultiplayerMapPreview = new MapPreviewClass;
-    MultiplayerMapPreview->Set_Image(image);
+    MultiplayerMapPreview->Create_Preview_Surface(image);
     InvalidateRect(WS_Top_Window(), NULL, FALSE);
 
     DebugString("Cleaning up the temporary decompression buffers\n");
@@ -1431,8 +1431,8 @@ bool Set_Scenario(int index)
     bool missing = !CCFileClass(Session.Scenarios[index]->FileName).Is_Available();
     if (missing) {
         if (RequiredCD != -2) {
-            if (!Session.Scenarios[index]->Func_6681B0(Func_46E0C0(60))) {
-                if (!CD().Force_Available(Session.Scenarios[index]->Func_668240())) {
+            if (!Session.Scenarios[index]->Is_On_CD(CD::Get_Current_Disk(60))) {
+                if (!CD().Force_Available(Session.Scenarios[index]->On_Which_CD())) {
                     return false;
                 }
             }
@@ -1487,12 +1487,12 @@ static inline unsigned long Calculate_CRC(void const * buffer, int length)
 char * Random_Map_Digest()
 {
     char filename[0x100];
-    memcpy(filename, RandomMapGen.Params.FileName, sizeof(filename));
-    memset(RandomMapGen.Params.FileName, 0, sizeof(RandomMapGen.Params.FileName));
-    unsigned long crc = Calculate_CRC(&RandomMapGen.Params, sizeof(RandomMapGen.Params));
+    memcpy(filename, RandomMapGen.SeedData.Params.FileName, sizeof(filename));
+    memset(RandomMapGen.SeedData.Params.FileName, 0, sizeof(RandomMapGen.SeedData.Params.FileName));
+    unsigned long crc = Calculate_CRC(&RandomMapGen.SeedData.Params, sizeof(RandomMapGen.SeedData.Params));
     char * digest = new char[12];
     sprintf(digest, "%08X", crc);
-    memcpy(RandomMapGen.Params.FileName, filename, sizeof(filename));
+    memcpy(RandomMapGen.SeedData.Params.FileName, filename, sizeof(filename));
     return digest;
 }
 // level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
@@ -1557,7 +1557,7 @@ void Free_Slot_Nodes()
         delete WaitingNode;
         WaitingNode = NULL;
     }
-    Delete_All(Session.Players);
+    Clear_Vector(&Session.Players);
 }
 
 static inline void Init_Slot_Nodes()
@@ -1991,8 +1991,8 @@ int Get_Combo_Data(HWND dialog, int id, int index)
 // 0x5c3310
 void Slot_Side_Changed(HWND dialog, int id)
 {
-    int side = Get_Side_Data(dialog, id, -1);
-    int slot = Player_Side_Slot(id);
+    int side = Side_Combo_Data(dialog, id, -1);
+    int slot = Side_Combo_Player(id);
     if (slot == Session.Field27F8) {
         Session.Set_Side(side, false);
         Session.Players[0]->Set_Country(side);
@@ -2004,10 +2004,10 @@ void Slot_Side_Changed(HWND dialog, int id)
 // 0x5c3360
 void Slot_Color_Changed(HWND dialog, int id)
 {
-    int color = Get_Color_Data(dialog, id, -1);
-    int slot = Player_Color_Slot(id);
+    int color = Color_Combo_Data(dialog, id, -1);
+    int slot = Color_Combo_Player(id);
     if (slot == Session.Field27F8) {
-        Color_Changed(dialog, id);
+        Color_Combo_Changed(dialog, id);
         if (Is_Color_Used(color)) {
             color = -2;
         }
@@ -2021,11 +2021,11 @@ void Slot_Color_Changed(HWND dialog, int id)
 // 0x5c3430
 void Enable_Slot_Controls(HWND dialog, int slot, bool enable)
 {
-    int side = Player_Side_ID(slot);
-    int color = Player_Color_ID(slot);
+    int side = Player_Side_Combo_ID(slot);
+    int color = Player_Color_Combo_ID(slot);
     if (!enable) {
-        Select_Side(dialog, side, -2);
-        Select_Color(dialog, color, -2);
+        Select_Side_Combo(dialog, side, -2);
+        Select_Color_Combo(dialog, color, -2);
     }
     HWND window = GetDlgItem(dialog, side);
     EnableWindow(window, enable);
@@ -2110,11 +2110,11 @@ void Enable_Host_Controls(HWND dialog, bool enable)
 {
     if (dialog != NULL) {
         int slot = Find_Host_Slot();
-        HWND window = GetDlgItem(dialog, Player_Side_ID(slot));
+        HWND window = GetDlgItem(dialog, Player_Side_Combo_ID(slot));
         if (window != NULL) {
             EnableWindow(window, enable);
         }
-        window = GetDlgItem(dialog, Player_Color_ID(slot));
+        window = GetDlgItem(dialog, Player_Color_Combo_ID(slot));
         if (window != NULL) {
             EnableWindow(window, enable);
         }
@@ -2142,14 +2142,14 @@ void Update_Slot_Icons(HWND dialog)
 {
     for (int i = 0; i < 8; i++) {
         HWND window = GetDlgItem(dialog, Slot_Name_Control_ID(i));
-        void * image = NULL;
+        Surface * image = NULL;
         NodeNameType * node = Session.Slots[i];
         if (Is_Real_Player(node) && !wcscmp(node->Name, Session.GameName)) {
-            image = SurfaceCache.Find(HostIconName, 0);
+            image = SurfaceCache.GetSurface(HostIconName);
         } else if (Is_Slot_Ready(i)) {
-            image = SurfaceCache.Find(AcceptIconName, 0);
+            image = SurfaceCache.GetSurface(AcceptIconName);
         }
-        Set_Control_Image(window, image);
+        OwnerDraw::Set_Control_Image(window, image);
     }
 }
 
@@ -2194,9 +2194,9 @@ void Show_Slots(HWND dialog, int first, int count)
         int name_id;
         int control_id;
         Slot_IDs(i, name_id, control_id);
-        int flag_id = Player_Flag_ID(i);
-        int color_id = Player_Color_ID(i);
-        int side_id = Player_Side_ID(i);
+        int flag_id = Player_Control_ID(i);
+        int color_id = Player_Color_Combo_ID(i);
+        int side_id = Player_Side_Combo_ID(i);
         HWND name = GetDlgItem(dialog, name_id);
         HWND control = GetDlgItem(dialog, control_id);
         HWND flag = GetDlgItem(dialog, flag_id);
@@ -2217,9 +2217,9 @@ void Hide_Slots(HWND dialog, int first)
         int name_id;
         int control_id;
         Slot_IDs(i, name_id, control_id);
-        int flag_id = Player_Flag_ID(i);
-        int side_id = Player_Side_ID(i);
-        int color_id = Player_Color_ID(i);
+        int flag_id = Player_Control_ID(i);
+        int side_id = Player_Side_Combo_ID(i);
+        int color_id = Player_Color_Combo_ID(i);
         HWND name = GetDlgItem(dialog, name_id);
         HWND control = GetDlgItem(dialog, control_id);
         HWND flag = GetDlgItem(dialog, flag_id);
@@ -2235,7 +2235,7 @@ void Hide_Slots(HWND dialog, int first)
 
 static inline int Limit_Players(MultiplayerGameMode * mode, int count)
 {
-    if ((mode != NULL && !mode->Announce_Last_Player()) || Is_Tournament_Server()) {
+    if ((mode != NULL && !mode->Announce_Last_Player()) || Is_Current_Channel_Tournament()) {
         int max = Session_Max_Players();
         if (count > max) {
             count = max;
@@ -2247,13 +2247,13 @@ static inline int Limit_Players(MultiplayerGameMode * mode, int count)
 // 0x5c4650
 void Update_Slot_Count(HWND dialog, int old_count, int new_count, MultiplayerGameMode * new_mode)
 {
-    if ((Session.GameMode != NULL && !Session.GameMode->Announce_Last_Player()) || Is_Tournament_Server()) {
+    if ((Session.GameMode != NULL && !Session.GameMode->Announce_Last_Player()) || Is_Current_Channel_Tournament()) {
         int max = Session_Max_Players();
         if (old_count > max) {
             old_count = max;
         }
     }
-    if ((new_mode != NULL && !new_mode->Announce_Last_Player()) || Is_Tournament_Server()) {
+    if ((new_mode != NULL && !new_mode->Announce_Last_Player()) || Is_Current_Channel_Tournament()) {
         int max = Session_Max_Players();
         if (new_count > max) {
             new_count = max;
@@ -2283,7 +2283,7 @@ void Open_Slots(HWND dialog, int first, int count)
         }
     }
     Show_Slots(dialog, first, count);
-    Func_5B6FA0();
+    Refresh_Player_List();
     Update_Game_Options(true, false);
 }
 
@@ -2301,9 +2301,9 @@ void Close_Slots(HWND dialog, int first)
     }
     Hide_Slots(dialog, first);
     if (g_pChat != NULL) {
-        WOL_Func_7359A0();
+        Redraw_Player_List();
     } else {
-        Func_5B6FA0();
+        Refresh_Player_List();
     }
     Update_Game_Options(true, false);
 }
@@ -2359,10 +2359,10 @@ void Save_Skirmish_Settings(HWND dialog, SkirmishSettingsType * settings)
     for (int i = 1; i < 8; i++) {
         int id = Slot_Control_ID(i);
         settings->AI[i - 1].Type = Slot_Node_Type((NodeNameType *)Get_Combo_Data(dialog, id, -1));
-        id = Player_Side_ID(i);
-        settings->AI[i - 1].Side = Get_Side_Data(dialog, id, -1);
-        id = Player_Color_ID(i);
-        settings->AI[i - 1].Color = Get_Color_Data(dialog, id, -1);
+        id = Player_Side_Combo_ID(i);
+        settings->AI[i - 1].Side = Side_Combo_Data(dialog, id, -1);
+        id = Player_Color_Combo_ID(i);
+        settings->AI[i - 1].Color = Color_Combo_Data(dialog, id, -1);
     }
     settings->GameSpeed = Session.Options.GameSpeed;
     settings->Credits = Session.Options.Credits;
@@ -2392,7 +2392,7 @@ void Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int mode)
             }
         }
         if (g_pChat != NULL) {
-            WOL_Func_730F50();
+            Send_Player_List();
         } else {
             Send_Chat_Announce();
         }
@@ -2411,15 +2411,15 @@ void Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int mode)
         Session.Options.Color[slot] = -1;
     }
     if (g_pChat != NULL) {
-        WOL_Func_73CE40();
+        Update_Channel_Player_Limit();
     }
     if (is_ai || was_ai) {
         Session.Options.AIPlayers = Count_AI_Slots();
         if (mode == 2) {
             if (g_pChat != NULL) {
-                WOL_Func_7359A0();
+                Redraw_Player_List();
             } else {
-                Func_5B6FA0();
+                Refresh_Player_List();
             }
             Update_Game_Options(true, false);
         }
@@ -2432,7 +2432,7 @@ static int SlotCount = 8;                       // 0x7d11c4 (name provisional)
 void Scenario_Changed(HWND dialog, int old_scenario, int new_scenario)
 {
     int max = Max_Players(new_scenario);
-    if ((Session.GameMode != NULL && !Session.GameMode->Announce_Last_Player()) || Is_Tournament_Server()) {
+    if ((Session.GameMode != NULL && !Session.GameMode->Announce_Last_Player()) || Is_Current_Channel_Tournament()) {
         int limit = Session_Max_Players();
         if (max > limit) {
             max = limit;
@@ -2463,26 +2463,26 @@ int Select_Random_Map()
     } else if (Session.Type == 1 || Session.Type == 2) {
         callback = ModemHostDialogClass::Message_Callback;
     } else {
-        callback = Func_482310;
+        callback = MapGen_Call_Back;
     }
-    if (Random_Map_Dialog(callback) != 1) {
+    if (Do_Random_Map_Dialog(callback) != 1) {
         return -1;
     }
     RandomMapIdle = true;
-    RandomMapGen.Func_575CC0("RandMap.Sed");
+    RandomMapGen.SeedData.Save("RandMap.Sed");
     delete MultiplayerMapPreview;
     MultiplayerMapPreview = new MapPreviewClass;
-    MultiplayerMapPreview->Load("RandMap.img");
+    MultiplayerMapPreview->Read_PCX_Preview("RandMap.img");
 
     int index;
     for (index = 0; index < Session.Scenarios.ActiveCount; index++) {
         if (Session.Scenarios[index]->Is_Random_Map()) {
-            Session.Scenarios[index]->Set_Description(RandomMapGen.Params.FileName);
+            Session.Scenarios[index]->Set_Description(RandomMapGen.SeedData.Params.FileName);
             return index;
         }
     }
     char * (* make_digest)() = Random_Map_Digest; char * digest = make_digest(); // level-2 1.001: STEERING function-pointer local: the executable calls Random_Map_Digest (0x5c22e0) out of line here (replaces a pragma auto_inline pair)
-    MultiMission * mission = new MultiMission("RandMap.Sed", RandomMapGen.Params.FileName, digest, true);
+    MultiMission * mission = new MultiMission("RandMap.Sed", RandomMapGen.SeedData.Params.FileName, digest, true);
     Session.Scenarios.Add(mission);
     delete digest;
     return index;
@@ -2555,7 +2555,7 @@ changed:
     }
     mode->Slot_06();
     mode->Slot_26();
-    Close_Dialog(dialog, 1);
+    WS_Destroy_Dialog(dialog, 1);
     HWND net_dialog = WS_Find_Dialog(0xC2);
     if (net_dialog == NULL) {
         net_dialog = WS_Find_Dialog(0xC9);
@@ -2723,7 +2723,7 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 
 		case WM_PAINT:
 			Dialog_On_WM_PAINT(window); // RA2: the dialog is painted by the owner draw paint (0x005FEE70), not OwnerDraw::Draw_Dialog_Back
-			if (MultiplayerMapPreview) MultiplayerMapPreview->Draw(window);
+			if (MultiplayerMapPreview) MultiplayerMapPreview->Blit_Preview(window);
 			Slide_Pending_Dialog(window); // RA2: a dialog waiting to slide in does so now (0x005E5F20)
 			ValidateRect(window, NULL);
 			break;
@@ -2735,7 +2735,7 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 		case WM_COMMAND:
 			switch (LOWORD(wparam)) {
 				case 0x5c0:
-					Close_Dialog(window, 2);
+					WS_Destroy_Dialog(window, 2);
 					break;
 				case 0x583: {
 					Save_Dialog_Values(window); // RA2: the dialog's values are saved before it is hidden (0x005E5FC0)
@@ -2748,7 +2748,7 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 				}
 						Select_Scenario_Index(window, scenario);
 						Set_Scenario(scenario);
-						if (!MultiplayerMapPreview->Image) Update_Map_Preview(window);
+						if (!MultiplayerMapPreview->Image) Update_Network_Dialog_Preview(window);
 						Session.Options.Scenario = MapDialogStartScenario;
 						Set_Scenario(MapDialogStartScenario);
 						bool accepted = Map_Dialog_Accept(window);
@@ -2803,8 +2803,8 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 
 	case 0x497: {
 		MapListBusy = true;
-		MultiplayerGameMode * mode = Game_Mode_From_ID(Session.Options.GameMode);
-		if (!mode) mode = Default_Game_Mode();
+		MultiplayerGameMode * mode = MultiplayerGameMode::Get(Session.Options.GameMode);
+		if (!mode) mode = MultiplayerGameMode::Default_Game_Mode();
 		HWND list = GetDlgItem(window, 1771);
 		Fill_Game_Mode_List(list, mode->ID);
 		if (mode) {

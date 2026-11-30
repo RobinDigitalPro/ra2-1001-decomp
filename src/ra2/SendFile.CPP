@@ -194,9 +194,9 @@ private:
     int Unknown34;                                  // +0x34
 };
 
-// CD check object (RTTI .?AVCD@@, vtable 0x788868, three slots). Names provisional.
+enum DiskID {};   // m85 cd.h, decoration only. CD check object (RTTI .?AVCD@@, vtable 0x788868, three slots).
 class CD {
-public:
+public: static DiskID Get_Current_Disk(int timeout);   // 0x46e0c0 (m85 cd.h)
     CD() {}
     virtual bool Force_Available(int cd);       // 0x46e0f0
     virtual bool Virtual_01();                  // 0x46e120
@@ -205,7 +205,7 @@ public:
 };
 extern int RequiredCD;                          // 0x7bd078 (.data, initial -1)
 void Set_Required_CD(int cd);                   // 0x46e0d0, stores -2 when byte 0x838b70 is 1
-int Func_46E0C0(int value);                     // 0x46e0c0 (meaning unknown)
+// 0x46e0c0 is CD::Get_Current_Disk (declared with CD above; m85 cd.h)
 
 #pragma pack(push, 1)
 class IPXAddressClass {
@@ -283,8 +283,8 @@ extern NullModemClass NullModem;                // 0xa28668
 // Multiplayer scenario list entry; only the members used here.
 class MultiMission {
 public:
-    bool Func_6681B0(int value);                // 0x6681b0 (meaning unknown, checks a file)
-    int Func_668240();                          // 0x668240, returns *(this + 0x18c)
+    bool Is_On_CD(DiskID cd) const;             // 0x6681b0 (m85 session.h)
+    DiskID On_Which_CD() const;                 // 0x668240, returns *(this + 0x18c) (m85 session.h)
     char Unknown00[0x58];
     char Filename[1];                           // +0x58 (size unknown)
 };
@@ -303,16 +303,16 @@ struct Point2DStruct {
     Point2DStruct(int x, int y) : X(x), Y(y) {}
 };
 
-// Object at 0xa5e540 (class not bound); progress bar methods used here.
-class Object_A5E540 {
+// Progress screen object 0xa5e540 (m85 progress.h); progress bar methods used here.
+class ProgressScreenClass {
 public:
     void Func_616960(double max, int a, int b);                                 // 0x616960
     void Func_616AE0(char const * shape, int a, int b);                         // 0x616ae0
     void Func_616B40(Point2DStruct point, wchar_t const * text, int a, int b);  // 0x616b40
-    void Func_617BE0(Point2DStruct point = Point2DStruct(-1, -1));              // 0x617be0
-    void Func_617D70(int index, double value, Point2DStruct point = Point2DStruct(-1, -1));  // 0x617d70
+    void Display_Progress(Point2DStruct point = Point2DStruct(-1, -1));         // 0x617be0
+    void Set_Progress_Percent(int index, double value, Point2DStruct point = Point2DStruct(-1, -1));  // 0x617d70
 };
-extern Object_A5E540 ObjectA5E540;              // 0xa5e540
+extern ProgressScreenClass Progress;            // 0xa5e540
 
 // ---- end of local declarations ----
 
@@ -522,13 +522,13 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
     int block = 0;
 
     if (show) {
-        ObjectA5E540.Func_616960(100.0, 1, 0);
-        ObjectA5E540.Func_616AE0("PROGBARM.SHP", 0, 0);
+        Progress.Func_616960(100.0, 1, 0);
+        Progress.Func_616AE0("PROGBARM.SHP", 0, 0);
 #line 559
-        ObjectA5E540.Func_616B40(Point2DStruct(-1, -1), StringTable::LoadString("GUI:Generating", NULL, __FILE__, __LINE__), 0, 1);
+        Progress.Func_616B40(Point2DStruct(-1, -1), StringTable::LoadString("GUI:Generating", NULL, __FILE__, __LINE__), 0, 1);
         Darken_Surface(NULL, true);
-        ObjectA5E540.Func_617BE0();
-        ObjectA5E540.Func_617D70(0, 0.0);
+        Progress.Display_Progress();
+        Progress.Set_Progress_Percent(0, 0.0);
     }
 
     timer = 60 * 60;
@@ -553,13 +553,13 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
                     block++;
                     percent += 100;
                     if (show) {
-                        ObjectA5E540.Func_617D70(0, percent / length);
+                        Progress.Set_Progress_Percent(0, percent / length);
                     }
                 }
             } else if (NullModem.Num_Send() == 0) {
                 result = true;
                 if (show) {
-                    ObjectA5E540.Func_617D70(0, 100.0);
+                    Progress.Set_Progress_Percent(0, 100.0);
                 }
                 break;
             }
@@ -598,7 +598,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
                     block++;
                     percent += 100;
                     if (show) {
-                        ObjectA5E540.Func_617D70(0, percent / length);
+                        Progress.Set_Progress_Percent(0, percent / length);
                     }
                 }
             } else if (Ipx.Global_Num_Send() == 0) {
@@ -610,7 +610,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
                 if (Ipx.Global_Num_Send() == 0) {
                     result = true;
                     if (show) {
-                        ObjectA5E540.Func_617D70(0, 100.0);
+                        Progress.Set_Progress_Percent(0, 100.0);
                     }
                     break;
                 }
@@ -636,8 +636,8 @@ bool Find_Local_Scenario(char * filename, unsigned length, char * digest, char *
             CCFileClass file(SessionScenarios[i]->Filename);
             if (!file.Is_Available() && official == true) {
                 MultiMission * scenario = SessionScenarios[i];
-                if (!scenario->Func_6681B0(Func_46E0C0(60))) {
-                    Set_Required_CD(scenario->Func_668240());
+                if (!scenario->Is_On_CD(CD::Get_Current_Disk(60))) {
+                    Set_Required_CD(scenario->On_Which_CD());
                 }
                 SessionCounter2820++;
                 if (!CD().Force_Available(RequiredCD)) {

@@ -229,7 +229,7 @@ int Print_Wide_Text(unsigned color, int unknown1, RectangleStruct & rect, wchar_
 // DirectDraw surface (RTTI .?AVDSurface@@ 38 slots, 0x24 bytes).
 class DSurface : public XSurface {
 public:
-    DSurface(int width, int height, bool system_memory);    // 0x4aa1b0
+    DSurface(int width, int height, unsigned char system_memory);   // 0x4aa1b0 (m85 dsurface.h)
     virtual int Get_Bytes_Per_Pixel(void) const;            // slot 28, 0x4aa970
     virtual int Get_Pitch(void) const;                      // slot 29, 0x4aa980
 private:

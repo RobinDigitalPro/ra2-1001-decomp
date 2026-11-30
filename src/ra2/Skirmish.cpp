@@ -14,22 +14,22 @@
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 // GDlgSupp.cpp
-int Player_Flag_ID(int slot);                           // 0x4d0a80
-int Player_Side_ID(int slot);                           // 0x4d0d70
-void Select_Side(HWND dialog, int id, int side);        // 0x4d1310
-int Player_Color_ID(int slot);                          // 0x4d1530
-void Select_Color(HWND dialog, int id, int color);      // 0x4d1bb0
-int Player_Side_Slot(int id);                           // 0x4d0dd0
+int Player_Control_ID(int slot);                           // 0x4d0a80
+int Player_Side_Combo_ID(int slot);                           // 0x4d0d70
+void Select_Side_Combo(HWND dialog, int id, int side);        // 0x4d1310
+int Player_Color_Combo_ID(int slot);                          // 0x4d1530
+void Select_Color_Combo(HWND dialog, int id, int color);      // 0x4d1bb0
+int Side_Combo_Player(int id);                           // 0x4d0dd0
 void Fill_All_Side_Lists(HWND dialog);                  // 0x4d1030
 void Select_Player_Side(HWND dialog, int slot);         // 0x4d10b0
-int Get_Side_Data(HWND dialog, int id, int index);      // 0x4d14f0
+int Side_Combo_Data(HWND dialog, int id, int index);      // 0x4d14f0
 wchar_t const * Side_Name(int side);                    // 0x4d0e40
-int Player_Color_Slot(int id);                          // 0x4d1590
+int Color_Combo_Player(int id);                          // 0x4d1590
 wchar_t const * Color_Name(int color);                  // 0x4d1600
 void Init_Player_Colors();                              // 0x4d1700
 void Fill_All_Color_Lists(HWND dialog);                 // 0x4d1a80
 void Select_Player_Color(HWND dialog, int slot);        // 0x4d1b00
-int Get_Color_Data(HWND dialog, int id, int index);     // 0x4d1fd0
+int Color_Combo_Data(HWND dialog, int id, int index);     // 0x4d1fd0
 
 // Dialog support (see GameDlg.CPP).
 namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
@@ -42,7 +42,7 @@ class Surface; void Darken_Surface(Surface * surface, bool flag);        // 0x51
 
 // Owner-draw control registry (see GDlgSupp.cpp, Set_Control_Image 0x5da440): true when the
 // control window has a registered owner-draw entry (hash table at 0xa5b1a0). Provisional.
-bool Is_Control_Registered(HWND window);    // 0x5dcb50
+namespace OwnerDraw { bool Is_Control_Disabled(HWND window); }   // 0x5dcb50 (m85 ownrdraw.h)
 
 // One-pointer wide string (see PhoneEd.cpp, WorldDom.cpp; provisional name).
 class WideWstring {
@@ -71,8 +71,8 @@ extern CCINIClass * RuleINI;                    // 0x821a10 (name provisional)
 
 class RulesClass {
 public:
-    void Read_Sides(CCINIClass & ini);          // 0x642b70 (name provisional)
-    void Read_Countries(CCINIClass & ini);      // 0x642cc0 (name provisional)
+    bool Do_HouseTypes(CCINIClass const & ini); // 0x642b70 (m85 name)
+    bool Do_Sides(CCINIClass const & ini);      // 0x642cc0 (m85 name)
 
     char Unknown0000[0x10E8];
     int MinCredits;                             // +0x10e8 (names provisional)
@@ -91,8 +91,8 @@ class MapPreviewClass {
 public:
     MapPreviewClass();                          // 0x615010
     ~MapPreviewClass();                         // 0x615020
-    void Draw(HWND dialog);                     // 0x615040
-    void Load(char const * name);               // 0x615d50
+    void Blit_Preview(HWND window);             // 0x615040
+    bool Read_PCX_Preview(char const * filename);   // 0x615d50
     void * Image;                               // +0x0
 };
 extern MapPreviewClass * MultiplayerMapPreview;            // 0xa5a860
@@ -106,7 +106,7 @@ public:
 };
 
 int Scenario_Max_Players(int scenario);         // 0x5c0690 (name provisional)
-bool Is_Scenario_Valid(int scenario);           // 0x5c1bd0 (name provisional)
+bool Set_Scenario_Info_From_Index(int scenario);           // 0x5c1bd0 (name provisional)
 
 // RTTI .?AVMultiplayerGameMode@@ (vtable 0x792188, 44 slots); only up to slot 13 here.
 class MultiplayerGameMode {
@@ -125,7 +125,7 @@ public:
     virtual void Virtual_11();
     virtual bool Announce_Last_Player();        // slot 12 (meaning provisional)
     virtual int Default_Scenario();             // slot 13 (meaning provisional)
-
+    static MultiplayerGameMode * Default_Game_Mode();   static MultiplayerGameMode * Get(int id);   // 0x5b39d0, 0x5b3af0 (Multiplayer.cpp)
     bool Is_Scenario_Allowed(MultiMission * scenario);  // 0x5b3f30 (name provisional)
 
     char Unknown04[0x28 - 0x04];
@@ -133,18 +133,18 @@ public:
 };
 
 int Game_Mode_Count();                          // 0x5b3a90 (name provisional)
-MultiplayerGameMode * Default_Game_Mode();      // 0x5b39d0 (name provisional)
-MultiplayerGameMode * Game_Mode_From_ID(int id);    // 0x5b3af0 (name provisional)
+// 0x5b39d0 MultiplayerGameMode::Default_Game_Mode and 0x5b3af0 MultiplayerGameMode::Get are static members (declared above).
+
 MultiplayerGameMode * Current_Game_Mode();      // 0x5be010, mode of Session.Options.GameMode or the default
 void Show_Game_Mode_Name(HWND dialog, MultiplayerGameMode * mode);  // 0x5bdf90 (name provisional)
 void Show_Scenario_Name(HWND dialog);           // 0x5bdff0 (name provisional)
-void Update_Map_Preview(HWND dialog);           // 0x5c15d0 (name provisional)
+void Update_Network_Dialog_Preview(HWND dialog);           // 0x5c15d0 (name provisional)
 
 extern HWND MainWindow;                         // 0xb0de50
 
 namespace OwnerDraw { void WideToCharString(char * dest, wchar_t const * src, int length); }    // 0x6eed90 (see NullDlg.CPP)
 
-void Prepare_Map_Selection(HWND dialog);        // 0x5de430 (name provisional)
+namespace OwnerDraw { bool WS_Save_Dialog_Values(HWND dialog); }   // 0x5de430 (m85 ownrdraw.h)
 int Map_Selection_Dialog(HWND parent);          // 0x5c09f0, 2 = cancelled (name provisional)
 
 // Message box with an inline constructor that stores the caption (L" " at 0x7c1624); see NullDlg.CPP.
@@ -164,7 +164,7 @@ public:
 extern OptionsClass Options;                    // 0xa28758
 
 void Update_Player_Flag(HWND dialog, int slot);     // 0x4d0c50 (GDlgSupp.cpp)
-void Color_Changed(HWND dialog, int id);            // 0x4d1e00 (GDlgSupp.cpp)
+void Color_Combo_Changed(HWND dialog, int id);            // 0x4d1e00 (GDlgSupp.cpp)
 
 // Entry of the session player list (0x71 bytes; see ModemGst.cpp).
 #pragma pack(push, 1)
@@ -187,7 +187,7 @@ struct NodeNameType {
     char Unknown65[0x71 - 0x65];
 };
 #pragma pack(pop)
-void Delete_All(DynamicVectorClass<NodeNameType *> & list);    // 0x5a4070 (see MPLayer.CPP)
+void Clear_Vector(DynamicVectorClass<NodeNameType *> * vector);    // 0x5a4070 (see MPLayer.CPP)
 
 // Game options of the session being set up (Session + 0x18). Field names provisional.
 struct GameOptionsType {
@@ -382,12 +382,12 @@ inline int AI_Difficulty(HWND dialog, int id)
 inline void Update_AI_Slot(HWND dialog, int id)
 {
     int slot = AI_Combo_Index(id) + 1;
-    int color = Player_Color_ID(slot);
-    int side = Player_Side_ID(slot);
+    int color = Player_Color_Combo_ID(slot);
+    int side = Player_Side_Combo_ID(slot);
     unsigned char enable = Is_AI_Selected(dialog, id);
     if (!enable) {
-        Select_Color(dialog, color, COLOR_RANDOM);
-        Select_Side(dialog, side, SIDE_RANDOM);
+        Select_Color_Combo(dialog, color, COLOR_RANDOM);
+        Select_Side_Combo(dialog, side, SIDE_RANDOM);
     }
     HWND color_list = GetDlgItem(dialog, color);
     HWND side_list = GetDlgItem(dialog, side);
@@ -467,24 +467,24 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
                 wchar_t old_name[256];
                 wcscpy(old_name, Session.Options.ScenarioName);
             }
-            Prepare_Map_Selection(dialog);
+            OwnerDraw::WS_Save_Dialog_Values(dialog);
             ShowWindow(dialog, SW_HIDE);
             if (Map_Selection_Dialog(MainWindow) == 2) {
                 Session.Options.GameMode = old_mode;
                 Session.Options.Scenario = old_scenario;
-                Is_Scenario_Valid(old_scenario);
-                Update_Map_Preview(dialog);
+                Set_Scenario_Info_From_Index(old_scenario);
+                Update_Network_Dialog_Preview(dialog);
                 ShowWindow(dialog, SW_SHOW);
                 if (Session.Scenarios[Session.Options.Scenario]->Is_Random_Map()) {
                     delete MultiplayerMapPreview;
                     MultiplayerMapPreview = new MapPreviewClass;
-                    MultiplayerMapPreview->Load("RandMap.img");
+                    MultiplayerMapPreview->Read_PCX_Preview("RandMap.img");
                     if (MultiplayerMapPreview->Image == NULL) {
-                        Update_Map_Preview(dialog);
+                        Update_Network_Dialog_Preview(dialog);
                     }
                     InvalidateRect(dialog, NULL, FALSE);
                 } else {
-                    Update_Map_Preview(dialog);
+                    Update_Network_Dialog_Preview(dialog);
                 }
                 InvalidateRect(dialog, NULL, FALSE);
                 return;
@@ -492,21 +492,21 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
 
             Update_Player_Slots(dialog, old_scenario, Session.Options.Scenario);
             ShowWindow(dialog, SW_SHOW);
-            if (Is_Scenario_Valid(Session.Options.Scenario)) {
-                Show_Game_Mode_Name(dialog, Game_Mode_From_ID(Session.Options.GameMode));
+            if (Set_Scenario_Info_From_Index(Session.Options.Scenario)) {
+                Show_Game_Mode_Name(dialog, MultiplayerGameMode::Get(Session.Options.GameMode));
                 Show_Scenario_Name(dialog);
                 if (Session.Scenarios[Session.Options.Scenario]->Is_Random_Map()) {
                     if (MultiplayerMapPreview != NULL) {
                         delete MultiplayerMapPreview;
                         MultiplayerMapPreview = new MapPreviewClass;
-                        MultiplayerMapPreview->Load("RandMap.img");
+                        MultiplayerMapPreview->Read_PCX_Preview("RandMap.img");
                     }
                     if (MultiplayerMapPreview->Image == NULL) {
-                        Update_Map_Preview(dialog);
+                        Update_Network_Dialog_Preview(dialog);
                     }
                     InvalidateRect(dialog, NULL, FALSE);
                 } else {
-                    Update_Map_Preview(dialog);
+                    Update_Network_Dialog_Preview(dialog);
                 }
             } else {
                 Session.Options.Scenario = old_scenario;
@@ -561,7 +561,7 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
                     EnableWindow(GetDlgItem(dialog, IDC_START_GAME), TRUE);
                     return;
                 }
-                Default_Game_Mode();
+                MultiplayerGameMode::Default_Game_Mode();
             }
 
             Session.Skirmish.GameMode = Session.Options.GameMode;
@@ -574,35 +574,35 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
             HWND edit = GetDlgItem(dialog, IDC_PLAYER_NAME);
             SendMessageA(edit, WM_GET_TEXT_WIDE, 20, (LPARAM)name);
             OwnerDraw::WideToCharString(Session.Handle, name, -1);
-            int house = Get_Side_Data(dialog, IDC_PLAYER_SIDE, -1);
+            int house = Side_Combo_Data(dialog, IDC_PLAYER_SIDE, -1);
             Session.Set_Side(house, true);
 
             int slot;
             for (index = 0; index < MAX_AI; index++) {
                 slot = index + 1;
                 int ai = AI_Combo_ID(index);
-                int side = Player_Side_ID(slot);
-                int color = Player_Color_ID(slot);
+                int side = Player_Side_Combo_ID(slot);
+                int color = Player_Color_Combo_ID(slot);
                 if (Is_AI_Selected(dialog, ai)) {
                     Session.Options.AIDifficulty[slot] = AI_Difficulty(dialog, ai);
-                    Session.Options.Side[slot] = Get_Side_Data(dialog, side, -1);
-                    Session.Options.Color[slot] = Get_Color_Data(dialog, color, -1);
+                    Session.Options.Side[slot] = Side_Combo_Data(dialog, side, -1);
+                    Session.Options.Color[slot] = Color_Combo_Data(dialog, color, -1);
                 }
             }
 
             for (slot = 1; slot < MAX_SLOTS; slot++) {
                 int ai = AI_Combo_ID(slot - 1);
-                int side = Player_Side_ID(slot);
-                int color = Player_Color_ID(slot);
+                int side = Player_Side_Combo_ID(slot);
+                int color = Player_Color_Combo_ID(slot);
                 int difficulty = AI_Difficulty(dialog, ai);
-                int ai_house = Get_Side_Data(dialog, side, -1);
-                int ai_color = Get_Color_Data(dialog, color, -1);
+                int ai_house = Side_Combo_Data(dialog, side, -1);
+                int ai_color = Color_Combo_Data(dialog, color, -1);
                 Session.Skirmish.AI[slot - 1].Type = Difficulty_AI_Type(difficulty);
                 Session.Skirmish.AI[slot - 1].Side = ai_house;
                 Session.Skirmish.AI[slot - 1].Color = ai_color;
             }
 
-            int scheme = Get_Color_Data(dialog, IDC_PLAYER_COLOR, -1);
+            int scheme = Color_Combo_Data(dialog, IDC_PLAYER_COLOR, -1);
             Session.Set_Color(scheme, true);
 
             NodeNameType * node = new NodeNameType;
@@ -666,7 +666,7 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
         case 0x528:
         case IDC_PLAYER_COLOR:
             if (code == CBN_SELCHANGE) {
-                Color_Changed(dialog, id);
+                Color_Combo_Changed(dialog, id);
             }
             break;
 
@@ -678,7 +678,7 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
         case 0x51F:
         case 0x520:
         case 0x521:
-            Update_Player_Flag(dialog, Player_Side_Slot(id));
+            Update_Player_Flag(dialog, Side_Combo_Player(id));
             break;
     }
 }
@@ -695,9 +695,9 @@ void Show_Player_Slots(HWND dialog, int first, int count)
     int last = first + count;
     for (int slot = first; slot < last; slot++) {
         int id = AI_Combo_ID(slot - 1);
-        int flag = Player_Flag_ID(slot);
-        int color = Player_Color_ID(slot);
-        int side = Player_Side_ID(slot);
+        int flag = Player_Control_ID(slot);
+        int color = Player_Color_Combo_ID(slot);
+        int side = Player_Side_Combo_ID(slot);
         HWND ai_list = GetDlgItem(dialog, id);
         HWND flag_image = GetDlgItem(dialog, flag);
         HWND color_list = GetDlgItem(dialog, color);
@@ -726,9 +726,9 @@ void Hide_Player_Slots(HWND dialog, int first)
     }
     for (slot = first; slot < MAX_SLOTS; slot++) {
         int id = AI_Combo_ID(slot - 1);
-        int flag = Player_Flag_ID(slot);
-        int side = Player_Side_ID(slot);
-        int color = Player_Color_ID(slot);
+        int flag = Player_Control_ID(slot);
+        int side = Player_Side_Combo_ID(slot);
+        int color = Player_Color_Combo_ID(slot);
         HWND ai_list = GetDlgItem(dialog, id);
         HWND flag_image = GetDlgItem(dialog, flag);
         HWND side_list = GetDlgItem(dialog, side);
@@ -744,8 +744,8 @@ bool Skirmish_Dialog()
 {
     int result = -1;
 
-    Rule->Read_Sides(*RuleINI);
-    Rule->Read_Countries(*RuleINI);
+    Rule->Do_HouseTypes(*RuleINI);
+    Rule->Do_Sides(*RuleINI);
     for (int index = 0; index < HouseTypes.ActiveCount; index++) {
         HouseTypes[index]->Read_INI(*RuleINI);
     }
@@ -786,8 +786,8 @@ static BOOL CALLBACK Skirmish_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 
     switch (message) {
         case WM_PAINT:
-            if (MultiplayerMapPreview != NULL && !Is_Control_Registered(GetDlgItem(dialog, IDC_MAP_PREVIEW))) {
-                MultiplayerMapPreview->Draw(dialog);
+            if (MultiplayerMapPreview != NULL && !OwnerDraw::Is_Control_Disabled(GetDlgItem(dialog, IDC_MAP_PREVIEW))) {
+                MultiplayerMapPreview->Blit_Preview(dialog);
             }
             ValidateRect(dialog, NULL);
             return FALSE;
@@ -806,12 +806,12 @@ static BOOL CALLBACK Skirmish_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
             if (tip->Window != NULL && tip->Index != -1) {
                 int id = GetDlgCtrlID(tip->Window);
                 if (AI_Combo_Index(id) == -1) {
-                    if (Player_Side_Slot(id) == -1) {
-                        if (Player_Color_Slot(id) != -1) {
-                            tip->Text = Color_Name(Get_Color_Data(dialog, id, tip->Index));
+                    if (Side_Combo_Player(id) == -1) {
+                        if (Color_Combo_Player(id) != -1) {
+                            tip->Text = Color_Name(Color_Combo_Data(dialog, id, tip->Index));
                         }
                     } else {
-                        int side = Get_Side_Data(dialog, id, tip->Index);
+                        int side = Side_Combo_Data(dialog, id, tip->Index);
                         if (side != -1) {
                             tip->Text = Side_Name(side);
                         }
@@ -876,23 +876,23 @@ BOOL Skirmish_Init(HWND dialog, WPARAM, LPARAM)
                 break;
             }
         }
-        int side = Player_Side_ID(slot);
-        int color = Player_Color_ID(slot);
+        int side = Player_Side_Combo_ID(slot);
+        int color = Player_Color_Combo_ID(slot);
         if (difficulty == AI_NONE) {
-            Select_Side(dialog, side, SIDE_RANDOM);
-            Select_Color(dialog, color, COLOR_RANDOM);
+            Select_Side_Combo(dialog, side, SIDE_RANDOM);
+            Select_Color_Combo(dialog, color, COLOR_RANDOM);
             HWND side_list = GetDlgItem(dialog, side);
             HWND color_list = GetDlgItem(dialog, color);
             EnableWindow(side_list, FALSE);
             EnableWindow(color_list, FALSE);
         } else {
-            Select_Side(dialog, side, Session.Skirmish.AI[slot - 1].Side);
-            Select_Color(dialog, color, Session.Skirmish.AI[slot - 1].Color);
+            Select_Side_Combo(dialog, side, Session.Skirmish.AI[slot - 1].Side);
+            Select_Color_Combo(dialog, color, Session.Skirmish.AI[slot - 1].Color);
         }
     }
 
     if (Session.Skirmish.GameMode < 0 || Session.Skirmish.GameMode >= Game_Mode_Count()) {
-        Session.Skirmish.GameMode = Default_Game_Mode()->ID;
+        Session.Skirmish.GameMode = MultiplayerGameMode::Default_Game_Mode()->ID;
     }
     Session.Options.GameMode = Session.Skirmish.GameMode;
     MultiplayerGameMode * mode = Current_Game_Mode();
@@ -902,12 +902,12 @@ BOOL Skirmish_Init(HWND dialog, WPARAM, LPARAM)
     if (Session.Skirmish.Scenario < 0 || Session.Skirmish.Scenario >= Session.Scenarios.ActiveCount) {
         Session.Skirmish.Scenario = 0;
     }
-    Session.Options.Scenario = Is_Scenario_Valid(Session.Skirmish.Scenario) ? Session.Skirmish.Scenario : 0;
+    Session.Options.Scenario = Set_Scenario_Info_From_Index(Session.Skirmish.Scenario) ? Session.Skirmish.Scenario : 0;
     MultiMission * scenario = Session.Scenarios[Session.Options.Scenario];
     if (!mode->Is_Scenario_Allowed(scenario)) {
         int index = mode->Default_Scenario();
         if (index == -1) {
-            mode = Default_Game_Mode();
+            mode = MultiplayerGameMode::Default_Game_Mode();
             Session.Skirmish.GameMode = mode->ID;
             Session.Options.GameMode = mode->ID;
             index = mode->Default_Scenario();
@@ -922,7 +922,7 @@ BOOL Skirmish_Init(HWND dialog, WPARAM, LPARAM)
     mode->Activate();
     Show_Game_Mode_Name(dialog, mode);
     Show_Scenario_Name(dialog);
-    Delete_All(Session.Players);
+    Clear_Vector(&Session.Players);
 
     Session.Options.GameSpeed = Session.Skirmish.GameSpeed;
     Session.Options.Credits = Session.Skirmish.Credits;
@@ -966,11 +966,11 @@ BOOL Skirmish_Init(HWND dialog, WPARAM, LPARAM)
     if (scenario->Is_Random_Map()) {
         delete MultiplayerMapPreview;
         MultiplayerMapPreview = new MapPreviewClass;
-        MultiplayerMapPreview->Load("RandMap.img");
+        MultiplayerMapPreview->Read_PCX_Preview("RandMap.img");
         if (MultiplayerMapPreview->Image != NULL) {
             return FALSE;
         }
     }
-    Update_Map_Preview(dialog);
+    Update_Network_Dialog_Preview(dialog);
     return FALSE;
 }

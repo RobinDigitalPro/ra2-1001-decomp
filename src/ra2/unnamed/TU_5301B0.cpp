@@ -18,8 +18,8 @@ void Stop_Execution(void)
 
 void Windows_Message_Handler();                               // 0x5b29f0 (provisional): pumps the window messages
 void Key_Message_Hook(int key, bool release);              // 0x5228e0 (provisional)
-short Get_Key_State(int vk);                    // 0x522910 (provisional; GetKeyState wrapper)
-short Get_Async_Key_State(int key);      // 0x522930 (provisional)
+short Get_Key_State(unsigned vk);               // 0x522910 (GetKeyState wrapper)
+short Get_Async_Key_State(unsigned key); // 0x522930
 
 extern bool Flag_A28984;                        // 0xa28984, set while the briefing is shown; meaning unknown
 extern bool Flag_A25FB9;                        // 0xa25fb9, enables WM_CHAR text input (meaning provisional)

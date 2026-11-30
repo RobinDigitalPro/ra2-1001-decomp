@@ -386,9 +386,9 @@ private:
 class IPXAddressClass {
 public:
     IPXAddressClass();                          // 0x522950
-    void Set_Address(unsigned char * net, unsigned char * node);   // 0x5229e0
-    void Get_Address(unsigned char * net, unsigned char * node);   // 0x522a60
-    bool operator == (IPXAddressClass const & address) const;      // 0x522ae0
+    void Set_Address(unsigned char net[4], unsigned char node[6]);   // 0x5229e0
+    void Get_Address(unsigned char net[4], unsigned char node[6]);   // 0x522a60
+    bool operator == (IPXAddressClass & address);                  // 0x522ae0 (m85 ipxaddr.h)
 private:
     unsigned char NetworkNumber[4];
     unsigned char NodeAddress[6];
@@ -415,7 +415,7 @@ struct NodeNameType {
 };
 #pragma pack(pop)
 
-void Delete_All(DynamicVectorClass<NodeNameType *> & vector);  // 0x5a4070 (MPLayer.CPP)
+void Clear_Vector(DynamicVectorClass<NodeNameType *> * vector);  // 0x5a4070 (MPLayer.CPP)
 
 // Scenario description of the session list (as in ModemHst.cpp).
 class MultiMission {
@@ -519,7 +519,7 @@ class HouseClass {
 public:
     char Unknown0000[0x34];
     void Make_Ally(HouseClass * house, bool announce);  // 0x4e4d00
-    bool Is_Human() const;                      // 0x4f47f0 (provisional)
+    bool Is_Human_Player() const;                      // 0x4f47f0 (provisional)
 
     HouseTypeClass * Class;                     // +0x34
     char Unknown0038[0x134 - 0x38];
@@ -535,10 +535,10 @@ char * Wide_To_Narrow(wchar_t const * string);    // 0x6eedc0 (provisional)
 extern DynamicVectorClass<HouseClass *> Houses;     // 0xa1a5c8
 
 // GDlgSupp.cpp and others.
-int Player_Side_ID(int slot);                           // 0x4d0d70
-void Select_Side(HWND dialog, int id, int side);        // 0x4d1310
+int Player_Side_Combo_ID(int slot);                           // 0x4d0d70
+void Select_Side_Combo(HWND dialog, int id, int side);        // 0x4d1310
 void Fill_All_Side_Lists(HWND dialog);                  // 0x4d1030
-void Update_Player_Slots(HWND dialog, int count);       // 0x5c44c0 (provisional)
+void Hide_Slot_Controls(HWND dialog, int count);       // 0x5c44c0 (provisional)
 int Coop_Selected_Campaign();                           // 0x5c0830 (provisional)
 
 // Timers (as in MPScore.cpp).
@@ -586,7 +586,7 @@ public:
 };
 extern ScenarioClass * Scen;                // 0xa255c0
 
-void Send_Campaign_Settings(char const * text);         // 0x5be7a0 (provisional)
+void Send_Public_Game_Options(char const * text);         // 0x5be7a0 (provisional)
 
 extern int TechLevel;                           // 0x7c3978 (.data, initial 10; name provisional)
 class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
@@ -640,13 +640,13 @@ extern MPScoreData ScoreData;
 // Dialog support.
 HWND WS_Top_Window();                          // 0x72a6d0
 void Coop_Dialog_Func_5BDF90(HWND dialog, class MPCooperative * mode);   // 0x5bdf90 (meaning unknown)
-void Coop_Dialog_Func_5BDFF0(HWND dialog);      // 0x5bdff0 (meaning unknown)
-void Coop_Dialog_Func_5C15D0(HWND dialog);      // 0x5c15d0 (meaning unknown)
-void Coop_Func_5BE350(bool a, bool b);          // 0x5be350 (meaning unknown)
+void Set_Skirmish_Dialog_Text(HWND dialog);      // 0x5bdff0 (meaning unknown)
+void Update_Network_Dialog_Preview(HWND dialog);      // 0x5c15d0 (meaning unknown)
+void Send_Lobby_Options(bool a, bool b);          // 0x5be350 (meaning unknown)
 void __cdecl Coop_Message(int id, wchar_t const * text);    // 0x5bd810 (provisional)
 HWND WS_Find_Dialog(int id);                       // 0x72a500, NULL when not open
 int WS_Top_Window_ID();                        // 0x72a6e0
-HWND Get_Coop_Dialog();                         // 0x5bd7d0 (provisional)
+HWND GameoptWindow();                         // 0x5bd7d0 (provisional)
 
 // House type index of a campaign house name, -2 for "<random>", -1 when unknown (coopcamp.cpp).
 int Coop_House_From_Name(char const * name);    // 0x490280
@@ -1069,7 +1069,7 @@ void MPCooperative::Slot08()
         }
     }
     NeedsRefresh = true;
-    HWND dialog = Get_Coop_Dialog();
+    HWND dialog = GameoptWindow();
     if (dialog) {
         HWND item = GetDlgItem(dialog, 0x72f);
         if (item && Current) {
@@ -1157,7 +1157,7 @@ bool MPCooperative::Slot06()
     if (sides == 0) {
         return false;
     }
-    Update_Dialog(Get_Coop_Dialog());
+    Update_Dialog(GameoptWindow());
     for (int player = 0; player < Session.Players.Count(); player++) {
         if (!Is_Valid_House(Session.Players[player]->Get_Country())) {
             Session.Players[player]->Set_Country(sides > 1 ? -2 : Coop_House_From_Name(campaign->Players[0]));
@@ -1207,7 +1207,7 @@ bool MPCooperative::Slot19(int map, int time, MPlayerScoreType * scores)
     if (Current == NULL) {
         return false;
     }
-    HWND dialog = Get_Coop_Dialog();
+    HWND dialog = GameoptWindow();
     if (dialog && NeedsRefresh) {
         Update_Dialog(dialog);
         NeedsRefresh = false;
@@ -1262,19 +1262,19 @@ void MPCooperative::Update_Dialog(HWND dialog)
         return;
     }
     for (int slot = 0; slot < slots; slot++) {
-        int id = Player_Side_ID(slot);
+        int id = Player_Side_Combo_ID(slot);
         Fill_Side_List(dialog, id);
         if (count > 1) {
-            Select_Side(dialog, id, -2);
+            Select_Side_Combo(dialog, id, -2);
             Session.Slots[slot]->Set_Country(-2);
         } else {
             int house = Coop_House_From_Name(campaign->Players[0]);
-            Select_Side(dialog, id, house);
+            Select_Side_Combo(dialog, id, house);
             Session.Slots[slot]->Set_Country(house);
         }
     }
-    Update_Player_Slots(dialog, slots);
-    HWND coop = Get_Coop_Dialog();
+    Hide_Slot_Controls(dialog, slots);
+    HWND coop = GameoptWindow();
     int index;
     if (coop && Current) {
         if (Current->Get_Campaign_Type(&index)) {
@@ -1297,7 +1297,7 @@ bool MPCooperative::Slot20()
         return false;
     }
     Current->Get_Campaign_Type(&CampaignIndex);
-    HWND dialog = Get_Coop_Dialog();
+    HWND dialog = GameoptWindow();
     if (dialog && NeedsRefresh) {
         Update_Dialog(dialog);
         NeedsRefresh = false;
@@ -1366,7 +1366,7 @@ bool MPCooperative::Slot21()
         }
     }
     DebugString("@@@@ Sending campaign game AI settings: %s\n", buffer);
-    Send_Campaign_Settings(buffer);
+    Send_Public_Game_Options(buffer);
     DebugString("@@@@ Sent\n");
     return true;
 }
@@ -1406,7 +1406,7 @@ void MPCooperative::Slot25(int type, char * text)
 #line 770
 bool MPCooperative::Slot26()
 {
-    HWND dialog = Get_Coop_Dialog();
+    HWND dialog = GameoptWindow();
     if (dialog && Current) {
         int index;
         if (Current->Get_Campaign_Type(&index)) {
@@ -1630,7 +1630,7 @@ void MPCooperative::Slot34(bool won)
 {
     bool alive = false;
     for (int index = 0; index < Houses.Count(); index++) {
-        if (Houses[index] && Houses[index]->Is_Human() && !Houses[index]->IsDefeated) {
+        if (Houses[index] && Houses[index]->Is_Human_Player() && !Houses[index]->IsDefeated) {
             alive = true;
         }
     }
@@ -1653,7 +1653,7 @@ void MPCooperative::Slot34(bool won)
     Scen->Field2230 = false;
     Scen->Field2234 = true;
     Scen->Field2233 = false;
-    Delete_All(Names);
+    Clear_Vector(&Names);
     LocalPlayer = 0;
     for (index = 0; index < Session.Players.Count(); index++) {
         NodeNameType * node = new NodeNameType;
@@ -1806,7 +1806,7 @@ bool MPCooperative::New_Campaign()
 
 void MPCooperative::Slot33()
 {
-    HWND dialog = Get_Coop_Dialog();
+    HWND dialog = GameoptWindow();
     if (dialog) {
         HWND item = GetDlgItem(dialog, 0x72f);
         if (item) {
@@ -1863,13 +1863,13 @@ void MPCooperative::Slot30()
             Scen->ScenarioIndex = index;
             Set_Scenario(index);
         }
-        HWND dialog = Get_Coop_Dialog();
+        HWND dialog = GameoptWindow();
         if (dialog) {
             Coop_Dialog_Func_5BDF90(dialog, this);
-            Coop_Dialog_Func_5BDFF0(dialog);
-            Coop_Dialog_Func_5C15D0(dialog);
+            Set_Skirmish_Dialog_Text(dialog);
+            Update_Network_Dialog_Preview(dialog);
         }
-        Coop_Func_5BE350(true, true);
+        Send_Lobby_Options(true, true);
     }
     if (Current) {
         Current->Set_Players(NullWString, NullWString);
@@ -2032,7 +2032,7 @@ void MPCooperative::Slot35(bool flag)
 // 0x1a2c50: rebuilds the session player list from the saved player names.
 void MPCooperative::Slot38()
 {
-    Delete_All(Session.Players);
+    Clear_Vector(&Session.Players);
     Session.NumPlayers = 0;
     for (int index = 0; index < Names.Count(); index++) {
         for (int house = 0; house < Houses.Count(); house++) {

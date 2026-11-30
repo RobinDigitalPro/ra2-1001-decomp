@@ -28,7 +28,7 @@
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 void Queue_Speech(char const * name, int arg2 = -1, int arg3 = -1);  // 0x70a700 (see Super.CPP)
-int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names provisional, as in Options.CPP)
+struct AudioController; class VocClass { public: static void * PlayGlobal(int voc, float volume, int panning, AudioController * controller = 0); };   // 0x708970 (m85 voc.h)
 char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0
 wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20
 extern char NullString[];                       // 0x8248a4 (.bss), shared empty string
@@ -118,7 +118,7 @@ void CC_Draw_Shape(Surface * surface, ConvertClass * convert, void const * shape
     int arg11, int arg12, int arg13, Point2D offset);
 
 // Colours (see LdPrgMgr.cpp).
-struct RGBClass {
+class RGBClass { public:   // m85 rgb.h class
     RGBClass() {}
     RGBClass(unsigned char red, unsigned char green, unsigned char blue) : Red(red), Green(green), Blue(blue) {}
     unsigned char Red;
@@ -127,7 +127,7 @@ struct RGBClass {
 };
 class HSVClass {
 public:
-    RGBClass To_RGB() const;                // 0x4fe550
+    operator RGBClass () const;             // 0x4fe550 (m85 hsv.h)
     unsigned char Hue;
     unsigned char Saturation;
     unsigned char Value;
@@ -297,8 +297,8 @@ class BitFont {
 public:
     virtual ~BitFont();
     bool Text_Dimensions(wchar_t const * text, int * width, int * height, int max_width);  // 0x431370
-    bool Set_Wrap(bool wrap);                   // 0x431310 (+0x41, provisional)
-    void Set_Clip(RECT const * rect);           // 0x431320 (+0x30..0x3c)
+    bool Set_Clipping(bool wrap);                   // 0x431310 (+0x41, provisional)
+    void Set_Bounds(RECT const * rect);           // 0x431320 (+0x30..0x3c)
     unsigned short Set_Color(unsigned short color);   // 0x4312f0 (+0x24)
 };
 extern BitFont * TextFont;                      // 0x836d30
@@ -404,18 +404,18 @@ void BeaconClass::Draw(Surface * surface, RectangleStruct window)
             int height = 0;
             font->Text_Dimensions(text, &width, &height, 200);
             RectangleStruct box(pixel.X - width / 2 - 4, pixel.Y + 32, width + 8, height + 8);
-            RGBClass rgb = scheme->BaseColor.To_RGB();
+            RGBClass rgb = scheme->BaseColor;
             RectangleStruct clip = Intersect(box, window);
             unsigned color = RGB_To_Pixel(rgb);
             surface->Fill_Rect(clip, 0);
             surface->Draw_Rect(clip, color);
-            font->Set_Wrap(true);
+            font->Set_Clipping(true);
             RECT rect;
             rect.left = window.X;
             rect.top = window.Y;
             rect.right = window.X + window.Width - 1;
             rect.bottom = window.Y + window.Height - 1;
-            font->Set_Clip(&rect);
+            font->Set_Bounds(&rect);
             font->Set_Color(color);
             TextPrinter->Print(font, surface, text, box.X + 4, box.Y + 4, 200, box.Height, 0, 0, 0);
         }
@@ -599,7 +599,7 @@ void BeaconManagerClass::Place(int owner, CoordStruct coord, int slot)
             SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP1", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, TextPrintType(0x4046), 225, false);
             SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP2", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, TextPrintType(0x4046), 225, false);
             Queue_Speech("EVA_BeaconPlaced");
-            Play_Sound(Rule->BeaconSound, 1.0f, 0x2000, 0);
+            VocClass::PlayGlobal(Rule->BeaconSound, 1.0f, 0x2000);
             GlobalPacketType packet;
             packet.Command = NET_BEACON_PLACE;
             strcpy(packet.Name, Wide_To_Narrow(SessionPlayers[0]->Name));

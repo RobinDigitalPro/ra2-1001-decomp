@@ -46,7 +46,7 @@ struct NodeNameType {
 // Event record, 0x6f bytes (constructor 0x4b5d40). Layout not reconstructed.
 class EventClass {
 public:
-    EventClass(int house, int type, int id);
+    EventClass(int house, unsigned char type, int id);
 private:
     unsigned char Data[0x6F];
 };
@@ -81,9 +81,9 @@ extern QueueClass<EventClass, 128> OutList;     // 0xa1a668
 class IPXManagerClass {
 public:
     int Init();                                 // 0x523fb0
-    void Delete_Connection(int id);             // 0x5243c0
+    int Delete_Connection(int id);              // 0x5243c0
     void Set_Bridge(NetNumType bridge);         // 0x5259d0
-    void Set_Host_Address(IPXAddressClass * address);  // 0x525a60
+    void Set_Lobby_Address(IPXAddressClass * address);  // 0x525a60
 };
 extern IPXManagerClass Ipx;                     // 0xa285c8
 
@@ -102,7 +102,7 @@ public:
 };
 class HouseClass {
 public:
-    void Connection_Lost();                     // 0x4e73d0 (meaning provisional)
+    bool Flag_To_Die();                         // 0x4e73d0 (m85 name)
 
     char Unknown00[0x30];
     int ArrayIndex;                             // +0x30
@@ -167,14 +167,14 @@ extern bool DebugNetwork;                       // 0xa2895c
 extern int NetworkEventMode;                    // 0xa2896c (meaning unknown)
 extern int Flag_B0FCC0;                         // 0xb0fcc0 (meaning unknown)
 
-// Object at 0xa9e820 (class not bound).
-class HostManagerClass {
+// Router connection object 0xa9e820 (m85 ownertalk.h).
+class OwnerTalkClass {
 public:
-    void Func_636520();
-    int Choose_New_Host();                      // 0x636cf0, -1 when none
-    void Player_Left(int id);                   // 0x636f30
+    bool Send_Player_List();                    // 0x636520
+    int Update_Master();                        // 0x636cf0, -1 when none
+    void Send_Remove_Player(int id);            // 0x636f30
 };
-extern HostManagerClass HostManager;            // 0xa9e820
+extern OwnerTalkClass OwnerTalk;                // 0xa9e820
 
 // Rules object pointer at 0x821b88; only MessageDelay.
 class RulesClass {
@@ -277,22 +277,22 @@ void Destroy_Connection(int id, int error)
 
     if (error) {
         if (!NetworkEventMode) {
-            housep->Connection_Lost();
+            housep->Flag_To_Die();
         } else {
             OutList.Add(EventClass(PlayerPtr->ArrayIndex, EVENT_DESTRUCT_CONNECTION, id));
         }
     } else if (Session.Type == GAME_INTERNET) {
         if (Flag_B0FCC0) {
-            housep->Connection_Lost();
+            housep->Flag_To_Die();
         }
         if (Session.Type == GAME_INTERNET && SessionHostMigration) {
-            HostManager.Player_Left(id);
+            OwnerTalk.Send_Remove_Player(id);
         }
     }
 
     if (Session.Type == GAME_INTERNET && SessionHostMigration && Session.Am_I_Master(housep)) {
         SessionHostChanged = true;
-        int newhost = HostManager.Choose_New_Host();
+        int newhost = OwnerTalk.Update_Master();
         if (newhost != -1) {
             HouseClass * hostp = Houses[newhost];
             if (hostp) {
@@ -308,13 +308,13 @@ void Destroy_Connection(int id, int error)
                     NetNodeType node;
                     address->Get_Address(net, node);
                     SessionHostAddress.Set_Address(net, node);
-                    Ipx.Set_Host_Address(&SessionHostAddress);
+                    Ipx.Set_Lobby_Address(&SessionHostAddress);
                 }
                 wcscpy(SessionHostName, hostp->UIName);
                 DebugString("New game host is %ls\n", SessionHostName);
                 SessionHostID = newhost;
                 if (Session.Am_I_Master(NULL)) {
-                    HostManager.Func_636520();
+                    OwnerTalk.Send_Player_List();
                 }
             }
         }
@@ -325,7 +325,7 @@ void Destroy_Connection(int id, int error)
             delete SessionPlayers[i];
             SessionPlayers.Delete(SessionPlayers[i]);
             if (Session.Type == GAME_INTERNET && SessionHostMigration) {
-                HostManager.Player_Left(id);
+                OwnerTalk.Send_Remove_Player(id);
             }
             break;
         }

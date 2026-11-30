@@ -173,9 +173,9 @@ public:
     INISection * Find_Section(char const * section) const;                            // 0x50be00
     bool Is_Present(Wstring const & section) { return Find_Section(section.text()) != NULL; }
     bool Put_Int(Wstring const & section, Wstring const & entry, int number, int format = 0);   // 0x50cbb0
-    int Get_Int(Wstring const & section, Wstring const & entry, int defvalue = 0);              // 0x50ce20
-    int Put_String(Wstring const & section, Wstring const & entry, Wstring const & string);   // 0x50ddc0
-    int Get_String(Wstring const & section, Wstring const & entry, Wstring const & defvalue, Wstring & buffer);   // 0x50df90
+    int Get_Int(Wstring const & section, Wstring const & entry, int defvalue = 0) const;        // 0x50ce20
+    bool Put_String(Wstring const & section, Wstring const & entry, Wstring const & string);  // 0x50ddc0
+    int Get_String(Wstring const & section, Wstring const & entry, Wstring const & defvalue, Wstring & buffer) const;   // 0x50df90
     bool Put_Bool(char const * section, char const * entry, bool value);        // 0x50e7d0
     bool Put_Bool(Wstring const & section, Wstring const & entry, bool value);   // 0x50e810
     bool Get_Bool(char const * section, char const * entry, bool defvalue = false) const;   // 0x50e860
@@ -200,7 +200,7 @@ class rc_ptr_base {
 public:
     rc_ptr_base();                               // 0x630a80
     virtual ~rc_ptr_base();                      // 0x630ab0 (deleting 0x630b20)
-    void Set(ReferenceCounted * pointer);        // 0x630ad0
+    void Assign(void * pointer);              // 0x630ad0
 protected:
     ReferenceCounted * Pointer;
 };
@@ -209,7 +209,7 @@ template<class T>
 class rc_ptr : public rc_ptr_base {
 public:
     rc_ptr() {}
-    rc_ptr(T * pointer) { Set(pointer); }
+    rc_ptr(T * pointer) { Assign(pointer); }
     virtual ~rc_ptr() {}
     T * Get() const { return (T *)Pointer; }
     T * operator -> () const { return (T *)Pointer; }

@@ -393,7 +393,7 @@ private:
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0
 void DebugString(char const * format, ...);    // 0x4068f0 (empty in this build)
-void Send_Campaign_Settings(char const * text); // 0x5be7a0 (see MPCoop.cpp)
+void Send_Public_Game_Options(char const * text); // 0x5be7a0 (see MPCoop.cpp)
 
 // House build counters (see CampScor.cpp).
 class CounterClass : public VectorClass<int> {
@@ -1273,7 +1273,7 @@ bool CoopCampaignClass::Send(CoopCampaignListClass * list)
     strcat(buffer, ",");
     strcat(buffer, Encode_Name(Players[1].Name));
     DebugString("@@@@ Sending campaign game option string: %s\n", buffer);
-    Send_Campaign_Settings(buffer);
+    Send_Public_Game_Options(buffer);
     DebugString("@@@@ Sent\n");
     return true;
 }

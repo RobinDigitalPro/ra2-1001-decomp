@@ -522,8 +522,8 @@ public:
 };
 extern ScenarioClass * Scen;                    // 0xa255c0
 
-bool Is_Tournament_Server();                    // 0x730e40 (meaning provisional)
-void Reset_Combo_Box(HWND combo);               // 0x5f8490 (meaning provisional)
+bool Is_Current_Channel_Tournament();                    // 0x730e40 (meaning provisional)
+int Clear_ComboBox(HWND combo);                 // 0x5f8490 (m85 name)
 
 // RTTI .?AVMultiplayerTeam@@, vtable 0x7922e4 (3 slots), size 0xc (as in MPObserver.cpp).
 class MultiplayerTeam {
@@ -617,7 +617,7 @@ class HouseClass;
 // RTTI .?AVUnitClass@@, 0x7d0 bytes.
 class UnitClass : public FootClass {
 public:
-    UnitClass(UnitTypeClass * type, HouseClass * house);   // 0x6ef0a0
+    UnitClass(UnitTypeClass const * type, HouseClass * house);   // 0x6ef0a0
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -687,9 +687,9 @@ public:
 // RTTI .?AVHouseClass@@; only the fields used here.
 class HouseClass {
 public:
-    void Give_Money(int amount);                // 0x4e4ae0 (name provisional)
+    void Refund_Money(int amount);                // 0x4e4ae0 (name provisional)
     UnitTypeClass * Pick_Unit(DynamicVectorClass<UnitTypeClass *> const & list) const;   // 0x4eebf0 (name provisional)
-    bool Func_4F47F0() const;                   // 0x4f47f0 (meaning unknown, see Event.CPP)
+    bool Is_Human_Player() const;               // 0x4f47f0 (m85 house.h)
 
     char Unknown0000[0x34];
     HouseTypeClass * Class;                     // +0x34
@@ -917,7 +917,7 @@ static inline int Game_Mode_ID(MultiplayerGameMode const & mode)
 
 void MultiplayerGameMode::Fill_Game_Mode_Combo(HWND combo, int selected)
 {
-    Reset_Combo_Box(combo);
+    Clear_ComboBox(combo);
     bool skirmish = (Session.Type == GAME_SKIRMISH);
     for (int index = 0; index < Game_Mode_Count(); index++) {
         MultiplayerGameMode * mode = Game_Modes()[index];
@@ -937,7 +937,7 @@ void MultiplayerGameMode::Fill_Game_Mode_List(HWND list, int selected)
     bool skirmish = (Session.Type == GAME_SKIRMISH);
     for (int index = 0; index < Game_Modes().ActiveCount; index++) {
         MultiplayerGameMode * mode = Game_Modes()[index];
-        if (mode->Value3C == 0 && Session.Type == GAME_INTERNET && Is_Tournament_Server()) {
+        if (mode->Value3C == 0 && Session.Type == GAME_INTERNET && Is_Current_Channel_Tournament()) {
             continue;
         }
         if (!skirmish || mode->Is_Skirmish_Allowed()) {
@@ -1019,7 +1019,7 @@ int MultiplayerGameMode::Random_AI_Country()
 
 void MultiplayerGameMode::Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected)
 {
-    Reset_Combo_Box(combo);
+    Clear_ComboBox(combo);
     for (int index = 0; index < items.ActiveCount; index++) {
         int value = items[index];
         int item = SendMessageA(combo, CB_ADDSTRING, 0, value);
@@ -1045,7 +1045,7 @@ void MultiplayerGameMode::Fill_List_Box(HWND list, DynamicVectorClass<int> const
 
 void MultiplayerGameMode::Fill_Team_List(HWND combo, int player)
 {
-    Reset_Combo_Box(combo);
+    Clear_ComboBox(combo);
     Clear_Teams();
     Create_Teams(Teams);
     if (player >= 0 && player < Session.Players.ActiveCount) {
@@ -1217,7 +1217,7 @@ bool MultiplayerGameMode::Create_Starting_Forces()
                 return false;
             }
             if (money > 0) {
-                house->Give_Money(money);
+                house->Refund_Money(money);
             }
             house->List54A0.Clear();
             house->List54D0.Clear();
@@ -1269,7 +1269,7 @@ static inline void On_Starting_Unit_Placed(TechnoClass * techno, TechnoTypeClass
     if (Scen->Flags & 0x200) {
         techno->Veterancy.Set_Elite(true);
     }
-    if (house->Func_4F47F0()) {
+    if (house->Is_Human_Player()) {
         techno->Queue_Mission(MISSION_5);
     } else {
         techno->Queue_Mission(MISSION_11);
