@@ -11594,11 +11594,11 @@ public:
 };
 
 // level-2 1.001: ported from meastes/redalert2-decomp src/recovered/wonline/WolUserArray_Insert.cpp @613e28e4e0 (GPL-3.0-or-later).
-bool WolUserArray::Insert(const User &user, int index)
-{
-    // ArrayList takes a mutable reference but copies the supplied user.
-    return add(const_cast<User &>(user), index) != FALSE;
-}
+// level-2 1.001: REMOVED WolUserArray::Insert - uncalled extra, twin of a claim (extra1 class 1); extra2 qualified-name review + whole-object gate
+
+
+
+
 
 // level-2 1.001: STEERING
 static inline void Set_Buddy_Refresh_Enabled(HWND button, BOOL enabled)

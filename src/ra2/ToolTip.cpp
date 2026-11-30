@@ -592,23 +592,23 @@ int ToolTipManager::Count() const
     return ToolTips.Count();
 }
 
-bool ToolTipManager::Add(ToolTip const & tip)
-{
-    unsigned id = tip.ID;
-    if (Index.Is_Present(id)) {
-        return false;
-    }
-    ToolTip * newtip = new ToolTip(tip);
-    if (newtip == NULL) {
-        return false;
-    }
-    if (!ToolTips.Add(newtip)) {
-        delete newtip;
-        return false;
-    }
-    Index.Add_Index(newtip->ID, newtip);
-    return true;
-}
+// level-2 1.001: REMOVED ToolTipManager::Add - uncalled extra, src/ra2 definition, no 1.001 counterpart (extra1 class 2r); extra2 qualified-name review + whole-object gate
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void ToolTipManager::Remove(unsigned id)
 {

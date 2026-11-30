@@ -203,41 +203,41 @@ bool WarheadTypeClass::Read_INI(CCINIClass const & ini)
 
 
 
-/// <summary>
-/// Removes any reference this warhead holds to the specified object.
-/// This routine is called when an object is about to be destroyed so that the warhead
-/// will not be left pointing at it.
-/// </summary>
-void WarheadTypeClass::Detach(AbstractClass const * target, bool all)
-{
-	if (target == (AbstractClass *)Particle) {
-		Particle = NULL;
-	}
-	ExplosionSet.Delete((AnimTypeClass *)target);
-}
+// level-2 1.001: REMOVED WarheadTypeClass::Detach - uncalled extra, twin of a claim (extra1 class 1); extra2 qualified-name review + whole-object gate
 
 
 
 
 
-/// <summary>
-/// Fetches the size this object occupies within a save game.
-/// This routine is used by the load code to cope with save games that were written before
-/// the web and limpet data was added to the warhead.
-/// </summary>
-/// <param name="oldsave">Is the size for the older save game layout wanted?</param>
-/// <returns>Returns with the number of bytes the object occupies in the save file.</returns>
-int WarheadTypeClass::Fetch_Object_Size(void) const // RA2: no argument
-{
-	return(sizeof(*this));
-}
 
 
-/// <summary>
-/// Fetches the RTTI type of this object.
-/// </summary>
-/// <returns>Returns with the RTTI identifier that marks this object as a warhead type.</returns>
-RTTIType WarheadTypeClass::Fetch_RTTI(void) const
-{
-	return(RTTI_WARHEADTYPE);
-}
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED WarheadTypeClass::Fetch_Object_Size - uncalled extra, twin of a claim (extra1 class 1); extra2 qualified-name review + whole-object gate
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED WarheadTypeClass::Fetch_RTTI - uncalled extra, twin of a claim (extra1 class 1); extra2 qualified-name review + whole-object gate
+
+
+
+
+
+
+

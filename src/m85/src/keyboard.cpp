@@ -65,7 +65,7 @@
 
 
 /// Appeared in TS 2.00
-int WWKeyboardClass::Noop(void) const
+inline int WWKeyboardClass::Noop(void) const   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	return(0);
 }
@@ -145,7 +145,7 @@ inline bool WWKeyboardClass::Is_Mouse_Key(unsigned short key)
 /// <summary>
 /// RA2: does the key refer to the mouse wheel?
 /// </summary>
-bool WWKeyboardClass::Is_Wheel_Key(unsigned short key) // RA2: at 0x5322C0 (YR's body)
+inline bool WWKeyboardClass::Is_Wheel_Key(unsigned short key) // RA2: at 0x5322C0 (YR's body)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	key &= 0xFF;
 	return(key == 0xA);
@@ -785,7 +785,7 @@ int WWKeyboardClass::Message_Handler(HWND window, UINT message, UINT wParam, LON
  * HISTORY:                                                                                    *
  *   11/02/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-int WWKeyboardClass::Available_Buffer_Room(void) const
+inline int WWKeyboardClass::Available_Buffer_Room(void) const   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	return(ARRAY_SIZE(Buffer) - abs(Tail - Head));
 }

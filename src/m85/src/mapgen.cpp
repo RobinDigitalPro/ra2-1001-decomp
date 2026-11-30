@@ -11057,7 +11057,7 @@ void MapGeneratorClass::Seed_Ice(DynamicVectorClass<Cell> & cells, IsometricTile
 /// <param name="cell2">The candidate cell being scored.</param>
 /// <param name="random_range">How much randomness to allow into the score.</param>
 /// <returns>Returns with the candidate's priority. Lower is claimed first.</returns>
-double MapGeneratorClass::Get_Ice_Score(const Cell & cell1, const Cell & cell2, double random_range) const
+inline double MapGeneratorClass::Get_Ice_Score(const Cell & cell1, const Cell & cell2, double random_range) const   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	int x = cell1.X - cell2.X;
 	int y = cell1.Y - cell2.Y;

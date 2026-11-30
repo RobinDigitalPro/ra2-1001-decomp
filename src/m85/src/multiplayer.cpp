@@ -136,25 +136,25 @@ MultiplayerGameMode * __fastcall MultiplayerGameMode::Get(int index) // RA2: 0x0
 	return(NULL); // RA2: as above
 }
 
-/// <summary>
-/// Fills a combo box with the names of the game modes (each mode is the item's data) and
-/// selects the one with the mode index; a skirmish lists only the modes that allow it.
-/// </summary>
-void __fastcall Fill_Game_Mode_Combo(HWND combo, int index) // RA2: 0x005B70B0
-{
-	Clear_ComboBox(combo); // RA2: as above
-	bool skirmish = Session.Type == GAME_SKIRMISH; // RA2: as above
-	for (int i = 0; i < MultiplayerGameMode::GetModeCount(); i++) { // RA2: as above
-		MultiplayerGameMode * mode = Game_Modes()[i]; // RA2: as above
-		if (!skirmish || mode->IsSkirmishAllowed()) { // RA2: as above
-			int item = SendMessage(combo, CB_ADDSTRING, 0, (LPARAM)mode->UIName.text()); // RA2: as above
-			if (mode->MPModeIndex == index) { // RA2: as above
-				SendMessage(combo, CB_SETCURSEL, item, 0); // RA2: as above
-			}
-			SendMessage(combo, CB_SETITEMDATA, item, (LPARAM)mode); // RA2: as above
-		}
-	}
-}
+// level-2 1.001: REMOVED Fill_Game_Mode_Combo - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Fills the game mode list box of the lobby with the names of the game modes (each mode is

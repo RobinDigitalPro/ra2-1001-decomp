@@ -432,195 +432,195 @@ bool Receive_Remote_File(char * name, unsigned file_length, int commtype, bool s
 /***********************************************************************************************
  * Send_Remote_File -- sends a file to the clients.                                            *
  *=============================================================================================*/
-bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
-{
-    CDTimerClass<SystemTimerClass> timer;
-    bool result = false;
-    int length;                 // IPX packet length, later the number of blocks (one frame slot)
-    int seriallen;
-    unsigned short product_id;
-    GlobalPacketType sendpacket;
-    GlobalPacketType receivepacket;
-    SerialPacketType sendserial;
-    SerialPacketType receiveserial;
-    FileChunkType chunk;
+// level-2 1.001: REMOVED Send_Remote_File - uncalled extra, src/ra2 definition, no 1.001 counterpart (extra1 class 2r); extra2 qualified-name review + whole-object gate
 
-    DebugString("Send file %s to clients\n", name);
-    CCFileClass file(name);
-    if (!file.Is_Available()) {
-        return false;
-    }
-    int remaining = file.Size();
 
-    timer = 60 * 60;
-    DebugString("Sending file info to clients\n");
-    if (commtype == GAME_MODEM || commtype == GAME_NULL_MODEM) {
-        sendserial.Command = SERIAL_FILE_INFO;
-        strcpy(sendserial.ShortFileName, name);
-        sendserial.FileLength = remaining;
-        NullModem.Send_Message(&sendserial, sizeof(sendserial), 1);
-        while (NullModem.Num_Send() > 0 && timer) {
-            Call_Back();
-        }
-    } else {
-        sendpacket.Command = NET_FILE_INFO;
-        strcpy(sendpacket.ShortFileName, name);
-        sendpacket.FileLength = remaining;
-        if (toall) {
-            for (int i = 1; i < SessionPlayers.ActiveCount; i++) {
-                do {
-                    Call_Back();
-                } while (!Ipx.Send_Global_Message(&sendpacket, sizeof(sendpacket), 1, &SessionPlayers[i]->Address) && timer);
-            }
-        } else {
-            for (int i = 0; i < SessionRecipientCount; i++) {
-                do {
-                    Call_Back();
-                    DebugString("Sending file info packet to player %d\n", SessionPlayers[SessionRecipients[i]]->Name);
-                } while (!Ipx.Send_Global_Message(&sendpacket, sizeof(sendpacket), 1, &SessionPlayers[SessionRecipients[i]]->Address) && timer);
-            }
-        }
-        while (Ipx.Global_Num_Send() > 0 && timer) {
-            Call_Back();
-        }
-    }
-    if (!timer) {
-        DebugString("File info send timed out\n");
-        return false;
-    }
 
-    IPXAddressClass sender;
-    int responses = 0;
-    int expected;
-    if (toall) {
-        expected = SessionPlayers.ActiveCount - 1;
-    } else {
-        expected = SessionRecipientCount;
-    }
-    timer = 60 * 60;
-    if (commtype == GAME_MODEM || commtype == GAME_NULL_MODEM) {
-        do {
-            Call_Back();
-            if (NullModem.Get_Message(&receiveserial, &seriallen) > 0 && receiveserial.Command == SERIAL_FILE_INFO_ACK) {
-                DebugString("Client responded with file info ack\n");
-                break;
-            }
-        } while (timer && responses < expected);
-    } else {
-        do {
-            Call_Back();
-            length = sizeof(receivepacket);
-            if (Ipx.Get_Global_Message(&receivepacket, &length, &sender, &product_id)
-                && receivepacket.Command == NET_FILE_INFO_ACK) {
-                responses++;
-            }
-        } while (timer && responses < expected);
-    }
 
-    length = (remaining + FILE_CHUNK_SIZE - 1) / FILE_CHUNK_SIZE;
-    file.Open(READ);
-    int block = 0;
 
-    if (show) {
-        Progress.Func_616960(100.0, 1, 0);
-        Progress.Func_616AE0("PROGBARM.SHP", 0, 0);
-#line 559
-        Progress.Set_Layout(Point2D(-1, -1), StringTable::LoadString("GUI:Generating", NULL, __FILE__, __LINE__), 0, 1);
-        Darken_Surface(NULL, true);
-        Progress.Display_Progress();
-        Progress.Set_Progress_Percent(0, 0.0);
-    }
 
-    timer = 60 * 60;
-    int percent = 0;
-    while (timer) {
-        if (commtype == GAME_MODEM || commtype == GAME_NULL_MODEM) {
-            Windows_Message_Handler();
-            Call_Back();
-            if (block < length) {
-                if (NullModem.Num_Send() < 2) {
-                    chunk.Command = SERIAL_FILE_CHUNK;
-                    chunk.BlockNumber = block;
-                    chunk.BlockLength = remaining;
-                    if (remaining >= FILE_CHUNK_SIZE) {
-                        chunk.BlockLength = FILE_CHUNK_SIZE;
-                    }
-                    remaining -= chunk.BlockLength;
-                    if (file.Read(chunk.Data, chunk.BlockLength) == chunk.BlockLength) {
-                        DebugString("Sending file chunk %d\n", block);
-                        NullModem.Send_Message(&chunk, sizeof(chunk), 1);
-                    }
-                    block++;
-                    percent += 100;
-                    if (show) {
-                        Progress.Set_Progress_Percent(0, percent / length);
-                    }
-                }
-            } else if (NullModem.Num_Send() == 0) {
-                result = true;
-                if (show) {
-                    Progress.Set_Progress_Percent(0, 100.0);
-                }
-                break;
-            }
-        } else {
-            Windows_Message_Handler();
-            Call_Back();
-            if (block < length) {
-                if (Ipx.Global_Num_Send() < 10) {
-                    chunk.Command = NET_FILE_CHUNK;
-                    chunk.BlockNumber = block;
-                    chunk.BlockLength = remaining;
-                    if (remaining >= FILE_CHUNK_SIZE) {
-                        chunk.BlockLength = FILE_CHUNK_SIZE;
-                    }
-                    remaining -= chunk.BlockLength;
-                    if (file.Read(chunk.Data, chunk.BlockLength) == chunk.BlockLength) {
-                        DebugString("Sending file chunk %d\n", block);
-                        if (toall) {
-                            for (int i = 1; i < SessionPlayers.ActiveCount; i++) {
-                                int sent;
-                                do {
-                                    sent = Ipx.Send_Global_Message(&chunk, sizeof(chunk), 1, &SessionPlayers[i]->Address);
-                                    Call_Back();
-                                } while (!sent);
-                            }
-                        } else {
-                            for (int i = 0; i < SessionRecipientCount; i++) {
-                                int sent;
-                                do {
-                                    sent = Ipx.Send_Global_Message(&chunk, sizeof(chunk), 1, &SessionPlayers[SessionRecipients[i]]->Address);
-                                    Call_Back();
-                                } while (!sent);
-                            }
-                        }
-                    }
-                    block++;
-                    percent += 100;
-                    if (show) {
-                        Progress.Set_Progress_Percent(0, percent / length);
-                    }
-                }
-            } else if (Ipx.Global_Num_Send() == 0) {
-                timer = 60;
-                while (timer) {
-                    Windows_Message_Handler();
-                    Call_Back();
-                }
-                if (Ipx.Global_Num_Send() == 0) {
-                    result = true;
-                    if (show) {
-                        Progress.Set_Progress_Percent(0, 100.0);
-                    }
-                    break;
-                }
-            }
-        }
-    }
 
-    DebugString("File upload completed\n");
-    return result;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

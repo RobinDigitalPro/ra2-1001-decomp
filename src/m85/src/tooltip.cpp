@@ -256,7 +256,7 @@ inline ToolTip const * ToolTipManager::Find_From_Pos(Point2D &xy)
 /// </summary>
 /// <param name="text">The tooltip display record to prepare.</param>
 /// <returns>bool; Can the tooltip be displayed?</returns>
-bool ToolTipManager::Update(ToolTipText *text)
+inline bool ToolTipManager::Update(ToolTipText *text)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	return(true);
 }
@@ -344,7 +344,7 @@ void ToolTipManager::Draw_Current(bool refresh)
 /// own style. The base manager merely reports the text to the debug output.
 /// </summary>
 /// <param name="text">The tooltip text and placement to render.</param>
-void ToolTipManager::Draw(const ToolTipText *text)
+inline void ToolTipManager::Draw(const ToolTipText *text)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	DebugString("ToolTip: %s\n", text->Text);
 }
@@ -357,7 +357,7 @@ void ToolTipManager::Draw(const ToolTipText *text)
 /// </summary>
 /// <param name="id">Identifier of the tooltip whose text is needed.</param>
 /// <returns>Returns with a pointer to the text, or NULL if there is none to be had.</returns>
-const char *ToolTipManager::ToolTip_Text(int id)
+inline const char *ToolTipManager::ToolTip_Text(int id)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	return(NULL);
 }
@@ -368,7 +368,7 @@ const char *ToolTipManager::ToolTip_Text(int id)
 /// This routine is used whenever the tooltip must go away -- the mouse moved, a button was
 /// pressed, or the tooltip simply outlived its welcome.
 /// </summary>
-void ToolTipManager::Reset_Current(void)
+inline void ToolTipManager::Reset_Current(void)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	if (CurrentToolTip != NULL) {
 		Reset(&CurrentToolTipInfo);

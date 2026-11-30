@@ -66,25 +66,25 @@ ABufferClass::ABufferClass(RectangleStruct rect)
     BufferSurface->Unlock();
 }
 
-void ABufferClass::Blit_To(Surface & surface, int x, int y, int width, int height)
-{
-    unsigned short * dst = (unsigned short *)surface.Lock(Point2D(x, y));
-    unsigned short * src = (unsigned short *)(BufferStart + BufferOffset);
-    int skip = surface.Get_Pitch() / 2 - width;
+// level-2 1.001: REMOVED ABufferClass::Blit_To - uncalled extra, src/ra2 definition, no 1.001 counterpart (extra1 class 2r); extra2 qualified-name review + whole-object gate
 
-    if (dst != NULL) {
-        for (int row = 0; row < height; row++) {
-            for (int col = 0; col < width; col++) {
-                *dst++ = *src++;
-                if ((unsigned char *)src >= BufferEnd) {
-                    src = (unsigned short *)((unsigned char *)src - BufferSize);
-                }
-            }
-            dst += skip;
-        }
-    }
-    surface.Unlock();
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ABufferClass::~ABufferClass()
 {

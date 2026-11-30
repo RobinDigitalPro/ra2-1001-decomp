@@ -1650,83 +1650,83 @@ Coord TechnoTypeClass::Get_Damage_Smoke_Offset(void) const // level-2 1.001: 0x2
  * HISTORY:                                                                                    *
  *   11/14/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool TechnoTypeClass::In_Range(Coord const & coord, AbstractClass * target, WeaponTypeClass * weapon) const
-{
-//	//assert(IsActive);
+// level-2 1.001: REMOVED TechnoTypeClass::In_Range - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
 
-	bool is_within_ground_firing_angle;
 
-	if (target != NULL && weapon != NULL) {
-		int range = weapon->Range - CELL_LEPTON / 3;
-		Coord tcoord = target->Center_Coord();
-		int minrange = weapon->MinimumRange;
 
-		if (minrange && (coord - tcoord).Length() < minrange) {
-			return(false);
-		}
 
-		if (weapon->Bullet->IsArcing) {
-			int dist = (Point2D(coord) - Point2D(tcoord)).Length();
-			int height = tcoord.Z - coord.Z;
-			double gravity = weapon->Bullet->IsFloater ? Get_Floater_Gravity() : Rule->Gravity;
-			if (!Is_Projectile_Trajectory_Valid(weapon->MaxSpeed, dist, height, gravity) || (Map[tcoord].IsUnderBridge && tcoord.Z - coord.Z >= 3 * LEVEL_LEPTON_H)) {
-				return(false);
-			}
-			Coord dist2d = Coord(coord.X - tcoord.X, coord.Y - tcoord.Y, 0);
-			is_within_ground_firing_angle = coord.Z - tcoord.Z < dist2d.Length();
-		} else {
 
-			BuildingClass const * building = target->As_BuildingClass();
-			if (building != NULL) {
-				range += ((building->Class->Width() + building->Class->Height()) * (CELL_LEPTON_W / 4));
-			}
 
-			int cdist;
-			if (RTTI != RTTI_AIRCRAFTTYPE) {
-				cdist = (coord - tcoord).Length();
-			} else {
-				cdist = (Coord(Point2D(coord) - Point2D(tcoord), 0)).Length();
-			}
 
-			if (cdist > range) {
-				return(false);
-			}
 
-			if (Map[coord].IsUnderBridge) {
-				int height = BRIDGE_LEPTON_HEIGHT + Map.Get_Height_GL(coord);
-				if (coord.Z < height && tcoord.Z >= height) {
-					return(false);
-				}
-			}
 
-			/*
-			 * A ground weapon cannot hit a target that is too high above it -- the
-			 * target must be no higher than the horizontal distance to it.
-			 */
-			Coord coord1 = coord;
-			Coord coord2 = tcoord;
-			if (!weapon->Bullet->IsAntiAircraft) {
-				Point2D dist2d = Point2D(coord1 - coord2);
-				if (tcoord.Z - coord.Z >= dist2d.Length()) {
-					return(false);
-				}
-			}
 
-			Point2D dist2d = Point2D(coord1 - coord2);
-			is_within_ground_firing_angle = coord.Z - tcoord.Z < dist2d.Length();
-		}
 
-		if (!is_within_ground_firing_angle) {
-			int hoffset = Map[coord].IsUnderBridge ? BRIDGE_LEPTON_HEIGHT : 0;
-			if (coord.Z <= hoffset + Map.Get_Height_GL(coord)) {
-				return(false);
-			}
-		}
-		return(true);
-	}
 
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // level-2 1.001: REMOVED TechnoTypeClass::Set_Weapon - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller

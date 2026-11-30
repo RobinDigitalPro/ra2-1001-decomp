@@ -1154,15 +1154,15 @@ char * __fastcall Pick_Type_By_Cost(TechnoList const & objects, char const * nam
 	return result; // RA2: as above
 }
 
-/// <summary>
-/// Forgets the control group and the radar event the last selection came from.
-/// </summary>
-void Reset_Group_Select(void) // RA2: 0x006F89E0
-{
-	GroupSelectGroup = -1; // RA2: forgets the control group and the frame (-1 and -100)
-	GroupSelectFrame = -100; // RA2: as above
-	RadarJumpFrame = -100; // RA2: the frame of the last jump to a radar event, 0x007F8BD4, goes back too
-}
+// level-2 1.001: REMOVED Reset_Group_Select - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
+
+
+
+
+
+
+
+
 
 TechnoClass * SidebarStructureTabObject; // RA2: 0x00AC1334; the building the structure tab shows
 TechnoClass * SidebarDefenseTabObject; // RA2: 0x00AC1338; the building the defense tab shows
@@ -1179,24 +1179,24 @@ void __fastcall Set_Tab_Building(BuildingClass * building) // RA2: 0x006F8A00
 	}
 }
 
-/// <summary>
-/// Forgets an object in the two sidebar tab slots; all of them for NULL.
-/// </summary>
-void __fastcall Clear_Sidebar_Tab_Object(TechnoClass * techno) // RA2: 0x006F8A20
-{
-	if (techno == NULL) { // RA2: NULL clears both slots, an object only the slot that holds it
-		SidebarStructureTabObject = NULL; // RA2: as above
-		SidebarDefenseTabObject = NULL; // RA2: as above
-		return; // RA2: as above
-	}
-	if (techno == SidebarStructureTabObject) { // RA2: as above
-		SidebarStructureTabObject = NULL; // RA2: as above
-		return; // RA2: as above
-	}
-	if (techno == SidebarDefenseTabObject) { // RA2: as above
-		SidebarDefenseTabObject = NULL; // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Clear_Sidebar_Tab_Object - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// The building the structure tab shows.

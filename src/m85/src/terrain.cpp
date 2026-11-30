@@ -1103,7 +1103,7 @@ void TerrainClass::Debug_Dump(MonoClass * mono) const
 /// write into the Z buffer.
 /// </summary>
 /// <returns>bool; Is the terrain object animating?</returns>
-bool TerrainClass::Is_Animating(void) const // RA2: defined last, after Fetch_RTTI
+inline bool TerrainClass::Is_Animating(void) const // RA2: defined last, after Fetch_RTTI   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	return(Class->IsAnimated || IsCrumbling);
 }

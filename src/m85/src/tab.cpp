@@ -996,21 +996,21 @@ char const * TabClass::Help_Text(int id)	// RA2: only the sidebar's
  * HISTORY:                                                                                    *
  *   12/15/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-void TabClass::Set_Active(int select)
-{
-	switch (select) {
-		case 0:
-			Queue_Options();
-			break;
+// level-2 1.001: REMOVED TabClass::Set_Active - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
 
-		case 1:
-			BASECLASS::Activate(-1);
-			break;
 
-		default:
-			break;
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

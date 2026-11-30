@@ -687,56 +687,56 @@ static inline void Select_Item_Data(HWND combo, int const & value)
 // 0x32e730. Not yet byte-identical: control flow, calls and temporaries match, but from the second
 // statistics line on VC6 keeps GetDlgItem in ebp and spills the text pointer (one extra stack slot),
 // where the original keeps the text pointer and later the persona name in ebp.
-void PlayerProfile::Update_Dialog(HWND dialog, Wstring const & name, bool full) const
-{
-    if (full) {
-        HWND combo = GetDlgItem(dialog, IDC_PERSONA_NAME);
-        bool has_items = SendMessageA(combo, WM_GET_ITEM_COUNT, 0, 0) != 0;
-        if (name.length() != 0 && !has_items) {
-            int index = SendMessageA(combo, WM_FIND_STRING_NARROW, -1, (LPARAM)name.text());
-            SendMessageA(combo, CB_SETCURSEL, index, 0);
-            if (index == -1) {
-                SendMessageA(combo, WM_SET_TEXT_NARROW, 0, (LPARAM)name.text());
-            }
-        } else {
-            WideWstring wide = Wstring_ToWide(name);
-            int index;
-            if (name.length() <= 0 || (index = SendMessageA(combo, WM_FIND_STRING_WIDE, -1, (LPARAM)wide.text())) == -1) {
-#line 668 "C:\\RA2\\WOLPersonaInformation.cpp"
-                wide = StringTable::LoadString("GUI:Default", NULL, __FILE__, __LINE__);
-                index = SendMessageA(combo, WM_FIND_STRING_WIDE, -1, (LPARAM)wide.text());
-            }
-            SendMessageA(combo, CB_SETCURSEL, index, 0);
-            if (index == -1) {
-                SendMessageA(combo, WM_SET_TEXT_WIDE, 0, (LPARAM)wide.text());
-            }
-        }
-    }
+// level-2 1.001: REMOVED PlayerProfile::Update_Dialog - uncalled extra, src/ra2 definition, no 1.001 counterpart (extra1 class 2r); extra2 qualified-name review + whole-object gate
 
-    HWND server = GetDlgItem(dialog, IDC_PERSONA_SERVER);
-    int index = SendMessageA(server, WM_FIND_STRING_NARROW, -1, (LPARAM)Server.text());
-    SendMessageA(server, CB_SETCURSEL, index, 0);
 
-    Select_Item_Data(GetDlgItem(dialog, IDC_PERSONA_LOCALE), Locale);
-    Select_Item_Data(GetDlgItem(dialog, IDC_PERSONA_COUNTRY), Country);
-    Select_Item_Data(GetDlgItem(dialog, IDC_PERSONA_COLOR), Color);
 
-#line 729 "C:\\RA2\\WOLPersonaInformation.cpp"
-    WideWstring unknown(StringTable::LoadString("GUI:UnknownStats", NULL, __FILE__, __LINE__));
-    Set_Item_Text(GetDlgItem(dialog, IDC_PERSONA_RANK), Rank == -1 ? unknown : WideWstring_FromInt(Rank));
-    Set_Item_Text(GetDlgItem(dialog, IDC_PERSONA_POINTS), Points == -1 ? unknown : WideWstring_FromInt(Points));
-    Set_Item_Text(GetDlgItem(dialog, IDC_PERSONA_WINS), Wins == -1 ? unknown : WideWstring_FromInt(Wins));
-    Set_Item_Text(GetDlgItem(dialog, IDC_PERSONA_LOSSES), Losses == -1 ? unknown : WideWstring_FromInt(Losses));
-    Set_Item_Text(GetDlgItem(dialog, IDC_PERSONA_DISCONNECTS), Disconnects == -1 ? unknown : WideWstring_FromInt(Disconnects));
 
-    if (name.length() > 0) {
-#line 737 "C:\\RA2\\WOLPersonaInformation.cpp"
-        WideWstring const label(StringTable::LoadString("GUI:UserProfileLabel", NULL, __FILE__, __LINE__));
-        wchar_t * text = new wchar_t[label.length() + name.length() + 1];
-        swprintf(text, label.get(), name.text());
-        Set_Item_Text(GetDlgItem(dialog, IDC_PERSONA_LABEL), text);
-        delete [] text;
-    } else {
-        Set_Item_Text(GetDlgItem(dialog, IDC_PERSONA_LABEL), NullWString);
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

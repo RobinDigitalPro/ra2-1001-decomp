@@ -1148,146 +1148,146 @@ inline DialStatusType NullModemClass::Dial_Modem( char *string, DialMethodType m
  *   06/02/1995 DRD : Created.                                             *
  *   8/2/96      ST : Added Win32 support                                  *
  *=========================================================================*/
-DialStatusType NullModemClass::Answer_Modem( bool reconnect )
-{
-	/*------------------------------------------------------------------------
-	Dialog variables
-	------------------------------------------------------------------------*/
-	bool process;							// process while true
-	int delay;
-	DialStatusType dialstatus;
-	bool ring = false;
-	wchar_t const * text_buffer;
-	char comm_buffer[80*3];
+// level-2 1.001: REMOVED NullModemClass::Answer_Modem - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
 
-	dialstatus = DIAL_ERROR;
 
-	/*------------------------------------------------------------------------
-	Determine the dimensions of the text to be used for the dialog box.
-	These dimensions will control how the dialog box looks.
-	------------------------------------------------------------------------*/
-	if (reconnect == true) {
-		text_buffer = StringTable::LoadString("TXT_MODEM_CONNERR_WAITING", NULL, RA2_SOURCE, 1580);
-	} else {
-		text_buffer = StringTable::LoadString("TXT_WAITING_FOR_CALL", NULL, RA2_SOURCE, 1582);
-	}
 
-	DebugString("Waiting for ring\n");
 
-	process = true;
-	ModemDialogIsOpen = false;
-	HWND dialog = OwnerDraw::Custom_Message_Box(text_buffer, StringTable::LoadString("TXT_CANCEL", NULL, RA2_SOURCE, 1589), &ModemDialogIsOpen);
-	if (dialog) {
 
-		OwnerDraw::Display_Dialog(dialog);
 
-		/*
-		**	Sets up the ability to abort modem commands when any input is in the
-		**	Keyboard buffer.  This also calls the game CallBack() and Input().
-		*/
-		Setup_Abort_Modem();
 
-		/*------------------------------------------------------------------------
-		Main Processing Loop
-		------------------------------------------------------------------------*/
-		delay = TIMER_MINUTE;
-		while (process == true) {
-			if (OwnerDraw::Dialog_Message_Handler() == true || ModemDialogIsOpen) {
-				dialstatus = DIAL_CANCELED;
-				DebugString("Answering cancelled\n");
-				if (SerialPort != NULL) {
-					char escape[3] = "\r";
-					SerialPort->Write_To_Serial_Port((unsigned char*)escape, sizeof(escape)-1);
-				}
-				process = false;
-				break;
-			}
 
-			/*.....................................................................
-			Refresh display if needed
-			.....................................................................*/
-			Title_Screen_Restore();
 
-			memset(comm_buffer, 0, sizeof(comm_buffer));
-			delay = SerialPort->Get_Modem_Result(delay, comm_buffer, 81, ring != NULL ? TIMER_SECOND / 4 : -1);
-			DebugString("Get_Modem_Result returned %d\n", delay);
 
-			if (delay == -1000) {
-				dialstatus = DIAL_CANCELED;
-				DebugString("Answering cancelled\n");
-				if (SerialPort != NULL) {
-					char escape[3] = "\r";
-					SerialPort->Write_To_Serial_Port((unsigned char*)escape, sizeof(escape)-1);
-				}
-				process = false;
-				break;
-			}
 
-			strupr(comm_buffer);
-			if (strlen(comm_buffer)) {
-				DebugString("Get_Modem_Result returned string:%s\n", comm_buffer);
-			}
 
-			if (process) {
-				if ( strncmp( comm_buffer, "RING", 4 ) == 0 ) {
-					DebugString("RING\n");
-					OwnerDraw::Set_Custom_Message_Box_Text(dialog, StringTable::LoadString("TXT_ANSWERING", NULL, RA2_SOURCE, 1647));
-					DebugString("Answering with ATA\n");
-					SerialPort->Write_To_Serial_Port ((unsigned char*)"ATA\r", strlen("ATA\r"));
 
-					ring = true;
-					delay = ModemWaitCarrier;
-				} else if ( strstr( comm_buffer, "CONNECT" ) != 0 ) {
-					memset (ModemRXString, 0, sizeof(ModemRXString));
-					strncpy (ModemRXString, comm_buffer, sizeof(ModemRXString)-1);
-					dialstatus = DIAL_CONNECTED;
-					DebugString("Result is %s\n", comm_buffer);
-					process = false;
-				} else if ( strncmp( comm_buffer, "BUSY", 4 ) == 0 ) {
-					dialstatus = DIAL_BUSY;
-					DebugString("Result is %s\n", comm_buffer);
-					process = false;
-				} else if ( strncmp( comm_buffer, "NO C", 4 ) == 0 ) {
-					dialstatus = DIAL_NO_CARRIER;
-					DebugString("Result is %s\n", comm_buffer);
-					process = false;
-				} else if ( strncmp( comm_buffer, "ERRO", 4 ) == 0 ) {
-					dialstatus = DIAL_ERROR;
-					DebugString("Result is %s\n", comm_buffer);
-					WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_ERROR", NULL, RA2_SOURCE, 1671), StringTable::LoadString("TXT_OK", NULL, RA2_SOURCE, 1671), NULL, NULL);
-					process = false;
-				}
-			}
 
-			if (delay <= 0) {
-				if (ring) {
-					if (SerialPort->Get_Modem_Status() & WinModemClass::CD_SET) {
-						sprintf(ModemRXString, "%s", "Connected");
-						dialstatus = DIAL_CONNECTED;
-						DebugString("Connected\n");
-					} else {
-						DebugString("NullModemClass::Answer_Modem has timed out\n");
-						if (strlen(comm_buffer)) {
-							DebugString("Answer result is %s\n", comm_buffer);
-						}
-						WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_TIMEOUT", NULL, RA2_SOURCE, 1687), StringTable::LoadString("TXT_OK", NULL, RA2_SOURCE, 1687), NULL, NULL);
-						DebugString("Not connected\n");
-						dialstatus = DIAL_TIMEOUT;
-					}
-					process = false;
-				} else {
-					delay = TIMER_MINUTE;
-				}
-			}
-		}
 
-		Remove_Abort_Modem();
-		OwnerDraw::End_Dialog(dialog);
-	}
 
-	return( dialstatus );
 
-}	/* end of Answer_Modem */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***************************************************************************

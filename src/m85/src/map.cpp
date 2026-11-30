@@ -13829,7 +13829,7 @@ void MapClass::Smoothen_Ice_Edge(Cell const & cell)
 /// </summary>
 /// <param name="tile">Isometric tile type to test.</param>
 /// <returns>True if the tile is in the water set or any ice set; otherwise false.</returns>
-bool MapClass::Is_Tile_Water_Ice(IsometricTileType tile)
+inline bool MapClass::Is_Tile_Water_Ice(IsometricTileType tile)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	int ice_start = IsometricTileTypeClass::Ice1Set;
 	int ice_end = IsometricTileTypeClass::Ice3Set + ICE_COUNT;

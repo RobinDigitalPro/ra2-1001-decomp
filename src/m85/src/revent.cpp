@@ -631,14 +631,14 @@ void Clear_Radar_Events(void) // RA2: not in TibSun, at 0x0063C640
 
 
 
-/// <summary>
-/// Empties the ring of recent event cells.
-/// </summary>
-void Reset_Radar_Event_Cells(void) // RA2: not in TibSun, at 0x0063C790
-{
-	RecentRadarEventNewest = -1; // RA2: as above
-	RecentRadarEventCurrent = -1; // RA2: as above
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		RecentRadarEventCells[i] = EmptyRadarEventCell; // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Reset_Radar_Event_Cells - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
+
+
+
+
+
+
+
+
+
+

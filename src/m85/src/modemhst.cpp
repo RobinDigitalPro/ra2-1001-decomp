@@ -616,7 +616,7 @@ bool ModemHost::ReadDialog(void)
 	return(true);
 }
 
-void ModemHost::SendCurrentMessage(void)
+inline void ModemHost::SendCurrentMessage(void)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	wchar_t buf[256];
 

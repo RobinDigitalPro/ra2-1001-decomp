@@ -5236,14 +5236,14 @@ RTTIType InfantryClass::Fetch_RTTI(void) const
 }
 
 
-/// <summary>
-/// Is the infantry unable to move at the moment?
-/// A soldier struggling back to its feet after being knocked prone is pinned in place
-/// until it has finished doing so.
-/// </summary>
-/// <returns>bool; Is the infantry immobilized?</returns>
-bool InfantryClass::Is_Immobilized(void) const
-{
-	return(BASECLASS::Is_Immobilized()); // RA2: no ProneStruggleTimer
-}
+// level-2 1.001: REMOVED InfantryClass::Is_Immobilized - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
+
+
+
+
+
+
+
+
+
 

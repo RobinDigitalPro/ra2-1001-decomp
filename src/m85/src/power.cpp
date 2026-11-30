@@ -175,7 +175,7 @@ bool PowerClass::PowerPipShapeAllocated; // RA2
 /// how much power the player has brought online.
 /// </summary>
 /// <returns>Returns with the desired height of the power bar, measured in pips.</returns>
-int PowerClass::Desired_Power_Height(void)
+inline int PowerClass::Desired_Power_Height(void)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	int max_pips = Max_Power_Height();
 	int unused = PlayerPtr->Buildings.Count() + PlayerPtr->Buildings.Count();
@@ -222,7 +222,7 @@ inline int PowerClass::Update_Delay(void)
 /// Every other power bar height is measured against this figure.
 /// </summary>
 /// <returns>Returns with the maximum number of pips the power bar can hold.</returns>
-int PowerClass::Max_Power_Height(void)
+inline int PowerClass::Max_Power_Height(void)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	return((PowerBarHeight + 3) / 3);
 }
@@ -238,7 +238,7 @@ int PowerClass::Max_Power_Height(void)
 /// <param name="yellow">Filled in with the number of marginal power pips desired.</param>
 /// <param name="red">Filled in with the number of consumed power pips desired.</param>
 /// <returns>Returns with the maximum number of pips the power bar can hold.</returns>
-int PowerClass::Desired_Levels(int & green, int & yellow, int & red)
+inline int PowerClass::Desired_Levels(int & green, int & yellow, int & red)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	int max_pips = Max_Power_Height();
 	int desired_pips = Desired_Power_Height();

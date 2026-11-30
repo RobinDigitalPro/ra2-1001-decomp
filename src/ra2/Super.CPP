@@ -1086,15 +1086,15 @@ double __cdecl Place_Cos(double); // 0x4ba140
 
 
 
-void SuperClass::Set_Animation(CoordStruct coord)
-{
-    Remove_Animation();
-    AnimClass * anim = new AnimClass(Rule->Anim294, CoordStruct(coord.X, coord.Y, coord.Z + 5), 0, 1, ShapeFlags_Type(0x600), 0);
-    if (anim) {
-        Animation = anim;
-        SuperAnimList.Add(this);
-    }
-}
+// level-2 1.001: REMOVED SuperClass::Set_Animation - uncalled extra, src/ra2 definition, no 1.001 counterpart (extra1 class 2r); extra2 qualified-name review + whole-object gate
+
+
+
+
+
+
+
+
 
 
 

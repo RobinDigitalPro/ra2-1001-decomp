@@ -500,111 +500,111 @@ void IonStormClass::Lightning_Strike(Coord coord) // RA2: the bolt of a cloud la
 }
 
 
-/// <summary>
-/// Handles the per frame logic of the ion storm.
-/// While a storm rages this routine expires it when its duration runs out and
-/// occasionally calls down a lightning bolt, favoring objects that carry a lightning
-/// rod. While no storm rages it counts down any pending deferment, warning the player
-/// as the storm approaches and starting it when the wait is over.
-/// </summary>
-void IonStormClass::AI(void)
-{
-	if (NukeFlashState == 1) { // RA2: AI at 0x520200 matches only so
-		if (NukeFlashDelay != -1 && NukeFlashStart + NukeFlashDelay < Frame) { // RA2: as above
-			End_Nuke_Flash(); // RA2: as above
-		}
-	} else if (NukeFlashState == 2) { // RA2: as above
-		if (NukeFlashDelay != -1 && NukeFlashStart + NukeFlashDelay < Frame) { // RA2: as above
-			NukeFlashState = 0; // RA2: as above
-		}
-	}
+// level-2 1.001: REMOVED IonStormClass::AI - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
 
-	if (BoltsPresent.Count() > 0) { // RA2: as above
-		for (int index = BoltsPresent.Count() - 1; index >= 0; index--) { // RA2: as above
-			AnimClass * bolt = BoltsPresent[index]; // RA2: as above
-			int stage = bolt->Fetch_Stage(); // RA2: as above
-			if (stage >= ((ShapeSet const *)bolt->Class_Of()->Get_Image_Data())->Get_Count() / 2) { // RA2: as above
-				BoltsPresent.Delete_Index(index); // RA2: as above
-			}
-		}
-	}
-	for (int index = CloudsManifesting.Count() - 1; index >= 0; index--) { // RA2: as above
-		AnimClass * cloud = CloudsManifesting[index]; // RA2: as above
-		int stage = cloud->Fetch_Stage(); // RA2: as above
-		if (stage > ((ShapeSet const *)cloud->Class_Of()->Get_Image_Data())->Get_Count() / 2) { // RA2: as above
-			Lightning_Strike(cloud->Center_Coord()); // RA2: as above
-			CloudsManifesting.Delete_Index(index); // RA2: as above
-		}
-	}
-	if (CloudsPresent.Count() > 0) { // RA2: as above
-		for (int index = CloudsPresent.Count() - 1; index >= 0; index--) { // RA2: as above
-			AnimClass * cloud = CloudsPresent[index]; // RA2: as above
-			int stage = cloud->Fetch_Stage(); // RA2: as above
-			if (stage >= ((ShapeSet const *)cloud->Class_Of()->Get_Image_Data())->Get_Count() - 1) { // RA2: as above
-				CloudsPresent.Delete_Index(index); // RA2: as above
-			}
-		}
-	} else if (IsEnding) { // RA2: as above
-		Ion_Storm_Stop(); // RA2: as above
-		IsEnding = false; // RA2: as above
-	}
 
-	if (IsActive && !IsEnding) { // RA2: as above
-		if (Duration != -1 && StartFrame + Duration < Frame) {
-			IsEnding = true; // RA2: as above
-			return;
-		}
-		if (Frame % Rule->LightningHitDelay == 0) { // RA2: as above
-			Lightning_Bolt(Coords); // RA2: as above
-		}
-		if (Frame % Rule->LightningScatterDelay == 0) { // RA2: as above
-			int range = Rule->LightningCellSpread >> 1; // RA2: as above
-			int tries; // RA2: as above
-			Cell cell; // RA2: as above
-			for (tries = 3; tries > 0; tries--) { // RA2: as above
-				cell = Coords; // RA2: as above
-				cell.X += Random_Pick(-range, range); // RA2: as above
-				cell.Y += Random_Pick(-range, range); // RA2: as above
-				bool crowded = false; // RA2: as above
-				for (int index = 0; index < CloudsPresent.Count(); index++) { // RA2: as above
-					Cell other = Cell(CloudsPresent[index]->Center_Coord()); // RA2: as above
-					int dx = cell.X - other.X; // RA2: as above
-					if (dx < 0) { // RA2: as above
-						dx = -dx; // RA2: as above
-					}
-					int dy = cell.Y - other.Y; // RA2: as above
-					if (dy < 0) { // RA2: as above
-						dy = -dy; // RA2: as above
-					}
-					if (dx + dy < Rule->LightningSeparation) { // RA2: as above
-						crowded = true; // RA2: as above
-						break;
-					}
-				}
-				if (Map.In_Radar(cell) && !crowded) { // RA2: as above
-					break;
-				}
-			}
-			if (tries > 0) { // RA2: as above
-				Lightning_Bolt(cell);
-			}
-		}
-	} else if (Deferment > 0) { // RA2: as above
-		Deferment--; // RA2: as above
-		if (Deferment == 0) { // RA2: as above
-			Ion_Storm_Begin(Duration, 0, Coords, Owner); // RA2: as above
-		} else if (Deferment % (TICKS_PER_SECOND * 15) == 0 && Rule->LightningPrintText) { // RA2: as above
-			int color = 3; // RA2: as above
-			if (PlayerPtr != NULL) { // RA2: as above
-				color = PlayerPtr->Scheme; // RA2: as above
-			}
-			Queue_Speech("EVA_LightningStormCreated", -1, -1); // RA2: as above
-			Session.Messages.Add_Message(NULL, 0, // RA2: as above
-				StringTable::LoadString("TXT_LIGHTNING_STORM_APPROACHING", NULL, "C:\\RA2\\Ion.cpp", 904), color, TextPrintType(0x46), 150, // RA2: as above
-				false); // RA2: as above
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

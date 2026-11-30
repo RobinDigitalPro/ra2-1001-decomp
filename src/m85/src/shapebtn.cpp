@@ -220,10 +220,10 @@ bool ShapeButtonClass::AI(void) // RA2: counts down the flash period; true when 
 }
 
 
-bool ShapeButtonClass::Is_Flashing(void) // RA2: flashing while a flash period is set
-{
-	return(FlashDelay != 0);
-}
+// level-2 1.001: REMOVED ShapeButtonClass::Is_Flashing - uncalled extra, twin of a claim (extra1 class 1); extra2 qualified-name review + whole-object gate
+
+
+
 
 
 // level-2 1.001: REMOVED ShapeButtonClass::Is_Flash_On - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller

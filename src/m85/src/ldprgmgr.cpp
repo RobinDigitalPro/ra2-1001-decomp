@@ -619,7 +619,7 @@ void __fastcall Draw_Area_Text(wchar_t const * text, Surface * surface, Rect con
 /// <summary>
 /// Copies the drawn screen onto a surface.
 /// </summary>
-void LoadProgressManager::Copy_Surface(Surface * target) // RA2: 0x00536E00
+inline void LoadProgressManager::Copy_Surface(Surface * target) // RA2: 0x00536E00   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	if (ProgressSurface != NULL) { // RA2: only when the screen has been drawn
 		target->Blit_From(*ProgressSurface, false, true); // RA2: as above

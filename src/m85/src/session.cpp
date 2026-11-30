@@ -2170,7 +2170,7 @@ bool SessionClass::Is_In_Game(void) const // RA2: RA2's signature
 
 
 
-int SessionClass::Player_To_Slot(int index) // RA2: RA2's signature
+inline int SessionClass::Player_To_Slot(int index) // RA2: RA2's signature   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	int i = 0; // RA2: 0x00672F90
 	NodeNameType * node; // RA2: RA2's form of SessionClass::Player_To_Slot
@@ -2190,7 +2190,7 @@ int SessionClass::Player_To_Slot(int index) // RA2: RA2's signature
 	return 0; // RA2: as above
 }
 
-int SessionClass::Name_To_Slot(char const * name) // RA2: RA2's signature
+inline int SessionClass::Name_To_Slot(char const * name) // RA2: RA2's signature   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	int i = 0; // RA2: 0x00672FF0
 	for (NodeNameType ** slot = Session.Slots; (int)slot < (int)&Session.Slots[8]; slot++, i++) { // RA2: RA2's form of SessionClass::Name_To_Slot

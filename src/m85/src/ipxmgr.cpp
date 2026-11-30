@@ -933,22 +933,22 @@ int IPXManagerClass::Get_Global_Message(void *buf, int *buflen,
 	return GlobalChannel->Get_Packet(buf, buflen, address, product_id); // RA2: RA2's form, as in YR's body; TibSun's form does not match
 }
 
-int IPXManagerClass::Peek_Global_Message(int index, void *buf, int *buflen, IPXAddressClass *address, // RA2: the lobby channel (magic 0xCDEF, members +0x18/+0x1C) and the multicast channel are part of the RA2 class
-	unsigned short *product_id, unsigned long *packet_id) // RA2: 0x00525AF0 looks at a queued global packet without removing it
-{
-	if (!IPXStatus || !Listening) { // RA2: as above
-		return(0); // RA2: as above
-	}
-	return GlobalChannel->Peek_Packet(index, (int)buf, (int)buflen, (int)address, (int)product_id, (int)packet_id); // RA2: as above
-}
+// level-2 1.001: REMOVED IPXManagerClass::Peek_Global_Message - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
 
 
-void IPXManagerClass::Mark_Global_Message_Read(int index) // RA2: 0x00525B30
-{
-	if (IPXStatus && Listening) { // RA2: as above
-		GlobalChannel->Mark_Packet_Read(index); // RA2: as above
-	}
-}
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED IPXManagerClass::Mark_Global_Message_Read - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
+
+
+
+
+
 
 
 int IPXManagerClass::Send_Lobby_Message(void *buf, int buflen, bool ack_req) // RA2: 0x00525B50 to the lobby channel's own address

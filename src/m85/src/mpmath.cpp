@@ -502,7 +502,7 @@ inline void XMP_Unsigned_Decode(digit * result, const unsigned char * from, int 
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-int XMP_Significance(const digit * number, int precision)
+inline int XMP_Significance(const digit * number, int precision)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	assert(number != NULL);
 	assert(precision > 0);
@@ -563,7 +563,7 @@ void XMP_Inc(digit * number, int precision)
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void XMP_Dec(digit * number, int precision)
+inline void XMP_Dec(digit * number, int precision)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	assert(number != NULL);
 	assert(precision > 0);
@@ -859,7 +859,7 @@ inline bool XMP_Rotate_Left(digit * number, bool carry, int precision)
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void XMP_Not(digit * number, int precision)
+inline void XMP_Not(digit * number, int precision)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	assert(number != NULL);
 	assert(precision > 0);
@@ -954,7 +954,7 @@ unsigned XMP_Count_Bits(const digit * number, int precision)
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-int XMP_Count_Bytes(const digit * number, int precision)
+inline int XMP_Count_Bytes(const digit * number, int precision)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	unsigned char * ptr = (unsigned char *)number;
 	int count = 0;
@@ -985,7 +985,7 @@ int XMP_Count_Bytes(const digit * number, int precision)
  * HISTORY:                                                                                    *
  *   07/01/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void XMP_Move(digit * dest, digit const * source, int precision)
+inline void XMP_Move(digit * dest, digit const * source, int precision)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	memcpy(dest, source, precision * sizeof(digit));
 }
@@ -2262,7 +2262,7 @@ void memrev(char * buffer, size_t length);
  * HISTORY:                                                                                    *
  *   07/02/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XMP_Is_Small_Prime(const digit * candidate, int precision)
+inline bool XMP_Is_Small_Prime(const digit * candidate, int precision)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	/*
 	**	If the number is too large for comparison to the known small primes table, then
@@ -2295,7 +2295,7 @@ bool XMP_Is_Small_Prime(const digit * candidate, int precision)
  * HISTORY:                                                                                    *
  *   07/02/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XMP_Small_Divisors_Test(const digit * candidate, int precision)
+inline bool XMP_Small_Divisors_Test(const digit * candidate, int precision)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	digit quotient[MAX_UNIT_PRECISION];
 

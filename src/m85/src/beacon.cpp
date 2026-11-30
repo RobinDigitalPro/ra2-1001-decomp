@@ -176,7 +176,7 @@ void BeaconClass::Draw_On_Radar(Surface * surface, Rect bounds, bool toclear) //
 /// <summary>
 /// Whether the player may see the beacon: it is active and its owner is allied with the player (both ways) and not defeated.
 /// </summary>
-bool BeaconClass::Is_Visible_To_Player(void) const // RA2: 0x0042E080
+inline bool BeaconClass::Is_Visible_To_Player(void) const // RA2: 0x0042E080   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	if (IsActive && PlayerPtr->Is_Ally((HousesType)HouseID) && Houses[HouseID]->Is_Ally(PlayerPtr) && !Houses[HouseID]->IsDefeated) { // RA2: as above
 		return(true); // RA2: as above

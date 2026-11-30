@@ -389,7 +389,7 @@ void ModemGuest::ReadDialog(void)
 	DebugString("ModemGuest.ReadDialog(exit)\n");
 }
 
-void ModemGuest::SendCurrentMessage(void)
+inline void ModemGuest::SendCurrentMessage(void)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	wchar_t buf[256];
 
@@ -917,7 +917,7 @@ void ModemGuest::SendGameOptions(void)
 	NullModem.Send_Message(&packet, sizeof(packet), 1);
 }
 
-void ModemGuest::SendAMessage(const wchar_t * message)
+inline void ModemGuest::SendAMessage(const wchar_t * message)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	if (message != NULL) {
 		SerialPacketType packet;

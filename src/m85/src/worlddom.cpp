@@ -302,7 +302,7 @@ static inline void Load_Image(WorldDominationTour::FactionImage *& image, char c
 /// This routine darkens the screen behind it and runs the side choice dialog.
 /// </summary>
 /// <returns>Returns with the side the player chose: 2 for the Allies, 3 for the Soviets, or zero if the choice was declined.</returns>
-int Faction_Select_Dialog(void) // RA2: 0x00768C70
+inline int Faction_Select_Dialog(void) // RA2: 0x00768C70   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	Darken_Surface(NULL, true); // RA2: the screen behind the dialog is darkened, and the control is a stack object run by Controlled_Dialog (0x006011A0)
 	FactionSelectDialogControl control; // RA2: as above

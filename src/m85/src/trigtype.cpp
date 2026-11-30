@@ -298,15 +298,15 @@ static char const * PersistentName[3] = {
 // level-2 1.001: Persistence_From_Name has the same body as ?Quarry_From_Name@@YI?AW4QuarryType@@PBD@Z in src/m85/src/quarry.cpp (claimed 0x219c20); this unreferenced second copy is removed (dedupe twin1)
 
 
-/// <summary>
-/// Fetches the name of the specified trigger persistence.
-/// This routine is used when a trigger is written back out to the scenario file.
-/// </summary>
-/// <returns>Returns with a pointer to the name of that persistence type.</returns>
-char const * Name_From_Persistence(PersistentType pers)
-{
-	return(PersistentName[pers]);
-}
+// level-2 1.001: REMOVED Name_From_Persistence - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

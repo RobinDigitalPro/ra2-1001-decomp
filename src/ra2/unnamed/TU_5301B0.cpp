@@ -99,20 +99,20 @@ public:
 
 
 
-unsigned short WWKeyboardClass::Buff_Get()
-{
-    while (!Check()) {}
-    unsigned short temp = Fetch_Element();
-    if (Is_Mouse_Key(temp)) {
-        MouseQX = Fetch_Element();
-        MouseQY = Fetch_Element();
-        MouseX = MouseQX;
-        MouseY = MouseQY;
-    } else if (Is_Char_Key(temp)) {
-        Char = Fetch_Element();
-    }
-    return temp;
-}
+// level-2 1.001: REMOVED WWKeyboardClass::Buff_Get - uncalled extra, src/ra2 definition, no 1.001 counterpart (extra1 class 2r); extra2 qualified-name review + whole-object gate
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool WWKeyboardClass::Is_Mouse_Key(unsigned short key)
 {
@@ -279,82 +279,82 @@ void WWKeyboardClass::Clear()
     Head = Tail;
 }
 
-bool WWKeyboardClass::Message_Handler(HWND window, UINT message, UINT wParam, LONG lParam)
-{
-    POINT point;
-    point.x = LOWORD(lParam);
-    point.y = HIWORD(lParam);
-    ClientToScreen(window, &point);
-    int x = point.x;
-    int y = point.y;
-    if (WWMouse) {
-        WWMouse->Convert_Coordinate(x, y);
-    }
+// level-2 1.001: REMOVED WWKeyboardClass::Message_Handler - uncalled extra, src/ra2 definition, no 1.001 counterpart (extra1 class 2r); extra2 qualified-name review + whole-object gate
 
-    switch (message) {
-        case WM_SYSKEYDOWN:
-        case WM_KEYDOWN:
-            if (wParam == VK_SCROLL) break;
-            if (lParam & 0x40000000) break;
-            { bool (WWKeyboardClass::* put)(unsigned short, bool) = &WWKeyboardClass::Put_Key_Message; (this->*put)(wParam, false); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
-            break;
 
-        case WM_SYSKEYUP:
-        case WM_KEYUP:
-            { bool (WWKeyboardClass::* put)(unsigned short, bool) = &WWKeyboardClass::Put_Key_Message; (this->*put)(wParam, true); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
-            break;
 
-        case WM_CHAR:
-            if (Flag_A25FB9) {
-                Put_Char_Message(wParam);
-            }
-            break;
 
-        case WM_LBUTTONDOWN:
-            Put_Mouse_Message(KN_LMOUSE, x, y, false);
-            break;
 
-        case WM_LBUTTONUP:
-            Put_Mouse_Message(KN_LMOUSE, x, y, true);
-            break;
 
-        case WM_LBUTTONDBLCLK:
-            Put_Mouse_Message(KN_LMOUSE, x, y, false);
-            Put_Mouse_Message(KN_LMOUSE, x, y, true);
-            break;
 
-        case WM_MBUTTONDOWN:
-            Put_Mouse_Message(KN_MMOUSE, x, y, false);
-            break;
 
-        case WM_MBUTTONUP:
-            Put_Mouse_Message(KN_MMOUSE, x, y, true);
-            break;
 
-        case WM_MBUTTONDBLCLK:
-            Put_Mouse_Message(KN_MMOUSE, x, y, false);
-            Put_Mouse_Message(KN_MMOUSE, x, y, true);
-            break;
 
-        case WM_RBUTTONDOWN:
-            Put_Mouse_Message(KN_RMOUSE, x, y, false);
-            break;
 
-        case WM_RBUTTONUP:
-            Put_Mouse_Message(KN_RMOUSE, x, y, true);
-            break;
 
-        case WM_RBUTTONDBLCLK:
-            Put_Mouse_Message(KN_RMOUSE, x, y, false);
-            Put_Mouse_Message(KN_RMOUSE, x, y, true);
-            break;
 
-        default:
-            return false;
-    }
-    DefWindowProcA(window, message, wParam, lParam);
-    return true;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 int WWKeyboardClass::Available_Buffer_Room()
 {
