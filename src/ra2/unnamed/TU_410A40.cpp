@@ -86,14 +86,7 @@ ABufferClass::ABufferClass(RectangleStruct rect)
 
 
 
-ABufferClass::~ABufferClass()
-{
-    if (BufferSurface != NULL) {
-        delete BufferSurface;
-    }
-    BufferSurface = NULL;
-}
-
+// level-2 1.001: REMOVED ABufferClass::~ABufferClass - unclaimed same-body copy; claim 0x410bd0 is ABuffer::Release_Surface in m85 abuffer.cpp; no caller (merge2)
 void ABufferClass::Fill_Words(unsigned short * buffer, int count, unsigned short value)
 {
     if (((int)buffer & 2) && count) {
@@ -210,43 +203,7 @@ void ABufferClass::Fill_Words(unsigned short * buffer, int count, unsigned short
 
 
 
-void ABufferClass::Fill(unsigned short value)
-{
-    RectangleStruct rect;
-    rect.X = 0;
-    rect.Y = 0;
-    rect.Width = Width;
-    rect.Height = Height;
-    BufferSurface->Fill_Rect(rect, value);
-}
-
-void ABufferClass::Fill_Rect(unsigned short value, RectangleStruct rect)
-{
-    BufferSurface->Fill_Rect(rect, value);
-}
-
-void ABufferClass::Clear_Rect(RectangleStruct rect)
-{
-    unsigned char * ptr = Get_Buffer_Ptr(Point2D(rect.X, rect.Y));
-
-    for (int row = 0; row < rect.Height; row++) {
-        if (ptr + rect.Width * 2 >= BufferEnd) {
-            int count = (unsigned)(BufferEnd - ptr) / 2;
-            Fill_Words((unsigned short *)ptr, count, 0x7f);
-            Fill_Words((unsigned short *)BufferStart, rect.Width - count, 0x7f);
-        } else {
-            Fill_Words((unsigned short *)ptr, rect.Width, 0x7f);
-        }
-        ptr += Width * 2;
-        if (ptr >= BufferEnd) ptr -= BufferSize;
-    }
-}
-
-unsigned char * ABufferClass::Get_Buffer_Ptr(Point2D point)
-{
-    void * ptr = BufferSurface->Lock(point);
-    BufferSurface->Unlock();
-    unsigned char * result = BufferOffset + (unsigned char *)ptr;
-    if (result >= BufferEnd) result -= BufferSize;
-    return result;
-}
+// level-2 1.001: REMOVED ABufferClass::Fill - unclaimed same-body copy; claim 0x411050 is ABuffer::Fill in m85 abuffer.cpp; no caller (merge2)
+// level-2 1.001: REMOVED ABufferClass::Fill_Rect - unclaimed same-body copy; claim 0x411090 is ABuffer::Fill(rect) in m85 abuffer.cpp; no caller (merge2)
+// level-2 1.001: REMOVED ABufferClass::Clear_Rect - unclaimed same-body copy; claim 0x4110b0 is ABuffer::Update in m85 abuffer.cpp; no caller (merge2)
+// level-2 1.001: REMOVED ABufferClass::Get_Buffer_Ptr - unclaimed same-body copy; claim 0x411230 is ABuffer::Get_Buffer_Offset in m85 abuffer.cpp; no caller (merge2)

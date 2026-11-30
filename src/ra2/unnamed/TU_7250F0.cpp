@@ -46,7 +46,7 @@ public:
     rc_ptr(rc_ptr<T> const & other) { Assign(other.Pointer); }
     virtual ~rc_ptr() {}
     T * Get() const { return (T *)Pointer; }
-    T * operator -> () const { return (T *)Pointer; }
+    T * operator -> () const { if (Pointer != NULL && Pointer != NULL) { /* nothing in release */ } return (T *)Pointer; }   // the m85 rcptr.h form (merge2: Owner_Of matches only so)
     T * operator -> ();
 };
 
@@ -62,13 +62,14 @@ T * rc_ptr<T>::operator -> ()
 // RTTI .?AVWDTState@@, vtable 0x79a198. Only the fields used here are named.
 class WDTState : public ReferenceCounted {
 public:
+    enum State { UNASSIGNED = -1, CONTESTED, GDI, NOD };   // owner codes (m85 wdtnet.h, merge2)
     char * ShortDescriptionLabel;    // +08
     char * LongDescriptionLabel;     // +0C
     char * CampaignName;             // +10
     bool IsEnabled;                  // +14
     int CampaignID;                  // +18
     int Unknown1C;                   // +1C
-    unsigned TerritoryCount;         // +20
+    unsigned NumTerritories;         // +20
     unsigned StageCount;             // +24
     char Unknown28[0x44 - 0x28];     // +28
     unsigned char ** StageOwners;    // +44 (per stage: one owner code per territory)
@@ -86,11 +87,11 @@ public:
     static rc_ptr<State> Create(rc_ptr<WDTState> const & state, unsigned stage);   // 0x3252c0
     static rc_ptr<State> Create();                                             // 0x325350
 
-    int Get_Owner(unsigned territory);        // 0x325450 (non-const: the original reloads Campaign through the non-const operator->)
+    int Owner_Of(unsigned int terr) const;    // 0x325450 (m85 wdtnet.h name; body moved from src/m85/src/wdtstate.cpp, merge2)
     int Get_Score(int side);                                             // 0x3254c0
-    bool Is_Valid() const { return Campaign.Get() != NULL && Owners != NULL; }
+    bool Is_Valid() const { return TourState.Get() != NULL && Owners != NULL; }
 
-    rc_ptr<WDTState> Campaign;       // +08
+    rc_ptr<WDTState> TourState;      // +08
     unsigned char * Owners;          // +10 (owner code per territory: 0, 1 or 2)
 };
 
@@ -119,28 +120,37 @@ State::State() :
 
 // 0x3253f0
 State::State(rc_ptr<WDTState> const & state, unsigned stage) :
-    Campaign(state),
+    TourState(state),
     Owners(NULL)
 {
-    if (Campaign.Get() != NULL && stage < Campaign.Get()->StageCount) {
-        Owners = Campaign.Get()->StageOwners[stage];
+    if (TourState.Get() != NULL && stage < TourState.Get()->StageCount) {
+        Owners = TourState.Get()->StageOwners[stage];
     }
 }
 
 // 0x325450
-int State::Get_Owner(unsigned territory)
+// level-2 1.001: MERGED (merge2) from src/m85/src/wdtstate.cpp, verbatim (it replaces the unclaimed same-body Get_Owner)
+/// <summary>
+/// Fetches who holds a territory in this snapshot.
+/// This routine is used by the tour map display to color each territory according to the
+/// side that owned it at the moment the snapshot was taken.
+/// </summary>
+/// <param name="terr">Index of the territory to examine.</param>
+/// <returns>Returns with the owning side of that territory. A territory nobody has claimed
+/// yet, or an index this snapshot cannot answer for, comes back as 0.</returns>
+int State::Owner_Of(unsigned int terr) const // RA2: what the snapshot records for a territory: 1 (disputed), 2 and 3 (the two sides) for the bytes 0 to 2, 0 for anything else (0x00730890)
 {
-    if (Is_Valid() && territory < Campaign->TerritoryCount) {
-        switch (Owners[territory]) {
-            case 0:
-                return 1;
-            case 1:
-                return 2;
-            case 2:
-                return 3;
-        }
-    }
-    return 0;
+	if (TourState.Get() != NULL && Owners != NULL && terr < TourState->NumTerritories) { // RA2: as above
+		switch (Owners[terr]) { // RA2: as above
+			case WDTState::CONTESTED: // RA2: as above
+				return(1); // RA2: as above
+			case WDTState::GDI: // RA2: as above
+				return(2); // RA2: as above
+			case WDTState::NOD: // RA2: as above
+				return(3); // RA2: as above
+		}
+	}
+	return(0); // RA2: as above
 }
 
 // 0x3254a0
@@ -154,7 +164,7 @@ int State::Get_Score(int side)
     if (Is_Valid()) {
         int score = 0;
         unsigned char const * owner = Owners;
-        unsigned count = Campaign->TerritoryCount;
+        unsigned count = TourState->NumTerritories;
         while (count--) {
             switch (*owner++) {
                 case 1:

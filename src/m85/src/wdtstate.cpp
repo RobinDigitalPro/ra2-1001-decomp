@@ -39,28 +39,7 @@ rc_ptr<State> __fastcall State::Create(rc_ptr<WDTState> const & tour, int tick) 
 
 
 
-/// <summary>
-/// Fetches who holds a territory in this snapshot.
-/// This routine is used by the tour map display to color each territory according to the
-/// side that owned it at the moment the snapshot was taken.
-/// </summary>
-/// <param name="terr">Index of the territory to examine.</param>
-/// <returns>Returns with the owning side of that territory. A territory nobody has claimed
-/// yet, or an index this snapshot cannot answer for, comes back as 0.</returns>
-int State::Owner_Of(unsigned int terr) const // RA2: what the snapshot records for a territory: 1 (disputed), 2 and 3 (the two sides) for the bytes 0 to 2, 0 for anything else (0x00730890)
-{
-	if (TourState.Get() != NULL && Owners != NULL && terr < TourState->NumTerritories) { // RA2: as above
-		switch (Owners[terr]) { // RA2: as above
-			case WDTState::CONTESTED: // RA2: as above
-				return(1); // RA2: as above
-			case WDTState::GDI: // RA2: as above
-				return(2); // RA2: as above
-			case WDTState::NOD: // RA2: as above
-				return(3); // RA2: as above
-		}
-	}
-	return(0); // RA2: as above
-}
+// level-2 1.001: MOVED State::Owner_Of (claim 0x325450) verbatim to its retail module src/ra2/unnamed/TU_7250F0.cpp (merge2)
 
 
 

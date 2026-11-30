@@ -301,12 +301,7 @@ public:
 using namespace WorldDominationTour;
 
 // 0x325740
-rc_ptr<Territory> Territory::Create(int id, INIClass & ini, Wstring const & section,
-    Wstring const & shape_prefix, Wstring const & name_prefix)
-{
-    return rc_ptr<Territory>(new Territory(id, ini, section, shape_prefix, name_prefix));
-}
-
+// level-2 1.001: REMOVED Territory::Create - unclaimed same-body copy; claim 0x725740 is Territory::Create in m85 wdtterr.cpp; no caller (merge2)
 // 0x3257a0; the original __LINE__ of the Fetch_String call is 39.
 #line 28 "C:\\RA2\\WDTTerr.cpp"
 Territory::Territory(int id, INIClass & ini, Wstring const & section,
@@ -336,31 +331,9 @@ Territory::Territory(int id, INIClass & ini, Wstring const & section,
 }
 
 // 0x3259c0
-void Territory::Create_Overlay(MSEngine & engine, void * palette, Point2D const & offset)
-{
-    int x = Origin.X + offset.X;
-    int y = Origin.Y + offset.Y;
-    CCFileClass file(ShapeName);
-    if (file.Is_Available()) {
-        OverlayAnim = new MSOverlayAnim(ShapeName, x, y, palette, 0, &engine.Anims, true, -1, false);
-        OverlayAnim->Set_Visible(false);
-        engine.Add_Animation(OverlayAnim);
-    }
-}
-
+// level-2 1.001: REMOVED Territory::Create_Overlay - unclaimed same-body copy; claim 0x7259c0 is Territory::Create_Owner_Anim in m85 wdtterr.cpp; no caller (merge2)
 // 0x325a80
-void Territory::Create_Highlight(MSEngine & engine, void * palette, Point2D const & offset)
-{
-    int x = Origin.X + offset.X;
-    int y = Origin.Y + offset.Y;
-    CCFileClass file(ShapeName);
-    if (file.Is_Available()) {
-        HighlightAnim = new MSOverlayAnim(ShapeName, x, y, palette, 0, &engine.Anims, true, 0, false);
-        HighlightAnim->Set_Visible(false);
-        engine.Add_Animation(HighlightAnim);
-    }
-}
-
+// level-2 1.001: REMOVED Territory::Create_Highlight - unclaimed same-body copy; claim 0x725a80 is Territory::Create_Highlight_Anim in m85 wdtterr.cpp; no caller (merge2)
 // 0x325b40 (scalar deleting destructor 0x325e50)
 Territory::~Territory()
 {

@@ -213,8 +213,8 @@ inline void * ShapeSet::Get_Data(int shape) const
 	if (record && record->Data) return(((char *)this) + record->Data);
 	return(NULL);
 }
-
-
+#define RA2_SHAPESET_H // level-2 1.001: lets geoconst2.h / geometry.h define Get_Rect after a late RECT_NONE (RA2_GEO_LATE)
+#if !(RA2_GEO_LATE & GEO_RECT_NONE) || (RA2_GEO_DROP & GEO_RECT_NONE) || defined(RA2_RECT_NONE_LATE_DONE) // level-2 1.001: else Get_Rect follows RECT_NONE
 /***********************************************************************************************
  * ShapeSet::Get_Rect -- Fetch the sub-rectangle of a shape.                                   *
  *                                                                                             *
@@ -239,7 +239,7 @@ inline Rect ShapeSet::Get_Rect(int shape) const
 	}
 	return(RECT_NONE);
 }
-
+#endif
 
 inline RGBClass ShapeSet::Get_Color(int shape) const
 {

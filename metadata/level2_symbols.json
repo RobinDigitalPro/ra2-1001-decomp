@@ -4713,18 +4713,6 @@
   "note": "string literal",
   "source": "Dropship.claims.json"
  },
- "_CounterText": {
-  "address": "0x83ad98",
-  "evidence": "data",
-  "note": "CounterText (.bss, this TU)",
-  "source": "Dropship.claims.json"
- },
- "_OldCounterText": {
-  "address": "0x83ade8",
-  "evidence": "data",
-  "note": "OldCounterText (.bss, this TU)",
-  "source": "Dropship.claims.json"
- },
  "?String_Pixel_Width@BitFont@@QAEHPBGH@Z": {
   "address": "0x431550",
   "evidence": "function_start",
@@ -25220,24 +25208,6 @@
   "note": "link5 struct type unification: same target as ?Set_Required_CD@@YIXH@Z; fastcall(int): RequiredCD = -2, or the argument unless byte 0x838b70 is 1; name provisional",
   "source": "SendFile.claims.json"
  },
- "?Create@Territory@WorldDominationTour@@SI?AV?$rc_ptr@VTerritory@WorldDominationTour@@@@HAAVINIClass@@ABVWstring@@11@Z": {
-  "address": "0x725740",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/wdtterr.cpp as ?Create@Territory@WorldDominationTour@@SI?AV?$rc_ptr@VTerritory@WorldDominationTour@@@@HABVINIClass@@ABVWstring@@11@Z"
- },
- "?Create_Overlay@Territory@WorldDominationTour@@QAEXAAVMSEngine@@PAXABVPoint2D@@@Z": {
-  "address": "0x7259c0",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/wdtterr.cpp as ?Create_Owner_Anim@Territory@WorldDominationTour@@QAEXPAVMSEngine@@PAVConvertClass@@ABVPoint2D@@@Z"
- },
- "?Create_Highlight@Territory@WorldDominationTour@@QAEXAAVMSEngine@@PAXABVPoint2D@@@Z": {
-  "address": "0x725a80",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/wdtterr.cpp as ?Create_Highlight_Anim@Territory@WorldDominationTour@@QAEXPAVMSEngine@@PAVConvertClass@@ABVPoint2D@@@Z"
- },
  "?Show_Highlight@Territory@WorldDominationTour@@QAEX_NAAVMSEngine@@@Z": {
   "address": "0x725ce0",
   "evidence": "function_start",
@@ -25262,78 +25232,6 @@
   "source": "merge1",
   "note": "merge1: old name of the claim moved to src/m85/src/abuffer.cpp as ??0ABuffer@@QAE@V?$TRect@H@@@Z"
  },
- "??1ABufferClass@@QAE@XZ": {
-  "address": "0x410bd0",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/abuffer.cpp as ?Release_Surface@ABuffer@@AAEXXZ"
- },
- "?Fill@ABufferClass@@QAEXG@Z": {
-  "address": "0x411050",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/abuffer.cpp as ?Fill@ABuffer@@QAE_NG@Z"
- },
- "?Fill_Rect@ABufferClass@@QAEXGV?$TRect@H@@@Z": {
-  "address": "0x411090",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/abuffer.cpp as ?Fill@ABuffer@@QAE_NGV?$TRect@H@@@Z"
- },
- "?Clear_Rect@ABufferClass@@QAEXV?$TRect@H@@@Z": {
-  "address": "0x4110b0",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/abuffer.cpp as ?Update@ABuffer@@QAEXV?$TRect@H@@@Z"
- },
- "?Get_Buffer_Ptr@ABufferClass@@QAEPAEVPoint2D@@@Z": {
-  "address": "0x411230",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/abuffer.cpp as ?Get_Buffer_Offset@ABuffer@@QAEIVPoint2D@@@Z"
- },
- "?Goto@BinkMovieClass@@QAEXH@Z": {
-  "address": "0x4302a0",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/bfiofile2.cpp as ?Goto_Frame@BinkHandle@@QAEXH@Z"
- },
- "?Frame_Time@BinkMovieClass@@QBEIXZ": {
-  "address": "0x4302c0",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/bfiofile2.cpp as ?Frame_Time@BinkHandle@@QAEHXZ"
- },
- "?Set_Subtitle_Time@BinkMovieClass@@QAEXH@Z": {
-  "address": "0x4302e0",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/bfiofile2.cpp as ?Set_Subtitle_Callback@BinkHandle@@QAEXP6IXPAX@Z@Z"
- },
- "?Pause@BinkMovieClass@@QAEX_N@Z": {
-  "address": "0x430300",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/bfiofile2.cpp as ?Pause@BinkHandle@@QAEX_N@Z"
- },
- "?Is_Finished@BinkMovieClass@@QBE_NXZ": {
-  "address": "0x430320",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/bfiofile2.cpp as ?Is_Finished@BinkHandle@@QBE_NXZ"
- },
- "?Draw_Frame@BinkMovieClass@@QAE_NXZ": {
-  "address": "0x4306c0",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/bfiofile2.cpp as ?Render_Frame@BinkHandle@@QAE_NXZ"
- },
- "?Draw_To@BinkMovieClass@@QAEXPAVSurface@@HH_N@Z": {
-  "address": "0x430870",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/bfiofile2.cpp as ?Copy_Frame@BinkHandle@@QAEXPAVSurface@@HH_N@Z"
- },
  "?Elapsed@BinkMovieClass@@QBEHXZ": {
   "address": "0x430a60",
   "evidence": "function_start",
@@ -25345,12 +25243,6 @@
   "evidence": "data",
   "source": "merge1",
   "note": "merge1: name of ?Names@SuperWeaponTypeClass@@2QBQBDB in src/m85/src/suprtype.cpp (same-body twin of the claim at 0x294610)"
- },
- "?Draw_Counter@@YIXHHPAVSurface@@ABVPoint2D@@PBG_NPAVConvertClass@@H@Z": {
-  "address": "0x4a92d0",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/dropship.cpp as ?Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z"
  },
  "_?cost_text@?1??Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z@4PAGA": {
   "address": "0x83ad98",
@@ -25387,11 +25279,5 @@
   "evidence": "function_start",
   "source": "merge1",
   "note": "merge1: old name of the claim moved to src/m85/src/wdtsel.cpp as ?Play_SFX@Selection@WorldDominationTour@@QAEXABVWstring@@@Z"
- },
- "?Func_724B40@@YIXABV?$rc_ptr@VCampaign@WorldDominationTour@@@@H@Z": {
-  "address": "0x724b40",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/wdtsel.cpp as ?Show@Selection@WorldDominationTour@@SIXABV?$rc_ptr@VCampaign@WorldDominationTour@@@@H@Z"
  }
 }

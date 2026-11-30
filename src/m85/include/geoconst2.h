@@ -48,3 +48,17 @@ extern const Coord COORD_NONE; // level-2 1.001: no copy in this module (RA2_GEO
 #else
 const Coord COORD_NONE(0, 0, 0);
 #endif
+#if (RA2_GEO_LATE & GEO_RECT_NONE) && !(RA2_GEO_DROP & GEO_RECT_NONE) // level-2 1.001: RA2_GEO_LATE: the module's RECT_NONE copy follows COORD_NONE (retail order, merge2)
+const Rect RECT_NONE(0, 0, 0, 0); // RA2: rect.h leaves it out in such a module
+#define RA2_RECT_NONE_LATE_DONE
+#ifdef RA2_SHAPESET_H // level-2 1.001: shapeset.h left its inline Get_Rect (which returns RECT_NONE) for this point
+inline Rect ShapeSet::Get_Rect(int shape) const
+{
+	ShapeRecord const * record = Fetch_Record_Pointer(shape);
+	if (record) {
+		return(Rect(record->X, record->Y, record->Width, record->Height));
+	}
+	return(RECT_NONE);
+}
+#endif
+#endif

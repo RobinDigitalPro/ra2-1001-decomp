@@ -5,6 +5,8 @@
 // level-2 1.001: IsometricTiles 0x81a788 (initializer 0xc690, atexit destructor 0xc6d0); the GAMECONST block of this unit is claimed by src/ra2/unnamed/TU_40C4A0.cpp
 
 #include "always.h"
+#include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_40C4A0.cpp)
+#include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy follows COORD_NONE (merge2)
 #include "vector.h"
 #include "_isotile.h"
 

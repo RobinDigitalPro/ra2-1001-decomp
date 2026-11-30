@@ -272,38 +272,12 @@ int DropshipLoadoutClass::Type_Index(TechnoTypeClass * type)
     return Dropship_Type_Index(type);
 }
 
-static wchar_t CounterText[16];                 // 0x83ad98
-static wchar_t OldCounterText[16];              // 0x83ade8
+// level-2 1.001: REMOVED CounterText - only the removed Draw_Counter used it; 0x83ad98 is cost_text of Draw_Cost in m85 dropship.cpp (merge2)
+// level-2 1.001: REMOVED OldCounterText - only the removed Draw_Counter used it; 0x83ade8 is max_text of Draw_Cost in m85 dropship.cpp (merge2)
 
 // 0xa92d0: prints "<label><value>" in yellow at the point after restoring the background of the
 // area that the old and the new text cover.
-void Draw_Counter(int value, int old_value, Surface * background, Point2D const & point, wchar_t const * label,
-    bool centered, ConvertClass * drawer, int arg6)
-{
-    int flags = 0x46;
-    if (centered) {
-        flags = 0x146;
-    }
-    BitFont * font = Font_From_TPF(TextPrintType(flags));
-    swprintf(CounterText, L"%s%d", label, value);
-    swprintf(OldCounterText, L"%s%d", label, old_value);
-    int x;
-    int old_x;
-    if (centered) {
-        x = point.X - font->String_Pixel_Width(CounterText, 0) / 2;
-        old_x = point.X - font->String_Pixel_Width(OldCounterText, 0) / 2;
-    } else {
-        x = point.X;
-        old_x = x;
-    }
-    RectangleStruct rect = Union(RectangleStruct(x, point.Y, 110, 15), RectangleStruct(old_x, point.Y, 110, 15));
-    RectangleStruct source = rect;
-    source.X -= (HiddenSurface->Get_Width() - background->Get_Width()) / 2;
-    source.Y -= (HiddenSurface->Get_Height() - background->Get_Height()) / 2;
-    Blit_Surface(HiddenSurface, drawer, background, source, Point2D(0, 0), rect, 0, arg6, 0, 0, 1000, 0);
-    Fancy_Text_Print(CounterText, *HiddenSurface, HiddenSurface->Get_Rect(), point, Fetch_Scheme_By_Name("Yellow", 1), 0, TextPrintType(flags));
-}
-
+// level-2 1.001: REMOVED Draw_Counter - unclaimed same-body copy; claim 0x4a92d0 is Draw_Cost in m85 dropship.cpp; no caller (merge2)
 // level-2 1.001: REMOVED Draw_Type_Info - twin of the claim ?Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z at 0xa94c0 (src/m85/src/dropship.cpp); no caller
 
 

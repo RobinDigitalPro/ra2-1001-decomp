@@ -127,7 +127,7 @@
  *   HouseClass::AI_Raise_Money -- Raise emergency cash by selling buildings.                  *
  *   HouseClass::Random_Cell_In_Zone -- Find a (technically) legal cell in the zone specified. *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_ZERO | GEO_SIZE_CELL_DIAGONAL | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_ANGLE_90 | GEO_LEVEL_LEPTON_H | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_BRIDGE_LEPTON_HEIGHT | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_ZERO | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of House.CPP are this module's own
 #define INCLUDE_COM
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
@@ -208,6 +208,7 @@
 
 #include "color.hh"
 #include "strategy.hh"
+#include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses); MERGED (merge2): at the module start, as the retail block
 
 extern HouseClass * ObserverHouse; // RA2: 0x00A72D28, the house of the observer (the player with team -1), as stats.cpp declares it
 extern int MuteSWLaunches; // RA2: 0x00A3D548, nonzero while the launch announcements are muted (as super.cpp declares it)
@@ -10501,7 +10502,6 @@ int HouseClass::Fetch_Heap_ID(void) const
 #undef DEFINE_GUID
 #include <basetyps.h>
 #include "ihouse_i.c"
-#include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses)
 
 
 

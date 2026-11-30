@@ -5,6 +5,9 @@
 // level-2 1.001: VoxelAnims 0x821d10 (initializer 0xec40, atexit destructor 0xec80); the GAMECONST block of this unit is claimed by src/ra2/unnamed/TU_40EA50.cpp
 
 #include "always.h"
+#include "geozero.h" // level-2 1.001: MERGED module start: the zero rectangle comes first
+#include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_40EA50.cpp)
+#include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy follows COORD_NONE (merge2)
 #include "vector.h"
 #include "_vanim.h"
 

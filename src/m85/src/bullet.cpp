@@ -46,9 +46,10 @@
  *   BulletClass::new -- Allocates memory for bullet object.                                   *
  *   BulletClass::~BulletClass -- Destructor for bullet objects.                               *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_ZERO | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_ZERO) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_45ED90.cpp are this module's own
 #define RA2_VELOCITY_PLANAR // level-2 1.001: STEERING per-TU header form (kind 1, GUIDE L62): this TU uses the (planar, z) velocity constructor (velocity.h); other TUs keep the header without it (Print_CRCs)
 #define INCLUDE_COM
+#define RA2_GEO_LATE (GEO_RECT_NONE) // level-2 1.001: RECT_NONE follows COORD_NONE in this module (retail order of its first initializers)
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
 

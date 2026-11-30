@@ -320,6 +320,6 @@ typedef TRect<int> Rect;
 // RA2: defined here (internal linkage), so every module including this header holds its own copy and initializer
 #if RA2_GEO_DROP & GEO_RECT_NONE
 extern const Rect RECT_NONE; // level-2 1.001: no copy in this module (RA2_GEO_DROP)
-#else
+#elif !(RA2_GEO_LATE & GEO_RECT_NONE) // level-2 1.001: RA2_GEO_LATE: this module defines its copy after COORD_NONE (geoconst2.h / geometry.h)
 const Rect RECT_NONE(0, 0, 0, 0); // RA2: as above
 #endif

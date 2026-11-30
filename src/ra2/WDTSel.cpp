@@ -1414,13 +1414,7 @@ void Selection::Show_Description()
 }
 
 // 0x324b40
-void Func_724B40(rc_ptr<WorldDominationTour::Campaign> const & campaign, int theater)
-{
-    Keyboard->Clear();
-    Selection selection(campaign, theater);
-    selection.Play_Summary(theater);
-}
-
+// level-2 1.001: REMOVED Func_724B40 - unclaimed same-body copy; claim 0x724b40 is Selection::Show in m85 wdtsel.cpp; no caller (merge2)
 // 0x324b80
 bool Func_724B80(rc_ptr<WorldDominationTour::Campaign> const & campaign, int theater)
 {

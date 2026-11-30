@@ -125,43 +125,17 @@ void BinkMovieClass::Close()
 }
 
 // 0x4302a0
-void BinkMovieClass::Goto(int frame)
-{
-    BinkGoto(Bink, frame, 1);
-}
-
+// level-2 1.001: REMOVED BinkMovieClass::Goto - unclaimed same-body copy; claim 0x4302a0 is BinkHandle::Goto_Frame in m85 bfiofile2.cpp; no caller (merge2)
 // 0x4302c0: milliseconds per movie frame.
-unsigned BinkMovieClass::Frame_Time() const
-{
-    return 1000 / (Bink->FrameRate / Bink->FrameRateDiv);
-}
-
+// level-2 1.001: REMOVED BinkMovieClass::Frame_Time - unclaimed same-body copy; claim 0x4302c0 is BinkHandle::Frame_Time in m85 bfiofile2.cpp; no caller (merge2)
 // 0x4302e0
-void BinkMovieClass::Set_Subtitle_Time(int time)
-{
-    if (Subtitles) {
-        Subtitles->Set_Time(time);
-    }
-}
-
+// level-2 1.001: REMOVED BinkMovieClass::Set_Subtitle_Time - unclaimed same-body copy; claim 0x4302e0 is BinkHandle::Set_Subtitle_Callback in m85 bfiofile2.cpp; no caller (merge2)
 // 0x430300
-void BinkMovieClass::Pause(bool pause)
-{
-    BinkPause(Bink, pause);
-}
-
+// level-2 1.001: REMOVED BinkMovieClass::Pause - unclaimed same-body copy; claim 0x430300 is BinkHandle::Pause in m85 bfiofile2.cpp; no caller (merge2)
 // 0x430320
-bool BinkMovieClass::Is_Finished() const
-{
-    return Bink->FrameNum >= Bink->Frames;
-}
-
+// level-2 1.001: REMOVED BinkMovieClass::Is_Finished - unclaimed same-body copy; claim 0x430320 is BinkHandle::Is_Finished in m85 bfiofile2.cpp; no caller (merge2)
 // 0x4306c0
-bool BinkMovieClass::Draw_Frame()
-{
-    return Draw_Frame(Surface, Rect.X, Rect.Y);
-}
-
+// level-2 1.001: REMOVED BinkMovieClass::Draw_Frame - unclaimed same-body copy; claim 0x4306c0 is BinkHandle::Render_Frame in m85 bfiofile2.cpp; no caller (merge2)
 // 0x430800: copies the current frame into a surface at x, y (whole frame).
 void BinkMovieClass::Draw_To(::Surface * surface, int x, int y)
 {
@@ -177,27 +151,6 @@ void BinkMovieClass::Draw_To(::Surface * surface, int x, int y)
 }
 
 // 0x430870
-void BinkMovieClass::Draw_To(::Surface * surface, int x, int y, bool all)
-{
-    if (all) {
-        Erase_Subtitles(surface);
-    }
-    void * buffer = surface->Lock();
-    if (buffer) {
-        int pitch = surface->Get_Pitch();
-        int height = surface->Get_Height();
-        unsigned flags = SurfaceType;
-        if (all) {
-            flags |= 0x80000000;
-        }
-        BinkCopyToBuffer(Bink, buffer, pitch, height, x, y, flags);
-        surface->Unlock();
-    }
-    Draw_Subtitles(surface);
-}
-
+// level-2 1.001: REMOVED BinkMovieClass::Draw_To - unclaimed same-body copy; claim 0x430870 is BinkHandle::Copy_Frame in m85 bfiofile2.cpp; no caller (merge2)
 // 0x430a60
-int BinkMovieClass::Elapsed() const
-{
-    return Bink->FrameNum * FrameDelay;
-}
+// level-2 1.001: REMOVED BinkMovieClass::Elapsed - unclaimed same-body copy; claim 0x430a60 is BinkHandle::Current_Time in m85 bfiofile2.cpp; no caller (merge2)

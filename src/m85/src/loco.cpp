@@ -6,7 +6,8 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
-#define RA2_GEO_DROP (GEO_ZERO | GEO_SIZE_CELL_DIAGONAL | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_ANGLE_90 | GEO_LEVEL_LEPTON_H | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_BRIDGE_LEPTON_HEIGHT | GEO_CELL_NONE | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_53AFD0.cpp are this module's own
+#define RA2_GEO_LATE (GEO_RECT_NONE) // level-2 1.001: RECT_NONE follows COORD_NONE in this module (retail order of its first initializers)
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
 
@@ -22,6 +23,7 @@
 #include "map.h"
 #include "swizzle.h"
 #include "tactical.h"
+#include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses); MERGED (merge2): at the module start, as the retail block
 
 #include "fire.hh"
 #include "move.hh"
@@ -614,4 +616,3 @@ int STDMETHODCALLTYPE LocomotionClass::Apparent_Speed(void)
 #undef DEFINE_GUID
 #include <basetyps.h>
 #include "iloco_i.c"
-#include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses)
