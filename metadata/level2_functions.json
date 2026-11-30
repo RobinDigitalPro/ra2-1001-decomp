@@ -50094,7 +50094,7 @@
  {
   "rva": "0x18c520",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "?Select_Scenario@MapSelect@@QAE_NPAVScenarioClass@@ABVCharStringClass@@@Z",
+  "symbol": "?Select_Scenario@MapSelect@@QAE_NPAVScenarioClass@@ABVWstring@@@Z",
   "name": "MapSelect::Select_Scenario"
  },
  {
@@ -50130,13 +50130,13 @@
  {
   "rva": "0x18cb00",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "?Play_Sound@MapSelect@@QAEXABVCharStringClass@@@Z",
+  "symbol": "?Play_Sound@MapSelect@@QAEXABVWstring@@@Z",
   "name": "MapSelect::Play_Sound"
  },
  {
   "rva": "0x18cb30",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "?Queue_Sound@MapSelect@@QAEXABVCharStringClass@@J@Z",
+  "symbol": "?Queue_Sound@MapSelect@@QAEXABVWstring@@J@Z",
   "name": "MapSelect::Queue_Sound"
  },
  {
@@ -52920,7 +52920,7 @@
  {
   "rva": "0x19f0f0",
   "tu": "src/ra2/MPBattle.cpp",
-  "symbol": "??0MultiplayerBattle@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "??0MultiplayerBattle@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "MultiplayerBattle::MultiplayerBattle"
  },
  {
@@ -53064,7 +53064,7 @@
  {
   "rva": "0x19f2f0",
   "tu": "src/ra2/MPBattle.cpp",
-  "symbol": "??0MultiplayerBattleTeam@@QAE@ABVWideStringClass@@H@Z",
+  "symbol": "??0MultiplayerBattleTeam@@QAE@ABVWideWstring@@H@Z",
   "name": "MultiplayerBattleTeam::MultiplayerBattleTeam"
  },
  {
@@ -53898,7 +53898,7 @@
  {
   "rva": "0x1a40a0",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "??0MultiplayerManBattle@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "??0MultiplayerManBattle@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "MultiplayerManBattle::MultiplayerManBattle"
  },
  {
@@ -54318,7 +54318,7 @@
  {
   "rva": "0x1a7310",
   "tu": "src/ra2/MPObserver.cpp",
-  "symbol": "??0Megawealth@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "??0Megawealth@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "Megawealth::Megawealth"
  },
  {
@@ -54564,7 +54564,7 @@
  {
   "rva": "0x1a8180",
   "tu": "src/ra2/unnamed/TU_5A7F90.cpp",
-  "symbol": "??0MultiplayerSiege@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "??0MultiplayerSiege@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "MultiplayerSiege::MultiplayerSiege"
  },
  {
@@ -54582,7 +54582,7 @@
  {
   "rva": "0x1a8220",
   "tu": "src/ra2/unnamed/TU_5A7F90.cpp",
-  "symbol": "?Can_Start@MultiplayerSiege@@UAE_NAAVWideStringClass@@@Z",
+  "symbol": "?Can_Start@MultiplayerSiege@@UAE_NAAVWideWstring@@@Z",
   "name": "MultiplayerSiege::Can_Start"
  },
  {
@@ -54846,7 +54846,7 @@
  {
   "rva": "0x1a8f10",
   "tu": "src/ra2/unnamed/TU_5A8D20.cpp",
-  "symbol": "??0UnholyAlliance@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "??0UnholyAlliance@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "UnholyAlliance::UnholyAlliance"
  },
  {
@@ -54864,7 +54864,7 @@
  {
   "rva": "0x1a8f70",
   "tu": "src/ra2/unnamed/TU_5A8D20.cpp",
-  "symbol": "?Can_Start@UnholyAlliance@@UAE_NAAVWideStringClass@@@Z",
+  "symbol": "?Can_Start@UnholyAlliance@@UAE_NAAVWideWstring@@@Z",
   "name": "UnholyAlliance::Can_Start"
  },
  {
@@ -56790,7 +56790,7 @@
  {
   "rva": "0x1b37e0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "??0MultiplayerGameMode@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "??0MultiplayerGameMode@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "MultiplayerGameMode::MultiplayerGameMode"
  },
  {
@@ -56844,7 +56844,7 @@
  {
   "rva": "0x1b3e70",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Can_Start@MultiplayerGameMode@@UAE_NAAVWideStringClass@@@Z",
+  "symbol": "?Can_Start@MultiplayerGameMode@@UAE_NAAVWideWstring@@@Z",
   "name": "MultiplayerGameMode::Can_Start (slot 5)"
  },
  {
@@ -57120,37 +57120,37 @@
  {
   "rva": "0x1b58f0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Create@?$Initializer@VMultiplayerBattle@@@MultiplayerGameMode@@UBEPAV2@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "?Create@?$Initializer@VMultiplayerBattle@@@MultiplayerGameMode@@UBEPAV2@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "MultiplayerGameMode::Initializer<MultiplayerBattle>::Create (slot 1)"
  },
  {
   "rva": "0x1b5930",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Create@?$Initializer@VMultiplayerManBattle@@@MultiplayerGameMode@@UBEPAV2@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "?Create@?$Initializer@VMultiplayerManBattle@@@MultiplayerGameMode@@UBEPAV2@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "MultiplayerGameMode::Initializer<MultiplayerManBattle>::Create (slot 1)"
  },
  {
   "rva": "0x1b5970",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Create@?$Initializer@VMultiplayerSiege@@@MultiplayerGameMode@@UBEPAV2@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "?Create@?$Initializer@VMultiplayerSiege@@@MultiplayerGameMode@@UBEPAV2@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "MultiplayerGameMode::Initializer<MultiplayerSiege>::Create (slot 1)"
  },
  {
   "rva": "0x1b59b0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Create@?$Initializer@VUnholyAlliance@@@MultiplayerGameMode@@UBEPAV2@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "?Create@?$Initializer@VUnholyAlliance@@@MultiplayerGameMode@@UBEPAV2@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "MultiplayerGameMode::Initializer<UnholyAlliance>::Create (slot 1)"
  },
  {
   "rva": "0x1b59f0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Create@?$Initializer@VFreeForAll@@@MultiplayerGameMode@@UBEPAV2@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "?Create@?$Initializer@VFreeForAll@@@MultiplayerGameMode@@UBEPAV2@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "MultiplayerGameMode::Initializer<FreeForAll>::Create (slot 1)"
  },
  {
   "rva": "0x1b5a30",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Create@?$Initializer@VMPCooperative@@@MultiplayerGameMode@@UBEPAV2@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z",
+  "symbol": "?Create@?$Initializer@VMPCooperative@@@MultiplayerGameMode@@UBEPAV2@ABVWideWstring@@0ABVWstring@@1_NH@Z",
   "name": "MultiplayerGameMode::Initializer<MPCooperative>::Create (slot 1)"
  },
  {
@@ -57870,7 +57870,7 @@
  {
   "rva": "0x1bd730",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Compute_CRC@@YIKAAVCharStringClass@@@Z",
+  "symbol": "?Compute_CRC@@YIKAAVWstring@@@Z",
   "name": "Compute_CRC(CharStringClass&)"
  },
  {
@@ -58500,19 +58500,19 @@
  {
   "rva": "0x1c59d0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Slot_Tag@@YI?AVCharStringClass@@PAVMPPlayerNode@@@Z",
+  "symbol": "?Slot_Tag@@YI?AVWstring@@PAVMPPlayerNode@@@Z",
   "name": "Slot_Tag"
  },
  {
   "rva": "0x1c5a80",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Slot_Tag_Node@@YIPAVMPPlayerNode@@ABVWideStringClass@@@Z",
+  "symbol": "?Slot_Tag_Node@@YIPAVMPPlayerNode@@ABVWideWstring@@@Z",
   "name": "Slot_Tag_Node"
  },
  {
   "rva": "0x1c5ba0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Is_Slot_Tag@@YIHABVCharStringClass@@@Z",
+  "symbol": "?Is_Slot_Tag@@YIHABVWstring@@@Z",
   "name": "Is_Slot_Tag"
  },
  {
@@ -98594,7 +98594,7 @@
  {
   "rva": "0x31d250",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "?Describe@ThresholdGameOption@WorldDominationTour@@UBE?AVWideStringClass@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z",
+  "symbol": "?Describe@ThresholdGameOption@WorldDominationTour@@UBE?AVWideWstring@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z",
   "name": "WorldDominationTour::ThresholdGameOption::Describe"
  },
  {
@@ -98612,7 +98612,7 @@
  {
   "rva": "0x31d390",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "?Create@FlagGameOption@WorldDominationTour@@SI?AV?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@HVCharStringClass@@H0H@Z",
+  "symbol": "?Create@FlagGameOption@WorldDominationTour@@SI?AV?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@HVWstring@@H0H@Z",
   "name": "WorldDominationTour::FlagGameOption::Create"
  },
  {
@@ -98624,7 +98624,7 @@
  {
   "rva": "0x31d430",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "?Describe@FlagGameOption@WorldDominationTour@@UBE?AVWideStringClass@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z",
+  "symbol": "?Describe@FlagGameOption@WorldDominationTour@@UBE?AVWideWstring@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z",
   "name": "WorldDominationTour::FlagGameOption::Describe"
  },
  {
@@ -98636,7 +98636,7 @@
  {
   "rva": "0x31d540",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "?Describe@PlayerCountGameOption@WorldDominationTour@@UBE?AVWideStringClass@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z",
+  "symbol": "?Describe@PlayerCountGameOption@WorldDominationTour@@UBE?AVWideWstring@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z",
   "name": "WorldDominationTour::PlayerCountGameOption::Describe"
  },
  {
@@ -98660,7 +98660,7 @@
  {
   "rva": "0x31d750",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "??0FlagGameOption@WorldDominationTour@@QAE@HVCharStringClass@@H0H@Z",
+  "symbol": "??0FlagGameOption@WorldDominationTour@@QAE@HVWstring@@H0H@Z",
   "name": "WorldDominationTour::FlagGameOption::FlagGameOption"
  },
  {
@@ -99650,7 +99650,7 @@
  {
   "rva": "0x321ea0",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "?Campaign_Name@CampaignProperties@WorldDominationTour@@QBE?AVCharStringClass@@XZ",
+  "symbol": "?Campaign_Name@CampaignProperties@WorldDominationTour@@QBE?AVWstring@@XZ",
   "name": "WorldDominationTour::CampaignProperties::Campaign_Name"
  },
  {
@@ -99752,13 +99752,13 @@
  {
   "rva": "0x3227e0",
   "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "?Load_Voice_Overs@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z",
+  "symbol": "?Load_Voice_Overs@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z",
   "name": "WorldDominationTour::Selection::Load_Voice_Overs"
  },
  {
   "rva": "0x3228d0",
   "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "?Load_Sounds@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z",
+  "symbol": "?Load_Sounds@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z",
   "name": "WorldDominationTour::Selection::Load_Sounds"
  },
  {
@@ -99884,13 +99884,13 @@
  {
   "rva": "0x324960",
   "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "?Set_Text@Selection@WorldDominationTour@@QAEXABVWideStringClass@@@Z",
+  "symbol": "?Set_Text@Selection@WorldDominationTour@@QAEXABVWideWstring@@@Z",
   "name": "WorldDominationTour::Selection::Set_Text"
  },
  {
   "rva": "0x324a50",
   "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "?Play_Sound@Selection@WorldDominationTour@@QAEXABVCharStringClass@@@Z",
+  "symbol": "?Play_Sound@Selection@WorldDominationTour@@QAEXABVWstring@@@Z",
   "name": "WorldDominationTour::Selection::Play_Sound"
  },
  {
@@ -100268,7 +100268,7 @@
  {
   "rva": "0x325740",
   "tu": "src/ra2/WDTTerr.cpp",
-  "symbol": "?Create@Territory@WorldDominationTour@@SI?AV?$rc_ptr@VTerritory@WorldDominationTour@@@@HAAVINIClass@@ABVCharStringClass@@11@Z",
+  "symbol": "?Create@Territory@WorldDominationTour@@SI?AV?$rc_ptr@VTerritory@WorldDominationTour@@@@HAAVINIClass@@ABVWstring@@11@Z",
   "name": "WorldDominationTour::Territory::Create"
  },
  {
@@ -101564,13 +101564,13 @@
  {
   "rva": "0x32d440",
   "tu": "src/ra2/WOLPersonaInformation.cpp",
-  "symbol": "?Load@PlayerProfile@@SI?AV?$rc_ptr@VPlayerProfile@@@@ABVCharStringClass@@@Z",
+  "symbol": "?Load@PlayerProfile@@SI?AV?$rc_ptr@VPlayerProfile@@@@ABVWstring@@@Z",
   "name": "PlayerProfile::Load"
  },
  {
   "rva": "0x32d800",
   "tu": "src/ra2/WOLPersonaInformation.cpp",
-  "symbol": "??0PlayerProfile@@QAE@ABVCharStringClass@@H_NHHHHHHHH@Z",
+  "symbol": "??0PlayerProfile@@QAE@ABVWstring@@H_NHHHHHHHH@Z",
   "name": "PlayerProfile::PlayerProfile"
  },
  {
@@ -101600,25 +101600,25 @@
  {
   "rva": "0x32dc70",
   "tu": "src/ra2/WOLPersonaInformation.cpp",
-  "symbol": "?Get_Default_Persona@@YI?AVCharStringClass@@XZ",
+  "symbol": "?Get_Default_Persona@@YI?AVWstring@@XZ",
   "name": "Get_Default_Persona"
  },
  {
   "rva": "0x32ddb0",
   "tu": "src/ra2/WOLPersonaInformation.cpp",
-  "symbol": "?Set_Default_Persona@@YIXABVCharStringClass@@@Z",
+  "symbol": "?Set_Default_Persona@@YIXABVWstring@@@Z",
   "name": "Set_Default_Persona"
  },
  {
   "rva": "0x32def0",
   "tu": "src/ra2/WOLPersonaInformation.cpp",
-  "symbol": "?Get_Last_Valid_Persona@@YI?AVCharStringClass@@XZ",
+  "symbol": "?Get_Last_Valid_Persona@@YI?AVWstring@@XZ",
   "name": "Get_Last_Valid_Persona"
  },
  {
   "rva": "0x32e030",
   "tu": "src/ra2/WOLPersonaInformation.cpp",
-  "symbol": "?Set_Last_Valid_Persona@@YIXABVCharStringClass@@@Z",
+  "symbol": "?Set_Last_Valid_Persona@@YIXABVWstring@@@Z",
   "name": "Set_Last_Valid_Persona"
  },
  {
@@ -101630,13 +101630,13 @@
  {
   "rva": "0x32e190",
   "tu": "src/ra2/WOLPersonaInformation.cpp",
-  "symbol": "?Save@PlayerProfile@@QAEXABVCharStringClass@@@Z",
+  "symbol": "?Save@PlayerProfile@@QAEXABVWstring@@@Z",
   "name": "PlayerProfile::Save"
  },
  {
   "rva": "0x32e4e0",
   "tu": "src/ra2/WOLPersonaInformation.cpp",
-  "symbol": "?Set_Server@PlayerProfile@@QAEXABVCharStringClass@@@Z",
+  "symbol": "?Set_Server@PlayerProfile@@QAEXABVWstring@@@Z",
   "name": "PlayerProfile::Set_Server"
  },
  {
@@ -104120,7 +104120,7 @@
  {
   "rva": "0x354740",
   "tu": "src/ra2/WorldDom.cpp",
-  "symbol": "?Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z",
+  "symbol": "?Side_Code@WorldDominationTour@@YIABVWstring@@H@Z",
   "name": "WorldDominationTour::Side_Code"
  },
  {
@@ -104150,7 +104150,7 @@
  {
   "rva": "0x354870",
   "tu": "src/ra2/WorldDom.cpp",
-  "symbol": "?Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z",
+  "symbol": "?Region_Code@WorldDominationTour@@YIABVWstring@@H@Z",
   "name": "WorldDominationTour::Region_Code"
  },
  {

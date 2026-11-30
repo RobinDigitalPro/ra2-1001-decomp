@@ -26,24 +26,24 @@ static WorldDomUnknownStruct WorldDomUnknown;
 #include "SURFACE.H"
 #include "VECTOR.H"
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x2eeb60 (also in ABSTYPE.H)
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String) // 0x2eeb60 (also in ABSTYPE.H)
 
 // Simple owned narrow string, one pointer (library code near 0x359260; name provisional).
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass(char const * string);           // 0x359260
-    CharStringClass(CharStringClass const & string); // 0x3592c0
-    ~CharStringClass();                              // 0x359320
+    Wstring(char const * string);           // 0x359260
+    Wstring(Wstring const & string); // 0x3592c0
+    ~Wstring();                              // 0x359320
     char * Buffer;
 };
 
 // Simple owned wide string, one pointer (library code near 0x35b300; name provisional).
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass(wchar_t const * string);                    // 0x35b300
-    ~WideStringClass();                                         // 0x35b390
-    WideStringClass & operator = (WideStringClass const & string);   // 0x35b510
-    operator wchar_t const * () const;                          // 0x35bd30 (Buffer or empty string)
+    WideWstring(wchar_t const * string);                    // 0x35b300
+    ~WideWstring();                                         // 0x35b390
+    WideWstring & operator = (WideWstring const & string);   // 0x35b510
+    wchar_t * get() const;                          // 0x35bd30 (Buffer or empty string)
     wchar_t * Buffer;
 };
 
@@ -67,8 +67,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -87,8 +87,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);
     virtual void Close();
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];
@@ -140,7 +140,7 @@ Surface * Read_PCX_File(FileClass & file, void * palette = NULL, void * buffer =
 class GraphicMenu {
 public:
     virtual ~GraphicMenu();
-    static GraphicMenu * Load(CharStringClass const & ini, CharStringClass const & section);   // 0x4dd8f0
+    static GraphicMenu * Load(Wstring const & ini, Wstring const & section);   // 0x4dd8f0
     int Run();                                                                                  // 0x4de070
 };
 
@@ -287,7 +287,7 @@ typedef VectorCursor<rc_ptr<Conflict>, DynamicVectorClass<rc_ptr<Conflict> > > C
 // RTTI .?AVCampaign@WorldDominationTour@@, vtable 0x799e84. Only the members used here.
 class Campaign : public ReferenceCounted {
 public:
-    static rc_ptr<Campaign> Create(CharStringClass const & name, rc_ptr<CampaignProperties> const & properties);   // 0x71aaa0
+    static rc_ptr<Campaign> Create(Wstring const & name, rc_ptr<CampaignProperties> const & properties);   // 0x71aaa0
     bool Is_Finished();                 // 0x71af10
     ConflictCursor Find_Conflict(int id);   // 0x71b2f0
     void Set_Side(int side);            // 0x71b380
@@ -297,7 +297,7 @@ public:
 void Func_724B40(rc_ptr<Campaign> const & campaign, int theater);   // 0x724b40
 bool Func_724B80(rc_ptr<Campaign> const & campaign, int theater);   // 0x724b80
 
-extern CharStringClass CampaignName;    // 0xb0e5f0 (name provisional)
+extern Wstring CampaignName;    // 0xb0e5f0 (name provisional)
 
 // RTTI .?AVFactionSelectDialogControl@WorldDominationTour@@, vtable 0x79a814, size 0x20.
 class FactionSelectDialogControl : public OwnerDraw::SimpleDialogControl {
@@ -338,8 +338,8 @@ public:
     Surface * CurrentImage;     // +1C
 };
 
-CharStringClass const & Side_Code(int side);
-CharStringClass const & Region_Code(int region);
+Wstring const & Side_Code(int side);
+Wstring const & Region_Code(int region);
 int Faction_Select();
 int Theater_Choice(int side);
 int Main(bool resume);
@@ -355,11 +355,11 @@ extern int CurrentTheater;
 using namespace WorldDominationTour;
 
 // 0x354740 (static destructors 0x354830..0x354860)
-CharStringClass const & WorldDominationTour::Side_Code(int side)
+Wstring const & WorldDominationTour::Side_Code(int side)
 {
-    static CharStringClass const dis("DIS");
-    static CharStringClass const all("ALL");
-    static CharStringClass const sov("SOV");
+    static Wstring const dis("DIS");
+    static Wstring const all("ALL");
+    static Wstring const sov("SOV");
     switch (side) {
         case 1:
             return dis;
@@ -369,18 +369,18 @@ CharStringClass const & WorldDominationTour::Side_Code(int side)
             return sov;
         default:
         {
-            static CharStringClass const unknown("xx");
+            static Wstring const unknown("xx");
             return unknown;
         }
     }
 }
 
 // 0x354870 (static destructors 0x354960..0x354990)
-CharStringClass const & WorldDominationTour::Region_Code(int region)
+Wstring const & WorldDominationTour::Region_Code(int region)
 {
-    static CharStringClass const na("NA");
-    static CharStringClass const eu("EU");
-    static CharStringClass const as("AS");
+    static Wstring const na("NA");
+    static Wstring const eu("EU");
+    static Wstring const as("AS");
     switch (region) {
         case 1:
             return na;
@@ -390,7 +390,7 @@ CharStringClass const & WorldDominationTour::Region_Code(int region)
             return as;
         default:
         {
-            static CharStringClass const unknown("XX");
+            static Wstring const unknown("XX");
             return unknown;
         }
     }
@@ -500,18 +500,18 @@ static BOOL CALLBACK Faction_Select_Dialog_Proc(HWND dialog, UINT message, WPARA
                 switch (control->Side) {
                     case 2:
 #line 176 "C:\\RA2\\WorldDom.cpp"
-                        text = Fetch_String("WDT:FactionSelectAlliesToolTip", NULL, __FILE__, __LINE__);
+                        text = StringTable::LoadString("WDT:FactionSelectAlliesToolTip", NULL, __FILE__, __LINE__);
                         break;
                     case 3:
 #line 179
-                        text = Fetch_String("WDT:FactionSelectSovietToolTip", NULL, __FILE__, __LINE__);
+                        text = StringTable::LoadString("WDT:FactionSelectSovietToolTip", NULL, __FILE__, __LINE__);
                         break;
                     default:
 #line 182
-                        text = Fetch_String("WDT:FactionSelectToolTip", NULL, __FILE__, __LINE__);
+                        text = StringTable::LoadString("WDT:FactionSelectToolTip", NULL, __FILE__, __LINE__);
                         break;
                 }
-                *(WideStringClass *)(lparam + 8) = text;
+                *(WideWstring *)(lparam + 8) = text;
                 return FALSE;
             }
             break;
@@ -563,8 +563,8 @@ int WorldDominationTour::Main(bool resume)
 {
     if (ScreenWidth > 640) {
 #line 385
-        WideStringClass text(Fetch_String("WOL:WDTResolutionQuery", NULL, __FILE__, __LINE__));
-        if (Message_Box(text, 4, Func_732A40, true) != 6) {
+        WideWstring text(StringTable::LoadString("WOL:WDTResolutionQuery", NULL, __FILE__, __LINE__));
+        if (Message_Box(text.get(), 4, Func_732A40, true) != 6) {
             return 0;
         }
         if (!Set_Resolution(640, 480)) {

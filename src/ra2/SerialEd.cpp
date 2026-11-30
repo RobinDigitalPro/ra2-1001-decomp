@@ -23,7 +23,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Dialog support (see also NullDlg.CPP / GameDlg.CPP).
@@ -454,12 +454,12 @@ bool SerialSettingsDialogClass::Read_Settings()
 
         case PORT_INVALID:
 #line 531 "C:\\RA2\\SerialEd.cpp"
-            WWMessageBox().Process(Fetch_String("TXT_UNABLE_TO_OPEN_PORT", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_TO_OPEN_PORT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             break;
 
         case PORT_IRQ_INUSE:
 #line 535
-            WWMessageBox().Process(Fetch_String("TXT_IRQ_ALREADY_IN_USE", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_IRQ_ALREADY_IN_USE", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             break;
     }
     return false;
@@ -511,7 +511,7 @@ void SerialSettingsDialogClass::Build_Port_List()
         SendMessageA(item, CB_RESETCONTENT, 0, 0);
         for (int i = 0; i < 4; i++) {
 #line 647
-            int index = SendMessageA(item, CB_ADDSTRING_WIDE, 0, (LPARAM)Fetch_String(PortNames[i], NULL, __FILE__, __LINE__));
+            int index = SendMessageA(item, CB_ADDSTRING_WIDE, 0, (LPARAM)StringTable::LoadString(PortNames[i], NULL, __FILE__, __LINE__));
             SendMessageA(item, CB_SETITEMDATA, index, i);
         }
 
@@ -530,7 +530,7 @@ void SerialSettingsDialogClass::Build_Port_List()
         }
 
 #line 674
-        wcscpy(buffer, Fetch_String("TXT_CUSTOM", NULL, __FILE__, __LINE__));
+        wcscpy(buffer, StringTable::LoadString("TXT_CUSTOM", NULL, __FILE__, __LINE__));
         int index = SendMessageA(item, CB_ADDSTRING_WIDE, 0, (LPARAM)buffer);
         SendMessageA(item, CB_SETITEMDATA, index, PORT_CUSTOM);
         SendMessageA(item, CB_SETCURSEL, 0, 0);
@@ -541,7 +541,7 @@ void SerialSettingsDialogClass::Build_Port_List()
                 index = Find_Item_Data(item, -1, PORT_CUSTOM);
                 if (index != -1) {
 #line 692
-                    swprintf(buffer, L"%s %hs", Fetch_String("TXT_CUSTOM", NULL, __FILE__, __LINE__), Settings.ModemName);
+                    swprintf(buffer, L"%s %hs", StringTable::LoadString("TXT_CUSTOM", NULL, __FILE__, __LINE__), Settings.ModemName);
                     SendMessageA(item, CB_DELETESTRING, index, 0);
                     index = SendMessageA(item, CB_ADDSTRING_WIDE, 0, (LPARAM)buffer);
                     SendMessageA(item, CB_SETITEMDATA, index, PORT_CUSTOM);
@@ -573,7 +573,7 @@ void SerialSettingsDialogClass::Build_Port_List()
                     index = Find_Item_Data(item, -1, PORT_CUSTOM);
                     if (index != -1) {
 #line 730
-                        swprintf(custom, L"%s %x", Fetch_String("TXT_CUSTOM", NULL, __FILE__, __LINE__), Settings.Port);
+                        swprintf(custom, L"%s %x", StringTable::LoadString("TXT_CUSTOM", NULL, __FILE__, __LINE__), Settings.Port);
                         SendMessageA(item, CB_DELETESTRING, index, 0);
                         index = SendMessageA(item, CB_ADDSTRING_WIDE, 0, (LPARAM)custom);
                         SendMessageA(item, CB_SETITEMDATA, index, PORT_CUSTOM);
@@ -742,7 +742,7 @@ void SerialSettingsDialogClass::Port_Edit_Done()
                                 Buffer[4] = '\0';
                             } else {
 #line 1088
-                    WWMessageBox().Process(Fetch_String("TXT_INVALID_PORT_ADDRESS", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                    WWMessageBox().Process(StringTable::LoadString("TXT_INVALID_PORT_ADDRESS", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                                 return;
                             }
                             break;
@@ -786,7 +786,7 @@ void SerialSettingsDialogClass::Set_Custom_Item(int id, int data, char * text)
         if (old) {
             if (stricmp(text, old + 1)) {
 #line 1187
-                sprintf(buffer, "%ls ", Fetch_String("TXT_CUSTOM", NULL, __FILE__, __LINE__));
+                sprintf(buffer, "%ls ", StringTable::LoadString("TXT_CUSTOM", NULL, __FILE__, __LINE__));
                 strcat(buffer, text);
                 SendMessageA(item, CB_DELETESTRING, index, 0);
                 index = SendMessageA(item, CB_ADDSTRING_NARROW, 0, (LPARAM)buffer);

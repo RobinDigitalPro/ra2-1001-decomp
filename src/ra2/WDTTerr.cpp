@@ -9,31 +9,31 @@
 #include <stddef.h>
 #include "VECTOR.H"
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x2eeb60 (also in ABSTYPE.H)
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String) // 0x2eeb60 (also in ABSTYPE.H)
 
 // Simple owned narrow string, one pointer (library code near 0x359250; name provisional).
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass();                                          // 0x359250
-    CharStringClass(char const * string);                       // 0x359260
-    CharStringClass(CharStringClass const & string);            // 0x3592c0
-    ~CharStringClass();                                         // 0x359320
-    CharStringClass & operator = (CharStringClass const & string);   // 0x359570
-    CharStringClass operator + (char const * string) const;    // 0x3599d0
-    char const * Peek_Buffer() const;                           // 0x35a030 (Buffer or NullString)
+    Wstring();                                          // 0x359250
+    Wstring(char const * string);                       // 0x359260
+    Wstring(Wstring const & string);            // 0x3592c0
+    ~Wstring();                                         // 0x359320
+    Wstring & operator = (Wstring const & string);   // 0x359570
+    Wstring operator + (char const * string) const;    // 0x3599d0
+    char * get() const;                           // 0x35a030 (Buffer or NullString)
     char * Buffer;
 };
-CharStringClass operator + (char const * string1, CharStringClass const & string2);            // 0x35aff0
-CharStringClass operator + (CharStringClass const & string1, CharStringClass const & string2); // 0x35b110
-CharStringClass Int_To_String(int value);                                                      // 0x35aec0 ("%d")
-CharStringClass Int_To_String(int value, int width);                                           // 0x35af50 ("%0<width>d")
+Wstring operator + (char const * string1, Wstring const & string2);            // 0x35aff0
+Wstring operator + (Wstring const & string1, Wstring const & string2); // 0x35b110
+Wstring Wstring_FromInt(int value);                                                      // 0x35aec0 ("%d")
+Wstring Wstring_FromInt(int value, int width);                                           // 0x35af50 ("%0<width>d")
 
 // Simple owned wide string, one pointer (library code near 0x35b2f0; name provisional).
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass();                                          // 0x35b2f0
-    ~WideStringClass();                                         // 0x35b390
-    WideStringClass & operator = (wchar_t const * string);      // 0x35b4b0
+    WideWstring();                                          // 0x35b2f0
+    ~WideWstring();                                         // 0x35b390
+    WideWstring & operator = (wchar_t const * string);      // 0x35b4b0
     wchar_t * Buffer;
 };
 
@@ -89,7 +89,7 @@ TRect<T> const Union(TRect<T> const & rect1, TRect<T> const & rect2)
 // INI database; 0x50ec50 reads "x,y" with a default (class and name provisional).
 class INIClass {
 public:
-    Point2D Get_Point(CharStringClass const & section, CharStringClass const & entry, Point2D const & defvalue) const;   // 0x50ec50
+    Point2D Get_Point(Wstring const & section, Wstring const & entry, Point2D const & defvalue) const;   // 0x50ec50
 };
 
 // File class hierarchy, as in Restate.cpp (signatures provisional).
@@ -109,8 +109,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -129,8 +129,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);
     virtual void Close();
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];
@@ -161,7 +161,7 @@ private:
 
 class CCFileClass : public CDFileClass {
 public:
-    CCFileClass(CharStringClass const & filename);          // 0x468bb0
+    CCFileClass(Wstring const & filename);          // 0x468bb0
     virtual ~CCFileClass() { Position = 0; }
     virtual bool Is_Available(int forced = false);          // 0x468dc0
     virtual void Close();                                   // 0x468e10
@@ -187,7 +187,7 @@ public:
 // RTTI .?AVMSOverlayAnim@@ : MSFadeAnim : MSShapeAnim : MSAnim, vtable 0x791d88, size 0x4c.
 class MSOverlayAnim : public MSAnim {
 public:
-    MSOverlayAnim(CharStringClass const & filename, int x, int y, void * palette, int unknown5,
+    MSOverlayAnim(Wstring const & filename, int x, int y, void * palette, int unknown5,
         DynamicVectorClass<MSAnim *> * list, bool unknown7, int unknown8, bool unknown9);   // 0x5a9f50
     void Reset();                    // 0x5aa3f0 clears +0x40
     int Set_Frame(int frame);        // 0x5aa400
@@ -270,12 +270,12 @@ namespace WorldDominationTour {
 // RTTI .?AVTerritory@WorldDominationTour@@, vtable 0x79a27c, size 0x30.
 class Territory : public ReferenceCounted {
 public:
-    Territory(int id, INIClass & ini, CharStringClass const & section,
-        CharStringClass const & shape_prefix, CharStringClass const & name_prefix);
+    Territory(int id, INIClass & ini, Wstring const & section,
+        Wstring const & shape_prefix, Wstring const & name_prefix);
     virtual ~Territory();
 
-    static rc_ptr<Territory> Create(int id, INIClass & ini, CharStringClass const & section,
-        CharStringClass const & shape_prefix, CharStringClass const & name_prefix);
+    static rc_ptr<Territory> Create(int id, INIClass & ini, Wstring const & section,
+        Wstring const & shape_prefix, Wstring const & name_prefix);
     static rc_ptr<Territory> Find(DynamicVectorClass<rc_ptr<Territory> > & list, int id);
 
     void Create_Overlay(MSEngine & engine, void * palette, Point2D const & offset);
@@ -286,10 +286,10 @@ public:
     int Take_Pending();
 
     int ID;                          // +08
-    WideStringClass Name;            // +0C
+    WideWstring Name;            // +0C
     Point2D Target;                  // +10
     Point2D Origin;                  // +18
-    CharStringClass ShapeName;       // +20
+    Wstring ShapeName;       // +20
     MSOverlayAnim * OverlayAnim;     // +24
     MSOverlayAnim * HighlightAnim;   // +28
     int Pending;                     // +2C
@@ -301,16 +301,16 @@ public:
 using namespace WorldDominationTour;
 
 // 0x325740
-rc_ptr<Territory> Territory::Create(int id, INIClass & ini, CharStringClass const & section,
-    CharStringClass const & shape_prefix, CharStringClass const & name_prefix)
+rc_ptr<Territory> Territory::Create(int id, INIClass & ini, Wstring const & section,
+    Wstring const & shape_prefix, Wstring const & name_prefix)
 {
     return rc_ptr<Territory>(new Territory(id, ini, section, shape_prefix, name_prefix));
 }
 
 // 0x3257a0; the original __LINE__ of the Fetch_String call is 39.
 #line 28 "C:\\RA2\\WDTTerr.cpp"
-Territory::Territory(int id, INIClass & ini, CharStringClass const & section,
-    CharStringClass const & shape_prefix, CharStringClass const & name_prefix) :
+Territory::Territory(int id, INIClass & ini, Wstring const & section,
+    Wstring const & shape_prefix, Wstring const & name_prefix) :
     ID(id),
     Target(0, 0),
     Origin(0, 0),
@@ -318,11 +318,11 @@ Territory::Territory(int id, INIClass & ini, CharStringClass const & section,
     HighlightAnim(NULL),
     Pending(0)
 {
-    ShapeName = shape_prefix + Int_To_String(id, 2) + ".shp";
-    CharStringClass label = name_prefix + Int_To_String(id, 2);
-    Name = Fetch_String(label.Peek_Buffer(), NULL, __FILE__, __LINE__);
+    ShapeName = shape_prefix + Wstring_FromInt(id, 2) + ".shp";
+    Wstring label = name_prefix + Wstring_FromInt(id, 2);
+    Name = StringTable::LoadString(label.get(), NULL, __FILE__, __LINE__);
 
-    CharStringClass width = Int_To_String(ScreenWidth);
+    Wstring width = Wstring_FromInt(ScreenWidth);
     Target = ini.Get_Point(section, "Target_" + width, Target);
     Origin = ini.Get_Point(section, "Origin_" + width, Origin);
     if (ScreenWidth > 800) {

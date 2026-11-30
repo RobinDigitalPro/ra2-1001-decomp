@@ -211,7 +211,7 @@ void MapSelect::Process_Idle(void) // RA2: as above
 /// Plays one of the map selection sound effects.
 /// </summary>
 /// <param name="name">Name of the sound effect entry to play.</param>
-// level-2 1.001: MapSelect::Play_Sound has the same body as ?Play_Sound@MapSelect@@QAEXABVCharStringClass@@@Z in src/ra2/MapSel.CPP (claimed 0x18cb00); this unreferenced second copy is removed (dedupe twin1)
+// level-2 1.001: MapSelect::Play_Sound has the same body as ?Play_Sound@MapSelect@@QAEXABVWstring@@@Z in src/ra2/MapSel.CPP (claimed 0x18cb00); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>
@@ -219,4 +219,4 @@ void MapSelect::Process_Idle(void) // RA2: as above
 /// </summary>
 /// <param name="name">Name of the voice over sample.</param>
 /// <param name="delay">The delay, in timer ticks.</param>
-// level-2 1.001: MapSelect::Queue_Voice has the same body as ?Queue_Sound@MapSelect@@QAEXABVCharStringClass@@J@Z in src/ra2/MapSel.CPP (claimed 0x18cb30); this unreferenced second copy is removed (dedupe twin1)
+// level-2 1.001: MapSelect::Queue_Voice has the same body as ?Queue_Sound@MapSelect@@QAEXABVWstring@@J@Z in src/ra2/MapSel.CPP (claimed 0x18cb30); this unreferenced second copy is removed (dedupe twin1)

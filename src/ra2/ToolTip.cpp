@@ -14,7 +14,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);    // 0x4068f0
 
 // Copy of VECTOR.H plus the constructors (and Count) that VECTOR.H does not have yet. The
@@ -668,7 +668,7 @@ bool ToolTipManager::Update()
             text = Get_Text(Current->ID);
         } else {
 #line 563 "C:\\RA2\\ToolTip.cpp"
-            text = Fetch_String(Current->Text, NULL, __FILE__, __LINE__);
+            text = StringTable::LoadString(Current->Text, NULL, __FILE__, __LINE__);
         }
         if (text != NULL && wcslen(text) > 0) {
             wcsncpy(Info.Text, text, 256);

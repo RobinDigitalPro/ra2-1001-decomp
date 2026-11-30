@@ -12,7 +12,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 // Dialog support (see also MPScore.cpp / NullDlg.CPP).
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
@@ -27,19 +27,19 @@ public:
 };
 
 // One-pointer wide string (provisional name). 0x75b350 copy ctor, 0x75b390 dtor.
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass(WideStringClass const & string);
-    ~WideStringClass();
+    WideWstring(WideWstring const & string);
+    ~WideWstring();
 private:
     wchar_t * Buffer;
 };
 
 // One-pointer narrow string (provisional name). 0x7592c0 copy ctor.
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass(CharStringClass const & string);
-    ~CharStringClass();
+    Wstring(Wstring const & string);
+    ~Wstring();
 private:
     char * Buffer;
 };
@@ -47,8 +47,8 @@ private:
 // RTTI .?AVMultiplayerGameMode@@, vtable 0x792188 (44 slots); same declaration as MPObserver.cpp.
 class MultiplayerGameMode {
 public:
-    MultiplayerGameMode(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_name, CharStringClass const & ini_file, bool flag, int value);  // 0x5b37e0
+    MultiplayerGameMode(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_name, Wstring const & ini_file, bool flag, int value);  // 0x5b37e0
     virtual ~MultiplayerGameMode();      // 0x5b3930
     virtual void Virtual_01();
     virtual void Virtual_02();
@@ -98,8 +98,8 @@ public:
 // RTTI .?AVMultiplayerManBattle@@ : MultiplayerGameMode, vtable 0x7919b4 (only slot 0 overridden).
 class MultiplayerManBattle : public MultiplayerGameMode {
 public:
-    MultiplayerManBattle(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_name, CharStringClass const & ini_file, bool flag, int value);
+    MultiplayerManBattle(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_name, Wstring const & ini_file, bool flag, int value);
     virtual ~MultiplayerManBattle();
 };
 
@@ -133,7 +133,7 @@ BOOL CALLBACK MPLayer_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
 #line 106 "C:\\RA2\\MPLayer.CPP"
 int OK_Cancel_Box(wchar_t const * message)
 {
-    return WWMessageBox().Process(message, Fetch_String("TXT_OK", NULL, __FILE__, __LINE__), Fetch_String("TXT_CANCEL", NULL, __FILE__, __LINE__)) == 0;
+    return WWMessageBox().Process(message, StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__)) == 0;
 }
 
 // 0x5a4070: deletes every element, then clears the vector (virtual Clear).
@@ -145,8 +145,8 @@ void Delete_All(DynamicVectorClass<NodeNameType *> & vector)
     vector.Clear();
 }
 
-MultiplayerManBattle::MultiplayerManBattle(WideStringClass const & name, WideStringClass const & description,
-    CharStringClass const & ini_name, CharStringClass const & ini_file, bool flag, int value) :
+MultiplayerManBattle::MultiplayerManBattle(WideWstring const & name, WideWstring const & description,
+    Wstring const & ini_name, Wstring const & ini_file, bool flag, int value) :
     MultiplayerGameMode(name, description, ini_name, ini_file, flag, value)
 {
 }

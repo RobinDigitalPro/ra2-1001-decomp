@@ -28,5 +28,5 @@ public:
 
 extern DynamicVectorClass<AbstractTypeClass *> AbstractTypes;
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 extern wchar_t EmptyUIName[];

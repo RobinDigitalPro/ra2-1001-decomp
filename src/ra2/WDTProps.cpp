@@ -6,23 +6,23 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 #include <stddef.h>
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x2eeb60 (also in ABSTYPE.H)
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String) // 0x2eeb60 (also in ABSTYPE.H)
 
 // Simple owned narrow string, one pointer (library code near 0x359260; name provisional).
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass(char const * string);           // 0x359260
-    CharStringClass(CharStringClass const & string);
-    ~CharStringClass();
+    Wstring(char const * string);           // 0x359260
+    Wstring(Wstring const & string);
+    ~Wstring();
     char * Buffer;
 };
 
 // Simple owned wide string, one pointer (library code near 0x35b300; name provisional).
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass(wchar_t const * string);           // 0x35b300
-    WideStringClass(WideStringClass const & string);   // 0x35b350
-    ~WideStringClass();                                 // 0x35b390
+    WideWstring(wchar_t const * string);           // 0x35b300
+    WideWstring(WideWstring const & string);   // 0x35b350
+    ~WideWstring();                                 // 0x35b390
     wchar_t * Buffer;
 };
 
@@ -89,11 +89,11 @@ public:
     int Is_Available() const;
     int Is_Enabled() const;
     int Last_Stage() const;
-    CharStringClass Campaign_Name() const;
+    Wstring Campaign_Name() const;
 
     rc_ptr<WDTState> State;              // +08
-    WideStringClass ShortDescription;    // +10
-    WideStringClass LongDescription;     // +14
+    WideWstring ShortDescription;    // +10
+    WideWstring LongDescription;     // +14
 };
 
 }
@@ -116,8 +116,8 @@ CampaignProperties::~CampaignProperties()
 #line 18 "C:\\RA2\\WDTProps.cpp"
 CampaignProperties::CampaignProperties(rc_ptr<WDTState> const & state) :
     State(state),
-    ShortDescription(state.Get() ? Fetch_String(state->ShortDescriptionLabel, NULL, __FILE__, __LINE__) : Fetch_String("\"WDT:DefaultShortDescription\"", NULL, __FILE__, __LINE__)),
-    LongDescription(state.Get() ? Fetch_String(state->LongDescriptionLabel, NULL, __FILE__, __LINE__) : Fetch_String("\"WDT:DefaultLongDescription\"", NULL, __FILE__, __LINE__))
+    ShortDescription(state.Get() ? StringTable::LoadString(state->ShortDescriptionLabel, NULL, __FILE__, __LINE__) : StringTable::LoadString("\"WDT:DefaultShortDescription\"", NULL, __FILE__, __LINE__)),
+    LongDescription(state.Get() ? StringTable::LoadString(state->LongDescriptionLabel, NULL, __FILE__, __LINE__) : StringTable::LoadString("\"WDT:DefaultLongDescription\"", NULL, __FILE__, __LINE__))
 {
 }
 
@@ -155,9 +155,9 @@ int CampaignProperties::Last_Stage() const
 }
 
 // 0x321ea0 (no direct callers found)
-CharStringClass CampaignProperties::Campaign_Name() const
+Wstring CampaignProperties::Campaign_Name() const
 {
-    return CharStringClass(State.Get() ? State->CampaignName : NullString);
+    return Wstring(State.Get() ? State->CampaignName : NullString);
 }
 
 // (integrator 2026-11-18: the 0x321f30 initializer belongs to WDTSel.cpp; .bss ownership proof in its claims)

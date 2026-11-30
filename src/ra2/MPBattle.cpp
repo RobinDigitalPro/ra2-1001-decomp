@@ -15,10 +15,10 @@
 #include "VECTOR.H"
 
 // Simple owned narrow string, one pointer (as in Multiplayer.cpp).
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass(CharStringClass const & string);            // 0x7592c0
-    ~CharStringClass();                                         // 0x759320
+    Wstring(Wstring const & string);            // 0x7592c0
+    ~Wstring();                                         // 0x759320
     char * Buffer;
 };
 class CCINIClass;
@@ -26,14 +26,14 @@ class MultiMission;
 class HouseClass;
 
 // Simple owned wide string, one pointer (as in Multiplayer.cpp). 0x75b390 destructor.
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass(wchar_t const * string);
-    WideStringClass(WideStringClass const & string);
-    ~WideStringClass();
+    WideWstring(wchar_t const * string);
+    WideWstring(WideWstring const & string);
+    ~WideWstring();
     wchar_t * Buffer;
 };
-WideStringClass Int_To_WideString(int value);   // 0x75ca00 (swprintf "%d"; as in WOLPersonaInformation.cpp)
+WideWstring WideWstring_FromInt(int value);   // 0x75ca00 (swprintf "%d"; as in WOLPersonaInformation.cpp)
 
 class Cell {
 public:
@@ -44,12 +44,12 @@ public:
 // RTTI .?AVMultiplayerTeam@@, vtable 0x7922e4 (3 slots), size 0xc (as in Multiplayer.cpp).
 class MultiplayerTeam {
 public:
-    MultiplayerTeam(WideStringClass const & name, int id);   // 0x5b63b0
+    MultiplayerTeam(WideWstring const & name, int id);   // 0x5b63b0
     virtual ~MultiplayerTeam();                              // 0x5b63e0
     virtual bool Is_Valid_Index(int index);                  // slot 1: 0x5b63f0
     virtual bool Can_Join(int index);                        // slot 2: 0x5b6410
 
-    WideStringClass Name;   // +0x04
+    WideWstring Name;   // +0x04
     int ID;                 // +0x08
 };
 
@@ -64,28 +64,28 @@ public:
     public:
         InitializerBase();
         virtual ~InitializerBase();
-        virtual MultiplayerGameMode * Create(WideStringClass const & name, WideStringClass const & description,
-            CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id) const = 0;
+        virtual MultiplayerGameMode * Create(WideWstring const & name, WideWstring const & description,
+            Wstring const & ini_file, Wstring const & key, bool random_maps, int id) const = 0;
     };
 
     // RTTI .?AV?$Initializer@VT@@@MultiplayerGameMode@@.
     template<class T> class Initializer : public InitializerBase {
     public:
-        virtual MultiplayerGameMode * Create(WideStringClass const & name, WideStringClass const & description,
-            CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id) const
+        virtual MultiplayerGameMode * Create(WideWstring const & name, WideWstring const & description,
+            Wstring const & ini_file, Wstring const & key, bool random_maps, int id) const
         {
             return new T(name, description, ini_file, key, random_maps, id);
         }
     };
 
-    MultiplayerGameMode(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id);  // 0x5b37e0
+    MultiplayerGameMode(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x5b37e0
     virtual ~MultiplayerGameMode();                                 // 0x5b3930
     virtual bool Virtual_01();                                      // 0x59f150 (false)
     virtual bool Virtual_02();                                      // 0x59f160 (false)
     virtual bool Virtual_03(int);                                   // 0x59f170 (true)
     virtual bool Assign_Teams();
-    virtual bool Can_Start(WideStringClass & reason);
+    virtual bool Can_Start(WideWstring & reason);
     virtual bool Virtual_06();
     virtual bool Is_Valid_House(int house);
     virtual void Activate();                                        // 0x59f180
@@ -131,7 +131,7 @@ public:
     static MultiplayerGameMode * Game_Mode_From_ID(int id);
     static void Fill_Game_Mode_Combo(HWND combo, int selected);
     static void Fill_Game_Mode_List(HWND list, int selected);
-    static void Read_Game_Modes(CharStringClass const & section, InitializerBase const & initializer);
+    static void Read_Game_Modes(Wstring const & section, InitializerBase const & initializer);
     static void Init_Game_Modes();
     static void Free_Game_Modes();
 
@@ -144,11 +144,11 @@ public:
 
     bool Flag04;                                    // +0x04
     DynamicVectorClass<MultiplayerTeam *> Teams;    // +0x08
-    WideStringClass Name;                           // +0x20
-    WideStringClass Description;                    // +0x24
+    WideWstring Name;                           // +0x20
+    WideWstring Description;                    // +0x24
     int ID;                                         // +0x28
-    CharStringClass INIFile;                        // +0x2c
-    CharStringClass Key;                            // +0x30
+    Wstring INIFile;                        // +0x2c
+    Wstring Key;                            // +0x30
     bool RandomMaps;                                // +0x34
     CCINIClass * INI;                               // +0x38
     int Value3C;                                    // +0x3c, "WonlineTournamentAllowed"
@@ -158,8 +158,8 @@ public:
 // RTTI .?AVMultiplayerBattle@@ : MultiplayerGameMode, vtable 0x791690 (slots 0 and 12 are its own).
 class MultiplayerBattle : public MultiplayerGameMode {
 public:
-    MultiplayerBattle(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id);  // 0x59f0f0
+    MultiplayerBattle(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x59f0f0
     virtual ~MultiplayerBattle();                           // 0x59f130 (slot 0: 0x59f2c0)
     virtual bool Is_Skirmish_Allowed();                     // 0x59f140
 };
@@ -167,7 +167,7 @@ public:
 // RTTI .?AVMultiplayerBattleTeam@@ : MultiplayerTeam, vtable 0x791744.
 class MultiplayerBattleTeam : public MultiplayerTeam {
 public:
-    MultiplayerBattleTeam(WideStringClass const & name, int id);    // 0x59f2f0
+    MultiplayerBattleTeam(WideWstring const & name, int id);    // 0x59f2f0
     virtual bool Is_Valid_Index(int index);                 // 0x59f370
     virtual bool Can_Join(int index);                       // 0x59f390
 };
@@ -176,8 +176,8 @@ MultiplayerTeam * Create_Battle_Team(int index);    // 0x59f310 (name provisiona
 
 // ---- end of local declarations ----
 
-MultiplayerBattle::MultiplayerBattle(WideStringClass const & name, WideStringClass const & description,
-    CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id) :
+MultiplayerBattle::MultiplayerBattle(WideWstring const & name, WideWstring const & description,
+    Wstring const & ini_file, Wstring const & key, bool random_maps, int id) :
     MultiplayerGameMode(name, description, ini_file, key, random_maps, id)
 {
 }
@@ -191,7 +191,7 @@ bool MultiplayerBattle::Is_Skirmish_Allowed()
     return true;
 }
 
-MultiplayerBattleTeam::MultiplayerBattleTeam(WideStringClass const & name, int id) :
+MultiplayerBattleTeam::MultiplayerBattleTeam(WideWstring const & name, int id) :
     MultiplayerTeam(name, id)
 {
 }
@@ -199,7 +199,7 @@ MultiplayerBattleTeam::MultiplayerBattleTeam(WideStringClass const & name, int i
 // The team of one player: its name is the player index as text.
 MultiplayerTeam * Create_Battle_Team(int index)
 {
-    return new MultiplayerBattleTeam(Int_To_WideString(index), index);
+    return new MultiplayerBattleTeam(WideWstring_FromInt(index), index);
 }
 
 bool MultiplayerBattleTeam::Is_Valid_Index(int index)

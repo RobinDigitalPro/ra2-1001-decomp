@@ -11,7 +11,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 // GDlgSupp.cpp
 int Player_Flag_ID(int slot);                           // 0x4d0a80
@@ -45,12 +45,12 @@ void Func_514F50(int a, bool b);        // 0x514f50 (provisional, see CampScor.c
 bool Is_Control_Registered(HWND window);    // 0x5dcb50
 
 // One-pointer wide string (see PhoneEd.cpp, WorldDom.cpp; provisional name).
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass();                                          // 0x75b2f0
-    ~WideStringClass();                                         // 0x75b390
-    WideStringClass & operator = (wchar_t const * string);      // 0x75b4b0
-    operator wchar_t const * () const;                          // 0x75bd30
+    WideWstring();                                          // 0x75b2f0
+    ~WideWstring();                                         // 0x75b390
+    WideWstring & operator = (wchar_t const * string);      // 0x75b4b0
+    wchar_t * get() const;                          // 0x75bd30
     wchar_t * Buffer;
 };
 
@@ -58,7 +58,7 @@ public:
 struct ControlTipType {
     HWND Window;                                // +0x0 control under the mouse
     int Index;                                  // +0x4 list item, -1 = none
-    WideStringClass Text;                       // +0x8 tip text to fill in
+    WideWstring Text;                       // +0x8 tip text to fill in
 };
 
 // RTTI .?AVHouseTypeClass@@ (primary vtable 0x78e048, 27 slots); only what is used here.
@@ -97,7 +97,7 @@ public:
 };
 extern MapPreviewClass * MapPreview;            // 0xa5a860
 
-wchar_t * To_Wide(char const * string);         // 0x6eee20 (see Conquer.CPP)
+wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20 (see Conquer.CPP)
 
 // Multiplayer scenario description (Session scenario list entries). Provisional.
 class MultiMission {
@@ -116,7 +116,7 @@ public:
     virtual void Virtual_02();
     virtual void Virtual_03();
     virtual void Virtual_04();
-    virtual bool Can_Start(WideStringClass & reason);  // slot 5 (meaning provisional)
+    virtual bool Can_Start(WideWstring & reason);  // slot 5 (meaning provisional)
     virtual void Virtual_06();
     virtual void Virtual_07();
     virtual void Activate();                    // slot 8 (meaning provisional)
@@ -142,7 +142,7 @@ void Update_Map_Preview(HWND dialog);           // 0x5c15d0 (name provisional)
 
 extern HWND MainWindow;                         // 0xb0de50
 
-void Wide_To_Narrow(char * dest, wchar_t const * src, int length);    // 0x6eed90 (see NullDlg.CPP)
+namespace OwnerDraw { void WideToCharString(char * dest, wchar_t const * src, int length); }    // 0x6eed90 (see NullDlg.CPP)
 
 void Prepare_Map_Selection(HWND dialog);        // 0x5de430 (name provisional)
 int Map_Selection_Dialog(HWND parent);          // 0x5c09f0, 2 = cancelled (name provisional)
@@ -191,7 +191,7 @@ void Delete_All(DynamicVectorClass<NodeNameType *> & list);    // 0x5a4070 (see 
 
 // Game options of the session being set up (Session + 0x18). Field names provisional.
 struct GameOptionsType {
-    void Clear_AI_Players();                    // 0x668a80, clears AIPlayers and two 8-entry tables
+    void Reset_AI();                    // 0x668a80, clears AIPlayers and two 8-entry tables
 
     int GameMode;                               // +0x00 0xa255e0
     int Scenario;                               // +0x04 0xa255e4
@@ -247,9 +247,9 @@ struct SkirmishSettingsType {
 class SessionClass {
 public:
     void Write_MultiPlayer_Settings();          // 0x666d70 (name provisional)
-    void Set_Side_Choice(int side, bool flag);  // 0x668ca0 (name provisional)
-    void Set_Color_Choice(int color, bool flag);    // 0x668d50 (name provisional)
-    void Apply_Player_Choices();                // 0x668e20 (name provisional)
+    void Set_Side(int side, bool flag);  // 0x668ca0 (name provisional)
+    void Set_Color(int color, bool flag);    // 0x668d50 (name provisional)
+    void Assign_Random_Choices();                // 0x668e20 (name provisional)
 
     int Type;                                   // +0x000
     MultiplayerGameMode * GameMode;             // +0x004 0xa255cc (SessionGameMode in NetDlg.CPP)
@@ -336,13 +336,13 @@ wchar_t const * AI_Difficulty_Name(int difficulty)
 {
     if (difficulty == AI_NONE) {
 #line 133 "C:\\RA2\\Skirmish.cpp"
-        return Fetch_String("STT:PlayerNone", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerNone", NULL, __FILE__, __LINE__);
     } else if (difficulty == AI_EASY) {
-        return Fetch_String("STT:PlayerDumbAI", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerDumbAI", NULL, __FILE__, __LINE__);
     } else if (difficulty == AI_MEDIUM) {
-        return Fetch_String("STT:PlayerSmartAI", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerSmartAI", NULL, __FILE__, __LINE__);
     } else if (difficulty == AI_HARD) {
-        return Fetch_String("STT:PlayerGeniusAI", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerGeniusAI", NULL, __FILE__, __LINE__);
     }
     return 0;
 }
@@ -537,27 +537,27 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
                 if (max_players < players) {
                     wchar_t buffer[256];
 #line 820 "C:\\RA2\\Skirmish.cpp"
-                    swprintf(buffer, Fetch_String("TXT_SCENARIO_TOO_SMALL", NULL, __FILE__, __LINE__), max_players);
-                    WWMessageBox().Process(buffer, Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                    swprintf(buffer, StringTable::LoadString("TXT_SCENARIO_TOO_SMALL", NULL, __FILE__, __LINE__), max_players);
+                    WWMessageBox().Process(buffer, StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     EnableWindow(GetDlgItem(dialog, IDC_START_GAME), TRUE);
                     return;
                 }
                 if (players <= 1) {
                     wchar_t buffer[256];
 #line 828 "C:\\RA2\\Skirmish.cpp"
-                    swprintf(buffer, Fetch_String("TXT_NEED_AT_LEAST_TWO_PLAYERS", NULL, __FILE__, __LINE__), max_players);
-                    WWMessageBox().Process(buffer, Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                    swprintf(buffer, StringTable::LoadString("TXT_NEED_AT_LEAST_TWO_PLAYERS", NULL, __FILE__, __LINE__), max_players);
+                    WWMessageBox().Process(buffer, StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     EnableWindow(GetDlgItem(dialog, IDC_START_GAME), TRUE);
                     return;
                 }
             }
 
             MultiplayerGameMode * mode = Session.GameMode;
-            WideStringClass reason;
+            WideWstring reason;
             if (!mode->Can_Start(reason)) {
                 if (button == IDC_START_GAME) {
 #line 843 "C:\\RA2\\Skirmish.cpp"
-                    WWMessageBox().Process(reason, Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                    WWMessageBox().Process(reason.get(), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     EnableWindow(GetDlgItem(dialog, IDC_START_GAME), TRUE);
                     return;
                 }
@@ -573,9 +573,9 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
             wchar_t name[20];
             HWND edit = GetDlgItem(dialog, IDC_PLAYER_NAME);
             SendMessageA(edit, WM_GET_TEXT_WIDE, 20, (LPARAM)name);
-            Wide_To_Narrow(Session.Handle, name, -1);
+            OwnerDraw::WideToCharString(Session.Handle, name, -1);
             int house = Get_Side_Data(dialog, IDC_PLAYER_SIDE, -1);
-            Session.Set_Side_Choice(house, true);
+            Session.Set_Side(house, true);
 
             int slot;
             for (index = 0; index < MAX_AI; index++) {
@@ -603,17 +603,17 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
             }
 
             int scheme = Get_Color_Data(dialog, IDC_PLAYER_COLOR, -1);
-            Session.Set_Color_Choice(scheme, true);
+            Session.Set_Color(scheme, true);
 
             NodeNameType * node = new NodeNameType;
             if (node != NULL) {
-                wcscpy(node->Name, To_Wide(Session.Handle));
+                wcscpy(node->Name, Narrow_To_Wide(Session.Handle));
                 node->House = Session.House;
                 node->Color = Session.UniqueID;
                 node->Unknown61 = -1;
                 Session.Players.Add(node);
             }
-            Session.Apply_Player_Choices();
+            Session.Assign_Random_Choices();
 
             HWND slider = GetDlgItem(dialog, IDC_GAME_SPEED);
             if (slider != NULL) {
@@ -832,12 +832,12 @@ static BOOL CALLBACK Skirmish_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 
 BOOL Skirmish_Init(HWND dialog, WPARAM, LPARAM)
 {
-    Session.Options.Clear_AI_Players();
+    Session.Options.Reset_AI();
 
     HWND name = GetDlgItem(dialog, IDC_PLAYER_NAME);
     if (name != NULL) {
         SendMessageA(name, EM_LIMITTEXT, 19, 0);
-        SendMessageA(name, WM_SET_TEXT_WIDE, 0, (LPARAM)To_Wide(Session.Handle));
+        SendMessageA(name, WM_SET_TEXT_WIDE, 0, (LPARAM)Narrow_To_Wide(Session.Handle));
         SendMessageA(name, WM_EDIT_STYLE, 1, 0);
     }
 
@@ -845,16 +845,16 @@ BOOL Skirmish_Init(HWND dialog, WPARAM, LPARAM)
         HWND list = GetDlgItem(dialog, AI_Combo_ID(index));
         SendMessageA(list, CB_RESETCONTENT, 0, 0);
 #line 156 "C:\\RA2\\Skirmish.cpp"
-        int item = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)Fetch_String("GUI:None", NULL, __FILE__, __LINE__));
+        int item = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)StringTable::LoadString("GUI:None", NULL, __FILE__, __LINE__));
         SendMessageA(list, CB_SETITEMDATA, item, AI_NONE);
 
-        item = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)Fetch_String("GUI:AIEasy", NULL, __FILE__, __LINE__));
+        item = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)StringTable::LoadString("GUI:AIEasy", NULL, __FILE__, __LINE__));
         SendMessageA(list, CB_SETITEMDATA, item, AI_EASY);
 
-        item = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)Fetch_String("GUI:AINormal", NULL, __FILE__, __LINE__));
+        item = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)StringTable::LoadString("GUI:AINormal", NULL, __FILE__, __LINE__));
         SendMessageA(list, CB_SETITEMDATA, item, AI_MEDIUM);
 
-        item = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)Fetch_String("GUI:AIHard", NULL, __FILE__, __LINE__));
+        item = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)StringTable::LoadString("GUI:AIHard", NULL, __FILE__, __LINE__));
         SendMessageA(list, CB_SETITEMDATA, item, AI_HARD);
 
         SendMessageA(list, CB_SETCURSEL, 0, 0);

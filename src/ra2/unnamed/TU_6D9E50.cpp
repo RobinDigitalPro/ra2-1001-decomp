@@ -15,11 +15,14 @@ class HouseClass;
 class ObjectClass;
 
 // INI database; only the methods used here (see CCINI.H).
-class CCINIClass {
+class INIClass {
 public:
     bool Get_Bool(char const * section, char const * entry, bool defvalue) const;      // 0x50e860
     int Get_Int(char const * section, char const * entry, int defvalue) const;         // 0x50cc40
     double Get_Float(char const * section, char const * entry, double defvalue) const; // 0x50d7f0
+};
+class CCINIClass : public INIClass {
+public:
     int Get_Foundation(char const * section, char const * entry, int defvalue) const;  // 0x469e80
 };
 extern CCINIClass ArtINI;                       // 0x821b30

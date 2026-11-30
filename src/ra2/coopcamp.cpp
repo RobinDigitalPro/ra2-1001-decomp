@@ -228,8 +228,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -248,8 +248,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);
     virtual void Close();
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];             // +0x04, layout not reconstructed
@@ -362,6 +362,9 @@ public:
 
     INIClass() : Unknown34(0) {}
     virtual ~INIClass();                // 0x50ad20
+    bool Clear(char const * section = NULL, char const * entry = NULL);                     // 0x50adf0
+    bool Put_Int(char const * section, char const * entry, int number, int format = 0);     // 0x50cb30
+    bool Put_String(char const * section, char const * entry, char const * string);          // 0x50da40
 private:
     List<INISection *> SectionList;                 // +0x04
     IndexClass<int, INISection *> SectionIndex;     // +0x20
@@ -377,12 +380,9 @@ public:
     int Entry_Count(char const * section);                                                  // 0x50bf50
     char const * Get_Entry(char const * section, int index);                                // 0x50c250
     int Load(FileClass & file, bool withdigest, bool merge);                                // 0x4692d0
-    int Save(FileClass & file, bool withdigest);                                            // 0x469510
-    bool Clear(char const * section = NULL, char const * entry = NULL);                     // 0x50adf0
+    int Save(FileClass & file, bool withdigest) const;                                            // 0x469510
     int Get_Int(char const * section, char const * entry, int defvalue = 0);                // 0x50cc40
-    bool Put_Int(char const * section, char const * entry, int number, int format = 0);     // 0x50cb30
     int Get_String(char const * section, char const * entry, char const * defvalue, char * buffer, int size);   // 0x50ddf0
-    int Put_String(char const * section, char const * entry, char const * string);          // 0x50da40
     int Get_HousesType(char const * section, char const * entry, int defvalue);             // 0x46a620
     bool Put_HousesType(char const * section, char const * entry, int value);               // 0x46a6d0
 private:
@@ -390,8 +390,8 @@ private:
     unsigned char Digest[20];           // +0x39
 };
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
-char * To_Narrow(wchar_t const * string);       // 0x6eedc0
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
+char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0
 void Debug_Printf(char const * format, ...);    // 0x4068f0 (empty in this build)
 void Send_Campaign_Settings(char const * text); // 0x5be7a0 (see MPCoop.cpp)
 
@@ -488,8 +488,8 @@ extern ScenarioClass * Scen;                        // 0xa255c0
 
 // Session player entry (see MPCoop.cpp, netdlg2.cpp).
 struct NodeNameType {
-    int Side() const;                   // 0x664e80
-    int Color() const;                  // 0x664e90
+    int Get_Country();                   // 0x664e80
+    int Get_Color();                  // 0x664e90
 };
 
 // Session object (see MPCoop.cpp, Skirmish.cpp); only the members used here.
@@ -693,12 +693,12 @@ CoopCampaignClass::CoopCampaignClass()
 CoopCampaignClass::CoopCampaignClass(wchar_t const * name1, wchar_t const * name2)
 {
     if (name1 != NULL) {
-        strcpy(Players[0].Name, To_Narrow(name1));
+        strcpy(Players[0].Name, Wide_To_Narrow(name1));
     } else {
         Players[0].Name[0] = '\0';
     }
     if (name2 != NULL) {
-        strcpy(Players[1].Name, To_Narrow(name2));
+        strcpy(Players[1].Name, Wide_To_Narrow(name2));
     } else {
         Players[1].Name[0] = '\0';
     }
@@ -739,12 +739,12 @@ CoopCampaignClass::~CoopCampaignClass()
 void CoopCampaignClass::Set_Players(wchar_t const * name1, wchar_t const * name2)
 {
     if (name1 != NULL) {
-        strcpy(Players[0].Name, To_Narrow(name1));
+        strcpy(Players[0].Name, Wide_To_Narrow(name1));
     } else {
         Players[0].Name[0] = '\0';
     }
     if (name2 != NULL) {
-        strcpy(Players[1].Name, To_Narrow(name2));
+        strcpy(Players[1].Name, Wide_To_Narrow(name2));
     } else {
         Players[1].Name[0] = '\0';
     }
@@ -793,7 +793,7 @@ void Fill_Coop_Score(MPScoreRecord * record, bool second)
             record->Score += house->Points;
         }
         Debug_Printf("@@@@ %s: %s\n Scheme: %d\n Lost = %d\n Kills = %d\n Built = %d\n Score = %d\n",
-            To_Narrow(record->Name), record->Wins > 0 ? "Winner" : "Loser",
+            Wide_To_Narrow(record->Name), record->Wins > 0 ? "Winner" : "Loser",
             record->Scheme, record->Lost, record->Kills, record->Built, record->Score);
         return;
     }
@@ -824,8 +824,8 @@ bool CoopCampaignClass::Next_Map()
     Fill_Coop_Score(&score1, false);
     Fill_Coop_Score(&score2, true);
 
-    if (strcmp(Players[0].Name, To_Narrow(score1.Name)) == 0) {
-        Debug_Printf("@@@@ %s is local\n", To_Narrow(score1.Name));
+    if (strcmp(Players[0].Name, Wide_To_Narrow(score1.Name)) == 0) {
+        Debug_Printf("@@@@ %s is local\n", Wide_To_Narrow(score1.Name));
         Kills[0] += score1.Kills;
         Kills[1] += score2.Kills;
         Built[0] += score1.Built;
@@ -835,7 +835,7 @@ bool CoopCampaignClass::Next_Map()
         Score[0] += score1.Score;
         Score[1] += score2.Score;
     } else {
-        Debug_Printf("@@@@ Assuming %s is local\n", To_Narrow(score2.Name));
+        Debug_Printf("@@@@ Assuming %s is local\n", Wide_To_Narrow(score2.Name));
         Kills[1] += score1.Kills;
         Kills[0] += score2.Kills;
         Built[1] += score1.Built;
@@ -895,7 +895,7 @@ bool CoopCampaignClass::Get_Scores(DynamicVectorClass<MPScoreRecord *> & list, i
     MPScoreRecord * score2 = new MPScoreRecord;
     Fill_Coop_Score(score2, true);
 
-    if (strcmp(Players[0].Name, To_Narrow(score1->Name)) != 0) {
+    if (strcmp(Players[0].Name, Wide_To_Narrow(score1->Name)) != 0) {
         MPScoreRecord * temp = score1;
         score1 = score2;
         score2 = temp;
@@ -1008,13 +1008,13 @@ bool CoopCampaignClass::Save()
                 ini.Put_String(section, entry, Maps[index]);
             }
             if (Session.Players.Count()) {
-                ini.Put_HousesType(section, "House1", Session.Players[0]->Side());
-                ini.Put_Int(section, "Color1", Session.Players[0]->Color());
+                ini.Put_HousesType(section, "House1", Session.Players[0]->Get_Country());
+                ini.Put_Int(section, "Color1", Session.Players[0]->Get_Color());
             }
             for (int player = 1; player < Session.Players.Count(); ++player) {
                 if (Session.AIHouses[player] == -1) {
-                    ini.Put_HousesType(section, "House2", Session.Players[player]->Side());
-                    ini.Put_Int(section, "Color2", Session.Players[player]->Color());
+                    ini.Put_HousesType(section, "House2", Session.Players[player]->Get_Country());
+                    ini.Put_Int(section, "Color2", Session.Players[player]->Get_Color());
                     break;
                 }
             }
@@ -1322,7 +1322,7 @@ CoopCampaignListClass::CoopCampaignListClass()
                 int mapcount = INI.Get_Int(section, "NumberOfCampaignMaps", 0);
                 if (INI.Get_String(section, "CampaignName", NULL, CampaignBuffer, sizeof(CampaignBuffer))) {
 #line 1032 "C:\\RA2\\coopcamp.cpp"
-                    wchar_t const * name = Fetch_String(CampaignBuffer, NULL, __FILE__, __LINE__);
+                    wchar_t const * name = StringTable::LoadString(CampaignBuffer, NULL, __FILE__, __LINE__);
                     Campaigns[index].Name = new wchar_t[129];
                     if (Campaigns[index].Name != NULL) {
                         wcscpy(Campaigns[index].Name, name);

@@ -19,7 +19,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names provisional)
 
 // Copy of VECTOR.H plus the constructors that VECTOR.H does not have yet (as in Egos.CPP);
@@ -918,10 +918,10 @@ void Attack_Move_Command()
 {
     if (CurrentObjects.Count() == 0) {
 #line 664 "C:\\RA2\\UICmnds.cpp"
-        Show_Command_Message(Fetch_String("MSG:NothingSelected", NULL, __FILE__, __LINE__));
+        Show_Command_Message(StringTable::LoadString("MSG:NothingSelected", NULL, __FILE__, __LINE__));
     } else if (!All_Can_Attack_Move()) {
 #line 670
-        Show_Command_Message(Fetch_String("MSG:AttackMoveUnsupported", NULL, __FILE__, __LINE__));
+        Show_Command_Message(StringTable::LoadString("MSG:AttackMoveUnsupported", NULL, __FILE__, __LINE__));
         return;
     }
     AttackMoveArmed = true;
@@ -989,13 +989,13 @@ void Selection_Scope_Message(wchar_t * buffer)
 {
     if (CurrentObjects.Count() == 0) {
 #line 817
-        wcscpy(buffer, Fetch_String("MSG:NothingSelected", NULL, __FILE__, __LINE__));
+        wcscpy(buffer, StringTable::LoadString("MSG:NothingSelected", NULL, __FILE__, __LINE__));
     } else if (SelectAcrossMap) {
 #line 819
-        wcscpy(buffer, Fetch_String("MSG:SelAcrossMap", NULL, __FILE__, __LINE__));
+        wcscpy(buffer, StringTable::LoadString("MSG:SelAcrossMap", NULL, __FILE__, __LINE__));
     } else {
 #line 821
-        wcscpy(buffer, Fetch_String("MSG:SelAcrossScreen", NULL, __FILE__, __LINE__));
+        wcscpy(buffer, StringTable::LoadString("MSG:SelAcrossScreen", NULL, __FILE__, __LINE__));
     }
 }
 
@@ -1009,7 +1009,7 @@ void Cycle_Message(wchar_t * buffer, wchar_t const * text)
         int count = CurrentObjects.Count();
         if (count == 0) {
 #line 840
-            swprintf(buffer, Fetch_String("MSG:NoUnitsSel", NULL, __FILE__, __LINE__), name);
+            swprintf(buffer, StringTable::LoadString("MSG:NoUnitsSel", NULL, __FILE__, __LINE__), name);
             return;
         }
         int worth = 0;
@@ -1021,10 +1021,10 @@ void Cycle_Message(wchar_t * buffer, wchar_t const * text)
             }
         }
 #line 860
-        swprintf(buffer, Fetch_String("MSG:UnitsWorth", NULL, __FILE__, __LINE__), count, name, worth);
+        swprintf(buffer, StringTable::LoadString("MSG:UnitsWorth", NULL, __FILE__, __LINE__), count, name, worth);
     } else {
 #line 830
-        wcscpy(buffer, Fetch_String("MSG:NavEmpty", NULL, __FILE__, __LINE__));
+        wcscpy(buffer, StringTable::LoadString("MSG:NavEmpty", NULL, __FILE__, __LINE__));
     }
 }
 
@@ -1399,7 +1399,7 @@ void Health_Nav_Command(bool clear)
     for (index = 0; index < count; index++) {
         if ((*selected)[index]->Health_Status() != state) {
 #line 1343
-            text = Fetch_String("MSG:Mixed", NULL, __FILE__, __LINE__);
+            text = StringTable::LoadString("MSG:Mixed", NULL, __FILE__, __LINE__);
             break;
         }
     }
@@ -1427,11 +1427,11 @@ wchar_t const * Health_Name(int state)
 {
     if (state == 0) {
 #line 1364
-        return Fetch_String("MSG:Critical", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("MSG:Critical", NULL, __FILE__, __LINE__);
     } else if (state == 1) {
-        return Fetch_String("MSG:HeavilyDamaged", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("MSG:HeavilyDamaged", NULL, __FILE__, __LINE__);
     } else if (state == 2) {
-        return Fetch_String("MSG:Healthy", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("MSG:Healthy", NULL, __FILE__, __LINE__);
     }
     return NullWString;
 }
@@ -1487,7 +1487,7 @@ void Veterancy_Nav_Command(bool clear)
         TechnoClass * item = (*selected)[index];
         if (item->Veterancy.Level() != state) {
 #line 1415
-            text = Fetch_String("MSG:Mixed", NULL, __FILE__, __LINE__);
+            text = StringTable::LoadString("MSG:Mixed", NULL, __FILE__, __LINE__);
             break;
         }
     }
@@ -1510,11 +1510,11 @@ wchar_t const * Veterancy_Name(int state)
 {
     if (state == 0) {
 #line 1435
-        return Fetch_String("MSG:Elite", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("MSG:Elite", NULL, __FILE__, __LINE__);
     } else if (state == 1) {
-        return Fetch_String("MSG:Veteran", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("MSG:Veteran", NULL, __FILE__, __LINE__);
     } else if (state == 2) {
-        return Fetch_String("MSG:LittleExperience", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("MSG:LittleExperience", NULL, __FILE__, __LINE__);
     }
     return NullWString;
 }

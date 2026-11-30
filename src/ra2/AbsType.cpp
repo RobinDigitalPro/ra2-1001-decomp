@@ -24,7 +24,7 @@ AbstractTypeClass::AbstractTypeClass(NoInitClass const & x) : AbstractClass(x), 
 {
     if (UINameLabel[0]) {
         // Original __LINE__ is 127.
-        UIName = Fetch_String(UINameLabel, NULL, __FILE__, __LINE__);
+        UIName = StringTable::LoadString(UINameLabel, NULL, __FILE__, __LINE__);
     } else {
         UIName = EmptyUIName;
     }
@@ -43,14 +43,14 @@ int AbstractTypeClass::operator == (char const * name) const
 bool AbstractTypeClass::Read_INI(CCINIClass & ini)
 {
     char buffer[1024];
-    if (ini.Is_Present(ID)) {
+    if (ini.Find_Section(ID) != NULL) {
         ini.Get_String(ID, "Name", Name, buffer, sizeof(Name));
         Name = buffer;
         ini.Get_String(ID, "UIName", UINameLabel, buffer, sizeof(UINameLabel));
         UINameLabel = buffer;
         if (UINameLabel[0]) {
 #line 205
-            UIName = Fetch_String(UINameLabel, NULL, __FILE__, __LINE__);
+            UIName = StringTable::LoadString(UINameLabel, NULL, __FILE__, __LINE__);
         } else {
             UIName = EmptyUIName;
         }

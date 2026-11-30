@@ -155,10 +155,10 @@ enum GameEnum { GAME_NORMAL = 0, GAME_MODEM = 1, GAME_NULL_MODEM = 2, GAME_IPX =
     GAME_INTERNET = 4, GAME_SKIRMISH = 5 };     // values from usage; names provisional
 class SessionClass {
 public:
-    int Player_Color(int id);                   // 0x667a20 (meaning provisional)
-    void Func_669010();                         // 0x669010 (meaning unknown)
-    void Func_6690A0();                         // 0x6690a0 (meaning unknown)
-    void Func_667120();                         // 0x667120 (meaning unknown)
+    int Color_Index_To_Scheme(int id);                   // 0x667a20 (meaning provisional)
+    void Resume();                         // 0x669010 (meaning unknown)
+    void Leave_Game();                         // 0x6690a0 (meaning unknown)
+    void Write_Chat_Settings();                         // 0x667120 (meaning unknown)
 
     int Type;                                   // +0x0000
 };
@@ -367,8 +367,8 @@ extern MouseClass Map;                          // 0x81a820
 
 void Windows_Message_Handler();                               // 0x5b29f0 (provisional)
 bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address);   // 0x5bb2a0 (provisional)
-char * To_Narrow(wchar_t const * string);       // 0x6eedc0
-wchar_t * To_Wide(char const * string);         // 0x6eee20, rotating buffers (name provisional)
+char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0
+wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20, rotating buffers (name provisional)
 unsigned long Compute_Name_CRC(wchar_t const * name);   // 0x5b6c30 (name provisional)
 void Func_61E9D0(GlobalPacketType * packet, IPXAddressClass * address);  // 0x61e9d0
 void Func_61AE90(int index);                    // 0x61ae90, stores timeGetTime per connection
@@ -378,7 +378,7 @@ void Sound_Effect_708970(int voc, int flags, float volume, int priority);  // 0x
 
 void Func_406EA0();                             // 0x406ea0 (meaning unknown)
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 // Mouse (RTTI .?AVMouse@@, 18 slots; only the first eleven are needed here).
 class Mouse {
@@ -634,7 +634,7 @@ void Special_Dialog()
             case SDLG_SURRENDER:
                 if (!PlayerPtr->IsDefeated && !PlayerPtr->Field13F && !PlayerPtr->Field140 && !PlayerPtr->Field13E) {
 #line 470 "C:\\RA2\\Conquer.CPP"
-                    if (Confirmation_Dialog(Fetch_String("TXT_SURRENDER", NULL, __FILE__, __LINE__))) {
+                    if (Confirmation_Dialog(StringTable::LoadString("TXT_SURRENDER", NULL, __FILE__, __LINE__))) {
                         OutList.Add(EventClass(PlayerPtr->ArrayIndex, EVENT_8));
                         Flag_7C3980 = false;
                     }
@@ -654,7 +654,7 @@ void Special_Dialog()
         WWMouse->Hide_Mouse();
     }
     WWMouse->Capture_Mouse();
-    Session.Func_669010();
+    Session.Resume();
     Func_6531C0();
 }
 
@@ -668,8 +668,8 @@ void Main_Game()
             char text[0x1400];
             char title[0x800];
 #line 545 "C:\\RA2\\Conquer.CPP"
-            WideCharToMultiByte(CP_ACP, 0, Fetch_String("TXT_INITGAME_FAILED", NULL, __FILE__, __LINE__), -1, text, sizeof(text), NULL, NULL);
-            WideCharToMultiByte(CP_ACP, 0, Fetch_String("TXT_SHORT_TITLE", NULL, __FILE__, __LINE__), -1, title, sizeof(title), NULL, NULL);
+            WideCharToMultiByte(CP_ACP, 0, StringTable::LoadString("TXT_INITGAME_FAILED", NULL, __FILE__, __LINE__), -1, text, sizeof(text), NULL, NULL);
+            WideCharToMultiByte(CP_ACP, 0, StringTable::LoadString("TXT_SHORT_TITLE", NULL, __FILE__, __LINE__), -1, title, sizeof(title), NULL, NULL);
 
             MSGBOXPARAMSA params;
             params.cbSize = sizeof(params);
@@ -724,7 +724,7 @@ ExceptionReturn:
         Flag_A28984 = Scen->Field2306;
         ExitMode_A28988 = SDLG_NONE;
         Flag_7C3980 = true;
-        Session.Func_669010();
+        Session.Resume();
 
         for (;;) {
             if (Main_Loop() && Func_53D940()) {
@@ -737,7 +737,7 @@ ExceptionReturn:
         }
 
         Func_6E81A0();
-        Session.Func_6690A0();
+        Session.Leave_Game();
         Flag_A28944 = false;
         Flag_A27FD0 = false;
         Debug_Printf("Game loop finished. Average FPS = %d\n", Average_FPS());
@@ -765,7 +765,7 @@ ExceptionReturn:
         if (Session.Type == GAME_IPX || Session.Type == GAME_INTERNET || Session.Type == GAME_NULL_MODEM
             || Session.Type == GAME_MODEM) {
             if (!SessionRecord.IsPlayback) {
-                Session.Func_667120();
+                Session.Write_Chat_Settings();
             }
         }
 
@@ -859,7 +859,7 @@ void Process_Global_Packets()
                     for (int index = 0; index < Ipx.Num_Connections(); index++) {
                         if (Ipx.Connection_ID(index) == SessionGPacket.ID) {
                             Debug_Printf("Got NET_IM_STILL_HERE packet from %s\n",
-                                To_Narrow(Ipx.Connection_Name(SessionGPacket.ID)));
+                                Wide_To_Narrow(Ipx.Connection_Name(SessionGPacket.ID)));
                             Func_61AE90(index);
                             break;
                         }
@@ -899,8 +899,8 @@ void Process_Global_Packets()
                     if (!Is_Recipient(SessionGPacket.Message.Recipients)) {
                         break;
                     }
-                    SessionMessages.Add_Message(To_Wide(SessionGPacket.Name), SessionGPacket.Message.ID,
-                        SessionGPacket.Message.Text, Session.Player_Color(SessionGPacket.Message.ID), 0x4046,
+                    SessionMessages.Add_Message(Narrow_To_Wide(SessionGPacket.Name), SessionGPacket.Message.ID,
+                        SessionGPacket.Message.Text, Session.Color_Index_To_Scheme(SessionGPacket.Message.ID), 0x4046,
                         Rule->MessageDelay * 900.0, false);
                     Sound_Effect_708970(Rule->IncomingMessage, 0x2000, 1.0f, 0);
                     Map.Flag_To_Redraw(2);

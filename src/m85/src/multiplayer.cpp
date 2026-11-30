@@ -91,28 +91,7 @@ DynamicVectorClass<MultiplayerGameMode *> & Game_Modes(void) // RA2: 0x005B6C30
 	return(modes); // RA2: as above
 }
 
-/// <summary>
-/// Makes a game mode from its list entry: the names, the INI file name, the map filter and
-/// whether the computer may play; reads the INI file of the mode, whose
-/// [MultiplayerDialogSettings] says whether Westwood Online tournaments may use the mode.
-/// </summary>
-MultiplayerGameMode::MultiplayerGameMode(WideWstring const & title, WideWstring const & tooltip, Wstring const & inifile, Wstring const & mapfilter, bool aiallowed, int modeindex) : // RA2: 0x005B6CD0
-	MPTeams(), // RA2: as above
-	UIName(title), // RA2: as above
-	CSFTooltip(tooltip), // RA2: as above
-	MPModeIndex(modeindex), // RA2: as above
-	INIFilename(inifile), // RA2: as above
-	MapFilter(mapfilter), // RA2: as above
-	AIAllowed(aiallowed), // RA2: as above
-	INI(NULL) // RA2: as above
-{
-	unknown_4 = false; // RA2: +0x04
-	wolTourney = 1; // RA2: +0x3C, 1 unless the INI file says otherwise
-	GetINI(); // RA2: expanded here; the INI is made and read
-	if (Has_Settings(INI)) { // RA2: as above
-		wolTourney = INI->Get_Int(MultiplayerDialogSettings, "WonlineTournamentAllowed", wolTourney); // RA2: as above
-	}
-}
+// level-2 1.001: MultiplayerGameMode::MultiplayerGameMode is claimed in src/ra2/Multiplayer.cpp (0x1b37e0); this unclaimed second definition is removed (link2: LNK2005 after the Wstring names)
 
 
 

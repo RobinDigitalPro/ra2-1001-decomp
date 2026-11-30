@@ -14,7 +14,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 // Colours (see CampScor.cpp / MPScore.cpp). The RGBClass constructor is inline; GAME.EXE keeps an
 // out-of-line copy at 0x432c30 that is called where VC6 stops inlining.
@@ -314,23 +314,23 @@ static wchar_t const * Country_Name(int side)
 {
 #line 144 "C:\\RA2\\LdPrgMgr.cpp"
     if (side == 0) {
-        return Fetch_String("Name:Americans", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:Americans", NULL, __FILE__, __LINE__);
     } else if (side == 1) {
-        return Fetch_String("Name:Alliance", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:Alliance", NULL, __FILE__, __LINE__);
     } else if (side == 2) {
-        return Fetch_String("Name:French", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:French", NULL, __FILE__, __LINE__);
     } else if (side == 3) {
-        return Fetch_String("Name:Germans", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:Germans", NULL, __FILE__, __LINE__);
     } else if (side == 4) {
-        return Fetch_String("Name:British", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:British", NULL, __FILE__, __LINE__);
     } else if (side == 5) {
-        return Fetch_String("Name:Africans", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:Africans", NULL, __FILE__, __LINE__);
     } else if (side == 6) {
-        return Fetch_String("Name:Arabs", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:Arabs", NULL, __FILE__, __LINE__);
     } else if (side == 7) {
-        return Fetch_String("Name:Confederation", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:Confederation", NULL, __FILE__, __LINE__);
     } else if (side == 8) {
-        return Fetch_String("Name:Russians", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:Russians", NULL, __FILE__, __LINE__);
     }
     return NULL;
 }
@@ -354,23 +354,23 @@ static wchar_t const * Unit_Name(int side)
 {
 #line 206 "C:\\RA2\\LdPrgMgr.cpp"
     if (side == 0) {
-        return Fetch_String("Name:Para", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:Para", NULL, __FILE__, __LINE__);
     } else if (side == 1) {
-        return Fetch_String("Name:BEAGLE", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:BEAGLE", NULL, __FILE__, __LINE__);
     } else if (side == 2) {
-        return Fetch_String("Name:GTGCAN", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:GTGCAN", NULL, __FILE__, __LINE__);
     } else if (side == 3) {
-        return Fetch_String("Name:TNKD", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:TNKD", NULL, __FILE__, __LINE__);
     } else if (side == 4) {
-        return Fetch_String("Name:SNIPE", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:SNIPE", NULL, __FILE__, __LINE__);
     } else if (side == 5) {
-        return Fetch_String("Name:DTRUCK", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:DTRUCK", NULL, __FILE__, __LINE__);
     } else if (side == 6) {
-        return Fetch_String("Name:DESO", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:DESO", NULL, __FILE__, __LINE__);
     } else if (side == 7) {
-        return Fetch_String("Name:TERROR", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:TERROR", NULL, __FILE__, __LINE__);
     } else if (side == 8) {
-        return Fetch_String("Name:TTNK", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("Name:TTNK", NULL, __FILE__, __LINE__);
     }
     return NULL;
 }
@@ -394,23 +394,23 @@ static wchar_t const * Brief_Name(int side)
 {
 #line 255 "C:\\RA2\\LdPrgMgr.cpp"
     if (side == 0) {
-        return Fetch_String("LoadBrief:USA", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("LoadBrief:USA", NULL, __FILE__, __LINE__);
     } else if (side == 1) {
-        return Fetch_String("LoadBrief:Korea", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("LoadBrief:Korea", NULL, __FILE__, __LINE__);
     } else if (side == 2) {
-        return Fetch_String("LoadBrief:French", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("LoadBrief:French", NULL, __FILE__, __LINE__);
     } else if (side == 3) {
-        return Fetch_String("LoadBrief:Germans", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("LoadBrief:Germans", NULL, __FILE__, __LINE__);
     } else if (side == 4) {
-        return Fetch_String("LoadBrief:British", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("LoadBrief:British", NULL, __FILE__, __LINE__);
     } else if (side == 5) {
-        return Fetch_String("LoadBrief:Lybia", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("LoadBrief:Lybia", NULL, __FILE__, __LINE__);
     } else if (side == 6) {
-        return Fetch_String("LoadBrief:Iraq", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("LoadBrief:Iraq", NULL, __FILE__, __LINE__);
     } else if (side == 7) {
-        return Fetch_String("LoadBrief:Cuba", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("LoadBrief:Cuba", NULL, __FILE__, __LINE__);
     } else if (side == 8) {
-        return Fetch_String("LoadBrief:Russia", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("LoadBrief:Russia", NULL, __FILE__, __LINE__);
     }
     return NULL;
 }
@@ -455,12 +455,12 @@ void LoadProgressMgr::Draw_It()
             BriefTitle = NULL;
             if (Scen->BriefTitle[0] != '\0') {
 #line 569 "C:\\RA2\\LdPrgMgr.cpp"
-                BriefTitle = Fetch_String(Scen->BriefTitle, NULL, __FILE__, __LINE__);
+                BriefTitle = StringTable::LoadString(Scen->BriefTitle, NULL, __FILE__, __LINE__);
             }
             BriefText = NULL;
             if (Scen->BriefText[0] != '\0') {
 #line 573 "C:\\RA2\\LdPrgMgr.cpp"
-                BriefText = Fetch_String(Scen->BriefText, NULL, __FILE__, __LINE__);
+                BriefText = StringTable::LoadString(Scen->BriefText, NULL, __FILE__, __LINE__);
             }
 
             int side = PlayerSide.Get_Side();
@@ -566,7 +566,7 @@ void LoadProgressMgr::Draw_It()
     Draw_Text(brief, Surface, rect, color, 0);
 
 #line 714 "C:\\RA2\\LdPrgMgr.cpp"
-    wchar_t const * loading = Fetch_String("GUI:LoadingEx", NULL, __FILE__, __LINE__);
+    wchar_t const * loading = StringTable::LoadString("GUI:LoadingEx", NULL, __FILE__, __LINE__);
     rect = Loading_Rect();
     xy = Rect_XY(rect);
     Draw_Text_Box(loading, Surface, xy.X, xy.Y, rect.Width, 0, false);

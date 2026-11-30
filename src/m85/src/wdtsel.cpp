@@ -81,7 +81,7 @@ Selection::~Selection(void)
 /// </summary>
 /// <param name="ini">The map database to fetch the voice overs from.</param>
 /// <param name="section">The section that describes the voice overs.</param>
-// level-2 1.001: WorldDominationTour::Selection::Init_Voices has the same body as ?Load_Voice_Overs@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z in src/ra2/WDTSel.cpp (claimed 0x3227e0); this unreferenced second copy is removed (dedupe twin1)
+// level-2 1.001: WorldDominationTour::Selection::Init_Voices has the same body as ?Load_Voice_Overs@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z in src/ra2/WDTSel.cpp (claimed 0x3227e0); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Creates the sound effect table for the selection screen.
@@ -91,7 +91,7 @@ Selection::~Selection(void)
 /// <param name="ini">The map database to fetch the sound list from.</param>
 /// <param name="section">The section that lists the sound effects.</param>
 
-// level-2 1.001: WorldDominationTour::Selection::Init_Sounds has the same body as ?Load_Sounds@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z in src/ra2/WDTSel.cpp (claimed 0x3228d0); this unreferenced second copy is removed (dedupe twin1)
+// level-2 1.001: WorldDominationTour::Selection::Init_Sounds has the same body as ?Load_Sounds@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z in src/ra2/WDTSel.cpp (claimed 0x3228d0); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>

@@ -15,13 +15,16 @@ class HouseClass;
 class ObjectClass;
 
 // INI database; only the methods used here (see CCINI.H).
-class CCINIClass {
+class INIClass {
 public:
-    int Get_String(char const * section, char const * entry, char const * defvalue, char * buffer, int size);   // 0x50ddf0
+    int Get_String(char const * section, char const * entry, char const * defvalue, char * buffer, int size) const;   // 0x50ddf0
     bool Get_Bool(char const * section, char const * entry, bool defvalue) const;      // 0x50e860
     int Get_Int(char const * section, char const * entry, int defvalue) const;         // 0x50cc40
     double Get_Float(char const * section, char const * entry, double defvalue) const; // 0x50d7f0
-    int Get_Color_Index(char const * section, char const * entry, int defvalue) const; // 0x469b70 (name provisional)
+};
+class CCINIClass : public INIClass {
+public:
+    int Get_Scheme_Index(char const * section, char const * entry, int defvalue) const; // 0x469b70 (name provisional)
 };
 extern CCINIClass ArtINI;                       // 0x821b30
 extern char NullString[];                       // 0x8248a4 (.bss), shared empty string (name provisional)
@@ -255,7 +258,7 @@ bool BulletTypeClass::Read_INI(CCINIClass & ini)
         CourseLockDuration = ini.Get_Int(ID, "CourseLockDuration", CourseLockDuration);
         Elasticity = ini.Get_Float(ID, "Elasticity", Elasticity);
         Acceleration = ini.Get_Int(ID, "Acceleration", Acceleration);
-        Color = ini.Get_Color_Index(ID, "Color", Color);
+        Color = ini.Get_Scheme_Index(ID, "Color", Color);
         IsArcing = ini.Get_Bool(ID, "Arcing", IsArcing);
         IsFloater = ini.Get_Bool(ID, "Floater", IsFloater);
         IsSubjectToCliffs = ini.Get_Bool(ID, "SubjectToCliffs", IsSubjectToCliffs);

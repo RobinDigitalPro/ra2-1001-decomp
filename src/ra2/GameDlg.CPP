@@ -13,7 +13,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Dialog support (see also Restate.cpp).
@@ -349,7 +349,7 @@ static BOOL CALLBACK Game_Controls_Dialog_Proc(HWND dialog, UINT message, WPARAM
                 }
                 if (item != NULL) {
 #line 406 "C:\\RA2\\GameDlg.CPP"
-                    SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)Fetch_String(name, NULL, __FILE__, __LINE__));
+                    SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)StringTable::LoadString(name, NULL, __FILE__, __LINE__));
                 }
             }
             break;

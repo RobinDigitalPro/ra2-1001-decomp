@@ -30,7 +30,7 @@ static WDTSelUnknownStruct WDTSelUnknown;
 #include "SURFACE.H"
 #include "BLIT.H"
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x2eeb60 (also in ABSTYPE.H)
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String) // 0x2eeb60 (also in ABSTYPE.H)
 
 // Copy of VECTOR.H plus the constructors that VECTOR.H does not have yet (as in ToolTip.cpp).
 template<class T> class VectorClass {
@@ -110,40 +110,40 @@ template<class T> inline int DynamicVectorClass<T>::Add(T const & object)
 }
 
 // Simple owned narrow string, one pointer (library code near 0x359250; name provisional).
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass();                                          // 0x359250
-    CharStringClass(char const * string);                       // 0x359260
-    CharStringClass(CharStringClass const & string);            // 0x3592c0
-    ~CharStringClass();                                         // 0x359320
+    Wstring();                                          // 0x359250
+    Wstring(char const * string);                       // 0x359260
+    Wstring(Wstring const & string);            // 0x3592c0
+    ~Wstring();                                         // 0x359320
     bool operator == (char const * string) const;               // 0x359340
-    bool operator == (CharStringClass const & string) const;    // 0x3593b0
+    bool operator == (Wstring const & string) const;    // 0x3593b0
     bool operator != (char const * string) const;               // 0x359420
-    CharStringClass & operator = (CharStringClass const & string);   // 0x359570
-    CharStringClass operator + (char const * string) const;    // 0x3599d0
-    char const * Peek_Buffer() const;                           // 0x35a030 (Buffer or NullString)
+    Wstring & operator = (Wstring const & string);   // 0x359570
+    Wstring operator + (char const * string) const;    // 0x3599d0
+    char * get() const;                           // 0x35a030 (Buffer or NullString)
     char * Buffer;
 };
-CharStringClass Int_To_String(int value);                       // 0x35aec0 ("%d")
+Wstring Wstring_FromInt(int value);                       // 0x35aec0 ("%d")
 extern char NullString[];                                       // 0x8248a4 (.bss); name provisional
 
 // Simple owned wide string, one pointer (library code near 0x35b2f0; name provisional).
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass();                                          // 0x35b2f0
-    WideStringClass(wchar_t const * string);                    // 0x35b300
-    WideStringClass(WideStringClass const & string);            // 0x35b350
-    ~WideStringClass();                                         // 0x35b390
-    WideStringClass & operator = (WideStringClass const & string);   // 0x35b510
-    WideStringClass & operator += (wchar_t const * string);     // 0x35b710
-    WideStringClass & operator += (WideStringClass const & string);  // 0x35b790
-    WideStringClass operator + (wchar_t const * string) const;  // 0x35b810
-    WideStringClass operator + (WideStringClass const & string) const;   // 0x35b8e0
-    unsigned Get_Length() const;                                // 0x35bde0
+    WideWstring();                                          // 0x35b2f0
+    WideWstring(wchar_t const * string);                    // 0x35b300
+    WideWstring(WideWstring const & string);            // 0x35b350
+    ~WideWstring();                                         // 0x35b390
+    WideWstring & operator = (WideWstring const & string);   // 0x35b510
+    WideWstring & operator += (wchar_t const * string);     // 0x35b710
+    WideWstring & operator += (WideWstring const & string);  // 0x35b790
+    WideWstring operator + (wchar_t const * string) const;  // 0x35b810
+    WideWstring operator + (WideWstring const & string) const;   // 0x35b8e0
+    unsigned length() const;                                // 0x35bde0
     wchar_t * Buffer;
 };
-WideStringClass Int_To_WideString(int value, int width);       // 0x35ca70 (zero-padded)
-WideStringClass operator + (wchar_t const * string1, WideStringClass const & string2);   // 0x35ccc0
+WideWstring Int_To_WideString_Width(int value, int width);       // 0x35ca70 (zero-padded)
+WideWstring operator + (wchar_t const * string1, WideWstring const & string2);   // 0x35ccc0
 extern wchar_t NullWString[];                                   // 0x82208c (.bss), shared empty wide string
 
 // Keyboard object (see Egos.CPP).
@@ -256,8 +256,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -276,8 +276,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);
     virtual void Close();
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];
@@ -301,7 +301,7 @@ public:
 class CCFileClass : public CDFileClass {
 public:
     CCFileClass(char const * filename);                     // 0x468b70
-    CCFileClass(CharStringClass const & filename);          // 0x468bb0
+    CCFileClass(Wstring const & filename);          // 0x468bb0
     virtual ~CCFileClass() { Position = 0; }
     virtual bool Is_Available(int forced = false);          // 0x468dc0
     virtual void Close();                                   // 0x468e10
@@ -353,11 +353,11 @@ public:
     INIClass() : Unknown34(0) {}
     virtual ~INIClass();                                                        // 0x50ad20
     int Load(FileClass & file, bool withdigest);                                // 0x50b030
-    int Entry_Count(CharStringClass const & section) const;                     // 0x50c020
-    CharStringClass Get_Entry(CharStringClass const & section, int index) const;   // 0x50c320
-    int Get_Int(CharStringClass const & section, CharStringClass const & entry, int defvalue) const;   // 0x50ce20
-    int Get_String(CharStringClass const & section, CharStringClass const & entry,
-        CharStringClass const & defvalue, CharStringClass & result) const;    // 0x50df90
+    int Entry_Count(Wstring const & section) const;                     // 0x50c020
+    Wstring Get_Entry(Wstring const & section, int index) const;   // 0x50c320
+    int Get_Int(Wstring const & section, Wstring const & entry, int defvalue) const;   // 0x50ce20
+    int Get_String(Wstring const & section, Wstring const & entry,
+        Wstring const & defvalue, Wstring & result) const;    // 0x50df90
 private:
     List<INISection *> SectionList;                 // +0x04
     IndexClass<int, INISection *> SectionIndex;     // +0x20
@@ -445,9 +445,9 @@ public:
 };
 
 // Shape file name used by the shape animations (0x5ae0a0, size 0x10; class name unknown).
-class MSShapeName : public CharStringClass {
+class MSShapeName : public Wstring {
 public:
-    MSShapeName(CharStringClass const & name);      // 0x5ae0a0
+    MSShapeName(Wstring const & name);      // 0x5ae0a0
     int Unknown04[3];
 };
 
@@ -456,12 +456,12 @@ class MSPalette {
 public:
     virtual ~MSPalette();
 };
-MSPalette * Load_Palette(CharStringClass const & filename);    // 0x5a9140
+MSPalette * Load_Palette(Wstring const & filename);    // 0x5a9140
 
 // RTTI .?AVMSShapeAnim@@ : MSAnim (vtable 0x791d38), size 0x40.
 class MSShapeAnim : public MSAnim {
 public:
-    MSShapeAnim(CharStringClass const & filename, int x, int y, MSPalette * palette, int a, int b, int c);   // 0x5a9280
+    MSShapeAnim(Wstring const & filename, int x, int y, MSPalette * palette, int a, int b, int c);   // 0x5a9280
     void Set_Frame(int frame);              // 0x5a9340
     void Set_Start_Frame(int frame);        // 0x5a93f0 (+0x2c)
     void Set_End_Frame(int frame);          // 0x5a9410 (+0x30)
@@ -475,7 +475,7 @@ private:
 // RTTI .?AVMSFadeAnim@@ : MSShapeAnim (vtable 0x791d60), size 0x48.
 class MSFadeAnim : public MSShapeAnim {
 public:
-    MSFadeAnim(CharStringClass const & filename, int x, int y, MSPalette * palette, int a, int b,
+    MSFadeAnim(Wstring const & filename, int x, int y, MSPalette * palette, int a, int b,
         DynamicVectorClass<MSAnim *> * list);   // 0x5a9990
 private:
     char FadeData[0x8];
@@ -484,7 +484,7 @@ private:
 // RTTI .?AVMSBitPrintAnim@@ : MSAnim (vtable 0x791e00), size 0x34.
 class MSBitPrintAnim : public MSAnim {
 public:
-    MSBitPrintAnim(WideStringClass const & text, RectangleStruct const & rect, bool unknown);   // 0x5ab060
+    MSBitPrintAnim(WideWstring const & text, RectangleStruct const & rect, bool unknown);   // 0x5ab060
     void Set_Centered(bool centered);       // 0x5ab0f0 (+0x30)
     virtual void Virtual_04();
     virtual void Virtual_05();
@@ -505,10 +505,10 @@ private:
 // Named sound effect (0x5ae190, size 0x10).
 class MSSfxEntry {
 public:
-    MSSfxEntry(CharStringClass const & name, CharStringClass const & sound);   // 0x5ae190
+    MSSfxEntry(Wstring const & name, Wstring const & sound);   // 0x5ae190
     ~MSSfxEntry();                          // 0x5ae2a0
     void Play();                            // 0x5ae2b0 (empty)
-    CharStringClass Name;
+    Wstring Name;
     int Unknown04[3];
 };
 
@@ -563,8 +563,8 @@ public:
     int Is_Enabled() const;                 // 0x321e70
     int Last_Stage() const;                 // 0x321e90
     char Unknown08[8];                       // +08 (rc_ptr<WDTState>)
-    WideStringClass ShortDescription;       // +10
-    WideStringClass LongDescription;        // +14
+    WideWstring ShortDescription;       // +10
+    WideWstring LongDescription;        // +14
 };
 
 // RTTI .?AVState@WorldDominationTour@@, vtable 0x79a25c, size 0x14.
@@ -585,7 +585,7 @@ public:
 class Conflict : public ReferenceCounted {
 public:
     int Territory_ID() const;               // 0x31bfb0
-    WideStringClass Describe() const;       // 0x31c520
+    WideWstring Describe() const;       // 0x31c520
     rc_ptr<WDTTerritory> Territory;         // +08
 };
 
@@ -614,10 +614,10 @@ public:
     int Take_Pending();                     // 0x325d60
 
     int ID;                          // +08
-    WideStringClass Name;            // +0C
+    WideWstring Name;            // +0C
     Point2D Target;                  // +10
     Point2D Origin;                  // +18
-    CharStringClass ShapeName;       // +20
+    Wstring ShapeName;       // +20
     MSAnim * OverlayAnim;            // +24
     MSAnim * HighlightAnim;          // +28
     int Pending;                     // +2C (an MSShapeAnim set by Set_Pending)
@@ -629,7 +629,7 @@ class Voices {
 public:
     Voices(int side);                                                   // 0x326080
     ~Voices();                                                          // 0x326240
-    void Load(INIClass & ini, CharStringClass const & section);         // 0x326360
+    void Load(INIClass & ini, Wstring const & section);         // 0x326360
     MSAnim * Create_Anim();                                             // 0x327610
     void Play(int category, int type, bool flag, bool queue, int delay);   // 0x3270d0
     void Play_Prompt(int type, int unknown, int delay);                 // 0x3272c0
@@ -678,9 +678,9 @@ public:
     Selection(rc_ptr<Campaign> const & campaign, int theater);
     virtual ~Selection();
 
-    void Load_Voice_Overs(INIClass & ini, CharStringClass const & section);
-    void Load_Sounds(INIClass & ini, CharStringClass const & section);
-    void Load_Layout(INIClass & ini, CharStringClass const & section);
+    void Load_Voice_Overs(INIClass & ini, Wstring const & section);
+    void Load_Sounds(INIClass & ini, Wstring const & section);
+    void Load_Layout(INIClass & ini, Wstring const & section);
     rc_ptr<Territory> Choose_Territory();
     void Handle_Click(Point2D const & mouse, bool & done);
     bool Select_At(Point2D const & mouse);
@@ -699,9 +699,9 @@ public:
     void Play_Summary(int theater);
     bool Play_Change(int from, int to);
     void Poll_Input();
-    void Set_Title(WideStringClass const & text, int unused);
-    void Set_Text(WideStringClass const & text);
-    void Play_Sound(CharStringClass const & name);
+    void Set_Title(WideWstring const & text, int unused);
+    void Set_Text(WideWstring const & text);
+    void Play_Sound(Wstring const & name);
     void Show_Description();
     void Start();
     void Stop();
@@ -728,7 +728,7 @@ public:
     MSBitPrintAnim * Text;                   // +480
     MSFont * Font;                           // +484
     rc_ptr<State> State;                     // +488
-    CharStringClass ThemeName;               // +490
+    Wstring ThemeName;               // +490
     DynamicVectorClass<MSSfxEntry *> Sounds; // +494
     int OldTextColor;                        // +4AC
 };
@@ -739,7 +739,7 @@ void Func_724B40(rc_ptr<WorldDominationTour::Campaign> const & campaign, int the
 bool Func_724B80(rc_ptr<WorldDominationTour::Campaign> const & campaign, int theater);   // 0x324b80
 rc_ptr<WDTTerritory> Conflict_Territory(int id);   // 0x355830 (WorldDom.cpp)
 namespace WorldDominationTour {
-CharStringClass const & Side_Code(int side);       // 0x354740 (WorldDom.cpp)
+Wstring const & Side_Code(int side);       // 0x354740 (WorldDom.cpp)
 }
 // ---- end of local declarations ----
 
@@ -756,9 +756,9 @@ template class VectorClass<MSSfxEntry *>;
 using namespace WorldDominationTour;
 
 // level-2 1.001: the source coordinate and filename lookup shared by both buttons (the same file-local helper shape as gibbo101/meastes Load_Selection_Text, wdtsel.cpp); writing Fetch_String inline at both sites costs 656 bytes in Selection::Selection.
-static inline WideStringClass Selection_Text(char const * label, int line)
+static inline WideWstring Selection_Text(char const * label, int line)
 {
-    return WideStringClass(Fetch_String(label, NULL, "C:\\RA2\\WDTSel.cpp", line));
+    return WideWstring(StringTable::LoadString(label, NULL, "C:\\RA2\\WDTSel.cpp", line));
 }
 
 // 0x322120
@@ -792,17 +792,17 @@ Selection::Selection(rc_ptr<WorldDominationTour::Campaign> const & campaign, int
     ini.Load(file, false);
     Load_Voice_Overs(ini, "VoiceOvers");
     Load_Sounds(ini, "SOUNDS");
-    CharStringClass layout;
-    ini.Get_String("LAYOUTS", Int_To_String(campaign->Properties->Is_Available()), NullString, layout);
+    Wstring layout;
+    ini.Get_String("LAYOUTS", Wstring_FromInt(campaign->Properties->Is_Available()), NullString, layout);
     Load_Layout(ini, layout);
     Map->Load(ini, *this, campaign->Map_Variant(theater));
 
-    WideStringClass play(Selection_Text("GUI:PlayWDT", 157));
+    WideWstring play(Selection_Text("GUI:PlayWDT", 157));
     MSBitPrintAnim * anim = new MSBitPrintAnim(play, Map->PlayRect, true);
     anim->Set_Centered(true);
     Add_Anim(anim);
 
-    WideStringClass back(Selection_Text("TXT_BACK", 164));
+    WideWstring back(Selection_Text("TXT_BACK", 164));
     anim = new MSBitPrintAnim(back, Map->BackRect, true);
     anim->Set_Centered(true);
     Add_Anim(anim);
@@ -813,7 +813,7 @@ Selection::Selection(rc_ptr<WorldDominationTour::Campaign> const & campaign, int
 
 
 // 0x3227e0
-void Selection::Load_Voice_Overs(INIClass & ini, CharStringClass const & section)
+void Selection::Load_Voice_Overs(INIClass & ini, Wstring const & section)
 {
     Voice.Load(ini, section);
     WinningThreshold = ini.Get_Int(section, "WinningThreshold", WinningThreshold);
@@ -823,12 +823,12 @@ void Selection::Load_Voice_Overs(INIClass & ini, CharStringClass const & section
 }
 
 // 0x3228d0
-void Selection::Load_Sounds(INIClass & ini, CharStringClass const & section)
+void Selection::Load_Sounds(INIClass & ini, Wstring const & section)
 {
-    CharStringClass value;
+    Wstring value;
     int count = ini.Entry_Count(section);
     for (int index = 0; index < count; index++) {
-        CharStringClass entry = ini.Get_Entry(section, index);
+        Wstring entry = ini.Get_Entry(section, index);
         if (entry != NULL && ini.Get_String(section, entry, NULL, value) > 0) {
             if (entry == "Theme") {
                 ThemeName = value;
@@ -845,10 +845,10 @@ void Selection::Load_Sounds(INIClass & ini, CharStringClass const & section)
 }
 
 // 0x322a60
-void Selection::Load_Layout(INIClass & ini, CharStringClass const & section)
+void Selection::Load_Layout(INIClass & ini, Wstring const & section)
 {
-    CharStringClass value;
-    CharStringClass prefix(Side_Code(Campaign->Side));
+    Wstring value;
+    Wstring prefix(Side_Code(Campaign->Side));
     if (ini.Get_String(section, prefix + "ZoomingTarget", NULL, value) > 0) {
         ZoomingTarget = new MSShapeName(value);
     }
@@ -955,7 +955,7 @@ void Selection::Update_Hover(Point2D const & mouse)
 // level-2 1.001: INFERRED stack holder for a target animation's art file.
 // level-2 1.001: STEERING keep file destruction at the target-art scope boundary.
 struct TargetArtFile {
-    explicit TargetArtFile(CharStringClass const & name) : File(name) {}
+    explicit TargetArtFile(Wstring const & name) : File(name) {}
     CCFileClass File;
 };
 
@@ -1057,7 +1057,7 @@ void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, boo
                 } else {
                     {
                         // level-2 1.001: STEERING expand Play_Sound here to preserve its cursor constructor call.
-                        CharStringClass name("TargetZoom");
+                        Wstring name("TargetZoom");
                         if (name != NULL) {
                             TargetSoundRange sounds(Sounds, 0);
                             SoundCursor & scan = sounds.Cursor;
@@ -1106,26 +1106,26 @@ bool Selection::Select(rc_ptr<Territory> const & territory)
     }
 
     result = false;
-    WideStringClass description;
-    WideStringClass details;
+    WideWstring description;
+    WideWstring details;
     int owner = State->Get_Owner(Selected->ID);
     Voice.Play(3, (owner == 1 || owner == 0) ? 2 : (Campaign->Side != owner), false, false, 30);
     switch (owner) {
         case 2:
 #line 685
-            Set_Text(Fetch_String("WDT:AlliedHeldTooltip", NULL, __FILE__, __LINE__));
+            Set_Text(StringTable::LoadString("WDT:AlliedHeldTooltip", NULL, __FILE__, __LINE__));
             break;
         case 3:
 #line 689
-            Set_Text(Fetch_String("WDT:SovietHeldTooltip", NULL, __FILE__, __LINE__));
+            Set_Text(StringTable::LoadString("WDT:SovietHeldTooltip", NULL, __FILE__, __LINE__));
             break;
         case 1:
 #line 693
-            Set_Text(Fetch_String("WDT:TerritorySelDispToolTip", NULL, __FILE__, __LINE__));
+            Set_Text(StringTable::LoadString("WDT:TerritorySelDispToolTip", NULL, __FILE__, __LINE__));
             break;
         default:
 #line 697
-            Set_Text(Fetch_String("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
+            Set_Text(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
             break;
     }
     Selected->Show_Highlight(true, *this);
@@ -1148,8 +1148,8 @@ bool Selection::Select(rc_ptr<Territory> const & territory)
         }
     }
 #line 727
-    WideStringClass title = Fetch_String("WDT:TerritoryPrefix", NULL, __FILE__, __LINE__) + Selected->Name + Fetch_String("WDT:TerritorySuffix", NULL, __FILE__, __LINE__);
-    if (details.Get_Length() > 0) {
+    WideWstring title = StringTable::LoadString("WDT:TerritoryPrefix", NULL, __FILE__, __LINE__) + Selected->Name + StringTable::LoadString("WDT:TerritorySuffix", NULL, __FILE__, __LINE__);
+    if (details.length() > 0) {
         title += description;
     }
     Set_Title(title, 0);
@@ -1202,7 +1202,7 @@ void Selection::Enter_Back()
     if (!Map->BackHighlighted) {
         Map.Get()->Highlight_Back(*this, true);
         Play_Sound("MouseCancel");
-        Set_Text(Fetch_String("WOL:WDTTerritoryBack", NULL, __FILE__, __LINE__));
+        Set_Text(StringTable::LoadString("WOL:WDTTerritoryBack", NULL, __FILE__, __LINE__));
     }
 }
 
@@ -1212,7 +1212,7 @@ void Selection::Leave_Back()
 {
     if (Map->BackHighlighted) {
         Map.Get()->Highlight_Back(*this, false);
-        Set_Text(Fetch_String("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
+        Set_Text(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
     }
 }
 
@@ -1270,13 +1270,13 @@ bool Selection::Play_Stages(int from, int to)
             break;
         }
 #line 995
-        WideStringClass text(Fetch_String("WDT:ReviewingHistory", NULL, __FILE__, __LINE__));
+        WideWstring text(StringTable::LoadString("WDT:ReviewingHistory", NULL, __FILE__, __LINE__));
         text += L"\n";
         if (first) {
-            length = text.Get_Length();
+            length = text.length();
         }
 #line 1003
-        text += WideStringClass(Fetch_String("WDT:ReviewingHistoryDay", NULL, __FILE__, __LINE__)) + WideStringClass(L" ") + Int_To_WideString(stage + 1, 2);
+        text += WideWstring(StringTable::LoadString("WDT:ReviewingHistoryDay", NULL, __FILE__, __LINE__)) + WideWstring(L" ") + Int_To_WideString_Width(stage + 1, 2);
         Set_Title(text, first ? 0 : length);
         Show_State(Campaign->History->Get_State(stage), false, first);
         first = false;
@@ -1357,7 +1357,7 @@ void Selection::Poll_Input()
 }
 
 // 0x324890
-void Selection::Set_Title(WideStringClass const & text, int)
+void Selection::Set_Title(WideWstring const & text, int)
 {
     if (Title != NULL) {
         Remove_Anim(Title);
@@ -1365,8 +1365,8 @@ void Selection::Set_Title(WideStringClass const & text, int)
         Add_Dirty(Map.Get()->TitleRect);
         Title = NULL;
     }
-    if (text.Get_Length() > 0) {
-        WideStringClass string(text);
+    if (text.length() > 0) {
+        WideWstring string(text);
         Title = new MSBitPrintAnim(string, Map->TitleRect, true);
         Title->Set_Centered(true);
         Add_Anim(Title);
@@ -1374,7 +1374,7 @@ void Selection::Set_Title(WideStringClass const & text, int)
 }
 
 // 0x324960
-void Selection::Set_Text(WideStringClass const & text)
+void Selection::Set_Text(WideWstring const & text)
 {
     RectangleStruct rect = Map->TextRect;
     if (Text != NULL) {
@@ -1383,8 +1383,8 @@ void Selection::Set_Text(WideStringClass const & text)
         Add_Dirty(rect);
         Text = NULL;
     }
-    if (text.Get_Length() > 0) {
-        WideStringClass string(text);
+    if (text.length() > 0) {
+        WideWstring string(text);
         Text = new MSBitPrintAnim(string, rect, false);
         Text->Set_Centered(true);
         Add_Anim(Text);
@@ -1392,7 +1392,7 @@ void Selection::Set_Text(WideStringClass const & text)
 }
 
 // 0x324a50
-void Selection::Play_Sound(CharStringClass const & name)
+void Selection::Play_Sound(Wstring const & name)
 {
     if (name != NULL) {
         SoundCursor sounds(Sounds);
@@ -1410,7 +1410,7 @@ void Selection::Play_Sound(CharStringClass const & name)
 void Selection::Show_Description()
 {
     Set_Title(Campaign->Properties->LongDescription, 0);
-    Set_Text(Fetch_String("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
+    Set_Text(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
 }
 
 // 0x324b40
@@ -1463,7 +1463,7 @@ void Selection::Start()
 {
     Flag_A28984 = false;
     if (ThemeName != NULL) {
-        Theme.Play_Song(Theme.From_Name(ThemeName.Peek_Buffer()));
+        Theme.Play_Song(Theme.From_Name(ThemeName.get()));
         Theme.Field10 = true;
     }
     WWMouse->Hide_Mouse();

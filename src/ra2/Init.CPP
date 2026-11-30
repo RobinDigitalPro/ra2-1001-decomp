@@ -26,8 +26,8 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
-wchar_t const * Text_To_Wide(char const * text);    // 0x6eee20 (name provisional)
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
+wchar_t * Narrow_To_Wide(char const * text);    // 0x6eee20 (name provisional)
 
 // Copy of the UICmnds.cpp vector templates (Add returns bool: 0x51d8a0 returns al).
 template<class T> class VectorClass {
@@ -460,7 +460,7 @@ extern int Session_A256E4;                      // 0xa256e4 (Session + 0x11c, me
 extern bool TauntFlags[10];                     // 0xa27446 (Session + 0x1e7e): per house, then LAN/Internet
 extern wchar_t Session_A2793E[];                // 0xa2793e (Session + 0x2376, meaning unknown)
 int Func_5B6C30(wchar_t const * text);          // 0x5b6c30 (meaning unknown)
-char const * Wide_To_Text(wchar_t const * text);    // 0x6eedc0 (name provisional)
+char * Wide_To_Narrow(wchar_t const * text);    // 0x6eedc0 (name provisional)
 void Play_Taunt(unsigned char taunt);           // 0x70ab70 (name provisional)
 
 class HouseTypeClass {
@@ -643,15 +643,15 @@ public:
     virtual wchar_t const * Get_UI_Name() const
     {
 #line 5689 "C:\\RA2\\Init.CPP"
-        swprintf(UINameBuffer, Fetch_String("TXT_CREATE_TEAM", NULL, __FILE__, __LINE__), Number);
+        swprintf(UINameBuffer, StringTable::LoadString("TXT_CREATE_TEAM", NULL, __FILE__, __LINE__), Number);
         return UINameBuffer;
     }
 #line 5691
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_TEAM", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_TEAM", NULL, __FILE__, __LINE__); }
     virtual wchar_t const * Get_Description() const
     {
 #line 5693
-        swprintf(UINameBuffer, Fetch_String("TXT_CREATE_TEAM_DESC", NULL, __FILE__, __LINE__), Number);
+        swprintf(UINameBuffer, StringTable::LoadString("TXT_CREATE_TEAM_DESC", NULL, __FILE__, __LINE__), Number);
         return UINameBuffer;
     }
     virtual void Execute(int) const { Create_Team_Command(Number); }
@@ -664,11 +664,11 @@ class SetStructureTabCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "StructureTab"; }
 #line 5710
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_STRUCTURE_TAB", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_STRUCTURE_TAB", NULL, __FILE__, __LINE__); }
 #line 5712
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5714
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_STRUCTURE_TAB_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_STRUCTURE_TAB_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { if (Map.Column[0].Is_Tab_Enabled()) Map.Activate_Tab(0); }
 };
 
@@ -677,11 +677,11 @@ class SetDefenseTabCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "DefenseTab"; }
 #line 5731
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_DEFENSE_TAB", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_DEFENSE_TAB", NULL, __FILE__, __LINE__); }
 #line 5733
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5735
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_DEFENSE_TAB_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_DEFENSE_TAB_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { if (Map.Column[1].Is_Tab_Enabled()) Map.Activate_Tab(1); }
 };
 
@@ -690,11 +690,11 @@ class SetInfantryTabCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "InfantryTab"; }
 #line 5752
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_INFANTRY_TAB", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_INFANTRY_TAB", NULL, __FILE__, __LINE__); }
 #line 5754
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5756
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_INFANTRY_TAB_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_INFANTRY_TAB_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { if (Map.Column[2].Is_Tab_Enabled()) Map.Activate_Tab(2); }
 };
 
@@ -703,11 +703,11 @@ class SetUnitTabCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "UnitTab"; }
 #line 5773
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_UNIT_TAB", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_UNIT_TAB", NULL, __FILE__, __LINE__); }
 #line 5775
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5777
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_UNIT_TAB_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_UNIT_TAB_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { if (Map.Column[3].Is_Tab_Enabled()) Map.Activate_Tab(3); }
 };
 
@@ -723,15 +723,15 @@ public:
     virtual wchar_t const * Get_UI_Name() const
     {
 #line 5806
-        swprintf(UINameBuffer, Fetch_String("TXT_SELECT_TEAM", NULL, __FILE__, __LINE__), Number);
+        swprintf(UINameBuffer, StringTable::LoadString("TXT_SELECT_TEAM", NULL, __FILE__, __LINE__), Number);
         return UINameBuffer;
     }
 #line 5808
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_TEAM", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_TEAM", NULL, __FILE__, __LINE__); }
     virtual wchar_t const * Get_Description() const
     {
 #line 5810
-        swprintf(UINameBuffer, Fetch_String("TXT_SELECT_TEAM_DESC", NULL, __FILE__, __LINE__), Number);
+        swprintf(UINameBuffer, StringTable::LoadString("TXT_SELECT_TEAM_DESC", NULL, __FILE__, __LINE__), Number);
         return UINameBuffer;
     }
     virtual void Execute(int) const { Select_Team_Command(Number); }
@@ -751,15 +751,15 @@ public:
     virtual wchar_t const * Get_UI_Name() const
     {
 #line 5840
-        swprintf(UINameBuffer, Fetch_String("TXT_ADD_SELECT_TEAM", NULL, __FILE__, __LINE__), Number);
+        swprintf(UINameBuffer, StringTable::LoadString("TXT_ADD_SELECT_TEAM", NULL, __FILE__, __LINE__), Number);
         return UINameBuffer;
     }
 #line 5842
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_TEAM", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_TEAM", NULL, __FILE__, __LINE__); }
     virtual wchar_t const * Get_Description() const
     {
 #line 5844
-        swprintf(UINameBuffer, Fetch_String("TXT_ADD_SELECT_TEAM_DESC", NULL, __FILE__, __LINE__), Number);
+        swprintf(UINameBuffer, StringTable::LoadString("TXT_ADD_SELECT_TEAM_DESC", NULL, __FILE__, __LINE__), Number);
         return UINameBuffer;
     }
     virtual void Execute(int) const { Add_Team_Command(Number); }
@@ -779,15 +779,15 @@ public:
     virtual wchar_t const * Get_UI_Name() const
     {
 #line 5875
-        swprintf(UINameBuffer, Fetch_String("TXT_CENTER_TEAM", NULL, __FILE__, __LINE__), Number);
+        swprintf(UINameBuffer, StringTable::LoadString("TXT_CENTER_TEAM", NULL, __FILE__, __LINE__), Number);
         return UINameBuffer;
     }
 #line 5877
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_TEAM", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_TEAM", NULL, __FILE__, __LINE__); }
     virtual wchar_t const * Get_Description() const
     {
 #line 5879
-        swprintf(UINameBuffer, Fetch_String("TXT_CENTER_TEAM_DESC", NULL, __FILE__, __LINE__), Number);
+        swprintf(UINameBuffer, StringTable::LoadString("TXT_CENTER_TEAM_DESC", NULL, __FILE__, __LINE__), Number);
         return UINameBuffer;
     }
     virtual void Execute(int) const { Center_Team_Command(Number); }
@@ -807,15 +807,15 @@ public:
     virtual wchar_t const * Get_UI_Name() const
     {
 #line 5914
-        swprintf(UINameBuffer, Fetch_String("TXT_TAUNT_NUMBER", NULL, __FILE__, __LINE__), Number);
+        swprintf(UINameBuffer, StringTable::LoadString("TXT_TAUNT_NUMBER", NULL, __FILE__, __LINE__), Number);
         return UINameBuffer;
     }
 #line 5919
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_TAUNT", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_TAUNT", NULL, __FILE__, __LINE__); }
     virtual wchar_t const * Get_Description() const
     {
 #line 5923
-        swprintf(UINameBuffer, Fetch_String("TXT_TAUNT_DESC", NULL, __FILE__, __LINE__), Number);
+        swprintf(UINameBuffer, StringTable::LoadString("TXT_TAUNT_DESC", NULL, __FILE__, __LINE__), Number);
         return UINameBuffer;
     }
     virtual void Execute(int key) const;
@@ -828,11 +828,11 @@ class NextObjectCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "NextObject"; }
 #line 6010
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_NEXT_OBJECT", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_NEXT_OBJECT", NULL, __FILE__, __LINE__); }
 #line 6012
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_SELECTION", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_SELECTION", NULL, __FILE__, __LINE__); }
 #line 6014
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_NEXT_OBJECT_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_NEXT_OBJECT_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
         Map.Func_49C720(0);
@@ -854,11 +854,11 @@ class PlanningModeCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "PlanningMode"; }
 #line 6064
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("Cmnd:PlanningMode", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("Cmnd:PlanningMode", NULL, __FILE__, __LINE__); }
 #line 6066
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_CONTROL", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_CONTROL", NULL, __FILE__, __LINE__); }
 #line 6068
-    virtual wchar_t const * Get_Description() const { return Fetch_String("Cmnd:PlanningModeDesc", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("Cmnd:PlanningModeDesc", NULL, __FILE__, __LINE__); }
     virtual bool Uses_Modifiers(int key) const { return (key & KN_SHIFT_BIT) || (key & KN_CTRL_BIT) || (key & KN_ALT_BIT); }
     virtual bool Accepts_Key(int) const { return true; }
     virtual bool Virtual_07(int key) const { return (key & KN_RLSE_BIT) == 0; }
@@ -877,11 +877,11 @@ class CombatantSelectCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "CombatantSelect"; }
 #line 6148
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("Cmnd:CombatantSelect", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("Cmnd:CombatantSelect", NULL, __FILE__, __LINE__); }
 #line 6150
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_SELECTION", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_SELECTION", NULL, __FILE__, __LINE__); }
 #line 6152
-    virtual wchar_t const * Get_Description() const { return Fetch_String("Cmnd:CombatantSelectDesc", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("Cmnd:CombatantSelectDesc", NULL, __FILE__, __LINE__); }
     virtual bool Uses_Modifiers(int key) const { return (key & KN_SHIFT_BIT) != 0; }
     virtual void Execute(int key) const { Combatant_Select_Command((key & KN_SHIFT_BIT) == 0); }
 };
@@ -891,11 +891,11 @@ class TypeSelectCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "TypeSelect"; }
 #line 6174
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("Cmnd:TypeSelect", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("Cmnd:TypeSelect", NULL, __FILE__, __LINE__); }
 #line 6176
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_SELECTION", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_SELECTION", NULL, __FILE__, __LINE__); }
 #line 6178
-    virtual wchar_t const * Get_Description() const { return Fetch_String("Cmnd:TypeSelectDesc", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("Cmnd:TypeSelectDesc", NULL, __FILE__, __LINE__); }
     virtual bool Uses_Modifiers(int key) const { return (key & KN_SHIFT_BIT) != 0; }
     virtual bool Accepts_Key(int) const { return true; }
     virtual bool Virtual_07(int key) const { return (key & KN_RLSE_BIT) == 0; }
@@ -914,11 +914,11 @@ class HealthNavCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "HealthNav"; }
 #line 6212
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("Cmnd:HealthNavigation", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("Cmnd:HealthNavigation", NULL, __FILE__, __LINE__); }
 #line 6214
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_SELECTION", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_SELECTION", NULL, __FILE__, __LINE__); }
 #line 6216
-    virtual wchar_t const * Get_Description() const { return Fetch_String("Cmnd:HealthNavigationDesc", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("Cmnd:HealthNavigationDesc", NULL, __FILE__, __LINE__); }
     virtual bool Uses_Modifiers(int key) const { return (key & KN_SHIFT_BIT) != 0; }
     virtual void Execute(int key) const { Health_Nav_Command((key & KN_SHIFT_BIT) == 0); }
 };
@@ -928,11 +928,11 @@ class VeterancyNavCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "VeterancyNav"; }
 #line 6238
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("Cmnd:VetNavigation", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("Cmnd:VetNavigation", NULL, __FILE__, __LINE__); }
 #line 6240
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_SELECTION", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_SELECTION", NULL, __FILE__, __LINE__); }
 #line 6242
-    virtual wchar_t const * Get_Description() const { return Fetch_String("Cmnd:VetNavigationDesc", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("Cmnd:VetNavigationDesc", NULL, __FILE__, __LINE__); }
     virtual bool Uses_Modifiers(int key) const { return (key & KN_SHIFT_BIT) != 0; }
     virtual void Execute(int key) const { Veterancy_Nav_Command((key & KN_SHIFT_BIT) == 0); }
 };
@@ -942,11 +942,11 @@ class PrevObjectCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "PreviousObject"; }
 #line 6301
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_PREV_OBJECT", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_PREV_OBJECT", NULL, __FILE__, __LINE__); }
 #line 6303
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_SELECTION", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_SELECTION", NULL, __FILE__, __LINE__); }
 #line 6305
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_PREV_OBJECT_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_PREV_OBJECT_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
         Map.Func_49C720(0);
@@ -968,11 +968,11 @@ class StopCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "StopObject"; }
 #line 6342
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_STOP_OBJECT", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_STOP_OBJECT", NULL, __FILE__, __LINE__); }
 #line 6344
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_CONTROL", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_CONTROL", NULL, __FILE__, __LINE__); }
 #line 6346
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_STOP_OBJECT_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_STOP_OBJECT_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Stop_Command(); }
 };
 
@@ -981,11 +981,11 @@ class AllToCheerCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "AllToCheer"; }
 #line 6360
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("Cmnd:AllCheer", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("Cmnd:AllCheer", NULL, __FILE__, __LINE__); }
 #line 6362
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_CONTROL", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_CONTROL", NULL, __FILE__, __LINE__); }
 #line 6364
-    virtual wchar_t const * Get_Description() const { return Fetch_String("Cmnd:AllCheerDesc", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("Cmnd:AllCheerDesc", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { All_To_Cheer_Command(); }
 };
 
@@ -994,11 +994,11 @@ class DeployCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "DeployObject"; }
 #line 6387
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_DEPLOY_OBJECT", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_DEPLOY_OBJECT", NULL, __FILE__, __LINE__); }
 #line 6389
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_CONTROL", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_CONTROL", NULL, __FILE__, __LINE__); }
 #line 6391
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_DEPLOY_OBJECT_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_DEPLOY_OBJECT_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Deploy_Command(); }
 };
 
@@ -1007,11 +1007,11 @@ class GuardCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "GuardObject"; }
 #line 6415
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_GUARD", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_GUARD", NULL, __FILE__, __LINE__); }
 #line 6417
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_CONTROL", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_CONTROL", NULL, __FILE__, __LINE__); }
 #line 6419
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_GUARD_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_GUARD_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Guard_Command(); }
 };
 
@@ -1020,11 +1020,11 @@ class ScatterCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "ScatterObject"; }
 #line 6444
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_SCATTER", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_SCATTER", NULL, __FILE__, __LINE__); }
 #line 6446
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_CONTROL", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_CONTROL", NULL, __FILE__, __LINE__); }
 #line 6448
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_SCATTER_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SCATTER_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Scatter_Command(); }
 };
 
@@ -1033,11 +1033,11 @@ class CenterViewCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "CenterView"; }
 #line 6471
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_CENTER_VIEW", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_CENTER_VIEW", NULL, __FILE__, __LINE__); }
 #line 6473
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_SELECTION", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_SELECTION", NULL, __FILE__, __LINE__); }
 #line 6475
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_CENTER_VIEW_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_CENTER_VIEW_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
         if (CurrentObjects.Count() > 0) {
@@ -1052,11 +1052,11 @@ class CenterBaseCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "CenterBase"; }
 #line 6502
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_CENTER_BASE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_CENTER_BASE", NULL, __FILE__, __LINE__); }
 #line 6504
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_SELECTION", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_SELECTION", NULL, __FILE__, __LINE__); }
 #line 6506
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_CENTER_BASE_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_CENTER_BASE_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int key) const;
 };
 
@@ -1065,11 +1065,11 @@ class AllianceCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "ToggleAlliance"; }
 #line 6587
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_ALLIANCE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_ALLIANCE", NULL, __FILE__, __LINE__); }
 #line 6589
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_CONTROL", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_CONTROL", NULL, __FILE__, __LINE__); }
 #line 6591
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_ALLIANCE_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_ALLIANCE_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Alliance_Command(); }
 };
 
@@ -1078,11 +1078,11 @@ class ToggleRepairCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "ToggleRepair"; }
 #line 6646
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_REPAIR_MODE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_REPAIR_MODE", NULL, __FILE__, __LINE__); }
 #line 6648
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6650
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_REPAIR_MODE_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_REPAIR_MODE_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Func_49C7C0(-1); }
 };
 
@@ -1091,11 +1091,11 @@ class ToggleSellCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "ToggleSell"; }
 #line 6672
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_SELL_MODE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_SELL_MODE", NULL, __FILE__, __LINE__); }
 #line 6674
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6676
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_SELL_MODE_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SELL_MODE_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Func_49C560(-1); }
 };
 
@@ -1104,11 +1104,11 @@ class BeaconPlacementCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "PlaceBeacon"; }
 #line 6715
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_PLACE_BEACON", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_PLACE_BEACON", NULL, __FILE__, __LINE__); }
 #line 6717
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6719
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_PLACE_BEACON_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_PLACE_BEACON_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
         if (Session.Type != 0 && Session.Type != 5) {
@@ -1122,11 +1122,11 @@ class CenterREventCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "CenterOnRadarEvent"; }
 #line 6738
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_RADAR_EVENT", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_RADAR_EVENT", NULL, __FILE__, __LINE__); }
 #line 6740
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6742
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_RADAR_EVENT_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_RADAR_EVENT_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
         CellStruct cell = RadarEventCell;
@@ -1147,11 +1147,11 @@ class SidebarUpCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "SidebarUp"; }
 #line 6809
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_SIDEBAR_UP", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_SIDEBAR_UP", NULL, __FILE__, __LINE__); }
 #line 6811
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6813
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_SIDEBAR_UP_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SIDEBAR_UP_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Scroll(true, -1); }
 };
 
@@ -1160,11 +1160,11 @@ class LSidebarUpCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "LeftSidebarUp"; }
 #line 6835
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_LSIDEBAR_UP", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_LSIDEBAR_UP", NULL, __FILE__, __LINE__); }
 #line 6837
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6839
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_LSIDEBAR_UP_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_LSIDEBAR_UP_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Scroll(true, 0); }
 };
 
@@ -1173,11 +1173,11 @@ class RSidebarUpCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "RightSidebarUp"; }
 #line 6862
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_RSIDEBAR_UP", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_RSIDEBAR_UP", NULL, __FILE__, __LINE__); }
 #line 6864
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6866
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_RSIDEBAR_UP_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_RSIDEBAR_UP_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Scroll(true, 1); }
 };
 
@@ -1186,11 +1186,11 @@ class SidebarPageUpCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "SidebarPageUp"; }
 #line 6888
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_SIDEBAR_PGUP", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_SIDEBAR_PGUP", NULL, __FILE__, __LINE__); }
 #line 6890
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6892
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_SIDEBAR_PGUP_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SIDEBAR_PGUP_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Page(true, -1); }
 };
 
@@ -1199,11 +1199,11 @@ class LSidebarPageUpCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "LeftSidebarPageUp"; }
 #line 6906
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_LSIDEBAR_PGUP", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_LSIDEBAR_PGUP", NULL, __FILE__, __LINE__); }
 #line 6908
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6910
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_LSIDEBAR_PGUP_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_LSIDEBAR_PGUP_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Page(true, 0); }
 };
 
@@ -1212,11 +1212,11 @@ class RSidebarPageUpCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "RightSidebarPageUp"; }
 #line 6924
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_RSIDEBAR_PGUP", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_RSIDEBAR_PGUP", NULL, __FILE__, __LINE__); }
 #line 6926
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6928
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_RSIDEBAR_PGUP_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_RSIDEBAR_PGUP_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Page(true, 1); }
 };
 
@@ -1225,11 +1225,11 @@ class SidebarDownCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "SidebarDown"; }
 #line 6950
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_SIDEBAR_DOWN", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_SIDEBAR_DOWN", NULL, __FILE__, __LINE__); }
 #line 6952
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6954
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_SIDEBAR_DOWN_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SIDEBAR_DOWN_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Scroll(false, -1); }
 };
 
@@ -1238,11 +1238,11 @@ class LSidebarDownCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "LeftSidebarDown"; }
 #line 6976
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_LSIDEBAR_DOWN", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_LSIDEBAR_DOWN", NULL, __FILE__, __LINE__); }
 #line 6978
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6980
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_LSIDEBAR_DOWN_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_LSIDEBAR_DOWN_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Scroll(false, 0); }
 };
 
@@ -1251,11 +1251,11 @@ class RSidebarDownCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "RightSidebarDown"; }
 #line 7003
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_RSIDEBAR_DOWN", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_RSIDEBAR_DOWN", NULL, __FILE__, __LINE__); }
 #line 7005
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7007
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_RSIDEBAR_DOWN_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_RSIDEBAR_DOWN_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Scroll(false, 1); }
 };
 
@@ -1264,11 +1264,11 @@ class SidebarPageDownCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "SidebarPageDown"; }
 #line 7029
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_SIDEBAR_PGDN", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_SIDEBAR_PGDN", NULL, __FILE__, __LINE__); }
 #line 7031
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7033
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_SIDEBAR_PGDN_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SIDEBAR_PGDN_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Page(false, -1); }
 };
 
@@ -1277,11 +1277,11 @@ class LSidebarPageDownCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "LeftSidebarPageDown"; }
 #line 7047
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_LSIDEBAR_PGDN", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_LSIDEBAR_PGDN", NULL, __FILE__, __LINE__); }
 #line 7049
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7051
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_LSIDEBAR_PGDN_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_LSIDEBAR_PGDN_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Page(false, 0); }
 };
 
@@ -1290,11 +1290,11 @@ class RSidebarPageDownCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "RightSidebarPageDown"; }
 #line 7065
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_RSIDEBAR_PGDN", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_RSIDEBAR_PGDN", NULL, __FILE__, __LINE__); }
 #line 7067
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7069
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_RSIDEBAR_PGDN_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_RSIDEBAR_PGDN_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Map.Page(false, 1); }
 };
 
@@ -1303,11 +1303,11 @@ class OptionsCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "Options"; }
 #line 7092
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_OPTIONS", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_OPTIONS", NULL, __FILE__, __LINE__); }
 #line 7094
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7096
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_OPTIONS_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_OPTIONS_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Options_Dialog(); }
 };
 
@@ -1316,11 +1316,11 @@ class View1CommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "View1"; }
 #line 7269
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_VIEW_BOOKMARK1", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_VIEW_BOOKMARK1", NULL, __FILE__, __LINE__); }
 #line 7271
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7273
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_VIEW_BOOKMARK1_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_VIEW_BOOKMARK1_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Jump_To_View(0); }
 };
 
@@ -1329,11 +1329,11 @@ class View2CommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "View2"; }
 #line 7305
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_VIEW_BOOKMARK2", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_VIEW_BOOKMARK2", NULL, __FILE__, __LINE__); }
 #line 7307
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7309
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_VIEW_BOOKMARK2_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_VIEW_BOOKMARK2_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Jump_To_View(1); }
 };
 
@@ -1342,11 +1342,11 @@ class View3CommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "View3"; }
 #line 7341
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_VIEW_BOOKMARK3", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_VIEW_BOOKMARK3", NULL, __FILE__, __LINE__); }
 #line 7343
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7345
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_VIEW_BOOKMARK3_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_VIEW_BOOKMARK3_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Jump_To_View(2); }
 };
 
@@ -1355,11 +1355,11 @@ class View4CommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "View4"; }
 #line 7377
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_VIEW_BOOKMARK4", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_VIEW_BOOKMARK4", NULL, __FILE__, __LINE__); }
 #line 7379
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7381
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_VIEW_BOOKMARK4_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_VIEW_BOOKMARK4_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Jump_To_View(3); }
 };
 
@@ -1368,11 +1368,11 @@ class SetView1CommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "SetView1"; }
 #line 7413
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_SET_BOOKMARK1", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_SET_BOOKMARK1", NULL, __FILE__, __LINE__); }
 #line 7415
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7417
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_SET_BOOKMARK1_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SET_BOOKMARK1_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Set_View(0); }
 };
 
@@ -1381,11 +1381,11 @@ class SetView2CommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "SetView2"; }
 #line 7440
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_SET_BOOKMARK2", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_SET_BOOKMARK2", NULL, __FILE__, __LINE__); }
 #line 7442
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7444
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_SET_BOOKMARK2_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SET_BOOKMARK2_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Set_View(1); }
 };
 
@@ -1394,11 +1394,11 @@ class SetView3CommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "SetView3"; }
 #line 7467
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_SET_BOOKMARK3", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_SET_BOOKMARK3", NULL, __FILE__, __LINE__); }
 #line 7469
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7471
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_SET_BOOKMARK3_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SET_BOOKMARK3_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Set_View(2); }
 };
 
@@ -1407,11 +1407,11 @@ class SetView4CommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "SetView4"; }
 #line 7494
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_SET_BOOKMARK4", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_SET_BOOKMARK4", NULL, __FILE__, __LINE__); }
 #line 7496
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7498
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_SET_BOOKMARK4_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SET_BOOKMARK4_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Set_View(3); }
 };
 
@@ -1420,11 +1420,11 @@ class FollowCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "Follow"; }
 #line 7521
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_FOLLOW", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_FOLLOW", NULL, __FILE__, __LINE__); }
 #line 7523
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7525
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_FOLLOW_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_FOLLOW_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
         if (CurrentObjects.Count() && !Map.Following()) {
@@ -1440,11 +1440,11 @@ class ScreenCaptureCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "ScreenCapture"; }
 #line 7633
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7634
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_SCRNCAP", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_SCRNCAP", NULL, __FILE__, __LINE__); }
 #line 7635
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_SCRNCAP_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_SCRNCAP_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int key) const;
 };
 
@@ -1474,9 +1474,9 @@ public:
     {
         ExtraSyncInfo = !ExtraSyncInfo;
         if (ExtraSyncInfo) {
-            SessionMessages.Add_Message(NULL, 0, Text_To_Wide("Extra sync info ON"), 3, 0x4046, 150, false);
+            SessionMessages.Add_Message(NULL, 0, Narrow_To_Wide("Extra sync info ON"), 3, 0x4046, 150, false);
         } else {
-            SessionMessages.Add_Message(NULL, 0, Text_To_Wide("Extra sync info OFF"), 3, 0x4046, 150, false);
+            SessionMessages.Add_Message(NULL, 0, Narrow_To_Wide("Extra sync info OFF"), 3, 0x4046, 150, false);
         }
     }
 };
@@ -1486,11 +1486,11 @@ class PageUserCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "PageUser"; }
 #line 7125
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("TXT_PAGEUSER", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("TXT_PAGEUSER", NULL, __FILE__, __LINE__); }
 #line 7127
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 7129
-    virtual wchar_t const * Get_Description() const { return Fetch_String("TXT_PAGEUSER_DESC", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_PAGEUSER_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
         if (Session.Type == 4) {
@@ -1504,11 +1504,11 @@ class CursorPositionCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "CursorCheat"; }
 #line 7797
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("GUI:CursorCheat", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("GUI:CursorCheat", NULL, __FILE__, __LINE__); }
 #line 7798
-    virtual wchar_t const * Get_Category() const { return Fetch_String("GUI:Debug", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("GUI:Debug", NULL, __FILE__, __LINE__); }
 #line 7799
-    virtual wchar_t const * Get_Description() const { return Fetch_String("DESC:CursorCheat", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("DESC:CursorCheat", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { CursorCheat = !CursorCheat; }
 };
 
@@ -1517,11 +1517,11 @@ class DeleteCommandClass : public CommandClass {
 public:
     virtual char const * Get_Name() const { return "Delete"; }
 #line 6043
-    virtual wchar_t const * Get_UI_Name() const { return Fetch_String("Cmnd:Delete", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_UI_Name() const { return StringTable::LoadString("Cmnd:Delete", NULL, __FILE__, __LINE__); }
 #line 6045
-    virtual wchar_t const * Get_Category() const { return Fetch_String("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 6047
-    virtual wchar_t const * Get_Description() const { return Fetch_String("Cmnd:DeleteDesc", NULL, __FILE__, __LINE__); }
+    virtual wchar_t const * Get_Description() const { return StringTable::LoadString("Cmnd:DeleteDesc", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const { Delete_Command(); }
 };
 
@@ -1617,7 +1617,7 @@ void TauntCommandClass::Execute(int) const
                 LastTauntTime = time;
                 TauntPacketType packet;
                 packet.Command = 0x1d;
-                strcpy(packet.Name, Wide_To_Text(Players[0]->Name));
+                strcpy(packet.Name, Wide_To_Narrow(Players[0]->Name));
                 packet.Field_31 = Session_A256E4;
                 packet.Field_35 = Func_5B6C30(Session_A2793E);
                 unsigned char house = Players[0]->Field_49 << 4;

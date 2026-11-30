@@ -47,7 +47,7 @@ bool GameOption::Is_User_Modifiable(rc_ptr<WDTTerritory> const & territory) cons
 /// <param name="territory">The territory the option is described for.</param>
 /// <param name="prefix">The text built up so far.</param>
 /// <returns>Returns with the text so far and the wording of the band.</returns>
-// level-2 1.001: WorldDominationTour::RangedGameOption::Get_String has the same body as ?Describe@ThresholdGameOption@WorldDominationTour@@UBE?AVWideStringClass@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z in src/ra2/WDTGameOptions.cpp (claimed 0x31d250); this unreferenced second copy is removed (dedupe twin1)
+// level-2 1.001: WorldDominationTour::RangedGameOption::Get_String has the same body as ?Describe@ThresholdGameOption@WorldDominationTour@@UBE?AVWideWstring@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z in src/ra2/WDTGameOptions.cpp (claimed 0x31d250); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>
@@ -139,7 +139,7 @@ int NumberOfPlayersGameOption::Get_Display_Priority(rc_ptr<WDTTerritory> const &
 /// <param name="territory">The territory the option is described for.</param>
 /// <param name="prefix">The text built up so far.</param>
 /// <returns>Returns with the text so far and the wording of the restriction.</returns>
-// level-2 1.001: WorldDominationTour::NumberOfPlayersGameOption::Get_String has the same body as ?Describe@PlayerCountGameOption@WorldDominationTour@@UBE?AVWideStringClass@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z in src/ra2/WDTGameOptions.cpp (claimed 0x31d540); this unreferenced second copy is removed (dedupe twin1)
+// level-2 1.001: WorldDominationTour::NumberOfPlayersGameOption::Get_String has the same body as ?Describe@PlayerCountGameOption@WorldDominationTour@@UBE?AVWideWstring@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z in src/ra2/WDTGameOptions.cpp (claimed 0x31d540); this unreferenced second copy is removed (dedupe twin1)
 
 
 /// <summary>

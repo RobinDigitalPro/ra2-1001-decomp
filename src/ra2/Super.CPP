@@ -12,7 +12,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 extern int Frame;                               // 0xa2896c, game frame counter (other TUs: NetworkEventMode)
 
@@ -1329,24 +1329,24 @@ wchar_t const * SuperClass::Status_Text() const
             switch (CameoState) {
                 case 0:
 #line 810 "C:\\RA2\\Super.CPP"
-                    return Fetch_String("TXT_CHARGING", NULL, __FILE__, __LINE__);
+                    return StringTable::LoadString("TXT_CHARGING", NULL, __FILE__, __LINE__);
                 case 1:
 #line 813 "C:\\RA2\\Super.CPP"
-                    return Fetch_String("TXT_READY", NULL, __FILE__, __LINE__);
+                    return StringTable::LoadString("TXT_READY", NULL, __FILE__, __LINE__);
                 case 2:
 #line 816 "C:\\RA2\\Super.CPP"
-                    return Fetch_String("TXT_FIRESTORM_ON", NULL, __FILE__, __LINE__);
+                    return StringTable::LoadString("TXT_FIRESTORM_ON", NULL, __FILE__, __LINE__);
             }
             return NULL;
         }
         if (IsReady) {
 #line 835 "C:\\RA2\\Super.CPP"
-            return Fetch_String("TXT_READY", NULL, __FILE__, __LINE__);
+            return StringTable::LoadString("TXT_READY", NULL, __FILE__, __LINE__);
         }
         return NULL;
     }
 #line 841 "C:\\RA2\\Super.CPP"
-    return Fetch_String("TXT_HOLD", NULL, __FILE__, __LINE__);
+    return StringTable::LoadString("TXT_HOLD", NULL, __FILE__, __LINE__);
 }
 
 bool SuperClass::Can_Fire() const

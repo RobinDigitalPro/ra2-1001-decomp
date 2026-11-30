@@ -66,8 +66,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -88,8 +88,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);
     virtual void Close();
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];             // +0x04, layout not reconstructed
@@ -331,6 +331,17 @@ public:
 
     INIClass() : Unknown34(0) {}
     virtual ~INIClass();                // 0x50ad20
+    bool Clear(char const * section = NULL, char const * entry = NULL);                     // 0x50adf0
+    int Get_Int(char const * section, char const * entry, int defvalue = 0) const;                // 0x50cc40
+    bool Put_Int(char const * section, char const * entry, int number, int format = 0);     // 0x50cb30
+    bool Get_Bool(char const * section, char const * entry, bool defvalue = false) const;         // 0x50e860
+    bool Put_Bool(char const * section, char const * entry, bool value);                    // 0x50e7d0
+    double Get_Float(char const * section, char const * entry, double defvalue = 0.0) const;      // 0x50d7f0
+    bool Put_Float(char const * section, char const * entry, double number);                // 0x50d990
+    int Get_String(char const * section, char const * entry, char const * defvalue, char * buffer, int size) const;   // 0x50ddf0
+    bool Put_String(char const * section, char const * entry, char const * string);          // 0x50da40
+    int Get_UnicodeString(char const * section, char const * entry, wchar_t const * defvalue, wchar_t * buffer, int size) const;   // 0x50e240
+    bool Put_UnicodeString(char const * section, char const * entry, wchar_t const * string);     // 0x50e140
 private:
     List<INISection *> SectionList;                 // +0x04
     IndexClass<int, INISection *> SectionIndex;     // +0x20
@@ -341,18 +352,7 @@ class CCINIClass : public INIClass {
 public:
     CCINIClass() : IsDigestPresent(false) {}
 
-    bool Clear(char const * section = NULL, char const * entry = NULL);                     // 0x50adf0
-    int Get_Int(char const * section, char const * entry, int defvalue = 0);                // 0x50cc40
-    bool Put_Int(char const * section, char const * entry, int number, int format = 0);     // 0x50cb30
-    bool Get_Bool(char const * section, char const * entry, bool defvalue = false);         // 0x50e860
-    bool Put_Bool(char const * section, char const * entry, bool value);                    // 0x50e7d0
-    double Get_Float(char const * section, char const * entry, double defvalue = 0.0);      // 0x50d7f0
-    bool Put_Float(char const * section, char const * entry, double number);                // 0x50d990
-    int Get_String(char const * section, char const * entry, char const * defvalue, char * buffer, int size);   // 0x50ddf0
-    int Put_String(char const * section, char const * entry, char const * string);          // 0x50da40
-    int Get_WString(char const * section, char const * entry, wchar_t const * defvalue, wchar_t * buffer, int size);   // 0x50e240
-    bool Put_WString(char const * section, char const * entry, wchar_t const * string);     // 0x50e140
-    int Save(FileClass & file, bool withdigest);                                            // 0x469510
+    int Save(FileClass & file, bool withdigest) const;                                            // 0x469510
 private:
     bool IsDigestPresent;               // +0x38
     unsigned char Digest[20];           // +0x39
@@ -394,7 +394,7 @@ void Set_Action_Lines(bool on);                 // 0x6ccf30, stores into 0x7e09a
 extern bool AllowModeToggle;                    // 0xa2894b (name provisional)
 extern bool MovieStretchAllowed;                // 0x83b306 (meaning provisional)
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 // Dialog support (see Restate.cpp and GameDlg.CPP).
 namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
@@ -656,7 +656,7 @@ void OptionsClass::Load_Settings()
     SovietMovies = -1;
     AlliedMovies = -1;
     wchar_t buffer[200];
-    SettingsINI.Get_WString("Network", "NetID", NullWString, buffer, 200);
+    SettingsINI.Get_UnicodeString("Network", "NetID", NullWString, buffer, 200);
     if (buffer[0] != 0) {
         for (wchar_t * ptr = buffer; *ptr != 0; ptr++) {
             *ptr = ~*ptr;
@@ -724,7 +724,7 @@ void OptionsClass::Save_Settings()
         *ptr = ~*ptr;
         if (*ptr == 0) *ptr = 0xFFFF;
     }
-    SettingsINI.Put_WString("Network", "NetID", buffer);
+    SettingsINI.Put_UnicodeString("Network", "NetID", buffer);
 
     SettingsINI.Save(file, false);
     Apply_Network_Settings();
@@ -915,13 +915,13 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
             if (!Can_Assign_Hotkey(command, key)) {
                 HWND error = GetDlgItem(dialog, IDC_KEY_ERROR);
 #line 990 "C:\\RA2\\Options.CPP"
-                SendMessageA(error, WM_SET_TEXT_WIDE, 0, (LPARAM)Fetch_String("Error:CannotMap", NULL, __FILE__, __LINE__));
+                SendMessageA(error, WM_SET_TEXT_WIDE, 0, (LPARAM)StringTable::LoadString("Error:CannotMap", NULL, __FILE__, __LINE__));
                 return TRUE;
             }
             if (!Can_Remap_Key(key)) {
                 HWND error = GetDlgItem(dialog, IDC_KEY_ERROR);
 #line 998
-                SendMessageA(error, WM_SET_TEXT_WIDE, 0, (LPARAM)Fetch_String("Error:CannotRemap", NULL, __FILE__, __LINE__));
+                SendMessageA(error, WM_SET_TEXT_WIDE, 0, (LPARAM)StringTable::LoadString("Error:CannotRemap", NULL, __FILE__, __LINE__));
                 return TRUE;
             }
 
@@ -1145,7 +1145,7 @@ static void Add_Movie(HWND list, MovieInfoStruct const * movie)
 {
     if (movie->Name != NULL && movie->Description != NULL) {
 #line 1251 "C:\\RA2\\Options.CPP"
-        int index = SendMessageA(list, LB_ADDSTRING_WIDE, 0, (LPARAM)Fetch_String(movie->Description, NULL, __FILE__, __LINE__));
+        int index = SendMessageA(list, LB_ADDSTRING_WIDE, 0, (LPARAM)StringTable::LoadString(movie->Description, NULL, __FILE__, __LINE__));
         if (index != LB_ERR) {
             SendMessageA(list, LB_SETITEMDATA, index, (LPARAM)movie);
         }

@@ -11,34 +11,34 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);        // 0x4068f0 (empty in this build)
 
 // Simple owned narrow string, one pointer (library code near 0x759250; RTTI of its vectors calls it
 // Wstring; provisional name as in WDTTerr.cpp).
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass();                                          // 0x759250
-    CharStringClass(char const * string);                       // 0x759260
-    CharStringClass(CharStringClass const & string);            // 0x7592c0
-    ~CharStringClass();                                         // 0x759320
+    Wstring();                                          // 0x759250
+    Wstring(char const * string);                       // 0x759260
+    Wstring(Wstring const & string);            // 0x7592c0
+    ~Wstring();                                         // 0x759320
     bool operator == (char const * string) const;               // 0x759340
-    bool operator == (CharStringClass const & string) const;    // 0x7593b0
+    bool operator == (Wstring const & string) const;    // 0x7593b0
     bool operator != (char const * string) const;               // 0x759420
-    CharStringClass & operator = (char const * string);         // 0x759500
-    CharStringClass & operator = (CharStringClass const & string);   // 0x759570
-    char const * Peek_Buffer() const;                           // 0x75a030 (Buffer or NullString)
-    operator char const * () const;                             // 0x75a070 (same code as 0x75a030)
-    unsigned Get_Length() const;                                // 0x75a0e0
-    void To_Lower();                                            // 0x75a760
+    Wstring & operator = (char const * string);         // 0x759500
+    Wstring & operator = (Wstring const & string);   // 0x759570
+    char * get() const;                           // 0x75a030 (Buffer or NullString)
+    char * text() const;                             // 0x75a070 (same code as 0x75a030)
+    unsigned length() const;                                // 0x75a0e0
+    void toLower();                                            // 0x75a760
     char * Buffer;
 };
 
 // Simple owned wide string, one pointer (library code near 0x75b2f0; provisional name).
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass(WideStringClass const & string);            // 0x75b350
-    ~WideStringClass();                                         // 0x75b390
+    WideWstring(WideWstring const & string);            // 0x75b350
+    ~WideWstring();                                         // 0x75b390
     wchar_t * Buffer;
 };
 
@@ -134,7 +134,7 @@ extern bool MapSelectFlag;                  // 0xa567f8 (.bss), cleared by MapSe
 
 // Fastcall helper that prepares a stage text for the given font and width (0x5ab580; provisional).
 class MSFont;
-void Format_Stage_Text(WideStringClass & text, MSFont * font, int width);
+void Format_Stage_Text(WideWstring & text, MSFont * font, int width);
 
 // RTTI .?AVMSFont@@, vtable 0x79208c (5 slots), size 0x20.
 class MSFont {
@@ -159,17 +159,17 @@ public:
 // One follow-up choice of a stage (RTTI name from DynamicVectorClass<MapSelection *>).
 class MapSelection {
 public:
-    CharStringClass Stage;                  // +0x00, name of the target stage
+    Wstring Stage;                  // +0x00, name of the target stage
 };
 
 // One campaign stage (RTTI name from DynamicVectorClass<MapStage *>). Layout partial.
 class MapStage {
 public:
-    CharStringClass Name;                   // +0x00
-    CharStringClass Scenario;               // +0x04
-    CharStringClass Field08;                // +0x08, non-empty: select automatically (meaning provisional)
+    Wstring Name;                   // +0x00
+    Wstring Scenario;               // +0x04
+    Wstring Field08;                // +0x08, non-empty: select automatically (meaning provisional)
     int Unknown0C;
-    WideStringClass Description;            // +0x10
+    WideWstring Description;            // +0x10
     char Unknown14[0x54 - 0x14];
     DynamicVectorClass<MapSelection *> Selections;   // +0x54
 };
@@ -179,13 +179,13 @@ class MapChoiceClass {
 public:
     MapChoiceClass();                                           // 0x5acaf0
     ~MapChoiceClass();                                          // 0x5acb80
-    bool Init(CharStringClass const & side);                    // 0x5acc10
+    bool Init(Wstring const & side);                    // 0x5acc10
     void Clear();                                               // 0x5ad310
-    MapStage * Find_Stage(CharStringClass const & name);        // 0x5ad3d0, by MapStage::Name
-    MapStage * Find_Scenario(CharStringClass const & scenario); // 0x5ad480, by MapStage::Scenario
+    MapStage * Find_Stage(Wstring const & name);        // 0x5ad3d0, by MapStage::Name
+    MapStage * Find_Scenario(Wstring const & scenario); // 0x5ad480, by MapStage::Scenario
     MapStage * Get_Stage(unsigned short index);                 // 0x5ad530
     int Stage_Index(MapStage * stage);                          // 0x5ad550
-    MSSfxEntry * Find_Sfx(CharStringClass const & name);        // 0x5ad560
+    MSSfxEntry * Find_Sfx(Wstring const & name);        // 0x5ad560
     TRect<int> Get_Rect() const { return Rect; }
 
     DynamicVectorClass<MapStage *> Stages;  // +0x00
@@ -211,13 +211,13 @@ public:
     MapSelect() {}
     virtual void Virtual_02();                      // slot 2: 0x58cac0
 
-    bool Select_Scenario(ScenarioClass * scen, CharStringClass const & scenario);
+    bool Select_Scenario(ScenarioClass * scen, Wstring const & scenario);
     bool Run(ScenarioClass * scen);
     bool Init(ScenarioClass * scen);
     void Cleanup();
     int Unknown_58CAF0(int value);
-    void Play_Sound(CharStringClass const & name);
-    void Queue_Sound(CharStringClass const & name, long delay);
+    void Play_Sound(Wstring const & name);
+    void Queue_Sound(Wstring const & name, long delay);
     void Unknown_58CB70(int value);
     void Unknown_58CB80(int value);
 
@@ -226,7 +226,7 @@ public:
     MSAnim * Anim2;                                 // +0xb0
     MSFont * Font;                                  // +0xb4
     TRect<int> Rect;                                // +0xb8
-    CharStringClass SoundName;                      // +0xc8
+    Wstring SoundName;                      // +0xc8
     CDTimerClass<SystemTimerClass> SoundTimer;      // +0xcc
     int FieldD8;                                    // +0xd8
 };
@@ -238,7 +238,7 @@ char const * Map_Selection(ScenarioClass * scen)
 {
     if (!MapSelect().Run(scen)) {
 #line 134 "C:\\RA2\\MapSel.CPP"
-        WWMessageBox().Process(Fetch_String("MSG:UnableMapSelect", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+        WWMessageBox().Process(StringTable::LoadString("MSG:UnableMapSelect", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
         return NULL;
     }
     Debug_Printf("MapSelect: Scenario - %s, Stage - %ld\n", scen->ScenarioName, scen->Stage);
@@ -250,18 +250,18 @@ char const * Map_Selection(ScenarioClass * scen, char const * scenario)
 {
     bool failed;
     {
-        CharStringClass name(scenario);
+        Wstring name(scenario);
         failed = !MapSelect().Select_Scenario(scen, name);
     }
     if (failed) {
 #line 152 "C:\\RA2\\MapSel.CPP"
-        WWMessageBox().Process(Fetch_String("MSG:UnableMapSelect", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+        WWMessageBox().Process(StringTable::LoadString("MSG:UnableMapSelect", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
         return NULL;
     }
     return scenario;
 }
 
-bool MapSelect::Select_Scenario(ScenarioClass * scen, CharStringClass const & scenario)
+bool MapSelect::Select_Scenario(ScenarioClass * scen, Wstring const & scenario)
 {
     if (scen == NULL || scenario == NULL) {
         return false;
@@ -292,12 +292,12 @@ bool MapSelect::Select_Scenario(ScenarioClass * scen, CharStringClass const & sc
         MapSelection * selection = stage->Selections[index];
         if (selection != NULL) {
             MapStage * next = Choices.Find_Stage(selection->Stage);
-            CharStringClass name = next->Scenario;
-            name.To_Lower();
-            CharStringClass wanted = scenario;
-            wanted.To_Lower();
+            Wstring name = next->Scenario;
+            name.toLower();
+            Wstring wanted = scenario;
+            wanted.toLower();
             if (next != NULL && name == wanted) {
-                scen->Set_Scenario_Name(next->Scenario);
+                scen->Set_Scenario_Name(next->Scenario.text());
                 scen->Stage = Choices.Stage_Index(next);
                 break;
             }
@@ -318,13 +318,13 @@ bool MapSelect::Run(ScenarioClass * scen)
     Debug_Printf("MapSelect: Stage: %s\n", stage->Name);
     if (stage->Field08 != NULL) {
         Theme.Play_Song(Theme.From_Name("LOADING"));
-        char const * selected = stage->Selections[0]->Stage;
+        char const * selected = stage->Selections[0]->Stage.text();
         if (selected != NULL) {
             Debug_Printf("Selected %s\n", selected);
             MapStage * next = Choices.Find_Stage(selected);
-            CharStringClass name = next->Scenario;
-            if (name.Get_Length()) {
-                scen->Set_Scenario_Name(name.Peek_Buffer());
+            Wstring name = next->Scenario;
+            if (name.length()) {
+                scen->Set_Scenario_Name(name.get());
                 scen->Stage = Choices.Stage_Index(next);
             }
         }
@@ -379,7 +379,7 @@ bool MapSelect::Init(ScenarioClass * scen)
 
     int index = 0;
     do {
-        WideStringClass text = stage->Description;
+        WideWstring text = stage->Description;
         Format_Stage_Text(text, Font, Rect.Width);
         stage = Choices.Get_Stage(++index);
     } while (stage != NULL);
@@ -418,7 +418,7 @@ int MapSelect::Unknown_58CAF0(int)
     return 0;
 }
 
-void MapSelect::Play_Sound(CharStringClass const & name)
+void MapSelect::Play_Sound(Wstring const & name)
 {
     if (name != NULL) {
         MSSfxEntry * sfx = Choices.Find_Sfx(name);
@@ -428,7 +428,7 @@ void MapSelect::Play_Sound(CharStringClass const & name)
     }
 }
 
-void MapSelect::Queue_Sound(CharStringClass const & name, long delay)
+void MapSelect::Queue_Sound(Wstring const & name, long delay)
 {
     SoundName = name;
     SoundTimer = delay;

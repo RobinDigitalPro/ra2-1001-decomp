@@ -23,8 +23,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -43,8 +43,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);
     virtual void Close();
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];             // +0x04, layout not reconstructed
@@ -128,6 +128,9 @@ public:
 
     INIClass() : Unknown34(0) {}
     virtual ~INIClass();                // 0x50ad20
+    INISection * Find_Section(char const * section) const;                        // 0x50be00
+    INIEntry * Find_Entry(char const * section, char const * entry) const;        // 0x50c0f0
+    int Get_String(char const * section, char const * entry, char const * defvalue, char * buffer, int size) const;
 private:
     List<INISection *> SectionList;                 // +0x04
     IndexClass<int, INISection *> SectionIndex;     // +0x20
@@ -140,15 +143,12 @@ public:
 
     // The existing CCINI.H names 0x50be00 "Is_Present(char const *)". This TU shows that it is
     // the section lookup behind an inline two-argument Is_Present; 0x50c0f0 is the entry lookup.
-    INISection * Find_Section(char const * section);                        // 0x50be00
-    INIEntry * Find_Entry(char const * section, char const * entry);        // 0x50c0f0
     bool Is_Present(char const * section, char const * entry = NULL)
     {
         if (entry == NULL) return Find_Section(section) != NULL;
         return Find_Entry(section, entry) != NULL;
     }
     int Load(FileClass & file, bool withdigest, bool merge);                // 0x4692d0
-    int Get_String(char const * section, char const * entry, char const * defvalue, char * buffer, int size);
 private:
     bool IsDigestPresent;               // +0x38
     unsigned char Digest[20];           // +0x39
@@ -184,7 +184,7 @@ extern bool Flag_A28944;                // 0xa28944, saved/cleared/restored here
 extern bool Flag_A28984;                // 0xa28984, set while the briefing is shown; meaning unknown
 extern char EmptyString[];              // 0x8248a4 (BSS), shared default string
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
 namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
 namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
@@ -224,10 +224,10 @@ void Restate_Mission(ScenarioClass * scenario)
             char buffer[256];
             ini.Get_String(section, BriefingEntryName, EmptyString, buffer, sizeof(buffer));
 #line 135 "C:\\RA2\\Restate.cpp"
-            BriefingText = Fetch_String(buffer, NULL, __FILE__, __LINE__);
+            BriefingText = StringTable::LoadString(buffer, NULL, __FILE__, __LINE__);
         } else {
 #line 138
-            BriefingText = Fetch_String("Brief:Error", NULL, __FILE__, __LINE__);
+            BriefingText = StringTable::LoadString("Brief:Error", NULL, __FILE__, __LINE__);
         }
 
         HWND dialog = OwnerDraw::Begin_Dialog(IDD_BRIEFING, Restate_Dialog_Proc, 0);

@@ -25559,5 +25559,535 @@
   "evidence": "function_start",
   "note": "m85 name of the claimed src/ra2/Power.CPP PowerClass::Set_Tool_Tips 0x214d10 (vtable slot 34); called by SidebarClass::Reposition_Sidebar; name to be settled in the end-phase name unification (agent link1)",
   "source": "alias_power.claims.json"
+ },
+ "??0WideWstring@@QAE@PBG@Z": {
+  "address": "0x75b300",
+  "evidence": "function_start",
+  "note": "wide string ctor from wchar_t const* (provisional class name) (link2 2026-11-30: name of ??0WideStringClass@@QAE@PBG@Z)",
+  "source": "WDTProps.claims.json"
+ },
+ "??0Wstring@@QAE@PBD@Z": {
+  "address": "0x759260",
+  "evidence": "function_start",
+  "note": "narrow string ctor from char const* (provisional class name) (link2 2026-11-30: name of ??0CharStringClass@@QAE@PBD@Z)",
+  "source": "WDTProps.claims.json"
+ },
+ "??0MultiplayerTeam@@QAE@ABVWideWstring@@H@Z": {
+  "address": "0x5b63b0",
+  "evidence": "function_start",
+  "note": "copies name to +4 via 0x75b350, id to +8, vtable 0x7922e4 (RTTI MultiplayerTeam) (link2 2026-11-30: name of ??0MultiplayerTeam@@QAE@ABVWideStringClass@@H@Z)",
+  "source": "MPObserver.claims.json"
+ },
+ "?Wstring_FromInt@@YI?AVWstring@@H@Z": {
+  "address": "0x75aec0",
+  "evidence": "function_start",
+  "note": "__fastcall, sprintf %d into a new narrow string; provisional name (link2 2026-11-30: name of ?Int_To_String@@YI?AVCharStringClass@@H@Z)",
+  "source": "WDTGameOptions.claims.json"
+ },
+ "??H@YI?AVWstring@@ABV0@0@Z": {
+  "address": "0x75b110",
+  "evidence": "function_start",
+  "note": "__fastcall concatenation of two narrow strings; provisional (link2 2026-11-30: name of ??H@YI?AVCharStringClass@@ABV0@0@Z)",
+  "source": "WDTGameOptions.claims.json"
+ },
+ "?length@WideWstring@@QBEIXZ": {
+  "address": "0x75bde0",
+  "evidence": "function_start",
+  "note": "wcslen, 0 for a null buffer; provisional name (link2 2026-11-30: name of ?Get_Length@WideStringClass@@QBEIXZ)",
+  "source": "WDTGameOptions.claims.json"
+ },
+ "??H@YI?AVWideWstring@@ABV0@0@Z": {
+  "address": "0x75cda0",
+  "evidence": "function_start",
+  "note": "__fastcall concatenation of two wide strings; provisional (link2 2026-11-30: name of ??H@YI?AVWideStringClass@@ABV0@0@Z)",
+  "source": "WDTGameOptions.claims.json"
+ },
+ "??HWideWstring@@QBE?AV0@PBG@Z": {
+  "address": "0x75b810",
+  "evidence": "function_start",
+  "note": "member concatenation with wchar_t const*; provisional (link2 2026-11-30: name of ??HWideStringClass@@QBE?AV0@PBG@Z)",
+  "source": "WDTGameOptions.claims.json"
+ },
+ "??0Wstring@@QAE@ABV0@@Z": {
+  "address": "0x7592c0",
+  "evidence": "function_start",
+  "note": "narrow string copy ctor (link2 2026-11-30: name of ??0CharStringClass@@QAE@ABV0@@Z)",
+  "source": "WDTGameOptions.claims.json"
+ },
+ "?length@Wstring@@QBEIXZ": {
+  "address": "0x75a0e0",
+  "evidence": "function_start",
+  "note": "strlen, 0 for a null buffer; provisional name (link2 2026-11-30: name of ?Get_Length@CharStringClass@@QBEIXZ)",
+  "source": "WDTGameOptions.claims.json"
+ },
+ "??0WideWstring@@QAE@ABV0@@Z": {
+  "address": "0x75b350",
+  "evidence": "function_start",
+  "note": "wide string copy ctor (link2 2026-11-30: name of ??0WideStringClass@@QAE@ABV0@@Z)",
+  "source": "WDTGameOptions.claims.json"
+ },
+ "??4Wstring@@QAEAAV0@ABV0@@Z": {
+  "address": "0x759570",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??4CharStringClass@@QAEAAV0@ABV0@@Z)",
+  "source": "WDTTerr.claims.json"
+ },
+ "??HWstring@@QBE?AV0@PBD@Z": {
+  "address": "0x7599d0",
+  "evidence": "function_start",
+  "note": "string + const char* (link2 2026-11-30: name of ??HCharStringClass@@QBE?AV0@PBD@Z)",
+  "source": "WDTTerr.claims.json"
+ },
+ "?Wstring_FromInt@@YI?AVWstring@@HH@Z": {
+  "address": "0x75af50",
+  "evidence": "function_start",
+  "note": "fastcall (value, width), zero-padded (link2 2026-11-30: name of ?Int_To_String@@YI?AVCharStringClass@@HH@Z)",
+  "source": "WDTTerr.claims.json"
+ },
+ "??H@YI?AVWstring@@PBDABV0@@Z": {
+  "address": "0x75aff0",
+  "evidence": "function_start",
+  "note": "fastcall const char* + string (link2 2026-11-30: name of ??H@YI?AVCharStringClass@@PBDABV0@@Z)",
+  "source": "WDTTerr.claims.json"
+ },
+ "??4WideWstring@@QAEAAV0@PBG@Z": {
+  "address": "0x75b4b0",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??4WideStringClass@@QAEAAV0@PBG@Z)",
+  "source": "WDTTerr.claims.json"
+ },
+ "?Get_Point@INIClass@@QBE?AUPoint2D@@ABVWstring@@0ABU2@@Z": {
+  "address": "0x50ec50",
+  "evidence": "function_start",
+  "note": "class and name provisional (link2 2026-11-30: name of ?Get_Point@INIClass@@QBE?AUPoint2D@@ABVCharStringClass@@0ABU2@@Z)",
+  "source": "WDTTerr.claims.json"
+ },
+ "??0MSOverlayAnim@@QAE@ABVWstring@@HHPAXHPAV?$DynamicVectorClass@PAVMSAnim@@@@_NH3@Z": {
+  "address": "0x5a9f50",
+  "evidence": "function_start",
+  "note": "final vptr 0x791d88 (MSOverlayAnim), size 0x4c; parameter meanings provisional (link2 2026-11-30: name of ??0MSOverlayAnim@@QAE@ABVCharStringClass@@HHPAXHPAV?$DynamicVectorClass@PAVMSAnim@@@@_NH3@Z)",
+  "source": "WDTTerr.claims.json"
+ },
+ "??0Territory@WorldDominationTour@@QAE@HAAVINIClass@@ABVWstring@@11@Z": {
+  "address": "0x7257a0",
+  "evidence": "function_start",
+  "note": "Territory constructor (bytes still open) (link2 2026-11-30: name of ??0Territory@WorldDominationTour@@QAE@HAAVINIClass@@ABVCharStringClass@@11@Z)"
+ },
+ "??8Wstring@@QBE_NPBD@Z": {
+  "address": "0x759340",
+  "evidence": "function_start",
+  "note": "true when both null; name provisional (link2 2026-11-30: name of ??8CharStringClass@@QBE_NPBD@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "??8Wstring@@QBE_NABV0@@Z": {
+  "address": "0x7593b0",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??8CharStringClass@@QBE_NABV0@@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "??9Wstring@@QBE_NPBD@Z": {
+  "address": "0x759420",
+  "evidence": "function_start",
+  "note": "false when both null (link2 2026-11-30: name of ??9CharStringClass@@QBE_NPBD@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "??4Wstring@@QAEAAV0@PBD@Z": {
+  "address": "0x759500",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??4CharStringClass@@QAEAAV0@PBD@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "?toLower@Wstring@@QAEXXZ": {
+  "address": "0x75a760",
+  "evidence": "function_start",
+  "note": "lower-cases A..Z in place; provisional (link2 2026-11-30: name of ?To_Lower@CharStringClass@@QAEXXZ)",
+  "source": "MapSel.claims.json"
+ },
+ "?Init@MapChoiceClass@@QAE_NABVWstring@@@Z": {
+  "address": "0x5acc10",
+  "evidence": "function_start",
+  "note": "argument is the side ID (link2 2026-11-30: name of ?Init@MapChoiceClass@@QAE_NABVCharStringClass@@@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "?Find_Stage@MapChoiceClass@@QAEPAVMapStage@@ABVWstring@@@Z": {
+  "address": "0x5ad3d0",
+  "evidence": "function_start",
+  "note": "case-insensitive compare with MapStage+0 (link2 2026-11-30: name of ?Find_Stage@MapChoiceClass@@QAEPAVMapStage@@ABVCharStringClass@@@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "?Find_Scenario@MapChoiceClass@@QAEPAVMapStage@@ABVWstring@@@Z": {
+  "address": "0x5ad480",
+  "evidence": "function_start",
+  "note": "case-insensitive compare with MapStage+4 (link2 2026-11-30: name of ?Find_Scenario@MapChoiceClass@@QAEPAVMapStage@@ABVCharStringClass@@@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "?Find_Sfx@MapChoiceClass@@QAEPAVMSSfxEntry@@ABVWstring@@@Z": {
+  "address": "0x5ad560",
+  "evidence": "aligned_start",
+  "note": "searches DynamicVectorClass<MSSfxEntry*> at +0x44 (link2 2026-11-30: name of ?Find_Sfx@MapChoiceClass@@QAEPAVMSSfxEntry@@ABVCharStringClass@@@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "?Format_Stage_Text@@YIXAAVWideWstring@@PAVMSFont@@H@Z": {
+  "address": "0x5ab580",
+  "evidence": "function_start",
+  "note": "__fastcall (text, font, width), ret 4; meaning provisional (link2 2026-11-30: name of ?Format_Stage_Text@@YIXAAVWideStringClass@@PAVMSFont@@H@Z)",
+  "source": "MapSel.claims.json"
+ },
+ "??4WideWstring@@QAEAAV0@ABV0@@Z": {
+  "address": "0x75b510",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??4WideStringClass@@QAEAAV0@ABV0@@Z)",
+  "source": "WorldDom.claims.json"
+ },
+ "?CampaignName@WorldDominationTour@@3VWstring@@A": {
+  "address": "0xb0e5f0",
+  "evidence": "data",
+  "note": "global CharStringClass (operator= 0x359570 and Get_Length 0x35a0e0 are called on it elsewhere); name provisional (link2 2026-11-30: name of ?CampaignName@WorldDominationTour@@3VCharStringClass@@A)",
+  "source": "WorldDom.claims.json"
+ },
+ "?Create@Campaign@WorldDominationTour@@SI?AV?$rc_ptr@VCampaign@WorldDominationTour@@@@ABVWstring@@ABV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@Z": {
+  "address": "0x71aaa0",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Create@Campaign@WorldDominationTour@@SI?AV?$rc_ptr@VCampaign@WorldDominationTour@@@@ABVCharStringClass@@ABV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@Z)",
+  "source": "WorldDom.claims.json"
+ },
+ "?Load@GraphicMenu@@SIPAV1@ABVWstring@@0@Z": {
+  "address": "0x4dd8f0",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Load@GraphicMenu@@SIPAV1@ABVCharStringClass@@0@Z)",
+  "source": "WorldDom.claims.json"
+ },
+ "_?$S40@?1??Side_Code@WorldDominationTour@@YIABVWstring@@H@Z@4EA": {
+  "address": "0xb10168",
+  "evidence": "data",
+  "note": "(link2 2026-11-30: name of _?$S40@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4EA)",
+  "source": "WorldDom.claims.json"
+ },
+ "_?$S45@?1??Region_Code@WorldDominationTour@@YIABVWstring@@H@Z@4EA": {
+  "address": "0xb10190",
+  "evidence": "data",
+  "note": "(link2 2026-11-30: name of _?$S45@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4EA)",
+  "source": "WorldDom.claims.json"
+ },
+ "_?all@?1??Side_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
+  "address": "0xb101b8",
+  "evidence": "data",
+  "note": "(link2 2026-11-30: name of _?all@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
+  "source": "WorldDom.claims.json"
+ },
+ "_?as@?1??Region_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
+  "address": "0xb101cc",
+  "evidence": "data",
+  "note": "(link2 2026-11-30: name of _?as@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
+  "source": "WorldDom.claims.json"
+ },
+ "_?dis@?1??Side_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
+  "address": "0xb101d0",
+  "evidence": "data",
+  "note": "(link2 2026-11-30: name of _?dis@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
+  "source": "WorldDom.claims.json"
+ },
+ "_?eu@?1??Region_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
+  "address": "0xb1017c",
+  "evidence": "data",
+  "note": "(link2 2026-11-30: name of _?eu@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
+  "source": "WorldDom.claims.json"
+ },
+ "_?na@?1??Region_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
+  "address": "0xb10178",
+  "evidence": "data",
+  "note": "(link2 2026-11-30: name of _?na@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
+  "source": "WorldDom.claims.json"
+ },
+ "_?sov@?1??Side_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
+  "address": "0xb101e0",
+  "evidence": "data",
+  "note": "(link2 2026-11-30: name of _?sov@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
+  "source": "WorldDom.claims.json"
+ },
+ "_?unknown@?4??Region_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
+  "address": "0xb1016c",
+  "evidence": "data",
+  "note": "(link2 2026-11-30: name of _?unknown@?4??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
+  "source": "WorldDom.claims.json"
+ },
+ "_?unknown@?4??Side_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
+  "address": "0xb101a0",
+  "evidence": "data",
+  "note": "(link2 2026-11-30: name of _?unknown@?4??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
+  "source": "WorldDom.claims.json"
+ },
+ "?set@WideWstring@@QAEGPBG@Z": {
+  "address": "0x75c230",
+  "evidence": "function_start",
+  "note": "replace text, returns 1 in ax; name provisional (link2 2026-11-30: name of ?Set@WideStringClass@@QAEGPBG@Z)",
+  "source": "PhoneEd.claims.json"
+ },
+ "?Put_Int@INIClass@@QAE_NABVWstring@@0HH@Z": {
+  "address": "0x50cbb0",
+  "evidence": "function_start",
+  "note": "CharStringClass wrapper of 0x50cb30 (link2 2026-11-30: name of ?Put_Int@INIClass@@QAE_NABVCharStringClass@@0HH@Z)",
+  "source": "WOLPersonaInformation.claims.json"
+ },
+ "?Get_Int@INIClass@@QAEHABVWstring@@0H@Z": {
+  "address": "0x50ce20",
+  "evidence": "function_start",
+  "note": "CharStringClass wrapper of 0x50cc40 (link2 2026-11-30: name of ?Get_Int@INIClass@@QAEHABVCharStringClass@@0H@Z)",
+  "source": "WOLPersonaInformation.claims.json"
+ },
+ "?Put_String@INIClass@@QAEHABVWstring@@00@Z": {
+  "address": "0x50ddc0",
+  "evidence": "function_start",
+  "note": "CharStringClass wrapper of 0x50da40 (link2 2026-11-30: name of ?Put_String@INIClass@@QAEHABVCharStringClass@@00@Z)",
+  "source": "WOLPersonaInformation.claims.json"
+ },
+ "?Get_String@INIClass@@QAEHABVWstring@@00AAV2@@Z": {
+  "address": "0x50df90",
+  "evidence": "function_start",
+  "note": "(section, entry, default, buffer), returns length (link2 2026-11-30: name of ?Get_String@INIClass@@QAEHABVCharStringClass@@00AAV2@@Z)",
+  "source": "WOLPersonaInformation.claims.json"
+ },
+ "?Put_Bool@INIClass@@QAE_NABVWstring@@0_N@Z": {
+  "address": "0x50e810",
+  "evidence": "function_start",
+  "note": "CharStringClass wrapper (link2 2026-11-30: name of ?Put_Bool@INIClass@@QAE_NABVCharStringClass@@0_N@Z)",
+  "source": "WOLPersonaInformation.claims.json"
+ },
+ "?DefaultPersonaName@@3VWstring@@A": {
+  "address": "0xb0de90",
+  "evidence": "data",
+  "note": "\"_Default_\", defined here (initializer 0x32d200) (link2 2026-11-30: name of ?DefaultPersonaName@@3VCharStringClass@@A)",
+  "source": "WOLPersonaInformation.claims.json"
+ },
+ "?Wstring_ToWide@@YI?AVWideWstring@@ABVWstring@@@Z": {
+  "address": "0x75cb00",
+  "evidence": "function_start",
+  "note": "fastcall narrow-to-wide conversion returning a new WideStringClass; name provisional (used by unmatched 0x32e730) (link2 2026-11-30: name of ?To_WideString@@YI?AVWideStringClass@@ABVCharStringClass@@@Z)",
+  "source": "WOLPersonaInformation.claims.json"
+ },
+ "?WideWstring_FromInt@@YI?AVWideWstring@@H@Z": {
+  "address": "0x75ca00",
+  "evidence": "function_start",
+  "note": "fastcall swprintf \"%d\" into a new WideStringClass; name provisional (used by unmatched 0x32e730) (link2 2026-11-30: name of ?Int_To_WideString@@YI?AVWideStringClass@@H@Z)",
+  "source": "WOLPersonaInformation.claims.json"
+ },
+ "??YWideWstring@@QAEAAV0@PBG@Z": {
+  "address": "0x75b710",
+  "evidence": "function_start",
+  "note": "operator+=(wchar_t const*) (link2 2026-11-30: name of ??YWideStringClass@@QAEAAV0@PBG@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "??YWideWstring@@QAEAAV0@ABV0@@Z": {
+  "address": "0x75b790",
+  "evidence": "function_start",
+  "note": "operator+=(WideStringClass const&) (link2 2026-11-30: name of ??YWideStringClass@@QAEAAV0@ABV0@@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "??HWideWstring@@QBE?AV0@ABV0@@Z": {
+  "address": "0x75b8e0",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??HWideStringClass@@QBE?AV0@ABV0@@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "?Int_To_WideString_Width@@YI?AVWideWstring@@HH@Z": {
+  "address": "0x75ca70",
+  "evidence": "function_start",
+  "note": "fastcall (value, width); name provisional (link2 2026-11-30: name of ?Int_To_WideString@@YI?AVWideStringClass@@HH@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "??H@YI?AVWideWstring@@PBGABV0@@Z": {
+  "address": "0x75ccc0",
+  "evidence": "function_start",
+  "note": "fastcall wchar_t const* + string (link2 2026-11-30: name of ??H@YI?AVWideStringClass@@PBGABV0@@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "?Entry_Count@INIClass@@QBEHABVWstring@@@Z": {
+  "address": "0x50c020",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Entry_Count@INIClass@@QBEHABVCharStringClass@@@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "?Get_Entry@INIClass@@QBE?AVWstring@@ABV2@H@Z": {
+  "address": "0x50c320",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Get_Entry@INIClass@@QBE?AVCharStringClass@@ABV2@H@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "?Get_Int@INIClass@@QBEHABVWstring@@0H@Z": {
+  "address": "0x50ce20",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Get_Int@INIClass@@QBEHABVCharStringClass@@0H@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "?Get_String@INIClass@@QBEHABVWstring@@00AAV2@@Z": {
+  "address": "0x50df90",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Get_String@INIClass@@QBEHABVCharStringClass@@00AAV2@@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "??0MSShapeName@@QAE@ABVWstring@@@Z": {
+  "address": "0x5ae0a0",
+  "evidence": "function_start",
+  "note": "class name unknown (size 0x10) (link2 2026-11-30: name of ??0MSShapeName@@QAE@ABVCharStringClass@@@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "?Load_Palette@@YIPAVMSPalette@@ABVWstring@@@Z": {
+  "address": "0x5a9140",
+  "evidence": "function_start",
+  "note": "fastcall; name provisional (link2 2026-11-30: name of ?Load_Palette@@YIPAVMSPalette@@ABVCharStringClass@@@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "??0MSShapeAnim@@QAE@ABVWstring@@HHPAVMSPalette@@HHH@Z": {
+  "address": "0x5a9280",
+  "evidence": "function_start",
+  "note": "vptr 0x791d38 (link2 2026-11-30: name of ??0MSShapeAnim@@QAE@ABVCharStringClass@@HHPAVMSPalette@@HHH@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "??0MSFadeAnim@@QAE@ABVWstring@@HHPAVMSPalette@@HHPAV?$DynamicVectorClass@PAVMSAnim@@@@@Z": {
+  "address": "0x5a9990",
+  "evidence": "function_start",
+  "note": "size 0x48 (link2 2026-11-30: name of ??0MSFadeAnim@@QAE@ABVCharStringClass@@HHPAVMSPalette@@HHPAV?$DynamicVectorClass@PAVMSAnim@@@@@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "??0MSBitPrintAnim@@QAE@ABVWideWstring@@ABURectangleStruct@@_N@Z": {
+  "address": "0x5ab060",
+  "evidence": "function_start",
+  "note": "vptr 0x791e00, size 0x34 (link2 2026-11-30: name of ??0MSBitPrintAnim@@QAE@ABVWideStringClass@@ABURectangleStruct@@_N@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "??0MSSfxEntry@@QAE@ABVWstring@@0@Z": {
+  "address": "0x5ae190",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??0MSSfxEntry@@QAE@ABVCharStringClass@@0@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "?Describe@Conflict@WorldDominationTour@@QBE?AVWideWstring@@XZ": {
+  "address": "0x71c520",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Describe@Conflict@WorldDominationTour@@QBE?AVWideStringClass@@XZ)",
+  "source": "WDTSel.claims.json"
+ },
+ "?Load@Voices@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z": {
+  "address": "0x726360",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Load@Voices@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "?Set_Title@Selection@WorldDominationTour@@QAEXABVWideWstring@@H@Z": {
+  "address": "0x724890",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check (link2 2026-11-30: name of ?Set_Title@Selection@WorldDominationTour@@QAEXABVWideStringClass@@H@Z)"
+ },
+ "?Chat_Edit_Text@@YI?AVWideWstring@@PAUHWND__@@@Z": {
+  "address": "0x5c5850",
+  "evidence": "function_start",
+  "note": "returns WideStringClass by value (result discarded); name provisional (link2 2026-11-30: name of ?Chat_Edit_Text@@YI?AVWideStringClass@@PAUHWND__@@@Z)",
+  "source": "netdlg2.claims.json"
+ },
+ "??0MultiplayerBattle@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z": {
+  "address": "0x59f0f0",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??0MultiplayerBattle@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z)",
+  "source": "Multiplayer.claims.json"
+ },
+ "??0MultiplayerSiege@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z": {
+  "address": "0x5a8180",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??0MultiplayerSiege@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z)",
+  "source": "Multiplayer.claims.json"
+ },
+ "??0UnholyAlliance@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z": {
+  "address": "0x5a8f10",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??0UnholyAlliance@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z)",
+  "source": "Multiplayer.claims.json"
+ },
+ "??0FreeForAll@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z": {
+  "address": "0x5a3c60",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??0FreeForAll@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z)",
+  "source": "Multiplayer.claims.json"
+ },
+ "??0MPCooperative@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z": {
+  "address": "0x59f720",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ??0MPCooperative@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z)",
+  "source": "Multiplayer.claims.json"
+ },
+ "?Is_Game_Mode_Allowed@MultiMission@@QBE_NABVWstring@@@Z": {
+  "address": "0x668390",
+  "evidence": "function_start",
+  "note": "provisional name (link2 2026-11-30: name of ?Is_Game_Mode_Allowed@MultiMission@@QBE_NABVCharStringClass@@@Z)",
+  "source": "Multiplayer.claims.json"
+ },
+ "?trimLeading@Wstring@@QAEXABV1@@Z": {
+  "address": "0x759e00",
+  "evidence": "function_start",
+  "note": "provisional name (link2 2026-11-30: name of ?Trim_Left@CharStringClass@@QAEXABV1@@Z)",
+  "source": "Multiplayer.claims.json"
+ },
+ "?trimTrailing@Wstring@@QAEXABV1@@Z": {
+  "address": "0x759e60",
+  "evidence": "function_start",
+  "note": "provisional name (link2 2026-11-30: name of ?Trim_Right@CharStringClass@@QAEXABV1@@Z)",
+  "source": "Multiplayer.claims.json"
+ },
+ "?getToken@Wstring@@QBEHHPBDAAV1@@Z": {
+  "address": "0x75ab40",
+  "evidence": "function_start",
+  "note": "provisional name (link2 2026-11-30: name of ?Get_Token@CharStringClass@@QBEHHPBDAAV1@@Z)",
+  "source": "Multiplayer.claims.json"
+ },
+ "?toInt@Wstring@@QBEHXZ": {
+  "address": "0x75aeb0",
+  "evidence": "function_start",
+  "note": "provisional name (link2 2026-11-30: name of ?As_Int@CharStringClass@@QBEHXZ)",
+  "source": "Multiplayer.claims.json"
+ },
+ "?Read_Game_Modes@MultiplayerGameMode@@SIXABVWstring@@ABVInitializerBase@1@@Z": {
+  "address": "0x5b4d20",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check (link2 2026-11-30: name of ?Read_Game_Modes@MultiplayerGameMode@@SIXABVCharStringClass@@ABVInitializerBase@1@@Z)"
+ },
+ "?List_Get_Text@@YIXPAUHWND__@@HAAVWideWstring@@@Z": {
+  "address": "0x5f8bb0",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?List_Get_Text@@YIXPAUHWND__@@HAAVWideStringClass@@@Z)",
+  "source": "netshare.claims.json"
+ },
+ "?Window_Get_Text@@YIXPAUHWND__@@AAVWideWstring@@@Z": {
+  "address": "0x5f8af0",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Window_Get_Text@@YIXPAUHWND__@@AAVWideStringClass@@@Z)",
+  "source": "netshare.claims.json"
+ },
+ "?Is_Narrow@WideWstring@@QBE_NXZ": {
+  "address": "0x75c9c0",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Is_ANSI@WideStringClass@@QBE_NXZ)",
+  "source": "netshare.claims.json"
+ },
+ "?Truncate@WideWstring@@QAEXI@Z": {
+  "address": "0x75c500",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Truncate@WideStringClass@@QAEXI@Z)",
+  "source": "netshare.claims.json"
+ },
+ "?Trim_Right@WideWstring@@QAEXABV1@@Z": {
+  "address": "0x75bb70",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?Trim_Right@WideStringClass@@QAEXABV1@@Z)",
+  "source": "netshare.claims.json"
+ },
+ "?Wstring_Narrow@@YI?AVWstring@@ABVWideWstring@@@Z": {
+  "address": "0x75cbc0",
+  "evidence": "function_start",
+  "note": "(link2 2026-11-30: name of ?To_CharString@@YI?AVCharStringClass@@ABVWideStringClass@@@Z)",
+  "source": "netshare.claims.json"
+ },
+ "?Load_Layout@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z": {
+  "address": "0x722a60",
+  "evidence": "function_start",
+  "note": "src/ra2 WDTSel.cpp name for the claimed ?Init_Target@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z at RVA 0x322a60 (m85 wdtsel.cpp; same address; call target of the matched Selection constructor, Claude agent wdt2 2026-11-28) (link2 2026-11-30: name of ?Load_Layout@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z)"
  }
 }

@@ -14,7 +14,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Call_Back();                         // 0x4821e0 (provisional; see CampScor.cpp)
 void Show_Surface(bool flag, Surface * surface, int value);     // 0x4e0320 (see MPScore.cpp)
 
@@ -341,8 +341,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -361,8 +361,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);
     virtual void Close();
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];             // +0x04, layout not reconstructed
@@ -497,7 +497,7 @@ static wchar_t const * Expand_Labels(char const * text)
                         in++;
                     }
 #line 284
-                    string = Fetch_String(name, NULL, __FILE__, __LINE__);
+                    string = StringTable::LoadString(name, NULL, __FILE__, __LINE__);
                 }
                 if (string) {
                     wcscpy(out, string);

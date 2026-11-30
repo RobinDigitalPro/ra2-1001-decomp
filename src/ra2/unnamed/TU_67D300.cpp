@@ -15,10 +15,13 @@ class HouseClass;
 class ObjectClass;
 
 // INI database; only the methods used here (see CCINI.H).
-class CCINIClass {
+class INIClass {
 public:
     bool Get_Bool(char const * section, char const * entry, bool defvalue) const;      // 0x50e860
     int Get_Int(char const * section, char const * entry, int defvalue) const;         // 0x50cc40
+};
+class CCINIClass : public INIClass {
+public:
 };
 
 // CRC accumulator (see CRC.H); adds the float overload 0x493d30.

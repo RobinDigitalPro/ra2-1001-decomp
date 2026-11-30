@@ -25,12 +25,12 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 void Speak(char const * name, int arg2 = -1, int arg3 = -1);  // 0x70a700 (see Super.CPP)
 int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names provisional, as in Options.CPP)
-char * To_Narrow(wchar_t const * string);       // 0x6eedc0
-wchar_t * To_Wide(char const * string);         // 0x6eee20
+char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0
+wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20
 extern char NullString[];                       // 0x8248a4 (.bss), shared empty string
 extern int Frame;                               // 0xa2896c, game frame counter
 
@@ -71,8 +71,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -93,8 +93,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);
     virtual void Close();
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];             // +0x04, layout not reconstructed
@@ -596,13 +596,13 @@ void BeaconManagerClass::Place(int owner, CoordStruct coord, int slot)
     if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH) {
         if (owner == PlayerPtr->ArrayIndex) {
 #line 810 "C:\\RA2\\Beacon.CPP"
-            SessionMessages.Add_Message(NULL, 0, Fetch_String("TXT_BEACON_HELP1", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, 0x4046, 225, false);
-            SessionMessages.Add_Message(NULL, 0, Fetch_String("TXT_BEACON_HELP2", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, 0x4046, 225, false);
+            SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP1", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, 0x4046, 225, false);
+            SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP2", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, 0x4046, 225, false);
             Speak("EVA_BeaconPlaced");
             Play_Sound(Rule->BeaconSound, 1.0f, 0x2000, 0);
             GlobalPacketType packet;
             packet.Command = NET_BEACON_PLACE;
-            strcpy(packet.Name, To_Narrow(SessionPlayers[0]->Name));
+            strcpy(packet.Name, Wide_To_Narrow(SessionPlayers[0]->Name));
             packet.Location.X = coord.X;
             packet.Location.Y = coord.Y;
             packet.Location.Z = coord.Z;
@@ -723,7 +723,7 @@ void BeaconManagerClass::Delete(int owner, int slot)
                     if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && house == PlayerPtr->ArrayIndex && local) {
                         GlobalPacketType packet;
                         packet.Command = NET_BEACON_DELETE;
-                        strcpy(packet.Name, To_Narrow(SessionPlayers[0]->Name));
+                        strcpy(packet.Name, Wide_To_Narrow(SessionPlayers[0]->Name));
                         packet.Location.A = house;
                         packet.Location.B = index;
                         for (int player = 1; player < SessionPlayers.ActiveCount; player++) {
@@ -754,11 +754,11 @@ void BeaconManagerClass::Set_Text(wchar_t const * text, int owner, int slot, boo
             if (local && beacon->Owner == PlayerPtr->ArrayIndex && send) {
                 GlobalPacketType packet;
                 packet.Command = NET_BEACON_TEXT;
-                strcpy(packet.Name, To_Narrow(SessionPlayers[0]->Name));
+                strcpy(packet.Name, Wide_To_Narrow(SessionPlayers[0]->Name));
                 if (text != NULL) {
                     wcsncpy(packet.Raw.Text, text, 128);
                 } else {
-                    wcscpy(packet.Raw.Text, To_Wide(NullString));
+                    wcscpy(packet.Raw.Text, Narrow_To_Wide(NullString));
                 }
                 packet.Raw.A = PlayerPtr->ArrayIndex;
                 packet.Raw.B = -1;

@@ -20,7 +20,7 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Windows_Message_Handler();                               // 0x5b29f0 (provisional)
 void Call_Back();                             // 0x4821e0 (provisional; see CampScor.cpp)
 void Func_514F50(int a, bool b);                // 0x514f50 (provisional, see CampScor.cpp)
@@ -71,8 +71,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -95,8 +95,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);     // 0x630420
     virtual void Close();                   // 0x6302f0
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];             // +0x04, layout not reconstructed
@@ -187,7 +187,7 @@ public:
     INIClass() : Unknown34(0) {}
     virtual ~INIClass();                // 0x50ad20
     int Load(FileClass & file, bool withdigest = false);    // 0x50b030 (name provisional)
-    int Get_String(char const * section, char const * entry, char const * defvalue, char * buffer, int size);   // 0x50ddf0
+    int Get_String(char const * section, char const * entry, char const * defvalue, char * buffer, int size) const;   // 0x50ddf0
 private:
     List<INISection *> SectionList;                 // +0x04
     IndexClass<int, INISection *> SectionIndex;     // +0x20
@@ -525,7 +525,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
         ObjectA5E540.Func_616960(100.0, 1, 0);
         ObjectA5E540.Func_616AE0("PROGBARM.SHP", 0, 0);
 #line 559
-        ObjectA5E540.Func_616B40(Point2DStruct(-1, -1), Fetch_String("GUI:Generating", NULL, __FILE__, __LINE__), 0, 1);
+        ObjectA5E540.Func_616B40(Point2DStruct(-1, -1), StringTable::LoadString("GUI:Generating", NULL, __FILE__, __LINE__), 0, 1);
         Func_514F50(0, true);
         ObjectA5E540.Func_617BE0();
         ObjectA5E540.Func_617D70(0, 0.0);

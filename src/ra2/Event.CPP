@@ -24,7 +24,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 bool Save_Game(char const * file_name, wchar_t const * description, bool flag);   // 0x64c540 (provisional)
 void Call_Back();                             // 0x4821e0 (provisional; see CampScor.cpp)
 

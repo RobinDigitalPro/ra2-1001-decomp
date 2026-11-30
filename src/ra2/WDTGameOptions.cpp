@@ -9,33 +9,33 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 #include <stddef.h>
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x2eeb60 (also in ABSTYPE.H)
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String) // 0x2eeb60 (also in ABSTYPE.H)
 
 // Simple owned narrow string, one pointer (library code near 0x359260; name provisional).
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass(char const * string);           // 0x359260
-    CharStringClass(CharStringClass const & string); // 0x3592c0
-    ~CharStringClass();                              // 0x359320
-    operator char * ();                              // 0x35a030 (identical code to the const version)
-    operator char const * () const;                  // 0x35a070
-    unsigned Get_Length() const;                     // 0x35a0e0
+    Wstring(char const * string);           // 0x359260
+    Wstring(Wstring const & string); // 0x3592c0
+    ~Wstring();                              // 0x359320
+    char * get() const;                              // 0x35a030 (identical code to the const version)
+    char * text() const;                  // 0x35a070
+    unsigned length() const;                     // 0x35a0e0
     char * Buffer;
 };
-CharStringClass operator + (CharStringClass const & left, CharStringClass const & right);   // 0x35b110
-CharStringClass Int_To_String(int value);            // 0x35aec0 (sprintf "%d")
+Wstring operator + (Wstring const & left, Wstring const & right);   // 0x35b110
+Wstring Wstring_FromInt(int value);            // 0x35aec0 (sprintf "%d")
 
 // Simple owned wide string, one pointer (library code near 0x35b300; name provisional).
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass(wchar_t const * string);           // 0x35b300
-    WideStringClass(WideStringClass const & string);   // 0x35b350
-    ~WideStringClass();                                 // 0x35b390
-    unsigned Get_Length() const;                        // 0x35bde0
-    WideStringClass operator + (wchar_t const * string) const;   // 0x35b810
+    WideWstring(wchar_t const * string);           // 0x35b300
+    WideWstring(WideWstring const & string);   // 0x35b350
+    ~WideWstring();                                 // 0x35b390
+    unsigned length() const;                        // 0x35bde0
+    WideWstring operator + (wchar_t const * string) const;   // 0x35b810
     wchar_t * Buffer;
 };
-WideStringClass operator + (WideStringClass const & left, WideStringClass const & right);   // 0x35cda0
+WideWstring operator + (WideWstring const & left, WideWstring const & right);   // 0x35cda0
 
 // RTTI .?AVReferenceCounted@@, vtable 0x793cd4.
 class ReferenceCounted {
@@ -93,7 +93,7 @@ public:
     GameOption(int mask) : Mask(mask) {}
     virtual ~GameOption();                                                    // 0x31d230 (deleting 0x31c9b0)
     virtual int Get_Status(rc_ptr<WDTTerritory> const & territory) const = 0;
-    virtual WideStringClass Describe(rc_ptr<WDTTerritory> const & territory, WideStringClass const & text) const = 0;
+    virtual WideWstring Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const = 0;
 
     bool Is_Fixed(rc_ptr<WDTTerritory> const & territory) const;              // 0x31d240
 
@@ -104,13 +104,13 @@ public:
 class ThresholdGameOption : public GameOption {
 public:
     virtual int Get_Status(rc_ptr<WDTTerritory> const & territory) const;    // 0x31d370
-    virtual WideStringClass Describe(rc_ptr<WDTTerritory> const & territory, WideStringClass const & text) const;  // 0x31d250
+    virtual WideWstring Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const;  // 0x31d250
     virtual int Classify(rc_ptr<WDTTerritory> const & territory) const = 0;  // slot 5
 
     int Classify_Value(unsigned value) const;                                 // 0x31d330
 
     int Unknown0C;           // +0C
-    CharStringClass Prefix;  // +10
+    Wstring Prefix;  // +10
     unsigned Limit1;         // +14
     unsigned Limit2;         // +18
     unsigned Limit3;         // +1C
@@ -120,7 +120,7 @@ public:
 // RTTI .?AVFlagGameOption@WorldDominationTour@@, vtable 0x799fe4, size 0x1c.
 class FlagGameOption : public GameOption {
 public:
-    FlagGameOption(int mask, CharStringClass clear_label, int clear_status, CharStringClass set_label, int set_status) :
+    FlagGameOption(int mask, Wstring clear_label, int clear_status, Wstring set_label, int set_status) :
         GameOption(mask),
         ClearStatus(clear_status),
         SetStatus(set_status),
@@ -130,21 +130,21 @@ public:
     }                                                                         // 0x31d750
     // implicit virtual destructor; deleting destructor 0x31d7b0
     virtual int Get_Status(rc_ptr<WDTTerritory> const & territory) const;    // 0x31d410
-    virtual WideStringClass Describe(rc_ptr<WDTTerritory> const & territory, WideStringClass const & text) const;  // 0x31d430
+    virtual WideWstring Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const;  // 0x31d430
 
-    static rc_ptr<FlagGameOption> Create(int mask, CharStringClass clear_label, int clear_status, CharStringClass set_label, int set_status);  // 0x31d390
+    static rc_ptr<FlagGameOption> Create(int mask, Wstring clear_label, int clear_status, Wstring set_label, int set_status);  // 0x31d390
 
     int ClearStatus;             // +0C
     int SetStatus;               // +10
-    CharStringClass SetLabel;    // +14
-    CharStringClass ClearLabel;  // +18
+    Wstring SetLabel;    // +14
+    Wstring ClearLabel;  // +18
 };
 
 // No vtable in the binary (never constructed); methods 0x31d530/0x31d540 only.
 class PlayerCountGameOption : public GameOption {
 public:
     virtual int Get_Status(rc_ptr<WDTTerritory> const & territory) const;    // 0x31d530
-    virtual WideStringClass Describe(rc_ptr<WDTTerritory> const & territory, WideStringClass const & text) const;  // 0x31d540
+    virtual WideWstring Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const;  // 0x31d540
 };
 
 // RTTI .?AVMapSizeGameOption@WorldDominationTour@@, vtable 0x799ffc, size 0xc.
@@ -153,7 +153,7 @@ public:
     MapSizeGameOption(int mask) : GameOption(mask) {}
     virtual ~MapSizeGameOption() {}                                           // deleting 0x31d7f0
     virtual int Get_Status(rc_ptr<WDTTerritory> const & territory) const;    // 0x31d730
-    virtual WideStringClass Describe(rc_ptr<WDTTerritory> const & territory, WideStringClass const & text) const;  // 0x31d670
+    virtual WideWstring Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const;  // 0x31d670
 
     static rc_ptr<MapSizeGameOption> Create(int mask);                        // 0x31d620
 };
@@ -192,16 +192,16 @@ bool GameOption::Is_Fixed(rc_ptr<WDTTerritory> const &) const
 
 // 0x31d250; the original __LINE__ values of the two Fetch_String calls are 22 and 25.
 #line 16 "C:\\RA2\\WDTGameOptions.cpp"
-WideStringClass ThresholdGameOption::Describe(rc_ptr<WDTTerritory> const & territory, WideStringClass const & text) const
+WideWstring ThresholdGameOption::Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const
 {
     int value = Classify(territory);
-    CharStringClass label = Prefix + Int_To_String(value);
-    if (text.Get_Length() != 0) {
-        WideStringClass separator(L", ");
-        return text + separator + Fetch_String(label, NULL, __FILE__, __LINE__);
+    Wstring label = Prefix + Wstring_FromInt(value);
+    if (text.length() != 0) {
+        WideWstring separator(L", ");
+        return text + separator + StringTable::LoadString(label.get(), NULL, __FILE__, __LINE__);
     }
 
-    return WideStringClass(Fetch_String(label, NULL, __FILE__, __LINE__));
+    return WideWstring(StringTable::LoadString(label.get(), NULL, __FILE__, __LINE__));
 }
 
 // 0x31d330
@@ -221,7 +221,7 @@ int ThresholdGameOption::Get_Status(rc_ptr<WDTTerritory> const & territory) cons
 }
 
 // 0x31d390
-rc_ptr<FlagGameOption> FlagGameOption::Create(int mask, CharStringClass clear_label, int clear_status, CharStringClass set_label, int set_status)
+rc_ptr<FlagGameOption> FlagGameOption::Create(int mask, Wstring clear_label, int clear_status, Wstring set_label, int set_status)
 {
     return rc_ptr<FlagGameOption>(new FlagGameOption(mask, clear_label, clear_status, set_label, set_status));
 }
@@ -237,19 +237,19 @@ int FlagGameOption::Get_Status(rc_ptr<WDTTerritory> const & territory) const
 
 // 0x31d430; the original __LINE__ values of the two Fetch_String calls are 78 and 81.
 #line 69
-WideStringClass FlagGameOption::Describe(rc_ptr<WDTTerritory> const & territory, WideStringClass const & text) const
+WideWstring FlagGameOption::Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const
 {
-    CharStringClass label((territory->Flags & Mask) ? SetLabel : ClearLabel);
-    if (label.Get_Length() == 0) {
+    Wstring label((territory->Flags & Mask) ? SetLabel : ClearLabel);
+    if (label.length() == 0) {
         return text;
     }
 
-    if (text.Get_Length() > 0) {
-        WideStringClass separator(L", ");
-        return text + separator + Fetch_String(label, NULL, __FILE__, __LINE__);
+    if (text.length() > 0) {
+        WideWstring separator(L", ");
+        return text + separator + StringTable::LoadString(label.get(), NULL, __FILE__, __LINE__);
     }
 
-    return WideStringClass(Fetch_String(label, NULL, __FILE__, __LINE__));
+    return WideWstring(StringTable::LoadString(label.get(), NULL, __FILE__, __LINE__));
 }
 
 // 0x31d530
@@ -260,15 +260,15 @@ int PlayerCountGameOption::Get_Status(rc_ptr<WDTTerritory> const &) const
 
 // 0x31d540; the original __LINE__ values of the two Fetch_String calls are 104 and 107.
 #line 99
-WideStringClass PlayerCountGameOption::Describe(rc_ptr<WDTTerritory> const & territory, WideStringClass const & text) const
+WideWstring PlayerCountGameOption::Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const
 {
-    CharStringClass label((territory->PlayerCount == 4) ? "WDT:FourPlayerOnly" : "WDT:TwoPlayerOnly");
-    if (text.Get_Length() > 0) {
-        WideStringClass separator(L", ");
-        return text + separator + Fetch_String(label, NULL, __FILE__, __LINE__);
+    Wstring label((territory->PlayerCount == 4) ? "WDT:FourPlayerOnly" : "WDT:TwoPlayerOnly");
+    if (text.length() > 0) {
+        WideWstring separator(L", ");
+        return text + separator + StringTable::LoadString(label.get(), NULL, __FILE__, __LINE__);
     }
 
-    return WideStringClass(Fetch_String(label, NULL, __FILE__, __LINE__));
+    return WideWstring(StringTable::LoadString(label.get(), NULL, __FILE__, __LINE__));
 }
 
 // 0x31d620
@@ -279,13 +279,13 @@ rc_ptr<MapSizeGameOption> MapSizeGameOption::Create(int mask)
 
 // 0x31d670; the original __LINE__ values of the two Fetch_String calls are 129 and 131.
 #line 125
-WideStringClass MapSizeGameOption::Describe(rc_ptr<WDTTerritory> const & territory, WideStringClass const & text) const
+WideWstring MapSizeGameOption::Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const
 {
-    if (text.Get_Length() > 0) {
-        WideStringClass separator(L", ");
-        return text + separator + Fetch_String(MapSizeLabels[territory->MapSize], NULL, __FILE__, __LINE__);
+    if (text.length() > 0) {
+        WideWstring separator(L", ");
+        return text + separator + StringTable::LoadString(MapSizeLabels[territory->MapSize], NULL, __FILE__, __LINE__);
     }
-    return WideStringClass(Fetch_String(MapSizeLabels[territory->AlternateMapSize], NULL, __FILE__, __LINE__));
+    return WideWstring(StringTable::LoadString(MapSizeLabels[territory->AlternateMapSize], NULL, __FILE__, __LINE__));
 }
 
 // 0x31d730

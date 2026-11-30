@@ -15,7 +15,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 // RTTI .?AVHouseTypeClass@@; only the fields used here.
 class HouseTypeClass {
@@ -166,25 +166,25 @@ wchar_t const * Side_Name(int side)
 {
     if (side == SIDE_RANDOM) {
 #line 178 "C:\\RA2\\GDlgSupp.cpp"
-        return Fetch_String("STT:PlayerSideRandom", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerSideRandom", NULL, __FILE__, __LINE__);
     } else if (side == 0) {
-        return Fetch_String("STT:PlayerSideAmerica", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerSideAmerica", NULL, __FILE__, __LINE__);
     } else if (side == 1) {
-        return Fetch_String("STT:PlayerSideKorea", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerSideKorea", NULL, __FILE__, __LINE__);
     } else if (side == 2) {
-        return Fetch_String("STT:PlayerSideFrance", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerSideFrance", NULL, __FILE__, __LINE__);
     } else if (side == 3) {
-        return Fetch_String("STT:PlayerSideGermany", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerSideGermany", NULL, __FILE__, __LINE__);
     } else if (side == 4) {
-        return Fetch_String("STT:PlayerSideBritain", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerSideBritain", NULL, __FILE__, __LINE__);
     } else if (side == 5) {
-        return Fetch_String("STT:PlayerSideLibya", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerSideLibya", NULL, __FILE__, __LINE__);
     } else if (side == 6) {
-        return Fetch_String("STT:PlayerSideIraq", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerSideIraq", NULL, __FILE__, __LINE__);
     } else if (side == 7) {
-        return Fetch_String("STT:PlayerSideCuba", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerSideCuba", NULL, __FILE__, __LINE__);
     } else if (side == 8) {
-        return Fetch_String("STT:PlayerSideRussia", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerSideRussia", NULL, __FILE__, __LINE__);
     }
     return 0;
 }
@@ -196,7 +196,7 @@ void Fill_Side_List(HWND dialog, int id)
     SendMessageA(list, CB_RESETCONTENT, 0, 0);
     SendMessageA(list, WM_CB_SET_VISIBLE_ITEMS, 0, 7);
 #line 210 "C:\\RA2\\GDlgSupp.cpp"
-    int index = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)Fetch_String("GUI:RandomEx", NULL, __FILE__, __LINE__));
+    int index = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)StringTable::LoadString("GUI:RandomEx", NULL, __FILE__, __LINE__));
     SendMessageA(list, CB_SETITEMDATA, index, SIDE_RANDOM);
 
     int count = HouseTypes.ActiveCount;
@@ -286,23 +286,23 @@ wchar_t const * Color_Name(int color)
 {
     if (color == COLOR_RANDOM) {
 #line 337 "C:\\RA2\\GDlgSupp.cpp"
-        return Fetch_String("STT:PlayerColorRandom", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerColorRandom", NULL, __FILE__, __LINE__);
     } else if (color == 0) {
-        return Fetch_String("STT:PlayerColorGold", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerColorGold", NULL, __FILE__, __LINE__);
     } else if (color == 1) {
-        return Fetch_String("STT:PlayerColorRed", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerColorRed", NULL, __FILE__, __LINE__);
     } else if (color == 2) {
-        return Fetch_String("STT:PlayerColorBlue", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerColorBlue", NULL, __FILE__, __LINE__);
     } else if (color == 3) {
-        return Fetch_String("STT:PlayerColorGreen", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerColorGreen", NULL, __FILE__, __LINE__);
     } else if (color == 4) {
-        return Fetch_String("STT:PlayerColorOrange", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerColorOrange", NULL, __FILE__, __LINE__);
     } else if (color == 5) {
-        return Fetch_String("STT:PlayerColorSkyBlue", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerColorSkyBlue", NULL, __FILE__, __LINE__);
     } else if (color == 6) {
-        return Fetch_String("STT:PlayerColorPurple", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerColorPurple", NULL, __FILE__, __LINE__);
     } else if (color == 7) {
-        return Fetch_String("STT:PlayerColorPink", NULL, __FILE__, __LINE__);
+        return StringTable::LoadString("STT:PlayerColorPink", NULL, __FILE__, __LINE__);
     }
     return 0;
 }
@@ -310,14 +310,14 @@ wchar_t const * Color_Name(int color)
 void Init_Player_Colors()
 {
 #line 361 "C:\\RA2\\GDlgSupp.cpp"
-    PlayerColors[0].Abbrev = Fetch_String("GUI:GoldAbbrev", NULL, __FILE__, __LINE__);
-    PlayerColors[1].Abbrev = Fetch_String("GUI:RedAbbrev", NULL, __FILE__, __LINE__);
-    PlayerColors[2].Abbrev = Fetch_String("GUI:BlueAbbrev", NULL, __FILE__, __LINE__);
-    PlayerColors[3].Abbrev = Fetch_String("GUI:GreenAbbrev", NULL, __FILE__, __LINE__);
-    PlayerColors[4].Abbrev = Fetch_String("GUI:OrangeAbbrev", NULL, __FILE__, __LINE__);
-    PlayerColors[5].Abbrev = Fetch_String("GUI:SkyBlueAbbrev", NULL, __FILE__, __LINE__);
-    PlayerColors[6].Abbrev = Fetch_String("GUI:PurpleAbbrev", NULL, __FILE__, __LINE__);
-    PlayerColors[7].Abbrev = Fetch_String("GUI:PinkAbbrev", NULL, __FILE__, __LINE__);
+    PlayerColors[0].Abbrev = StringTable::LoadString("GUI:GoldAbbrev", NULL, __FILE__, __LINE__);
+    PlayerColors[1].Abbrev = StringTable::LoadString("GUI:RedAbbrev", NULL, __FILE__, __LINE__);
+    PlayerColors[2].Abbrev = StringTable::LoadString("GUI:BlueAbbrev", NULL, __FILE__, __LINE__);
+    PlayerColors[3].Abbrev = StringTable::LoadString("GUI:GreenAbbrev", NULL, __FILE__, __LINE__);
+    PlayerColors[4].Abbrev = StringTable::LoadString("GUI:OrangeAbbrev", NULL, __FILE__, __LINE__);
+    PlayerColors[5].Abbrev = StringTable::LoadString("GUI:SkyBlueAbbrev", NULL, __FILE__, __LINE__);
+    PlayerColors[6].Abbrev = StringTable::LoadString("GUI:PurpleAbbrev", NULL, __FILE__, __LINE__);
+    PlayerColors[7].Abbrev = StringTable::LoadString("GUI:PinkAbbrev", NULL, __FILE__, __LINE__);
     for (int color = 0; color < MAX_COLORS; color++) {
         PlayerColors[color].RGB = PlayerColorRGB[color];
         PlayerColors[color].Owner = -1;
@@ -349,7 +349,7 @@ void Fill_Color_List(HWND dialog, int id)
     SendMessageA(list, WM_CB_SET_STYLE, 0, 1);
     SendMessageA(list, WM_CB_SET_VISIBLE_ITEMS, 0, 9);
 #line 407 "C:\\RA2\\GDlgSupp.cpp"
-    index = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)Fetch_String("GUI:RandomAsSymbols", NULL, __FILE__, __LINE__));
+    index = SendMessageA(list, WM_CB_ADD_WIDE_STRING, 0, (LPARAM)StringTable::LoadString("GUI:RandomAsSymbols", NULL, __FILE__, __LINE__));
     SendMessageA(list, CB_SETITEMDATA, index, COLOR_RANDOM);
     SendMessageA(list, WM_CB_SET_ITEM_COLOR, index, -1);
 

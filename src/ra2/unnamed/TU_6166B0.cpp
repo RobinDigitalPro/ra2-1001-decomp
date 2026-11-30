@@ -27,7 +27,7 @@ struct MPPlayerNode {
 
 class SessionClass {
 public:
-    int Player_Color(int color);                         // 0x667a20
+    int Color_Index_To_Scheme(int color);                         // 0x667a20
     char Pad[0x27e0];
     DynamicVectorClass<MPPlayerNode *> Players;          // +0x27e0 (0xa27da8)
 };
@@ -179,7 +179,7 @@ ColorScheme * ProgressScreenClass::Player_Scheme(int index)
 {
     ColorScheme * scheme = 0;
     if (index >= 0 && index < 8) {
-        scheme = ColorSchemes[Session.Player_Color(Session.Players[index]->Color())];
+        scheme = ColorSchemes[Session.Color_Index_To_Scheme(Session.Players[index]->Color())];
     }
     return scheme;
 }

@@ -20,7 +20,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);        // 0x4068f0 (empty in this build)
 
 // Copy of VECTOR.H plus the constructors, copy constructor and assignment that VECTOR.H does not
@@ -267,8 +267,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -287,8 +287,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);
     virtual void Close();
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];
@@ -395,9 +395,9 @@ private:
 };
 
 struct NodeNameType {
-    int Side() const;                           // 0x664e80
-    int Get_Color() const;                      // 0x664ea0
-    void Set_Side(int side);                    // 0x664ec0
+    int Get_Country();                           // 0x664e80
+    int Get_Color_Or_Random();                      // 0x664ea0
+    void Set_Country(int side);                    // 0x664ec0
 
     wchar_t Name[20];                           // +0x00
     IPXAddressClass Address;                    // +0x28
@@ -531,7 +531,7 @@ public:
     char Unknown53C8[0x15F16 - 0x53C8];
     wchar_t IniName[21];                        // +0x15f16
 };
-char const * Wide_To_Ascii(wchar_t const * string);    // 0x6eedc0 (provisional)
+char * Wide_To_Narrow(wchar_t const * string);    // 0x6eedc0 (provisional)
 extern DynamicVectorClass<HouseClass *> Houses;     // 0xa1a5c8
 
 // GDlgSupp.cpp and others.
@@ -1092,7 +1092,7 @@ void MPCooperative::Slot08()
                 char buffer[64];
                 sprintf(buffer, "NAME:COOPDESC%d", description + 1);
 #line 329
-                SendMessageA(item, 0x4b2, 0, (LPARAM)Fetch_String(buffer, NULL, __FILE__, __LINE__));
+                SendMessageA(item, 0x4b2, 0, (LPARAM)StringTable::LoadString(buffer, NULL, __FILE__, __LINE__));
                 ShowWindow(item, SW_SHOW);
             }
         }
@@ -1174,8 +1174,8 @@ bool MPCooperative::Slot06()
     }
     Update_Dialog(Get_Coop_Dialog());
     for (int player = 0; player < Session.Players.Count(); player++) {
-        if (!Is_Valid_House(Session.Players[player]->Side())) {
-            Session.Players[player]->Set_Side(sides > 1 ? -2 : Coop_House_From_Name(campaign->Players[0]));
+        if (!Is_Valid_House(Session.Players[player]->Get_Country())) {
+            Session.Players[player]->Set_Country(sides > 1 ? -2 : Coop_House_From_Name(campaign->Players[0]));
         }
     }
     return true;
@@ -1248,7 +1248,7 @@ void MPCooperative::Fill_Side_List(HWND dialog, int id)
     }
     if (count > 1) {
 #line 527
-        LRESULT index = SendMessageA(item, 0x4c2, 0, (LPARAM)Fetch_String("GUI:Random", NULL, __FILE__, __LINE__));
+        LRESULT index = SendMessageA(item, 0x4c2, 0, (LPARAM)StringTable::LoadString("GUI:Random", NULL, __FILE__, __LINE__));
         SendMessageA(item, CB_SETITEMDATA, index, -2);
     }
     for (int side = 0; side < count; side++) {
@@ -1281,11 +1281,11 @@ void MPCooperative::Update_Dialog(HWND dialog)
         Fill_Side_List(dialog, id);
         if (count > 1) {
             Select_Side(dialog, id, -2);
-            Session.Slots[slot]->Set_Side(-2);
+            Session.Slots[slot]->Set_Country(-2);
         } else {
             int house = Coop_House_From_Name(campaign->Players[0]);
             Select_Side(dialog, id, house);
-            Session.Slots[slot]->Set_Side(house);
+            Session.Slots[slot]->Set_Country(house);
         }
     }
     Update_Player_Slots(dialog, slots);
@@ -1298,7 +1298,7 @@ void MPCooperative::Update_Dialog(HWND dialog)
             HWND item = GetDlgItem(coop, 0x72f);
             if (item) {
 #line 605
-                SendMessageA(item, 0x4b2, 0, (LPARAM)Fetch_String(buffer, NULL, __FILE__, __LINE__));
+                SendMessageA(item, 0x4b2, 0, (LPARAM)StringTable::LoadString(buffer, NULL, __FILE__, __LINE__));
                 ShowWindow(item, SW_SHOW);
                 InvalidateRect(item, NULL, FALSE);
             }
@@ -1330,7 +1330,7 @@ void Init_Coop_Player_Colors()
     }
     int count = Session.Players.Count();
     for (index = 0; index < count; index++) {
-        PlayerColors[index] = Session.Players[index]->Get_Color();
+        PlayerColors[index] = Session.Players[index]->Get_Color_Or_Random();
     }
 }
 
@@ -1430,7 +1430,7 @@ bool MPCooperative::Slot26()
             HWND item = GetDlgItem(dialog, 0x72f);
             if (item) {
 #line 776
-                SendMessageA(item, 0x4b2, 0, (LPARAM)Fetch_String(buffer, NULL, __FILE__, __LINE__));
+                SendMessageA(item, 0x4b2, 0, (LPARAM)StringTable::LoadString(buffer, NULL, __FILE__, __LINE__));
                 ShowWindow(item, SW_SHOW);
             }
         }
@@ -1567,15 +1567,15 @@ bool MPCooperative::Slot28()
     Debug_Printf("@@@@ Making Alliances\n");
     for (int index = 0; index < Houses.Count(); index++) {
         HouseClass * house1 = Houses[index];
-        Debug_Printf("@@@@     House1 = %s\n", Wide_To_Ascii(house1->IniName));
+        Debug_Printf("@@@@     House1 = %s\n", Wide_To_Narrow(house1->IniName));
         if (!house1->Class->IsMultiplayPassive && house1->IsHuman) {
             for (int other = index + 1; other < Houses.Count(); other++) {
                 HouseClass * house2 = Houses[other];
-                Debug_Printf("@@@@         House2 = %s\n", Wide_To_Ascii(house2->IniName));
+                Debug_Printf("@@@@         House2 = %s\n", Wide_To_Narrow(house2->IniName));
                 if (!house2->Class->IsMultiplayPassive && house2->IsHuman) {
                     Debug_Printf("@@@@ Making Allies of %s(%d/%d/%d) and %s(%d/%d/%d)\n",
-                        Wide_To_Ascii(house1->IniName), house1->Class->FieldB8, house1->Class->FieldBC, house1->Class->FieldC0,
-                        Wide_To_Ascii(house2->IniName), house2->Class->FieldB8, house2->Class->FieldBC, house2->Class->FieldC0);
+                        Wide_To_Narrow(house1->IniName), house1->Class->FieldB8, house1->Class->FieldBC, house1->Class->FieldC0,
+                        Wide_To_Narrow(house2->IniName), house2->Class->FieldB8, house2->Class->FieldBC, house2->Class->FieldC0);
                     house1->Make_Ally(house2, false);
                     house2->Make_Ally(house1, false);
                 }
@@ -1603,7 +1603,7 @@ int MPCooperative::Slot23()
             }
         }
     } while (!found);
-    Debug_Printf("@@@@ Choosing a random player house: %d(%s)\n", house, Wide_To_Ascii(HouseTypes[house]->UIName));
+    Debug_Printf("@@@@ Choosing a random player house: %d(%s)\n", house, Wide_To_Narrow(HouseTypes[house]->UIName));
     return house;
 }
 
@@ -1625,7 +1625,7 @@ int MPCooperative::Slot24()
             }
         }
     } while (!found);
-    Debug_Printf("@@@@ Choosing a random AI house: %d(%s)\n", house, Wide_To_Ascii(HouseTypes[house]->UIName));
+    Debug_Printf("@@@@ Choosing a random AI house: %d(%s)\n", house, Wide_To_Narrow(HouseTypes[house]->UIName));
     return house;
 }
 
@@ -1656,10 +1656,10 @@ void MPCooperative::Slot34(bool won)
             Current->Next_Map();
             if (Current->Save()) {
 #line 1048
-                SessionMessages.Add_Message(NULL, 0, Fetch_String("TXT_COOP_SAVE_SUCCESS", NULL, __FILE__, __LINE__), color, 0x16, Rule->MessageDelay * 900.0, false);
+                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_SUCCESS", NULL, __FILE__, __LINE__), color, 0x16, Rule->MessageDelay * 900.0, false);
             } else {
 #line 1050
-                SessionMessages.Add_Message(NULL, 0, Fetch_String("TXT_COOP_SAVE_FAILED", NULL, __FILE__, __LINE__), color, 0x16, Rule->MessageDelay * 900.0, false);
+                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_FAILED", NULL, __FILE__, __LINE__), color, 0x16, Rule->MessageDelay * 900.0, false);
             }
         }
     }
@@ -1795,7 +1795,7 @@ void MPCooperative::Fill_Scenario_List(HWND list, DynamicVectorClass<MultiMissio
         }
         if (found) {
 #line 1281
-            SendMessageA(list, 0x4cd, 0, (LPARAM)Fetch_String("TXT_COOP_USE_SAVE", NULL, __FILE__, __LINE__));
+            SendMessageA(list, 0x4cd, 0, (LPARAM)StringTable::LoadString("TXT_COOP_USE_SAVE", NULL, __FILE__, __LINE__));
             SendMessageA(list, LB_SETITEMDATA, index, (LPARAM)found);
             SaveListed = true;
         }
@@ -1932,14 +1932,14 @@ void MPCooperative::Slot31()
             int item = SendMessageA(list, LB_GETCOUNT, 0, 0);
             if (item != -1) {
 #line 1466
-                SendMessageA(list, 0x4cd, 0, (LPARAM)Fetch_String("TXT_COOP_USE_SAVE", NULL, __FILE__, __LINE__));
+                SendMessageA(list, 0x4cd, 0, (LPARAM)StringTable::LoadString("TXT_COOP_USE_SAVE", NULL, __FILE__, __LINE__));
                 SendMessageA(list, LB_SETITEMDATA, item, (LPARAM)found);
                 SaveListed = true;
             }
         }
     } else {
 #line 1472
-        Coop_Message(-1, Fetch_String("TXT_SAVE_CAMP_AVAILABLE", NULL, __FILE__, __LINE__));
+        Coop_Message(-1, StringTable::LoadString("TXT_SAVE_CAMP_AVAILABLE", NULL, __FILE__, __LINE__));
     }
 }
 

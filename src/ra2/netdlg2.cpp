@@ -193,10 +193,10 @@ template<class T> inline bool DynamicVectorClass<T>::Delete(int index)
 }
 
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
-wchar_t * To_Wide(char const * string);         // 0x6eee20, rotating buffers (name provisional)
-char * To_Narrow(wchar_t const * string);       // 0x6eedc0, rotating buffers (name provisional)
+wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20, rotating buffers (name provisional)
+char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0, rotating buffers (name provisional)
 void Call_Back();                             // 0x4821e0 (provisional; see CampScor.cpp)
 
 // Dialog stack (pairs of window and resource id at 0xb0d630; names provisional).
@@ -387,9 +387,9 @@ enum { GAME_INTERNET = 4 };
 // binary offsets (names from ModemHst.cpp where known).
 class SessionClass {
 public:
-    bool Func_6683F0();                         // 0x6683f0 (meaning unknown)
-    int Func_668C60();                          // 0x668c60 (meaning unknown)
-    int Func_668C80();                          // 0x668c80 (meaning unknown)
+    bool Is_Random_Map() const;                         // 0x6683f0 (meaning unknown)
+    int Chosen_House() const;                          // 0x668c60 (meaning unknown)
+    int Chosen_Color() const;                          // 0x668c80 (meaning unknown)
 
     int Type;                                   // +0x0000 (0xa255c8)
     char Unknown0004[0x0018 - 0x0004];
@@ -461,22 +461,22 @@ extern int Seed;                                // 0xa2897c (name provisional)
 extern char OptionsString[0x200];               // 0xa59764 (this file's .bss, name provisional)
 
 // Simple owned strings (library code near 0x759260 / 0x75b300; see WDTGameOptions.cpp).
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass(char const * string);           // 0x759260
-    CharStringClass(CharStringClass const & string); // 0x7592c0
-    ~CharStringClass();                              // 0x759320
-    operator char * ();                              // 0x75a030
+    Wstring(char const * string);           // 0x759260
+    Wstring(Wstring const & string); // 0x7592c0
+    ~Wstring();                              // 0x759320
+    char * get() const;                              // 0x75a030
     char * Buffer;
 };
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass(wchar_t const * string);         // 0x75b300
-    ~WideStringClass();                              // 0x75b390
-    WideStringClass & operator = (wchar_t const * string);   // 0x75b4b0
+    WideWstring(wchar_t const * string);         // 0x75b300
+    ~WideWstring();                              // 0x75b390
+    WideWstring & operator = (wchar_t const * string);   // 0x75b4b0
     wchar_t * Buffer;
 };
-CharStringClass To_CharString(WideStringClass const & string);   // 0x75cf10 (name provisional)
+Wstring Wstring_FromWide(WideWstring const & string);   // 0x75cf10 (name provisional)
 extern char NullString[];                       // 0x8248a4
 
 // RTTI .?AVMultiplayerGameMode@@ (vtable 0x792188, 44 slots); only up to slot 20 here.
@@ -544,7 +544,7 @@ bool Is_Scenario_Valid(int index);                      // 0x5c1bd0
 struct ControlTipType {
     HWND Window;                                // +0x0 control under the mouse
     int Index;                                  // +0x4 list item, -1 = none
-    WideStringClass Text;                       // +0x8 tip text to fill in
+    WideWstring Text;                       // +0x8 tip text to fill in
 };
 
 // Map preview image (0xa5a860); see ModemGst.cpp.
@@ -573,7 +573,7 @@ public:
 extern Object_A5E540 ObjectA5E540;              // 0xa5e540
 
 // Join dialog helpers in netshare.cpp (names provisional).
-WideStringClass Chat_Edit_Text(HWND edit);      // 0x5c5850, result unused here
+WideWstring Chat_Edit_Text(HWND edit);      // 0x5c5850, result unused here
 void Send_Lobby_Command(char * command);        // 0x5be7a0
 void Send_Player_Command(char const * name, char const * command);   // 0x5be8d0
 int Join_Func_5C3120(int id);                   // 0x5c3120
@@ -775,16 +775,16 @@ void Update_Game_List()
     SendDlgItemMessageA(dialog, 0x549, 0x49d, 0, 1);
     SendMessageA(list, LB_RESETCONTENT, 0, 0);
 #line 488 "C:\\RA2\\netdlg2.cpp"
-    SendMessageA(list, 0x4cd, 0, (LPARAM)Fetch_String("TXT_LOBBY", NULL, __FILE__, __LINE__));
+    SendMessageA(list, 0x4cd, 0, (LPARAM)StringTable::LoadString("TXT_LOBBY", NULL, __FILE__, __LINE__));
 
     for (int i = 1; i < Session.Games.ActiveCount; i++) {
         NodeNameType * game = Session.Games[i];
         if (game->Game.IsOpen) {
 #line 494
-            swprintf(buffer, Fetch_String("TXT_THATGUYS_GAME", NULL, __FILE__, __LINE__), game->Name);
+            swprintf(buffer, StringTable::LoadString("TXT_THATGUYS_GAME", NULL, __FILE__, __LINE__), game->Name);
         } else {
 #line 496
-            swprintf(buffer, Fetch_String("TXT_THATGUYS_GAME_BRACKET", NULL, __FILE__, __LINE__), game->Name);
+            swprintf(buffer, StringTable::LoadString("TXT_THATGUYS_GAME_BRACKET", NULL, __FILE__, __LINE__), game->Name);
         }
         SendMessageA(list, 0x4cd, 0, (LPARAM)buffer);
     }
@@ -800,12 +800,12 @@ void Update_Game_List()
 // 0x5b7b10
 void Build_Options_String(char * buffer)
 {
-    CharStringClass name(Session.ScenarioName ? To_CharString(Session.ScenarioName) : CharStringClass(NullString));
+    Wstring name(Session.ScenarioName ? Wstring_FromWide(Session.ScenarioName) : Wstring(NullString));
 
     sprintf(buffer, "%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%s,%d,%d,%d,%s,%s:",
         Seed, Options.GameSpeed, Session.GameSpeed, Session.Credits, Session.UnitCount,
         Session.ShortGame, Session.SuperWeapons, Session.BuildOffAlly, Session.MCVRedeploy, Session.Crates,
-        Session.Field018, (char *)name, Session.Field884, Session.Flag880, Session.Field87C,
+        Session.Field018, name.get(), Session.Field884, Session.Flag880, Session.Field87C,
         Session.ScenarioFile, Session.Field85A);
 
     int count = Session.Players.ActiveCount;
@@ -814,7 +814,7 @@ void Build_Options_String(char * buffer)
         MPPlayerNode * node = Session.Players[i];
         int side = node->Side();
         int color = node->Color();
-        sprintf(OptionsString + strlen(OptionsString), "%s,%d,%d,", To_Narrow(Session.Players[i]->Name), side, color);
+        sprintf(OptionsString + strlen(OptionsString), "%s,%d,%d,", Wide_To_Narrow(Session.Players[i]->Name), side, color);
     }
     OptionsString[strlen(OptionsString) - 1] = ':';
     strcat(OptionsString, "@:");
@@ -838,13 +838,13 @@ void Set_Player_Accept(char const * name, int state)
         }
     }
 
-    if (wcscmp(To_Wide(name), Session.GameName) == 0) {
+    if (wcscmp(Narrow_To_Wide(name), Session.GameName) == 0) {
         state = 1;
     }
 
     int index = -1;
     for (int i = 0; i < Session.Players.ActiveCount; i++) {
-        if (stricmp(To_Narrow(Session.Players[i]->Name), name) == 0) {
+        if (stricmp(Wide_To_Narrow(Session.Players[i]->Name), name) == 0) {
             index = i;
             break;
         }
@@ -862,13 +862,13 @@ int Player_Accept_State(char const * name)
         name = Session.Handle;
     }
 
-    if (wcscmp(To_Wide(name), Session.GameName) == 0) {
+    if (wcscmp(Narrow_To_Wide(name), Session.GameName) == 0) {
         return 1;
     }
 
     int index = -1;
     for (int i = 0; i < Session.Players.ActiveCount; i++) {
-        if (stricmp(To_Narrow(Session.Players[i]->Name), name) == 0) {
+        if (stricmp(Wide_To_Narrow(Session.Players[i]->Name), name) == 0) {
             index = i;
         }
     }
@@ -883,7 +883,7 @@ int Set_Player_Side_Color(char const * name, int side, int color)
 {
     int index = -1;
     for (int i = 0; i < 8; i++) {
-        char * slotname = To_Narrow(Session.Slots[i]->Name);
+        char * slotname = Wide_To_Narrow(Session.Slots[i]->Name);
         if (stricmp(slotname, name) == 0) {
             index = i;
             break;
@@ -978,10 +978,10 @@ bool Guest_Start_Game()
         }
     } else {
         Debug_Printf("Failed to find local scenario, file name is %d\n", Session.ScenarioFile);
-        if ((Session.Flag880 && !Session.Func_6683F0()) || !Get_File_From_Host(Session.ScenarioFile, 3, 1)) {
+        if ((Session.Flag880 && !Session.Is_Random_Map()) || !Get_File_From_Host(Session.ScenarioFile, 3, 1)) {
             Session.ScenarioIdx = -1;
 #line 676
-            WWMessageBox().Process(Fetch_String("TXT_UNABLE_PLAY_WAAUGH", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_PLAY_WAAUGH", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
 
             GlobalPacketType packet;
             memset(&packet, 0, sizeof(packet));
@@ -1050,8 +1050,8 @@ BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM
                             item = GetDlgItem(dialog, 0x541);
                             SendMessageA(item, 0x4b2, 0, (LPARAM)name);
                         }
-                        if (strcmp(To_Narrow(name), Session.Handle) != 0) {
-                            strcpy(Session.Handle, To_Narrow(name));
+                        if (strcmp(Wide_To_Narrow(name), Session.Handle) != 0) {
+                            strcpy(Session.Handle, Wide_To_Narrow(name));
                             Send_Join_Queries(0, 0, 1, 0);
                             Update_Player_List(false);
                             return FALSE;
@@ -1126,7 +1126,7 @@ BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM
                     char const * label = Control_Help_Label(dialog, child);
                     if (label != NULL) {
 #line 2081
-                        text = Fetch_String(label, NULL, __FILE__, __LINE__);
+                        text = StringTable::LoadString(label, NULL, __FILE__, __LINE__);
                     }
                 }
                 SendMessageA(help, 0x4b2, 0, (LPARAM)text);
@@ -1150,7 +1150,7 @@ BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM
             SendDlgItemMessageA(dialog, 0x541, EM_LIMITTEXT, 0x10, 0);
             SendDlgItemMessageA(dialog, 0x541, 0x4eb, 0, (LPARAM)",");
             SendDlgItemMessageA(dialog, 0x541, 0x4d1, 1, 0);
-            wchar_t * handle = To_Wide(Session.Handle);
+            wchar_t * handle = Narrow_To_Wide(Session.Handle);
             HWND item = GetDlgItem(dialog, 0x541);
             SendMessageA(item, 0x4b2, 0, (LPARAM)handle);
             Session.ScenarioName[0] = 0;
@@ -1161,7 +1161,7 @@ BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM
             Delete_All(Session.Chat);
 
             NodeNameType * node = new NodeNameType;
-            wcscpy(node->Name, To_Wide(Session.Handle));
+            wcscpy(node->Name, Narrow_To_Wide(Session.Handle));
             node->Chat.LastTime = 0;
             node->Chat.LastChance = false;
             node->Chat.Value = Session.GPacket.PlayerInfo.Value2;
@@ -1198,7 +1198,7 @@ void Send_Chat_Message(HWND dialog, int color, int id)
     InvalidateRect(dialog, NULL, TRUE);
 
     if (len > 2) {
-        Lobby_Add_Message(color, L"[%s] %s", To_Wide(Session.Handle), buffer);
+        Lobby_Add_Message(color, L"[%s] %s", Narrow_To_Wide(Session.Handle), buffer);
 
         GlobalPacketType packet;
         memset(&packet, 0, sizeof(packet));
@@ -1251,7 +1251,7 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                     char const * label = Control_Help_Label(dialog, child);
                     if (label != NULL) {
 #line 2497
-                        text = Fetch_String(label, NULL, __FILE__, __LINE__);
+                        text = StringTable::LoadString(label, NULL, __FILE__, __LINE__);
                     }
                 }
                 SendMessageA(help, 0x4b2, 0, (LPARAM)text);
@@ -1605,7 +1605,7 @@ void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init)
         GlobalPacketType packet;
         memset(&packet, 0, sizeof(packet));
         packet.Command = NET_QUERY_PLAYER;
-        strcpy(packet.Name, To_Narrow(Session.Games[SelectedGame]->Name));
+        strcpy(packet.Name, Wide_To_Narrow(Session.Games[SelectedGame]->Name));
         Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL);
         if (Session.IsBridge) {
             Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.BridgeNet);
@@ -1632,14 +1632,14 @@ bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address)
 {
     if (packet->Command == NET_QUERY_GAME && !Session.Flag2372) {
         if (wcslen(Session.GameName) > 0) {
-            if (!Session.Flag2374 || stricmp(Session.Handle, To_Narrow(Session.GameName)) == 0) {
-                if (stricmp(Session.Handle, To_Narrow(Session.GameName)) != 0 && !Flag_A28944) {
+            if (!Session.Flag2374 || stricmp(Session.Handle, Wide_To_Narrow(Session.GameName)) == 0) {
+                if (stricmp(Session.Handle, Wide_To_Narrow(Session.GameName)) != 0 && !Flag_A28944) {
                     return true;
                 }
                 GlobalPacketType reply;
                 memset(&reply, 0, sizeof(reply));
                 reply.Command = NET_ANSWER_GAME;
-                strcpy(reply.Name, To_Narrow(Session.GameName));
+                strcpy(reply.Name, Wide_To_Narrow(Session.GameName));
                 reply.GameInfo.IsOpen = Session.Flag2374;
                 Ipx.Send_Global_Message(&reply, sizeof(reply), 1, address);
             }
@@ -1648,19 +1648,19 @@ bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address)
     }
 
     if (packet->Command == NET_QUERY_PLAYER) {
-        if (stricmp(packet->Name, To_Narrow(Session.GameName)) == 0 && wcslen(Session.GameName) > 0
+        if (stricmp(packet->Name, Wide_To_Narrow(Session.GameName)) == 0 && wcslen(Session.GameName) > 0
             && !Session.Flag2372 && NetState >= 2) {
             GlobalPacketType reply;
             memset(&reply, 0, sizeof(reply));
             reply.Command = NET_ANSWER_PLAYER;
             strcpy(reply.Name, Session.Handle);
             strcpy(reply.Name2, NetPassword);
-            reply.PlayerInfo.Value1 = Session.Func_668C60();
-            reply.PlayerInfo.Value2 = Session.Func_668C80();
+            reply.PlayerInfo.Value1 = Session.Chosen_House();
+            reply.PlayerInfo.Value2 = Session.Chosen_Color();
             reply.PlayerInfo.NameCRC = Compute_Name_CRC(Session.GameName);
             reply.PlayerInfo.Value3 = Session.Field27F8;
             Ipx.Send_Global_Message(&reply, sizeof(reply), 1, address);
-            if (stricmp(packet->Name, To_Narrow(Session.Players[0]->Name)) == 0) {
+            if (stricmp(packet->Name, Wide_To_Narrow(Session.Players[0]->Name)) == 0) {
                 Net_Func_5BE350(true, true);
                 if (SessionGameMode) {
                     SessionGameMode->Slot_20();
@@ -1723,7 +1723,7 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                     char const * label = Control_Help_Label(dialog, child);
                     if (label != NULL) {
 #line 2904
-                        text = Fetch_String(label, NULL, __FILE__, __LINE__);
+                        text = StringTable::LoadString(label, NULL, __FILE__, __LINE__);
                     }
                 }
                 SendMessageA(help, 0x4b2, 0, (LPARAM)text);
@@ -1806,7 +1806,7 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                         int sidedata = Get_Side_Data(dialog, side, -1);
                         int colordata = Get_Color_Data(dialog, color, -1);
                         sprintf(buffer, "R%d,%d", sidedata, colordata);
-                        Send_Player_Command(To_Narrow(Session.GameName), buffer);
+                        Send_Player_Command(Wide_To_Narrow(Session.GameName), buffer);
                         return FALSE;
                     }
                     break;
@@ -1853,7 +1853,7 @@ void Host_Update_Start_Button()
     if (Player_Accept_State(NULL) != 1) {
         SendMessageA(item, 0x4dc, 0, 1);
 #line 4655
-        Lobby_Add_Message(-1, Fetch_String("GUI:HostGameStartJoiner", NULL, __FILE__, __LINE__));
+        Lobby_Add_Message(-1, StringTable::LoadString("GUI:HostGameStartJoiner", NULL, __FILE__, __LINE__));
     }
 }
 

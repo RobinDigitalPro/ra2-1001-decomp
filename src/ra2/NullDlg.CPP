@@ -13,9 +13,9 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
-void Wide_To_Narrow(char * dest, wchar_t const * src, int length);  // 0x6eed90 (name provisional)
+namespace OwnerDraw { void WideToCharString(char * dest, wchar_t const * src, int length); }  // 0x6eed90 (name provisional)
 
 // Dialog support (see also Restate.cpp / GameDlg.CPP).
 namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
@@ -364,7 +364,7 @@ static int Test_Serial_Cable()
         if (process) {
             ConnectCancelled = false;
 #line 6293 "C:\\RA2\\NullDlg.CPP"
-            HWND waitdialog = Create_Cancel_Dialog(Fetch_String("TXT_WAITING_CONNECT", NULL, __FILE__, __LINE__), Fetch_String("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
+            HWND waitdialog = Create_Cancel_Dialog(StringTable::LoadString("TXT_WAITING_CONNECT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
             if (waitdialog) {
                 OwnerDraw::Display_Dialog(waitdialog);
                 starttime = TickCount;
@@ -461,7 +461,7 @@ int Select_Serial_Dialog()
                             if (settings->CallWaitStringIndex == CALL_WAIT_CUSTOM) {
                                 strcpy(DialString, settings->CallWaitString);
                             } else {
-                                Wide_To_Narrow(DialString, SessionCallWaitStrings[settings->CallWaitStringIndex], -1);
+                                OwnerDraw::WideToCharString(DialString, SessionCallWaitStrings[settings->CallWaitStringIndex], -1);
                             }
                             strcat(DialString, SessionPhoneBook[SessionCurPhoneIdx]->Number);
 
@@ -478,7 +478,7 @@ int Select_Serial_Dialog()
                             NullModem.Change_IRQ_Priority(0);
                         } else {
 #line 5798 "C:\\RA2\\NullDlg.CPP"
-                            WWMessageBox().Process(Fetch_String("TXT_SELECT_SETTINGS", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                            WWMessageBox().Process(StringTable::LoadString("TXT_SELECT_SETTINGS", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                         }
                     }
                     ShowWindow(dialog, SW_SHOW);
@@ -507,7 +507,7 @@ int Select_Serial_Dialog()
                         NullModem.Change_IRQ_Priority(0);
                     } else {
 #line 5833
-                        WWMessageBox().Process(Fetch_String("TXT_SELECT_SETTINGS", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                        WWMessageBox().Process(StringTable::LoadString("TXT_SELECT_SETTINGS", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     }
                     ShowWindow(dialog, SW_SHOW);
                     break;
@@ -540,7 +540,7 @@ int Select_Serial_Dialog()
 
                             case 3:
 #line 5868
-                                WWMessageBox().Process(Fetch_String("TXT_MODEM_OR_LOOPBACK", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                                WWMessageBox().Process(StringTable::LoadString("TXT_MODEM_OR_LOOPBACK", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                                 break;
                         }
 
@@ -551,7 +551,7 @@ int Select_Serial_Dialog()
                         break;
                     }
 #line 5877
-                    WWMessageBox().Process(Fetch_String("TXT_SELECT_SETTINGS", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                    WWMessageBox().Process(StringTable::LoadString("TXT_SELECT_SETTINGS", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     ShowWindow(dialog, SW_SHOW);
                     break;
 
@@ -713,12 +713,12 @@ void Destroy_Null_Connection(int id, int error)
     switch (error) {
         case 1:
 #line 6412
-            swprintf(txt, Fetch_String("TXT_CONNECTION_LOST", NULL, __FILE__, __LINE__), housep->UIName);
+            swprintf(txt, StringTable::LoadString("TXT_CONNECTION_LOST", NULL, __FILE__, __LINE__), housep->UIName);
             break;
 
         case 0:
 #line 6416
-            swprintf(txt, Fetch_String("TXT_LEFT_GAME", NULL, __FILE__, __LINE__), housep->UIName);
+            swprintf(txt, StringTable::LoadString("TXT_LEFT_GAME", NULL, __FILE__, __LINE__), housep->UIName);
             break;
 
         case -1:
@@ -745,7 +745,7 @@ void Destroy_Null_Connection(int id, int error)
     SessionNumPlayers--;
     if (SessionNumPlayers == 1) {
 #line 6453
-        swprintf(txt, L"%s", Fetch_String("TXT_JUST_YOU_AND_ME", NULL, __FILE__, __LINE__));
+        swprintf(txt, L"%s", StringTable::LoadString("TXT_JUST_YOU_AND_ME", NULL, __FILE__, __LINE__));
         SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, 0x4046,
             (int)(Rule->MessageDelay * 900), false);
         Map.Flag_To_Redraw(false);
@@ -764,7 +764,7 @@ bool Test_Null_Modem()
 
     ConnectCancelled = false;
 #line 6489
-    HWND dialog = Create_Cancel_Dialog(Fetch_String("TXT_NULL_CONNERR_CHECK_CABLES", NULL, __FILE__, __LINE__), Fetch_String("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
+    HWND dialog = Create_Cancel_Dialog(StringTable::LoadString("TXT_NULL_CONNERR_CHECK_CABLES", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
 
@@ -791,7 +791,7 @@ bool Test_Null_Modem()
                 if (receivepacket.Command == SERIAL_CONNECT) {
                     if (receivepacket.ID == SessionUniqueID) {
 #line 6530
-                        WWMessageBox().Process(Fetch_String("TXT_SYSTEM_NOT_RESPONDING", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                        WWMessageBox().Process(StringTable::LoadString("TXT_SYSTEM_NOT_RESPONDING", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                         retval = false;
                         break;
                     }
@@ -871,7 +871,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
                     NullModem.Print_EchoBuf();
                     NullModem.Reset_EchoBuf();
 #line 6664
-                    WWMessageBox().Process(Fetch_String("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                    WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     SessionModemFlags.ModemService = true;
                     return false;
                 }
@@ -889,7 +889,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
                     NullModem.Print_EchoBuf();
                     NullModem.Reset_EchoBuf();
 #line 6685
-                    WWMessageBox().Process(Fetch_String("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                    WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     SessionModemFlags.ModemService = true;
                     return false;
                 }
@@ -897,7 +897,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
 
             default:
 #line 6692
-                WWMessageBox().Process(Fetch_String("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                 SessionModemFlags.ModemService = true;
                 return false;
         }
@@ -906,7 +906,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
         NullModem.Print_EchoBuf();
         NullModem.Reset_EchoBuf();
 #line 6705
-        WWMessageBox().Process(Fetch_String("TXT_ERROR_IN_INITSTRING", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+        WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_IN_INITSTRING", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
         SessionModemFlags.ModemService = true;
         return false;
     }
@@ -928,35 +928,35 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
         case DIAL_NO_CARRIER:
             Debug_Printf("Dial_Modem returned 'DIAL_NO_CARRIER'\n");
 #line 6758
-            WWMessageBox().Process(Fetch_String("TXT_NO_CARRIER", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_NO_CARRIER", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_BUSY:
             Debug_Printf("Dial_Modem returned 'DIAL_BUSY'\n");
 #line 6764
-            WWMessageBox().Process(Fetch_String("TXT_LINE_BUSY", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_LINE_BUSY", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_ERROR:
             Debug_Printf("Dial_Modem returned 'DIAL_ERROR'\n");
 #line 6770
-            WWMessageBox().Process(Fetch_String("TXT_NUMBER_INVALID", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_NUMBER_INVALID", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_TIMEOUT:
             Debug_Printf("Dial_Modem returned 'DIAL_TIMEOUT'\n");
 #line 6776
-            WWMessageBox().Process(Fetch_String("TXT_ERROR_TIMEOUT", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_TIMEOUT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_NO_DIAL_TONE:
             Debug_Printf("Dial_Modem returned 'DIAL_NO_DIAL_TONE'\n");
 #line 6782
-            WWMessageBox().Process(Fetch_String("TXT_NO_DIAL_TONE", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_NO_DIAL_TONE", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
@@ -965,7 +965,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
             NullModem.Hangup_Modem();
             SessionModemFlags.ModemService = false;
 #line 6790
-            WWMessageBox().Process(Fetch_String("TXT_DIALING_CANCELED", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_DIALING_CANCELED", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
     }
@@ -1029,7 +1029,7 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
                     NullModem.Print_EchoBuf();
                     NullModem.Reset_EchoBuf();
 #line 6887
-                    WWMessageBox().Process(Fetch_String("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                    WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     SessionModemFlags.ModemService = true;
                     return false;
                 }
@@ -1047,7 +1047,7 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
                     NullModem.Print_EchoBuf();
                     NullModem.Reset_EchoBuf();
 #line 6908
-                    WWMessageBox().Process(Fetch_String("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                    WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     SessionModemFlags.ModemService = true;
                     return false;
                 }
@@ -1055,7 +1055,7 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
 
             default:
 #line 6915
-                WWMessageBox().Process(Fetch_String("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                 SessionModemFlags.ModemService = true;
                 return false;
         }
@@ -1064,7 +1064,7 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
         NullModem.Print_EchoBuf();
         NullModem.Reset_EchoBuf();
 #line 6925
-        WWMessageBox().Process(Fetch_String("TXT_ERROR_IN_INITSTRING", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+        WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_IN_INITSTRING", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
         SessionModemFlags.ModemService = true;
         return false;
     }
@@ -1081,28 +1081,28 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
         case DIAL_NO_CARRIER:
             Debug_Printf("Answer_Modem returned 'DIAL_NO_CARRIER'\n");
 #line 6941
-            WWMessageBox().Process(Fetch_String("TXT_NO_CARRIER", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_NO_CARRIER", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_ERROR:
             Debug_Printf("Answer_Modem returned 'DIAL_ERROR'\n");
 #line 6947
-            WWMessageBox().Process(Fetch_String("TXT_NUMBER_INVALID", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_NUMBER_INVALID", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_TIMEOUT:
             Debug_Printf("Answer_Modem returned 'DIAL_TIMEOUT'\n");
 #line 6953
-            WWMessageBox().Process(Fetch_String("TXT_ERROR_TIMEOUT", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_TIMEOUT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
 
         case DIAL_CANCELLED:
             Debug_Printf("Answer_Modem returned 'DIAL_CANCELLED'\n");
 #line 6959
-            WWMessageBox().Process(Fetch_String("TXT_ANSWERING_CANCELED", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_ANSWERING_CANCELED", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
             break;
     }

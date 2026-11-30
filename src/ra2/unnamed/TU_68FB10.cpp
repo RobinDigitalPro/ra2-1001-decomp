@@ -140,7 +140,7 @@ extern int ScoreHouseCount;                // 0xa1a5d8
 extern AudioController ScoreAudio;         // 0xaa51a8
 extern int ScoreAudioInitialized;          // 0xaa51dc
 namespace OwnerDraw { int __fastcall Default_Dialog_Proc(HWND, UINT, WPARAM, LPARAM); }
-wchar_t const * __fastcall Fetch_String(char const *, char **, char const *, int);
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 class VocClass {
 public:
     static void * __fastcall PlayGlobal(int sound, float volume, int pan, AudioController * controller = 0);
@@ -198,8 +198,8 @@ int __stdcall STL_Score_Dialog_Proc(HWND window, UINT message, UINT wparam, LONG
             title = Scen->OverParTitle;
             messageLabel = Scen->OverParMessage;
         }
-        wchar_t const * heading = Fetch_String(title, 0, "C:\\RA2\\stlscore.cpp", 137);
-        wchar_t const * detail = Fetch_String(messageLabel, 0, "C:\\RA2\\stlscore.cpp", 138);
+        wchar_t const * heading = StringTable::LoadString(title, 0, "C:\\RA2\\stlscore.cpp", 137);
+        wchar_t const * detail = StringTable::LoadString(messageLabel, 0, "C:\\RA2\\stlscore.cpp", 138);
         HWND headingControl = GetDlgItem(window, 0x6f3);
         SendMessageA(headingControl, 0x4b2, 0, (LPARAM)heading);
         HWND detailControl = GetDlgItem(window, 0x6f4);

@@ -17,15 +17,15 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 #include "VECTOR.H"
 
 // Identical prototype already in ABSTYPE.H (0x6eeb60, __fastcall). Belongs in a string-table header.
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 // One-pointer wide string (provisional name, as in MPObserver.cpp). 0x75b300 ctor(const wchar_t *),
 // 0x75b350 copy ctor, 0x75b390 dtor.
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass(wchar_t const * string);
-    WideStringClass(WideStringClass const & string);
-    ~WideStringClass();
+    WideWstring(wchar_t const * string);
+    WideWstring(WideWstring const & string);
+    ~WideWstring();
 private:
     wchar_t * Buffer;
 };
@@ -33,12 +33,12 @@ private:
 // RTTI .?AVMultiplayerTeam@@, vtable 0x7922e4 (3 slots), size 0xc (as in MPObserver.cpp).
 class MultiplayerTeam {
 public:
-    MultiplayerTeam(WideStringClass const & name, int id);   // 0x5b63b0
+    MultiplayerTeam(WideWstring const & name, int id);   // 0x5b63b0
     virtual ~MultiplayerTeam();                              // 0x5b63e0 (slot 0: 0x1b64b0)
     virtual bool Is_Valid_Index(int index);                  // slot 1: 0x5b63f0, 0 <= index < Players.ActiveCount
     virtual bool Can_Join(int index);                        // slot 2: 0x5b6410
 
-    WideStringClass Name;   // +0x04
+    WideWstring Name;   // +0x04
     int ID;                 // +0x08
 };
 
@@ -81,7 +81,7 @@ int Get_RDTSC_CPU_Speed();
 MultiplayerSiegeDefenderTeam::MultiplayerSiegeDefenderTeam() :
     // Original __LINE__ is 6.
     MultiplayerTeam(
-        Fetch_String("MP:DefenderTeam", NULL, __FILE__, __LINE__), 1)
+        StringTable::LoadString("MP:DefenderTeam", NULL, __FILE__, __LINE__), 1)
 {
 }
 
@@ -105,7 +105,7 @@ bool MultiplayerSiegeDefenderTeam::Is_Valid_Index(int index)
 MultiplayerSiegeAttackerTeam::MultiplayerSiegeAttackerTeam() :
     // Original __LINE__ is 22.
     MultiplayerTeam(
-        Fetch_String("MP:AttackerTeam", NULL, __FILE__, __LINE__), 1)
+        StringTable::LoadString("MP:AttackerTeam", NULL, __FILE__, __LINE__), 1)
 {
 }
 

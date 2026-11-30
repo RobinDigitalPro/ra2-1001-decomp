@@ -11,7 +11,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);        // 0x4068f0 (empty in this build)
 
 // Per-house build counters (four at HouseClass+0x54a0); see MPScore.cpp.
@@ -139,7 +139,7 @@ extern IPXAddressClass SessionGAddress;     // 0xa27b34 (Session + 0x256c)
 extern unsigned short SessionGProductID;    // 0xa27b3e (Session + 0x2576)
 extern DynamicVectorClass<NodeNameType *> SessionPlayers;  // 0xa27da8 (Session + 0x27e0)
 
-char * To_Narrow(wchar_t const * string);   // 0x6eedc0, rotating 8 x 1024-byte buffers
+char * Wide_To_Narrow(wchar_t const * string);   // 0x6eedc0, rotating 8 x 1024-byte buffers
 void Windows_Message_Handler();                           // 0x5b29f0 (provisional)
 bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address);   // 0x5bb2a0 (provisional)
 
@@ -292,7 +292,7 @@ void CampaignScoreClass::Format_Time(wchar_t * buffer, int seconds)
         int minutes = seconds / 60;
         seconds -= minutes * 60;
 #line 100 "C:\\RA2\\CampScor.cpp"
-        swprintf(buffer, Fetch_String("TXT_TIME_FORMAT_HOURS", NULL, __FILE__, __LINE__), hours, minutes, seconds);
+        swprintf(buffer, StringTable::LoadString("TXT_TIME_FORMAT_HOURS", NULL, __FILE__, __LINE__), hours, minutes, seconds);
     }
 }
 
@@ -410,7 +410,7 @@ static inline void Send_Campaign_Packet(int command)
     GlobalPacketType packet;
     memset(&packet, 0, sizeof(packet));
     packet.Command = command;
-    strcpy(packet.Name, To_Narrow(SessionPlayers[0]->Name));
+    strcpy(packet.Name, Wide_To_Narrow(SessionPlayers[0]->Name));
     for (int index = 1; index < SessionPlayers.ActiveCount; index++) {
         Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &SessionPlayers[index]->Address);
         Ipx.Service();
@@ -436,16 +436,16 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
 
             SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)SessionScenarioName);
 #line 281 "C:\\RA2\\CampScor.cpp"
-            swprintf(buffer, L"%s: ", Fetch_String("GUI:Difficulty", NULL, __FILE__, __LINE__));
+            swprintf(buffer, L"%s: ", StringTable::LoadString("GUI:Difficulty", NULL, __FILE__, __LINE__));
             if (CampaignDifficulty == 0) {
 #line 283 "C:\\RA2\\CampScor.cpp"
-                swprintf(buffer, Fetch_String("GUI:DifficultyString", NULL, __FILE__, __LINE__), Fetch_String("TXT_DIFFICULTY_EASY", NULL, __FILE__, __LINE__));
+                swprintf(buffer, StringTable::LoadString("GUI:DifficultyString", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_DIFFICULTY_EASY", NULL, __FILE__, __LINE__));
             } else if (CampaignDifficulty == 1) {
 #line 285 "C:\\RA2\\CampScor.cpp"
-                swprintf(buffer, Fetch_String("GUI:DifficultyString", NULL, __FILE__, __LINE__), Fetch_String("TXT_DIFFICULTY_MEDIUM", NULL, __FILE__, __LINE__));
+                swprintf(buffer, StringTable::LoadString("GUI:DifficultyString", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_DIFFICULTY_MEDIUM", NULL, __FILE__, __LINE__));
             } else if (CampaignDifficulty == 2) {
 #line 287 "C:\\RA2\\CampScor.cpp"
-                swprintf(buffer, Fetch_String("GUI:DifficultyString", NULL, __FILE__, __LINE__), Fetch_String("TXT_DIFFICULTY_BRUTAL", NULL, __FILE__, __LINE__));
+                swprintf(buffer, StringTable::LoadString("GUI:DifficultyString", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_DIFFICULTY_BRUTAL", NULL, __FILE__, __LINE__));
             }
             item = GetDlgItem(dialog, IDC_CAMPAIGN_DIFFICULTY);
             SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)buffer);
@@ -458,7 +458,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
             Clear_Flags(0);
             for (int index = 0; index < ScoreData.PlayerCount; index++) {
 #line 303 "C:\\RA2\\CampScor.cpp"
-                if (wcscmp(CampaignSortedScores[index]->Name, Fetch_String("TXT_COMPUTER", NULL, __FILE__, __LINE__)) != 0) {
+                if (wcscmp(CampaignSortedScores[index]->Name, StringTable::LoadString("TXT_COMPUTER", NULL, __FILE__, __LINE__)) != 0) {
                     Set_Flag(index, false);
                 }
                 ColorSchemeClass * scheme = ColorSchemes[CampaignSortedScores[index]->Scheme];
@@ -503,12 +503,12 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
                 id = CampaignControls[index][5];
                 if (waiting) {
 #line 363 "C:\\RA2\\CampScor.cpp"
-                    wchar_t const * text = Fetch_String("TXT_WAITING", NULL, __FILE__, __LINE__);
+                    wchar_t const * text = StringTable::LoadString("TXT_WAITING", NULL, __FILE__, __LINE__);
                     item = GetDlgItem(dialog, id);
                     SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)text);
                 } else if (!Get_Flag(index)) {
 #line 366 "C:\\RA2\\CampScor.cpp"
-                    wchar_t const * text = Fetch_String("TXT_ABORTED", NULL, __FILE__, __LINE__);
+                    wchar_t const * text = StringTable::LoadString("TXT_ABORTED", NULL, __FILE__, __LINE__);
                     item = GetDlgItem(dialog, id);
                     SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)text);
                     EnableWindow(GetDlgItem(dialog, IDC_CAMPAIGN_OK), FALSE);
@@ -544,14 +544,14 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
                             int id = CampaignControls[index][5];
                             if (wcscmp(SessionPlayers[0]->Name, CampaignSortedScores[index]->Name) == 0) {
 #line 411 "C:\\RA2\\CampScor.cpp"
-                                wchar_t const * text = Fetch_String("TXT_READY", NULL, __FILE__, __LINE__);
+                                wchar_t const * text = StringTable::LoadString("TXT_READY", NULL, __FILE__, __LINE__);
                                 item = GetDlgItem(dialog, id);
                                 SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)text);
                                 break;
                             }
                         }
 #line 415 "C:\\RA2\\CampScor.cpp"
-                        wchar_t const * text = Fetch_String("GUI:Cancel", NULL, __FILE__, __LINE__);
+                        wchar_t const * text = StringTable::LoadString("GUI:Cancel", NULL, __FILE__, __LINE__);
                         item = GetDlgItem(dialog, IDC_CAMPAIGN_OK);
                         SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)text);
                         EnableWindow(GetDlgItem(dialog, IDC_CAMPAIGN_CANCEL), FALSE);
@@ -567,14 +567,14 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
                             int id = CampaignControls[index][5];
                             if (wcscmp(SessionPlayers[0]->Name, CampaignSortedScores[index]->Name) == 0) {
 #line 430 "C:\\RA2\\CampScor.cpp"
-                                wchar_t const * text = Fetch_String("TXT_WAITING", NULL, __FILE__, __LINE__);
+                                wchar_t const * text = StringTable::LoadString("TXT_WAITING", NULL, __FILE__, __LINE__);
                                 item = GetDlgItem(dialog, id);
                                 SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)text);
                                 break;
                             }
                         }
 #line 435 "C:\\RA2\\CampScor.cpp"
-                        wchar_t const * text = Fetch_String("GUI:Continue", NULL, __FILE__, __LINE__);
+                        wchar_t const * text = StringTable::LoadString("GUI:Continue", NULL, __FILE__, __LINE__);
                         item = GetDlgItem(dialog, IDC_CAMPAIGN_OK);
                         SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)text);
                         EnableWindow(GetDlgItem(dialog, IDC_CAMPAIGN_CANCEL), TRUE);
@@ -664,10 +664,10 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
 
                 if (SessionGPacket.Command == PACKET_CAMPAIGN_READY) {
                     for (int index = 0; index < ScoreData.PlayerCount; index++) {
-                        if (strcmp(SessionGPacket.Name, To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
+                        if (strcmp(SessionGPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
                             int id = CampaignControls[index][5];
 #line 574 "C:\\RA2\\CampScor.cpp"
-                            Set_Text(dialog, id, Fetch_String("TXT_READY", NULL, __FILE__, __LINE__));
+                            Set_Text(dialog, id, StringTable::LoadString("TXT_READY", NULL, __FILE__, __LINE__));
                             Set_Flag(index, true);
                             break;
                         }
@@ -679,16 +679,16 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                     }
                 } else if (SessionGPacket.Command == PACKET_CAMPAIGN_ABORT) {
                     for (int index = 0; index < ScoreData.PlayerCount; index++) {
-                        if (strcmp(SessionGPacket.Name, To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
+                        if (strcmp(SessionGPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
                             int id = CampaignControls[index][5];
 #line 594 "C:\\RA2\\CampScor.cpp"
-                            Set_Text(dialog, id, Fetch_String("TXT_ABORTED", NULL, __FILE__, __LINE__));
+                            Set_Text(dialog, id, StringTable::LoadString("TXT_ABORTED", NULL, __FILE__, __LINE__));
                             Set_Flag(index, false);
                             break;
                         }
                     }
                     for (int player = 0; player < SessionPlayers.ActiveCount; player++) {
-                        if (strcmp(SessionGPacket.Name, To_Narrow(SessionPlayers[player]->Name)) == 0) {
+                        if (strcmp(SessionGPacket.Name, Wide_To_Narrow(SessionPlayers[player]->Name)) == 0) {
                             delete SessionPlayers[player];
                             SessionPlayers.Delete(SessionPlayers[player]);
                             break;
@@ -698,10 +698,10 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                     EnableWindow(GetDlgItem(dialog, IDC_CAMPAIGN_CANCEL), TRUE);
                 } else if (SessionGPacket.Command == PACKET_CAMPAIGN_WAITING) {
                     for (int index = 0; index < ScoreData.PlayerCount; index++) {
-                        if (strcmp(SessionGPacket.Name, To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
+                        if (strcmp(SessionGPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
                             int id = CampaignControls[index][5];
 #line 617 "C:\\RA2\\CampScor.cpp"
-                            Set_Text(dialog, id, Fetch_String("TXT_WAITING", NULL, __FILE__, __LINE__));
+                            Set_Text(dialog, id, StringTable::LoadString("TXT_WAITING", NULL, __FILE__, __LINE__));
                             Set_Flag(index, false);
                             break;
                         }
@@ -759,7 +759,7 @@ void CampaignEndScoreClass::Format_Time(wchar_t * buffer, int seconds)
         int minutes = seconds / 60;
         seconds -= minutes * 60;
 #line 688 "C:\\RA2\\CampScor.cpp"
-        swprintf(buffer, Fetch_String("TXT_TIME_FORMAT_HOURS", NULL, __FILE__, __LINE__), hours, minutes, seconds);
+        swprintf(buffer, StringTable::LoadString("TXT_TIME_FORMAT_HOURS", NULL, __FILE__, __LINE__), hours, minutes, seconds);
     }
 }
 
@@ -782,21 +782,21 @@ BOOL CALLBACK CampaignEndScoreClass::Dialog_Proc(HWND dialog, UINT message, WPAR
             item = GetDlgItem(dialog, IDC_CAMPAIGN_NAME);
             SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)EndName);
 #line 710 "C:\\RA2\\CampScor.cpp"
-            swprintf(buffer, Fetch_String("GUI:CampaignLabel", NULL, __FILE__, __LINE__), EndCampaignNumber);
+            swprintf(buffer, StringTable::LoadString("GUI:CampaignLabel", NULL, __FILE__, __LINE__), EndCampaignNumber);
             item = GetDlgItem(dialog, IDC_CAMPAIGN_LABEL);
             SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)buffer);
             if (EndDifficulty == 0) {
 #line 714 "C:\\RA2\\CampScor.cpp"
-                swprintf(buffer, Fetch_String("GUI:DifficultyString", NULL, __FILE__, __LINE__), Fetch_String("TXT_DIFFICULTY_EASY", NULL, __FILE__, __LINE__));
+                swprintf(buffer, StringTable::LoadString("GUI:DifficultyString", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_DIFFICULTY_EASY", NULL, __FILE__, __LINE__));
             } else if (EndDifficulty == 1) {
 #line 716 "C:\\RA2\\CampScor.cpp"
-                swprintf(buffer, Fetch_String("GUI:DifficultyString", NULL, __FILE__, __LINE__), Fetch_String("TXT_DIFFICULTY_MEDIUM", NULL, __FILE__, __LINE__));
+                swprintf(buffer, StringTable::LoadString("GUI:DifficultyString", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_DIFFICULTY_MEDIUM", NULL, __FILE__, __LINE__));
             } else if (EndDifficulty == 2) {
 #line 718 "C:\\RA2\\CampScor.cpp"
-                swprintf(buffer, Fetch_String("GUI:DifficultyString", NULL, __FILE__, __LINE__), Fetch_String("TXT_DIFFICULTY_BRUTAL", NULL, __FILE__, __LINE__));
+                swprintf(buffer, StringTable::LoadString("GUI:DifficultyString", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_DIFFICULTY_BRUTAL", NULL, __FILE__, __LINE__));
             } else {
 #line 720 "C:\\RA2\\CampScor.cpp"
-                swprintf(buffer, Fetch_String("GUI:Blank", NULL, __FILE__, __LINE__));
+                swprintf(buffer, StringTable::LoadString("GUI:Blank", NULL, __FILE__, __LINE__));
             }
             item = GetDlgItem(dialog, IDC_CAMPAIGN_DIFFICULTY);
             SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)buffer);

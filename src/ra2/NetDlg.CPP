@@ -16,7 +16,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 void Add_CRC(unsigned long * crc, unsigned long val);  // 0x621b70, crc = rol(crc,1) + val
 
@@ -145,7 +145,7 @@ public:
 enum { GAME_INTERNET = 4 };
 class SessionClass {
 public:
-    bool Is_Host_Change_Allowed(HouseClass * house);   // 0x665c40 (meaning provisional)
+    bool Am_I_Master(HouseClass * house);   // 0x665c40 (meaning provisional)
 
     int Type;                                   // +0x0000
 };
@@ -261,10 +261,10 @@ void Destroy_Connection(int id, int error)
     txt[0] = 0;
     if (error == 1) {
 #line 463 "C:\\RA2\\NetDlg.CPP"
-        swprintf(txt, Fetch_String("TXT_CONNECTION_LOST", NULL, __FILE__, __LINE__), housep->UIName);
+        swprintf(txt, StringTable::LoadString("TXT_CONNECTION_LOST", NULL, __FILE__, __LINE__), housep->UIName);
     } else if (error == 0) {
 #line 465
-        swprintf(txt, Fetch_String("TXT_LEFT_GAME", NULL, __FILE__, __LINE__), housep->UIName);
+        swprintf(txt, StringTable::LoadString("TXT_LEFT_GAME", NULL, __FILE__, __LINE__), housep->UIName);
     }
 
     if (wcslen(txt)) {
@@ -290,7 +290,7 @@ void Destroy_Connection(int id, int error)
         }
     }
 
-    if (Session.Type == GAME_INTERNET && SessionHostMigration && Session.Is_Host_Change_Allowed(housep)) {
+    if (Session.Type == GAME_INTERNET && SessionHostMigration && Session.Am_I_Master(housep)) {
         SessionHostChanged = true;
         int newhost = HostManager.Choose_New_Host();
         if (newhost != -1) {
@@ -313,7 +313,7 @@ void Destroy_Connection(int id, int error)
                 wcscpy(SessionHostName, hostp->UIName);
                 Debug_Printf("New game host is %ls\n", SessionHostName);
                 SessionHostID = newhost;
-                if (Session.Is_Host_Change_Allowed(NULL)) {
+                if (Session.Am_I_Master(NULL)) {
                     HostManager.Func_636520();
                 }
             }
@@ -335,7 +335,7 @@ void Destroy_Connection(int id, int error)
     if (SessionNumPlayers == 1) {
         if (!SessionGameMode || SessionGameMode->Announce_Last_Player()) {
 #line 630
-            swprintf(txt, L"%s", Fetch_String("TXT_JUST_YOU_AND_ME", NULL, __FILE__, __LINE__));
+            swprintf(txt, L"%s", StringTable::LoadString("TXT_JUST_YOU_AND_ME", NULL, __FILE__, __LINE__));
             SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, 0x4046,
                 (int)(Rule->MessageDelay * 900), false);
             Map.Flag_To_Redraw(false);

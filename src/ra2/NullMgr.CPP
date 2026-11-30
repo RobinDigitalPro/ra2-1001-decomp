@@ -42,7 +42,7 @@ static NullMgrUnknownStruct NullMgrUnknown;
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 void Delay(int duration);                       // 0x496800 (name provisional)
 void Call_Back();                             // 0x4821e0 (provisional; see CampScor.cpp)
@@ -751,15 +751,15 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
 
     if (reconnect == true) {
 #line 1409
-        text = Fetch_String("TXT_MODEM_CONNERR_REDIALING", NULL, __FILE__, __LINE__);
+        text = StringTable::LoadString("TXT_MODEM_CONNERR_REDIALING", NULL, __FILE__, __LINE__);
     } else {
 #line 1411
-        text = Fetch_String("TXT_DIALING", NULL, __FILE__, __LINE__);
+        text = StringTable::LoadString("TXT_DIALING", NULL, __FILE__, __LINE__);
     }
 
     ConnectCancelled = false;
 #line 1415
-    HWND dialog = Create_Cancel_Dialog(text, Fetch_String("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
+    HWND dialog = Create_Cancel_Dialog(text, StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
 
@@ -865,10 +865,10 @@ int NullModemClass::Answer_Modem(bool reconnect)
 
     if (reconnect == true) {
 #line 1580
-        text = Fetch_String("TXT_MODEM_CONNERR_WAITING", NULL, __FILE__, __LINE__);
+        text = StringTable::LoadString("TXT_MODEM_CONNERR_WAITING", NULL, __FILE__, __LINE__);
     } else {
 #line 1582
-        text = Fetch_String("TXT_WAITING_FOR_CALL", NULL, __FILE__, __LINE__);
+        text = StringTable::LoadString("TXT_WAITING_FOR_CALL", NULL, __FILE__, __LINE__);
     }
 
     Debug_Printf("Waiting for ring\n");
@@ -876,7 +876,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
     process = true;
     ConnectCancelled = false;
 #line 1589
-    HWND dialog = Create_Cancel_Dialog(text, Fetch_String("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
+    HWND dialog = Create_Cancel_Dialog(text, StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
 
@@ -919,7 +919,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
             if (!strncmp(buffer, "RING", 4)) {
                 Debug_Printf("RING\n");
 #line 1647
-                Set_Cancel_Dialog_Text(dialog, Fetch_String("TXT_ANSWERING", NULL, __FILE__, __LINE__));
+                Set_Cancel_Dialog_Text(dialog, StringTable::LoadString("TXT_ANSWERING", NULL, __FILE__, __LINE__));
                 Debug_Printf("Answering with ATA\n");
                 SerialPort->Write_To_Serial_Port("ATA\r", strlen("ATA\r"));
                 ring = true;
@@ -942,7 +942,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
                 status = DIAL_ERROR;
                 Debug_Printf("Result is %s\n", buffer);
 #line 1671
-                WWMessageBox().Process(Fetch_String("TXT_ERROR_ERROR", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_ERROR", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                 process = false;
             }
 
@@ -960,7 +960,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
                             Debug_Printf("Answer result is %s\n", buffer);
                         }
 #line 1687
-                        WWMessageBox().Process(Fetch_String("TXT_ERROR_TIMEOUT", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                        WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_TIMEOUT", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                         Debug_Printf("Not connected\n");
                         status = DIAL_TIMEOUT;
                     }

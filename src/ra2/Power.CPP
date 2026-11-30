@@ -11,7 +11,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 #include "POINT.H"
 
@@ -525,7 +525,7 @@ wchar_t const * PowerClass::Help_Text(int gadget_id)
 {
     if (gadget_id == POWER_GADGET_ID) {
 #line 662 "C:\\RA2\\Power.CPP"
-        swprintf(HelpBuffer, Fetch_String("TXT_POWER_DRAIN", NULL, __FILE__, __LINE__), PlayerPtr->PowerOutput, PlayerPtr->PowerDrain);
+        swprintf(HelpBuffer, StringTable::LoadString("TXT_POWER_DRAIN", NULL, __FILE__, __LINE__), PlayerPtr->PowerOutput, PlayerPtr->PowerDrain);
         return HelpBuffer;
     }
     return RadarClass::Help_Text(gadget_id);

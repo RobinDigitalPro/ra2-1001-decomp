@@ -76,60 +76,9 @@ static inline void Profile_Put_String(INIClass & ini, Wstring const & section, c
 
 
 
-/// <summary>
-/// Reads the profile of a persona from its section of wolinfo.ini (the section is named by the persona in lower case); the default profile when there is no such section.
-/// </summary>
-rc_ptr<PlayerProfile> PlayerProfile::Load(Wstring const & name) // RA2: 0x00738880
-{
-	CDFileClass file("wolinfo.ini"); // RA2: as above
-	if (!file.Is_Available()) { // RA2: as above
-		file.Create(); // RA2: as above
-		file.Close(); // RA2: as above
-		file.Open("wolinfo.ini", 1); // RA2: as above
-	}
-	if (!file.Is_Available()) { // RA2: as above
-		return Load_Default(); // RA2: as above
-	}
-	INIClass ini; // RA2: as above
-	ini.Load(file, false); // RA2: as above
-	file.Close(); // RA2: as above
-	Wstring section(name); // RA2: the section is named by the persona in lower case
-	section.toLower(); // RA2: as above
-	if (!ini.Find_Section(section.text())) { // RA2: a persona without a section gets the default profile
-		return Load_Default(); // RA2: as above
-	}
-	Wstring server; // RA2: as above
-	ini.Get_String(section, "Server", server, server); // RA2: as above
-	int locale = Profile_Get_Int(ini, section, "Locale", 0); // RA2: through the helper
-	bool verified = ini.Get_Bool(section.get(), "LocaleVerified", false); // RA2: this entry is read with the narrow overload (no Wstring temporaries)
-	int country = ini.Get_Int(section, "Country", -2); // RA2: as above
-	int color = ini.Get_Int(section, "Color", -2); // RA2: as above
-	int rank = ini.Get_Int(section, "Rank", -1); // RA2: as above
-	int points = ini.Get_Int(section, "Points", -1); // RA2: as above
-	int wins = ini.Get_Int(section, "Wins", -1); // RA2: as above
-	int losses = ini.Get_Int(section, "Losses", -1); // RA2: as above
-	int disconnects = ini.Get_Int(section, "Disconnects", -1); // RA2: as above
-	return rc_ptr<PlayerProfile>(new PlayerProfile(server, locale, verified, verified ? 1 : 3, country, color, rank, points, wins, losses, disconnects)); // RA2: a verified locale has status 1, a guessed one 3
-}
+// level-2 1.001: PlayerProfile::Load is claimed in src/ra2/WOLPersonaInformation.cpp (0x32d440); this unclaimed second definition is removed (link2: LNK2005 after the Wstring names)
 
-/// <summary>
-/// Makes a profile from its parts; nothing is dirty yet.
-/// </summary>
-PlayerProfile::PlayerProfile(Wstring const & name, int locale, bool verified, int status, int country, int color, int rank, int points, int wins, int losses, int disconnects) : // RA2: 0x00738C40
-	IsDirty(false), // RA2: +0x08, nothing to save yet
-	Name(name),
-	Locale(locale),
-	IsLocaleVerified(verified),
-	LocaleStatus(status),
-	Country(country),
-	Color(color),
-	Rank(rank),
-	Points(points),
-	Wins(wins),
-	Losses(losses),
-	Disconnects(disconnects)
-{
-}
+// level-2 1.001: PlayerProfile::PlayerProfile is claimed in src/ra2/WOLPersonaInformation.cpp (0x32d800); this unclaimed second definition is removed (link2: LNK2005 after the Wstring names)
 
 /// <summary>
 /// Whether the player is logged in automatically: [Ask] AutoLogin of wolinfo.ini, true when the file exists and has no such entry, false without the file.

@@ -13,7 +13,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 void Strtrim(char * buffer);                    // 0x6e41d0 (removes leading/trailing blanks, provisional)
 void Wcstrim(wchar_t * buffer);                 // 0x6e4240 (wide version, provisional)
@@ -31,11 +31,11 @@ extern char NullString[];                       // 0x8248a4 (.bss), shared empty
 
 // One-pointer wide string (provisional name, as in WDTTerr.cpp). 0x75b2f0 default ctor,
 // 0x75b390 dtor. 0x75c230 replaces the text like operator= (0x75b4b0) but returns 1 in ax.
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass();
-    ~WideStringClass();
-    unsigned short Set(wchar_t const * string);
+    WideWstring();
+    ~WideWstring();
+    wchar_t set(wchar_t const * string);
 private:
     wchar_t * Buffer;
 };
@@ -46,8 +46,8 @@ class ColumnItemClass {
 public:
     ColumnItemClass();
     int Flags;                                  // +0x00, 1 = text valid
-    WideStringClass Text;                       // +0x04
-    WideStringClass Text2;                      // +0x08
+    WideWstring Text;                       // +0x04
+    WideWstring Text2;                      // +0x08
     int Unknown0C;                              // +0x0c
     int Unknown10;                              // +0x10
     int Unknown14;                              // +0x14
@@ -262,7 +262,7 @@ bool PhoneBookDialogClass::Accept_Number()
         }
 
 #line 231 "C:\\RA2\\PhoneEd.cpp"
-        wcscpy(entry->Name, Fetch_String("TXT_NONAME", NULL, __FILE__, __LINE__));
+        wcscpy(entry->Name, StringTable::LoadString("TXT_NONAME", NULL, __FILE__, __LINE__));
         strcpy(entry->Number, Number);
         entry->Settings.Port = 0;
         entry->Settings.IRQ = -1;
@@ -311,17 +311,17 @@ void PhoneBookDialogClass::Fill_List()
                 swprintf(buffer, L"%hs", number);
             }
             item.Flags = 1;
-            item.Text.Set(buffer);
+            item.Text.set(buffer);
             SendMessageA(list, WWM_SET_ITEM, MAKEWPARAM(0x96, row), (LPARAM)&item);
 
             if (Session.PhoneBook[index]->Settings.Baud != -1) {
                 swprintf(buffer, L"%d", Session.PhoneBook[index]->Settings.Baud);
             } else {
 #line 321
-                swprintf(buffer, L"[%s]", Fetch_String("TXT_DEFAULT", NULL, __FILE__, __LINE__));
+                swprintf(buffer, L"[%s]", StringTable::LoadString("TXT_DEFAULT", NULL, __FILE__, __LINE__));
             }
             item.Flags = 1;
-            item.Text.Set(buffer);
+            item.Text.set(buffer);
             SendMessageA(list, WWM_SET_ITEM, MAKEWPARAM(0x113, row), (LPARAM)&item);
         }
 
@@ -566,7 +566,7 @@ void PhoneEntryDialogClass::Save_Controls()
             _wcsupr(Entry->Name);
         } else {
 #line 757
-            wcscpy(Entry->Name, Fetch_String("TXT_NONAME", NULL, __FILE__, __LINE__));
+            wcscpy(Entry->Name, StringTable::LoadString("TXT_NONAME", NULL, __FILE__, __LINE__));
         }
     }
     Debug_Printf("Name: %ls\n", Entry->Name);

@@ -22,7 +22,7 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names provisional)
 void Speak(char const * name, int arg2 = -1, int arg3 = -1);  // 0x70a700 (see Super.CPP)
 void Sound_Effect(int voc, CoordStruct const & coord, int arg = 0);  // 0x708a20 (name provisional)
@@ -514,7 +514,7 @@ void LightningStormClass::Start(int duration, int deferment, CellStruct cell, Ho
         }
         Play_Sound(Rule->StormSound, 1.0f, 0x2000, 0);
 #line 462 "C:\\RA2\\Ion.cpp"
-        SessionMessages.Add_Message(NULL, 0, Fetch_String("TXT_LIGHTNING_STORM", NULL, __FILE__, __LINE__), color, 0x4046, 0x96, false);
+        SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_LIGHTNING_STORM", NULL, __FILE__, __LINE__), color, 0x4046, 0x96, false);
     }
     Map.Flag_To_Redraw(1);
 }
@@ -746,7 +746,7 @@ void LightningStormClass::AI()
                 }
                 Speak("EVA_LightningStormCreated");
 #line 901 "C:\\RA2\\Ion.cpp"
-                SessionMessages.Add_Message(NULL, 0, Fetch_String("TXT_LIGHTNING_STORM_APPROACHING", NULL, __FILE__, __LINE__), color, 0x46, 0x96, false);
+                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_LIGHTNING_STORM_APPROACHING", NULL, __FILE__, __LINE__), color, 0x46, 0x96, false);
             }
         }
     }
@@ -827,7 +827,7 @@ void Adjust_Tints(int red, int green, int blue, bool flag)
 void LightningStormClass::Print_Message()
 {
 #line 1063 "C:\\RA2\\Ion.cpp"
-    wchar_t const * text = Fetch_String("Msg:LightningStormActive", NULL, __FILE__, __LINE__);
+    wchar_t const * text = StringTable::LoadString("Msg:LightningStormActive", NULL, __FILE__, __LINE__);
     int color = 3;
     if (PlayerPtr) {
         color = PlayerPtr->ColorScheme;

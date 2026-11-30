@@ -17,7 +17,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);        // 0x4068f0 (empty in this build)
 
 // Dialog support (see also Restate.cpp).
@@ -250,7 +250,7 @@ void Format_Time(wchar_t * buffer, int seconds)
         int minutes = seconds / 60;
         seconds -= minutes * 60;
 #line 129 "C:\\RA2\\MPScore.cpp"
-        swprintf(buffer, Fetch_String("TXT_TIME_FORMAT_HOURS", NULL, __FILE__, __LINE__), hours, minutes, seconds);
+        swprintf(buffer, StringTable::LoadString("TXT_TIME_FORMAT_HOURS", NULL, __FILE__, __LINE__), hours, minutes, seconds);
     }
 }
 
@@ -372,18 +372,18 @@ BOOL CALLBACK MPScore_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
             Theme.Play_Song(Theme.From_Name("SCORE"));
             if (Session.Type == 4) {
 #line 280 "C:\\RA2\\MPScore.cpp"
-                swprintf(buffer, Fetch_String("TXT_GAME", NULL, __FILE__, __LINE__), InternetGameID);
+                swprintf(buffer, StringTable::LoadString("TXT_GAME", NULL, __FILE__, __LINE__), InternetGameID);
             } else {
 #line 282 "C:\\RA2\\MPScore.cpp"
-                swprintf(buffer, Fetch_String("TXT_GAME", NULL, __FILE__, __LINE__), ScoreData.GameNumber);
+                swprintf(buffer, StringTable::LoadString("TXT_GAME", NULL, __FILE__, __LINE__), ScoreData.GameNumber);
             }
             wchar_t const * title;
             if (Session.Type == 5) {
 #line 286 "C:\\RA2\\MPScore.cpp"
-                title = Fetch_String("GUI:SkirmishScore", NULL, __FILE__, __LINE__);
+                title = StringTable::LoadString("GUI:SkirmishScore", NULL, __FILE__, __LINE__);
             } else {
 #line 288 "C:\\RA2\\MPScore.cpp"
-                title = Fetch_String("GUI:MultiplayerScore", NULL, __FILE__, __LINE__);
+                title = StringTable::LoadString("GUI:MultiplayerScore", NULL, __FILE__, __LINE__);
             }
             HWND item = GetDlgItem(dialog, IDC_MPSCORE_TITLE);
             SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)title);

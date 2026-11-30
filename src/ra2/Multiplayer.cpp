@@ -248,35 +248,35 @@ template<class T> inline void Delete_All(DynamicVectorClass<T> & vector)
     vector.Clear();
 }
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Simple owned narrow string, one pointer (library code near 0x759250; name provisional).
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass();                                          // 0x759250
-    CharStringClass(char const * string);                       // 0x759260
-    CharStringClass(CharStringClass const & string);            // 0x7592c0
-    ~CharStringClass();                                         // 0x759320
-    operator char * ();                                         // 0x75a030
-    operator char const * () const;                             // 0x75a070
-    unsigned Get_Length() const;                                // 0x75a0e0
-    int Get_Token(int start, char const * delimiters, CharStringClass & token) const;   // 0x75ab40 (name provisional)
-    int As_Int() const;                                         // 0x75aeb0 (name provisional)
-    void Trim_Left(CharStringClass const & characters);         // 0x759e00 (name provisional)
-    void Trim_Right(CharStringClass const & characters);        // 0x759e60 (name provisional)
+    Wstring();                                          // 0x759250
+    Wstring(char const * string);                       // 0x759260
+    Wstring(Wstring const & string);            // 0x7592c0
+    ~Wstring();                                         // 0x759320
+    char * get() const;                                         // 0x75a030
+    char * text() const;                             // 0x75a070
+    unsigned length() const;                                // 0x75a0e0
+    int getToken(int start, char const * delimiters, Wstring & token) const;   // 0x75ab40 (name provisional)
+    int toInt() const;                                         // 0x75aeb0 (name provisional)
+    void trimLeading(Wstring const & characters);         // 0x759e00 (name provisional)
+    void trimTrailing(Wstring const & characters);        // 0x759e60 (name provisional)
     char * Buffer;
 };
 extern char NullString[];                                       // 0x8248a4 (.bss), shared empty string
 
 // Simple owned wide string, one pointer (library code near 0x75b2f0; name provisional).
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass(wchar_t const * string);                    // 0x75b300
-    WideStringClass(WideStringClass const & string);            // 0x75b350
-    ~WideStringClass();                                         // 0x75b390
-    operator wchar_t * ();                                      // 0x75bd70
-    unsigned Get_Length() const;                                // 0x75bde0
+    WideWstring(wchar_t const * string);                    // 0x75b300
+    WideWstring(WideWstring const & string);            // 0x75b350
+    ~WideWstring();                                         // 0x75b390
+    wchar_t * text() const;                                      // 0x75bd70
+    unsigned length() const;                                // 0x75bde0
     wchar_t * Buffer;
 };
 
@@ -297,8 +297,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -317,8 +317,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);
     virtual void Close();
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];             // +0x04, layout not reconstructed
@@ -351,7 +351,7 @@ private:
 class CCFileClass : public CDFileClass {
 public:
     CCFileClass(char const * filename);                     // 0x468b70
-    CCFileClass(CharStringClass const & filename);          // 0x468bb0
+    CCFileClass(Wstring const & filename);          // 0x468bb0
     virtual ~CCFileClass() { Position = 0; }
     virtual bool Is_Available(int forced = false);          // 0x468dc0
     virtual void Close();                                   // 0x468e10
@@ -429,11 +429,11 @@ public:
     virtual ~INIClass();                                                        // 0x50ad20
     int Load(FileClass & file, bool withdigest);                                // 0x50b030
     INISection * Find_Section(char const * section) const;                      // 0x50be00
-    int Entry_Count(CharStringClass const & section) const;                     // 0x50c020
-    CharStringClass Get_Entry(CharStringClass const & section, int index) const;   // 0x50c320
+    int Entry_Count(Wstring const & section) const;                     // 0x50c020
+    Wstring Get_Entry(Wstring const & section, int index) const;   // 0x50c320
     int Get_Int(char const * section, char const * entry, int defvalue) const;  // 0x50cc40
-    int Get_String(CharStringClass const & section, CharStringClass const & entry,
-        CharStringClass const & defvalue, CharStringClass & result) const;    // 0x50df90
+    int Get_String(Wstring const & section, Wstring const & entry,
+        Wstring const & defvalue, Wstring & result) const;    // 0x50df90
     INIEntry * Find_Entry(char const * section, char const * entry) const;    // 0x50c0f0
     bool Is_Present(char const * section, char const * entry = NULL) const
     {
@@ -460,7 +460,7 @@ private:
 class MultiMission {
 public:
     bool Is_Random_Map() const;                                     // 0x668370 (name provisional)
-    bool Is_Game_Mode_Allowed(CharStringClass const & key) const;   // 0x668390 (name provisional)
+    bool Is_Game_Mode_Allowed(Wstring const & key) const;   // 0x668390 (name provisional)
 };
 
 // Entry of the session player list (0x71 bytes; see ModemGst.cpp, MPCoop.cpp).
@@ -492,7 +492,7 @@ struct GameOptionsType {
 
 class SessionClass {
 public:
-    int Random_Country();                       // 0x668bb0 (name provisional)
+    int Random_Side();                       // 0x668bb0 (name provisional)
 
     int Type;                                   // +0x000 0xa255c8
     char Unknown004[0x18 - 0x04];
@@ -528,12 +528,12 @@ void Reset_Combo_Box(HWND combo);               // 0x5f8490 (meaning provisional
 // RTTI .?AVMultiplayerTeam@@, vtable 0x7922e4 (3 slots), size 0xc (as in MPObserver.cpp).
 class MultiplayerTeam {
 public:
-    MultiplayerTeam(WideStringClass const & name, int id);   // 0x5b63b0
+    MultiplayerTeam(WideWstring const & name, int id);   // 0x5b63b0
     virtual ~MultiplayerTeam();                              // 0x5b63e0 (slot 0: 0x1b64b0)
     virtual bool Is_Valid_Index(int index);                  // slot 1: 0x5b63f0
     virtual bool Can_Join(int index);                        // slot 2: 0x5b6410
 
-    WideStringClass Name;   // +0x04
+    WideWstring Name;   // +0x04
     int ID;                 // +0x08
 };
 
@@ -722,28 +722,28 @@ public:
     public:
         InitializerBase();
         virtual ~InitializerBase();
-        virtual MultiplayerGameMode * Create(WideStringClass const & name, WideStringClass const & description,
-            CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id) const = 0;
+        virtual MultiplayerGameMode * Create(WideWstring const & name, WideWstring const & description,
+            Wstring const & ini_file, Wstring const & key, bool random_maps, int id) const = 0;
     };
 
     // RTTI .?AV?$Initializer@VT@@@MultiplayerGameMode@@.
     template<class T> class Initializer : public InitializerBase {
     public:
-        virtual MultiplayerGameMode * Create(WideStringClass const & name, WideStringClass const & description,
-            CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id) const
+        virtual MultiplayerGameMode * Create(WideWstring const & name, WideWstring const & description,
+            Wstring const & ini_file, Wstring const & key, bool random_maps, int id) const
         {
             return new T(name, description, ini_file, key, random_maps, id);
         }
     };
 
-    MultiplayerGameMode(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id);  // 0x5b37e0
+    MultiplayerGameMode(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x5b37e0
     virtual ~MultiplayerGameMode();                                 // 0x5b3930
     virtual bool Virtual_01();                                      // 0x59f150 (false)
     virtual bool Virtual_02();                                      // 0x59f160 (false)
     virtual bool Virtual_03(int);                                   // 0x59f170 (true)
     virtual bool Assign_Teams();
-    virtual bool Can_Start(WideStringClass & reason);
+    virtual bool Can_Start(WideWstring & reason);
     virtual bool Virtual_06();
     virtual bool Is_Valid_House(int house);
     virtual void Activate();                                        // 0x59f180
@@ -789,7 +789,7 @@ public:
     static MultiplayerGameMode * Game_Mode_From_ID(int id);
     static void Fill_Game_Mode_Combo(HWND combo, int selected);
     static void Fill_Game_Mode_List(HWND list, int selected);
-    static void Read_Game_Modes(CharStringClass const & section, InitializerBase const & initializer);
+    static void Read_Game_Modes(Wstring const & section, InitializerBase const & initializer);
     static void Init_Game_Modes();
     static void Free_Game_Modes();
 
@@ -802,11 +802,11 @@ public:
 
     bool Flag04;                                    // +0x04
     DynamicVectorClass<MultiplayerTeam *> Teams;    // +0x08
-    WideStringClass Name;                           // +0x20
-    WideStringClass Description;                    // +0x24
+    WideWstring Name;                           // +0x20
+    WideWstring Description;                    // +0x24
     int ID;                                         // +0x28
-    CharStringClass INIFile;                        // +0x2c
-    CharStringClass Key;                            // +0x30
+    Wstring INIFile;                        // +0x2c
+    Wstring Key;                            // +0x30
     bool RandomMaps;                                // +0x34
     CCINIClass * INI;                               // +0x38
     int Value3C;                                    // +0x3c, "WonlineTournamentAllowed"
@@ -815,33 +815,33 @@ public:
 // Game modes created by the registry (constructors in their own files).
 class MultiplayerBattle : public MultiplayerGameMode {
 public:
-    MultiplayerBattle(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id);  // 0x59f0f0
+    MultiplayerBattle(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x59f0f0
 };
 class MultiplayerManBattle : public MultiplayerGameMode {
 public:
-    MultiplayerManBattle(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id);  // 0x5a40a0
+    MultiplayerManBattle(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x5a40a0
 };
 class MultiplayerSiege : public MultiplayerGameMode {
 public:
-    MultiplayerSiege(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id);  // 0x5a8180
+    MultiplayerSiege(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x5a8180
 };
 class UnholyAlliance : public MultiplayerGameMode {
 public:
-    UnholyAlliance(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id);  // 0x5a8f10
+    UnholyAlliance(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x5a8f10
 };
 class FreeForAll : public MultiplayerGameMode {
 public:
-    FreeForAll(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id);  // 0x5a3c60
+    FreeForAll(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x5a3c60
 };
 class MPCooperative : public MultiplayerGameMode {
 public:
-    MPCooperative(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id);  // 0x59f720
+    MPCooperative(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x59f720
     char Unknown40[0x268 - 0x40];
 };
 
@@ -857,8 +857,8 @@ inline DynamicVectorClass<MultiplayerGameMode *> & MultiplayerGameMode::Game_Mod
     return modes;
 }
 
-MultiplayerGameMode::MultiplayerGameMode(WideStringClass const & name, WideStringClass const & description,
-    CharStringClass const & ini_file, CharStringClass const & key, bool random_maps, int id) :
+MultiplayerGameMode::MultiplayerGameMode(WideWstring const & name, WideWstring const & description,
+    Wstring const & ini_file, Wstring const & key, bool random_maps, int id) :
     Name(name),
     Description(description),
     ID(id),
@@ -905,7 +905,7 @@ int MultiplayerGameMode::Game_Mode_Count()
 // YR twins in gibbo101 multiplayer.cpp). Together with the placement-new VectorClass constructor they use
 // enough of VC6's inline budget that both Game_Modes() initialisations in Fill_Game_Mode_Combo/List call the
 // out-of-line VectorClass constructor, as in 1.001; each accessor alone is not enough.
-static inline WideStringClass & Game_Mode_Name(MultiplayerGameMode & mode)
+static inline WideWstring & Game_Mode_Name(MultiplayerGameMode & mode)
 {
     return mode.Name;
 }
@@ -922,7 +922,7 @@ void MultiplayerGameMode::Fill_Game_Mode_Combo(HWND combo, int selected)
     for (int index = 0; index < Game_Mode_Count(); index++) {
         MultiplayerGameMode * mode = Game_Modes()[index];
         if (!skirmish || mode->Is_Skirmish_Allowed()) {
-            int item = SendMessageA(combo, CB_ADDSTRING, 0, (LPARAM)(wchar_t *)Game_Mode_Name(*mode));
+            int item = SendMessageA(combo, CB_ADDSTRING, 0, (LPARAM)Game_Mode_Name(*mode).text());
             if (Game_Mode_ID(*mode) == selected) {
                 SendMessageA(combo, CB_SETCURSEL, item, 0);
             }
@@ -941,7 +941,7 @@ void MultiplayerGameMode::Fill_Game_Mode_List(HWND list, int selected)
             continue;
         }
         if (!skirmish || mode->Is_Skirmish_Allowed()) {
-            int item = SendMessageA(list, CB_ADD_WIDE_STRING, 0, (LPARAM)(wchar_t *)Game_Mode_Name(*mode));
+            int item = SendMessageA(list, CB_ADD_WIDE_STRING, 0, (LPARAM)Game_Mode_Name(*mode).text());
             if (Game_Mode_ID(*mode) == selected) {
                 SendMessageA(list, LB_SETCURSEL, item, 0);
             }
@@ -958,7 +958,7 @@ bool MultiplayerGameMode::Assign_Teams()
     return true;
 }
 
-bool MultiplayerGameMode::Can_Start(WideStringClass &)
+bool MultiplayerGameMode::Can_Start(WideWstring &)
 {
     return true;
 }
@@ -1009,7 +1009,7 @@ bool MultiplayerGameMode::Is_Scenario_Allowed(MultiMission * scenario)
 
 int MultiplayerGameMode::Random_Country()
 {
-    return Session.Random_Country();
+    return Session.Random_Side();
 }
 
 int MultiplayerGameMode::Random_AI_Country()
@@ -1052,7 +1052,7 @@ void MultiplayerGameMode::Fill_Team_List(HWND combo, int player)
         int team = Session.Players[player]->Team;
         for (int index = 0; index < Teams.ActiveCount; index++) {
             MultiplayerTeam * t = Teams[index];
-            int item = SendMessageA(combo, CB_ADDSTRING, 0, (LPARAM)(wchar_t *)t->Name);
+            int item = SendMessageA(combo, CB_ADDSTRING, 0, (LPARAM)t->Name.text());
             if (t->ID == team) {
                 SendMessageA(combo, CB_SETCURSEL, item, 0);
             }
@@ -1349,7 +1349,7 @@ MultiplayerGameMode::InitializerBase::InitializerBase()
 }
 
 #line 650 "C:\\RA2\\Multiplayer.cpp"
-void MultiplayerGameMode::Read_Game_Modes(CharStringClass const & section, InitializerBase const & initializer)
+void MultiplayerGameMode::Read_Game_Modes(Wstring const & section, InitializerBase const & initializer)
 {
     CCFileClass file("MPModes.ini");
     if (file.Is_Available()) {
@@ -1357,42 +1357,42 @@ void MultiplayerGameMode::Read_Game_Modes(CharStringClass const & section, Initi
         if (ini.Load(file, false) > 0) {
             int count = ini.Entry_Count(section);
             for (int index = 0; index < count; index++) {
-                CharStringClass entry = ini.Get_Entry(section, index);
-                int id = entry.As_Int();
-                CharStringClass line;
+                Wstring entry = ini.Get_Entry(section, index);
+                int id = entry.toInt();
+                Wstring line;
                 if (ini.Get_String(section, entry, NullString, line) > 0) {
-                    CharStringClass token;
-                    int pos = line.Get_Token(0, ",", token);
-                    if (token.Get_Length()) {
-                        token.Trim_Left(" ");
-                        token.Trim_Right(" ");
+                    Wstring token;
+                    int pos = line.getToken(0, ",", token);
+                    if (token.length()) {
+                        token.trimLeading(" ");
+                        token.trimTrailing(" ");
 #line 677
-                        WideStringClass name(Fetch_String(token, NULL, __FILE__, __LINE__));
-                        CharStringClass token2;
-                        pos = line.Get_Token(pos, ",", token2);
-                        if (token2.Get_Length()) {
-                            token2.Trim_Left(" ");
-                            token2.Trim_Right(" ");
+                        WideWstring name(StringTable::LoadString(token.get(), NULL, __FILE__, __LINE__));
+                        Wstring token2;
+                        pos = line.getToken(pos, ",", token2);
+                        if (token2.length()) {
+                            token2.trimLeading(" ");
+                            token2.trimTrailing(" ");
 #line 688
-                            WideStringClass description(Fetch_String(token2, NULL, __FILE__, __LINE__));
-                            CharStringClass ini_file;
-                            pos = line.Get_Token(pos, ",", ini_file);
-                            if (ini_file.Get_Length()) {
-                                ini_file.Trim_Left(" ");
-                                ini_file.Trim_Right(" ");
-                                CharStringClass key;
-                                pos = line.Get_Token(pos, ",", key);
-                                key.Trim_Left(" ");
-                                key.Trim_Right(" ");
-                                CharStringClass random;
-                                line.Get_Token(pos, ",", random);
-                                random.Trim_Left(" ");
-                                random.Trim_Right(" ");
+                            WideWstring description(StringTable::LoadString(token2.get(), NULL, __FILE__, __LINE__));
+                            Wstring ini_file;
+                            pos = line.getToken(pos, ",", ini_file);
+                            if (ini_file.length()) {
+                                ini_file.trimLeading(" ");
+                                ini_file.trimTrailing(" ");
+                                Wstring key;
+                                pos = line.getToken(pos, ",", key);
+                                key.trimLeading(" ");
+                                key.trimTrailing(" ");
+                                Wstring random;
+                                line.getToken(pos, ",", random);
+                                random.trimLeading(" ");
+                                random.trimTrailing(" ");
                                 bool random_maps = true;
-                                if (random.Get_Length() > 0) {
-                                    random_maps = (stricmp(random, "false") != 0);
+                                if (random.length() > 0) {
+                                    random_maps = (stricmp(random.get(), "false") != 0);
                                 }
-                                if (name.Get_Length() > 0 && ini_file.Get_Length() > 0 && key.Get_Length() > 0) {
+                                if (name.length() > 0 && ini_file.length() > 0 && key.length() > 0) {
                                     MultiplayerGameMode * mode = initializer.Create(name, description, ini_file, key, random_maps, id);
                                     int pos2 = 0;
                                     while (pos2 < Game_Modes().Count()) {

@@ -30,12 +30,12 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
-void Wide_To_Narrow(char * dest, wchar_t const * src, int length);      // 0x6eed90 (see NullDlg.CPP)
-void Narrow_To_Wide(wchar_t * dest, char const * src, int length);      // 0x6eed60 (name provisional)
-char * To_Narrow(wchar_t const * string);       // 0x6eedc0, rotating buffers
-wchar_t * To_Wide(char const * string);         // 0x6eee20, rotating buffers
+namespace OwnerDraw { void WideToCharString(char * dest, wchar_t const * src, int length); }      // 0x6eed90 (see NullDlg.CPP)
+void Char_To_Wide(wchar_t * dest, char const * src, int length);      // 0x6eed60 (name provisional)
+char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0, rotating buffers
+wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20, rotating buffers
 void Wcstrim(wchar_t * buffer);                 // 0x6e4240
 void Call_Back();                             // 0x4821e0 (provisional)
 void Windows_Message_Handler();                               // 0x5b29f0 (provisional)
@@ -149,8 +149,8 @@ public:
     virtual int Size() = 0;
     virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
-    virtual unsigned long Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned long datetime) = 0;
+    virtual unsigned int Get_Date_Time() = 0;
+    virtual bool Set_Date_Time(unsigned int datetime) = 0;
     virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
 };
 
@@ -171,8 +171,8 @@ public:
     virtual int Size();
     virtual int Write(void const * buffer, int size);
     virtual void Close();
-    virtual unsigned long Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned long datetime);
+    virtual unsigned int Get_Date_Time();
+    virtual bool Set_Date_Time(unsigned int datetime);
     virtual void Error(int error, int canretry = false, char const * filename = NULL);
 private:
     char RawFileData[0x1C];             // +0x04, layout not reconstructed
@@ -899,7 +899,7 @@ void ModemHostDialogClass::Init_Dialog()
     HWND item = GetDlgItem(Dialog, IDC_NAME);
     if (item) {
         SendMessageA(item, EM_LIMITTEXT, 0x13, 0);
-        SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)To_Wide(Session.Handle));
+        SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)Narrow_To_Wide(Session.Handle));
     }
     Debug_Printf("Name: %ls\n", Session.Handle);
 
@@ -907,14 +907,14 @@ void ModemHostDialogClass::Init_Dialog()
     if (item) {
         SendMessageA(item, CB_RESETCONTENT, 0, 0);
 #line 407 "C:\\RA2\\ModemHst.cpp"
-        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)Fetch_String("TXT_GOLD", NULL, __FILE__, __LINE__));
-        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)Fetch_String("TXT_RED", NULL, __FILE__, __LINE__));
-        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)Fetch_String("TXT_BLUE", NULL, __FILE__, __LINE__));
-        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)Fetch_String("TXT_GREEN", NULL, __FILE__, __LINE__));
-        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)Fetch_String("TXT_ORANGE", NULL, __FILE__, __LINE__));
-        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)Fetch_String("TXT_SKY_BLUE", NULL, __FILE__, __LINE__));
-        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)Fetch_String("TXT_PURPLE", NULL, __FILE__, __LINE__));
-        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)Fetch_String("TXT_PINK", NULL, __FILE__, __LINE__));
+        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)StringTable::LoadString("TXT_GOLD", NULL, __FILE__, __LINE__));
+        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)StringTable::LoadString("TXT_RED", NULL, __FILE__, __LINE__));
+        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)StringTable::LoadString("TXT_BLUE", NULL, __FILE__, __LINE__));
+        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)StringTable::LoadString("TXT_GREEN", NULL, __FILE__, __LINE__));
+        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)StringTable::LoadString("TXT_ORANGE", NULL, __FILE__, __LINE__));
+        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)StringTable::LoadString("TXT_SKY_BLUE", NULL, __FILE__, __LINE__));
+        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)StringTable::LoadString("TXT_PURPLE", NULL, __FILE__, __LINE__));
+        SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)StringTable::LoadString("TXT_PINK", NULL, __FILE__, __LINE__));
         for (int i = 0; i < 8; i++) {
             SendMessageA(item, WM_SET_TEXT_COLOR, i, PlayerColorRGB[i]);
         }
@@ -1072,7 +1072,7 @@ void ModemHostDialogClass::Init_Dialog()
         LastChatMessage[0x4F] = 0;
     }
     if (strlen(LastChatMessage)) {
-        Narrow_To_Wide(message, LastChatMessage, -1);
+        Char_To_Wide(message, LastChatMessage, -1);
         Display_Message(message, -1, NullWString);
     }
     LastChatMessage[0] = 0;
@@ -1100,15 +1100,15 @@ bool ModemHostDialogClass::Read_Dialog()
     }
     if (maxplayers < players) {
 #line 759
-        swprintf(buffer, Fetch_String("TXT_SCENARIO_TOO_SMALL", NULL, __FILE__, __LINE__), maxplayers);
-        WWMessageBox().Process(buffer, Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+        swprintf(buffer, StringTable::LoadString("TXT_SCENARIO_TOO_SMALL", NULL, __FILE__, __LINE__), maxplayers);
+        WWMessageBox().Process(buffer, StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
         return false;
     }
 
     item = GetDlgItem(Dialog, IDC_NAME);
     if (item) {
         SendMessageA(item, WM_GET_TEXT_WIDE, 20, (LPARAM)name);
-        Wide_To_Narrow(Session.Handle, name, -1);
+        OwnerDraw::WideToCharString(Session.Handle, name, -1);
     }
     Debug_Printf("Name: %ls\n", Session.Handle);
 
@@ -1281,7 +1281,7 @@ void ModemHostDialogClass::Name_Changed(bool editing)
         if (editing == false) {
             SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)name);
         }
-        strcpy(Session.Handle, To_Narrow(name));
+        strcpy(Session.Handle, Wide_To_Narrow(name));
         OptionsChanged = true;
         SettingsChanged = true;
     }
@@ -1601,7 +1601,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
             Debug_Printf("Received our own packet back\n");
             if (!quiet) {
 #line 2018
-                WWMessageBox().Process(Fetch_String("TXT_SYSTEM_NOT_RESPONDING", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                WWMessageBox().Process(StringTable::LoadString("TXT_SYSTEM_NOT_RESPONDING", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             }
             return true;
         }
@@ -1617,7 +1617,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
                 }
                 if (!quiet) {
 #line 2038
-                    WWMessageBox().Process(Fetch_String("TXT_USER_SIGNED_OFF", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                    WWMessageBox().Process(StringTable::LoadString("TXT_USER_SIGNED_OFF", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                 }
                 LastMessageTime = TickCount;
                 Shutdown_Modem();
@@ -1631,7 +1631,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
                 if (version == 0) {
                     if (!quiet) {
 #line 2059
-                        WWMessageBox().Process(Fetch_String("TXT_DESTGAME_OUTDATED", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                        WWMessageBox().Process(StringTable::LoadString("TXT_DESTGAME_OUTDATED", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     }
                     LastMessageTime = TickCount;
                     return true;
@@ -1639,7 +1639,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
                 if (version == -1) {
                     if (!quiet) {
 #line 2068
-                        WWMessageBox().Process(Fetch_String("TXT_YOURGAME_OUTDATED", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                        WWMessageBox().Process(StringTable::LoadString("TXT_YOURGAME_OUTDATED", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     }
                     LastMessageTime = TickCount;
                     return true;
@@ -1657,13 +1657,13 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
                 if (!same) {
                     if (!quiet) {
 #line 2129
-                        WWMessageBox().Process(Fetch_String("TXT_MISMATCH", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+                        WWMessageBox().Process(StringTable::LoadString("TXT_MISMATCH", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
                     }
                     LastMessageTime = TickCount;
                     return true;
                 }
                 Session.Version = VerNum.Version_Number(version);
-                Set_Guest(To_Wide(packet.Name), packet.Options.Color, packet.Options.House);
+                Set_Guest(Narrow_To_Wide(packet.Name), packet.Options.Color, packet.Options.House);
                 GuestKnown = true;
                 break;
             }
@@ -1675,7 +1675,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
 
             case SERIAL_MESSAGE:
                 Debug_Printf("Received serial message\n");
-                Display_Message(To_Wide(packet.Name), packet.ID, packet.Message);
+                Display_Message(Narrow_To_Wide(packet.Name), packet.ID, packet.Message);
                 if (!quiet) {
                     Play_Sound(Rule->ChatSound, 1.0f, 0x2000, 0);
                 }
@@ -1709,7 +1709,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
         Debug_Printf("Timeout! %d ticks since last incoming message\n", elapsed);
         if (!quiet) {
 #line 2197
-            WWMessageBox().Process(Fetch_String("TXT_SYSTEM_NOT_RESPONDING", NULL, __FILE__, __LINE__), Fetch_String("TXT_OK", NULL, __FILE__, __LINE__));
+            WWMessageBox().Process(StringTable::LoadString("TXT_SYSTEM_NOT_RESPONDING", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
         }
         return true;
     }
@@ -1774,7 +1774,7 @@ void ModemHostDialogClass::Send_Message(wchar_t const * message)
         wcscpy(packet.Message, message);
         NullModem.Send_Message(&packet, sizeof(packet), 1);
         NullModem.Service();
-        Display_Message(To_Wide(Session.Handle), Session.ColorIdx, message);
+        Display_Message(Narrow_To_Wide(Session.Handle), Session.ColorIdx, message);
     }
 }
 
@@ -1805,7 +1805,7 @@ void ModemHostDialogClass::Sign_Off()
     NullModem.Send_Message(&packet, sizeof(packet), 1);
 
 #line 2398
-    HWND dialog = Create_Cancel_Dialog(Fetch_String("TXT_SIGNING_OFF", NULL, __FILE__, __LINE__), NULL, NULL);
+    HWND dialog = Create_Cancel_Dialog(StringTable::LoadString("TXT_SIGNING_OFF", NULL, __FILE__, __LINE__), NULL, NULL);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
     }
@@ -1850,7 +1850,7 @@ bool ModemHostDialogClass::Start_Game(bool loadgame)
 
     NodeNameType * who = new NodeNameType;
     if (who) {
-        wcscpy(who->Name, To_Wide(Session.Handle));
+        wcscpy(who->Name, Narrow_To_Wide(Session.Handle));
         who->House = Session.House;
         who->Color = Session.ColorIdx;
         who->ProcessTime = -1;
@@ -1900,7 +1900,7 @@ bool ModemHostDialogClass::Start_Game(bool loadgame)
     NullModem.Send_Message(&packet, sizeof(packet), 1);
 
 #line 2540
-    HWND dialog = Create_Cancel_Dialog(Fetch_String("TXT_SENDING_GO", NULL, __FILE__, __LINE__), NULL, NULL);
+    HWND dialog = Create_Cancel_Dialog(StringTable::LoadString("TXT_SENDING_GO", NULL, __FILE__, __LINE__), NULL, NULL);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
     }
@@ -1914,7 +1914,7 @@ bool ModemHostDialogClass::Start_Game(bool loadgame)
 
     if (dialog) {
 #line 2557
-        Set_Cancel_Dialog_Text(dialog, Fetch_String("TXT_WAITING_GO", NULL, __FILE__, __LINE__));
+        Set_Cancel_Dialog_Text(dialog, StringTable::LoadString("TXT_WAITING_GO", NULL, __FILE__, __LINE__));
     }
 
     Debug_Printf("Waiting for 'GO' response.\n");
@@ -1931,7 +1931,7 @@ bool ModemHostDialogClass::Start_Game(bool loadgame)
             }
             if (receivepacket.Command == SERIAL_NO_SCENARIO) {
 #line 2582
-                WWMessageBox().Process(Fetch_String("TXT_NO_EXPANSION_SCENARIO", NULL, __FILE__, __LINE__), Fetch_String("TXT_CANCEL", NULL, __FILE__, __LINE__));
+                WWMessageBox().Process(StringTable::LoadString("TXT_NO_EXPANSION_SCENARIO", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__));
                 LastMessageTime = TickCount;
                 Debug_Printf("***Guest doesn't have scenario!\n");
                 return false;

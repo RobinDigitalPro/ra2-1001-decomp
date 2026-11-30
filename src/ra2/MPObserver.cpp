@@ -14,24 +14,24 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 
 // Identical prototype already in ABSTYPE.H (0x6eeb60, __fastcall); declared here to avoid pulling in
 // the AbstractClass headers. Belongs in a string-table header.
-wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);
+#include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 // One-pointer wide string (provisional name). 0x75b300 ctor(const wchar_t *),
 // 0x75b350 copy ctor, 0x75b390 dtor.
-class WideStringClass {
+class WideWstring {
 public:
-    WideStringClass(wchar_t const * string);
-    WideStringClass(WideStringClass const & string);
-    ~WideStringClass();
+    WideWstring(wchar_t const * string);
+    WideWstring(WideWstring const & string);
+    ~WideWstring();
 private:
     wchar_t * Buffer;
 };
 
 // One-pointer narrow string (provisional name). 0x7592c0 copy ctor.
-class CharStringClass {
+class Wstring {
 public:
-    CharStringClass(CharStringClass const & string);
-    ~CharStringClass();
+    Wstring(Wstring const & string);
+    ~Wstring();
 private:
     char * Buffer;
 };
@@ -46,20 +46,20 @@ extern MapClass Map;
 // RTTI .?AVMultiplayerTeam@@, vtable 0x7922e4 (3 slots), size 0xc.
 class MultiplayerTeam {
 public:
-    MultiplayerTeam(WideStringClass const & name, int id);   // 0x5b63b0
+    MultiplayerTeam(WideWstring const & name, int id);   // 0x5b63b0
     virtual ~MultiplayerTeam();                              // 0x5b63e0 (slot 0: 0x1b64b0)
     virtual bool Is_Valid_Index(int index);                  // slot 1: 0x5b63f0, 0 <= index < [0xa27db8]
     virtual bool Can_Join(int index);                        // slot 2: 0x5b6410
 
-    WideStringClass Name;   // +0x04
+    WideWstring Name;   // +0x04
     int ID;                 // +0x08
 };
 
 // RTTI .?AVMultiplayerGameMode@@, vtable 0x792188 (44 slots).
 class MultiplayerGameMode {
 public:
-    MultiplayerGameMode(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_name, CharStringClass const & ini_file, bool flag, int value);  // 0x5b37e0
+    MultiplayerGameMode(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_name, Wstring const & ini_file, bool flag, int value);  // 0x5b37e0
     virtual ~MultiplayerGameMode();      // 0x5b3930
     virtual void Virtual_01();
     virtual void Virtual_02();
@@ -109,8 +109,8 @@ public:
 // RTTI .?AVMegawealth@@ : MultiplayerGameMode, vtable 0x791a7c.
 class Megawealth : public MultiplayerGameMode {
 public:
-    Megawealth(WideStringClass const & name, WideStringClass const & description,
-        CharStringClass const & ini_name, CharStringClass const & ini_file, bool flag, int value);
+    Megawealth(WideWstring const & name, WideWstring const & description,
+        Wstring const & ini_name, Wstring const & ini_file, bool flag, int value);
     virtual ~Megawealth();
     virtual bool Reveal_Map();
 };
@@ -124,8 +124,8 @@ public:
 
 // ---- end of local declarations ----
 
-Megawealth::Megawealth(WideStringClass const & name, WideStringClass const & description,
-    CharStringClass const & ini_name, CharStringClass const & ini_file, bool flag, int value) :
+Megawealth::Megawealth(WideWstring const & name, WideWstring const & description,
+    Wstring const & ini_name, Wstring const & ini_file, bool flag, int value) :
     MultiplayerGameMode(name, description, ini_name, ini_file, flag, value)
 {
 }
@@ -143,7 +143,7 @@ bool Megawealth::Reveal_Map()
 #line 3 "C:\\RA2\\MPObserver.cpp"
 MultiplayerObserverTeam::MultiplayerObserverTeam() :
     // Original __LINE__ is 5.
-    MultiplayerTeam(Fetch_String("MP:ObserverTeam", NULL, __FILE__, __LINE__), -1)
+    MultiplayerTeam(StringTable::LoadString("MP:ObserverTeam", NULL, __FILE__, __LINE__), -1)
 {
 }
 
