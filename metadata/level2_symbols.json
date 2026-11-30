@@ -25456,5 +25456,11 @@
   "address": "0x78cf60",
   "evidence": "data",
   "note": "link6 definition in src/m85/src/ilocos_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?IsColorChangePending@@3HA": {
+  "address": "0xa5a880",
+  "evidence": "data",
+  "note": "int IsColorChangePending (netshare.cpp definition, netshare.h extern); written by OnUserList 0x34e040 (`IsColorChangePending = 1`), retail operand 0xa5a880, inside the netshare data run between g_pDownload 0xa5a87c and LobbyEntryTexts/OpenText 0xa5a884 (agent ne1)",
+  "source": "ne1 wonline.claims"
  }
 }

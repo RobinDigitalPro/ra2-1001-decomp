@@ -102816,6 +102816,12 @@
   "name": "Join_Game_Channel"
  },
  {
+  "rva": "0x339df0",
+  "tu": "src/m85/src/wonline.cpp",
+  "symbol": "?Create_Game_Channel@@YI_NXZ",
+  "name": ""
+ },
+ {
   "rva": "0x33a680",
   "tu": "src/m85/src/wonline.cpp",
   "symbol": "?Wonline_Chat_Lobby_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
@@ -103480,6 +103486,12 @@
   "tu": "src/m85/src/wonline.cpp",
   "symbol": "?OnChannelLeave@CChatEventSink@@UAGJJPAUChannel@@PAUUser@@@Z",
   "name": "CChatEventSink::OnChannelLeave"
+ },
+ {
+  "rva": "0x34e040",
+  "tu": "src/m85/src/wonline.cpp",
+  "symbol": "?OnUserList@CChatEventSink@@UAGJJPAUChannel@@PAUUser@@@Z",
+  "name": ""
  },
  {
   "rva": "0x34e810",

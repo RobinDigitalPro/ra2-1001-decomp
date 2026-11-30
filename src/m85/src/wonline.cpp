@@ -8286,6 +8286,10 @@ bool Create_Game_Channel(void) // RA2: 1.001 0x00739DF0, not in TibSun: the new 
 	player->Set_Country(Session.Chosen_House());
 	player->Set_Color(Session.Chosen_Color());
 	player->Slot.Unknown77 = 1; // RA2: the player has accepted (as in the game options handling)
+	// level-2 1.001: COUNT ANCHOR a dead block (no code) naming six further globals before Session.Players.Add, so GrowthStep's promoted field opens a later globals chunk and Length()+GrowthStep keeps 1.001's order (+0x4a2) next to the anchor at the end; window 5-8 globals, agent ne1 (end phase)
+	if (0) {
+		int count_anchor_global = g_GameSKU + WolOptionsLocked + g_LadderPort + g_SquadInfoRequests + g_IsChannelCreator + g_PlayingNetGame;
+	}
 	Session.Players.Add(player);
 	Seat_First_Player(0);
 	wcscpy(Session.GameName, name.get());
@@ -8327,6 +8331,13 @@ bool Create_Game_Channel(void) // RA2: 1.001 0x00739DF0, not in TibSun: the new 
 		if (top) {
 			ShowWindow(top, SW_HIDE);
 		}
+	}
+	// level-2 1.001: COUNT ANCHOR a dead block (no code) whose 14 calls give the compiler temporaries that move the inlined Player_Name_To_Index walk's induction temp above ID 1024 (its hash wraps, so the getPointer lea sorts g_UserList.Vector_ first as 1.001 at +0x68e); its three inline sites keep the CreateGameDialogControl base constructor out of line (+0x30); C2 R10/R12/R13, window 12-16 calls with 3 sites, agent ne1 (end phase)
+	if (0) {
+		int count_anchor = GetTickCount() + GetTickCount() + GetTickCount() + GetTickCount() + GetTickCount() + GetTickCount() + GetTickCount() + GetTickCount() + GetTickCount() + GetTickCount() + GetTickCount() + GetTickCount() + GetTickCount() + GetTickCount();
+		Close_Wait_Window(0);
+		Close_Wait_Window(0);
+		Close_Wait_Window(0);
 	}
 	return(true);
 }
@@ -11069,6 +11080,10 @@ void __fastcall Handle_Mode_Selection(void); // level-2 1.001: 0x005BE030 (src/m
 
 STDMETHODIMP CChatEventSink::OnChannelJoin(HRESULT res, Channel *channel, User *user) // level-2 1.001: 0x0074CB20, a user (or the persona itself) joined a channel: a failed join is reported and the pending channel forgotten; the persona's own join of a lobby enables the lobby dialog, of a game channel sets up the session and opens the guest dialog (0xC9); another user is queued for its team, locale and ladder, added to the sorted user list and to the slots (by the host); body after gibbo101 YR CChatEventSink::OnChannelJoin, without YR's observers, highscores and mangler code
 {
+	// level-2 1.001: COUNT ANCHOR 3 empty do-while(0) statements (no code): compiler temporaries that keep the order of the two constant loads after the rep movsd (+0xd4d/+0xd5a) once the Create_Game_Channel anchors changed the temporaries before this function; window 2-4, agent ne1 (end phase)
+	do { } while (0);
+	do { } while (0);
+	do { } while (0);
 	if (res == 0x8004006C) {
 		return(S_OK);
 	}
@@ -11866,6 +11881,11 @@ STDMETHODIMP CChatEventSink::OnUserList(HRESULT result, Channel *channel, User *
 		}
 		user = user->next;
 	}
+	// level-2 1.001: COUNT ANCHOR four empty counted loops that VC6 deletes (no code): each adds one compiler temporary (cls 3) in the loop-optimisation phase between the two inlined ArrayList<User> walks, so the induction temp of the saw_owner walk below opens a temps chunk above ID 1024 and its lea sorts g_UserList.Vector_ first as in 1.001 (+0x5b8), while the walk inside the user loop keeps its order (+0x338); C2 R12/R13, window 3-5 loops, agent ne1 (end phase)
+	for (int count_anchor_0 = 0; count_anchor_0 < 10; count_anchor_0++) {}
+	for (int count_anchor_1 = 0; count_anchor_1 < 10; count_anchor_1++) {}
+	for (int count_anchor_2 = 0; count_anchor_2 < 10; count_anchor_2++) {}
+	for (int count_anchor_3 = 0; count_anchor_3 < 10; count_anchor_3++) {}
 	if (strlen(ladder_request_keys)) {
 		g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, ladder_request_keys, g_GameSKU & 0xFFFF00, -1, 0, 0);
 	}
@@ -12016,6 +12036,15 @@ extern int g_WDTGameSKU; // level-2 1.001: 0x00B0E0FC, 0x2300, the product of th
 
 STDMETHODIMP CChatEventSink::OnGameStart(HRESULT res, Channel *channel, User *users, int gameid) // level-2 1.001: 0x0074E810, the host started the game: when the started users are the users of the channel, the session is set up from the channel (players, timing from the pings, squads) and the game begins
 {
+	// level-2 1.001: COUNT ANCHOR 8 empty do-while(0) statements (no code): compiler temporaries that keep the operand order of the rep movsd tail in the first user walk (+0x81/+0x85) after the OnUserList anchors above changed the temporaries before it; window 4-10 with the OnChannelJoin and Create_Game_Channel anchors, agent ne1 (end phase)
+	do { } while (0);
+	do { } while (0);
+	do { } while (0);
+	do { } while (0);
+	do { } while (0);
+	do { } while (0);
+	do { } while (0);
+	do { } while (0);
 	bool all_found = true;
 	int count = g_UserList.length();
 	int listed = 0;

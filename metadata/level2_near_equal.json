@@ -14,18 +14,6 @@
    "note_20261129": "agent net1: 1.001 loads the whole SpecialClass bitfield dword (initialised by Init) and uses the low byte: no original uninitialised read; 2 bytes operand width, count-type, end phase"
   },
   {
-   "rva": "0x339df0",
-   "symbol": "?Create_Game_Channel@@YI_NXZ",
-   "tu": "wonline.cpp",
-   "diff_bytes": 1,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch56_RESIDUES.md; W/analysis/level2/aistation_up/batch56_out/result/residue_classes.json (batch 56, job c4d44fe7); 2026-11-28 Claude agent own11: two operand-order residues (+0x4a2 add ecx,eax vs ours add eax,ecx; +0x68e [edx+edi] vs [edi+edx]); the 1.006 binary has OUR order at both sites, so this is 1.001-specific; count probes, CPU flags, ~14 rewrites flat: tie; 2026-11-28 Claude agent c2study: COUNT-TYPE, not an order tie: C2.DLL sorts commutative operands by a rank key (low 16 bits hash symbol IDs; only the function's own initialized locals move it); both 1.001 forms appear together at K=78..86 dead locals: end phase (kind 2) (docs/level2/lessons/C2_RULES_20261128.md)",
-   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)",
-   "note_20261129": "3 bytes = two commutative operand swaps (count-type, end phase, L76; agent small1)",
-   "note_20261129b": "agent tie1: +0x4a2 closed (profile = g_PlayerProfile; one inline return local fewer: Length() ID 512 -> 223 below GrowthStep 411); +0x68e = the same lea as OnUserList (induction temp ID 956 above Vector_ 407)"
-  },
-  {
    "rva": "0x281d00",
    "symbol": "?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "tu": "srfcache.cpp",
@@ -111,17 +99,6 @@
    "evidence": "batch 77 (job f415f739): List_Proc: all 972 regions statically equivalent under documented contracts",
    "meaning": "functionally equivalent per region classification; byte match still open",
    "note_20261130": "Claude valid line in P since 2026-11-30 (user: put our best version in P): Codex LIST_PROC_BEST minus the kind-3 volatile forms + Claude corrections lp1..lp11; isd2 90 (52 structural), size 0x3730 (by compensation +10/-11), frame 0x2d2c, calls 272/272; header forms gated RA2_ARRAYLIST_LISTPROC_FORMS (arraylist.h, dict.h). Open: wide head piece (split-order), node reload, insert loop / GETTEXT / paint row; count-type rest on the final-exe list. Reports batch_reports/claude_lp1..lp11_*"
-  },
-  {
-   "rva": "0x34e040",
-   "symbol": "CChatEventSink::OnUserList",
-   "tu": "wonline.cpp",
-   "diff_bytes": 1,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY_EXCEPT_DOCUMENTED_EXCEPTIONAL_PATHS",
-   "evidence": "batches 72-78 (job c5baf10a last): all normal-path regions CODEGEN_ONLY; 7 exceptional-path regions (list-size bound, failed allocation, missing profile, exhausted cursor with a one-user list) depend on the defunct WOL chat provider's contracts and cannot be decided statically",
-   "meaning": "accepted as functionally equal by the user on 2026-11-26 ('Accept as functional equal'); the 7 exceptional paths are documented differences for the rework phase",
-   "note_20261129": "1 byte after agent wol1 (meastes 885dbc0 body, 64-byte shared buffer): lea esi,[ebx+eax] vs [eax+ebx] at +0x5b9 inside the inlined ArrayList<User>::get, commutative order, count-type, end phase. The seven documented exceptional-path differences are gone: the source now reproduces 1.001 (three ORIGINAL BUG labels, REMATCH.md)"
   }
  ],
  "not_near_equal": [
