@@ -38,7 +38,7 @@ public:
     virtual void Clear(void);
     virtual int ID(T const * ptr);
     virtual int ID(T const & object);
-    virtual T Fetch(int index) const { return Vector[index]; }
+    virtual T GetItem(int index) const { return Vector[index]; } // level-2 1.001: m85 name (was Fetch)
 
     T & operator[](unsigned index) { return Vector[index]; }
     T const & operator[](unsigned index) const { return Vector[index]; }

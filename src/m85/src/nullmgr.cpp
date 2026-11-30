@@ -44,7 +44,7 @@
  *   NullModemClass::Answer_Modem -- waits for call and answers            *
  *   NullModemClass::Hangup_Modem -- hangs up the modem                    *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "nullmgr.h"

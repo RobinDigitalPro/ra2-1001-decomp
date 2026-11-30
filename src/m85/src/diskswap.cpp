@@ -11,7 +11,7 @@
  * EA's GPLv3 Section 7 additional terms and supplemental warranty
  * disclaimers apply; see LICENSE.md.
  ******************************************************************************/
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "diskswap.h"

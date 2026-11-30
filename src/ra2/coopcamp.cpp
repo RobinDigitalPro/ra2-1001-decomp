@@ -16,14 +16,14 @@
 // constructors to VECTOR.H and drop this copy; everything else is identical to VECTOR.H.
 template<class T> class VectorClass {
 public:
-    VectorClass(unsigned size = 0, T const * array = 0);
+    VectorClass(int size = 0, T const * array = 0);
     virtual ~VectorClass() { VectorClass<T>::Clear(); }
     virtual bool operator == (VectorClass<T> const & vector) const;
     virtual bool Resize(int newsize, T const * array = 0);
     virtual void Clear(void);
     virtual int ID(T const * ptr);
     virtual int ID(T const & object);
-    virtual T Fetch(int index) const { return Vector[index]; }
+    virtual T GetItem(int index) const { return Vector[index]; } // level-2 1.001: m85 name (was Fetch)
 
     T & operator[](unsigned index) { return Vector[index]; }
     int Length() const { return VectorMax; }
@@ -34,7 +34,7 @@ public:
     bool IsAllocated;
 };
 
-template<class T> VectorClass<T>::VectorClass(unsigned size, T const * array) :
+template<class T> VectorClass<T>::VectorClass(int size, T const * array) :
     Vector(0),
     VectorMax(size),
     IsInitialized(true),

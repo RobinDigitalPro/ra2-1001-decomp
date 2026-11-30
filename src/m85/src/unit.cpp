@@ -94,7 +94,7 @@
  *   UnitClass::new -- Allocate a unit slot and adjust access arrays.                          *
  *   UnitClass::~UnitClass -- Destructor for unit objects.                                     *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_ZERO) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #define INCLUDE_COM
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants

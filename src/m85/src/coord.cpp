@@ -44,7 +44,7 @@
  *   Fixed_To_Cardinal -- Converts a fixed point number into a cardinal number.                *
  *   Normal_Move_Point -- Moves point with tilt compensation.                                  *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "coord.h"

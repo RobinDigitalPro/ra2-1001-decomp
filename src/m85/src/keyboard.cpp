@@ -49,7 +49,7 @@
  *   WWKeyboardClass::Available_Buffer_Room -- Fetch the quantity of free elements in the keybo*
  *   WWKeyboardClass::Put_Mouse_Message -- Stores a mouse type message into the keyboard buffer*
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "keyboard.h"

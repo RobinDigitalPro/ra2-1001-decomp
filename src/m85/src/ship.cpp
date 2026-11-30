@@ -17,7 +17,7 @@
 **	changes marked below: the ship's own geometry constants, track tables and speed constants,
 **	a wake behind a moving ship, and no chase of an infantry navigation target.
 */
-
+#define RA2_GEO_DROP (GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_CELL_NONE | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
 #include "always.h" // RA2: as above
 

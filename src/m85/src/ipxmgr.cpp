@@ -61,7 +61,7 @@
  *   IPXManagerClass::Alloc_RealMode_Mem -- allocates real-mode memory     *
  *   IPXManagerClass::Free_RealMode_Mem -- frees real-mode memory          *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "ipxmgr.h"

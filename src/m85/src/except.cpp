@@ -41,7 +41,7 @@
  * Dump_Exception_Info -- Dump machine state information into a buffer                         *
  * Exception_Handler -- Exception handler filter function                                      *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h" // RA2: as above
 
 #include "_surface.h" // RA2: as above

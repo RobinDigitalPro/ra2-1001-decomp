@@ -12,6 +12,26 @@
  ******************************************************************************/
 
 #pragma once
+#ifndef RA2_GEO_BITS // level-2 1.001: per-module header statics; a module without a retail copy defines RA2_GEO_DROP
+#define RA2_GEO_BITS // (an OR of these bits) before its first #include (evidence: claude_agents/extra3 geoclass.json)
+#define GEO_ZERO 0x1
+#define GEO_SIZE_CELL_DIAGONAL 0x2
+#define GEO_LEPTONS_PER_PIXELS 0x4
+#define GEO_PIXELS_PER_LEPTON 0x8
+#define GEO_RADIANS45 0x10
+#define GEO_RADIANS_60 0x20
+#define GEO_ANGLE_90 0x40
+#define GEO_LEVEL_LEPTON_H 0x80
+#define GEO_CELL_SLOPE_ANGLE 0x100
+#define GEO_CELL_DIAG_TILT 0x200
+#define GEO_BRIDGE_LEPTON_HEIGHT 0x400
+#define GEO_CELL_NONE 0x800
+#define GEO_COORD_NONE 0x1000
+#define GEO_RECT_NONE 0x2000
+#ifndef RA2_GEO_DROP
+#define RA2_GEO_DROP 0
+#endif
+#endif
 
 #include "coord.h"
 #include "ftimer.h"
@@ -313,7 +333,11 @@ extern const double ISO_TILE_SIZE;
 const int ISO_TILE_PIXEL_W = 60; // RA2: fixed tile size, folded into the code
 const int ISO_TILE_PIXEL_H = 30;
 
+#if RA2_GEO_DROP & GEO_LEVEL_LEPTON_H
+extern const int LEVEL_LEPTON_H; // level-2 1.001: no copy in this module (RA2_GEO_DROP)
+#else
 const int LEVEL_LEPTON_H = (int)(fastmath::tan(ANGLE_90 - RADIANS_60) * SIZE_CELL_DIAGONAL * 0.5); // RA2: computed in every module, as in the original
+#endif
 #endif
 extern const int LEVEL_PIXEL_H;
 #if !(defined(RA2_GEOMETRY_H) || defined(RA2_GEOCONST_LOCAL)) || defined(RA2_GEOCONST_OWNER) // level-2 1.001: see above

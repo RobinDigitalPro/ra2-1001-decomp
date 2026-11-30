@@ -35,7 +35,7 @@
  *   RadioClass::Transmit_Message -- Transmit message from one object to another.              *
  *   RadioClass::Transmit_Message -- Transmits a message to the object specified.              *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "radio.h"

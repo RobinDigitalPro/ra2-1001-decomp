@@ -8,7 +8,7 @@
 // 0x791744); the other names follow src/ra2/Multiplayer.cpp and are provisional.
 // Written from the 1.001 disassembly; no m85/gibbo body exists for these functions.
 #include <stddef.h>
-#include "GAMECONST.H"
+#include "COORD.H" // level-2 1.001: not GAMECONST.H: the retail module (0x19f0f0..0x19f3cd) has no copies of its statics (no initializer)
 #include <windows.h>
 
 // ---- local declarations (to be moved to headers by the integrator; copied from Multiplayer.cpp) ----

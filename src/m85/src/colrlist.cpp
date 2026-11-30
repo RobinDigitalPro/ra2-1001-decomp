@@ -35,7 +35,7 @@
  *   ColorListClass::Set_Selected_Style -- tells how to draw selected item                     *
  *   ColorListClass::~ColorListClass -- Class destructor                                       *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "colrlist.h"

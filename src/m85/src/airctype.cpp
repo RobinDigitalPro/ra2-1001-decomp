@@ -45,7 +45,7 @@
  *   AircraftTypeClass::operator delete -- Returns aircraft type to special memory pool.       *
  *   AircraftTypeClass::operator new -- Allocates an aircraft type object from special pool.   *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #define INCLUDE_COM
 #include "always.h"
 

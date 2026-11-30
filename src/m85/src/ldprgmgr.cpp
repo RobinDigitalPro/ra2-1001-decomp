@@ -15,7 +15,7 @@
 **	areas, the art it draws once into a surface of its own, and the progress screen's hook that
 **	hands that surface back. TibSun has no such file; the code is the executable's from 0x00535720.
 */
-
+#define RA2_GEO_DROP (GEO_SIZE_CELL_DIAGONAL | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_ANGLE_90 | GEO_LEVEL_LEPTON_H | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_BRIDGE_LEPTON_HEIGHT | GEO_CELL_NONE | GEO_COORD_NONE | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #define RA2_GEOMETRY_H // RA2: geometry.h follows the includes and the rectangle below, as the executable initializes the rectangle first (0x00535720)
 #include "always.h" // RA2: the includes this file needs
 #include <string.h> // RA2: as above

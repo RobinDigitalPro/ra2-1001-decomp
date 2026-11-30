@@ -16,7 +16,7 @@
 **	chain of links that add their warp rates. TibSun has no such file; the code is the
 **	executable's from 0x006E1E70.
 */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #define INCLUDE_COM // RA2: the includes this file needs
 #include "always.h" // RA2: as above
 #include "temporal.h" // RA2: as above

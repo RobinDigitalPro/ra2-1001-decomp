@@ -6,7 +6,7 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
-
+#define RA2_GEO_DROP (GEO_ZERO | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_BRIDGE_LEPTON_HEIGHT | GEO_CELL_NONE | GEO_COORD_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #define RA2_IMPLICIT_MATRIX_ASSIGN // level-2 1.001: STEERING per-TU header form (kind 1): this TU uses the implicit Matrix3D/Vector4 copy assignment (matrix3d.h, vector4.h); Init_Voxel_Matrices 0x30cc20 25 -> 0 bytes (gibbo101 YR 0x754CB0)
 #include "always.h"
 

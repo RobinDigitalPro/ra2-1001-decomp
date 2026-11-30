@@ -44,7 +44,7 @@
  *   ThemeClass::Theme_File_Name -- Constructs a filename for the specified theme.             *
  *   ThemeClass::Track_Length -- Calculates the length of the song (in seconds).               *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "theme.h"

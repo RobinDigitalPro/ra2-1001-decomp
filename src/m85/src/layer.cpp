@@ -32,7 +32,7 @@
  *   LayerClass::Sorted_Add -- Adds object in sorted order to layer.                           *
  *   LayerClass::Submit -- Adds an object to a layer list.                                     *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "layer.h"

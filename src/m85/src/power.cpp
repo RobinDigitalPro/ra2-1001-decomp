@@ -38,7 +38,7 @@
  *   PowerClass::Power_Height -- Given a value figure where it falls on bar                    *
  *   PowerClass::Flash_Power -- Flag the power bar to flash.                                   *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "_bench.h"

@@ -33,7 +33,7 @@
  *   Modify_Damage -- Adjusts damage to reflect the nature of the target.                      *
  *   Wide_Area_Damage -- Apply wide area damage to the map.                                    *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants (combat's own BRIDGE_LEPTON_HEIGHT copy at 0x839018, LEVEL_LEPTON_H at 0x839028)
 

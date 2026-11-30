@@ -39,7 +39,7 @@
  *   Weapon_From_Name -- Conver ASCII name to weapon type ID number.                           *
  *   WeaponTypeClass::Allowed_Threats -- Determine what threats this weapon can address.       *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #define INCLUDE_COM
 #include "always.h"
 

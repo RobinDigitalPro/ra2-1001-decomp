@@ -56,7 +56,7 @@
  *   ScenarioClass::Do_BW_Fade -- Cause the palette to temporarily shift to B/W.               *
  *   ScenarioClass::Do_Fade_AI -- Process the palette fading effect.                           *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_ZERO | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
 

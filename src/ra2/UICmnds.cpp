@@ -26,7 +26,7 @@ struct AudioController; class VocClass { public: static void * PlayGlobal(int vo
 // Add returns bool here (0x2ed7e0 returns al).
 template<class T> class VectorClass {
 public:
-    VectorClass(unsigned size = 0, T const * array = 0) :
+    VectorClass(int size = 0, T const * array = 0) :
         Vector(0), VectorMax(size), IsInitialized(true), IsAllocated(false)
     {
         if (size) {
@@ -44,7 +44,7 @@ public:
     virtual void Clear(void);
     virtual int ID(T const * ptr);
     virtual int ID(T const & object);
-    virtual T Fetch(int index) const { return Vector[index]; }
+    virtual T GetItem(int index) const { return Vector[index]; } // level-2 1.001: m85 name (was Fetch)
 
     T & operator[](unsigned index) { return Vector[index]; }
     T const & operator[](unsigned index) const { return Vector[index]; }

@@ -53,7 +53,7 @@
  *   Select_Game -- The game's main menu                                                       *
  *   Load_Prolog_Page -- Loads the special pre-prolog "please wait" page.                      *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 #include <assert.h> // level-2 1.001: asserts (empty under NDEBUG) give Init_Game the original inline budget
 #include "init.h"

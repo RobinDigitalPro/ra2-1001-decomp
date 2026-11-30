@@ -32,7 +32,7 @@
  *   CreditClass::CreditClass -- Default constructor for the credit class object.              *
  *   CreditClass::Graphic_Logic -- Handles the credit redraw logic.                            *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "credits.h"

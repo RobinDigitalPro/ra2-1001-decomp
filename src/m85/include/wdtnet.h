@@ -596,7 +596,7 @@ namespace WorldDominationTour
 			/*
 			 * RA2: a palette file of the map and the drawer made from it (Get_Drawer keeps them).
 			 */
-			class AnimationPalette {
+			struct AnimationPalette { // level-2 1.001: a struct (RTTI .?AV?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@)
 				public:
 					AnimationPalette(Wstring const & name, ConvertClass * drawer) : Name(name), Drawer(drawer) {}
 					~AnimationPalette(void); // RA2: 0x0072A600

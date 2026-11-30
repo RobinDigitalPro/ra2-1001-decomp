@@ -41,7 +41,7 @@
  *   GScreenClass::Remove_A_Button -- Removes a gadget from the game input system.             *
  *   GScreenClass::Render -- General drawing dispatcher an display update function.            *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "gscreen.h"

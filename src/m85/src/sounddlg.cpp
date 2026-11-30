@@ -31,7 +31,7 @@
  *   MusicListClass::Draw_Entry -- Draw the score line in a list box.                          *
  *   SoundControlsClass::Process -- Handles all the options graphic interface.                 *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "sounddlg.h"

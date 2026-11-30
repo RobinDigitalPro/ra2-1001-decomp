@@ -9,7 +9,7 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
-
+#define RA2_GEO_DROP (GEO_ZERO) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #define RA2_ARRAYLIST_LISTPROC_FORMS // level-2 1.001: per-TU ArrayList forms for List_Proc (arraylist.h gate, L62)
 #define RA2_DICT_LISTPROC_CLEANUP // level-2 1.001: per-TU Dictionary friend for List_Proc (dict.h gate, L62)
 #include "always.h"

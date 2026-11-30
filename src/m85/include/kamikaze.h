@@ -16,7 +16,7 @@ class CellClass;
 /*
 **	RA2: a tracked missile and the cell it flies at (8 bytes, written to the saved game as they are).
 */
-class KamikazeControl
+struct KamikazeControl // level-2 1.001: a struct (RTTI .?AV?$DynamicVectorClass@PAUKamikazeControl@@@@)
 {
 	public:
 		AircraftClass * Unit; // RA2: +0x00; the missile

@@ -39,7 +39,7 @@
  *   SuperClass::SuperClass -- Constructor for special super weapon objects.                   *
  *   SuperClass::Suspend -- Suspend the charging of the super weapon.                          *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_COORD_NONE | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #define INCLUDE_COM
 #define RA2_GEOCONST_LOCAL // level-2 1.001: this module holds its own copies of the geoconst2.h constants, with internal linkage (see globals.h)
 #include "always.h"

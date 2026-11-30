@@ -37,7 +37,7 @@
  *   Check_Overlapped_Blit_Capability -- See if video driver supports blitting overlapped regions*
  *   Wait_Blit -- waits for the DirectDraw blitter to become idle                              *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "_surface.h"

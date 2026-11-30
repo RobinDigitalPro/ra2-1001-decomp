@@ -37,7 +37,7 @@
  *   MouseClass::Revert_Mouse_Shape -- Reverts the mouse shape to the non overridden shape.    *
  *   MouseClass::Set_Default_Mouse -- Sets the mouse to match the shape specified.             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "mouse.h"

@@ -35,7 +35,7 @@
  *   ProgressBarClass::Set_Limit -- Set the logic tracking value.                              *
  *   ProgressBarClass::Update -- Update the value and redraw as necessary.                     *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "bar.h"

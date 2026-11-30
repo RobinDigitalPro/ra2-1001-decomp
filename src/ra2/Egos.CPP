@@ -22,7 +22,7 @@ void Update_Visible_Surface(bool flag, Surface * surface, RectangleStruct * rect
 // ToolTip.cpp). The constructors are inlined into the dynamic initializer 0xb32b0.
 template<class T> class VectorClass {
 public:
-    VectorClass(unsigned size = 0, T const * array = 0) :
+    VectorClass(int size = 0, T const * array = 0) :
         Vector(0), VectorMax(size), IsInitialized(true), IsAllocated(false)
     {
         if (size) {
@@ -40,7 +40,7 @@ public:
     virtual void Clear(void);
     virtual int ID(T const * ptr);
     virtual int ID(T const & object);
-    virtual T Fetch(int index) const { return Vector[index]; }
+    virtual T GetItem(int index) const { return Vector[index]; } // level-2 1.001: m85 name (was Fetch)
 
     T & operator[](unsigned index) { return Vector[index]; }
     int Length() const { return VectorMax; }

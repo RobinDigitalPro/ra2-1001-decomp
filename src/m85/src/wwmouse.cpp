@@ -53,7 +53,7 @@
  *   WWMouseClass::Update_Mouse_Position -- Updates the mouse position to match that specified.*
  *   WWMouseClass::Process_Mouse -- Mouse processing callback routine.                         *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "wwmouse.h"

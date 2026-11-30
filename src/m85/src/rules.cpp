@@ -45,7 +45,7 @@
  *   RulesClass::Difficulty -- Fetch the various difficulty group settings.                    *
  *   RulesClass::Objects -- Fetch all the object characteristic values.                        *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 #include "assert.h" // level-2: the tree's assert macro; ((void)0) under NDEBUG
 

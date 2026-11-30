@@ -49,7 +49,7 @@
  * WIC::Clear_Socket_Error -- Clear any outstanding erros on the socket                        *
  * WIC::Set_Socket_Options -- Sets default socket options for Winsock buffer sizes             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "wsproto.h"

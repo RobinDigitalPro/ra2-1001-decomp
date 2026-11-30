@@ -16,7 +16,7 @@
 **	callers there do not expand the parser). TibSun has no such file; the code is the executable's
 **	from 0x0069B680.
 */
-
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h" // RA2: the includes this file needs
 #include "movies.h" // RA2: the includes this file needs
 #include "subtitle.h" // RA2: the includes this file needs

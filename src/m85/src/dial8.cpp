@@ -34,7 +34,7 @@
  *   Dial8Class::Get_Direction -- retrieves direction (0-255) of dial                          *
  *   Dial8Class::Set_Direction -- sets current direction (0-255) of dial                       *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "dial8.h"

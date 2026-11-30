@@ -44,7 +44,7 @@
  *   XSurface::Prep_For_Blit -- Clips and prepares pointers for a blit operation.              *
  *   XSurface::Put_Pixel -- Stores a pixel at the location specified.                          *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "xsurface.h"

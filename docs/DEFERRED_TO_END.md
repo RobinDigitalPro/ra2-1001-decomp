@@ -274,3 +274,4 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
 - ownrdraw Z run 0xa5df08-0xa5df67: waits for the List_Proc delivery (Surface_Count 0xa5df2c inside; Control_Proc statics after ODLastTooltipTime in retail).
 - RTTI `??_R3` attribute bit 4 (1 vs 5) depends on the build path and identifier set: settle with the final build.
 - LoadProgressMgr::Draw_It (unclaimed): `class Point2D : public TPoint2D<int>` swaps the operand order of the inlined RGB-to-pixel shifts (count-type, L76); GAME.EXE has the standalone Point2D order. Re-check when Draw_It is matched (agent link5, 2026-11-30).
+- Header-static drops that are count-type (agent extra3, 2026-11-30): mapgen and wonline LEVEL_LEPTON_H, sidebar LPP/PPL/R45 (every probed set fails); ownrdraw keeps 13 of 14 (only GeoZero dropped), techno keeps GeoZero, startup keeps COORD_NONE. Retry after the module merges; otherwise COUNT ANCHOR / final-exe decision.

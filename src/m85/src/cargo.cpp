@@ -34,7 +34,7 @@
  *   CargoClass::Debug_Dump -- Displays the cargo value to the monochrome screen.              *
  *   CargoClass::Detach_Object -- Removes a unit from the cargo hold.                          *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "cargo.h"

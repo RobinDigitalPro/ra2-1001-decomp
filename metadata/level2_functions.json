@@ -2150,13 +2150,13 @@
  {
   "rva": "0xac80",
   "tu": "src/m85/src/_alpha.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E5",
   "name": "dynamic initializer of ?AlphaLightingRemapInit@@3VAlphaLightingRemapInitClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xaca0",
   "tu": "src/m85/src/_alpha.cpp",
-  "symbol": "_$E6",
+  "symbol": "_$E3",
   "name": "atexit destructor of ?AlphaLightingRemapInit@@3VAlphaLightingRemapInitClass@@A"
  },
  {
@@ -2432,7 +2432,7 @@
  {
   "rva": "0xb600",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVTechnoClass@@@@UBEPAVTechnoClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVTechnoClass@@@@UBEPAVTechnoClass@@H@Z",
   "name": "VectorClass<TechnoClass *> slot 6 (template instance)"
  },
  {
@@ -2900,13 +2900,13 @@
  {
   "rva": "0xca70",
   "tu": "src/m85/src/_logic.cpp",
-  "symbol": "_$E10",
+  "symbol": "_$E7",
   "name": "dynamic initializer of ?Logic@@3VLogicClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xcab0",
   "tu": "src/m85/src/_logic.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E5",
   "name": "atexit destructor of ?Logic@@3VLogicClass@@A"
  },
  {
@@ -2942,7 +2942,7 @@
  {
   "rva": "0xcbb0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVObjectClass@@@@UBEPAVObjectClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVObjectClass@@@@UBEPAVObjectClass@@H@Z",
   "name": "VectorClass<ObjectClass *> slot 6 (template instance)"
  },
  {
@@ -3074,25 +3074,25 @@
  {
   "rva": "0xd060",
   "tu": "src/m85/src/_map.cpp",
-  "symbol": "_$E87",
+  "symbol": "_$E81",
   "name": "dynamic initializer of ?Map@@3VMouseClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xd080",
   "tu": "src/m85/src/_map.cpp",
-  "symbol": "_$E85",
+  "symbol": "_$E79",
   "name": "atexit destructor of ?Map@@3VMouseClass@@A"
  },
  {
   "rva": "0xd0d0",
   "tu": "src/m85/src/_map.cpp",
-  "symbol": "_$E94",
+  "symbol": "_$E88",
   "name": "dynamic initializer of ComPtr_81A7F0 (CComPtr<IUnknown>)"
  },
  {
   "rva": "0xd0f0",
   "tu": "src/m85/src/_map.cpp",
-  "symbol": "_$E92",
+  "symbol": "_$E86",
   "name": "atexit destructor of ComPtr_81A7F0"
  },
  {
@@ -3344,7 +3344,7 @@
  {
   "rva": "0xd8d0",
   "tu": "src/m85/src/_logic.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
@@ -3542,61 +3542,61 @@
  {
   "rva": "0xde40",
   "tu": "src/m85/src/_rules.cpp",
-  "symbol": "_$E15",
+  "symbol": "_$E12",
   "name": "dynamic initializer of ?ArtINI@@3VCCINIClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xded0",
   "tu": "src/m85/src/_rules.cpp",
-  "symbol": "_$E13",
+  "symbol": "_$E10",
   "name": "atexit destructor of ?ArtINI@@3VCCINIClass@@A"
  },
  {
   "rva": "0xdee0",
   "tu": "src/m85/src/_rules.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E17",
   "name": "dynamic initializer of ?UIINI@@3VCCINIClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xdf70",
   "tu": "src/m85/src/_rules.cpp",
-  "symbol": "_$E18",
+  "symbol": "_$E15",
   "name": "atexit destructor of ?UIINI@@3VCCINIClass@@A"
  },
  {
   "rva": "0xdf80",
   "tu": "src/m85/src/_rules.cpp",
-  "symbol": "_$E25",
+  "symbol": "_$E22",
   "name": "dynamic initializer of ?AIINI@@3VCCINIClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xe010",
   "tu": "src/m85/src/_rules.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E20",
   "name": "atexit destructor of ?AIINI@@3VCCINIClass@@A"
  },
  {
   "rva": "0xe020",
   "tu": "src/m85/src/_rules.cpp",
-  "symbol": "_$E30",
+  "symbol": "_$E27",
   "name": "dynamic initializer of ?INI_821A20@@3VCCINIClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xe0b0",
   "tu": "src/m85/src/_rules.cpp",
-  "symbol": "_$E28",
+  "symbol": "_$E25",
   "name": "atexit destructor of ?INI_821A20@@3VCCINIClass@@A"
  },
  {
   "rva": "0xe0c0",
   "tu": "src/m85/src/_rules.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E32",
   "name": "dynamic initializer of ?ConfigINI@@3VCCINIClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xe150",
   "tu": "src/m85/src/_rules.cpp",
-  "symbol": "_$E33",
+  "symbol": "_$E30",
   "name": "atexit destructor of ?ConfigINI@@3VCCINIClass@@A"
  },
  {
@@ -3710,13 +3710,13 @@
  {
   "rva": "0xe590",
   "tu": "src/m85/src/_script.cpp",
-  "symbol": "_$E40",
+  "symbol": "_$E4",
   "name": "dynamic initializer of ?Scripts@@3V?$DynamicVectorClass@PAVScriptClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xe5d0",
   "tu": "src/m85/src/_script.cpp",
-  "symbol": "_$E38",
+  "symbol": "_$E2",
   "name": "atexit destructor of ?Scripts@@3V?$DynamicVectorClass@PAVScriptClass@@@@A"
  },
  {
@@ -3794,37 +3794,37 @@
  {
   "rva": "0xe970",
   "tu": "src/m85/src/_script.cpp",
-  "symbol": "_$E45",
+  "symbol": "_$E9",
   "name": "initializer of FrameTimer"
  },
  {
   "rva": "0xe9a0",
   "tu": "src/m85/src/_script.cpp",
-  "symbol": "_$E43",
+  "symbol": "_$E7",
   "name": "atexit destructor of FrameTimer"
  },
  {
   "rva": "0xe9b0",
   "tu": "src/m85/src/_script.cpp",
-  "symbol": "_$E50",
+  "symbol": "_$E14",
   "name": "initializer of NetFrameTimer"
  },
  {
   "rva": "0xe9e0",
   "tu": "src/m85/src/_script.cpp",
-  "symbol": "_$E48",
+  "symbol": "_$E12",
   "name": "atexit destructor of NetFrameTimer"
  },
  {
   "rva": "0xe9f0",
   "tu": "src/m85/src/_script.cpp",
-  "symbol": "_$E55",
+  "symbol": "_$E19",
   "name": "initializer of TickCount"
  },
  {
   "rva": "0xea20",
   "tu": "src/m85/src/_script.cpp",
-  "symbol": "_$E53",
+  "symbol": "_$E17",
   "name": "atexit destructor of TickCount"
  },
  {
@@ -4106,13 +4106,13 @@
  {
   "rva": "0xf270",
   "tu": "src/m85/src/_warhead.cpp",
-  "symbol": "_$E9",
+  "symbol": "_$E6",
   "name": "dynamic initializer of ?Warheads@@3V?$DynamicVectorClass@PAVWarheadTypeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xf2b0",
   "tu": "src/m85/src/_warhead.cpp",
-  "symbol": "_$E7",
+  "symbol": "_$E4",
   "name": "atexit destructor of ?Warheads@@3V?$DynamicVectorClass@PAVWarheadTypeClass@@@@A"
  },
  {
@@ -5108,13 +5108,13 @@
  {
   "rva": "0x125d0",
   "tu": "src/m85/src/atracker.cpp",
-  "symbol": "_$E152",
+  "symbol": "_$E113",
   "name": "static initializer/destructor _$E152"
  },
  {
   "rva": "0x12650",
   "tu": "src/m85/src/atracker.cpp",
-  "symbol": "_$E150",
+  "symbol": "_$E111",
   "name": "static initializer/destructor _$E150"
  },
  {
@@ -6230,8 +6230,8 @@
  {
   "rva": "0x1bf80",
   "tu": "src/m85/src/airctype.cpp",
-  "symbol": "_$E38",
-  "name": "_$E38"
+  "symbol": "_$E35",
+  "name": "_$E35"
  },
  {
   "rva": "0x1bf90",
@@ -6771,13 +6771,13 @@
  {
   "rva": "0x1eb60",
   "tu": "src/m85/src/alphashp.cpp",
-  "symbol": "_$E25",
+  "symbol": "_$E22",
   "name": "dynamic initializer of ?AlphaShapes@@3V?$DynamicVectorClass@PAVAlphaShapeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x1eba0",
   "tu": "src/m85/src/alphashp.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E20",
   "name": "static initializer/destructor _$E23"
  },
  {
@@ -7101,7 +7101,7 @@
  {
   "rva": "0x21570",
   "tu": "src/m85/src/anim.cpp",
-  "symbol": "_$E168",
+  "symbol": "_$E153",
   "name": "atexit destructor helper of the function-local static Cell list in AnimClass::Occupy_List"
  },
  {
@@ -7839,7 +7839,7 @@
  {
   "rva": "0x26b00",
   "tu": "src/m85/src/app.cpp",
-  "symbol": "_$E87",
+  "symbol": "_$E81",
   "name": "static initializer/destructor _$E87"
  },
  {
@@ -10041,13 +10041,13 @@
  {
   "rva": "0x35a20",
   "tu": "src/m85/src/bomb.cpp",
-  "symbol": "_$E230",
+  "symbol": "_$E185",
   "name": "static initializer/destructor _$E230"
  },
  {
   "rva": "0x35a60",
   "tu": "src/m85/src/bomb.cpp",
-  "symbol": "_$E228",
+  "symbol": "_$E183",
   "name": "static initializer/destructor _$E228"
  },
  {
@@ -10239,37 +10239,37 @@
  {
   "rva": "0x369f0",
   "tu": "src/m85/src/bounce.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E14",
   "name": "static initializer/destructor _$E23"
  },
  {
   "rva": "0x36a30",
   "tu": "src/m85/src/bounce.cpp",
-  "symbol": "_$E143",
+  "symbol": "_$E131",
   "name": "static initializer/destructor _$E143"
  },
  {
   "rva": "0x36a60",
   "tu": "src/m85/src/bounce.cpp",
-  "symbol": "_$E146",
+  "symbol": "_$E134",
   "name": "static initializer/destructor _$E146"
  },
  {
   "rva": "0x36a90",
   "tu": "src/m85/src/bounce.cpp",
-  "symbol": "_$E149",
+  "symbol": "_$E137",
   "name": "static initializer/destructor _$E149"
  },
  {
   "rva": "0x36ac0",
   "tu": "src/m85/src/bounce.cpp",
-  "symbol": "_$E152",
+  "symbol": "_$E140",
   "name": "static initializer/destructor _$E152"
  },
  {
   "rva": "0x36ad0",
   "tu": "src/m85/src/bounce.cpp",
-  "symbol": "_$E155",
+  "symbol": "_$E143",
   "name": "static initializer/destructor _$E155"
  },
  {
@@ -11746,7 +11746,7 @@
  {
   "rva": "0x518c0",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "_$E317",
+  "symbol": "_$E287",
   "name": "_$E316"
  },
  {
@@ -12046,7 +12046,7 @@
  {
   "rva": "0x539c0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVInfantryClass@@@@UBEPAVInfantryClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVInfantryClass@@@@UBEPAVInfantryClass@@H@Z",
   "name": "VectorClass<InfantryClass *> slot 6 (template instance)"
  },
  {
@@ -12454,25 +12454,25 @@
  {
   "rva": "0x54b60",
   "tu": "src/m85/src/builtype.cpp",
-  "symbol": "_$E256",
+  "symbol": "_$E235",
   "name": "BuildingTypeClass::OccupyLists static initializer thunk (jmp to 0x454b70)"
  },
  {
   "rva": "0x54b70",
   "tu": "src/m85/src/builtype.cpp",
-  "symbol": "_$E233",
+  "symbol": "_$E212",
   "name": "BuildingTypeClass::OccupyLists dynamic initializer"
  },
  {
   "rva": "0x55ca0",
   "tu": "src/m85/src/builtype.cpp",
-  "symbol": "_$E281",
+  "symbol": "_$E260",
   "name": "BuildingTypeClass::ExitLists static initializer thunk (jmp to 0x455cb0)"
  },
  {
   "rva": "0x55cb0",
   "tu": "src/m85/src/builtype.cpp",
-  "symbol": "_$E258",
+  "symbol": "_$E237",
   "name": "BuildingTypeClass::ExitLists dynamic initializer"
  },
  {
@@ -12568,8 +12568,8 @@
  {
   "rva": "0x585a0",
   "tu": "src/m85/src/builtype.cpp",
-  "symbol": "_$E284",
-  "name": "_$E284"
+  "symbol": "_$E263",
+  "name": "_$E263"
  },
  {
   "rva": "0x585b0",
@@ -12964,13 +12964,13 @@
  {
   "rva": "0x5ef80",
   "tu": "src/m85/src/bullet.cpp",
-  "symbol": "_$E175",
+  "symbol": "_$E154",
   "name": "static initializer of BulletClass::ScalableBullets"
  },
  {
   "rva": "0x5efc0",
   "tu": "src/m85/src/bullet.cpp",
-  "symbol": "_$E172",
+  "symbol": "_$E151",
   "name": "atexit destructor of BulletClass::ScalableBullets"
  },
  {
@@ -13000,8 +13000,8 @@
  {
   "rva": "0x5f350",
   "tu": "src/m85/src/bullet.cpp",
-  "symbol": "_$E178",
-  "name": "_$E178"
+  "symbol": "_$E157",
+  "name": "_$E157"
  },
  {
   "rva": "0x5f360",
@@ -13192,7 +13192,7 @@
  {
   "rva": "0x63ba0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVBulletClass@@@@UBEPAVBulletClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVBulletClass@@@@UBEPAVBulletClass@@H@Z",
   "name": "VectorClass<BulletClass *> slot 6 (template instance)"
  },
  {
@@ -15052,7 +15052,7 @@
  {
   "rva": "0x6c8d0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Fetch@?$VectorClass@H@@UBEHH@Z",
+  "symbol": "?GetItem@?$VectorClass@H@@UBEHH@Z",
   "name": "VectorClass<int> slot 6 (template instance)"
  },
  {
@@ -15070,7 +15070,7 @@
  {
   "rva": "0x6c930",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVTechnoTypeClass@@@@UBEPAVTechnoTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVTechnoTypeClass@@@@UBEPAVTechnoTypeClass@@H@Z",
   "name": "VectorClass<TechnoTypeClass *> slot 6 (template instance)"
  },
  {
@@ -15442,7 +15442,7 @@
  {
   "rva": "0x6e0a0",
   "tu": "src/m85/src/ccini.cpp",
-  "symbol": "_$E13",
+  "symbol": "_$E10",
   "name": "static initializer/destructor _$E13"
  },
  {
@@ -16966,31 +16966,31 @@
  {
   "rva": "0x7dd00",
   "tu": "src/m85/src/combat.cpp",
-  "symbol": "_$E225",
+  "symbol": "_$E222",
   "name": "static initializer/destructor _$E225"
  },
  {
   "rva": "0x7dd30",
   "tu": "src/m85/src/combat.cpp",
-  "symbol": "_$E228",
+  "symbol": "_$E225",
   "name": "static initializer/destructor _$E228"
  },
  {
   "rva": "0x7dd60",
   "tu": "src/m85/src/combat.cpp",
-  "symbol": "_$E231",
+  "symbol": "_$E228",
   "name": "static initializer/destructor _$E231"
  },
  {
   "rva": "0x7dd90",
   "tu": "src/m85/src/combat.cpp",
-  "symbol": "_$E234",
+  "symbol": "_$E231",
   "name": "static initializer/destructor _$E234"
  },
  {
   "rva": "0x7dda0",
   "tu": "src/m85/src/combat.cpp",
-  "symbol": "_$E237",
+  "symbol": "_$E234",
   "name": "static initializer/destructor _$E237"
  },
  {
@@ -17758,7 +17758,7 @@
  {
   "rva": "0x83170",
   "tu": "src/m85/src/const.cpp",
-  "symbol": "_$E47",
+  "symbol": "_$E2",
   "name": "initializer of StoppingCoordAbs"
  },
  {
@@ -19834,7 +19834,7 @@
  {
   "rva": "0x90e90",
   "tu": "src/ra2/coopcamp.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAD@@UBEPADH@Z",
+  "symbol": "?GetItem@?$VectorClass@PAD@@UBEPADH@Z",
   "name": "VectorClass<char *>::Fetch"
  },
  {
@@ -19900,7 +19900,7 @@
  {
   "rva": "0x911c0",
   "tu": "src/ra2/coopcamp.cpp",
-  "symbol": "??0?$VectorClass@PAD@@QAE@IPBQAD@Z",
+  "symbol": "??0?$VectorClass@PAD@@QAE@HPBQAD@Z",
   "name": "VectorClass<char *>::VectorClass(unsigned, char * const *)"
  },
  {
@@ -19984,13 +19984,13 @@
  {
   "rva": "0x91400",
   "tu": "src/m85/src/coord.cpp",
-  "symbol": "_$E87",
+  "symbol": "_$E81",
   "name": "static initializer/destructor _$E87"
  },
  {
   "rva": "0x914b0",
   "tu": "src/m85/src/coord.cpp",
-  "symbol": "_$E90",
+  "symbol": "_$E84",
   "name": "static initializer/destructor _$E90"
  },
  {
@@ -21016,7 +21016,7 @@
  {
   "rva": "0x95390",
   "tu": "src/m85/src/credits.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
@@ -21623,25 +21623,25 @@
  {
   "rva": "0x98730",
   "tu": "src/m85/src/display.cpp",
-  "symbol": "_$E271",
+  "symbol": "_$E250",
   "name": "static initializer/destructor _$E271"
  },
  {
   "rva": "0x98780",
   "tu": "src/m85/src/display.cpp",
-  "symbol": "_$E268",
+  "symbol": "_$E247",
   "name": "static initializer/destructor _$E268"
  },
  {
   "rva": "0x987e0",
   "tu": "src/m85/src/display.cpp",
-  "symbol": "_$E277",
+  "symbol": "_$E256",
   "name": "static initializer/destructor _$E277"
  },
  {
   "rva": "0x98810",
   "tu": "src/m85/src/display.cpp",
-  "symbol": "_$E274",
+  "symbol": "_$E253",
   "name": "static initializer/destructor _$E274"
  },
  {
@@ -21683,7 +21683,7 @@
  {
   "rva": "0x98e40",
   "tu": "src/m85/src/display.cpp",
-  "symbol": "_$E280",
+  "symbol": "_$E259",
   "name": "Set_Cursor_Shape local static atexit destructor (pushed at 0x498d60)"
  },
  {
@@ -21695,7 +21695,7 @@
  {
   "rva": "0x98fa0",
   "tu": "src/m85/src/display.cpp",
-  "symbol": "_$E282",
+  "symbol": "_$E261",
   "name": "Set_Copy_Cursor_Shape local static atexit destructor (referenced at 0x498ec0)"
  },
  {
@@ -23843,13 +23843,13 @@
  {
   "rva": "0xb1480",
   "tu": "src/m85/src/ebolt.cpp",
-  "symbol": "_$E79",
+  "symbol": "_$E43",
   "name": "static initializer of Bolts"
  },
  {
   "rva": "0xb14c0",
   "tu": "src/m85/src/ebolt.cpp",
-  "symbol": "_$E77",
+  "symbol": "_$E41",
   "name": "atexit destructor of Bolts"
  },
  {
@@ -24245,7 +24245,7 @@
  {
   "rva": "0xb4090",
   "tu": "src/ra2/Egos.CPP",
-  "symbol": "?Fetch@?$VectorClass@PAVEgoClass@@@@UBEPAVEgoClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVEgoClass@@@@UBEPAVEgoClass@@H@Z",
   "name": "VectorClass<EgoClass *> slot 6 (template instance)"
  },
  {
@@ -24473,13 +24473,13 @@
  {
   "rva": "0xb4870",
   "tu": "src/m85/src/empulse.cpp",
-  "symbol": "_$E171",
+  "symbol": "_$E132",
   "name": "static initializer/destructor _$E171"
  },
  {
   "rva": "0xb48b0",
   "tu": "src/m85/src/empulse.cpp",
-  "symbol": "_$E168",
+  "symbol": "_$E129",
   "name": "static initializer/destructor _$E168"
  },
  {
@@ -24737,13 +24737,13 @@
  {
   "rva": "0xb5730",
   "tu": "src/m85/src/enviro.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E14",
   "name": "static initializer/destructor _$E20"
  },
  {
   "rva": "0xb5770",
   "tu": "src/m85/src/enviro.cpp",
-  "symbol": "_$E18",
+  "symbol": "_$E12",
   "name": "static initializer _$E18 (no relocations)"
  },
  {
@@ -25757,37 +25757,37 @@
  {
   "rva": "0xbaec0",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E14",
   "name": "static initializer/destructor _$E23"
  },
  {
   "rva": "0xbaf00",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E132",
+  "symbol": "_$E120",
   "name": "static initializer/destructor _$E132"
  },
  {
   "rva": "0xbaf30",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E135",
+  "symbol": "_$E123",
   "name": "static initializer/destructor _$E135"
  },
  {
   "rva": "0xbaf60",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E138",
+  "symbol": "_$E126",
   "name": "static initializer/destructor _$E138"
  },
  {
   "rva": "0xbaf90",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E141",
+  "symbol": "_$E129",
   "name": "static initializer/destructor _$E141"
  },
  {
   "rva": "0xbafa0",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E144",
+  "symbol": "_$E132",
   "name": "static initializer/destructor _$E144"
  },
  {
@@ -26369,25 +26369,25 @@
  {
   "rva": "0xbfb30",
   "tu": "src/m85/src/fog.cpp",
-  "symbol": "_$E130",
+  "symbol": "_$E127",
   "name": "dynamic initializer of ?FoggyObjects@FoggedObjectClass@@2V?$DynamicVectorClass@PAVFoggedObjectClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xbfb70",
   "tu": "src/m85/src/fog.cpp",
-  "symbol": "_$E127",
+  "symbol": "_$E124",
   "name": "static initializer/destructor _$E127"
  },
  {
   "rva": "0xbfbd0",
   "tu": "src/m85/src/fog.cpp",
-  "symbol": "_$E136",
+  "symbol": "_$E133",
   "name": "static initializer/destructor _$E136"
  },
  {
   "rva": "0xbfc00",
   "tu": "src/m85/src/fog.cpp",
-  "symbol": "_$E133",
+  "symbol": "_$E130",
   "name": "static initializer/destructor _$E133"
  },
  {
@@ -26681,13 +26681,13 @@
  {
   "rva": "0xc2520",
   "tu": "src/m85/src/foot.cpp",
-  "symbol": "_$E219",
+  "symbol": "_$E198",
   "name": "static initializer/destructor _$E219"
  },
  {
   "rva": "0xc2560",
   "tu": "src/m85/src/foot.cpp",
-  "symbol": "_$E217",
+  "symbol": "_$E196",
   "name": "static initializer/destructor _$E217"
  },
  {
@@ -29345,7 +29345,7 @@
  {
   "rva": "0xd40c0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVTagClass@@@@UBEPAVTagClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVTagClass@@@@UBEPAVTagClass@@H@Z",
   "name": "VectorClass<TagClass *> slot 6 (template instance)"
  },
  {
@@ -29363,7 +29363,7 @@
  {
   "rva": "0xd4120",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVBuildingClass@@@@UBEPAVBuildingClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVBuildingClass@@@@UBEPAVBuildingClass@@H@Z",
   "name": "VectorClass<BuildingClass *> slot 6 (template instance)"
  },
  {
@@ -29381,7 +29381,7 @@
  {
   "rva": "0xd4180",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVSuperClass@@@@UBEPAVSuperClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVSuperClass@@@@UBEPAVSuperClass@@H@Z",
   "name": "VectorClass<SuperClass *> slot 6 (template instance)"
  },
  {
@@ -29399,7 +29399,7 @@
  {
   "rva": "0xd41e0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVAITriggerTypeClass@@@@UBEPAVAITriggerTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVAITriggerTypeClass@@@@UBEPAVAITriggerTypeClass@@H@Z",
   "name": "VectorClass<AITriggerTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29417,7 +29417,7 @@
  {
   "rva": "0xd4240",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVBuildingLightClass@@@@UBEPAVBuildingLightClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVBuildingLightClass@@@@UBEPAVBuildingLightClass@@H@Z",
   "name": "VectorClass<BuildingLightClass *> slot 6 (template instance)"
  },
  {
@@ -29435,7 +29435,7 @@
  {
   "rva": "0xd42a0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVParticleClass@@@@UBEPAVParticleClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVParticleClass@@@@UBEPAVParticleClass@@H@Z",
   "name": "VectorClass<ParticleClass *> slot 6 (template instance)"
  },
  {
@@ -29453,13 +29453,13 @@
  {
   "rva": "0xd4300",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVTeamClass@@@@UBEPAVTeamClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVTeamClass@@@@UBEPAVTeamClass@@H@Z",
   "name": "VectorClass<TeamClass *> slot 6 (template instance)"
  },
  {
   "rva": "0xd4310",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAUThemeControl@@@@UBEPAUThemeControl@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAUThemeControl@@@@UBEPAUThemeControl@@H@Z",
   "name": "VectorClass<ThemeControl *> slot 6 (template instance)"
  },
  {
@@ -29477,7 +29477,7 @@
  {
   "rva": "0xd4370",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVTriggerClass@@@@UBEPAVTriggerClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVTriggerClass@@@@UBEPAVTriggerClass@@H@Z",
   "name": "VectorClass<TriggerClass *> slot 6 (template instance)"
  },
  {
@@ -29495,7 +29495,7 @@
  {
   "rva": "0xd43d0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVTriggerTypeClass@@@@UBEPAVTriggerTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVTriggerTypeClass@@@@UBEPAVTriggerTypeClass@@H@Z",
   "name": "VectorClass<TriggerTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29513,7 +29513,7 @@
  {
   "rva": "0xd4430",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVTubeClass@@@@UBEPAVTubeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVTubeClass@@@@UBEPAVTubeClass@@H@Z",
   "name": "VectorClass<TubeClass *> slot 6 (template instance)"
  },
  {
@@ -29531,7 +29531,7 @@
  {
   "rva": "0xd4490",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVParticleSystemClass@@@@UBEPAVParticleSystemClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVParticleSystemClass@@@@UBEPAVParticleSystemClass@@H@Z",
   "name": "VectorClass<ParticleSystemClass *> slot 6 (template instance)"
  },
  {
@@ -29549,7 +29549,7 @@
  {
   "rva": "0xd44f0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVWaveClass@@@@UBEPAVWaveClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVWaveClass@@@@UBEPAVWaveClass@@H@Z",
   "name": "VectorClass<WaveClass *> slot 6 (template instance)"
  },
  {
@@ -29567,7 +29567,7 @@
  {
   "rva": "0xd4550",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVOverlayClass@@@@UBEPAVOverlayClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVOverlayClass@@@@UBEPAVOverlayClass@@H@Z",
   "name": "VectorClass<OverlayClass *> slot 6 (template instance)"
  },
  {
@@ -29585,7 +29585,7 @@
  {
   "rva": "0xd45b0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVSmudgeClass@@@@UBEPAVSmudgeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVSmudgeClass@@@@UBEPAVSmudgeClass@@H@Z",
   "name": "VectorClass<SmudgeClass *> slot 6 (template instance)"
  },
  {
@@ -29603,7 +29603,7 @@
  {
   "rva": "0xd4610",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVTerrainClass@@@@UBEPAVTerrainClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVTerrainClass@@@@UBEPAVTerrainClass@@H@Z",
   "name": "VectorClass<TerrainClass *> slot 6 (template instance)"
  },
  {
@@ -29621,7 +29621,7 @@
  {
   "rva": "0xd4670",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVAircraftClass@@@@UBEPAVAircraftClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVAircraftClass@@@@UBEPAVAircraftClass@@H@Z",
   "name": "VectorClass<AircraftClass *> slot 6 (template instance)"
  },
  {
@@ -29639,7 +29639,7 @@
  {
   "rva": "0xd46d0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVUnitClass@@@@UBEPAVUnitClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVUnitClass@@@@UBEPAVUnitClass@@H@Z",
   "name": "VectorClass<UnitClass *> slot 6 (template instance)"
  },
  {
@@ -29657,7 +29657,7 @@
  {
   "rva": "0xd4730",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVHouseClass@@@@UBEPAVHouseClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVHouseClass@@@@UBEPAVHouseClass@@H@Z",
   "name": "VectorClass<HouseClass *> slot 6 (template instance)"
  },
  {
@@ -29675,7 +29675,7 @@
  {
   "rva": "0xd4790",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVAnimClass@@@@UBEPAVAnimClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVAnimClass@@@@UBEPAVAnimClass@@H@Z",
   "name": "VectorClass<AnimClass *> slot 6 (template instance)"
  },
  {
@@ -29693,7 +29693,7 @@
  {
   "rva": "0xd47f0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVFactoryClass@@@@UBEPAVFactoryClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVFactoryClass@@@@UBEPAVFactoryClass@@H@Z",
   "name": "VectorClass<FactoryClass *> slot 6 (template instance)"
  },
  {
@@ -29711,7 +29711,7 @@
  {
   "rva": "0xd4850",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVCampaignClass@@@@UBEPAVCampaignClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVCampaignClass@@@@UBEPAVCampaignClass@@H@Z",
   "name": "VectorClass<CampaignClass *> slot 6 (template instance)"
  },
  {
@@ -29729,7 +29729,7 @@
  {
   "rva": "0xd48b0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVSideClass@@@@UBEPAVSideClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVSideClass@@@@UBEPAVSideClass@@H@Z",
   "name": "VectorClass<SideClass *> slot 6 (template instance)"
  },
  {
@@ -29747,7 +29747,7 @@
  {
   "rva": "0xd4910",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVHouseTypeClass@@@@UBEPAVHouseTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVHouseTypeClass@@@@UBEPAVHouseTypeClass@@H@Z",
   "name": "VectorClass<HouseTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29765,7 +29765,7 @@
  {
   "rva": "0xd4970",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVTaskForceClass@@@@UBEPAVTaskForceClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVTaskForceClass@@@@UBEPAVTaskForceClass@@H@Z",
   "name": "VectorClass<TaskForceClass *> slot 6 (template instance)"
  },
  {
@@ -29783,7 +29783,7 @@
  {
   "rva": "0xd49d0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVTeamTypeClass@@@@UBEPAVTeamTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVTeamTypeClass@@@@UBEPAVTeamTypeClass@@H@Z",
   "name": "VectorClass<TeamTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29801,7 +29801,7 @@
  {
   "rva": "0xd4a30",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVScriptTypeClass@@@@UBEPAVScriptTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVScriptTypeClass@@@@UBEPAVScriptTypeClass@@H@Z",
   "name": "VectorClass<ScriptTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29819,7 +29819,7 @@
  {
   "rva": "0xd4a90",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVOverlayTypeClass@@@@UBEPAVOverlayTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVOverlayTypeClass@@@@UBEPAVOverlayTypeClass@@H@Z",
   "name": "VectorClass<OverlayTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29837,7 +29837,7 @@
  {
   "rva": "0xd4af0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVSmudgeTypeClass@@@@UBEPAVSmudgeTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVSmudgeTypeClass@@@@UBEPAVSmudgeTypeClass@@H@Z",
   "name": "VectorClass<SmudgeTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29855,7 +29855,7 @@
  {
   "rva": "0xd4b50",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVTerrainTypeClass@@@@UBEPAVTerrainTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVTerrainTypeClass@@@@UBEPAVTerrainTypeClass@@H@Z",
   "name": "VectorClass<TerrainTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29873,7 +29873,7 @@
  {
   "rva": "0xd4bb0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVBuildingTypeClass@@@@UBEPAVBuildingTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVBuildingTypeClass@@@@UBEPAVBuildingTypeClass@@H@Z",
   "name": "VectorClass<BuildingTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29891,7 +29891,7 @@
  {
   "rva": "0xd4c10",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVAircraftTypeClass@@@@UBEPAVAircraftTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVAircraftTypeClass@@@@UBEPAVAircraftTypeClass@@H@Z",
   "name": "VectorClass<AircraftTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29909,7 +29909,7 @@
  {
   "rva": "0xd4c70",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVUnitTypeClass@@@@UBEPAVUnitTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVUnitTypeClass@@@@UBEPAVUnitTypeClass@@H@Z",
   "name": "VectorClass<UnitTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29927,7 +29927,7 @@
  {
   "rva": "0xd4cd0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVAnimTypeClass@@@@UBEPAVAnimTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVAnimTypeClass@@@@UBEPAVAnimTypeClass@@H@Z",
   "name": "VectorClass<AnimTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29945,7 +29945,7 @@
  {
   "rva": "0xd4d30",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVInfantryTypeClass@@@@UBEPAVInfantryTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVInfantryTypeClass@@@@UBEPAVInfantryTypeClass@@H@Z",
   "name": "VectorClass<InfantryTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29963,7 +29963,7 @@
  {
   "rva": "0xd4d90",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVBulletTypeClass@@@@UBEPAVBulletTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVBulletTypeClass@@@@UBEPAVBulletTypeClass@@H@Z",
   "name": "VectorClass<BulletTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29981,7 +29981,7 @@
  {
   "rva": "0xd4df0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVVoxelAnimTypeClass@@@@UBEPAVVoxelAnimTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVVoxelAnimTypeClass@@@@UBEPAVVoxelAnimTypeClass@@H@Z",
   "name": "VectorClass<VoxelAnimTypeClass *> slot 6 (template instance)"
  },
  {
@@ -29999,7 +29999,7 @@
  {
   "rva": "0xd4e50",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVIsometricTileTypeClass@@@@UBEPAVIsometricTileTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVIsometricTileTypeClass@@@@UBEPAVIsometricTileTypeClass@@H@Z",
   "name": "VectorClass<IsometricTileTypeClass *> slot 6 (template instance)"
  },
  {
@@ -30017,7 +30017,7 @@
  {
   "rva": "0xd4eb0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVParticleTypeClass@@@@UBEPAVParticleTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVParticleTypeClass@@@@UBEPAVParticleTypeClass@@H@Z",
   "name": "VectorClass<ParticleTypeClass *> slot 6 (template instance)"
  },
  {
@@ -30035,7 +30035,7 @@
  {
   "rva": "0xd4f10",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVParticleSystemTypeClass@@@@UBEPAVParticleSystemTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVParticleSystemTypeClass@@@@UBEPAVParticleSystemTypeClass@@H@Z",
   "name": "VectorClass<ParticleSystemTypeClass *> slot 6 (template instance)"
  },
  {
@@ -30053,7 +30053,7 @@
  {
   "rva": "0xd4f70",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVSuperWeaponTypeClass@@@@UBEPAVSuperWeaponTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVSuperWeaponTypeClass@@@@UBEPAVSuperWeaponTypeClass@@H@Z",
   "name": "VectorClass<SuperWeaponTypeClass *> slot 6 (template instance)"
  },
  {
@@ -30071,7 +30071,7 @@
  {
   "rva": "0xd4fd0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVAbstractTypeClass@@@@UBEPAVAbstractTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVAbstractTypeClass@@@@UBEPAVAbstractTypeClass@@H@Z",
   "name": "VectorClass<AbstractTypeClass *> slot 6 (template instance)"
  },
  {
@@ -32417,13 +32417,13 @@
  {
   "rva": "0xdd480",
   "tu": "src/m85/src/goptions.cpp",
-  "symbol": "_$E111",
+  "symbol": "_$E108",
   "name": "atexit destructor helper of the static LatencyTimer in Game_Options_On_COMMAND (empty)"
  },
  {
   "rva": "0xdd490",
   "tu": "src/m85/src/goptions.cpp",
-  "symbol": "_$E110",
+  "symbol": "_$E107",
   "name": "atexit destructor helper of the static SpeedTimer in Game_Options_On_COMMAND (empty)"
  },
  {
@@ -33221,13 +33221,13 @@
  {
   "rva": "0xe0c70",
   "tu": "src/m85/src/house.cpp",
-  "symbol": "_$E209",
+  "symbol": "_$E182",
   "name": "static initializer/destructor _$E209"
  },
  {
   "rva": "0xe0cb0",
   "tu": "src/m85/src/house.cpp",
-  "symbol": "_$E206",
+  "symbol": "_$E179",
   "name": "static initializer/destructor _$E206"
  },
  {
@@ -34738,9 +34738,9 @@
  },
  {
   "rva": "0xf6bb0",
-  "tu": "src/m85/src/blight.cpp",
-  "symbol": "?Resize@?$VectorClass@USubzoneConnectionStruct@@@@UAE_NHPBUSubzoneConnectionStruct@@@Z",
-  "name": "?Resize@?$VectorClass@USubzoneConnectionStruct@@@@UAE_NHPBUSubzoneConnectionStruct@@@Z"
+  "tu": "src/m85/src/house.cpp",
+  "symbol": "?Resize@?$VectorClass@UScoutStruct@@@@UAE_NHPBUScoutStruct@@@Z",
+  "name": "?Resize@?$VectorClass@UScoutStruct@@@@UAE_NHPBUScoutStruct@@@Z"
  },
  {
   "rva": "0xf6ca0",
@@ -36905,8 +36905,8 @@
  {
   "rva": "0x1094b0",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E150",
-  "name": "_$E150"
+  "symbol": "_$E126",
+  "name": "_$E126"
  },
  {
   "rva": "0x1094c0",
@@ -37055,7 +37055,7 @@
  {
   "rva": "0x10a640",
   "tu": "src/ra2/unnamed/TU_714AB0.cpp",
-  "symbol": "?Fetch@?$VectorClass@PBVAnimTypeClass@@@@UBEPBVAnimTypeClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PBVAnimTypeClass@@@@UBEPBVAnimTypeClass@@H@Z",
   "name": "VectorClass<AnimTypeClass const *> slot 6 (template instance)"
  },
  {
@@ -40481,7 +40481,7 @@
  {
   "rva": "0x11e450",
   "tu": "src/m85/src/ion.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
@@ -40523,31 +40523,31 @@
  {
   "rva": "0x11e560",
   "tu": "src/m85/src/ion.cpp",
-  "symbol": "_$E175",
+  "symbol": "_$E160",
   "name": "static initializer/destructor _$E175"
  },
  {
   "rva": "0x11e590",
   "tu": "src/m85/src/ion.cpp",
-  "symbol": "_$E178",
+  "symbol": "_$E163",
   "name": "static initializer/destructor _$E178"
  },
  {
   "rva": "0x11e5c0",
   "tu": "src/m85/src/ion.cpp",
-  "symbol": "_$E181",
+  "symbol": "_$E166",
   "name": "static initializer/destructor _$E181"
  },
  {
   "rva": "0x11e5f0",
   "tu": "src/m85/src/ion.cpp",
-  "symbol": "_$E184",
+  "symbol": "_$E169",
   "name": "static initializer/destructor _$E184"
  },
  {
   "rva": "0x11e600",
   "tu": "src/m85/src/ion.cpp",
-  "symbol": "_$E187",
+  "symbol": "_$E172",
   "name": "static initializer/destructor _$E187"
  },
  {
@@ -40739,7 +40739,7 @@
  {
   "rva": "0x1201d0",
   "tu": "src/ra2/Ion.cpp",
-  "symbol": "?Fetch@?$VectorClass@PBVAnimClass@@@@UBEPBVAnimClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PBVAnimClass@@@@UBEPBVAnimClass@@H@Z",
   "name": "VectorClass<AnimClass const *> slot 6 (template instance)"
  },
  {
@@ -42161,31 +42161,31 @@
  {
   "rva": "0x1267d0",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E230",
+  "symbol": "_$E194",
   "name": "static initializer/destructor _$E230"
  },
  {
   "rva": "0x1267f0",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E236",
+  "symbol": "_$E200",
   "name": "static initializer/destructor _$E236"
  },
  {
   "rva": "0x126830",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E233",
+  "symbol": "_$E197",
   "name": "static initializer/destructor _$E233"
  },
  {
   "rva": "0x126890",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E239",
+  "symbol": "_$E203",
   "name": "static initializer/destructor _$E239"
  },
  {
   "rva": "0x127010",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E242",
+  "symbol": "_$E206",
   "name": "ShadowCasterSlopeInfo static initializer"
  },
  {
@@ -42245,7 +42245,7 @@
  {
   "rva": "0x127770",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E245",
+  "symbol": "_$E209",
   "name": "Occupy_List function-local static atexit helper"
  },
  {
@@ -42335,7 +42335,7 @@
  {
   "rva": "0x12a480",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E247",
+  "symbol": "_$E211",
   "name": "Shadow_Caster_List function-local static atexit helper"
  },
  {
@@ -42472,9 +42472,9 @@
  },
  {
   "rva": "0x12c980",
-  "tu": "src/m85/src/kamikaze.cpp",
-  "symbol": "?GetItem@?$VectorClass@PAVKamikazeControl@@@@UBEPAVKamikazeControl@@H@Z",
-  "name": "?GetItem@?$VectorClass@PAVKamikazeControl@@@@UBEPAVKamikazeControl@@H@Z"
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "?GetItem@?$VectorClass@PAG@@UBEPAGH@Z",
+  "name": "?GetItem@?$VectorClass@PAG@@UBEPAGH@Z"
  },
  {
   "rva": "0x12c990",
@@ -42496,15 +42496,15 @@
  },
  {
   "rva": "0x12c9f0",
-  "tu": "src/m85/src/kamikaze.cpp",
-  "symbol": "??8?$VectorClass@PAVKamikazeControl@@@@UBE_NABV0@@Z",
-  "name": "??8?$VectorClass@PAVKamikazeControl@@@@UBE_NABV0@@Z"
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "??8?$VectorClass@PAG@@UBE_NABV0@@Z",
+  "name": "??8?$VectorClass@PAG@@UBE_NABV0@@Z"
  },
  {
   "rva": "0x12ca30",
-  "tu": "src/m85/src/kamikaze.cpp",
-  "symbol": "?Resize@?$VectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z",
-  "name": "?Resize@?$VectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z"
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "?Resize@?$VectorClass@PAG@@UAE_NHPBQAG@Z",
+  "name": "?Resize@?$VectorClass@PAG@@UAE_NHPBQAG@Z"
  },
  {
   "rva": "0x12cae0",
@@ -42514,9 +42514,9 @@
  },
  {
   "rva": "0x12cb10",
-  "tu": "src/m85/src/kamikaze.cpp",
-  "symbol": "?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z",
-  "name": "?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z"
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "?ID@?$VectorClass@PAG@@UAEHABQAG@Z",
+  "name": "?ID@?$VectorClass@PAG@@UAEHABQAG@Z"
  },
  {
   "rva": "0x12cb50",
@@ -42526,15 +42526,15 @@
  },
  {
   "rva": "0x12cb70",
-  "tu": "src/m85/src/kamikaze.cpp",
-  "symbol": "?Resize@?$DynamicVectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z",
-  "name": "?Resize@?$DynamicVectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z"
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "?Resize@?$DynamicVectorClass@PAG@@UAE_NHPBQAG@Z",
+  "name": "?Resize@?$DynamicVectorClass@PAG@@UAE_NHPBQAG@Z"
  },
  {
   "rva": "0x12cc20",
-  "tu": "src/m85/src/kamikaze.cpp",
-  "symbol": "?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z",
-  "name": "?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z"
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "?ID@?$DynamicVectorClass@PAG@@UAEHABQAG@Z",
+  "name": "?ID@?$DynamicVectorClass@PAG@@UAEHABQAG@Z"
  },
  {
   "rva": "0x12cc50",
@@ -42965,13 +42965,13 @@
  {
   "rva": "0x12f7b0",
   "tu": "src/m85/src/kamikaze.cpp",
-  "symbol": "_$E155",
+  "symbol": "_$E110",
   "name": "static initializer/destructor _$E155"
  },
  {
   "rva": "0x12f820",
   "tu": "src/m85/src/kamikaze.cpp",
-  "symbol": "_$E153",
+  "symbol": "_$E108",
   "name": "static initializer/destructor _$E153"
  },
  {
@@ -43024,80 +43024,80 @@
  },
  {
   "rva": "0x12fde0",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/kamikaze.cpp",
   "symbol": "?Clear@?$DynamicVectorClass@PAUKamikazeControl@@@@UAEXXZ",
   "name": "DynamicVectorClass<KamikazeControl *> slot 3 (template instance)"
  },
  {
   "rva": "0x12fe10",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/kamikaze.cpp",
   "symbol": "?ID@?$DynamicVectorClass@PAUKamikazeControl@@@@UAEHPBQAUKamikazeControl@@@Z",
   "name": "DynamicVectorClass<KamikazeControl *> slot 5 (template instance)"
  },
  {
   "rva": "0x12fe30",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAUKamikazeControl@@@@UBEPAUKamikazeControl@@H@Z",
+  "tu": "src/m85/src/kamikaze.cpp",
+  "symbol": "?GetItem@?$VectorClass@PAUKamikazeControl@@@@UBEPAUKamikazeControl@@H@Z",
   "name": "VectorClass<KamikazeControl *> slot 6 (template instance)"
  },
  {
   "rva": "0x12fe40",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/kamikaze.cpp",
   "symbol": "??8?$VectorClass@PAUKamikazeControl@@@@UBE_NABV0@@Z",
   "name": "VectorClass<KamikazeControl *> slot 1 (template instance)"
  },
  {
   "rva": "0x12fe80",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/kamikaze.cpp",
   "symbol": "?Resize@?$VectorClass@PAUKamikazeControl@@@@UAE_NHPBQAUKamikazeControl@@@Z",
   "name": "VectorClass<KamikazeControl *> slot 2 (template instance)"
  },
  {
   "rva": "0x12ff30",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/kamikaze.cpp",
   "symbol": "?Clear@?$VectorClass@PAUKamikazeControl@@@@UAEXXZ",
   "name": "VectorClass<KamikazeControl *> slot 3 (template instance)"
  },
  {
   "rva": "0x12ff60",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/kamikaze.cpp",
   "symbol": "?ID@?$VectorClass@PAUKamikazeControl@@@@UAEHABQAUKamikazeControl@@@Z",
   "name": "VectorClass<KamikazeControl *> slot 4 (template instance)"
  },
  {
   "rva": "0x12ffa0",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/kamikaze.cpp",
   "symbol": "?ID@?$VectorClass@PAUKamikazeControl@@@@UAEHPBQAUKamikazeControl@@@Z",
   "name": "VectorClass<KamikazeControl *> slot 5 (template instance)"
  },
  {
   "rva": "0x12ffc0",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/kamikaze.cpp",
   "symbol": "?Resize@?$DynamicVectorClass@PAUKamikazeControl@@@@UAE_NHPBQAUKamikazeControl@@@Z",
   "name": "DynamicVectorClass<KamikazeControl *> slot 2 (template instance)"
  },
  {
   "rva": "0x130070",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/kamikaze.cpp",
   "symbol": "?ID@?$DynamicVectorClass@PAUKamikazeControl@@@@UAEHABQAUKamikazeControl@@@Z",
   "name": "DynamicVectorClass<KamikazeControl *> slot 4 (template instance)"
  },
  {
   "rva": "0x1300a0",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/kamikaze.cpp",
   "symbol": "??_G?$VectorClass@PAUKamikazeControl@@@@UAEPAXI@Z",
   "name": "VectorClass<KamikazeControl *> slot 0 (template instance)"
  },
  {
   "rva": "0x1300f0",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/kamikaze.cpp",
   "symbol": "??_G?$DynamicVectorClass@PAUKamikazeControl@@@@UAEPAXI@Z",
   "name": "?$DynamicVectorClass@PAUKamikazeControl@@@@ scalar deleting destructor; (a) slot 0 of RTTI vtable 0x790394"
  },
  {
   "rva": "0x130140",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
-  "symbol": "??0?$VectorClass@PAUKamikazeControl@@@@QAE@IPBQAUKamikazeControl@@@Z",
+  "tu": "src/m85/src/kamikaze.cpp",
+  "symbol": "??0?$VectorClass@PAUKamikazeControl@@@@QAE@HPBQAUKamikazeControl@@@Z",
   "name": "VectorClass<KamikazeControl *>::VectorClass(unsigned, T const *); (b) stores RTTI vtable 0x7903b4 of VectorClass<KamikazeControl *>"
  },
  {
@@ -43398,13 +43398,13 @@
  {
   "rva": "0x1312d0",
   "tu": "src/m85/src/laser.cpp",
-  "symbol": "_$E110",
+  "symbol": "_$E104",
   "name": "static initializer/destructor _$E110"
  },
  {
   "rva": "0x131310",
   "tu": "src/m85/src/laser.cpp",
-  "symbol": "_$E107",
+  "symbol": "_$E101",
   "name": "static initializer/destructor _$E107"
  },
  {
@@ -43452,8 +43452,8 @@
  {
   "rva": "0x131ed0",
   "tu": "src/m85/src/laser.cpp",
-  "symbol": "_$E113",
-  "name": "_$E113"
+  "symbol": "_$E107",
+  "name": "_$E107"
  },
  {
   "rva": "0x131ee0",
@@ -43464,8 +43464,8 @@
  {
   "rva": "0x1325a0",
   "tu": "src/m85/src/laser.cpp",
-  "symbol": "_$E115",
-  "name": "_$E115"
+  "symbol": "_$E109",
+  "name": "_$E109"
  },
  {
   "rva": "0x1325b0",
@@ -43722,7 +43722,7 @@
  {
   "rva": "0x133980",
   "tu": "src/m85/src/layer.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
@@ -43974,25 +43974,25 @@
  {
   "rva": "0x135300",
   "tu": "src/m85/src/light.cpp",
-  "symbol": "_$E207",
+  "symbol": "_$E171",
   "name": "dynamic initializer of ?LightSources@@3V?$DynamicVectorClass@PAVLightSourceClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x135340",
   "tu": "src/m85/src/light.cpp",
-  "symbol": "_$E205",
+  "symbol": "_$E169",
   "name": "static initializer/destructor _$E205"
  },
  {
   "rva": "0x135380",
   "tu": "src/m85/src/light.cpp",
-  "symbol": "_$E213",
+  "symbol": "_$E177",
   "name": "static initializer _$E213 (no relocations)"
  },
  {
   "rva": "0x1353c0",
   "tu": "src/m85/src/light.cpp",
-  "symbol": "_$E210",
+  "symbol": "_$E174",
   "name": "static initializer/destructor _$E210"
  },
  {
@@ -44514,13 +44514,13 @@
  {
   "rva": "0x137540",
   "tu": "src/m85/src/link2.cpp",
-  "symbol": "_$E73",
+  "symbol": "_$E34",
   "name": "dynamic initializer of ?LineTrailArray@@3V?$DynamicVectorClass@PAVLineTrail@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x137580",
   "tu": "src/m85/src/link2.cpp",
-  "symbol": "_$E71",
+  "symbol": "_$E32",
   "name": "static initializer/destructor _$E71"
  },
  {
@@ -44867,21 +44867,21 @@
  },
  {
   "rva": "0x138dd0",
-  "tu": "src/m85/src/loaddlg.cpp",
-  "symbol": "?GetItem@?$VectorClass@PAVFileEntryClass@@@@UBEPAVFileEntryClass@@H@Z",
-  "name": "?GetItem@?$VectorClass@PAVFileEntryClass@@@@UBEPAVFileEntryClass@@H@Z"
+  "tu": "src/m85/src/list.cpp",
+  "symbol": "?GetItem@?$VectorClass@PBG@@UBEPBGH@Z",
+  "name": "?GetItem@?$VectorClass@PBG@@UBEPBGH@Z"
  },
  {
   "rva": "0x138de0",
-  "tu": "src/m85/src/loaddlg.cpp",
-  "symbol": "??8?$VectorClass@PAVFileEntryClass@@@@UBE_NABV0@@Z",
-  "name": "??8?$VectorClass@PAVFileEntryClass@@@@UBE_NABV0@@Z"
+  "tu": "src/m85/src/list.cpp",
+  "symbol": "??8?$VectorClass@PBG@@UBE_NABV0@@Z",
+  "name": "??8?$VectorClass@PBG@@UBE_NABV0@@Z"
  },
  {
   "rva": "0x138e20",
-  "tu": "src/m85/src/loaddlg.cpp",
-  "symbol": "?Resize@?$VectorClass@PAVFileEntryClass@@@@UAE_NHPBQAVFileEntryClass@@@Z",
-  "name": "?Resize@?$VectorClass@PAVFileEntryClass@@@@UAE_NHPBQAVFileEntryClass@@@Z"
+  "tu": "src/m85/src/list.cpp",
+  "symbol": "?Resize@?$VectorClass@PBG@@UAE_NHPBQBG@Z",
+  "name": "?Resize@?$VectorClass@PBG@@UAE_NHPBQBG@Z"
  },
  {
   "rva": "0x138ed0",
@@ -44891,9 +44891,9 @@
  },
  {
   "rva": "0x138f00",
-  "tu": "src/m85/src/loaddlg.cpp",
-  "symbol": "?ID@?$VectorClass@PAVFileEntryClass@@@@UAEHABQAVFileEntryClass@@@Z",
-  "name": "?ID@?$VectorClass@PAVFileEntryClass@@@@UAEHABQAVFileEntryClass@@@Z"
+  "tu": "src/m85/src/list.cpp",
+  "symbol": "?ID@?$VectorClass@PBG@@UAEHABQBG@Z",
+  "name": "?ID@?$VectorClass@PBG@@UAEHABQBG@Z"
  },
  {
   "rva": "0x138f40",
@@ -44903,15 +44903,15 @@
  },
  {
   "rva": "0x138f60",
-  "tu": "src/m85/src/loaddlg.cpp",
-  "symbol": "?Resize@?$DynamicVectorClass@PAVFileEntryClass@@@@UAE_NHPBQAVFileEntryClass@@@Z",
-  "name": "?Resize@?$DynamicVectorClass@PAVFileEntryClass@@@@UAE_NHPBQAVFileEntryClass@@@Z"
+  "tu": "src/m85/src/list.cpp",
+  "symbol": "?Resize@?$DynamicVectorClass@PBG@@UAE_NHPBQBG@Z",
+  "name": "?Resize@?$DynamicVectorClass@PBG@@UAE_NHPBQBG@Z"
  },
  {
   "rva": "0x139010",
-  "tu": "src/m85/src/loaddlg.cpp",
-  "symbol": "?ID@?$DynamicVectorClass@PAVFileEntryClass@@@@UAEHABQAVFileEntryClass@@@Z",
-  "name": "?ID@?$DynamicVectorClass@PAVFileEntryClass@@@@UAEHABQAVFileEntryClass@@@Z"
+  "tu": "src/m85/src/list.cpp",
+  "symbol": "?ID@?$DynamicVectorClass@PBG@@UAEHABQBG@Z",
+  "name": "?ID@?$DynamicVectorClass@PBG@@UAEHABQBG@Z"
  },
  {
   "rva": "0x139040",
@@ -45173,19 +45173,19 @@
  },
  {
   "rva": "0x13aca0",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVFileEntryClass@@@@UBEPAVFileEntryClass@@H@Z",
+  "tu": "src/m85/src/loaddlg.cpp",
+  "symbol": "?GetItem@?$VectorClass@PAVFileEntryClass@@@@UBEPAVFileEntryClass@@H@Z",
   "name": "VectorClass<FileEntryClass *> slot 6 (template instance)"
  },
  {
   "rva": "0x13acb0",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/loaddlg.cpp",
   "symbol": "??8?$VectorClass@PAVFileEntryClass@@@@UBE_NABV0@@Z",
   "name": "VectorClass<FileEntryClass *> slot 1 (template instance)"
  },
  {
   "rva": "0x13acf0",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/loaddlg.cpp",
   "symbol": "?Resize@?$VectorClass@PAVFileEntryClass@@@@UAE_NHPBQAVFileEntryClass@@@Z",
   "name": "VectorClass<FileEntryClass *> slot 2 (template instance)"
  },
@@ -45197,7 +45197,7 @@
  },
  {
   "rva": "0x13add0",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/loaddlg.cpp",
   "symbol": "?ID@?$VectorClass@PAVFileEntryClass@@@@UAEHABQAVFileEntryClass@@@Z",
   "name": "VectorClass<FileEntryClass *> slot 4 (template instance)"
  },
@@ -45209,13 +45209,13 @@
  },
  {
   "rva": "0x13ae30",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/loaddlg.cpp",
   "symbol": "?Resize@?$DynamicVectorClass@PAVFileEntryClass@@@@UAE_NHPBQAVFileEntryClass@@@Z",
   "name": "DynamicVectorClass<FileEntryClass *> slot 2 (template instance)"
  },
  {
   "rva": "0x13aee0",
-  "tu": "src/ra2/templates/VECTOR_INSTANCES.cpp",
+  "tu": "src/m85/src/loaddlg.cpp",
   "symbol": "?ID@?$DynamicVectorClass@PAVFileEntryClass@@@@UAEHABQAVFileEntryClass@@@Z",
   "name": "DynamicVectorClass<FileEntryClass *> slot 4 (template instance)"
  },
@@ -45990,7 +45990,7 @@
  {
   "rva": "0x13f870",
   "tu": "src/m85/src/mainopt.cpp",
-  "symbol": "_$E143",
+  "symbol": "_$E137",
   "name": "static initializer/destructor _$E143"
  },
  {
@@ -46134,37 +46134,37 @@
  {
   "rva": "0x141660",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E252",
+  "symbol": "_$E234",
   "name": "static initializer thunk _$E252 (jmp _$E251, the RadiusOffset table initializer)"
  },
  {
   "rva": "0x141670",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E251",
+  "symbol": "_$E233",
   "name": "static initializer/destructor _$E251"
  },
  {
   "rva": "0x143620",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E255",
+  "symbol": "_$E237",
   "name": "static initializer thunk _$E255 (jmp _$E254, the OcclusionOffset table initializer)"
  },
  {
   "rva": "0x143630",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E254",
+  "symbol": "_$E236",
   "name": "static initializer/destructor _$E254"
  },
  {
   "rva": "0x144dc0",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E260",
+  "symbol": "_$E242",
   "name": "static initializer/destructor _$E260"
  },
  {
   "rva": "0x144de0",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E258",
+  "symbol": "_$E240",
   "name": "static initializer/destructor _$E258"
  },
  {
@@ -46512,8 +46512,8 @@
  {
   "rva": "0x14c050",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E273",
-  "name": "_$E273"
+  "symbol": "_$E255",
+  "name": "_$E255"
  },
  {
   "rva": "0x14c060",
@@ -46998,8 +46998,8 @@
  {
   "rva": "0x158310",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E278",
-  "name": "_$E278"
+  "symbol": "_$E260",
+  "name": "_$E260"
  },
  {
   "rva": "0x158610",
@@ -47040,8 +47040,8 @@
  {
   "rva": "0x1599b0",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E282",
-  "name": "_$E282"
+  "symbol": "_$E264",
+  "name": "_$E264"
  },
  {
   "rva": "0x159ce0",
@@ -47364,8 +47364,8 @@
  {
   "rva": "0x164ab0",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E263",
-  "name": "_$E263"
+  "symbol": "_$E245",
+  "name": "_$E245"
  },
  {
   "rva": "0x164b10",
@@ -47603,9 +47603,9 @@
  },
  {
   "rva": "0x167b20",
-  "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "?GetItem@?$VectorClass@H@@UBEHH@Z",
-  "name": "?GetItem@?$VectorClass@H@@UBEHH@Z"
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "?GetItem@?$VectorClass@W4PassabilityType@@@@UBE?AW4PassabilityType@@H@Z",
+  "name": "?GetItem@?$VectorClass@W4PassabilityType@@@@UBE?AW4PassabilityType@@H@Z"
  },
  {
   "rva": "0x167b30",
@@ -47819,15 +47819,15 @@
  },
  {
   "rva": "0x168a80",
-  "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "??8?$VectorClass@H@@UBE_NABV0@@Z",
-  "name": "??8?$VectorClass@H@@UBE_NABV0@@Z"
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "??8?$VectorClass@W4PassabilityType@@@@UBE_NABV0@@Z",
+  "name": "??8?$VectorClass@W4PassabilityType@@@@UBE_NABV0@@Z"
  },
  {
   "rva": "0x168ac0",
-  "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "?Resize@?$VectorClass@H@@UAE_NHPBH@Z",
-  "name": "?Resize@?$VectorClass@H@@UAE_NHPBH@Z"
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "?Resize@?$VectorClass@W4PassabilityType@@@@UAE_NHPBW4PassabilityType@@@Z",
+  "name": "?Resize@?$VectorClass@W4PassabilityType@@@@UAE_NHPBW4PassabilityType@@@Z"
  },
  {
   "rva": "0x168b70",
@@ -47837,9 +47837,9 @@
  },
  {
   "rva": "0x168ba0",
-  "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "?ID@?$VectorClass@H@@UAEHABH@Z",
-  "name": "?ID@?$VectorClass@H@@UAEHABH@Z"
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "?ID@?$VectorClass@W4PassabilityType@@@@UAEHABW4PassabilityType@@@Z",
+  "name": "?ID@?$VectorClass@W4PassabilityType@@@@UAEHABW4PassabilityType@@@Z"
  },
  {
   "rva": "0x168be0",
@@ -47849,21 +47849,21 @@
  },
  {
   "rva": "0x168c00",
-  "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z",
-  "name": "?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z"
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "?Resize@?$DynamicVectorClass@W4PassabilityType@@@@UAE_NHPBW4PassabilityType@@@Z",
+  "name": "?Resize@?$DynamicVectorClass@W4PassabilityType@@@@UAE_NHPBW4PassabilityType@@@Z"
  },
  {
   "rva": "0x168cb0",
-  "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "?ID@?$DynamicVectorClass@H@@UAEHABH@Z",
-  "name": "?ID@?$DynamicVectorClass@H@@UAEHABH@Z"
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "?ID@?$DynamicVectorClass@W4PassabilityType@@@@UAEHABW4PassabilityType@@@Z",
+  "name": "?ID@?$DynamicVectorClass@W4PassabilityType@@@@UAEHABW4PassabilityType@@@Z"
  },
  {
   "rva": "0x168ce0",
-  "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "??8?$VectorClass@USubzoneConnectionStruct@@@@UBE_NABV0@@Z",
-  "name": "??8?$VectorClass@USubzoneConnectionStruct@@@@UBE_NABV0@@Z"
+  "tu": "src/m85/src/mouse.cpp",
+  "symbol": "??8?$VectorClass@U?$HashObject@II@@@@UBE_NABV0@@Z",
+  "name": "??8?$VectorClass@U?$HashObject@II@@@@UBE_NABV0@@Z"
  },
  {
   "rva": "0x168d20",
@@ -47945,9 +47945,9 @@
  },
  {
   "rva": "0x1693b0",
-  "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "?ID@?$VectorClass@USubzoneConnectionStruct@@@@UAEHABUSubzoneConnectionStruct@@@Z",
-  "name": "?ID@?$VectorClass@USubzoneConnectionStruct@@@@UAEHABUSubzoneConnectionStruct@@@Z"
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "?ID@?$VectorClass@U?$HashObject@II@@@@UAEHABU?$HashObject@II@@@Z",
+  "name": "?ID@?$VectorClass@U?$HashObject@II@@@@UAEHABU?$HashObject@II@@@Z"
  },
  {
   "rva": "0x1693f0",
@@ -51192,13 +51192,13 @@
  {
   "rva": "0x191f90",
   "tu": "src/m85/src/mixfile.cpp",
-  "symbol": "_$E22",
+  "symbol": "_$E19",
   "name": "static initializer/destructor _$E22"
  },
  {
   "rva": "0x191fe0",
   "tu": "src/m85/src/mixfile.cpp",
-  "symbol": "_$E19",
+  "symbol": "_$E16",
   "name": "static initializer/destructor _$E19"
  },
  {
@@ -51306,7 +51306,7 @@
  {
   "rva": "0x192c20",
   "tu": "src/m85/src/mission.cpp",
-  "symbol": "_$E13",
+  "symbol": "_$E10",
   "name": "static initializer/destructor _$E13"
  },
  {
@@ -51504,7 +51504,7 @@
  {
   "rva": "0x195a20",
   "tu": "src/m85/src/modemhst.cpp",
-  "symbol": "_$E12",
+  "symbol": "_$E9",
   "name": "static initializer/destructor _$E12"
  },
  {
@@ -52218,13 +52218,13 @@
  {
   "rva": "0x19bdc0",
   "tu": "src/m85/src/mouse.cpp",
-  "symbol": "_$E178",
+  "symbol": "_$E172",
   "name": "static initializer/destructor _$E178"
  },
  {
   "rva": "0x19bdf0",
   "tu": "src/m85/src/mouse.cpp",
-  "symbol": "_$E175",
+  "symbol": "_$E169",
   "name": "static initializer/destructor _$E175"
  },
  {
@@ -52578,13 +52578,13 @@
  {
   "rva": "0x19db30",
   "tu": "src/m85/src/movies.cpp",
-  "symbol": "_$E143",
+  "symbol": "_$E104",
   "name": "static initializer/destructor _$E143"
  },
  {
   "rva": "0x19db70",
   "tu": "src/m85/src/movies.cpp",
-  "symbol": "_$E141",
+  "symbol": "_$E102",
   "name": "static initializer/destructor _$E141"
  },
  {
@@ -52859,21 +52859,21 @@
  },
  {
   "rva": "0x19ede0",
-  "tu": "src/m85/src/mpcoop.cpp",
-  "symbol": "?GetItem@?$VectorClass@H@@UBEHH@Z",
-  "name": "?GetItem@?$VectorClass@H@@UBEHH@Z"
+  "tu": "src/m85/src/movies.cpp",
+  "symbol": "?GetItem@?$VectorClass@PBD@@UBEPBDH@Z",
+  "name": "?GetItem@?$VectorClass@PBD@@UBEPBDH@Z"
  },
  {
   "rva": "0x19edf0",
-  "tu": "src/m85/src/mpcoop.cpp",
-  "symbol": "??8?$VectorClass@H@@UBE_NABV0@@Z",
-  "name": "??8?$VectorClass@H@@UBE_NABV0@@Z"
+  "tu": "src/m85/src/movies.cpp",
+  "symbol": "??8?$VectorClass@PBD@@UBE_NABV0@@Z",
+  "name": "??8?$VectorClass@PBD@@UBE_NABV0@@Z"
  },
  {
   "rva": "0x19ee30",
-  "tu": "src/m85/src/mpcoop.cpp",
-  "symbol": "?Resize@?$VectorClass@H@@UAE_NHPBH@Z",
-  "name": "?Resize@?$VectorClass@H@@UAE_NHPBH@Z"
+  "tu": "src/m85/src/movies.cpp",
+  "symbol": "?Resize@?$VectorClass@PBD@@UAE_NHPBQBD@Z",
+  "name": "?Resize@?$VectorClass@PBD@@UAE_NHPBQBD@Z"
  },
  {
   "rva": "0x19eee0",
@@ -52883,9 +52883,9 @@
  },
  {
   "rva": "0x19ef10",
-  "tu": "src/m85/src/mpcoop.cpp",
-  "symbol": "?ID@?$VectorClass@H@@UAEHABH@Z",
-  "name": "?ID@?$VectorClass@H@@UAEHABH@Z"
+  "tu": "src/m85/src/movies.cpp",
+  "symbol": "?ID@?$VectorClass@PBD@@UAEHABQBD@Z",
+  "name": "?ID@?$VectorClass@PBD@@UAEHABQBD@Z"
  },
  {
   "rva": "0x19ef50",
@@ -52895,15 +52895,15 @@
  },
  {
   "rva": "0x19ef70",
-  "tu": "src/m85/src/mpcoop.cpp",
-  "symbol": "?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z",
-  "name": "?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z"
+  "tu": "src/m85/src/movies.cpp",
+  "symbol": "?Resize@?$DynamicVectorClass@PBD@@UAE_NHPBQBD@Z",
+  "name": "?Resize@?$DynamicVectorClass@PBD@@UAE_NHPBQBD@Z"
  },
  {
   "rva": "0x19f020",
-  "tu": "src/m85/src/mpcoop.cpp",
-  "symbol": "?ID@?$DynamicVectorClass@H@@UAEHABH@Z",
-  "name": "?ID@?$DynamicVectorClass@H@@UAEHABH@Z"
+  "tu": "src/m85/src/movies.cpp",
+  "symbol": "?ID@?$DynamicVectorClass@PBD@@UAEHABQBD@Z",
+  "name": "?ID@?$DynamicVectorClass@PBD@@UAEHABQBD@Z"
  },
  {
   "rva": "0x19f050",
@@ -53466,7 +53466,7 @@
  {
   "rva": "0x1a3000",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAUMPlayerScoreType@@@@UBEPAUMPlayerScoreType@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAUMPlayerScoreType@@@@UBEPAUMPlayerScoreType@@H@Z",
   "name": "VectorClass<MPlayerScoreType *> slot 6 (template instance)"
  },
  {
@@ -53484,7 +53484,7 @@
  {
   "rva": "0x1a3060",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAUNodeNameType@@@@UBEPAUNodeNameType@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAUNodeNameType@@@@UBEPAUNodeNameType@@H@Z",
   "name": "VectorClass<NodeNameType *> slot 6 (template instance)"
  },
  {
@@ -53502,7 +53502,7 @@
  {
   "rva": "0x1a30c0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVCoopCampaignClass@@@@UBEPAVCoopCampaignClass@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVCoopCampaignClass@@@@UBEPAVCoopCampaignClass@@H@Z",
   "name": "VectorClass<CoopCampaignClass *> slot 6 (template instance)"
  },
  {
@@ -53664,7 +53664,7 @@
  {
   "rva": "0x1a3980",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "??0?$VectorClass@PAUMPlayerScoreType@@@@QAE@IPBQAUMPlayerScoreType@@@Z",
+  "symbol": "??0?$VectorClass@PAUMPlayerScoreType@@@@QAE@HPBQAUMPlayerScoreType@@@Z",
   "name": "VectorClass<MPlayerScoreType *>::VectorClass(unsigned, T const *)"
  },
  {
@@ -53802,7 +53802,7 @@
  {
   "rva": "0x1a3de0",
   "tu": "src/m85/src/mpcoop.cpp",
-  "symbol": "_$E59",
+  "symbol": "_$E17",
   "name": "static initializer/destructor _$E59"
  },
  {
@@ -54888,7 +54888,7 @@
  {
   "rva": "0x1a9120",
   "tu": "src/m85/src/msanim.cpp",
-  "symbol": "_$E22",
+  "symbol": "_$E16",
   "name": "dynamic initializer of ?NullFrameRect@@3V?$TRect@H@@A"
  },
  {
@@ -55104,7 +55104,7 @@
  {
   "rva": "0x1ab040",
   "tu": "src/m85/src/msanim.cpp",
-  "symbol": "_$E25",
+  "symbol": "_$E19",
   "name": "atexit destructor helper of the function-local static in MSVQAnim::Get_Rect (empty)"
  },
  {
@@ -55487,9 +55487,9 @@
  },
  {
   "rva": "0x1ae310",
-  "tu": "src/m85/src/msgloop.cpp",
-  "symbol": "?GetItem@?$VectorClass@UAcceleratorTracker@@@@UBE?AUAcceleratorTracker@@H@Z",
-  "name": "?GetItem@?$VectorClass@UAcceleratorTracker@@@@UBE?AUAcceleratorTracker@@H@Z"
+  "tu": "src/m85/src/mschoice.cpp",
+  "symbol": "?GetItem@?$VectorClass@VPoint2D@@@@UBE?AVPoint2D@@H@Z",
+  "name": "?GetItem@?$VectorClass@VPoint2D@@@@UBE?AVPoint2D@@H@Z"
  },
  {
   "rva": "0x1ae330",
@@ -56543,9 +56543,9 @@
  },
  {
   "rva": "0x1b2dd0",
-  "tu": "src/m85/src/radar.cpp",
-  "symbol": "?GetItem@?$VectorClass@VPoint2D@@@@UBE?AVPoint2D@@H@Z",
-  "name": "?GetItem@?$VectorClass@VPoint2D@@@@UBE?AVPoint2D@@H@Z"
+  "tu": "src/m85/src/msgloop.cpp",
+  "symbol": "?GetItem@?$VectorClass@UAcceleratorTracker@@@@UBE?AUAcceleratorTracker@@H@Z",
+  "name": "?GetItem@?$VectorClass@UAcceleratorTracker@@@@UBE?AUAcceleratorTracker@@H@Z"
  },
  {
   "rva": "0x1b2df0",
@@ -56597,9 +56597,9 @@
  },
  {
   "rva": "0x1b30b0",
-  "tu": "src/m85/src/swizzle.cpp",
-  "symbol": "?Resize@?$VectorClass@VSwizzlePointerClass@@@@UAE_NHPBVSwizzlePointerClass@@@Z",
-  "name": "?Resize@?$VectorClass@VSwizzlePointerClass@@@@UAE_NHPBVSwizzlePointerClass@@@Z"
+  "tu": "src/m85/src/msgloop.cpp",
+  "symbol": "?Resize@?$VectorClass@UAcceleratorTracker@@@@UAE_NHPBUAcceleratorTracker@@@Z",
+  "name": "?Resize@?$VectorClass@UAcceleratorTracker@@@@UAE_NHPBUAcceleratorTracker@@@Z"
  },
  {
   "rva": "0x1b31a0",
@@ -56621,9 +56621,9 @@
  },
  {
   "rva": "0x1b3240",
-  "tu": "src/m85/src/swizzle.cpp",
-  "symbol": "?Resize@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAE_NHPBVSwizzlePointerClass@@@Z",
-  "name": "?Resize@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAE_NHPBVSwizzlePointerClass@@@Z"
+  "tu": "src/m85/src/msgloop.cpp",
+  "symbol": "?Resize@?$DynamicVectorClass@UAcceleratorTracker@@@@UAE_NHPBUAcceleratorTracker@@@Z",
+  "name": "?Resize@?$DynamicVectorClass@UAcceleratorTracker@@@@UAE_NHPBUAcceleratorTracker@@@Z"
  },
  {
   "rva": "0x1b3340",
@@ -57096,7 +57096,7 @@
  {
   "rva": "0x1b5880",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVMultiplayerTeam@@@@UBEPAVMultiplayerTeam@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVMultiplayerTeam@@@@UBEPAVMultiplayerTeam@@H@Z",
   "name": "VectorClass<MultiplayerTeam *> slot 6 (template instance)"
  },
  {
@@ -57114,7 +57114,7 @@
  {
   "rva": "0x1b58e0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVMultiplayerGameMode@@@@UBEPAVMultiplayerGameMode@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PAVMultiplayerGameMode@@@@UBEPAVMultiplayerGameMode@@H@Z",
   "name": "VectorClass<MultiplayerGameMode *> slot 6 (template instance)"
  },
  {
@@ -57270,19 +57270,19 @@
  {
   "rva": "0x1b60d0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "??0?$VectorClass@PAVUnitTypeClass@@@@QAE@IPBQAVUnitTypeClass@@@Z",
+  "symbol": "??0?$VectorClass@PAVUnitTypeClass@@@@QAE@HPBQAVUnitTypeClass@@@Z",
   "name": "VectorClass<UnitTypeClass *>::VectorClass (template instance)"
  },
  {
   "rva": "0x1b6120",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "??0?$VectorClass@PAVInfantryTypeClass@@@@QAE@IPBQAVInfantryTypeClass@@@Z",
+  "symbol": "??0?$VectorClass@PAVInfantryTypeClass@@@@QAE@HPBQAVInfantryTypeClass@@@Z",
   "name": "VectorClass<InfantryTypeClass *>::VectorClass (template instance)"
  },
  {
   "rva": "0x1b6170",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "??0?$VectorClass@PAVMultiplayerGameMode@@@@QAE@IPBQAVMultiplayerGameMode@@@Z",
+  "symbol": "??0?$VectorClass@PAVMultiplayerGameMode@@@@QAE@HPBQAVMultiplayerGameMode@@@Z",
   "name": "VectorClass<MultiplayerGameMode*>::VectorClass"
  },
  {
@@ -57792,7 +57792,7 @@
  {
   "rva": "0x1bd540",
   "tu": "src/m85/src/netshare.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E5",
   "name": "static initializer/destructor _$E8"
  },
  {
@@ -58530,7 +58530,7 @@
  {
   "rva": "0x1c5c70",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Fetch@?$VectorClass@PBVMultiMission@@@@UBEPBVMultiMission@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PBVMultiMission@@@@UBEPBVMultiMission@@H@Z",
   "name": "VectorClass<MultiMission const *> slot 6 (template instance)"
  },
  {
@@ -58668,7 +58668,7 @@
  {
   "rva": "0x1c63a0",
   "tu": "src/m85/src/nulldlg.cpp",
-  "symbol": "_$E12",
+  "symbol": "_$E9",
   "name": "static initializer/destructor _$E12"
  },
  {
@@ -60654,8 +60654,8 @@
  {
   "rva": "0x1d4ee0",
   "tu": "src/m85/src/overtype.cpp",
-  "symbol": "_$E145",
-  "name": "_$E145"
+  "symbol": "_$E106",
+  "name": "_$E106"
  },
  {
   "rva": "0x1d4ef0",
@@ -60840,13 +60840,13 @@
  {
   "rva": "0x1d5b90",
   "tu": "src/m85/src/ovrlight.cpp",
-  "symbol": "_$E113",
+  "symbol": "_$E110",
   "name": "static initializer/destructor _$E113"
  },
  {
   "rva": "0x1d5bd0",
   "tu": "src/m85/src/ovrlight.cpp",
-  "symbol": "_$E111",
+  "symbol": "_$E108",
   "name": "static initializer/destructor _$E111"
  },
  {
@@ -60972,7 +60972,7 @@
  {
   "rva": "0x1d6ce0",
   "tu": "src/m85/src/ovrlight.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
@@ -61050,13 +61050,13 @@
  {
   "rva": "0x1d6ed0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E94",
+  "symbol": "_$E91",
   "name": "static initializer/destructor _$E94"
  },
  {
   "rva": "0x1d6ef0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E92",
+  "symbol": "_$E89",
   "name": "static initializer/destructor _$E92"
  },
  {
@@ -61092,37 +61092,37 @@
  {
   "rva": "0x1d7010",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E99",
+  "symbol": "_$E96",
   "name": "dynamic initializer of Window_Proc_Table (constructor + atexit)"
  },
  {
   "rva": "0x1d70b0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E97",
+  "symbol": "_$E94",
   "name": "atexit destructor of Window_Proc_Table"
  },
  {
   "rva": "0x1d71e0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E104",
+  "symbol": "_$E101",
   "name": "dynamic initializer of Window_Table (constructor + atexit)"
  },
  {
   "rva": "0x1d7280",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E102",
+  "symbol": "_$E99",
   "name": "atexit destructor of Window_Table"
  },
  {
   "rva": "0x1d73b0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E109",
+  "symbol": "_$E106",
   "name": "dynamic initializer of Control_Table (registers its atexit destructor)"
  },
  {
   "rva": "0x1d7450",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E107",
+  "symbol": "_$E104",
   "name": "_$E107 Control_Table destructor"
  },
  {
@@ -61782,7 +61782,7 @@
  {
   "rva": "0x1e6050",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E113",
+  "symbol": "_$E110",
   "name": "dynamic initializer of ODTooltip (inlined OwnerDraw::Tooltip::Tooltip)"
  },
  {
@@ -61824,13 +61824,13 @@
  {
   "rva": "0x1e81c0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E117",
+  "symbol": "_$E114",
   "name": "static initializer/destructor _$E117"
  },
  {
   "rva": "0x1e81e0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E116",
+  "symbol": "_$E113",
   "name": "static initializer/destructor _$E116"
  },
  {
@@ -63108,13 +63108,13 @@
  {
   "rva": "0x1fdd00",
   "tu": "src/m85/src/parasite.cpp",
-  "symbol": "_$E152",
+  "symbol": "_$E119",
   "name": "static initializer/destructor _$E152"
  },
  {
   "rva": "0x1fdd40",
   "tu": "src/m85/src/parasite.cpp",
-  "symbol": "_$E150",
+  "symbol": "_$E117",
   "name": "static initializer/destructor _$E150"
  },
  {
@@ -63504,8 +63504,8 @@
  {
   "rva": "0x202180",
   "tu": "src/m85/src/particle.cpp",
-  "symbol": "_$E183",
-  "name": "_$E183"
+  "symbol": "_$E159",
+  "name": "_$E159"
  },
  {
   "rva": "0x202190",
@@ -64344,79 +64344,79 @@
  {
   "rva": "0x207f60",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E39",
+  "symbol": "_$E3",
   "name": "dynamic initializer of RECT_NONE (TU-static)"
  },
  {
   "rva": "0x207f80",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E181",
+  "symbol": "_$E139",
   "name": "dynamic initializer of ?Events@PlanningTokenClass@@2V?$DynamicVectorClass@PAVEventClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x207fc0",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E178",
+  "symbol": "_$E136",
   "name": "atexit destructor of ?Events@PlanningTokenClass@@2V?$DynamicVectorClass@PAVEventClass@@@@A"
  },
  {
   "rva": "0x208020",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E187",
+  "symbol": "_$E145",
   "name": "dynamic initializer of ?QueuedNodes@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x208060",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E184",
+  "symbol": "_$E142",
   "name": "atexit destructor of ?QueuedNodes@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A"
  },
  {
   "rva": "0x2080c0",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E193",
+  "symbol": "_$E151",
   "name": "dynamic initializer of ?Technos@PlanningTokenClass@@2V?$DynamicVectorClass@PAVTechnoClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x208100",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E190",
+  "symbol": "_$E148",
   "name": "atexit destructor of ?Technos@PlanningTokenClass@@2V?$DynamicVectorClass@PAVTechnoClass@@@@A"
  },
  {
   "rva": "0x208160",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E199",
+  "symbol": "_$E157",
   "name": "dynamic initializer of ?Unknown1@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2081a0",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E196",
+  "symbol": "_$E154",
   "name": "atexit destructor of ?Unknown1@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A"
  },
  {
   "rva": "0x208200",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E204",
+  "symbol": "_$E162",
   "name": "dynamic initializer of ?DrawnNodes@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x208240",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E202",
+  "symbol": "_$E160",
   "name": "static initializer/destructor _$E202"
  },
  {
   "rva": "0x2082a0",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E209",
+  "symbol": "_$E167",
   "name": "dynamic initializer of ?Array@PlanningTokenClass@@2V?$DynamicVectorClass@PAVPlanningTokenClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2082e0",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E207",
+  "symbol": "_$E165",
   "name": "static initializer/destructor _$E207"
  },
  {
@@ -66270,7 +66270,7 @@
  {
   "rva": "0x213e40",
   "tu": "src/m85/src/power.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
@@ -66678,7 +66678,7 @@
  {
   "rva": "0x216880",
   "tu": "src/m85/src/progress.cpp",
-  "symbol": "_$E53",
+  "symbol": "_$E50",
   "name": "static initializer/destructor _$E53"
  },
  {
@@ -67446,8 +67446,8 @@
  {
   "rva": "0x21ad10",
   "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E13",
-  "name": "_$E13"
+  "symbol": "_$E10",
+  "name": "_$E10"
  },
  {
   "rva": "0x21ad30",
@@ -67470,7 +67470,7 @@
  {
   "rva": "0x21adc0",
   "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E197",
+  "symbol": "_$E194",
   "name": "_$E199"
  },
  {
@@ -67488,19 +67488,19 @@
  {
   "rva": "0x21ae30",
   "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E202",
+  "symbol": "_$E199",
   "name": "_$E204"
  },
  {
   "rva": "0x21ae50",
   "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E200",
+  "symbol": "_$E197",
   "name": "_$E202"
  },
  {
   "rva": "0x21ae60",
   "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E205",
+  "symbol": "_$E202",
   "name": "_$E207"
  },
  {
@@ -67512,13 +67512,13 @@
  {
   "rva": "0x21aeb0",
   "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E213",
+  "symbol": "_$E210",
   "name": "_$E215"
  },
  {
   "rva": "0x21af00",
   "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E211",
+  "symbol": "_$E208",
   "name": "_$E213"
  },
  {
@@ -67566,7 +67566,7 @@
  {
   "rva": "0x21c2b0",
   "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E216",
+  "symbol": "_$E213",
   "name": "static destructor of Queue_AI_Multiplayer's skip_crc (a lone ret)"
  },
  {
@@ -67867,49 +67867,49 @@
  {
   "rva": "0x226380",
   "tu": "src/m85/src/radar.cpp",
-  "symbol": "_$E196",
+  "symbol": "_$E166",
   "name": "static initializer/destructor _$E196"
  },
  {
   "rva": "0x2263b0",
   "tu": "src/m85/src/radar.cpp",
-  "symbol": "_$E193",
+  "symbol": "_$E163",
   "name": "static initializer/destructor _$E193"
  },
  {
   "rva": "0x2263d0",
   "tu": "src/m85/src/radar.cpp",
-  "symbol": "_$E201",
+  "symbol": "_$E171",
   "name": "dynamic initializer of BriefingButtonRect (return-only stub)"
  },
  {
   "rva": "0x2263e0",
   "tu": "src/m85/src/radar.cpp",
-  "symbol": "_$E206",
+  "symbol": "_$E176",
   "name": "dynamic initializer of RadarStatics::BriefingButton (guarded atexit registration)"
  },
  {
   "rva": "0x226400",
   "tu": "src/m85/src/radar.cpp",
-  "symbol": "_$E204",
+  "symbol": "_$E174",
   "name": "atexit destructor of RadarStatics::BriefingButton"
  },
  {
   "rva": "0x226420",
   "tu": "src/m85/src/radar.cpp",
-  "symbol": "_$E209",
+  "symbol": "_$E179",
   "name": "dynamic initializer of OptionsButtonRect (return-only stub)"
  },
  {
   "rva": "0x226430",
   "tu": "src/m85/src/radar.cpp",
-  "symbol": "_$E214",
+  "symbol": "_$E184",
   "name": "dynamic initializer of RadarStatics::OptionsButton (guarded atexit registration)"
  },
  {
   "rva": "0x226450",
   "tu": "src/m85/src/radar.cpp",
-  "symbol": "_$E212",
+  "symbol": "_$E182",
   "name": "atexit destructor of RadarStatics::OptionsButton"
  },
  {
@@ -68485,13 +68485,13 @@
  {
   "rva": "0x22c940",
   "tu": "src/m85/src/radbeam.cpp",
-  "symbol": "_$E93",
+  "symbol": "_$E48",
   "name": "static initializer/destructor _$E93"
  },
  {
   "rva": "0x22c980",
   "tu": "src/m85/src/radbeam.cpp",
-  "symbol": "_$E90",
+  "symbol": "_$E45",
   "name": "static initializer/destructor _$E90"
  },
  {
@@ -68989,13 +68989,13 @@
  {
   "rva": "0x22e7c0",
   "tu": "src/m85/src/radsite.cpp",
-  "symbol": "_$E136",
+  "symbol": "_$E91",
   "name": "static initializer/destructor _$E136"
  },
  {
   "rva": "0x22e800",
   "tu": "src/m85/src/radsite.cpp",
-  "symbol": "_$E134",
+  "symbol": "_$E89",
   "name": "static initializer/destructor _$E134"
  },
  {
@@ -69715,7 +69715,7 @@
  {
   "rva": "0x232440",
   "tu": "src/m85/src/ownertalk.cpp",
-  "symbol": "_$E46",
+  "symbol": "_$E10",
   "name": "static initializer/destructor _$E46"
  },
  {
@@ -69883,19 +69883,19 @@
  {
   "rva": "0x232a90",
   "tu": "src/m85/src/revent.cpp",
-  "symbol": "_$E115",
+  "symbol": "_$E109",
   "name": "static initializer/destructor _$E115"
  },
  {
   "rva": "0x232ad0",
   "tu": "src/m85/src/revent.cpp",
-  "symbol": "_$E112",
+  "symbol": "_$E106",
   "name": "static initializer/destructor _$E112"
  },
  {
   "rva": "0x232b30",
   "tu": "src/m85/src/ownertalk.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E32"
  },
  {
@@ -70555,13 +70555,13 @@
  {
   "rva": "0x236350",
   "tu": "src/m85/src/ownertalk.cpp",
-  "symbol": "_$E83",
+  "symbol": "_$E47",
   "name": "static initializer/destructor _$E83"
  },
  {
   "rva": "0x2363a0",
   "tu": "src/m85/src/ownertalk.cpp",
-  "symbol": "_$E81",
+  "symbol": "_$E45",
   "name": "static initializer/destructor _$E81"
  },
  {
@@ -72385,19 +72385,19 @@
  {
   "rva": "0x252520",
   "tu": "src/m85/src/savever.cpp",
-  "symbol": "_$E12",
+  "symbol": "_$E9",
   "name": "static initializer/destructor _$E12"
  },
  {
   "rva": "0x252540",
   "tu": "src/m85/src/scenario.cpp",
-  "symbol": "_$E311",
+  "symbol": "_$E290",
   "name": "static initializer/destructor _$E311"
  },
  {
   "rva": "0x252570",
   "tu": "src/m85/src/scenario.cpp",
-  "symbol": "_$E309",
+  "symbol": "_$E288",
   "name": "static initializer _$E309 (no relocations)"
  },
  {
@@ -73027,7 +73027,7 @@
  {
   "rva": "0x25e3c0",
   "tu": "src/m85/src/score.cpp",
-  "symbol": "_$E58",
+  "symbol": "_$E55",
   "name": "atexit destructor helper of the function-local static in ScoreClass::Animate_Cursor (empty: trivial destructor)"
  },
  {
@@ -73573,13 +73573,13 @@
  {
   "rva": "0x260540",
   "tu": "src/m85/src/scroll.cpp",
-  "symbol": "_$E162",
+  "symbol": "_$E141",
   "name": "static initializer/destructor _$E162"
  },
  {
   "rva": "0x260570",
   "tu": "src/m85/src/scroll.cpp",
-  "symbol": "_$E159",
+  "symbol": "_$E138",
   "name": "static initializer/destructor _$E159"
  },
  {
@@ -76057,7 +76057,7 @@
  {
   "rva": "0x277d30",
   "tu": "src/m85/src/smartdeform.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
@@ -76357,13 +76357,13 @@
  {
   "rva": "0x27a670",
   "tu": "src/m85/src/smartdeform.cpp",
-  "symbol": "_$E197",
+  "symbol": "_$E194",
   "name": "dynamic initializer of UndoRecords"
  },
  {
   "rva": "0x27a6b0",
   "tu": "src/m85/src/smartdeform.cpp",
-  "symbol": "_$E195",
+  "symbol": "_$E192",
   "name": "atexit destructor of UndoRecords"
  },
  {
@@ -76987,13 +76987,13 @@
  {
   "rva": "0x27ed90",
   "tu": "src/m85/src/spawnmanager.cpp",
-  "symbol": "_$E155",
+  "symbol": "_$E113",
   "name": "static initializer/destructor _$E155"
  },
  {
   "rva": "0x27edd0",
   "tu": "src/m85/src/spawnmanager.cpp",
-  "symbol": "_$E153",
+  "symbol": "_$E111",
   "name": "static initializer/destructor _$E153"
  },
  {
@@ -77395,7 +77395,7 @@
  {
   "rva": "0x281350",
   "tu": "src/m85/src/spawnmanager.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E44"
  },
  {
@@ -77449,8 +77449,8 @@
  {
   "rva": "0x282220",
   "tu": "src/m85/src/srfcache.cpp",
-  "symbol": "_$E24",
-  "name": "_$E24"
+  "symbol": "_$E21",
+  "name": "_$E21"
  },
  {
   "rva": "0x282230",
@@ -77581,13 +77581,13 @@
  {
   "rva": "0x283230",
   "tu": "src/m85/src/startup.cpp",
-  "symbol": "_$E353",
+  "symbol": "_$E317",
   "name": "static initializer/destructor _$E352"
  },
  {
   "rva": "0x283270",
   "tu": "src/m85/src/startup.cpp",
-  "symbol": "_$E351",
+  "symbol": "_$E315",
   "name": "static initializer/destructor _$E350"
  },
  {
@@ -80533,13 +80533,13 @@
  {
   "rva": "0x28e3c0",
   "tu": "src/m85/src/stats.cpp",
-  "symbol": "_$E75",
+  "symbol": "_$E72",
   "name": "static initializer/destructor _$E75"
  },
  {
   "rva": "0x28e3e0",
   "tu": "src/m85/src/stats.cpp",
-  "symbol": "_$E73",
+  "symbol": "_$E70",
   "name": "static initializer _$E73 (no relocations)"
  },
  {
@@ -80563,7 +80563,7 @@
  {
   "rva": "0x28f820",
   "tu": "src/m85/src/stats.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
@@ -81696,9 +81696,9 @@
  },
  {
   "rva": "0x295490",
-  "tu": "src/m85/src/tab.cpp",
-  "symbol": "??8?$VectorClass@USubzoneConnectionStruct@@@@UBE_NABV0@@Z",
-  "name": "??8?$VectorClass@USubzoneConnectionStruct@@@@UBE_NABV0@@Z"
+  "tu": "src/m85/src/swizzle.cpp",
+  "symbol": "??8?$VectorClass@VSwizzlePointerClass@@@@UBE_NABV0@@Z",
+  "name": "??8?$VectorClass@VSwizzlePointerClass@@@@UBE_NABV0@@Z"
  },
  {
   "rva": "0x2954d0",
@@ -81714,9 +81714,9 @@
  },
  {
   "rva": "0x2955f0",
-  "tu": "src/m85/src/tab.cpp",
-  "symbol": "?ID@?$VectorClass@USubzoneConnectionStruct@@@@UAEHABUSubzoneConnectionStruct@@@Z",
-  "name": "?ID@?$VectorClass@USubzoneConnectionStruct@@@@UAEHABUSubzoneConnectionStruct@@@Z"
+  "tu": "src/m85/src/swizzle.cpp",
+  "symbol": "?ID@?$VectorClass@VSwizzlePointerClass@@@@UAEHABVSwizzlePointerClass@@@Z",
+  "name": "?ID@?$VectorClass@VSwizzlePointerClass@@@@UAEHABVSwizzlePointerClass@@@Z"
  },
  {
   "rva": "0x295630",
@@ -81835,37 +81835,37 @@
  {
   "rva": "0x295ab0",
   "tu": "src/m85/src/tab.cpp",
-  "symbol": "_$E98",
+  "symbol": "_$E92",
   "name": "static initializer/destructor _$E98"
  },
  {
   "rva": "0x295ae0",
   "tu": "src/m85/src/tab.cpp",
-  "symbol": "_$E95",
+  "symbol": "_$E89",
   "name": "static initializer/destructor _$E95"
  },
  {
   "rva": "0x295b10",
   "tu": "src/m85/src/tab.cpp",
-  "symbol": "_$E103",
+  "symbol": "_$E97",
   "name": "dynamic initializer of ?ThumbOpenButton@TabClass@@2VShapeButtonClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x295b30",
   "tu": "src/m85/src/tab.cpp",
-  "symbol": "_$E101",
+  "symbol": "_$E95",
   "name": "static initializer/destructor _$E101"
  },
  {
   "rva": "0x295b50",
   "tu": "src/m85/src/tab.cpp",
-  "symbol": "_$E108",
+  "symbol": "_$E102",
   "name": "dynamic initializer of ?ThumbClosedButton@TabClass@@2VShapeButtonClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x295b70",
   "tu": "src/m85/src/tab.cpp",
-  "symbol": "_$E106",
+  "symbol": "_$E100",
   "name": "static initializer/destructor _$E106"
  },
  {
@@ -81991,8 +81991,8 @@
  {
   "rva": "0x296d40",
   "tu": "src/m85/src/tab.cpp",
-  "symbol": "_$E111",
-  "name": "_$E111"
+  "symbol": "_$E105",
+  "name": "_$E105"
  },
  {
   "rva": "0x296d50",
@@ -82171,55 +82171,55 @@
  {
   "rva": "0x2978f0",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E17",
   "name": "dynamic initializer of _RECT_NONE (TU-static, .bss 0xaa5fa8; the Tactical ctor reads it)"
  },
  {
   "rva": "0x297910",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E271",
+  "symbol": "_$E253",
   "name": "dynamic initializer of ?TacticalDimensions@@3V?$TRect@H@@A (.bss 0xaa6068)"
  },
  {
   "rva": "0x297930",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E280",
+  "symbol": "_$E262",
   "name": "dynamic initializer of ?DirtyAreas@Tactical@@2V?$DynamicVectorClass@UDirtyAreaStruct@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x297970",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E277",
+  "symbol": "_$E259",
   "name": "atexit destructor of ?DirtyAreas@Tactical@@2V?$DynamicVectorClass@UDirtyAreaStruct@@@@A"
  },
  {
   "rva": "0x2979d0",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E274",
+  "symbol": "_$E256",
   "name": "static initializer _$E274 (no relocations)"
  },
  {
   "rva": "0x2979e0",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E286",
+  "symbol": "_$E268",
   "name": "dynamic initializer of ?ShadowControls@Tactical@@2V?$DynamicVectorClass@PAVShadowControlClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x297a20",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E283",
+  "symbol": "_$E265",
   "name": "atexit destructor of ?ShadowControls@Tactical@@2V?$DynamicVectorClass@PAVShadowControlClass@@@@A"
  },
  {
   "rva": "0x297a80",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E289",
+  "symbol": "_$E271",
   "name": "static initializer/destructor _$E289"
  },
  {
   "rva": "0x297ac0",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E292",
+  "symbol": "_$E274",
   "name": "static initializer/destructor _$E292"
  },
  {
@@ -82579,7 +82579,7 @@
  {
   "rva": "0x29e2b0",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E295",
+  "symbol": "_$E277",
   "name": "Scroll_Map local static atexit destructor (referenced by Scroll_Map 0x69e1b0)"
  },
  {
@@ -82705,7 +82705,7 @@
  {
   "rva": "0x29ffa0",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E297",
+  "symbol": "_$E279",
   "name": "Scroll_Dir local static atexit destructor (referenced by Scroll_Dir 0x69fe80)"
  },
  {
@@ -82819,7 +82819,7 @@
  {
   "rva": "0x2a1df0",
   "tu": "src/m85/src/tactical.cpp",
-  "symbol": "_$E299",
+  "symbol": "_$E281",
   "name": "Draw_Radial_Indicators local static (black) atexit destructor (pushed at 0x6a1b3d)"
  },
  {
@@ -83083,13 +83083,13 @@
  {
   "rva": "0x2a2940",
   "tu": "src/m85/src/taction.cpp",
-  "symbol": "_$E198",
+  "symbol": "_$E180",
   "name": "dynamic initializer of ?Actions@@3V?$DynamicVectorClass@PAVTActionClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2a2980",
   "tu": "src/m85/src/taction.cpp",
-  "symbol": "_$E196",
+  "symbol": "_$E178",
   "name": "atexit destructor of ?Actions@@3V?$DynamicVectorClass@PAVTActionClass@@@@A"
  },
  {
@@ -84079,13 +84079,13 @@
  {
   "rva": "0x2a8e40",
   "tu": "src/m85/src/tag.cpp",
-  "symbol": "_$E137",
+  "symbol": "_$E98",
   "name": "dynamic initializer of ?Tags@@3V?$DynamicVectorClass@PAVTagClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2a8e80",
   "tu": "src/m85/src/tag.cpp",
-  "symbol": "_$E135",
+  "symbol": "_$E96",
   "name": "atexit destructor of ?Tags@@3V?$DynamicVectorClass@PAVTagClass@@@@A"
  },
  {
@@ -84349,13 +84349,13 @@
  {
   "rva": "0x2a9b40",
   "tu": "src/m85/src/tagtype.cpp",
-  "symbol": "_$E19",
+  "symbol": "_$E16",
   "name": "dynamic initializer of ?TagTypes@@3V?$DynamicVectorClass@PAVTagTypeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2a9b80",
   "tu": "src/m85/src/tagtype.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E14",
   "name": "atexit destructor of ?TagTypes@@3V?$DynamicVectorClass@PAVTagTypeClass@@@@A"
  },
  {
@@ -84661,13 +84661,13 @@
  {
   "rva": "0x2aaa90",
   "tu": "src/m85/src/target.cpp",
-  "symbol": "_$E170",
+  "symbol": "_$E131",
   "name": "static initializer/destructor _$E169"
  },
  {
   "rva": "0x2aaac0",
   "tu": "src/m85/src/target.cpp",
-  "symbol": "_$E168",
+  "symbol": "_$E129",
   "name": "static initializer/destructor _$E167"
  },
  {
@@ -86137,25 +86137,25 @@
  {
   "rva": "0x2b6290",
   "tu": "src/m85/src/techno.cpp",
-  "symbol": "_$E304",
+  "symbol": "_$E289",
   "name": "static initializer/destructor _$E304"
  },
  {
   "rva": "0x2b62b0",
   "tu": "src/m85/src/techno.cpp",
-  "symbol": "_$E301",
+  "symbol": "_$E286",
   "name": "static initializer/destructor _$E301"
  },
  {
   "rva": "0x2b62d0",
   "tu": "src/m85/src/techno.cpp",
-  "symbol": "_$E309",
+  "symbol": "_$E294",
   "name": "static initializer/destructor _$E309"
  },
  {
   "rva": "0x2b6300",
   "tu": "src/m85/src/techno.cpp",
-  "symbol": "_$E307",
+  "symbol": "_$E292",
   "name": "static initializer/destructor _$E307"
  },
  {
@@ -88351,13 +88351,13 @@
  {
   "rva": "0x2d72c0",
   "tu": "src/m85/src/temporal.cpp",
-  "symbol": "_$E127",
+  "symbol": "_$E121",
   "name": "static initializer/destructor _$E127"
  },
  {
   "rva": "0x2d7300",
   "tu": "src/m85/src/temporal.cpp",
-  "symbol": "_$E125",
+  "symbol": "_$E119",
   "name": "static initializer/destructor _$E125"
  },
  {
@@ -89107,13 +89107,13 @@
  {
   "rva": "0x2db020",
   "tu": "src/m85/src/tevent.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E41",
   "name": "static initializer/destructor _$E44"
  },
  {
   "rva": "0x2db060",
   "tu": "src/m85/src/tevent.cpp",
-  "symbol": "_$E42",
+  "symbol": "_$E39",
   "name": "static initializer/destructor _$E42"
  },
  {
@@ -89299,7 +89299,7 @@
  {
   "rva": "0x2dc4e0",
   "tu": "src/m85/src/tevent.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
@@ -89689,13 +89689,13 @@
  {
   "rva": "0x2ddbe0",
   "tu": "src/m85/src/tiberium.cpp",
-  "symbol": "_$E104",
+  "symbol": "_$E98",
   "name": "static initializer/destructor _$E104"
  },
  {
   "rva": "0x2ddc20",
   "tu": "src/m85/src/tiberium.cpp",
-  "symbol": "_$E102",
+  "symbol": "_$E96",
   "name": "static initializer/destructor _$E102"
  },
  {
@@ -90037,7 +90037,7 @@
  {
   "rva": "0x2e0200",
   "tu": "src/m85/src/tmission.cpp",
-  "symbol": "_$E13",
+  "symbol": "_$E10",
   "name": "dynamic initializer of _RECT_NONE (TU-static, .bss 0xaa8670; identical body, placed by source order)"
  },
  {
@@ -90091,7 +90091,7 @@
  {
   "rva": "0x2e0580",
   "tu": "src/m85/src/tube.cpp",
-  "symbol": "_$E6",
+  "symbol": "_$E3",
   "name": "static initializer/destructor _$E6"
  },
  {
@@ -90253,7 +90253,7 @@
  {
   "rva": "0x2e1220",
   "tu": "src/ra2/ToolTip.cpp",
-  "symbol": "?Fetch@?$VectorClass@PBVToolTip@@@@UBEPBVToolTip@@H@Z",
+  "symbol": "?GetItem@?$VectorClass@PBVToolTip@@@@UBEPBVToolTip@@H@Z",
   "name": "VectorClass<ToolTip const *> slot 6 (template instance)"
  },
  {
@@ -90421,145 +90421,145 @@
  {
   "rva": "0x2e1850",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E131",
+  "symbol": "_$E125",
   "name": "dynamic initializer of ?ObjectPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1890",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E129",
+  "symbol": "_$E123",
   "name": "atexit destructor of ?ObjectPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e18d0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E136",
+  "symbol": "_$E130",
   "name": "dynamic initializer of ?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1910",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E134",
+  "symbol": "_$E128",
   "name": "atexit destructor of ?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1950",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E141",
+  "symbol": "_$E135",
   "name": "dynamic initializer of ?TagPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1990",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E139",
+  "symbol": "_$E133",
   "name": "atexit destructor of ?TagPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e19d0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E146",
+  "symbol": "_$E140",
   "name": "dynamic initializer of ?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1a10",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E144",
+  "symbol": "_$E138",
   "name": "atexit destructor of ?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1a50",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E151",
+  "symbol": "_$E145",
   "name": "dynamic initializer of ?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1a90",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E149",
+  "symbol": "_$E143",
   "name": "atexit destructor of ?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1ad0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E156",
+  "symbol": "_$E150",
   "name": "dynamic initializer of ?FactoryPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1b10",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E154",
+  "symbol": "_$E148",
   "name": "atexit destructor of ?FactoryPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1b50",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E161",
+  "symbol": "_$E155",
   "name": "dynamic initializer of ?EventActionPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1b90",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E159",
+  "symbol": "_$E153",
   "name": "atexit destructor of ?EventActionPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1bd0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E166",
+  "symbol": "_$E160",
   "name": "dynamic initializer of ?WaypointPathPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1c10",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E164",
+  "symbol": "_$E158",
   "name": "atexit destructor of ?WaypointPathPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1c50",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E171",
+  "symbol": "_$E165",
   "name": "dynamic initializer of ?TeamPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1c90",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E169",
+  "symbol": "_$E163",
   "name": "atexit destructor of ?TeamPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1cd0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E176",
+  "symbol": "_$E170",
   "name": "dynamic initializer of ?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1d10",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E174",
+  "symbol": "_$E168",
   "name": "atexit destructor of ?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1d50",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E181",
+  "symbol": "_$E175",
   "name": "dynamic initializer of ?NeuronPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1d90",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E179",
+  "symbol": "_$E173",
   "name": "atexit destructor of ?NeuronPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1dd0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E186",
+  "symbol": "_$E180",
   "name": "dynamic initializer of ?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1e10",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E184",
+  "symbol": "_$E178",
   "name": "atexit destructor of ?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
@@ -91597,43 +91597,43 @@
  {
   "rva": "0x2e6ae0",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E95",
+  "symbol": "_$E92",
   "name": "dynamic initializer of ?YellowColor1@@3VRGBClass@@A"
  },
  {
   "rva": "0x2e6b00",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E98",
+  "symbol": "_$E95",
   "name": "dynamic initializer of ?DarkRedColor1@@3VRGBClass@@A"
  },
  {
   "rva": "0x2e6b20",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E101",
+  "symbol": "_$E98",
   "name": "static initializer/destructor _$E101"
  },
  {
   "rva": "0x2e6b40",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E104",
+  "symbol": "_$E101",
   "name": "dynamic initializer of ?DarkRedColor2@@3VRGBClass@@A"
  },
  {
   "rva": "0x2e6b60",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E107",
+  "symbol": "_$E104",
   "name": "static initializer/destructor _$E107"
  },
  {
   "rva": "0x2e6b80",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E110",
+  "symbol": "_$E107",
   "name": "dynamic initializer of ?TooltipColorSide1@@3VRGBClass@@A"
  },
  {
   "rva": "0x2e6ba0",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E113",
+  "symbol": "_$E110",
   "name": "static initializer/destructor _$E113"
  },
  {
@@ -92269,7 +92269,7 @@
  {
   "rva": "0x2ea5e0",
   "tu": "src/m85/src/strtable.cpp",
-  "symbol": "_$E51",
+  "symbol": "_$E9",
   "name": "static initializer/destructor _$E51"
  },
  {
@@ -92983,85 +92983,85 @@
  {
   "rva": "0x2eee80",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
   "rva": "0x2eeeb0",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E5",
   "name": "static initializer/destructor _$E8"
  },
  {
   "rva": "0x2eeed0",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E8",
   "name": "static initializer/destructor _$E11"
  },
  {
   "rva": "0x2eeef0",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E11",
   "name": "static initializer/destructor _$E14"
  },
  {
   "rva": "0x2eef10",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E14",
   "name": "static initializer/destructor _$E17"
  },
  {
   "rva": "0x2eef30",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E17",
   "name": "static initializer/destructor _$E20"
  },
  {
   "rva": "0x2eef50",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E20",
   "name": "static initializer/destructor _$E23"
  },
  {
   "rva": "0x2eef90",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E286",
+  "symbol": "_$E283",
   "name": "static initializer/destructor _$E286"
  },
  {
   "rva": "0x2eefc0",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E289",
+  "symbol": "_$E286",
   "name": "static initializer/destructor _$E289"
  },
  {
   "rva": "0x2eeff0",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E292",
+  "symbol": "_$E289",
   "name": "static initializer/destructor _$E292"
  },
  {
   "rva": "0x2ef020",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E295",
+  "symbol": "_$E292",
   "name": "static initializer/destructor _$E295"
  },
  {
   "rva": "0x2ef030",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E298",
+  "symbol": "_$E295",
   "name": "static initializer/destructor _$E298"
  },
  {
   "rva": "0x2ef050",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E23",
   "name": "static initializer/destructor _$E26"
  },
  {
   "rva": "0x2ef070",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E301",
+  "symbol": "_$E298",
   "name": "static initializer/destructor _$E301"
  },
  {
@@ -93175,8 +93175,8 @@
  {
   "rva": "0x2f2c40",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "_$E304",
-  "name": "_$E304"
+  "symbol": "_$E301",
+  "name": "_$E301"
  },
  {
   "rva": "0x2f2c50",
@@ -94501,13 +94501,13 @@
  {
   "rva": "0x304340",
   "tu": "src/m85/src/vein.cpp",
-  "symbol": "_$E188",
+  "symbol": "_$E182",
   "name": "dynamic initializer of ?VeinholeMonsters@VeinholeMonsterClass@@2V?$DynamicVectorClass@PAVVeinholeMonsterClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x304380",
   "tu": "src/m85/src/vein.cpp",
-  "symbol": "_$E185",
+  "symbol": "_$E179",
   "name": "static initializer/destructor _$E185"
  },
  {
@@ -95041,13 +95041,13 @@
  {
   "rva": "0x308350",
   "tu": "src/m85/src/voc.cpp",
-  "symbol": "_$E134",
+  "symbol": "_$E95",
   "name": "dynamic initializer of ?Vocs@@3V?$DynamicVectorClass@PAVVocClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x308390",
   "tu": "src/m85/src/voc.cpp",
-  "symbol": "_$E132",
+  "symbol": "_$E93",
   "name": "atexit destructor of ?Vocs@@3V?$DynamicVectorClass@PAVVocClass@@@@A"
  },
  {
@@ -95371,13 +95371,13 @@
  {
   "rva": "0x30a210",
   "tu": "src/m85/src/vox.cpp",
-  "symbol": "_$E54",
+  "symbol": "_$E12",
   "name": "dynamic initializer of ?Voxs@@3V?$DynamicVectorClass@PAVVoxClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x30a250",
   "tu": "src/m85/src/vox.cpp",
-  "symbol": "_$E52",
+  "symbol": "_$E10",
   "name": "atexit destructor of ?Voxs@@3V?$DynamicVectorClass@PAVVoxClass@@@@A"
  },
  {
@@ -95953,49 +95953,49 @@
  {
   "rva": "0x30ca90",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E55",
+  "symbol": "_$E37",
   "name": "static initializer _$E55 (no relocations)"
  },
  {
   "rva": "0x30caa0",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E58",
+  "symbol": "_$E40",
   "name": "static initializer _$E58 (no relocations)"
  },
  {
   "rva": "0x30cab0",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E61",
+  "symbol": "_$E43",
   "name": "dynamic initializer of ?ScreenSlopeQuaternions@@3PAVQuaternion@@A"
  },
  {
   "rva": "0x30cae0",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E64",
+  "symbol": "_$E46",
   "name": "dynamic initializer of ?SlopeQuaternions@@3PAVQuaternion@@A"
  },
  {
   "rva": "0x30cb10",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E67",
+  "symbol": "_$E49",
   "name": "static initializer _$E67 (no relocations)"
  },
  {
   "rva": "0x30cb20",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E70",
+  "symbol": "_$E52",
   "name": "static initializer _$E70 (no relocations)"
  },
  {
   "rva": "0x30cb30",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E73",
+  "symbol": "_$E55",
   "name": "static initializer _$E73 (no relocations)"
  },
  {
   "rva": "0x30cb40",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E76",
+  "symbol": "_$E58",
   "name": "static initializer _$E76 (no relocations)"
  },
  {
@@ -96379,13 +96379,13 @@
  {
   "rva": "0x3110d0",
   "tu": "src/m85/src/vqa.cpp",
-  "symbol": "_$E77",
+  "symbol": "_$E35",
   "name": "static initializer/destructor _$E77"
  },
  {
   "rva": "0x311110",
   "tu": "src/m85/src/vqa.cpp",
-  "symbol": "_$E75",
+  "symbol": "_$E33",
   "name": "static initializer/destructor _$E75"
  },
  {
@@ -97550,13 +97550,13 @@
  {
   "rva": "0x319530",
   "tu": "src/m85/src/waypoint.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E5",
   "name": "static initializer/destructor _$E8"
  },
  {
   "rva": "0x319570",
   "tu": "src/m85/src/waypoint.cpp",
-  "symbol": "_$E6",
+  "symbol": "_$E3",
   "name": "static initializer/destructor _$E6"
  },
  {
@@ -99062,20 +99062,20 @@
  {
   "rva": "0x31fbc0",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "?Clear@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ",
-  "name": "?Clear@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ"
+  "symbol": "?Clear@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ",
+  "name": "?Clear@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ"
  },
  {
   "rva": "0x31fbf0",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "?ID@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
+  "symbol": "?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z",
   "name": "DynamicVectorClass<Map::AnimationPalette*>::ID(T const *)"
  },
  {
   "rva": "0x31fc10",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "?GetItem@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBEPAVAnimationPalette@Map@WorldDominationTour@@H@Z",
-  "name": "?GetItem@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBEPAVAnimationPalette@Map@WorldDominationTour@@H@Z"
+  "symbol": "?GetItem@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBEPAUAnimationPalette@Map@WorldDominationTour@@H@Z",
+  "name": "?GetItem@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBEPAUAnimationPalette@Map@WorldDominationTour@@H@Z"
  },
  {
   "rva": "0x31fc20",
@@ -99152,44 +99152,44 @@
  {
   "rva": "0x320020",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "??8?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z",
-  "name": "??8?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z"
+  "symbol": "??8?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z",
+  "name": "??8?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z"
  },
  {
   "rva": "0x320060",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "?Resize@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
-  "name": "?Resize@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z"
+  "symbol": "?Resize@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z",
+  "name": "?Resize@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z"
  },
  {
   "rva": "0x320110",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "?Clear@?$VectorClass@V?$TRect@H@@@@UAEXXZ",
-  "name": "?Clear@?$VectorClass@V?$TRect@H@@@@UAEXXZ"
+  "symbol": "?Clear@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ",
+  "name": "?Clear@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ"
  },
  {
   "rva": "0x320140",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "?ID@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAVAnimationPalette@Map@WorldDominationTour@@@Z",
-  "name": "?ID@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAVAnimationPalette@Map@WorldDominationTour@@@Z"
+  "symbol": "?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z",
+  "name": "?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z"
  },
  {
   "rva": "0x320180",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "?ID@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
+  "symbol": "?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z",
   "name": "VectorClass<Map::AnimationPalette*>::ID(T const *)"
  },
  {
   "rva": "0x3201a0",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "?Resize@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
-  "name": "?Resize@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z"
+  "symbol": "?Resize@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z",
+  "name": "?Resize@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z"
  },
  {
   "rva": "0x320250",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "?ID@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAVAnimationPalette@Map@WorldDominationTour@@@Z",
-  "name": "?ID@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAVAnimationPalette@Map@WorldDominationTour@@@Z"
+  "symbol": "?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z",
+  "name": "?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z"
  },
  {
   "rva": "0x320280",
@@ -99254,13 +99254,13 @@
  {
   "rva": "0x3205c0",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "??_G?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z",
+  "symbol": "??_G?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z",
   "name": "?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@ scalar deleting destructor; (a) slot 0 of RTTI vtable 0x79a0ec (class key of the element type differs from RTTI: struct there)"
  },
  {
   "rva": "0x320610",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "??_G?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z",
+  "symbol": "??_G?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z",
   "name": "?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@ scalar deleting destructor; (a) slot 0 of RTTI vtable 0x79a08c (class key of the element type differs from RTTI: struct there)"
  },
  {
@@ -100826,7 +100826,7 @@
  {
   "rva": "0x328cc0",
   "tu": "src/m85/src/weapon.cpp",
-  "symbol": "_$E7",
+  "symbol": "_$E4",
   "name": "static initializer/destructor _$E7"
  },
  {
@@ -100970,7 +100970,7 @@
  {
   "rva": "0x32a230",
   "tu": "src/m85/src/windlg.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "dynamic initializer of RECT_NONE (TU-static)"
  },
  {
@@ -101066,13 +101066,13 @@
  {
   "rva": "0x32a930",
   "tu": "src/m85/src/windlg.cpp",
-  "symbol": "_$E10",
+  "symbol": "_$E7",
   "name": "static initializer/destructor _$E10"
  },
  {
   "rva": "0x32a950",
   "tu": "src/m85/src/windlg.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E5",
   "name": "static initializer/destructor _$E8"
  },
  {
@@ -104924,7 +104924,7 @@
  {
   "rva": "0x358100",
   "tu": "src/m85/src/wspudp.cpp",
-  "symbol": "_$E13",
+  "symbol": "_$E10",
   "name": "static initializer of RECT_NONE (rect.h: const Rect RECT_NONE(0, 0, 0, 0)) in wspudp.cpp"
  },
  {
