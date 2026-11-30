@@ -184,12 +184,7 @@ int AbstractClass::Fetch_Heap_ID(void) const
  * HISTORY:                                                                                    *
  *   09/21/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-Coord AbstractClass::Center_Coord(void) const
-{
-	assert(this != NULL);
-
-	return(COORD_NONE);
-}
+// level-2 1.001: AbstractClass::Center_Coord has the same 1.001 decoration as ?Center_Coord@AbstractClass@@UBE?AVCoord@@XZ in src/ra2/Abstract.cpp (claimed 0x10260); this unclaimed second copy is removed (dedupe link5)
 
 
 /// <summary>
@@ -198,12 +193,7 @@ Coord AbstractClass::Center_Coord(void) const
 /// override this. By default an object is approached at its center.
 /// </summary>
 /// <returns>Returns with the coordinate another object should head for.</returns>
-Coord AbstractClass::Destination_Coord(TechnoClass * docker) const // RA2: see abstract.h
-{
-	assert(this != NULL);
-
-	return(Center_Coord());
-}
+// level-2 1.001: AbstractClass::Destination_Coord has the same 1.001 decoration as ?Destination_Coord@AbstractClass@@UBE?AVCoord@@PAVTechnoClass@@@Z in src/ra2/Abstract.cpp (claimed 0x10290); this unclaimed second copy is removed (dedupe link5)
 
 
 /// <summary>

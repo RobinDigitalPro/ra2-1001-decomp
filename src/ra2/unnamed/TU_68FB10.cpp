@@ -57,7 +57,7 @@ extern ScenarioClass * Scen;                // 0xa255c0
 void __fastcall Load_Score_Art(int flag);                                     // 0x6e7700 (m85 name)
 void __cdecl Free_Score_Art(void);                                            // 0x6e7740 (m85 name; __cdecl)
 void __fastcall Draw_Score_Screen(Surface * surface, RectangleStruct const & rect);   // 0x6e8be0 (provisional)
-void __fastcall Show_Surface(bool flag, Surface * surface, int unused);       // 0x4e0320
+void __fastcall Update_Visible_Surface(bool flag, Surface * surface, RectangleStruct * rect);  // 0x4e0320 (m85 gscreen.cpp name)
 int __fastcall Dialog_Box(int resource_id, int (__stdcall * proc)(HWND, UINT, UINT, LONG), bool flag);   // 0x5e2e40 (m85 ownrdraw.h)
 int __stdcall STL_Score_Dialog_Proc(HWND window, UINT message, UINT wparam, LONG lparam);   // 0x68fe70
 
@@ -76,10 +76,10 @@ void STLScoreScreen::Present(void)          // 0x68fcf0
     Load_Score_Art(!Scen->Field2239);
     RectangleStruct rect(0, 0, VideoModeWidth, VideoModeHeight);
     Draw_Score_Screen(HiddenSurface, rect);
-    Show_Surface(true, HiddenSurface, false);
+    Update_Visible_Surface(true, HiddenSurface, 0);
     Dialog_Box(0x103, STL_Score_Dialog_Proc, false);
     Draw_Score_Screen(HiddenSurface, rect);
-    Show_Surface(true, HiddenSurface, false);
+    Update_Visible_Surface(true, HiddenSurface, 0);
     Free_Score_Art();
 }
 

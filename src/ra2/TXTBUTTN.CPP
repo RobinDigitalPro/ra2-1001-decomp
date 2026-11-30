@@ -201,22 +201,22 @@ public:
     char Unknown4[0x1c - 0x04];
     int Height;                                 // +0x1c (name provisional)
 };
-BitFont * Font_Ptr(int flags);                  // 0x497830 (see Dropship.cpp)
+enum TextPrintType {}; BitFont * Font_From_TPF(TextPrintType flags);   // 0x497830 (see Dropship.cpp; TextPrintType: m85 dialog.h)
 
 extern Surface * LogicalSurface;                   // 0x821c9c (provisional)
 
-void Draw_Box(RectangleStruct const & rect, int style, bool filled);  // 0x4971b0 (name provisional)
-
-enum {
+enum BoxStyleEnum {                             // m85 dialog.h
     BOXSTYLE_DOWN = 0,                          // style values from the calls here (names provisional)
     BOXSTYLE_RAISED = 1,
     BOXSTYLE_DISABLED = 3
 };
+void Draw_Box(RectangleStruct const & rect, BoxStyleEnum style, bool filled);  // 0x4971b0
+
 
 // Text printer (0x497770, __fastcall, ret 0x1c; result through a hidden pointer). Name and the
-// meaning of the last argument provisional.
-Point2D Simple_Text_Print(wchar_t const * text, Surface * surface, RectangleStruct const & rect,
-    Point2D const & xy, ColorScheme * fore, unsigned back, int flags, int unknown = 1);
+// meaning of the last argument provisional.   TextPrintType: m85 dialog.h (values passed as numbers)
+Point2D Simple_Text_Print(wchar_t const * text, Surface & surface, RectangleStruct const & rect,
+    Point2D const & xy, ColorScheme * fore, int back, TextPrintType flags, int unknown = 1);
 
 // Text print flags used here (names provisional).
 enum {
@@ -256,7 +256,7 @@ TextButtonClass::TextButtonClass(unsigned id, wchar_t const * text, int style, i
     PrintFlags(style)
 {
     if (w == -1 || h == -1) {
-        BitFont * font = Font_Ptr(PrintFlags);
+        BitFont * font = Font_From_TPF(TextPrintType(PrintFlags));
         if (w == -1) {
             Width = font->String_Pixel_Width(Text, 0) + 8;
         }
@@ -295,7 +295,7 @@ void TextButtonClass::Set_Text(wchar_t const * text, bool resize)
     Text = text;
     Flag_To_Redraw();
     if (resize && Text) {
-        BitFont * font = Font_Ptr(PrintFlags);
+        BitFont * font = Font_From_TPF(TextPrintType(PrintFlags));
         Width = font->String_Pixel_Width(Text, 0) + 8;
         Height = font->Height + 2;
     }
@@ -311,7 +311,7 @@ void TextButtonClass::Draw_Background()
                 ColorSchemes[Get_Color_Scheme()]->Converter->Get_Color(12));
         }
 
-        int style;
+        BoxStyleEnum style;
         if (IsDisabled) {
             style = BOXSTYLE_DISABLED;
         } else {
@@ -342,8 +342,8 @@ void TextButtonClass::Draw_Text(wchar_t const * text)
             }
             ColorScheme * fore = ColorSchemes[scheme];
             if (fore) {
-                Simple_Text_Print(text, LogicalSurface, LogicalSurface->Get_Rect(),
-                    Point2D(X + (Width >> 1) - 1, Y + 1), fore, 0, PrintFlags | flags | TPF_CENTER);
+                Simple_Text_Print(text, *LogicalSurface, LogicalSurface->Get_Rect(),
+                    Point2D(X + (Width >> 1) - 1, Y + 1), fore, 0, TextPrintType(PrintFlags | flags | TPF_CENTER));
             }
         }
     }

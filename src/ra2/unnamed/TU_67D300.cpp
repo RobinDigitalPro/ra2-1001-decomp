@@ -129,11 +129,11 @@ public:
     char Unknown206[0x264 - 0x206];
 };
 
-class SmudgeTypeClass;
+class SmudgeTypeClass; enum HousesType {};    // HousesType: m85 defines.h (HOUSE_NONE = -1)
 
 class SmudgeClass {
 public:
-    SmudgeClass(SmudgeTypeClass const * classid, CoordStruct const & coord, int house = -1);    // 0x67ccf0
+    SmudgeClass(SmudgeTypeClass const * classid, CoordStruct const & coord, HousesType house = HousesType(-1));    // 0x67ccf0
     char Unknown00[0x9C];
 };
 

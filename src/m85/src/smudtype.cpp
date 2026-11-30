@@ -174,13 +174,7 @@ void SmudgeTypeClass::Init(TheaterType theater)
  * HISTORY:                                                                                    *
  *   08/12/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool SmudgeTypeClass::Create_And_Place(Cell const & cell, HouseClass * house) const
-{
-	if (new SmudgeClass(this, cell)) {
-		return(true);
-	}
-	return(false);
-}
+// level-2 1.001: SmudgeTypeClass::Create_And_Place has the same 1.001 decoration as ?Create_And_Place@SmudgeTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z in src/ra2/unnamed/TU_67D300.cpp (claimed 0x27d760); this unclaimed second copy is removed (dedupe link5)
 
 
 /***********************************************************************************************

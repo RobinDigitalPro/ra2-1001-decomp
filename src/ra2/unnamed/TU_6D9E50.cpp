@@ -45,7 +45,7 @@ extern RulesClass * Rule;                       // 0x821b88
 
 class MapClass {
 public:
-    int Get_Cell_Height(CoordStruct const & coord) const;   // 0x557070 (name provisional)
+    int Get_Height_GL(CoordStruct const & coord);           // 0x557070 (m85 map.cpp name)
 };
 class MouseClass : public MapClass {
 };
@@ -192,12 +192,12 @@ extern DynamicVectorClass<TerrainTypeClass *> TerrainTypes;     // 0xa27f70
 
 // ---- end of local declarations ----
 
-// The foundation table uses Cell(int, int) and Cell(), as in TerrType.cpp.
-class Cell : public CellStruct {
-public:
-    Cell() : CellStruct() {}
-    Cell(int x, int y) : CellStruct(x, y) {}
-};
+// The foundation table uses Cell(short, short) and Cell() of COORD.H, as in TerrType.cpp.
+
+
+
+
+
 
 // Building foundation cell lists, one row per foundation type, each terminated by 0x7FFF,0x7FFF.
 Cell Foundations[22][10] = {
@@ -352,8 +352,8 @@ bool TerrainTypeClass::Read_INI(CCINIClass const & ini)
 CoordStruct TerrainTypeClass::Fixup_Coord(CoordStruct const & coord) const
 {
     CoordStruct result = coord;
-    if (result.Z < Map.Get_Cell_Height(result)) {
-        result.Z = Map.Get_Cell_Height(result);
+    if (result.Z < Map.Get_Height_GL(result)) {
+        result.Z = Map.Get_Height_GL(result);
     }
     return result;
 }

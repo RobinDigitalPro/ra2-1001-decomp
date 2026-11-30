@@ -390,7 +390,7 @@ public:
 }; class MouseClass : public SidebarClass { };
 extern MouseClass Map;                          // 0x81a820
 
-void Set_Action_Lines(bool on);                 // 0x6ccf30, stores into 0x7e09a0 (name provisional)
+class TechnoClass { public: static void Set_Action_Lines(bool on); };   // 0x6ccf30, stores into 0x7e09a0 (m85 techno.h)
 extern bool AllowModeToggle;                    // 0xa2894b (name provisional)
 class DSurface { public: static bool AllowStretchBlits; };              // 0x83b306 (meaning provisional)
 
@@ -684,7 +684,7 @@ void OptionsClass::Load_Settings()
     DebugString("--------- Complete -------------------------------\n");
 
     Map.Set_Cameo_Text(SidebarCameoText);
-    Set_Action_Lines(UnitActionLines);
+    TechnoClass::Set_Action_Lines(UnitActionLines);
     Apply_Network_Settings();
 }
 
@@ -775,7 +775,7 @@ void OptionsClass::Set()
     Set_Repeat(IsScoreRepeat);
     Set_Shuffle(IsScoreShuffle);
     Map.Set_Cameo_Text(SidebarCameoText);
-    Set_Action_Lines(UnitActionLines);
+    TechnoClass::Set_Action_Lines(UnitActionLines);
 }
 
 int OptionsClass::Normalize_Delay(int delay) const

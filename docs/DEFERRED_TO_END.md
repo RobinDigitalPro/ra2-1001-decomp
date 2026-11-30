@@ -273,3 +273,4 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
 - wonline: 13 late-declared Z globals + g_SuspendChatPump need their first declaration in the extern block (lines 72-147); every such move costs Draw_Player_List 0x334590 (also OnGameStart / OnChannelJoin): count-type, COUNT ANCHOR with the final exe. Unknown Z holes 0xb100a3..a7, 0xb100dc, 0xb10130, 0xb10138, 0xb10140..5b.
 - ownrdraw Z run 0xa5df08-0xa5df67: waits for the List_Proc delivery (Surface_Count 0xa5df2c inside; Control_Proc statics after ODLastTooltipTime in retail).
 - RTTI `??_R3` attribute bit 4 (1 vs 5) depends on the build path and identifier set: settle with the final build.
+- LoadProgressMgr::Draw_It (unclaimed): `class Point2D : public TPoint2D<int>` swaps the operand order of the inlined RGB-to-pixel shifts (count-type, L76); GAME.EXE has the standalone Point2D order. Re-check when Draw_It is matched (agent link5, 2026-11-30).

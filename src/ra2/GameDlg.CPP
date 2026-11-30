@@ -24,7 +24,7 @@ namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70,
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 
 void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog runs outside a game (name: m85 init.cpp)
-void Set_Flag_7E09A0(bool flag);        // 0x6ccf30, stores flag at 0x7e09a0 (meaning unknown)
+class TechnoClass { public: static void Set_Action_Lines(bool on); };   // 0x6ccf30, stores into 0x7e09a0 (m85 techno.h)
 BOOL AudioDeviceAvailable();           // 0x406f30, returns pointer at 0x819778 != NULL; enables button 0x52d
 
 // Event record, 0x6f bytes (constructor 0x4b5d40). Layout not reconstructed.
@@ -220,7 +220,7 @@ void GameControlsClass::Apply_Settings()
     }
     if (HWND item = GetDlgItem(Dialog, IDC_OPTION_601)) {
         Options.Option1A = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED);
-        Set_Flag_7E09A0(Options.Option1A);
+        TechnoClass::Set_Action_Lines(Options.Option1A);
     }
     if (HWND item = GetDlgItem(Dialog, IDC_OPTION_604)) {
         Options.Option1B = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED);

@@ -546,17 +546,17 @@ public:
 MultiplayerTeam * Create_Battle_Team(int index);    // 0x59f310 (name provisional)
 
 // Cell coordinates (RTTI .?AV?$VectorClass@VCell@@@@, vtable 0x7875e0; as in MPCoop.cpp).
-class Cell {
-public:
-    Cell() {}
-    Cell(short x, short y) : X(x), Y(y) {}
-    bool operator == (Cell const & cell) const { return X == cell.X && Y == cell.Y; }
-    bool operator != (Cell const & cell) const { return X != cell.X || Y != cell.Y; }
-    Cell operator - (Cell const & cell) const { return Cell((short)(X - cell.X), (short)(Y - cell.Y)); }
-    short X;
-    short Y;
-};
-DynamicVectorClass<Cell> Get_Start_Cells(bool flag);    // 0x656fd0 (as in MPCoop.cpp)
+// class Cell comes from COORD.H (link5).
+
+
+
+
+
+
+
+
+
+DynamicVectorClass<Cell> Build_Start_Waypoint_List(char flag);    // 0x656fd0 (as in MPCoop.cpp)
 
 inline double Distance(double x, double y)
 {
@@ -627,7 +627,7 @@ public:
 };
 
 // Places an object on or next to a cell (0x657b30, __fastcall). Name provisional.
-int Place_Near(TechnoClass * object, CellStruct const & cell, int flag);
+int Scan_Place_Object(ObjectClass * object, CellStruct const & cell, int flag);
 
 inline CellStruct Coord_Cell(CoordStruct const & coord)
 {
@@ -1151,7 +1151,7 @@ Cell MultiplayerGameMode::Pick_Start_Cell(int, DynamicVectorClass<Cell> & cells,
 
 bool MultiplayerGameMode::Assign_Start_Positions(bool flag)
 {
-    DynamicVectorClass<Cell> cells = Get_Start_Cells(flag);
+    DynamicVectorClass<Cell> cells = Build_Start_Waypoint_List(flag);
     bool used[16];
     memset(used, 0, sizeof(used));
     for (int index = 0; index < Houses.Count(); index++) {
@@ -1241,7 +1241,7 @@ bool MultiplayerGameMode::Create_Base(HouseClass * house, int &)
             if (unit->Unlimbo(house->StartCoord, 0)) {
                 return true;
             }
-            if (Place_Near(unit, Coord_Cell(house->StartCoord), 1)) {
+            if (Scan_Place_Object(unit, Coord_Cell(house->StartCoord), 1)) {
                 return true;
             }
             delete unit;
@@ -1313,7 +1313,7 @@ bool MultiplayerGameMode::Create_Units(HouseClass * house, int & budget)
             }
             ObjectClass * object = type->Create_One_Of(house);
             TechnoClass * techno = dynamic_cast<TechnoClass *>(object);
-            if (!Place_Near(techno, Coord_Cell(house->StartCoord), 4)) {
+            if (!Scan_Place_Object(techno, Coord_Cell(house->StartCoord), 4)) {
                 delete techno;
                 tries--;
             } else {

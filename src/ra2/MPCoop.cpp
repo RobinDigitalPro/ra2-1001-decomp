@@ -498,19 +498,19 @@ public:
 extern DynamicVectorClass<HouseTypeClass *> HouseTypes;    // 0xa1e038
 
 // Cell coordinates (RTTI .?AV?$VectorClass@VCell@@@@; same layout as CellStruct in COORD.H).
-class Cell {
-public:
-    Cell() {}
-    Cell(short x, short y) : X(x), Y(y) {}
-    bool operator == (Cell const & cell) const { return X == cell.X && Y == cell.Y; }
-    bool operator != (Cell const & cell) const { return X != cell.X || Y != cell.Y; }
-    Cell operator - (Cell const & cell) const { return Cell((short)(X - cell.X), (short)(Y - cell.Y)); }
-    short X;
-    short Y;
-};
+// class Cell comes from COORD.H (link5).
+
+
+
+
+
+
+
+
+
 
 double __cdecl Square_Root(double value);       // 0x4ba080 (provisional)
-DynamicVectorClass<Cell> Get_Start_Cells(bool flag);    // 0x656fd0 (provisional)
+DynamicVectorClass<Cell> Build_Start_Waypoint_List(char flag);    // 0x656fd0 (provisional)
 int Scenario_Max_Players(int index);            // 0x5c0690
 
 // RTTI .?AVHouseTypeClass@@ / .?AVHouseClass@@; only the fields used here.
@@ -604,7 +604,7 @@ public:
 };
 extern RulesClass * Rule;                       // 0x821b88
 
-int Message_Color();                            // 0x4ceba0 (provisional)
+class GadgetClass { public: static int Get_Color_Scheme(); };   // 0x4ceba0 (GADGET.CPP claim)
 
 // Global map object at 0x81a820 (its exact class is not yet bound).
 class MapClass {
@@ -1492,7 +1492,7 @@ Cell MPCooperative::Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells,
 
 bool MPCooperative::Slot27(bool flag)
 {
-    DynamicVectorClass<Cell> cells = Get_Start_Cells(flag);
+    DynamicVectorClass<Cell> cells = Build_Start_Waypoint_List(flag);
     bool used[16];
     memset(used, 0, sizeof(used));
     for (int index = 0; index < Houses.Count(); index++) {
@@ -1636,7 +1636,7 @@ void MPCooperative::Slot34(bool won)
     }
     DebugString("@@@@ End-of-Game: PlayerWins:%d, win:%d\n", won, alive);
     if (alive) {
-        int color = Message_Color();
+        int color = GadgetClass::Get_Color_Scheme();
         if (Current) {
             Current->Next_Map();
             if (Current->Save()) {

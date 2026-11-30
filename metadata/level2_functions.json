@@ -4574,13 +4574,13 @@
  {
   "rva": "0x10260",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?Center_Coord@AbstractClass@@UBE?AUCoordStruct@@XZ",
+  "symbol": "?Center_Coord@AbstractClass@@UBE?AVCoord@@XZ",
   "name": "AbstractClass::Center_Coord"
  },
  {
   "rva": "0x10290",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?Destination_Coord@AbstractClass@@UBE?AUCoordStruct@@PAVTechnoClass@@@Z",
+  "symbol": "?Destination_Coord@AbstractClass@@UBE?AVCoord@@PAVTechnoClass@@@Z",
   "name": "AbstractClass::Destination_Coord"
  },
  {
@@ -4598,7 +4598,7 @@
  {
   "rva": "0x102e0",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?Target_Coord@AbstractClass@@UBE?AUCoordStruct@@XZ",
+  "symbol": "?Target_Coord@AbstractClass@@UBE?AVCoord@@XZ",
   "name": "AbstractClass::Target_Coord"
  },
  {
@@ -4778,7 +4778,7 @@
  {
   "rva": "0x10a60",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "??0ABufferClass@@QAE@URectangleStruct@@@Z",
+  "symbol": "??0ABufferClass@@QAE@V?$TRect@H@@@Z",
   "name": "ABufferClass constructor (provisional)"
  },
  {
@@ -4814,19 +4814,19 @@
  {
   "rva": "0x11090",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Fill_Rect@ABufferClass@@QAEXGURectangleStruct@@@Z",
+  "symbol": "?Fill_Rect@ABufferClass@@QAEXGV?$TRect@H@@@Z",
   "name": "ABufferClass::Fill_Rect (provisional)"
  },
  {
   "rva": "0x110b0",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Clear_Rect@ABufferClass@@QAEXURectangleStruct@@@Z",
+  "symbol": "?Clear_Rect@ABufferClass@@QAEXV?$TRect@H@@@Z",
   "name": "ABufferClass::Clear_Rect (provisional)"
  },
  {
   "rva": "0x11230",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Get_Buffer_Ptr@ABufferClass@@QAEPAEUPoint2D@@@Z",
+  "symbol": "?Get_Buffer_Ptr@ABufferClass@@QAEPAEVPoint2D@@@Z",
   "name": "ABufferClass::Get_Buffer_Ptr"
  },
  {
@@ -4844,7 +4844,7 @@
  {
   "rva": "0x11290",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Get_Rect@Surface@@UBE?AURectangleStruct@@XZ",
+  "symbol": "?Get_Rect@Surface@@UBE?AV?$TRect@H@@XZ",
   "name": "Surface::Get_Rect"
  },
  {
@@ -4862,7 +4862,7 @@
  {
   "rva": "0x112e0",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Lock@XSurface@@UAEPAXUPoint2D@@@Z",
+  "symbol": "?Lock@XSurface@@UAEPAXVPoint2D@@@Z",
   "name": "XSurface::Lock"
  },
  {
@@ -4904,7 +4904,7 @@
  {
   "rva": "0x11370",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Lock@BSurface@@UAEPAXUPoint2D@@@Z",
+  "symbol": "?Lock@BSurface@@UAEPAXVPoint2D@@@Z",
   "name": "BSurface::Lock"
  },
  {
@@ -8889,7 +8889,7 @@
  {
   "rva": "0x2da20",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "?Draw@BeaconClass@@QAEXPAVSurface@@URectangleStruct@@@Z",
+  "symbol": "?Draw@BeaconClass@@QAEXPAVSurface@@V?$TRect@H@@@Z",
   "name": "BeaconClass::Draw"
  },
  {
@@ -8967,13 +8967,13 @@
  {
   "rva": "0x2e280",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "?Draw@BeaconManagerClass@@QAEXPAVSurface@@URectangleStruct@@@Z",
+  "symbol": "?Draw@BeaconManagerClass@@QAEXPAVSurface@@V?$TRect@H@@@Z",
   "name": "BeaconManagerClass::Draw"
  },
  {
   "rva": "0x2e340",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "?Place@BeaconManagerClass@@QAEXHUCoordStruct@@H@Z",
+  "symbol": "?Place@BeaconManagerClass@@QAEXHVCoord@@H@Z",
   "name": "BeaconManagerClass::Place"
  },
  {
@@ -8985,13 +8985,13 @@
  {
   "rva": "0x2e6e0",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "?Func_42E6E0@BeaconManagerClass@@QAE?AUPoint2D@@XZ",
+  "symbol": "?Func_42E6E0@BeaconManagerClass@@QAE?AVPoint2D@@XZ",
   "name": "BeaconManagerClass::Func_42E6E0 (returns Point2D(0,0))"
  },
  {
   "rva": "0x2e6f0",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "?Select_Near@BeaconManagerClass@@QAE_NUCoordStruct@@@Z",
+  "symbol": "?Select_Near@BeaconManagerClass@@QAE_NVCoord@@@Z",
   "name": "BeaconManagerClass::Select_Near"
  },
  {
@@ -9003,7 +9003,7 @@
  {
   "rva": "0x2e810",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "?Find_Near@BeaconManagerClass@@QAEPAVBeaconClass@@UCoordStruct@@@Z",
+  "symbol": "?Find_Near@BeaconManagerClass@@QAEPAVBeaconClass@@VCoord@@@Z",
   "name": "BeaconManagerClass::Find_Near"
  },
  {
@@ -9027,7 +9027,7 @@
  {
   "rva": "0x2ee00",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "?Draw_Radar@BeaconManagerClass@@QAEXPAVSurface@@URectangleStruct@@@Z",
+  "symbol": "?Draw_Radar@BeaconManagerClass@@QAEXPAVSurface@@V?$TRect@H@@@Z",
   "name": "BeaconManagerClass::Draw_Radar"
  },
  {
@@ -13390,7 +13390,7 @@
  {
   "rva": "0x64a30",
   "tu": "src/ra2/unnamed/TU_463F40.cpp",
-  "symbol": "?Fixup_Coord@BulletTypeClass@@UBE?AUCoordStruct@@ABU2@@Z",
+  "symbol": "?Fixup_Coord@BulletTypeClass@@UBE?AVCoord@@ABV2@@Z",
   "name": "BulletTypeClass::Fixup_Coord"
  },
  {
@@ -13450,7 +13450,7 @@
  {
   "rva": "0x64db0",
   "tu": "src/ra2/unnamed/TU_463F40.cpp",
-  "symbol": "?Create_And_Place@BulletTypeClass@@UBE_NABUCellStruct@@PAVHouseClass@@@Z",
+  "symbol": "?Create_And_Place@BulletTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z",
   "name": "BulletTypeClass::Create_And_Place"
  },
  {
@@ -17626,7 +17626,7 @@
  {
   "rva": "0x82bb0",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "?List_Copy@@YIXPBUCellStruct@@HPAU1@@Z",
+  "symbol": "?List_Copy@@YIXPBVCell@@HPAV1@@Z",
   "name": "List_Copy"
  },
  {
@@ -23249,7 +23249,7 @@
  {
   "rva": "0xa92d0",
   "tu": "src/ra2/Dropship.cpp",
-  "symbol": "?Draw_Counter@@YIXHHPAVSurface@@ABUPoint2D@@PBG_NPAVConvertClass@@H@Z",
+  "symbol": "?Draw_Counter@@YIXHHPAVSurface@@ABVPoint2D@@PBG_NPAVConvertClass@@H@Z",
   "name": "Draw_Counter"
  },
  {
@@ -24881,7 +24881,7 @@
  {
   "rva": "0xb5c70",
   "tu": "src/ra2/Event.CPP",
-  "symbol": "??0EventClass@@QAE@HEABUCellStruct@@@Z",
+  "symbol": "??0EventClass@@QAE@HEABVCell@@@Z",
   "name": "EventClass::EventClass(int, EventType, CellStruct const &)"
  },
  {
@@ -24905,7 +24905,7 @@
  {
   "rva": "0xb5e20",
   "tu": "src/ra2/Event.CPP",
-  "symbol": "??0EventClass@@QAE@HHHABUPoint2D@@@Z",
+  "symbol": "??0EventClass@@QAE@HHHABVPoint2D@@@Z",
   "name": "EventClass::EventClass(int, int, int, Point2D const &) [ANIMATION]"
  },
  {
@@ -24929,25 +24929,25 @@
  {
   "rva": "0xb6000",
   "tu": "src/ra2/Event.CPP",
-  "symbol": "??0EventClass@@QAE@HEW4RTTIType@@ABUCellStruct@@@Z",
+  "symbol": "??0EventClass@@QAE@HEW4RTTIType@@ABVCell@@@Z",
   "name": "EventClass::EventClass(int, EventType, RTTIType, CellStruct const &)"
  },
  {
   "rva": "0xb6080",
   "tu": "src/ra2/Event.CPP",
-  "symbol": "??0EventClass@@QAE@HEW4RTTIType@@HABUCellStruct@@@Z",
+  "symbol": "??0EventClass@@QAE@HEW4RTTIType@@HABVCell@@@Z",
   "name": "EventClass::EventClass(int, EventType, RTTIType, int, CellStruct const &)"
  },
  {
   "rva": "0xb6100",
   "tu": "src/ra2/Event.CPP",
-  "symbol": "??0EventClass@@QAE@HEW4RTTIType@@HHABUCellStruct@@@Z",
+  "symbol": "??0EventClass@@QAE@HEW4RTTIType@@HHABVCell@@@Z",
   "name": "EventClass::EventClass(int, EventType, RTTIType, int, int, CellStruct const &)"
  },
  {
   "rva": "0xb6180",
   "tu": "src/ra2/Event.CPP",
-  "symbol": "??0EventClass@@QAE@HEHABUCellStruct@@@Z",
+  "symbol": "??0EventClass@@QAE@HEHABVCell@@@Z",
   "name": "EventClass::EventClass(int, EventType, int, CellStruct const &)"
  },
  {
@@ -40625,7 +40625,7 @@
  {
   "rva": "0x11ee70",
   "tu": "src/ra2/Ion.cpp",
-  "symbol": "?Start@LightningStormClass@@SIXHHUCellStruct@@PAVHouseClass@@@Z",
+  "symbol": "?Start@LightningStormClass@@SIXHHVCell@@PAVHouseClass@@@Z",
   "name": "LightningStormClass::Start"
  },
  {
@@ -43848,13 +43848,13 @@
  {
   "rva": "0x134d60",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Brief_Rect@@YI?AURectangleStruct@@XZ",
+  "symbol": "?Brief_Rect@@YI?AV?$TRect@H@@XZ",
   "name": "Brief_Rect"
  },
  {
   "rva": "0x134de0",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Loading_Rect@@YI?AURectangleStruct@@XZ",
+  "symbol": "?Loading_Rect@@YI?AV?$TRect@H@@XZ",
   "name": "Loading_Rect"
  },
  {
@@ -43866,7 +43866,7 @@
  {
   "rva": "0x134f10",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Draw_Text@@YIXPBGPAVSurface@@ABURectangleStruct@@GH@Z",
+  "symbol": "?Draw_Text@@YIXPBGPAVSurface@@ABV?$TRect@H@@GH@Z",
   "name": "Draw_Text"
  },
  {
@@ -66372,7 +66372,7 @@
  {
   "rva": "0x214160",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "?Free_Shapes@PowerClass@@UAEXXZ",
+  "symbol": "?DisposeOfArt@PowerClass@@UAEXXZ",
   "name": "PowerClass::Free_Shapes (slot 50)"
  },
  {
@@ -66426,13 +66426,13 @@
  {
   "rva": "0x214810",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "?AI@PowerClass@@UAEXAAHABUPoint2D@@@Z",
+  "symbol": "?AI@PowerClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z",
   "name": "PowerClass::AI (slot 10)"
  },
  {
   "rva": "0x214d10",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "?Set_Tool_Tips@PowerClass@@UAEXXZ",
+  "symbol": "?Reposition_Sidebar@PowerClass@@UAEXXZ",
   "name": "PowerClass::Set_Tool_Tips (slot 34)"
  },
  {
@@ -76789,7 +76789,7 @@
  {
   "rva": "0x27d760",
   "tu": "src/ra2/unnamed/TU_67D300.cpp",
-  "symbol": "?Create_And_Place@SmudgeTypeClass@@UBE_NABUCellStruct@@PAVHouseClass@@@Z",
+  "symbol": "?Create_And_Place@SmudgeTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z",
   "name": "SmudgeTypeClass::Create_And_Place"
  },
  {
@@ -88939,7 +88939,7 @@
  {
   "rva": "0x2da820",
   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
-  "symbol": "?Create_And_Place@TerrainTypeClass@@UBE_NABUCellStruct@@PAVHouseClass@@@Z",
+  "symbol": "?Create_And_Place@TerrainTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z",
   "name": "TerrainTypeClass::Create_And_Place"
  },
  {
@@ -88951,7 +88951,7 @@
  {
   "rva": "0x2da890",
   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
-  "symbol": "?Occupy_List@TerrainTypeClass@@UBEPBUCellStruct@@_N@Z",
+  "symbol": "?Occupy_List@TerrainTypeClass@@UBEPBVCell@@_N@Z",
   "name": "TerrainTypeClass::Occupy_List"
  },
  {
@@ -88969,7 +88969,7 @@
  {
   "rva": "0x2dab10",
   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
-  "symbol": "?Fixup_Coord@TerrainTypeClass@@UBE?AUCoordStruct@@ABU2@@Z",
+  "symbol": "?Fixup_Coord@TerrainTypeClass@@UBE?AVCoord@@ABV2@@Z",
   "name": "TerrainTypeClass::Fixup_Coord (slot 27, name provisional)"
  },
  {
@@ -99788,7 +99788,7 @@
  {
   "rva": "0x3232e0",
   "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "?Update_Hover@Selection@WorldDominationTour@@QAEXABUPoint2D@@@Z",
+  "symbol": "?Update_Hover@Selection@WorldDominationTour@@QAEXABVPoint2D@@@Z",
   "name": "WorldDominationTour::Selection::Update_Hover"
  },
  {
@@ -100280,13 +100280,13 @@
  {
   "rva": "0x3259c0",
   "tu": "src/ra2/WDTTerr.cpp",
-  "symbol": "?Create_Overlay@Territory@WorldDominationTour@@QAEXAAVMSEngine@@PAXABUPoint2D@@@Z",
+  "symbol": "?Create_Overlay@Territory@WorldDominationTour@@QAEXAAVMSEngine@@PAXABVPoint2D@@@Z",
   "name": "WorldDominationTour::Territory::Create_Overlay"
  },
  {
   "rva": "0x325a80",
   "tu": "src/ra2/WDTTerr.cpp",
-  "symbol": "?Create_Highlight@Territory@WorldDominationTour@@QAEXAAVMSEngine@@PAXABUPoint2D@@@Z",
+  "symbol": "?Create_Highlight@Territory@WorldDominationTour@@QAEXAAVMSEngine@@PAXABVPoint2D@@@Z",
   "name": "WorldDominationTour::Territory::Create_Highlight"
  },
  {
@@ -106022,7 +106022,7 @@
  {
   "rva": "0x35f290",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Draw_Line@XSurface@@UAE_NAAUPoint2D@@0I@Z",
+  "symbol": "?Draw_Line@XSurface@@UAE_NAAVPoint2D@@0I@Z",
   "name": "XSurface::Draw_Line(start, end, color) [slot 12]"
  },
  {
@@ -106082,43 +106082,43 @@
  {
   "rva": "0x35fa40",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Draw_Rect@XSurface@@UAE_NAAURectangleStruct@@I@Z",
+  "symbol": "?Draw_Rect@XSurface@@UAE_NAAV?$TRect@H@@I@Z",
   "name": "XSurface::Draw_Rect(rect, color) [slot 22]"
  },
  {
   "rva": "0x35fa70",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Draw_Rect@XSurface@@UAE_NAAURectangleStruct@@0I@Z",
+  "symbol": "?Draw_Rect@XSurface@@UAE_NAAV?$TRect@H@@0I@Z",
   "name": "XSurface::Draw_Rect(cliprect, rect, color) [slot 21]"
  },
  {
   "rva": "0x35fb10",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Get_Pixel@XSurface@@UAEIAAUPoint2D@@@Z",
+  "symbol": "?Get_Pixel@XSurface@@UAEIAAVPoint2D@@@Z",
   "name": "XSurface::Get_Pixel [slot 10]"
  },
  {
   "rva": "0x35fb60",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Put_Pixel@XSurface@@UAE_NAAUPoint2D@@I@Z",
+  "symbol": "?Put_Pixel@XSurface@@UAE_NAAVPoint2D@@I@Z",
   "name": "XSurface::Put_Pixel [slot 9]"
  },
  {
   "rva": "0x35fbc0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Get_Pixel_Clip@XSurface@@UAEIAAUPoint2D@@AAURectangleStruct@@@Z",
+  "symbol": "?Get_Pixel_Clip@XSurface@@UAEIAAVPoint2D@@AAV?$TRect@H@@@Z",
   "name": "XSurface::Get_Pixel_Clip [slot 35]"
  },
  {
   "rva": "0x35fc40",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Put_Pixel_Clip@XSurface@@UAE_NAAUPoint2D@@IAAURectangleStruct@@@Z",
+  "symbol": "?Put_Pixel_Clip@XSurface@@UAE_NAAVPoint2D@@IAAV?$TRect@H@@@Z",
   "name": "XSurface::Put_Pixel_Clip [slot 34]"
  },
  {
   "rva": "0x35fcd0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Fill_Rect@XSurface@@UAE_NAAURectangleStruct@@I@Z",
+  "symbol": "?Fill_Rect@XSurface@@UAE_NAAV?$TRect@H@@I@Z",
   "name": "XSurface::Fill_Rect(area, color) [slot 5]"
  },
  {
@@ -106130,7 +106130,7 @@
  {
   "rva": "0x35fff0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Fill_Rect_Trans@XSurface@@UAE_NAAURectangleStruct@@II@Z",
+  "symbol": "?Fill_Rect_Trans@XSurface@@UAE_NAAV?$TRect@H@@II@Z",
   "name": "XSurface::Fill_Rect_Trans (stub) [slot 7]"
  },
  {
@@ -106154,25 +106154,25 @@
  {
   "rva": "0x360840",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Copy_From@XSurface@@UAE_NAAURectangleStruct@@AAVSurface@@0_N2@Z",
+  "symbol": "?Copy_From@XSurface@@UAE_NAAV?$TRect@H@@AAVSurface@@0_N2@Z",
   "name": "XSurface::Copy_From(toarea, from, fromarea, trans, unknown) [slot 2]"
  },
  {
   "rva": "0x3609a0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Copy_From@XSurface@@UAE_NAAURectangleStruct@@0AAVSurface@@00_N2@Z",
+  "symbol": "?Copy_From@XSurface@@UAE_NAAV?$TRect@H@@0AAVSurface@@00_N2@Z",
   "name": "XSurface::Copy_From(toclip, toarea, from, fromclip, fromarea, trans, unknown) [slot 3]"
  },
  {
   "rva": "0x360ad0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Clip_Rects@@YI_NAAURectangleStruct@@ABU1@01@Z",
+  "symbol": "?Clip_Rects@@YI_NAAV?$TRect@H@@ABV1@01@Z",
   "name": "Clip_Rects"
  },
  {
   "rva": "0x360ca0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Lock_Surfaces@@YI_NAAVSurface@@AAURectangleStruct@@01AA_NAAPAX3@Z",
+  "symbol": "?Lock_Surfaces@@YI_NAAVSurface@@AAV?$TRect@H@@01AA_NAAPAX3@Z",
   "name": "Lock_Surfaces (7 arguments)"
  },
  {
@@ -106184,13 +106184,13 @@
  {
   "rva": "0x360ea0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Blit_Plain@@YI_NAAVSurface@@ABURectangleStruct@@01@Z",
+  "symbol": "?Blit_Plain@@YI_NAAVSurface@@ABV?$TRect@H@@01@Z",
   "name": "Blit_Plain"
  },
  {
   "rva": "0x360f00",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Blit_Trans@@YI_NAAVSurface@@ABURectangleStruct@@01@Z",
+  "symbol": "?Blit_Trans@@YI_NAAVSurface@@ABV?$TRect@H@@01@Z",
   "name": "Blit_Trans"
  },
  {
@@ -106202,7 +106202,7 @@
  {
   "rva": "0x361230",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Line_Clip_Code@@YIHABURectangleStruct@@NN@Z",
+  "symbol": "?Line_Clip_Code@@YIHABV?$TRect@H@@NN@Z",
   "name": "Line_Clip_Code"
  },
  {

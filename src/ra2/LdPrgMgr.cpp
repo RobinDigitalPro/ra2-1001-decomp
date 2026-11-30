@@ -73,10 +73,10 @@ extern BitFont * TextFont;                  // 0x836d30 (provisional)
 // Wide text printer (0x5f5d00, __fastcall, ret 0x20). Parameter names provisional.
 int Print_Text(Surface * surface, wchar_t const * text, RectangleStruct & rect, BitFont * font,
     int rgb, int justify, int unknown1, int unknown2, int unknown3, int unknown4);
-// Variadic text printer (cdecl, 0x497920); see Egos.CPP (declared there with char const *).
-Point2D __cdecl Fancy_Text_Print(wchar_t const * text, Surface * surface, RectangleStruct const & rect,
-    Point2D const & xy, ColorScheme * fore, unsigned back, int flags, ...);
-void Draw_Score_Frame(RectangleStruct & rect, Surface * surface, int a, int b);  // 0x5f6840
+enum TextPrintType {};   // Variadic text printer (cdecl, 0x497920); see Egos.CPP (TextPrintType: m85 dialog.h).
+Point2D __cdecl Fancy_Text_Print(wchar_t const * text, Surface & surface, RectangleStruct const & rect,
+    Point2D const & xy, ColorScheme * fore, int back, TextPrintType flags, ...);
+void Blend_Rect(RectangleStruct * rect, Surface * surface, int a, int b);        // 0x5f6840 (m85 ownrdraw.cpp)
 void Inflate_Rect(RectangleStruct & rect, int amount);                          // 0x6e6be0 (X,Y += amount, W,H -= 2*amount)
 Point2D Rect_XY(RectangleStruct const & rect);                                  // 0x6e6bc0
 
@@ -492,7 +492,7 @@ void LoadProgressMgr::Draw_It()
             xy.Y = TitleRect.Y + 10;
             ColorScheme * scheme = Progress.Text_Scheme();
             if (BriefTitle != NULL) {
-                Fancy_Text_Print(BriefTitle, Surface, screen, xy, scheme, 0, 0x19);
+                Fancy_Text_Print(BriefTitle, *Surface, screen, xy, scheme, 0, TextPrintType(0x19));
             }
             if (BriefText != NULL) {
                 if (is640) {
@@ -619,7 +619,7 @@ void Draw_Text_Box(wchar_t const * text, Surface * surface, int x, int y, int wi
         rect.X = x - w + width;
     }
     Inflate_Rect(rect, -4);
-    Draw_Score_Frame(rect, surface, 0, 0x9f);
+    Blend_Rect(&rect, surface, 0, 0x9f);
 }
 
 void Draw_Text(wchar_t const * text, Surface * surface, RectangleStruct const & rect, unsigned short pixel, int justify)

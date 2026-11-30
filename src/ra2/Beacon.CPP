@@ -153,10 +153,10 @@ public:
 };
 extern DynamicVectorClass<ColorScheme *> ColorSchemes;   // 0xa9ea00
 
-// RTTI .?AVHouseClass@@; only the fields used here.
+enum HousesType {};   // RTTI .?AVHouseClass@@; only the fields used here (HousesType: m85 defines.h, values passed as numbers).
 class HouseClass {
 public:
-    bool Is_Ally(int house) const;              // 0x4e4ba0 (house index)
+    bool Is_Ally(HousesType house) const;       // 0x4e4ba0 (house index)
     bool Is_Ally(HouseClass const * house) const;   // 0x4e4be0
     char Unknown00[0x30];
     int ArrayIndex;                             // +0x30
@@ -268,13 +268,13 @@ inline CellStruct Coord_Cell(CoordStruct coord)
 }
 
 // Radar event (0x632b40, __fastcall; type 1 = beacon). Name provisional.
-void Radar_Event(int type, CellStruct cell);
+enum RadarEventType {}; bool Submit_Radar_Event(RadarEventType type, CellStruct cell);   // m85 revent.h
 
 // Map (0x81a820); only the radar parts used here (offsets relative to Map).
-class MouseClass {
-public:
-    Point2D Coord_To_Radar(CoordStruct const & coord, bool flag);  // 0x629220 (provisional)
-    void Radar_Pixel(Point2D const & pixel);    // 0x629ca0, marks a radar pixel for redraw (provisional)
+class RadarClass { public:   // data-free level of the map class chain (m85 radar.h)
+    Point2D Coord_To_Radar_Pixel(CoordStruct const & coord, bool flag);  // 0x629220
+    void Radar_Pixel(Point2D const & pixel);    // 0x629ca0, marks a radar pixel for redraw
+}; class MouseClass : public RadarClass { public:
     char Unknown0000[0x1208];
     RectangleStruct RadarDirty;                 // +0x1208 (0x81ba28)
     Surface * RadarSurface;                     // +0x1218 (0x81ba38)
@@ -463,7 +463,7 @@ void BeaconClass::Draw_Radar(Surface * surface, RectangleStruct window, bool for
 {
     int frame = Frame % BeaconManager.BlinkRate;
     if (frame < BeaconManager.RadarFrames + 1 || forced) {
-        Point2D pixel = Map.Coord_To_Radar(Coord, true);
+        Point2D pixel = Map.Coord_To_Radar_Pixel(Coord, true);
         if (frame < BeaconManager.RadarFrames && !forced) {
             CC_Draw_Shape(surface, ColorSchemes[Houses[Owner]->ColorSchemeIndex]->Convert, RadarBeaconShape, frame,
                 &pixel, &window, 0x600, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
@@ -482,7 +482,7 @@ void BeaconClass::Draw_Radar(Surface * surface, RectangleStruct window, bool for
 
 bool BeaconClass::Is_Visible() const
 {
-    if (IsActive && PlayerPtr->Is_Ally(Owner) && Houses[Owner]->Is_Ally(PlayerPtr)) {
+    if (IsActive && PlayerPtr->Is_Ally(HousesType(Owner)) && Houses[Owner]->Is_Ally(PlayerPtr)) {
         return true;
     }
     return false;
@@ -613,7 +613,7 @@ void BeaconManagerClass::Place(int owner, CoordStruct coord, int slot)
                 Ipx.Send_Global_Message(&packet, 0x3d, 1, &SessionPlayers[index]->Address);
             }
         } else if (beacon->Is_Visible()) {
-            Radar_Event(1, Coord_Cell(coord));
+            Submit_Radar_Event(RadarEventType(1), Coord_Cell(coord));
             Queue_Speech("EVA_BeaconDetected");
         }
     }
@@ -775,7 +775,7 @@ void BeaconManagerClass::Set_Text(wchar_t const * text, int owner, int slot, boo
                 }
             } else if (beacon->Owner != PlayerPtr->ArrayIndex && beacon->Is_Visible()) {
                 CoordStruct coord = beacon->Coord;
-                Radar_Event(1, Coord_Cell(coord));
+                Submit_Radar_Event(RadarEventType(1), Coord_Cell(coord));
             }
         }
     }

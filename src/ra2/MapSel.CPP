@@ -90,16 +90,16 @@ extern ThemeClass Theme;                    // 0xa1e0a8
 
 extern Surface * HiddenSurface;            // 0x821c94
 
-// RTTI .?AV?$TRect@H@@ (see WDTTerr.cpp).
-template<class T>
-class TRect {
-public:
-    TRect() {}
-    T X;
-    T Y;
-    T Width;
-    T Height;
-};
+// RTTI .?AV?$TRect@H@@: TRect<T> comes from RECT.H.
+
+
+
+
+
+
+
+
+
 
 // RTTI .?AVHouseTypeClass@@. Only the field used here.
 class HouseTypeClass {

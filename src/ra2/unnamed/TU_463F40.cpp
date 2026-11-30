@@ -47,7 +47,7 @@ extern SwizzleManagerClass SwizzleManager;      // 0xaa5370
 
 class MapClass {
 public:
-    int Get_Cell_Height(CoordStruct const & coord) const;   // 0x557070 (name provisional)
+    int Get_Height_GL(CoordStruct const & coord);           // 0x557070 (m85 map.cpp name)
 };
 class MouseClass : public MapClass {
 };
@@ -347,8 +347,8 @@ char const * BulletTypeClass::Name_From(int index)
 CoordStruct BulletTypeClass::Fixup_Coord(CoordStruct const & coord) const
 {
     CoordStruct result = coord;
-    if (result.Z <= Map.Get_Cell_Height(result)) {
-        result.Z = Map.Get_Cell_Height(result) + 1;
+    if (result.Z <= Map.Get_Height_GL(result)) {
+        result.Z = Map.Get_Height_GL(result) + 1;
     }
     return result;
 }

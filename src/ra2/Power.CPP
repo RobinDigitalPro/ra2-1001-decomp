@@ -130,7 +130,7 @@ extern bool Flag_AA488C;                    // 0xaa488c, set when the power bar 
 struct __declspec(novtable) IGameMap : IUnknown {
     virtual HRESULT __stdcall Virtual_03(int arg) = 0;
 };
-enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL }; enum TheaterType {}; enum KeyNumType {}; enum FacingType {};    // m85 gscreen.h
+enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL }; enum TheaterType {}; enum KeyNumType {}; enum FacingType {}; enum ActionType {}; class ObjectClass;    // m85 gscreen.h, display.h
 // RTTI .?AVGScreenClass@@, vtable 0x78dc3c (22 slots). Names follow the Westwood screen classes
 // where the slot is evidenced (debug strings or use); the rest are placeholders.
 class GScreenClass : public IGameMap {
@@ -144,7 +144,7 @@ public:
     virtual void Init_Clear();                                              // slot 7
     virtual void Init_IO();                                              // slot 8
     virtual void Input(KeyNumType & input, int & x, int & y);               // slot 9: 0x4e0060
-    virtual void AI(int & input, Point2D const & xy);                       // slot 10
+    virtual void AI(KeyNumType & input, Point2D const & xy);                // slot 10
     virtual bool SetButtons(class GadgetClass & list);                      // slot 11: 0x4e0130
     virtual bool Add_A_Button(GadgetClass & gadget);                        // slot 12: 0x4e0150
     virtual bool Remove_A_Button(GadgetClass & gadget);                     // slot 13: 0x4e0190
@@ -168,8 +168,8 @@ public:
     virtual void Detach(AbstractClass const * target, bool all);            // 0x556b70
     virtual bool Is_Scrolling() const;                                      // 0x49ea40
     virtual void Logic();                                              // 0x54b790
-    virtual void Virtual_28(int arg1, int arg2, int arg3, int arg4);
-    virtual void Virtual_29(int arg);
+    virtual void Set_Map_Dimensions(RectangleStruct const & rect, bool resize, int height, bool center);
+    virtual void Set_Local_Dimensions(RectangleStruct const & rect);
 };
 
 // RTTI .?AVDisplayClass@@, vtable 0x78991c (50 slots).
@@ -179,22 +179,22 @@ public:
     virtual void Virtual_31(int arg);
     virtual void Read_INI(class CCINIClass const & ini);                    // 0x49cd70
     virtual wchar_t const * Help_Text(int gadget_id);                       // slot 33
-    virtual void Set_Tool_Tips();                                           // slot 34
+    virtual void Reposition_Sidebar();                                           // slot 34
     virtual void Abort_Drag_Select();                                              // 0x49e920
-    virtual void Virtual_36(int arg1, int arg2);
-    virtual void Virtual_37(int arg1, int arg2, int arg3);
-    virtual void Virtual_38(int arg1, int arg2);                            // 0x499ed0
-    virtual void Virtual_39(int arg1, int arg2);                            // 0x49a150
+    virtual bool Map_Cell(Cell const & cell, HouseClass * house);
+    virtual bool RevealFogShroud(Cell const & cell, HouseClass * house, bool flag);
+    virtual bool Fog_Map_Cell(Cell const & cell, HouseClass * house);        // 0x499ed0
+    virtual bool Shadow_Map_Cell(Cell const & cell, HouseClass * house);     // 0x49a150
     virtual void Virtual_40() = 0;
     virtual bool Scroll_Map(FacingType facing, int & distance, bool really); // 0x499940
-    virtual void Virtual_42(int arg);                                       // 0x498a60
+    virtual void Set_View_Dimensions(RectangleStruct const & rect);                     // 0x498a60
     virtual void Put_Place_Back(class TechnoClass * techno);                // 0x40d120
-    virtual void Virtual_44(int arg);                                       // 0x49ad60
-    virtual void Virtual_45(int arg);                                       // 0x49c240
-    virtual void Virtual_46(int arg1, int arg2, int arg3, int arg4, int arg5);  // 0x49aed0
-    virtual void Virtual_47(int arg);                                       // 0x49c2b0
-    virtual void Virtual_48(int arg1, int arg2, int arg3, int arg4, int arg5);  // 0x49b900
-    virtual void Virtual_49(int arg);                                       // 0x49ad70
+protected: virtual void Mouse_Right_Press(Point2D const & xy);           // 0x49ad60
+    virtual void Mouse_Left_Press(Point2D const & xy);                       // 0x49c240
+    virtual void Mouse_Left_Up(Cell const & cell, bool shadow, ObjectClass * object, ActionType action, bool wsmall);  // 0x49aed0
+    virtual void Mouse_Left_Held(Point2D const & xy);                        // 0x49c2b0
+    virtual void Mouse_Left_Release(Coord const & coord, Cell const & cell, ObjectClass * object, ActionType action, bool wsmall);  // 0x49b900
+    virtual void Mouse_Right_Release(Point2D const & xy); public:           // 0x49ad70
 };
 
 // RTTI .?AVRadarClass@@, vtable 0x7936dc (54 slots). Only the overrides that PowerClass inherits or
@@ -206,19 +206,19 @@ public:
     virtual void One_Time();                                                // 0x626800 ("RadarClass::One_Time()")
     virtual void Init_Clear();                                              // 0x6268f0 ("RadarClass::Init_Clear()")
     virtual void Init_IO();                                              // 0x626b20
-    virtual void AI(int & input, Point2D const & xy);                       // 0x627350
+    virtual void AI(KeyNumType & input, Point2D const & xy);                // 0x627350
     virtual void Draw_It(bool complete);                                    // 0x626c10
-    virtual void Virtual_28(int arg1, int arg2, int arg3, int arg4);        // 0x627980
-    virtual void Virtual_29(int arg);                                       // 0x627ec0
+    virtual void Set_Map_Dimensions(RectangleStruct const & rect, bool resize, int height, bool center);  // 0x627980
+    virtual void Set_Local_Dimensions(RectangleStruct const & rect);                    // 0x627ec0
     virtual void Virtual_30(int arg);                                       // 0x62a270
     virtual void Virtual_31(int arg);                                       // 0x62a490
     virtual wchar_t const * Help_Text(int gadget_id);                       // 0x62c040
-    virtual void Set_Tool_Tips();                                           // 0x627d50
-    virtual void Virtual_36(int arg1, int arg2);                            // 0x627310
-    virtual void Virtual_37(int arg1, int arg2, int arg3);                  // 0x627330
-    virtual void Free_Shapes();                                             // slot 50: 0x6268a0
-    virtual void Virtual_51(int arg1, int arg2);                            // 0x627260
-    virtual void Virtual_52(int arg);                                       // 0x6279a0
+    virtual void Reposition_Sidebar();                                           // 0x627d50
+    virtual bool Map_Cell(Cell const & cell, HouseClass * house);            // 0x627310
+    virtual bool RevealFogShroud(Cell const & cell, HouseClass * house, bool flag);  // 0x627330
+    virtual void DisposeOfArt();                                             // slot 50: 0x6268a0
+    virtual Cell Click_Cell_Calc(Point2D const & xy) const;                  // 0x627260
+    virtual void Set_Tactical_Position(Coord const & coord);                 // 0x6279a0
     virtual void Init_For_House();                                          // slot 53: 0x6269a0 ("RadarClass::Init_For_House()")
 
     char RadarData[0x1508 - 4];
@@ -230,11 +230,11 @@ public:
     PowerClass();
     virtual void One_Time();
     virtual void Init_Clear();
-    virtual void AI(int & input, Point2D const & xy);
+    virtual void AI(KeyNumType & input, Point2D const & xy);
     virtual void Draw_It(bool complete);
     virtual wchar_t const * Help_Text(int gadget_id);
-    virtual void Set_Tool_Tips();
-    virtual void Free_Shapes();
+    virtual void Reposition_Sidebar();
+    virtual void DisposeOfArt();
     virtual void Init_For_House();
 
     void Flash_Power();
@@ -326,9 +326,9 @@ void PowerClass::Init_For_House()
     PowerShape = Load_Alloc_Data("POWERP.SHP", PowerShapeAllocated);
 }
 
-void PowerClass::Free_Shapes()
+void PowerClass::DisposeOfArt()
 {
-    RadarClass::Free_Shapes();
+    RadarClass::DisposeOfArt();
     if (PowerShapeAllocated) {
         operator delete((void *)PowerShape);
         PowerShapeAllocated = false;
@@ -439,7 +439,7 @@ void PowerClass::Grow_Segment()
     }
 }
 
-void PowerClass::AI(int & input, Point2D const & xy)
+void PowerClass::AI(KeyNumType & input, Point2D const & xy)
 {
     if (Map.IsSidebarActive) {
         if (!IsAnimating && FlashCount > 0 && FlashTimer == 0) {
@@ -505,9 +505,9 @@ void PowerClass::AI(int & input, Point2D const & xy)
     RadarClass::AI(input, xy);
 }
 
-void PowerClass::Set_Tool_Tips()
+void PowerClass::Reposition_Sidebar()
 {
-    RadarClass::Set_Tool_Tips();
+    RadarClass::Reposition_Sidebar();
     if (ToolTipHandler != NULL) {
         ToolTip tip;
         tip.ID = POWER_GADGET_ID;

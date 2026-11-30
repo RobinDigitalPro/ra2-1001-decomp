@@ -487,7 +487,7 @@ bool XSurface::Fill_Rect(RectangleStruct & cliprect, RectangleStruct & area, uns
     }
 
     RectangleStruct crect = Intersect(cliprect, Get_Rect());
-    Point2D origin(cliprect.X + area.X, cliprect.Y + area.Y);
+    TPoint2D<int> origin(cliprect.X + area.X, cliprect.Y + area.Y);
     RectangleStruct arect = RectangleStruct(origin, area.Width, area.Height);
     RectangleStruct rect = Intersect(crect, arect);
     if (rect.Width <= 0 || rect.Height <= 0) {

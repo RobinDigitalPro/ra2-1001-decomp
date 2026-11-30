@@ -233,21 +233,7 @@ char const * EventClass::EventNames[EventClass::LAST_EVENT] = {
 /// <param name="index">The house index of the player originating this event.</param>
 /// <param name="type">The event type to construct.</param>
 /// <param name="cell">The cell that this event is to apply to.</param>
-EventClass::EventClass(int index, unsigned char type, Cell const & cell)
-{
-	DebugString("Adding event %s\n", EventNames[type]);
-
-	if (index >= 0) {
-		ID = index;
-		Type = type;
-		Data.SellCell.Where = cell;
-		Frame = ::Frame;
-	} else {
-		ID = -1;
-		Type = EMPTY;
-		Frame = ::Frame;
-	}
-}
+// level-2 1.001: EventClass::EventClass has the same 1.001 decoration as ??0EventClass@@QAE@HEABVCell@@@Z in src/ra2/Event.CPP (claimed 0xb5c70); this unclaimed second copy is removed (dedupe link5)
 
 
 /***********************************************************************************************
@@ -478,23 +464,7 @@ EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, B
 // level-2 1.001: EventClass::EventClass has the same body as ??0EventClass@@QAE@HEW4RTTIType@@HABUCellStruct@@@Z in src/ra2/Event.CPP (claimed 0xb6080); this unreferenced second copy is removed (dedupe twin1)
 
 
-EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, BOOL naval, Cell const & cell) // RA2: YR's, at 0x4B63F0
-{
-	DebugString("Adding event %s\n", EventNames[type]);
-	if (index >= 0) {
-		ID = index;
-		Type = type;
-		Data.Place.Type = object;
-		Data.Place.ID = id;
-		Data.Place.IsNaval = naval;
-		Data.Place.Where = cell;
-		Frame = ::Frame;
-	} else {
-		ID = -1;
-		Type = EMPTY;
-		Frame = ::Frame;
-	}
-}
+// level-2 1.001: EventClass::EventClass has the same 1.001 decoration as ??0EventClass@@QAE@HEW4RTTIType@@HHABVCell@@@Z in src/ra2/Event.CPP (claimed 0xb6100); this unclaimed second copy is removed (dedupe link5)
 
 
 /***********************************************************************************************
@@ -521,22 +491,7 @@ EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, B
 /// <summary>
 /// RA2
 /// </summary>
-EventClass::EventClass(int index, unsigned char type, int id, Cell const & cell)
-{
-	DebugString("Adding event %s\n", EventNames[type]);
-
-	if (index >= 0) {
-		ID = index;
-		Type = type;
-		Data.Special.ID 	= id;
-		Data.Special.Where = cell;
-		Frame = ::Frame;
-	} else {
-		ID = -1;
-		Type = EMPTY;
-		Frame = ::Frame;
-	}
-}
+// level-2 1.001: EventClass::EventClass has the same 1.001 decoration as ??0EventClass@@QAE@HEHABVCell@@@Z in src/ra2/Event.CPP (claimed 0xb6180); this unclaimed second copy is removed (dedupe link5)
 
 
 /// <summary>

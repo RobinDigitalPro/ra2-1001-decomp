@@ -215,29 +215,29 @@ struct SerialPacketType {
 enum { SERIAL_COMMAND_6C = 0x6C };              // provisional name
 
 // Two ints passed by value (meaning provisional).
-struct Point2DStruct {
-    int X;
-    int Y;
-    Point2DStruct(int x, int y) : X(x), Y(y) {}
-};
+// Point2D (two ints passed by value) comes from POINT.H (link5).
+
+
+
+
 
 // Progress screen object 0xa5e540 (m85 progress.h).
 class ProgressScreenClass {
 public:
-    void Set_Progress_Percent(int index, double value, Point2DStruct point = Point2DStruct(-1, -1));  // 0x617d70
+    void Set_Progress_Percent(int index, double value, Point2D point = Point2D(-1, -1));  // 0x617d70
 };
 extern ProgressScreenClass Progress;            // 0xa5e540
 
 class ScenarioClass {
 public:
-    void Func_632630();                         // 0x632630 (dialog, meaning unknown)
+    // 0x632630: Restate_Mission(ScenarioClass *) (below Scen)
 
     char Unknown0[0x22FC];
     bool Field22FC;                             // +0x22fc, meaning unknown
     char Unknown22FD[0x2306 - 0x22FD];
     bool Field2306;                             // +0x2306, meaning unknown
 };
-extern ScenarioClass * Scen;                    // 0xa255c0
+extern ScenarioClass * Scen; void Restate_Mission(ScenarioClass * scenario);   // 0xa255c0; 0x632630 (Restate.cpp claim)
 
 // COM objects at 0xa5a874 / 0xa5a878 (Westwood Online; interfaces not bound).
 struct IChat : public IUnknown {
@@ -361,9 +361,9 @@ public:
 };
 class MouseClass : public GScreenClass {
 public:
-    void Func_62BFA0();                         // 0x62bfa0 (dialog 0x73, meaning unknown)
+    // 0x62bfa0: Diplomacy_Dialog(MouseClass *) (below Map)
 };
-extern MouseClass Map;                          // 0x81a820
+extern MouseClass Map; void Diplomacy_Dialog(MouseClass * map);   // 0x81a820; 0x62bfa0 (m85 radar.cpp claim)
 
 void Windows_Message_Handler();                               // 0x5b29f0 (provisional)
 bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address);   // 0x5bb2a0 (provisional)
@@ -569,14 +569,14 @@ void Special_Dialog()
     while (ExitMode_A28988 != SDLG_NONE) {
         switch (ExitMode_A28988) {
             case SDLG_9:
-                Scen->Func_632630();
+                Restate_Mission(Scen);
                 if (ExitMode_A28988 == SDLG_9) {
                     ExitMode_A28988 = SDLG_NONE;
                 }
                 break;
 
             case SDLG_8:
-                Map.Func_62BFA0();
+                Diplomacy_Dialog(&Map);
                 if (ExitMode_A28988 == SDLG_8) {
                     ExitMode_A28988 = SDLG_NONE;
                 }

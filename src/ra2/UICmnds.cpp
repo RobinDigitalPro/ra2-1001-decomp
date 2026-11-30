@@ -354,7 +354,7 @@ inline bool Is_Foot(ObjectClass const * object)
     return object->Flag3;
 }
 
-class TechnoClass : public ObjectClass {
+class TechnoClass : public ObjectClass { public: static void Reset_Action_Line_Timer();   // 0x6ccf00 (m85 techno.h)
 public:
     virtual void Slot_116(); virtual void Slot_117(); virtual void Slot_118(); virtual void Slot_119();
     virtual void Slot_120(); virtual void Slot_121(); virtual void Slot_122(); virtual void Slot_123();
@@ -516,7 +516,7 @@ extern Tactical * TacticalMap;             // 0x821cac
 
 class WWKeyboardClass {
 public:
-    bool Down(int key);                         // 0x530af0
+    bool Down(unsigned short key);              // 0x530af0
 };
 extern WWKeyboardClass * Keyboard;              // 0x81a7a8
 inline bool Key_Down(int key) { return Keyboard->Down(key); }
@@ -526,7 +526,7 @@ extern int KeyForceAttack1;                     // 0xa287f4 (name provisional)
 extern int KeyForceAttack2;                     // 0xa287f8 (name provisional)
 
 extern bool AllowVoice;                         // 0x7c3976 (name provisional)
-void Func_6CCF00();                             // 0x6ccf00 (meaning unknown)
+// 0x6ccf00: TechnoClass::Reset_Action_Line_Timer (above)
 
 // Planning mode (names provisional).
 class PlanningNodeClass {
@@ -807,7 +807,7 @@ void Select_Team_Command(int team)
         }
     }
     AllowVoice = true;
-    Func_6CCF00();
+    TechnoClass::Reset_Action_Line_Timer();
 }
 
 // 0x2eaf40 (CenterTeam)

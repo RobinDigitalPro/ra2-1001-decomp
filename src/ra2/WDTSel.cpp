@@ -522,7 +522,7 @@ public:
     int Add_Animation(MSAnim * anim);                // 0x5af940 (m85 msengine.h)
     void Remove_Anim(MSAnim * anim);                 // 0x5afaa0
     void Wait_For_Anim(MSAnim * anim, unsigned delay);  // 0x5afb10 (m85 msengine.h)
-    void Add_Dirty(RectangleStruct const & rect);    // 0x5afcf0
+    void Add_Update_Rect(RectangleStruct const & rect);    // 0x5afcf0
     void Wait_Delay(int frames);                         // 0x5b0130 (WDTTerr.cpp declares bool)
     void Wait_For_Focus();                                  // 0x5b0250
     int Unknown04;
@@ -644,7 +644,7 @@ public:
     static rc_ptr<Map> Create(int enabled, int theater, int side);     // 0x31dea0
     void Load(INIClass & ini, MSEngine & engine, int variant);          // 0x31e0d0
     void Start(MSEngine & engine, Voices & voices);                     // 0x31f1e0
-    int Territory_At(Point2D const & point);                            // 0x31f220
+    int Territory_At(Point2D const & point) const;                      // 0x31f220
     void Press_Back(MSEngine & engine, bool pressed);                   // 0x31f290
     void Highlight_Back(MSEngine & engine, bool highlight);             // 0x31f2e0
     bool Is_Over_Back(Point2D const & point);                           // 0x31f330
@@ -914,24 +914,24 @@ rc_ptr<Territory> Selection::Choose_Territory()
     return done ? Selected : rc_ptr<Territory>();
 }
 
-// 0x322ff0
-void Selection::Handle_Click(Point2D const & mouse, bool & done)
-{
-    done = false;
-    switch (Map->Is_Over_Back(mouse) ? 2 : 1) {
-        case 1:
-            Map->Press_Back(*this, false);
-            done = Select_At(mouse);
-            if (done) {
-                Play_Sound("ConflictSelected");
-            }
-            break;
-        case 2:
-            Map->Press_Back(*this, true);
-            Enter_Back();
-            break;
-    }
-}
+// 0x322ff0 Selection::Handle_Click: the claimed definition is in src/m85/src/wdtsel.cpp (one definition per function, link5).
+// (lines kept so that later __LINE__ values do not move)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x323210
 bool Selection::Select_At(Point2D const & mouse)
@@ -1362,7 +1362,7 @@ void Selection::Set_Title(WideWstring const & text, int)
     if (Title != NULL) {
         Remove_Anim(Title);
         HiddenSurface->Copy_From(Map.Get()->TitleRect, *AlternateSurface, Map.Get()->TitleRect, false, true);
-        Add_Dirty(Map.Get()->TitleRect);
+        Add_Update_Rect(Map.Get()->TitleRect);
         Title = NULL;
     }
     if (text.length() > 0) {
@@ -1380,7 +1380,7 @@ void Selection::Set_Text(WideWstring const & text)
     if (Text != NULL) {
         Remove_Anim(Text);
         HiddenSurface->Copy_From(rect, *AlternateSurface, rect, false, true);
-        Add_Dirty(rect);
+        Add_Update_Rect(rect);
         Text = NULL;
     }
     if (text.length() > 0) {

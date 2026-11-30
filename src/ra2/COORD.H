@@ -1,15 +1,27 @@
 #pragma once
+#include "POINT.H"
 // Cell and lepton coordinates (two shorts / three ints, constructors evidenced by GAME.EXE initializers).
-struct CellStruct {
-    short X;
-    short Y;
-    CellStruct() {}
-    CellStruct(short x, short y) : X(x), Y(y) {}
+// class Cell: the Westwood cell coordinate (TS coord.h, m85 include/coord.h; RTTI .?AV?$VectorClass@VCell@@@@),
+// derived from TPoint2D<short> with Cell() and Cell(int, int) as there: GAME.EXE's Foundations initializer (0x6da020)
+// calls the out-of-line Cell(int, int) after VC6 stops inlining, which this two-level form reproduces and a flat
+// Cell(short, short) does not.  The inline operators are the ones of the TU-local copies it replaces (MPCoop.cpp, ...).
+class Cell : public TPoint2D<short> {
+public:
+    Cell() : TPoint2D<short>() {}
+    Cell(int x, int y) : TPoint2D<short>(x, y) {}
+    bool operator == (Cell const & cell) const { return X == cell.X && Y == cell.Y; }
+    bool operator != (Cell const & cell) const { return X != cell.X || Y != cell.Y; }
+    Cell operator - (Cell const & cell) const { return Cell((short)(X - cell.X), (short)(Y - cell.Y)); }
 };
+typedef Cell CellStruct;
 
-struct CoordStruct {
+// class Coord: the Westwood lepton coordinate (TS coord.h, m85 include/coord.h derive it from TPoint3D<int>; the
+// fields and the inline constructor here are those evidenced by GAME.EXE initializers).
+class Coord {
+public:
     int X;
     int Y;
     int Z;
-    CoordStruct(int x, int y, int z) : X(x), Y(y), Z(z) {}
+    Coord(int x, int y, int z) : X(x), Y(y), Z(z) {}
 };
+typedef Coord CoordStruct;

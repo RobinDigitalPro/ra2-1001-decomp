@@ -549,16 +549,16 @@ public:
 extern MapPreviewClass * MultiplayerMapPreview;                  // 0xa5a860
 
 // Two ints passed by value (meaning provisional); see SendFile.CPP.
-struct Point2DStruct {
-    int X;
-    int Y;
-    Point2DStruct(int x, int y) : X(x), Y(y) {}
-};
+// Point2D (two ints passed by value) comes from POINT.H (link5).
+
+
+
+
 
 // Progress screen object 0xa5e540 (m85 progress.h); see SendFile.CPP.
 class ProgressScreenClass {
 public:
-    void Display_Progress(Point2DStruct point = Point2DStruct(-1, -1));         // 0x617be0
+    void Display_Progress(Point2D point = Point2D(-1, -1));         // 0x617be0
     bool Has_Dialog();                          // 0x617f70
     void Clear_Dialog();                        // 0x617f80
 };

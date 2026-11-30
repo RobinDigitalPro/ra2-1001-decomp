@@ -40,12 +40,12 @@ public:
 // Screen width in pixels (0x83a710; name provisional).
 extern int VideoModeWidth;
 
-struct Point2D {
-    Point2D() {}
-    Point2D(int x, int y) : X(x), Y(y) {}
-    int X;
-    int Y;
-};
+// class Point2D comes from POINT.H (through COORD.H; link5).
+
+
+
+
+
 
 // RTTI .?AV?$TRect@H@@ appears in VectorCursor<TRect<int>,...>; member names provisional.
 template<class T>

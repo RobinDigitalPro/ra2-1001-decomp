@@ -147,14 +147,7 @@ bool PowerClass::PowerPipShapeAllocated; // RA2
 /// <summary>
 /// RA2: frees the power pip shape if it was read from disk.
 /// </summary>
-void PowerClass::DisposeOfArt(void)
-{
-	BASECLASS::DisposeOfArt();
-	if (PowerPipShapeAllocated) {
-		delete [] (char *)PowerPipShape;
-		PowerPipShapeAllocated = false;
-	}
-}
+// level-2 1.001: PowerClass::DisposeOfArt has the same 1.001 decoration as ?DisposeOfArt@PowerClass@@UAEXXZ in src/ra2/Power.CPP (claimed 0x214160); this unclaimed second copy is removed (dedupe link5)
 
 
 /***********************************************************************************************
@@ -435,99 +428,7 @@ inline void PowerClass::Add_Pip(void)
  *   12/20/1994 JLB : Created.                                                                 *
  *   12/31/1994 JLB : Uses mouse coordinate parameters.                                        *
  *=============================================================================================*/
-void PowerClass::AI(KeyNumType &input, Point2D const &xy)
-{
-	if (Map.IsSidebarActive) {
-
-		if (!HasChanged && FlashCount > 0) {
-			if (FlashTimer == 0) {
-				IsToRedraw = true;
-				FlashCount--;
-				Map.SidebarClass::IsToRedraw = true;
-				Map.Flag_To_Redraw();
-				FlashTimer = POWER_FLASH_RATE;
-			}
-		}
-
-		/*
-		 * If the recorded power or drain value has changed we need to adjust for
-		 * it.
-		 */
-		if (PlayerPtr->Power_Drain() != RecordedDrain || PlayerPtr->Power_Output() != RecordedPower || HasChanged) {
-
-			IsToRedraw = true;
-			Map.SidebarClass::IsToRedraw = true;
-			Map.Flag_To_Redraw();
-
-			/*
-			 * Flag to flash the top of the power bar if we're adjusting the bar height.
-			 */
-			if (PlayerPtr->Power_Drain() != RecordedDrain || PlayerPtr->Power_Output() != RecordedPower) {
-				HasChanged = true;
-				Flash_Power();
-			}
-
-			RecordedDrain = PlayerPtr->Power_Drain();
-			RecordedPower = PlayerPtr->Power_Output();
-
-			int green, yellow, red;
-			Desired_Levels(green, yellow, red);
-
-			if (UpdateTimer == 0) {
-				HasChanged = false;
-
-				/*
-				 * If we need to move the red level height then do so.
-				 */
-				if (RedPipCount != red) {
-					HasChanged = true;
-
-					if (RedPipCount > red) {
-						RedPipCount--;
-						Add_Pip();
-					} else {
-						RedPipCount++;
-						Remove_Pip();
-					}
-
-				/*
-				 * If we need to move the green level height then do so.
-				 */
-				} else if (GreenPipCount != green) {
-					HasChanged = true;
-
-					if (GreenPipCount > green) {
-						GreenPipCount--;
-						Add_Pip();
-					} else {
-						GreenPipCount++;
-						Remove_Pip();
-					}
-
-				/*
-				 * If we need to move the yellow level height then do so.
-				 */
-				} else if (YellowPipCount != yellow) {
-					HasChanged = true;
-
-					if (YellowPipCount > yellow) {
-						YellowPipCount--;
-						Add_Pip();
-					} else {
-						YellowPipCount++;
-						Remove_Pip();
-					}
-				}
-
-				if (HasChanged) {
-					UpdateTimer = Update_Delay();
-				}
-			}
-		}
-	}
-
-	BASECLASS::AI(input, xy);
-}
+// level-2 1.001: PowerClass::AI has the same 1.001 decoration as ?AI@PowerClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z in src/ra2/Power.CPP (claimed 0x214810); this unclaimed second copy is removed (dedupe link5)
 
 
 /// <summary>
@@ -535,24 +436,7 @@ void PowerClass::AI(KeyNumType &input, Point2D const &xy)
 /// This routine is called when the sidebar slides. It re-registers the power bar with the
 /// tooltip manager so that hovering over the bar still reports the power figures.
 /// </summary>
-void PowerClass::Reposition_Sidebar(void)
-{
-	BASECLASS::Reposition_Sidebar();
-
-	if (ToolTips != NULL) {
-
-		ToolTip tt;
-		tt.Text = TXT_NONE;
-		tt.ID = GADGET_POWER;
-		tt.Region.X = SidebarRect.X + Power_X();
-		tt.Region.Y = SidebarRect.Y + POWER_Y;
-		tt.Region.Width = POWER_WIDTH;
-		tt.Region.Height = PowerBarHeight; // RA2
-
-		ToolTips->Remove(tt.ID);
-		ToolTips->Add(&tt);
-	}
-}
+// level-2 1.001: PowerClass::Reposition_Sidebar has the same 1.001 decoration as ?Reposition_Sidebar@PowerClass@@UAEXXZ in src/ra2/Power.CPP (claimed 0x214d10); this unclaimed second copy is removed (dedupe link5)
 
 
 /// <summary>

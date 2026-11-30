@@ -109,7 +109,7 @@ int Scenario_Max_Players(int scenario);         // 0x5c0690 (name provisional)
 bool Set_Scenario_Info_From_Index(int scenario);           // 0x5c1bd0 (name provisional)
 
 // RTTI .?AVMultiplayerGameMode@@ (vtable 0x792188, 44 slots); only up to slot 13 here.
-class MultiplayerGameMode {
+class MultiplayerGameMode { public: static int Game_Mode_Count();   // 0x5b3a90 (Multiplayer.cpp claim)
 public:
     virtual ~MultiplayerGameMode();
     virtual void Virtual_01();
@@ -132,7 +132,7 @@ public:
     int ID;                                     // +0x28
 };
 
-int Game_Mode_Count();                          // 0x5b3a90 (name provisional)
+// 0x5b3a90: MultiplayerGameMode::Game_Mode_Count (above)
 // 0x5b39d0 MultiplayerGameMode::Default_Game_Mode and 0x5b3af0 MultiplayerGameMode::Get are static members (declared above).
 
 MultiplayerGameMode * Current_Game_Mode();      // 0x5be010, mode of Session.Options.GameMode or the default
@@ -891,7 +891,7 @@ BOOL Skirmish_Init(HWND dialog, WPARAM, LPARAM)
         }
     }
 
-    if (Session.Skirmish.GameMode < 0 || Session.Skirmish.GameMode >= Game_Mode_Count()) {
+    if (Session.Skirmish.GameMode < 0 || Session.Skirmish.GameMode >= MultiplayerGameMode::Game_Mode_Count()) {
         Session.Skirmish.GameMode = MultiplayerGameMode::Default_Game_Mode()->ID;
     }
     Session.Options.GameMode = Session.Skirmish.GameMode;

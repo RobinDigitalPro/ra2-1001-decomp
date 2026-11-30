@@ -185,7 +185,7 @@ class WWKeyboardClass {
 public:
     unsigned short Check();                     // 0x530530
     unsigned short Get();                       // 0x530580
-    bool Down(int key);                         // 0x530af0
+    bool Down(unsigned short key);              // 0x530af0
     int MouseQX;                                // +0x00, mouse x of the last queued mouse key
     int MouseQY;                                // +0x04, mouse y of the last queued mouse key
 };

@@ -286,7 +286,7 @@ inline CoordStruct & operator -= (CoordStruct & a, CoordStruct const & b)
     return a;
 }
 
-struct CellClass {
+class CellClass { public:
     char Unknown0[0x11B];
     signed char Level;                          // +0x11b, height level (name provisional)
 };
@@ -407,7 +407,7 @@ class GScreenClass {
 public:
     virtual void Flag_To_Redraw(GScreenRedrawFlags flags);  // 0x4e0030
 };
-class DisplayClass : public GScreenClass { public:   // m85 display.h; only the methods called here
+class MapClass : public GScreenClass { public: CellClass & operator [] (CoordStruct const & coord) const; int Get_Height_GL(CoordStruct const & coord); }; class DisplayClass : public MapClass { public: ObjectClass * Next_Object(ObjectClass * object) const; ObjectClass * Prev_Object(ObjectClass * object) const;   // m85 map.h / display.h; only the methods called here (Next/Prev_Object 0x49a3b0 / 0x49a450)
     void Sell_Mode_Control(int control);        // 0x49c560 (-1 toggles sell mode)
     void Waypoint_Mode_Control(int control, bool flag);   // 0x49c600
     ObjectClass * Object_To_Follow() const;     // 0x49e970
@@ -415,15 +415,15 @@ class DisplayClass : public GScreenClass { public:   // m85 display.h; only the 
     void Repair_Mode_Control(int control);      // 0x49c7c0 (-1 toggles repair mode)
     void Center_Map();                          // 0x49e0e0
     void Set_To_Follow(ObjectClass * object);   // 0x49e990
-}; class SidebarClass : public DisplayClass { public: void Select_Tab(int tab); }; class MouseClass : public SidebarClass { public:   // Select_Tab 0x673150 (m85 sidebar.h)
-    ObjectClass * Next_Object(ObjectClass * object);    // 0x49a3b0 (name provisional)
-    ObjectClass * Prev_Object(ObjectClass * object);    // 0x49a450 (name provisional)
+}; class SidebarClass : public DisplayClass { public: void Select_Tab(int tab); bool Scroll(bool up, int column); bool Page(bool up, int column); }; class MouseClass : public SidebarClass { public:   // Select_Tab 0x673150 (m85 sidebar.h)
+    // 0x49a3b0 / 0x49a450: DisplayClass::Next_Object / Prev_Object (above)
+
     // 0x49e970 / 0x49e990 / 0x673150: DisplayClass::Object_To_Follow, Set_To_Follow and SidebarClass::Select_Tab (above)
     CellStruct Func_4992B0(Object_A28E20 & object);     // 0x4992b0 (meaning unknown)
-    CellClass & operator [] (CoordStruct const & coord);    // 0x545490 (name provisional)
-    int Get_Height(CoordStruct const & coord);  // 0x557070 (name provisional)
-    void Scroll(bool up, int column);           // 0x672590, column -1 = both (name provisional)
-    void Page(bool up, int column);             // 0x672650, column -1 = both (name provisional)
+    // 0x545490 / 0x557070: MapClass::operator [] and Get_Height_GL (above)
+
+    // 0x672590 / 0x672650: SidebarClass::Scroll / Page (above), column -1 = both
+
 
     char Unknown4[0x11A4 - 0x4];
     int Field_11A4;                             // +0x11a4 (meaning unknown)
@@ -435,8 +435,8 @@ extern MouseClass Map;                          // 0x81a820
 class Tactical {
 public:
     void Set_Tactical_Position(CoordStruct const & coord);  // 0x69bcf0 (name provisional)
-    Point2D Get_Tactical_Position() const;      // 0x69be10 (name provisional)
-    CellStruct Pixel_To_Cell(Point2D const & pixel) const;  // 0x69c210 (name provisional)
+    Point2D Get_Relative_Tactical_Position();   // 0x69be10 (m85 tactical.h)
+    CellStruct Pixel_To_Cell(Point2D const & pixel);        // 0x69c210 (m85 tactical.h)
 };
 extern Tactical * TacticalMap;             // 0x821cac
 
@@ -618,7 +618,7 @@ inline void Jump_To_View(int index)
 {
     CellStruct const & cell = Scen->Views[index];
     CoordStruct coord(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
-    coord.Z = Map.Get_Height(coord);
+    coord.Z = Map.Get_Height_GL(coord);
     TacticalMap->Set_Tactical_Position(coord);
     if (Map.Field_11A4) {
         Map.Func_4992B0(Object_A28E20_Instance);
@@ -627,7 +627,7 @@ inline void Jump_To_View(int index)
 
 inline void Set_View(int index)
 {
-    Point2D pixel = TacticalMap->Get_Tactical_Position();
+    Point2D pixel = TacticalMap->Get_Relative_Tactical_Position();
     Scen->Views[index] = TacticalMap->Pixel_To_Cell(pixel);
 }
 

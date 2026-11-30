@@ -104,10 +104,10 @@ extern SwizzleManagerClass SwizzleManager;
 // Sound effect / EVA speech by name (0x70a700, __fastcall, three arguments).
 void Queue_Speech(char const * name, int arg2 = -1, int arg3 = -1);
 bool Func_51F170();                             // 0x51f170, meaning unknown (checked before a lightning storm)
-void Func_520130();                             // 0x520130, meaning unknown (player message)
+class LightningStormClass { public: static void Print_Message(); };   // 0x520130 (Ion.cpp claim; player message)
 
 // RTTI .?AVSuperWeaponTypeClass@@ (vtable 0x797160). Only the fields used here.
-enum SuperWeaponType {
+enum ShapeFlags_Type {}; enum SuperWeaponType {    // ShapeFlags_Type: m85 drawshape (values passed as numbers)
     SUPER_NUKE = 0,                 // EVA_NuclearMissileReady
     SUPER_IRON_CURTAIN = 1,         // EVA_IronCurtainReady
     SUPER_LIGHTNING_STORM = 2,      // EVA_LightningStormReady
@@ -170,8 +170,8 @@ public:
 };
 class AnimClass : public AbstractClass {
 public:
-    AnimClass(AnimTypeClass * type, CoordStruct const & coord, int timedelay = 0, int loop = 1,
-        int flags = 0x600, int arg6 = 0);       // 0x420110
+    AnimClass(AnimTypeClass const * type, CoordStruct const & coord, int timedelay = 0, int loop = 1,
+        ShapeFlags_Type flags = ShapeFlags_Type(0x600), int arg6 = 0);   // 0x420110
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -763,333 +763,333 @@ class AudioEvent;
 AudioEvent *Voc_Static_Add(int, CoordStruct const &, unsigned);
 double __cdecl Place_Sin(double); // 0x4ba0f0
 double __cdecl Place_Cos(double); // 0x4ba140
-// level-2 1.001: INFERRED native coordinate arithmetic used only by Place.
-inline CoordStruct operator+(CoordStruct const &a, CoordStruct const &b) { return CoordStruct(a.X+b.X,a.Y+b.Y,a.Z+b.Z); }
-inline CoordStruct operator-(CoordStruct const &a, CoordStruct const &b) { return CoordStruct(a.X-b.X,a.Y-b.Y,a.Z-b.Z); }
-inline CellStruct operator+(CellStruct const &a, CellStruct const &b) { return CellStruct(a.X+b.X,a.Y+b.Y); }
-// level-2 1.001: INFERRED cell-centre conversion.
-inline CoordStruct Cell_Coord(CellStruct const &c) { return CoordStruct(c.X*256+128,c.Y*256+128,0); }
-// level-2 1.001: INFERRED native point and coordinate layout for the three
-// recovered calls. The point sum returns a base point. Create_Chrono_Anim
-// takes the converted coordinate by value, as in the native POINT.H conversion.
-template<class T> class TPoint3D {
-public:
-    T X, Y, Z;
-    TPoint3D() {}
-    const TPoint3D operator+(const TPoint3D &other) const; // 0x694350
-};
-class Coord : public TPoint3D<int> {
-public:
-    Coord(int x, int y, int z); // 0x4346e0
-    Coord(CoordStruct const &p) { X = p.X; Y = p.Y; Z = p.Z; }
-    Coord(TPoint3D<int> const &p) { X = p.X; Y = p.Y; Z = p.Z; }
-};
+// level-2 1.001: the coordinate helpers, the TPoint3D/Coord stubs, Place_Lookup_Cell and Place_Piggyback served only the
+// removed duplicate of SuperClass::Place (link5); Coord now comes from COORD.H.  (lines kept for __LINE__)
 
-// level-2 1.001: INFERRED copy of a cell sum into the map lookup argument.
-inline CellStruct Place_Lookup_Cell(CellStruct const &sum)
-{
-    return sum;
-}
 
-// level-2 1.001: INFERRED converting smart-pointer constructor at this call boundary (this Place is an unclaimed duplicate of src/m85/src/super.cpp 0x292ef0; the wrapper decides this TU's COMDAT set, audit steer1 2026-11-30).
-inline PiggybackPtr Place_Piggyback(LocomotionPtr const &source)
-{
-    return PiggybackPtr(source);
-}
 
-// Place control flow adapted from meastes/redalert2-decomp @613e28e4e0,
-// src/recovered/super.cpp, GPL-3.0-or-later. Version-specific calls follow 1.001.
-void SuperClass::Place(CellStruct const &cell, bool player)
-{
-    switch (Class->Type) {
-    case 3:
-        if (IsReady) {
-            Cell = cell;
-            Coord coord = Map[cell].Center_Coord();
-            if (Map[cell].Flags & 0x100) {
-                coord.Z += BRIDGE_LEPTON_HEIGHT;
-            }
-            Create_Chrono_Anim(coord + Coord(0, 0, 5));
-            if (player) {
-                SuperTargetMode = 4;
-                return;
-            }
-            if (Animation != 0) {
-                Animation->Flag17D = true;
-                Animation->Sound.Stop();
-                return;
-            }
-        }
-        break;
 
-    case 4: {
 
-        CoordStruct dest = Map[cell].Center_Coord();
-        CoordStruct from = Map[Cell].Center_Coord();
-        if (Map[cell].Flags & 0x100) {
-            dest.Z += BRIDGE_LEPTON_HEIGHT;
-        }
-        if (Map[Cell].Flags & 0x100) {
-            from.Z += BRIDGE_LEPTON_HEIGHT;
-        }
-        Remove_Animation();
-        {
-            void *storage = ::operator new(0x1a8);
-            if (storage) {
-                new (storage) AnimClass(Rule->Anim290, dest + CoordStruct(0, 0, 5), 0, 1, 0x600, 0);
-            }
-        }
-        {
-            void *storage = ::operator new(0x1a8);
-            if (storage) {
-                new (storage) AnimClass(Rule->Anim28C, from + CoordStruct(0, 0, 5), 0, 1, 0x600, 0);
-            }
-        }
-        for (int i = 0; i < 9; i++) {
-            CellStruct const &offset = CellOffsets[i];
-            ObjectClass *object;
-            if (Map[Place_Lookup_Cell(offset + Cell)].Flags & 0x100) {
-                object = Map[Place_Lookup_Cell(Cell + offset)].AltOccupierPtr;
-            } else {
-                object = Map[Place_Lookup_Cell(offset + Cell)].OccupierPtr;
-            }
-            while (object != 0) {
-                if (object->Is_Foot() && !object->Is_In_Air()) {
-                    FootClass *foot = (FootClass *)object;
-                    TechnoTypeClass *type = foot->Techno_Type_Class();
-                    if (type->Organic && !type->Teleporter && !foot->Is_In_Air()) {
-                        int damage = type->MaxStrength;
-                        foot->Take_Damage(&damage, 0, Rule->C4Warhead, 0, true, 0);
-                    } else if (!foot->Unknown203() && !foot->IsImmobilized && !foot->Unknown111() && !foot->Unknown112()) {
-                        PiggybackPtr piggyback(foot->Locomotor);
-                        LocomotionPtr teleport(CLSID_TeleportLocomotionClass, 0, 7);
-                        FootClass *unit = foot->Kind_Of() == 1 ? foot : 0;
-                        CoordStruct coord = Map[Place_Lookup_Cell(offset + cell)].Center_Coord();
-                        if (Map[coord].Flags & 0x100) {
-                            coord.Z += BRIDGE_LEPTON_HEIGHT;
-                        }
-                        if (unit != 0) {
-                            foot->Locomotor->Mark_All_Occupation_Bits(0);
-                            foot->Locomotor->Force_Track(-1, CoordStruct(coord));
-                            foot->IsOccupyingCell = true;
-                        }
-                        teleport->Link_To_Object(foot);
-                        piggyback = Place_Piggyback(teleport);
-                        if (piggyback.GetInterfacePtr() != 0) {
-                            piggyback->Begin_Piggyback(foot->Locomotor);
-                            foot->Locomotor = teleport;
-                        }
-                        CoordStruct delta = foot->Center_Coord() - Map[Cell].Center_Coord();
-                        if (unit == 0) {
-                            coord = Map[cell].Center_Coord() + delta;
-                            if (Map[coord].Flags & 0x100) {
-                                coord.Z += BRIDGE_LEPTON_HEIGHT;
-                            }
-                        }
-                        foot->IsImmobilized = true;
-                        foot->ChronoDestCoords = coord;
-                        foot->Assign_Destination(&Map[Place_Lookup_Cell(offset + cell)], true);
-                    }
-                }
-                object = object->Next;
-            }
-        }
-        if (!MuteSWLaunches) {
-            Queue_Speech("EVA_ChronosphereActivated", -1, -1);
-        }
-        if (player) {
-            SuperTargetMode = -1;
-            Speech_Cancel(VoxClass::Find_Index("EVA_ChronosphereReady"));
-            return;
-        }
-        break;
-    }
 
-    case 2:
-        if (IsReady) {
-            Start_Lightning_Storm(Rule->LightningStormDuration, Rule->LightningDeferment, cell, House);
-            if (!MuteSWLaunches) {
-                Queue_Speech("EVA_LightningStormCreated", -1, -1);
-            }
-            if (player) {
-                SuperTargetMode = -1;
-                Speech_Cancel(VoxClass::Find_Index("EVA_LightningStormReady"));
-                return;
-            }
-        }
-        break;
 
-    case 1:
-        if (IsReady) {
-            CoordStruct coord = Map[cell].Center_Coord();
-            {
-                void *storage = ::operator new(0x1a8);
-                if (storage) {
-                    new (storage) AnimClass(Rule->IronCurtainInvokeAnim, coord + CoordStruct(0, 0, 5), 0, 1, 0x600, 0);
-                }
-            }
-            if (!MuteSWLaunches) {
-                Queue_Speech("EVA_IronCurtainActivated", -1, -1);
-            }
 
-            for (int index = 0; index < 9; index++) {
-                CellStruct const *offset = &CellOffsets[index];
-                for (ObjectClass *object = Map[Place_Lookup_Cell(cell + *offset)].OccupierPtr; object != 0; object = object->Next) {
-                    object->IronCurtain(Rule->IronCurtainDuration);
-                }
-            }
-            if (player) {
-                SuperTargetMode = -1;
-                Speech_Cancel(VoxClass::Find_Index("EVA_IronCurtainReady"));
-                return;
-            }
-        }
-        break;
 
-    case 5:
-        if (IsReady) {
-            int plane = AircraftTypeClass::From_Name("PDPLANE");
-            CellClass *cellptr = &Map[cell];
-            if (cellptr != 0 && cellptr != &BlubCell) {
-                if (cellptr->Is_Tile_Water()) {
-                    CellStruct spot = Map.Nearby_Location(cell, 0, -1, 0, 0, Point2D(1, 1), false, false, false, true, CellStruct(0, 0), 0);
-                    if (spot.X != CELL_NONE.X || spot.Y != CELL_NONE.Y) {
-                        CellClass *nearptr = &Map[spot];
-                        if (nearptr != 0 && nearptr != &BlubCell && !nearptr->Is_Tile_Water()) {
-                            cellptr = nearptr;
-                        }
-                    }
-                }
-                if (House->ActLike == 0) {
-                    if (Rule->AllyParaDropInf.Count() == Rule->AllyParaDropNum.Count()) {
-                        for (int i = 0; i < Rule->AllyParaDropInf.Count(); i++) {
-                            int type = Rule->AllyParaDropInf[i]->ArrayIndex;
-                            if (plane != -1 && type != -1) {
-                                Create_Air_Reinforcement(House, plane, 1, 0x1a, cellptr, 0, type, Rule->AllyParaDropNum[i]);
-                            }
-                        }
-                    }
-                } else {
-                    for (int i = 0; i < Rule->SovParaDropInf.Count(); i++) {
-                        int type = Rule->SovParaDropInf[i]->ArrayIndex;
-                        if (plane != -1 && type != -1) {
-                            Create_Air_Reinforcement(House, plane, 1, 0x1a, cellptr, 0, type, Rule->SovParaDropNum[i]);
-                        }
-                    }
-                }
-            }
-            if (player) {
-                SuperTargetMode = -1;
-                Speech_Cancel(VoxClass::Find_Index("EVA_ReinforcementsReady"));
-                return;
-            }
-        }
-        break;
 
-    case 6:
-        if (IsReady) {
-            int plane = AircraftTypeClass::From_Name("PDPLANE");
-            CellClass *cellptr = &Map[cell];
-            if (cellptr != 0 && cellptr != &BlubCell) {
-                if (cellptr->Is_Tile_Water()) {
-                    CellStruct spot = Map.Nearby_Location(cell, 0, -1, 0, false, Point2D(1, 1), false, false, false, true, CellStruct(0, 0), 0);
-                    if (spot.X != CELL_NONE.X || spot.Y != CELL_NONE.Y) {
-                        CellClass *nearptr = &Map[spot];
-                        if (nearptr != 0 && nearptr != &BlubCell && !nearptr->Is_Tile_Water()) {
-                            cellptr = nearptr;
-                        }
-                    }
-                }
-                if (Rule->AmerParaDropInf.Count() == Rule->AmerParaDropNum.Count()) {
-                    for (int i = 0; i < Rule->AmerParaDropInf.Count(); i++) {
-                        int type = Rule->AmerParaDropInf[i]->ArrayIndex;
-                        if (plane != -1 && type != -1) {
-                            Create_Air_Reinforcement(House, plane, 1, 0x1a, cellptr, 0, type, Rule->AmerParaDropNum[i]);
-                        }
-                    }
-                }
-            }
-            if (player) {
-                SuperTargetMode = -1;
-                Speech_Cancel(VoxClass::Find_Index("EVA_ReinforcementsReady"));
-            }
-        }
-        break;
 
-    case 0:
-        if (IsReady) {
-            if (IsOneTime && IsPresent) {
-                CellStruct spot = cell;
-                CoordStruct coord = Cell_Coord(spot);
-                coord.Z = Map.Get_Height_GL(coord);
-                if (Map[spot].Flags & 0x100) {
-                    coord.Z += BRIDGE_LEPTON_HEIGHT;
-                }
-                WeaponTypeClass *payload = Weapons[WeaponTypeClass::Index_From_Name("NukePayload")];
-                CellClass *target = &Map[coord];
-                CoordStruct sound = coord;
-                CoordStruct launch = coord + CoordStruct(0, 0, 20000);
-                BulletTypeClass *btype = payload->Projectile;
-                BulletClass *bullet = Create_Bullet(btype, target, 0, payload->Attack, payload->Warhead, payload->MaxSpeed, false);
-                bullet->Set_Weapon_Type(payload);
-                Notify_Psychic_Warning(House, target, bullet, "PSIWARN");
-                if (bullet != 0) {
-                    double y = Place_Sin(1.5707483884323126);
-                    y *= Place_Cos(1.5707483884323126);
-                    y *= -100.0;
-                    Velocity2D planar(Place_Cos(1.5707483884323126) * Place_Cos(1.5707483884323126) * -100.0, y);
-                    Velocity3D velocity;
-                    static_cast<Velocity2D &>(velocity) = planar;
-                    velocity.Z = Place_Sin(1.5707483884323126) * -100.0;
-                    bullet->Launch(launch, velocity);
-                    if (!MuteSWLaunches) {
-                        Queue_Speech("EVA_NuclearMissileLaunched", -1, -1);
-                    }
-                    Voc_Static_Add(Rule->DigSound, sound, 0);
-                }
-                if (player) {
-                    SuperTargetMode = -1;
-                    Speech_Cancel(VoxClass::Find_Index("EVA_NuclearMissileReady"));
-                }
-                House->IsRecalcNeeded = true;
-                return;
-            }
-            for (int index = 0; index < BuildingTypes.Count(); index++) {
-                BuildingTypeClass *btype = BuildingTypes[index];
-                if (btype->NukeSilo && (btype->SuperWeapon == Class->ArrayIndex || btype->SuperWeapon2 == Class->ArrayIndex)) {
-                    BuildingClass *site = House->Find_Building(index, -1);
-                    if (site != 0) {
-                        CellStruct spot = cell;
-                        CoordStruct coord = Cell_Coord(spot);
-                        coord.Z = Map.Get_Height_GL(coord);
-                        CoordStruct sound = coord;
-                        site->QueueMission(0x16, false);
-                        site->Commence();
-                        House->NukeDest = cell;
-                        site->SuperWeaponFired = Class->Type;
-                        Voc_Static_Add(Rule->DigSound, sound, 0);
-                        if (!MuteSWLaunches) {
-                            Queue_Speech("EVA_NuclearMissileLaunched", -1, -1);
-                        }
-                    }
-                    break;
-                }
-            }
-            if (player) {
-                SuperTargetMode = -1;
-                Speech_Cancel(VoxClass::Find_Index("EVA_NuclearMissileReady"));
-            }
-            House->IsRecalcNeeded = true;
-        }
-        break;
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// SuperClass::Place: the claimed definition (0x292ef0) is in src/m85/src/super.cpp; this TU kept an unclaimed
+// duplicate adapted from meastes/redalert2-decomp @613e28e4e0 until link5 removed it (one definition per function).
+// (lines kept so that later __LINE__ values do not move)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 void SuperClass::Set_Animation(CoordStruct coord)
 {
     Remove_Animation();
-    AnimClass * anim = new AnimClass(Rule->Anim294, CoordStruct(coord.X, coord.Y, coord.Z + 5), 0, 1, 0x600, 0);
+    AnimClass * anim = new AnimClass(Rule->Anim294, CoordStruct(coord.X, coord.Y, coord.Z + 5), 0, 1, ShapeFlags_Type(0x600), 0);
     if (anim) {
         Animation = anim;
         SuperAnimList.Add(this);
@@ -1172,7 +1172,7 @@ bool SuperClass::Discharge(bool player, CellStruct const & cell)
     }
     if (Class->Type == SUPER_LIGHTNING_STORM && Func_51F170()) {
         if (player) {
-            Func_520130();
+            LightningStormClass::Print_Message();
         }
         return false;
     }

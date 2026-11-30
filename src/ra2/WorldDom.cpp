@@ -140,9 +140,9 @@ Surface * Read_PCX_File(FileClass & file, void * palette = NULL, void * buffer =
 class GraphicMenu {
 public:
     virtual ~GraphicMenu();
-    static GraphicMenu * Load(Wstring const & ini, Wstring const & section);   // 0x4dd8f0
+    // 0x4dd8f0: Do_Graphic_Menu (below the class)
     int Presentation();                                                                         // 0x4de070 (m85 name)
-};
+}; GraphicMenu * Do_Graphic_Menu(Wstring const & ini, Wstring const & section);   // 0x4dd8f0 (m85 grphmenu.cpp)
 
 // Settings object (0xa28758); only the screen size fields are named.
 class OptionsClass {
@@ -168,7 +168,7 @@ int Message_Box(wchar_t const * text, int buttons, MessageCallback callback, boo
 bool WOL_Wait_Callback();                     // 0x732a40 (see CampScor.cpp), used as a message box callback
 bool Test_Display_Mode_Dialog(int width, int height);   // 0x540f00
 class Surface; void Darken_Surface(Surface * surface, bool flag);        // 0x514f50 (m85 init.cpp)
-void Play_Movie(char const * name, int theme, bool a, bool b, bool c, bool d);   // 0x59d0c0
+enum ThemeType {}; void Play_Movie(char const * name, ThemeType theme, bool a, bool b, bool c, bool d);   // 0x59d0c0 (m85 movie.cpp; ThemeType m85 theme.h)
 bool Func_740520();                     // 0x740520
 int Start_Quick_Match();                // 0x747f00 (wonline.cpp)
 
@@ -533,7 +533,7 @@ int WorldDominationTour::Theater_Choice(int side)
 {
     char section[128];
     sprintf(section, "TheaterChoice%sMenu", Side_Code(side).Buffer);
-    GraphicMenu * menu = GraphicMenu::Load("WDTChoice.ini", section);
+    GraphicMenu * menu = Do_Graphic_Menu("WDTChoice.ini", section);
     if (menu == NULL) {
         return 0;
     }
@@ -609,7 +609,7 @@ int WorldDominationTour::Main(bool resume)
                 char movie[128];
                 sprintf(movie, "WDTTheater%02.VQA", CurrentSide);
                 if (CCFileClass(movie).Is_Available()) {
-                    Play_Movie(movie, -1, false, true, false, false);
+                    Play_Movie(movie, ThemeType(-1), false, true, false, false);
                 }
                 state = 3;
                 break;

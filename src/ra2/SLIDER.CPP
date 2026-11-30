@@ -35,12 +35,12 @@ enum {
 };
 
 void * MFCD_Retrieve(char const * filename);    // 0x5924c0 (see Beacon.CPP; name provisional)
-void Draw_Box(RectangleStruct const & rect, int style, bool filled);  // 0x4971b0 (name provisional)
-
-enum {
+enum BoxStyleEnum {                             // m85 dialog.h
     BOXSTYLE_DOWN = 0,                          // style values from the calls here (names provisional)
     BOXSTYLE_RAISED = 1
 };
+void Draw_Box(RectangleStruct const & rect, BoxStyleEnum style, bool filled);  // 0x4971b0
+
 
 // Mouse (RTTI .?AVMouse@@, 18 slots; only the first thirteen are needed here).
 class Mouse {

@@ -124,42 +124,9 @@ inline int Distance(int x, int y, int z)
 
 // ---- end of local declarations ----
 
-// Not yet byte-identical: the original pushes the high half of the 0.0 argument before loading
-// the elasticity words (11 bytes of scheduling differ).
-void BounceClass::Init(CoordStruct const & coord, double elasticity, double gravity,
-    double min_speed, double max_speed)
-{
-    double speed = (Random_Unit() * (max_speed - min_speed) + min_speed) * 3.0;
-    double heading = Random_Unit() * 6.283185307179586;
-    double pitch = (Random_Unit() + 1.0) * 0.7853981633974483;
-    Vector3 velocity;
-    velocity.X = fastmath::cos(pitch) * fastmath::cos(heading) * speed;
-    velocity.Y = fastmath::cos(pitch) * fastmath::sin(heading) * speed;
-    velocity.Z = fastmath::sin(pitch) * speed;
-    Init(coord, elasticity, 3.0f, 0.0f, velocity, 0.0f);
-}
+// level-2 1.001: BounceClass::Init(Coord const &, double x4) has the same 1.001 decoration as ?Init@BounceClass@@QAEXABVCoord@@NNNN@Z in src/m85/src/bounce.cpp (claimed 0x36af0); this unclaimed second copy is removed (dedupe link5)
 
-// Not yet byte-identical: the order of the inlined length/normalize code differs.
-void BounceClass::Init(CoordStruct const & coord, double elasticity, double gravity,
-    double max_velocity, Vector3 const & velocity, double angular_velocity)
-{
-    Elasticity = elasticity;
-    Gravity = gravity;
-    MaxVelocity = max_velocity;
-    Coords.X = coord.X;
-    Coords.Y = coord.Y;
-    Coords.Z = coord.Z;
-    Velocity = velocity;
-
-    Vector3 axis = Unit_Vector(Scen->RandomNumber(-65535, 65535),
-        Scen->RandomNumber(-65535, 65535), Scen->RandomNumber(-65535, 65535));
-    Quaternion q;
-    AngularVelocity = Build_Quaternion(q, Normalize(axis), angular_velocity);
-
-    Matrix3D matrix;
-    matrix.Make_Identity();
-    CurrentAngle = Build_Quaternion(q, matrix);
-}
+// level-2 1.001: BounceClass::Init(Coord const &, ..., Vector3 const &, double) has the same 1.001 decoration as ?Init@BounceClass@@QAEXABVCoord@@NNNABVVector3@@N@Z in src/m85/src/bounce.cpp (claimed 0x36c40); this unclaimed second copy is removed (dedupe link5)
 
 // level-2 1.001: BounceClass::Get_Coord has the same body as ?Get_Bounce_Coord@BounceClass@@QBE?AVCoord@@XZ in src/m85/src/bounce.cpp (claimed 0x36e00); this unreferenced second copy is removed (dedupe twin1)
 

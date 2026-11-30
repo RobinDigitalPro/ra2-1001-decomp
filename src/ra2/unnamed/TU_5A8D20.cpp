@@ -543,17 +543,17 @@ public:
 MultiplayerTeam * Create_Battle_Team(int index);    // 0x59f310 (name provisional)
 
 // Cell coordinates (RTTI .?AV?$VectorClass@VCell@@@@, vtable 0x7875e0; as in MPCoop.cpp).
-class Cell {
-public:
-    Cell() {}
-    Cell(short x, short y) : X(x), Y(y) {}
-    bool operator == (Cell const & cell) const { return X == cell.X && Y == cell.Y; }
-    bool operator != (Cell const & cell) const { return X != cell.X || Y != cell.Y; }
-    Cell operator - (Cell const & cell) const { return Cell((short)(X - cell.X), (short)(Y - cell.Y)); }
-    short X;
-    short Y;
-};
-DynamicVectorClass<Cell> Get_Start_Cells(bool flag);    // 0x656fd0 (as in MPCoop.cpp)
+// class Cell comes from COORD.H (link5).
+
+
+
+
+
+
+
+
+
+DynamicVectorClass<Cell> Build_Start_Waypoint_List(char flag);    // 0x656fd0 (as in MPCoop.cpp)
 
 inline double Distance(double x, double y)
 {
@@ -637,7 +637,7 @@ public:
 };
 
 // Places an object on or next to a cell (0x657b30, __fastcall). Name provisional.
-int Place_Near(TechnoClass * object, CellStruct const & cell, int flag);
+int Scan_Place_Object(ObjectClass * object, CellStruct const & cell, int flag);
 
 inline CellStruct Coord_Cell(CoordStruct const & coord)
 {
@@ -918,7 +918,7 @@ bool UnholyAlliance::Create_Base(HouseClass * house, int &)
             }
         }
         CellStruct spot = Coord_Cell(house->StartCoord);
-        if (!Place_Near(unit, spot, 3)) {
+        if (!Scan_Place_Object(unit, spot, 3)) {
             failed = true;
             delete unit;
         }

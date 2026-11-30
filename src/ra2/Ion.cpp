@@ -23,16 +23,16 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-struct AudioController; class VocClass { public: static void * PlayGlobal(int voc, float volume, int panning, AudioController * controller = 0); };   // 0x708970 (m85 voc.h)
+struct AudioController; class VocClass { public: static void * PlayGlobal(int voc, float volume, int panning, AudioController * controller = 0); static void * PlayAt(int voc, CoordStruct const & coord, AudioController * controller = 0); };   // 0x708970 / 0x708a20 (m85 voc.h)
 void Queue_Speech(char const * name, int arg2 = -1, int arg3 = -1);  // 0x70a700 (see Super.CPP)
-void Sound_Effect(int voc, CoordStruct const & coord, int arg = 0);  // 0x708a20 (name provisional)
-int Pixel_To_Lepton(int pixel);                 // 0x697ff0 (name provisional)
+// 0x708a20: VocClass::PlayAt (above)
+class Tactical { public: static int Pixel_To_Z_Lepton(int pixel); };   // 0x697ff0 (m85 tactical.h)
 extern int Frame;                               // 0xa2896c, game frame counter
 
-inline bool operator == (CellStruct const & left, CellStruct const & right)
-{
-    return left.X == right.X && left.Y == right.Y;
-}
+// Cell == Cell: the member operator of COORD.H's class Cell (same body; link5).
+
+
+
 inline bool operator == (CoordStruct const & left, CoordStruct const & right)
 {
     return left.X == right.X && left.Y == right.Y && left.Z == right.Z;
@@ -99,7 +99,7 @@ public:
     int Field2B0;                               // +0x2b0 (0xa25878), meaning unknown
 };
 extern SessionClass Session;                    // 0xa255c8
-class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
+class TextLabelClass; enum TextPrintType {}; enum ShapeFlags_Type {}; enum LandType {}; class TechnoClass;    // m85 txtlabel.h, dialog.hh, drawshape, ccini.h (values passed as numbers)
 class MessageListClass {
 public:
     TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
@@ -143,8 +143,8 @@ class BuildingClass;
 // RTTI .?AVAnimClass@@, 0x1a8 bytes. Only what is used here.
 class AnimClass : public ObjectClass {
 public:
-    AnimClass(AnimTypeClass * type, CoordStruct const & coord, int timedelay = 0, int loop = 1,
-        int flags = 0x600, int arg6 = 0);       // 0x420110
+    AnimClass(AnimTypeClass const * type, CoordStruct const & coord, int timedelay = 0, int loop = 1,
+        ShapeFlags_Type flags = ShapeFlags_Type(0x600), int arg6 = 0);   // 0x420110
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
@@ -197,8 +197,8 @@ public:
 };
 class MapClass : public GScreenClass {
 public:
-    CellClass & operator [] (CoordStruct const & coord);    // 0x545490
-    CellClass & operator [] (CellStruct const & cell);      // 0x545500
+    CellClass & operator [] (CoordStruct const & coord) const;  // 0x545490
+    CellClass & operator [] (CellStruct const & cell) const;    // 0x545500
     bool In_Radar(CellStruct const & cell) const;           // 0x547f40
     // 0x49e310 is DisplayClass::Update_Cell_Colors (below; m85 display.h)
     char Unknown4[0x128 - 0x4];
@@ -232,10 +232,10 @@ public:
 };
 extern RulesClass * Rule;                       // 0x821b88
 
-AnimTypeClass * Combat_Anim(int damage, WarheadTypeClass * warhead, int landtype, CoordStruct const & coord);  // 0x47f0f0
-int Func_47F8E0(CoordStruct coord);             // 0x47f8e0 (meaning unknown)
+AnimTypeClass const * Combat_Anim(int damage, WarheadTypeClass const * warhead, LandType landtype, CoordStruct const & coord);  // 0x47f0f0
+int Get_Explosion_Z(CoordStruct coord);         // 0x47f8e0 (m85 combat.cpp name)
 void Func_47F220(int damage, WarheadTypeClass * warhead, CoordStruct coord, int arg4, int arg5);    // 0x47f220 (meaning unknown)
-void Damage_Area(CoordStruct const & coord, int damage, ObjectClass * source, WarheadTypeClass * warhead, bool flag);    // 0x47dec0
+int Explosion_Damage(CoordStruct const & coord, int damage, TechnoClass * source, WarheadTypeClass const * warhead, bool flag);    // 0x47dec0 (m85 combat.cpp)
 
 // Colour remaps that follow the ambient tint.
 class ConvertClass {
@@ -580,7 +580,7 @@ void LightningStormClass::Manifest_Cloud(CellStruct cell)
 {
     CellClass & cellptr = Map[cell];
     int height = Rule->BoltAnims[0]->Get_Image_Data()->Height / 2;
-    int z = Pixel_To_Lepton(height);
+    int z = Tactical::Pixel_To_Z_Lepton(height);
     z += (cellptr.Flags & 0x100) ? BRIDGE_LEPTON_HEIGHT : 0;
     z += cellptr.Level * LEVEL_LEPTON_H;
     CoordStruct coord(cell.X * 256 + 128, cell.Y * 256 + 128, z);
@@ -610,11 +610,11 @@ void LightningStormClass::Strike(CoordStruct coord)
         return;
     }
     if (Rule->BoltSounds.Count() > 0) {
-        Sound_Effect(Rule->BoltSounds[Random_Number() % Rule->BoltSounds.Count()], target);
+        VocClass::PlayAt(Rule->BoltSounds[Random_Number() % Rule->BoltSounds.Count()], target);
     }
     int damage = Rule->BoltDamage;
-    AnimTypeClass * explosion = Combat_Anim(damage, Rule->BoltWarhead, cellptr.LandType, target);
-    new AnimClass(explosion, target, 0, 1, 0x2600, Func_47F8E0(target));
+    AnimTypeClass const * explosion = Combat_Anim(damage, Rule->BoltWarhead, LandType(cellptr.LandType), target);
+    new AnimClass(explosion, target, 0, 1, ShapeFlags_Type(0x2600), Get_Explosion_Z(target));
 
     bool debris = false;
     BuildingClass * building = cellptr.Cell_Building();
@@ -631,7 +631,7 @@ void LightningStormClass::Strike(CoordStruct coord)
         }
     }
     Func_47F220(damage, Rule->BoltWarhead, target, 0, 0);
-    Damage_Area(target, damage, NULL, Rule->BoltWarhead, true);
+    Explosion_Damage(target, damage, NULL, Rule->BoltWarhead, true);
     bool changed = (building != cellptr.Cell_Building() || object != cellptr.Cell_Object()
         || cellptr.Level != level) ? true : debris;
     if (!infantry && changed) {

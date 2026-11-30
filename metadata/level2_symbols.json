@@ -994,18 +994,6 @@
   "note": "TU-static char const * const[4] in .rdata: WDT:SmallMap/MediumMap/LargeMap/VeryLargeMap; only used by the mismatched 0x31d670, address from its disassembly",
   "source": "WDTGameOptions.claims.json"
  },
- "?Clear_Surface_Rect@@YIXPAVSurface@@AAURectangleStruct@@@Z": {
-  "address": "0x6e8cc0",
-  "evidence": "function_start",
-  "note": "fastcall (surface, rect&); name provisional",
-  "source": "MPScore.claims.json"
- },
- "?Show_Surface@@YIX_NPAVSurface@@H@Z": {
-  "address": "0x4e0320",
-  "evidence": "function_start",
-  "note": "fastcall (bool cl, surface edx, int stack), ret 4; name provisional",
-  "source": "MPScore.claims.json"
- },
  "?CompositeSurface@@3PAVSurface@@A": {
   "address": "0x821ca4",
   "evidence": "data",
@@ -1040,18 +1028,6 @@
   "address": "0xa9ea00",
   "evidence": "data",
   "note": "Vector at 0xa9ea04; element+0x308 is the HSV colour; name provisional",
-  "source": "MPScore.claims.json"
- },
- "?Draw_Score_Frame@@YIXAAURectangleStruct@@PAVSurface@@HH@Z": {
-  "address": "0x5f6840",
-  "evidence": "function_start",
-  "note": "fastcall 4 args, ret 8; name provisional",
-  "source": "MPScore.claims.json"
- },
- "?Adjust_Rect@@YIXAAURectangleStruct@@HH@Z": {
-  "address": "0x6e6c10",
-  "evidence": "function_start",
-  "note": "fastcall: X+=dx, Y+=dy, W-=2dx, H-=2dy, ret 4; name provisional",
   "source": "MPScore.claims.json"
  },
  "?InternetGameID@@3HA": {
@@ -1192,70 +1168,16 @@
   "note": "XSurface vtable slot 1 (3 args, ret 0xc)",
   "source": "TU_410A40.claims.json"
  },
- "?Copy_From@XSurface@@UAE_NAAURectangleStruct@@AAVSurface@@0_N2@Z": {
-  "address": "0x760840",
-  "evidence": "function_start",
-  "note": "XSurface vtable slot 2 (5 args, ret 0x14)",
-  "source": "TU_410A40.claims.json"
- },
- "?Copy_From@XSurface@@UAE_NAAURectangleStruct@@0AAVSurface@@00_N2@Z": {
-  "address": "0x7609a0",
-  "evidence": "function_start",
-  "note": "XSurface vtable slot 3 (7 args, ret 0x1c)",
-  "source": "TU_410A40.claims.json"
- },
- "?Fill_Rect@XSurface@@UAE_NAAURectangleStruct@@0I@Z": {
-  "address": "0x75fd00",
-  "evidence": "function_start",
-  "note": "XSurface vtable slot 4 (area, cliprect, color; ret 0xc)",
-  "source": "TU_410A40.claims.json"
- },
- "?Fill_Rect@XSurface@@UAE_NAAURectangleStruct@@I@Z": {
-  "address": "0x75fcd0",
-  "evidence": "function_start",
-  "note": "XSurface vtable slot 5 (area, color; ret 8; calls Get_Rect then slot 4)",
-  "source": "TU_410A40.claims.json"
- },
  "?Fill@XSurface@@UAE_NI@Z": {
   "address": "0x760760",
   "evidence": "function_start",
   "note": "XSurface vtable slot 6",
   "source": "TU_410A40.claims.json"
  },
- "?Fill_Rect_Trans@XSurface@@UAE_NAAURectangleStruct@@II@Z": {
-  "address": "0x75fff0",
-  "evidence": "function_start",
-  "note": "XSurface vtable slot 7",
-  "source": "TU_410A40.claims.json"
- },
  "?Draw_Ellipse@XSurface@@UAE_NHHHHURectangleStruct@@I@Z": {
   "address": "0x760000",
   "evidence": "function_start",
   "note": "XSurface vtable slot 8",
-  "source": "TU_410A40.claims.json"
- },
- "?Put_Pixel@XSurface@@UAE_NAAUPoint2D@@I@Z": {
-  "address": "0x75fb60",
-  "evidence": "function_start",
-  "note": "XSurface vtable slot 9",
-  "source": "TU_410A40.claims.json"
- },
- "?Get_Pixel@XSurface@@UAEIAAUPoint2D@@@Z": {
-  "address": "0x75fb10",
-  "evidence": "function_start",
-  "note": "XSurface vtable slot 10",
-  "source": "TU_410A40.claims.json"
- },
- "?Draw_Line@XSurface@@UAE_NAAURectangleStruct@@AAUPoint2D@@1I@Z": {
-  "address": "0x75f2c0",
-  "evidence": "function_start",
-  "note": "XSurface vtable slot 11 (4 args)",
-  "source": "TU_410A40.claims.json"
- },
- "?Draw_Line@XSurface@@UAE_NAAUPoint2D@@0I@Z": {
-  "address": "0x75f290",
-  "evidence": "function_start",
-  "note": "XSurface vtable slot 12 (3 args, ret 0xc)",
   "source": "TU_410A40.claims.json"
  },
  "?Slot13@XSurface@@UAE_NXZ": {
@@ -1490,12 +1412,6 @@
   "address": "0x5d1850",
   "evidence": "function_start",
   "note": "OptionsClass thiscall on 0xa28758 after OK; name provisional",
-  "source": "GameDlg.claims.json"
- },
- "?Set_Flag_7E09A0@@YIX_N@Z": {
-  "address": "0x6ccf30",
-  "evidence": "function_start",
-  "note": "fastcall(bool): mov [0x7e09a0], cl; name provisional",
   "source": "GameDlg.claims.json"
  },
  "?ToolTipHandler@@3PAVToolTipManager@@A": {
@@ -1832,28 +1748,10 @@
   "note": "slot 53; debug string 'RadarClass::Init_For_House()'",
   "source": "Power.claims.json"
  },
- "?Free_Shapes@RadarClass@@UAEXXZ": {
-  "address": "0x6268a0",
-  "evidence": "function_start",
-  "note": "slot 50 (frees two loaded buffers); name provisional",
-  "source": "Power.claims.json"
- },
  "?Draw_It@RadarClass@@UAEX_N@Z": {
   "address": "0x626c10",
   "evidence": "function_start",
   "note": "slot 16",
-  "source": "Power.claims.json"
- },
- "?AI@RadarClass@@UAEXAAHABUPoint2D@@@Z": {
-  "address": "0x627350",
-  "evidence": "function_start",
-  "note": "slot 10, ret 8; parameter types provisional",
-  "source": "Power.claims.json"
- },
- "?Set_Tool_Tips@RadarClass@@UAEXXZ": {
-  "address": "0x627d50",
-  "evidence": "function_start",
-  "note": "slot 34; name provisional",
   "source": "Power.claims.json"
  },
  "?Help_Text@RadarClass@@UAEPBGH@Z": {
@@ -1866,12 +1764,6 @@
   "address": "0x495050",
   "evidence": "function_start",
   "note": "fastcall (name, bool &allocated): mix lookup 0x5924c0 else CCFileClass read into new buffer; name provisional",
-  "source": "Power.claims.json"
- },
- "?CC_Draw_Shape@@YIXPAVSurface@@PAVConvertClass@@PBXHPBUPoint2D@@PBURectangleStruct@@HHHHHHHU3@@Z": {
-  "address": "0x49ebd0",
-  "evidence": "function_start",
-  "note": "fastcall, ret 0x34; trailing argument types provisional",
   "source": "Power.claims.json"
  },
  "?Add@ToolTipManager@@QAE_NABUToolTip@@@Z": {
@@ -1890,12 +1782,6 @@
   "address": "0x81a70c",
   "evidence": "data",
   "note": "drawer passed in EDX to CC_Draw_Shape; name provisional",
-  "source": "Power.claims.json"
- },
- "?SidebarRect@@3URectangleStruct@@A": {
-  "address": "0x821960",
-  "evidence": "data",
-  "note": "rectangle global: X at 0x821960, Y at 0x821964 (0x821968/0x82196c referenced elsewhere); name provisional",
   "source": "Power.claims.json"
  },
  "?PowerBarHeight@@3HA": {
@@ -2078,18 +1964,6 @@
   "note": "PowerClass vtable slot 27 (RTTI); placeholder name, argument count from ret N",
   "source": "Power.claims.json"
  },
- "?Virtual_28@RadarClass@@UAEXHHHH@Z": {
-  "address": "0x627980",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 28 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_29@RadarClass@@UAEXH@Z": {
-  "address": "0x627ec0",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 29 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
  "?Virtual_30@RadarClass@@UAEXH@Z": {
   "address": "0x62a270",
   "evidence": "function_start",
@@ -2114,94 +1988,16 @@
   "note": "PowerClass vtable slot 35 (RTTI); placeholder name, argument count from ret N",
   "source": "Power.claims.json"
  },
- "?Virtual_36@RadarClass@@UAEXHH@Z": {
-  "address": "0x627310",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 36 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_37@RadarClass@@UAEXHHH@Z": {
-  "address": "0x627330",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 37 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_38@DisplayClass@@UAEXHH@Z": {
-  "address": "0x499ed0",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 38 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_39@DisplayClass@@UAEXHH@Z": {
-  "address": "0x49a150",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 39 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
  "?Virtual_41@DisplayClass@@UAEXHHH@Z": {
   "address": "0x499940",
   "evidence": "function_start",
   "note": "PowerClass vtable slot 41 (RTTI); placeholder name, argument count from ret N",
   "source": "Power.claims.json"
  },
- "?Virtual_42@DisplayClass@@UAEXH@Z": {
-  "address": "0x498a60",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 42 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
  "?Virtual_43@DisplayClass@@UAEXH@Z": {
   "address": "0x40d120",
   "evidence": "function_start",
   "note": "PowerClass vtable slot 43 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_44@DisplayClass@@UAEXH@Z": {
-  "address": "0x49ad60",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 44 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_45@DisplayClass@@UAEXH@Z": {
-  "address": "0x49c240",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 45 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_46@DisplayClass@@UAEXHHHHH@Z": {
-  "address": "0x49aed0",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 46 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_47@DisplayClass@@UAEXH@Z": {
-  "address": "0x49c2b0",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 47 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_48@DisplayClass@@UAEXHHHHH@Z": {
-  "address": "0x49b900",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 48 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_49@DisplayClass@@UAEXH@Z": {
-  "address": "0x49ad70",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 49 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_51@RadarClass@@UAEXHH@Z": {
-  "address": "0x627260",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 51 (RTTI); placeholder name, argument count from ret N",
-  "source": "Power.claims.json"
- },
- "?Virtual_52@RadarClass@@UAEXH@Z": {
-  "address": "0x6279a0",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 52 (RTTI); placeholder name, argument count from ret N",
   "source": "Power.claims.json"
  },
  "_wcsncpy": {
@@ -2489,18 +2285,6 @@
   "address": "0x65ace0",
   "evidence": "function_start",
   "note": "static fastcall (name, shades)",
-  "source": "Egos.claims.json"
- },
- "?Fancy_Text_Print@@YA?AUPoint2D@@PBDPAVSurface@@ABURectangleStruct@@ABU1@PAVColorScheme@@IHZZ": {
-  "address": "0x497920",
-  "evidence": "function_start",
-  "note": "cdecl variadic, hidden return pointer; name provisional",
-  "source": "Egos.claims.json"
- },
- "?Print_Wide_Text@@YIHIHAAURectangleStruct@@PBGHHHPAVSurface@@H@Z": {
-  "address": "0x5f5e90",
-  "evidence": "function_start",
-  "note": "fastcall, 7 stack args (ret 0x1c); name provisional",
   "source": "Egos.claims.json"
  },
  "?Check@WWKeyboardClass@@QAEGXZ": {
@@ -3328,12 +3112,6 @@
   "note": "",
   "source": "Options.claims.json"
  },
- "?Set_Action_Lines@@YIX_N@Z": {
-  "address": "0x6ccf30",
-  "evidence": "function_start",
-  "note": "stores 0x7e09a0",
-  "source": "Options.claims.json"
- },
  "?AllowModeToggle@@3_NA": {
   "address": "0xa2894b",
   "evidence": "data",
@@ -3444,18 +3222,6 @@
  "?Flag_7C3980@@3_NA": {
   "address": "0x7c3980",
   "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_632630@ScenarioClass@@QAEXXZ": {
-  "address": "0x632630",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Func_62BFA0@MouseClass@@QAEXXZ": {
-  "address": "0x62bfa0",
-  "evidence": "function_start",
   "note": "",
   "source": "Conquer.claims.json"
  },
@@ -4052,12 +3818,6 @@
   "note": "",
   "source": "WorldDom.claims.json"
  },
- "?Play_Movie@@YIXPBDH_N111@Z": {
-  "address": "0x59d0c0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
  "?Read_PCX_File@@YIPAVSurface@@AAVFileClass@@PAX1J@Z": {
   "address": "0x604cf0",
   "evidence": "function_start",
@@ -4121,30 +3881,6 @@
   "address": "0x432c30",
   "evidence": "function_start",
   "note": "inline RGBClass(r,g,b) ctor, out-of-line COMDAT copy",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Fancy_Text_Print@@YA?AUPoint2D@@PBGPAVSurface@@ABURectangleStruct@@ABU1@PAVColorScheme@@IHZZ": {
-  "address": "0x497920",
-  "evidence": "function_start",
-  "note": "cdecl; Egos.CPP declares it with char const * text, here wchar_t const * (Fetch_String result)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Print_Text@@YIHPAVSurface@@PBGAAURectangleStruct@@PAVBitFont@@HHHHHH@Z": {
-  "address": "0x5f5d00",
-  "evidence": "function_start",
-  "note": "fastcall, ret 0x20; parameter names provisional",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Inflate_Rect@@YIXAAURectangleStruct@@H@Z": {
-  "address": "0x6e6be0",
-  "evidence": "function_start",
-  "note": "X,Y += n; W,H -= 2n",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Rect_XY@@YI?AUPoint2D@@ABURectangleStruct@@@Z": {
-  "address": "0x6e6bc0",
-  "evidence": "function_start",
-  "note": "fastcall, hidden return pointer in ecx",
   "source": "LdPrgMgr.claims.json"
  },
  "?Get_Text_Size@BitFont@@QAEHPBGPAH1H@Z": {
@@ -4271,41 +4007,6 @@
   "address": "0x6055d0",
   "evidence": "aligned_start",
   "note": "PhoneBookDialogClass dialog procedure (bytes still open)"
- },
- "?Intersect@@YI?AURectangleStruct@@ABU1@0PAH1@Z": {
-  "address": "0x41fdf0",
-  "evidence": "function_start",
-  "note": "fastcall rectangle intersection, result via ecx, (rect1 in edx, rect2, int *x, int *y); callers use an inline 2-argument wrapper",
-  "source": "XSURFACE.claims.json"
- },
- "??0RectangleStruct@@QAE@ABUPoint2D@@HH@Z": {
-  "address": "0x453ab0",
-  "evidence": "function_start",
-  "note": "out-of-line RectangleStruct(point, w, h) constructor",
-  "source": "XSURFACE.claims.json"
- },
- "?Top_Left@RectangleStruct@@QBE?AUTPoint2D@@XZ": {
-  "address": "0x435420",
-  "evidence": "function_start",
-  "note": "out-of-line; returns TPoint2D, not Point2D",
-  "source": "XSURFACE.claims.json"
- },
- "??HTPoint2D@@QBE?AU0@ABU0@@Z": {
-  "address": "0x435400",
-  "evidence": "function_start",
-  "note": "TPoint2D::operator+",
-  "source": "XSURFACE.claims.json"
- },
- "?Blit_Surface@@YI_NAAVSurface@@ABURectangleStruct@@01ABVBlitter@@HHHH@Z": {
-  "address": "0x4349a0",
-  "evidence": "function_start",
-  "note": "fastcall blit through a Blitter; trailing arguments 0, 3, 1000, 0",
-  "source": "XSURFACE.claims.json"
- },
- "?Lock_Surfaces@@YI_NAAVSurface@@ABURectangleStruct@@AAU2@012AA_NAAPAX4@Z": {
-  "address": "0x760cf0",
-  "evidence": "aligned_start",
-  "note": "XSurface TU Lock_Surfaces 9-argument overload (bytes still open)"
  },
  "??0ModemRegistryEntryClass@@QAE@H@Z": {
   "address": "0x599af0",
@@ -4622,18 +4323,6 @@
   "note": "checked before a lightning storm; meaning unknown",
   "source": "Super.claims.json"
  },
- "?Func_520130@@YIXXZ": {
-  "address": "0x520130",
-  "evidence": "function_start",
-  "note": "player message when the storm is refused; meaning unknown",
-  "source": "Super.claims.json"
- },
- "??0AnimClass@@QAE@PAVAnimTypeClass@@ABUCoordStruct@@HHHH@Z": {
-  "address": "0x420110",
-  "evidence": "function_start",
-  "note": "AnimClass ctor (vtable 0x787084), operator new 0x1a8",
-  "source": "Super.claims.json"
- },
  "?Delete@?$DynamicVectorClass@PAVAbstractClass@@@@QAEHH@Z": {
   "address": "0x4547a0",
   "evidence": "function_start",
@@ -4754,18 +4443,6 @@
   "note": "Straw::~Straw (STRAW.CPP), name provisional",
   "source": "PKSTRAW.claims.json"
  },
- "??AMapClass@@QAEAAVCellClass@@ABUCellStruct@@@Z": {
-  "address": "0x545500",
-  "evidence": "function_start",
-  "note": "thiscall on Map, CellStruct const &, returns CellClass &",
-  "source": "Event.claims.json"
- },
- "??AMapClass@@QAEAAVCellClass@@ABUCoordStruct@@@Z": {
-  "address": "0x545490",
-  "evidence": "function_start",
-  "note": "thiscall on Map, CoordStruct const &, returns CellClass &",
-  "source": "Event.claims.json"
- },
  "?Abandon_Production@HouseClass@@QAEXHH_N@Z": {
   "address": "0x4e5b90",
   "evidence": "function_start",
@@ -4854,12 +4531,6 @@
   "address": "0xa1e0e0",
   "evidence": "data",
   "note": "set by EXIT; name provisional",
-  "source": "Event.claims.json"
- },
- "?Get_Cell_Height@MapClass@@QBEHABUCoordStruct@@@Z": {
-  "address": "0x557070",
-  "evidence": "function_start",
-  "note": "thiscall on Map, ret 4; name provisional",
   "source": "Event.claims.json"
  },
  "?Is_Ally@HouseClass@@QBE_NPBV1@@Z": {
@@ -5036,12 +4707,6 @@
   "note": "ZeroRect (.bss, this TU)",
   "source": "Dropship.claims.json"
  },
- "?Font_Ptr@@YIPAVBitFont@@H@Z": {
-  "address": "0x497830",
-  "evidence": "function_start",
-  "note": "Font_Ptr (returns TextFont 0x836d30)",
-  "source": "Dropship.claims.json"
- },
  "??_C@_19MEGK@?$AA?$CF?$AAs?$AA?$CF?$AAd?$AA?$AA@": {
   "address": "0x7c131c",
   "evidence": "data",
@@ -5064,12 +4729,6 @@
   "address": "0x431550",
   "evidence": "function_start",
   "note": "BitFont::String_Pixel_Width",
-  "source": "Dropship.claims.json"
- },
- "?Blit_Surface@@YIXPAVSurface@@PAVConvertClass@@0ABURectangleStruct@@ABUPoint2D@@2HHHHHH@Z": {
-  "address": "0x49f0c0",
-  "evidence": "function_start",
-  "note": "Blit_Surface (fastcall, ret 0x28)",
   "source": "Dropship.claims.json"
  },
  "??_C@_06NJCI@Yellow?$AA@": {
@@ -6055,24 +5714,6 @@
   "note": "provisional",
   "source": "Beacon.claims.json"
  },
- "?Coord_To_Radar@MouseClass@@QAE?AUPoint2D@@ABUCoordStruct@@_N@Z": {
-  "address": "0x629220",
-  "evidence": "function_start",
-  "note": "provisional",
-  "source": "Beacon.claims.json"
- },
- "?Radar_Pixel@MouseClass@@QAEXABUPoint2D@@@Z": {
-  "address": "0x629ca0",
-  "evidence": "function_start",
-  "note": "provisional",
-  "source": "Beacon.claims.json"
- },
- "?Radar_Event@@YIXHUCellStruct@@@Z": {
-  "address": "0x632b40",
-  "evidence": "function_start",
-  "note": "fastcall(type=1, cell); provisional",
-  "source": "Beacon.claims.json"
- },
  "?Set_Color@BitFont@@QAEGG@Z": {
   "address": "0x4312f0",
   "evidence": "function_start",
@@ -6083,12 +5724,6 @@
   "address": "0x432350",
   "evidence": "function_start",
   "note": "thiscall, ret 0x28; provisional",
-  "source": "Beacon.claims.json"
- },
- "?Is_Ally@HouseClass@@QBE_NH@Z": {
-  "address": "0x4e4ba0",
-  "evidence": "function_start",
-  "note": "house index overload",
   "source": "Beacon.claims.json"
  },
  "?Unselect_All@@YIXXZ": {
@@ -6103,11 +5738,6 @@
   "crt_symbol": "_wcschr",
   "note": "LIBCMT wcschr",
   "source": "m85_layout_report.json (layout agent, 2026-11-18)"
- },
- "?Draw_Radar@BeaconClass@@QAEXPAVSurface@@URectangleStruct@@_N@Z": {
-  "address": "0x42de20",
-  "evidence": "aligned_start",
-  "note": "BeaconClass::Draw_Radar (bytes still open)"
  },
  "??_C@_09MLOC@MSG?3Elite?$AA@": {
   "address": "0x7e2528",
@@ -6199,20 +5829,8 @@
   "note": "",
   "source": "UICmnds.claims.json"
  },
- "?Down@WWKeyboardClass@@QAE_NH@Z": {
-  "address": "0x530af0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
  "?Func_59BF60@MouseClass@@QAEXH_N@Z": {
   "address": "0x59bf60",
-  "evidence": "function_start",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?Func_6CCF00@@YIXXZ": {
-  "address": "0x6ccf00",
   "evidence": "function_start",
   "note": "",
   "source": "UICmnds.claims.json"
@@ -6417,12 +6035,6 @@
  },
  "?Default_Game_Mode@@YIPAVMultiplayerGameMode@@XZ": {
   "address": "0x5b39d0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?Game_Mode_Count@@YIHXZ": {
-  "address": "0x5b3a90",
   "evidence": "function_start",
   "note": "",
   "source": "Skirmish.claims.json"
@@ -6909,12 +6521,6 @@
   "note": ".data int, initial -1; written by 0x46e0d0; name provisional",
   "source": "SendFile.claims.json"
  },
- "?Set_Required_CD@@YIXH@Z": {
-  "address": "0x46e0d0",
-  "evidence": "function_start",
-  "note": "fastcall(int): RequiredCD = -2, or the argument unless byte 0x838b70 is 1; name provisional",
-  "source": "SendFile.claims.json"
- },
  "?SessionScenarios@@3V?$DynamicVectorClass@PAVMultiMission@@@@A": {
   "address": "0xa25c08",
   "evidence": "data",
@@ -7071,12 +6677,6 @@
   "note": "",
   "source": "WDTSel.claims.json"
  },
- "?Add_Dirty@MSEngine@@QAEXABURectangleStruct@@@Z": {
-  "address": "0x5afcf0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
  "?Create@State@WorldDominationTour@@SI?AV?$rc_ptr@VState@WorldDominationTour@@@@XZ": {
   "address": "0x725350",
   "evidence": "function_start",
@@ -7155,12 +6755,6 @@
   "note": "",
   "source": "WDTSel.claims.json"
  },
- "?Territory_At@Map@WorldDominationTour@@QAEHABUPoint2D@@@Z": {
-  "address": "0x71f220",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
  "?Press_Back@Map@WorldDominationTour@@QAEXAAVMSEngine@@_N@Z": {
   "address": "0x71f290",
   "evidence": "function_start",
@@ -7171,12 +6765,6 @@
   "address": "0x71f2e0",
   "evidence": "function_start",
   "note": "+0x68",
-  "source": "WDTSel.claims.json"
- },
- "?Is_Over_Back@Map@WorldDominationTour@@QAE_NABUPoint2D@@@Z": {
-  "address": "0x71f330",
-  "evidence": "function_start",
-  "note": "",
   "source": "WDTSel.claims.json"
  },
  "?Conflict_Territory@@YI?AV?$rc_ptr@VWDTTerritory@@@@H@Z": {
@@ -7250,12 +6838,6 @@
   "note": "GaugeClass vtable slot 31",
   "source": "SLIDER.claims.json"
  },
- "?Draw_Box@@YIXABURectangleStruct@@H_N@Z": {
-  "address": "0x4971b0",
-  "evidence": "function_start",
-  "note": "fastcall rect/style/filled box drawer (name provisional)",
-  "source": "SLIDER.claims.json"
- },
  "?Draw_Me@ControlClass@@UAEHH@Z": {
   "address": "0x483310",
   "evidence": "function_start",
@@ -7303,12 +6885,6 @@
   "evidence": "data",
   "note": "gadget that holds the sticky mouse capture (name provisional)",
   "source": "GAUGE.claims.json"
- },
- "??AMouseClass@@QAEAAUCellClass@@ABUCoordStruct@@@Z": {
-  "address": "0x545490",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
  },
  "??_C@_05DNFN@View2?$AA@": {
   "address": "0x7c8380",
@@ -8402,12 +7978,6 @@
   "note": "",
   "source": "COMMANDS.claims.json"
  },
- "?Func_4992B0@MouseClass@@QAE?AUCellStruct@@AAVObject_A28E20@@@Z": {
-  "address": "0x4992b0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
  "?Func_4EEBF0@HouseClass@@QBEPAVUnitTypeClass@@AAUTypeListStruct@@@Z": {
   "address": "0x4eebf0",
   "evidence": "function_start",
@@ -8417,12 +7987,6 @@
  "?GamePalette@@3VPaletteClass@@A": {
   "address": "0x820150",
   "evidence": "data",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
- "?Get_Height@MouseClass@@QAEHABUCoordStruct@@@Z": {
-  "address": "0x557070",
-  "evidence": "function_start",
   "note": "",
   "source": "COMMANDS.claims.json"
  },
@@ -8444,44 +8008,14 @@
   "note": "",
   "source": "COMMANDS.claims.json"
  },
- "?Next_Object@MouseClass@@QAEPAVObjectClass@@PAV2@@Z": {
-  "address": "0x49a3b0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
  "?Object_A28E20_Instance@@3VObject_A28E20@@A": {
   "address": "0xa28e20",
   "evidence": "data",
   "note": "",
   "source": "COMMANDS.claims.json"
  },
- "?Page@MouseClass@@QAEX_NH@Z": {
-  "address": "0x672650",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
  "?Pixel_To_Cell@TacticalClass@@QBE?AUCellStruct@@ABUPoint2D@@@Z": {
   "address": "0x69c210",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
- "?Prev_Object@MouseClass@@QAEPAVObjectClass@@PAV2@@Z": {
-  "address": "0x49a450",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
- "?RadarEventCell@@3UCellStruct@@A": {
-  "address": "0xa9e2e0",
-  "evidence": "data",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
- "?Scroll@MouseClass@@QAEX_NH@Z": {
-  "address": "0x672590",
   "evidence": "function_start",
   "note": "",
   "source": "COMMANDS.claims.json"
@@ -8876,18 +8410,6 @@
   "note": "provisional name; start after padding, missed by function_map (0x268b40 ends at 0x268ba7)",
   "source": "Multiplayer.claims.json"
  },
- "?Get_Start_Cells@@YI?AV?$DynamicVectorClass@VCell@@@@_N@Z": {
-  "address": "0x656fd0",
-  "evidence": "function_start",
-  "note": "name as in MPCoop.cpp",
-  "source": "Multiplayer.claims.json"
- },
- "?Place_Near@@YIHPAVTechnoClass@@ABUCellStruct@@H@Z": {
-  "address": "0x657b30",
-  "evidence": "function_start",
-  "note": "provisional name",
-  "source": "Multiplayer.claims.json"
- },
  "?Pick_Unit@HouseClass@@QBEPAVUnitTypeClass@@ABV?$DynamicVectorClass@PAVUnitTypeClass@@@@@Z": {
   "address": "0x4eebf0",
   "evidence": "function_start",
@@ -9160,12 +8682,6 @@
   "note": "relocation target in MPCooperative::Slot28 (slot 28, alliances)",
   "source": "MPCoop.claims.json"
  },
- "?Message_Color@@YIHXZ": {
-  "address": "0x4ceba0",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot34 (slot 34, end of mission)",
-  "source": "MPCoop.claims.json"
- },
  "?Save@CoopCampaignClass@@QAE_NXZ": {
   "address": "0x48ee20",
   "evidence": "function_start",
@@ -9370,12 +8886,6 @@
   "note": "enables WM_CHAR text input; meaning provisional",
   "source": "TU_5301B0.claims.json"
  },
- "??0SmudgeClass@@QAE@PBVSmudgeTypeClass@@ABUCoordStruct@@H@Z": {
-  "address": "0x67ccf0",
-  "evidence": "function_start",
-  "note": "SmudgeClass ctor, object size 0x9c",
-  "source": "TU_67D300.claims.json"
- },
  "?Retrieve@MFCD@@SIPAXPBD@Z": {
   "address": "0x5924c0",
   "evidence": "function_start",
@@ -9472,18 +8982,6 @@
   "note": "GadgetClass vtable slot 27 (GADGET.CPP)",
   "source": "CONTROL.claims.json"
  },
- "?SurfaceRect@@3URectangleStruct@@A": {
-  "address": "0x821980",
-  "evidence": "data",
-  "note": "RectangleStruct at 0x821980 whose Width/Height are Egos.CPP's DSurfaceWidth/Height (0x821988/0x82198c); name provisional",
-  "source": "SHAPEBTN.claims.json"
- },
- "?Simple_Text_Print@@YI?AUPoint2D@@PBGPAVSurface@@ABURectangleStruct@@ABU1@PAVColorScheme@@IHH@Z": {
-  "address": "0x497770",
-  "evidence": "function_start",
-  "note": "fastcall text printer, ret 0x1c, Point2D through a hidden pointer (name provisional)",
-  "source": "TXTBUTTN.claims.json"
- },
  "?Focused@GadgetClass@@2PAV1@A": {
   "address": "0x84e328",
   "evidence": "data",
@@ -9501,12 +8999,6 @@
   "evidence": "data",
   "note": "own static, .bss 0x84e32c (name provisional)",
   "source": "GADGET.claims.json"
- },
- "??0TerrainClass@@QAE@PBVTerrainTypeClass@@ABUCellStruct@@@Z": {
-  "address": "0x6d8690",
-  "evidence": "function_start",
-  "note": "TerrainClass ctor, object size 0xc8",
-  "source": "TU_6D9E50.claims.json"
  },
  "?Get_Foundation@CCINIClass@@QBEHPBD0H@Z": {
   "address": "0x469e80",
@@ -9576,12 +9068,6 @@
   "address": "0x76e8a6",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Coords@LightningStormClass@@2UCellStruct@@A": {
-  "address": "0xa394b8",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
  },
  "?CloudsManifesting@LightningStormClass@@2V?$DynamicVectorClass@PBVAnimClass@@@@A": {
   "address": "0xa39548",
@@ -9655,12 +9141,6 @@
   "note": "bound from matched function relocation",
   "source": "Ion.claims.json"
  },
- "?In_Radar@MapClass@@QBE_NABUCellStruct@@@Z": {
-  "address": "0x547f40",
-  "evidence": "function_start",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
  "?Converts@@3V?$DynamicVectorClass@PAVConvertClass@@@@A": {
   "address": "0x81a6d8",
   "evidence": "data",
@@ -9684,64 +9164,6 @@
   "evidence": "function_start",
   "note": "Scen->RandomNumber() (unmatched callers only)",
   "source": "Ion.claims.json"
- },
- "?Pixel_To_Lepton@@YIHH@Z": {
-  "address": "0x697ff0",
-  "evidence": "function_start",
-  "note": "name provisional (from disassembly of unmatched callers)",
-  "source": "Ion.claims.json"
- },
- "?Damage_Area@@YIXABUCoordStruct@@HPAVObjectClass@@PAVWarheadTypeClass@@_N@Z": {
-  "address": "0x47dec0",
-  "evidence": "function_start",
-  "note": "name provisional (from disassembly of unmatched callers)",
-  "source": "Ion.claims.json"
- },
- "?Func_47F220@@YIXHPAVWarheadTypeClass@@UCoordStruct@@HH@Z": {
-  "address": "0x47f220",
-  "evidence": "function_start",
-  "note": "meaning unknown (from disassembly of unmatched callers)",
-  "source": "Ion.claims.json"
- },
- "?Func_47F8E0@@YIHUCoordStruct@@@Z": {
-  "address": "0x47f8e0",
-  "evidence": "function_start",
-  "note": "meaning unknown (from disassembly of unmatched callers)",
-  "source": "Ion.claims.json"
- },
- "?Combat_Anim@@YIPAVAnimTypeClass@@HPAVWarheadTypeClass@@HABUCoordStruct@@@Z": {
-  "address": "0x47f0f0",
-  "evidence": "function_start",
-  "note": "name provisional (from disassembly of unmatched callers)",
-  "source": "Ion.claims.json"
- },
- "?Sound_Effect@@YIXHABUCoordStruct@@H@Z": {
-  "address": "0x708a20",
-  "evidence": "function_start",
-  "note": "name provisional (from disassembly of unmatched callers)",
-  "source": "Ion.claims.json"
- },
- "?Cell_Object@CellClass@@QBEPAVObjectClass@@ABUPoint2D@@_NH@Z": {
-  "address": "0x471260",
-  "evidence": "function_start",
-  "note": "signature provisional (from disassembly of unmatched callers)",
-  "source": "Ion.claims.json"
- },
- "?Cell_Coord@CellClass@@QBE?AUCoordStruct@@XZ": {
-  "address": "0x475960",
-  "evidence": "function_start",
-  "note": " (from disassembly of unmatched callers)",
-  "source": "Ion.claims.json"
- },
- "?Strike@LightningStormClass@@SIXUCoordStruct@@@Z": {
-  "address": "0x51f390",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Manifest_Cloud@LightningStormClass@@SIXUCellStruct@@@Z": {
-  "address": "0x51f1d0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "_vswprintf": {
   "address": "0x76f398",
@@ -21156,12 +20578,6 @@
   "note": "bool; set by IPX Message_Handler on a CRC failure (0x756a86/0x756a92)",
   "source": "w51_wspipx.claims.json"
  },
- "?Draw_Score_Screen@@YIXPAVSurface@@ABURectangleStruct@@@Z": {
-  "address": "0x6e8be0",
-  "evidence": "function_start",
-  "note": "same function as m85 txtlabel2.cpp ?Draw_Score_Screen@@YIXPAVSurface@@ABV?$TRect@H@@@Z (src/ra2 rectangle type)",
-  "source": "w53_TU_68FB10.claims.json"
- },
  "?STL_Score_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z": {
   "address": "0x68fe70",
   "evidence": "aligned_start",
@@ -23201,12 +22617,6 @@
   "note": "(link2 2026-11-30: name of ??4WideStringClass@@QAEAAV0@PBG@Z)",
   "source": "WDTTerr.claims.json"
  },
- "?Get_Point@INIClass@@QBE?AUPoint2D@@ABVWstring@@0ABU2@@Z": {
-  "address": "0x50ec50",
-  "evidence": "function_start",
-  "note": "class and name provisional (link2 2026-11-30: name of ?Get_Point@INIClass@@QBE?AUPoint2D@@ABVCharStringClass@@0ABU2@@Z)",
-  "source": "WDTTerr.claims.json"
- },
  "??0MSOverlayAnim@@QAE@ABVWstring@@HHPAXHPAV?$DynamicVectorClass@PAVMSAnim@@@@_NH3@Z": {
   "address": "0x5a9f50",
   "evidence": "function_start",
@@ -23270,12 +22680,6 @@
   "address": "0x71aaa0",
   "evidence": "function_start",
   "note": "(link2 2026-11-30: name of ?Create@Campaign@WorldDominationTour@@SI?AV?$rc_ptr@VCampaign@WorldDominationTour@@@@ABVCharStringClass@@ABV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@Z)",
-  "source": "WorldDom.claims.json"
- },
- "?Load@GraphicMenu@@SIPAV1@ABVWstring@@0@Z": {
-  "address": "0x4dd8f0",
-  "evidence": "function_start",
-  "note": "(link2 2026-11-30: name of ?Load@GraphicMenu@@SIPAV1@ABVCharStringClass@@0@Z)",
   "source": "WorldDom.claims.json"
  },
  "_?$S40@?1??Side_Code@WorldDominationTour@@YIABVWstring@@H@Z@4EA": {
@@ -23450,12 +22854,6 @@
   "address": "0x5a9990",
   "evidence": "function_start",
   "note": "size 0x48 (link2 2026-11-30: name of ??0MSFadeAnim@@QAE@ABVCharStringClass@@HHPAVMSPalette@@HHPAV?$DynamicVectorClass@PAVMSAnim@@@@@Z)",
-  "source": "WDTSel.claims.json"
- },
- "??0MSBitPrintAnim@@QAE@ABVWideWstring@@ABURectangleStruct@@_N@Z": {
-  "address": "0x5ab060",
-  "evidence": "function_start",
-  "note": "vptr 0x791e00, size 0x34 (link2 2026-11-30: name of ??0MSBitPrintAnim@@QAE@ABVWideStringClass@@ABURectangleStruct@@_N@Z)",
   "source": "WDTSel.claims.json"
  },
  "??0MSSfxEntry@@QAE@ABVWstring@@0@Z": {
@@ -23646,35 +23044,11 @@
   "evidence": "data",
   "note": "retail storage; defined in src/m85/src/_script.cpp by retail data order (end phase step 2, agent data2 2026-11-30)"
  },
- "?Coord_To_Pixel@Tactical@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z": {
-  "address": "0x698010",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Coord_To_Pixel@TacticalClass@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z; provisional",
-  "source": "Beacon.claims.json"
- },
  "?Unselect_All@Tactical@@QAEXXZ": {
   "address": "0x6a0380",
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ?Unselect_All@TacticalClass@@QAEXXZ; ",
   "source": "UICmnds.claims.json"
- },
- "?Set_Tactical_Position@Tactical@@QAEXABUCoordStruct@@@Z": {
-  "address": "0x69bcf0",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Set_Tactical_Position@TacticalClass@@QAEXABUCoordStruct@@@Z; ",
-  "source": "COMMANDS.claims.json"
- },
- "?Get_Tactical_Position@Tactical@@QBE?AUPoint2D@@XZ": {
-  "address": "0x69be10",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Get_Tactical_Position@TacticalClass@@QBE?AUPoint2D@@XZ; ",
-  "source": "COMMANDS.claims.json"
- },
- "?Pixel_To_Cell@Tactical@@QBE?AUCellStruct@@ABUPoint2D@@@Z": {
-  "address": "0x69c210",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Pixel_To_Cell@TacticalClass@@QBE?AUCellStruct@@ABUPoint2D@@@Z; ",
-  "source": "COMMANDS.claims.json"
  },
  "?PlayGlobal@VocClass@@SIPAXHMHPAUAudioController@@@Z": {
   "address": "0x708970",
@@ -23711,12 +23085,6 @@
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ?Score_Screen_End@@YIXXZ; counterpart of 0x6e7a20 (clears flag 0xaa8c04); name provisional",
   "source": "MPScore.claims.json"
- },
- "?Place@BeaconManagerClass@@QAEXHUCoordStruct@@H@Z": {
-  "address": "0x42e340",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Func_42E340@Object_836C18@@QAEXHUCoordStruct@@H@Z; ",
-  "source": "Conquer.claims.json"
  },
  "?Delete@BeaconManagerClass@@QAEXHH@Z": {
   "address": "0x42e940",
@@ -24634,12 +24002,6 @@
   "note": "data3 type/name unification: same target as ?Get_Async_Key_State@@YIFH@Z; provisional; fastcall, returns short",
   "source": "TU_5301B0.claims.json"
  },
- "?Set_Progress_Percent@ProgressScreenClass@@QAEXHNUPoint2DStruct@@@Z": {
-  "address": "0x617d70",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Func_617D70@Object_A5E540@@QAEXHNUPoint2DStruct@@@Z; thiscall(int, double, 8-byte struct by value), ret 0x14",
-  "source": "Conquer.claims.json"
- },
  "?Next@SchemeListIterator@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@XZ": {
   "address": "0x5fb220",
   "evidence": "function_start",
@@ -24728,18 +24090,6 @@
   "address": "0x616ae0",
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ?Func_616AE0@Object_A5E540@@QAEXPBDHH@Z; thiscall(\"PROGBARM.SHP\", 0, 0), ret 0xc",
-  "source": "SendFile.claims.json"
- },
- "?Func_616B40@ProgressScreenClass@@QAEXUPoint2DStruct@@PBGHH@Z": {
-  "address": "0x616b40",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Func_616B40@Object_A5E540@@QAEXUPoint2DStruct@@PBGHH@Z; thiscall(Point2DStruct(-1,-1), text, 0, 1), ret 0x14",
-  "source": "SendFile.claims.json"
- },
- "?Display_Progress@ProgressScreenClass@@QAEXUPoint2DStruct@@@Z": {
-  "address": "0x617be0",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Func_617BE0@Object_A5E540@@QAEXUPoint2DStruct@@@Z; thiscall(Point2DStruct(-1,-1)), ret 8",
   "source": "SendFile.claims.json"
  },
  "?End@AudioController@@QAEXXZ": {
@@ -25183,5 +24533,715 @@
   "evidence": "data",
   "note": "data4: static key renamed with GAMECONST.H (EmptyCell/EmptyCoord -> CELL_NONE/COORD_NONE); add only if the checker binds static names; ",
   "source": "NullMgr.claims.json"
+ },
+ "?Draw_Radar@BeaconClass@@QAEXPAVSurface@@V?$TRect@H@@_N@Z": {
+  "address": "0x42de20",
+  "evidence": "aligned_start",
+  "note": "link5 struct type unification: same target as ?Draw_Radar@BeaconClass@@QAEXPAVSurface@@URectangleStruct@@_N@Z; BeaconClass::Draw_Radar (bytes still open)"
+ },
+ "?Coord_To_Pixel@Tactical@@QAE_NABUCoordStruct@@AAVPoint2D@@@Z": {
+  "address": "0x698010",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Coord_To_Pixel@Tactical@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z; data3 type/name unification: same target as ?Coord_To_Pixel@TacticalClass@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z; provisional",
+  "source": "Beacon.claims.json"
+ },
+ "?CC_Draw_Shape@@YIXPAVSurface@@PAVConvertClass@@PBXHPBVPoint2D@@PBV?$TRect@H@@HHHHHHHV3@@Z": {
+  "address": "0x49ebd0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?CC_Draw_Shape@@YIXPAVSurface@@PAVConvertClass@@PBXHPBUPoint2D@@PBURectangleStruct@@HHHHHHHU3@@Z; fastcall, ret 0x34; trailing argument types provisional",
+  "source": "Power.claims.json"
+ },
+ "?Intersect@@YI?BV?$TRect@H@@ABV1@0PAH1@Z": {
+  "address": "0x41fdf0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Intersect@@YI?AURectangleStruct@@ABU1@0PAH1@Z; fastcall rectangle intersection, result via ecx, (rect1 in edx, rect2, int *x, int *y); callers use an inline 2-argument wrapper",
+  "source": "XSURFACE.claims.json"
+ },
+ "?Coord_To_Radar@MouseClass@@QAE?AVPoint2D@@ABUCoordStruct@@_N@Z": {
+  "address": "0x629220",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Coord_To_Radar@MouseClass@@QAE?AUPoint2D@@ABUCoordStruct@@_N@Z; provisional",
+  "source": "Beacon.claims.json"
+ },
+ "?Radar_Pixel@MouseClass@@QAEXABVPoint2D@@@Z": {
+  "address": "0x629ca0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Radar_Pixel@MouseClass@@QAEXABUPoint2D@@@Z; provisional",
+  "source": "Beacon.claims.json"
+ },
+ "??H?$TPoint2D@H@@QBE?BV0@ABV0@@Z": {
+  "address": "0x435400",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ??HTPoint2D@@QBE?AU0@ABU0@@Z; TPoint2D::operator+",
+  "source": "XSURFACE.claims.json"
+ },
+ "??0?$TRect@H@@QAE@ABV?$TPoint2D@H@@HH@Z": {
+  "address": "0x453ab0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ??0RectangleStruct@@QAE@ABUPoint2D@@HH@Z; out-of-line RectangleStruct(point, w, h) constructor",
+  "source": "XSURFACE.claims.json"
+ },
+ "?Blit_Surface@@YIXPAVSurface@@PAVConvertClass@@0ABV?$TRect@H@@ABVPoint2D@@2HHHHHH@Z": {
+  "address": "0x49f0c0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Blit_Surface@@YIXPAVSurface@@PAVConvertClass@@0ABURectangleStruct@@ABUPoint2D@@2HHHHHH@Z; Blit_Surface (fastcall, ret 0x28)",
+  "source": "Dropship.claims.json"
+ },
+ "?Fancy_Text_Print@@YA?AVPoint2D@@PBGPAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@IHZZ": {
+  "address": "0x497920",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Fancy_Text_Print@@YA?AUPoint2D@@PBGPAVSurface@@ABURectangleStruct@@ABU1@PAVColorScheme@@IHZZ; cdecl; Egos.CPP declares it with char const * text, here wchar_t const * (Fetch_String result)",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Print_Wide_Text@@YIHIHAAV?$TRect@H@@PBGHHHPAVSurface@@H@Z": {
+  "address": "0x5f5e90",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Print_Wide_Text@@YIHIHAAURectangleStruct@@PBGHHHPAVSurface@@H@Z; fastcall, 7 stack args (ret 0x1c); name provisional",
+  "source": "Egos.claims.json"
+ },
+ "?Fancy_Text_Print@@YA?AVPoint2D@@PBDPAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@IHZZ": {
+  "address": "0x497920",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Fancy_Text_Print@@YA?AUPoint2D@@PBDPAVSurface@@ABURectangleStruct@@ABU1@PAVColorScheme@@IHZZ; cdecl variadic, hidden return pointer; name provisional",
+  "source": "Egos.claims.json"
+ },
+ "?Draw_Box@@YIXABV?$TRect@H@@H_N@Z": {
+  "address": "0x4971b0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Draw_Box@@YIXABURectangleStruct@@H_N@Z; fastcall rect/style/filled box drawer (name provisional)",
+  "source": "SLIDER.claims.json"
+ },
+ "?Get_Tactical_Position@Tactical@@QBE?AVPoint2D@@XZ": {
+  "address": "0x69be10",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Get_Tactical_Position@Tactical@@QBE?AUPoint2D@@XZ; data3 type/name unification: same target as ?Get_Tactical_Position@TacticalClass@@QBE?AUPoint2D@@XZ; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Pixel_To_Cell@Tactical@@QBE?AUCellStruct@@ABVPoint2D@@@Z": {
+  "address": "0x69c210",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Pixel_To_Cell@Tactical@@QBE?AUCellStruct@@ABUPoint2D@@@Z; data3 type/name unification: same target as ?Pixel_To_Cell@TacticalClass@@QBE?AUCellStruct@@ABUPoint2D@@@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Cell_Object@CellClass@@QBEPAVObjectClass@@ABVPoint2D@@_NH@Z": {
+  "address": "0x471260",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Cell_Object@CellClass@@QBEPAVObjectClass@@ABUPoint2D@@_NH@Z; signature provisional (from disassembly of unmatched callers)",
+  "source": "Ion.claims.json"
+ },
+ "?Inflate_Rect@@YIXAAV?$TRect@H@@H@Z": {
+  "address": "0x6e6be0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Inflate_Rect@@YIXAAURectangleStruct@@H@Z; X,Y += n; W,H -= 2n",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Draw_Score_Frame@@YIXAAV?$TRect@H@@PAVSurface@@HH@Z": {
+  "address": "0x5f6840",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Draw_Score_Frame@@YIXAAURectangleStruct@@PAVSurface@@HH@Z; fastcall 4 args, ret 8; name provisional",
+  "source": "MPScore.claims.json"
+ },
+ "?Print_Text@@YIHPAVSurface@@PBGAAV?$TRect@H@@PAVBitFont@@HHHHHH@Z": {
+  "address": "0x5f5d00",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Print_Text@@YIHPAVSurface@@PBGAAURectangleStruct@@PAVBitFont@@HHHHHH@Z; fastcall, ret 0x20; parameter names provisional",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Rect_XY@@YI?AVPoint2D@@ABV?$TRect@H@@@Z": {
+  "address": "0x6e6bc0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Rect_XY@@YI?AUPoint2D@@ABURectangleStruct@@@Z; fastcall, hidden return pointer in ecx",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Clear_Surface_Rect@@YIXPAVSurface@@AAV?$TRect@H@@@Z": {
+  "address": "0x6e8cc0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Clear_Surface_Rect@@YIXPAVSurface@@AAURectangleStruct@@@Z; fastcall (surface, rect&); name provisional",
+  "source": "MPScore.claims.json"
+ },
+ "?Adjust_Rect@@YIXAAV?$TRect@H@@HH@Z": {
+  "address": "0x6e6c10",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Adjust_Rect@@YIXAAURectangleStruct@@HH@Z; fastcall: X+=dx, Y+=dy, W-=2dx, H-=2dy, ret 4; name provisional",
+  "source": "MPScore.claims.json"
+ },
+ "?AI@RadarClass@@UAEXAAHABVPoint2D@@@Z": {
+  "address": "0x627350",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?AI@RadarClass@@UAEXAAHABUPoint2D@@@Z; slot 10, ret 8; parameter types provisional",
+  "source": "Power.claims.json"
+ },
+ "?SurfaceRect@@3V?$TRect@H@@A": {
+  "address": "0x821980",
+  "evidence": "data",
+  "note": "link5 struct type unification: same target as ?SurfaceRect@@3URectangleStruct@@A; RectangleStruct at 0x821980 whose Width/Height are Egos.CPP's DSurfaceWidth/Height (0x821988/0x82198c); name provisional",
+  "source": "SHAPEBTN.claims.json"
+ },
+ "?Simple_Text_Print@@YI?AVPoint2D@@PBGPAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@IHH@Z": {
+  "address": "0x497770",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Simple_Text_Print@@YI?AUPoint2D@@PBGPAVSurface@@ABURectangleStruct@@ABU1@PAVColorScheme@@IHH@Z; fastcall text printer, ret 0x1c, Point2D through a hidden pointer (name provisional)",
+  "source": "TXTBUTTN.claims.json"
+ },
+ "??0MSBitPrintAnim@@QAE@ABVWideWstring@@ABV?$TRect@H@@_N@Z": {
+  "address": "0x5ab060",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ??0MSBitPrintAnim@@QAE@ABVWideWstring@@ABURectangleStruct@@_N@Z; vptr 0x791e00, size 0x34 (link2 2026-11-30: name of ??0MSBitPrintAnim@@QAE@ABVWideStringClass@@ABURectangleStruct@@_N@Z)",
+  "source": "WDTSel.claims.json"
+ },
+ "?Is_Over_Back@Map@WorldDominationTour@@QAE_NABVPoint2D@@@Z": {
+  "address": "0x71f330",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Is_Over_Back@Map@WorldDominationTour@@QAE_NABUPoint2D@@@Z; ",
+  "source": "WDTSel.claims.json"
+ },
+ "?Territory_At@Map@WorldDominationTour@@QAEHABVPoint2D@@@Z": {
+  "address": "0x71f220",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Territory_At@Map@WorldDominationTour@@QAEHABUPoint2D@@@Z; ",
+  "source": "WDTSel.claims.json"
+ },
+ "?Add_Dirty@MSEngine@@QAEXABV?$TRect@H@@@Z": {
+  "address": "0x5afcf0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Add_Dirty@MSEngine@@QAEXABURectangleStruct@@@Z; ",
+  "source": "WDTSel.claims.json"
+ },
+ "?Draw_Score_Screen@@YIXPAVSurface@@ABV?$TRect@H@@@Z": {
+  "address": "0x6e8be0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Draw_Score_Screen@@YIXPAVSurface@@ABURectangleStruct@@@Z; same function as m85 txtlabel2.cpp ?Draw_Score_Screen@@YIXPAVSurface@@ABV?$TRect@H@@@Z (src/ra2 rectangle type)",
+  "source": "w53_TU_68FB10.claims.json"
+ },
+ "?Draw_Line@XSurface@@UAE_NAAVPoint2D@@0I@Z": {
+  "address": "0x75f290",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Draw_Line@XSurface@@UAE_NAAUPoint2D@@0I@Z; XSurface vtable slot 12 (3 args, ret 0xc)",
+  "source": "TU_410A40.claims.json"
+ },
+ "?Draw_Line@XSurface@@UAE_NAAV?$TRect@H@@AAVPoint2D@@1I@Z": {
+  "address": "0x75f2c0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Draw_Line@XSurface@@UAE_NAAURectangleStruct@@AAUPoint2D@@1I@Z; XSurface vtable slot 11 (4 args)",
+  "source": "TU_410A40.claims.json"
+ },
+ "?Get_Pixel@XSurface@@UAEIAAVPoint2D@@@Z": {
+  "address": "0x75fb10",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Get_Pixel@XSurface@@UAEIAAUPoint2D@@@Z; XSurface vtable slot 10",
+  "source": "TU_410A40.claims.json"
+ },
+ "?Put_Pixel@XSurface@@UAE_NAAVPoint2D@@I@Z": {
+  "address": "0x75fb60",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Put_Pixel@XSurface@@UAE_NAAUPoint2D@@I@Z; XSurface vtable slot 9",
+  "source": "TU_410A40.claims.json"
+ },
+ "?Fill_Rect@XSurface@@UAE_NAAV?$TRect@H@@I@Z": {
+  "address": "0x75fcd0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Fill_Rect@XSurface@@UAE_NAAURectangleStruct@@I@Z; XSurface vtable slot 5 (area, color; ret 8; calls Get_Rect then slot 4)",
+  "source": "TU_410A40.claims.json"
+ },
+ "?Fill_Rect@XSurface@@UAE_NAAV?$TRect@H@@0I@Z": {
+  "address": "0x75fd00",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Fill_Rect@XSurface@@UAE_NAAURectangleStruct@@0I@Z; XSurface vtable slot 4 (area, cliprect, color; ret 0xc)",
+  "source": "TU_410A40.claims.json"
+ },
+ "?Fill_Rect_Trans@XSurface@@UAE_NAAV?$TRect@H@@II@Z": {
+  "address": "0x75fff0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Fill_Rect_Trans@XSurface@@UAE_NAAURectangleStruct@@II@Z; XSurface vtable slot 7",
+  "source": "TU_410A40.claims.json"
+ },
+ "?Copy_From@XSurface@@UAE_NAAV?$TRect@H@@AAVSurface@@0_N2@Z": {
+  "address": "0x760840",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Copy_From@XSurface@@UAE_NAAURectangleStruct@@AAVSurface@@0_N2@Z; XSurface vtable slot 2 (5 args, ret 0x14)",
+  "source": "TU_410A40.claims.json"
+ },
+ "?Copy_From@XSurface@@UAE_NAAV?$TRect@H@@0AAVSurface@@00_N2@Z": {
+  "address": "0x7609a0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Copy_From@XSurface@@UAE_NAAURectangleStruct@@0AAVSurface@@00_N2@Z; XSurface vtable slot 3 (7 args, ret 0x1c)",
+  "source": "TU_410A40.claims.json"
+ },
+ "?Lock_Surfaces@@YI_NAAVSurface@@ABV?$TRect@H@@AAV2@012AA_NAAPAX4@Z": {
+  "address": "0x760cf0",
+  "evidence": "aligned_start",
+  "note": "link5 struct type unification: same target as ?Lock_Surfaces@@YI_NAAVSurface@@ABURectangleStruct@@AAU2@012AA_NAAPAX4@Z; XSurface TU Lock_Surfaces 9-argument overload (bytes still open)"
+ },
+ "?Top_Left@?$TRect@H@@QBE?AV?$TPoint2D@H@@XZ": {
+  "address": "0x435420",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Top_Left@RectangleStruct@@QBE?AUTPoint2D@@XZ; out-of-line; returns TPoint2D, not Point2D",
+  "source": "XSURFACE.claims.json"
+ },
+ "?Blit_Surface@@YI_NAAVSurface@@ABV?$TRect@H@@01ABVBlitter@@HHHH@Z": {
+  "address": "0x4349a0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Blit_Surface@@YI_NAAVSurface@@ABURectangleStruct@@01ABVBlitter@@HHHH@Z; fastcall blit through a Blitter; trailing arguments 0, 3, 1000, 0",
+  "source": "XSURFACE.claims.json"
+ },
+ "?Radar_Event@@YIXHVCell@@@Z": {
+  "address": "0x632b40",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Radar_Event@@YIXHUCellStruct@@@Z; fastcall(type=1, cell); provisional",
+  "source": "Beacon.claims.json"
+ },
+ "?Func_4992B0@MouseClass@@QAE?AVCell@@AAVObject_A28E20@@@Z": {
+  "address": "0x4992b0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Func_4992B0@MouseClass@@QAE?AUCellStruct@@AAVObject_A28E20@@@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?RadarEventCell@@3VCell@@A": {
+  "address": "0xa9e2e0",
+  "evidence": "data",
+  "note": "link5 struct type unification: same target as ?RadarEventCell@@3UCellStruct@@A; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Pixel_To_Cell@Tactical@@QBE?AVCell@@ABVPoint2D@@@Z": {
+  "address": "0x69c210",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Pixel_To_Cell@Tactical@@QBE?AUCellStruct@@ABVPoint2D@@@Z; link5 struct type unification: same target as ?Pixel_To_Cell@Tactical@@QBE?AUCellStruct@@ABUPoint2D@@@Z; data3 type/name unification: same target as ?Pixel_To_Cell@TacticalClass@@QBE?AUCellStruct@@ABUPoint2D@@@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Manifest_Cloud@LightningStormClass@@SIXVCell@@@Z": {
+  "address": "0x51f1d0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Manifest_Cloud@LightningStormClass@@SIXUCellStruct@@@Z; auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Coords@LightningStormClass@@2VCell@@A": {
+  "address": "0xa394b8",
+  "evidence": "data",
+  "note": "link5 struct type unification: same target as ?Coords@LightningStormClass@@2UCellStruct@@A; bound from matched function relocation",
+  "source": "Ion.claims.json"
+ },
+ "??AMapClass@@QAEAAVCellClass@@ABVCell@@@Z": {
+  "address": "0x545500",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ??AMapClass@@QAEAAVCellClass@@ABUCellStruct@@@Z; thiscall on Map, CellStruct const &, returns CellClass &",
+  "source": "Event.claims.json"
+ },
+ "?Place_Near@@YIHPAVTechnoClass@@ABVCell@@H@Z": {
+  "address": "0x657b30",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Place_Near@@YIHPAVTechnoClass@@ABUCellStruct@@H@Z; provisional name",
+  "source": "Multiplayer.claims.json"
+ },
+ "?Get_Point@INIClass@@QBE?AVPoint2D@@ABVWstring@@0ABV2@@Z": {
+  "address": "0x50ec50",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Get_Point@INIClass@@QBE?AUPoint2D@@ABVWstring@@0ABU2@@Z; class and name provisional (link2 2026-11-30: name of ?Get_Point@INIClass@@QBE?AUPoint2D@@ABVCharStringClass@@0ABU2@@Z)",
+  "source": "WDTTerr.claims.json"
+ },
+ "??0TerrainClass@@QAE@PBVTerrainTypeClass@@ABVCell@@@Z": {
+  "address": "0x6d8690",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ??0TerrainClass@@QAE@PBVTerrainTypeClass@@ABUCellStruct@@@Z; TerrainClass ctor, object size 0xc8",
+  "source": "TU_6D9E50.claims.json"
+ },
+ "?Place@BeaconManagerClass@@QAEXHVCoord@@H@Z": {
+  "address": "0x42e340",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Place@BeaconManagerClass@@QAEXHUCoordStruct@@H@Z; data3 type/name unification: same target as ?Func_42E340@Object_836C18@@QAEXHUCoordStruct@@H@Z; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Coord_To_Pixel@Tactical@@QAE_NABVCoord@@AAVPoint2D@@@Z": {
+  "address": "0x698010",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Coord_To_Pixel@Tactical@@QAE_NABUCoordStruct@@AAVPoint2D@@@Z; link5 struct type unification: same target as ?Coord_To_Pixel@Tactical@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z; data3 type/name unification: same target as ?Coord_To_Pixel@TacticalClass@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z; provisional",
+  "source": "Beacon.claims.json"
+ },
+ "?Coord_To_Radar@MouseClass@@QAE?AVPoint2D@@ABVCoord@@_N@Z": {
+  "address": "0x629220",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Coord_To_Radar@MouseClass@@QAE?AVPoint2D@@ABUCoordStruct@@_N@Z; link5 struct type unification: same target as ?Coord_To_Radar@MouseClass@@QAE?AUPoint2D@@ABUCoordStruct@@_N@Z; provisional",
+  "source": "Beacon.claims.json"
+ },
+ "?Set_Tactical_Position@Tactical@@QAEXABVCoord@@@Z": {
+  "address": "0x69bcf0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Set_Tactical_Position@Tactical@@QAEXABUCoordStruct@@@Z; data3 type/name unification: same target as ?Set_Tactical_Position@TacticalClass@@QAEXABUCoordStruct@@@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "??AMouseClass@@QAEAAUCellClass@@ABVCoord@@@Z": {
+  "address": "0x545490",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ??AMouseClass@@QAEAAUCellClass@@ABUCoordStruct@@@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Get_Height@MouseClass@@QAEHABVCoord@@@Z": {
+  "address": "0x557070",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Get_Height@MouseClass@@QAEHABUCoordStruct@@@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Strike@LightningStormClass@@SIXVCoord@@@Z": {
+  "address": "0x51f390",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Strike@LightningStormClass@@SIXUCoordStruct@@@Z; auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "??0AnimClass@@QAE@PAVAnimTypeClass@@ABVCoord@@HHHH@Z": {
+  "address": "0x420110",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ??0AnimClass@@QAE@PAVAnimTypeClass@@ABUCoordStruct@@HHHH@Z; AnimClass ctor (vtable 0x787084), operator new 0x1a8",
+  "source": "Super.claims.json"
+ },
+ "??AMapClass@@QAEAAVCellClass@@ABVCoord@@@Z": {
+  "address": "0x545490",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ??AMapClass@@QAEAAVCellClass@@ABUCoordStruct@@@Z; thiscall on Map, CoordStruct const &, returns CellClass &",
+  "source": "Event.claims.json"
+ },
+ "?Cell_Coord@CellClass@@QBE?AVCoord@@XZ": {
+  "address": "0x475960",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Cell_Coord@CellClass@@QBE?AUCoordStruct@@XZ;  (from disassembly of unmatched callers)",
+  "source": "Ion.claims.json"
+ },
+ "?Sound_Effect@@YIXHABVCoord@@H@Z": {
+  "address": "0x708a20",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Sound_Effect@@YIXHABUCoordStruct@@H@Z; name provisional (from disassembly of unmatched callers)",
+  "source": "Ion.claims.json"
+ },
+ "?Combat_Anim@@YIPAVAnimTypeClass@@HPAVWarheadTypeClass@@HABVCoord@@@Z": {
+  "address": "0x47f0f0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Combat_Anim@@YIPAVAnimTypeClass@@HPAVWarheadTypeClass@@HABUCoordStruct@@@Z; name provisional (from disassembly of unmatched callers)",
+  "source": "Ion.claims.json"
+ },
+ "?Func_47F8E0@@YIHVCoord@@@Z": {
+  "address": "0x47f8e0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Func_47F8E0@@YIHUCoordStruct@@@Z; meaning unknown (from disassembly of unmatched callers)",
+  "source": "Ion.claims.json"
+ },
+ "?Func_47F220@@YIXHPAVWarheadTypeClass@@VCoord@@HH@Z": {
+  "address": "0x47f220",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Func_47F220@@YIXHPAVWarheadTypeClass@@UCoordStruct@@HH@Z; meaning unknown (from disassembly of unmatched callers)",
+  "source": "Ion.claims.json"
+ },
+ "?Damage_Area@@YIXABVCoord@@HPAVObjectClass@@PAVWarheadTypeClass@@_N@Z": {
+  "address": "0x47dec0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Damage_Area@@YIXABUCoordStruct@@HPAVObjectClass@@PAVWarheadTypeClass@@_N@Z; name provisional (from disassembly of unmatched callers)",
+  "source": "Ion.claims.json"
+ },
+ "?Get_Cell_Height@MapClass@@QBEHABVCoord@@@Z": {
+  "address": "0x557070",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Get_Cell_Height@MapClass@@QBEHABUCoordStruct@@@Z; thiscall on Map, ret 4; name provisional",
+  "source": "Event.claims.json"
+ },
+ "??0SmudgeClass@@QAE@PBVSmudgeTypeClass@@ABVCoord@@H@Z": {
+  "address": "0x67ccf0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ??0SmudgeClass@@QAE@PBVSmudgeTypeClass@@ABUCoordStruct@@H@Z; SmudgeClass ctor, object size 0x9c",
+  "source": "TU_67D300.claims.json"
+ },
+ "?Set_Map_Dimensions@RadarClass@@UAEXABV?$TRect@H@@_NH1@Z": {
+  "address": "0x627980",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_28@RadarClass@@UAEXHHHH@Z; PowerClass vtable slot 28 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?Set_Local_Dimensions@RadarClass@@UAEXABV?$TRect@H@@@Z": {
+  "address": "0x627ec0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_29@RadarClass@@UAEXH@Z; PowerClass vtable slot 29 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?Map_Cell@RadarClass@@UAE_NABVCell@@PAVHouseClass@@@Z": {
+  "address": "0x627310",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_36@RadarClass@@UAEXHH@Z; PowerClass vtable slot 36 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?RevealFogShroud@RadarClass@@UAE_NABVCell@@PAVHouseClass@@_N@Z": {
+  "address": "0x627330",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_37@RadarClass@@UAEXHHH@Z; PowerClass vtable slot 37 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?Fog_Map_Cell@DisplayClass@@UAE_NABVCell@@PAVHouseClass@@@Z": {
+  "address": "0x499ed0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_38@DisplayClass@@UAEXHH@Z; PowerClass vtable slot 38 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?Shadow_Map_Cell@DisplayClass@@UAE_NABVCell@@PAVHouseClass@@@Z": {
+  "address": "0x49a150",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_39@DisplayClass@@UAEXHH@Z; PowerClass vtable slot 39 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?Set_View_Dimensions@DisplayClass@@UAEXABV?$TRect@H@@@Z": {
+  "address": "0x498a60",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_42@DisplayClass@@UAEXH@Z; PowerClass vtable slot 42 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?Mouse_Left_Press@DisplayClass@@MAEXABVPoint2D@@@Z": {
+  "address": "0x49c240",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_45@DisplayClass@@UAEXH@Z; PowerClass vtable slot 45 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?Mouse_Left_Held@DisplayClass@@MAEXABVPoint2D@@@Z": {
+  "address": "0x49c2b0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_47@DisplayClass@@UAEXH@Z; PowerClass vtable slot 47 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?Mouse_Right_Release@DisplayClass@@MAEXABVPoint2D@@@Z": {
+  "address": "0x49ad70",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_49@DisplayClass@@UAEXH@Z; PowerClass vtable slot 49 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?Click_Cell_Calc@RadarClass@@UBE?AVCell@@ABVPoint2D@@@Z": {
+  "address": "0x627260",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_51@RadarClass@@UAEXHH@Z; PowerClass vtable slot 51 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?Set_Tactical_Position@RadarClass@@UAEXABVCoord@@@Z": {
+  "address": "0x6279a0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Virtual_52@RadarClass@@UAEXH@Z; PowerClass vtable slot 52 (RTTI); placeholder name, argument count from ret N",
+  "source": "Power.claims.json"
+ },
+ "?DisposeOfArt@RadarClass@@UAEXXZ": {
+  "address": "0x6268a0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Free_Shapes@RadarClass@@UAEXXZ; slot 50 (frees two loaded buffers); name provisional",
+  "source": "Power.claims.json"
+ },
+ "?AI@RadarClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z": {
+  "address": "0x627350",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?AI@RadarClass@@UAEXAAHABVPoint2D@@@Z; link5 struct type unification: same target as ?AI@RadarClass@@UAEXAAHABUPoint2D@@@Z; slot 10, ret 8; parameter types provisional",
+  "source": "Power.claims.json"
+ },
+ "?Reposition_Sidebar@RadarClass@@UAEXXZ": {
+  "address": "0x627d50",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Set_Tool_Tips@RadarClass@@UAEXXZ; slot 34; name provisional",
+  "source": "Power.claims.json"
+ },
+ "?Get_Explosion_Z@@YIHVCoord@@@Z": {
+  "address": "0x47f8e0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Func_47F8E0@@YIHVCoord@@@Z; link5 struct type unification: same target as ?Func_47F8E0@@YIHUCoordStruct@@@Z; meaning unknown (from disassembly of unmatched callers)",
+  "source": "Ion.claims.json"
+ },
+ "?Territory_At@Map@WorldDominationTour@@QBEHABVPoint2D@@@Z": {
+  "address": "0x71f220",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Territory_At@Map@WorldDominationTour@@QAEHABVPoint2D@@@Z; link5 struct type unification: same target as ?Territory_At@Map@WorldDominationTour@@QAEHABUPoint2D@@@Z; ",
+  "source": "WDTSel.claims.json"
+ },
+ "?Add_Update_Rect@MSEngine@@QAEXABV?$TRect@H@@@Z": {
+  "address": "0x5afcf0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Add_Dirty@MSEngine@@QAEXABV?$TRect@H@@@Z; link5 struct type unification: same target as ?Add_Dirty@MSEngine@@QAEXABURectangleStruct@@@Z; ",
+  "source": "WDTSel.claims.json"
+ },
+ "?Inflate_Rect@@YIXAAV?$TRect@H@@HH@Z": {
+  "address": "0x6e6c10",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Adjust_Rect@@YIXAAV?$TRect@H@@HH@Z; link5 struct type unification: same target as ?Adjust_Rect@@YIXAAURectangleStruct@@HH@Z; fastcall: X+=dx, Y+=dy, W-=2dx, H-=2dy, ret 4; name provisional",
+  "source": "MPScore.claims.json"
+ },
+ "?Coord_To_Radar_Pixel@RadarClass@@QAE?AVPoint2D@@ABVCoord@@_N@Z": {
+  "address": "0x629220",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Coord_To_Radar@MouseClass@@QAE?AVPoint2D@@ABVCoord@@_N@Z; link5 struct type unification: same target as ?Coord_To_Radar@MouseClass@@QAE?AVPoint2D@@ABUCoordStruct@@_N@Z; link5 struct type unification: same target as ?Coord_To_Radar@MouseClass@@QAE?AUPoint2D@@ABUCoordStruct@@_N@Z; provisional",
+  "source": "Beacon.claims.json"
+ },
+ "?Radar_Pixel@RadarClass@@QAEXABVPoint2D@@@Z": {
+  "address": "0x629ca0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Radar_Pixel@MouseClass@@QAEXABVPoint2D@@@Z; link5 struct type unification: same target as ?Radar_Pixel@MouseClass@@QAEXABUPoint2D@@@Z; provisional",
+  "source": "Beacon.claims.json"
+ },
+ "?Set_Layout@ProgressScreenClass@@QAEXVPoint2D@@PBG_N2@Z": {
+  "address": "0x616b40",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Func_616B40@ProgressScreenClass@@QAEXUPoint2DStruct@@PBGHH@Z; data3 type/name unification: same target as ?Func_616B40@Object_A5E540@@QAEXUPoint2DStruct@@PBGHH@Z; thiscall(Point2DStruct(-1,-1), text, 0, 1), ret 0x14",
+  "source": "SendFile.claims.json"
+ },
+ "?Set_Progress_Percent@ProgressScreenClass@@QAEXHNVPoint2D@@@Z": {
+  "address": "0x617d70",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Set_Progress_Percent@ProgressScreenClass@@QAEXHNUPoint2DStruct@@@Z; data3 type/name unification: same target as ?Func_617D70@Object_A5E540@@QAEXHNUPoint2DStruct@@@Z; thiscall(int, double, 8-byte struct by value), ret 0x14",
+  "source": "Conquer.claims.json"
+ },
+ "?Draw_Box@@YIXABV?$TRect@H@@W4BoxStyleEnum@@_N@Z": {
+  "address": "0x4971b0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Draw_Box@@YIXABV?$TRect@H@@H_N@Z; link5 struct type unification: same target as ?Draw_Box@@YIXABURectangleStruct@@H_N@Z; fastcall rect/style/filled box drawer (name provisional)",
+  "source": "SLIDER.claims.json"
+ },
+ "?Update_Visible_Surface@@YIX_NPAVSurface@@PAV?$TRect@H@@@Z": {
+  "address": "0x4e0320",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Show_Surface@@YIX_NPAVSurface@@H@Z; fastcall (bool cl, surface edx, int stack), ret 4; name provisional",
+  "source": "MPScore.claims.json"
+ },
+ "?Get_Relative_Tactical_Position@Tactical@@QAE?AVPoint2D@@XZ": {
+  "address": "0x69be10",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Get_Tactical_Position@Tactical@@QBE?AVPoint2D@@XZ; link5 struct type unification: same target as ?Get_Tactical_Position@Tactical@@QBE?AUPoint2D@@XZ; data3 type/name unification: same target as ?Get_Tactical_Position@TacticalClass@@QBE?AUPoint2D@@XZ; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "??0AnimClass@@QAE@PBVAnimTypeClass@@ABVCoord@@HHW4ShapeFlags_Type@@H@Z": {
+  "address": "0x420110",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ??0AnimClass@@QAE@PAVAnimTypeClass@@ABVCoord@@HHHH@Z; link5 struct type unification: same target as ??0AnimClass@@QAE@PAVAnimTypeClass@@ABUCoordStruct@@HHHH@Z; AnimClass ctor (vtable 0x787084), operator new 0x1a8",
+  "source": "Super.claims.json"
+ },
+ "?PlayAt@VocClass@@SIPAXHABVCoord@@PAUAudioController@@@Z": {
+  "address": "0x708a20",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Sound_Effect@@YIXHABVCoord@@H@Z; link5 struct type unification: same target as ?Sound_Effect@@YIXHABUCoordStruct@@H@Z; name provisional (from disassembly of unmatched callers)",
+  "source": "Ion.claims.json"
+ },
+ "?Combat_Anim@@YIPBVAnimTypeClass@@HPBVWarheadTypeClass@@W4LandType@@ABVCoord@@@Z": {
+  "address": "0x47f0f0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Combat_Anim@@YIPAVAnimTypeClass@@HPAVWarheadTypeClass@@HABVCoord@@@Z; link5 struct type unification: same target as ?Combat_Anim@@YIPAVAnimTypeClass@@HPAVWarheadTypeClass@@HABUCoordStruct@@@Z; name provisional (from disassembly of unmatched callers)",
+  "source": "Ion.claims.json"
+ },
+ "??0SmudgeClass@@QAE@PBVSmudgeTypeClass@@ABVCoord@@W4HousesType@@@Z": {
+  "address": "0x67ccf0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ??0SmudgeClass@@QAE@PBVSmudgeTypeClass@@ABVCoord@@H@Z; link5 struct type unification: same target as ??0SmudgeClass@@QAE@PBVSmudgeTypeClass@@ABUCoordStruct@@H@Z; SmudgeClass ctor, object size 0x9c",
+  "source": "TU_67D300.claims.json"
+ },
+ "?Draw_MP_Score_Screen@@YIXPAVSurface@@ABV?$TRect@H@@@Z": {
+  "address": "0x6e8cc0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Clear_Surface_Rect@@YIXPAVSurface@@AAV?$TRect@H@@@Z; link5 struct type unification: same target as ?Clear_Surface_Rect@@YIXPAVSurface@@AAURectangleStruct@@@Z; fastcall (surface, rect&); name provisional",
+  "source": "MPScore.claims.json"
+ },
+ "?Blend_Rect@@YIXPAV?$TRect@H@@PAVSurface@@HH@Z": {
+  "address": "0x5f6840",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Draw_Score_Frame@@YIXAAV?$TRect@H@@PAVSurface@@HH@Z; link5 struct type unification: same target as ?Draw_Score_Frame@@YIXAAURectangleStruct@@PAVSurface@@HH@Z; fastcall 4 args, ret 8; name provisional",
+  "source": "MPScore.claims.json"
+ },
+ "?Fancy_Text_Print@@YA?AVPoint2D@@PBGAAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@HW4TextPrintType@@ZZ": {
+  "address": "0x497920",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Fancy_Text_Print@@YA?AVPoint2D@@PBGPAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@IHZZ; link5 struct type unification: same target as ?Fancy_Text_Print@@YA?AUPoint2D@@PBGPAVSurface@@ABURectangleStruct@@ABU1@PAVColorScheme@@IHZZ; cdecl; Egos.CPP declares it with char const * text, here wchar_t const * (Fetch_String result)",
+  "source": "LdPrgMgr.claims.json"
+ },
+ "?Simple_Text_Print@@YI?AVPoint2D@@PBGAAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@HW4TextPrintType@@H@Z": {
+  "address": "0x497770",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Simple_Text_Print@@YI?AVPoint2D@@PBGPAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@IHH@Z; link5 struct type unification: same target as ?Simple_Text_Print@@YI?AUPoint2D@@PBGPAVSurface@@ABURectangleStruct@@ABU1@PAVColorScheme@@IHH@Z; fastcall text printer, ret 0x1c, Point2D through a hidden pointer (name provisional)",
+  "source": "TXTBUTTN.claims.json"
+ },
+ "?Reset_Action_Line_Timer@TechnoClass@@SIXXZ": {
+  "address": "0x6ccf00",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Func_6CCF00@@YIXXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Print_Message@LightningStormClass@@SIXXZ": {
+  "address": "0x520130",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Func_520130@@YIXXZ; player message when the storm is refused; meaning unknown",
+  "source": "Super.claims.json"
+ },
+ "?Game_Mode_Count@MultiplayerGameMode@@SIHXZ": {
+  "address": "0x5b3a90",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Game_Mode_Count@@YIHXZ; ",
+  "source": "Skirmish.claims.json"
+ },
+ "?Restate_Mission@@YIXPAVScenarioClass@@@Z": {
+  "address": "0x632630",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Func_632630@ScenarioClass@@QAEXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Diplomacy_Dialog@@YIXPAVMouseClass@@@Z": {
+  "address": "0x62bfa0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Func_62BFA0@MouseClass@@QAEXXZ; ",
+  "source": "Conquer.claims.json"
+ },
+ "?Down@WWKeyboardClass@@QAE_NG@Z": {
+  "address": "0x530af0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Down@WWKeyboardClass@@QAE_NH@Z; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Set_Action_Lines@TechnoClass@@SIX_N@Z": {
+  "address": "0x6ccf30",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Set_Action_Lines@@YIX_N@Z; stores 0x7e09a0",
+  "source": "Options.claims.json"
+ },
+ "?Pixel_To_Z_Lepton@Tactical@@SIHH@Z": {
+  "address": "0x697ff0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Pixel_To_Lepton@@YIHH@Z; name provisional (from disassembly of unmatched callers)",
+  "source": "Ion.claims.json"
+ },
+ "?Do_Graphic_Menu@@YIPAVGraphicMenu@@ABVWstring@@0@Z": {
+  "address": "0x4dd8f0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Load@GraphicMenu@@SIPAV1@ABVWstring@@0@Z; (link2 2026-11-30: name of ?Load@GraphicMenu@@SIPAV1@ABVCharStringClass@@0@Z)",
+  "source": "WorldDom.claims.json"
+ },
+ "?Next_Object@DisplayClass@@QBEPAVObjectClass@@PAV2@@Z": {
+  "address": "0x49a3b0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Next_Object@MouseClass@@QAEPAVObjectClass@@PAV2@@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Prev_Object@DisplayClass@@QBEPAVObjectClass@@PAV2@@Z": {
+  "address": "0x49a450",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Prev_Object@MouseClass@@QAEPAVObjectClass@@PAV2@@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Scroll@SidebarClass@@QAE_N_NH@Z": {
+  "address": "0x672590",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Scroll@MouseClass@@QAEX_NH@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Page@SidebarClass@@QAE_N_NH@Z": {
+  "address": "0x672650",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Page@MouseClass@@QAEX_NH@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Is_Ally@HouseClass@@QBE_NW4HousesType@@@Z": {
+  "address": "0x4e4ba0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Is_Ally@HouseClass@@QBE_NH@Z; house index overload",
+  "source": "Beacon.claims.json"
+ },
+ "?Play_Movie@@YIXPBDW4ThemeType@@_N222@Z": {
+  "address": "0x59d0c0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Play_Movie@@YIXPBDH_N111@Z; ",
+  "source": "WorldDom.claims.json"
+ },
+ "?Set_Required_Disk@CD@@SI_NW4DiskID@@@Z": {
+  "address": "0x46e0d0",
+  "evidence": "function_start",
+  "note": "link5 struct type unification: same target as ?Set_Required_CD@@YIXH@Z; fastcall(int): RequiredCD = -2, or the argument unless byte 0x838b70 is 1; name provisional",
+  "source": "SendFile.claims.json"
  }
 }

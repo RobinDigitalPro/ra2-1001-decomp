@@ -115,7 +115,7 @@ class BitFont {
 public:
     int String_Pixel_Width(wchar_t const * text, int max_width);   // 0x431550
 };
-BitFont * Font_Ptr(int flags);                  // 0x497830, returns TextFont (0x836d30)
+enum TextPrintType {}; BitFont * Font_From_TPF(TextPrintType flags);   // 0x497830, returns TextFont (0x836d30) (TextPrintType: m85 dialog.h)
 
 class ColorScheme {
 public:
@@ -123,8 +123,8 @@ public:
 };
 ColorScheme * Fetch_Scheme_By_Name(char const * name, int shades);    // 0x65ace0
 // Variadic text printer (cdecl, 0x497920); see LdPrgMgr.cpp.
-Point2D __cdecl Fancy_Text_Print(wchar_t const * text, Surface * surface, RectangleStruct const & rect,
-    Point2D const & xy, ColorScheme * fore, unsigned back, int flags, ...);
+Point2D __cdecl Fancy_Text_Print(wchar_t const * text, Surface & surface, RectangleStruct const & rect,
+    Point2D const & xy, ColorScheme * fore, int back, TextPrintType flags, ...);
 
 extern Surface * HiddenSurface;                // 0x821c94
 
@@ -284,7 +284,7 @@ void Draw_Counter(int value, int old_value, Surface * background, Point2D const 
     if (centered) {
         flags = 0x146;
     }
-    BitFont * font = Font_Ptr(flags);
+    BitFont * font = Font_From_TPF(TextPrintType(flags));
     swprintf(CounterText, L"%s%d", label, value);
     swprintf(OldCounterText, L"%s%d", label, old_value);
     int x;
@@ -301,18 +301,18 @@ void Draw_Counter(int value, int old_value, Surface * background, Point2D const 
     source.X -= (HiddenSurface->Get_Width() - background->Get_Width()) / 2;
     source.Y -= (HiddenSurface->Get_Height() - background->Get_Height()) / 2;
     Blit_Surface(HiddenSurface, drawer, background, source, Point2D(0, 0), rect, 0, arg6, 0, 0, 1000, 0);
-    Fancy_Text_Print(CounterText, HiddenSurface, HiddenSurface->Get_Rect(), point, Fetch_Scheme_By_Name("Yellow", 1), 0, flags);
+    Fancy_Text_Print(CounterText, *HiddenSurface, HiddenSurface->Get_Rect(), point, Fetch_Scheme_By_Name("Yellow", 1), 0, TextPrintType(flags));
 }
 
 // 0xa94c0: information panel of a unit type (name, armament, armor, cost).
 void Draw_Type_Info(Surface * background, ConvertClass * drawer, TechnoTypeClass * type, bool affordable)
 {
     RectangleStruct rect = RectangleStruct(450, 300, 190, 80);
-    TPoint2D offset((HiddenSurface->Get_Width() - background->Get_Width()) / 2,
+    TPoint2D<int> offset((HiddenSurface->Get_Width() - background->Get_Width()) / 2,
         (HiddenSurface->Get_Height() - background->Get_Height()) / 2);
-    TPoint2D position = TPoint2D(450, 300);
-    // 0x453ab0 receives the TPoint2D sum itself (RECT.H declares it with Point2D const &).
-    RectangleStruct area = RectangleStruct(*(Point2D const *)&(position + offset), 190, 80);
+    TPoint2D<int> position = TPoint2D<int>(450, 300);
+    // 0x453ab0 receives the TPoint2D<int> sum itself.
+    RectangleStruct area = RectangleStruct(position + offset, 190, 80);
     Blit_Surface(HiddenSurface, drawer, background, rect, Point2D(0, 0), area, 0, drawer->Func_485880(0), 0, 0, 1000, 0);
     if (type != NULL) {
         wchar_t name[40];
@@ -332,9 +332,9 @@ void Draw_Type_Info(Surface * background, ConvertClass * drawer, TechnoTypeClass
         }
         swprintf(armor, L"Armor: %s", ArmorNames[type->Armor]);
         ColorScheme * scheme = Fetch_Scheme_By_Name(affordable ? "Green" : "Red", 1);
-        Fancy_Text_Print(name, HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 300), scheme, 0, 0x46);
-        Fancy_Text_Print(armament, HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 315), scheme, 0, 0x46);
-        Fancy_Text_Print(armor, HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 330), scheme, 0, 0x46);
-        Fancy_Text_Print(cost, HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 345), scheme, 0, 0x46);
+        Fancy_Text_Print(name, *HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 300), scheme, 0, TextPrintType(0x46));
+        Fancy_Text_Print(armament, *HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 315), scheme, 0, TextPrintType(0x46));
+        Fancy_Text_Print(armor, *HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 330), scheme, 0, TextPrintType(0x46));
+        Fancy_Text_Print(cost, *HiddenSurface, HiddenSurface->Get_Rect(), Point2D(offset.X + 450, offset.Y + 345), scheme, 0, TextPrintType(0x46));
     }
 }

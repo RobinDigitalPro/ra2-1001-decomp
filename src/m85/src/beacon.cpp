@@ -105,62 +105,6 @@ struct BeaconTextPacket { // RA2: as above
 
 
 /// <summary>
-/// Draws the beacon marker at its position on the tactical view and, when it has text, a box with the text below it.
-/// </summary>
-void BeaconClass::Draw(Surface * surface, Rect bounds) // RA2: 0x0042DA20
-{
-	ColorScheme * scheme = ColorSchemes[Houses[HouseID]->Scheme]; // RA2: the owner's colors
-	Point2D pt; // RA2: as above
-	if (!TacticalMap->Coord_To_Pixel(BeaconCoord, pt)) { // RA2: as above
-		return; // RA2: as above
-	}
-
-	int half = BeaconManager.BeaconFrameCount / 2; // RA2: the first half of the frames is the idle marker, the second the one being edited
-	Draw_Shape(*surface, *scheme->Converter, BeaconArt, (IsFlashing ? half : 0) + Frame % half, pt, bounds, (ShapeFlags_Type)0x600); // RA2: as above
-
-	if (wcslen(Text) == 0) { // RA2: as above
-		return; // RA2: as above
-	}
-	wchar_t text[128]; // RA2: a copy, so that the cursor can be blanked
-	memcpy(text, Text, sizeof(text)); // RA2: as above
-
-	if (IsFlashing) { // RA2: as above
-		if (Session.Messages.Is_Edit() && timeGetTime() % 500 < 250) { // RA2: the text cursor blinks
-			wchar_t * cursor = wcsrchr(text, L'_'); // RA2: as above
-			if (cursor && wcslen(cursor) == 1) { // RA2: as above
-				*cursor = L' '; // RA2: as above
-			}
-		}
-	}
-	if (!(IsFlashing && Session.Messages.Is_Edit())) { // RA2: when the text is not being edited, a trailing cursor or blank is cut off
-		wchar_t * cursor = wcsrchr(text, L'_'); // RA2: as above
-		if ((cursor && wcslen(cursor) == 1) || ((cursor = wcsrchr(text, L' ')) && wcslen(cursor) == 1)) { // RA2: as above
-			*cursor = 0; // RA2: as above
-		}
-	}
-
-	BitFont * font = BitFont::Instance; // RA2: as above
-	int width = 0; // RA2: as above
-	int height = 0; // RA2: as above
-	font->Text_Dimensions(text, &width, &height, 200); // RA2: as above
-	Rect box(pt.X - width / 2 - 4, pt.Y + 32, width + 8, height + 8); // RA2: the text box, centered below the marker
-	RGBClass rgb = scheme->HSV; // RA2: as above
-	Rect fill = Intersect(box, bounds, (int *)NULL, (int *)NULL); // RA2: as above
-	int color = DSurface::Build_Hicolor_Pixel(rgb); // RA2: as above
-	surface->Fill_Rect(fill, 0); // RA2: black background
-	surface->Draw_Rect(fill, color); // RA2: and a frame in the owner's color
-	font->Set_Clip(true); // RA2: as above
-	LTRBStruct clip; // RA2: as above
-	clip.Left = bounds.X; // RA2: as above
-	clip.Top = bounds.Y; // RA2: as above
-	clip.Right = bounds.X + bounds.Width - 1; // RA2: as above
-	clip.Bottom = bounds.Y + bounds.Height - 1; // RA2: as above
-	font->Set_Bounds(&clip); // RA2: as above
-	font->Set_Color((unsigned short)color); // RA2: as above
-	BitText::Instance->Draw_Text(font, surface, text, box.X + 4, box.Y + 4, 200, box.Height, 0, 0, 0); // RA2: as above
-}
-
-/// <summary>
 /// Does nothing (a stub the executable keeps).
 /// </summary>
 void __stdcall Beacon_Stub_Seven(int, int, int, int, int, int, int) // RA2: 0x0042DD50; ret 28
@@ -292,23 +236,6 @@ void BeaconManagerClass::Load_Art(void) // RA2: 0x0042E1A0
 		RadarBeaconAnimPeriod = RadarBeaconFrameCount << 2; // RA2: four ticks per radar frame
 	} else {
 		DebugString("Failed to load RadarBeaconArt"); // RA2: as above
-	}
-}
-
-/// <summary>
-/// Draws the beacons the player may see.
-/// </summary>
-void BeaconManagerClass::Draw(Surface * surface, Rect bounds) // RA2: 0x0042E290
-{
-	if (AllocatedCount) { // RA2: as above
-		for (int house = 0; house < 8; house++) { // RA2: as above
-			for (int slot = 0; slot < 3; slot++) { // RA2: as above
-				BeaconClass * beacon = Beacons[house][slot]; // RA2: as above
-				if (beacon && beacon->Is_Visible_To_Player()) { // RA2: as above
-					beacon->Draw(surface, bounds); // RA2: as above
-				}
-			}
-		}
 	}
 }
 

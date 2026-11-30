@@ -40,12 +40,12 @@ enum {
     KEYBOARD = 0x0100
 };
 
-void Draw_Box(RectangleStruct const & rect, int style, bool filled);  // 0x4971b0 (name provisional)
-
-enum {
+enum BoxStyleEnum {                             // m85 dialog.h
     BOXSTYLE_DOWN = 0,                          // style values from the calls here (names provisional)
     BOXSTYLE_RAISED = 1
 };
+void Draw_Box(RectangleStruct const & rect, BoxStyleEnum style, bool filled);  // 0x4971b0
+
 
 extern Surface * LogicalSurface;                   // 0x821c9c (provisional; see Egos.CPP)
 

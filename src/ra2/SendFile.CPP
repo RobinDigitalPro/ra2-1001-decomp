@@ -196,7 +196,7 @@ private:
 
 enum DiskID {};   // m85 cd.h, decoration only. CD check object (RTTI .?AVCD@@, vtable 0x788868, three slots).
 class CD {
-public: static DiskID Get_Current_Disk(int timeout);   // 0x46e0c0 (m85 cd.h)
+public: static DiskID Get_Current_Disk(int timeout); static bool Set_Required_Disk(DiskID disk);   // 0x46e0c0 / 0x46e0d0 (m85 cd.h)
     CD() {}
     virtual bool Force_Available(int cd);       // 0x46e0f0
     virtual bool Virtual_01();                  // 0x46e120
@@ -204,7 +204,7 @@ public: static DiskID Get_Current_Disk(int timeout);   // 0x46e0c0 (m85 cd.h)
     int Unknown04;
 };
 extern int RequiredCD;                          // 0x7bd078 (.data, initial -1)
-void Set_Required_CD(int cd);                   // 0x46e0d0, stores -2 when byte 0x838b70 is 1
+// 0x46e0d0: CD::Set_Required_Disk (above), stores -2 when byte 0x838b70 is 1
 // 0x46e0c0 is CD::Get_Current_Disk (declared with CD above; m85 cd.h)
 
 #pragma pack(push, 1)
@@ -297,20 +297,20 @@ extern DynamicVectorClass<NodeNameType *> SessionPlayers;  // 0xa27da8 (Session 
 extern int SessionCounter2820;                  // 0xa27de8 (Session + 0x2820), counted around the CD check
 
 // Two ints passed by value (meaning provisional).
-struct Point2DStruct {
-    int X;
-    int Y;
-    Point2DStruct(int x, int y) : X(x), Y(y) {}
-};
+// Point2D (two ints passed by value) comes from POINT.H (link5).
+
+
+
+
 
 // Progress screen object 0xa5e540 (m85 progress.h); progress bar methods used here.
 class ProgressScreenClass {
 public:
     void Func_616960(double max, int a, int b);                                 // 0x616960
     void Func_616AE0(char const * shape, int a, int b);                         // 0x616ae0
-    void Func_616B40(Point2DStruct point, wchar_t const * text, int a, int b);  // 0x616b40
-    void Display_Progress(Point2DStruct point = Point2DStruct(-1, -1));         // 0x617be0
-    void Set_Progress_Percent(int index, double value, Point2DStruct point = Point2DStruct(-1, -1));  // 0x617d70
+    void Set_Layout(Point2D point, wchar_t const * text, bool a, bool b);       // 0x616b40 (m85 progress.cpp name)
+    void Display_Progress(Point2D point = Point2D(-1, -1));         // 0x617be0
+    void Set_Progress_Percent(int index, double value, Point2D point = Point2D(-1, -1));  // 0x617d70
 };
 extern ProgressScreenClass Progress;            // 0xa5e540
 
@@ -525,7 +525,7 @@ bool Send_Remote_File(char * name, int commtype, bool toall, bool show)
         Progress.Func_616960(100.0, 1, 0);
         Progress.Func_616AE0("PROGBARM.SHP", 0, 0);
 #line 559
-        Progress.Func_616B40(Point2DStruct(-1, -1), StringTable::LoadString("GUI:Generating", NULL, __FILE__, __LINE__), 0, 1);
+        Progress.Set_Layout(Point2D(-1, -1), StringTable::LoadString("GUI:Generating", NULL, __FILE__, __LINE__), 0, 1);
         Darken_Surface(NULL, true);
         Progress.Display_Progress();
         Progress.Set_Progress_Percent(0, 0.0);
@@ -637,7 +637,7 @@ bool Find_Local_Scenario(char * filename, unsigned length, char * digest, char *
             if (!file.Is_Available() && official == true) {
                 MultiMission * scenario = SessionScenarios[i];
                 if (!scenario->Is_On_CD(CD::Get_Current_Disk(60))) {
-                    Set_Required_CD(scenario->On_Which_CD());
+                    CD::Set_Required_Disk(scenario->On_Which_CD());
                 }
                 SessionCounter2820++;
                 if (!CD().Force_Available(RequiredCD)) {

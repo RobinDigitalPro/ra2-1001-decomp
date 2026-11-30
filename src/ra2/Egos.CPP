@@ -16,7 +16,7 @@
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void Call_Back();                         // 0x4821e0 (provisional; see CampScor.cpp)
-void Show_Surface(bool flag, Surface * surface, int value);     // 0x4e0320 (see MPScore.cpp)
+void Update_Visible_Surface(bool flag, Surface * surface, RectangleStruct * rect);     // 0x4e0320 (m85 gscreen.cpp name)
 
 // Copy of VECTOR.H plus the constructors and Count() that VECTOR.H does not have yet (same as
 // ToolTip.cpp). The constructors are inlined into the dynamic initializer 0xb32b0.
@@ -617,7 +617,7 @@ void Show_Who_Was_Responsible()
 
         Theme.Stop();
         HiddenSurface->Fill(0);
-        Show_Surface(true, HiddenSurface, 0);
+        Update_Visible_Surface(true, HiddenSurface, 0);
         CreditSurface = new DSurface(DSurfaceWidth, DSurfaceHeight, false);
         CreditSurface->Copy_From(*HiddenSurface, false, true);
         Keyboard->Clear();
@@ -724,7 +724,7 @@ void Show_Who_Was_Responsible()
         }
 
         HiddenSurface->Fill(0);
-        Show_Surface(true, HiddenSurface, 0);
+        Update_Visible_Surface(true, HiddenSurface, 0);
         WWMouse->Show_Mouse();
         MessageColorName = "Blue";
         Theme.Stop();

@@ -24,7 +24,7 @@ void DebugString(char const * format, ...);        // 0x4068f0 (empty in this bu
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 int Dialog_Box(int resource_id, DLGPROC proc, bool flag = false);   // 0x5e2e40 (m85 ownrdraw.h)
 int Get_Display_Rect(HWND window, RECT * rect);                       // 0x72a250
-void Adjust_Rect(RectangleStruct & rect, int dx, int dy);            // 0x6e6c10: X+=dx, Y+=dy, W-=2dx, H-=2dy
+void Inflate_Rect(RectangleStruct & rect, int dx, int dy);            // 0x6e6c10: X+=dx, Y+=dy, W-=2dx, H-=2dy
 
 // Score screen backdrop (names provisional).
 class Surface;
@@ -34,9 +34,9 @@ extern int VideoModeWidth;                     // 0x83a710
 extern int VideoModeHeight;                    // 0x83a714
 void Load_MP_Score_Art(int flag);           // 0x6e7a20 (m85 name)
 void Free_MP_Score_Art();                   // 0x6e7aa0 (m85 name)
-void Clear_Surface_Rect(Surface * surface, RectangleStruct & rect);           // 0x6e8cc0
-void Show_Surface(bool flag, Surface * surface, int value);                   // 0x4e0320
-void Draw_Score_Frame(RectangleStruct & rect, Surface * surface, int a, int b);  // 0x5f6840
+void Draw_MP_Score_Screen(Surface * surface, RectangleStruct const & rect);   // 0x6e8cc0 (m85 txtlabel2.cpp)
+void Update_Visible_Surface(bool flag, Surface * surface, RectangleStruct * rect);  // 0x4e0320 (m85 gscreen.cpp name)
+void Blend_Rect(RectangleStruct * rect, Surface * surface, int a, int b);        // 0x5f6840 (m85 ownrdraw.cpp)
 enum ThemeType {};                              // m85 theme.h (values passed as numbers)
 // Music.
 class ThemeClass {
@@ -230,11 +230,11 @@ void MPScoreClass::Presentation()
 {
     Load_MP_Score_Art(!Scen->Field2239);
     RectangleStruct rect(0, 0, VideoModeWidth, VideoModeHeight);
-    Clear_Surface_Rect(HiddenSurface, rect);
-    Show_Surface(true, HiddenSurface, 0);
+    Draw_MP_Score_Screen(HiddenSurface, rect);
+    Update_Visible_Surface(true, HiddenSurface, 0);
     Dialog_Box(IDD_MPSCORE, MPScore_Dialog_Proc, false);
-    Clear_Surface_Rect(HiddenSurface, rect);
-    Show_Surface(true, HiddenSurface, 0);
+    Draw_MP_Score_Screen(HiddenSurface, rect);
+    Update_Visible_Surface(true, HiddenSurface, 0);
     Free_MP_Score_Art();
 }
 
@@ -354,8 +354,8 @@ BOOL CALLBACK MPScore_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
             item = GetDlgItem(dialog, id);
             Get_Display_Rect(item, &last);
             RectangleStruct rect(first.left, first.top, last.right - first.left, last.bottom - first.top);
-            Adjust_Rect(rect, -4, -8);
-            Draw_Score_Frame(rect, AlternateSurface, 0, 0x9f);
+            Inflate_Rect(rect, -4, -8);
+            Blend_Rect(&rect, AlternateSurface, 0, 0x9f);
             break;
         }
 

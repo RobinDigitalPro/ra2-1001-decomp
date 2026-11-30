@@ -35,11 +35,11 @@ public:
 };
 WideWstring WideWstring_FromInt(int value);   // 0x75ca00 (swprintf "%d"; as in WOLPersonaInformation.cpp)
 
-class Cell {
-public:
-    short X;
-    short Y;
-};
+// class Cell comes from COORD.H (link5).
+
+
+
+
 
 // RTTI .?AVMultiplayerTeam@@, vtable 0x7922e4 (3 slots), size 0xc (as in Multiplayer.cpp).
 class MultiplayerTeam {
