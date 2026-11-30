@@ -380,10 +380,10 @@ public:
 };
 
 // Map preview picture of the dialog (class name provisional), 4 bytes, no vtable.
-class PreviewClass {
+class MapPreviewClass {
 public:
-    PreviewClass();                             // 0x615010
-    ~PreviewClass();                            // 0x615020
+    MapPreviewClass();                             // 0x615010
+    ~MapPreviewClass();                            // 0x615020
     void Draw(HWND dialog);                     // 0x615040
     void Load_Image(char const * filename);     // 0x615d50
     void Load_Scenario(char const * filename);  // 0x615e80
@@ -391,13 +391,13 @@ public:
 
     void * Data;
 };
-extern PreviewClass * Preview;                  // 0xa5a860
+extern MapPreviewClass * MultiplayerMapPreview;                  // 0xa5a860
 
-class RandomMapClass {
+class MapGeneratorClass {
 public:
     void Func_575CC0(char const * filename);    // 0x575cc0
 };
-extern RandomMapClass RandomMap;                // 0xa57980 (see WorldDom.cpp)
+extern MapGeneratorClass RandomMapGen;                // 0xa57980 (see WorldDom.cpp)
 extern char RandomMapName[];                    // 0xa579f8
 
 #pragma pack(push, 1)
@@ -857,16 +857,16 @@ BOOL CALLBACK ModemHostDialogClass::Dialog_Proc(HWND dialog, UINT message, WPARA
             break;
 
         case WM_PAINT:
-            if (Preview) {
-                Preview->Draw(dialog);
+            if (MultiplayerMapPreview) {
+                MultiplayerMapPreview->Draw(dialog);
             }
             ValidateRect(dialog, NULL);
             return FALSE;
 
         case WM_DESTROY:
-            if (Preview) {
-                delete Preview;
-                Preview = NULL;
+            if (MultiplayerMapPreview) {
+                delete MultiplayerMapPreview;
+                MultiplayerMapPreview = NULL;
             }
             return FALSE;
 
@@ -1051,9 +1051,9 @@ void ModemHostDialogClass::Init_Dialog()
     Seed = rand();
     Special.Bit4 = Rule->Field111A;
 
-    if (Preview) {
-        delete Preview;
-        Preview = NULL;
+    if (MultiplayerMapPreview) {
+        delete MultiplayerMapPreview;
+        MultiplayerMapPreview = NULL;
     }
 
     Delete_All(Session.Players);
@@ -1063,8 +1063,8 @@ void ModemHostDialogClass::Init_Dialog()
     SendMessageA(name, WM_SET_TEXT_WIDE, 0, (LPARAM)Session.ScenarioName);
     Session.Flag2374 = true;
     if (CCFileClass(Session.ScenarioFile).Is_Available()) {
-        Preview = new PreviewClass;
-        Preview->Load_Scenario(Session.ScenarioFile);
+        MultiplayerMapPreview = new MapPreviewClass;
+        MultiplayerMapPreview->Load_Scenario(Session.ScenarioFile);
         PostMessageA(Dialog, WM_PAINT, 0, 0);
     }
 
@@ -1476,10 +1476,10 @@ void ModemHostDialogClass::Select_Multi_Map()
         Update_Network_Dialog_Preview(Dialog);
         ShowWindow(Dialog, SW_SHOW);
         if (!stricmp(Session.Scenarios[Session.ScenarioIdx]->FileName, "RandMap.Sed")) {
-            delete Preview;
-            Preview = new PreviewClass;
-            Preview->Load_Image("RandMap.img");
-            if (!Preview->Data) {
+            delete MultiplayerMapPreview;
+            MultiplayerMapPreview = new MapPreviewClass;
+            MultiplayerMapPreview->Load_Image("RandMap.img");
+            if (!MultiplayerMapPreview->Data) {
                 Update_Network_Dialog_Preview(Dialog);
             }
             InvalidateRect(Dialog, NULL, FALSE);
@@ -1493,12 +1493,12 @@ void ModemHostDialogClass::Select_Multi_Map()
             HWND item = GetDlgItem(Dialog, IDC_SCENARIO_NAME);
             SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)Session.ScenarioName);
             if (!stricmp(Session.Scenarios[Session.ScenarioIdx]->FileName, "RandMap.Sed")) {
-                if (Preview) {
-                    delete Preview;
-                    Preview = new PreviewClass;
-                    Preview->Load_Image("RandMap.img");
+                if (MultiplayerMapPreview) {
+                    delete MultiplayerMapPreview;
+                    MultiplayerMapPreview = new MapPreviewClass;
+                    MultiplayerMapPreview->Load_Image("RandMap.img");
                 }
-                if (!Preview->Data) {
+                if (!MultiplayerMapPreview->Data) {
                     Update_Network_Dialog_Preview(Dialog);
                 }
                 InvalidateRect(Dialog, NULL, FALSE);
@@ -1521,10 +1521,10 @@ void ModemHostDialogClass::Select_Random_Map()
     RandomMapIdle = false;
     if (Random_Map_Dialog(Message_Callback) == 1) {
         RandomMapIdle = true;
-        RandomMap.Func_575CC0("RandMap.Sed");
-        if (Preview) {
-            delete Preview;
-            Preview = NULL;
+        RandomMapGen.Func_575CC0("RandMap.Sed");
+        if (MultiplayerMapPreview) {
+            delete MultiplayerMapPreview;
+            MultiplayerMapPreview = NULL;
         }
         HWND item = GetDlgItem(Dialog, IDC_SCENARIO_NAME);
         SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)RandomMapName);
@@ -1552,8 +1552,8 @@ void ModemHostDialogClass::Select_Random_Map()
             strcpy(Session.ScenarioFile, "RandMap.Sed");
             strcpy(Scen->ScenarioName, Session.ScenarioFile);
             if (CCFileClass(Session.ScenarioFile).Is_Available()) {
-                Preview = new PreviewClass;
-                Preview->Load_Image("RandMap.img");
+                MultiplayerMapPreview = new MapPreviewClass;
+                MultiplayerMapPreview->Load_Image("RandMap.img");
                 PostMessageA(Dialog, WM_PAINT, 0, 0);
             }
         }
@@ -2010,7 +2010,7 @@ void ModemHostDialogClass::Send_Preview()
     }
 
     size = 0;
-    void * image = Preview->Get_Data(0x40, &size);
+    void * image = MultiplayerMapPreview->Get_Data(0x40, &size);
     DebugString("Preview size is %d bytes\n", size);
     char * buffer = new char [size * 4];
     BufferPipe bpipe(buffer, size * 4);

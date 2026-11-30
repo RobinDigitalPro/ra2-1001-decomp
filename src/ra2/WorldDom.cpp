@@ -47,7 +47,7 @@ public:
     wchar_t * Buffer;
 };
 
-extern int ScreenWidth;                         // 0x83a710
+extern int VideoModeWidth;                         // 0x83a710
 extern Surface * AlternateSurface;              // 0x821c98
 
 // File class hierarchy, as in WDTTerr.cpp (signatures provisional).
@@ -157,11 +157,11 @@ extern OptionsClass Options;
 extern int WDTPlayingSoviet;            // 0xa256ec (Session + 0x124; name provisional)
 extern int WDTUnknownB100A4;            // 0xb100a4
 
-class WDTUnknownA57980 {
+class MapGeneratorClass {
 public:
     void Func_5759B0();                 // 0x5759b0
 };
-extern WDTUnknownA57980 WDTObjectA57980;   // 0xa57980
+extern MapGeneratorClass RandomMapGen;   // 0xa57980
 
 typedef bool (*MessageCallback)();
 int Message_Box(wchar_t const * text, int buttons, MessageCallback callback, bool flag);   // 0x5bdd70 (6 = yes)
@@ -561,7 +561,7 @@ static inline bool File_Available(char const * filename)
 // 0x355030; the original __LINE__ of the Fetch_String call is 385.
 int WorldDominationTour::Main(bool resume)
 {
-    if (ScreenWidth > 640) {
+    if (VideoModeWidth > 640) {
 #line 385
         WideWstring text(StringTable::LoadString("WOL:WDTResolutionQuery", NULL, __FILE__, __LINE__));
         if (Message_Box(text.get(), 4, WOL_Wait_Callback, true) != 6) {
@@ -640,7 +640,7 @@ int WorldDominationTour::Main(bool resume)
                 WDTPlayingSoviet = (CurrentSide == 3);
                 if (Func_724B80(campaign, CurrentTheater)) {
                     WDTUnknownB100A4 = 0;
-                    WDTObjectA57980.Func_5759B0();
+                    RandomMapGen.Func_5759B0();
                     state = 5;
                 } else {
                     state = 1;

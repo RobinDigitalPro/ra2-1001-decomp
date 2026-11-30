@@ -17,11 +17,11 @@
 void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Sound stream/channel record; 0x407080 sets its volume field (+0x08) and marks it changed.
-struct SoundChannelStruct;
-void Set_Channel_Volume(SoundChannelStruct * channel, int volume);   // 0x407080 (name provisional)
-extern SoundChannelStruct * VoiceChannel;       // 0x819790 (name provisional)
-extern SoundChannelStruct * ScoreChannel;       // 0x819794 (name provisional)
-extern SoundChannelStruct * SoundChannel;       // 0x819798 (name provisional)
+struct AudioAttribs;
+void Set_Channel_Volume(AudioAttribs * channel, int volume);   // 0x407080 (name provisional)
+extern AudioAttribs * AudioVoiceAttribs;       // 0x819790 (name provisional)
+extern AudioAttribs * AudioScoreAttribs;       // 0x819794 (name provisional)
+extern AudioAttribs * AudioSoundAttribs;       // 0x819798 (name provisional)
 
 void Set_Speech_Volume(int volume);             // 0x70aab0, clamps to 255 (name provisional)
 int Play_Sound(int voc, float volume, int pan, int flags);   // 0x708970 (names provisional)
@@ -357,7 +357,7 @@ private:
     bool IsDigestPresent;               // +0x38
     unsigned char Digest[20];           // +0x39
 };
-extern CCINIClass SettingsINI;                  // 0x821a80, the RA2.INI settings database (name provisional)
+extern CCINIClass ConfigINI;                  // 0x821a80, the RA2.INI settings database (name provisional)
 
 extern char NullString[];                       // 0x8248a4 (.bss), shared empty string (name provisional)
 extern wchar_t NullWString[];                   // 0x82208c (.bss), shared empty wide string (name provisional)
@@ -392,7 +392,7 @@ extern MouseClass Map;                          // 0x81a820
 
 void Set_Action_Lines(bool on);                 // 0x6ccf30, stores into 0x7e09a0 (name provisional)
 extern bool AllowModeToggle;                    // 0xa2894b (name provisional)
-extern bool MovieStretchAllowed;                // 0x83b306 (meaning provisional)
+class DSurface { public: static bool AllowStretchBlits; };              // 0x83b306 (meaning provisional)
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
@@ -403,7 +403,7 @@ namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
 namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog runs outside a game (name: m85 init.cpp)
-extern bool GameInProgress;             // 0xa285a8, true while a game is in progress (GameDlg.CPP: Flag_A285A8)
+extern bool GameActive;             // 0xa285a8, true while a game is in progress (GameDlg.CPP: Flag_A285A8)
 
 // ---- end of local declarations ----
 
@@ -560,7 +560,7 @@ void OptionsClass::Set_Repeat(bool on)
 void OptionsClass::Set_Score_Volume(float volume, bool feedback)
 {
     ScoreVolume = (volume < 1.0) ? volume : 1.0;
-    Set_Channel_Volume(ScoreChannel, ScoreVolume * 16384.0f);
+    Set_Channel_Volume(AudioScoreAttribs, ScoreVolume * 16384.0f);
     if (feedback && !Theme.Still_Playing()) {
         Play_Sound(Rule->OptionsTestSound, ScoreVolume, 0x2000, 0);
     }
@@ -570,7 +570,7 @@ void OptionsClass::Set_Score_Volume(float volume, bool feedback)
 void OptionsClass::Set_Sound_Volume(float volume, bool feedback)
 {
     SoundVolume = (volume < 1.0) ? volume : 1.0;
-    Set_Channel_Volume(SoundChannel, SoundVolume * 16384.0f);
+    Set_Channel_Volume(AudioSoundAttribs, SoundVolume * 16384.0f);
     if (feedback) {
         Play_Sound(Rule->OptionsTestSound, 1.0f, 0x2000, 0);
     }
@@ -581,7 +581,7 @@ void OptionsClass::Set_Voice_Volume(float volume, bool feedback)
 {
     VoiceVolume = (volume < 1.0) ? volume : 1.0;
     Set_Speech_Volume(VoiceVolume * 255.0);
-    Set_Channel_Volume(VoiceChannel, VoiceVolume * 16384.0f);
+    Set_Channel_Volume(AudioVoiceAttribs, VoiceVolume * 16384.0f);
     if (feedback) {
         Play_Sound(Rule->OptionsTestSound, VoiceVolume, 0x2000, 0);
     }
@@ -592,24 +592,24 @@ void OptionsClass::Load_Settings()
 {
     DebugString("--------- Loading SUN.INI settings ---------------\n");
 
-    GameSpeed = SettingsINI.Get_Int("Options", "GameSpeed", GameSpeed);
+    GameSpeed = ConfigINI.Get_Int("Options", "GameSpeed", GameSpeed);
     DebugString("GameSpeed = %d\n", GameSpeed);
 
-    Difficulty = SettingsINI.Get_Int("Options", "Difficulty", Difficulty);
+    Difficulty = ConfigINI.Get_Int("Options", "Difficulty", Difficulty);
     Difficulty = (Difficulty < 4) ? Difficulty : 4;
     Difficulty = (Difficulty > 0) ? Difficulty : 0;
     DebugString("Difficulty = %d\n", Difficulty);
 
-    ScrollMethod = SettingsINI.Get_Int("Options", "ScrollMethod", ScrollMethod);
+    ScrollMethod = ConfigINI.Get_Int("Options", "ScrollMethod", ScrollMethod);
     DebugString("ScrollMethod = %d\n", ScrollMethod);
 
-    ScrollRate = SettingsINI.Get_Int("Options", "ScrollRate", ScrollRate);
+    ScrollRate = ConfigINI.Get_Int("Options", "ScrollRate", ScrollRate);
     DebugString("ScrollRate = %d\n", ScrollRate);
 
-    AutoScroll = SettingsINI.Get_Bool("Options", "AutoScroll", AutoScroll);
+    AutoScroll = ConfigINI.Get_Bool("Options", "AutoScroll", AutoScroll);
     DebugString("AutoScroll is %s\n", AutoScroll == true ? "ON" : "OFF");
 
-    DetailLevel = SettingsINI.Get_Int("Options", "DetailLevel", DetailLevel);
+    DetailLevel = ConfigINI.Get_Int("Options", "DetailLevel", DetailLevel);
     DetailLevel = (DetailLevel < 2) ? DetailLevel : 2;
     DetailLevel = (DetailLevel > 0) ? DetailLevel : 0;
     DebugString("DetailLevel = %d\n", DetailLevel);
@@ -617,38 +617,38 @@ void OptionsClass::Load_Settings()
     SidebarOnRight = true;
     DebugString("SideBar on %s\n", SidebarOnRight ? "RIGHT" : "LEFT");
 
-    SidebarCameoText = SettingsINI.Get_Bool("Options", "SidebarCameoText", SidebarCameoText);
+    SidebarCameoText = ConfigINI.Get_Bool("Options", "SidebarCameoText", SidebarCameoText);
     DebugString("Sidebar Text is %s\n", SidebarCameoText == true ? "ON" : "OFF");
 
-    UnitActionLines = SettingsINI.Get_Bool("Options", "UnitActionLines", UnitActionLines);
+    UnitActionLines = ConfigINI.Get_Bool("Options", "UnitActionLines", UnitActionLines);
     DebugString("ActionLines are %s\n", UnitActionLines == true ? "ON" : "OFF");
 
-    ShowHidden = SettingsINI.Get_Bool("Options", "ShowHidden", ShowHidden);
+    ShowHidden = ConfigINI.Get_Bool("Options", "ShowHidden", ShowHidden);
     DebugString("ShowHidden is %s\n", ShowHidden == true ? "ON" : "OFF");
 
-    ToolTips = SettingsINI.Get_Bool("Options", "ToolTips", ToolTips);
+    ToolTips = ConfigINI.Get_Bool("Options", "ToolTips", ToolTips);
     DebugString("ToolTips are %s\n", ToolTips == true ? "ON" : "OFF");
 
-    ScreenWidth = SettingsINI.Get_Int("Video", "ScreenWidth", ScreenWidth);
-    ScreenHeight = SettingsINI.Get_Int("Video", "ScreenHeight", ScreenHeight);
+    ScreenWidth = ConfigINI.Get_Int("Video", "ScreenWidth", ScreenWidth);
+    ScreenHeight = ConfigINI.Get_Int("Video", "ScreenHeight", ScreenHeight);
     DebugString("Resolution = %d X %d\n", ScreenWidth, ScreenHeight);
 
-    StretchMovies = SettingsINI.Get_Bool("Video", "StretchMovies", StretchMovies);
-    StretchMovies = (StretchMovies == true && MovieStretchAllowed == true);
+    StretchMovies = ConfigINI.Get_Bool("Video", "StretchMovies", StretchMovies);
+    StretchMovies = (StretchMovies == true && DSurface::AllowStretchBlits == true);
     DebugString("StretchMovies is %s\n", StretchMovies == true ? "ON" : "OFF");
 
-    AllowHiResModes = SettingsINI.Get_Bool("Video", "AllowHiResModes", AllowHiResModes);
+    AllowHiResModes = ConfigINI.Get_Bool("Video", "AllowHiResModes", AllowHiResModes);
     DebugString("AllowHiRes is %s\n", AllowHiResModes == true ? "ON" : "OFF");
 
-    AllowModeToggle = SettingsINI.Get_Bool("Video", "AllowModeToggle", AllowModeToggle);
-    AllowVRAMSidebar = SettingsINI.Get_Bool("Video", "AllowVRAMSidebar", AllowVRAMSidebar);
+    AllowModeToggle = ConfigINI.Get_Bool("Video", "AllowModeToggle", AllowModeToggle);
+    AllowVRAMSidebar = ConfigINI.Get_Bool("Video", "AllowVRAMSidebar", AllowVRAMSidebar);
 
-    Set_Sound_Volume(SettingsINI.Get_Float("Audio", "SoundVolume", SoundVolume), false);
-    Set_Voice_Volume(SettingsINI.Get_Float("Audio", "VoiceVolume", VoiceVolume), false);
-    Set_Score_Volume(SettingsINI.Get_Float("Audio", "ScoreVolume", ScoreVolume), false);
-    Set_Repeat(SettingsINI.Get_Bool("Audio", "IsScoreRepeat", IsScoreRepeat));
-    Set_Shuffle(SettingsINI.Get_Bool("Audio", "IsScoreShuffle", IsScoreShuffle));
-    InGameMusic = SettingsINI.Get_Bool("Audio", "InGameMusic", InGameMusic);
+    Set_Sound_Volume(ConfigINI.Get_Float("Audio", "SoundVolume", SoundVolume), false);
+    Set_Voice_Volume(ConfigINI.Get_Float("Audio", "VoiceVolume", VoiceVolume), false);
+    Set_Score_Volume(ConfigINI.Get_Float("Audio", "ScoreVolume", ScoreVolume), false);
+    Set_Repeat(ConfigINI.Get_Bool("Audio", "IsScoreRepeat", IsScoreRepeat));
+    Set_Shuffle(ConfigINI.Get_Bool("Audio", "IsScoreShuffle", IsScoreShuffle));
+    InGameMusic = ConfigINI.Get_Bool("Audio", "InGameMusic", InGameMusic);
 
     /*
     **  The unlocked campaign movies are stored, lightly disguised, as the network ID.
@@ -656,7 +656,7 @@ void OptionsClass::Load_Settings()
     SovietMovies = -1;
     AlliedMovies = -1;
     wchar_t buffer[200];
-    SettingsINI.Get_UnicodeString("Network", "NetID", NullWString, buffer, 200);
+    ConfigINI.Get_UnicodeString("Network", "NetID", NullWString, buffer, 200);
     if (buffer[0] != 0) {
         for (wchar_t * ptr = buffer; *ptr != 0; ptr++) {
             *ptr = ~*ptr;
@@ -674,12 +674,12 @@ void OptionsClass::Load_Settings()
     if (SovietMovies < -1 || SovietMovies >= 12) SovietMovies = -1;
     if (AlliedMovies < -1 || AlliedMovies >= 12) AlliedMovies = -1;
 
-    SoundLatency = SettingsINI.Get_Int("Audio", "SoundLatency", SoundLatency);
+    SoundLatency = ConfigINI.Get_Int("Audio", "SoundLatency", SoundLatency);
     DebugString("Emulated sound card latency default = %d\n", SoundLatency);
 
-    Socket = SettingsINI.Get_Int("Network", "Socket", Socket);
-    NetCard = SettingsINI.Get_Int("Network", "NetCard", NetCard);
-    SettingsINI.Get_String("Network", "DestNet", NullString, DestNet, sizeof(DestNet));
+    Socket = ConfigINI.Get_Int("Network", "Socket", Socket);
+    NetCard = ConfigINI.Get_Int("Network", "NetCard", NetCard);
+    ConfigINI.Get_String("Network", "DestNet", NullString, DestNet, sizeof(DestNet));
 
     DebugString("--------- Complete -------------------------------\n");
 
@@ -694,29 +694,29 @@ void OptionsClass::Save_Settings()
 
     DebugString("Saving game settings\n");
 
-    SettingsINI.Put_Int("Options", "GameSpeed", GameSpeed);
-    SettingsINI.Put_Int("Options", "Difficulty", Difficulty);
-    SettingsINI.Put_Int("Options", "ScrollMethod", ScrollMethod);
-    SettingsINI.Put_Int("Options", "ScrollRate", ScrollRate);
-    SettingsINI.Put_Bool("Options", "AutoScroll", AutoScroll);
-    SettingsINI.Put_Int("Options", "DetailLevel", DetailLevel);
-    SettingsINI.Put_Bool("Options", "SidebarCameoText", SidebarCameoText);
-    SettingsINI.Put_Bool("Options", "UnitActionLines", UnitActionLines);
-    SettingsINI.Put_Bool("Options", "ShowHidden", ShowHidden);
-    SettingsINI.Put_Bool("Options", "ToolTips", ToolTips);
-    SettingsINI.Put_Int("Video", "ScreenWidth", ScreenWidth);
-    SettingsINI.Put_Int("Video", "ScreenHeight", ScreenHeight);
-    SettingsINI.Put_Bool("Video", "StretchMovies", StretchMovies);
-    SettingsINI.Put_Float("Audio", "SoundVolume", SoundVolume);
-    SettingsINI.Put_Float("Audio", "VoiceVolume", VoiceVolume);
-    SettingsINI.Put_Float("Audio", "ScoreVolume", ScoreVolume);
-    SettingsINI.Put_Bool("Audio", "IsScoreRepeat", IsScoreRepeat);
-    SettingsINI.Put_Bool("Audio", "IsScoreShuffle", IsScoreShuffle);
-    SettingsINI.Put_Int("Audio", "SoundLatency", SoundLatency);
-    SettingsINI.Put_Bool("Audio", "InGameMusic", InGameMusic);
-    SettingsINI.Put_Int("Network", "Socket", Socket);
-    SettingsINI.Put_Int("Network", "NetCard", NetCard);
-    SettingsINI.Put_String("Network", "DestNet", DestNet);
+    ConfigINI.Put_Int("Options", "GameSpeed", GameSpeed);
+    ConfigINI.Put_Int("Options", "Difficulty", Difficulty);
+    ConfigINI.Put_Int("Options", "ScrollMethod", ScrollMethod);
+    ConfigINI.Put_Int("Options", "ScrollRate", ScrollRate);
+    ConfigINI.Put_Bool("Options", "AutoScroll", AutoScroll);
+    ConfigINI.Put_Int("Options", "DetailLevel", DetailLevel);
+    ConfigINI.Put_Bool("Options", "SidebarCameoText", SidebarCameoText);
+    ConfigINI.Put_Bool("Options", "UnitActionLines", UnitActionLines);
+    ConfigINI.Put_Bool("Options", "ShowHidden", ShowHidden);
+    ConfigINI.Put_Bool("Options", "ToolTips", ToolTips);
+    ConfigINI.Put_Int("Video", "ScreenWidth", ScreenWidth);
+    ConfigINI.Put_Int("Video", "ScreenHeight", ScreenHeight);
+    ConfigINI.Put_Bool("Video", "StretchMovies", StretchMovies);
+    ConfigINI.Put_Float("Audio", "SoundVolume", SoundVolume);
+    ConfigINI.Put_Float("Audio", "VoiceVolume", VoiceVolume);
+    ConfigINI.Put_Float("Audio", "ScoreVolume", ScoreVolume);
+    ConfigINI.Put_Bool("Audio", "IsScoreRepeat", IsScoreRepeat);
+    ConfigINI.Put_Bool("Audio", "IsScoreShuffle", IsScoreShuffle);
+    ConfigINI.Put_Int("Audio", "SoundLatency", SoundLatency);
+    ConfigINI.Put_Bool("Audio", "InGameMusic", InGameMusic);
+    ConfigINI.Put_Int("Network", "Socket", Socket);
+    ConfigINI.Put_Int("Network", "NetCard", NetCard);
+    ConfigINI.Put_String("Network", "DestNet", DestNet);
 
     wchar_t buffer[200];
     swprintf(buffer, L"%d %d", SovietMovies + 1, AlliedMovies + 1);
@@ -724,9 +724,9 @@ void OptionsClass::Save_Settings()
         *ptr = ~*ptr;
         if (*ptr == 0) *ptr = 0xFFFF;
     }
-    SettingsINI.Put_UnicodeString("Network", "NetID", buffer);
+    ConfigINI.Put_UnicodeString("Network", "NetID", buffer);
 
-    SettingsINI.Save(file, false);
+    ConfigINI.Save(file, false);
     Apply_Network_Settings();
 }
 
@@ -1058,7 +1058,7 @@ bool OptionsClass::Keyboard_Options()
             if (OwnerDraw::Dialog_Message_Handler() == true) {
                 result = 2;
             }
-            if (!GameInProgress) {
+            if (!GameActive) {
                 Title_Screen_Restore(false);
             }
         }

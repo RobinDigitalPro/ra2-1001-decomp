@@ -237,10 +237,10 @@ struct SpecialClass {
 };
 extern SpecialClass Special;                    // 0xa28570
 
-struct GameOptionsType {
+class OptionsClass { public:
     int GameSpeed;                              // +0x00
 };
-extern GameOptionsType Options;                 // 0xa28758 (OptionsClass, only GameSpeed here)
+extern OptionsClass Options;                 // 0xa28758 (OptionsClass, only GameSpeed here)
 extern int BuildLevel;                          // 0x7c3978
 extern int Seed;                                // 0xa2897c (name provisional)
 extern int NetworkEventMode;                    // 0xa2896c (meaning unknown)
@@ -256,15 +256,15 @@ public:
 extern ScenarioClass * Scen;                    // 0xa255c0
 
 // Map preview image (0xa5a860); 4 bytes, no vtable (names provisional).
-class PreviewClass {
+class MapPreviewClass {
 public:
-    PreviewClass();                             // 0x615010
-    ~PreviewClass();                            // 0x615020
+    MapPreviewClass();                             // 0x615010
+    ~MapPreviewClass();                            // 0x615020
     void Draw(HWND dialog);                     // 0x615040
     void Set_Image(void * image);               // 0x616510
     void * Data;
 };
-extern PreviewClass * Preview;           // 0xa5a860
+extern MapPreviewClass * MultiplayerMapPreview;           // 0xa5a860
 extern char PendingMessage[0x50];               // 0xa5a978 (shown once when the dialog opens; provisional)
 
 // Serial game packet, 0xfa bytes. The layout after the header depends on the command; the
@@ -600,15 +600,15 @@ BOOL CALLBACK ModemGuestDialogClass::Dialog_Proc(HWND dialog, UINT message, WPAR
 
     switch (message) {
         case WM_DESTROY:
-            if (Preview) {
-                delete Preview;
-                Preview = NULL;
+            if (MultiplayerMapPreview) {
+                delete MultiplayerMapPreview;
+                MultiplayerMapPreview = NULL;
             }
             break;
 
         case WM_PAINT:
-            if (Preview) {
-                Preview->Draw(dialog);
+            if (MultiplayerMapPreview) {
+                MultiplayerMapPreview->Draw(dialog);
             }
             ValidateRect(dialog, NULL);
             break;
@@ -811,9 +811,9 @@ void ModemGuestDialogClass::Init_Dialog()
 
     VerNum.Init_Clipping();
 
-    if (Preview) {
-        delete Preview;
-        Preview = NULL;
+    if (MultiplayerMapPreview) {
+        delete MultiplayerMapPreview;
+        MultiplayerMapPreview = NULL;
     }
 
     if (strlen(PendingMessage) > 0x4E) {
@@ -1026,7 +1026,7 @@ void ModemGuestDialogClass::Show_Options()
         SendMessageA(item, WWM_SET_TEXT_WIDE, 0, (LPARAM)Session.ScenarioName);
     }
 
-    if (!Preview || !Preview->Data) {
+    if (!MultiplayerMapPreview || !MultiplayerMapPreview->Data) {
         Update_Network_Dialog_Preview(Dialog);
     }
 
@@ -1312,9 +1312,9 @@ bool ModemGuestDialogClass::Decode_Options(SerialPacketType * packet)
         }
 
 
-        if (Preview) {
-            delete Preview;
-            Preview = NULL;
+        if (MultiplayerMapPreview) {
+            delete MultiplayerMapPreview;
+            MultiplayerMapPreview = NULL;
         }
     }
     return true;
@@ -1514,11 +1514,11 @@ void ModemGuestDialogClass::Receive_Preview()
     lzo.Get(image, length);
 
     DebugString("Creating the new preview surface\n");
-    if (Preview) {
-        delete Preview;
+    if (MultiplayerMapPreview) {
+        delete MultiplayerMapPreview;
     }
-    Preview = new PreviewClass;
-    Preview->Set_Image(image);
+    MultiplayerMapPreview = new MapPreviewClass;
+    MultiplayerMapPreview->Set_Image(image);
     InvalidateRect(Dialog, NULL, FALSE);
 
     DebugString("Cleaning up the temporary decompression buffers\n");

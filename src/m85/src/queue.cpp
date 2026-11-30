@@ -270,7 +270,7 @@ int NetMonoMode = 1;
 int NewMonoMode = 1;
 static int IsMono = 0;
 // level-2 1.001: no reconnect ping counters and no Reset_Reconnect_Pings (no code for them between Cast_Kick_Vote and Reconnect_Dialog_Proc)
-extern RGBClass const SyncBarOutlineColor; // level-2 1.001: (255, 0, 0) at 0xa9e351, an rgb.cpp colour constant (initializer 0x633fb0 beside BlackColor 0xa9e361, grey 0xa9e364, WhiteColor 0xa9e369), not a queue.cpp global
+extern RGBClass const RedColor; // level-2 1.001: (255, 0, 0) at 0xa9e351, an rgb.cpp colour constant (initializer 0x633fb0 beside BlackColor 0xa9e361, grey 0xa9e364, WhiteColor 0xa9e369), not a queue.cpp global
 int LastKickTime; // RA2: 0x00AB6304; time() of the last kick, for telling a run of kicks from resignations
 int MegamissionCounts[8]; // RA2: 0x00AABDB0; unit counts of the cached repeated-megamission lists
 char MegamissionLists[8][0x280]; // RA2: 0x00A76CA8; the cached repeated-megamission lists (the first unit and the event fields, then the other units, 5 bytes each)
@@ -2218,7 +2218,7 @@ void Draw_Sync_Bars(HWND window)
 		int w = percent * bar_rect.Width;
 		bar_rect.Width = MAX(6, w / 100); // level-2 1.001: as above
 
-		int outline_color = DSurface::Build_Hicolor_Pixel(SyncBarOutlineColor); // level-2 1.001: as above
+		int outline_color = DSurface::Build_Hicolor_Pixel(RedColor); // level-2 1.001: as above
 		AlternateSurface->Draw_Rect(AlternateSurface->Get_Rect(), outline, outline_color); // RA2: as above
 		Rect inside = bar_rect; // level-2 1.001: as above
 		inside.X += 2;

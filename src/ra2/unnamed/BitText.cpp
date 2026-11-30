@@ -17,7 +17,7 @@
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 // Colours (see Beacon.CPP / unnamed/BitFont.cpp).
-struct RGBClass {
+class RGBClass { public:
     RGBClass() {}
     RGBClass(unsigned char red, unsigned char green, unsigned char blue);  // 0x432c30
     void Adjust(int ratio, RGBClass const & rgb);   // 0x634310
@@ -25,7 +25,7 @@ struct RGBClass {
     unsigned char Green;
     unsigned char Blue;
 };
-extern RGBClass FadeColor;                  // 0xa9e369 (fade target; name provisional)
+extern RGBClass const WhiteColor;                  // 0xa9e369 (fade target; name provisional)
 int RGB_To_Pixel(int red, int green, int blue);     // 0x432c50
 
 // BitFont (unnamed/BitFont.cpp), only what is used here.
@@ -146,7 +146,7 @@ int BitText::Print_Fade(BitFont * font, Surface * surface, wchar_t const * text,
                 } \
                 if (fadecount - printed - 1 < fadelen) { \
                     RGBClass rgb = Pixel_To_RGB(color); \
-                    rgb.Adjust((255 / fadelen) * (printed - fadecount + fadelen + 1), FadeColor); \
+                    rgb.Adjust((255 / fadelen) * (printed - fadecount + fadelen + 1), WhiteColor); \
                     pixel = RGB_To_Pixel(rgb.Red, rgb.Green, rgb.Blue); \
                 } \
             } \

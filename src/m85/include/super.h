@@ -153,4 +153,4 @@ class SuperClass : public AbstractClass
 };
 
 extern SuperWeaponType CurrentSuperWeaponType; // RA2: 0x00833694; the type waiting for a target (SUPER_CHRONO_WARP, while the destination is chosen), else -1
-extern DynamicVectorClass<SuperClass *> TimedSuperWeapons; // RA2: 0x00A35DB8; the super weapons whose timer shows (ShowTimer) while the house has them
+extern DynamicVectorClass<SuperClass *> ShowTimers; // RA2: 0x00A35DB8; the super weapons whose timer shows (ShowTimer) while the house has them

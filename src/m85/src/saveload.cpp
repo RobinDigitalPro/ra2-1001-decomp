@@ -298,7 +298,7 @@ CRCEngine Object_CRCs(void)
 	DO_OBJ_CRC(Tiberiums);
 	DO_OBJ_CRC(EMPulseClass::EMPulses);
 	DO_OBJ_CRC(SuperWeaponTypes);
-	DO_OBJ_CRC(SuperWeapons);
+	DO_OBJ_CRC(Supers);
 	DO_OBJ_CRC(TerrainTypes);
 	DO_OBJ_CRC(Terrains);
 
@@ -809,16 +809,16 @@ static bool Put_All(IStream *stream, int save_net)
 	if (FAILED(Save_Vector(stream, SuperWeaponTypes))) {
 		return(false);
 	}
-	assert(stream != NULL); assert(SuperWeapons.Count() >= 0); assert(SuperWeapons.Count() <= SuperWeapons.Length()); assert(SuperWeapons.Length() >= 0); assert(SuperWeapons.Count() == 0 || SuperWeapons[0] != NULL); // level-2: assert inferred from VC6 inline budget
-	if (FAILED(Save_Vector(stream, SuperWeapons))) {
+	assert(stream != NULL); assert(Supers.Count() >= 0); assert(Supers.Count() <= Supers.Length()); assert(Supers.Length() >= 0); assert(Supers.Count() == 0 || Supers[0] != NULL); // level-2: assert inferred from VC6 inline budget
+	if (FAILED(Save_Vector(stream, Supers))) {
 		return(false);
 	}
 	{ // RA2: the timed super weapons are written as their raw pointers, after the count
-		int count = TimedSuperWeapons.Count(); // RA2: as above
+		int count = ShowTimers.Count(); // RA2: as above
 		HRESULT result = stream->Write(&count, sizeof(count), NULL); // RA2: as above
 		if (SUCCEEDED(result)) { // RA2: as above
 			for (int index = 0; index < count; index++) { // RA2: as above
-				SuperClass * super = TimedSuperWeapons[index]; // RA2: as above
+				SuperClass * super = ShowTimers[index]; // RA2: as above
 				result = stream->Write(&super, sizeof(super), NULL); // RA2: as above
 				if (FAILED(result)) { // RA2: as above
 					break; // RA2: as above
@@ -1279,11 +1279,11 @@ static bool Get_All(IStream *stream, bool save_net)
 	if (FAILED(Load_Vector(stream))) {	/// SuperWeaponTypes
 		return(false);
 	}
-	assert(stream != NULL); assert(SuperWeapons.Count() == 0); // level-2: assert inferred from VC6 inline budget
-	if (FAILED(Load_Vector(stream))) {	/// SuperWeapons
+	assert(stream != NULL); assert(Supers.Count() == 0); // level-2: assert inferred from VC6 inline budget
+	if (FAILED(Load_Vector(stream))) {	/// Supers
 		return(false);
 	}
-	TimedSuperWeapons.Clear(); // RA2: the timed super weapons are read back as raw pointers and swizzled
+	ShowTimers.Clear(); // RA2: the timed super weapons are read back as raw pointers and swizzled
 	{
 		int count; // RA2: as above
 		SuperClass * super; // RA2: as above
@@ -1296,11 +1296,11 @@ static bool Get_All(IStream *stream, bool save_net)
 					break; // RA2: as above
 				}
 				assert(super != NULL); // level-2: assert inferred from VC6 inline budget
-				TimedSuperWeapons.Add(super); // RA2: as above
+				ShowTimers.Add(super); // RA2: as above
 			}
 			for (index = 0; index < count; index++) { // RA2: as above
-				assert(index < TimedSuperWeapons.Count()); // level-2: assert inferred from VC6 inline budget
-				Swizzler.Swizzle((void **)&TimedSuperWeapons[index]); // RA2: as above
+				assert(index < ShowTimers.Count()); // level-2: assert inferred from VC6 inline budget
+				Swizzler.Swizzle((void **)&ShowTimers[index]); // RA2: as above
 			}
 		}
 		if (FAILED(result)) { // RA2: as above

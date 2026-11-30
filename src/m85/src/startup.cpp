@@ -202,7 +202,7 @@ extern MFCD * NeutralMix; // level-2 1.001: 0x81F830
 extern MFCD * Mix_81F818; // level-2 1.001: provisional name
 extern MFCD * Mix_81F83C; // level-2 1.001: provisional name
 extern MFCD * Mix_81F7FC; // level-2 1.001: provisional name
-extern DynamicVectorClass<MFCD *> MixList_81F7C0; // level-2 1.001: provisional name
+extern DynamicVectorClass<MFCD *> ScenarioMixFiles; // level-2 1.001: provisional name
 void Free_Scheme_Library(void); // level-2 1.001: 0x5FBB80, deletes TheSchemeLibrary; provisional name
 void Func_59A6F0(void); // level-2 1.001: 0x59A6F0, provisional name
 void Func_5E2F00(void); // level-2 1.001: 0x5E2F00, empty in 1.001; provisional name
@@ -1534,9 +1534,9 @@ void __cdecl Prog_End(void)
 		delete Mix_81F83C;
 		Mix_81F83C = NULL;
 	}
-	while (MixList_81F7C0.Count() > 0) {
-		delete MixList_81F7C0[0];
-		MixList_81F7C0.Delete_Index(0);
+	while (ScenarioMixFiles.Count() > 0) {
+		delete ScenarioMixFiles[0];
+		ScenarioMixFiles.Delete_Index(0);
 	}
 	if (MapsMix != NULL) {
 		delete MapsMix;

@@ -45,7 +45,7 @@ public:
 };
 
 // Colours (see Beacon.CPP / unnamed/TU_4B2C60.cpp).
-struct RGBClass {
+class RGBClass { public:
     RGBClass() {}
     RGBClass(unsigned char red, unsigned char green, unsigned char blue) : Red(red), Green(green), Blue(blue) {}
     void Adjust(int ratio, RGBClass const & rgb);   // 0x634310
@@ -53,7 +53,7 @@ struct RGBClass {
     unsigned char Green;
     unsigned char Blue;
 };
-extern RGBClass FadeColor;                  // 0xa9e369 (fade target; name provisional)
+extern RGBClass const WhiteColor;                  // 0xa9e369 (fade target; name provisional)
 
 // ---- end of local declarations ----
 
@@ -572,7 +572,7 @@ void BitFont::Set_Tab_Origin(int x)
 
 
 // 0x431b80: prints text; with fade, the first characters are drawn in the colour faded toward
-// FadeColor (stronger toward the end) and the rest is only measured.
+// WhiteColor (stronger toward the end) and the rest is only measured.
 int BitFont::Print_Fade(wchar_t const * text, int x, int y, int maxchars, int fade)
 {
     unsigned short oldcolor = Color;
@@ -591,7 +591,7 @@ int BitFont::Print_Fade(wchar_t const * text, int x, int y, int maxchars, int fa
                 }
                 if (left < 8) {
                     RGBClass rgb = Pixel_To_RGB(oldcolor);
-                    rgb.Adjust(ratio, FadeColor);
+                    rgb.Adjust(ratio, WhiteColor);
                     Color = RGB_To_Pixel16(rgb);
                 }
                 index++;

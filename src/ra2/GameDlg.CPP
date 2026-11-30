@@ -113,7 +113,7 @@ public:
 };
 extern ToolTipManager * ToolTipHandler;         // 0x821cf0 (name provisional)
 
-extern bool Flag_A285A8;                        // 0xa285a8, true while a game is in progress (provisional)
+extern bool GameActive;                        // 0xa285a8, true while a game is in progress (provisional)
 extern int ExitMode_A28988;                     // 0xa28988, set to 4 or 6 by buttons 0x52c/0x52d (meaning unknown)
 
 // ---- end of local declarations ----
@@ -169,7 +169,7 @@ void GameControlsClass::Process()
     DebugString("GameControls: GameSpeed = %d, ScrollRate = %d, Detail = %d\n",
         Options.GameSpeed, Options.ScrollRate, Options.Detail);
 
-    if (Flag_A285A8 == true) {
+    if (GameActive == true) {
         Dialog = OwnerDraw::Begin_Dialog(IDD_GAME_CONTROLS_INGAME, Game_Controls_Dialog_Proc, 0);
     } else {
         Dialog = OwnerDraw::Begin_Dialog(IDD_GAME_CONTROLS, Game_Controls_Dialog_Proc, 0);
@@ -181,7 +181,7 @@ void GameControlsClass::Process()
             if (OwnerDraw::Dialog_Message_Handler() == true) {
                 result = 2;
             }
-            if (!Flag_A285A8) {
+            if (!GameActive) {
                 Title_Screen_Restore(false);
             }
         }
@@ -201,7 +201,7 @@ void GameControlsClass::Apply_Settings()
     if (HWND item = GetDlgItem(Dialog, IDC_GAME_SPEED)) {
         int speed = 6 - SendMessageA(item, TBM_GETPOS, 0, 0);
         if (Options.GameSpeed != speed) {
-            if (Flag_A285A8 == true && Session.Type != 0 && Session.Type != 5) {
+            if (GameActive == true && Session.Type != 0 && Session.Type != 5) {
                 OutList.Add(EventClass(PlayerPtr->ArrayIndex, EVENT_GAMESPEED, speed));
             } else {
                 Options.GameSpeed = speed;
@@ -227,11 +227,11 @@ void GameControlsClass::Apply_Settings()
     }
     if (HWND item = GetDlgItem(Dialog, IDC_TOOLTIPS)) {
         Options.ToolTips = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED);
-        if (ToolTipHandler != NULL && Flag_A285A8 == true) {
+        if (ToolTipHandler != NULL && GameActive == true) {
             ToolTipHandler->Set_Active(Options.ToolTips);
         }
     }
-    if (!Flag_A285A8) {
+    if (!GameActive) {
         if (HWND item = GetDlgItem(Dialog, IDC_DIFFICULTY)) {
             Options.Difficulty = SendMessageA(item, TBM_GETPOS, 0, 0);
         }
@@ -244,14 +244,14 @@ void Game_Controls_Command(HWND dialog, int id, HWND control, UINT code)
 
     switch (id) {
         case IDC_BUTTON_52C:
-            if (code == BN_CLICKED && Flag_A285A8 == true) {
+            if (code == BN_CLICKED && GameActive == true) {
                 ExitMode_A28988 = 4;
                 *result = 1;
             }
             break;
 
         case IDC_BUTTON_52D:
-            if (code == BN_CLICKED && Flag_A285A8 == true) {
+            if (code == BN_CLICKED && GameActive == true) {
                 ExitMode_A28988 = 6;
                 *result = 1;
             }
@@ -311,7 +311,7 @@ static BOOL CALLBACK Game_Controls_Dialog_Proc(HWND dialog, UINT message, WPARAM
                 SendMessageA(item, BM_SETCHECK, Options.ToolTips != false, 0);
             }
 
-            if (Flag_A285A8 == true) {
+            if (GameActive == true) {
                 item = GetDlgItem(dialog, IDC_BUTTON_52D);
                 if (item != NULL) {
                     EnableWindow(item, Is_Pointer_819778_Set());
@@ -341,7 +341,7 @@ static BOOL CALLBACK Game_Controls_Dialog_Proc(HWND dialog, UINT message, WPARAM
                 } else if ((HWND)lparam == GetDlgItem(dialog, IDC_DETAIL)) {
                     name = DetailNames[pos];
                     item = GetDlgItem(dialog, IDC_DETAIL_TEXT);
-                } else if (!Flag_A285A8 && (HWND)lparam == GetDlgItem(dialog, IDC_DIFFICULTY)) {
+                } else if (!GameActive && (HWND)lparam == GetDlgItem(dialog, IDC_DIFFICULTY)) {
                     name = DifficultyNames[pos];
                     item = GetDlgItem(dialog, IDC_DIFFICULTY_TEXT);
                 } else {

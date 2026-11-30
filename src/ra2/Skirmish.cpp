@@ -95,7 +95,7 @@ public:
     void Load(char const * name);               // 0x615d50
     void * Image;                               // +0x0
 };
-extern MapPreviewClass * MapPreview;            // 0xa5a860
+extern MapPreviewClass * MultiplayerMapPreview;            // 0xa5a860
 
 wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20 (see Conquer.CPP)
 
@@ -476,10 +476,10 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
                 Update_Map_Preview(dialog);
                 ShowWindow(dialog, SW_SHOW);
                 if (Session.Scenarios[Session.Options.Scenario]->Is_Random_Map()) {
-                    delete MapPreview;
-                    MapPreview = new MapPreviewClass;
-                    MapPreview->Load("RandMap.img");
-                    if (MapPreview->Image == NULL) {
+                    delete MultiplayerMapPreview;
+                    MultiplayerMapPreview = new MapPreviewClass;
+                    MultiplayerMapPreview->Load("RandMap.img");
+                    if (MultiplayerMapPreview->Image == NULL) {
                         Update_Map_Preview(dialog);
                     }
                     InvalidateRect(dialog, NULL, FALSE);
@@ -496,12 +496,12 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
                 Show_Game_Mode_Name(dialog, Game_Mode_From_ID(Session.Options.GameMode));
                 Show_Scenario_Name(dialog);
                 if (Session.Scenarios[Session.Options.Scenario]->Is_Random_Map()) {
-                    if (MapPreview != NULL) {
-                        delete MapPreview;
-                        MapPreview = new MapPreviewClass;
-                        MapPreview->Load("RandMap.img");
+                    if (MultiplayerMapPreview != NULL) {
+                        delete MultiplayerMapPreview;
+                        MultiplayerMapPreview = new MapPreviewClass;
+                        MultiplayerMapPreview->Load("RandMap.img");
                     }
-                    if (MapPreview->Image == NULL) {
+                    if (MultiplayerMapPreview->Image == NULL) {
                         Update_Map_Preview(dialog);
                     }
                     InvalidateRect(dialog, NULL, FALSE);
@@ -649,9 +649,9 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
             Session.Options.Option8D = false;
             Session.Options.Option1C = false;
 
-            if (MapPreview != NULL) {
-                delete MapPreview;
-                MapPreview = NULL;
+            if (MultiplayerMapPreview != NULL) {
+                delete MultiplayerMapPreview;
+                MultiplayerMapPreview = NULL;
             }
             *result = button;
             break;
@@ -765,9 +765,9 @@ bool Skirmish_Dialog()
         SkirmishDialog = NULL;
     }
 
-    if (MapPreview != NULL) {
-        delete MapPreview;
-        MapPreview = NULL;
+    if (MultiplayerMapPreview != NULL) {
+        delete MultiplayerMapPreview;
+        MultiplayerMapPreview = NULL;
     }
     Session.Write_MultiPlayer_Settings();
     if (result == IDC_BACK) {
@@ -786,8 +786,8 @@ static BOOL CALLBACK Skirmish_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 
     switch (message) {
         case WM_PAINT:
-            if (MapPreview != NULL && !Is_Control_Registered(GetDlgItem(dialog, IDC_MAP_PREVIEW))) {
-                MapPreview->Draw(dialog);
+            if (MultiplayerMapPreview != NULL && !Is_Control_Registered(GetDlgItem(dialog, IDC_MAP_PREVIEW))) {
+                MultiplayerMapPreview->Draw(dialog);
             }
             ValidateRect(dialog, NULL);
             return FALSE;
@@ -964,10 +964,10 @@ BOOL Skirmish_Init(HWND dialog, WPARAM, LPARAM)
     if (check != NULL) SendMessageA(check, BM_SETCHECK, Session.Options.Option11 != false, 0);
 
     if (scenario->Is_Random_Map()) {
-        delete MapPreview;
-        MapPreview = new MapPreviewClass;
-        MapPreview->Load("RandMap.img");
-        if (MapPreview->Image != NULL) {
+        delete MultiplayerMapPreview;
+        MultiplayerMapPreview = new MapPreviewClass;
+        MultiplayerMapPreview->Load("RandMap.img");
+        if (MultiplayerMapPreview->Image != NULL) {
             return FALSE;
         }
     }

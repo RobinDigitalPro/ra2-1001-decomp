@@ -4102,7 +4102,7 @@ void BuildingClass::Grand_Opening(bool captured)
 		Submit_Radar_Event(RadarEventType(1), Cell(Get_Coord())); // level-2 1.001: radar event type 1
 	}
 
-	if (!House->Is_Player_Control() && MuteSWLaunches == 0 && Session.Type != GAME_NORMAL && (Class->SuperWeapon == -1 || !SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding || House->ABQuantity.Value(SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding->HeapID) != 0)) { // RA2: other players hear about the detected super weapon
+	if (!House->Is_Player_Control() && MuteSWLaunches == 0 && Session.Type != GAME_NORMAL && (Class->SuperWeapon == -1 || !Supers[Class->SuperWeapon]->Class->AuxBuilding || House->ABQuantity.Value(Supers[Class->SuperWeapon]->Class->AuxBuilding->HeapID) != 0)) { // RA2: other players hear about the detected super weapon
 		switch (Class->SuperWeapon) { // RA2: as above
 			case 0: // RA2: as above
 				Queue_Speech("EVA_NuclearSiloDetected", -1, -1); // RA2: as above
@@ -11472,7 +11472,7 @@ bool BuildingClass::Considered_Vehicle(void) const
 SuperWeaponType BuildingClass::Fetch_Super_Weapon(void) const
 {
 	if (Class->SuperWeapon != SUPER_NONE) {
-		BuildingTypeClass const * aux = SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding;
+		BuildingTypeClass const * aux = Supers[Class->SuperWeapon]->Class->AuxBuilding;
 		if (aux != NULL && House->ABQuantity.Value(aux->HeapID) == 0) {
 			return(SUPER_NONE);
 		}
@@ -11490,7 +11490,7 @@ SuperWeaponType BuildingClass::Fetch_Super_Weapon(void) const
 SuperWeaponType BuildingClass::Fetch_Super_Weapon2(void) const
 {
 	if (Class->SuperWeapon2 != SUPER_NONE) {
-		BuildingTypeClass const * aux = SuperWeapons[Class->SuperWeapon2]->Class->AuxBuilding;
+		BuildingTypeClass const * aux = Supers[Class->SuperWeapon2]->Class->AuxBuilding;
 		if (aux != NULL && House->ABQuantity.Value(aux->HeapID) == 0) {
 			return(SUPER_NONE);
 		}

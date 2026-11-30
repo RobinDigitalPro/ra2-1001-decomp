@@ -210,7 +210,7 @@ bool SuperClass::Enable(bool one_time, bool announce, bool on_hold) // RA2: gran
 		UIName = Class->UIName; // RA2: as above
 		if (!one_time) Suspend(false); // RA2: as above
 		if (Class->ShowTimer && !House->Class->IsMultiplayPassive) { // RA2: as above
-			TimedSuperWeapons.Add(this); // RA2: as above
+			ShowTimers.Add(this); // RA2: as above
 		}
 		if (Class->IsManualControl) {
 			OldStage = -1;
@@ -233,7 +233,7 @@ inline bool SuperClass::Remove() // RA2: takes the weapon away and leaves the ti
 	if (IsPresent) {
 		IsReady = false;
 		IsPresent = false;
-		TimedSuperWeapons.Delete(this); // RA2: as above
+		ShowTimers.Delete(this); // RA2: as above
 		return(true);
 	}
 	return(false);
@@ -300,7 +300,7 @@ bool SuperClass::Discharged(bool player, Cell const & cell)
 			IsReady = false;
 		}
 		if (IsOneTime) {
-			assert(TimedSuperWeapons.Count() >= 0);	// level-2: assert inferred from VC6 inline budget
+			assert(ShowTimers.Count() >= 0);	// level-2: assert inferred from VC6 inline budget
 			IsOneTime = false;
 			return(Remove());
 		}

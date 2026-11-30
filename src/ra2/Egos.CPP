@@ -240,20 +240,20 @@ extern Surface * VisibleSurface;             // 0x821c90 (provisional)
 extern Surface * HiddenSurface;            // 0x821c94
 extern Surface * AlternateSurface;          // 0x821c98
 extern Surface * LogicalSurface;               // 0x821c9c (provisional)
-extern int ScreenWidth;                     // 0x83a710
-extern int ScreenHeight;                    // 0x83a714
+extern int VideoModeWidth;                     // 0x83a710
+extern int VideoModeHeight;                    // 0x83a714
 extern int DSurfaceWidth;                   // 0x821988 (provisional)
 extern int DSurfaceHeight;                  // 0x82198c (provisional)
-extern bool AllSurfacesLost;                // 0x83a70c (provisional)
+extern bool SurfacesRestored;                // 0x83a70c (provisional)
 extern bool Flag_839FE0;                    // 0x839fe0 (meaning unknown)
 extern bool GameInFocus;                    // 0xa28968 (provisional)
 extern char const * MessageColorName;       // 0x7c34a4 (provisional; colour scheme name)
 extern int FrameDelay;                      // 0x7c1560 (provisional; ticks per credits frame, 2)
 
 // 16-bit pixel channel masks and the fade factors that the inline pixel fade writes.
-extern unsigned short RedMask;              // 0xa5df30 (provisional)
-extern unsigned short GreenMask;            // 0xa5df32 (provisional)
-extern unsigned short BlueMask;             // 0xa5df34 (provisional)
+namespace OwnerDraw { extern unsigned short Red_Mask; }            // 0xa5df30 (provisional)
+namespace OwnerDraw { extern unsigned short Green_Mask; }            // 0xa5df32 (provisional)
+namespace OwnerDraw { extern unsigned short Blue_Mask; }            // 0xa5df34 (provisional)
 extern unsigned FadeLevel;                  // 0xb10ab4 (provisional)
 extern unsigned FadeInverse;                // 0xb10ab8 (provisional)
 
@@ -261,9 +261,9 @@ inline unsigned short Fade_Pixel(unsigned short pixel, unsigned char level)
 {
     FadeLevel = level;
     FadeInverse = 255 - level;
-    return (unsigned short)(((((pixel & GreenMask) * FadeInverse) >> 8) & GreenMask)
-        | ((((pixel & RedMask) * FadeInverse) >> 8) & RedMask)
-        | (((pixel & BlueMask) * FadeInverse) >> 8));
+    return (unsigned short)(((((pixel & OwnerDraw::Green_Mask) * FadeInverse) >> 8) & OwnerDraw::Green_Mask)
+        | ((((pixel & OwnerDraw::Red_Mask) * FadeInverse) >> 8) & OwnerDraw::Red_Mask)
+        | (((pixel & OwnerDraw::Blue_Mask) * FadeInverse) >> 8));
 }
 
 // Mouse (RTTI .?AVMouse@@, 18 slots; only the first five are needed here).
@@ -444,10 +444,10 @@ void EgoClass::Render(bool forced)
 {
     if ((Y < LogicalSurface->Get_Height() && Y > LogicalSurface->Get_Height() - 52) || (Y >= -16 && Y <= 32) || forced) {
         RectangleStruct rect;
-        rect.X = (ScreenWidth - 520) / 2;
+        rect.X = (VideoModeWidth - 520) / 2;
         rect.Width = 520;
         rect.Y = Y;
-        rect.Height = ScreenHeight;
+        rect.Height = VideoModeHeight;
         int justify = 0;
         if (Flags & 0x100) {
             justify = 1;
@@ -637,8 +637,8 @@ void Show_Who_Was_Responsible()
 
         while (Egos.Count() != 0) {
             frame++;
-            if (AllSurfacesLost) {
-                AllSurfacesLost = false;
+            if (SurfacesRestored) {
+                SurfacesRestored = false;
                 redraw = true;
                 if (!Flag_839FE0) {
                     VisibleSurface->Fill(0);
@@ -662,10 +662,10 @@ void Show_Who_Was_Responsible()
                 }
             }
 
-            RectangleStruct to(0, 32, ScreenWidth, ScreenHeight - 66);
-            RectangleStruct from(0, 34, ScreenWidth, ScreenHeight - 66);
-            RectangleStruct top(0, 0, ScreenWidth, 34);
-            RectangleStruct bottom(0, ScreenHeight - 34, ScreenWidth, 34);
+            RectangleStruct to(0, 32, VideoModeWidth, VideoModeHeight - 66);
+            RectangleStruct from(0, 34, VideoModeWidth, VideoModeHeight - 66);
+            RectangleStruct top(0, 0, VideoModeWidth, 34);
+            RectangleStruct bottom(0, VideoModeHeight - 34, VideoModeWidth, 34);
             CreditSurface->Fill_Rect(top, 0);
             CreditSurface->Fill_Rect(bottom, 0);
 
@@ -681,9 +681,9 @@ void Show_Who_Was_Responsible()
                 for (int fade = 256; fade > 0; fade -= 8) {
                     int level = fade;
                     if (level >= 255) level = 255;
-                    unsigned short * lower = pixels + (ScreenHeight - line - 1) * pitch;
+                    unsigned short * lower = pixels + (VideoModeHeight - line - 1) * pitch;
                     unsigned short * up = upper;
-                    for (int x = 0; x < ScreenWidth; x++) {
+                    for (int x = 0; x < VideoModeWidth; x++) {
                         *up = Fade_Pixel(*up, level);
                         up++;
                         *lower = Fade_Pixel(*lower, level);

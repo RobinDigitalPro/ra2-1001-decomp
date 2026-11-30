@@ -227,8 +227,8 @@ class SuperClass;
 extern DynamicVectorClass<SuperClass *> Supers;             // 0xa1e058
 extern DynamicVectorClass<SuperClass *> ShowTimers;         // 0xa1e0e8
 extern DynamicVectorClass<AbstractClass *> SuperAnimList;   // 0xaa8700, supers that own an animation
-extern DynamicVectorClass<AbstractClass *> AbstractList87B8; // 0xaa87b8, meaning unknown
-extern DynamicVectorClass<AbstractClass *> AbstractList8810; // 0xaa8810, meaning unknown
+extern DynamicVectorClass<AbstractClass *> AbstractTypePtrTracker; // 0xaa87b8, meaning unknown
+extern DynamicVectorClass<AbstractClass *> HousePtrTracker; // 0xaa8810, meaning unknown
 
 // {D7F754C6-391C-11D2-9B64-00104B972FE8} (GAME.EXE 0x78caf0)
 class __declspec(uuid("D7F754C6-391C-11D2-9B64-00104B972FE8")) SuperClass : public AbstractClass {
@@ -333,8 +333,8 @@ SuperClass::SuperClass(SuperWeaponTypeClass * type, HouseClass * house) :
 {
     AbstractClass::Create_ID();
     Supers.Add(this);
-    AbstractList87B8.Add(this);
-    AbstractList8810.Add(this);
+    AbstractTypePtrTracker.Add(this);
+    HousePtrTracker.Add(this);
 }
 
 SuperClass::~SuperClass()
@@ -342,8 +342,8 @@ SuperClass::~SuperClass()
     Remove_Animation();
     ShowTimers.Delete(this);
     Supers.Delete(this);
-    AbstractList87B8.Delete(this);
-    AbstractList8810.Delete(this);
+    AbstractTypePtrTracker.Delete(this);
+    HousePtrTracker.Delete(this);
 }
 
 void SuperClass::Remove_Animation()

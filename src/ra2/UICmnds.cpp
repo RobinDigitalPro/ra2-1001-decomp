@@ -427,7 +427,7 @@ public:
 enum { RTTI_BUILDING = 6, RTTI_INFANTRY = 15 };
 
 extern DynamicVectorClass<TechnoClass *> Technos;           // 0xa28860 (name provisional)
-extern DynamicVectorClass<ObjectClass *> CurrentObjects;    // 0xa288a0 (name provisional)
+extern DynamicVectorClass<ObjectClass *> CurrentObject;    // 0xa288a0 (name provisional)
 
 typedef unsigned char EventType;
 enum { EVENT_ALLY = 3, EVENT_ALLCHEER = 45 };
@@ -505,14 +505,14 @@ public:
 extern MouseClass Map;                          // 0x81a820
 
 // Tactical view (pointer at 0x821cac); keeps a list of the objects on the screen.
-class TacticalClass {
+class Tactical {
 public:
     void Unselect_All();                        // 0x6a0380 (name provisional)
     void Func_6A03B0();                         // 0x6a03b0 (meaning unknown)
     int Visible_Count() const;                  // 0x6a1e00 (name provisional)
     ObjectClass * Visible_Object(int index) const;  // 0x6a1e10 (name provisional)
 };
-extern TacticalClass * TacticalMap;             // 0x821cac
+extern Tactical * TacticalMap;             // 0x821cac
 
 class WWKeyboardClass {
 public:
@@ -633,11 +633,11 @@ int Command_Message_Time()
 void Deploy_Command()
 {
     bool played = false;
-    if (CurrentObjects.Count() > 0) {
-        if (CurrentObjects[0]) {
-            ObjectClass * object = CurrentObjects[0];
+    if (CurrentObject.Count() > 0) {
+        if (CurrentObject[0]) {
+            ObjectClass * object = CurrentObject[0];
             if (object && object->Kind_Of() == RTTI_BUILDING && ((BuildingClass *)object)->Func_452F60() > 0) {
-                TechnoClass * techno = (TechnoClass *)CurrentObjects[0];
+                TechnoClass * techno = (TechnoClass *)CurrentObject[0];
                 if (techno && techno->Flag1 && techno->Can_Do_Command(9)) {
                     Play_Sound(Rule->DeploySound, 1.0f, 0x2000, 0);
                 }
@@ -646,10 +646,10 @@ void Deploy_Command()
         }
 
         bool ready = false;
-        int count = CurrentObjects.Count();
+        int count = CurrentObject.Count();
         bool unready = false;
         for (int index = 0; index < count; index++) {
-            ObjectClass * object = CurrentObjects[index];
+            ObjectClass * object = CurrentObject[index];
             if (object && object->Kind_Of() == RTTI_INFANTRY && ((InfantryClass *)object)->Func_5084F0()) {
                 if (((InfantryClass *)object)->Func_508520()) {
                     ready = true;
@@ -663,7 +663,7 @@ void Deploy_Command()
         }
 
         for (index = 0; index < count; index++) {
-            TechnoClass * techno = (TechnoClass *)CurrentObjects[index];
+            TechnoClass * techno = (TechnoClass *)CurrentObject[index];
             if (techno && (techno->Slot_039_Query() || techno->Slot_038_Query()) && techno->Flag1 && techno->Slot_185_Query() && techno->Slot_186_Query()) {
                 if (techno->Kind_Of() == RTTI_INFANTRY && ((InfantryClass *)techno)->Func_5084F0() && ready && unready && ((InfantryClass *)techno)->Func_508520()) {
                     continue;
@@ -686,11 +686,11 @@ void Guard_Command()
         Func_60EA50();
         return;
     }
-    if (CurrentObjects.Count() > 0) {
+    if (CurrentObject.Count() > 0) {
         bool ok = true;
-        int count = CurrentObjects.Count();
+        int count = CurrentObject.Count();
         for (int index = 0; index < count; index++) {
-            TechnoClass * techno = (TechnoClass *)CurrentObjects[index];
+            TechnoClass * techno = (TechnoClass *)CurrentObject[index];
             if (techno && techno->Flag1 && techno->Slot_039_Query() && techno->Slot_038_Query()) {
                 ok = techno->Can_Do_Command_At(11, techno->Slot_107(0, 0));
                 if (!ok) {
@@ -707,11 +707,11 @@ void Guard_Command()
 // 0x2eabb0 (StopObject)
 void Stop_Command()
 {
-    if (CurrentObjects.Count() > 0) {
+    if (CurrentObject.Count() > 0) {
         bool ok = true;
-        int count = CurrentObjects.Count();
+        int count = CurrentObject.Count();
         for (int index = 0; index < count; index++) {
-            TechnoClass * techno = (TechnoClass *)CurrentObjects[index];
+            TechnoClass * techno = (TechnoClass *)CurrentObject[index];
             if (techno && techno->Flag1 && (techno->Slot_039_Query() || techno->Slot_038_Query())) {
                 ok = techno->Can_Do_Command(6);
                 if (!ok) {
@@ -737,11 +737,11 @@ void All_To_Cheer_Command()
 // 0x2eacf0 (ScatterObject)
 void Scatter_Command()
 {
-    if (CurrentObjects.Count() > 0) {
+    if (CurrentObject.Count() > 0) {
         bool ok = true;
-        int count = CurrentObjects.Count();
+        int count = CurrentObject.Count();
         for (int index = 0; index < count; index++) {
-            TechnoClass * techno = (TechnoClass *)CurrentObjects[index];
+            TechnoClass * techno = (TechnoClass *)CurrentObject[index];
             if (techno && techno->Flag1 && techno->Slot_039_Query()) {
                 ok = techno->Can_Do_Command(7);
                 if (!ok) {
@@ -814,9 +814,9 @@ void Select_Team_Command(int team)
 void Center_Team_Command(int team)
 {
     Reset_Mouse_Modes();
-    if (CurrentObjects.Count()) {
-        ObjectClass * object = CurrentObjects[0];
-        if (!Is_Foot(object) || ((TechnoClass *)CurrentObjects[0])->Group != team - 1) {
+    if (CurrentObject.Count()) {
+        ObjectClass * object = CurrentObject[0];
+        if (!Is_Foot(object) || ((TechnoClass *)CurrentObject[0])->Group != team - 1) {
             TacticalMap->Unselect_All();
         }
     }
@@ -858,8 +858,8 @@ void Request_Alliance(int house)
 // 0x2eb1f0 (ToggleAlliance)
 void Alliance_Command()
 {
-    if (CurrentObjects.Count() && !PlayerPtr->IsDefeated && CurrentObjects[0]->Owner_House() != PlayerPtr && CurrentObjects[0]->Owner_House()->IsPlayerControl) {
-        Request_Alliance(CurrentObjects[0]->Owner_House_Index());
+    if (CurrentObject.Count() && !PlayerPtr->IsDefeated && CurrentObject[0]->Owner_House() != PlayerPtr && CurrentObject[0]->Owner_House()->IsPlayerControl) {
+        Request_Alliance(CurrentObject[0]->Owner_House_Index());
     }
 }
 
@@ -903,9 +903,9 @@ bool Planning_Mode_Active()
 // 0x2eb380
 bool All_Can_Attack_Move()
 {
-    int count = CurrentObjects.Count();
+    int count = CurrentObject.Count();
     for (int index = 0; index < count; index++) {
-        ObjectClass * object = CurrentObjects[index];
+        ObjectClass * object = CurrentObject[index];
         if (Is_Techno(object) && !((TechnoClass *)object)->Slot_275_Query()) {
             return false;
         }
@@ -916,7 +916,7 @@ bool All_Can_Attack_Move()
 // 0x2eb3d0
 void Attack_Move_Command()
 {
-    if (CurrentObjects.Count() == 0) {
+    if (CurrentObject.Count() == 0) {
 #line 664 "C:\\RA2\\UICmnds.cpp"
         Show_Command_Message(StringTable::LoadString("MSG:NothingSelected", NULL, __FILE__, __LINE__));
     } else if (!All_Can_Attack_Move()) {
@@ -987,7 +987,7 @@ void Set_Last_Command(int command)
 // 0x2eb5f0
 void Selection_Scope_Message(wchar_t * buffer)
 {
-    if (CurrentObjects.Count() == 0) {
+    if (CurrentObject.Count() == 0) {
 #line 817
         wcscpy(buffer, StringTable::LoadString("MSG:NothingSelected", NULL, __FILE__, __LINE__));
     } else if (SelectAcrossMap) {
@@ -1006,7 +1006,7 @@ void Cycle_Message(wchar_t * buffer, wchar_t const * text)
     if (CycleList->Count() && text) {
         wcscpy(name, text);
         _wcsupr(name);
-        int count = CurrentObjects.Count();
+        int count = CurrentObject.Count();
         if (count == 0) {
 #line 840
             swprintf(buffer, StringTable::LoadString("MSG:NoUnitsSel", NULL, __FILE__, __LINE__), name);
@@ -1014,7 +1014,7 @@ void Cycle_Message(wchar_t * buffer, wchar_t const * text)
         }
         int worth = 0;
         for (int index = 0; index < count; index++) {
-            ObjectClass * object = CurrentObjects[index];
+            ObjectClass * object = CurrentObject[index];
             if (Is_Techno(object)) {
                 HouseClass * house = ((TechnoClass *)object)->House;
                 worth += object->Class_Of()->Cost_Of(house);
@@ -1063,9 +1063,9 @@ DynamicVectorClass<TechnoClass *> * Collect_Visible(TechnoFilterFunc filter, voi
 DynamicVectorClass<TechnoClass *> * Collect_Selected()
 {
     DynamicVectorClass<TechnoClass *> * list = new DynamicVectorClass<TechnoClass *>;
-    int count = CurrentObjects.Count();
+    int count = CurrentObject.Count();
     for (int index = 0; index < count; index++) {
-        ObjectClass * object = CurrentObjects[index];
+        ObjectClass * object = CurrentObject[index];
         if (Is_Techno(object)) {
             list->Add((TechnoClass *)object);
         }
@@ -1316,9 +1316,9 @@ bool Is_Type_Select_Down()
 DynamicVectorClass<char const *> * Collect_Selected_Names()
 {
     DynamicVectorClass<char const *> * names = new DynamicVectorClass<char const *>;
-    int count = CurrentObjects.Count();
+    int count = CurrentObject.Count();
     for (int index = 0; index < count; index++) {
-        char const * name = CurrentObjects[index]->Class_Of()->ID;
+        char const * name = CurrentObject[index]->Class_Of()->ID;
         if (Find_Name(*names, name) == -1) {
             names->Add(name);
         }

@@ -1294,18 +1294,6 @@
   "note": "CompositeSurface; corrected",
   "source": "MPScore.claims.json"
  },
- "?ScreenWidth@@3HA": {
-  "address": "0x83a710",
-  "evidence": "data",
-  "note": "name provisional; may be a field of a larger rect at 0x83a708",
-  "source": "MPScore.claims.json"
- },
- "?ScreenHeight@@3HA": {
-  "address": "0x83a714",
-  "evidence": "data",
-  "note": "name provisional",
-  "source": "MPScore.claims.json"
- },
  "_qsort": {
   "address": "0x76d686",
   "evidence": "function_start",
@@ -1820,12 +1808,6 @@
   "address": "0x7c358c",
   "evidence": "data",
   "note": "\"GameControls: GameSpeed = %d, ScrollRate = %d, Detail = %d\n\"",
-  "source": "GameDlg.claims.json"
- },
- "?Flag_A285A8@@3_NA": {
-  "address": "0xa285a8",
-  "evidence": "data",
-  "note": "bool, true selects the in-game dialog 0xbbb (meaning provisional)",
   "source": "GameDlg.claims.json"
  },
  "?Call_Back_5168E0@@YIX_N@Z": {
@@ -2821,12 +2803,6 @@
   "note": "DynamicVectorClass at 0xa1e038 (Vector +4 = 0xa1e03c, ActiveCount +0x10 = 0xa1e048); elements have UIName +0x60 and bool +0x1a5; identified as HouseTypes by layout, not by RTTI address",
   "source": "GDlgSupp.claims.json"
  },
- "?ImageCache@@3VImageCacheClass@@A": {
-  "address": "0xa5ded0",
-  "evidence": "data",
-  "note": "object at 0xa5ded0 used as this for 0x682140; name provisional",
-  "source": "GDlgSupp.claims.json"
- },
  "?PlayerColors@@3PAUPlayerColorType@@A": {
   "address": "0x84e408",
   "evidence": "data",
@@ -2970,12 +2946,6 @@
   "note": "name provisional",
   "source": "Egos.claims.json"
  },
- "?AllSurfacesLost@@3_NA": {
-  "address": "0x83a70c",
-  "evidence": "data",
-  "note": "name provisional",
-  "source": "Egos.claims.json"
- },
  "?Flag_839FE0@@3_NA": {
   "address": "0x839fe0",
   "evidence": "data",
@@ -2998,24 +2968,6 @@
   "address": "0x7c1560",
   "evidence": "data",
   "note": "initialized int 2, name provisional",
-  "source": "Egos.claims.json"
- },
- "?RedMask@@3GA": {
-  "address": "0xa5df30",
-  "evidence": "data",
-  "note": "provisional",
-  "source": "Egos.claims.json"
- },
- "?GreenMask@@3GA": {
-  "address": "0xa5df32",
-  "evidence": "data",
-  "note": "provisional",
-  "source": "Egos.claims.json"
- },
- "?BlueMask@@3GA": {
-  "address": "0xa5df34",
-  "evidence": "data",
-  "note": "provisional",
   "source": "Egos.claims.json"
  },
  "?FadeLevel@@3IA": {
@@ -3717,30 +3669,6 @@
   "note": "\"C:\\RA2\\MPLayer.CPP\" (__FILE__, both Fetch_String calls at line 108)",
   "source": "MPLayer.claims.json"
  },
- "?Set_Channel_Volume@@YIXPAUSoundChannelStruct@@H@Z": {
-  "address": "0x407080",
-  "evidence": "function_start",
-  "note": "sets channel volume field +8, marks dirty",
-  "source": "Options.claims.json"
- },
- "?VoiceChannel@@3PAUSoundChannelStruct@@A": {
-  "address": "0x819790",
-  "evidence": "data",
-  "note": "pointer",
-  "source": "Options.claims.json"
- },
- "?ScoreChannel@@3PAUSoundChannelStruct@@A": {
-  "address": "0x819794",
-  "evidence": "data",
-  "note": "pointer",
-  "source": "Options.claims.json"
- },
- "?SoundChannel@@3PAUSoundChannelStruct@@A": {
-  "address": "0x819798",
-  "evidence": "data",
-  "note": "pointer",
-  "source": "Options.claims.json"
- },
  "?Set_Speech_Volume@@YIXH@Z": {
   "address": "0x70aab0",
   "evidence": "function_start",
@@ -3757,12 +3685,6 @@
   "address": "0x6dd590",
   "evidence": "function_start",
   "note": "",
-  "source": "Options.claims.json"
- },
- "?SettingsINI@@3VCCINIClass@@A": {
-  "address": "0x821a80",
-  "evidence": "data",
-  "note": "RA2.INI settings database",
   "source": "Options.claims.json"
  },
  "?Get_Int@CCINIClass@@QAEHPBD0H@Z": {
@@ -3877,18 +3799,6 @@
   "address": "0xa2894b",
   "evidence": "data",
   "note": "bool",
-  "source": "Options.claims.json"
- },
- "?MovieStretchAllowed@@3_NA": {
-  "address": "0x83b306",
-  "evidence": "data",
-  "note": "bool, meaning provisional",
-  "source": "Options.claims.json"
- },
- "?GameInProgress@@3_NA": {
-  "address": "0xa285a8",
-  "evidence": "data",
-  "note": "GameDlg.CPP calls it Flag_A285A8",
   "source": "Options.claims.json"
  },
  "?Commands@@3V?$DynamicVectorClass@PBVCommandClass@@@@A": {
@@ -4064,12 +3974,6 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?Flag_84E580@@3_NA": {
-  "address": "0x84e580",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?Confirmation_Dialog@@YIHPBG@Z": {
   "address": "0x5a4020",
   "evidence": "function_start",
@@ -4133,18 +4037,6 @@
  "?Select_Game@@YI_N_N@Z": {
   "address": "0x512e00",
   "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Palette_820150@@3VPaletteClass@@A": {
-  "address": "0x820150",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Global_A283C4@@3HA": {
-  "address": "0xa283c4",
-  "evidence": "data",
   "note": "",
   "source": "Conquer.claims.json"
  },
@@ -4216,18 +4108,6 @@
  },
  "?FrameRateCount@@3IA": {
   "address": "0xa56754",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Flag_A27FD0@@3_NA": {
-  "address": "0xa27fd0",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?FrameRateTotal@@3IA": {
-  "address": "0xa56750",
   "evidence": "data",
   "note": "",
   "source": "Conquer.claims.json"
@@ -4304,20 +4184,8 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?WOLChat@@3PAUIChatLike@@A": {
-  "address": "0xa5a874",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?Flag_B100AC@@3HA": {
   "address": "0xb100ac",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?WOLDownload@@3PAUIDownloadLike@@A": {
-  "address": "0xa5a878",
   "evidence": "data",
   "note": "",
   "source": "Conquer.claims.json"
@@ -4474,12 +4342,6 @@
  },
  "?Theaters@@3QBUTheaterDataType@@B": {
   "address": "0x785b68",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?ObjectList_A288A0@@3V?$DynamicVectorClass@PAVListObject_A288A0@@@@A": {
-  "address": "0xa288a0",
   "evidence": "data",
   "note": "",
   "source": "Conquer.claims.json"
@@ -4867,12 +4729,6 @@
   "note": "",
   "source": "WorldDom.claims.json"
  },
- "?WDTObjectA57980@@3VWDTUnknownA57980@@A": {
-  "address": "0xa57980",
-  "evidence": "data",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
  "?WDTPlayingSoviet@@3HA": {
   "address": "0xa256ec",
   "evidence": "data",
@@ -5062,12 +4918,6 @@
   "address": "0xa27da8",
   "evidence": "data",
   "note": "see MPSiegeTeam.cpp (CampScor.cpp calls it SessionPlayers)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?BlackColor@@3URGBClass@@A": {
-  "address": "0xa9e361",
-  "evidence": "data",
-  "note": "RGB 0,0,0 (initializer 0x633f50)",
   "source": "LdPrgMgr.claims.json"
  },
  "?BlitFormat@@3UBlitPixelFormat@@A": {
@@ -5525,18 +5375,6 @@
   "address": "0xaa8700",
   "evidence": "data",
   "note": "DynamicVectorClass<AbstractClass*> (vtable 0x78c77c); supers that own an animation",
-  "source": "Super.claims.json"
- },
- "?AbstractList87B8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": {
-  "address": "0xaa87b8",
-  "evidence": "data",
-  "note": "DynamicVectorClass<AbstractClass*>, meaning unknown",
-  "source": "Super.claims.json"
- },
- "?AbstractList8810@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": {
-  "address": "0xaa8810",
-  "evidence": "data",
-  "note": "DynamicVectorClass<AbstractClass*>, meaning unknown",
   "source": "Super.claims.json"
  },
  "?Swizzle@SwizzleManagerClass@@QAGJPAPAX@Z": {
@@ -6607,12 +6445,6 @@
   "note": "string literal",
   "source": "ModemGst.claims.json"
  },
- "?Preview@@3PAVPreviewClass@@A": {
-  "address": "0xa5a860",
-  "evidence": "data",
-  "note": "map preview object pointer (name as in ModemHst.cpp)",
-  "source": "ModemGst.claims.json"
- },
  "?Draw@PreviewClass@@QAEXPAUHWND__@@@Z": {
   "address": "0x615040",
   "evidence": "function_start",
@@ -6859,12 +6691,6 @@
   "note": "string literal",
   "source": "ModemGst.claims.json"
  },
- "?Options@@3UGameOptionsType@@A": {
-  "address": "0xa28758",
-  "evidence": "data",
-  "note": "OptionsClass Options, only GameSpeed at +0",
-  "source": "ModemGst.claims.json"
- },
  "?Update@SpecialClass@@QAEXXZ": {
   "address": "0x680b10",
   "evidence": "function_start",
@@ -7080,12 +6906,6 @@
   "note": "",
   "source": "Beacon.claims.json"
  },
- "?TacticalMap@@3PAVTacticalClass@@A": {
-  "address": "0x821cac",
-  "evidence": "data",
-  "note": "pointer; name provisional",
-  "source": "Beacon.claims.json"
- },
  "?TextPrinter@@3PAVTextPrinterClass@@A": {
   "address": "0x836d18",
   "evidence": "data",
@@ -7264,12 +7084,6 @@
   "address": "0x7c3976",
   "evidence": "data",
   "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?CurrentObjects@@3V?$DynamicVectorClass@PAVObjectClass@@@@A": {
-  "address": "0xa288a0",
-  "evidence": "data",
-  "note": "current selection vector (other TUs: ObjectList_A288A0); name provisional",
   "source": "UICmnds.claims.json"
  },
  "?Delete@PlanningNodeClass@@QAEXXZ": {
@@ -7641,12 +7455,6 @@
  "?Load@MapPreviewClass@@QAEXPBD@Z": {
   "address": "0x615d50",
   "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?MapPreview@@3PAVMapPreviewClass@@A": {
-  "address": "0xa5a860",
-  "evidence": "data",
   "note": "",
   "source": "Skirmish.claims.json"
  },
@@ -8092,12 +7900,6 @@
   "address": "0xa28570",
   "evidence": "data",
   "note": "",
-  "source": "ModemHst.claims.json"
- },
- "?RandomMap@@3VRandomMapClass@@A": {
-  "address": "0xa57980",
-  "evidence": "data",
-  "note": "WorldDom.cpp WDTObjectA57980",
   "source": "ModemHst.claims.json"
  },
  "?RandomMapName@@3PADA": {
@@ -10591,12 +10393,6 @@
   "note": "RGBClass::Adjust (struct mangling here; other TUs use class)",
   "source": "BitFont.claims.json"
  },
- "?FadeColor@@3URGBClass@@A": {
-  "address": "0xa9e369",
-  "evidence": "data",
-  "note": "RGB fade target; name provisional",
-  "source": "BitFont.claims.json"
- },
  "_malloc": {
   "address": "0x76df70",
   "evidence": "function_start",
@@ -11118,12 +10914,6 @@
   "address": "0x84e538",
   "evidence": "data",
   "note": "vector of trigger types (From_Name/Find_Or_Make loops, ctor Add)",
-  "source": "TU_6E2F80.claims.json"
- },
- "?AbstractList87A0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": {
-  "address": "0xaa87a0",
-  "evidence": "data",
-  "note": "meaning unknown; next to AbstractList87B8",
   "source": "TU_6E2F80.claims.json"
  },
  "?Event_Flags@@YIHH@Z": {
@@ -12050,11 +11840,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Options@@3VGameOptionsClass@@A": {
-  "address": "0xa28758",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?Convert_HMI_To_Direct_Sound_Volume@@YIHH@Z": {
   "address": "0x40a820",
   "evidence": "function_start",
@@ -12759,11 +12544,6 @@
   "address": "0x4547e0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?SuperWeapons@@3V?$DynamicVectorClass@PAVSuperClass@@@@A": {
-  "address": "0xa1e058",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
  "?Update_Present_Super_Weapons@HouseClass@@QAEXXZ": {
   "address": "0x4f4020",
@@ -17751,11 +17531,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?TimedSuperWeapons@@3V?$DynamicVectorClass@PAVSuperClass@@@@A": {
-  "address": "0xa1e0e8",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?Delete@?$DynamicVectorClass@PAVAbstractClass@@@@QAE_NABQAVAbstractClass@@@Z": {
   "address": "0x694390",
   "evidence": "function_start",
@@ -20586,12 +20361,6 @@
   "address": "0x81f7fc",
   "evidence": "data",
   "note": "Prog_End, after GameMix; provisional name",
-  "source": "m85fix_startup.claims.json"
- },
- "?MixList_81F7C0@@3V?$DynamicVectorClass@PAVMixFileClass@@@@A": {
-  "address": "0x81f7c0",
-  "evidence": "data",
-  "note": "second mix vector deleted in Prog_End (before MapsMix); provisional name",
   "source": "m85fix_startup.claims.json"
  },
  "?CameoDrawer@@3PAVConvertClass@@A": {
@@ -24397,12 +24166,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?SyncBarOutlineColor@@3VRGBClass@@B": {
-  "address": "0xa9e351",
-  "evidence": "data",
-  "note": "data address of a b11 scan claim (level2_autobind --data rule); verified by level2_check",
-  "source": "w208_x.claims.json"
- },
  "?prev_stat@@3JA": {
   "address": "0xb10160",
   "evidence": "data",
@@ -24633,11 +24396,6 @@
   "address": "0x70ab70",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Ipx@@3VConnectionManagerClass@@A": {
-  "address": "0xa285c8",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
  "?Num_Connections@ConnectionManagerClass@@QAEHXZ": {
   "address": "0x524450",
@@ -25557,5 +25315,121 @@
   "address": "0x821ca0",
   "evidence": "data",
   "note": "retail storage; defined in src/m85/src/_script.cpp by retail data order (end phase step 2, agent data2 2026-11-30)"
+ },
+ "?Coord_To_Pixel@Tactical@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z": {
+  "address": "0x698010",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Coord_To_Pixel@TacticalClass@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z; provisional",
+  "source": "Beacon.claims.json"
+ },
+ "?Find@SurfaceCacheClass@@QAEPAXPBDH@Z": {
+  "address": "0x682140",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Find@ImageCacheClass@@QAEPAXPBDH@Z; image lookup by file name in hash table at 0xa5ded0; class/method names provisional",
+  "source": "GDlgSupp.claims.json"
+ },
+ "?Set_Image@MapPreviewClass@@QAEXPAX@Z": {
+  "address": "0x616510",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Image@PreviewClass@@QAEXPAX@Z; ",
+  "source": "ModemGst.claims.json"
+ },
+ "?Load_Scenario@MapPreviewClass@@QAEXPBD@Z": {
+  "address": "0x615e80",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Scenario@PreviewClass@@QAEXPBD@Z; ",
+  "source": "ModemHst.claims.json"
+ },
+ "?Load_Image@MapPreviewClass@@QAEXPBD@Z": {
+  "address": "0x615d50",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Load_Image@PreviewClass@@QAEXPBD@Z; ",
+  "source": "ModemHst.claims.json"
+ },
+ "?Func_575CC0@MapGeneratorClass@@QAEXPBD@Z": {
+  "address": "0x575cc0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_575CC0@RandomMapClass@@QAEXPBD@Z; ",
+  "source": "ModemHst.claims.json"
+ },
+ "?Get_Data@MapPreviewClass@@QAEPAXHPAH@Z": {
+  "address": "0x616070",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Get_Data@PreviewClass@@QAEPAXHPAH@Z; ",
+  "source": "ModemHst.claims.json"
+ },
+ "?Set_Channel_Volume@@YIXPAUAudioAttribs@@H@Z": {
+  "address": "0x407080",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Channel_Volume@@YIXPAUSoundChannelStruct@@H@Z; sets channel volume field +8, marks dirty",
+  "source": "Options.claims.json"
+ },
+ "?Unselect_All@Tactical@@QAEXXZ": {
+  "address": "0x6a0380",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Unselect_All@TacticalClass@@QAEXXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Visible_Count@Tactical@@QBEHXZ": {
+  "address": "0x6a1e00",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Visible_Count@TacticalClass@@QBEHXZ; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Visible_Object@Tactical@@QBEPAVObjectClass@@H@Z": {
+  "address": "0x6a1e10",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Visible_Object@TacticalClass@@QBEPAVObjectClass@@H@Z; ",
+  "source": "UICmnds.claims.json"
+ },
+ "?Func_6A03B0@Tactical@@QAEXXZ": {
+  "address": "0x6a03b0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_6A03B0@TacticalClass@@QAEXXZ; ra2 UICmnds.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, Claude agent own3 2026-11-28)"
+ },
+ "?Func_5759B0@MapGeneratorClass@@QAEXXZ": {
+  "address": "0x5759b0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Func_5759B0@WDTUnknownA57980@@QAEXXZ; ",
+  "source": "WorldDom.claims.json"
+ },
+ "?Set_Tactical_Position@Tactical@@QAEXABUCoordStruct@@@Z": {
+  "address": "0x69bcf0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Set_Tactical_Position@TacticalClass@@QAEXABUCoordStruct@@@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Connection_Name@IPXManagerClass@@QAEPBGH@Z": {
+  "address": "0x524480",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Connection_Name@ConnectionManagerClass@@QAEPBGH@Z; auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Connection_Address@IPXManagerClass@@QAEPAXH@Z": {
+  "address": "0x5244c0",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Connection_Address@ConnectionManagerClass@@QAEPAXH@Z; auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Send_Private_Message@IPXManagerClass@@QAEHPAXHH0@Z": {
+  "address": "0x524560",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Send_Private_Message@ConnectionManagerClass@@QAEHPAXHH0@Z; auto-bound call target (level2_autobind.py); verified by level2_check"
+ },
+ "?Get_Tactical_Position@Tactical@@QBE?AUPoint2D@@XZ": {
+  "address": "0x69be10",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Get_Tactical_Position@TacticalClass@@QBE?AUPoint2D@@XZ; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?Pixel_To_Cell@Tactical@@QBE?AUCellStruct@@ABUPoint2D@@@Z": {
+  "address": "0x69c210",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?Pixel_To_Cell@TacticalClass@@QBE?AUCellStruct@@ABUPoint2D@@@Z; ",
+  "source": "COMMANDS.claims.json"
+ },
+ "?To_RGB@HSVClass@@QBE?AVRGBClass@@XZ": {
+  "address": "0x4fe550",
+  "evidence": "function_start",
+  "note": "data3 type/name unification: same target as ?To_RGB@HSVClass@@QBE?AURGBClass@@XZ; thiscall, hidden 3-byte return pointer; name provisional",
+  "source": "MPScore.claims.json"
  }
 }

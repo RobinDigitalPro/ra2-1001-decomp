@@ -38,7 +38,7 @@ public:
 };
 
 // Screen width in pixels (0x83a710; name provisional).
-extern int ScreenWidth;
+extern int VideoModeWidth;
 
 struct Point2D {
     Point2D() {}
@@ -322,10 +322,10 @@ Territory::Territory(int id, INIClass & ini, Wstring const & section,
     Wstring label = name_prefix + Wstring_FromInt(id, 2);
     Name = StringTable::LoadString(label.get(), NULL, __FILE__, __LINE__);
 
-    Wstring width = Wstring_FromInt(ScreenWidth);
+    Wstring width = Wstring_FromInt(VideoModeWidth);
     Target = ini.Get_Point(section, "Target_" + width, Target);
     Origin = ini.Get_Point(section, "Origin_" + width, Origin);
-    if (ScreenWidth > 800) {
+    if (VideoModeWidth > 800) {
         if (Target.X == 0 && Target.Y == 0) {
             Target = ini.Get_Point(section, "Target_800", Target);
         }

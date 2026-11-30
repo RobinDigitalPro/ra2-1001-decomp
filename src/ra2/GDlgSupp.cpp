@@ -30,11 +30,11 @@ public:
 extern DynamicVectorClass<HouseTypeClass *> HouseTypes;    // 0xa1e038
 
 // Image cache at 0xa5ded0; 0x682140 looks an image up by file name (hash table). Provisional.
-class ImageCacheClass {
+class SurfaceCacheClass {
 public:
     void * Find(char const * name, int unknown);    // 0x682140
 };
-extern ImageCacheClass ImageCache;              // 0xa5ded0
+extern SurfaceCacheClass SurfaceCache;              // 0xa5ded0
 
 // Flag picture file names ("rani.pcx", "usai.pcx", ... "rusi.pcx"); defined in another TU (.data).
 extern char const * FlagImageNames[10];         // 0x7e1f28
@@ -103,25 +103,25 @@ void * Side_Flag_Image(int side)
 {
     void * image = NULL;
     if (side == SIDE_RANDOM) {
-        image = ImageCache.Find(FlagImageNames[0], 0);
+        image = SurfaceCache.Find(FlagImageNames[0], 0);
     } else if (side == 0) {
-        image = ImageCache.Find(FlagImageNames[1], 0);
+        image = SurfaceCache.Find(FlagImageNames[1], 0);
     } else if (side == 1) {
-        image = ImageCache.Find(FlagImageNames[2], 0);
+        image = SurfaceCache.Find(FlagImageNames[2], 0);
     } else if (side == 2) {
-        image = ImageCache.Find(FlagImageNames[3], 0);
+        image = SurfaceCache.Find(FlagImageNames[3], 0);
     } else if (side == 3) {
-        image = ImageCache.Find(FlagImageNames[4], 0);
+        image = SurfaceCache.Find(FlagImageNames[4], 0);
     } else if (side == 4) {
-        image = ImageCache.Find(FlagImageNames[5], 0);
+        image = SurfaceCache.Find(FlagImageNames[5], 0);
     } else if (side == 5) {
-        image = ImageCache.Find(FlagImageNames[6], 0);
+        image = SurfaceCache.Find(FlagImageNames[6], 0);
     } else if (side == 6) {
-        image = ImageCache.Find(FlagImageNames[7], 0);
+        image = SurfaceCache.Find(FlagImageNames[7], 0);
     } else if (side == 7) {
-        image = ImageCache.Find(FlagImageNames[8], 0);
+        image = SurfaceCache.Find(FlagImageNames[8], 0);
     } else if (side == 8) {
-        image = ImageCache.Find(FlagImageNames[9], 0);
+        image = SurfaceCache.Find(FlagImageNames[9], 0);
     }
     return image;
 }

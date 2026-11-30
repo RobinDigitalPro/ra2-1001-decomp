@@ -1337,11 +1337,11 @@ void Tactical::Render(Surface * surface, bool fullredraw, int drawpass)
 		}
 		int index = shown; // level-2 1.001: STEERING (meastes form) the super weapon lines count on in their own variable; counting on in `shown` costs 384 bytes (structural: count-neutral pair gauge negative, label1)
 
-		int supers = TimedSuperWeapons.Count();
+		int supers = ShowTimers.Count();
 		for (i = 0; i < supers; i++) {
-			if (!TimedSuperWeapons[i]->Is_Suspended() || Session.Type != GAME_NORMAL || TimedSuperWeapons[i]->Control != TimedSuperWeapons[i]->Class->RechargeTime) {
-				Draw_Timer(index, ColorSchemes[TimedSuperWeapons[i]->House->Scheme], TimedSuperWeapons[i]->Control / TICKS_PER_SECOND, TimedSuperWeapons[i]->Class->UIName,
-					(unsigned __int64 *)&TimedSuperWeapons[i]->BlinkInfo.Data0, &TimedSuperWeapons[i]->BlinkInfo.State);
+			if (!ShowTimers[i]->Is_Suspended() || Session.Type != GAME_NORMAL || ShowTimers[i]->Control != ShowTimers[i]->Class->RechargeTime) {
+				Draw_Timer(index, ColorSchemes[ShowTimers[i]->House->Scheme], ShowTimers[i]->Control / TICKS_PER_SECOND, ShowTimers[i]->Class->UIName,
+					(unsigned __int64 *)&ShowTimers[i]->BlinkInfo.Data0, &ShowTimers[i]->BlinkInfo.State);
 				index++;
 			}
 		}

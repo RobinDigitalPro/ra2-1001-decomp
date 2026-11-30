@@ -445,10 +445,10 @@ public:
 };
 extern SessionClass Session;                    // 0xa255c8
 
-struct GameOptionsType {
+class OptionsClass { public:
     int GameSpeed;                              // +0x00
 };
-extern GameOptionsType Options;                 // 0xa28758 (OptionsClass, only GameSpeed here)
+extern OptionsClass Options;                 // 0xa28758 (OptionsClass, only GameSpeed here)
 extern int Seed;                                // 0xa2897c (name provisional)
 
 extern char OptionsString[0x200];               // 0xa59764 (this file's .bss, name provisional)
@@ -540,13 +540,13 @@ struct ControlTipType {
 };
 
 // Map preview image (0xa5a860); see ModemGst.cpp.
-class PreviewClass {
+class MapPreviewClass {
 public:
-    ~PreviewClass();                            // 0x615020
+    ~MapPreviewClass();                            // 0x615020
     void Draw(HWND dialog);                     // 0x615040
     void * Data;
 };
-extern PreviewClass * Preview;                  // 0xa5a860
+extern MapPreviewClass * MultiplayerMapPreview;                  // 0xa5a860
 
 // Two ints passed by value (meaning provisional); see SendFile.CPP.
 struct Point2DStruct {
@@ -1258,8 +1258,8 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
 
         case WM_PAINT:
             Dialog_On_WM_PAINT(dialog);
-            if (Preview != NULL) {
-                Preview->Draw(dialog);
+            if (MultiplayerMapPreview != NULL) {
+                MultiplayerMapPreview->Draw(dialog);
             }
             if (ObjectA5E540.Func_617F70()) {
                 ObjectA5E540.Func_617BE0();
@@ -1290,9 +1290,9 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
 
                 case IDCANCEL:
                     if (!OptionsLocked) {
-                        if (Preview != NULL) {
-                            delete Preview;
-                            Preview = NULL;
+                        if (MultiplayerMapPreview != NULL) {
+                            delete MultiplayerMapPreview;
+                            MultiplayerMapPreview = NULL;
                         }
                         Host_Func_5C51D0(dialog, &Session.Field1B8);
                         NetDialogResult = 2;
@@ -1674,9 +1674,9 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
             if (ObjectA5E540.Func_617F70()) {
                 ObjectA5E540.Func_617F80();
             }
-            if (Preview != NULL) {
-                delete Preview;
-                Preview = NULL;
+            if (MultiplayerMapPreview != NULL) {
+                delete MultiplayerMapPreview;
+                MultiplayerMapPreview = NULL;
                 return FALSE;
             }
             break;
@@ -1688,8 +1688,8 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
 
         case WM_PAINT:
             Dialog_On_WM_PAINT(dialog);
-            if (Preview != NULL) {
-                Preview->Draw(dialog);
+            if (MultiplayerMapPreview != NULL) {
+                MultiplayerMapPreview->Draw(dialog);
             }
             if (ObjectA5E540.Func_617F70()) {
                 ObjectA5E540.Func_617BE0();

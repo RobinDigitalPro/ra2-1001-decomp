@@ -30,8 +30,8 @@ void Adjust_Rect(RectangleStruct & rect, int dx, int dy);            // 0x6e6c10
 class Surface;
 extern Surface * HiddenSurface;            // 0x821c94
 extern Surface * AlternateSurface;          // 0x821c98
-extern int ScreenWidth;                     // 0x83a710
-extern int ScreenHeight;                    // 0x83a714
+extern int VideoModeWidth;                     // 0x83a710
+extern int VideoModeHeight;                    // 0x83a714
 void Score_Screen_Begin(int flag);          // 0x6e7a20
 void Score_Screen_End();                    // 0x6e7aa0
 void Clear_Surface_Rect(Surface * surface, RectangleStruct & rect);           // 0x6e8cc0
@@ -229,7 +229,7 @@ MPScoreClass::MPScoreClass()
 void MPScoreClass::Presentation()
 {
     Score_Screen_Begin(!Scen->Field2239);
-    RectangleStruct rect(0, 0, ScreenWidth, ScreenHeight);
+    RectangleStruct rect(0, 0, VideoModeWidth, VideoModeHeight);
     Clear_Surface_Rect(HiddenSurface, rect);
     Show_Surface(true, HiddenSurface, 0);
     Do_Modal_Dialog(IDD_MPSCORE, MPScore_Dialog_Proc, 0);

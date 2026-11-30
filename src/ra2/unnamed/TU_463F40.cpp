@@ -54,7 +54,7 @@ class MouseClass : public MapClass {
 extern MouseClass Map;                          // 0x81a820
 
 void Detach_This_From_All(AbstractClass const * object, bool all);    // 0x6e1e50 (m85 tracker.cpp)
-extern DynamicVectorClass<AbstractClass *> AbstractList87B8;     // 0xaa87b8 (meaning unknown, see Super.CPP)
+extern DynamicVectorClass<AbstractClass *> AbstractTypePtrTracker;     // 0xaa87b8 (meaning unknown, see Super.CPP)
 
 class AnimTypeClass {
 public:
@@ -236,7 +236,7 @@ BulletTypeClass::BulletTypeClass(char const * ini_name) :
     IsFlag203 = true;
     IsFlag205 = false;
     BulletTypes.Add(this);
-    AbstractList87B8.Add(this);
+    AbstractTypePtrTracker.Add(this);
 }
 
 BulletTypeClass::BulletTypeClass(NoInitClass const & x) : ObjectTypeClass(x)
@@ -246,7 +246,7 @@ BulletTypeClass::BulletTypeClass(NoInitClass const & x) : ObjectTypeClass(x)
 BulletTypeClass::~BulletTypeClass()
 {
     Detach_This_From_All(this, true);
-    AbstractList87B8.Delete(this);
+    AbstractTypePtrTracker.Delete(this);
     BulletTypes.Delete(this);
 }
 

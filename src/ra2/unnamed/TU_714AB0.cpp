@@ -133,7 +133,7 @@ public:
 };
 
 extern DynamicVectorClass<WarheadTypeClass *> WarheadTypes;         // 0x821e40
-extern DynamicVectorClass<AbstractClass *> AbstractList87B8;        // 0xaa87b8, meaning unknown
+extern DynamicVectorClass<AbstractClass *> AbstractTypePtrTracker;        // 0xaa87b8, meaning unknown
 
 // ---- end of local declarations ----
 
@@ -196,7 +196,7 @@ WarheadTypeClass::WarheadTypeClass(char const * ini_name) :
 {
     AbstractClass::Create_ID();
     WarheadTypes.Add(this);
-    AbstractList87B8.Add(this);
+    AbstractTypePtrTracker.Add(this);
     for (int index = 0; index < 11; index++) {
         Verses[index] = 1.0;
     }
@@ -210,7 +210,7 @@ WarheadTypeClass::~WarheadTypeClass()
 {
     Detach_This_From_All(this, true);
     WarheadTypes.Delete(this);
-    AbstractList87B8.Delete(this);
+    AbstractTypePtrTracker.Delete(this);
 }
 
 void WarheadTypeClass::Compute_CRC(CRCEngine & crc) const

@@ -74,11 +74,11 @@ int Player_Color_Slot(int id);                          // 0x4d1590
 void Color_Changed(HWND dialog, int id);                // 0x4d1e00
 
 // Image cache at 0xa5ded0 (see GDlgSupp.cpp). Provisional.
-class ImageCacheClass {
+class SurfaceCacheClass {
 public:
     void * Find(char const * name, int unknown);    // 0x682140
 };
-extern ImageCacheClass ImageCache;              // 0xa5ded0
+extern SurfaceCacheClass SurfaceCache;              // 0xa5ded0
 void Set_Control_Image(HWND window, void * image);  // 0x5da440
 
 // Reference counting (see WDTSel.cpp).
@@ -190,7 +190,7 @@ public:
     void Set_Image(void * image);               // 0x616510
     void * Image;                               // +0x0
 };
-extern MapPreviewClass * MapPreview;            // 0xa5a860
+extern MapPreviewClass * MultiplayerMapPreview;            // 0xa5a860
 
 class HouseClass {
 public:
@@ -303,7 +303,7 @@ void Host_Clear_Start_Button();                 // 0x5bd4d0 (netdlg2.cpp)
 void Delete_All(DynamicVectorClass<NodeNameType *> & vector);   // 0x5a4070 (MPLayer.CPP; other files use NodeNameType)
 
 // COM objects of Westwood Online (interfaces not bound; see Conquer.CPP).
-struct IChatLike : public IUnknown {
+struct IChat : public IUnknown {
     virtual HRESULT __stdcall Slot_03() = 0; virtual HRESULT __stdcall Slot_04() = 0;
     virtual HRESULT __stdcall Slot_05() = 0; virtual HRESULT __stdcall Slot_06() = 0;
     virtual HRESULT __stdcall Slot_07() = 0; virtual HRESULT __stdcall Slot_08() = 0;
@@ -313,7 +313,7 @@ struct IChatLike : public IUnknown {
     virtual HRESULT __stdcall Request_Private_Message(void * users, char const * text) = 0;    // slot 14
     virtual HRESULT __stdcall Request_Public_Message(char const * text) = 0;                   // slot 15
 };
-extern IChatLike * WOLChat;                     // 0xa5a874
+extern IChat * g_pChat;                     // 0xa5a874
 
 // WOL user record passed to the chat interface (0x6c bytes; layout provisional).
 struct WOLUserType {
@@ -578,13 +578,13 @@ struct RandomMapParamsType {
     char Unknown00[0x40];
     char FileName[0x100];                       // +0x40 (0xa579f8, RandomMapName in other files)
 };
-class RandomMapClass {
+class MapGeneratorClass {
 public:
     void Func_575CC0(char const * filename);    // 0x575cc0
     char Unknown00[0x38];
     RandomMapParamsType Params;                 // +0x38 (0xa579b8)
 };
-extern RandomMapClass RandomMap;                // 0xa57980
+extern MapGeneratorClass RandomMapGen;                // 0xa57980
 
 // Game options of the session being set up (Session + 0x18; see Skirmish.cpp). Field names
 // from ModemHst.cpp where known, otherwise provisional.
@@ -1010,7 +1010,7 @@ void Update_Game_Options(bool force, bool now)
         force = true;
     }
     SendPending = false;
-    if (WOLChat != NULL) {
+    if (g_pChat != NULL) {
         if (time(NULL) - SentTime >= 5) {
             changed = true;
         }
@@ -1056,7 +1056,7 @@ void Update_Game_Options(bool force, bool now)
 
     char buffer[0x208];
     memset(buffer, 0, sizeof(buffer));
-    if (WOLChat != NULL) {
+    if (g_pChat != NULL) {
         WOL_Build_Options_String(buffer);
         Send_Public_Game_Options(buffer);
     } else {
@@ -1096,7 +1096,7 @@ void Leave_Lobby()
 void Set_Flag281C()
 {
     Session.Flag281C = true;
-    if (WOLChat != NULL) {
+    if (g_pChat != NULL) {
         Wol_Handle_Start_Reminder();
     } else {
         Host_Update_Start_Button();
@@ -1107,7 +1107,7 @@ void Set_Flag281C()
 void Clear_Flag281C()
 {
     Session.Flag281C = false;
-    if (WOLChat != NULL) {
+    if (g_pChat != NULL) {
         WOL_Func_74A1F0();
     } else {
         Host_Clear_Start_Button();
@@ -1117,10 +1117,10 @@ void Clear_Flag281C()
 // 0x5be7a0
 void Send_Public_Game_Options(char const * options)
 {
-    if (WOLChat != NULL) {
+    if (g_pChat != NULL) {
         char buffer[1024];
         strncpy(buffer, options, sizeof(buffer) - 1);
-        WOLChat->Request_Public_Message(buffer);
+        g_pChat->Request_Public_Message(buffer);
         return;
     }
 
@@ -1142,11 +1142,11 @@ void Send_Public_Game_Options(char const * options)
 // 0x5be8d0
 void Send_Private_Game_Options(char const * name, char const * options)
 {
-    if (WOLChat != NULL) {
+    if (g_pChat != NULL) {
         WOLUserType user;
         memset(&user, 0, sizeof(user));
         strcpy(user.Name, name);
-        WOLChat->Request_Private_Message(&user, options);
+        g_pChat->Request_Private_Message(&user, options);
         return;
     }
 
@@ -1293,10 +1293,10 @@ bool Map_Dialog_Callback()
         if (scenario != -1 && scenario != MapDialogScenario) {
             Set_Scenario(scenario);
             if (Session.Scenarios[scenario]->Is_Random_Map()) {
-                delete MapPreview;
-                MapPreview = new MapPreviewClass;
-                MapPreview->Load("RandMap.img");
-                if (MapPreview->Image == NULL) {
+                delete MultiplayerMapPreview;
+                MultiplayerMapPreview = new MapPreviewClass;
+                MultiplayerMapPreview->Load("RandMap.img");
+                if (MultiplayerMapPreview->Image == NULL) {
                     Update_Map_Preview(MapDialog);
                 }
                 InvalidateRect(MapDialog, NULL, FALSE);
@@ -1404,11 +1404,11 @@ void Download_Map_Preview()
     lzo.Get(image, length);
 
     DebugString("Creating the new preview surface\n");
-    if (MapPreview) {
-        delete MapPreview;
+    if (MultiplayerMapPreview) {
+        delete MultiplayerMapPreview;
     }
-    MapPreview = new MapPreviewClass;
-    MapPreview->Set_Image(image);
+    MultiplayerMapPreview = new MapPreviewClass;
+    MultiplayerMapPreview->Set_Image(image);
     InvalidateRect(WS_Top_Window(), NULL, FALSE);
 
     DebugString("Cleaning up the temporary decompression buffers\n");
@@ -1487,12 +1487,12 @@ static inline unsigned long Calculate_CRC(void const * buffer, int length)
 char * Random_Map_Digest()
 {
     char filename[0x100];
-    memcpy(filename, RandomMap.Params.FileName, sizeof(filename));
-    memset(RandomMap.Params.FileName, 0, sizeof(RandomMap.Params.FileName));
-    unsigned long crc = Calculate_CRC(&RandomMap.Params, sizeof(RandomMap.Params));
+    memcpy(filename, RandomMapGen.Params.FileName, sizeof(filename));
+    memset(RandomMapGen.Params.FileName, 0, sizeof(RandomMapGen.Params.FileName));
+    unsigned long crc = Calculate_CRC(&RandomMapGen.Params, sizeof(RandomMapGen.Params));
     char * digest = new char[12];
     sprintf(digest, "%08X", crc);
-    memcpy(RandomMap.Params.FileName, filename, sizeof(filename));
+    memcpy(RandomMapGen.Params.FileName, filename, sizeof(filename));
     return digest;
 }
 // level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
@@ -2145,9 +2145,9 @@ void Update_Slot_Icons(HWND dialog)
         void * image = NULL;
         NodeNameType * node = Session.Slots[i];
         if (Is_Real_Player(node) && !wcscmp(node->Name, Session.GameName)) {
-            image = ImageCache.Find(HostIconName, 0);
+            image = SurfaceCache.Find(HostIconName, 0);
         } else if (Is_Slot_Ready(i)) {
-            image = ImageCache.Find(AcceptIconName, 0);
+            image = SurfaceCache.Find(AcceptIconName, 0);
         }
         Set_Control_Image(window, image);
     }
@@ -2300,7 +2300,7 @@ void Close_Slots(HWND dialog, int first)
         }
     }
     Hide_Slots(dialog, first);
-    if (WOLChat != NULL) {
+    if (g_pChat != NULL) {
         WOL_Func_7359A0();
     } else {
         Func_5B6FA0();
@@ -2385,13 +2385,13 @@ void Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int mode)
     Session.Slots[slot] = node;
     if (mode == 1 || mode == 2) {
         if (!Is_Real_Player(node) && Is_Real_Player(old)) {
-            if (WOLChat != NULL) {
+            if (g_pChat != NULL) {
                 WOL_Kick_Player(old);
             } else {
                 Send_Reject(old);
             }
         }
-        if (WOLChat != NULL) {
+        if (g_pChat != NULL) {
             WOL_Func_730F50();
         } else {
             Send_Chat_Announce();
@@ -2410,13 +2410,13 @@ void Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int mode)
         Session.Options.Side[slot] = -1;
         Session.Options.Color[slot] = -1;
     }
-    if (WOLChat != NULL) {
+    if (g_pChat != NULL) {
         WOL_Func_73CE40();
     }
     if (is_ai || was_ai) {
         Session.Options.AIPlayers = Count_AI_Slots();
         if (mode == 2) {
-            if (WOLChat != NULL) {
+            if (g_pChat != NULL) {
                 WOL_Func_7359A0();
             } else {
                 Func_5B6FA0();
@@ -2469,20 +2469,20 @@ int Select_Random_Map()
         return -1;
     }
     RandomMapIdle = true;
-    RandomMap.Func_575CC0("RandMap.Sed");
-    delete MapPreview;
-    MapPreview = new MapPreviewClass;
-    MapPreview->Load("RandMap.img");
+    RandomMapGen.Func_575CC0("RandMap.Sed");
+    delete MultiplayerMapPreview;
+    MultiplayerMapPreview = new MapPreviewClass;
+    MultiplayerMapPreview->Load("RandMap.img");
 
     int index;
     for (index = 0; index < Session.Scenarios.ActiveCount; index++) {
         if (Session.Scenarios[index]->Is_Random_Map()) {
-            Session.Scenarios[index]->Set_Description(RandomMap.Params.FileName);
+            Session.Scenarios[index]->Set_Description(RandomMapGen.Params.FileName);
             return index;
         }
     }
     char * (* make_digest)() = Random_Map_Digest; char * digest = make_digest(); // level-2 1.001: STEERING function-pointer local: the executable calls Random_Map_Digest (0x5c22e0) out of line here (replaces a pragma auto_inline pair)
-    MultiMission * mission = new MultiMission("RandMap.Sed", RandomMap.Params.FileName, digest, true);
+    MultiMission * mission = new MultiMission("RandMap.Sed", RandomMapGen.Params.FileName, digest, true);
     Session.Scenarios.Add(mission);
     delete digest;
     return index;
@@ -2723,7 +2723,7 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 
 		case WM_PAINT:
 			Dialog_On_WM_PAINT(window); // RA2: the dialog is painted by the owner draw paint (0x005FEE70), not OwnerDraw::Draw_Dialog_Back
-			if (MapPreview) MapPreview->Draw(window);
+			if (MultiplayerMapPreview) MultiplayerMapPreview->Draw(window);
 			Slide_Pending_Dialog(window); // RA2: a dialog waiting to slide in does so now (0x005E5F20)
 			ValidateRect(window, NULL);
 			break;
@@ -2748,7 +2748,7 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 				}
 						Select_Scenario_Index(window, scenario);
 						Set_Scenario(scenario);
-						if (!MapPreview->Image) Update_Map_Preview(window);
+						if (!MultiplayerMapPreview->Image) Update_Map_Preview(window);
 						Session.Options.Scenario = MapDialogStartScenario;
 						Set_Scenario(MapDialogStartScenario);
 						bool accepted = Map_Dialog_Accept(window);

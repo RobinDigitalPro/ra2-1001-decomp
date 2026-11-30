@@ -72,7 +72,7 @@ extern DynamicVectorClass<BuildingTypeClass *> BuildingTypes;  // 0xa1e008
 extern DynamicVectorClass<InfantryTypeClass *> InfantryTypes;  // 0xa27fa0
 
 // Elements of the list at 0xa288a0; virtual slot 81 (+0x144) removes the object from that list.
-class ListObject_A288A0 {
+class ObjectClass {
 public:
     virtual void Slot_00(); virtual void Slot_01(); virtual void Slot_02(); virtual void Slot_03();
     virtual void Slot_04(); virtual void Slot_05(); virtual void Slot_06(); virtual void Slot_07();
@@ -97,7 +97,7 @@ public:
     virtual void Slot_80();
     virtual void Remove_This();                 // slot 81 (+0x144), meaning provisional
 };
-extern DynamicVectorClass<ListObject_A288A0 *> ObjectList_A288A0;  // 0xa288a0
+extern DynamicVectorClass<ObjectClass *> CurrentObject;  // 0xa288a0
 void Func_6EB5E0(int value);                    // 0x6eb5e0 (meaning unknown)
 
 // Object at 0x836c18 (class not bound); methods called from this TU.
@@ -180,11 +180,11 @@ public:
 extern OptionsClass Options;                    // 0xa28758
 
 // Frame rate counters (0xa56750 total frames, 0xa56754 seconds; meaning provisional).
-extern unsigned FrameRateTotal;                 // 0xa56750
+extern unsigned TotalFrames;                 // 0xa56750
 extern unsigned FrameRateCount;                 // 0xa56754
 inline unsigned Average_FPS()
 {
-    return FrameRateCount ? FrameRateTotal / FrameRateCount : 0;
+    return FrameRateCount ? TotalFrames / FrameRateCount : 0;
 }
 
 struct SessionModemFlagsType {
@@ -240,18 +240,18 @@ public:
 extern ScenarioClass * Scen;                    // 0xa255c0
 
 // COM objects at 0xa5a874 / 0xa5a878 (Westwood Online; interfaces not bound).
-struct IChatLike : public IUnknown {
+struct IChat : public IUnknown {
     virtual HRESULT __stdcall PumpMessages() = 0;   // slot 3
 };
-struct IDownloadLike : public IUnknown {
+struct INetUtil : public IUnknown {
     virtual HRESULT __stdcall Slot_03() = 0;
     virtual HRESULT __stdcall Slot_04() = 0;
     virtual HRESULT __stdcall Slot_05() = 0;
     virtual HRESULT __stdcall Slot_06() = 0;
     virtual HRESULT __stdcall PumpMessages() = 0;   // slot 7
 };
-extern IChatLike * WOLChat;                     // 0xa5a874
-extern IDownloadLike * WOLDownload;             // 0xa5a878
+extern IChat * g_pChat;                     // 0xa5a874
+extern INetUtil * g_pNetUtil;             // 0xa5a878
 extern bool Flag_B100A2;                        // 0xb100a2 (meaning unknown)
 extern int Flag_B100AC;                         // 0xb100ac (meaning unknown)
 extern time_t LastPumpTime;                     // 0x839140
@@ -465,7 +465,7 @@ public:
 };
 
 extern bool Flag_7C3980;                        // 0x7c3980 (meaning unknown; cleared after an abort event)
-extern bool Flag_84E580;                        // 0x84e580 (meaning unknown)
+extern bool PlayerRestarts;                        // 0x84e580 (meaning unknown)
 extern HWND MainWindow;                         // 0xb0de50 (name provisional)
 
 void Func_6530D0();                             // 0x6530d0 (meaning unknown)
@@ -506,7 +506,7 @@ extern ToolTipManager * ToolTipHandler;         // 0x821cf0 (name provisional)
 
 class PaletteClass {
 };
-extern PaletteClass Palette_820150;             // 0x820150 (meaning unknown)
+extern PaletteClass GamePalette;             // 0x820150 (meaning unknown)
 extern PaletteClass Palette_81F850;             // 0x81f850 (meaning unknown)
 void Fade_Palette_To(PaletteClass & palette, int delay, void (* callback)());   // 0x4953b0 (name provisional)
 
@@ -515,7 +515,7 @@ extern void * ExceptionReturnStack;             // 0x84df44
 extern void * ExceptionReturnAddress;           // 0x84df48
 extern void * ExceptionReturnFrame;             // 0x84df4c
 
-extern int Global_A283C4;                       // 0xa283c4 (meaning unknown)
+extern int ScenarioInit;                       // 0xa283c4 (meaning unknown)
 extern int Global_A567EC;                       // 0xa567ec (meaning unknown)
 extern int Global_A567F0;                       // 0xa567f0 (meaning unknown)
 extern bool Flag_A29408;                        // 0xa29408 (meaning unknown)
@@ -523,7 +523,7 @@ extern int Global_AA5038;                       // 0xaa5038 (meaning unknown)
 extern bool Flag_AA5008;                        // 0xaa5008 (meaning unknown)
 extern bool Flag_A28984;                        // 0xa28984 (see Restate.cpp)
 extern bool Flag_A28944;                        // 0xa28944 (see Restate.cpp)
-extern bool Flag_A27FD0;                        // 0xa27fd0 (meaning unknown)
+extern bool TacticalActive;                        // 0xa27fd0 (meaning unknown)
 extern bool Flag_7B8F98;                        // 0x7b8f98 (initially true, meaning unknown)
 
 int Init_Game();                                // 0x510af0 (name provisional): <0 failed, >0 quit
@@ -625,7 +625,7 @@ void Special_Dialog()
                         break;
 
                     case 5:
-                        Flag_84E580 = true;
+                        PlayerRestarts = true;
                         break;
                 }
                 ExitMode_A28988 = SDLG_NONE;
@@ -699,9 +699,9 @@ ExceptionReturn:
     DebugString("ExceptionReturnAddress = %08X\n", ExceptionReturnAddress);
 
     while (Select_Game(fade)) {
-        Global_A283C4 = 0;
+        ScenarioInit = 0;
         fade = true;
-        Fade_Palette_To(Palette_820150, 15, NULL);
+        Fade_Palette_To(GamePalette, 15, NULL);
         Keyboard->Clear();
 
         if (SessionRecord.IsPlayback) {
@@ -739,7 +739,7 @@ ExceptionReturn:
         Func_6E81A0();
         Session.Leave_Game();
         Flag_A28944 = false;
-        Flag_A27FD0 = false;
+        TacticalActive = false;
         DebugString("Game loop finished. Average FPS = %d\n", Average_FPS());
         Write_MPStats();
 
@@ -812,11 +812,11 @@ void Call_Back()
 
     if (Session.Type == GAME_INTERNET && !Flag_B100A2) {
         if (time(NULL) != LastPumpTime) {
-            if (WOLChat != NULL && !Flag_B100AC) {
-                WOLChat->PumpMessages();
+            if (g_pChat != NULL && !Flag_B100AC) {
+                g_pChat->PumpMessages();
             }
-            if (WOLDownload != NULL) {
-                WOLDownload->PumpMessages();
+            if (g_pNetUtil != NULL) {
+                g_pNetUtil->PumpMessages();
             }
             LastPumpTime = time(NULL);
         }
@@ -1006,8 +1006,8 @@ FacingType KN_To_Facing(int input)
 
 void Unselect_All()                 // 0x482960 (Westwood RA1 conquer.cpp / m85 conquer.h name)
 {
-    while (ObjectList_A288A0.ActiveCount) {
-        ObjectList_A288A0[0]->Remove_This();
+    while (CurrentObject.ActiveCount) {
+        CurrentObject[0]->Remove_This();
     }
     Func_6EB5E0(0);
     Object836C18.Func_42E7E0();

@@ -17,8 +17,8 @@ static RectangleStruct const ZeroRectA(0, 0, 0, 0);
 // ---- local declarations (to be moved to headers by the integrator) ----
 class Surface;
 extern Surface * HiddenSurface;             // 0x821c94
-extern int ScreenWidth;                     // 0x83a710
-extern int ScreenHeight;                    // 0x83a714
+extern int VideoModeWidth;                     // 0x83a710
+extern int VideoModeHeight;                    // 0x83a714
 
 class SystemTimerClass {
 public:
@@ -74,7 +74,7 @@ STLScoreScreen::STLScoreScreen(void)       // 0x68fce0
 void STLScoreScreen::Present(void)          // 0x68fcf0
 {
     Score_Screen_Prepare(!Scen->Field2239);
-    RectangleStruct rect(0, 0, ScreenWidth, ScreenHeight);
+    RectangleStruct rect(0, 0, VideoModeWidth, VideoModeHeight);
     Draw_Score_Screen(HiddenSurface, rect);
     Show_Surface(true, HiddenSurface, false);
     Do_Modal_Dialog(0x103, STL_Score_Dialog_Proc, 0);

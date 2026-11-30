@@ -43890,7 +43890,7 @@
  {
   "rva": "0x1350b0",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Pixel_To_RGB@@YI?AURGBClass@@G@Z",
+  "symbol": "?Pixel_To_RGB@@YI?AVRGBClass@@G@Z",
   "name": "Pixel_To_RGB (inline; out-of-line COMDAT emitted by this TU)"
  },
  {
@@ -51798,7 +51798,7 @@
  {
   "rva": "0x199970",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "??_GPreviewClass@@QAEPAXI@Z",
+  "symbol": "??_GMapPreviewClass@@QAEPAXI@Z",
   "name": "PreviewClass scalar deleting destructor (COMDAT)"
  },
  {

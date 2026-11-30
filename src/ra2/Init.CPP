@@ -432,15 +432,15 @@ public:
 };
 extern MouseClass Map;                          // 0x81a820
 
-class TacticalClass {
+class Tactical {
 public:
     void Set_Tactical_Position(CoordStruct const & coord);  // 0x69bcf0 (name provisional)
     Point2D Get_Tactical_Position() const;      // 0x69be10 (name provisional)
     CellStruct Pixel_To_Cell(Point2D const & pixel) const;  // 0x69c210 (name provisional)
 };
-extern TacticalClass * TacticalMap;             // 0x821cac
+extern Tactical * TacticalMap;             // 0x821cac
 
-extern DynamicVectorClass<ObjectClass *> CurrentObjects;    // 0xa288a0 (name provisional)
+extern DynamicVectorClass<ObjectClass *> CurrentObject;    // 0xa288a0 (name provisional)
 extern CellStruct RadarEventCell;               // 0xa9e2e0, last radar event (name provisional)
 extern bool ExtraSyncInfo;                      // 0xa9de44 (name provisional)
 extern bool CursorCheat;                        // 0xa292fc (name provisional)
@@ -487,7 +487,7 @@ extern DynamicVectorClass<HouseClass *> Houses; // 0xa1a5c8 (name provisional)
 extern HouseClass * PlayerPtr;                  // 0xa1e0e4
 
 // Network connection manager at 0xa285c8 (class name unknown; methods as in Westwood's IPX manager).
-class ConnectionManagerClass {
+class IPXManagerClass {
 public:
     int Num_Connections();                      // 0x524450
     int Connection_ID(int index);               // 0x524460
@@ -496,7 +496,7 @@ public:
     int Send_Private_Message(void * buf, int buflen, int ack_req, void * address);  // 0x524560
     void Service();                             // 0x524890
 };
-extern ConnectionManagerClass Ipx;              // 0xa285c8
+extern IPXManagerClass Ipx;              // 0xa285c8
 
 // Part of the network packet built by the Taunt command (0x39 bytes are sent).
 #pragma pack(push, 1)
@@ -839,7 +839,7 @@ public:
         Map.Func_49C600(0, 0);
         Map.Func_49C7C0(0);
         Map.Func_49C560(0);
-        ObjectClass * object = Map.Next_Object(CurrentObjects.Count() ? CurrentObjects[0] : NULL);
+        ObjectClass * object = Map.Next_Object(CurrentObject.Count() ? CurrentObject[0] : NULL);
         if (object) {
             Unselect_All();
             object->Select();
@@ -953,7 +953,7 @@ public:
         Map.Func_49C600(0, 0);
         Map.Func_49C7C0(0);
         Map.Func_49C560(0);
-        ObjectClass * object = Map.Prev_Object(CurrentObjects.Count() ? CurrentObjects[0] : NULL);
+        ObjectClass * object = Map.Prev_Object(CurrentObject.Count() ? CurrentObject[0] : NULL);
         if (object) {
             Unselect_All();
             object->Select();
@@ -1040,7 +1040,7 @@ public:
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_CENTER_VIEW_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
-        if (CurrentObjects.Count() > 0) {
+        if (CurrentObject.Count() > 0) {
             Map.Func_49E0E0();
             Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
         }
@@ -1427,8 +1427,8 @@ public:
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_FOLLOW_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
-        if (CurrentObjects.Count() && !Map.Following()) {
-            Map.Follow(CurrentObjects[0]);
+        if (CurrentObject.Count() && !Map.Following()) {
+            Map.Follow(CurrentObject[0]);
         } else {
             Map.Follow(NULL);
         }

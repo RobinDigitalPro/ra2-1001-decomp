@@ -91,8 +91,8 @@ public:
 };
 
 extern DynamicVectorClass<TriggerTypeClass *> TriggerTypes;         // 0x84e538
-extern DynamicVectorClass<AbstractClass *> AbstractList87A0;        // 0xaa87a0, meaning unknown
-extern DynamicVectorClass<AbstractClass *> AbstractList87B8;        // 0xaa87b8, meaning unknown
+extern DynamicVectorClass<AbstractClass *> EventActionPtrTracker;        // 0xaa87a0, meaning unknown
+extern DynamicVectorClass<AbstractClass *> AbstractTypePtrTracker;        // 0xaa87b8, meaning unknown
 
 // ---- end of local declarations ----
 
@@ -111,8 +111,8 @@ TriggerTypeClass::TriggerTypeClass(char const * ini_name) :
     Events(NULL),
     Actions(NULL)
 {
-    AbstractList87A0.Add(this);
-    AbstractList87B8.Add(this);
+    EventActionPtrTracker.Add(this);
+    AbstractTypePtrTracker.Add(this);
     ArrayIndex = TriggerTypes.Count();
     TriggerTypes.Add(this);
 }
@@ -133,8 +133,8 @@ TriggerTypeClass::~TriggerTypeClass()
         delete event;
         event = next;
     }
-    AbstractList87B8.Delete(this);
-    AbstractList87A0.Delete(this);
+    AbstractTypePtrTracker.Delete(this);
+    EventActionPtrTracker.Delete(this);
 }
 
 bool TriggerTypeClass::Has_Event_1A() const

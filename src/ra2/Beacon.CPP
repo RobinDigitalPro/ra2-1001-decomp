@@ -284,11 +284,11 @@ public:
 extern MouseClass Map;                          // 0x81a820
 
 // Tactical view (object pointer 0x821cac).
-class TacticalClass {
+class Tactical {
 public:
     bool Coord_To_Pixel(CoordStruct const & coord, Point2D & pixel);   // 0x698010 (provisional)
 };
-extern TacticalClass * TacticalMap;             // 0x821cac
+extern Tactical * TacticalMap;             // 0x821cac
 
 void Unselect_All();                            // 0x482960 (Conquer.CPP)
 

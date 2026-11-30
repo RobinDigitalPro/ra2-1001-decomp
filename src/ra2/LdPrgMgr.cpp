@@ -18,7 +18,7 @@
 
 // Colours (see CampScor.cpp / MPScore.cpp). The RGBClass constructor is inline; GAME.EXE keeps an
 // out-of-line copy at 0x432c30 that is called where VC6 stops inlining.
-struct RGBClass {
+class RGBClass { public:
     RGBClass() {}
     RGBClass(unsigned char red, unsigned char green, unsigned char blue) : Red(red), Green(green), Blue(blue) {}
     unsigned char Red;
@@ -38,7 +38,7 @@ public:
     char Unknown0[0x308];
     HSVClass BaseColor;                     // +0x308
 };
-extern RGBClass BlackColor;                 // 0xa9e361 (zeroed by an initializer at 0x633f50)
+extern RGBClass const BlackColor;                 // 0xa9e361 (zeroed by an initializer at 0x633f50)
 
 // 16-bit pixel <-> RGB conversion with the shifts of BLIT.H (BlitFormat, 0x83b2e8).
 inline unsigned RGB_To_Pixel(int red, int green, int blue)
@@ -146,8 +146,8 @@ public:
 extern SessionClass Session;                // 0xa255c8
 
 extern Surface * HiddenSurface;            // 0x821c94
-extern int ScreenWidth;                     // 0x83a710
-extern int ScreenHeight;                    // 0x83a714
+extern int VideoModeWidth;                     // 0x83a710
+extern int VideoModeHeight;                    // 0x83a714
 extern int const LoadScreenWidths[3];       // 0x798bfc {640, 800, 1024} (provisional)
 extern int const LoadScreenHeights[3];      // 0x798c08 {480, 600, 768} (provisional)
 
@@ -243,12 +243,12 @@ LoadProgressMgr::LoadProgressMgr()
 
 void LoadProgressMgr::Calc_Rects()
 {
-    bool is640 = (ScreenWidth == 640);
+    bool is640 = (VideoModeWidth == 640);
     int width = is640 ? LoadScreenWidths[0] : LoadScreenWidths[1];
     if (Session.Type == 0) {
         int height = (is640 ? LoadScreenHeights[0] : LoadScreenHeights[1]) - 80;
-        int x = (ScreenWidth - width) / 2;
-        int y = (ScreenHeight - height - 80) / 2;
+        int x = (VideoModeWidth - width) / 2;
+        int y = (VideoModeHeight - height - 80) / 2;
         TitleRect.X = x;
         TitleRect.Y = y;
         TitleRect.Width = width;
@@ -263,8 +263,8 @@ void LoadProgressMgr::Calc_Rects()
         BarRect.Height = 40;
     } else {
         int height = is640 ? LoadScreenHeights[0] : LoadScreenHeights[1];
-        ImageRect.X = (ScreenWidth - width) / 2;
-        ImageRect.Y = (ScreenHeight - height) / 2;
+        ImageRect.X = (VideoModeWidth - width) / 2;
+        ImageRect.Y = (VideoModeHeight - height) / 2;
         ImageRect.Width = width;
         ImageRect.Height = height;
     }
@@ -274,13 +274,13 @@ Point2D LoadProgressMgr::Bar_Position()
 {
     Point2D xy;
     if (Session.Type == 0) {
-        if (ScreenWidth == LoadScreenWidths[0]) {
+        if (VideoModeWidth == LoadScreenWidths[0]) {
             return Point2D(BarRect.X + 0x54, BarRect.Y + 7);
         }
         return Point2D(BarRect.X + 0xa4, BarRect.Y + 7);
     }
     xy = Rect_XY(ImageRect);
-    if (ScreenWidth == LoadScreenWidths[0]) {
+    if (VideoModeWidth == LoadScreenWidths[0]) {
         return Point2D(xy.X + 0xc, xy.Y + 0x100);
     }
     return Point2D(xy.X + 0x10, xy.Y + 0x141);
@@ -290,7 +290,7 @@ int Load_Progress_Bar_Width()
 {
     int width = -1;
     if (Session.Type != 0) {
-        width = (ScreenWidth == LoadScreenWidths[0]) ? 0x146 : 0x196;
+        width = (VideoModeWidth == LoadScreenWidths[0]) ? 0x146 : 0x196;
     }
     return width;
 }
@@ -338,14 +338,14 @@ static wchar_t const * Country_Name(int side)
 static RectangleStruct Country_Rect()
 {
     RectangleStruct rect;
-    if (ScreenWidth == LoadScreenWidths[0]) {
+    if (VideoModeWidth == LoadScreenWidths[0]) {
         rect = RectangleStruct(0x181, 0x1b4, 200, 20);
     } else {
         rect = RectangleStruct(0x215, 0x221, 200, 20);
     }
-    if (ScreenWidth >= LoadScreenWidths[1]) {
-        rect.X += (ScreenWidth - LoadScreenWidths[1]) / 2;
-        rect.Y += (ScreenHeight - LoadScreenHeights[1]) / 2;
+    if (VideoModeWidth >= LoadScreenWidths[1]) {
+        rect.X += (VideoModeWidth - LoadScreenWidths[1]) / 2;
+        rect.Y += (VideoModeHeight - LoadScreenHeights[1]) / 2;
     }
     return rect;
 }
@@ -378,14 +378,14 @@ static wchar_t const * Unit_Name(int side)
 static RectangleStruct Unit_Rect()
 {
     RectangleStruct rect;
-    if (ScreenWidth == LoadScreenWidths[0]) {
+    if (VideoModeWidth == LoadScreenWidths[0]) {
         rect = RectangleStruct(0x10, 0x48, 200, 20);
     } else {
         rect = RectangleStruct(0x14, 0x5a, 200, 20);
     }
-    if (ScreenWidth >= LoadScreenWidths[1]) {
-        rect.X += (ScreenWidth - LoadScreenWidths[1]) / 2;
-        rect.Y += (ScreenHeight - LoadScreenHeights[1]) / 2;
+    if (VideoModeWidth >= LoadScreenWidths[1]) {
+        rect.X += (VideoModeWidth - LoadScreenWidths[1]) / 2;
+        rect.Y += (VideoModeHeight - LoadScreenHeights[1]) / 2;
     }
     return rect;
 }
@@ -435,16 +435,16 @@ void Draw_Text(wchar_t const * text, Surface * surface, RectangleStruct const & 
 // name; the briefing section is still inlined, and the frame is four bytes smaller than the original.
 void LoadProgressMgr::Draw_It()
 {
-    bool is640 = (ScreenWidth == LoadScreenWidths[0]);
-    Surface = new BSurface(ScreenWidth, ScreenHeight, 2);
+    bool is640 = (VideoModeWidth == LoadScreenWidths[0]);
+    Surface = new BSurface(VideoModeWidth, VideoModeHeight, 2);
     if (Surface == NULL) {
         return;
     }
 
     unsigned black = RGB_To_Pixel(BlackColor.Red, BlackColor.Green, BlackColor.Blue);
     RectangleStruct screen(0, 0, 0, 0);
-    screen.Width = ScreenWidth;
-    screen.Height = ScreenHeight;
+    screen.Width = VideoModeWidth;
+    screen.Height = VideoModeHeight;
     Surface->Fill_Rect(screen, screen, black);
 
     RectangleStruct rect;
@@ -464,8 +464,8 @@ void LoadProgressMgr::Draw_It()
             }
 
             int side = PlayerSide.Get_Side();
-            char const * title = Load_Screen_Title_Name(ScreenWidth, ScreenHeight, side);
-            char const * bar = Load_Screen_Bar_Name(ScreenWidth, ScreenHeight, side);
+            char const * title = Load_Screen_Title_Name(VideoModeWidth, VideoModeHeight, side);
+            char const * bar = Load_Screen_Bar_Name(VideoModeWidth, VideoModeHeight, side);
             TitleShape = Load_Alloc_Data(title, TitleAllocated);
             BarShape = Load_Alloc_Data(bar, BarAllocated);
             ImageShape = Load_Alloc_Data(image, ImageAllocated);
@@ -518,7 +518,7 @@ void LoadProgressMgr::Draw_It()
     }
 
     const int side = MPPlayers[0]->Get_Country();
-    char const * res = (ScreenWidth == LoadScreenWidths[0]) ? LoadScreenRes640 : LoadScreenRes800;
+    char const * res = (VideoModeWidth == LoadScreenWidths[0]) ? LoadScreenRes640 : LoadScreenRes800;
     char filename[32];
     if (side == 0) {
         sprintf(filename, LoadScreenUSA, res);
@@ -576,14 +576,14 @@ void LoadProgressMgr::Draw_It()
 RectangleStruct Brief_Rect()
 {
     RectangleStruct rect;
-    if (ScreenWidth == LoadScreenWidths[0]) {
+    if (VideoModeWidth == LoadScreenWidths[0]) {
         rect = RectangleStruct(0x10, 0x7e, 0x13e, 0x68);
     } else {
         rect = RectangleStruct(0x14, 0x9e, 0x18e, 0x82);
     }
-    if (ScreenWidth >= LoadScreenWidths[1]) {
-        rect.X += (ScreenWidth - LoadScreenWidths[1]) / 2;
-        rect.Y += (ScreenHeight - LoadScreenHeights[1]) / 2;
+    if (VideoModeWidth >= LoadScreenWidths[1]) {
+        rect.X += (VideoModeWidth - LoadScreenWidths[1]) / 2;
+        rect.Y += (VideoModeHeight - LoadScreenHeights[1]) / 2;
     }
     return rect;
 }
@@ -591,14 +591,14 @@ RectangleStruct Brief_Rect()
 RectangleStruct Loading_Rect()
 {
     RectangleStruct rect;
-    if (ScreenWidth == LoadScreenWidths[0]) {
+    if (VideoModeWidth == LoadScreenWidths[0]) {
         rect = RectangleStruct(0x10, 0xeb, 200, 20);
     } else {
         rect = RectangleStruct(0x14, 0x12c, 200, 20);
     }
-    if (ScreenWidth >= LoadScreenWidths[1]) {
-        rect.X += (ScreenWidth - LoadScreenWidths[1]) / 2;
-        rect.Y += (ScreenHeight - LoadScreenHeights[1]) / 2;
+    if (VideoModeWidth >= LoadScreenWidths[1]) {
+        rect.X += (VideoModeWidth - LoadScreenWidths[1]) / 2;
+        rect.Y += (VideoModeHeight - LoadScreenHeights[1]) / 2;
     }
     return rect;
 }

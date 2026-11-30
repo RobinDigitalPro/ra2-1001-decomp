@@ -265,3 +265,6 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
 - Draw_Tile 0x12a490 (1459) and Draw_Ellipse 0x360000 (isd 365): web colouring plateaus.
 - XSurface::Draw_Ellipse 0x360000 (isd 365): add to the final-exe list (web colouring needs decision about 90 above top/bottom/pitch; agent web4).
 - OwnerDraw::List_Proc 0x1ee640 (when it is integrated): the latch-versus-edge reload at 0x07a9 is count-type (C2 R28/R29, agent c2study9).
+
+## wonline data names and definitions (agent data3, 2026-11-30): count-type, end phase
+- 7 multi-name addresses and 8 Birth/NewNick pairs: renaming either side costs 2 claims (0x340e40, 0x351e90; `_$E` renumbering). 65 wonline .bss definitions cost claims 0x334590 / 0x3384e0 and land 2/65 at the retail offset: the module's .bss layout needs a model (uninitialised hash order, alphabetical zero-init) before definitions. ownrdraw 12 and txtlabel2 3 definitions: gate-clean but map 0/12 and 0/3. Evidence: W/analysis/level2/claude_agents/data3/result/left_out.json.
