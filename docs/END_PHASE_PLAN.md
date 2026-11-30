@@ -55,3 +55,18 @@ library); /OPT:REF cannot be judged until every reference resolves (it dropped 2
 - 2026-11-30: merge2 applied to P (52 files changed, 40 ra2 TUs deleted, 565 claim moves, 19 stale symbol keys dropped); full check 17,866/17,866; strict-link LNK2001 2084 (975 distinct), LNK2005 0; object-order pairs 14,977 -> 15,016; objects with claims 585 -> 543 per the agent (backup W/analysis/level2/backups/merge2_batch_all).
 - 2026-11-30: merge3 applied to P (155 files, 30 ra2 TUs deleted, 811 claim moves, guard-name rename ?$S37@ -> ?$S40@); full check 17,866/17,866; strict-link LNK2001 2087, LNK2005 0; object-order pairs 15,016 -> 15,153; objects 543 -> 512 per the agent (backup W/analysis/level2/backups/merge3_batch_all).
 - 2026-11-30: merge4 applied to P (27 files, 4 deleted, 95 claim moves, 3 same-address symbol renames; 2 symbol keys' evidence 'claim' -> 'function_start'); uicmnds generator guarded (--check equal); full check 17,866/17,866; object-order pairs 15,153 -> 15,173, objects 512 -> 506; strict LNK2001 2097 (986 distinct), LNK2005 0 per the agent (backup W/analysis/level2/backups/merge4_batch_all).
+
+## Status measurement 2026-11-30 (Claude agent final2; compare/final2_STATUS_20261130.md, compare/final2_NEXT_STEPS_20261130.md)
+- Strict link (507 objects, cellfix): LNK2001 2,137 (992 distinct), LNK2005 0 (142 without cellfix: 72 modules define CELL_NONE and COORD_NONE).
+  Breakdown (distinct / refs): missing data 499 / 1,271 (.bss 408, .data 62, .rdata 29); code without retail address 142 / 332 (54 placeholder
+  virtuals); code name pairs 193 / 234; GUIDs 102 / 218; data pairs 39 / 63; data without address 17 / 19. No imports, CRT or vtables.
+- merge3 2087 -> merge4 2099 -> 2137: the link manifest lists only TUs that still own a claim; claimless TUs (mapsel, shapebtn, gadget) left the link.
+  Not a source regression. Step 0: build the link list from all source files.
+- Reserved diagnostic link: 10,010 claims at their exact retail address (3,063 byte-identical, 202 KB; 4,999 differ only in operands). List_Proc
+  being 16 bytes long displaces 7,483 claims (a retail-sized List_Proc would give ~17,525). Object-order link: 15,173 of 17,020 neighbour pairs at
+  retail spacing. Non-zero retail bytes at their address: .text 52.5%, CRT/library 1%, thunks 14/1,844, .rdata 0.7%, .data 0.4%, .rsrc 0 (missing),
+  headers 67/300. .text is 235,871 B too large; .data has 133 extra dynamic initialisers in 56 files.
+- Next (runs): 0 manifest 0.25; 1 unresolved names 4-6; 2 .text to retail size 2-3; 3 List_Proc size (Codex); 4 detproc.asm alignment 0.5;
+  5 CRT / thunk order 1; 6 data layout 3-6; 7 .rsrc 0.5; 8 count anchors / near-equal 2-3 + decisions; 9 repack patches + header stamp + compare 0.25.
+- User decisions needed (steps 8 and 9): CELL_NONE / COORD_NONE (documented link-step localisation vs per-module names); TimeDateStamp / CheckSum
+  as a "link stamp" entry in the patch table.
