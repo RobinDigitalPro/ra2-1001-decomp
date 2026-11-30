@@ -183,7 +183,7 @@ public:
     char Unknown11C[0x140 - 0x11C];
     int Flags;                                  // +0x140 (bit 8 tested; meaning unknown)
 
-    int Height() const { return ((Flags & 0x100) ? I10 : 0) + Level * I7; }
+    int Height() const { return ((Flags & 0x100) ? BRIDGE_LEPTON_HEIGHT : 0) + Level * LEVEL_LEPTON_H; }
 };
 
 inline CellStruct Coord_Cell(CoordStruct const & coord)
@@ -308,7 +308,7 @@ public:
 
 static RectangleStruct const ZeroRect(0, 0, 0, 0);
 
-CellStruct LightningStormClass::Coords = EmptyCell;
+CellStruct LightningStormClass::Coords = CELL_NONE;
 DynamicVectorClass<AnimClass const *> LightningStormClass::CloudsManifesting;
 DynamicVectorClass<AnimClass const *> LightningStormClass::CloudsPresent;
 DynamicVectorClass<AnimClass const *> LightningStormClass::BoltsPresent;
@@ -325,7 +325,7 @@ bool LightningStormClass::TimeToEnd;
 // 0x11e830
 void LightningStormClass::Init_Clear()
 {
-    Coords = EmptyCell;
+    Coords = CELL_NONE;
     IsActive = false;
     FlashStatus = 0;
     StartFrame = -1;
@@ -473,7 +473,7 @@ void LightningStormClass::Set_Active(bool active)
 // 0x11ee70
 void LightningStormClass::Start(int duration, int deferment, CellStruct cell, HouseClass * owner)
 {
-    if (cell == EmptyCell) {
+    if (cell == CELL_NONE) {
         while (!Map.In_Radar(cell)) {
             cell = CellStruct(Random_Pick(0, Map.MapCellWidth), Random_Pick(0, Map.MapCellHeight));
         }
@@ -532,7 +532,7 @@ void LightningStormClass::Stop()
 {
     if (IsActive) {
         IsActive = false;
-        Coords = EmptyCell;
+        Coords = CELL_NONE;
         Owner = NULL;
         if (FlashStatus != 1) {
             Scen->CurrentAmbient = Scen->NormalAmbient;
@@ -581,10 +581,10 @@ void LightningStormClass::Manifest_Cloud(CellStruct cell)
     CellClass & cellptr = Map[cell];
     int height = Rule->BoltAnims[0]->Get_Image_Data()->Height / 2;
     int z = Pixel_To_Lepton(height);
-    z += (cellptr.Flags & 0x100) ? I10 : 0;
-    z += cellptr.Level * I7;
+    z += (cellptr.Flags & 0x100) ? BRIDGE_LEPTON_HEIGHT : 0;
+    z += cellptr.Level * LEVEL_LEPTON_H;
     CoordStruct coord(cell.X * 256 + 128, cell.Y * 256 + 128, z);
-    if (coord == EmptyCoord) {
+    if (coord == COORD_NONE) {
         return;
     }
     AnimTypeClass * type = Rule->CloudAnims[Random_Number() % Rule->CloudAnims.Count()];
@@ -605,8 +605,8 @@ void LightningStormClass::Strike(CoordStruct coord)
     CellStruct cell = cellptr.MapCoords;
     int level = cellptr.Level;
     CoordStruct target(cell.X * 256 + 128, cell.Y * 256 + 128,
-        ((cellptr.Flags & 0x100) ? I10 : 0) + level * I7);
-    if (target == EmptyCoord) {
+        ((cellptr.Flags & 0x100) ? BRIDGE_LEPTON_HEIGHT : 0) + level * LEVEL_LEPTON_H);
+    if (target == COORD_NONE) {
         return;
     }
     if (Rule->BoltSounds.Count() > 0) {

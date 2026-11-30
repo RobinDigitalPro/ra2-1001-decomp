@@ -9,5 +9,5 @@
 // (claims moved by plan g2_effects_conquer).  They are removed here together with their provisional
 // RGBClass / PaletteClass / TLucentType declarations, so that a whole-exe link has one definition of
 // ?Build_Fading_Table@@YIPAXABVPaletteClass@@PAXHH@Z and ?Build_Translucent_Table@@... (effects.cpp).
-static RectangleStruct const ZeroRectB(0, 0, 0, 0);     // 0x83b3c8, initializer 0xb2e30
+static RectangleStruct const RECT_NONE(0, 0, 0, 0);     // 0x83b3c8, initializer 0xb2e30
 static RectangleStruct const ZeroRectC(0, 0, 0, 0);     // 0x83b438, initializer 0xb2e50

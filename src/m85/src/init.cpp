@@ -2852,7 +2852,7 @@ bool Init_Secondary_Mixfiles(void) // RA2: 0x00515E70 is not static; RA2 registe
 	return(true);
 }
 
-extern VoxelDataStruct DropPodVoxel;
+extern VoxelDataStruct DropPod;
 
 
 
@@ -2894,17 +2894,17 @@ static bool Init_One_Time_Systems(void)
 	IonBlastClass::One_Time();
 
 	CCFileClass dropvxl("DPOD.VXL");
-	DropPodVoxel.VoxLib = new VoxelLibrary(dropvxl);
+	DropPod.VoxLib = new VoxelLibrary(dropvxl);
 
-	if (DropPodVoxel.VoxLib == NULL) {
+	if (DropPod.VoxLib == NULL) {
 		DebugString("Failed to create VoxLib!\n");
 		return(false);
 	}
 
 	CCFileClass dropmot("DPOD.HVA");
-	DropPodVoxel.MotLib = new MotionLibrary(dropmot);
+	DropPod.MotLib = new MotionLibrary(dropmot);
 
-	if (DropPodVoxel.MotLib == NULL) {
+	if (DropPod.MotLib == NULL) {
 		DebugString("Failed to create MotLib!\n");
 		return(false);
 	}

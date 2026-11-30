@@ -15,17 +15,17 @@ const int ISO_TILE_PIXEL_W = 60;
 const int ISO_TILE_PIXEL_H = 30;
 const double ONE_RAD = M_PI / 180.0;
 
-const double CELL_LEPTON_DIAG = fastmath::sqrt(pow((double)CELL_LEPTON_H, 2) * 2);
-const double LEPTONS_PER_PIXEL = CELL_LEPTON_DIAG / ISO_TILE_SIZE;
-const double PIXELS_PER_LEPTON = 1.0 / LEPTONS_PER_PIXEL;
+const double SIZE_CELL_DIAGONAL = fastmath::sqrt(pow((double)CELL_LEPTON_H, 2) * 2); // level-2 1.001: COUNT ANCHOR hash-slot name 296 (end phase); community name CELL_LEPTON_DIAG
+const double LeptonsPerPixels = SIZE_CELL_DIAGONAL / ISO_TILE_SIZE; // level-2 1.001: COUNT ANCHOR hash-slot name 959 (end phase); community name LEPTONS_PER_PIXEL
+const double gPixelsPerLepton = 1.0 / LeptonsPerPixels; // level-2 1.001: COUNT ANCHOR hash-slot name 833 (end phase); community name PIXELS_PER_LEPTON
 
-const double RAD_45 = ONE_RAD * 45;
-const double RAD_60 = ONE_RAD * 60;
-const double RAD_90 = ONE_RAD * 90;
+const double Radians45 = ONE_RAD * 45; // level-2 1.001: COUNT ANCHOR hash-slot name 795 (end phase); community name RAD_45
+const double RADIANS_60 = ONE_RAD * 60; // level-2 1.001: COUNT ANCHOR hash-slot name 394 (end phase); community name RAD_60
+const double ANGLE_90 = ONE_RAD * 90; // level-2 1.001: COUNT ANCHOR hash-slot name 111 (end phase); community name RAD_90
 
-const int LEVEL_LEPTON_H = (int)(fastmath::tan(RAD_90 - RAD_60) * CELL_LEPTON_DIAG * 0.5);
-const double CELL_SLOPE_ANGLE = fastmath::atan(LEVEL_LEPTON_H * (1 / (double)CELL_LEPTON_H));
-const double CELL_DIAG_SLOPE_ANGLE = fastmath::atan((LEVEL_LEPTON_H * 2) / CELL_LEPTON_DIAG);
+const int LEVEL_LEPTON_H = (int)(fastmath::tan(ANGLE_90 - RADIANS_60) * SIZE_CELL_DIAGONAL * 0.5);
+const double CellSlopeAngle = fastmath::atan(LEVEL_LEPTON_H * (1 / (double)CELL_LEPTON_H)); // level-2 1.001: COUNT ANCHOR hash-slot name 436 (end phase); community name CELL_SLOPE_ANGLE
+const double CELL_DIAG_TILT = fastmath::atan((LEVEL_LEPTON_H * 2) / SIZE_CELL_DIAGONAL); // level-2 1.001: COUNT ANCHOR hash-slot name 674 (end phase); community name CELL_DIAG_SLOPE_ANGLE
 const int BRIDGE_LEPTON_HEIGHT = (int)((LEVEL_LEPTON_H * BRIDGE_CELL_HEIGHT) + 0.5);
 
 const Cell CELL_NONE(0, 0);

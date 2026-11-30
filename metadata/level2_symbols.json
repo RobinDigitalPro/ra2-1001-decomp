@@ -4598,12 +4598,6 @@
   "note": "vtable 0x78da24; every SuperClass adds itself",
   "source": "Super.claims.json"
  },
- "?ShowTimers@@3V?$DynamicVectorClass@PAVSuperClass@@@@A": {
-  "address": "0xa1e0e8",
-  "evidence": "data",
-  "note": "Grant adds when Class+0xe8 and the house type is not passive",
-  "source": "Super.claims.json"
- },
  "?SuperAnimList@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": {
   "address": "0xaa8700",
   "evidence": "data",
@@ -10636,11 +10630,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?MoveFlashes@@3V?$DynamicVectorClass@PAVAnimClass@@@@A": {
-  "address": "0xa1e190",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?CurrentFrameRate@FPSCounter@@3IA": {
   "address": "0xa5674c",
   "evidence": "data",
@@ -11110,11 +11099,6 @@
   "address": "0x6c9e50",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?CELL_LEPTON_DIAG@@3NB": {
-  "address": "0x837060",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
  "?Is_Weapon_Valid@TechnoClass@@QBE_NPBUWeaponDataStruct@@@Z": {
   "address": "0x6cdbb0",
@@ -12251,11 +12235,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?MapTriggerID@@3HA": {
-  "address": "0xa1e154",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?Is_Enters_Zone@TagClass@@QBE_NXZ": {
   "address": "0x6a9400",
   "evidence": "function_start",
@@ -13015,11 +12994,6 @@
   "address": "0x520fd0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?DropPodVoxel@@3UVoxelDataStruct@@A": {
-  "address": "0xa288c0",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
  "?Whom@@3W4HousesType@@A": {
   "address": "0xa28878",
@@ -16189,11 +16163,6 @@
  },
  "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": {
   "address": "0xaa8850",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?LogicTriggerID@@3HA": {
-  "address": "0xa1e074",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
@@ -22389,11 +22358,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?TibSunFactory@@3VTiberianSunClassFactory@@A": {
-  "address": "0xa284dc",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "_CLSID_TerrainTypeClass": {
   "address": "0x78cb50",
   "evidence": "data",
@@ -25166,5 +25130,58 @@
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ?Func_5759B0@MapGeneratorClass@@QAEXXZ; data3 type/name unification: same target as ?Func_5759B0@WDTUnknownA57980@@QAEXXZ; ",
   "source": "WorldDom.claims.json"
+ },
+ "?SuperShowTimers@@3V?$DynamicVectorClass@PAVSuperClass@@@@A": {
+  "address": "0xa1e0e8",
+  "evidence": "data",
+  "note": "data4 .bss hash-slot rename of ShowTimers (COUNT ANCHOR, end phase); Grant adds when Class+0xe8 and the house type is not passive",
+  "source": "Super.claims.json"
+ },
+ "?MarkerOrderFlashes@@3V?$DynamicVectorClass@PAVAnimClass@@@@A": {
+  "address": "0xa1e190",
+  "evidence": "data",
+  "note": "data4 .bss hash-slot rename of MoveFlashes (COUNT ANCHOR, end phase); auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+ },
+ "?DropPod@@3UVoxelDataStruct@@A": {
+  "address": "0xa288c0",
+  "evidence": "data",
+  "note": "data4 .bss hash-slot rename of DropPodVoxel (COUNT ANCHOR, end phase); auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+ },
+ "?TiberianSunFactory@@3VTiberianSunClassFactory@@A": {
+  "address": "0xa284dc",
+  "evidence": "data",
+  "note": "data4 .bss hash-slot rename of TibSunFactory (COUNT ANCHOR, end phase); auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+ },
+ "?MirrorEventQueue@@3V?$QueueClass@VEventClass@@$0BAA@@@A": {
+  "address": "0xa1e260",
+  "evidence": "data",
+  "note": "data4: retail address from the relocation pairing of the claimed GLOBALS initializer (old name MirrorList had no key); .bss hash-slot name (COUNT ANCHOR, end phase)"
+ },
+ "?SIZE_CELL_DIAGONAL@@3NB": {
+  "address": "0x837060",
+  "evidence": "data",
+  "note": "data4 hash-slot rename of CELL_LEPTON_DIAG (COUNT ANCHOR, end phase); auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+ },
+ "?LogicTagID@@3HA": {
+  "address": "0xa1e074",
+  "evidence": "data",
+  "note": "data4 .bss hash-slot rename of LogicTriggerID (COUNT ANCHOR, end phase); auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+ },
+ "?MapTagID@@3HA": {
+  "address": "0xa1e154",
+  "evidence": "data",
+  "note": "data4 .bss hash-slot rename of MapTriggerID (COUNT ANCHOR, end phase); auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+ },
+ "_CELL_NONE": {
+  "address": "0xa5a9c8",
+  "evidence": "data",
+  "note": "data4: static key renamed with GAMECONST.H (EmptyCell/EmptyCoord -> CELL_NONE/COORD_NONE); add only if the checker binds static names; ",
+  "source": "NullMgr.claims.json"
+ },
+ "_COORD_NONE": {
+  "address": "0xa5a9f0",
+  "evidence": "data",
+  "note": "data4: static key renamed with GAMECONST.H (EmptyCell/EmptyCoord -> CELL_NONE/COORD_NONE); add only if the checker binds static names; ",
+  "source": "NullMgr.claims.json"
  }
 }

@@ -88,8 +88,8 @@ void Init_Voxel_Matrices(void)
 	/// units about 8 degrees too far on the plain ramps and 8 short on the corner ones.
 	/// Ramps 13-16 share 5-12's gradient yet are given the diagonal angle, which is what
 	/// gives the swap away.
-	float slope_angle = CELL_SLOPE_ANGLE;
-	float slope_diag_angle = CELL_DIAG_SLOPE_ANGLE;
+	float slope_angle = CellSlopeAngle;
+	float slope_diag_angle = CELL_DIAG_TILT;
 
 	const double pi = 3.1415;
 
@@ -223,8 +223,8 @@ void Init_Voxel_Matrices(void)
 	SlopeQuaternions[20].Make_Identity();
 
 	IsometricViewMatrix.Make_Identity();
-	IsometricViewMatrix.Rotate_X(-RAD_60);
-	IsometricViewMatrix.Rotate_Z(-RAD_45);
+	IsometricViewMatrix.Rotate_X(-RADIANS_60);
+	IsometricViewMatrix.Rotate_Z(-Radians45);
 
 	for (int j = 0; j < ARRAY_SIZE(BounceMatrices); j++) {
 		BounceMatrices[j].Make_Identity();

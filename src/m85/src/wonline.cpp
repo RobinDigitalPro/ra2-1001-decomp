@@ -69,18 +69,18 @@ struct ChannelUserInfo
 
 // RA2: globals and functions of the rest of wonline.cpp and of other files, as the executable's callers use them
 extern ChannelUserInfo g_UserInfo[]; // RA2: 0x00B29CF0, one record per user of the channel
-extern int g_RuleCRC; // RA2: the three CRCs 0x0073CFD0 xors (0x00B2AC18 to 0x00B2AC20)
-extern int g_ArtCRC; // RA2: as above
-extern int g_AICRC; // RA2: as above
+int g_LastChatListTime = 0; // RA2: 0x00B2ABD0
+int g_LastGameListTime = 0; // RA2: 0x00B2ABD4
+bool g_IgnoreNetStatus = false; // RA2: 0x00B2ABD8
 extern ArrayList<unsigned int> g_ChanListQueue; // RA2: 0x00B29390, the channel list requests that wait for an answer
 extern HANDLE g_WaitEventHandles[18]; // RA2: 0x00B264F8, EV_COUNT events
-extern unsigned int g_ActiveWaitFlags; // RA2: 0x00B2ABE0, the events the wait dialog (0xC4) waits for
+bool g_PlayingNetGame = false; // RA2: 0x00B2ABD9, as windlg.cpp
 extern wchar_t g_LastErrorMessage[]; // RA2: 0x00B2A8EC, wide
-extern int g_IsChannelCreator; // RA2: 0x00B2AC58, 1 for the host of the channel
-extern bool g_GameStartRequested; // RA2: 0x00B2AC04
+bool g_ConnectionLost = false; // RA2: 0x00B2ABDA
+unsigned int g_ActiveWaitFlags = 0; // RA2: 0x00B2ABE0, the events the wait dialog (0xC4) waits for
 extern int g_MatchState; // RA2: 0x00B26898, set with the next three by Set_Match_State
 extern int g_MatchTimeout; // RA2: 0x00B2AB88
-extern int g_MatchResult; // RA2: 0x00B2AC2C
+int g_ChannelCount = 0; // RA2: 0x00B2ABE8
 extern long g_MatchStartTime; // RA2: 0x00B2A8A4
 extern ArrayList<User> g_UserList; // RA2: 0x00B2A728
 extern Channel g_CurrentChannel; // RA2: 0x00B299C0
@@ -91,14 +91,14 @@ extern int g_LobbyMusic; // RA2: 0x00B297C8
 extern int g_ShowAllChannels; // RA2: 0x00B2A634
 extern int g_DisplayAsian; // RA2: 0x00B2A804, the two settings TibSun does not have
 extern int g_DisplayLatin; // RA2: 0x00B2A7E8
-extern int g_LanguageCode; // RA2: 0x00B2AC5C
+int g_JoinLobbyNow = 0; // RA2: 0x00B2ABF0
 extern int Online_Session_State; // RA2: as in ownrdraw.cpp
 extern ArrayList<Wstring> g_WDTTeamLookupQueue; // RA2: 0x00B2A648, the names whose team is asked for (0x0073E100 sends them in batches)
 extern ArrayList<Wstring> g_UserLocaleLookupQueue; // RA2: 0x00B29468, the names whose locale is asked for
 extern unsigned g_LastWDTUserTeamRequestTime; // RA2: 0x00B28FF8
 extern unsigned g_LastChannelLocaleRequestTime; // RA2: 0x00B28FF4
 extern int g_NextWDTStatePollTime; // RA2: 0x00B292DC
-extern int WolOptionsLocked; // RA2: 0x00B2AC40, as in netshare.cpp (2 once the host started the game)
+int g_SquadInfoRequests = 0; // RA2: 0x00B2ABF4
 extern bool g_StartGameReceived; // RA2: 0x00B2AC45, the start of the game was announced, Start_Game_Now runs it
 extern bool g_StartGameRunning; // RA2: 0x00B2AC44, Start_Game_Now is running (it sets it first and clears it at its end)
 void Start_Game_Now(void); // RA2: 0x0074F300, the executable's own debug text names it so
@@ -114,7 +114,7 @@ extern Dictionary<Wstring, Channel> g_BuddyChannels; // RA2: 0x00B29478, the cha
 extern ArrayList<Wstring> g_BuddyList; // RA2: 0x00B26920, the names of the buddies
 extern ArrayList<Wstring> g_BuddyRequests; // RA2: 0x00B29838, the buddies whose status waits to be asked for
 extern Dictionary<Wstring, unsigned int> g_BuddyStatus; // RA2: 0x00B29848, the status of a buddy by name
-extern Dictionary<Wstring, Ladder> * g_ActiveLadder; // RA2: 0x00B2AC24
+int g_RequestingOwnSquadInfo = 0; // RA2: 0x00B2ABF8
 extern int g_InstalledLadderSKU; // RA2: 0x00B2A7F0
 extern int g_SelectedLadderSKU; // RA2: 0x00B26564
 extern int g_GameSKU; // RA2: 0x007FD370, 0x2100
@@ -123,28 +123,28 @@ extern Server g_GameServer; // RA2: 0x00B28CD0
 extern Server g_WDTServer; // RA2: 0x00B29880
 extern int g_CurrentServerIndex; // RA2: 0x00B292D8
 extern int g_TargetServerIndex; // RA2: 0x00B2A7F4
-extern bool g_IgnoreNetStatus; // RA2: 0x00B2ABD8
+int g_OwnSquadID = 0; // RA2: 0x00B2ABFC
 extern bool g_ShowMOTD; // RA2: 0x007FD2FC, true at first
 extern Wstring g_Motd; // RA2: 0x00B26954, the message of the day
-extern bool g_PlayingNetGame; // RA2: 0x00B2ABD9, as windlg.cpp
-extern bool g_ConnectionLost; // RA2: 0x00B2ABDA
+bool g_GameStartRequested = false; // RA2: 0x00B2AC04
+int g_RuleCRC = 0; // RA2: the three CRCs 0x0073CFD0 xors (0x00B2AC18 to 0x00B2AC20)
 extern int g_ServerType; // RA2: 0x007FD300, -1 at first
-extern int g_LastChatListTime; // RA2: 0x00B2ABD0
-extern int g_LastGameListTime; // RA2: 0x00B2ABD4
+int g_ArtCRC = 0; // RA2: as above
+int g_AICRC = 0; // RA2: as above
 extern unsigned short const * g_Lobbies[6]; // RA2: 0x00B26C94, the lobby names, wide // level-2 1.001: six lobbies (0x00B0E5D4)
 extern int WDT_TERRITORY_LOBBY_INDEXES[6]; // RA2: 0x00B26540, one index per lobby // level-2 1.001: six (0x00B0DFB8)
-extern DWORD g_dwChatAdvise; // RA2: 0x00B2AC60
-extern DWORD g_dwNetUtilAdvise; // RA2: 0x00B2AC64
-extern DWORD g_dwDownloadAdvise; // RA2: 0x00B2AC68
-extern int g_SquadInfoRequests; // RA2: 0x00B2ABF4
-extern int g_RequestingOwnSquadInfo; // RA2: 0x00B2ABF8
-extern int g_OwnSquadID; // RA2: 0x00B2ABFC
+Dictionary<Wstring, Ladder> * g_ActiveLadder = NULL; // RA2: 0x00B2AC24
+int g_MatchResult = 0; // RA2: 0x00B2AC2C
+int WolOptionsLocked = 0; // RA2: 0x00B2AC40, as in netshare.cpp (2 once the host started the game)
+int g_IsChannelCreator = 0; // RA2: 0x00B2AC58, 1 for the host of the channel
+int g_LanguageCode = 0; // RA2: 0x00B2AC5C
+DWORD g_dwChatAdvise = 0; // RA2: 0x00B2AC60
 extern char g_OwnSquadName[41]; // RA2: 0x00B2A8B0
-extern int g_ChannelCount; // RA2: 0x00B2ABE8
+DWORD g_dwNetUtilAdvise = 0; // RA2: 0x00B2AC64
 extern int g_LadderPos; // RA2: 0x00B29CE8
-extern int g_JoinLobbyNow; // RA2: 0x00B2ABF0
-extern int g_UserAge; // RA2: 0x00B2AC6C
-extern int g_UserConsent; // RA2: 0x00B2AC70
+DWORD g_dwDownloadAdvise = 0; // RA2: 0x00B2AC68
+int g_UserAge = 0; // RA2: 0x00B2AC6C
+int g_UserConsent = 0; // RA2: 0x00B2AC70
 extern int ManglerIndex; // RA2: 0x00B2AC38, the mangler server picked for the port probes (FirewallHelperClass::Get_Next_Mangled_Source_Port reads it)
 extern int g_Col_ChanName; // RA2: 0x00B29CCC, the column of the channel names in the lobby lists
 extern int g_Col_GameName; // RA2: 0x00B2A8A8, the columns of the game list (TibSun's g_Col_GameName, g_Col_GameIcon, g_Col_GamePrivate, g_Col_GamePingTime and the observer column RA2 adds)

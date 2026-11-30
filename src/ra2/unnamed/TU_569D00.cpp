@@ -4,4 +4,4 @@
 static RectangleStruct const ZeroRectA(0, 0, 0, 0);
 #include "../GAMECONST.H"
 #include "../RECT.H"
-static RectangleStruct const ZeroRectB(0, 0, 0, 0);
+static RectangleStruct const RECT_NONE(0, 0, 0, 0);

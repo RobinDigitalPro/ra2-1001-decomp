@@ -874,7 +874,7 @@ public:
 // ---- end of local declarations ----
 
 #include "RECT.H"
-static RectangleStruct const ZeroRectB(0, 0, 0, 0);
+static RectangleStruct const RECT_NONE(0, 0, 0, 0);
 
 MultiplayerSiege::MultiplayerSiege(WideWstring const & name, WideWstring const & description,
     Wstring const & ini_file, Wstring const & key, bool random_maps, int id) :

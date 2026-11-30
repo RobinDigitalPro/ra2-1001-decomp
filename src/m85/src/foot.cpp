@@ -2163,7 +2163,7 @@ bool FootClass::Active_Click_With(ActionType action, Cell const & cell, Cell con
 				if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH) {
 					Scen->UniqueID = scenid;
 					Anims.Delete(moveflash);
-					MoveFlashes.Add(moveflash);
+					MarkerOrderFlashes.Add(moveflash);
 				}
 			}
 			// Fall into next case.
@@ -2447,8 +2447,8 @@ void FootClass::Per_Cell_Process(PCPType why)
 			/*
 			**	Check for zone entry trigger events.
 			*/
-			for (MapTriggerID = 0; MapTriggerID < MapTags.Count(); MapTriggerID++) {
-				tag = MapTags[MapTriggerID];
+			for (MapTagID = 0; MapTagID < MapTags.Count(); MapTagID++) {
+				tag = MapTags[MapTagID];
 				if (tag != NULL) {
 					if (tag->Is_Enters_Zone()) {
 						if (Map.Is_Same_Cell_Zone(tag->Get_Position(), Destination_Coord().As_Cell(), TClass->MZone, Map[tag->Get_Position()].IsUnderBridge, Is_Moving_Onto_Bridge())) {

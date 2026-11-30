@@ -172,8 +172,8 @@ void LogicClass::AI(void)
 	/*
 	**	Handle any general timer trigger events.
 	*/
-	for (LogicTriggerID = 0; LogicTriggerID < LogicTags.Count(); LogicTriggerID++) {
-		TagClass * trig = LogicTags[LogicTriggerID];
+	for (LogicTagID = 0; LogicTagID < LogicTags.Count(); LogicTagID++) {
+		TagClass * trig = LogicTags[LogicTagID];
 
 		if (Scen->IsCrateBeenPickedUp) {
 			if (trig->Spring(TEVENT_PICKUP_CRATE_ANY)) continue;
@@ -319,8 +319,8 @@ void LogicClass::AI(void)
 //	HouseClass::Recalc_Attributes();
 
 	if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH) {
-		for (index = 0; index < MoveFlashes.Count(); index++) {
-			MoveFlashes[index]->AI();
+		for (index = 0; index < MarkerOrderFlashes.Count(); index++) {
+			MarkerOrderFlashes[index]->AI();
 		}
 	}
 

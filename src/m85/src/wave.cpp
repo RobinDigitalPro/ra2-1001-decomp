@@ -1214,7 +1214,7 @@ void WaveClass::Wave_Shape_AI(void) // RA2: defined after Wave_Recalc_Affected_C
 
 	do { // RA2: a shared exit without goto
 		if (Target != NULL && Source != NULL && WaveEC != (int)(1.0 / WaveStep) && Source->TarCom == Target) { // RA2: as above
-			if ((Source->PositionCoord - Target->As_Coord()).Length() <= CELL_LEPTON_DIAG * 6.0) { // RA2: the tether holds while the wave is within six cell diagonals
+			if ((Source->PositionCoord - Target->As_Coord()).Length() <= SIZE_CELL_DIAGONAL * 6.0) { // RA2: the tether holds while the wave is within six cell diagonals
 				break; // RA2: as above
 			}
 		}

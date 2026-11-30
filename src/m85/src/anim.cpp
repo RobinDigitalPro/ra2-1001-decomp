@@ -371,7 +371,7 @@ AnimClass::~AnimClass(void)
 	Class = 0;
 
 	if (Fetch_ID() == -2) {
-		MoveFlashes.Delete(this);
+		MarkerOrderFlashes.Delete(this);
 	} else {
 		Anims.Delete(this);
 	}

@@ -10829,7 +10829,7 @@ BuildingClass * Find_Unit_Repair_Facility(HouseClass * house, TechnoClass * obj)
 	BuildingClass * best_bld = NULL;
 	int best_dist = 0x7FFFFFFF;
 
-	static int max_dist = int(CELL_LEPTON_DIAG * 20.0);
+	static int max_dist = int(SIZE_CELL_DIAGONAL * 20.0);
 
 	int count = house->UnitRepairStations.Count(); // RA2: Find_Unit_Repair_Facility at 0x450F90 matches only so
 	for (int i = 0; i < count; i++) { // RA2: as above

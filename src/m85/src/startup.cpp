@@ -576,7 +576,7 @@ static bool RegisterClasses(void)
 			RegisteredClasses.Add(dwRegister); \
 		}
 
-	REGISTER_FACT_CLASS(TiberianSunClassFactory, &TibSunFactory, CLSID_TiberianSun);
+	REGISTER_FACT_CLASS(TiberianSunClassFactory, &TiberianSunFactory, CLSID_TiberianSun);
 
 	REGISTER_CLASS(CStreamClass, CLSID_CompressStream);
 	REGISTER_CLASS(WaveClass, CLSID_WaveClass);

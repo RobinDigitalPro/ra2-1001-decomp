@@ -2,4 +2,4 @@
 // Only the shared header initializers are reconstructed so far.
 #include "../GAMECONST.H"
 #include "../RECT.H"
-static RectangleStruct const ZeroRectB(0, 0, 0, 0);
+static RectangleStruct const RECT_NONE(0, 0, 0, 0);

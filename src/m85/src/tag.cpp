@@ -79,20 +79,20 @@ TagClass::~TagClass(void)
 
 	if (GameActive && ScenarioActive &&
 		Class != NULL && (Class->Attaches_To() & ATTACH_GENERAL) != 0) {
-		if (LogicTriggerID >= LogicTags.ID(this)) {
-			LogicTriggerID--;
-			if (LogicTriggerID < 0 && LogicTags.Count() == 0) {
-				LogicTriggerID = 0;
+		if (LogicTagID >= LogicTags.ID(this)) {
+			LogicTagID--;
+			if (LogicTagID < 0 && LogicTags.Count() == 0) {
+				LogicTagID = 0;
 			}
 		}
 	}
 
 	if (GameActive && ScenarioActive &&
 		Class != NULL && (Class->Attaches_To() & ATTACH_MAP) != 0) {
-		if (MapTriggerID >= MapTags.ID(this)) {
-			MapTriggerID--;
-			if (MapTriggerID < 0 && MapTags.Count() == 0) {
-				MapTriggerID = 0;
+		if (MapTagID >= MapTags.ID(this)) {
+			MapTagID--;
+			if (MapTagID < 0 && MapTags.Count() == 0) {
+				MapTagID = 0;
 			}
 		}
 	}

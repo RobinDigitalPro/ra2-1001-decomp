@@ -225,7 +225,7 @@ extern int SuperTargetMode;                     // 0x81b9d4, set to 4 after a pl
 
 class SuperClass;
 extern DynamicVectorClass<SuperClass *> Supers;             // 0xa1e058
-extern DynamicVectorClass<SuperClass *> ShowTimers;         // 0xa1e0e8
+extern DynamicVectorClass<SuperClass *> SuperShowTimers;         // 0xa1e0e8
 extern DynamicVectorClass<AbstractClass *> SuperAnimList;   // 0xaa8700, supers that own an animation
 extern DynamicVectorClass<AbstractClass *> AbstractTypePtrTracker; // 0xaa87b8, meaning unknown
 extern DynamicVectorClass<AbstractClass *> HousePtrTracker; // 0xaa8810, meaning unknown
@@ -304,7 +304,7 @@ SuperClass::SuperClass() :
     Class(NULL),
     House(NULL),
     Flag48(true),
-    Cell(EmptyCell),
+    Cell(CELL_NONE),
     Animation(NULL),
     AnimationGotInvalid(false),
     IsPresent(false),
@@ -321,7 +321,7 @@ SuperClass::SuperClass(SuperWeaponTypeClass * type, HouseClass * house) :
     Class(type),
     House(house),
     Flag48(true),
-    Cell(EmptyCell),
+    Cell(CELL_NONE),
     Animation(NULL),
     AnimationGotInvalid(false),
     IsPresent(false),
@@ -340,7 +340,7 @@ SuperClass::SuperClass(SuperWeaponTypeClass * type, HouseClass * house) :
 SuperClass::~SuperClass()
 {
     Remove_Animation();
-    ShowTimers.Delete(this);
+    SuperShowTimers.Delete(this);
     Supers.Delete(this);
     AbstractTypePtrTracker.Delete(this);
     HousePtrTracker.Delete(this);
@@ -807,7 +807,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
             Cell = cell;
             Coord coord = Map[cell].Center_Coord();
             if (Map[cell].Flags & 0x100) {
-                coord.Z += I10;
+                coord.Z += BRIDGE_LEPTON_HEIGHT;
             }
             Create_Chrono_Anim(coord + Coord(0, 0, 5));
             if (player) {
@@ -827,10 +827,10 @@ void SuperClass::Place(CellStruct const &cell, bool player)
         CoordStruct dest = Map[cell].Center_Coord();
         CoordStruct from = Map[Cell].Center_Coord();
         if (Map[cell].Flags & 0x100) {
-            dest.Z += I10;
+            dest.Z += BRIDGE_LEPTON_HEIGHT;
         }
         if (Map[Cell].Flags & 0x100) {
-            from.Z += I10;
+            from.Z += BRIDGE_LEPTON_HEIGHT;
         }
         Remove_Animation();
         {
@@ -866,7 +866,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
                         FootClass *unit = foot->Kind_Of() == 1 ? foot : 0;
                         CoordStruct coord = Map[Place_Lookup_Cell(offset + cell)].Center_Coord();
                         if (Map[coord].Flags & 0x100) {
-                            coord.Z += I10;
+                            coord.Z += BRIDGE_LEPTON_HEIGHT;
                         }
                         if (unit != 0) {
                             foot->Locomotor->Mark_All_Occupation_Bits(0);
@@ -883,7 +883,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
                         if (unit == 0) {
                             coord = Map[cell].Center_Coord() + delta;
                             if (Map[coord].Flags & 0x100) {
-                                coord.Z += I10;
+                                coord.Z += BRIDGE_LEPTON_HEIGHT;
                             }
                         }
                         foot->IsImmobilized = true;
@@ -953,7 +953,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
             if (cellptr != 0 && cellptr != &BlubCell) {
                 if (cellptr->Is_Tile_Water()) {
                     CellStruct spot = Map.Nearby_Location(cell, 0, -1, 0, 0, Point2D(1, 1), false, false, false, true, CellStruct(0, 0), 0);
-                    if (spot.X != EmptyCell.X || spot.Y != EmptyCell.Y) {
+                    if (spot.X != CELL_NONE.X || spot.Y != CELL_NONE.Y) {
                         CellClass *nearptr = &Map[spot];
                         if (nearptr != 0 && nearptr != &BlubCell && !nearptr->Is_Tile_Water()) {
                             cellptr = nearptr;
@@ -993,7 +993,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
             if (cellptr != 0 && cellptr != &BlubCell) {
                 if (cellptr->Is_Tile_Water()) {
                     CellStruct spot = Map.Nearby_Location(cell, 0, -1, 0, false, Point2D(1, 1), false, false, false, true, CellStruct(0, 0), 0);
-                    if (spot.X != EmptyCell.X || spot.Y != EmptyCell.Y) {
+                    if (spot.X != CELL_NONE.X || spot.Y != CELL_NONE.Y) {
                         CellClass *nearptr = &Map[spot];
                         if (nearptr != 0 && nearptr != &BlubCell && !nearptr->Is_Tile_Water()) {
                             cellptr = nearptr;
@@ -1023,7 +1023,7 @@ void SuperClass::Place(CellStruct const &cell, bool player)
                 CoordStruct coord = Cell_Coord(spot);
                 coord.Z = Map.Get_Height_GL(coord);
                 if (Map[spot].Flags & 0x100) {
-                    coord.Z += I10;
+                    coord.Z += BRIDGE_LEPTON_HEIGHT;
                 }
                 WeaponTypeClass *payload = Weapons[WeaponTypeClass::Index_From_Name("NukePayload")];
                 CellClass *target = &Map[coord];
@@ -1108,7 +1108,7 @@ bool SuperClass::Grant(bool onetime, bool announce, bool onhold)
         bool ready = false;
         Suspend(false);
         if (Class->ShowTimer && !House->Class->IsMultiplayPassive) {
-            ShowTimers.Add(this);
+            SuperShowTimers.Add(this);
         }
         if (Class->IsPowered) {
             ReadinessFrame = -1;
@@ -1133,7 +1133,7 @@ bool SuperClass::Remove()
     if (IsPresent) {
         IsReady = false;
         IsPresent = false;
-        ShowTimers.Delete(this);
+        SuperShowTimers.Delete(this);
         return true;
     }
     return false;

@@ -262,3 +262,50 @@ Scope: WDTSel.cpp, sidebar.cpp, wonline.cpp, building.cpp, bullet.cpp, isotype.c
 - src/m85/src/wonline.cpp `typedef NodeNameType MPPlayerNode;` (link3 batch 17, 2026-11-30): STEERING-COUNT. A plain `struct NodeNameType;` forward declaration swapped two loads in claimed OnGameStart 0x34e810; the typedef keeps the type count. Re-gauge in the final exe; drop the typedef if OnGameStart stays exact without it.
 - src/m85/src/_script.cpp Surface pointer run `= NULL` (agent data2, 2026-11-30): layout choice, not a count steer. VC6 places explicitly zero-initialised .bss globals in source order after the uninitialised ones; the retail run 0x821c84..0x821cac follows declaration order, which only the `= NULL` form reproduces. Unk1Surface 0x821c8c / Unk2Surface 0x821ca0 are real unreferenced retail words (names from the OpenTS _surface.h).
 - OwnerDraw::List_Proc 0x1ee640 (agent lp12, 2026-11-30; base Codex build12964 + Claude lp11): STEERING-COUNT labels on (1) the List_Proc-only ArrayList<CellData>::replace plain element pointer form, (2) the row/height reuse in LB_GETITEMRECT (Codex), (3) the `text` local in LB_GETTEXT (Codex), (4) display.bottom order (lp11). Claude's narrow strlen (1.001 inlines repne scasb) replaces Codex's counted loop, which only compensated the open `wide` drift. Re-gauge all four in the final exe.
+
+# REMATCH additions from agent data4 (2026-11-30, end phase, rule 22)
+
+Hash-slot names (user decision 2026-11-30: a `.bss` global without a known 1.001 name gets an invented name in the required
+hash bucket, labelled `// level-2 1.001: COUNT ANCHOR hash-slot name <bucket> (end phase)`). VC6 orders a TU's uninitialised
+`.bss` by `bucket = (h ^ h>>16) & 1023`, `h = (h<<2) + (h>>4) + c` (GUIDE W22). The interval is the open range between the
+hash-consistent retail neighbours in GLOBALS (TU_4D2270); the order of the whole set was cross-checked in other modules
+(m85 combat, ra2 Ion and CampScor all show the same relative order).
+
+## Header statics (one copy per including module)
+
+| old name | new name | bucket | required (GLOBALS) | retail GLOBALS copy | where |
+|---|---|---|---|---|---|
+| CellDiagonal / CELL_LEPTON_DIAG | SIZE_CELL_DIAGONAL | 296 | 289..298 | 0xa1e0d8 | ra2 GAMECONST.H; m85 geoconst1.h, geometry.h, globals.h (extern) |
+| A2 / LEPTONS_PER_PIXEL | LeptonsPerPixels | 959 | 958..963 | 0xa28880 | same |
+| A3 / PIXELS_PER_LEPTON | gPixelsPerLepton | 833 | 818..833 | 0xa28750 | same |
+| Rad45 / RAD_45 | Radians45 | 795 | 781..814 | 0xa28718 | same |
+| Rad60 / RAD_60 | RADIANS_60 | 394 | 386..406 | 0xa1e148 | same |
+| Rad90 / RAD_90 | ANGLE_90 | 111 | 105..137 | 0x84e528 | same |
+| A8 / CELL_SLOPE_ANGLE | CellSlopeAngle | 436 | 435..436 | 0xa1e170 | ra2 GAMECONST.H; m85 geoconst2.h, geometry.h |
+| A9 / CELL_DIAG_SLOPE_ANGLE | CELL_DIAG_TILT | 674 | 674..675 | 0xa28568 | same |
+
+Real (TS / OpenTS globals.cpp, _rect.cpp) names that fit the hash order, NOT hash-slot names:
+I7 -> LEVEL_LEPTON_H (1009), I10 -> BRIDGE_LEPTON_HEIGHT (957), EmptyCell -> CELL_NONE (263), EmptyCoord -> COORD_NONE (600),
+ZeroRectB -> RECT_NONE (213; 93 ra2 TUs). m85 already used these four names.
+
+## GLOBALS module objects (TU_4D2270, referenced from m85)
+
+| old name | new name | bucket | required | retail |
+|---|---|---|---|---|
+| ShowTimers | SuperShowTimers | 340 | 330..352 | 0xa1e0e8 |
+| MoveFlashes | MarkerOrderFlashes | 439 | 438..447 | 0xa1e190 |
+| MirrorList | MirrorEventQueue | 512 | 511..515 | 0xa1e260 |
+| TibSunFactory | TiberianSunFactory | 652 | 647..652 | 0xa284dc |
+| DropPodVoxel | DropPod | 983 | 975..992 | 0xa288c0 |
+
+OpenTS names (TibSunFactory, DropPodVoxel, MoveFlashes, MirrorList) and YR's SuperClass::ShowTimers (class static, key 951)
+were tested first and do not fit; no other TS/RA/YR candidate fits. Rework phase: any name may return once the exe no longer
+has to be byte-identical (the hash only steers `.bss` order).
+
+## Not done (end phase, count-type)
+- wonline: 13 zero-initialised globals whose first declaration is late in wonline.cpp (g_LobbyNumber, g_LastIgnoredNetStatus,
+  g_OnNewNickResult, g_AgeCheckResult, g_OnConnectionResult, g_WDTSoundsInited, g_ReceivingHostPreview, g_RememberLogin,
+  g_WOLInitialized, g_NewNickTabCount, g_OptionsData, g_LoginControlsUpdating, g_GameIconsLoaded) and g_SuspendChatPump
+  (wonline.h extern). Moving any first declaration earlier (needed for the retail Z order) costs Draw_Player_List 0x334590
+  (g_WDTSoundsInited also OnGameStart 0x34e810; all together also OnChannelJoin 0x34cb20). In-place definitions are neutral
+  but give the wrong Z order. Count-type: symbol-table insertion order, not line numbers (a blank line at the same place is neutral).

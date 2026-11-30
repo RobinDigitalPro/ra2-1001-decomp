@@ -426,7 +426,7 @@ void VoxelAnimClass::AI(void)
 	 * Emit the trailer animation every other frame.
 	 */
 	if (Class->TrailerAnim != NULL && (Frame % 2) == 0) { // RA2: the trailer test is one condition
-		new AnimClass(Class->TrailerAnim, Coord(MyCoord.X, MyCoord.Y, (MyCoord.Z * CELL_LEPTON_DIAG / (ISO_TILE_PIXEL_W * 0.8660254037844) + 0.5)), 1, 1, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_CENTER), 0); // RA2: as above
+		new AnimClass(Class->TrailerAnim, Coord(MyCoord.X, MyCoord.Y, (MyCoord.Z * SIZE_CELL_DIAGONAL / (ISO_TILE_PIXEL_W * 0.8660254037844) + 0.5)), 1, 1, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_CENTER), 0); // RA2: as above
 	}
 
 	/*

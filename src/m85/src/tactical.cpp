@@ -155,8 +155,8 @@ DynamicVectorClass<ShadowControlClass *> Tactical::ShadowControls;
 
 // RA2: file statics filled in by the dynamic initializers at 0x006A2440 (the first two, one function) and 0x006A2480
 static double PixelsPerLepton; // RA2: at 0x00ABE550, set inside the initializer of ZPixelsPerLepton
-static double ZPixelsPerLepton = fastmath::sin(RAD_60) * (PixelsPerLepton = ISO_TILE_PIXEL_W / CELL_LEPTON_DIAG); // RA2: at 0x00ABE490; one initializer stores both
-static double ZLeptonsPerPixel = CELL_LEPTON_DIAG / (fastmath::sin(RAD_60) * ISO_TILE_PIXEL_W); // RA2: at 0x00ABE520
+static double ZPixelsPerLepton = fastmath::sin(RADIANS_60) * (PixelsPerLepton = ISO_TILE_PIXEL_W / SIZE_CELL_DIAGONAL); // RA2: at 0x00ABE490; one initializer stores both
+static double ZLeptonsPerPixel = SIZE_CELL_DIAGONAL / (fastmath::sin(RADIANS_60) * ISO_TILE_PIXEL_W); // RA2: at 0x00ABE520
 
 
 /// <summary>
@@ -200,9 +200,9 @@ Tactical::Tactical(void) :
 	EndGameGraphicsFrame = -1; // RA2: the constructor stores -1 at +0xA4 just before building the matrices
 
 	CoordToPixelMatrix.Make_Identity();
-	CoordToPixelMatrix.Rotate_X(RAD_60);
-	CoordToPixelMatrix.Rotate_Z(RAD_45);
-	CoordToPixelMatrix.Scale(ISO_TILE_PIXEL_W / (float)CELL_LEPTON_DIAG); // level-2 1.001: a float division (fdivr by the float 60.0), as in gibbo101's YR source
+	CoordToPixelMatrix.Rotate_X(RADIANS_60);
+	CoordToPixelMatrix.Rotate_Z(Radians45);
+	CoordToPixelMatrix.Scale(ISO_TILE_PIXEL_W / (float)SIZE_CELL_DIAGONAL); // level-2 1.001: a float division (fdivr by the float 60.0), as in gibbo101's YR source
 
 	/*
 	 * PixelToCoordMatrix is the inverse isometric projection: it maps a screen-pixel offset
@@ -1337,11 +1337,11 @@ void Tactical::Render(Surface * surface, bool fullredraw, int drawpass)
 		}
 		int index = shown; // level-2 1.001: STEERING (meastes form) the super weapon lines count on in their own variable; counting on in `shown` costs 384 bytes (structural: count-neutral pair gauge negative, label1)
 
-		int supers = ShowTimers.Count();
+		int supers = SuperShowTimers.Count();
 		for (i = 0; i < supers; i++) {
-			if (!ShowTimers[i]->Is_Suspended() || Session.Type != GAME_NORMAL || ShowTimers[i]->Control != ShowTimers[i]->Class->RechargeTime) {
-				Draw_Timer(index, ColorSchemes[ShowTimers[i]->House->Scheme], ShowTimers[i]->Control / TICKS_PER_SECOND, ShowTimers[i]->Class->UIName,
-					(unsigned __int64 *)&ShowTimers[i]->BlinkInfo.Data0, &ShowTimers[i]->BlinkInfo.State);
+			if (!SuperShowTimers[i]->Is_Suspended() || Session.Type != GAME_NORMAL || SuperShowTimers[i]->Control != SuperShowTimers[i]->Class->RechargeTime) {
+				Draw_Timer(index, ColorSchemes[SuperShowTimers[i]->House->Scheme], SuperShowTimers[i]->Control / TICKS_PER_SECOND, SuperShowTimers[i]->Class->UIName,
+					(unsigned __int64 *)&SuperShowTimers[i]->BlinkInfo.Data0, &SuperShowTimers[i]->BlinkInfo.State);
 				index++;
 			}
 		}

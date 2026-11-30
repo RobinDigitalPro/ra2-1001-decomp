@@ -366,7 +366,7 @@ static ShapeFileStruct * BeaconShape;           // 0x836cd4
 static ShapeFileStruct * RadarBeaconShape;      // 0x836cd8
 
 BeaconClass::BeaconClass() :
-    Coord(EmptyCoord)
+    Coord(COORD_NONE)
 {
     IsActive = false;
     IsSelected = false;
@@ -428,7 +428,7 @@ void BeaconClass::Func_42DD50(int, int, int, int, int, int, int)
 
 void BeaconClass::Set(CoordStruct coord, int owner)
 {
-    if (coord != EmptyCoord) {
+    if (coord != COORD_NONE) {
         Coord = coord;
     }
     if (owner < 8) {

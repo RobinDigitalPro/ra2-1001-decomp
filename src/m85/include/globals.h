@@ -137,8 +137,8 @@ extern int NewINIFormat;
 extern MissionControlClass			MissionControl[MISSION_COUNT];
 extern IndexClass<int, char *> 		TutorialText;
 extern GetCDClass					CDList;
-extern int							MapTriggerID;
-extern int							LogicTriggerID;
+extern int							MapTagID;
+extern int							LogicTagID;
 extern RandomStraw					CryptRandom;
 extern ScenarioClass *				Scen;
 extern VersionClass					VerNum;
@@ -207,13 +207,13 @@ extern DynamicVectorClass<TechnoTypeClass *>			TechnoTypes;
 extern DynamicVectorClass<ObjectClass *>				Objects;
 extern DynamicVectorClass<AbstractTypeClass *>			AbstractTypes;
 
-extern DynamicVectorClass<AnimClass *>					MoveFlashes;
+extern DynamicVectorClass<AnimClass *>					MarkerOrderFlashes;
 
 extern QueueClass<EventClass, MAX_EVENTS>				OutList;
 extern QueueClass<EventClass, (MAX_EVENTS * 128)>		DoList; // RA2: 16384 events
 
 #ifdef MIRROR_QUEUE
-extern QueueClass<EventClass, (MAX_EVENTS * 2)>		MirrorList; // RA2: 256 events
+extern QueueClass<EventClass, (MAX_EVENTS * 2)>		MirrorEventQueue; // RA2: 256 events
 #endif
 
 extern DynamicVectorClass<ObjectClass *>				CurrentObject;
@@ -301,11 +301,11 @@ extern bool _special_dialog_flag;
 // arguments and inlines of later headers name them before their definition (open item, see data1 report).
 #if !defined(RA2_GEOMETRY_H) || defined(RA2_GEOCONST_OWNER)
 extern const double ONE_RAD;
-extern const double RAD_45;
-extern const double RAD_60;
-extern const double RAD_90;
+extern const double Radians45;
+extern const double RADIANS_60;
+extern const double ANGLE_90;
 
-extern const double CELL_LEPTON_DIAG;
+extern const double SIZE_CELL_DIAGONAL;
 
 extern const double ISO_TILE_SIZE;
 #endif
@@ -313,12 +313,12 @@ extern const double ISO_TILE_SIZE;
 const int ISO_TILE_PIXEL_W = 60; // RA2: fixed tile size, folded into the code
 const int ISO_TILE_PIXEL_H = 30;
 
-const int LEVEL_LEPTON_H = (int)(fastmath::tan(RAD_90 - RAD_60) * CELL_LEPTON_DIAG * 0.5); // RA2: computed in every module, as in the original
+const int LEVEL_LEPTON_H = (int)(fastmath::tan(ANGLE_90 - RADIANS_60) * SIZE_CELL_DIAGONAL * 0.5); // RA2: computed in every module, as in the original
 #endif
 extern const int LEVEL_PIXEL_H;
 #if !(defined(RA2_GEOMETRY_H) || defined(RA2_GEOCONST_LOCAL)) || defined(RA2_GEOCONST_OWNER) // level-2 1.001: see above
-extern const double CELL_SLOPE_ANGLE;
-extern const double CELL_DIAG_SLOPE_ANGLE;
+extern const double CellSlopeAngle;
+extern const double CELL_DIAG_TILT;
 #endif
 extern const int LEVEL_PIXEL_H_1;
 #if !(defined(RA2_GEOMETRY_H) || defined(RA2_GEOCONST_LOCAL)) || defined(RA2_GEOCONST_OWNER) // level-2 1.001: see above
@@ -352,7 +352,7 @@ extern char Debug_ScenarioName[];
 
 extern Buffer * UnkBuffer;
 
-extern TiberianSunClassFactory TibSunFactory;
+extern TiberianSunClassFactory TiberianSunFactory;
 
 extern "C"{
 	extern int FPU_FLAG;

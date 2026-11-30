@@ -9,7 +9,7 @@
 #include "../GAMECONST.H"
 #include "../RECT.H"
 #include "../VECTOR.H"
-static RectangleStruct const ZeroRectB(0, 0, 0, 0);
+static RectangleStruct const RECT_NONE(0, 0, 0, 0);   // 1.001 name (TS _rect.cpp RECT_NONE), bucket 213 fits the retail .bss order
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
@@ -93,6 +93,8 @@ class RandomStraw
     public:
         RandomStraw(void);
         virtual ~RandomStraw(void);
+
+        unsigned char Data[0x114 - 4];   // level-2 1.001: sizeof 0x114 (m85 rndstraw.h; retail spacing 0xa283c8 .. 0xa284dc)
 };
 
 // constructor 0x7076e0 (version.cpp); one virtual slot (??_G 0xd4050).
@@ -101,6 +103,8 @@ class VersionClass
     public:
         VersionClass(void);
         virtual ~VersionClass(void) {};
+
+        unsigned char Data[0x48 - 4];   // level-2 1.001: sizeof 0x48 (m85 version.h; retail spacing 0xa288c8 .. 0xa28910)
 };
 
 // destructor 0x5cd0f0 (object.cpp).
@@ -122,6 +126,8 @@ class OptionsClass
 {
     public:
         OptionsClass(void);
+
+        unsigned char Data[0xac];   // level-2 1.001: sizeof 0xac (m85 options.h; retail spacing 0xa28758 .. 0xa28808)
 };
 
 // constructor 0x6dcf20 (theme.cpp); the theme list is at +0x14.
@@ -139,6 +145,8 @@ class CreditClass
 {
     public:
         CreditClass(void);
+
+        unsigned char Data[0x10];   // level-2 1.001: sizeof 0x10 (m85 credits.h; retail spacing 0xa1e1a8 .. 0xa1e1c0)
 };
 
 // 0x6f bytes; only the event type at +0 is set by the constructor.
@@ -191,6 +199,8 @@ class SessionClass
     public:
         SessionClass(void);
         ~SessionClass(void);
+
+        unsigned char Data[0x29a8];   // level-2 1.001: size from the retail spacing Session 0xa255c8 .. TerrainTypes 0xa27f70 (1.006 m85: 0x2fac)
 };
 
 // constructor 0x5c8650, destructor 0x5c86e0.
@@ -199,6 +209,8 @@ class NullModemClass
     public:
         NullModemClass(int numsend, int numreceive, int maxlen, unsigned short magicnum);
         virtual ~NullModemClass(void);
+
+        unsigned char Data[0x74 - 4];   // level-2 1.001: sizeof 0x74 (m85 nullmgr.h; retail spacing 0xa28668 .. 0xa286e0)
 };
 
 // constructor 0x523e20, destructor 0x523f20.
@@ -207,6 +219,8 @@ class IPXManagerClass
     public:
         IPXManagerClass(int glb_maxlen, int pvt_maxlen, int glb_num_packets, int pvt_num_packets, unsigned short socket, unsigned short product_id);
         virtual ~IPXManagerClass(void);
+
+        unsigned char Data[0xa0 - 4];   // level-2 1.001: sizeof 0xa0 (m85 ipxmgr.h; retail spacing 0xa285c8 .. 0xa28668)
 };
 
 // constructor 0x4d2010, destructor 0x4d20e0 (playcd.cpp).
@@ -215,10 +229,15 @@ class GetCDClass
     public:
         GetCDClass(void);
         ~GetCDClass(void);
+
+        int CDDrives[26];   // level-2 1.001: 0x70 bytes as RA1 cdfile.h GetCDClass (retail spacing 0xa284f8 .. 0xa28568)
+        int CDCount;
+        int CDIndex;
 };
 
 // ---- end of local declarations ----
 
+extern DynamicVectorClass<BuildingLightClass *> BuildingLights;   // level-2 1.001: first declaration before TriggerTypes (bucket-138 tie: retail TriggerTypes 0x84e538 before BuildingLights 0x84e550)
 DynamicVectorClass<AITriggerTypeClass *> AITriggerTypes;              // 0xa25590
 DynamicVectorClass<TriggerTypeClass *> TriggerTypes;                  // 0x84e538
 DynamicVectorClass<TriggerClass *> Triggers;                          // 0xa286e0
@@ -260,25 +279,25 @@ DynamicVectorClass<ParticleTypeClass *> ParticleTypes;                // 0xa1e13
 DynamicVectorClass<ParticleSystemTypeClass *> ParticleSystemTypes;    // 0xa1e100
 DynamicVectorClass<SuperWeaponTypeClass *> SuperWeaponTypes;          // 0xa27f88
 DynamicVectorClass<SuperClass *> Supers;                              // 0xa1e058
-DynamicVectorClass<SuperClass *> ShowTimers;                          // 0xa1e0e8
+DynamicVectorClass<SuperClass *> SuperShowTimers;                          // 0xa1e0e8
 DynamicVectorClass<TechnoClass *> Technos;                            // 0xa28860
 DynamicVectorClass<TechnoTypeClass *> TechnoTypes;                    // 0xa286f8
 DynamicVectorClass<ObjectClass *> Objects;                            // 0xa27fb8
 DynamicVectorClass<AbstractTypeClass *> AbstractTypes;                // 0xa28578
-DynamicVectorClass<AnimClass *> MoveFlashes;                          // 0xa1e190
+DynamicVectorClass<AnimClass *> MarkerOrderFlashes;                          // 0xa1e190
 
-TiberianSunClassFactory TibSunFactory;                                // 0xa284dc
+TiberianSunClassFactory TiberianSunFactory;                                // 0xa284dc
 MissionControlClass MissionControl[MISSION_COUNT];                    // 0xa28000
 RandomStraw CryptRandom;                                              // 0xa283c8
 DynamicVectorClass<ObjectClass *> CurrentObject;                      // 0xa288a0
 VersionClass VerNum;                                                  // 0xa288c8
-VoxelDataStruct DropPodVoxel;                                         // 0xa288c0
+VoxelDataStruct DropPod;                                         // 0xa288c0
 OptionsClass Options;                                                 // 0xa28758
 ThemeClass Theme;                                                     // 0xa1e0a8
 CreditClass CreditDisplay;                                            // 0xa1e1a8
 QueueClass<EventClass, MAX_EVENTS> OutList;                           // 0xa1a668
 QueueClass<EventClass, (MAX_EVENTS * 128)> DoList;                    // 0x84e5a0
-QueueClass<EventClass, (MAX_EVENTS * 2)> MirrorList;                  // 0xa1e260
+QueueClass<EventClass, (MAX_EVENTS * 2)> MirrorEventQueue;                  // 0xa1e260
 DynamicVectorClass<TagClass *> MapTags;                               // 0x84e568
 DynamicVectorClass<TagClass *> LogicTags;                             // 0x84e490
 SessionClass Session;                                                 // 0xa255c8
@@ -302,3 +321,20 @@ int TargetScan;                          // 0xa28824
 bool ScoresPresent;                      // 0xa28858
 HousesType Whom;                         // 0xa28878
 bool PlayerLoses;                        // 0xa288b8
+
+// level-2 1.001: further plain globals of this module (end phase, data4). Each sorts into its retail slot by the .bss name hash (GUIDE W22).
+class HouseClass; class Buffer;
+// bit-field flags only (m85 special.h: sizeof 4, no constructor; it lives in a union)
+class SpecialClass
+{
+    public:
+        unsigned Flags;
+};
+HouseClass * PlayerPtr;                  // 0xa1e0e4
+Buffer * UnkBuffer;                      // 0xa1e150
+char Debug_ScenarioName[0x80];           // 0xa1e1d8 (slot 0x80 to CellCount)
+int CellCount;                           // 0xa1e258
+int NewMaxAheadFrame2;                   // 0xa2556c
+SpecialClass Special;                    // 0xa28570
+int LogicTagID;                          // 0xa1e074 level-2 1.001: COUNT ANCHOR hash-slot name 273 (end phase); TS name LogicTriggerID
+int MapTagID;                            // 0xa1e154 level-2 1.001: COUNT ANCHOR hash-slot name 411 (end phase); TS name MapTriggerID

@@ -241,7 +241,7 @@ bool SmudgeTypeClass::Create_And_Place(CellStruct const & cell, HouseClass *) co
 
 ObjectClass * SmudgeTypeClass::Create_One_Of(HouseClass *) const
 {
-    return (ObjectClass *)new SmudgeClass(this, EmptyCoord);
+    return (ObjectClass *)new SmudgeClass(this, COORD_NONE);
 }
 
 bool SmudgeTypeClass::Read_INI(CCINIClass const & ini)

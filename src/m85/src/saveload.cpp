@@ -814,11 +814,11 @@ static bool Put_All(IStream *stream, int save_net)
 		return(false);
 	}
 	{ // RA2: the timed super weapons are written as their raw pointers, after the count
-		int count = ShowTimers.Count(); // RA2: as above
+		int count = SuperShowTimers.Count(); // RA2: as above
 		HRESULT result = stream->Write(&count, sizeof(count), NULL); // RA2: as above
 		if (SUCCEEDED(result)) { // RA2: as above
 			for (int index = 0; index < count; index++) { // RA2: as above
-				SuperClass * super = ShowTimers[index]; // RA2: as above
+				SuperClass * super = SuperShowTimers[index]; // RA2: as above
 				result = stream->Write(&super, sizeof(super), NULL); // RA2: as above
 				if (FAILED(result)) { // RA2: as above
 					break; // RA2: as above
@@ -1283,7 +1283,7 @@ static bool Get_All(IStream *stream, bool save_net)
 	if (FAILED(Load_Vector(stream))) {	/// Supers
 		return(false);
 	}
-	ShowTimers.Clear(); // RA2: the timed super weapons are read back as raw pointers and swizzled
+	SuperShowTimers.Clear(); // RA2: the timed super weapons are read back as raw pointers and swizzled
 	{
 		int count; // RA2: as above
 		SuperClass * super; // RA2: as above
@@ -1296,11 +1296,11 @@ static bool Get_All(IStream *stream, bool save_net)
 					break; // RA2: as above
 				}
 				assert(super != NULL); // level-2: assert inferred from VC6 inline budget
-				ShowTimers.Add(super); // RA2: as above
+				SuperShowTimers.Add(super); // RA2: as above
 			}
 			for (index = 0; index < count; index++) { // RA2: as above
-				assert(index < ShowTimers.Count()); // level-2: assert inferred from VC6 inline budget
-				Swizzler.Swizzle((void **)&ShowTimers[index]); // RA2: as above
+				assert(index < SuperShowTimers.Count()); // level-2: assert inferred from VC6 inline budget
+				Swizzler.Swizzle((void **)&SuperShowTimers[index]); // RA2: as above
 			}
 		}
 		if (FAILED(result)) { // RA2: as above

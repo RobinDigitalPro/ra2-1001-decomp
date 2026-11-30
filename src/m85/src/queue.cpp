@@ -2881,7 +2881,7 @@ static int Add_Compressed_Events(void *buf, int bufsize, int frame_delay,
 			break;
 		}
 		#ifdef MIRROR_QUEUE
-		MirrorList.Add(OutList.First());
+		MirrorEventQueue.Add(OutList.First());
 		#endif
 
 		//---------------------------------------------------------------------
@@ -3784,7 +3784,7 @@ static void Clean_DoList(ConnManClass *net)
 		if ( (DoList.First().IsExecuted) || (Frame > DoList.First().Frame) ) {
 			DoList.Next();
 			#ifdef MIRROR_QUEUE
-			MirrorList.Next();
+			MirrorEventQueue.Next();
 			#endif
 		}
 		else {
@@ -6096,7 +6096,7 @@ static void Queue_AI_Normal(void)
 		OutList.First().IsExecuted = false;
 		DoList.Add(OutList.First());
 		#ifdef MIRROR_QUEUE
-		MirrorList.Add(OutList.First());
+		MirrorEventQueue.Add(OutList.First());
 		#endif
 		OutList.Next();
 	}
@@ -6685,7 +6685,7 @@ static void Queue_Playback(void)
 				event.IsExecuted = 0;
 				DoList.Add (event);
 				#ifdef MIRROR_QUEUE
-				MirrorList.Add(event);
+				MirrorEventQueue.Add(event);
 				#endif
 			}
 			else {

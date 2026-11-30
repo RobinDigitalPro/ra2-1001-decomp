@@ -295,7 +295,7 @@ bool TerrainTypeClass::Create_And_Place(CellStruct const & cell, HouseClass *) c
 
 ObjectClass * TerrainTypeClass::Create_One_Of(HouseClass *) const
 {
-    return (ObjectClass *)new TerrainClass(this, EmptyCell);
+    return (ObjectClass *)new TerrainClass(this, CELL_NONE);
 }
 
 CellStruct const * TerrainTypeClass::Occupy_List(bool) const

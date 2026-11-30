@@ -1528,8 +1528,8 @@ public:
 // 0x51b5d0: centres the view on the construction yard, another building or the base unit.
 void CenterBaseCommandClass::Execute(int) const
 {
-    CoordStruct center = EmptyCoord;
-    CoordStruct other = EmptyCoord;
+    CoordStruct center = COORD_NONE;
+    CoordStruct other = COORD_NONE;
     if (PlayerPtr->CurBuildings) {
         for (int index = 0; index < Buildings.Count(); index++) {
             BuildingClass * building = Buildings[index];
@@ -1539,13 +1539,13 @@ void CenterBaseCommandClass::Execute(int) const
                     if (building->Field_32B) {
                         break;
                     }
-                } else if (other == EmptyCoord) {
+                } else if (other == COORD_NONE) {
                     other = building->Center_Coord();
                 }
             }
         }
     }
-    if (other == EmptyCoord && center == EmptyCoord && PlayerPtr->CurUnits) {
+    if (other == COORD_NONE && center == COORD_NONE && PlayerPtr->CurUnits) {
         for (int index = 0; index < Units.Count(); index++) {
             UnitClass * unit = Units[index];
             if (unit && !unit->IsInLimbo && unit->House->Is_Player_Control() && unit->Class == PlayerPtr->Func_4EEBF0(Rule->BaseUnit)) {
@@ -1554,9 +1554,9 @@ void CenterBaseCommandClass::Execute(int) const
             }
         }
     }
-    if (center != EmptyCoord) {
+    if (center != COORD_NONE) {
         TacticalMap->Set_Tactical_Position(center);
-    } else if (other != EmptyCoord) {
+    } else if (other != COORD_NONE) {
         TacticalMap->Set_Tactical_Position(other);
     }
     if (Map.Field_11A4) {

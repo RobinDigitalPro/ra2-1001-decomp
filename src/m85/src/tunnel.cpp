@@ -146,7 +146,7 @@ void STDMETHODCALLTYPE TunnelLocomotionClass::Stop_Moving(void)
 
 		case STATE_TUNNELING: {
 			Coord pos = LinkedTo->PositionCoord;
-			if ((Point2D(pos) - Point2D(DestinationCoord)).Length() > CELL_LEPTON_DIAG) { // RA2
+			if ((Point2D(pos) - Point2D(DestinationCoord)).Length() > SIZE_CELL_DIAGONAL) { // RA2
 
 				Cell cell = LinkedTo->PositionCell;
 				Cell nearby = Map.Nearby_Location(cell, SPEED_TRACK, Map.Get_Cell_Zone(cell), MZONE_NORMAL, false, Point2D(1, 1), false, false, true);

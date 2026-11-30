@@ -7,7 +7,7 @@ static RectangleStruct const ZeroRectA(0, 0, 0, 0);
 
 #include "ABSTRACT.H"
 
-static RectangleStruct const ZeroRectB(0, 0, 0, 0);
+static RectangleStruct const RECT_NONE(0, 0, 0, 0);
 #include "CRC.H"
 #include "SCENARIO.H"
 #include "SWIZZLE.H"
@@ -158,7 +158,7 @@ int AbstractClass::Array_Index() const
 
 CoordStruct AbstractClass::Center_Coord() const
 {
-    return EmptyCoord;
+    return COORD_NONE;
 }
 
 CoordStruct AbstractClass::Destination_Coord(TechnoClass * docker) const

@@ -268,3 +268,8 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
 
 ## wonline data names and definitions (agent data3, 2026-11-30): count-type, end phase
 - 7 multi-name addresses and 8 Birth/NewNick pairs: renaming either side costs 2 claims (0x340e40, 0x351e90; `_$E` renumbering). 65 wonline .bss definitions cost claims 0x334590 / 0x3384e0 and land 2/65 at the retail offset: the module's .bss layout needs a model (uninitialised hash order, alphabetical zero-init) before definitions. ownrdraw 12 and txtlabel2 3 definitions: gate-clean but map 0/12 and 0/3. Evidence: W/analysis/level2/claude_agents/data3/result/left_out.json.
+
+## wonline Z run remainder and ownrdraw Z run (agent data4, 2026-11-30)
+- wonline: 13 late-declared Z globals + g_SuspendChatPump need their first declaration in the extern block (lines 72-147); every such move costs Draw_Player_List 0x334590 (also OnGameStart / OnChannelJoin): count-type, COUNT ANCHOR with the final exe. Unknown Z holes 0xb100a3..a7, 0xb100dc, 0xb10130, 0xb10138, 0xb10140..5b.
+- ownrdraw Z run 0xa5df08-0xa5df67: waits for the List_Proc delivery (Surface_Count 0xa5df2c inside; Control_Proc statics after ODLastTooltipTime in retail).
+- RTTI `??_R3` attribute bit 4 (1 vs 5) depends on the build path and identifier set: settle with the final build.
