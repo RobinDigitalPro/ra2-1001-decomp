@@ -75953,6 +75953,12 @@
   "name": "?First_Used_Column@SidebarClass@@QAEHXZ"
  },
  {
+  "rva": "0x2770d0",
+  "tu": "src/m85/src/sidebar.cpp",
+  "symbol": "?Reposition_Sidebar@SidebarClass@@UAEXXZ",
+  "name": ""
+ },
+ {
   "rva": "0x277600",
   "tu": "src/m85/src/sidebar.cpp",
   "symbol": "?Help_Text@SidebarClass@@UAEPBDH@Z",

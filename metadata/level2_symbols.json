@@ -25553,5 +25553,11 @@
   "evidence": "function_start",
   "note": "function_map start 0x325d50; body mov eax,[esp+4] / mov [ecx+0x2c],eax / ret 4 sets Territory+0x2C (meastes wdtnet.h Set_Target_Anim; src/ra2/WDTSel.cpp declares it as Set_Pending 0x325d50); called by 1.001 Show_State/Do_Target_Anim at +0x320 (Claude nat1)",
   "source": "w456_x.claims.json"
+ },
+ "?Reposition_Sidebar@PowerClass@@UAEXXZ": {
+  "address": "0x614d10",
+  "evidence": "function_start",
+  "note": "m85 name of the claimed src/ra2/Power.CPP PowerClass::Set_Tool_Tips 0x214d10 (vtable slot 34); called by SidebarClass::Reposition_Sidebar; name to be settled in the end-phase name unification (agent link1)",
+  "source": "alias_power.claims.json"
  }
 }

@@ -3,17 +3,6 @@
  "utc": "2026-11-24T1842Z",
  "functions": [
   {
-   "rva": "0x2770d0",
-   "symbol": "?Reposition_Sidebar@SidebarClass@@UAEXXZ",
-   "tu": "sidebar.cpp",
-   "diff_bytes": 3,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch56_RESIDUES.md; W/analysis/level2/aistation_up/batch56_out/result/residue_classes.json (batch 56, job c4d44fe7); 2026-11-28 Claude agent gib5: count-type, invariant under 127 natural forms (meastes calibrated the same twin): end phase",
-   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)",
-   "note_20261129": "3 after the Recalc inline-twin match (two commutative operand swaps, count-type, end phase; agent small1)"
-  },
-  {
    "rva": "0x28e3f0",
    "symbol": "?Send_Statistics_Packet@@YIX_N@Z",
    "tu": "stats.cpp",

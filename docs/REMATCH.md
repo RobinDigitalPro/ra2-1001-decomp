@@ -256,3 +256,6 @@ Scope: WDTSel.cpp, sidebar.cpp, wonline.cpp, building.cpp, bullet.cpp, isotype.c
 
 ## 2026-11-30 OwnerDraw::List_Proc 0x1ee640: Claude's valid line put into P (user: "Put our best version in P")
 - Base: Codex's LIST_PROC_BEST with the kind-3 volatile forms replaced, Codex's Control_Proc tooltip edit dropped, its arraylist.h / dict.h forms behind RA2_ARRAYLIST_LISTPROC_FORMS (defined only by ownrdraw.cpp); Claude corrections lp1..lp11 (table in batch_reports/claude_listproc_LEARNED_20261130.md). STEERING / STEERING-COUNT lines are labelled in the source; the count-type ones wait for the final exe. Not claimed (near-equal).
+
+## 2026-11-30 SidebarClass::Reposition_Sidebar 0x2770d0 MATCHED with a COUNT ANCHOR (end phase, agent anchor1)
+- One labelled line of 30 dead initialised locals (`int count_anchor_0 = 0, ...;`) at the top of the function plus the natural `RadarButton.Y + RadarButton.Height` order. FRAGILE: exact only at 30-31 or 72-73 anchors at that position; recheck after every sidebar.cpp change. Binding `?Reposition_Sidebar@PowerClass@@UAEXXZ` = 0x614d10 recorded as an alias of the claimed src/ra2 PowerClass::Set_Tool_Tips (name decision in the name unification).
