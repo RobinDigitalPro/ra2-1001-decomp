@@ -88,6 +88,7 @@ unsigned short DSurface::EighthbrightMask = 0;
 DDPIXELFORMAT DSurface::PixelFormat;
 
 bool DSurface::AllowStretchBlits = false;
+bool UseDirect3D = false; // level-2 1.001: .bss 0x83b307, this module by retail data order (end phase, data2)
 int DSurface::PrimaryColorMode = -1;
 bool DSurface::AllowHWFill = true;
 bool DSurface::OverlappedVideoBlits = true;	// Can video driver blit overlapped regions?

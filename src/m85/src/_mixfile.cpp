@@ -11,4 +11,5 @@
 DynamicVectorClass<MFCD *> ExpandMix;
 DynamicVectorClass<MFCD *> ScenarioMixFiles;
 DynamicVectorClass<MFCD *> MapsMixLocal;
+MFCD * MultiMix; // level-2 1.001: .bss 0x81f7d8, this module by retail data order (end phase, data2)
 DynamicVectorClass<MFCD *> MoviesMixLocal;

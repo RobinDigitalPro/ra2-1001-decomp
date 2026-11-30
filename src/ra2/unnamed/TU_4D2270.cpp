@@ -285,3 +285,20 @@ SessionClass Session;                                                 // 0xa255c
 NullModemClass NullModem(16, 16, 0xE6, 0x1234);                       // 0xa28668
 IPXManagerClass Ipx(0x1C7, 0x234, 0xA0, 0x20, 0x8813, 0xAA03);       // 0xa285c8
 GetCDClass CDList;                                                    // 0xa284f8
+
+// level-2 1.001: plain globals of this module (.bss, retail address order; end phase, data2). Types from the callers' decorated names.
+class ScenarioClass; enum HousesType {};
+bool PlayerRestarts;                     // 0x84e580
+bool PlayerAborts;                       // 0xa1e0e0
+bool PlayerWins;                         // 0xa1e0e1
+int NewMaxAheadFrame1;                   // 0xa25588
+ScenarioClass * Scen;                    // 0xa255c0
+bool TacticalActive;                     // 0xa27fd0
+unsigned ScenarioCRC;                    // 0xa283c0
+int ScenarioInit;                        // 0xa283c4
+bool GameActive;                         // 0xa285a8
+int LParam;                              // 0xa28820
+int TargetScan;                          // 0xa28824
+bool ScoresPresent;                      // 0xa28858
+HousesType Whom;                         // 0xa28878
+bool PlayerLoses;                        // 0xa288b8

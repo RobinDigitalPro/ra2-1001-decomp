@@ -19,3 +19,18 @@ DynamicVectorClass<ScriptClass *> Scripts;
 CDTimerClass<SystemTimerClass> FrameTimer;
 CDTimerClass<MillisecondSystemTimerClass> NetFrameTimer;
 TTimerClass<SystemTimerClass> TickCount;
+
+// level-2 1.001: .bss 0x821c84..0x821cac, this module by retail data order; zero-initialised forms keep 1.001's order (end phase, data2)
+#include "_surface.h"
+#include "_tactica.h"
+Surface * TileSurface = NULL;
+Surface * SidebarSurface = NULL;
+Surface * Unk1Surface = NULL; // level-2 1.001: retail storage 0x821c8c (no reference; name from the OpenTS _surface.h)
+Surface * VisibleSurface = NULL;
+Surface * HiddenSurface = NULL;
+Surface * AlternateSurface = NULL;
+Surface * LogicalSurface = NULL;
+Surface * Unk2Surface = NULL; // level-2 1.001: retail storage 0x821ca0 (no reference; name from the OpenTS _surface.h)
+Surface * CompositeSurface = NULL;
+Surface * PreviewSurface = NULL;
+Tactical * TacticalMap = NULL;

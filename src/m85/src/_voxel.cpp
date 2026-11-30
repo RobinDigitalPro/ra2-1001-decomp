@@ -13,3 +13,4 @@ Vector3 VoxelShadowLightVector;
 Vector3 VoxelLightSource;
 Matrix3D VoxelCameraMatrix;
 StaticBufferClass VoxelStaticBuffer(4000000);
+float VoxelLightAngle = 0; // level-2 1.001: .bss 0x821dec, this module by retail data order (end phase, data2)
