@@ -30,7 +30,7 @@
  *   Make_Identifier -- Creates a temporary string identifer.                                  *
  *   WindowsVersionInfo::WindowsVersionInfo -- Windows Version Info constructor.               *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: RECT_NONE kept: its copy is this module's first initializer (claim 0x32add0; merge3)
 #include "always.h"
 
 #include "winfix.h"

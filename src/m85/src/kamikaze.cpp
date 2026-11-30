@@ -15,7 +15,7 @@
 **	each one with the cell it is sent at and orders it there again every 30 frames. TibSun has no such file;
 **	the code is the executable's from 0x00531360.
 */
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_52F5C0.cpp are this module's own
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_52F5C0.cpp are this module's own
 #define INCLUDE_COM // RA2: as above
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
 #include "always.h" // RA2: the includes this file needs

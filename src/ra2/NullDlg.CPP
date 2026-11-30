@@ -1,8 +1,8 @@
 // C:\RA2\NullDlg.CPP (level-2 reconstruction of GAME.EXE 1.001)
 // Serial (null modem) and modem game support: the serial selection dialog, port checks,
-// modem dial/answer, connection test and teardown. Class names come from RTTI where a vtable
-// exists (NullModemClass, WinModemClass, HouseClass); all other class, method and variable
-// names are provisional (Westwood style).
+// modem dial/answer, connection test and teardown. Class names come from RTTI where a vtable exists (NullModemClass, WinModemClass, HouseClass); all other class, method and variable names are provisional (Westwood style).
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x1c63a0; merge3)
 #include "GAMECONST.H"
 #include <windows.h>
 #include <string.h>

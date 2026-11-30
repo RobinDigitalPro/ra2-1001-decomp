@@ -7,14 +7,14 @@
 // class names are provisional.
 //
 // TU span 0x6dc4e0..0x6dc80b: 0x6dc4e0 is the 16-byte zeroing header initializer (.bss
-// 0xaa8350..0xaa835f; not reproduced, not claimed), then the TextButtonClass methods
+// 0xaa8350..0xaa835f; RECT_NONE below, merge3), then the TextButtonClass methods
 // 0x6dc500..0x6dc7e7 and its scalar deleting destructor 0x6dc7f0. The TU before ends with the
 // VectorClass/DynamicVectorClass<TEventClass *> instances (0x6dc300..0x6dc4d0); the GAMECONST
 // block 0x6dc810 starts the next TU.
 #include "RECT.H"
 #include "SURFACE.H"
 #include "VECTOR.H"
-
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x2dc4e0; merge3)
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 

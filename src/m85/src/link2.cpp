@@ -14,7 +14,7 @@
 **	RA2: the line trails: the fading line an object draws behind itself. TibSun has no such file (YR calls it
 **	link2.cpp); the code is the executable's from 0x005393E0.
 */
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_537350.cpp are this module's own
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_537350.cpp are this module's own
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
 #include "always.h" // RA2: the includes this file needs
 #include "linetrail.h" // RA2: as above

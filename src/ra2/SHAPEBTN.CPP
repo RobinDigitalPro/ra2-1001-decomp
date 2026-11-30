@@ -14,7 +14,7 @@
 // scalar deleting destructor (0x4a54b0) was emitted as a COMDAT by an earlier TU.
 #include "RECT.H"
 #include "SURFACE.H"
-
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x26a980; merge3)
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 

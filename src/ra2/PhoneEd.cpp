@@ -1,8 +1,8 @@
 // C:\RA2\PhoneEd.cpp (level-2 reconstruction of GAME.EXE 1.001)
 // Modem phone book: the phone book list dialog (resource 0xee) and the phone entry editor dialog
-// (resource 0xef). Code range 0x605550..0x606631; PIPE.CPP follows at 0x606640.
-// No vtables exist for these classes; all class, method and variable names are provisional
-// (Westwood style).
+// (resource 0xef). Code range 0x605550..0x606631; PIPE.CPP follows at 0x606640. No vtables exist for these classes; all class, method and variable names are provisional (Westwood style).
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x205360; merge3)
 #include "GAMECONST.H"
 #include <windows.h>
 #include <string.h>

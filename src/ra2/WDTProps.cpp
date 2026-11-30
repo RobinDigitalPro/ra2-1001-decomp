@@ -1,8 +1,8 @@
 // C:\RA2\WDTProps.cpp (level-2 reconstruction of GAME.EXE 1.001)
-// WorldDominationTour::CampaignProperties: the descriptive properties of a World Domination
-// Tour campaign, read from the shared WDTState (class names from RTTI, all others provisional).
+// WorldDominationTour::CampaignProperties: the descriptive properties of a World Domination Tour campaign, read from the shared WDTState (class names from RTTI, all others provisional).
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x321b50; merge3)
 #include "GAMECONST.H"
-
 // ---- local declarations (to be moved to headers by the integrator) ----
 #include <stddef.h>
 

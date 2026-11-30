@@ -1,8 +1,8 @@
 // C:\RA2\LdPrgMgr.cpp (level-2 reconstruction of GAME.EXE 1.001)
 // Load progress manager: builds the loading screen (campaign briefing image and texts, or the
-// multiplayer side picture with country, unit and briefing texts) in its own BSurface and copies
-// it to the primary surface when notified. The class name comes from RTTI (.?AVLoadProgressMgr@@ :
-// INoticeSink, vtable 0x79047c); all other names are provisional.
+// multiplayer side picture with country, unit and briefing texts) in its own BSurface and copies it to the primary surface when notified. The class name comes from RTTI (.?AVLoadProgressMgr@@ : INoticeSink, vtable 0x79047c); all other names are provisional.
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x133980; merge3)
 #include "GAMECONST.H"
 #include <stdio.h>
 #include <string.h>

@@ -16,7 +16,7 @@
 **	them, kept in the globals below and freed again. TibSun has no such file; the code is the executable's from
 **	0x006F1A00.
 */
-#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: RECT_NONE kept: its copy is this module's first initializer (claim 0x2e6ac0; merge3)
 #define RA2_GEOMETRY_H // RA2: this module initializes none of the geometry constants (no initializer for them stands before its own)
 #include "always.h" // RA2: the includes this file needs
 #include "convert.h" // RA2: as above

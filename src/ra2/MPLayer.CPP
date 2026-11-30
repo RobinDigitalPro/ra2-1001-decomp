@@ -3,9 +3,9 @@
 // every element of a pointer vector, and the "Man Battle" multiplayer game mode.
 // Class names come from RTTI (.?AVMultiplayerManBattle@@ : .?AVMultiplayerGameMode@@); all other
 // names (functions, the string classes, the vector element type) are provisional.
-// TU extent: header initializers 0x1a3e00..0x1a3fc1, functions 0x1a3fd0..0x1a4111. The code from
-// 0x1a4120 to 0x1a711a is the multi-precision math module (prime table 0x7ce3ec, DER encoders,
-// bignum arithmetic) of a separate translation unit without static initializers.
+// TU extent: header initializers 0x1a3e00..0x1a3fc1, functions 0x1a3fd0..0x1a4111. The code from 0x1a4120 to 0x1a711a is the multi-precision math module (prime table 0x7ce3ec, DER encoders, bignum arithmetic) of a separate translation unit without static initializers.
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x1a3de0; merge3)
 #include "GAMECONST.H"
 #include <windows.h>
 #include "VECTOR.H"

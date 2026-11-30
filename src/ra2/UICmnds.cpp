@@ -7,9 +7,9 @@
 //
 // TU boundary: 0x2ea600 (first GAMECONST.H initializer) .. 0x2ed878 (last template instance).
 // The next dynamic initializer at 0x2ed880 starts the next TU.
-//
-// Generated file: edit W/analysis/level2/uicmnds/UICmnds.tmpl.cpp and run build.py there (the
-// virtual slot fillers of ObjectClass/TechnoClass are inserted by gen_slots.py).
+// Generated file: edit W/analysis/level2/uicmnds/UICmnds.tmpl.cpp and run build.py there (the virtual slot fillers of ObjectClass/TechnoClass are inserted by gen_slots.py).
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3; mirror in uicmnds/UICmnds.tmpl.cpp)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x2ea5e0; merge3)
 #include "GAMECONST.H"
 #include <string.h>
 #include <wchar.h>

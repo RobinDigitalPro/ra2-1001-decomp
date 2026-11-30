@@ -2,7 +2,7 @@
 // Copyright 2026 ra2-decomp contributors
 // Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
 // Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
-#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_4BB330.cpp are this module's own
+#define RA2_GEO_DROP (GEO_RECT_NONE | GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_4BB330.cpp are this module's own
 #include "always.h"
 #include "geozero.h" // level-2 1.001: MERGED module start: the zero rectangle comes first
 #include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_4BB330.cpp)

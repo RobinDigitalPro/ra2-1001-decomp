@@ -1,7 +1,7 @@
 // C:\RA2\Skirmish.cpp (level-2 reconstruction of GAME.EXE 1.001)
-// Skirmish set-up dialog: player slots with AI difficulty combo boxes, their side and colour
-// combo boxes (see GDlgSupp.cpp), the map selection and the start of a skirmish game.
-// All function, class and variable names are provisional.
+// Skirmish set-up dialog: player slots with AI difficulty combo boxes, their side and colour combo boxes (see GDlgSupp.cpp), the map selection and the start of a skirmish game. All function, class and variable names are provisional.
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x277d30; merge3)
 #include "GAMECONST.H"
 #include <windows.h>
 #include <commctrl.h>

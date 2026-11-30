@@ -17,9 +17,9 @@
 #include <wchar.h>
 #include "GAMECONST.H"
 #include <windows.h>
-
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
 // ---- local declarations (to be moved to headers by the integrator) ----
-
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, the 13th initializer, after the GAMECONST.H block (claim 0x19f5a0; merge3)
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void DebugString(char const * format, ...);        // 0x4068f0 (empty in this build)
 

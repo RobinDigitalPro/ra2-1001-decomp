@@ -1,7 +1,7 @@
 // C:\RA2\Power.CPP (level-2 reconstruction of GAME.EXE 1.001)
-// Contents: the sidebar power bar (PowerClass). Class names come from RTTI (.?AVPowerClass@@ vtable
-// 0x7932ec and its bases RadarClass, DisplayClass, MapClass, GScreenClass, IGameMap); all method,
-// member and variable names are provisional unless a debug string names them.
+// Contents: the sidebar power bar (PowerClass). Class names come from RTTI (.?AVPowerClass@@ vtable 0x7932ec and its bases RadarClass, DisplayClass, MapClass, GScreenClass, IGameMap); all method, member and variable names are provisional unless a debug string names them.
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x213e40; merge3)
 #include "GAMECONST.H"
 #include <wchar.h>
 #include "ABSTRACT.H"

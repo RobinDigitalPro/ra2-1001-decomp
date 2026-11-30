@@ -1,9 +1,9 @@
 // C:\RA2\MapSel.CPP (level-2 reconstruction of GAME.EXE 1.001)
 // Campaign map selection between missions. In this build the selection runs without user
 // interaction: it looks up the current stage of the player's side and picks a follow-up scenario.
-// Class names come from RTTI (.?AVMapSelect@@ vtable 0x791074 : .?AVMSEngine@@ vtable 0x791ffc;
-// MapStage, MapSelection, MSSfxEntry, MSFont from vector/RTTI type names); all other names
-// (methods, members, the string classes and globals) are provisional.
+// Class names come from RTTI (.?AVMapSelect@@ vtable 0x791074 : .?AVMSEngine@@ vtable 0x791ffc; MapStage, MapSelection, MSSfxEntry, MSFont from vector/RTTI type names); all other names (methods, members, the string classes and globals) are provisional.
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x18c120; merge3)
 #include "GAMECONST.H"
 #include <string.h>
 #include "VECTOR.H"

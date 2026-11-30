@@ -1,9 +1,9 @@
 // C:\RA2\WDTGameOptions.cpp (level-2 reconstruction of GAME.EXE 1.001)
 // WorldDominationTour game options: the conditions a World Domination Tour territory places on a
 // battle (map size, player count, flags) and their textual description. Class names GameOption,
-// FlagGameOption and MapSizeGameOption come from RTTI; all other names are provisional.
-// ThresholdGameOption and PlayerCountGameOption have no vtable in the binary (never constructed);
-// their out-of-line methods 0x31d250..0x31d370 and 0x31d530/0x31d540 are unreferenced.
+// FlagGameOption and MapSizeGameOption come from RTTI; all other names are provisional. ThresholdGameOption and PlayerCountGameOption have no vtable in the binary (never constructed); their out-of-line methods 0x31d250..0x31d370 and 0x31d530/0x31d540 are unreferenced.
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x31d040; merge3)
 #include "GAMECONST.H"
 
 // ---- local declarations (to be moved to headers by the integrator) ----

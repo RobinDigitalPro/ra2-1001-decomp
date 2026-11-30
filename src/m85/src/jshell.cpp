@@ -36,7 +36,7 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "always.h"
-
+#include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x12d040; merge3)
 #include "_mono.h"
 #include "conquer.h"
 #include "mono.h"

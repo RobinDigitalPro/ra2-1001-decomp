@@ -1,8 +1,8 @@
 // C:\RA2\netshare.cpp (level-2 reconstruction of GAME.EXE 1.001)
 // Shared network dialog code: chat list output, message boxes, game option controls, scenario
-// selection and the map preview, player list helpers and the game options packets.
-// All function, class and variable names are provisional (Westwood style) unless they come
-// from RTTI.
+// selection and the map preview, player list helpers and the game options packets. All function, class and variable names are provisional (Westwood style) unless they come from RTTI.
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x1bd540; merge3)
 #include "GAMECONST.H"
 #include <windows.h>
 #include <string.h>

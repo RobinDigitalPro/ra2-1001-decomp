@@ -43,7 +43,7 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "always.h"
-
+#include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x68b50; merge3)
 #include "ccfile.h"
 #include "wstring.h"
 

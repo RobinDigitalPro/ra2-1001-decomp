@@ -8386,12 +8386,6 @@
   "note": "game-mode registry (local static)",
   "source": "Multiplayer.claims.json"
  },
- "?$S37@?1??Game_Modes@MultiplayerGameMode@@SIAAV?$DynamicVectorClass@PAVMultiplayerGameMode@@@@XZ@4EA": {
-  "address": "0xa59638",
-  "evidence": "data",
-  "note": "its guard byte",
-  "source": "Multiplayer.claims.json"
- },
  "?Random_Country@SessionClass@@QAEHXZ": {
   "address": "0x668bb0",
   "evidence": "aligned_start",
@@ -25279,5 +25273,11 @@
   "evidence": "function_start",
   "source": "merge1",
   "note": "merge1: old name of the claim moved to src/m85/src/wdtsel.cpp as ?Play_SFX@Selection@WorldDominationTour@@QAEXABVWstring@@@Z"
+ },
+ "?$S40@?1??Game_Modes@MultiplayerGameMode@@SIAAV?$DynamicVectorClass@PAVMultiplayerGameMode@@@@XZ@4EA": {
+  "address": "0xa59638",
+  "evidence": "data",
+  "note": "its guard byte (renumbered: merge3 batch 8 RECT_NONE initializer added before it)",
+  "source": "Multiplayer.claims.json"
  }
 }

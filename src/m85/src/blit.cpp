@@ -35,7 +35,7 @@
  *   RLE_Blit -- Blits a rectangle of RLE compressed data to a surface.                        *
  *   To_Buffer -- Copies a graphic region into a linear RAM buffer.                            *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: RECT_NONE kept: its copy is this module's first initializer (claim 0x347e0; merge3)
 #include "always.h"
 
 #include "blit.h"

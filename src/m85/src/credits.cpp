@@ -32,7 +32,7 @@
  *   CreditClass::CreditClass -- Default constructor for the credit class object.              *
  *   CreditClass::Graphic_Logic -- Handles the credit redraw logic.                            *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_494120.cpp are this module's own
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_494120.cpp are this module's own
 #include "always.h"
 #include "geozero.h" // level-2 1.001: MERGED module start: the zero rectangle comes first
 #include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_494120.cpp)

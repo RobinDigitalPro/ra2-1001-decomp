@@ -12,6 +12,8 @@
  ******************************************************************************/
 
 #include "always.h"
+#include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_5CDBF0.cpp)
+#include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy follows COORD_NONE (merge2)
 
 #include "objtype.h"
 

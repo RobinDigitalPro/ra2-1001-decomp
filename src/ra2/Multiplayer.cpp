@@ -24,9 +24,9 @@
 #include <string.h>
 #include <new.h>
 #include "ABSTRACT.H"
-
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
 // ---- local declarations (to be moved to headers by the integrator) ----
-
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, the 13th initializer, after the GAMECONST.H block (claim 0x1b3720; merge3)
 // Copy of VECTOR.H plus the constructors that VECTOR.H does not have yet (as in WDTSel.cpp).
 template<class T> class VectorClass {
 public:

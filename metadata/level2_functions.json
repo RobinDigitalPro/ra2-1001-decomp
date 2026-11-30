@@ -2161,79 +2161,79 @@
  },
  {
   "rva": "0xacb0",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0xace0",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0xad00",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0xad20",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0xad40",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0xad60",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0xad80",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0xadc0",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0xadf0",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0xae20",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0xae50",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0xae60",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
   "rva": "0xae80",
-  "tu": "src/ra2/unnamed/TU_40ACB0.cpp",
+  "tu": "src/m85/src/abstract.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer of ZeroRectB (TU-static)"
  },
@@ -3343,7 +3343,7 @@
  },
  {
   "rva": "0xd8d0",
-  "tu": "src/m85/src/_logic.cpp",
+  "tu": "src/m85/src/_rtti.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
@@ -4106,13 +4106,13 @@
  {
   "rva": "0xf270",
   "tu": "src/m85/src/_warhead.cpp",
-  "symbol": "_$E48",
+  "symbol": "_$E42",
   "name": "dynamic initializer of ?Warheads@@3V?$DynamicVectorClass@PAVWarheadTypeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xf2b0",
   "tu": "src/m85/src/_warhead.cpp",
-  "symbol": "_$E46",
+  "symbol": "_$E40",
   "name": "atexit destructor of ?Warheads@@3V?$DynamicVectorClass@PAVWarheadTypeClass@@@@A"
  },
  {
@@ -5102,19 +5102,19 @@
  {
   "rva": "0x125b0",
   "tu": "src/m85/src/atracker.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x125d0",
   "tu": "src/m85/src/atracker.cpp",
-  "symbol": "_$E152",
+  "symbol": "_$E146",
   "name": "static initializer/destructor _$E152"
  },
  {
   "rva": "0x12650",
   "tu": "src/m85/src/atracker.cpp",
-  "symbol": "_$E150",
+  "symbol": "_$E144",
   "name": "static initializer/destructor _$E150"
  },
  {
@@ -5221,79 +5221,79 @@
  },
  {
   "rva": "0x13800",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x13830",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x13850",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x13870",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x13890",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x138b0",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x138d0",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x13910",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x13940",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x13970",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x139a0",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x139b0",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x139d0",
-  "tu": "src/ra2/unnamed/TU_413800.cpp",
+  "tu": "src/m85/src/aircraft.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
@@ -6097,79 +6097,79 @@
  },
  {
   "rva": "0x1baa0",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1bad0",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1baf0",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1bb10",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1bb30",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1bb50",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1bb70",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1bbb0",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1bbe0",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1bc10",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1bc40",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1bc50",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1bc70",
-  "tu": "src/ra2/unnamed/TU_41BAA0.cpp",
+  "tu": "src/m85/src/airctype.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
@@ -6230,8 +6230,8 @@
  {
   "rva": "0x1bf80",
   "tu": "src/m85/src/airctype.cpp",
-  "symbol": "_$E35",
-  "name": "_$E35"
+  "symbol": "_$E77",
+  "name": "_$E77"
  },
  {
   "rva": "0x1bf90",
@@ -6771,13 +6771,13 @@
  {
   "rva": "0x1eb60",
   "tu": "src/m85/src/alphashp.cpp",
-  "symbol": "_$E67",
+  "symbol": "_$E61",
   "name": "dynamic initializer of ?AlphaShapes@@3V?$DynamicVectorClass@PAVAlphaShapeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x1eba0",
   "tu": "src/m85/src/alphashp.cpp",
-  "symbol": "_$E65",
+  "symbol": "_$E59",
   "name": "static initializer/destructor _$E23"
  },
  {
@@ -6956,80 +6956,80 @@
  },
  {
   "rva": "0x1ff20",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
+  "tu": "src/m85/src/anim.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x1ff40",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
+  "tu": "src/m85/src/anim.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1ff70",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
+  "tu": "src/m85/src/anim.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1ff90",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
+  "tu": "src/m85/src/anim.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1ffb0",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
+  "tu": "src/m85/src/anim.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1ffd0",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
+  "tu": "src/m85/src/anim.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1fff0",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
+  "tu": "src/m85/src/anim.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x20010",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
+  "tu": "src/m85/src/anim.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x20050",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
-  "symbol": "_$E26",
+  "tu": "src/m85/src/anim.cpp",
+  "symbol": "_$E150",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x20080",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
-  "symbol": "_$E29",
+  "tu": "src/m85/src/anim.cpp",
+  "symbol": "_$E153",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x200b0",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
-  "symbol": "_$E32",
+  "tu": "src/m85/src/anim.cpp",
+  "symbol": "_$E156",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x200e0",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
-  "symbol": "_$E35",
+  "tu": "src/m85/src/anim.cpp",
+  "symbol": "_$E159",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x200f0",
-  "tu": "src/ra2/unnamed/TU_41FF40.cpp",
-  "symbol": "_$E38",
+  "tu": "src/m85/src/anim.cpp",
+  "symbol": "_$E162",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
@@ -7101,7 +7101,7 @@
  {
   "rva": "0x21570",
   "tu": "src/m85/src/anim.cpp",
-  "symbol": "_$E153",
+  "symbol": "_$E168",
   "name": "atexit destructor helper of the function-local static Cell list in AnimClass::Occupy_List"
  },
  {
@@ -7406,7 +7406,7 @@
  },
  {
   "rva": "0x23f70",
-  "tu": "src/m85/src/anim.cpp",
+  "tu": "src/m85/src/animfile.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -7839,7 +7839,7 @@
  {
   "rva": "0x26b00",
   "tu": "src/m85/src/app.cpp",
-  "symbol": "_$E126",
+  "symbol": "_$E120",
   "name": "static initializer/destructor _$E87"
  },
  {
@@ -7922,80 +7922,80 @@
  },
  {
   "rva": "0x26e70",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
+  "tu": "src/m85/src/astar.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x26e90",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
+  "tu": "src/m85/src/astar.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x26ec0",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
+  "tu": "src/m85/src/astar.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x26ee0",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
+  "tu": "src/m85/src/astar.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x26f00",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
+  "tu": "src/m85/src/astar.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x26f20",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
+  "tu": "src/m85/src/astar.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x26f40",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
+  "tu": "src/m85/src/astar.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x26f60",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
+  "tu": "src/m85/src/astar.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x26fa0",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
-  "symbol": "_$E26",
+  "tu": "src/m85/src/astar.cpp",
+  "symbol": "_$E138",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x26fd0",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
-  "symbol": "_$E29",
+  "tu": "src/m85/src/astar.cpp",
+  "symbol": "_$E141",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27000",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
-  "symbol": "_$E32",
+  "tu": "src/m85/src/astar.cpp",
+  "symbol": "_$E144",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27030",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
-  "symbol": "_$E35",
+  "tu": "src/m85/src/astar.cpp",
+  "symbol": "_$E147",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27040",
-  "tu": "src/ra2/unnamed/TU_426E90.cpp",
-  "symbol": "_$E38",
+  "tu": "src/m85/src/astar.cpp",
+  "symbol": "_$E150",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
@@ -8378,7 +8378,7 @@
  },
  {
   "rva": "0x2b950",
-  "tu": "src/m85/src/astar.cpp",
+  "tu": "src/m85/src/bar.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -8792,92 +8792,92 @@
  },
  {
   "rva": "0x2d770",
-  "tu": "src/m85/src/base.cpp",
+  "tu": "src/ra2/Beacon.CPP",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
  {
   "rva": "0x2d790",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x2d7c0",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x2d7e0",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x2d800",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x2d820",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x2d840",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x2d860",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x2d8a0",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x2d8d0",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x2d900",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x2d930",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x2d940",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
   "rva": "0x2d960",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E40",
+  "symbol": "_$E43",
   "name": "BeaconManager static initializer"
  },
  {
   "rva": "0x2d990",
   "tu": "src/ra2/Beacon.CPP",
-  "symbol": "_$E38",
+  "symbol": "_$E41",
   "name": "BeaconManager atexit destructor"
  },
  {
@@ -9842,7 +9842,7 @@
  },
  {
   "rva": "0x347e0",
-  "tu": "src/m85/src/blight.cpp",
+  "tu": "src/m85/src/blit.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -10035,19 +10035,19 @@
  {
   "rva": "0x35a00",
   "tu": "src/m85/src/bomb.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x35a20",
   "tu": "src/m85/src/bomb.cpp",
-  "symbol": "_$E230",
+  "symbol": "_$E224",
   "name": "static initializer/destructor _$E230"
  },
  {
   "rva": "0x35a60",
   "tu": "src/m85/src/bomb.cpp",
-  "symbol": "_$E228",
+  "symbol": "_$E222",
   "name": "static initializer/destructor _$E228"
  },
  {
@@ -13827,92 +13827,92 @@
  },
  {
   "rva": "0x67770",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x677a0",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x677c0",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x677e0",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x67800",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x67820",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x67840",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x67880",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x678b0",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x678e0",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x67910",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x67920",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x67940",
-  "tu": "src/ra2/unnamed/TU_467770.cpp",
+  "tu": "src/m85/src/capmgr.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x67960",
   "tu": "src/m85/src/capmgr.cpp",
-  "symbol": "_$E33",
+  "symbol": "_$E75",
   "name": "static initializer/destructor _$E33"
  },
  {
   "rva": "0x679a0",
   "tu": "src/m85/src/capmgr.cpp",
-  "symbol": "_$E31",
+  "symbol": "_$E73",
   "name": "static initializer/destructor _$E31"
  },
  {
@@ -14164,7 +14164,7 @@
  {
   "rva": "0x68560",
   "tu": "src/m85/src/cargo.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
@@ -14313,8 +14313,8 @@
  },
  {
   "rva": "0x68b50",
-  "tu": "src/m85/src/capmgr.cpp",
-  "symbol": "_$E3",
+  "tu": "src/m85/src/ccfile.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E3"
  },
  {
@@ -14403,79 +14403,79 @@
  },
  {
   "rva": "0x690e0",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x69110",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x69130",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x69150",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x69170",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x69190",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x691b0",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x691f0",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x69220",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x69250",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x69280",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x69290",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x692b0",
-  "tu": "src/ra2/unnamed/TU_4690E0.cpp",
+  "tu": "src/m85/src/ccini.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
@@ -15441,8 +15441,8 @@
  },
  {
   "rva": "0x6e0a0",
-  "tu": "src/m85/src/ccini.cpp",
-  "symbol": "_$E10",
+  "tu": "src/m85/src/cd.cpp",
+  "symbol": "_$E4",
   "name": "static initializer/destructor _$E13"
  },
  {
@@ -19605,8 +19605,8 @@
  },
  {
   "rva": "0x8dc20",
-  "tu": "src/m85/src/coopcamp.cpp",
-  "symbol": "_$E14",
+  "tu": "src/ra2/coopcamp.cpp",
+  "symbol": "_$E38",
   "name": "static initializer/destructor _$E14"
  },
  {
@@ -19978,19 +19978,19 @@
  {
   "rva": "0x913e0",
   "tu": "src/m85/src/coord.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x91400",
   "tu": "src/m85/src/coord.cpp",
-  "symbol": "_$E126",
+  "symbol": "_$E120",
   "name": "static initializer/destructor _$E87"
  },
  {
   "rva": "0x914b0",
   "tu": "src/m85/src/coord.cpp",
-  "symbol": "_$E129",
+  "symbol": "_$E123",
   "name": "static initializer/destructor _$E90"
  },
  {
@@ -21015,8 +21015,8 @@
  },
  {
   "rva": "0x95390",
-  "tu": "src/m85/src/credits.cpp",
-  "symbol": "_$E47",
+  "tu": "src/m85/src/ddraw.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
@@ -22636,7 +22636,7 @@
  },
  {
   "rva": "0xa4ab0",
-  "tu": "src/m85/src/drive.cpp",
+  "tu": "src/m85/src/drop.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -23998,7 +23998,7 @@
  },
  {
   "rva": "0xb2660",
-  "tu": "src/m85/src/ebolt.cpp",
+  "tu": "src/m85/src/edit.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -24467,19 +24467,19 @@
  {
   "rva": "0xb4850",
   "tu": "src/m85/src/empulse.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0xb4870",
   "tu": "src/m85/src/empulse.cpp",
-  "symbol": "_$E171",
+  "symbol": "_$E165",
   "name": "static initializer/destructor _$E171"
  },
  {
   "rva": "0xb48b0",
   "tu": "src/m85/src/empulse.cpp",
-  "symbol": "_$E168",
+  "symbol": "_$E162",
   "name": "static initializer/destructor _$E168"
  },
  {
@@ -25235,7 +25235,7 @@
  {
   "rva": "0xb8cf0",
   "tu": "src/m85/src/factory.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
@@ -25714,7 +25714,7 @@
  },
  {
   "rva": "0xbadd0",
-  "tu": "src/ra2/unnamed/TU_4BADF0.cpp",
+  "tu": "src/m85/src/findpath.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (ZeroRect)"
  },
@@ -25726,68 +25726,68 @@
  },
  {
   "rva": "0xbae20",
-  "tu": "src/ra2/unnamed/TU_4BADF0.cpp",
+  "tu": "src/m85/src/findpath.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xbae40",
-  "tu": "src/ra2/unnamed/TU_4BADF0.cpp",
+  "tu": "src/m85/src/findpath.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xbae60",
-  "tu": "src/ra2/unnamed/TU_4BADF0.cpp",
+  "tu": "src/m85/src/findpath.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xbae80",
-  "tu": "src/ra2/unnamed/TU_4BADF0.cpp",
+  "tu": "src/m85/src/findpath.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xbaea0",
-  "tu": "src/ra2/unnamed/TU_4BADF0.cpp",
+  "tu": "src/m85/src/findpath.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xbaec0",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E23",
   "name": "static initializer/destructor _$E23"
  },
  {
   "rva": "0xbaf00",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E120",
+  "symbol": "_$E129",
   "name": "static initializer/destructor _$E132"
  },
  {
   "rva": "0xbaf30",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E123",
+  "symbol": "_$E132",
   "name": "static initializer/destructor _$E135"
  },
  {
   "rva": "0xbaf60",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E126",
+  "symbol": "_$E135",
   "name": "static initializer/destructor _$E138"
  },
  {
   "rva": "0xbaf90",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E129",
+  "symbol": "_$E138",
   "name": "static initializer/destructor _$E141"
  },
  {
   "rva": "0xbafa0",
   "tu": "src/m85/src/findpath.cpp",
-  "symbol": "_$E132",
+  "symbol": "_$E141",
   "name": "static initializer/destructor _$E144"
  },
  {
@@ -25912,7 +25912,7 @@
  },
  {
   "rva": "0xbbb50",
-  "tu": "src/m85/src/findpath.cpp",
+  "tu": "src/m85/src/flasher.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -26369,25 +26369,25 @@
  {
   "rva": "0xbfb30",
   "tu": "src/m85/src/fog.cpp",
-  "symbol": "_$E169",
+  "symbol": "_$E163",
   "name": "dynamic initializer of ?FoggyObjects@FoggedObjectClass@@2V?$DynamicVectorClass@PAVFoggedObjectClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0xbfb70",
   "tu": "src/m85/src/fog.cpp",
-  "symbol": "_$E166",
+  "symbol": "_$E160",
   "name": "static initializer/destructor _$E127"
  },
  {
   "rva": "0xbfbd0",
   "tu": "src/m85/src/fog.cpp",
-  "symbol": "_$E175",
+  "symbol": "_$E169",
   "name": "static initializer/destructor _$E136"
  },
  {
   "rva": "0xbfc00",
   "tu": "src/m85/src/fog.cpp",
-  "symbol": "_$E172",
+  "symbol": "_$E166",
   "name": "static initializer/destructor _$E133"
  },
  {
@@ -32326,79 +32326,79 @@
  },
  {
   "rva": "0xdccb0",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0xdccd0",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdcd00",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdcd20",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdcd40",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdcd60",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdcd80",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdcda0",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdcde0",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdce10",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdce40",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdce70",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdce80",
-  "tu": "src/ra2/unnamed/TU_4DCCD0.cpp",
+  "tu": "src/m85/src/goptions.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
@@ -32417,13 +32417,13 @@
  {
   "rva": "0xdd480",
   "tu": "src/m85/src/goptions.cpp",
-  "symbol": "_$E108",
+  "symbol": "_$E153",
   "name": "atexit destructor helper of the static LatencyTimer in Game_Options_On_COMMAND (empty)"
  },
  {
   "rva": "0xdd490",
   "tu": "src/m85/src/goptions.cpp",
-  "symbol": "_$E107",
+  "symbol": "_$E152",
   "name": "atexit destructor helper of the static SpeedTimer in Game_Options_On_COMMAND (empty)"
  },
  {
@@ -32464,7 +32464,7 @@
  },
  {
   "rva": "0xdd8d0",
-  "tu": "src/m85/src/goptions.cpp",
+  "tu": "src/m85/src/grphmenu.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -36190,7 +36190,7 @@
  },
  {
   "rva": "0xfeb20",
-  "tu": "src/m85/src/hover.cpp",
+  "tu": "src/m85/src/infantry.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -36862,7 +36862,7 @@
  },
  {
   "rva": "0x108f50",
-  "tu": "src/m85/src/infantry.cpp",
+  "tu": "src/m85/src/infatype.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -37156,8 +37156,8 @@
  },
  {
   "rva": "0x10ad00",
-  "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E2",
+  "tu": "src/m85/src/ini.cpp",
+  "symbol": "_$E7",
   "name": "static initializer/destructor _$E2"
  },
  {
@@ -37720,8 +37720,8 @@
  },
  {
   "rva": "0x110850",
-  "tu": "src/m85/src/ini.cpp",
-  "symbol": "_$E7",
+  "tu": "src/m85/src/init.cpp",
+  "symbol": "_$E3",
   "name": "static initializer/destructor _$E7"
  },
  {
@@ -40798,104 +40798,104 @@
  },
  {
   "rva": "0x1204e0",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x120510",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x120530",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x120550",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x120570",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x120590",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1205b0",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1205f0",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x120620",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x120650",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x120680",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x120690",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1206b0",
-  "tu": "src/ra2/unnamed/TU_5204E0.cpp",
+  "tu": "src/m85/src/ionblast.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x1206d0",
   "tu": "src/m85/src/ionblast.cpp",
-  "symbol": "_$E130",
+  "symbol": "_$E169",
   "name": "static initializer/destructor _$E130"
  },
  {
   "rva": "0x1206f0",
   "tu": "src/m85/src/ionblast.cpp",
-  "symbol": "_$E133",
+  "symbol": "_$E172",
   "name": "static initializer/destructor _$E133"
  },
  {
   "rva": "0x120710",
   "tu": "src/m85/src/ionblast.cpp",
-  "symbol": "_$E139",
+  "symbol": "_$E178",
   "name": "static initializer/destructor _$E139"
  },
  {
   "rva": "0x120750",
   "tu": "src/m85/src/ionblast.cpp",
-  "symbol": "_$E136",
+  "symbol": "_$E175",
   "name": "static initializer/destructor _$E136"
  },
  {
@@ -41044,8 +41044,8 @@
  },
  {
   "rva": "0x121a80",
-  "tu": "src/m85/src/ionblast.cpp",
-  "symbol": "_$E3",
+  "tu": "src/m85/src/audfile.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E3"
  },
  {
@@ -41627,7 +41627,7 @@
  {
   "rva": "0x123e00",
   "tu": "src/m85/src/ipxmgr.cpp",
-  "symbol": "_$E55",
+  "symbol": "_$E49",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
@@ -42082,110 +42082,110 @@
  },
  {
   "rva": "0x1265e0",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
+  "tu": "src/m85/src/isotype.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x126600",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
+  "tu": "src/m85/src/isotype.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x126630",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
+  "tu": "src/m85/src/isotype.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x126650",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
+  "tu": "src/m85/src/isotype.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x126670",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
+  "tu": "src/m85/src/isotype.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x126690",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
+  "tu": "src/m85/src/isotype.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1266b0",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
+  "tu": "src/m85/src/isotype.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1266d0",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
+  "tu": "src/m85/src/isotype.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x126710",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
-  "symbol": "_$E26",
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "_$E212",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x126740",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
-  "symbol": "_$E29",
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "_$E215",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x126770",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
-  "symbol": "_$E32",
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "_$E218",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1267a0",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
-  "symbol": "_$E35",
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "_$E221",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1267b0",
-  "tu": "src/ra2/unnamed/TU_526600.cpp",
-  "symbol": "_$E38",
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "_$E224",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1267d0",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E194",
+  "symbol": "_$E227",
   "name": "static initializer/destructor _$E230"
  },
  {
   "rva": "0x1267f0",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E200",
+  "symbol": "_$E233",
   "name": "static initializer/destructor _$E236"
  },
  {
   "rva": "0x126830",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E197",
+  "symbol": "_$E230",
   "name": "static initializer/destructor _$E233"
  },
  {
   "rva": "0x126890",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E203",
+  "symbol": "_$E236",
   "name": "static initializer/destructor _$E239"
  },
  {
   "rva": "0x127010",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E206",
+  "symbol": "_$E239",
   "name": "ShadowCasterSlopeInfo static initializer"
  },
  {
@@ -42245,7 +42245,7 @@
  {
   "rva": "0x127770",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E209",
+  "symbol": "_$E242",
   "name": "Occupy_List function-local static atexit helper"
  },
  {
@@ -42335,7 +42335,7 @@
  {
   "rva": "0x12a480",
   "tu": "src/m85/src/isotype.cpp",
-  "symbol": "_$E211",
+  "symbol": "_$E244",
   "name": "Shadow_Caster_List function-local static atexit helper"
  },
  {
@@ -42610,7 +42610,7 @@
  },
  {
   "rva": "0x12d040",
-  "tu": "src/m85/src/isotype.cpp",
+  "tu": "src/m85/src/jshell.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -42959,19 +42959,19 @@
  {
   "rva": "0x12f790",
   "tu": "src/m85/src/kamikaze.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x12f7b0",
   "tu": "src/m85/src/kamikaze.cpp",
-  "symbol": "_$E155",
+  "symbol": "_$E149",
   "name": "static initializer/destructor _$E155"
  },
  {
   "rva": "0x12f820",
   "tu": "src/m85/src/kamikaze.cpp",
-  "symbol": "_$E153",
+  "symbol": "_$E147",
   "name": "static initializer/destructor _$E153"
  },
  {
@@ -43541,79 +43541,79 @@
  },
  {
   "rva": "0x132910",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x132940",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x132960",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x132980",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1329a0",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1329c0",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1329e0",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x132a20",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x132a50",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x132a80",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x132ab0",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x132ac0",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x132ae0",
-  "tu": "src/ra2/unnamed/TU_532910.cpp",
+  "tu": "src/m85/src/layer.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
@@ -43721,80 +43721,80 @@
  },
  {
   "rva": "0x133980",
-  "tu": "src/m85/src/layer.cpp",
+  "tu": "src/ra2/LdPrgMgr.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
   "rva": "0x1339a0",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x1339d0",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x1339f0",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x133a10",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x133a30",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x133a50",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x133a70",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x133ab0",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x133ae0",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x133b10",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x133b40",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x133b50",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -44243,7 +44243,7 @@
  },
  {
   "rva": "0x136580",
-  "tu": "src/m85/src/light.cpp",
+  "tu": "src/m85/src/lightcalc.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -44514,13 +44514,13 @@
  {
   "rva": "0x137540",
   "tu": "src/m85/src/link2.cpp",
-  "symbol": "_$E73",
+  "symbol": "_$E67",
   "name": "dynamic initializer of ?LineTrailArray@@3V?$DynamicVectorClass@PAVLineTrail@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x137580",
   "tu": "src/m85/src/link2.cpp",
-  "symbol": "_$E71",
+  "symbol": "_$E65",
   "name": "static initializer/destructor _$E71"
  },
  {
@@ -44651,8 +44651,8 @@
  },
  {
   "rva": "0x137db0",
-  "tu": "src/m85/src/lightcon.cpp",
-  "symbol": "_$E42",
+  "tu": "src/m85/src/list.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E3"
  },
  {
@@ -44927,8 +44927,8 @@
  },
  {
   "rva": "0x1390d0",
-  "tu": "src/m85/src/list.cpp",
-  "symbol": "_$E2",
+  "tu": "src/m85/src/loaddlg.cpp",
+  "symbol": "_$E45",
   "name": "static initializer/destructor _$E2"
  },
  {
@@ -45755,8 +45755,8 @@
  },
  {
   "rva": "0x13d430",
-  "tu": "src/m85/src/logic.cpp",
-  "symbol": "_$E26",
+  "tu": "src/m85/src/mainloop.cpp",
+  "symbol": "_$E38",
   "name": "logic.cpp static initializer (4 zero dwords 0xa56770..0xa5677c); RENUMBERED from the current claim _$E5 (the geoconst includes shift the _$E numbers)"
  },
  {
@@ -45990,7 +45990,7 @@
  {
   "rva": "0x13f870",
   "tu": "src/m85/src/mainopt.cpp",
-  "symbol": "_$E182",
+  "symbol": "_$E176",
   "name": "static initializer/destructor _$E143"
  },
  {
@@ -46055,116 +46055,116 @@
  },
  {
   "rva": "0x141470",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
+  "tu": "src/m85/src/map.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x141490",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
+  "tu": "src/m85/src/map.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1414c0",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
+  "tu": "src/m85/src/map.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1414e0",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
+  "tu": "src/m85/src/map.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x141500",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
+  "tu": "src/m85/src/map.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x141520",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
+  "tu": "src/m85/src/map.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x141540",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
+  "tu": "src/m85/src/map.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x141560",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
+  "tu": "src/m85/src/map.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1415a0",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
-  "symbol": "_$E26",
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "_$E237",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1415d0",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
-  "symbol": "_$E29",
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "_$E240",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x141600",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
-  "symbol": "_$E32",
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "_$E243",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x141630",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
-  "symbol": "_$E35",
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "_$E246",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x141640",
-  "tu": "src/ra2/unnamed/TU_541490.cpp",
-  "symbol": "_$E38",
+  "tu": "src/m85/src/map.cpp",
+  "symbol": "_$E249",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x141660",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E234",
+  "symbol": "_$E252",
   "name": "static initializer thunk _$E252 (jmp _$E251, the RadiusOffset table initializer)"
  },
  {
   "rva": "0x141670",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E233",
+  "symbol": "_$E251",
   "name": "static initializer/destructor _$E251"
  },
  {
   "rva": "0x143620",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E237",
+  "symbol": "_$E255",
   "name": "static initializer thunk _$E255 (jmp _$E254, the OcclusionOffset table initializer)"
  },
  {
   "rva": "0x143630",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E236",
+  "symbol": "_$E254",
   "name": "static initializer/destructor _$E254"
  },
  {
   "rva": "0x144dc0",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E242",
+  "symbol": "_$E260",
   "name": "static initializer/destructor _$E260"
  },
  {
   "rva": "0x144de0",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E240",
+  "symbol": "_$E258",
   "name": "static initializer/destructor _$E258"
  },
  {
@@ -46512,8 +46512,8 @@
  {
   "rva": "0x14c050",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E255",
-  "name": "_$E255"
+  "symbol": "_$E273",
+  "name": "_$E273"
  },
  {
   "rva": "0x14c060",
@@ -46998,8 +46998,8 @@
  {
   "rva": "0x158310",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E260",
-  "name": "_$E260"
+  "symbol": "_$E278",
+  "name": "_$E278"
  },
  {
   "rva": "0x158610",
@@ -47040,8 +47040,8 @@
  {
   "rva": "0x1599b0",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E264",
-  "name": "_$E264"
+  "symbol": "_$E282",
+  "name": "_$E282"
  },
  {
   "rva": "0x159ce0",
@@ -47364,8 +47364,8 @@
  {
   "rva": "0x164ab0",
   "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E245",
-  "name": "_$E245"
+  "symbol": "_$E263",
+  "name": "_$E263"
  },
  {
   "rva": "0x164b10",
@@ -48287,8 +48287,8 @@
  },
  {
   "rva": "0x16a290",
-  "tu": "src/m85/src/map.cpp",
-  "symbol": "_$E2",
+  "tu": "src/m85/src/mapgen.cpp",
+  "symbol": "_$E12",
   "name": "static initializer/destructor _$E2"
  },
  {
@@ -50003,80 +50003,80 @@
  },
  {
   "rva": "0x18c120",
-  "tu": "src/m85/src/mapsel.cpp",
-  "symbol": "_$E5",
+  "tu": "src/ra2/MapSel.CPP",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
   "rva": "0x18c140",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x18c170",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x18c190",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x18c1b0",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x18c1d0",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x18c1f0",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x18c210",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x18c250",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x18c280",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x18c2b0",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x18c2e0",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x18c2f0",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -50711,80 +50711,80 @@
  },
  {
   "rva": "0x190480",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
+  "tu": "src/m85/src/missile.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x1904a0",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E5",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E82",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1904d0",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E8",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E85",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1904f0",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E11",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E88",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x190510",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E14",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E91",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x190530",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E17",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E94",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x190550",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E20",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E97",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x190570",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E23",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E100",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1905b0",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E26",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E103",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1905e0",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E29",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E106",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x190610",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E32",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E109",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x190640",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E35",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E112",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x190650",
-  "tu": "src/ra2/unnamed/TU_5904A0.cpp",
-  "symbol": "_$E38",
+  "tu": "src/m85/src/missile.cpp",
+  "symbol": "_$E115",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
@@ -50831,79 +50831,79 @@
  },
  {
   "rva": "0x191110",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x191140",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x191160",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x191180",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1911a0",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1911c0",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1911e0",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x191220",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x191250",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x191280",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1912b0",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1912c0",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1912e0",
-  "tu": "src/ra2/unnamed/TU_591110.cpp",
+  "tu": "src/m85/src/mission.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
@@ -51185,20 +51185,20 @@
  },
  {
   "rva": "0x191f70",
-  "tu": "src/m85/src/missile.cpp",
+  "tu": "src/m85/src/mixfile.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
  {
   "rva": "0x191f90",
   "tu": "src/m85/src/mixfile.cpp",
-  "symbol": "_$E19",
+  "symbol": "_$E22",
   "name": "static initializer/destructor _$E22"
  },
  {
   "rva": "0x191fe0",
   "tu": "src/m85/src/mixfile.cpp",
-  "symbol": "_$E16",
+  "symbol": "_$E19",
   "name": "static initializer/destructor _$E19"
  },
  {
@@ -51305,80 +51305,80 @@
  },
  {
   "rva": "0x192c20",
-  "tu": "src/m85/src/mission.cpp",
-  "symbol": "_$E10",
+  "tu": "src/ra2/ModemGst.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E13"
  },
  {
   "rva": "0x192c40",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x192c70",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x192c90",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x192cb0",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x192cd0",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x192cf0",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x192d10",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x192d50",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x192d80",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x192db0",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x192de0",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x192df0",
   "tu": "src/ra2/ModemGst.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -51503,80 +51503,80 @@
  },
  {
   "rva": "0x195a20",
-  "tu": "src/m85/src/modemhst.cpp",
-  "symbol": "_$E9",
+  "tu": "src/ra2/ModemHst.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E12"
  },
  {
   "rva": "0x195a40",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x195a70",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x195a90",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x195ab0",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x195ad0",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x195af0",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x195b10",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x195b50",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x195b80",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x195bb0",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x195be0",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x195bf0",
   "tu": "src/ra2/ModemHst.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -52212,19 +52212,19 @@
  {
   "rva": "0x19bda0",
   "tu": "src/m85/src/mouse.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x19bdc0",
   "tu": "src/m85/src/mouse.cpp",
-  "symbol": "_$E217",
+  "symbol": "_$E211",
   "name": "static initializer/destructor _$E178"
  },
  {
   "rva": "0x19bdf0",
   "tu": "src/m85/src/mouse.cpp",
-  "symbol": "_$E214",
+  "symbol": "_$E208",
   "name": "static initializer/destructor _$E175"
  },
  {
@@ -52499,92 +52499,92 @@
  },
  {
   "rva": "0x19d940",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
+  "tu": "src/m85/src/movies.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x19d960",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
+  "tu": "src/m85/src/movies.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19d990",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
+  "tu": "src/m85/src/movies.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19d9b0",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
+  "tu": "src/m85/src/movies.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19d9d0",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
+  "tu": "src/m85/src/movies.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19d9f0",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
+  "tu": "src/m85/src/movies.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19da10",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
+  "tu": "src/m85/src/movies.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19da30",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
+  "tu": "src/m85/src/movies.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19da70",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
-  "symbol": "_$E26",
+  "tu": "src/m85/src/movies.cpp",
+  "symbol": "_$E123",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19daa0",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
-  "symbol": "_$E29",
+  "tu": "src/m85/src/movies.cpp",
+  "symbol": "_$E126",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19dad0",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
-  "symbol": "_$E32",
+  "tu": "src/m85/src/movies.cpp",
+  "symbol": "_$E129",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19db00",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
-  "symbol": "_$E35",
+  "tu": "src/m85/src/movies.cpp",
+  "symbol": "_$E132",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19db10",
-  "tu": "src/ra2/unnamed/TU_59D960.cpp",
-  "symbol": "_$E38",
+  "tu": "src/m85/src/movies.cpp",
+  "symbol": "_$E135",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x19db30",
   "tu": "src/m85/src/movies.cpp",
-  "symbol": "_$E104",
+  "symbol": "_$E140",
   "name": "static initializer/destructor _$E143"
  },
  {
   "rva": "0x19db70",
   "tu": "src/m85/src/movies.cpp",
-  "symbol": "_$E102",
+  "symbol": "_$E138",
   "name": "static initializer/destructor _$E141"
  },
  {
@@ -53165,8 +53165,8 @@
  },
  {
   "rva": "0x19f5a0",
-  "tu": "src/m85/src/movies.cpp",
-  "symbol": "_$E2",
+  "tu": "src/ra2/MPCoop.cpp",
+  "symbol": "_$E38",
   "name": "static initializer/destructor _$E2"
  },
  {
@@ -53801,80 +53801,80 @@
  },
  {
   "rva": "0x1a3de0",
-  "tu": "src/m85/src/mpcoop.cpp",
-  "symbol": "_$E17",
+  "tu": "src/ra2/MPLayer.CPP",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E59"
  },
  {
   "rva": "0x1a3e00",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x1a3e30",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x1a3e50",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x1a3e70",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x1a3e90",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x1a3eb0",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x1a3ed0",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x1a3f10",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x1a3f40",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x1a3f70",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x1a3fa0",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x1a3fb0",
   "tu": "src/ra2/MPLayer.CPP",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -56771,8 +56771,8 @@
  },
  {
   "rva": "0x1b3720",
-  "tu": "src/m85/src/msglist.cpp",
-  "symbol": "_$E41",
+  "tu": "src/ra2/Multiplayer.cpp",
+  "symbol": "_$E38",
   "name": "static initializer/destructor _$E2"
  },
  {
@@ -57791,80 +57791,80 @@
  },
  {
   "rva": "0x1bd540",
-  "tu": "src/m85/src/netshare.cpp",
-  "symbol": "_$E5",
+  "tu": "src/ra2/netshare.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E8"
  },
  {
   "rva": "0x1bd560",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x1bd590",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x1bd5b0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x1bd5d0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x1bd5f0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x1bd610",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x1bd630",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x1bd670",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x1bd6a0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x1bd6d0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x1bd700",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x1bd710",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -58667,80 +58667,80 @@
  },
  {
   "rva": "0x1c63a0",
-  "tu": "src/m85/src/nulldlg.cpp",
-  "symbol": "_$E9",
+  "tu": "src/ra2/NullDlg.CPP",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E12"
  },
  {
   "rva": "0x1c63c0",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x1c63f0",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x1c6410",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x1c6430",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x1c6450",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x1c6470",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x1c6490",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x1c64d0",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x1c6500",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x1c6530",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x1c6560",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x1c6570",
   "tu": "src/ra2/NullDlg.CPP",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -59819,92 +59819,92 @@
  },
  {
   "rva": "0x1cdbf0",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cdc20",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cdc40",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cdc60",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cdc80",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cdca0",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cdcc0",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cdd00",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cdd30",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cdd60",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cdd90",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cdda0",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1cddc0",
-  "tu": "src/ra2/unnamed/TU_5CDBF0.cpp",
+  "tu": "src/m85/src/objtype.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x1cdde0",
   "tu": "src/m85/src/objtype.cpp",
-  "symbol": "_$E55",
+  "symbol": "_$E94",
   "name": "static initializer/destructor _$E55"
  },
  {
   "rva": "0x1cde20",
   "tu": "src/m85/src/objtype.cpp",
-  "symbol": "_$E52",
+  "symbol": "_$E91",
   "name": "static initializer/destructor _$E52"
  },
  {
@@ -60233,8 +60233,8 @@
  },
  {
   "rva": "0x1d0e40",
-  "tu": "src/m85/src/objtype.cpp",
-  "symbol": "_$E2",
+  "tu": "src/ra2/Options.CPP",
+  "symbol": "_$E38",
   "name": "static initializer/destructor _$E2"
  },
  {
@@ -60761,92 +60761,92 @@
  },
  {
   "rva": "0x1d59a0",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d59d0",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d59f0",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d5a10",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d5a30",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d5a50",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d5a70",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d5ab0",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d5ae0",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d5b10",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d5b40",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d5b50",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1d5b70",
-  "tu": "src/ra2/unnamed/TU_5D59A0.cpp",
+  "tu": "src/m85/src/ovrlight.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x1d5b90",
   "tu": "src/m85/src/ovrlight.cpp",
-  "symbol": "_$E110",
+  "symbol": "_$E146",
   "name": "static initializer/destructor _$E113"
  },
  {
   "rva": "0x1d5bd0",
   "tu": "src/m85/src/ovrlight.cpp",
-  "symbol": "_$E108",
+  "symbol": "_$E144",
   "name": "static initializer/destructor _$E111"
  },
  {
@@ -60971,7 +60971,7 @@
  },
  {
   "rva": "0x1d6ce0",
-  "tu": "src/m85/src/ovrlight.cpp",
+  "tu": "src/m85/src/ownrdraw.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
@@ -63102,19 +63102,19 @@
  {
   "rva": "0x1fdce0",
   "tu": "src/m85/src/parasite.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x1fdd00",
   "tu": "src/m85/src/parasite.cpp",
-  "symbol": "_$E152",
+  "symbol": "_$E146",
   "name": "static initializer/destructor _$E152"
  },
  {
   "rva": "0x1fdd40",
   "tu": "src/m85/src/parasite.cpp",
-  "symbol": "_$E150",
+  "symbol": "_$E144",
   "name": "static initializer/destructor _$E150"
  },
  {
@@ -63833,80 +63833,80 @@
  },
  {
   "rva": "0x205360",
-  "tu": "src/m85/src/partsys.cpp",
+  "tu": "src/ra2/PhoneEd.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
  {
   "rva": "0x205380",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x2053b0",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x2053d0",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x2053f0",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x205410",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x205430",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x205450",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x205490",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x2054c0",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x2054f0",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x205520",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x205530",
   "tu": "src/ra2/PhoneEd.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -64350,73 +64350,73 @@
  {
   "rva": "0x207f80",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E181",
+  "symbol": "_$E175",
   "name": "dynamic initializer of ?Events@PlanningTokenClass@@2V?$DynamicVectorClass@PAVEventClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x207fc0",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E178",
+  "symbol": "_$E172",
   "name": "atexit destructor of ?Events@PlanningTokenClass@@2V?$DynamicVectorClass@PAVEventClass@@@@A"
  },
  {
   "rva": "0x208020",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E187",
+  "symbol": "_$E181",
   "name": "dynamic initializer of ?QueuedNodes@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x208060",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E184",
+  "symbol": "_$E178",
   "name": "atexit destructor of ?QueuedNodes@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A"
  },
  {
   "rva": "0x2080c0",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E193",
+  "symbol": "_$E187",
   "name": "dynamic initializer of ?Technos@PlanningTokenClass@@2V?$DynamicVectorClass@PAVTechnoClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x208100",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E190",
+  "symbol": "_$E184",
   "name": "atexit destructor of ?Technos@PlanningTokenClass@@2V?$DynamicVectorClass@PAVTechnoClass@@@@A"
  },
  {
   "rva": "0x208160",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E199",
+  "symbol": "_$E193",
   "name": "dynamic initializer of ?Unknown1@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2081a0",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E196",
+  "symbol": "_$E190",
   "name": "atexit destructor of ?Unknown1@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A"
  },
  {
   "rva": "0x208200",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E204",
+  "symbol": "_$E198",
   "name": "dynamic initializer of ?DrawnNodes@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x208240",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E202",
+  "symbol": "_$E196",
   "name": "static initializer/destructor _$E202"
  },
  {
   "rva": "0x2082a0",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E209",
+  "symbol": "_$E203",
   "name": "dynamic initializer of ?Array@PlanningTokenClass@@2V?$DynamicVectorClass@PAVPlanningTokenClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2082e0",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "_$E207",
+  "symbol": "_$E201",
   "name": "static initializer/destructor _$E207"
  },
  {
@@ -66269,80 +66269,80 @@
  },
  {
   "rva": "0x213e40",
-  "tu": "src/m85/src/power.cpp",
+  "tu": "src/ra2/Power.CPP",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
   "rva": "0x213e60",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x213e90",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x213eb0",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x213ed0",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x213ef0",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x213f10",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x213f30",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x213f70",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x213fa0",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x213fd0",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x214000",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x214010",
   "tu": "src/ra2/Power.CPP",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -68479,19 +68479,19 @@
  {
   "rva": "0x22c920",
   "tu": "src/m85/src/radbeam.cpp",
-  "symbol": "_$E47",
+  "symbol": "_$E41",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x22c940",
   "tu": "src/m85/src/radbeam.cpp",
-  "symbol": "_$E93",
+  "symbol": "_$E87",
   "name": "static initializer/destructor _$E93"
  },
  {
   "rva": "0x22c980",
   "tu": "src/m85/src/radbeam.cpp",
-  "symbol": "_$E90",
+  "symbol": "_$E84",
   "name": "static initializer/destructor _$E90"
  },
  {
@@ -68779,7 +68779,7 @@
  {
   "rva": "0x22ddb0",
   "tu": "src/m85/src/radio.cpp",
-  "symbol": "_$E52",
+  "symbol": "_$E46",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
@@ -68983,19 +68983,19 @@
  {
   "rva": "0x22e7a0",
   "tu": "src/m85/src/radsite.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x22e7c0",
   "tu": "src/m85/src/radsite.cpp",
-  "symbol": "_$E136",
+  "symbol": "_$E130",
   "name": "static initializer/destructor _$E136"
  },
  {
   "rva": "0x22e800",
   "tu": "src/m85/src/radsite.cpp",
-  "symbol": "_$E134",
+  "symbol": "_$E128",
   "name": "static initializer/destructor _$E134"
  },
  {
@@ -69714,80 +69714,80 @@
  },
  {
   "rva": "0x232440",
-  "tu": "src/m85/src/ownertalk.cpp",
-  "symbol": "_$E10",
+  "tu": "src/ra2/Restate.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E46"
  },
  {
   "rva": "0x232460",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x232490",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x2324b0",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x2324d0",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x2324f0",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x232510",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x232530",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x232570",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x2325a0",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x2325d0",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x232600",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x232610",
   "tu": "src/ra2/Restate.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -69804,92 +69804,92 @@
  },
  {
   "rva": "0x2328a0",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2328d0",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2328f0",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x232910",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x232930",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x232950",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x232970",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2329b0",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2329e0",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x232a10",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x232a40",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x232a50",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x232a70",
-  "tu": "src/ra2/unnamed/TU_6328A0.cpp",
+  "tu": "src/m85/src/revent.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x232a90",
   "tu": "src/m85/src/revent.cpp",
-  "symbol": "_$E109",
+  "symbol": "_$E154",
   "name": "static initializer/destructor _$E115"
  },
  {
   "rva": "0x232ad0",
   "tu": "src/m85/src/revent.cpp",
-  "symbol": "_$E106",
+  "symbol": "_$E151",
   "name": "static initializer/destructor _$E112"
  },
  {
@@ -70363,7 +70363,7 @@
  {
   "rva": "0x234e90",
   "tu": "src/m85/src/rocket.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
@@ -70789,7 +70789,7 @@
  {
   "rva": "0x2374f0",
   "tu": "src/m85/src/rules.cpp",
-  "symbol": "_$E52",
+  "symbol": "_$E46",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
@@ -72384,20 +72384,20 @@
  },
  {
   "rva": "0x252520",
-  "tu": "src/m85/src/savever.cpp",
-  "symbol": "_$E9",
+  "tu": "src/m85/src/scenario.cpp",
+  "symbol": "_$E16",
   "name": "static initializer/destructor _$E12"
  },
  {
   "rva": "0x252540",
   "tu": "src/m85/src/scenario.cpp",
-  "symbol": "_$E290",
+  "symbol": "_$E293",
   "name": "static initializer/destructor _$E311"
  },
  {
   "rva": "0x252570",
   "tu": "src/m85/src/scenario.cpp",
-  "symbol": "_$E288",
+  "symbol": "_$E291",
   "name": "static initializer _$E309 (no relocations)"
  },
  {
@@ -72876,79 +72876,79 @@
  },
  {
   "rva": "0x25ada0",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x25adc0",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x25adf0",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x25ae10",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x25ae30",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x25ae50",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x25ae70",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x25ae90",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x25aed0",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x25af00",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x25af30",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x25af60",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x25af70",
-  "tu": "src/ra2/unnamed/TU_65ADC0.cpp",
+  "tu": "src/m85/src/score.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
@@ -73027,7 +73027,7 @@
  {
   "rva": "0x25e3c0",
   "tu": "src/m85/src/score.cpp",
-  "symbol": "_$E55",
+  "symbol": "_$E100",
   "name": "atexit destructor helper of the function-local static in ScoreClass::Animate_Cursor (empty: trivial destructor)"
  },
  {
@@ -73494,92 +73494,92 @@
  },
  {
   "rva": "0x260350",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
+  "tu": "src/m85/src/scroll.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x260370",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
+  "tu": "src/m85/src/scroll.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2603a0",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
+  "tu": "src/m85/src/scroll.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2603c0",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
+  "tu": "src/m85/src/scroll.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2603e0",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
+  "tu": "src/m85/src/scroll.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x260400",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
+  "tu": "src/m85/src/scroll.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x260420",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
+  "tu": "src/m85/src/scroll.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x260440",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
+  "tu": "src/m85/src/scroll.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x260480",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
-  "symbol": "_$E26",
+  "tu": "src/m85/src/scroll.cpp",
+  "symbol": "_$E141",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2604b0",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
-  "symbol": "_$E29",
+  "tu": "src/m85/src/scroll.cpp",
+  "symbol": "_$E144",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2604e0",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
-  "symbol": "_$E32",
+  "tu": "src/m85/src/scroll.cpp",
+  "symbol": "_$E147",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x260510",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
-  "symbol": "_$E35",
+  "tu": "src/m85/src/scroll.cpp",
+  "symbol": "_$E150",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x260520",
-  "tu": "src/ra2/unnamed/TU_660370.cpp",
-  "symbol": "_$E38",
+  "tu": "src/m85/src/scroll.cpp",
+  "symbol": "_$E153",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x260540",
   "tu": "src/m85/src/scroll.cpp",
-  "symbol": "_$E141",
+  "symbol": "_$E159",
   "name": "static initializer/destructor _$E162"
  },
  {
   "rva": "0x260570",
   "tu": "src/m85/src/scroll.cpp",
-  "symbol": "_$E138",
+  "symbol": "_$E156",
   "name": "static initializer/destructor _$E159"
  },
  {
@@ -73668,8 +73668,8 @@
  },
  {
   "rva": "0x261c60",
-  "tu": "src/m85/src/scroll.cpp",
-  "symbol": "_$E2",
+  "tu": "src/m85/src/sendfile.cpp",
+  "symbol": "_$E22",
   "name": "static initializer/destructor _$E2"
  },
  {
@@ -74724,7 +74724,7 @@
  },
  {
   "rva": "0x26a980",
-  "tu": "src/m85/src/shapebtn.cpp",
+  "tu": "src/ra2/SHAPEBTN.CPP",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -74899,7 +74899,7 @@
  {
   "rva": "0x26af60",
   "tu": "src/m85/src/ship.cpp",
-  "symbol": "_$E59",
+  "symbol": "_$E53",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
@@ -76056,80 +76056,80 @@
  },
  {
   "rva": "0x277d30",
-  "tu": "src/m85/src/smartdeform.cpp",
+  "tu": "src/ra2/Skirmish.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
  {
   "rva": "0x277d50",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x277d80",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x277da0",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x277dc0",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x277de0",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x277e00",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x277e20",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x277e60",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x277e90",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x277ec0",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x277ef0",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x277f00",
   "tu": "src/ra2/Skirmish.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -76200,7 +76200,7 @@
  },
  {
   "rva": "0x279df0",
-  "tu": "src/m85/src/smudge.cpp",
+  "tu": "src/ra2/SLIDER.CPP",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -76278,92 +76278,92 @@
  },
  {
   "rva": "0x27a480",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a4b0",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a4d0",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a4f0",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a510",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a530",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a550",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a590",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a5c0",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a5f0",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a620",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a630",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27a650",
-  "tu": "src/ra2/unnamed/TU_67A480.cpp",
+  "tu": "src/m85/src/smartdeform.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x27a670",
   "tu": "src/m85/src/smartdeform.cpp",
-  "symbol": "_$E194",
+  "symbol": "_$E230",
   "name": "dynamic initializer of UndoRecords"
  },
  {
   "rva": "0x27a6b0",
   "tu": "src/m85/src/smartdeform.cpp",
-  "symbol": "_$E192",
+  "symbol": "_$E228",
   "name": "atexit destructor of UndoRecords"
  },
  {
@@ -76890,7 +76890,7 @@
  },
  {
   "rva": "0x27e3e0",
-  "tu": "src/m85/src/smudtype.cpp",
+  "tu": "src/m85/src/sounddlg.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -76908,92 +76908,92 @@
  },
  {
   "rva": "0x27eba0",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ebd0",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ebf0",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ec10",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ec30",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ec50",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ec70",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ecb0",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ece0",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ed10",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ed40",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ed50",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x27ed70",
-  "tu": "src/ra2/unnamed/TU_67EBA0.cpp",
+  "tu": "src/m85/src/spawnmanager.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x27ed90",
   "tu": "src/m85/src/spawnmanager.cpp",
-  "symbol": "_$E113",
+  "symbol": "_$E149",
   "name": "static initializer/destructor _$E155"
  },
  {
   "rva": "0x27edd0",
   "tu": "src/m85/src/spawnmanager.cpp",
-  "symbol": "_$E111",
+  "symbol": "_$E147",
   "name": "static initializer/destructor _$E153"
  },
  {
@@ -77394,7 +77394,7 @@
  },
  {
   "rva": "0x281350",
-  "tu": "src/m85/src/spawnmanager.cpp",
+  "tu": "src/m85/src/srfcache.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E44"
  },
@@ -77449,8 +77449,8 @@
  {
   "rva": "0x282220",
   "tu": "src/m85/src/srfcache.cpp",
-  "symbol": "_$E21",
-  "name": "_$E21"
+  "symbol": "_$E24",
+  "name": "_$E24"
  },
  {
   "rva": "0x282230",
@@ -80454,92 +80454,92 @@
  },
  {
   "rva": "0x28e1d0",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e200",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e220",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e240",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e260",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e280",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e2a0",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e2e0",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e310",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e340",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e370",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e380",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x28e3a0",
-  "tu": "src/ra2/unnamed/TU_68E1D0.cpp",
+  "tu": "src/m85/src/stats.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x28e3c0",
   "tu": "src/m85/src/stats.cpp",
-  "symbol": "_$E72",
+  "symbol": "_$E114",
   "name": "static initializer/destructor _$E75"
  },
  {
   "rva": "0x28e3e0",
   "tu": "src/m85/src/stats.cpp",
-  "symbol": "_$E70",
+  "symbol": "_$E112",
   "name": "static initializer _$E73 (no relocations)"
  },
  {
@@ -80562,7 +80562,7 @@
  },
  {
   "rva": "0x28f820",
-  "tu": "src/m85/src/stats.cpp",
+  "tu": "src/m85/src/stbuffer.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
@@ -80892,7 +80892,7 @@
  },
  {
   "rva": "0x290810",
-  "tu": "src/m85/src/stbuffer.cpp",
+  "tu": "src/m85/src/subtitle.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -81108,86 +81108,86 @@
  },
  {
   "rva": "0x291a50",
-  "tu": "src/m85/src/subtitle.cpp",
+  "tu": "src/ra2/Super.CPP",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
  {
   "rva": "0x291a70",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x291aa0",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x291ac0",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x291ae0",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x291b00",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x291b20",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x291b40",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x291b80",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x291bb0",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x291be0",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x291c10",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x291c20",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
   "rva": "0x291c40",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E38",
+  "symbol": "_$E41",
   "name": "CellOffsets[9] dynamic initializer (bss 0xaa52a8, nine CellStruct offsets used by Place)"
  },
  {
@@ -84349,13 +84349,13 @@
  {
   "rva": "0x2a9b40",
   "tu": "src/m85/src/tagtype.cpp",
-  "symbol": "_$E61",
+  "symbol": "_$E55",
   "name": "dynamic initializer of ?TagTypes@@3V?$DynamicVectorClass@PAVTagTypeClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2a9b80",
   "tu": "src/m85/src/tagtype.cpp",
-  "symbol": "_$E59",
+  "symbol": "_$E53",
   "name": "atexit destructor of ?TagTypes@@3V?$DynamicVectorClass@PAVTagTypeClass@@@@A"
  },
  {
@@ -84889,7 +84889,7 @@
  {
   "rva": "0x2abe80",
   "tu": "src/m85/src/taskforc.cpp",
-  "symbol": "_$E59",
+  "symbol": "_$E53",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
@@ -88345,19 +88345,19 @@
  {
   "rva": "0x2d72a0",
   "tu": "src/m85/src/temporal.cpp",
-  "symbol": "_$E45",
+  "symbol": "_$E39",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x2d72c0",
   "tu": "src/m85/src/temporal.cpp",
-  "symbol": "_$E166",
+  "symbol": "_$E160",
   "name": "static initializer/destructor _$E127"
  },
  {
   "rva": "0x2d7300",
   "tu": "src/m85/src/temporal.cpp",
-  "symbol": "_$E164",
+  "symbol": "_$E158",
   "name": "static initializer/destructor _$E125"
  },
  {
@@ -89028,92 +89028,92 @@
  },
  {
   "rva": "0x2dae30",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2dae60",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2dae80",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2daea0",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2daec0",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2daee0",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2daf00",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2daf40",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2daf70",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2dafa0",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2dafd0",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2dafe0",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2db000",
-  "tu": "src/ra2/unnamed/TU_6DAE30.cpp",
+  "tu": "src/m85/src/tevent.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x2db020",
   "tu": "src/m85/src/tevent.cpp",
-  "symbol": "_$E41",
+  "symbol": "_$E77",
   "name": "static initializer/destructor _$E44"
  },
  {
   "rva": "0x2db060",
   "tu": "src/m85/src/tevent.cpp",
-  "symbol": "_$E39",
+  "symbol": "_$E75",
   "name": "static initializer/destructor _$E42"
  },
  {
@@ -89298,7 +89298,7 @@
  },
  {
   "rva": "0x2dc4e0",
-  "tu": "src/m85/src/tevent.cpp",
+  "tu": "src/ra2/TXTBUTTN.CPP",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E5"
  },
@@ -89683,19 +89683,19 @@
  {
   "rva": "0x2ddbc0",
   "tu": "src/m85/src/tiberium.cpp",
-  "symbol": "_$E46",
+  "symbol": "_$E40",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x2ddbe0",
   "tu": "src/m85/src/tiberium.cpp",
-  "symbol": "_$E143",
+  "symbol": "_$E137",
   "name": "static initializer/destructor _$E104"
  },
  {
   "rva": "0x2ddc20",
   "tu": "src/m85/src/tiberium.cpp",
-  "symbol": "_$E141",
+  "symbol": "_$E135",
   "name": "static initializer/destructor _$E102"
  },
  {
@@ -90037,7 +90037,7 @@
  {
   "rva": "0x2e0200",
   "tu": "src/m85/src/tmission.cpp",
-  "symbol": "_$E52",
+  "symbol": "_$E46",
   "name": "dynamic initializer of _RECT_NONE (TU-static, .bss 0xaa8670; identical body, placed by source order)"
  },
  {
@@ -90090,8 +90090,8 @@
  },
  {
   "rva": "0x2e0580",
-  "tu": "src/m85/src/tube.cpp",
-  "symbol": "_$E3",
+  "tu": "src/ra2/ToolTip.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E6"
  },
  {
@@ -90415,151 +90415,151 @@
  {
   "rva": "0x2e1830",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x2e1850",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E170",
+  "symbol": "_$E164",
   "name": "dynamic initializer of ?ObjectPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1890",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E168",
+  "symbol": "_$E162",
   "name": "atexit destructor of ?ObjectPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e18d0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E175",
+  "symbol": "_$E169",
   "name": "dynamic initializer of ?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1910",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E173",
+  "symbol": "_$E167",
   "name": "atexit destructor of ?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1950",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E180",
+  "symbol": "_$E174",
   "name": "dynamic initializer of ?TagPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1990",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E178",
+  "symbol": "_$E172",
   "name": "atexit destructor of ?TagPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e19d0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E185",
+  "symbol": "_$E179",
   "name": "dynamic initializer of ?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1a10",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E183",
+  "symbol": "_$E177",
   "name": "atexit destructor of ?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1a50",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E190",
+  "symbol": "_$E184",
   "name": "dynamic initializer of ?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1a90",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E188",
+  "symbol": "_$E182",
   "name": "atexit destructor of ?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1ad0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E195",
+  "symbol": "_$E189",
   "name": "dynamic initializer of ?FactoryPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1b10",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E193",
+  "symbol": "_$E187",
   "name": "atexit destructor of ?FactoryPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1b50",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E200",
+  "symbol": "_$E194",
   "name": "dynamic initializer of ?EventActionPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1b90",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E198",
+  "symbol": "_$E192",
   "name": "atexit destructor of ?EventActionPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1bd0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E205",
+  "symbol": "_$E199",
   "name": "dynamic initializer of ?WaypointPathPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1c10",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E203",
+  "symbol": "_$E197",
   "name": "atexit destructor of ?WaypointPathPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1c50",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E210",
+  "symbol": "_$E204",
   "name": "dynamic initializer of ?TeamPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1c90",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E208",
+  "symbol": "_$E202",
   "name": "atexit destructor of ?TeamPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1cd0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E215",
+  "symbol": "_$E209",
   "name": "dynamic initializer of ?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1d10",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E213",
+  "symbol": "_$E207",
   "name": "atexit destructor of ?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1d50",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E220",
+  "symbol": "_$E214",
   "name": "dynamic initializer of ?NeuronPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1d90",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E218",
+  "symbol": "_$E212",
   "name": "atexit destructor of ?NeuronPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
   "rva": "0x2e1dd0",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E225",
+  "symbol": "_$E219",
   "name": "dynamic initializer of ?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x2e1e10",
   "tu": "src/m85/src/tracker.cpp",
-  "symbol": "_$E223",
+  "symbol": "_$E217",
   "name": "atexit destructor of ?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A"
  },
  {
@@ -90649,7 +90649,7 @@
  {
   "rva": "0x2e24c0",
   "tu": "src/m85/src/trigger.cpp",
-  "symbol": "_$E47",
+  "symbol": "_$E41",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
@@ -91080,79 +91080,79 @@
  },
  {
   "rva": "0x2e42a0",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e42d0",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e42f0",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e4310",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e4330",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e4350",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e4370",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e43b0",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e43e0",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e4410",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e4440",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e4450",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2e4470",
-  "tu": "src/ra2/unnamed/TU_6E42A0.cpp",
+  "tu": "src/m85/src/tube.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
@@ -91590,50 +91590,50 @@
  },
  {
   "rva": "0x2e6ac0",
-  "tu": "src/m85/src/tunnel.cpp",
-  "symbol": "_$E2",
+  "tu": "src/m85/src/txtlabel2.cpp",
+  "symbol": "_$E3",
   "name": "static initializer/destructor _$E2"
  },
  {
   "rva": "0x2e6ae0",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E92",
+  "symbol": "_$E95",
   "name": "dynamic initializer of ?YellowColor1@@3VRGBClass@@A"
  },
  {
   "rva": "0x2e6b00",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E95",
+  "symbol": "_$E98",
   "name": "dynamic initializer of ?DarkRedColor1@@3VRGBClass@@A"
  },
  {
   "rva": "0x2e6b20",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E98",
+  "symbol": "_$E101",
   "name": "static initializer/destructor _$E101"
  },
  {
   "rva": "0x2e6b40",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E101",
+  "symbol": "_$E104",
   "name": "dynamic initializer of ?DarkRedColor2@@3VRGBClass@@A"
  },
  {
   "rva": "0x2e6b60",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E104",
+  "symbol": "_$E107",
   "name": "static initializer/destructor _$E107"
  },
  {
   "rva": "0x2e6b80",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E107",
+  "symbol": "_$E110",
   "name": "dynamic initializer of ?TooltipColorSide1@@3VRGBClass@@A"
  },
  {
   "rva": "0x2e6ba0",
   "tu": "src/m85/src/txtlabel2.cpp",
-  "symbol": "_$E110",
+  "symbol": "_$E113",
   "name": "static initializer/destructor _$E113"
  },
  {
@@ -92268,80 +92268,80 @@
  },
  {
   "rva": "0x2ea5e0",
-  "tu": "src/m85/src/strtable.cpp",
-  "symbol": "_$E9",
+  "tu": "src/ra2/UICmnds.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E51"
  },
  {
   "rva": "0x2ea600",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x2ea630",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x2ea650",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x2ea670",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x2ea690",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x2ea6b0",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x2ea6d0",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x2ea710",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x2ea740",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x2ea770",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x2ea7a0",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x2ea7b0",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -92778,79 +92778,79 @@
  },
  {
   "rva": "0x2ed880",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2ed8b0",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2ed8d0",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2ed8f0",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2ed910",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2ed930",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2ed950",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2ed990",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2ed9c0",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2ed9f0",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2eda20",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2eda30",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2eda50",
-  "tu": "src/ra2/unnamed/TU_6ED880.cpp",
+  "tu": "src/m85/src/strtable.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
@@ -94501,13 +94501,13 @@
  {
   "rva": "0x304340",
   "tu": "src/m85/src/vein.cpp",
-  "symbol": "_$E227",
+  "symbol": "_$E221",
   "name": "dynamic initializer of ?VeinholeMonsters@VeinholeMonsterClass@@2V?$DynamicVectorClass@PAVVeinholeMonsterClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x304380",
   "tu": "src/m85/src/vein.cpp",
-  "symbol": "_$E224",
+  "symbol": "_$E218",
   "name": "static initializer/destructor _$E185"
  },
  {
@@ -95371,13 +95371,13 @@
  {
   "rva": "0x30a210",
   "tu": "src/m85/src/vox.cpp",
-  "symbol": "_$E54",
+  "symbol": "_$E48",
   "name": "dynamic initializer of ?Voxs@@3V?$DynamicVectorClass@PAVVoxClass@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x30a250",
   "tu": "src/m85/src/vox.cpp",
-  "symbol": "_$E52",
+  "symbol": "_$E46",
   "name": "atexit destructor of ?Voxs@@3V?$DynamicVectorClass@PAVVoxClass@@@@A"
  },
  {
@@ -95874,128 +95874,128 @@
  },
  {
   "rva": "0x30c8a0",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30c8d0",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30c8f0",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30c910",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30c930",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30c950",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30c970",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30c9b0",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30c9e0",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30ca10",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30ca40",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30ca50",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x30ca70",
-  "tu": "src/ra2/unnamed/TU_70C8A0.cpp",
+  "tu": "src/m85/src/voxel.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x30ca90",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E37",
+  "symbol": "_$E52",
   "name": "static initializer _$E55 (no relocations)"
  },
  {
   "rva": "0x30caa0",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E40",
+  "symbol": "_$E55",
   "name": "static initializer _$E58 (no relocations)"
  },
  {
   "rva": "0x30cab0",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E43",
+  "symbol": "_$E58",
   "name": "dynamic initializer of ?ScreenSlopeQuaternions@@3PAVQuaternion@@A"
  },
  {
   "rva": "0x30cae0",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E46",
+  "symbol": "_$E61",
   "name": "dynamic initializer of ?SlopeQuaternions@@3PAVQuaternion@@A"
  },
  {
   "rva": "0x30cb10",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E49",
+  "symbol": "_$E64",
   "name": "static initializer _$E67 (no relocations)"
  },
  {
   "rva": "0x30cb20",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E52",
+  "symbol": "_$E67",
   "name": "static initializer _$E70 (no relocations)"
  },
  {
   "rva": "0x30cb30",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E55",
+  "symbol": "_$E70",
   "name": "static initializer _$E73 (no relocations)"
  },
  {
   "rva": "0x30cb40",
   "tu": "src/m85/src/voxel.cpp",
-  "symbol": "_$E58",
+  "symbol": "_$E73",
   "name": "static initializer _$E76 (no relocations)"
  },
  {
@@ -96078,7 +96078,7 @@
  },
  {
   "rva": "0x30dc00",
-  "tu": "src/m85/src/voxel.cpp",
+  "tu": "src/m85/src/voxlib.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -97550,13 +97550,13 @@
  {
   "rva": "0x319530",
   "tu": "src/m85/src/waypoint.cpp",
-  "symbol": "_$E50",
+  "symbol": "_$E44",
   "name": "static initializer/destructor _$E8"
  },
  {
   "rva": "0x319570",
   "tu": "src/m85/src/waypoint.cpp",
-  "symbol": "_$E48",
+  "symbol": "_$E42",
   "name": "static initializer/destructor _$E6"
  },
  {
@@ -98503,80 +98503,80 @@
  },
  {
   "rva": "0x31d040",
-  "tu": "src/m85/src/wdtconflict.cpp",
-  "symbol": "_$E41",
+  "tu": "src/ra2/WDTGameOptions.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
  {
   "rva": "0x31d060",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x31d090",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x31d0b0",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x31d0d0",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x31d0f0",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x31d110",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x31d130",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x31d170",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x31d1a0",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x31d1d0",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x31d200",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x31d210",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -99283,79 +99283,79 @@
  },
  {
   "rva": "0x320790",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x3207c0",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x3207e0",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x320800",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x320820",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x320840",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x320860",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x3208a0",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x3208d0",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x320900",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x320930",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x320940",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x320960",
-  "tu": "src/ra2/unnamed/TU_720790.cpp",
+  "tu": "src/m85/src/wdtnet.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
@@ -99529,80 +99529,80 @@
  },
  {
   "rva": "0x321b50",
-  "tu": "src/m85/src/wdtnet.cpp",
+  "tu": "src/ra2/WDTProps.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
  {
   "rva": "0x321b70",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x321ba0",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x321bc0",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x321be0",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x321c00",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x321c20",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x321c40",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x321c80",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x321cb0",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x321ce0",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x321d10",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x321d20",
   "tu": "src/ra2/WDTProps.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E38",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
@@ -100189,7 +100189,7 @@
  },
  {
   "rva": "0x325550",
-  "tu": "src/m85/src/wdtsel.cpp",
+  "tu": "src/m85/src/wdtterr.cpp",
   "symbol": "_$E8",
   "name": "static initializer/destructor _$E8"
  },
@@ -100639,79 +100639,79 @@
  },
  {
   "rva": "0x327870",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x3278a0",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x3278c0",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x3278e0",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x327900",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x327920",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x327940",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x327980",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x3279b0",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x3279e0",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x327a10",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x327a20",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x327a40",
-  "tu": "src/ra2/unnamed/TU_727870.cpp",
+  "tu": "src/m85/src/weapon.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
@@ -100825,8 +100825,8 @@
  },
  {
   "rva": "0x328cc0",
-  "tu": "src/m85/src/weapon.cpp",
-  "symbol": "_$E4",
+  "tu": "src/m85/src/wincomm.cpp",
+  "symbol": "_$E2",
   "name": "static initializer/destructor _$E7"
  },
  {
@@ -101089,8 +101089,8 @@
  },
  {
   "rva": "0x32add0",
-  "tu": "src/m85/src/wolpersonainformation.cpp",
-  "symbol": "_$E7",
+  "tu": "src/m85/src/winfix.cpp",
+  "symbol": "_$E3",
   "name": "static initializer/destructor _$E7"
  },
  {
@@ -104377,7 +104377,7 @@
  },
  {
   "rva": "0x355a40",
-  "tu": "src/m85/src/worlddom.cpp",
+  "tu": "src/m85/src/writepcx.cpp",
   "symbol": "_$E2",
   "name": "static initializer/destructor _$E2"
  },
@@ -104924,7 +104924,7 @@
  {
   "rva": "0x358100",
   "tu": "src/m85/src/wspudp.cpp",
-  "symbol": "_$E52",
+  "symbol": "_$E46",
   "name": "static initializer of RECT_NONE (rect.h: const Rect RECT_NONE(0, 0, 0, 0)) in wspudp.cpp"
  },
  {

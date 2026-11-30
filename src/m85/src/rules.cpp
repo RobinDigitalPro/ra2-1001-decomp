@@ -45,7 +45,7 @@
  *   RulesClass::Difficulty -- Fetch the various difficulty group settings.                    *
  *   RulesClass::Objects -- Fetch all the object characteristic values.                        *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_637320.cpp are this module's own
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_637320.cpp are this module's own
 #include "always.h"
 #include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_637320.cpp)
 #include "assert.h" // level-2: the tree's assert macro; ((void)0) under NDEBUG

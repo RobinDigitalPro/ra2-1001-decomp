@@ -15,9 +15,10 @@
 **	missile launchers): it makes the spawned aircraft or missiles, launches them at the target, takes them
 **	back and rebuilds the dead ones. TibSun has no such file; the code is the executable's from 0x006894A0.
 */
-#define RA2_GEO_DROP (GEO_SIZE_CELL_DIAGONAL | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_ANGLE_90 | GEO_LEVEL_LEPTON_H | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_BRIDGE_LEPTON_HEIGHT | GEO_CELL_NONE | GEO_COORD_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_67EBA0.cpp are this module's own
 #define INCLUDE_COM
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
+#include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy follows COORD_NONE (merge2)
 #include "always.h" // RA2: the includes this file needs
 #include "spawnmgr.h" // RA2: the includes this file needs
 #include "aircraft.h" // RA2: the includes this file needs

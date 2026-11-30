@@ -28,6 +28,7 @@
 #define GEO_CELL_NONE 0x800
 #define GEO_COORD_NONE 0x1000
 #define GEO_RECT_NONE 0x2000
+#define GEO_NONE_REDECL 0x4000 // level-2 1.001: RA2_GEO_DROP bit: no extern redeclaration of CELL_NONE / COORD_NONE after their definition (globals.h; merge3)
 #ifndef RA2_GEO_DROP
 #define RA2_GEO_DROP 0
 #endif
@@ -349,10 +350,10 @@ extern const int LEVEL_PIXEL_H_1;
 extern const int BRIDGE_LEPTON_HEIGHT;
 #endif
 
-
+#if !(RA2_GEO_DROP & GEO_NONE_REDECL) // level-2 1.001: a module whose geometry.h copy precedes this header sets the bit (1.001 has no empty initializers there)
 extern const Cell CELL_NONE;
 extern const Coord COORD_NONE;
-
+#endif
 
 extern char BuildNumber[64];
 extern char BuildDate[64];

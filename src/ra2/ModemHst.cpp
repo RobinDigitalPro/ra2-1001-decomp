@@ -16,9 +16,9 @@
 // Session.Scenarios otherwise come out in the wrong order); HouseTypeClass::Full_Name() and the
 // acknowledged flag in Send_Preview are needed for the original register allocation / block order.
 // Open: Dialog_Proc inlines one slider handler too many (Tech_Level_Changed; the original only
-// inlines Unit_Count_Changed), Init_Dialog has one register choice left, and Select_Multi_Map,
-// Select_Random_Map, Get_Message and Send_Game_Options differ only in register allocation /
-// scheduling.
+// inlines Unit_Count_Changed), Init_Dialog has one register choice left, and Select_Multi_Map, Select_Random_Map, Get_Message and Send_Game_Options differ only in register allocation / scheduling.
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x195a20; merge3)
 #include "GAMECONST.H"
 #include <windows.h>
 #include <commctrl.h>

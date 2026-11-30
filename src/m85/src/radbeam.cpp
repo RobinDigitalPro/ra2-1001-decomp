@@ -15,7 +15,7 @@
 **	source and a target for a number of frames, a pulse that runs along the line (type 1) or a swing that sweeps
 **	across it (type 2). TibSun has no such file; the code is the executable's from 0x006351B0.
 */
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_62C750.cpp are this module's own
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_62C750.cpp are this module's own
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
 #include "always.h" // RA2: the includes this file needs
 #include <math.h> // RA2: as above

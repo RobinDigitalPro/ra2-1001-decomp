@@ -40,7 +40,7 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 #define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
-
+#include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x328cc0; merge3)
 #include "wincomm.h"
 
 #include "dbgprint.h"

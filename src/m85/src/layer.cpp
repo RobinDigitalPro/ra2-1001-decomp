@@ -32,8 +32,10 @@
  *   LayerClass::Sorted_Add -- Adds object in sorted order to layer.                           *
  *   LayerClass::Submit -- Adds an object to a layer list.                                     *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_532910.cpp are this module's own
 #include "always.h"
+#include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_532910.cpp)
+#include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy follows COORD_NONE (merge2)
 
 #include "layer.h"
 

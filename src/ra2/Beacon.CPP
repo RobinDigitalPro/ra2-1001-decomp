@@ -10,9 +10,9 @@
 // GAMECONST block, 0x2d960 the initializer of BeaconManager with its atexit destructor 0x2d990,
 // then the BeaconClass and BeaconManagerClass methods in source order up to 0x2ef95. The 16-byte
 // zeroing initializer 0x2efa0 (.bss 0x836ce0) starts the next TU.
-//
-// BeaconManagerClass::Place / Delete / Set_Text use the nested mischa85 form (stored bool,
-// `if (Count) { ... }`, return inside the slot loop); this gives the 1.001 block layout (w45).
+// BeaconManagerClass::Place / Delete / Set_Text use the nested mischa85 form (stored bool, `if (Count) { ... }`, return inside the slot loop); this gives the 1.001 block layout (w45).
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x2d770; merge3)
 #include "GAMECONST.H"
 #include <windows.h>
 #include <mmsystem.h>

@@ -15,7 +15,7 @@
 **	flying object is filed under the region of its cell, so that the objects near a cell are found without
 **	walking the whole object list. TibSun has no such file; the code is the executable's from 0x004123E0.
 */
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_4123E0.cpp are this module's own
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_4123E0.cpp are this module's own
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
 #include "always.h" // RA2: the includes this file needs
 #include "dbgprint.h" // RA2: the includes this file needs

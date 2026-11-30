@@ -8,9 +8,9 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <wchar.h>
-
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
 // ---- local declarations (to be moved to headers by the integrator) ----
-
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, the 13th initializer, after the GAMECONST.H block (claim 0x8dc20; merge3)
 // VECTOR.H plus the two constructors this TU needs (GAME.EXE VectorClass<char *>::VectorClass
 // 0x4911c0, out of line; DynamicVectorClass constructor inlined). The integrator should add the
 // constructors to VECTOR.H and drop this copy; everything else is identical to VECTOR.H.

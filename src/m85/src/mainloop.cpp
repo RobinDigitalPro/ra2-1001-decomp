@@ -10,7 +10,7 @@
  * EA's GPLv3 Section 7 additional terms and supplemental warranty
  * disclaimers apply; see LICENSE.md.
  ******************************************************************************/
-#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of MainLoop.CPP are this module's own
+#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of MainLoop.CPP are this module's own // level-2 1.001: RECT_NONE kept: its copy is this module's first initializer (claim 0x13d430; merge3)
 #include "always.h"
 #include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were MainLoop.CPP)
 

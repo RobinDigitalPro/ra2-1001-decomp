@@ -2,9 +2,9 @@
 // Modem / null-modem game guest dialog (resource 0xf2): the joining player's view of the game
 // set-up, the chat line, the option packets of the host, sign-off, the start of the game and the
 // download of the map preview. Code range 0x592e10..0x595a1e; ModemHst.cpp follows at 0x595a20.
-// Class names come from RTTI where a vtable exists (NullModemClass, VersionClass, Straw,
-// BufferStraw, LZOStraw, RawFileClass, HouseTypeClass); all other class, method and variable
-// names are provisional (Westwood style).
+// Class names come from RTTI where a vtable exists (NullModemClass, VersionClass, Straw, BufferStraw, LZOStraw, RawFileClass, HouseTypeClass); all other class, method and variable names are provisional (Westwood style).
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x192c20; merge3)
 #include "GAMECONST.H"
 #include <windows.h>
 #include <string.h>

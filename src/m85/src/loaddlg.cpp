@@ -36,7 +36,7 @@
  *   LoadOptionsClass::Num_From_Ext -- clears the list box & GameNum arrays                    *
  *   LoadOptionsClass::Compare -- for qsort                                                    *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of LoadDlg.CPP are this module's own
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of LoadDlg.CPP are this module's own // level-2 1.001: RECT_NONE kept: its copy is this module's first initializer (claim 0x1390d0; merge3)
 #include "always.h"
 #include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were LoadDlg.CPP)
 

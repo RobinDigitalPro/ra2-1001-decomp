@@ -38,9 +38,11 @@
  *   TEventClass::Reset -- Reset the trigger for a subsequent "spring".                        *
  *   TEventClass::operator () -- Action operator to see if event is satisfied.                 *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_6DAE30.cpp are this module's own
 #define INCLUDE_COM
 #include "always.h"
+#include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_6DAE30.cpp)
+#include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy follows COORD_NONE (merge2)
 
 #include "tevent.h"
 

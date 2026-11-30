@@ -13,7 +13,7 @@
 // block at 0x27a480 starts the next TU. SliderClass's scalar deleting destructor (0x538d20) and
 // its inline Thumb_Pixels (0x538cc0) were emitted as COMDATs by an earlier TU (the list box).
 #include "RECT.H"
-
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x279df0; merge3)
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 

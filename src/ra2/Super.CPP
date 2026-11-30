@@ -1,7 +1,7 @@
 // C:\RA2\Super.CPP (level-2 reconstruction of GAME.EXE 1.001)
-// Contents: SuperClass, the superweapon instance owned by a house (RTTI .?AVSuperClass@@, primary
-// vtable 0x7970b8, base AbstractClass). Kind_Of/What_Am_I return 0x39, Size_Of is 0x68.
-// Method, member and variable names are provisional unless a debug string names them.
+// Contents: SuperClass, the superweapon instance owned by a house (RTTI .?AVSuperClass@@, primary vtable 0x7970b8, base AbstractClass). Kind_Of/What_Am_I return 0x39, Size_Of is 0x68. Method, member and variable names are provisional unless a debug string names them.
+#include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x291a50; merge3)
 #include "GAMECONST.H"
 #include "ABSTRACT.H"
 #include "ABSTYPE.H"
