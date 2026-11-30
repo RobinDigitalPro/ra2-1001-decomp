@@ -957,8 +957,12 @@ bool XSurface::Fill_Rect_Trans(Rect const & rect, RGBClass const & color, unsign
 /// <returns>bool; Was the ellipse drawn?</returns>
 bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, int color)
 {
-	// level-2: adopted from meastes src/xsurface.cpp @4ced910 (lane O158 body, verbatim): the 1.001 size 1478 and frame 0x38,
-	// 7 of 7 calls; behaviour equal to 1.001 in 1024 emulated cases (agent mst10, eq1 emu.py mixed + boundary).
+	// level-2: adopted from meastes_redalert2-decomp src/xsurface.cpp @9e9e9f5 (lane O170 body, verbatim): 1.001 size 1478,
+	// frame 0x38, 7 of 7 calls, 2 bytes by position from 1.001 (loop 1's plot-4 load order; agent ell2, 2026-11-30).
+	// level-2 1.001: STEERING (kind 1, all real code) chosen by meastes' searches, not by binary evidence: every clip test reads
+	// the corner through TRect's TopLeft property (so Height is named before Y and each Y + Height sum takes 1.001's order);
+	// both arcs are loops entered at their step (goto), plots 1 and 4 of loop 1 use Point2D's operator+, and part 2's
+	// statement order (product, pt.Y, xterm, pt.X, yterm, steep_decision) is a permutation-search result.
 	int pitch = Stride() >> 1;
 	Point2D pt;
 
@@ -966,19 +970,23 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	 * Plot the bottom and top points of the ellipse if they are visible.
 	 */
 	int bottom = point.Y + rady;
-	if (cliprect.Is_Point_Within(Point2D(point.X, bottom))) {
+	if (point.X >= cliprect.TopLeft.X && point.X < cliprect.TopLeft.X + cliprect.Width && bottom >= cliprect.TopLeft.Y && bottom < cliprect.TopLeft.Y + cliprect.Height) {
 		pt.X = point.X;
 		pt.Y = bottom;
 		Put_Pixel(pt, color);
 	}
 
 	int top = point.Y - rady;
-	if (cliprect.Is_Point_Within(Point2D(point.X, top))) {
+	if (point.X >= cliprect.TopLeft.X && point.X < cliprect.TopLeft.X + cliprect.Width && top >= cliprect.TopLeft.Y && top < cliprect.TopLeft.Y + cliprect.Height) {
 		pt.X = point.X;
 		pt.Y = top;
 		Put_Pixel(pt, color);
 	}
 
+	/*
+	 * Set up the decision variables for the flat (low slope) arcs of the
+	 * ellipse that extend away from the vertical extreme points.
+	 */
 	int radx_squared = radx * radx;
 	int rady_squared = rady * rady;
 	int product = rady * radx_squared;
@@ -995,7 +1003,32 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	short * top_right = &buffer[pitch * top + point.X + x];
 	short * bottom_left = &buffer[pitch * bottom - x + point.X];
 
-	while (true) {
+	/*
+	 * Step to the next point before plotting it: the extreme points are
+	 * already drawn, so the loop is entered at the step.
+	 */
+	Point2D pixel;
+	goto flat_step;
+	do {
+		pixel = point + Point2D(x, pt.Y);
+		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+			*bottom_right = color;
+		}
+		pixel.X = point.X - x;
+		pixel.Y = point.Y - pt.Y;
+		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+			*top_left = color;
+		}
+		pixel.X = point.X + x;
+		pixel.Y = point.Y - pt.Y;
+		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+			*top_right = color;
+		}
+		pixel = point + Point2D(-x, pt.Y);
+		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+			*bottom_left = color;
+		}
+	flat_step:
 		decision += rady_squared + xterm;
 		if (decision >= 0) {
 			yterm -= 2 * radx_squared;
@@ -1015,101 +1048,81 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 		top_left--;
 		top_right++;
 		bottom_left--;
+	} while (xterm < yterm);
 
-		if (xterm >= yterm) {
-			break;
-		}
-		int ypos = pt.Y + point.Y;
-		if (cliprect.Is_Point_Within(Point2D(point.X + x, ypos))) {
-			*bottom_right = color;
-		}
-		ypos = point.Y - pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(point.X - x, ypos))) {
-			*top_left = color;
-		}
-		ypos = point.Y - pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(point.X + x, ypos))) {
-			*top_right = color;
-		}
-		ypos = point.Y + pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(point.X - x, ypos))) {
-			*bottom_left = color;
-		}
-	}
-
+	/*
+	 * Plot the right and left points of the ellipse if they are visible.
+	 */
 	int xright = point.X + radx;
-	if (cliprect.Is_Point_Within(Point2D(xright, point.Y))) {
-		pt.X = xright;
-		pt.Y = point.Y;
-		Put_Pixel(pt, color);
+	if (xright >= cliprect.TopLeft.X && xright < cliprect.TopLeft.X + cliprect.Width && point.Y >= cliprect.TopLeft.Y && point.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		Put_Pixel(Point2D(xright, point.Y), color);
 	}
 
 	int xleft = point.X - radx;
-	if (cliprect.Is_Point_Within(Point2D(xleft, point.Y))) {
-		pt.X = xleft;
-		pt.Y = point.Y;
-		Put_Pixel(pt, color);
+	if (xleft >= cliprect.TopLeft.X && xleft < cliprect.TopLeft.X + cliprect.Width && point.Y >= cliprect.TopLeft.Y && point.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		Put_Pixel(Point2D(xleft, point.Y), color);
 	}
 
-	rady_squared = rady * rady;
-	radx_squared = radx * radx;
-	pt.Y = 0;
-	yterm = 0;
+	/*
+	 * Set up the decision variables for the steep (high slope) arcs of the
+	 * ellipse that extend away from the horizontal extreme points.
+	 */
 	product = radx * rady_squared;
+	pt.Y = 0;
 	xterm = 2 * product;
 	pt.X = radx;
+	yterm = 0;
 	int steep_decision = rady_squared / 4 - product;
 
 	int bottom_offset = pitch * (point.Y + pt.Y);
-	int top_offset = pitch * (point.Y - pt.Y);
 	bottom_right = &buffer[bottom_offset + point.X + pt.X];
-	top_right = &buffer[top_offset + point.X + pt.X];
+	int top_offset = pitch * (point.Y - pt.Y);
 	top_left = &buffer[top_offset - pt.X + point.X];
+	top_right = &buffer[top_offset + point.X + pt.X];
 	bottom_left = &buffer[bottom_offset - pt.X + point.X];
 
-	while (true) {
+	x = radx;
+	goto steep_step;
+	do {
+		pixel.X = point.X + x;
+		pixel.Y = pt.Y + point.Y;
+		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+			*bottom_right = color;
+		}
+		pixel.X = point.X - x;
+		pixel.Y = point.Y - pt.Y;
+		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+			*top_left = color;
+		}
+		pixel.X = point.X + x;
+		pixel.Y = point.Y - pt.Y;
+		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+			*top_right = color;
+		}
+		pixel.X = point.X - x;
+		pixel.Y = point.Y + pt.Y;
+		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+			*bottom_left = color;
+		}
+	steep_step:
 		steep_decision += radx_squared + yterm;
-		// level-2 1.001: STEERING the row step is written into both arms (diagonal pitch -+ 1 in the decision arm, pitch in the
-		// else arm). 1.001 has the one-pixel steps in the arm and the row step after the join; that text gives pitch ebp here
-		// (isd 356 -> 420, size +16). Statement order of the arm found by meastes' random draws (search, not evidence).
 		if (steep_decision >= 0) {
-			bottom_right += pitch - 1;
-			top_left -= pitch - 1;
-			xleft++;
-			xright--;
-			bottom_left += pitch + 1;
-			top_right -= pitch + 1;
 			xterm -= 2 * rady_squared;
 			steep_decision -= xterm;
-		} else {
-			bottom_right += pitch;
-			top_left -= pitch;
-			top_right -= pitch;
-			bottom_left += pitch;
+			bottom_right--;
+			x--;
+			top_left++;
+			top_right--;
+			bottom_left++;
 		}
 		yterm += 2 * radx_squared;
 		pt.Y++;
 
-		if (yterm > xterm) {
-			break;
-		}
-		int ypos = pt.Y + point.Y;
-		if (cliprect.Is_Point_Within(Point2D(xright, ypos))) {
-			*bottom_right = color;
-		}
-		ypos = point.Y - pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(xleft, ypos))) {
-			*top_left = color;
-		}
-		ypos = point.Y - pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(xright, ypos))) {
-			*top_right = color;
-		}
-		ypos = point.Y + pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(xleft, ypos))) {
-			*bottom_left = color;
-		}
-	}
+		bottom_right += pitch;
+		top_left -= pitch;
+		top_right -= pitch;
+		bottom_left += pitch;
+	} while (yterm <= xterm);
 
 	return(Unlock());
 }
