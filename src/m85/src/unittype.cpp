@@ -44,9 +44,11 @@
  *   UnitTypeClass::operator delete -- Return a unit type class object back to the pool.       *
  *   UnitTypeClass::operator new -- Allocates an object from the unit type class heap.         *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_6FEFF0.cpp are this module's own
 #define INCLUDE_COM
 #include "always.h"
+#include "geozero.h" // level-2 1.001: MERGED module start: the zero rectangle comes first
+#include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_6FEFF0.cpp)
 
 #include <stdio.h> // level-2 1.001: sprintf for the numbered keys
 

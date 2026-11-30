@@ -10,7 +10,7 @@
  * EA's GPLv3 Section 7 additional terms and supplemental warranty
  * disclaimers apply; see LICENSE.md.
  ******************************************************************************/
-#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_4F8420.cpp are this module's own
 /* $Header: /CounterStrike/HDATA.CPP 1     3/03/97 10:24a Joe_bostic $ */
 /***********************************************************************************************
  ***              C O N F I D E N T I A L  ---  W E S T W O O D  S T U D I O S               ***
@@ -41,6 +41,8 @@
 #define RA2_HOUSTYPE_NOINIT_NAME // level-2 1.001: this TU sees CountryName's NoInit constructor (houstype.h per-TU form)
 #define INCLUDE_COM
 #include "always.h"
+#include "geozero.h" // level-2 1.001: MERGED module start: the zero rectangle comes first
+#include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_4F8420.cpp)
 
 #include "houstype.h"
 

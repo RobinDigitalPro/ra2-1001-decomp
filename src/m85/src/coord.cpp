@@ -44,8 +44,9 @@
  *   Fixed_To_Cardinal -- Converts a fixed point number into a cardinal number.                *
  *   Normal_Move_Point -- Moves point with tilt compensation.                                  *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_491210.cpp are this module's own
 #include "always.h"
+#include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_491210.cpp)
 
 #include "coord.h"
 

@@ -5,6 +5,7 @@
 // Adapted from gibbo101/ra2-decomp src/_astar2.cpp (commit in W/analysis/references_gpl_20261118/provenance.json)
 
 #include "always.h"
+#include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_40B280.cpp)
 #include <windows.h>
 #include "bomblist.h"
 

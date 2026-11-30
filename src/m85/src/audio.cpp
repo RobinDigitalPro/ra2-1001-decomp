@@ -3,6 +3,7 @@
 // Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
 // Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
 #include "always.h"
+#include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_406900.cpp)
 #include "mixfile.h"
 #include "ccfile.h"
 #include "auddev.h"

@@ -1,3 +1,42 @@
+/*******************************************************************************
+ *                                O P E N  T S
+ *******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright 2025 Electronic Arts Inc.
+ * Copyright 2026 OpenTS contributors
+ *
+ * Contains material derived from Electronic Arts source code.
+ * Modified by OpenTS contributors, 2026.
+ * EA's GPLv3 Section 7 additional terms and supplemental warranty
+ * disclaimers apply; see LICENSE.md.
+ ******************************************************************************/
+
+/***********************************************************************************************
+ ***              C O N F I D E N T I A L  ---  W E S T W O O D  S T U D I O S               ***
+ ***********************************************************************************************
+ *                                                                                             *
+ *                 Project Name : Command & Conquer                                            *
+ *                                                                                             *
+ *                     $Archive:: /Commando/Library/PKPIPE.CPP                                $*
+ *                                                                                             *
+ *                      $Author:: Greg_h                                                      $*
+ *                                                                                             *
+ *                     $Modtime:: 7/22/97 11:37a                                              $*
+ *                                                                                             *
+ *                    $Revision:: 1                                                           $*
+ *                                                                                             *
+ *---------------------------------------------------------------------------------------------*
+ * Functions:                                                                                  *
+ *   PKPipe::Encrypted_Key_Length -- Fetch the encrypted key length.                           *
+ *   PKPipe::Key -- Submit a key to enable processing of data flow.                            *
+ *   PKPipe::PKPipe -- Constructor for the public key pipe object.                             *
+ *   PKPipe::Plain_Key_Length -- Returns the number of bytes to encrypt key.                   *
+ *   PKPipe::Put -- Submit data to the pipe for processing.                                    *
+ *   PKPipe::Put_To -- Chains one pipe to another.                                             *
+ * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+
+// level-2 1.001: MERGED split module PKPIPE (0x207670..0x20794f): PKPipe::Put 0x207780 moved here verbatim from
+// src/m85/src/pkpipe.cpp (OpenTS, GPL-3.0-or-later; its header above), which is removed.
 // file name inferred from class name; not proven by a C:\RA2 string
 // PKPIPE.CPP (level-2 reconstruction of GAME.EXE 1.001)
 // Public-key encryption pipe: the first data through the pipe is a random Blowfish key that is
@@ -88,6 +127,8 @@ public:
 
 class PKPipe : public Pipe {
 public:
+    typedef Pipe BASECLASS;   // level-2 1.001: m85 pkpipe.h names (Put moved from m85 pkpipe.cpp)
+    enum { MAX_KEY_BLOCK_SIZE = 256 };
     typedef enum CryptControl { ENCRYPT, DECRYPT } CryptControl;
     PKPipe(CryptControl control, RandomStraw & rnd);
     virtual void Put_To(Pipe * pipe);
@@ -159,7 +200,99 @@ void PKPipe::Key(PKey * key)
     }
 }
 
+// 0x607780 (level-2 1.001: moved from src/m85/src/pkpipe.cpp)
+/***********************************************************************************************
+ * PKPipe::Put -- Submit data to the pipe for processing.                                      *
+ *                                                                                             *
+ *    This routine (if processing as been enabled by a previous key submission) will           *
+ *    encrypt or decrypt the data stream that passes through it. When encrypting, the data     *
+ *    stream will increase in size by about 10% (bit it varies according to the key used).     *
+ *                                                                                             *
+ * INPUT:   source   -- Pointer to the data to be submitted to the pipe stream.                *
+ *                                                                                             *
+ *          length   -- The number of bytes submitted.                                         *
+ *                                                                                             *
+ * OUTPUT:  Returns with the actual number of byte output at the final end of the pipe.        *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   07/07/1996 JLB : Created.                                                                 *
+ *=============================================================================================*/
+int PKPipe::Put(void const * source, int length)
+{
+	/*
+	**	If the parameter seem illegal, then pass the pipe request to the
+	**	next pipe in the chain and let them deal with it.
+	*/
+	if (source == NULL || length < 1 || CipherKey == NULL) {
+		return(BASECLASS::Put(source, length));
+	}
 
+	int total = 0;
+
+	/*
+	**	Perform a special process if the this is the first part of the data flow. The special
+	**	key must be processed first. After this initial key processing, the rest of the data flow
+	**	is processed by the blowfish pipe and ignored by the PKPipe.
+	*/
+	if (IsGettingKey) {
+
+		/*
+		**	When encrypting, first make the key block and then pass the data through the
+		**	normal blowfish processor.
+		*/
+		if (Control == ENCRYPT) {
+
+			/*
+			**	Generate the largest blowfish key possible.
+			*/
+			char buffer[MAX_KEY_BLOCK_SIZE];
+			memset(buffer, '\0', sizeof(buffer));
+			Rand.Get(buffer, BLOWFISH_KEY_SIZE);
+
+			/*
+			**	Encrypt the blowfish key (along with any necessary pad bytes).
+			*/
+			int didput = CipherKey->Encrypt(buffer, Plain_Key_Length(), Buffer);
+			total += BASECLASS::Put(Buffer, didput);
+			BF.Key(buffer, BLOWFISH_KEY_SIZE);
+
+			IsGettingKey = false;
+
+		} else {
+
+			/*
+			**	First try to accumulate a full key.
+			*/
+			int toget = (BytesLeft < length) ? BytesLeft : length;
+			memmove(&Buffer[Counter-BytesLeft], source, toget);
+			length -= toget;
+			BytesLeft -= toget;
+			source = (char *)source + toget;
+
+			/*
+			**	If a full key has been accumulated, then decrypt it and feed the
+			**	key to the blowfish engine.
+			*/
+			if (BytesLeft == 0) {
+				char buffer[MAX_KEY_BLOCK_SIZE];
+				CipherKey->Decrypt(Buffer, Counter, buffer);
+				BF.Key(buffer, BLOWFISH_KEY_SIZE);
+
+				IsGettingKey = false;
+			}
+		}
+	}
+
+	/*
+	**	If there are any remaining bytes to pipe through, then
+	**	pipe them through now -- they will be processed by the
+	**	blowfish engine.
+	*/
+	total += BASECLASS::Put(source, length);
+	return(total);
+}
 
 // 0x6078f0
 int PKPipe::Encrypted_Key_Length() const

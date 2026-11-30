@@ -7,9 +7,10 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
-#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #define INCLUDE_COM
-#include "always.h"
+#include "always.h" // level-2 1.001: MERGED module SuperWeaponTypeClass (0x294420..): its geometry-constant initializers (were TU_694440)
+#include "geoconst1.h"
 
 #include "suprtype.h"
 
@@ -20,6 +21,7 @@
 #include "cell.h"
 #include "findmake.h"
 #include "globals.h"
+#include "geoconst2.h"
 #include "mixfile.h"
 #include "mouse.h"
 #include "noinit.h"

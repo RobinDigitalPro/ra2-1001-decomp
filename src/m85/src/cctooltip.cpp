@@ -7,8 +7,10 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
-#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_46D9F0.cpp are this module's own
 #include "always.h"
+#include "geozero.h" // level-2 1.001: MERGED module start: the zero rectangle comes first
+#include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_46D9F0.cpp)
 
 #include "cctooltip.h"
 

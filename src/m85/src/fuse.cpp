@@ -36,6 +36,7 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "always.h"
+#include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_4CE800.cpp)
 
 #include "fuse.h"
 

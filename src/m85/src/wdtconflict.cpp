@@ -8,6 +8,8 @@
  ******************************************************************************/
 
 #include "always.h"
+#include "geozero.h" // level-2 1.001: MERGED module start: the zero rectangle comes first
+#include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_71BCE0.cpp)
 
 #include "data.h"
 #include "language\language.h"

@@ -3,6 +3,7 @@
 // Copyright 2025 Electronic Arts Inc.
 // Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
 #include "always.h" // RA2: the includes this file needs
+#include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_403CE0.cpp)
 #include "coord.h" // RA2: the includes this file needs
 #include <stddef.h> // RA2: the includes this file needs
 #include <string.h> // RA2: the includes this file needs

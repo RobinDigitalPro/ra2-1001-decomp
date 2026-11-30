@@ -41,9 +41,11 @@
  *   Save_MPlayer_Values -- Saves multiplayer-specific values                                  *
  *   Save_Misc_Values -- saves miscellaneous variables                                         *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_64BB10.cpp are this module's own
 #define INCLUDE_COM
 #include "always.h"
+#include "geozero.h" // level-2 1.001: MERGED module start: the zero rectangle comes first
+#include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_64BB10.cpp)
 #include "assert.h" // level-2: the tree's assert macro; ((void)0) under NDEBUG
 
 #include "saveload.h"

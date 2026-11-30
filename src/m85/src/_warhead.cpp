@@ -10,8 +10,9 @@
  * EA's GPLv3 Section 7 additional terms and supplemental warranty
  * disclaimers apply; see LICENSE.md.
  ******************************************************************************/
-#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_40F0A0.cpp are this module's own
 #include "always.h"
+#include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_40F0A0.cpp)
 
 #include "_warhead.h"
 

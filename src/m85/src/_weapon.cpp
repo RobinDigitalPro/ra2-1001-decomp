@@ -5,6 +5,7 @@
 // level-2 1.001: Weapons 0x821ed0 (initializer 0xf8f0, atexit destructor 0xf930); the GAMECONST block of this unit is claimed by src/ra2/unnamed/TU_40F720.cpp
 
 #include "always.h"
+#include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_40F720.cpp)
 #include "vector.h"
 #include "_weapon.h"
 
