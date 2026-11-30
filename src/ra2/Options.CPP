@@ -61,10 +61,10 @@ public:
     virtual bool Is_Open() const = 0;
     virtual int Open(char const * filename, int rights = 1) = 0;
     virtual int Open(int rights = 1) = 0;
-    virtual long Read(void * buffer, long size) = 0;
-    virtual long Seek(long pos, int dir = 1) = 0;
-    virtual long Size() = 0;
-    virtual long Write(void const * buffer, long size) = 0;
+    virtual int Read(void * buffer, int size) = 0;
+    virtual int Seek(int pos, int dir = 1) = 0;
+    virtual int Size() = 0;
+    virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
     virtual unsigned long Get_Date_Time() = 0;
     virtual bool Set_Date_Time(unsigned long datetime) = 0;
@@ -83,10 +83,10 @@ public:
     virtual bool Is_Open() const;
     virtual int Open(char const * filename, int rights = 1);
     virtual int Open(int rights = 1);
-    virtual long Read(void * buffer, long size);
-    virtual long Seek(long pos, int dir = 1);
-    virtual long Size();
-    virtual long Write(void const * buffer, long size);
+    virtual int Read(void * buffer, int size);
+    virtual int Seek(int pos, int dir = 1);
+    virtual int Size();
+    virtual int Write(void const * buffer, int size);
     virtual void Close();
     virtual unsigned long Get_Date_Time();
     virtual bool Set_Date_Time(unsigned long datetime);
@@ -397,11 +397,11 @@ extern bool MovieStretchAllowed;                // 0x83b306 (meaning provisional
 wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);  // 0x6eeb60
 
 // Dialog support (see Restate.cpp and GameDlg.CPP).
-HWND Create_Dialog(int resource_id, DLGPROC proc, LPARAM param);            // 0x5f72d0
-void Show_Dialog(HWND dialog);          // 0x5f7480
-void End_Dialog(HWND dialog);           // 0x5f73a0
-bool Dialog_Abort_Check();              // 0x5f7d70, pumps messages, true when the dialog must close
-BOOL Standard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);  // 0x5f77c0
+namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
+namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
+namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
+namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
+namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs outside a game (meaning unknown)
 extern bool GameInProgress;             // 0xa285a8, true while a game is in progress (GameDlg.CPP: Flag_A285A8)
 
@@ -838,7 +838,7 @@ static int LastCategory = -1;                   // 0x7d257c
 
 static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) return result;
 
     int * retval = (int *)GetWindowLongA(dialog, DWL_USER);
@@ -1050,19 +1050,19 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 bool OptionsClass::Keyboard_Options()
 {
     int result = -1;
-    HWND dialog = Create_Dialog(IDD_KEYBOARD, Keyboard_Dialog_Proc, 0);
+    HWND dialog = OwnerDraw::Begin_Dialog(IDD_KEYBOARD, Keyboard_Dialog_Proc, 0);
     if (dialog != NULL) {
         SetWindowLongA(dialog, DWL_USER, (LONG)&result);
-        Show_Dialog(dialog);
+        OwnerDraw::Display_Dialog(dialog);
         while (result < 0) {
-            if (Dialog_Abort_Check() == true) {
+            if (OwnerDraw::Dialog_Message_Handler() == true) {
                 result = 2;
             }
             if (!GameInProgress) {
                 Call_Back_5168E0(false);
             }
         }
-        End_Dialog(dialog);
+        OwnerDraw::End_Dialog(dialog);
     }
     return true;
 }

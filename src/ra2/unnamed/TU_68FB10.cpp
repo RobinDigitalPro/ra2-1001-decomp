@@ -139,7 +139,7 @@ extern HouseClass ** ScoreHouseList;       // 0xa1a5cc
 extern int ScoreHouseCount;                // 0xa1a5d8
 extern AudioController ScoreAudio;         // 0xaa51a8
 extern int ScoreAudioInitialized;          // 0xaa51dc
-int __fastcall Standard_Dialog_Proc(HWND, UINT, WPARAM, LPARAM);
+namespace OwnerDraw { int __fastcall Default_Dialog_Proc(HWND, UINT, WPARAM, LPARAM); }
 wchar_t const * __fastcall Fetch_String(char const *, char **, char const *, int);
 class VocClass {
 public:
@@ -160,7 +160,7 @@ inline void __fastcall STL_Score_Set_Number(HWND dialog, int id, int value)
 // the second time conversion in the initialization message.
 int __stdcall STL_Score_Dialog_Proc(HWND window, UINT message, UINT wparam, LONG lparam)
 {
-    int handled = Standard_Dialog_Proc(window, message, wparam, lparam);
+    int handled = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
     if (handled) return handled;
 
     int * done = (int *)GetWindowLongA(window, DWL_USER);

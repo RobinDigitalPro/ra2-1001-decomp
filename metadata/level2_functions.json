@@ -9147,25 +9147,25 @@
  {
   "rva": "0x2f730",
   "tu": "src/ra2/unnamed/BFIOFILE.CPP",
-  "symbol": "?Write@BufferIOFileClass@@UAEJPBXJ@Z",
+  "symbol": "?Write@BufferIOFileClass@@UAEHPBXH@Z",
   "name": "BufferIOFileClass::Write (slot 12)"
  },
  {
   "rva": "0x2f980",
   "tu": "src/ra2/unnamed/BFIOFILE.CPP",
-  "symbol": "?Read@BufferIOFileClass@@UAEJPAXJ@Z",
+  "symbol": "?Read@BufferIOFileClass@@UAEHPAXH@Z",
   "name": "BufferIOFileClass::Read (slot 9)"
  },
  {
   "rva": "0x2fb90",
   "tu": "src/ra2/unnamed/BFIOFILE.CPP",
-  "symbol": "?Seek@BufferIOFileClass@@UAEJJH@Z",
+  "symbol": "?Seek@BufferIOFileClass@@UAEHHH@Z",
   "name": "BufferIOFileClass::Seek (slot 10)"
  },
  {
   "rva": "0x2fc80",
   "tu": "src/ra2/unnamed/BFIOFILE.CPP",
-  "symbol": "?Size@BufferIOFileClass@@UAEJXZ",
+  "symbol": "?Size@BufferIOFileClass@@UAEHXZ",
   "name": "BufferIOFileClass::Size (slot 11)"
  },
  {

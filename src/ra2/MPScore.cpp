@@ -21,7 +21,7 @@ wchar_t const * Fetch_String(char const * label, char ** extra, char const * fil
 void Debug_Printf(char const * format, ...);        // 0x4068f0 (empty in this build)
 
 // Dialog support (see also Restate.cpp).
-BOOL Standard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);  // 0x5f77c0
+namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 int Do_Modal_Dialog(int resource_id, DLGPROC proc, LPARAM param);   // 0x5e2e40
 void Get_Child_Rect(HWND window, RECT * rect);                       // 0x72a250
 void Adjust_Rect(RectangleStruct & rect, int dx, int dy);            // 0x6e6c10: X+=dx, Y+=dy, W-=2dx, H-=2dy
@@ -338,7 +338,7 @@ int __cdecl Score_Compare(void const * a, void const * b)
 // 0x5a7a20; the original __LINE__ values are 280, 282, 286 and 288.
 BOOL CALLBACK MPScore_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) return result;
 
     int * retval = (int *)GetWindowLongA(dialog, DWL_USER);

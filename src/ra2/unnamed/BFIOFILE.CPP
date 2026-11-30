@@ -28,10 +28,10 @@ public:
     virtual bool Is_Open() const = 0;
     virtual int Open(char const * filename, int rights = READ) = 0;
     virtual int Open(int rights = READ) = 0;
-    virtual long Read(void * buffer, long size) = 0;
-    virtual long Seek(long pos, int dir = SEEK_CUR) = 0;
-    virtual long Size() = 0;
-    virtual long Write(void const * buffer, long size) = 0;
+    virtual int Read(void * buffer, int size) = 0;
+    virtual int Seek(int pos, int dir = SEEK_CUR) = 0;
+    virtual int Size() = 0;
+    virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
     virtual unsigned long Get_Date_Time() = 0;
     virtual bool Set_Date_Time(unsigned long datetime) = 0;
@@ -62,10 +62,10 @@ public:
     virtual bool Is_Open() const { return Handle != -1; }       // 0x630a70
     virtual int Open(char const * filename, int rights = READ);
     virtual int Open(int rights = READ);                        // 0x6301a0
-    virtual long Read(void * buffer, long size);                // 0x630330
-    virtual long Seek(long pos, int dir = SEEK_CUR);            // 0x630550
-    virtual long Size();                                        // 0x630720
-    virtual long Write(void const * buffer, long size);         // 0x630420
+    virtual int Read(void * buffer, int size);                // 0x630330
+    virtual int Seek(int pos, int dir = SEEK_CUR);            // 0x630550
+    virtual int Size();                                        // 0x630720
+    virtual int Write(void const * buffer, int size);         // 0x630420
     virtual void Close();                                       // 0x6302f0
     virtual unsigned long Get_Date_Time();
     virtual bool Set_Date_Time(unsigned long datetime);
@@ -100,10 +100,10 @@ public:
     virtual bool Is_Open() const;
     virtual int Open(char const * filename, int rights = READ);
     virtual int Open(int rights = READ);
-    virtual long Read(void * buffer, long size);
-    virtual long Seek(long pos, int dir = SEEK_CUR);
-    virtual long Size();
-    virtual long Write(void const * buffer, long size);
+    virtual int Read(void * buffer, int size);
+    virtual int Seek(int pos, int dir = SEEK_CUR);
+    virtual int Size();
+    virtual int Write(void const * buffer, int size);
     virtual void Close();
 
     bool IsAllocated;           // +0x20
@@ -391,7 +391,7 @@ int BufferIOFileClass::Open(int rights)
 }
 
 // 0x42f730
-long BufferIOFileClass::Write(void const * buffer, long size)
+int BufferIOFileClass::Write(void const * buffer, int size)
 {
     int opened = false;
 
@@ -504,7 +504,7 @@ long BufferIOFileClass::Write(void const * buffer, long size)
 }
 
 // 0x42f980
-long BufferIOFileClass::Read(void * buffer, long size)
+int BufferIOFileClass::Read(void * buffer, int size)
 {
     int opened = false;
 
@@ -593,7 +593,7 @@ long BufferIOFileClass::Read(void * buffer, long size)
 }
 
 // 0x42fb90
-long BufferIOFileClass::Seek(long pos, int dir)
+int BufferIOFileClass::Seek(int pos, int dir)
 {
     if (UseBuffer) {
         bool adjusted = false;
@@ -653,7 +653,7 @@ long BufferIOFileClass::Seek(long pos, int dir)
 }
 
 // 0x42fc80
-long BufferIOFileClass::Size()
+int BufferIOFileClass::Size()
 {
     if (IsOpen && UseBuffer) {
         return FileSize;

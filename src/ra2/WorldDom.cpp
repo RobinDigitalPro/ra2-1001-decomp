@@ -62,10 +62,10 @@ public:
     virtual bool Is_Open() const = 0;
     virtual int Open(char const * filename, int rights = 1) = 0;
     virtual int Open(int rights = 1) = 0;
-    virtual long Read(void * buffer, long size) = 0;
-    virtual long Seek(long pos, int dir = 1) = 0;
-    virtual long Size() = 0;
-    virtual long Write(void const * buffer, long size) = 0;
+    virtual int Read(void * buffer, int size) = 0;
+    virtual int Seek(int pos, int dir = 1) = 0;
+    virtual int Size() = 0;
+    virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
     virtual unsigned long Get_Date_Time() = 0;
     virtual bool Set_Date_Time(unsigned long datetime) = 0;
@@ -82,10 +82,10 @@ public:
     virtual bool Is_Open() const;
     virtual int Open(char const * filename, int rights = 1);
     virtual int Open(int rights = 1);
-    virtual long Read(void * buffer, long size);
-    virtual long Seek(long pos, int dir = 1);
-    virtual long Size();
-    virtual long Write(void const * buffer, long size);
+    virtual int Read(void * buffer, int size);
+    virtual int Seek(int pos, int dir = 1);
+    virtual int Size();
+    virtual int Write(void const * buffer, int size);
     virtual void Close();
     virtual unsigned long Get_Date_Time();
     virtual bool Set_Date_Time(unsigned long datetime);
@@ -177,7 +177,7 @@ struct DialogInitParam {
     int ResourceID;
     LPARAM Param;
 };
-BOOL Standard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);  // 0x5f77c0
+namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 void Func_5F6B50(HWND dialog);          // 0x5f6b50 (provisional, WM_PAINT)
 void Func_5DE390(HWND dialog);          // 0x5de390 (provisional, WM_PAINT)
 void Func_5F6060(LPARAM lparam);        // 0x5f6060 (provisional, WM_DRAWITEM)
@@ -449,7 +449,7 @@ static BOOL CALLBACK Faction_Select_Dialog_Proc(HWND dialog, UINT message, WPARA
         SetWindowLongA(dialog, DWL_USER, ((DialogInitParam *)lparam)->Param);
     }
 
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) return result;
 
     FactionSelectDialogControl * control = (FactionSelectDialogControl *)GetWindowLongA(dialog, DWL_USER);

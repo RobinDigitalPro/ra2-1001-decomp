@@ -18,11 +18,11 @@ void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build
 void Wide_To_Narrow(char * dest, wchar_t const * src, int length);  // 0x6eed90 (name provisional)
 
 // Dialog support (see also Restate.cpp / GameDlg.CPP).
-HWND Create_Dialog(int resource_id, DLGPROC proc, LPARAM param);            // 0x5f72d0
-void Show_Dialog(HWND dialog);          // 0x5f7480
-void End_Dialog(HWND dialog);           // 0x5f73a0
-bool Dialog_Abort_Check();              // 0x5f7d70, pumps messages, true when the dialog must close
-BOOL Standard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);  // 0x5f77c0
+namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
+namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
+namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
+namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
+namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 void Move_Window(HWND dialog, int x, int y);    // 0x5f7dc0, defined in ownrdraw.cpp (x = -1: centre)
 HWND Create_Cancel_Dialog(wchar_t const * text, wchar_t const * button, bool * cancelled);  // 0x5f7e80 (provisional)
 void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs (meaning unknown)
@@ -366,10 +366,10 @@ static int Test_Serial_Cable()
 #line 6293 "C:\\RA2\\NullDlg.CPP"
             HWND waitdialog = Create_Cancel_Dialog(Fetch_String("TXT_WAITING_CONNECT", NULL, __FILE__, __LINE__), Fetch_String("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
             if (waitdialog) {
-                Show_Dialog(waitdialog);
+                OwnerDraw::Display_Dialog(waitdialog);
                 starttime = TickCount;
                 while (true) {
-                    if (Dialog_Abort_Check() == true || ConnectCancelled) {
+                    if (OwnerDraw::Dialog_Message_Handler() == true || ConnectCancelled) {
                         result = 0;
                         break;
                     }
@@ -411,7 +411,7 @@ static int Test_Serial_Cable()
                         break;
                     }
                 }
-                End_Dialog(waitdialog);
+                OwnerDraw::End_Dialog(waitdialog);
             }
         }
     }
@@ -423,11 +423,11 @@ int Select_Serial_Dialog()
     int selection = -1;
     int retval = -1;
 
-    HWND dialog = Create_Dialog(IDD_SELECT_SERIAL, Serial_Dialog_Proc, 0);
+    HWND dialog = OwnerDraw::Begin_Dialog(IDD_SELECT_SERIAL, Serial_Dialog_Proc, 0);
     if (dialog) {
         SetWindowLongA(dialog, DWL_USER, (LONG)&selection);
         Move_Window(dialog, -1, (HiddenSurface->Get_Height() - 400) / 2 + 0x93);
-        Show_Dialog(dialog);
+        OwnerDraw::Display_Dialog(dialog);
 
         if (SessionSerialSettings.Port == 0 || SessionSerialSettings.IRQ == -1 || SessionSerialSettings.Baud == -1
             || NullModem.Detect_Port(&SessionSerialSettings)) {
@@ -436,7 +436,7 @@ int Select_Serial_Dialog()
 
         while (retval == -1) {
             while (selection < 0) {
-                if (Dialog_Abort_Check() == true) {
+                if (OwnerDraw::Dialog_Message_Handler() == true) {
                     break;
                 }
                 Call_Back_5168E0(false);
@@ -573,7 +573,7 @@ int Select_Serial_Dialog()
             selection = -1;
         }
 
-        End_Dialog(dialog);
+        OwnerDraw::End_Dialog(dialog);
         return retval;
     }
     return 0;
@@ -581,7 +581,7 @@ int Select_Serial_Dialog()
 
 BOOL CALLBACK Serial_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) {
         return result;
     }
@@ -766,12 +766,12 @@ bool Test_Null_Modem()
 #line 6489
     HWND dialog = Create_Cancel_Dialog(Fetch_String("TXT_NULL_CONNERR_CHECK_CABLES", NULL, __FILE__, __LINE__), Fetch_String("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
     if (dialog) {
-        Show_Dialog(dialog);
+        OwnerDraw::Display_Dialog(dialog);
 
         timer = TickCount.Value();
         starttime = timer;
         while (process == true) {
-            if (Dialog_Abort_Check() == true || ConnectCancelled) {
+            if (OwnerDraw::Dialog_Message_Handler() == true || ConnectCancelled) {
                 retval = false;
                 break;
             }
@@ -815,7 +815,7 @@ bool Test_Null_Modem()
             }
         }
 
-        End_Dialog(dialog);
+        OwnerDraw::End_Dialog(dialog);
     }
     return retval;
 }

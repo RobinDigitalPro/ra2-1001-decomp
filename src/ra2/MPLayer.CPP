@@ -15,7 +15,7 @@
 wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);   // 0x6eeb60
 
 // Dialog support (see also MPScore.cpp / NullDlg.CPP).
-BOOL Standard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);  // 0x5f77c0
+namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 
 // Message box with an inline constructor that stores the caption (L" " at 0x7c1624); see NullDlg.CPP.
 class WWMessageBox {
@@ -118,7 +118,7 @@ void Delete_All(DynamicVectorClass<NodeNameType *> & vector);
 // 0x5a3fd0: stores the id of the pressed control into the int that the dialog's DWL_USER points to.
 BOOL CALLBACK MPLayer_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) {
         return result;
     }

@@ -49,9 +49,9 @@ void Call_Back();                             // 0x4821e0 (provisional; see Camp
 void Windows_Message_Handler();                               // 0x5b29f0 (provisional)
 
 // Dialog support (see NullDlg.CPP).
-void Show_Dialog(HWND dialog);                  // 0x5f7480
-void End_Dialog(HWND dialog);                   // 0x5f73a0
-bool Dialog_Abort_Check();                      // 0x5f7d70, pumps messages, true when the dialog must close
+namespace OwnerDraw { void Display_Dialog(HWND dialog); }                  // 0x5f7480
+namespace OwnerDraw { void End_Dialog(HWND dialog); }                   // 0x5f73a0
+namespace OwnerDraw { bool Dialog_Message_Handler(); }                      // 0x5f7d70, pumps messages, true when the dialog must close
 HWND Create_Cancel_Dialog(wchar_t const * text, wchar_t const * button, bool * cancelled);  // 0x5f7e80 (provisional)
 void Set_Cancel_Dialog_Text(HWND dialog, wchar_t const * text);     // 0x5f7f60 (name provisional)
 void Call_Back_5168E0(bool flag);               // 0x5168e0, called while the dialog runs (meaning unknown)
@@ -761,7 +761,7 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
 #line 1415
     HWND dialog = Create_Cancel_Dialog(text, Fetch_String("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
     if (dialog) {
-        Show_Dialog(dialog);
+        OwnerDraw::Display_Dialog(dialog);
 
         Debug_Printf("Setting modem dial type\n");
         SerialPort->Set_Modem_Dial_Type(method);
@@ -778,7 +778,7 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
         Debug_Printf("Waiting for dial result\n");
 
         while (process == true) {
-            if (Dialog_Abort_Check() == true || ConnectCancelled) {
+            if (OwnerDraw::Dialog_Message_Handler() == true || ConnectCancelled) {
                 status = DIAL_CANCELLED;
                 if (SerialPort) {
                     char abortbuf[3] = "\r";
@@ -847,7 +847,7 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
         }
 
         Remove_Abort_Modem();
-        End_Dialog(dialog);
+        OwnerDraw::End_Dialog(dialog);
     }
 
     return status;
@@ -878,14 +878,14 @@ int NullModemClass::Answer_Modem(bool reconnect)
 #line 1589
     HWND dialog = Create_Cancel_Dialog(text, Fetch_String("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
     if (dialog) {
-        Show_Dialog(dialog);
+        OwnerDraw::Display_Dialog(dialog);
 
         Setup_Abort_Modem();
 
         delay = 3600;
 
         while (process == true) {
-            if (Dialog_Abort_Check() == true || ConnectCancelled) {
+            if (OwnerDraw::Dialog_Message_Handler() == true || ConnectCancelled) {
                 status = DIAL_CANCELLED;
                 Debug_Printf("Answering cancelled\n");
                 if (SerialPort) {
@@ -970,7 +970,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
         }
 
         Remove_Abort_Modem();
-        End_Dialog(dialog);
+        OwnerDraw::End_Dialog(dialog);
     }
 
     return status;

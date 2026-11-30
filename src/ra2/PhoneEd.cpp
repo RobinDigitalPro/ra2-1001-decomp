@@ -19,11 +19,11 @@ void Strtrim(char * buffer);                    // 0x6e41d0 (removes leading/tra
 void Wcstrim(wchar_t * buffer);                 // 0x6e4240 (wide version, provisional)
 
 // Dialog support (see also NullDlg.CPP / GameDlg.CPP).
-HWND Create_Dialog(int resource_id, DLGPROC proc, LPARAM param);            // 0x5f72d0
-void Show_Dialog(HWND dialog);          // 0x5f7480
-void End_Dialog(HWND dialog);           // 0x5f73a0
-bool Dialog_Abort_Check();              // 0x5f7d70, pumps messages, true when the dialog must close
-BOOL Standard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);  // 0x5f77c0
+namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
+namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
+namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
+namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
+namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs (meaning unknown)
 
 extern HWND MainWindow;                         // 0xb0de50 (name provisional)
@@ -160,20 +160,20 @@ int __cdecl Phone_Compare(void const * a, void const * b);  // 0x6065d0, qsort c
 
 bool PhoneBookDialogClass::Process()
 {
-    Dialog = Create_Dialog(IDD_PHONE_BOOK, Dialog_Proc, 0);
+    Dialog = OwnerDraw::Begin_Dialog(IDD_PHONE_BOOK, Dialog_Proc, 0);
     if (Dialog) {
         Changed = false;
         Result = -1;
         SetWindowLongA(Dialog, DWL_USER, (LONG)this);
         Fill_List();
-        Show_Dialog(Dialog);
+        OwnerDraw::Display_Dialog(Dialog);
         while (Result < 0) {
-            if (Dialog_Abort_Check() == true) {
+            if (OwnerDraw::Dialog_Message_Handler() == true) {
                 break;
             }
             Call_Back_5168E0(false);
         }
-        End_Dialog(Dialog);
+        OwnerDraw::End_Dialog(Dialog);
         if (Changed == true) {
             Session.Write_MultiPlayer_Settings();
         }
@@ -183,7 +183,7 @@ bool PhoneBookDialogClass::Process()
 
 BOOL CALLBACK PhoneBookDialogClass::Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) {
         return result;
     }
@@ -460,20 +460,20 @@ bool PhoneEntryDialogClass::Process(PhoneEntryClass * entry)
         return false;
     }
 
-    Dialog = Create_Dialog(IDD_PHONE_ENTRY, Dialog_Proc, 0);
+    Dialog = OwnerDraw::Begin_Dialog(IDD_PHONE_ENTRY, Dialog_Proc, 0);
     if (Dialog) {
         Entry = entry;
         Result = -1;
         SetWindowLongA(Dialog, DWL_USER, (LONG)this);
         Init_Controls();
-        Show_Dialog(Dialog);
+        OwnerDraw::Display_Dialog(Dialog);
         while (Result < 0) {
-            if (Dialog_Abort_Check() == true) {
+            if (OwnerDraw::Dialog_Message_Handler() == true) {
                 break;
             }
             Call_Back_5168E0(false);
         }
-        End_Dialog(Dialog);
+        OwnerDraw::End_Dialog(Dialog);
     }
     return (Result == 1) ? true : false;
 }
@@ -481,7 +481,7 @@ bool PhoneEntryDialogClass::Process(PhoneEntryClass * entry)
 
 BOOL CALLBACK PhoneEntryDialogClass::Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) {
         return result;
     }

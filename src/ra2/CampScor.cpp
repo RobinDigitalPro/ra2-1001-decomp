@@ -143,10 +143,10 @@ char * To_Narrow(wchar_t const * string);   // 0x6eedc0, rotating 8 x 1024-byte 
 void Windows_Message_Handler();                           // 0x5b29f0 (provisional)
 bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address);   // 0x5bb2a0 (provisional)
 
-HWND Create_Dialog(int resource_id, DLGPROC proc, LPARAM param);   // 0x5f72d0
-void Show_Dialog(HWND dialog);              // 0x5f7480
-void End_Dialog(HWND dialog);               // 0x5f73a0
-BOOL Standard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);  // 0x5f77c0
+namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }   // 0x5f72d0
+namespace OwnerDraw { void Display_Dialog(HWND dialog); }              // 0x5f7480
+namespace OwnerDraw { void End_Dialog(HWND dialog); }               // 0x5f73a0
+namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 void Func_5F6B50(HWND dialog);              // 0x5f6b50 (provisional, WM_PAINT)
 void Func_5DE390(HWND dialog);              // 0x5de390 (provisional, WM_PAINT)
 void __stdcall Func_5E5050(HWND dialog, int value);   // 0x5e5050 (provisional)
@@ -421,7 +421,7 @@ static inline void Send_Campaign_Packet(int command)
 // a function-level text variable or the other order permutes the spill slots.
 BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) return result;
 
     int * retval = (int *)GetWindowLongA(dialog, DWL_USER);
@@ -629,11 +629,11 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
     Score_Screen_Prepare(!Scen->Field2239);
     Func_514F50(0, true);
 
-    HWND dialog = Create_Dialog(IDD_CAMPAIGN_SCORE, Dialog_Proc, 0);
+    HWND dialog = OwnerDraw::Begin_Dialog(IDD_CAMPAIGN_SCORE, Dialog_Proc, 0);
     int result = 0;
     if (dialog != NULL) {
         SetWindowLongA(dialog, DWL_USER, (LONG)&result);
-        Show_Dialog(dialog);
+        OwnerDraw::Display_Dialog(dialog);
         while (result == 0 || result == 1) {
             Windows_Message_Handler();
             if (result == 1) {
@@ -719,7 +719,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
             }
         }
         Func_514F50(0, true);
-        End_Dialog(dialog);
+        OwnerDraw::End_Dialog(dialog);
         Func_514F50(0, true);
     }
     Score_Screen_Finish();
@@ -767,7 +767,7 @@ void CampaignEndScoreClass::Format_Time(wchar_t * buffer, int seconds)
 // saves ebp only inside the WM_INITDIALOG branch instead of right after the early return.
 BOOL CALLBACK CampaignEndScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) return result;
 
     int * retval = (int *)GetWindowLongA(dialog, DWL_USER);

@@ -18,10 +18,10 @@ public:
     virtual bool Is_Open() const = 0;
     virtual int Open(char const * filename, int rights = 1) = 0;
     virtual int Open(int rights = 1) = 0;
-    virtual long Read(void * buffer, long size) = 0;
-    virtual long Seek(long pos, int dir = 1) = 0;
-    virtual long Size() = 0;
-    virtual long Write(void const * buffer, long size) = 0;
+    virtual int Read(void * buffer, int size) = 0;
+    virtual int Seek(int pos, int dir = 1) = 0;
+    virtual int Size() = 0;
+    virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
     virtual unsigned long Get_Date_Time() = 0;
     virtual bool Set_Date_Time(unsigned long datetime) = 0;
@@ -38,10 +38,10 @@ public:
     virtual bool Is_Open() const;
     virtual int Open(char const * filename, int rights = 1);
     virtual int Open(int rights = 1);
-    virtual long Read(void * buffer, long size);
-    virtual long Seek(long pos, int dir = 1);
-    virtual long Size();
-    virtual long Write(void const * buffer, long size);
+    virtual int Read(void * buffer, int size);
+    virtual int Seek(int pos, int dir = 1);
+    virtual int Size();
+    virtual int Write(void const * buffer, int size);
     virtual void Close();
     virtual unsigned long Get_Date_Time();
     virtual bool Set_Date_Time(unsigned long datetime);
@@ -185,11 +185,11 @@ extern bool Flag_A28984;                // 0xa28984, set while the briefing is s
 extern char EmptyString[];              // 0x8248a4 (BSS), shared default string
 
 wchar_t const * Fetch_String(char const * label, char ** extra, char const * file, int line);
-HWND Create_Dialog(int resource_id, DLGPROC proc, LPARAM param);            // 0x5f72d0
-void Show_Dialog(HWND dialog);          // 0x5f7480
-void End_Dialog(HWND dialog);           // 0x5f73a0
-bool Dialog_Abort_Check();              // 0x5f7d70, pumps messages, true when the dialog must close
-BOOL Standard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);  // 0x5f77c0
+namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
+namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
+namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
+namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
+namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 
 // ---- end of local declarations ----
 
@@ -230,20 +230,20 @@ void Restate_Mission(ScenarioClass * scenario)
             BriefingText = Fetch_String("Brief:Error", NULL, __FILE__, __LINE__);
         }
 
-        HWND dialog = Create_Dialog(IDD_BRIEFING, Restate_Dialog_Proc, 0);
+        HWND dialog = OwnerDraw::Begin_Dialog(IDD_BRIEFING, Restate_Dialog_Proc, 0);
         Flag_A28984 = true;
         Keyboard->Clear();
         if (dialog != NULL) {
             int result;
             SetWindowLongA(dialog, DWL_USER, (LONG)&result);
-            Show_Dialog(dialog);
+            OwnerDraw::Display_Dialog(dialog);
             result = 0;
             while (result == 0) {
-                if (Dialog_Abort_Check()) {
+                if (OwnerDraw::Dialog_Message_Handler()) {
                     result = IDC_BRIEFING_OK;
                 }
             }
-            End_Dialog(dialog);
+            OwnerDraw::End_Dialog(dialog);
         }
         Keyboard->Clear();
         Flag_A28984 = Scen->Field2306;
@@ -255,7 +255,7 @@ void Restate_Mission(ScenarioClass * scenario)
 
 static BOOL CALLBACK Restate_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) return result;
 
     switch (message) {

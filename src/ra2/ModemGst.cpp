@@ -22,11 +22,11 @@ wchar_t * To_Wide(char const * string);         // 0x6eee20, rotating buffers (n
 void Wcstrim(wchar_t * buffer);                 // 0x6e4240 (wide version, provisional)
 
 // Dialog support (see also NullDlg.CPP / PhoneEd.cpp).
-HWND Create_Dialog(int resource_id, DLGPROC proc, LPARAM param);            // 0x5f72d0
-void Show_Dialog(HWND dialog);          // 0x5f7480
-void End_Dialog(HWND dialog);           // 0x5f73a0
-bool Dialog_Abort_Check();              // 0x5f7d70, pumps messages, true when the dialog must close
-BOOL Standard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);  // 0x5f77c0
+namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
+namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
+namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
+namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
+namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 HWND Create_Cancel_Dialog(wchar_t const * text, wchar_t const * button, bool * cancelled);  // 0x5f7e80 (provisional)
 void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs (meaning unknown)
 void Windows_Message_Handler();                       // 0x5b29f0 (provisional)
@@ -115,10 +115,10 @@ public:
     virtual bool Is_Open() const = 0;
     virtual int Open(char const * filename, int rights = 1) = 0;
     virtual int Open(int rights = 1) = 0;
-    virtual long Read(void * buffer, long size) = 0;
-    virtual long Seek(long pos, int dir = 1) = 0;
-    virtual long Size() = 0;
-    virtual long Write(void const * buffer, long size) = 0;
+    virtual int Read(void * buffer, int size) = 0;
+    virtual int Seek(int pos, int dir = 1) = 0;
+    virtual int Size() = 0;
+    virtual int Write(void const * buffer, int size) = 0;
     virtual void Close() = 0;
     virtual unsigned long Get_Date_Time() = 0;
     virtual bool Set_Date_Time(unsigned long datetime) = 0;
@@ -137,10 +137,10 @@ public:
     virtual bool Is_Open() const;
     virtual int Open(char const * filename, int rights = 1);
     virtual int Open(int rights = 1);
-    virtual long Read(void * buffer, long size);    // 0x630330
-    virtual long Seek(long pos, int dir = 1);
-    virtual long Size();                    // 0x630720
-    virtual long Write(void const * buffer, long size);
+    virtual int Read(void * buffer, int size);    // 0x630330
+    virtual int Seek(int pos, int dir = 1);
+    virtual int Size();                    // 0x630720
+    virtual int Write(void const * buffer, int size);
     virtual void Close();
     virtual unsigned long Get_Date_Time();
     virtual bool Set_Date_Time(unsigned long datetime);
@@ -540,11 +540,11 @@ bool ModemGuestDialogClass::Process()
 
     Debug_Printf("ModemGuest.Dialog(enter)\n");
     Result = -1;
-    Dialog = Create_Dialog(IDD_MODEM_GUEST, Dialog_Proc, 0);
+    Dialog = OwnerDraw::Begin_Dialog(IDD_MODEM_GUEST, Dialog_Proc, 0);
     if (Dialog) {
         SetWindowLongA(Dialog, DWL_USER, (LONG)this);
         Init_Dialog();
-        Show_Dialog(Dialog);
+        OwnerDraw::Display_Dialog(Dialog);
 
         Changed = false;
         SendInfo = true;
@@ -562,7 +562,7 @@ bool ModemGuestDialogClass::Process()
         Unknown58 = Func_6497C0();
 
         while (Result < 0) {
-            if (Dialog_Abort_Check() == true) {
+            if (OwnerDraw::Dialog_Message_Handler() == true) {
                 break;
             }
             Service(false);
@@ -571,7 +571,7 @@ bool ModemGuestDialogClass::Process()
             }
             Call_Back_5168E0(false);
         }
-        End_Dialog(Dialog);
+        OwnerDraw::End_Dialog(Dialog);
 
         if (Changed == true) {
             Session.Write_MultiPlayer_Settings();
@@ -591,7 +591,7 @@ bool ModemGuestDialogClass::Process()
 // Standard_Dialog_Proc early return, as the original does.
 BOOL CALLBACK ModemGuestDialogClass::Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) {
         return result;
     }
@@ -1390,7 +1390,7 @@ void ModemGuestDialogClass::Sign_Off()
 #line 1683
     HWND dialog = Create_Cancel_Dialog(Fetch_String("TXT_SIGNING_OFF", NULL, __FILE__, __LINE__), NULL, NULL);
     if (dialog) {
-        Show_Dialog(dialog);
+        OwnerDraw::Display_Dialog(dialog);
     }
 
     unsigned long starttime = TickCount;
@@ -1406,7 +1406,7 @@ void ModemGuestDialogClass::Sign_Off()
     Shutdown_Modem();
 
     if (dialog) {
-        End_Dialog(dialog);
+        OwnerDraw::End_Dialog(dialog);
     }
 }
 
@@ -1447,7 +1447,7 @@ bool ModemGuestDialogClass::Start_Game(bool load)
 #line 1779
     HWND dialog = Create_Cancel_Dialog(Fetch_String("TXT_SENDING_GO_ACK", NULL, __FILE__, __LINE__), NULL, NULL);
     if (dialog) {
-        Show_Dialog(dialog);
+        OwnerDraw::Display_Dialog(dialog);
     }
 
     unsigned long starttime = TickCount;
@@ -1458,7 +1458,7 @@ bool ModemGuestDialogClass::Start_Game(bool load)
     }
 
     if (dialog) {
-        End_Dialog(dialog);
+        OwnerDraw::End_Dialog(dialog);
     }
 
     NullModem.Reset_Response_Time();

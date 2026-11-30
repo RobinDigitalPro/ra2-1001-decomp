@@ -9,9 +9,7 @@ static RectangleStruct const ZeroRectA(0, 0, 0, 0);
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-// Table based sine/cosine (0x4ba0f0, 0x4ba140; names provisional).
-double __cdecl Table_Sin(double angle);         // 0x4ba0f0
-double __cdecl Table_Cos(double angle);         // 0x4ba140
+// Table based sine/cosine 0x4ba0f0 fastmath::sin, 0x4ba140 fastmath::cos (FASTMATH.H).
 
 class RandomClass {
 public:
@@ -31,7 +29,7 @@ public:
     Vector3(float x, float y, float z) { X = x; Y = y; Z = z; }        // out of line copy 0x437510
     Vector3 & operator *= (float k) { X *= k; Y *= k; Z *= k; return *this; }   // 0x437530
     Vector3 & operator += (Vector3 const & v) { X += v.X; Y += v.Y; Z += v.Z; return *this; }  // 0x437560
-    float Length() const { return Fast_Sqrt(X * X + Y * Y + Z * Z); }  // 0x437590
+    float Length() const { return fastmath::sqrt(X * X + Y * Y + Z * Z); }  // 0x437590
     float & operator [] (int i) { return (&X)[i]; }                     // 0x619dc0
     float X;
     float Y;
@@ -121,7 +119,7 @@ extern int BridgeHeight;                        // 0x836fb0 (name provisional)
 
 inline int Distance(int x, int y, int z)
 {
-    return Fast_Sqrt((double)x * x + (double)y * y + (double)z * z);
+    return fastmath::sqrt((double)x * x + (double)y * y + (double)z * z);
 }
 
 // ---- end of local declarations ----
@@ -135,9 +133,9 @@ void BounceClass::Init(CoordStruct const & coord, double elasticity, double grav
     double heading = Random_Unit() * 6.283185307179586;
     double pitch = (Random_Unit() + 1.0) * 0.7853981633974483;
     Vector3 velocity;
-    velocity.X = Table_Cos(pitch) * Table_Cos(heading) * speed;
-    velocity.Y = Table_Cos(pitch) * Table_Sin(heading) * speed;
-    velocity.Z = Table_Sin(pitch) * speed;
+    velocity.X = fastmath::cos(pitch) * fastmath::cos(heading) * speed;
+    velocity.Y = fastmath::cos(pitch) * fastmath::sin(heading) * speed;
+    velocity.Z = fastmath::sin(pitch) * speed;
     Init(coord, elasticity, 3.0f, 0.0f, velocity, 0.0f);
 }
 

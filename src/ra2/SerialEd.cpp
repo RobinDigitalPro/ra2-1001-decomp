@@ -27,11 +27,11 @@ wchar_t const * Fetch_String(char const * label, char ** extra, char const * fil
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Dialog support (see also NullDlg.CPP / GameDlg.CPP).
-HWND Create_Dialog(int resource_id, DLGPROC proc, LPARAM param);            // 0x5f72d0
-void Show_Dialog(HWND dialog);          // 0x5f7480
-void End_Dialog(HWND dialog);           // 0x5f73a0
-bool Dialog_Abort_Check();              // 0x5f7d70, pumps messages, true when the dialog must close
-BOOL Standard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);  // 0x5f77c0
+namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
+namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
+namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
+namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
+namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs (meaning unknown)
 
 // Returns the index of the first combo box item from 'start' on whose item data equals 'data',
@@ -176,18 +176,18 @@ static wchar_t const * BaudNames[6] = {
 bool SerialSettingsDialogClass::Process(SerialSettingsType * settings)
 {
     Result = RESULT_NONE;
-    Dialog = Create_Dialog(IDD_SERIAL_SETTINGS, Dialog_Proc, 0);
+    Dialog = OwnerDraw::Begin_Dialog(IDD_SERIAL_SETTINGS, Dialog_Proc, 0);
     if (Dialog) {
         SetWindowLongA(Dialog, DWL_USER, (LONG)this);
         Init(settings);
-        Show_Dialog(Dialog);
+        OwnerDraw::Display_Dialog(Dialog);
         while (Result < 0) {
-            if (Dialog_Abort_Check() == true) {
+            if (OwnerDraw::Dialog_Message_Handler() == true) {
                 break;
             }
             Call_Back_5168E0(false);
         }
-        End_Dialog(Dialog);
+        OwnerDraw::End_Dialog(Dialog);
         if (Result == RESULT_OK) {
             *settings = Settings;
         }
@@ -197,7 +197,7 @@ bool SerialSettingsDialogClass::Process(SerialSettingsType * settings)
 
 BOOL CALLBACK SerialSettingsDialogClass::Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) {
         return result;
     }

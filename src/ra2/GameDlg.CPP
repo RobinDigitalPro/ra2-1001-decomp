@@ -17,11 +17,11 @@ wchar_t const * Fetch_String(char const * label, char ** extra, char const * fil
 void Debug_Printf(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
 // Dialog support (see also Restate.cpp).
-HWND Create_Dialog(int resource_id, DLGPROC proc, LPARAM param);            // 0x5f72d0
-void Show_Dialog(HWND dialog);          // 0x5f7480
-void End_Dialog(HWND dialog);           // 0x5f73a0
-bool Dialog_Abort_Check();              // 0x5f7d70, pumps messages, true when the dialog must close
-BOOL Standard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);  // 0x5f77c0
+namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
+namespace OwnerDraw { void Display_Dialog(HWND dialog); }          // 0x5f7480
+namespace OwnerDraw { void End_Dialog(HWND dialog); }           // 0x5f73a0
+namespace OwnerDraw { bool Dialog_Message_Handler(); }              // 0x5f7d70, pumps messages, true when the dialog must close
+namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 
 void Call_Back_5168E0(bool flag);       // 0x5168e0, called while the dialog runs outside a game (meaning unknown)
 void Set_Flag_7E09A0(bool flag);        // 0x6ccf30, stores flag at 0x7e09a0 (meaning unknown)
@@ -170,15 +170,15 @@ void GameControlsClass::Process()
         Options.GameSpeed, Options.ScrollRate, Options.Detail);
 
     if (Flag_A285A8 == true) {
-        Dialog = Create_Dialog(IDD_GAME_CONTROLS_INGAME, Game_Controls_Dialog_Proc, 0);
+        Dialog = OwnerDraw::Begin_Dialog(IDD_GAME_CONTROLS_INGAME, Game_Controls_Dialog_Proc, 0);
     } else {
-        Dialog = Create_Dialog(IDD_GAME_CONTROLS, Game_Controls_Dialog_Proc, 0);
+        Dialog = OwnerDraw::Begin_Dialog(IDD_GAME_CONTROLS, Game_Controls_Dialog_Proc, 0);
     }
     if (Dialog != NULL) {
         SetWindowLongA(Dialog, DWL_USER, (LONG)&result);
-        Show_Dialog(Dialog);
+        OwnerDraw::Display_Dialog(Dialog);
         while (result == -1) {
-            if (Dialog_Abort_Check() == true) {
+            if (OwnerDraw::Dialog_Message_Handler() == true) {
                 result = 2;
             }
             if (!Flag_A285A8) {
@@ -189,7 +189,7 @@ void GameControlsClass::Process()
             Apply_Settings();
             Options.Save_Settings();
         }
-        End_Dialog(Dialog);
+        OwnerDraw::End_Dialog(Dialog);
     }
 
     Debug_Printf("GameControls: GameSpeed = %d, ScrollRate = %d, Detail = %d\n",
@@ -265,7 +265,7 @@ void Game_Controls_Command(HWND dialog, int id, HWND control, UINT code)
 
 static BOOL CALLBACK Game_Controls_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    BOOL result = Standard_Dialog_Proc(dialog, message, wparam, lparam);
+    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
     if (result) return result;
 
     switch (message) {
