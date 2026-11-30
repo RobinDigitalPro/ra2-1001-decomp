@@ -25281,5 +25281,180 @@
   "evidence": "function_start",
   "note": "claimed body 0xcee70 (moved from src/m85/src/gadget.cpp to src/ra2/GADGET.CPP); name of mischa85 + gibbo101 (matched); was Find_Gadget in src/ra2",
   "source": "merge4 batch 4"
+ },
+ "?Debug_Cheat@@3_NA": {
+  "address": "0xa2894d",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Check_Map@@3_NA": {
+  "address": "0xa28958",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Console@@3_NA": {
+  "address": "0xa2895d",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Create_Maps@@3_NA": {
+  "address": "0xa28946",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Find_Path@@3_NA": {
+  "address": "0xa28957",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Flag@@3_NA": {
+  "address": "0xa28950",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Icon@@3_NA": {
+  "address": "0xa2894f",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Inert@@3_NA": {
+  "address": "0xa28948",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Lose@@3_NA": {
+  "address": "0xa28951",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Modem_Dump@@3_NA": {
+  "address": "0xa2895b",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Passable@@3_NA": {
+  "address": "0xa28954",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Playtest@@3_NA": {
+  "address": "0xa28959",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Remap@@3_NA": {
+  "address": "0xa2894e",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_SpeedBuild@@3_NA": {
+  "address": "0xa28947",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Threat@@3_NA": {
+  "address": "0xa28956",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Unshroud@@3_NA": {
+  "address": "0xa28955",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Debug_Win@@3_NA": {
+  "address": "0xa28952",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Global_A2894A@@3_NA": {
+  "address": "0xa2894a",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?Global_A28970@@3HA": {
+  "address": "0xa28970",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?LogDump_Print@@3_NA": {
+  "address": "0xa289bc",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?LogLastTime@@3IA": {
+  "address": "0xa289b8",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?LogLevel@@3HA": {
+  "address": "0xa2898c",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?LogLevelTime@@3PAIA": {
+  "address": "0xa28990",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?UnknownGlobalBool@@3_NA": {
+  "address": "0x7c3974",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "?_special_dialog_flag@@3_NA": {
+  "address": "0x7c3980",
+  "evidence": "data",
+  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "_CLSID_AIGrant": {
+  "address": "0x78cf40",
+  "evidence": "data",
+  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "_CLSID_AIHooker": {
+  "address": "0x78cf50",
+  "evidence": "data",
+  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "_CLSID_AIHouse": {
+  "address": "0x78cf10",
+  "evidence": "data",
+  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "_CLSID_AIJackson": {
+  "address": "0x78cf30",
+  "evidence": "data",
+  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "_CLSID_AIMeade": {
+  "address": "0x78cf20",
+  "evidence": "data",
+  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "_CLSID_AITriggerClass": {
+  "address": "0x78ceb0",
+  "evidence": "data",
+  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "_IID_IBlockCipher": {
+  "address": "0x78d070",
+  "evidence": "data",
+  "note": "link6 definition in src/m85/src/iblockci_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "_LIBID_AIHouseClass": {
+  "address": "0x78cf00",
+  "evidence": "data",
+  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "_LIBID_BlowfishLibrary": {
+  "address": "0x78ca60",
+  "evidence": "data",
+  "note": "link6 definition in src/m85/src/iblowfish_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+ },
+ "_LIBID_LocomotionLibrary": {
+  "address": "0x78cf60",
+  "evidence": "data",
+  "note": "link6 definition in src/m85/src/ilocos_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  }
 }

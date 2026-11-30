@@ -13,3 +13,4 @@ CCINIClass UIINI;
 CCINIClass AIINI;
 CCINIClass INI_821A20;
 CCINIClass ConfigINI;
+RulesClass * Rule;                  // level-2 1.001: 0x821b88 (U group: bucket 798, after ArtINI 0x821b30, before UIINI 0x821ba0)

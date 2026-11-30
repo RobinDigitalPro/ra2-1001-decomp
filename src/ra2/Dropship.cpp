@@ -46,7 +46,7 @@ class SwizzleManagerClass {
 public:
     virtual long __stdcall Swizzle(void ** pointer);             // 0x695170 (virtual: m85 swizzle.cpp)
 };
-extern SwizzleManagerClass SwizzleManager;
+extern SwizzleManagerClass Swizzler;
 
 // RTTI .?AVWeaponTypeClass@@. Only the name.
 class WeaponTypeClass {
@@ -256,7 +256,7 @@ void DropshipLoadoutClass::Clear()
 void DropshipLoadoutClass::Swizzle()
 {
     for (int i = 0; i < Count; i++) {
-        SwizzleManager.Swizzle((void **)&Types[i]);
+        Swizzler.Swizzle((void **)&Types[i]);
     }
 }
 

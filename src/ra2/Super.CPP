@@ -99,7 +99,7 @@ public:
     HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170
     HRESULT __stdcall Here_I_Am(LONG id, void * pointer);   // 0x6951f0
 };
-extern SwizzleManagerClass SwizzleManager;
+extern SwizzleManagerClass Swizzler;
 
 // Sound effect / EVA speech by name (0x70a700, __fastcall, three arguments).
 void Queue_Speech(char const * name, int arg2 = -1, int arg3 = -1);

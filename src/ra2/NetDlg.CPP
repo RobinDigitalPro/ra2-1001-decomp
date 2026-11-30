@@ -18,7 +18,7 @@ static RectangleStruct const ZeroRect(0, 0, 0, 0);
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
-void Add_CRC(unsigned long * crc, unsigned long val);  // 0x621b70, crc = rol(crc,1) + val
+void Add_CRC(unsigned * crc, unsigned val);            // 0x621b70, crc = rol(crc,1) + val
 
 typedef unsigned char NetNumType[4];
 typedef unsigned char NetNodeType[6];
@@ -163,8 +163,8 @@ extern wchar_t SessionHostName[];               // 0xa27eea  (Session + 0x2922)
 extern int SessionHostID;                       // 0xa27f14  (Session + 0x294c)
 extern bool SessionHostChanged;                 // 0xa27f24  (Session + 0x295c)
 
-extern bool DebugNetwork;                       // 0xa2895c
-extern int NetworkEventMode;                    // 0xa2896c (meaning unknown)
+extern bool Debug_Print_Events;                       // 0xa2895c
+extern int Frame;                    // 0xa2896c (meaning unknown)
 extern int Flag_B0FCC0;                         // 0xb0fcc0 (meaning unknown)
 
 // Router connection object 0xa9e820 (m85 ownertalk.h).
@@ -250,7 +250,7 @@ void Destroy_Connection(int id, int error)
     HouseClass * housep = Houses[id];
     wchar_t txt[80];
 
-    if (DebugNetwork) {
+    if (Debug_Print_Events) {
         DebugString("Destroying connection for house %d (%ls)\n", id, housep->UIName);
     }
 
@@ -276,7 +276,7 @@ void Destroy_Connection(int id, int error)
     Ipx.Delete_Connection(id);
 
     if (error) {
-        if (!NetworkEventMode) {
+        if (!Frame) {
             housep->Flag_To_Die();
         } else {
             OutList.Add(EventClass(PlayerPtr->ArrayIndex, EVENT_DESTRUCT_CONNECTION, id));
@@ -346,13 +346,13 @@ void Destroy_Connection(int id, int error)
 unsigned long Compute_Name_CRC(char * name)
 {
     char buf[80];
-    unsigned long crc = 0;
+    unsigned crc = 0;
 
     strcpy(buf, name);
     _strupr(buf);
 
     for (unsigned i = 0; i < strlen(buf); i++) {
-        Add_CRC(&crc, (unsigned long)buf[i]);
+        Add_CRC(&crc, (unsigned)buf[i]);
     }
 
     return crc;
@@ -361,13 +361,13 @@ unsigned long Compute_Name_CRC(char * name)
 unsigned long Compute_Name_CRC(wchar_t * name)
 {
     wchar_t buf[80];
-    unsigned long crc = 0;
+    unsigned crc = 0;
 
     wcscpy(buf, name);
     _wcsupr(buf);
 
     for (unsigned i = 0; i < wcslen(buf); i++) {
-        Add_CRC(&crc, (unsigned long)buf[i]);
+        Add_CRC(&crc, (unsigned)buf[i]);
     }
 
     return crc;

@@ -304,7 +304,7 @@ public:
 };
 extern SpecialClass Special;                    // 0xa28570
 extern int Seed;                                // 0xa2897c
-extern int NetworkEventMode;                    // 0xa2896c (see NetDlg.CPP)
+extern int Frame;                    // 0xa2896c (see NetDlg.CPP)
 
 class OptionsClass {
 public:
@@ -1951,7 +1951,7 @@ bool ModemHostDialogClass::Start_Game(bool loadgame)
     Session.Flag2374 = false;
     Scen->ScenarioIndex = Session.ScenarioIdx;
     Session.NumPlayers = Session.Players.ActiveCount;
-    NetworkEventMode = 0;
+    Frame = 0;
     Session.Version = 2;
     Special.Bit6 = true;
     Special.Bit7 = true;

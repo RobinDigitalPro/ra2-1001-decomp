@@ -119,19 +119,19 @@ int Surrender_Dialog(wchar_t const * text)
  * HISTORY:                                                                *
  *   11/29/1995 BRR : Created.                                             *
  *=========================================================================*/
-void Clear_Vector(DynamicVectorClass <NodeNameType *> * vector)
-{
-	int i;
+// level-2 1.001: twin of src/ra2/MPLayer.CPP 0x1a4070, removed (link6)
 
-	//------------------------------------------------------------------------
-	// Clear the 'Players' Vector
-	//------------------------------------------------------------------------
-	for (i = 0; i < vector->Count(); i++) {
-		delete (*vector)[i];
-	}
-	vector->Clear();
 
-}	// end of Clear_Vector
+
+
+
+
+
+
+
+
+
+
 
 
 /************************** end of mplayer.cpp *****************************/

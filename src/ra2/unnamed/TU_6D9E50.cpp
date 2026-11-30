@@ -56,8 +56,8 @@ struct TheaterSuffixStruct {
     char Suffix[0x68];
 };
 extern TheaterSuffixStruct TheaterSuffixes[];   // 0x785bac (names provisional)
-extern int LastTheater;                         // 0x7c397c (name provisional)
-extern bool ForceTheaterReload;                 // 0xa28953 (name provisional)
+// level-2 1.001: LastTheater (0x7c397c, TheaterType) is declared with enum TheaterType below
+extern bool Debug_Map;                 // 0xa28953 (name provisional)
 
 class MFCD {
 public:
@@ -95,7 +95,7 @@ struct ShapeFileStruct {
 };
 
 // ObjectTypeClass; only the slots and fields used here are named.
-class ObjectTypeClass : public AbstractTypeClass {
+template<class T> class TPoint3D; class BuildingClass; class HouseClass; class ObjectTypeClass : public AbstractTypeClass {
 public:
     ObjectTypeClass(char const * ini_name);     // 0x5cde80
     ObjectTypeClass(NoInitClass const & x);     // 0x5ce110
@@ -106,17 +106,17 @@ public:
     virtual bool Read_INI(CCINIClass const & ini);    // 0x5cfea0
 
     virtual CoordStruct Fixup_Coord(CoordStruct const & coord) const;   // slot 27 (+0x6c)
-    virtual void Slot_028();
-    virtual void Slot_029();
-    virtual void Slot_030();
-    virtual void Slot_031();
+    virtual int Get_Ownable() const;   // slot 28 (claimed; was Slot_028)
+    virtual int Max_Pips() const;   // slot 29 (claimed; was Slot_029)
+    virtual TPoint3D<int> Pixel_Dimensions() const;   // slot 30 (claimed; was Slot_030)
+    virtual TPoint3D<int> Lepton_Dimensions() const;   // slot 31 (claimed; was Slot_031)
     virtual bool Create_And_Place(CellStruct const & cell, HouseClass * house) const;  // slot 32 (+0x80)
     virtual int Cost_Of(HouseClass * house) const;                     // slot 33 (+0x84)
-    virtual void Slot_034();
+    virtual int Time_To_Build() const;   // slot 34 (claimed; was Slot_034)
     virtual ObjectClass * Create_One_Of(HouseClass * house) const;     // slot 35 (+0x8c)
     virtual CellStruct const * Occupy_List(bool placement = false) const;  // slot 36 (+0x90)
-    virtual void Slot_037();
-    virtual void Slot_038();
+    virtual BuildingClass * Who_Can_Build_Me(bool a, bool b, bool c, HouseClass * house) const;   // slot 37 (claimed; was Slot_037)
+    virtual void const * Get_Cameo_Data() const;   // slot 38 (claimed; was Slot_038)
     virtual ShapeFileStruct const * Get_Image() const;                 // slot 39 (+0x9c)
 
     void Fetch_Voxel_Image();                     // 0x5cedc0 (m85 objtype.cpp)
@@ -140,7 +140,7 @@ public:
     bool IsFlag205;                             // +0x205
     char Unknown206[0x264 - 0x206];
 };
-enum TheaterType {};                            // m85 / Westwood defines.h (values passed as numbers)
+enum TheaterType {}; extern TheaterType LastTheater;   // m85 / Westwood defines.h (values passed as numbers); LastTheater 0x7c397c
 class TerrainTypeClass;
 
 class TerrainClass {
@@ -255,7 +255,7 @@ TerrainTypeClass::~TerrainTypeClass()
 
 void TerrainTypeClass::Init(TheaterType theater)
 {
-    if (!ForceTheaterReload && theater == LastTheater) {
+    if (!Debug_Map && theater == LastTheater) {
         return;
     }
     for (int index = 0; index < TerrainTypes.Count(); index++) {

@@ -92,7 +92,7 @@ public:
     virtual void Draw_All(bool forced = true);  // slot 11
     virtual void Delete_List();                 // slot 12
     virtual ControlClass * Extract_Gadget(unsigned id);  // slot 13
-    virtual void Clear_Sticky();                // slot 14 (provisional)
+    virtual void Flag_List_To_Redraw();         // slot 14 (0x47d2f0)
     virtual void Disable();                     // slot 15
     virtual void Enable();                      // slot 16
     virtual unsigned Get_ID() const;            // slot 17
@@ -106,8 +106,8 @@ public:
     virtual void Set_Position(int x, int y);    // slot 25
     virtual void Set_Size(int w, int h);        // slot 26
     virtual int Draw_Me(int forced = false);    // slot 27
-    virtual void Slot28();                      // slot 28 (empty in GadgetClass)
-    virtual void Slot29();                      // slot 29 (empty in GadgetClass)
+    virtual void Mouse_Enter();                 // slot 28 (empty in GadgetClass, 0x4cede0)
+    virtual void Mouse_Leave();                 // slot 29 (empty in GadgetClass, 0x4cedf0)
     virtual void Sticky_Process(unsigned flags);        // slot 30
     virtual int Action(unsigned flags, KeyNumType & key);  // slot 31
     virtual int Clicked_On(KeyNumType & key, unsigned flags, int x, int y);  // slot 32

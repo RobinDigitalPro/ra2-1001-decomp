@@ -26,7 +26,7 @@ public:
     virtual HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170 (virtual: m85 swizzle.cpp)
     HRESULT __stdcall Here_I_Am(LONG id, void * pointer);   // 0x6951f0
 };
-extern SwizzleManagerClass SwizzleManager;                  // 0xaa5370
+extern SwizzleManagerClass Swizzler;                  // 0xaa5370
 
 void Detach_This_From_All(AbstractClass const * object, bool all);    // 0x6e1e50 (m85 tracker.cpp)
 
@@ -132,7 +132,7 @@ public:
     int ShakeYhi;                           // +0x174
 };
 
-extern DynamicVectorClass<WarheadTypeClass *> WarheadTypes;         // 0x821e40
+extern DynamicVectorClass<WarheadTypeClass *> Warheads;         // 0x821e40
 extern DynamicVectorClass<AbstractClass *> AbstractTypePtrTracker;        // 0xaa87b8, meaning unknown
 
 // ---- end of local declarations ----
@@ -195,7 +195,7 @@ WarheadTypeClass::WarheadTypeClass(char const * ini_name) :
     ShakeYhi(0)
 {
     AbstractClass::Create_ID();
-    WarheadTypes.Add(this);
+    Warheads.Add(this);
     AbstractTypePtrTracker.Add(this);
     for (int index = 0; index < 11; index++) {
         Verses[index] = 1.0;
@@ -209,7 +209,7 @@ WarheadTypeClass::WarheadTypeClass(NoInitClass const & x) : AbstractTypeClass(x)
 WarheadTypeClass::~WarheadTypeClass()
 {
     Detach_This_From_All(this, true);
-    WarheadTypes.Delete(this);
+    Warheads.Delete(this);
     AbstractTypePtrTracker.Delete(this);
 }
 
@@ -262,9 +262,9 @@ HRESULT __stdcall WarheadTypeClass::Load(IStream * pStm)
     new (this) WarheadTypeClass(NoInitClass());
     AnimList.Load(pStm);
     for (int index = 0; index < AnimList.Count(); index++) {
-        SwizzleManager.Swizzle((void **)&AnimList[index]);
+        Swizzler.Swizzle((void **)&AnimList[index]);
     }
-    SwizzleManager.Swizzle((void **)&Particle);
+    Swizzler.Swizzle((void **)&Particle);
     return S_OK;
 }
 
@@ -283,9 +283,9 @@ WarheadTypeClass * WarheadTypeClass::Find_Or_Make(char const * name)
     if (!stricmp("<none>", name) || !stricmp("none", name)) {
         return NULL;
     }
-    for (int index = 0; index < WarheadTypes.Count(); index++) {
-        if (!stricmp(WarheadTypes[index]->ID, name)) {
-            return WarheadTypes[index];
+    for (int index = 0; index < Warheads.Count(); index++) {
+        if (!stricmp(Warheads[index]->ID, name)) {
+            return Warheads[index];
         }
     }
     return new WarheadTypeClass(name);
@@ -301,9 +301,9 @@ void WarheadTypeClass::Pointer_Expired(AbstractClass * object, bool removed)
 
 WarheadTypeClass * WarheadTypeClass::From_Name(char const * name)
 {
-    for (int index = 0; index < WarheadTypes.Count(); index++) {
-        if (!stricmp(WarheadTypes[index]->ID, name)) {
-            return WarheadTypes[index];
+    for (int index = 0; index < Warheads.Count(); index++) {
+        if (!stricmp(Warheads[index]->ID, name)) {
+            return Warheads[index];
         }
     }
     return NULL;

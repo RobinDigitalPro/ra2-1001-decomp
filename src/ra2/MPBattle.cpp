@@ -57,7 +57,7 @@ public:
 // RTTI .?AVMultiplayerGameMode@@, vtable 0x792188 (44 slots), size 0x40. Slot names are provisional
 // but derived from the base bodies in this file; slots 1-3, 8, 9, 17-19, 22, 25 and 30-39 have
 // their bodies (inline in the header) in another file.
-class MultiplayerGameMode {
+struct MPlayerScoreType; class MultiplayerGameMode {
 public:
     // RTTI .?AVInitializerBase@MultiplayerGameMode@@, vtable 0x79227c.
     class InitializerBase {
@@ -81,15 +81,15 @@ public:
     MultiplayerGameMode(WideWstring const & name, WideWstring const & description,
         Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x5b37e0
     virtual ~MultiplayerGameMode();                                 // 0x5b3930
-    virtual bool Virtual_01();                                      // 0x59f150 (false)
-    virtual bool Virtual_02();                                      // 0x59f160 (false)
-    virtual bool Virtual_03(int);                                   // 0x59f170 (true)
+    virtual bool vt_entry_04();   // slot 1 (claimed at the vtable 0x792188 target; was Virtual_01)
+    virtual bool vt_entry_08();   // slot 2 (claimed at the vtable 0x792188 target; was Virtual_02)
+    virtual bool vt_entry_0C(WideWstring * text);   // slot 3 (claimed at the vtable 0x792188 target; was Virtual_03)
     virtual bool Assign_Teams();
     virtual bool Can_Start(WideWstring & reason);
     virtual bool Virtual_06();
     virtual bool Is_Valid_House(int house);
-    virtual void Activate();                                        // 0x59f180
-    virtual void Request_Refresh();                                 // 0x59f190 (name from MPCoop.cpp)
+    virtual void vt_entry_20();   // slot 8 (claimed at the vtable 0x792188 target; was Activate)
+    virtual void vt_entry_24();   // slot 9 (claimed at the vtable 0x792188 target; was Request_Refresh)
     virtual int Virtual_10();
     virtual bool Allows_Random_Maps();
     virtual bool Is_Skirmish_Allowed();
@@ -98,28 +98,28 @@ public:
     virtual void Fill_List_Box(HWND list, DynamicVectorClass<int> const & items, int selected);
     virtual void Fill_Team_List(HWND combo, int player);
     virtual bool Virtual_17(int, DynamicVectorClass<int>) { return false; }   // 0x59f1c0: the one base inline body that has no claim yet (mpfreeforall.cpp declares a third int argument for it); given here so that it is emitted
-    virtual bool Virtual_18(int, DynamicVectorClass<int>, int, int);    // 0x59f1a0 (signature as in MPCoop.cpp)
-    virtual bool Virtual_19(int, int, int);                         // 0x59f1e0 (true)
+    virtual bool vt_entry_48(int value, DynamicVectorClass<int> list, char const * a, char const * b);   // slot 18 (claimed at the vtable 0x792188 target; was Virtual_18)
+    virtual bool vt_entry_4C(unsigned a, unsigned b, MPlayerScoreType * score);   // slot 19 (claimed at the vtable 0x792188 target; was Virtual_19)
     virtual bool Virtual_20();
     virtual bool Virtual_21();
-    virtual bool Virtual_22();                                      // 0x59f1f0 (true)
+    virtual bool vt_entry_58();   // slot 22 (claimed at the vtable 0x792188 target; was Virtual_22)
     virtual int Random_Country();
     virtual int Random_AI_Country();
-    virtual void Virtual_25(int, int);                              // 0x59f200
+    virtual void vt_entry_64(unsigned a, char * b);   // slot 25 (claimed at the vtable 0x792188 target; was Virtual_25)
     virtual bool Prepare_Scenario();
     virtual bool Assign_Start_Positions(bool flag);
     virtual bool Virtual_28();
     virtual bool Reveal_Map();
-    virtual void Virtual_30();
-    virtual void Virtual_31();
-    virtual int Virtual_32();
-    virtual void Virtual_33();
-    virtual void Virtual_34(int);
-    virtual void Virtual_35(int);
-    virtual bool Virtual_36();
-    virtual void Virtual_37();
-    virtual void Virtual_38();
-    virtual void Virtual_39();
+    virtual void vt_entry_78();   // slot 30 (claimed at the vtable 0x792188 target; was Virtual_30)
+    virtual void vt_entry_7C();   // slot 31 (claimed at the vtable 0x792188 target; was Virtual_31)
+    virtual int vt_entry_80();   // slot 32 (claimed at the vtable 0x792188 target; was Virtual_32)
+    virtual void vt_entry_84();   // slot 33 (claimed at the vtable 0x792188 target; was Virtual_33)
+    virtual void vt_entry_88(bool flag);   // slot 34 (claimed at the vtable 0x792188 target; was Virtual_34)
+    virtual void vt_entry_8C(bool flag);   // slot 35 (claimed at the vtable 0x792188 target; was Virtual_35)
+    virtual bool vt_entry_90();   // slot 36 (claimed at the vtable 0x792188 target; was Virtual_36)
+    virtual void vt_entry_94();   // slot 37 (claimed at the vtable 0x792188 target; was Virtual_37)
+    virtual void vt_entry_98();   // slot 38 (claimed at the vtable 0x792188 target; was Virtual_38)
+    virtual bool vt_entry_9C(DynamicVectorClass<int> list, int * value);   // slot 39 (claimed at the vtable 0x792188 target; was Virtual_39)
     virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);
     virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);
     virtual bool Create_Base(HouseClass * house, int & cost);

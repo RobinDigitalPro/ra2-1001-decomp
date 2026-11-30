@@ -45,54 +45,54 @@ private:
 };
 
 // RTTI .?AVMultiplayerGameMode@@, vtable 0x792188 (44 slots); same declaration as MPObserver.cpp.
-class MultiplayerGameMode {
+struct MPlayerScoreType; class MultiplayerTeam; class HouseClass; class MultiplayerGameMode {
 public:
     MultiplayerGameMode(WideWstring const & name, WideWstring const & description,
         Wstring const & ini_name, Wstring const & ini_file, bool flag, int value);  // 0x5b37e0
     virtual ~MultiplayerGameMode();      // 0x5b3930
-    virtual void Virtual_01();
-    virtual void Virtual_02();
-    virtual void Virtual_03();
-    virtual void Virtual_04();
-    virtual void Virtual_05();
-    virtual void Virtual_06();
-    virtual void Virtual_07();
-    virtual void Virtual_08();
-    virtual void Virtual_09();
-    virtual void Virtual_10();
-    virtual void Virtual_11();
-    virtual void Virtual_12();
-    virtual void Virtual_13();
-    virtual void Virtual_14();
-    virtual void Virtual_15();
-    virtual void Virtual_16();
-    virtual void Virtual_17();
-    virtual void Virtual_18();
-    virtual void Virtual_19();
-    virtual void Virtual_20();
-    virtual void Virtual_21();
-    virtual void Virtual_22();
-    virtual void Virtual_23();
-    virtual void Virtual_24();
-    virtual void Virtual_25();
-    virtual void Virtual_26();
-    virtual void Virtual_27();
-    virtual void Virtual_28();
+    virtual bool vt_entry_04();   // slot 1 (claimed at the vtable 0x792188 target)
+    virtual bool vt_entry_08();   // slot 2 (claimed at the vtable 0x792188 target)
+    virtual bool vt_entry_0C(WideWstring * text);   // slot 3 (claimed at the vtable 0x792188 target)
+    virtual bool Assign_Teams();   // slot 4 (claimed at the vtable 0x792188 target)
+    virtual bool Can_Start(WideWstring & text);   // slot 5 (claimed at the vtable 0x792188 target)
+    virtual bool Virtual_06();   // slot 6 (claimed at the vtable 0x792188 target)
+    virtual bool Is_Valid_House(int house);   // slot 7 (claimed at the vtable 0x792188 target)
+    virtual void vt_entry_20();   // slot 8 (claimed at the vtable 0x792188 target)
+    virtual void vt_entry_24();   // slot 9 (claimed at the vtable 0x792188 target)
+    virtual int Virtual_10();   // slot 10 (claimed at the vtable 0x792188 target)
+    virtual bool Allows_Random_Maps();   // slot 11 (claimed at the vtable 0x792188 target)
+    virtual bool Is_Skirmish_Allowed();   // slot 12 (claimed at the vtable 0x792188 target)
+    virtual int Default_Scenario();   // slot 13 (claimed at the vtable 0x792188 target)
+    virtual void Fill_Combo(HWND window, DynamicVectorClass<int> const & list, int value);   // slot 14 (claimed at the vtable 0x792188 target)
+    virtual void Fill_List_Box(HWND window, DynamicVectorClass<int> const & list, int value);   // slot 15 (claimed at the vtable 0x792188 target)
+    virtual void Fill_Team_List(HWND window, int value);   // slot 16 (claimed at the vtable 0x792188 target)
+    virtual bool Virtual_17(int value, DynamicVectorClass<int> list);   // slot 17 (claimed at the vtable 0x792188 target)
+    virtual bool vt_entry_48(int value, DynamicVectorClass<int> list, char const * a, char const * b);   // slot 18 (claimed at the vtable 0x792188 target)
+    virtual bool vt_entry_4C(unsigned a, unsigned b, MPlayerScoreType * score);   // slot 19 (claimed at the vtable 0x792188 target)
+    virtual bool Virtual_20();   // slot 20 (claimed at the vtable 0x792188 target)
+    virtual bool Virtual_21();   // slot 21 (claimed at the vtable 0x792188 target)
+    virtual bool vt_entry_58();   // slot 22 (claimed at the vtable 0x792188 target)
+    virtual int Random_Country();   // slot 23 (claimed at the vtable 0x792188 target)
+    virtual int Random_AI_Country();   // slot 24 (claimed at the vtable 0x792188 target)
+    virtual void vt_entry_64(unsigned a, char * b);   // slot 25 (claimed at the vtable 0x792188 target)
+    virtual bool Prepare_Scenario();   // slot 26 (claimed at the vtable 0x792188 target)
+    virtual bool Assign_Start_Positions(bool flag);   // slot 27 (claimed at the vtable 0x792188 target)
+    virtual bool Virtual_28();   // slot 28 (claimed at the vtable 0x792188 target)
     virtual bool Reveal_Map();           // slot 29: base 0x5b4d00 returns true
-    virtual void Virtual_30();
-    virtual void Virtual_31();
-    virtual void Virtual_32();
-    virtual void Virtual_33();
-    virtual void Virtual_34();
-    virtual void Virtual_35();
-    virtual void Virtual_36();
-    virtual void Virtual_37();
-    virtual void Virtual_38();
-    virtual void Virtual_39();
-    virtual void Virtual_40();
-    virtual void Virtual_41();
-    virtual void Virtual_42();
-    virtual void Virtual_43();
+    virtual void vt_entry_78();   // slot 30 (claimed at the vtable 0x792188 target)
+    virtual void vt_entry_7C();   // slot 31 (claimed at the vtable 0x792188 target)
+    virtual int vt_entry_80();   // slot 32 (claimed at the vtable 0x792188 target)
+    virtual void vt_entry_84();   // slot 33 (claimed at the vtable 0x792188 target)
+    virtual void vt_entry_88(bool flag);   // slot 34 (claimed at the vtable 0x792188 target)
+    virtual void vt_entry_8C(bool flag);   // slot 35 (claimed at the vtable 0x792188 target)
+    virtual bool vt_entry_90();   // slot 36 (claimed at the vtable 0x792188 target)
+    virtual void vt_entry_94();   // slot 37 (claimed at the vtable 0x792188 target)
+    virtual void vt_entry_98();   // slot 38 (claimed at the vtable 0x792188 target)
+    virtual bool vt_entry_9C(DynamicVectorClass<int> list, int * value);   // slot 39 (claimed at the vtable 0x792188 target)
+    virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);   // slot 40 (claimed at the vtable 0x792188 target)
+    virtual Cell Pick_Start_Cell(int index, DynamicVectorClass<Cell> & cells, bool * used);   // slot 41 (claimed at the vtable 0x792188 target)
+    virtual bool Create_Base(HouseClass * house, int & value);   // slot 42 (claimed at the vtable 0x792188 target)
+    virtual bool Create_Units(HouseClass * house, int & value);   // slot 43 (claimed at the vtable 0x792188 target)
 };
 
 // RTTI .?AVMultiplayerManBattle@@ : MultiplayerGameMode, vtable 0x7919b4 (only slot 0 overridden).

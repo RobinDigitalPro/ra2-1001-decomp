@@ -4,6 +4,6 @@
 #include <windows.h>
 class SwizzleManagerClass {
 public:
-    HRESULT __stdcall Here_I_Am(LONG id, void * pointer);
+    virtual HRESULT __stdcall Here_I_Am(LONG id, void * pointer);
 };
-extern SwizzleManagerClass SwizzleManager;
+extern SwizzleManagerClass Swizzler;

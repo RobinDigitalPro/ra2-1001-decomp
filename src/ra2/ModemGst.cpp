@@ -243,7 +243,7 @@ class OptionsClass { public:
 extern OptionsClass Options;                 // 0xa28758 (OptionsClass, only GameSpeed here)
 extern int BuildLevel;                          // 0x7c3978
 extern int Seed;                                // 0xa2897c (name provisional)
-extern int NetworkEventMode;                    // 0xa2896c (meaning unknown)
+extern int Frame;                    // 0xa2896c (meaning unknown)
 
 class ScenarioClass {
 public:
@@ -1467,7 +1467,7 @@ bool ModemGuestDialogClass::Start_Game(bool load)
     Session.NumPlayers = Session.Players.ActiveCount;
     Special.IsHarvesterTruce = Session.IsHarvesterTruce;
     Special.IsBridgeDestruction = Session.IsBridgeDestruction;
-    NetworkEventMode = 0;
+    Frame = 0;
     Session.CommProtocol = 2;
     Special.IsBit6 = true;
     Special.IsBit7 = true;

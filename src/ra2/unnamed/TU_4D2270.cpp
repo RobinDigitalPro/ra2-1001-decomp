@@ -338,3 +338,63 @@ int NewMaxAheadFrame2;                   // 0xa2556c
 SpecialClass Special;                    // 0xa28570
 int LogicTagID;                          // 0xa1e074 level-2 1.001: COUNT ANCHOR hash-slot name 273 (end phase); TS name LogicTriggerID
 int MapTagID;                            // 0xa1e154 level-2 1.001: COUNT ANCHOR hash-slot name 411 (end phase); TS name MapTriggerID
+
+// level-2 1.001: the .bss Z run 0xa28944..0xa289c3 (explicit zero, definition order); order and names as TS globals.cpp,
+// offsets checked against every bound 1.001 address of the run and against YR 1.001 (link6)
+enum SpecialDialogType { SDLG_NONE };
+bool ScenarioActive = false;             // 0xa28944
+bool Debug_ForceScenario = false;        // 0xa28945
+bool Debug_Create_Maps = false;          // 0xa28946
+bool Debug_SpeedBuild = false;           // 0xa28947
+bool Debug_Inert = false;                // 0xa28948
+bool Debug_MotionCapture = false;        // 0xa28949
+bool Global_A2894A = false;              // 0xa2894a level-2 1.001: provisional name, a 1.001 addition (not in TS), not read by claimed code
+bool Debug_IngameModeChange = false;     // 0xa2894b
+bool Debug_Quiet = false;                // 0xa2894c
+bool Debug_Cheat = false;                // 0xa2894d
+bool Debug_Remap = false;                // 0xa2894e
+bool Debug_Icon = false;                 // 0xa2894f
+bool Debug_Flag = false;                 // 0xa28950
+bool Debug_Lose = false;                 // 0xa28951
+bool Debug_Win = false;                  // 0xa28952
+bool Debug_Map = false;                  // 0xa28953
+bool Debug_Passable = false;             // 0xa28954
+bool Debug_Unshroud = false;             // 0xa28955
+bool Debug_Threat = false;               // 0xa28956
+bool Debug_Find_Path = false;            // 0xa28957
+bool Debug_Check_Map = false;            // 0xa28958
+bool Debug_Playtest = false;             // 0xa28959
+bool Debug_Trap_Check_Heap = false;      // 0xa2895a
+bool Debug_Modem_Dump = false;           // 0xa2895b
+bool Debug_Print_Events = false;         // 0xa2895c
+bool Debug_Console = false;              // 0xa2895d
+ParticleSystemClass * GasSystem = NULL;  // 0xa28960 (TS: no initialiser; in 1.001 it is part of the zero run)
+int NewINIFormat = 0;                    // 0xa28964
+bool GameInFocus = false;                // 0xa28968
+int Frame = 0;                           // 0xa2896c
+int Global_A28970 = 0;                   // 0xa28970 level-2 1.001: provisional name, a 1.001 addition (not in TS), not read by claimed code
+int _dialog_count = 0;                   // 0xa28974
+bool VisceroidsAsSnoBees = false;        // 0xa28978
+bool Just4Fun = false;                   // 0xa28979
+int Seed = 0;                            // 0xa2897c
+int CustomSeed = 0;                      // 0xa28980
+bool IgnoreInput = false;                // 0xa28984
+bool drag_select_aborted = false;        // 0xa28985
+SpecialDialogType SpecialDialog = SDLG_NONE;   // 0xa28988
+int LogLevel = 0;                        // 0xa2898c
+unsigned int LogLevelTime[10] = { 0 };   // 0xa28990 (TS MAX_LOG_LEVEL 10)
+unsigned int LogLastTime = 0;            // 0xa289b8
+bool LogDump_Print = false;              // 0xa289bc
+int ReadyToQuit = 0;                     // 0xa289c0
+
+// level-2 1.001: the .data run 0x7c3974..0x7c3a07 (non-zero initialisers, definition order as TS globals.cpp; values = GAME.EXE bytes)
+enum TheaterType { THEATER_NONE = -1 };
+bool UnknownGlobalBool = true;           // 0x7c3974 level-2 1.001: OpenTS name, not read by claimed code
+bool DrawShapeShadows = true;            // 0x7c3975
+bool AllowVoice = true;                  // 0x7c3976
+int BuildLevel = 10;                     // 0x7c3978 (MPLAYER_BUILD_LEVEL_MAX; some TUs call it TechLevel)
+TheaterType LastTheater = THEATER_NONE;  // 0x7c397c
+bool _special_dialog_flag = true;        // 0x7c3980
+char BuildNumber[64] = {"Insert1Build2Number3Here4   " "\xE9" "\x00" "\x00" "\x00" "hyu" "\x00" "                           "};   // 0x7c3984 (build stamp bytes of GAME.EXE)
+char BuildDate[64] = {"Insert1Build2Date3Here4     " "\x00" "\x9E" "\xE0" "Z" "\xD5" ">" "\xC0" "\x01" "                           "};   // 0x7c39c4 (build stamp bytes of GAME.EXE)
+extern "C" int FPU_FLAG = 0x00000E7F;    // 0x7c3a04 (read by cmathstuff.asm; double precision, chop)

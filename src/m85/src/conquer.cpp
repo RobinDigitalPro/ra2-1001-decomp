@@ -574,11 +574,11 @@ void Call_Back(void);
 /// network traffic keep flowing while a map is being built.
 /// </summary>
 /// <returns>bool; Should the map generation be abandoned?</returns>
-bool MapGen_Call_Back(void)
-{
-	Call_Back();
-	return(false);
-}
+// level-2 1.001: twin of src/ra2/Conquer.CPP 0x82310, removed (link6)
+
+
+
+
 
 
 /// <summary>
@@ -1202,14 +1202,14 @@ void Go_Editor(bool flag)
  * HISTORY:                                                                                    *
  *   01/19/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-void Unselect_All(void)
-{
-	while (CurrentObject.Count()) {
-		CurrentObject[0]->Unselect();
-	}
-	Set_Type_Select_Mode(0);	// RA2: also leaves the select-by-type mode
-	BeaconManager.Clear_Selection();	// RA2: and stops editing the selected beacon
-}
+// level-2 1.001: twin of src/ra2/Conquer.CPP 0x82960, removed (link6)
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -1344,23 +1344,23 @@ TechnoTypeClass const * Fetch_Techno_Type(RTTIType type, int id)
  * HISTORY:                                                                                    *
  *   09/04/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void List_Copy(Cell const * source, int len, Cell * dest)
-{
-	if (source == NULL || dest == NULL) {
-		return;
-	}
+// level-2 1.001: twin of src/ra2/Conquer.CPP 0x82bb0, removed (link6)
 
-	while (len > 0) {
-		*dest = *source;
-		if (*dest == REFRESH_EOL) return;
-		dest++;
-		source++;
-		len--;
-	}
 
-	/// Terminate the list.
-	*(dest-1) = REFRESH_EOL;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

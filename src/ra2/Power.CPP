@@ -60,7 +60,7 @@ void CC_Draw_Shape(Surface * surface, ConvertClass * convert, void const * shape
 void * Load_Alloc_Data(char const * filename, bool & allocated);
 
 // Tool tips (RTTI .?AVToolTipManager@@, .?AVCCToolTip@@); only the two methods used here.
-struct ToolTip {
+class ToolTip { public:
     ToolTip() : Rect(0, 0, 0, 0) { Flag = false; Text = NULL; }
     int ID;                     // +0x00
     RectangleStruct Rect;       // +0x04
@@ -69,7 +69,7 @@ struct ToolTip {
 };
 class ToolTipManager {
 public:
-    bool Add(ToolTip const & tip);          // 0x6e0b20
+    bool Add(ToolTip const * tip);          // 0x6e0b20
     void Remove(unsigned id);               // 0x6e0cd0
 };
 extern ToolTipManager * ToolTipHandler;    // 0x821cf0
@@ -175,8 +175,8 @@ public:
 // RTTI .?AVDisplayClass@@, vtable 0x78991c (50 slots).
 class DisplayClass : public MapClass {
 public:
-    virtual void Virtual_30(int arg);
-    virtual void Virtual_31(int arg);
+    virtual long Load(struct IStream * stream);
+    virtual long Save(struct IStream * stream);
     virtual void Read_INI(class CCINIClass const & ini);                    // 0x49cd70
     virtual wchar_t const * Help_Text(int gadget_id);                       // slot 33
     virtual void Reposition_Sidebar();                                           // slot 34
@@ -210,8 +210,8 @@ public:
     virtual void Draw_It(bool complete);                                    // 0x626c10
     virtual void Set_Map_Dimensions(RectangleStruct const & rect, bool resize, int height, bool center);  // 0x627980
     virtual void Set_Local_Dimensions(RectangleStruct const & rect);                    // 0x627ec0
-    virtual void Virtual_30(int arg);                                       // 0x62a270
-    virtual void Virtual_31(int arg);                                       // 0x62a490
+    virtual long Load(struct IStream * stream);                             // 0x62a270
+    virtual long Save(struct IStream * stream);                             // 0x62a490
     virtual wchar_t const * Help_Text(int gadget_id);                       // 0x62c040
     virtual void Reposition_Sidebar();                                           // 0x627d50
     virtual bool Map_Cell(Cell const & cell, HouseClass * house);            // 0x627310
@@ -517,7 +517,7 @@ void PowerClass::Reposition_Sidebar()
         tip.Rect.Y = SidebarRect.Y + 0x45;
         tip.Rect.Height = PowerBarHeight;
         ToolTipHandler->Remove(POWER_GADGET_ID);
-        ToolTipHandler->Add(tip);
+        ToolTipHandler->Add(&tip);
     }
 }
 

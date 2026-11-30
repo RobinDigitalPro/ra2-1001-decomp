@@ -147,9 +147,9 @@ extern BitFont * TextFont;                      // 0x836d30 (provisional)
 // Dialog support (names provisional; see GameDlg.CPP / WorldDom.cpp).
 extern HWND MainWindow;                         // 0xb0de50
 extern HINSTANCE ProgramInstance;               // 0xb0dbf8 (name provisional)
-HWND Create_Modeless_Dialog(HINSTANCE instance, int resource_id, HWND parent, DLGPROC proc, LPARAM param);   // 0x72a2c0
+HWND WS_Create_Dialog(HINSTANCE instance, int resource_id, HWND parent, DLGPROC proc, int param);   // 0x72a2c0
 bool WS_Destroy_Dialog(HWND dialog, int result);   // 0x72a3a0 (m85 name)
-int Run_Dialog(HWND dialog, bool (*callback)(), int a, int b, int c);   // 0x72a5a0 (argument meanings unknown)
+int WS_Wait_Dialog(HWND dialog, bool (*callback)(), bool a, bool b, bool c);   // 0x72a5a0 (argument meanings unknown)
 void Show_Dialog(HWND dialog, int resource_id);  // 0x5f74a0
 namespace OwnerDraw { void Move_Default_Button_Owner(HWND button); }   // 0x5e12d0 (m85 ownrdraw.h)
 void Dialog_On_WM_DRAWITEM(LPARAM lparam);                // 0x5f6060 (provisional, WM_DRAWITEM)
@@ -337,7 +337,7 @@ void Build_Options_String(char * buffer);       // 0x5b7b10 (netdlg2.cpp)
 void Encode_Game_Options(char * buffer);   // 0x731d10 (name provisional)
 
 bool Is_Current_Channel_Tournament();                    // 0x730e40 (meaning provisional, see Multiplayer.cpp)
-bool Is_Tournament_Game();                      // 0x730e70 (meaning provisional)
+bool Is_Current_Channel_Flag_8();              // 0x730e70 (tournament game?)
 
 // File and INI classes (as in MPCoop.cpp / WDTSel.cpp).
 class FileClass {
@@ -524,9 +524,9 @@ public:
 class CD {
 public: static DiskID Get_Current_Disk(int timeout);   // 0x46e0c0 (m85 cd.h)
     CD() {}
-    virtual bool Force_Available(int cd);       // 0x46e0f0
-    virtual bool Virtual_01();                  // 0x46e120
-    virtual bool Virtual_02();                  // 0x46e350
+    virtual bool Force_Available(DiskID cd);    // 0x46e0f0
+    virtual bool Request_Disk(DiskID cd);       // 0x46e120
+    virtual bool Swap(DiskID cd);               // 0x46e350
     int Unknown04;
 };
 extern int RequiredCD;                          // 0x7bd078 (.data, initial -1)
@@ -886,7 +886,7 @@ int Message_Box(wchar_t const * text, int buttons, MessageCallback callback, boo
     } else {
         id = (buttons == 4) ? 0x126 : 0xFB;
     }
-    HWND dialog = Create_Modeless_Dialog(ProgramInstance, id, MainWindow, Message_Box_Proc, 0);
+    HWND dialog = WS_Create_Dialog(ProgramInstance, id, MainWindow, Message_Box_Proc, 0);
     Show_Dialog(dialog, id);
     if (buttons == 0) {
         HWND button = GetDlgItem(dialog, 1);
@@ -904,7 +904,7 @@ int Message_Box(wchar_t const * text, int buttons, MessageCallback callback, boo
     HWND item = GetDlgItem(dialog, 0x5B0);
     SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)text);
     ShowWindow(dialog, SW_SHOWNORMAL);
-    return Run_Dialog(dialog, callback, 0, 1, 1);
+    return WS_Wait_Dialog(dialog, callback, false, true, true);
 }
 
 // 0x5bdee0
@@ -1200,7 +1200,7 @@ void Set_Player_Has_Scenario(char const * name, int has_scenario)
 inline int Session_Max_Players()
 {
     if (Session.Type == 4) {
-        if (Is_Current_Channel_Tournament() && !Is_Tournament_Game()) {
+        if (Is_Current_Channel_Tournament() && !Is_Current_Channel_Flag_8()) {
             return 2;
         }
         return 4;
@@ -1223,7 +1223,7 @@ inline int Max_Players(int scenario)
         }
     }
     if (Session.Type == 4) {
-        if (Is_Tournament_Game()) {
+        if (Is_Current_Channel_Flag_8()) {
             max &= ~1;
         } else if (Is_Current_Channel_Tournament()) {
             max = 2;
@@ -1337,11 +1337,11 @@ BOOL CALLBACK Map_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM l
 int Map_Selection_Dialog(HWND parent)
 {
     Darken_Surface(NULL, true);
-    MapDialog = Create_Modeless_Dialog(ProgramInstance, DLG_MAP_SELECTION, parent, Map_Dialog_Proc, 0);
+    MapDialog = WS_Create_Dialog(ProgramInstance, DLG_MAP_SELECTION, parent, Map_Dialog_Proc, 0);
     Show_Dialog(MapDialog, DLG_MAP_SELECTION);
     SendMessageA(MapDialog, WM_USER + 0xA9, 0, 1);
     ShowWindow(MapDialog, SW_SHOWNORMAL);
-    return Run_Dialog(MapDialog, Map_Dialog_Callback, 0, 1, 1);
+    return WS_Wait_Dialog(MapDialog, Map_Dialog_Callback, false, true, true);
 }
 
 // 0x5c11f0
@@ -1432,7 +1432,7 @@ bool Set_Scenario(int index)
     if (missing) {
         if (RequiredCD != -2) {
             if (!Session.Scenarios[index]->Is_On_CD(CD::Get_Current_Disk(60))) {
-                if (!CD().Force_Available(Session.Scenarios[index]->On_Which_CD())) {
+                if (!CD().Force_Available(DiskID(Session.Scenarios[index]->On_Which_CD()))) {
                     return false;
                 }
             }
@@ -2628,9 +2628,9 @@ static bool MapListBusy;
 static bool ModeWarningShown;
 void Fill_Game_Mode_List(HWND list, int mode_index); // 0x5b3cf0
 void Dialog_On_OD_4EC(HWND window); // 0x5e0a50
-void On_WM_NCDESTROY(HWND window); // 0x5f7040
+namespace OwnerDraw { void Free_Control_Surface(unsigned window); } // 0x5f7040
 bool Save_Dialog_Values(HWND window); // 0x5de430
-bool Play_Dialog_Move_In(HWND window); // 0x5de620
+namespace OwnerDraw { bool Play_Dialog_Move_In(HWND window); } // 0x5de620
 static inline MultiplayerGameMode * Get_Selected_Game_Mode(HWND window)
 {
 	int selected = SendDlgItemMessage(window, 1771, LB_GETCURSEL, 0, 0);
@@ -2729,7 +2729,7 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 			break;
 
 		case WM_NCDESTROY:
-			On_WM_NCDESTROY(window);
+			OwnerDraw::Free_Control_Surface((unsigned)window);
 			break;
 
 		case WM_COMMAND:
@@ -2755,7 +2755,7 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 						Darken_Surface(NULL, true);
 						if (accepted) break;
 			}
-					Play_Dialog_Move_In(window);
+					OwnerDraw::Play_Dialog_Move_In(window);
 					ShowWindow(window, SW_SHOW);
 					break;
 		}

@@ -419,132 +419,132 @@ bool BufferIOFileClass::Cache( int size, void * ptr )
  * HISTORY:                                                                                    *
  *   11/15/1995 DRD : Created.                                                                 *
  *=============================================================================================*/
-int BufferIOFileClass::Write(void const * buffer, int size)
-{
-	int opened = false;
+// level-2 1.001: twin of src/ra2/unnamed/BFIOFILE.CPP 0x2f730, removed (link6)
 
-	if ( !Is_Open() ) {
-		if (!Open(FileClass::WRITE)) {
-			return(0);
-		}
-		TrueFileStart = BASECLASS::Seek(0);
-		opened = true;
-	}
 
-	if (UseBuffer) {
-		int sizewritten = 0;
 
-		if (BufferRights != READ) {
-			while (size) {
-				int sizetowrite;
 
-				if (size >= (BufferSize - BufferPos) ) {
-					sizetowrite = (BufferSize - BufferPos);
-				} else {
-					sizetowrite = size;
-				}
 
-				if (sizetowrite != BufferSize) {
 
-					if ( !IsCached ) {
-						int readsize;
 
-						if (FileSize < BufferSize) {
-							readsize = FileSize;
-							BufferFilePos = 0;
-						} else {
-							readsize = BufferSize;
-							BufferFilePos = FilePos;
-						}
 
-						if (TrueFileStart) {
-							UseBuffer = false;
-							Seek( FilePos, SEEK_SET );
-							Read( Buffer, BufferSize );
-							Seek( FilePos, SEEK_SET );
-							UseBuffer = true;
-						} else {
-							BASECLASS::Seek( BufferFilePos, SEEK_SET );
-							BASECLASS::Read( Buffer, readsize );
-						}
 
-						BufferPos			= 0;
-						BufferChangeBeg	= -1;
-						BufferChangeEnd	= -1;
 
-						IsCached = true;
-					}
-				}
 
-				memmove((char *)Buffer + BufferPos, (char *)buffer + sizewritten, sizetowrite);
 
-				IsChanged = true;
-				sizewritten += sizetowrite;
-				size -= sizetowrite;
 
-				if (BufferChangeBeg == -1) {
-					BufferChangeBeg = BufferPos;
-					BufferChangeEnd = BufferPos;
-				} else {
-					if (BufferChangeBeg > BufferPos) {
-						BufferChangeBeg = BufferPos;
-					}
-				}
 
-				BufferPos += sizetowrite;
 
-				if (BufferChangeEnd < BufferPos) {
-					BufferChangeEnd = BufferPos;
-				}
 
-				FilePos = BufferFilePos + BufferPos;
 
-				if (FileSize < FilePos) {
-					FileSize = FilePos;
-				}
 
-				//
-				// end of buffer reached?
-				//
-				if (BufferPos == BufferSize) {
-					Commit();
 
-					BufferPos = 0;
-					BufferFilePos = FilePos;
-					BufferChangeBeg = -1;
-					BufferChangeEnd = -1;
 
-					if (size && FileSize > FilePos) {
-						if (TrueFileStart) {
-							UseBuffer = false;
-							Seek( FilePos, SEEK_SET );
-							Read( Buffer, BufferSize );
-							Seek( FilePos, SEEK_SET );
-							UseBuffer = true;
-						} else {
-							BASECLASS::Seek( FilePos, SEEK_SET );
-							BASECLASS::Read( Buffer, BufferSize );
-						}
-					} else {
-						IsCached = false;
-					}
-				}
-			}
-		} else {
-			Error(EACCES);
-		}
 
-		size = sizewritten;
-	} else {
-		size = BASECLASS::Write(buffer, size);
-	}
 
-	if (opened) {
-		Close();
-	}
 
-	return( size );
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -562,108 +562,108 @@ int BufferIOFileClass::Write(void const * buffer, int size)
  * HISTORY:                                                                                    *
  *   11/15/1995 DRD : Created.                                                                 *
  *=============================================================================================*/
-int BufferIOFileClass::Read(void * buffer, int size)
-{
-	int opened = false;
+// level-2 1.001: twin of src/ra2/unnamed/BFIOFILE.CPP 0x2f980, removed (link6)
 
-	if ( !Is_Open() ) {
-		if ( Open() ) {
-			TrueFileStart = BASECLASS::Seek(0);
-			opened = true;
-		}
-	}
 
-	if (UseBuffer) {
-		int sizeread = 0;
 
-		if (BufferRights != WRITE) {
-			while (size) {
-				int sizetoread;
 
-				if (size >= (BufferSize - BufferPos) ) {
-					sizetoread = (BufferSize - BufferPos);
-				} else {
-					sizetoread = size;
-				}
 
-				if ( !IsCached ) {
-					int readsize;
 
-					if (FileSize < BufferSize) {
-						readsize = FileSize;
-						BufferFilePos = 0;
-					} else {
-						readsize = BufferSize;
-						BufferFilePos = FilePos;
-					}
 
-					if (TrueFileStart) {
-						UseBuffer = false;
-						Seek( FilePos, SEEK_SET );
-						Read( Buffer, BufferSize );
-						Seek( FilePos, SEEK_SET );
-						UseBuffer = true;
-					} else {
-						BASECLASS::Seek( BufferFilePos, SEEK_SET );
-						BASECLASS::Read( Buffer, readsize );
-					}
 
-					BufferPos			= 0;
-					BufferChangeBeg	= -1;
-					BufferChangeEnd	= -1;
 
-					IsCached = true;
-				}
 
-				memmove((char *)buffer + sizeread, (char *)Buffer + BufferPos, sizetoread);
 
-				sizeread += sizetoread;
-				size -= sizetoread;
-				BufferPos += sizetoread;
-				FilePos = BufferFilePos + BufferPos;
 
-				//
-				// end of buffer reached?
-				//
-				if (BufferPos == BufferSize) {
-					Commit();
 
-					BufferPos = 0;
-					BufferFilePos = FilePos;
-					BufferChangeBeg = -1;
-					BufferChangeEnd = -1;
 
-					if (size && FileSize > FilePos) {
-						if (TrueFileStart) {
-							UseBuffer = false;
-							Seek( FilePos, SEEK_SET );
-							Read( Buffer, BufferSize );
-							Seek( FilePos, SEEK_SET );
-							UseBuffer = true;
-						} else {
-							BASECLASS::Seek( FilePos, SEEK_SET );
-							BASECLASS::Read( Buffer, BufferSize );
-						}
-					} else {
-						IsCached = false;
-					}
-				}
-			}
-		} else {
-			Error(EACCES);
-		}
 
-		size = sizeread;
-	} else {
-		size = BASECLASS::Read(buffer, size);
-	}
 
-	if (opened) {
-		Close();
-	}
 
-	return( size );
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -686,72 +686,72 @@ int BufferIOFileClass::Read(void * buffer, int size)
  * HISTORY:                                                                                    *
  *   11/15/1995 DRD : Created.                                                                 *
  *=============================================================================================*/
-int BufferIOFileClass::Seek(int pos, int dir)
-{
-	if (UseBuffer) {
-		bool adjusted = false;
+// level-2 1.001: twin of src/ra2/unnamed/BFIOFILE.CPP 0x2fb90, removed (link6)
 
-		switch (dir) {
-			case SEEK_END:
-				FilePos = FileSize;
-				break;
 
-			case SEEK_SET:
-				FilePos = 0;
-				break;
 
-			case SEEK_CUR:
-			default:
-				break;
-		}
 
-		if (TrueFileStart) {
-			if (pos >= TrueFileStart) {
-				pos -= TrueFileStart;
-				adjusted = true;
-			}
-		}
 
-		FilePos += pos;
 
-		if (FilePos < 0) {
-			FilePos = 0;
-		}
 
-		if (FilePos > FileSize ) {
-			FilePos = FileSize;
-		}
 
-		if (FileSize <= BufferSize) {
-			BufferPos = FilePos;
-		} else {
-			if (FilePos >= BufferFilePos &&
-				 FilePos < (BufferFilePos + BufferSize) ) {
-				BufferPos = FilePos - BufferFilePos;
-			} else {
-				Commit();
-// check!!
-				if (TrueFileStart) {
-					UseBuffer = false;
-					Seek(FilePos, SEEK_SET);
-					UseBuffer = true;
-				} else {
-					BASECLASS::Seek(FilePos, SEEK_SET);
-				}
 
-				IsCached = false;
-			}
-		}
 
-		if (TrueFileStart && adjusted) {
-			return( FilePos + TrueFileStart );
-		}
 
-		return( FilePos );
-	}
 
-	return( BASECLASS::Seek(pos, dir) );
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -770,14 +770,14 @@ int BufferIOFileClass::Seek(int pos, int dir)
  * HISTORY:                                                                                    *
  *   11/14/1995 DRD : Created.                                                                 *
  *=============================================================================================*/
-int BufferIOFileClass::Size(void)
-{
-	if (IsOpen && UseBuffer) {
-		return( FileSize );
-	}
+// level-2 1.001: twin of src/ra2/unnamed/BFIOFILE.CPP 0x2fc80, removed (link6)
 
-	return( BASECLASS::Size() );
-}
+
+
+
+
+
+
 
 
 /***********************************************************************************************

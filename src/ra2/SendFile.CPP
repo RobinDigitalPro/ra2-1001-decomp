@@ -198,9 +198,9 @@ enum DiskID {};   // m85 cd.h, decoration only. CD check object (RTTI .?AVCD@@, 
 class CD {
 public: static DiskID Get_Current_Disk(int timeout); static bool Set_Required_Disk(DiskID disk);   // 0x46e0c0 / 0x46e0d0 (m85 cd.h)
     CD() {}
-    virtual bool Force_Available(int cd);       // 0x46e0f0
-    virtual bool Virtual_01();                  // 0x46e120
-    virtual bool Virtual_02();                  // 0x46e350
+    virtual bool Force_Available(DiskID cd);    // 0x46e0f0
+    virtual bool Request_Disk(DiskID cd);       // 0x46e120
+    virtual bool Swap(DiskID cd);               // 0x46e350
     int Unknown04;
 };
 extern int RequiredCD;                          // 0x7bd078 (.data, initial -1)
@@ -640,7 +640,7 @@ bool Find_Local_Scenario(char * filename, unsigned length, char * digest, char *
                     CD::Set_Required_Disk(scenario->On_Which_CD());
                 }
                 SessionCounter2820++;
-                if (!CD().Force_Available(RequiredCD)) {
+                if (!CD().Force_Available(DiskID(RequiredCD))) {
                     SessionCounter2820--;
                     return false;
                 }

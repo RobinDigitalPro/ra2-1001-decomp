@@ -149,7 +149,7 @@ namespace OwnerDraw { void End_Dialog(HWND dialog); }               // 0x5f73a0
 namespace OwnerDraw { BOOL Default_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); }  // 0x5f77c0
 void Dialog_On_WM_PAINT(HWND dialog);              // 0x5f6b50 (provisional, WM_PAINT)
 void Slide_Pending_Dialog(HWND dialog);              // 0x5de390 (provisional, WM_PAINT)
-void __stdcall Func_5E5050(HWND dialog, int value);   // 0x5e5050 (provisional)
+namespace OwnerDraw { int __stdcall Set_Paint_Disabled(HWND dialog, long disabled); }   // 0x5e5050
 
 class ScenarioClass {
 public:
@@ -588,7 +588,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
 
         case WM_CAMPAIGN_HIDE:
             Darken_Surface(NULL, true);
-            Func_5E5050(dialog, 1);
+            OwnerDraw::Set_Paint_Disabled(dialog, 1);
             ShowWindow(dialog, SW_HIDE);
             break;
     }
@@ -893,7 +893,7 @@ BOOL CALLBACK CampaignEndScoreClass::Dialog_Proc(HWND dialog, UINT message, WPAR
         case WM_CAMPAIGN_HIDE:
             Darken_Surface(NULL, true);
             ShowWindow(dialog, SW_HIDE);
-            Func_5E5050(dialog, 1);
+            OwnerDraw::Set_Paint_Disabled(dialog, 1);
             break;
     }
     return FALSE;

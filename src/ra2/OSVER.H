@@ -1,10 +1,10 @@
 #pragma once
 // Operating-system version information (GetVersionExA; constructor GAME.EXE 0x72ba70 in another TU).
-// Layout partial; name provisional.
-class OSVersionClass {
+// Layout partial; class name from m85 winfix.h (claimed constructor).
+class WindowsVersionInfo {
 public:
-    OSVersionClass();
-    ~OSVersionClass() {}
+    WindowsVersionInfo();
+    ~WindowsVersionInfo() {}
 
     unsigned long Major;      // +0x00
     unsigned long Minor;      // +0x04

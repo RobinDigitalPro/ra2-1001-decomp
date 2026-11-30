@@ -43,7 +43,7 @@ class SwizzleManagerClass {
 public:
     virtual HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170 (virtual: m85 swizzle.cpp)
 };
-extern SwizzleManagerClass SwizzleManager;      // 0xaa5370
+extern SwizzleManagerClass Swizzler;      // 0xaa5370
 
 class MapClass {
 public:
@@ -66,7 +66,7 @@ public:
 };
 
 // ObjectTypeClass; only the slots and fields used here are named (as in TU_6D9E50.cpp).
-class ObjectTypeClass : public AbstractTypeClass {
+template<class T> class TPoint3D; class BuildingClass; class HouseClass; class ObjectTypeClass : public AbstractTypeClass {
 public:
     ObjectTypeClass(char const * ini_name);     // 0x5cde80
     ObjectTypeClass(NoInitClass const & x);     // 0x5ce110
@@ -77,18 +77,18 @@ public:
     virtual bool Read_INI(CCINIClass const & ini);    // 0x5cfea0
 
     virtual CoordStruct Fixup_Coord(CoordStruct const & coord) const;   // slot 27 (+0x6c)
-    virtual void Slot_028();
-    virtual void Slot_029();
-    virtual void Slot_030();
-    virtual void Slot_031();
+    virtual int Get_Ownable() const;   // slot 28 (claimed; was Slot_028)
+    virtual int Max_Pips() const;   // slot 29 (claimed; was Slot_029)
+    virtual TPoint3D<int> Pixel_Dimensions() const;   // slot 30 (claimed; was Slot_030)
+    virtual TPoint3D<int> Lepton_Dimensions() const;   // slot 31 (claimed; was Slot_031)
     virtual bool Create_And_Place(CellStruct const & cell, HouseClass * house) const;  // slot 32 (+0x80)
     virtual int Cost_Of(HouseClass * house) const;                     // slot 33 (+0x84)
-    virtual void Slot_034();
+    virtual int Time_To_Build() const;   // slot 34 (claimed; was Slot_034)
     virtual ObjectClass * Create_One_Of(HouseClass * house) const;     // slot 35 (+0x8c)
     virtual CellStruct const * Occupy_List(bool placement = false) const;  // slot 36 (+0x90)
-    virtual void Slot_037();
-    virtual void Slot_038();
-    virtual void Slot_039();
+    virtual BuildingClass * Who_Can_Build_Me(bool a, bool b, bool c, HouseClass * house) const;   // slot 37 (claimed; was Slot_037)
+    virtual void const * Get_Cameo_Data() const;   // slot 38 (claimed; was Slot_038)
+    virtual void const * Get_Image_Data() const;   // slot 39 (claimed; was Slot_039)
 
     void Fetch_Voxel_Image();                     // 0x5cedc0 (m85 objtype.cpp)
     void Fetch_Normal_Image();                    // 0x5cfcc0 (m85 objtype.cpp)
@@ -385,9 +385,9 @@ HRESULT __stdcall BulletTypeClass::Load(IStream * pStm)
         new (this) BulletTypeClass(NoInitClass());
         Fetch_Voxel_Image();
         Fetch_Normal_Image();
-        SwizzleManager.Swizzle((void **)&Trailer);
-        SwizzleManager.Swizzle((void **)&AirburstWeapon);
-        SwizzleManager.Swizzle((void **)&ShrapnelWeapon);
+        Swizzler.Swizzle((void **)&Trailer);
+        Swizzler.Swizzle((void **)&AirburstWeapon);
+        Swizzler.Swizzle((void **)&ShrapnelWeapon);
         hr = S_OK;
     }
     return hr;

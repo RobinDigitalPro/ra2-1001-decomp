@@ -109,34 +109,34 @@
  * HISTORY:                                                                                    *
  *   01/15/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-int ControlClass::Action(unsigned flags, KeyNumType & key)
-{
+// level-2 1.001: twin of src/ra2/CONTROL.CPP 0x83290, removed (link6)
 
-	/*
-	**	Only if the flags indicate that a recognized action has occurred, do the
-	**	normal processing of this gadget and set return value to the gadget ID.
-	*/
-	if (flags) {
-		if (ID) {
-			key = (KeyNumType)(ID | KN_BUTTON);
-			if (flags & RIGHTRELEASE && Flags & RIGHTPRESS) {
-				key = (KeyNumType)(key | WWKEY_UNK_BIT);
-			}
-		} else {
-			key = KN_NONE;
-		}
-	}
 
-	/*
-	**	If there is a peer link established, inform that gadget of this
-	**	action call.
-	*/
-	if (Peer) {
-		Peer->Peer_To_Peer(flags, key, *this);
-	}
 
-	return(BASECLASS::Action(flags, key));
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

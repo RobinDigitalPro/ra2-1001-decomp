@@ -20,7 +20,7 @@ public:
     virtual HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170 (virtual: m85 swizzle.cpp)
     HRESULT __stdcall Here_I_Am(LONG id, void * pointer);   // 0x6951f0
 };
-extern SwizzleManagerClass SwizzleManager;                  // 0xaa5370
+extern SwizzleManagerClass Swizzler;                  // 0xaa5370
 
 void Detach_This_From_All(AbstractClass const * object, bool all);    // 0x6e1e50 (m85 tracker.cpp)
 
@@ -43,7 +43,7 @@ public:
 class HouseTypeClass : public AbstractTypeClass {
 };
 
-int Event_Flags(int event);                 // 0x6dbcf0 (name provisional)
+enum TEventType {}; enum AttachType {}; AttachType Attaches_To(TEventType event);   // 0x6dbcf0
 int Action_Flags(int action);               // 0x6a8440 (name provisional)
 
 // {C02D1591-0A2A-11D2-ACA7-006008055BB5} (GAME.EXE 0x78cd60)
@@ -262,7 +262,7 @@ int TriggerTypeClass::Flags() const
     int flags = 0;
     TEventClass * event;
     for (event = Events; event != NULL; event = event->Next) {
-        flags |= Event_Flags(event->Event);
+        flags |= Attaches_To(TEventType(event->Event));
     }
     TActionClass * action;
     for (action = Actions; action != NULL; action = action->Next) {
@@ -318,10 +318,10 @@ HRESULT __stdcall TriggerTypeClass::Load(IStream * pStm)
         return hr;
     }
     new (this) TriggerTypeClass(NoInitClass());
-    SwizzleManager.Swizzle((void **)&Next);
-    SwizzleManager.Swizzle((void **)&Events);
-    SwizzleManager.Swizzle((void **)&Actions);
-    SwizzleManager.Swizzle((void **)&House);
+    Swizzler.Swizzle((void **)&Next);
+    Swizzler.Swizzle((void **)&Events);
+    Swizzler.Swizzle((void **)&Actions);
+    Swizzler.Swizzle((void **)&House);
     return S_OK;
 }
 

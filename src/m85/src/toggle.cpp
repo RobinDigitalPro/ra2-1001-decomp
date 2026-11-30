@@ -120,69 +120,69 @@
  *   01/14/1995 JLB : Created.                                                                 *
  *   02/02/1995 JLB : Left press doesn't get passed to other buttons now                       *
  *=============================================================================================*/
-int ToggleClass::Action(unsigned flags, KeyNumType &key)
-{
-	/*
-	**	If there are no action flag bits set, then this must be a forced call. A forced call
-	**	must never actually function like a real call, but rather only performs any necessary
-	**	graphic updating.
-	*/
-	bool overbutton = ((unsigned)(Get_Mouse_X() - X) < (unsigned)Width && (unsigned)(Get_Mouse_Y() - Y) < (unsigned)Height );
-	if (!flags) {
-		if (overbutton) {
-			if (!IsPressed) {
-				IsPressed = true;
-				Flag_To_Redraw();
-			}
-		} else {
-			if (IsPressed) {
-				IsPressed = false;
-				Flag_To_Redraw();
-			}
-		}
-	}
+// level-2 1.001: twin of src/ra2/TOGGLE.CPP 0x2e0440, removed (link6)
 
-	/*
-	**	Handle the sticky state for this gadget. It must be processed here
-	**	because the event flags might be cleared before the action function
-	**	is called.
-	*/
-	Sticky_Process(flags);
 
-	/*
-	**	Flag the button to show the pressed down imagery if this mouse button
-	**	was pressed over this gadget.
-	*/
-	if (flags & (LEFTPRESS|RIGHTPRESS)) {
-		IsPressed = true;
-		Flag_To_Redraw();
-		flags &= ~(LEFTPRESS|RIGHTPRESS);
-		BASECLASS::Action(flags, key);
-		key = KN_NONE;  // erase the event
-		return(true);   // stop processing other buttons now
-	}
 
-	if (flags & (LEFTRELEASE|RIGHTRELEASE)) {
-		if (IsPressed) {
-			if (overbutton) { // RA2: as above
-				if (IsToggleType == 1) { // RA2: IsToggleType is a dword: 1 toggles the state
-					IsOn = (IsOn == false); // RA2: as above
-				} else if (IsToggleType == 2) { // RA2: 2 only ever turns the state on
-					if (!IsOn) { // RA2: as above
-						IsOn = true; // RA2: as above
-					}
-				}
-			}
-			IsPressed = false;
-			Flag_To_Redraw();
-		} else {
-			flags &= ~(LEFTRELEASE|RIGHTRELEASE);
-		}
-	}
 
-	/*
-	**	Do normal button processing. This ends up causing the button's ID number to
-	**	be returned from the controlling Input() function.
-	*/
-	return(BASECLASS::Action(flags, key));
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

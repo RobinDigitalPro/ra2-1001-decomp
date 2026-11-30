@@ -87,3 +87,5 @@ library); /OPT:REF cannot be judged until every reference resolves (it dropped 2
   what a linkable, correctly behaving build needs (resolved names, missing definitions, real 1.006-only extras removed, repack behaviour).
   New order: (a) near-equal game functions to byte-exact (count anchors on final TU state), (b) unclaimed game-code gaps, (c) link6 + remaining unresolved
   names / definitions until the strict link resolves, (d) repack behaviour complete (header checksum shows more repack changes than tabled), (e) build.
+- User confirmation 2026-11-30: shifted but byte-exact game logic with equal behaviour is the accepted end result; the whole-file identical layout is not pursued further.
+- 2026-11-30: link6 applied to P (53 files, 17 new TUs, 34 claim moves, 35 data symbol keys); full check 17,866/17,866; strict link with all game TUs: 2065 / 953 distinct + 33 LNK2005 -> 1014 / 695 distinct, LNK2005 8 (978 / 682 with UUID / DXGUID) per the agent (backup W/analysis/level2/backups/link6_batch_all).

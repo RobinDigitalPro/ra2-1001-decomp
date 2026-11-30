@@ -2,8 +2,8 @@
 #include "OSVER.H"
 #include "RECT.H"
 
-OSVersionClass OSVersion;
-static RectangleStruct const ZeroRectA(0, 0, 0, 0);
+// level-2 1.001: WinVersion (0x821f00) is defined in unnamed/TU_40FCD0.cpp (the _winfix module, link6)
+// level-2 1.001: the zero rectangle 0x821f98 is the _xmouse module's RECT_NONE (unnamed/TU_40FD00.cpp)
 
 #include "ABSTRACT.H"
 
@@ -106,7 +106,7 @@ HRESULT __stdcall AbstractClass::Load(IStream * pStm)
     LONG id;
     HRESULT hr = pStm->Read(&id, sizeof(id), NULL);
     if (SUCCEEDED(hr)) {
-        SwizzleManager.Here_I_Am(id, this);
+        Swizzler.Here_I_Am(id, this);
         int refcount = RefCount;
         hr = pStm->Read(this, Size_Of(), NULL);
         RefCount = refcount;

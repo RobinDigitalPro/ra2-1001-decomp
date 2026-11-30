@@ -61,12 +61,12 @@
  * HISTORY:                                                                                    *
  *   05/22/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-AbstractTypeClass::AbstractTypeClass(NoInitClass const & x) :
-	BASECLASS(x),
-	IniName(x),
-	GivenName(x)
-{
-}
+// level-2 1.001: twin of src/ra2/AbsType.cpp 0x106e0 (claimed there), removed (link6)
+
+
+
+
+
 
 
 
@@ -98,25 +98,25 @@ bool AbstractTypeClass::operator == (char const * string) const
  * HISTORY:                                                                                    *
  *   07/19/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool AbstractTypeClass::Read_INI(CCINIClass const & ini)
-{
-	char buffer[1024]; // RA2: 1024
+// level-2 1.001: twin of src/ra2/AbsType.cpp 0x107e0 (claimed there), removed (link6)
 
-	if (ini.Section_Present(IniName)) {
 
-		ini.Get_String(IniName, "Name", GivenName, buffer, GivenName.Size());
-		GivenName = TStringID<48>(buffer);
-		ini.Get_String(IniName, "UIName", UINameLabel, buffer, UINameLabel.Size()); // RA2: the display name's string-table label
-		UINameLabel = TStringID<31>(buffer); // RA2: as above
-		if (UINameLabel[0] != '\0') { // RA2: as above
-			UIName = StringTable::LoadString(UINameLabel, NULL, "C:\\RA2\\AbsType.cpp", 205); // RA2: as above
-		} else { // RA2: as above
-			UIName = L""; // RA2: as above
-		}
-		return(true);
-	}
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

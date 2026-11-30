@@ -83,10 +83,10 @@
 /// This constructor is used by the load process, which is about to overwrite the object
 /// with the data it reads from the save game file.
 /// </summary>
-BulletTypeClass::BulletTypeClass(NoInitClass const & x) :
-	BASECLASS(x)
-{
-}
+// level-2 1.001: twin of src/ra2/unnamed/TU_463F40.cpp 0x64330, removed (link6)
+
+
+
 
 
 
@@ -107,69 +107,69 @@ BulletTypeClass::BulletTypeClass(NoInitClass const & x) :
  * HISTORY:                                                                                    *
  *   07/19/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool BulletTypeClass::Read_INI(CCINIClass const & ini)
-{
-	if (BASECLASS::Read_INI(ini)) {
+// level-2 1.001: twin of src/ra2/unnamed/TU_463F40.cpp 0x64430, removed (link6)
 
-		Arming = ini.Get_Int(Name(), "Arm", Arming);
-		ROT = ini.Get_Int(Name(), "ROT", ROT);
-		CourseLockDuration = ini.Get_Int(Name(), "CourseLockDuration", CourseLockDuration);
-		Elasticity = ini.Get_Float(Name(), "Elasticity", Elasticity);
-		Acceleration = ini.Get_Int(Name(), "Acceleration", Acceleration);
-		Color = ini.Get_Scheme_Index(Name(), "Color", Color);
-		IsArcing = ini.Get_Bool(Name(), "Arcing", IsArcing);
-		IsFloater = ini.Get_Bool(Name(), "Floater", IsFloater);
-		SubjectToCliffs = ini.Get_Bool(Name(), "SubjectToCliffs", SubjectToCliffs);
-		SubjectToElevation = ini.Get_Bool(Name(), "SubjectToElevation", SubjectToElevation);
-		SubjectToWalls = ini.Get_Bool(Name(), "SubjectToWalls", SubjectToWalls);
-		IsVeryHigh = ini.Get_Bool(Name(), "VeryHigh", IsVeryHigh);
-		IsShadow = ini.Get_Bool(Name(), "Shadow", IsShadow);
-		IsDropping = ini.Get_Bool(Name(), "Dropping", IsDropping);
-		Level = ini.Get_Bool(Name(), "Level", Level);
-		IsInvisible = ini.Get_Bool(Name(), "Inviso", IsInvisible);
-		IsProximityArmed = ini.Get_Bool(Name(), "Proximity", IsProximityArmed);
-		IsFueled = ini.Get_Bool(Name(), "Ranged", IsFueled);
-		IsInaccurate = ini.Get_Bool(Name(), "Inaccurate", IsInaccurate);
-		FlakScatter = ini.Get_Bool(Name(), "FlakScatter", FlakScatter);
-		IsAntiAircraft = ini.Get_Bool(Name(), "AA", IsAntiAircraft);
-		IsAntiGround = ini.Get_Bool(Name(), "AG", IsAntiGround);
-		IsDegenerate = ini.Get_Bool(Name(), "Degenerates", IsDegenerate);
-		IsBouncy = ini.Get_Bool(Name(), "Bouncy", IsBouncy);
-		IsAirburst = ini.Get_Bool(Name(), "Airburst", IsAirburst);
-		Cluster = ini.Get_Int(Name(), "Cluster", Cluster);
-		Scalable = ini.Get_Bool(Name(), "Scalable", Scalable);
 
-		if (ini.Get_String(Name(), "Image", "", GraphicName, GraphicName.Size()) > 0) {
-			Trailer = TGet_Class(ArtINI, Graphic_Name(), "Trailer", Trailer);
-			SpawnDelay = ArtINI.Get_Int(Graphic_Name(), "SpawnDelay", SpawnDelay);
-			IsFaceless = !ArtINI.Get_Bool(Graphic_Name(), "Rotates", !IsFaceless);
-			Flat = ArtINI.Get_Bool(Graphic_Name(), "Flat", Flat);
-		}
 
-		AirburstWeapon = TGet_Class(ini, Name(), "AirburstWeapon", AirburstWeapon);
-		ShrapnelWeapon = TGet_Class(ini, Name(), "ShrapnelWeapon", ShrapnelWeapon);
-		ShrapnelCount = ini.Get_Int(Name(), "ShrapnelCount", ShrapnelCount);
-		DetonationAltitude = ini.Get_Int(Name(), "DetonationAltitude", DetonationAltitude);
-		Vertical = ini.Get_Bool(Name(), "Vertical", Vertical);
-		FirersPalette = ini.Get_Bool(Name(), "FirersPalette", FirersPalette);
 
-		AnimLow = ArtINI.Get_Int(Graphic_Name(), "AnimLow", AnimLow);
-		AnimHigh = ArtINI.Get_Int(Graphic_Name(), "AnimHigh", AnimHigh);
-		AnimRate = ArtINI.Get_Int(Graphic_Name(), "AnimRate", AnimRate);
 
-		IsAnimPalette = ArtINI.Get_Bool(Graphic_Name(), "AnimPalette", IsAnimPalette);
 
-		if (!IsInvisible) {
-			Fetch_Normal_Image();
-		}
-		if (IsVoxel) {
-			Fetch_Voxel_Image();
-		}
 
-		return(true);
-	}
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

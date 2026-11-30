@@ -57,7 +57,7 @@ class SwizzleManagerClass {
 public:
     virtual HRESULT __stdcall Swizzle(void ** pointer);             // 0x695170 (virtual: m85 swizzle.cpp)
 };
-extern SwizzleManagerClass SwizzleManager;
+extern SwizzleManagerClass Swizzler;
 
 // Random number generator inside the scenario (as in MPCoop.cpp).
 // level-2 1.001: Random2Class (operator() 0x62FE40, the scenario generator), not RandomClass (0x62FCC0); shown by the P9 link check.
@@ -423,7 +423,7 @@ HRESULT LightningStormClass::Load(IStream * pStm)
     if (FAILED(hr)) return hr;
     hr = pStm->Read(&Owner, sizeof(Owner), NULL);
     if (FAILED(hr)) return hr;
-    SwizzleManager.Swizzle((void **)&Owner);
+    Swizzler.Swizzle((void **)&Owner);
 
     int count;
     int index;
@@ -437,7 +437,7 @@ HRESULT LightningStormClass::Load(IStream * pStm)
         CloudsManifesting.Add(anim);
     }
     for (index = 0; index < count; index++) {
-        SwizzleManager.Swizzle((void **)&CloudsManifesting[index]);
+        Swizzler.Swizzle((void **)&CloudsManifesting[index]);
     }
 
     hr = pStm->Read(&count, sizeof(count), NULL);
@@ -448,7 +448,7 @@ HRESULT LightningStormClass::Load(IStream * pStm)
         CloudsPresent.Add(anim);
     }
     for (index = 0; index < count; index++) {
-        SwizzleManager.Swizzle((void **)&CloudsPresent[index]);
+        Swizzler.Swizzle((void **)&CloudsPresent[index]);
     }
 
     hr = pStm->Read(&count, sizeof(count), NULL);
@@ -459,7 +459,7 @@ HRESULT LightningStormClass::Load(IStream * pStm)
         BoltsPresent.Add(anim);
     }
     for (index = 0; index < count; index++) {
-        SwizzleManager.Swizzle((void **)&BoltsPresent[index]);
+        Swizzler.Swizzle((void **)&BoltsPresent[index]);
     }
     return hr;
 }

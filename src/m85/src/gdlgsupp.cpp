@@ -331,22 +331,22 @@ void __fastcall Fill_Side_Combos(HWND dialog) // RA2: 0x004D16D0, not in TibSun
 
 
 /// <summary>Selects the item with this data in a side combo box and shows the flag of that side.</summary>
-void __fastcall Select_Side_Combo(HWND dialog, int id, int side) // RA2: 0x004D1A90, not in TibSun
-{
-	HWND combo = GetDlgItem(dialog, id); // RA2: the executable looks for the item whose data is the side and selects it
-	bool hidden = ShowWindow(combo, SW_HIDE) == 0; // RA2: as above
-	int count = SendDlgItemMessageA(dialog, id, CB_GETCOUNT, 0, 0); // RA2: as above
-	for (int item = 0; item < count; item++) { // RA2: as above
-		if (SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, item, 0) == side) { // RA2: as above
-			SendDlgItemMessageA(dialog, id, CB_SETCURSEL, item, 0); // RA2: as above
-			break; // RA2: as above
-		}
-	}
-	if (!hidden) { // RA2: as above
-		ShowWindow(combo, SW_SHOW); // RA2: as above
-	}
-	Show_Player_Flag(dialog, Side_Combo_Player(id)); // RA2: as above
-}
+// level-2 1.001: twin of src/ra2/GDlgSupp.cpp 0xd1310, removed (link6)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>The data of an item of a side combo box (the selected item for -1).</summary>
 int __fastcall Side_Combo_Data(HWND dialog, int id, int index) // RA2: 0x004D1C70, not in TibSun
@@ -522,45 +522,45 @@ void __fastcall Fill_Color_Combos(HWND dialog) // RA2: 0x004D2300, not in TibSun
 
 
 /// <summary>Selects the item with this data in a color combo box, gives the color to its player and fills the combo boxes again.</summary>
-void __fastcall Select_Color_Combo(HWND dialog, int id, int color) // RA2: 0x004D2480, not in TibSun
-{
-	HWND combo = GetDlgItem(dialog, id); // RA2: the player gives up its old color first, then takes the one whose item is selected
-	bool hidden = ShowWindow(combo, SW_HIDE) == 0; // RA2: as above
-	int entry = Color_Entry_Of_Combo(id); // RA2: as above
-	if (entry != -1) { // RA2: as above
-		ColorEntries[entry].Player = -1; // RA2: as above
-	}
-	int count = SendDlgItemMessageA(dialog, id, CB_GETCOUNT, 0, 0); // RA2: as above
-	for (int item = 0; item < count; item++) { // RA2: as above
-		int data = SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, item, 0); // RA2: as above
-		if (data == color) { // RA2: as above
-			SendDlgItemMessageA(dialog, id, CB_SETCURSEL, item, 0); // RA2: as above
-			if (data != -2) { // RA2: as above
-				ColorEntries[data].Player = Color_Combo_Player(id); // RA2: as above
-			}
-			break; // RA2: as above
-		}
-	}
-	if (!hidden) { // RA2: as above
-		ShowWindow(combo, SW_SHOW); // RA2: as above
-	}
-	Fill_Color_Combos(dialog); // RA2: as above
-}
+// level-2 1.001: twin of src/ra2/GDlgSupp.cpp 0xd1bb0, removed (link6)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>A color combo box was changed: its player gives up the old color and takes the chosen one.</summary>
-void __fastcall Color_Combo_Changed(HWND dialog, int id) // RA2: 0x004D2700, not in TibSun
-{
-	int entry = Color_Entry_Of_Combo(id); // RA2: as Select_Color_Combo, for the item the user picked
-	if (entry != -1) { // RA2: as above
-		ColorEntries[entry].Player = -1; // RA2: as above
-	}
-	int color = Color_Combo_Data(dialog, id, -1); // RA2: as above
-	int player = Color_Combo_Player(id); // RA2: as above
-	if (color != -2) { // RA2: as above
-		ColorEntries[color].Player = player; // RA2: as above
-	}
-	Fill_Color_Combos(dialog); // RA2: as above
-}
+// level-2 1.001: twin of src/ra2/GDlgSupp.cpp 0xd1e00, removed (link6)
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>The data of an item of a color combo box (the selected item for -1).</summary>
 int __fastcall Color_Combo_Data(HWND dialog, int id, int index) // RA2: 0x004D2900, not in TibSun

@@ -114,7 +114,7 @@ public:
 extern ToolTipManager * ToolTipHandler;         // 0x821cf0 (name provisional)
 
 extern bool GameActive;                        // 0xa285a8, true while a game is in progress (provisional)
-extern int ExitMode_A28988;                     // 0xa28988, set to 4 or 6 by buttons 0x52c/0x52d (meaning unknown)
+enum SpecialDialogType {}; extern SpecialDialogType SpecialDialog;   // 0xa28988, set to 4 or 6 by buttons 0x52c/0x52d
 
 // ---- end of local declarations ----
 
@@ -245,14 +245,14 @@ void Game_Controls_Command(HWND dialog, int id, HWND control, UINT code)
     switch (id) {
         case IDC_BUTTON_52C:
             if (code == BN_CLICKED && GameActive == true) {
-                ExitMode_A28988 = 4;
+                SpecialDialog = SpecialDialogType(4);
                 *result = 1;
             }
             break;
 
         case IDC_BUTTON_52D:
             if (code == BN_CLICKED && GameActive == true) {
-                ExitMode_A28988 = 6;
+                SpecialDialog = SpecialDialogType(6);
                 *result = 1;
             }
             break;

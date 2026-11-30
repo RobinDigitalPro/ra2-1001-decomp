@@ -115,11 +115,11 @@ static Cell const _OccupyLists[BSIZE_COUNT][10] = {
 /// This constructor is used by the load process, which is about to overwrite every
 /// member with the data recorded in the save file.
 /// </summary>
-TerrainTypeClass::TerrainTypeClass(NoInitClass const & x) :
-	BASECLASS(x),
-	RadarColor(x)
-{
-}
+// level-2 1.001: twin of src/ra2/unnamed/TU_6D9E50.cpp 0x2da670, removed (link6)
+
+
+
+
 
 
 
@@ -140,26 +140,26 @@ TerrainTypeClass::TerrainTypeClass(NoInitClass const & x) :
  * HISTORY:                                                                                    *
  *   05/16/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-void TerrainTypeClass::Init(TheaterType theater)
-{
-	if (Debug_Map || theater != LastTheater) {
+// level-2 1.001: twin of src/ra2/unnamed/TU_6D9E50.cpp 0x2da720, removed (link6)
 
-		for (TerrainType index = TERRAIN_FIRST; index < TerrainTypes.Count(); index++) {
-			TerrainTypeClass * terrain = TerrainTypes[index];
-			char	fullname[_MAX_FNAME+_MAX_EXT];
 
-			if (terrain->IsTheater) {
-				_makepath(fullname, NULL, NULL, terrain->Name(), Theaters[theater].Suffix);
-				if (terrain->ImageAllocated && terrain->ImageData != NULL) { // RA2: frees an image loaded from disk
-					delete (ShapeSet *)terrain->ImageData;
-				}
-				terrain->ImageData = NULL;
-				terrain->ImageAllocated = false;
-				terrain->ImageData = (ShapeSet const *)MFCD::Retrieve(fullname);
-			}
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -207,13 +207,13 @@ TerrainType TerrainTypeClass::From_Name(char const * name)
  * HISTORY:                                                                                    *
  *   05/28/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool TerrainTypeClass::Create_And_Place(Cell const & cell, HouseClass *) const
-{
-	if (new TerrainClass(this, cell)) {
-		return(true);
-	}
-	return(false);
-}
+// level-2 1.001: twin of src/ra2/unnamed/TU_6D9E50.cpp 0x2da820, removed (link6)
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -253,15 +253,15 @@ bool TerrainTypeClass::Create_And_Place(Cell const & cell, HouseClass *) const
  * HISTORY:                                                                                    *
  *   09/20/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-Cell const * TerrainTypeClass::Occupy_List(bool) const
-{
-	if (Occupy != NULL) return(Occupy);
+// level-2 1.001: twin of src/ra2/unnamed/TU_6D9E50.cpp 0x2da890, removed (link6)
 
-	static Cell const _simple[1] = {
-		REFRESH_EOL
-	};
-	return(&_simple[0]);
-}
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -271,48 +271,48 @@ Cell const * TerrainTypeClass::Occupy_List(bool) const
 /// with the artwork, foundation and animation settings it draws with.
 /// </summary>
 /// <returns>bool; Was the terrain type data read?</returns>
-bool TerrainTypeClass::Read_INI(CCINIClass const & ini)
-{
-	if (BASECLASS::Read_INI(ini)) {
+// level-2 1.001: twin of src/ra2/unnamed/TU_6D9E50.cpp 0x2da8f0, removed (link6)
 
-		if (MaxStrength == -1) {
-			MaxStrength = Rule->TreeStrength;
-		}
 
-		IsVeinhole = ini.Get_Bool(Name(), "IsVeinhole", IsVeinhole);
-		if (IsVeinhole) {
-			IsSentient = false;
-			IsLegalTarget = true;
-		}
 
-		IsWaterBased = ini.Get_Bool(Name(), "WaterBound", IsWaterBased);
-		IsTiberiumSpawn = ini.Get_Bool(Name(), "SpawnsTiberium", IsTiberiumSpawn);
-		IsFlammable = ini.Get_Bool(Name(), "IsFlammable", IsFlammable);
 
-		Foundation = ArtINI.Get_BSizeType(Graphic_Name(), "Foundation", Foundation);
-		Occupy = _OccupyLists[Foundation];
 
-		if (!IsTheater) {
-			char filename[512];
-			_makepath(filename, 0, 0, Graphic_Name(), ".SHP");
-			ImageData = (ShapeSet const *)MFCD::Retrieve(filename);
-		}
 
-		ShapeSet const * image = (ShapeSet const *)Get_Image_Data();
-		if (image) {
-			RadarColor = image->Get_Color(0);
-		}
 
-		IsAnimated = ini.Get_Bool(Name(), "IsAnimated", IsAnimated);
-		AnimationRate = ini.Get_Int(Name(), "AnimationRate", AnimationRate);
-		AnimationProbability = ini.Get_Float(Name(), "AnimationProbability", AnimationProbability);
-		TemperateOccupationBits = ini.Get_Int(Name(), "TemperateOccupationBits", TemperateOccupationBits);
-		SnowOccupationBits = ini.Get_Int(Name(), "SnowOccupationBits", SnowOccupationBits);
 
-		return(true);
-	}
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -353,10 +353,10 @@ Coord const TerrainTypeClass::Coord_Fixup(Coord const & coord) const
 /// referred to before its own section has been reached.
 /// </summary>
 /// <returns>Returns with a pointer to the terrain type found or created.</returns>
-TerrainTypeClass * TerrainTypeClass::Find_Or_Make(const char * name)
-{
-	return(TFind_Or_Make<TerrainTypeClass>(name, TerrainTypes));
-}
+// level-2 1.001: twin of src/ra2/unnamed/TU_6D9E50.cpp 0x2dace0, removed (link6)
+
+
+
 
 
 /// <summary>

@@ -204,7 +204,7 @@ public:
 extern BitFont * TextFont;                  // 0x836d30 (provisional)
 
 extern int WDTTextColor;                    // 0xa5af44 (RGB value; name provisional)
-extern bool Flag_A28984;                    // 0xa28984 (see Restate.cpp)
+extern bool IgnoreInput;                    // 0xa28984 (see Restate.cpp)
 bool WOL_Wait_Callback();                         // 0x732a40 (see CampScor.cpp/WorldDom.cpp)
 
 // Game setup globals written for the chosen battle (Session fields 0xa255c8 + n; names provisional).
@@ -642,7 +642,7 @@ private:
 class Map : public ReferenceCounted {
 public:
     static rc_ptr<Map> Create(int enabled, int theater, int side);     // 0x31dea0
-    void Load(INIClass & ini, MSEngine & engine, int variant);          // 0x31e0d0
+    void Load(INIClass & ini, MSEngine * engine, int variant);          // 0x31e0d0
     void Start(MSEngine & engine, Voices & voices);                     // 0x31f1e0
     int Territory_At(Point2D const & point) const;                      // 0x31f220
     void Press_Back(MSEngine & engine, bool pressed);                   // 0x31f290
@@ -795,7 +795,7 @@ Selection::Selection(rc_ptr<WorldDominationTour::Campaign> const & campaign, int
     Wstring layout;
     ini.Get_String("LAYOUTS", Wstring_FromInt(campaign->Properties->Is_Available()), NullString, layout);
     Load_Layout(ini, layout);
-    Map->Load(ini, *this, campaign->Map_Variant(theater));
+    Map->Load(ini, this, campaign->Map_Variant(theater));
 
     WideWstring play(Selection_Text("GUI:PlayWDT", 157));
     MSBitPrintAnim * anim = new MSBitPrintAnim(play, Map->PlayRect, true);
@@ -1455,7 +1455,7 @@ bool Func_724B80(rc_ptr<WorldDominationTour::Campaign> const & campaign, int the
 // 0x324d20
 void Selection::Start()
 {
-    Flag_A28984 = false;
+    IgnoreInput = false;
     if (ThemeName != NULL) {
         Theme.Play_Song(Theme.From_Name(ThemeName.get()));
         Theme.Field10 = true;

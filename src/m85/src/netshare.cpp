@@ -60,7 +60,7 @@ LRESULT __fastcall Get_List_Item_Wide_Text(HWND window, WPARAM index, WideWstrin
 void __fastcall Dialog_On_WM_PAINT(HWND dialog); // RA2: 0x005FEE70, defined in ownrdraw.cpp
 void __fastcall Dialog_On_WM_DRAWITEM(long item); // RA2: as above
 void __fastcall Show_Dialog(HWND dialog, int kind); // RA2: as above
-void __fastcall Move_Default_Button_Owner(HWND window); // RA2: as above
+namespace OwnerDraw { void __fastcall Move_Default_Button_Owner(HWND window); } // RA2: as above
 void __fastcall Slide_Pending_Dialog(HWND window); // RA2: 0x005E5F20, defined in ownrdraw.cpp
 MultiplayerGameMode * First_Game_Mode(void); // RA2: 0x005B6EC0, defined in the game mode list
 int Net2SetHouseAndColor(char const * who, int house, int color); // RA2: 0x005BCCF0, defined in netdlg2.cpp
@@ -568,7 +568,7 @@ int ODMessageBox(const wchar_t * text, int type, bool (*callback)(void), bool la
 			HWND ok = GetDlgItem(dialog, IDOK);
 			SetWindowLong(ok, GWL_STYLE, GetWindowLong(ok, GWL_STYLE) | WS_VISIBLE);
 			if (large) {
-				Move_Default_Button_Owner(ok); // RA2: as above
+				OwnerDraw::Move_Default_Button_Owner(ok); // RA2: as above
 			}
 		} else if (type == MB_OKCANCEL) { // RA2: as above
 			HWND ok = GetDlgItem(dialog, IDOK);
@@ -1358,7 +1358,7 @@ int __fastcall Select_List_Item_By_Data(HWND dialog, int data); // RA2: 0x005C71
 void __fastcall Fill_Game_Mode_List(HWND list, int mode_index); // RA2: 0x005B71E0, fills the game mode list and selects the mode
 void __fastcall Dialog_On_OD_4EC(HWND dialog); // RA2: 0x005E8710, message 0x4EC
 namespace OwnerDraw { bool __fastcall WS_Save_Dialog_Values(HWND dialog); } // RA2: 0x005E5FC0, as netdlg2.cpp
-bool __fastcall Play_Dialog_Move_In(HWND dialog); // RA2: 0x005E5F80, the dialog slides in, as ownrdraw.cpp
+namespace OwnerDraw { bool __fastcall Play_Dialog_Move_In(HWND dialog); } // RA2: 0x005E5F80, the dialog slides in, as ownrdraw.cpp
 
 // Dialog helpers and procedure adapted from the ra2-decomp contributors (GPL-3.0-or-later).
 // RA2: the helpers of the map dialog, ra2-decomp's file-local helpers of the same names (src/netshare.cpp)
@@ -1529,7 +1529,7 @@ int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM l
 					Darken_Surface(NULL, true);
 					if (accepted) break;
 				}
-				Play_Dialog_Move_In(window);
+				OwnerDraw::Play_Dialog_Move_In(window);
 				ShowWindow(window, SW_SHOW);
 				break;
 			}

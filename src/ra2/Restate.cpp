@@ -180,8 +180,8 @@ class MouseClass : public GScreenClass {
 };
 extern MouseClass Map;                  // 0x81a820
 
-extern bool Flag_A28944;                // 0xa28944, saved/cleared/restored here; meaning unknown
-extern bool Flag_A28984;                // 0xa28984, set while the briefing is shown; meaning unknown
+extern bool ScenarioActive;                // 0xa28944, saved/cleared/restored here; meaning unknown
+extern bool IgnoreInput;                // 0xa28984, set while the briefing is shown; meaning unknown
 extern char EmptyString[];              // 0x8248a4 (BSS), shared default string
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
@@ -208,8 +208,8 @@ static BOOL CALLBACK Restate_Dialog_Proc(HWND dialog, UINT message, WPARAM wpara
 
 void Restate_Mission(ScenarioClass * scenario)
 {
-    bool oldflag = Flag_A28944;
-    Flag_A28944 = false;
+    bool oldflag = ScenarioActive;
+    ScenarioActive = false;
 
     CCFileClass file;
     CCINIClass ini;
@@ -231,7 +231,7 @@ void Restate_Mission(ScenarioClass * scenario)
         }
 
         HWND dialog = OwnerDraw::Begin_Dialog(IDD_BRIEFING, Restate_Dialog_Proc, 0);
-        Flag_A28984 = true;
+        IgnoreInput = true;
         Keyboard->Clear();
         if (dialog != NULL) {
             int result;
@@ -246,11 +246,11 @@ void Restate_Mission(ScenarioClass * scenario)
             OwnerDraw::End_Dialog(dialog);
         }
         Keyboard->Clear();
-        Flag_A28984 = Scen->Field2306;
+        IgnoreInput = Scen->Field2306;
         Map.Flag_To_Redraw(GS_REDRAW_ALL);
     }
 
-    Flag_A28944 = oldflag;
+    ScenarioActive = oldflag;
 }
 
 static BOOL CALLBACK Restate_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)

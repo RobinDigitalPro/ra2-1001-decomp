@@ -3349,98 +3349,98 @@
  },
  {
   "rva": "0xd8f0",
-  "tu": "src/ra2/unnamed/TU_40D970.cpp",
+  "tu": "src/ra2/unnamed/TU_40D8F0.cpp",
   "symbol": "_$E2",
   "name": "dynamic initializer of a 640x400 rectangle (.bss 0x821970; m85 TacticalRect)"
  },
  {
   "rva": "0xd920",
-  "tu": "src/ra2/unnamed/TU_40D970.cpp",
+  "tu": "src/ra2/unnamed/TU_40D8F0.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer of a 640x400 rectangle (.bss 0x821980; m85 VisibleRect)"
  },
  {
   "rva": "0xd950",
-  "tu": "src/ra2/unnamed/TU_40D970.cpp",
+  "tu": "src/ra2/unnamed/TU_40D8F0.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0xd970",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xd9a0",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xd9c0",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xd9e0",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xda00",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xda20",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xda40",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xda80",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdab0",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdae0",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E38",
+  "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdb10",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E41",
+  "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdb20",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E44",
+  "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0xdb40",
   "tu": "src/ra2/unnamed/TU_40D970.cpp",
-  "symbol": "_$E47",
+  "symbol": "_$E38",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
@@ -4357,98 +4357,98 @@
  },
  {
   "rva": "0xfcd0",
-  "tu": "src/ra2/Abstract.cpp",
+  "tu": "src/ra2/unnamed/TU_40FCD0.cpp",
   "symbol": "_$E4",
   "name": "dynamic initializer of OSVersion (constructor + atexit)"
  },
  {
   "rva": "0xfcf0",
-  "tu": "src/ra2/Abstract.cpp",
+  "tu": "src/ra2/unnamed/TU_40FCD0.cpp",
   "symbol": "_$E2",
   "name": "atexit destructor helper of OSVersion"
  },
  {
   "rva": "0xfd00",
-  "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E7",
+  "tu": "src/ra2/unnamed/TU_40FD00.cpp",
+  "symbol": "_$E2",
   "name": "dynamic initializer of ZeroRectA"
  },
  {
   "rva": "0xfd20",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E10",
+  "symbol": "_$E2",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0xfd50",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E13",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0xfd70",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E16",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0xfd90",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E19",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0xfdb0",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E22",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0xfdd0",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E25",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0xfdf0",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E28",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0xfe30",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E31",
+  "symbol": "_$E23",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0xfe60",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E34",
+  "symbol": "_$E26",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0xfe90",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E37",
+  "symbol": "_$E29",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0xfec0",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E40",
+  "symbol": "_$E32",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0xfed0",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E43",
+  "symbol": "_$E35",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
   "rva": "0xfef0",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "_$E46",
+  "symbol": "_$E38",
   "name": "dynamic initializer of ZeroRectB"
  },
  {
@@ -98294,14 +98294,14 @@
  {
   "rva": "0x31c730",
   "tu": "src/m85/src/wdtconflict.cpp",
-  "symbol": "?WDT_Get_Unit_Count@@YIHPBVWDTTerritory@@@Z",
-  "name": "?WDT_Get_Unit_Count@@YIHPBVWDTTerritory@@@Z"
+  "symbol": "?WDT_Get_Unit_Count@WorldDominationTour@@YIHPBVWDTTerritory@@@Z",
+  "name": "?WDT_Get_Unit_Count@WorldDominationTour@@YIHPBVWDTTerritory@@@Z"
  },
  {
   "rva": "0x31c740",
   "tu": "src/m85/src/wdtconflict.cpp",
-  "symbol": "?WDT_Get_Tech_Level@@YIHPBVWDTTerritory@@@Z",
-  "name": "?WDT_Get_Tech_Level@@YIHPBVWDTTerritory@@@Z"
+  "symbol": "?WDT_Get_Tech_Level@WorldDominationTour@@YIHPBVWDTTerritory@@@Z",
+  "name": "?WDT_Get_Tech_Level@WorldDominationTour@@YIHPBVWDTTerritory@@@Z"
  },
  {
   "rva": "0x31c750",

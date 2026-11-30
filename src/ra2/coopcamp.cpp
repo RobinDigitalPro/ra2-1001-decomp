@@ -371,7 +371,7 @@ private:
     int Unknown34;                                  // +0x34
 };
 
-class CCINIClass : public INIClass {
+enum HousesType {}; class CCINIClass : public INIClass {
 public:
     CCINIClass() : IsDigestPresent(false) {}
 
@@ -383,8 +383,8 @@ public:
     int Save(FileClass & file, bool withdigest) const;                                            // 0x469510
     int Get_Int(char const * section, char const * entry, int defvalue = 0);                // 0x50cc40
     int Get_String(char const * section, char const * entry, char const * defvalue, char * buffer, int size);   // 0x50ddf0
-    int Get_HousesType(char const * section, char const * entry, int defvalue);             // 0x46a620
-    bool Put_HousesType(char const * section, char const * entry, int value);               // 0x46a6d0
+    HousesType Get_HousesType(char const * section, char const * entry, HousesType defvalue) const;   // 0x46a620
+    bool Put_HousesType(char const * section, char const * entry, HousesType value);        // 0x46a6d0
 private:
     bool IsDigestPresent;               // +0x38
     unsigned char Digest[20];           // +0x39
@@ -943,9 +943,9 @@ bool CoopCampaignClass::Load()
     CurrentMap = ini.Get_Int(section, "CurrentMap", 0);
     ini.Get_Int(section, "Score", 0);
     CampaignType = ini.Get_Int(section, "CampaignType", -1);
-    Players[0].House = ini.Get_HousesType(section, "House1", -2);
+    Players[0].House = ini.Get_HousesType(section, "House1", HousesType(-2));
     Players[0].Color = ini.Get_Int(section, "Color1", -2);
-    Players[1].House = ini.Get_HousesType(section, "House2", -2);
+    Players[1].House = ini.Get_HousesType(section, "House2", HousesType(-2));
     Players[1].Color = ini.Get_Int(section, "Color2", -2);
     Kills[0] = ini.Get_Int(section, "Kills1", 0);
     Kills[1] = ini.Get_Int(section, "Kills2", 0);
@@ -1008,12 +1008,12 @@ bool CoopCampaignClass::Save()
                 ini.Put_String(section, entry, Maps[index]);
             }
             if (Session.Players.Count()) {
-                ini.Put_HousesType(section, "House1", Session.Players[0]->Get_Country());
+                ini.Put_HousesType(section, "House1", HousesType(Session.Players[0]->Get_Country()));
                 ini.Put_Int(section, "Color1", Session.Players[0]->Get_Color());
             }
             for (int player = 1; player < Session.Players.Count(); ++player) {
                 if (Session.AIHouses[player] == -1) {
-                    ini.Put_HousesType(section, "House2", Session.Players[player]->Get_Country());
+                    ini.Put_HousesType(section, "House2", HousesType(Session.Players[player]->Get_Country()));
                     ini.Put_Int(section, "Color2", Session.Players[player]->Get_Color());
                     break;
                 }

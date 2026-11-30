@@ -207,7 +207,7 @@ public:
     bool Done;                                      // +08
 };
 
-int Do_Dialog(int resource_id, DLGPROC proc, SimpleDialogControl * control);   // 0x5f8e50
+int Controlled_Dialog(int resource_id, DLGPROC proc, DialogControl * control);   // 0x5f8e50
 
 }
 
@@ -524,7 +524,7 @@ int WorldDominationTour::Faction_Select()
 {
     Darken_Surface(NULL, true);
     FactionSelectDialogControl control;
-    OwnerDraw::Do_Dialog(0x125, Faction_Select_Dialog_Proc, &control);
+    OwnerDraw::Controlled_Dialog(0x125, Faction_Select_Dialog_Proc, &control);
     return control.Side;
 }
 

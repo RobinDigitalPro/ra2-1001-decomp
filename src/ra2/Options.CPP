@@ -164,7 +164,7 @@ public:
     virtual bool Virtual_07() const;
     virtual void Execute(int key) const = 0;                // slot 8
 };
-extern DynamicVectorClass<CommandClass const *> Commands;   // 0x81a698 (name provisional)
+extern DynamicVectorClass<CommandClass const *> AllCommands;   // 0x81a698 (name provisional)
 
 /*
 **  Sorted index of (ID, Data) pairs. Only the inline methods used by this file are reconstructed;
@@ -315,7 +315,7 @@ bool IndexClass<T, U>::Remove_Index(T const & id)
     return false;
 }
 
-extern IndexClass<int, CommandClass const *> HotkeyIndex;  // 0x81a6c0, key number -> command (name provisional)
+extern IndexClass<int, CommandClass const *> HotkeyCommands;  // 0x81a6c0, key number -> command (name provisional)
 
 bool Can_Assign_Hotkey(CommandClass const * command, int key);  // 0x480dc0 (name provisional)
 bool Can_Remap_Key(int key);            // 0x480de0 (name provisional)
@@ -391,7 +391,7 @@ public:
 extern MouseClass Map;                          // 0x81a820
 
 class TechnoClass { public: static void Set_Action_Lines(bool on); };   // 0x6ccf30, stores into 0x7e09a0 (m85 techno.h)
-extern bool AllowModeToggle;                    // 0xa2894b (name provisional)
+extern bool Debug_IngameModeChange;                    // 0xa2894b (name provisional)
 class DSurface { public: static bool AllowStretchBlits; };              // 0x83b306 (meaning provisional)
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
@@ -640,7 +640,7 @@ void OptionsClass::Load_Settings()
     AllowHiResModes = ConfigINI.Get_Bool("Video", "AllowHiResModes", AllowHiResModes);
     DebugString("AllowHiRes is %s\n", AllowHiResModes == true ? "ON" : "OFF");
 
-    AllowModeToggle = ConfigINI.Get_Bool("Video", "AllowModeToggle", AllowModeToggle);
+    Debug_IngameModeChange = ConfigINI.Get_Bool("Video", "AllowModeToggle", Debug_IngameModeChange);
     AllowVRAMSidebar = ConfigINI.Get_Bool("Video", "AllowVRAMSidebar", AllowVRAMSidebar);
 
     Set_Sound_Volume(ConfigINI.Get_Float("Audio", "SoundVolume", SoundVolume), false);
@@ -855,9 +855,9 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
             SendMessageA(description, WM_SET_TEXT_WIDE, 0, (LPARAM)command->Get_Description());
 
             int key = 0;
-            for (int i = 0; i < HotkeyIndex.Count(); i++) {
-                if (HotkeyIndex.Fetch_By_Position(i) == command) {
-                    key = HotkeyIndex.Fetch_ID_By_Position(i);
+            for (int i = 0; i < HotkeyCommands.Count(); i++) {
+                if (HotkeyCommands.Fetch_By_Position(i) == command) {
+                    key = HotkeyCommands.Fetch_ID_By_Position(i);
                     break;
                 }
             }
@@ -882,8 +882,8 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 
             HWND list = GetDlgItem(dialog, IDC_KEY_COMMANDS);
             SendMessageA(list, LB_RESETCONTENT, 0, 0);
-            for (int i = 0; i < Commands.ActiveCount; i++) {
-                CommandClass const * command = Commands[i];
+            for (int i = 0; i < AllCommands.ActiveCount; i++) {
+                CommandClass const * command = AllCommands[i];
                 if (_wcsicmp(command->Get_Category(), buffer) == 0) {
                     int index = SendMessageA(list, LB_ADDSTRING_WIDE, 0, (LPARAM)command->Get_UI_Name());
                     if (index != LB_ERR) {
@@ -925,15 +925,15 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
                 return TRUE;
             }
 
-            for (int i = 0; i < HotkeyIndex.Count(); i++) {
-                if (HotkeyIndex.Fetch_By_Position(i) == command) {
-                    HotkeyIndex.Remove_Index(HotkeyIndex.Fetch_ID_By_Position(i));
+            for (int i = 0; i < HotkeyCommands.Count(); i++) {
+                if (HotkeyCommands.Fetch_By_Position(i) == command) {
+                    HotkeyCommands.Remove_Index(HotkeyCommands.Fetch_ID_By_Position(i));
                     break;
                 }
             }
             if (key == 0) break;
-            HotkeyIndex.Remove_Index(key);
-            if (!HotkeyIndex.Add_Index(key, command)) break;
+            HotkeyCommands.Remove_Index(key);
+            if (!HotkeyCommands.Add_Index(key, command)) break;
             return TRUE;
         }
 
@@ -969,9 +969,9 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
                     if (HIWORD(wparam) == BN_CLICKED) {
                         CCINIClass ini;
                         ini.Clear();
-                        for (int i = 0; i < HotkeyIndex.Count(); i++) {
-                            CommandClass const * command = HotkeyIndex.Fetch_By_Position(i);
-                            ini.Put_Int("Hotkey", command->Get_Name(), HotkeyIndex.Fetch_ID_By_Position(i));
+                        for (int i = 0; i < HotkeyCommands.Count(); i++) {
+                            CommandClass const * command = HotkeyCommands.Fetch_By_Position(i);
+                            ini.Put_Int("Hotkey", command->Get_Name(), HotkeyCommands.Fetch_ID_By_Position(i));
                         }
                         RawFileClass file("Keyboard.ini");
                         ini.Save(file, false);
@@ -986,8 +986,8 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
                         SendMessageA(error, WM_SET_TEXT_WIDE, 0, (LPARAM)NullWString);
                         int key = Hotkey_To_Key(SendMessageA((HWND)lparam, HKM_GETHOTKEY, 0, 0));
                         wchar_t const * name = NULL;
-                        if (HotkeyIndex.Is_Present(key)) {
-                            name = HotkeyIndex[key]->Get_UI_Name();
+                        if (HotkeyCommands.Is_Present(key)) {
+                            name = HotkeyCommands[key]->Get_UI_Name();
                         }
                         if (name == NULL) {
                             name = NullWString;
@@ -1024,8 +1024,8 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
         {
             HWND combo = GetDlgItem(dialog, IDC_KEY_CATEGORY);
             SendMessageA(combo, CB_RESETCONTENT, 0, 0);
-            for (int i = 0; i < Commands.ActiveCount; i++) {
-                CommandClass const * command = Commands[i];
+            for (int i = 0; i < AllCommands.ActiveCount; i++) {
+                CommandClass const * command = AllCommands[i];
                 if (SendMessageA(combo, CB_FINDSTRINGEXACT_WIDE, 0, (LPARAM)command->Get_Category()) == CB_ERR) {
                     SendMessageA(combo, CB_ADDSTRING_WIDE, 0, (LPARAM)command->Get_Category());
                 }

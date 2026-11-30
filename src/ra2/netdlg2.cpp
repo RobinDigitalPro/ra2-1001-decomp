@@ -486,7 +486,7 @@ public:
 };
 extern MultiplayerGameMode * SessionGameMode;   // 0xa255cc  (Session + 0x4)
 
-extern bool Flag_A28944;                        // 0xa28944 (meaning unknown, see Restate.cpp)
+extern bool ScenarioActive;                        // 0xa28944 (meaning unknown, see Restate.cpp)
 unsigned long Compute_Name_CRC(wchar_t * name); // 0x5b6c30 (NetDlg.CPP)
 void Clear_Vector(DynamicVectorClass<NodeNameType *> * vector);   // 0x5a4070 (MPLayer.CPP)
 
@@ -528,8 +528,8 @@ int Color_Combo_Data(HWND dialog, int id, int index);     // 0x4d1fd0
 void Dialog_On_WM_DRAWITEM(LPARAM lparam);                        // 0x5f6060 (provisional, WM_DRAWITEM)
 void Dialog_On_WM_PAINT(HWND dialog);                          // 0x5f6b50 (provisional, WM_PAINT)
 void Slide_Pending_Dialog(HWND dialog);                          // 0x5de390 (provisional, WM_PAINT)
-void Func_5E0A50(HWND dialog);                          // 0x5e0a50 (provisional, message 0x4ec)
-char const * Control_Help_Label(HWND dialog, HWND control);  // 0x5da760 (provisional)
+void Dialog_On_OD_4EC(HWND dialog);                     // 0x5e0a50 (message 0x4ec)
+namespace OwnerDraw { char const * Control_Tooltip_Label(unsigned dialog, HWND control); }  // 0x5da760
 bool Set_Scenario_Info_From_Index(int index);                      // 0x5c1bd0
 
 // Tool tip text request sent to a dialog with message 0x4e9 (lparam); see Skirmish.cpp.
@@ -577,7 +577,7 @@ void Lock_Slot_Controls(HWND dialog, int value);  // 0x5c35b0
 
 extern int DefaultColorRGB;                     // 0x79233c (.data, 0x40ffff; name provisional)
 extern int ChatRecipientsAll;                   // 0x792324 (.data, 0xf0f0; meaning provisional)
-void Func_5D75D0(LPARAM lparam, bool flag);     // 0x5d75d0 (provisional, message 0x4db)
+bool Focus_Next_Tab_Item(HWND control, bool flag);     // 0x5d75d0 (message 0x4db)
 
 // Host dialog helpers (names from other files' claims where known; others provisional).
 namespace OwnerDraw { bool WS_Save_Dialog_Values(HWND dialog); }   // 0x5de430 (m85 ownrdraw.h)
@@ -591,8 +591,8 @@ bool Clear_AI_Slots(HWND dialog);             // 0x5c41a0
 void Scenario_Changed(HWND dialog, int oldscenario, int scenario);   // 0x5c4940
 void Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int mode);     // 0x5c4d30 (src/ra2/netshare.cpp)
 void Load_Random_Map_Preview(HWND dialog);             // 0x5c5140
-void Host_Func_5C51D0(HWND dialog, void * data);    // 0x5c51d0
-void Host_Func_5C5350(HWND dialog, void * data);    // 0x5c5350
+struct SkirmishSettingsType; void Save_Skirmish_Settings(HWND dialog, SkirmishSettingsType * settings);    // 0x5c51d0
+struct SessionOptionsClass; void Load_Lobby_Options(HWND dialog, SessionOptionsClass * options);    // 0x5c5350
 void Center_Window_Within_Window(HWND dialog);             // 0x72bc20
 extern bool RandomMapIdle;                      // 0x7d11a0 (.data, initial true; see ModemHst.cpp)
 extern HWND MainWindow;                         // 0xb0de50
@@ -1115,7 +1115,7 @@ BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM
                 wchar_t const * text = NullWString;
                 HWND child = ChildWindowFromPointEx(dialog, point, CWP_SKIPINVISIBLE);
                 if (child != NULL) {
-                    char const * label = Control_Help_Label(dialog, child);
+                    char const * label = OwnerDraw::Control_Tooltip_Label((unsigned)dialog, child);
                     if (label != NULL) {
 #line 2081
                         text = StringTable::LoadString(label, NULL, __FILE__, __LINE__);
@@ -1128,11 +1128,11 @@ BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM
         }
 
         case 0x4ec:
-            Func_5E0A50(dialog);
+            Dialog_On_OD_4EC(dialog);
             return FALSE;
 
         case 0x4db:
-            Func_5D75D0(lparam, wparam != 0);
+            Focus_Next_Tab_Item((HWND)lparam, wparam != 0);
             return FALSE;
 
         case 0x497:
@@ -1240,7 +1240,7 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                 wchar_t const * text = NullWString;
                 HWND child = ChildWindowFromPointEx(dialog, point, CWP_SKIPINVISIBLE);
                 if (child != NULL) {
-                    char const * label = Control_Help_Label(dialog, child);
+                    char const * label = OwnerDraw::Control_Tooltip_Label((unsigned)dialog, child);
                     if (label != NULL) {
 #line 2497
                         text = StringTable::LoadString(label, NULL, __FILE__, __LINE__);
@@ -1294,7 +1294,7 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                             delete MultiplayerMapPreview;
                             MultiplayerMapPreview = NULL;
                         }
-                        Host_Func_5C51D0(dialog, &Session.Field1B8);
+                        Save_Skirmish_Settings(dialog, (SkirmishSettingsType *)&Session.Field1B8);
                         NetDialogResult = 2;
                         return FALSE;
                     }
@@ -1303,7 +1303,7 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                 case 0x588:
                     EnableWindow(GetDlgItem(dialog, 0x588), FALSE);
                     OptionsLocked = true;
-                    Host_Func_5C51D0(dialog, &Session.Field1B8);
+                    Save_Skirmish_Settings(dialog, (SkirmishSettingsType *)&Session.Field1B8);
                     NetDialogResult = 0x588;
                     return FALSE;
 
@@ -1401,7 +1401,7 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
             Select_Player_Side(dialog, Session.Field27F8);
             Select_Player_Color(dialog, Session.Field27F8);
             Net2DisplayUsersFull(false);
-            Host_Func_5C5350(dialog, &Session.Field1B8);
+            Load_Lobby_Options(dialog, (SessionOptionsClass *)&Session.Field1B8);
             Scenario_Changed(dialog, -1, Session.ScenarioIdx);
             Update_Slot_Icons(dialog);
             Show_Game_Mode_Name(dialog, SessionGameMode);
@@ -1429,7 +1429,7 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
         }
 
         case 0x4ec:
-            Func_5E0A50(dialog);
+            Dialog_On_OD_4EC(dialog);
             break;
 
         case 0x4e9:
@@ -1625,7 +1625,7 @@ bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address)
     if (packet->Command == NET_QUERY_GAME && !Session.Flag2372) {
         if (wcslen(Session.GameName) > 0) {
             if (!Session.Flag2374 || stricmp(Session.Handle, Wide_To_Narrow(Session.GameName)) == 0) {
-                if (stricmp(Session.Handle, Wide_To_Narrow(Session.GameName)) != 0 && !Flag_A28944) {
+                if (stricmp(Session.Handle, Wide_To_Narrow(Session.GameName)) != 0 && !ScenarioActive) {
                     return true;
                 }
                 GlobalPacketType reply;
@@ -1712,7 +1712,7 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                 wchar_t const * text = NullWString;
                 HWND child = ChildWindowFromPointEx(dialog, point, CWP_SKIPINVISIBLE);
                 if (child != NULL) {
-                    char const * label = Control_Help_Label(dialog, child);
+                    char const * label = OwnerDraw::Control_Tooltip_Label((unsigned)dialog, child);
                     if (label != NULL) {
 #line 2904
                         text = StringTable::LoadString(label, NULL, __FILE__, __LINE__);
@@ -1831,7 +1831,7 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
         }
 
         case 0x4ec:
-            Func_5E0A50(dialog);
+            Dialog_On_OD_4EC(dialog);
             break;
     }
     return FALSE;

@@ -9,6 +9,10 @@
 #include "index.h"
 #include "_voxel.h"
 
+bool UseVoxelCache;                          // level-2 1.001: .bss 0x821d98 (U group, bucket 282)
+float VoxelCameraAngle;                      // level-2 1.001: .bss 0x821d9c (U group, bucket 317)
+const float DefaultLightAngle = 0.785375f;   // level-2 1.001: .rdata 0x785cf0 (0x3f490e56)
+const float DefaultCameraAngle = 0.959902763f;   // level-2 1.001: .rdata 0x785cf4 (0x3f75bc30)
 Vector3 VoxelShadowLightVector;
 Vector3 VoxelLightSource;
 Matrix3D VoxelCameraMatrix;

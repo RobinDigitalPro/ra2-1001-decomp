@@ -17,11 +17,11 @@ void Stop_Execution(void)
 // ---- local declarations (to be moved to headers by the integrator) ----
 
 void Windows_Message_Handler();                               // 0x5b29f0 (provisional): pumps the window messages
-void Key_Message_Hook(int key, bool release);              // 0x5228e0 (provisional)
+void Set_Key_State(unsigned key, bool release);              // 0x5228e0
 short Get_Key_State(unsigned vk);               // 0x522910 (GetKeyState wrapper)
 short Get_Async_Key_State(unsigned key); // 0x522930
 
-extern bool Flag_A28984;                        // 0xa28984, set while the briefing is shown; meaning unknown
+extern bool IgnoreInput;                        // 0xa28984, set while the briefing is shown; meaning unknown
 extern bool Flag_A25FB9;                        // 0xa25fb9, enables WM_CHAR text input (meaning provisional)
 
 // Mouse object (0x821fa8); only the virtual slot used here is named.
@@ -143,10 +143,10 @@ inline bool WWKeyboardClass::Put(unsigned short key)
 // level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 bool WWKeyboardClass::Put_Key_Message(unsigned short vk_key, bool release)
 {
-    if (Flag_A28984 && vk_key != VK_ESCAPE) {
+    if (IgnoreInput && vk_key != VK_ESCAPE) {
         return true;
     }
-    Key_Message_Hook(vk_key, release);
+    Set_Key_State(vk_key, release);
     if (!Is_Mouse_Key(vk_key) && (vk_key & 0xff) != KN_CHAR) {
         if (Get_Key_State(VK_SHIFT) & 0x8000) vk_key |= KN_SHIFT_BIT;
         if (Get_Key_State(VK_CONTROL) & 0x8000) vk_key |= KN_CTRL_BIT;
@@ -165,7 +165,7 @@ bool WWKeyboardClass::Put_Key_Message(unsigned short vk_key, bool release)
 
 bool WWKeyboardClass::Put_Mouse_Message(unsigned short vk_key, int x, int y, bool release)
 {
-    if (Flag_A28984) return true;
+    if (IgnoreInput) return true;
     if (Available_Buffer_Room() >= 3 && Is_Mouse_Key(vk_key)) {
         { bool (WWKeyboardClass::* put)(unsigned short, bool) = &WWKeyboardClass::Put_Key_Message; (this->*put)(vk_key, release); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
         Put(x);
@@ -177,7 +177,7 @@ bool WWKeyboardClass::Put_Mouse_Message(unsigned short vk_key, int x, int y, boo
 
 bool WWKeyboardClass::Put_Char_Message(char character)
 {
-    if (Flag_A28984) return true;
+    if (IgnoreInput) return true;
     if (Available_Buffer_Room() >= 2) {
         { bool (WWKeyboardClass::* put)(unsigned short, bool) = &WWKeyboardClass::Put_Key_Message; (this->*put)(KN_CHAR, false); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
         Put(character & 0xff);

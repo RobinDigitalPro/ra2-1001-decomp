@@ -9,3 +9,11 @@
 #include "_convert.h"
 
 DynamicVectorClass<LightConvertClass *> TileDrawers;
+ConvertClass * CameoDrawer = NULL;      // level-2 1.001: 0x81a6f0 (Z group, definition order)
+ConvertClass * VoxelDrawer = NULL;      // 0x81a6f4
+ConvertClass * TerrainDrawer = NULL;    // 0x81a6f8
+ConvertClass * TiberiumDrawer = NULL;   // 0x81a6fc
+ConvertClass * AnimDrawer = NULL;       // 0x81a700
+ConvertClass * NormalDrawer = NULL;     // 0x81a704
+ConvertClass * MouseDrawer = NULL;      // 0x81a708
+ConvertClass * SidebarDrawer = NULL;    // 0x81a70c

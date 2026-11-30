@@ -167,7 +167,7 @@ extern int SessionMaxMaxAhead;                  // 0xa258a8  (Session + 0x2e0)
 extern NetStatsType SessionNetStats[8];         // 0xa258b4  (Session + 0x2ec)
 extern int SessionLatency;                      // 0xa27ed0  (Session + 0x2908)
 
-extern int NetworkEventMode;                    // 0xa2896c, printed as the frame count
+extern int Frame;                    // 0xa2896c, printed as the frame count
 
 class OptionsClass {
 public:
@@ -181,10 +181,10 @@ extern OptionsClass Options;                    // 0xa28758
 
 // Frame rate counters (0xa56750 total frames, 0xa56754 seconds; meaning provisional).
 extern unsigned TotalFrames;                 // 0xa56750
-extern unsigned FrameRateCount;                 // 0xa56754
+extern unsigned SecondsPassed;                 // 0xa56754
 inline unsigned Average_FPS()
 {
-    return FrameRateCount ? TotalFrames / FrameRateCount : 0;
+    return SecondsPassed ? TotalFrames / SecondsPassed : 0;
 }
 
 struct SessionModemFlagsType {
@@ -252,7 +252,7 @@ struct INetUtil : public IUnknown {
 };
 extern IChat * g_pChat;                     // 0xa5a874
 extern INetUtil * g_pNetUtil;             // 0xa5a878
-extern bool Flag_B100A2;                        // 0xb100a2 (meaning unknown)
+extern bool g_ConnectionLost;                   // 0xb100a2
 extern int Flag_B100AC;                         // 0xb100ac (meaning unknown)
 extern time_t LastPumpTime;                     // 0x839140
 
@@ -369,8 +369,8 @@ void Windows_Message_Handler();                               // 0x5b29f0 (provi
 bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address);   // 0x5bb2a0 (provisional)
 char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0
 wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20, rotating buffers (name provisional)
-unsigned long Compute_Name_CRC(wchar_t const * name);   // 0x5b6c30 (name provisional)
-void Func_61E9D0(GlobalPacketType * packet, IPXAddressClass * address);  // 0x61e9d0
+unsigned long Compute_Name_CRC(wchar_t * name);       // 0x5b6c30
+void Kick_Packet_Received(GlobalPacketType & packet, IPXAddressClass & address);  // 0x61e9d0
 void Mark_Player_Heard(int index);                    // 0x61ae90, stores timeGetTime per connection
 void Destroy_Connection(int id, int flag);             // 0x5b6760
 int Play_Taunt(char value);                     // 0x70ab70 (m85 name)
@@ -402,7 +402,7 @@ enum SpecialDialogType {
     SDLG_NONE = 0, SDLG_1 = 1, SDLG_SURRENDER = 2, SDLG_3 = 3, SDLG_OPTIONS = 4,
     SDLG_GAME_CONTROLS = 5, SDLG_6 = 6, SDLG_7 = 7, SDLG_8 = 8, SDLG_9 = 9
 };
-extern int ExitMode_A28988;                     // 0xa28988, the Special_Dialog mode (SpecialDialogType)
+extern SpecialDialogType SpecialDialog;         // 0xa28988, the Special_Dialog mode
 
 // RTTI .?AVHouseClass@@; only the fields used here.
 class HouseClass {
@@ -507,8 +507,8 @@ extern ToolTipManager * ToolTipHandler;         // 0x821cf0 (name provisional)
 class PaletteClass {
 };
 extern PaletteClass GamePalette;             // 0x820150 (meaning unknown)
-extern PaletteClass Palette_81F850;             // 0x81f850 (meaning unknown)
-void Fade_Palette_To(PaletteClass & palette, int delay, void (* callback)());   // 0x4953b0 (name provisional)
+extern PaletteClass BlackPalette;               // 0x81f850
+void Set_Palette(PaletteClass const & palette, int delay, void (* callback)());   // 0x4953b0
 
 extern HINSTANCE ProgramInstance;               // 0xb0dbf8 (name provisional)
 extern void * ExceptionReturnStack;             // 0x84df44
@@ -520,9 +520,9 @@ extern int Global_A567EC;                       // 0xa567ec (meaning unknown)
 extern int Global_A567F0;                       // 0xa567f0 (meaning unknown)
 extern bool Flag_A29408;                        // 0xa29408 (meaning unknown)
 extern int Global_AA5038;                       // 0xaa5038 (meaning unknown)
-extern bool Flag_AA5008;                        // 0xaa5008 (meaning unknown)
-extern bool Flag_A28984;                        // 0xa28984 (see Restate.cpp)
-extern bool Flag_A28944;                        // 0xa28944 (see Restate.cpp)
+extern bool ConnectionLost;                     // 0xaa5008
+extern bool IgnoreInput;                        // 0xa28984 (see Restate.cpp)
+extern bool ScenarioActive;                        // 0xa28944 (see Restate.cpp)
 extern bool TacticalActive;                        // 0xa27fd0 (meaning unknown)
 extern bool Flag_7B8F98;                        // 0x7b8f98 (initially true, meaning unknown)
 
@@ -545,14 +545,14 @@ void Conquer_Stub_481A80()
 
 void Special_Dialog()
 {
-    if (ExitMode_A28988 == SDLG_NONE) {
+    if (SpecialDialog == SDLG_NONE) {
         return;
     }
 
     if (Session.Type != GAME_NORMAL) {
         if (PlayerPtr->Field140 || PlayerPtr->Field13F || PlayerPtr->Field13E
             || (!Flag_7C3980 && !PlayerPtr->IsDefeated)) {
-            ExitMode_A28988 = SDLG_NONE;
+            SpecialDialog = SDLG_NONE;
             return;
         }
         if (!Flag_7C3980) {
@@ -566,46 +566,46 @@ void Special_Dialog()
         WWMouse->Show_Mouse();
     }
 
-    while (ExitMode_A28988 != SDLG_NONE) {
-        switch (ExitMode_A28988) {
+    while (SpecialDialog != SDLG_NONE) {
+        switch (SpecialDialog) {
             case SDLG_9:
                 Restate_Mission(Scen);
-                if (ExitMode_A28988 == SDLG_9) {
-                    ExitMode_A28988 = SDLG_NONE;
+                if (SpecialDialog == SDLG_9) {
+                    SpecialDialog = SDLG_NONE;
                 }
                 break;
 
             case SDLG_8:
                 Diplomacy_Dialog(&Map);
-                if (ExitMode_A28988 == SDLG_8) {
-                    ExitMode_A28988 = SDLG_NONE;
+                if (SpecialDialog == SDLG_8) {
+                    SpecialDialog = SDLG_NONE;
                 }
                 break;
 
             case SDLG_1:
                 Game_Options_Dialog();
-                if (ExitMode_A28988 == SDLG_1) {
-                    ExitMode_A28988 = SDLG_NONE;
+                if (SpecialDialog == SDLG_1) {
+                    SpecialDialog = SDLG_NONE;
                 }
                 break;
 
             case SDLG_GAME_CONTROLS: {
                 GameControlsClass().Process();
-                if (ExitMode_A28988 == SDLG_GAME_CONTROLS) {
-                    ExitMode_A28988 = SDLG_1;
+                if (SpecialDialog == SDLG_GAME_CONTROLS) {
+                    SpecialDialog = SDLG_1;
                 }
                 break;
             }
 
             case SDLG_6: {
                 SoundControlsClass().Dialog();
-                ExitMode_A28988 = SDLG_GAME_CONTROLS;
+                SpecialDialog = SDLG_GAME_CONTROLS;
                 break;
             }
 
             case SDLG_OPTIONS:
                 Options.Keyboard_Options();
-                ExitMode_A28988 = SDLG_GAME_CONTROLS;
+                SpecialDialog = SDLG_GAME_CONTROLS;
                 break;
 
             case SDLG_3:
@@ -628,7 +628,7 @@ void Special_Dialog()
                         PlayerRestarts = true;
                         break;
                 }
-                ExitMode_A28988 = SDLG_NONE;
+                SpecialDialog = SDLG_NONE;
                 break;
 
             case SDLG_SURRENDER:
@@ -639,12 +639,12 @@ void Special_Dialog()
                         Flag_7C3980 = false;
                     }
                 }
-                ExitMode_A28988 = SDLG_NONE;
+                SpecialDialog = SDLG_NONE;
                 break;
 
             case SDLG_7:
                 DoFindPage();
-                ExitMode_A28988 = SDLG_NONE;
+                SpecialDialog = SDLG_NONE;
                 break;
         }
     }
@@ -701,7 +701,7 @@ ExceptionReturn:
     while (Select_Game(fade)) {
         ScenarioInit = 0;
         fade = true;
-        Fade_Palette_To(GamePalette, 15, NULL);
+        Set_Palette(GamePalette, 15, NULL);
         Keyboard->Clear();
 
         if (SessionRecord.IsPlayback) {
@@ -714,15 +714,15 @@ ExceptionReturn:
             Register_Game_Start_Time();
             Flag_A29408 = false;
             Global_AA5038 = 0;
-            Flag_AA5008 = false;
+            ConnectionLost = false;
         }
 
         if (ToolTipHandler != NULL) {
             ToolTipHandler->Set_Active(Options.ToolTips);
         }
 
-        Flag_A28984 = Scen->Field2306;
-        ExitMode_A28988 = SDLG_NONE;
+        IgnoreInput = Scen->Field2306;
+        SpecialDialog = SDLG_NONE;
         Flag_7C3980 = true;
         Session.Resume();
 
@@ -738,13 +738,13 @@ ExceptionReturn:
 
         Reload_Art_Set();
         Session.Leave_Game();
-        Flag_A28944 = false;
+        ScenarioActive = false;
         TacticalActive = false;
         DebugString("Game loop finished. Average FPS = %d\n", Average_FPS());
         Write_MPStats();
 
         if (!Flag_7B8F98) {
-            Fade_Palette_To(Palette_81F850, 30, NULL);
+            Set_Palette(BlackPalette, 30, NULL);
         }
         Title_Screen_Restore(true);
 
@@ -810,7 +810,7 @@ void Call_Back()
         Modem_Call_Back();
     }
 
-    if (Session.Type == GAME_INTERNET && !Flag_B100A2) {
+    if (Session.Type == GAME_INTERNET && !g_ConnectionLost) {
         if (time(NULL) != LastPumpTime) {
             if (g_pChat != NULL && !Flag_B100AC) {
                 g_pChat->PumpMessages();
@@ -852,7 +852,7 @@ void Process_Global_Packets()
         if (SessionGProductID == GLOBAL_PRODUCT_ID) {
             switch (SessionGPacket.Command) {
                 case NET_COMMAND_28:
-                    Func_61E9D0(&SessionGPacket, &SessionGAddress);
+                    Kick_Packet_Received(SessionGPacket, SessionGAddress);
                     break;
 
                 case NET_IM_STILL_HERE: {
@@ -1197,7 +1197,7 @@ void Write_MPStats()
     if (Session.Type == GAME_INTERNET) {
         FILE * fp = fopen("mpstats.txt", "wt");
         if (fp != NULL) {
-            fprintf(fp, "Frames: %d\n", NetworkEventMode);
+            fprintf(fp, "Frames: %d\n", Frame);
             fprintf(fp, "Average FPS: %d\n", Average_FPS());
             fprintf(fp, "Max MaxAhead: %d\n", SessionMaxMaxAhead);
             fprintf(fp, "Latency setting: %d\n", SessionLatency);

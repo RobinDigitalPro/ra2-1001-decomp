@@ -8,3 +8,4 @@
 #include "_alpha.h"
 
 AlphaLightingRemapInitClass AlphaLightingRemapInit;
+ABuffer * AlphaBuffer;                   // level-2 1.001: .bss 0x8198f4 (U group, bucket 289 < 547)
