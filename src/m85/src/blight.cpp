@@ -2,7 +2,7 @@
 // Copyright 2026 ra2-decomp contributors
 // Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
 // Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_432C90.cpp are this module's own
+#define RA2_GEO_DROP (GEO_ZERO | 0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_432C90.cpp are this module's own // level-2 1.001: init1 2026-12-01 drops GEO_ZERO (no 1.001 initializer in this module, GUIDE W56)
 #define INCLUDE_COM
 #define RA2_GEO_LATE (GEO_RECT_NONE) // level-2 1.001: RECT_NONE follows COORD_NONE in this module (retail order of its first initializers)
 #include "always.h"

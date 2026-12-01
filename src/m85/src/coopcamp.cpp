@@ -16,7 +16,7 @@
 **	coopsave.ini and sent to the partner with the game options. TibSun has no such file; the code
 **	is the executable's from 0x0048DE60.
 */
-
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: init1 2026-12-01 drops GEO_RECT_NONE (no 1.001 initializer in this module, GUIDE W56)
 #define RA2_GEOMETRY_H // RA2: this module has no copy of the geometry constants (the executable has no initializer before its first function)
 #include "always.h" // RA2: the includes this file needs
 #include <string.h> // RA2: as above

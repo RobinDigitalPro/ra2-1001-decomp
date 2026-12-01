@@ -10,7 +10,7 @@
  * EA's GPLv3 Section 7 additional terms and supplemental warranty
  * disclaimers apply; see LICENSE.md.
  ******************************************************************************/
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_4FABE0.cpp are this module's own
+#define RA2_GEO_DROP (GEO_ZERO | 0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_4FABE0.cpp are this module's own // level-2 1.001: init1 2026-12-01 drops GEO_ZERO (no 1.001 initializer in this module, GUIDE W56)
 #define RA2_GEO_LATE (GEO_RECT_NONE) // level-2 1.001: RECT_NONE follows COORD_NONE in this module (retail order of its first initializers)
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants

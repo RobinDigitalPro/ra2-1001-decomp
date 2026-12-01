@@ -32,7 +32,7 @@
  *   LogicClass::Debug_Dump -- Displays logic class status to the mono screen.                 *
  *   LogicClass::Detach -- Detatch the specified target from the logic system.                 *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: init1 2026-12-01 drops GEO_RECT_NONE (no 1.001 initializer in this module, GUIDE W56)
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants (logic's own CELL_NONE copy at 0xa566e8)
 

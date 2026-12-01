@@ -205,7 +205,7 @@ namespace Unsorted { extern bool ArmageddonMode; }
 char const * const BuildingClass::INI_NAME = "Structures";
 
 
-DynamicVectorClass<BuildingClass *> UnitRepairFacilities;
+// level-2 1.001: init1 2026-12-01: 1.006 global UnitRepairFacilities removed (never used; 1.001 has no initializer for it, GUIDE W56)
 
 
 enum SAMState {

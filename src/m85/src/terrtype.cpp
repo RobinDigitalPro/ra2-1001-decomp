@@ -45,6 +45,7 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #define INCLUDE_COM
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: init1 2026-12-01: no header-static copies in this module (no claims; the 1.001 table has no initializer of them here, GUIDE W56)
 #include "always.h"
 #include "ccfile.h"
 #include "data.h"
@@ -66,30 +67,30 @@
 #include "terrtype.h"
 #include "tracker.h"
 
-static Cell const _OccupyLists[BSIZE_COUNT][10] = {
-	/* BSIZE_11,	*/	{ Cell(0, 0), REFRESH_EOL },
-	/* BSIZE_21,	*/	{ Cell(0, 0), Cell(1, 0), REFRESH_EOL },
-	/* BSIZE_12,	*/	{ Cell(0, 0), Cell(0, 1), REFRESH_EOL },
-	/* BSIZE_22,	*/	{ Cell(0, 0), Cell(1, 0), Cell(0, 1), Cell(1, 1), REFRESH_EOL },
-	/* BSIZE_23,	*/	{ Cell(0, 0), Cell(1, 0), Cell(0, 1), Cell(1, 1), Cell(0, 2), Cell(1, 2), REFRESH_EOL },
-	/* BSIZE_32,	*/	{ Cell(0, 0), Cell(1, 0), Cell(2, 0), Cell(0, 1), Cell(1, 1), Cell(2, 1), REFRESH_EOL },
-	/* BSIZE_33,	*/	{ Cell(0, 0), Cell(1, 0), Cell(2, 0), Cell(0, 1), Cell(1, 1), Cell(2, 1), Cell(0, 2), Cell(1, 2), Cell(2, 2), REFRESH_EOL },
-	/* BSIZE_35,	*/	{ Cell(0, 0), Cell(1, 0), Cell(2, 0), Cell(3, 0), Cell(0, 1), Cell(1, 1), Cell(2, 1), Cell(3, 1), REFRESH_EOL },
-	/* BSIZE_42,	*/	/// NOT SET
-	/* BSIZE_33_REF	*/	/// NOT SET
-	/* BSIZE_13,	*/	/// NOT SET
-	/* BSIZE_31,	*/	/// NOT SET
-	/* BSIZE_43,	*/	/// NOT SET
-	/* BSIZE_14,	*/	/// NOT SET
-	/* BSIZE_15,	*/	/// NOT SET
-	/* BSIZE_26,	*/	/// NOT SET
-	/* BSIZE_25,	*/	/// NOT SET
-	/* BSIZE_53,	*/	/// NOT SET
-	/* BSIZE_44,	*/	/// NOT SET
-	/* BSIZE_34,	*/	/// NOT SET
-	/* BSIZE_64,	*/	/// NOT SET
-	/* BSIZE_00,	*/	/// NOT SET
-};
+// level-2 1.001: init1 2026-12-01: the 1.006 file static _OccupyLists (never read; its 1,280-byte dynamic initializer _$E115
+// ran at startup) is removed: GAME.EXE 1.001 has no such initializer (every CRT table entry is claimed, GUIDE W56).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

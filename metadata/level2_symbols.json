@@ -923,12 +923,6 @@
   "note": "TU-static int[4][4] in .data, values 0/1/2",
   "source": "WDTGameOptions.claims.json"
  },
- "_WDTGameOptionsUnknown": {
-  "address": "0xb0d1e8",
-  "evidence": "data",
-  "note": "16-byte .bss static, only written by 0x31d820; type and name unknown",
-  "source": "WDTGameOptions.claims.json"
- },
  "?CompositeSurface@@3PAVSurface@@A": {
   "address": "0x821ca4",
   "evidence": "data",

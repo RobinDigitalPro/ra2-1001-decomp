@@ -16,7 +16,7 @@
 **	settings of the [Ask] and [DefaultPersona] sections, and the filling of the profile dialog.
 **	TibSun has no such file; the code is the executable's from 0x00738450.
 */
-#define RA2_GEO_DROP (GEO_SIZE_CELL_DIAGONAL | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_ANGLE_90 | GEO_LEVEL_LEPTON_H | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_BRIDGE_LEPTON_HEIGHT | GEO_CELL_NONE | GEO_COORD_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_RECT_NONE | GEO_SIZE_CELL_DIAGONAL | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_ANGLE_90 | GEO_LEVEL_LEPTON_H | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_BRIDGE_LEPTON_HEIGHT | GEO_CELL_NONE | GEO_COORD_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: init1 2026-12-01 drops GEO_RECT_NONE (no 1.001 initializer in this module, GUIDE W56)
 #define RA2_GEOMETRY_H // RA2: geometry.h follows the includes, as its constants take their initializers after the one of the rectangle below
 #include "always.h" // RA2: the includes this file needs
 #include "cdfile.h" // RA2: as above
@@ -61,7 +61,7 @@ enum ProfileMessage // RA2: the messages of the owner drawn combo box and static
 extern WideWstring __fastcall Wstring_ToWide(Wstring const & text); // RA2: 0x007711C0
 extern WideWstring __fastcall WideWstring_FromInt(int value); // RA2: 0x007710C0
 
-Wstring DefaultProfileSection("_Default_"); // RA2: 0x00B26418, the section of wolinfo.ini that holds the profile of no persona
+// level-2 1.001: init1 2026-12-01: 1.006 global Wstring DefaultProfileSection("_Default_") (1.006 0x00B26418) removed: never used here; 1.001 has no initializer for it (GUIDE W56)
 
 static inline int Profile_Get_Int(INIClass & ini, Wstring const & section, char const * key, int defvalue) // RA2: the locale is read through a helper (without it the executable's function and ours differ in what the compiler expands of the INIClass constructor)
 {

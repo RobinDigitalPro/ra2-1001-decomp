@@ -297,12 +297,12 @@ int MapSizeGameOption::Get_Status(rc_ptr<WDTTerritory> const & territory) const
     return MapSizeStatus[territory->MapSize][territory->AlternateMapSize];
 }
 
-// Dynamic initializer 0x31d820: 16 bytes at 0xb0d1e8, written nowhere else in this TU.
-struct WDTGameOptionsUnknownStruct {
-    WDTGameOptionsUnknownStruct() : A(0), B(0), C(0), D(0) {}
-    int A;
-    int B;
-    int C;
-    int D;
-};
-static WDTGameOptionsUnknownStruct WDTGameOptionsUnknown;
+// level-2 1.001: init1 2026-12-01: the static WDTGameOptionsUnknown (16 zero bytes at 0xb0d1e8, never read) is removed: its initializer
+// 0x31d820 is the claimed first initializer of the next module (wdthistory.cpp _$E2, ZeroRect; GUIDE W31), so this copy ran twice.
+
+
+
+
+
+
+

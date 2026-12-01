@@ -6,7 +6,7 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
-
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: init1 2026-12-01 drops GEO_RECT_NONE (no 1.001 initializer in this module, GUIDE W56)
 #include "always.h"
 #include "geozero.h" // level-2 1.001: MERGED module start: the zero rectangle comes first
 #include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_71BCE0.cpp)

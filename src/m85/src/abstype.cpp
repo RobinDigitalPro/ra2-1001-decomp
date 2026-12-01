@@ -11,6 +11,7 @@
  * disclaimers apply; see LICENSE.md.
  ******************************************************************************/
 
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: init1 2026-12-01: no header-static copies in this module (no claims; the 1.001 table has no initializer of them here, GUIDE W56)
 #include "always.h"
 
 #include "abstype.h"

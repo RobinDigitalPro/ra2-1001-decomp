@@ -920,4 +920,28 @@ None. No STEERING, STEERING-COUNT or COUNT ANCHOR line was added. The only casts
 - LINK.CPP `Add((LinkClass &)link)`: the m85 / Westwood body text of LinkClass::operator=(LinkClass const &);
 - SLIDER.CPP `(ShapeSet const *)MixFileClass::Retrieve(...)`: replaces the previous `(void *)` cast for the typed parameter.
 The removed twin bodies carry `// level-2 1.001: unclaimed 1.006 twin removed (claim3): <function> <VA> is the claim in <TU>`.
+# init1 REMATCH.md additions (2026-12-01)
+
+## COUNT ANCHOR (end phase, rule 22)
+
+- `src/m85/include/firewall.h` FirewallHelperClass: `FirewallHelperClass(void);` is kept for every includer except firewall.cpp
+  (`#ifndef RA2_FIREWALL_NO_CTOR`; firewall.cpp defines the macro and no longer defines a constructor). 1.001 has no constructor:
+  its CRT table has no initializer for FirewallHelper (all 3,582 entries are claimed, none in this module). The declaration has no
+  definition and no runtime effect; it is load-bearing: removing it moves wonline CChatEventSink::OnChannelJoin 0x34cb20 and
+  OnGameStart 0x34e810 (init1 gate g1: 984/987, both not_matched; with the anchor g2: 957/957). Rework: drop the declaration and
+  re-gauge wonline when the wonline count anchors are revisited (L144).
+
+## Removed 1.006 constructs (no REMATCH action; listed for the rework)
+
+- terrtype.cpp `_OccupyLists` (file static, never read), building.cpp `UnitRepairFacilities`, wolpersonainformation.cpp
+  `DefaultProfileSection` (Wstring "_Default_"), WDTGameOptions.cpp `WDTGameOptionsUnknown` (16-byte static = wdthistory's
+  ZeroRect at 0xb0d1e8): their initializers ran at startup and 1.001 has none.
+- RA2_GEO_DROP bits added in 14 claimless and 26 claimed m85 TUs (labelled `init1 2026-12-01`): header-static copies without a
+  1.001 initializer in that module.
+
+## Open (not changed)
+
+- wonline.cpp `static CDTimerClass<SystemTimerClass> KeepAliveTimer[MAX_PLAYERS]` (`_$E352` + atexit `_$E350`): 1.001 has no
+  initializer for it; read only by the unclaimed Resend_Pending_Requests / Queue_Peer_Timeout. Decide its 1.001 home (a POD
+  timer array, or a member of another object) when those two functions are matched.
 

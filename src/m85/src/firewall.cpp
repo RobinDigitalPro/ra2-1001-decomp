@@ -16,6 +16,8 @@
 **	TibSun has no such file; the code is the executable's from 0x005B9C50.
 */
 
+#define RA2_GEO_DROP (GEO_ANGLE_90 | GEO_BRIDGE_LEPTON_HEIGHT | GEO_CELL_DIAG_TILT | GEO_CELL_NONE | GEO_CELL_SLOPE_ANGLE | GEO_COORD_NONE | GEO_LEPTONS_PER_PIXELS | GEO_LEVEL_LEPTON_H | GEO_NONE_REDECL | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_RECT_NONE | GEO_SIZE_CELL_DIAGONAL) // level-2 1.001: init1 2026-12-01: no header-static copies in this module (no claims; the 1.001 table has no initializer of them here, GUIDE W56)
+#define RA2_FIREWALL_NO_CTOR // level-2 1.001: init1 2026-12-01: FirewallHelperClass has no constructor in 1.001 (firewall.h)
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
 #include "always.h" // RA2: the includes this file needs
 #include <string.h> // RA2: the includes this file needs
@@ -46,13 +48,13 @@ FirewallHelperClass FirewallHelper; // RA2: 0x00A71B18, its initializer is the l
 /// <summary>
 /// Starts with nothing detected and the settings not read yet.
 /// </summary>
-FirewallHelperClass::FirewallHelperClass(void) // RA2: 0x005B9E60
-{
-	Detected = 0; // RA2: as above
-	Settings = 0; // RA2: as above
-	Delta = 0; // RA2: as above
-	ReadDelta = 0; // RA2: as above
-}
+// level-2 1.001: init1 2026-12-01: the 1.006 constructor (it zeroed Detected, Settings, Delta and ReadDelta of the .bss global) is
+// removed with its declaration: GAME.EXE 1.001 has no dynamic initializer for FirewallHelper (every CRT table entry is claimed,
+// none is in this module; GUIDE W56).
+
+
+
+
 
 /// <summary>
 /// Forgets what was detected, so the next Save_Detected runs the detection again.

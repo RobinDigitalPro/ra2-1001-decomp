@@ -15,6 +15,7 @@
 */
 
 #define RA2_GEOMETRY_H // RA2: geometry.h follows the rectangle below, as the executable initializes the rectangle first (0x00682600) and the geometry constants after it (0x00682620 to 0x006827D0)
+#define RA2_GEO_DROP (GEO_ANGLE_90 | GEO_BRIDGE_LEPTON_HEIGHT | GEO_CELL_DIAG_TILT | GEO_CELL_NONE | GEO_CELL_SLOPE_ANGLE | GEO_COORD_NONE | GEO_LEPTONS_PER_PIXELS | GEO_LEVEL_LEPTON_H | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_RECT_NONE | GEO_SIZE_CELL_DIAGONAL) // level-2 1.001: init1 2026-12-01: no header-static copies in this module (no claims; the 1.001 table has no initializer of them here, GUIDE W56)
 #include "always.h"
 #include <string.h> // RA2: the includes this file needs
 #include <wchar.h> // RA2: the includes this file needs

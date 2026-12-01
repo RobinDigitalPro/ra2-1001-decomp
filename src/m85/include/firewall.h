@@ -14,7 +14,9 @@ class IPXAddressClass;
 class FirewallHelperClass
 {
 	public:
-		FirewallHelperClass(void); // RA2: 0x005B9E60
+#ifndef RA2_FIREWALL_NO_CTOR // level-2 1.001: firewall.cpp (the definer of FirewallHelper) sets it: 1.001 has no constructor, so no initializer
+		FirewallHelperClass(void); // level-2 1.001: COUNT ANCHOR declaration without a definition (end phase, init1 2026-12-01): its removal moves wonline OnChannelJoin 0x34cb20 / OnGameStart 0x34e810 (gate g1)
+#endif
 		void Clear(void); // RA2: 0x005B9E70, forgets the detection result
 		void Save_Detected(void); // RA2: 0x005B9E80, detects when nothing was detected yet and saves a reliable result
 		unsigned short Next_Port(int step); // RA2: 0x005B9F10, the next port of the pool
