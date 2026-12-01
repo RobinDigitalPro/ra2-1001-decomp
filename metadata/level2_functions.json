@@ -9405,13 +9405,13 @@
  {
   "rva": "0x31310",
   "tu": "src/ra2/unnamed/BitFont.cpp",
-  "symbol": "?Set_Clipping@BitFont@@QAE_N_N@Z",
+  "symbol": "?Set_Clip@BitFont@@QAE_N_N@Z",
   "name": "BitFont::Set_Clipping"
  },
  {
   "rva": "0x31320",
   "tu": "src/ra2/unnamed/BitFont.cpp",
-  "symbol": "?Set_Bounds@BitFont@@QAEXPBUtagRECT@@@Z",
+  "symbol": "?Set_Bounds@BitFont@@QAEXPAULTRBStruct@@@Z",
   "name": "BitFont::Set_Bounds"
  },
  {
@@ -9507,7 +9507,7 @@
  {
   "rva": "0x31ec0",
   "tu": "src/ra2/unnamed/BitFont.cpp",
-  "symbol": "?Intersect@BitFont@@QAE_NAAUtagRECT@@ABU2@1@Z",
+  "symbol": "?Clip_Rect@BitFont@@QAE_NPAULTRBStruct@@00@Z",
   "name": "BitFont::Intersect"
  },
  {
@@ -43254,7 +43254,7 @@
  {
   "rva": "0x130530",
   "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Check@WWKeyboardClass@@QAEGXZ",
+  "symbol": "?Check@WWKeyboardClass@@QBEGXZ",
   "name": "WWKeyboardClass::Check"
  },
  {
@@ -43314,25 +43314,25 @@
  {
   "rva": "0x130b80",
   "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Peek_Element@WWKeyboardClass@@QAEGXZ",
+  "symbol": "?Peek_Element@WWKeyboardClass@@ABEGXZ",
   "name": "WWKeyboardClass::Peek_Element"
  },
  {
   "rva": "0x130ba0",
   "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Put_Element@WWKeyboardClass@@QAE_NG@Z",
+  "symbol": "?Put_Element@WWKeyboardClass@@AAE_NG@Z",
   "name": "WWKeyboardClass::Put_Element"
  },
  {
   "rva": "0x130be0",
   "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Is_Buffer_Full@WWKeyboardClass@@QBE_NXZ",
+  "symbol": "?Is_Buffer_Full@WWKeyboardClass@@ABE_NXZ",
   "name": "WWKeyboardClass::Is_Buffer_Full"
  },
  {
   "rva": "0x130c00",
   "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Is_Buffer_Empty@WWKeyboardClass@@QBE_NXZ",
+  "symbol": "?Is_Buffer_Empty@WWKeyboardClass@@ABE_NXZ",
   "name": "WWKeyboardClass::Is_Buffer_Empty"
  },
  {
@@ -76855,7 +76855,7 @@
  {
   "rva": "0x27d690",
   "tu": "src/ra2/unnamed/TU_67D300.cpp",
-  "symbol": "?Find_Index@SmudgeTypeClass@@SIHPBD@Z",
+  "symbol": "?From_Name@SmudgeTypeClass@@SI?AW4SmudgeType@@PBD@Z",
   "name": "SmudgeTypeClass::Find_Index"
  },
  {
@@ -81349,7 +81349,7 @@
  {
   "rva": "0x292d20",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "?Impatient_Click@SuperClass@@QAEXXZ",
+  "symbol": "?Impatient_Click@SuperClass@@QBEXXZ",
   "name": "SuperClass::Impatient_Click (empty)"
  },
  {
@@ -81373,7 +81373,7 @@
  {
   "rva": "0x292ec0",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "?Can_Fire@SuperClass@@QBE_NXZ",
+  "symbol": "?Can_Place@SuperClass@@QAE_NXZ",
   "name": "SuperClass::Can_Fire"
  },
  {
@@ -90187,7 +90187,7 @@
  {
   "rva": "0x2e0740",
   "tu": "src/ra2/ToolTip.cpp",
-  "symbol": "?Set_Active@ToolTipManager@@QAEX_N@Z",
+  "symbol": "?Activate@ToolTipManager@@QAEX_N@Z",
   "name": "ToolTipManager::Set_Active"
  },
  {
@@ -90307,7 +90307,7 @@
  {
   "rva": "0x2e11a0",
   "tu": "src/ra2/ToolTip.cpp",
-  "symbol": "?Is_Showing@ToolTipManager@@QBE_NXZ",
+  "symbol": "?IsToolTipShowing@ToolTipManager@@QAE_NXZ",
   "name": "ToolTipManager::Is_Showing"
  },
  {

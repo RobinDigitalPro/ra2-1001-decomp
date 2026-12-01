@@ -1307,12 +1307,6 @@
   "note": "OptionsClass thiscall on 0xa28758 after OK; name provisional",
   "source": "GameDlg.claims.json"
  },
- "?Set_Active@ToolTipManager@@QAEX_N@Z": {
-  "address": "0x6e0740",
-  "evidence": "function_start",
-  "note": "ToolTipManager::Set_Active (ToolTip.cpp)",
-  "source": "GameDlg.claims.json"
- },
  "_GameSpeedNames": {
   "address": "0x7c34b0",
   "evidence": "data",
@@ -2106,12 +2100,6 @@
   "address": "0x65ace0",
   "evidence": "function_start",
   "note": "static fastcall (name, shades)",
-  "source": "Egos.claims.json"
- },
- "?Check@WWKeyboardClass@@QAEGXZ": {
-  "address": "0x530530",
-  "evidence": "function_start",
-  "note": "returns 16-bit",
   "source": "Egos.claims.json"
  },
  "?Get@WWKeyboardClass@@QAEGXZ": {
@@ -21559,18 +21547,6 @@
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ??0WeaponTypeClass@@QAE@PAX@Z; constructor of WeaponTypeClass (stand-in declaration)",
   "source": "FACTORY_INSTANCES.claims.json"
- },
- "?Set_Clipping@BitFont@@QAE_N_N@Z": {
-  "address": "0x431310",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Set_Wrap@BitFont@@QAE_N_N@Z; sets byte +0x41, returns old; provisional",
-  "source": "Beacon.claims.json"
- },
- "?Set_Bounds@BitFont@@QAEXPBUtagRECT@@@Z": {
-  "address": "0x431320",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Set_Clip@BitFont@@QAEXPBUtagRECT@@@Z; provisional",
-  "source": "Beacon.claims.json"
  },
  "?Net_Service_Callback@@YI_NXZ": {
   "address": "0x5b6ef0",

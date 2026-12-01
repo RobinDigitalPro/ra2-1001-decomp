@@ -67,7 +67,7 @@ public:
 
 class WWKeyboardClass {
 public:
-    unsigned short Check();                     // 0x530530
+    unsigned short Check() const;                     // 0x530530 // level-2 1.001: names4: const, the decoration of the claim 0x130530
     void Clear();                               // 0x530c50
 };
 struct KeyboardClass : public WWKeyboardClass {}; extern KeyboardClass * Keyboard;              // 0x81a7a8

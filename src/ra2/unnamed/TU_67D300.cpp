@@ -129,7 +129,7 @@ public:
     char Unknown206[0x264 - 0x206];
 };
 
-class SmudgeTypeClass; enum HousesType {};    // HousesType: m85 defines.h (HOUSE_NONE = -1)
+class SmudgeTypeClass; enum HousesType {}; enum SmudgeType { SMUDGE_NONE = -1 };    // HousesType: m85 defines.h (HOUSE_NONE = -1)
 
 class SmudgeClass {
 public:
@@ -161,7 +161,7 @@ public:
     virtual ObjectClass * Create_One_Of(HouseClass * house) const;
 
     static void Init(TheaterType theater);   // TheaterType: the m85 callers' decoration (exec2)
-    static int Find_Index(char const * name);
+    static SmudgeType From_Name(char const * name); // level-2 1.001: names4 2026-12-01: one decoration with the m85 smudge.hh callers (GUIDE W57) (SmudgeType: m85 smudge.hh)
     static SmudgeTypeClass * Find_Or_Make(char const * name);
 
     int ArrayIndex;                             // +0x264
@@ -204,16 +204,16 @@ SmudgeTypeClass::~SmudgeTypeClass()
     SmudgeTypes.Delete(this);
 }
 
-int SmudgeTypeClass::Find_Index(char const * name)
+SmudgeType SmudgeTypeClass::From_Name(char const * name)
 {
     if (name != NULL) {
         for (int index = 0; index < SmudgeTypes.Count(); index++) {
             if (stricmp(SmudgeTypes[index]->ID, name) == 0) {
-                return index;
+                return SmudgeType(index);
             }
         }
     }
-    return -1;
+    return SMUDGE_NONE;
 }
 
 void SmudgeTypeClass::Init(TheaterType theater)

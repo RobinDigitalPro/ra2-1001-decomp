@@ -181,7 +181,7 @@ loaded:
 
 
 
-bool BitFont::Set_Clip(bool clipped)
+inline bool BitFont::Set_Clip(bool clipped) // level-2 1.001: LINK names4: defined out of line once, as the claim 0x431310 in src/ra2/unnamed/BitFont.cpp; this same-body copy is inline (no second definition)
 {
 	bool old = IsClipped;
 	IsClipped = clipped;
@@ -189,7 +189,7 @@ bool BitFont::Set_Clip(bool clipped)
 }
 
 
-void BitFont::Set_Bounds(LTRBStruct * bounds)
+inline void BitFont::Set_Bounds(LTRBStruct * bounds) // level-2 1.001: LINK names4: defined out of line once, as the claim 0x431320 in src/ra2/unnamed/BitFont.cpp; this same-body copy is inline (no second definition)
 {
 	if (bounds) {
 		Bounds.Left = bounds->Left;
@@ -533,6 +533,7 @@ void * BitFont::Missing_Char(unsigned short * color)
 /*
 **	The part of rect inside bounds; false, with an empty result, if they do not overlap.
 */
+#if 0 // level-2 1.001: LINK names4: defined out of line once, as the claim 0x431ec0 in src/ra2/unnamed/BitFont.cpp; an inline copy here would be expanded into Print_Char / Lock, so this twin body is compiled out
 bool BitFont::Clip_Rect(LTRBStruct * out, LTRBStruct * rect, LTRBStruct * bounds)
 {
 	if (rect->Top > bounds->Bottom || bounds->Top > rect->Bottom || rect->Left > bounds->Right || bounds->Left > rect->Right) {
@@ -549,7 +550,7 @@ bool BitFont::Clip_Rect(LTRBStruct * out, LTRBStruct * rect, LTRBStruct * bounds
 	if (out->Right > bounds->Right) out->Right = bounds->Right;
 	return true;
 }
-
+#endif
 
 /*
 **	Locks the surface for drawing; the bounds default to the whole surface and are

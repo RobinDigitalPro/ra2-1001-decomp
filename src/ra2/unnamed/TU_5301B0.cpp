@@ -65,7 +65,7 @@ public:
     unsigned short Buff_Get();
     static bool Is_Mouse_Key(unsigned short key);
     static bool Is_Char_Key(unsigned char key);
-    unsigned short Check();
+    unsigned short Check() const; // level-2 1.001: names4 2026-12-01: one decoration with the m85 keyboard.h callers (GUIDE W57)
     unsigned short Get();
     bool Put(unsigned short key);
 private: bool Put_Key_Message(unsigned short vk_key, bool release); public: // level-2 1.001: private, one decoration (AAE) with the claimed m85 keyboard.cpp body 0x130730 (cleanup1)
@@ -75,10 +75,10 @@ private: bool Put_Key_Message(unsigned short vk_key, bool release); public: // l
     char To_Char(unsigned short key);
     bool Down(unsigned short key);
     unsigned short Fetch_Element();
-    unsigned short Peek_Element();
-    bool Put_Element(unsigned short val);
-    bool Is_Buffer_Full() const;
-    bool Is_Buffer_Empty() const;
+private: unsigned short Peek_Element() const; public: // level-2 1.001: names4 2026-12-01: one decoration with the m85 keyboard.h callers (GUIDE W57)
+private: bool Put_Element(unsigned short val); public:
+private: bool Is_Buffer_Full() const; public:
+private: bool Is_Buffer_Empty() const; public:
     void Fill_Buffer_From_System();
     void Clear();
     bool Message_Handler(HWND window, UINT message, UINT wParam, LONG lParam);
@@ -125,9 +125,9 @@ bool WWKeyboardClass::Is_Char_Key(unsigned char key)
     return key == KN_CHAR;
 }
 
-unsigned short WWKeyboardClass::Check()
+unsigned short WWKeyboardClass::Check() const
 {
-    Fill_Buffer_From_System();
+    ((WWKeyboardClass *)this)->Fill_Buffer_From_System();
     if (Is_Buffer_Empty()) return 0;
     return Peek_Element();
 }
@@ -233,7 +233,7 @@ unsigned short WWKeyboardClass::Fetch_Element()
     return val;
 }
 
-unsigned short WWKeyboardClass::Peek_Element()
+unsigned short WWKeyboardClass::Peek_Element() const
 {
     if (!Is_Buffer_Empty()) {
         return Buffer[Head];

@@ -38,7 +38,7 @@
 /// until it is switched back on. Anything on display is taken down as it goes off.
 /// </summary>
 /// <param name="state">Should tooltips be displayed?</param>
-void ToolTipManager::Activate(bool state)
+inline void ToolTipManager::Activate(bool state) // level-2 1.001: LINK names4: defined out of line once, as the claim 0x2e0740 in src/ra2/ToolTip.cpp; this same-body copy is inline (no second definition)
 {
 	if (IsActive != state) {
 		IsActive = state;
@@ -379,7 +379,7 @@ inline void ToolTipManager::Reset_Current(void)   // level-2 1.001: INLINE-ONLY 
 /// <summary>
 /// RA2: checks whether a tooltip is currently shown (YR name).
 /// </summary>
-bool ToolTipManager::IsToolTipShowing(void)
+inline bool ToolTipManager::IsToolTipShowing(void) // level-2 1.001: LINK names4: defined out of line once, as the claim 0x2e11a0 in src/ra2/ToolTip.cpp; this same-body copy is inline (no second definition)
 {
 	return(CurrentToolTip != NULL);
 }

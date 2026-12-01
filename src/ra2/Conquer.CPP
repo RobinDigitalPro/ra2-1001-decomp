@@ -500,7 +500,7 @@ extern KeyboardClass * Keyboard;              // 0x81a7a8
 class ToolTipManager {
 public:
     virtual ~ToolTipManager();
-    void Set_Active(bool on);                   // 0x6e0740
+    void Activate(bool on);                     // 0x6e0740
 };
 class CCToolTip : public ToolTipManager {};      // m85 cctooltip.h
 extern CCToolTip * ToolTips;         // 0x821cf0
@@ -719,7 +719,7 @@ ExceptionReturn:
         }
 
         if (ToolTips != NULL) {
-            ToolTips->Set_Active(Options.ToolTips);
+            ToolTips->Activate(Options.ToolTips);
         }
 
         IgnoreInput = Scen->Field2306;

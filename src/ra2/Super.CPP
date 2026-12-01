@@ -258,11 +258,11 @@ public:
     bool Discharge(bool player, CellStruct const & cell);
     bool AI(bool player);
     int Anim_Stage() const;
-    void Impatient_Click();
+    void Impatient_Click() const; // level-2 1.001: names4 2026-12-01: one decoration with the m85 super.h callers (GUIDE W57)
     void Forced_Charge(bool announce);
     bool Is_Powered() const;
     wchar_t const * State_String() const; // level-2 1.001: the m85 name of the claimed sidebar caller (cleanup1; was Status_Text)
-    bool Can_Fire() const;
+    bool Can_Place(); // level-2 1.001: names4 2026-12-01: one decoration with the m85 super.h callers (GUIDE W57)
     void Place(CellStruct const & cell, bool player);
     void Deactivate_Firestorm(int, bool player) const;
     bool Is_Charging() const;
@@ -1281,7 +1281,7 @@ int SuperClass::Anim_Stage() const
     return 0;
 }
 
-void SuperClass::Impatient_Click()
+void SuperClass::Impatient_Click() const
 {
 }
 
@@ -1349,7 +1349,7 @@ wchar_t const * SuperClass::State_String() const
     return StringTable::LoadString("TXT_HOLD", NULL, __FILE__, __LINE__);
 }
 
-bool SuperClass::Can_Fire() const
+bool SuperClass::Can_Place()
 {
     if (!IsSuspended) {
         if (Class->IsToggle) {

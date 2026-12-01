@@ -944,4 +944,17 @@ The removed twin bodies carry `// level-2 1.001: unclaimed 1.006 twin removed (c
 - wonline.cpp `static CDTimerClass<SystemTimerClass> KeepAliveTimer[MAX_PLAYERS]` (`_$E352` + atexit `_$E350`): 1.001 has no
   initializer for it; read only by the unclaimed Resend_Pending_Requests / Queue_Peer_Timeout. Decide its 1.001 home (a POD
   timer array, or a member of another object) when those two functions are matched.
+# names4 REMATCH additions (2026-12-01)
+
+No STEERING, COUNT ANCHOR, kind-2 or kind-3 construct was added. New LINK labels (rework phase: remove the twin text entirely
+when the m85 / ra2 module split is merged):
+- src/m85/src/keyboard.cpp: Check, Peek_Element, Put_Element, Is_Buffer_Full, Is_Buffer_Empty made `inline` (LINK names4); claims
+  are the TU_5301B0 bodies 0x130530 / 0x130b80 / 0x130ba0 / 0x130be0 / 0x130c00.
+- src/m85/src/bitfont.cpp: Set_Clip, Set_Bounds `inline`; Clip_Rect `#if 0` (an inline copy would be expanded into the claimed
+  Print_Char / Lock); claims 0x31310 / 0x31320 / 0x31ec0 in src/ra2/unnamed/BitFont.cpp.
+- src/m85/src/super.cpp: Impatient_Click and Can_Place `#if 0`; claims 0x292d20 / 0x292ec0 in src/ra2/Super.CPP.
+- src/m85/src/smudtype.cpp: SmudgeTypeClass::From_Name `#if 0`; claim 0x27d690 in src/ra2/unnamed/TU_67D300.cpp.
+- src/m85/src/tooltip.cpp: Activate, IsToolTipShowing `inline`; claims 0x2e0740 / 0x2e11a0 in src/ra2/ToolTip.cpp.
+- src/ra2/unnamed/BitFont.cpp: `struct LTRBStruct : public tagRECT {}` (the m85 type name of the RECT edges, for the decoration);
+  Clip_Rect binds its pointer parameters to the former RECT references (`RECT & result = *out; ...`), same body otherwise.
 

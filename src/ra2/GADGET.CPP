@@ -186,7 +186,7 @@ public:
 ColorScheme * Fetch_Scheme_By_Name(char const * name, int shades);    // 0x65ace0
 class WWKeyboardClass {
 public:
-    unsigned short Check();                     // 0x530530
+    unsigned short Check() const;                     // 0x530530 // level-2 1.001: names4: const, the decoration of the claim 0x130530
     unsigned short Get();                       // 0x530580
     bool Down(unsigned short key);              // 0x530af0
     int MouseQX;                                // +0x00, mouse x of the last queued mouse key

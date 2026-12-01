@@ -256,8 +256,8 @@ class BitFont {
 public:
     virtual ~BitFont();
     bool Text_Dimensions(wchar_t const * text, int * width, int * height, int max_width);  // 0x431370
-    bool Set_Clipping(bool wrap);                   // 0x431310 (+0x41, provisional)
-    void Set_Bounds(RECT const * rect);           // 0x431320 (+0x30..0x3c)
+    bool Set_Clip(bool wrap);                   // 0x431310 (+0x41, provisional)
+    void Set_Bounds(struct LTRBStruct * rect);    // 0x431320 (+0x30..0x3c) // level-2 1.001: names4 2026-12-01: one decoration with the m85 bitfont.h callers (GUIDE W57)
     unsigned short Set_Color(unsigned short color);   // 0x4312f0 (+0x24)
 };
 extern BitFont * TextFont;                      // 0x836d30
@@ -368,13 +368,13 @@ void BeaconClass::Draw(Surface * surface, RectangleStruct window)
             unsigned color = RGB_To_Pixel(rgb);
             surface->Fill_Rect(clip, 0);
             surface->Draw_Rect(clip, color);
-            font->Set_Clipping(true);
+            font->Set_Clip(true);
             RECT rect;
             rect.left = window.X;
             rect.top = window.Y;
             rect.right = window.X + window.Width - 1;
             rect.bottom = window.Y + window.Height - 1;
-            font->Set_Bounds(&rect);
+            font->Set_Bounds((LTRBStruct *)&rect);
             font->Set_Color(color);
             TextPrinter->Print(font, surface, text, box.X + 4, box.Y + 4, 200, box.Height, 0, 0, 0);
         }

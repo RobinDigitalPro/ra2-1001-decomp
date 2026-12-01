@@ -374,10 +374,12 @@ bool SuperClass::Discharged(bool player, Cell const & cell)
  * HISTORY:                                                                                    *
  *   07/28/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
+#if 0 // level-2 1.001: LINK names4: defined out of line once, as the claim 0x292d20 in src/ra2/Super.CPP; this twin body is compiled out (no second definition)
 void SuperClass::Impatient_Click(void) const
 {
 	// RA2: does nothing (0x0069D680)
 }
+#endif
 
 
 /***********************************************************************************************
@@ -449,6 +451,7 @@ void SuperClass::Impatient_Click(void) const
 /// cursor. A suspended weapon can never be fired, no matter how charged it is.
 /// </summary>
 /// <returns>bool; Is the super weapon ready to be used?</returns>
+#if 0 // level-2 1.001: LINK names4: defined out of line once, as the claim 0x292ec0 in src/ra2/Super.CPP; this twin body is compiled out (no second definition)
 bool SuperClass::Can_Place() // RA2: is not const (0x0069D820)
 {
 	if (!IsSuspended) {
@@ -459,6 +462,7 @@ bool SuperClass::Can_Place() // RA2: is not const (0x0069D820)
 	}
 	return(false);
 }
+#endif
 
 
 // level-2 1.001: STEERING-COUNT Adjacent_Coordinate is a one-line inline wrapper around Cell addition; it reproduces the original order of the chrono-cell computation in SuperClass::Place (Codex job f7dcf95d, 2026-11-26).

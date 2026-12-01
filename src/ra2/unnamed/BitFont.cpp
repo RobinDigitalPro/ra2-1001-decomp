@@ -80,6 +80,7 @@ struct FontFileHeader2 {
     int DataOffset;
 };
 
+struct LTRBStruct : public tagRECT {}; // level-2 1.001: names4 2026-12-01: one decoration with the m85 bitfont.h callers (GUIDE W57) (m85 LTRBStruct = the RECT edges)
 class BitFont {
 public:
     BitFont(char const * filename);
@@ -90,8 +91,8 @@ public:
     bool Load(char const * filename);
     unsigned short Set_Color(unsigned short color);
     unsigned short Set_Background(unsigned short color);
-    bool Set_Clipping(bool on);
-    void Set_Bounds(RECT const * rect);
+    bool Set_Clip(bool on); // level-2 1.001: names4 2026-12-01: one decoration with the m85 bitfont.h callers (GUIDE W57)
+    void Set_Bounds(LTRBStruct * rect);
     bool Set_Bold(bool on);
     bool Text_Dimensions(wchar_t const * text, int * width, int * height, int maxwidth);
     int String_Pixel_Width(wchar_t const * text, int maxwidth);
@@ -107,7 +108,7 @@ public:
     unsigned char const * Get_Missing_Data(unsigned short * color);
     void Widen_Space();
     void Widen_Spaces();
-    bool Intersect(RECT & result, RECT const & rect1, RECT const & rect2);
+    bool Clip_Rect(LTRBStruct * out, LTRBStruct * rect, LTRBStruct * bounds); // level-2 1.001: names4 2026-12-01: one decoration with the m85 bitfont.h callers (GUIDE W57)
     void Lock(Surface * surface);
     void Unlock(Surface * surface);
     int Char_Width(wchar_t c);
@@ -310,7 +311,7 @@ unsigned short BitFont::Set_Background(unsigned short color)
 }
 
 // 0x431310
-bool BitFont::Set_Clipping(bool on)
+bool BitFont::Set_Clip(bool on)
 {
     bool old = IsClipping;
     IsClipping = on;
@@ -318,7 +319,7 @@ bool BitFont::Set_Clipping(bool on)
 }
 
 // 0x431320
-void BitFont::Set_Bounds(RECT const * rect)
+void BitFont::Set_Bounds(LTRBStruct * rect)
 {
     if (rect) {
         Bounds.left = rect->left;
@@ -649,8 +650,11 @@ void BitFont::Widen_Spaces()
 }
 
 // 0x431ec0
-bool BitFont::Intersect(RECT & result, RECT const & rect1, RECT const & rect2)
+bool BitFont::Clip_Rect(LTRBStruct * out, LTRBStruct * rect, LTRBStruct * bounds)
 {
+    RECT & result = *out;
+    RECT const & rect1 = *rect;
+    RECT const & rect2 = *bounds;
     if (rect1.top > rect2.bottom || rect2.top > rect1.bottom || rect1.left > rect2.right || rect2.left > rect1.right) {
         result.left = 0;
         result.top = 0;

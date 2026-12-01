@@ -279,7 +279,7 @@ extern Mouse * WWMouse;                     // 0x821fa8
 
 class WWKeyboardClass {
 public:
-    unsigned short Check();                 // 0x530530
+    unsigned short Check() const;                 // 0x530530 // level-2 1.001: names4: const, the decoration of the claim 0x130530
     unsigned short Get();                   // 0x530580
     void Clear();                           // 0x530c50
 };

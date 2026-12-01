@@ -109,7 +109,7 @@ extern MouseClass Map;                          // 0x81a820
 class ToolTipManager {
 public:
     virtual ~ToolTipManager();
-    void Set_Active(bool on);                   // 0x6e0740
+    void Activate(bool on);                     // 0x6e0740
 };
 class CCToolTip : public ToolTipManager {}; extern CCToolTip * ToolTips;   // 0x821cf0 (m85 cctooltip.h)
 
@@ -228,7 +228,7 @@ void GameControlsClass::Apply_Settings()
     if (HWND item = GetDlgItem(Dialog, IDC_TOOLTIPS)) {
         Options.ToolTips = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED);
         if (ToolTips != NULL && GameActive == true) {
-            ToolTips->Set_Active(Options.ToolTips);
+            ToolTips->Activate(Options.ToolTips);
         }
     }
     if (!GameActive) {

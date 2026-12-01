@@ -114,6 +114,7 @@
  * HISTORY:                                                                                    *
  *   08/12/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
+#if 0 // level-2 1.001: LINK names4: defined out of line once, as the claim 0x27d690 in src/ra2/unnamed/TU_67D300.cpp; this twin body is compiled out (no second definition)
 SmudgeType SmudgeTypeClass::From_Name(char const * name)
 {
 	if (name != NULL) {
@@ -125,6 +126,7 @@ SmudgeType SmudgeTypeClass::From_Name(char const * name)
 	}
 	return(SMUDGE_NONE);
 }
+#endif
 
 
 /***********************************************************************************************

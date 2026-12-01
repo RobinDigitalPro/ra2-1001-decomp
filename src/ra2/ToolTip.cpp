@@ -438,7 +438,7 @@ public:
     virtual void Draw_Tip(ToolTipText & info);          // slot 4, 0x2e1150
     virtual wchar_t const * Get_Text(int id);           // slot 5, 0x2e1170
 
-    void Set_Active(bool on);
+    void Activate(bool on); // level-2 1.001: names4 2026-12-01: one decoration with the m85 tooltip.h callers (GUIDE W57)
     void Message_Handler(MSG * msg); // level-2 1.001: the m85 name of the claimed Windows_Message_Handler caller (cleanup1; was Message(MSG const *))
     void Set_Timer_Delay(int delay);
     void Save_Timer_Delay();
@@ -452,7 +452,7 @@ public:
     ToolTip const * Find(POINT const & point);
     bool Update();
     void Hide();
-    bool Is_Showing() const;
+    bool IsToolTipShowing(); // level-2 1.001: names4 2026-12-01: one decoration with the m85 tooltip.h callers (GUIDE W57)
 
     // Inline helper (provisional): Update clears through the reference in one path and through
     // this in the other, which plain member stores do not reproduce.
@@ -502,7 +502,7 @@ ToolTipManager::~ToolTipManager()
     ToolTips.Clear();
 }
 
-void ToolTipManager::Set_Active(bool on)
+void ToolTipManager::Activate(bool on)
 {
     if (IsActive != on) {
         IsActive = on;
@@ -711,7 +711,7 @@ void ToolTipManager::Hide()
     }
 }
 
-bool ToolTipManager::Is_Showing() const
+bool ToolTipManager::IsToolTipShowing()
 {
     return Current != NULL;
 }

@@ -168,7 +168,7 @@ inline bool WWKeyboardClass::Is_Wheel_Key(unsigned short key) // RA2: at 0x5322C
  *   10/16/1995 PWG : Created.                                                                 *
  *   09/24/1996 JLB : Converted to new style keyboard system.                                  *
  *=============================================================================================*/
-unsigned short WWKeyboardClass::Check(void) const
+inline unsigned short WWKeyboardClass::Check(void) const // level-2 1.001: LINK names4: defined out of line once, as the claim ?Check@WWKeyboardClass@@QBEGXZ in src/ra2/unnamed/TU_5301B0.cpp; this same-body copy is inline (no second definition)
 {
 	((WWKeyboardClass *)this)->Fill_Buffer_From_System();
 	if (Is_Buffer_Empty()) return(false);
@@ -450,7 +450,7 @@ inline unsigned short WWKeyboardClass::Fetch_Element(void)
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-unsigned short WWKeyboardClass::Peek_Element(void) const
+inline unsigned short WWKeyboardClass::Peek_Element(void) const // level-2 1.001: LINK names4: defined out of line once, as the claim 0x130b80 in src/ra2/unnamed/TU_5301B0.cpp; this same-body copy is inline (no second definition)
 {
 	if (!Is_Buffer_Empty()) {
 		return(Buffer[Head]);
@@ -475,7 +475,7 @@ unsigned short WWKeyboardClass::Peek_Element(void) const
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool WWKeyboardClass::Put_Element(unsigned short val)
+inline bool WWKeyboardClass::Put_Element(unsigned short val) // level-2 1.001: LINK names4: defined out of line once, as the claim 0x130ba0 in src/ra2/unnamed/TU_5301B0.cpp; this same-body copy is inline (no second definition)
 {
 	if (!Is_Buffer_Full()) {
 		int temp = (Tail+1) % ARRAY_SIZE(Buffer);
@@ -502,7 +502,7 @@ bool WWKeyboardClass::Put_Element(unsigned short val)
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool WWKeyboardClass::Is_Buffer_Full(void) const
+inline bool WWKeyboardClass::Is_Buffer_Full(void) const // level-2 1.001: LINK names4: defined out of line once, as the claim 0x130be0 in src/ra2/unnamed/TU_5301B0.cpp; this same-body copy is inline (no second definition)
 {
 	if ((Tail + 1) % ARRAY_SIZE(Buffer) == Head) {
 		return(true);
@@ -525,7 +525,7 @@ bool WWKeyboardClass::Is_Buffer_Full(void) const
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool WWKeyboardClass::Is_Buffer_Empty(void) const
+inline bool WWKeyboardClass::Is_Buffer_Empty(void) const // level-2 1.001: LINK names4: defined out of line once, as the claim 0x130c00 in src/ra2/unnamed/TU_5301B0.cpp; this same-body copy is inline (no second definition)
 {
 	if (Head == Tail) {
 		return(true);
