@@ -89,7 +89,7 @@ TRect<T> const Union(TRect<T> const & rect1, TRect<T> const & rect2)
 // INI database; 0x50ec50 reads "x,y" with a default (class and name provisional).
 class INIClass {
 public:
-    Point2D Get_Point(Wstring const & section, Wstring const & entry, Point2D const & defvalue) const;   // 0x50ec50
+    TPoint2D<int> const Get_Point(Wstring const & section, Wstring const & entry, TPoint2D<int> const & defvalue) const;   // 0x50ec50 (m85 ini.h)
 };
 
 // File class hierarchy, as in Restate.cpp (signatures provisional).
@@ -209,7 +209,7 @@ public:
     int Add_Animation(MSAnim * anim);                // 0x5af940 (m85 msengine.h)
     void Wait_For_Anim(MSAnim * anim, unsigned delay);  // 0x5afb10 (m85 msengine.h)
     void Restore_And_Advance();                                   // 0x5afb70
-    void Redraw(bool force);                         // 0x5b0130
+    void Wait_Delay(int delay);                      // 0x5b0130 (m85 msengine.h)
     void Restore_Anims(TRect<int> const & rect);        // 0x5b03e0
     int Unknown04[5];
     DynamicVectorClass<MSAnim *> Anims;              // +0x18
@@ -287,8 +287,8 @@ public:
 
     int ID;                          // +08
     WideWstring Name;            // +0C
-    Point2D Target;                  // +10
-    Point2D Origin;                  // +18
+    TPoint2D<int> Target;            // +10
+    TPoint2D<int> Origin;            // +18
     Wstring ShapeName;       // +20
     MSOverlayAnim * OverlayAnim;     // +24
     MSOverlayAnim * HighlightAnim;   // +28
@@ -365,7 +365,7 @@ void Territory::Set_State(int state, MSEngine & engine, int)
         }
         engine.Restore_Anims(Union(OverlayAnim->Get_Rect(), oldrect));
         engine.Restore_And_Advance();
-        engine.Redraw(true);
+        engine.Wait_Delay(1);
     }
 }
 

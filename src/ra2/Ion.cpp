@@ -234,7 +234,7 @@ extern RulesClass * Rule;                       // 0x821b88
 
 AnimTypeClass const * Combat_Anim(int damage, WarheadTypeClass const * warhead, LandType landtype, CoordStruct const & coord);  // 0x47f0f0
 int Get_Explosion_Z(CoordStruct coord);         // 0x47f8e0 (m85 combat.cpp name)
-void Func_47F220(int damage, WarheadTypeClass * warhead, CoordStruct coord, int arg4, int arg5);    // 0x47f220 (meaning unknown)
+// 0x47f220 Combat_Lighting: called only by Lightning_Strike (src/m85/src/ion.cpp)
 int Explosion_Damage(CoordStruct const & coord, int damage, TechnoClass * source, WarheadTypeClass const * warhead, bool flag);    // 0x47dec0 (m85 combat.cpp)
 
 // Colour remaps that follow the ambient tint.
@@ -281,8 +281,6 @@ public:
     static bool Is_Flash_Rising();              // 0x51f1a0
     static bool Is_Flash_Fading();              // 0x51f1b0
     static bool Func_51F1C0();                  // 0x51f1c0
-    static void Manifest_Cloud(CellStruct cell);// 0x51f1d0
-    static void Strike(CoordStruct coord);      // 0x51f390
     static void AI();                           // 0x51f740
     static void Update_Ambient();               // 0x51fcb0
     static void Flash_Start();                  // 0x51fde0
@@ -303,6 +301,9 @@ public:
     static HouseClass * Owner;                  // 0xa39580
     static bool TimeToEnd;                      // 0xa39584
 };
+
+// The cloud and bolt bodies of the storm (0x51f1d0, 0x51f390) are defined in src/m85/src/ion.cpp (m85 ion.h names).
+class IonStormClass { public: static void Lightning_Bolt(CellStruct cell); static void Lightning_Strike(CoordStruct coord); };
 
 // ---- end of local declarations ----
 
@@ -575,72 +576,7 @@ bool LightningStormClass::Func_51F1C0()
     return false;
 }
 
-// 0x11f1d0
-void LightningStormClass::Manifest_Cloud(CellStruct cell)
-{
-    CellClass & cellptr = Map[cell];
-    int height = Rule->BoltAnims[0]->Get_Image_Data()->Height / 2;
-    int z = Tactical::Pixel_To_Z_Lepton(height);
-    z += (cellptr.Flags & 0x100) ? BRIDGE_LEPTON_HEIGHT : 0;
-    z += cellptr.Level * LEVEL_LEPTON_H;
-    CoordStruct coord(cell.X * 256 + 128, cell.Y * 256 + 128, z);
-    if (coord == COORD_NONE) {
-        return;
-    }
-    AnimTypeClass * type = Rule->CloudAnims[Random_Number() % Rule->CloudAnims.Count()];
-    AnimClass * anim = new AnimClass(type, coord);
-    CloudsManifesting.Add(anim);
-    CloudsPresent.Add(anim);
-}
-
-// 0x11f390
-void LightningStormClass::Strike(CoordStruct coord)
-{
-    CellClass & cellptr = Map[coord];
-    CoordStruct center = cellptr.Cell_Coord();
-    AnimTypeClass * type = Rule->BoltAnims[Random_Number() % Rule->BoltAnims.Count()];
-    AnimClass * bolt = new AnimClass(type, center);
-    BoltsPresent.Add(bolt);
-
-    CellStruct cell = cellptr.MapCoords;
-    int level = cellptr.Level;
-    CoordStruct target(cell.X * 256 + 128, cell.Y * 256 + 128,
-        ((cellptr.Flags & 0x100) ? BRIDGE_LEPTON_HEIGHT : 0) + level * LEVEL_LEPTON_H);
-    if (target == COORD_NONE) {
-        return;
-    }
-    if (Rule->BoltSounds.Count() > 0) {
-        VocClass::PlayAt(Rule->BoltSounds[Random_Number() % Rule->BoltSounds.Count()], target);
-    }
-    int damage = Rule->BoltDamage;
-    AnimTypeClass const * explosion = Combat_Anim(damage, Rule->BoltWarhead, LandType(cellptr.LandType), target);
-    new AnimClass(explosion, target, 0, 1, ShapeFlags_Type(0x2600), Get_Explosion_Z(target));
-
-    bool debris = false;
-    BuildingClass * building = cellptr.Cell_Building();
-    ObjectClass * object = cellptr.Cell_Object();
-    bool infantry = (object && object->Kind_Of() == RTTI_INFANTRY);
-    if (!building && !object) {
-        switch (cellptr.LandType) {
-            case 1:
-            case 3:
-            case 4:
-            case 11:
-                debris = true;
-                break;
-        }
-    }
-    Func_47F220(damage, Rule->BoltWarhead, target, 0, 0);
-    Explosion_Damage(target, damage, NULL, Rule->BoltWarhead, true);
-    bool changed = (building != cellptr.Cell_Building() || object != cellptr.Cell_Object()
-        || cellptr.Level != level) ? true : debris;
-    if (!infantry && changed) {
-        int count = Random_Pick(2, 4);
-        for (int index = 0; index < count; index++) {
-            new AnimClass(Rule->DebrisAnims[Random_Pick(0, Rule->DebrisAnims.Count() - 1)], target);
-        }
-    }
-}
+// 0x11f1d0 IonStormClass::Lightning_Bolt and 0x11f390 IonStormClass::Lightning_Strike: claimed in src/m85/src/ion.cpp
 
 // 0x11f740
 void LightningStormClass::AI()
@@ -680,7 +616,7 @@ void LightningStormClass::AI()
         AnimClass const * cloud = CloudsManifesting[index];
         int stage = cloud->Stage;
         if (stage > cloud->Class_Of()->Get_Image_Data()->Count / 2) {
-            Strike(cloud->Center_Coord());
+            IonStormClass::Lightning_Strike(cloud->Center_Coord());
             CloudsManifesting.Delete(index);
         }
     }
@@ -704,7 +640,7 @@ void LightningStormClass::AI()
             return;
         }
         if (Frame % Rule->CloudDelay == 0) {
-            Manifest_Cloud(Coords);
+            IonStormClass::Lightning_Bolt(Coords);
         }
         if (Frame % Rule->ScatterDelay == 0) {
             int range = Rule->ScatterRange >> 1;
@@ -731,7 +667,7 @@ void LightningStormClass::AI()
                 }
             }
             if (tries > 0) {
-                Manifest_Cloud(cell);
+                IonStormClass::Lightning_Bolt(cell);
             }
         }
     } else if (Deferment > 0) {

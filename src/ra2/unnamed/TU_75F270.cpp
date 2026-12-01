@@ -22,9 +22,10 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-// Blits sourcerect of source to destrect of dest through blitter (0x4349a0, defined elsewhere).
-bool Blit_Surface(Surface & dest, RectangleStruct const & destrect, Surface & source, RectangleStruct const & sourcerect,
-                  Blitter const & blitter, int zmin = 0, int level = 3, int alpha = 1000, int warp = 0);
+// Blits sourcerect of source to destrect of dest through blitter (0x4349a0, m85 blit.h Bit_Blit).
+enum ZGradientType {};   // m85 zbuffer (value passed as a number)
+bool Bit_Blit(Surface & dest, RectangleStruct const & destrect, Surface const & source, RectangleStruct const & sourcerect,
+                  Blitter const & blitter, int zmin = 0, ZGradientType level = ZGradientType(3), int alpha = 1000, int warp = 0);
 
 bool Clip_Rects(RectangleStruct & torect, RectangleStruct const & tobounds, RectangleStruct & fromrect, RectangleStruct const & frombounds);
 bool Lock_Surfaces(Surface & dest, RectangleStruct const & destbounds, RectangleStruct & destrect,
@@ -824,17 +825,17 @@ bool Lock_Surfaces(Surface & dest, RectangleStruct const & destbounds, Rectangle
 bool Blit_Plain(Surface & dest, RectangleStruct const & destrect, Surface & source, RectangleStruct const & sourcerect)
 {
     if (dest.Get_Bytes_Per_Pixel() == 1) {
-        return Blit_Surface(dest, destrect, source, sourcerect, BlitPlain<unsigned char>());
+        return Bit_Blit(dest, destrect, source, sourcerect, BlitPlain<unsigned char>());
     }
-    return Blit_Surface(dest, destrect, source, sourcerect, BlitPlain<unsigned short>());
+    return Bit_Blit(dest, destrect, source, sourcerect, BlitPlain<unsigned short>());
 }
 
 bool Blit_Trans(Surface & dest, RectangleStruct const & destrect, Surface & source, RectangleStruct const & sourcerect)
 {
     if (dest.Get_Bytes_Per_Pixel() == 1) {
-        return Blit_Surface(dest, destrect, source, sourcerect, BlitTrans<unsigned char>());
+        return Bit_Blit(dest, destrect, source, sourcerect, BlitTrans<unsigned char>());
     }
-    return Blit_Surface(dest, destrect, source, sourcerect, BlitTrans<unsigned short>());
+    return Bit_Blit(dest, destrect, source, sourcerect, BlitTrans<unsigned short>());
 }
 
 bool Clip_Line(Point2D & start, Point2D & end, RectangleStruct const & rect)

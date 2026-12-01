@@ -977,12 +977,6 @@
   "note": "thiscall, sums [this+4][0..[this+8]); four instances at HouseClass+0x54a0 stride 0x10; class name provisional",
   "source": "MPScore.claims.json"
  },
- "?ColorSchemes@@3V?$DynamicVectorClass@PAVColorSchemeClass@@@@A": {
-  "address": "0xa9ea00",
-  "evidence": "data",
-  "note": "Vector at 0xa9ea04; element+0x308 is the HSV colour; name provisional",
-  "source": "MPScore.claims.json"
- },
  "?Theme@@3VThemeClass@@A": {
   "address": "0xa1e0a8",
   "evidence": "data",
@@ -1324,12 +1318,6 @@
   "evidence": "data",
   "note": "Service_Send_Queue bad connection",
   "source": "Connect.claims.json"
- },
- "?Redraw@MSEngine@@QAEX_N@Z": {
-  "address": "0x5b0130",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "WDTTerr.claims.json"
  },
  "?Options@@3VOptionsClass@@A": {
   "address": "0xa28758",
@@ -3666,12 +3654,6 @@
  },
  "?Message_Box@@YIHPBGHP6I_NXZ_N@Z": {
   "address": "0x5bdd70",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
- "?Read_PCX_File@@YIPAVSurface@@AAVFileClass@@PAX1J@Z": {
-  "address": "0x604cf0",
   "evidence": "function_start",
   "note": "",
   "source": "WorldDom.claims.json"
@@ -22204,12 +22186,6 @@
   "note": "(link2 2026-11-30: name of ??4WideStringClass@@QAEAAV0@ABV0@@Z)",
   "source": "WorldDom.claims.json"
  },
- "?CampaignName@WorldDominationTour@@3VWstring@@A": {
-  "address": "0xb0e5f0",
-  "evidence": "data",
-  "note": "global CharStringClass (operator= 0x359570 and Get_Length 0x35a0e0 are called on it elsewhere); name provisional (link2 2026-11-30: name of ?CampaignName@WorldDominationTour@@3VCharStringClass@@A)",
-  "source": "WorldDom.claims.json"
- },
  "?Create@Campaign@WorldDominationTour@@SI?AV?$rc_ptr@VCampaign@WorldDominationTour@@@@ABVWstring@@ABV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@Z": {
   "address": "0x71aaa0",
   "evidence": "function_start",
@@ -24317,12 +24293,6 @@
   "evidence": "function_start",
   "note": "link5 struct type unification: same target as ?Radar_Event@@YIXHUCellStruct@@@Z; fastcall(type=1, cell); provisional",
   "source": "Beacon.claims.json"
- },
- "?Func_4992B0@MouseClass@@QAE?AVCell@@AAVObject_A28E20@@@Z": {
-  "address": "0x4992b0",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Func_4992B0@MouseClass@@QAE?AUCellStruct@@AAVObject_A28E20@@@Z; ",
-  "source": "COMMANDS.claims.json"
  },
  "?Pixel_To_Cell@Tactical@@QBE?AVCell@@ABVPoint2D@@@Z": {
   "address": "0x69c210",

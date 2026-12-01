@@ -176,7 +176,7 @@ class WinModemClass {
 public:
     WinModemClass();                            // 0x728ce0
     virtual ~WinModemClass();                   // deleting destructor is slot 0
-    void Write_To_Serial_Port(char const * buffer, int length);   // 0x729830
+    void Write_To_Serial_Port(unsigned char * buffer, int length);   // 0x729830 (m85 wincomm.h)
     HANDLE Get_Port_Handle();                   // 0x72a080
 private:
     char Data[0x2088 - 4];
@@ -317,7 +317,7 @@ static int Test_Serial_Cable()
     SerialPacketType receivepacket;
 
     SetCommBreak(SerialPort->Get_Port_Handle());
-    SerialPort->Write_To_Serial_Port("ATH\r", strlen("ATH\r"));
+    SerialPort->Write_To_Serial_Port((unsigned char *)"ATH\r", strlen("ATH\r"));
     CDTimerClass<SystemTimerClass> timer;
     timer = 120;
     while (timer.Value()) {

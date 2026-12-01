@@ -138,8 +138,8 @@ public:
     bool Enter_Failsafe_Mode();                 // 0x729230 ("WinModemClass - Entering failsafe ...")
     void Leave_Failsafe_Mode();                 // 0x729380
     void Serial_Port_Close();                   // 0x729510
-    int Read_From_Serial_Port(char * buffer, int length);   // 0x7296f0
-    void Write_To_Serial_Port(char const * buffer, int length);   // 0x729830
+    int Read_From_Serial_Port(unsigned char * buffer, int length);   // 0x7296f0 (m85 wincomm.h)
+    void Write_To_Serial_Port(unsigned char * buffer, int length);   // 0x729830 (m85 wincomm.h)
     HANDLE Get_Port_Handle();                   // 0x72a080
 private:
     char Data[0x2088 - 4];
@@ -606,7 +606,7 @@ int NullModemClass::Service()
         return false;
     }
 
-    RecvBufPos += SerialPort->Read_From_Serial_Port(RecvBuf + RecvBufPos, RecvBufSize - RecvBufPos);
+    RecvBufPos += SerialPort->Read_From_Serial_Port((unsigned char *)(RecvBuf + RecvBufPos), RecvBufSize - RecvBufPos);
 
     if (RecvBufPos < sizeof(SerialHeaderType) + sizeof(int) + 1) {
         return Connection->Service();
@@ -782,7 +782,7 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
                 status = DIAL_CANCELLED;
                 if (SerialPort) {
                     char abortbuf[3] = "\r";
-                    SerialPort->Write_To_Serial_Port(abortbuf, 2);
+                    SerialPort->Write_To_Serial_Port((unsigned char *)abortbuf, 2);
                 }
                 DebugString("Dialling cancelled\n");
                 break;
@@ -797,7 +797,7 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
                 status = DIAL_CANCELLED;
                 if (SerialPort) {
                     char abortbuf[3] = "\r";
-                    SerialPort->Write_To_Serial_Port(abortbuf, 2);
+                    SerialPort->Write_To_Serial_Port((unsigned char *)abortbuf, 2);
                 }
                 DebugString("Dialling cancelled\n");
                 break;
@@ -839,7 +839,7 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
                 }
                 if (SerialPort) {
                     char abortbuf[3] = "\r";
-                    SerialPort->Write_To_Serial_Port(abortbuf, 2);
+                    SerialPort->Write_To_Serial_Port((unsigned char *)abortbuf, 2);
                 }
                 status = DIAL_TIMEOUT;
                 break;
@@ -890,7 +890,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
                 DebugString("Answering cancelled\n");
                 if (SerialPort) {
                     char abortbuf[3] = "\r";
-                    SerialPort->Write_To_Serial_Port(abortbuf, 2);
+                    SerialPort->Write_To_Serial_Port((unsigned char *)abortbuf, 2);
                 }
                 break;
             }
@@ -906,7 +906,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
                 DebugString("Answering cancelled\n");
                 if (SerialPort) {
                     char abortbuf[3] = "\r";
-                    SerialPort->Write_To_Serial_Port(abortbuf, 2);
+                    SerialPort->Write_To_Serial_Port((unsigned char *)abortbuf, 2);
                 }
                 break;
             }
@@ -921,7 +921,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
 #line 1647
                 OwnerDraw::Set_Custom_Message_Box_Text(dialog, StringTable::LoadString("TXT_ANSWERING", NULL, __FILE__, __LINE__));
                 DebugString("Answering with ATA\n");
-                SerialPort->Write_To_Serial_Port("ATA\r", strlen("ATA\r"));
+                SerialPort->Write_To_Serial_Port((unsigned char *)"ATA\r", strlen("ATA\r"));
                 ring = true;
                 delay = ModemWaitCarrier;
             } else if (strstr(buffer, "CONNECT")) {
@@ -1012,7 +1012,7 @@ bool NullModemClass::Hangup_Modem()
     escape[1] = ModemEscapeCode;
     escape[2] = ModemEscapeCode;
     escape[3] = 0;
-    SerialPort->Write_To_Serial_Port(escape, 3);
+    SerialPort->Write_To_Serial_Port((unsigned char *)escape, 3);
 
     delay = ModemGuardTime;
     while (delay > 0) {

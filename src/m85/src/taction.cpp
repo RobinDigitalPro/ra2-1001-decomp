@@ -3121,12 +3121,12 @@ void TActionClass::Compute_CRC(CRCEngine & crc) const
 /// <param name="event">The action to examine.</param>
 /// <returns>Returns with the attachment requirement of the action, or ATTACH_NONE if it can
 /// stand on its own.</returns>
-int __fastcall Action_Flags(int action) // RA2: not in TibSun, at 0x006B2DF0
+AttachType Attaches_To(TActionType action) // RA2: at 0x006B2DF0; the TibSun name and signature (taction.h; TibSun 0x0061D9C0). level-2 1.001: was Action_Flags(int)
 {
-	int flags = 0;
+	AttachType flags = ATTACH_NONE;
 	switch (action) {
 		case 14: case 32: case 60: case 61: case 62: case 91: case 111:
-			flags = 2;
+			flags = ATTACH_OBJECT;
 			break;
 
 		default:
@@ -3280,5 +3280,5 @@ bool TActionClass::TAction_FLASH_CAMEO(HouseClass * , ObjectClass * , TriggerCla
 }
 
 
-// RA2: no Attaches_To here; Action_Flags (0x6B2DF0) answers what an action attaches to
+// RA2: Attaches_To (0x6B2DF0) stands above, after Calculate_CRC
 

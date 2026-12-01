@@ -133,8 +133,8 @@ private:
     char MixData[0x24];
 };
 
-// Reads a PCX file into a new surface (0x604cf0; signature provisional).
-Surface * Read_PCX_File(FileClass & file, void * palette = NULL, void * buffer = NULL, long size = 0);
+// Reads a PCX file into a new surface (0x604cf0, m85 pcx.h).
+class PaletteClass; Surface * Read_PCX_File(FileClass & file, PaletteClass * palette = NULL, void * buffer = NULL, int size = 0);
 
 // RTTI .?AVGraphicMenu@@. Loaded from an INI section; Run returns the chosen item.
 class GraphicMenu {
@@ -268,6 +268,8 @@ class WDTState : public ReferenceCounted {
 class WDTTerritory : public ReferenceCounted {
 };
 
+extern Wstring g_NickName;      // 0xb0e5f0 (m85 wonline.h; the login persona, used as the campaign name)
+
 namespace WorldDominationTour {
 
 // RTTI .?AVCampaignProperties@WorldDominationTour@@ (see WDTProps.cpp).
@@ -294,10 +296,12 @@ public:
     // +18: DynamicVectorClass<rc_ptr<Conflict> > Conflicts (read by Find_Conflict)
 };
 
-void Func_724B40(rc_ptr<Campaign> const & campaign, int theater);   // 0x724b40
-bool Func_724B80(rc_ptr<Campaign> const & campaign, int theater);   // 0x724b80
+class Selection { public:   // m85 wdtsel.h; only the members called here
+    static void Show(rc_ptr<Campaign> const & campaign, int theater);   // 0x724b40
+    static bool Choose_Conflict(rc_ptr<Campaign> const & campaign, int theater);   // 0x724b80
+};
 
-extern Wstring CampaignName;    // 0xb0e5f0 (name provisional)
+// 0xb0e5f0: ::g_NickName (above the namespace)
 
 // RTTI .?AVFactionSelectDialogControl@WorldDominationTour@@, vtable 0x79a814, size 0x20.
 class FactionSelectDialogControl : public OwnerDraw::SimpleDialogControl {
@@ -342,7 +346,6 @@ Wstring const & Side_Code(int side);
 Wstring const & Region_Code(int region);
 int Faction_Select();
 int Theater_Choice(int side);
-int Main(bool resume);
 
 extern rc_ptr<Campaign> CurrentCampaign;
 extern rc_ptr<Campaign> CurrentCampaign2;
@@ -558,8 +561,8 @@ static inline bool File_Available(char const * filename)
     return CCFileClass(filename).Is_Available();
 }
 
-// 0x355030; the original __LINE__ of the Fetch_String call is 385.
-int WorldDominationTour::Main(bool resume)
+// 0x355030; the original __LINE__ of the Fetch_String call is 385. Name: WDT_Setup_Game (mischa85 / meastes worlddom.h).
+int WDT_Setup_Game(bool resume)
 {
     if (VideoModeWidth > 640) {
 #line 385
@@ -634,11 +637,11 @@ int WorldDominationTour::Main(bool resume)
                 if (campaign->Is_Different_Cycle()) {
                     rc_ptr<Campaign> campaign2 = CurrentCampaign2;
                     if (campaign2.Get() != NULL && !campaign2->Is_Different_Cycle()) {
-                        Func_724B40(campaign2, CurrentTheater);
+                        Selection::Show(campaign2, CurrentTheater);
                     }
                 }
                 Session.WDTPlayingSoviet = (CurrentSide == 3);
-                if (Func_724B80(campaign, CurrentTheater)) {
+                if (Selection::Choose_Conflict(campaign, CurrentTheater)) {
                     WDTUnknownB100A4 = 0;
                     RandomMapGen.SeedData.Fixup_WDT_Settings();
                     state = 5;
@@ -692,7 +695,7 @@ rc_ptr<WDTState> & Current_State()
 void Set_Current_State(rc_ptr<WDTState> const & state)
 {
     CurrentState = state;
-    CurrentCampaign = Campaign::Create(CampaignName, CampaignProperties::Create(state));
+    CurrentCampaign = Campaign::Create(g_NickName, CampaignProperties::Create(state));
 }
 
 // 0x355730
@@ -705,7 +708,7 @@ rc_ptr<WDTState> & Current_State2()
 void Set_Current_State2(rc_ptr<WDTState> const & state)
 {
     CurrentState2 = state;
-    CurrentCampaign2 = Campaign::Create(CampaignName, CampaignProperties::Create(state));
+    CurrentCampaign2 = Campaign::Create(g_NickName, CampaignProperties::Create(state));
 }
 
 // 0x3557b0
@@ -746,18 +749,7 @@ rc_ptr<Campaign> & Current_Campaign2()
     return CurrentCampaign2;
 }
 
-// The territory of the conflict at the cursor, or none.
-static inline rc_ptr<WDTTerritory> Cursor_Territory(ConflictCursor const & cursor)
-{
-    return cursor.Is_Valid() ? (*cursor)->Territory : rc_ptr<WDTTerritory>();
-}
-
-// 0x355830
-rc_ptr<WDTTerritory> Conflict_Territory(int id)
-{
-    ConflictCursor cursor = CurrentCampaign->Find_Conflict(id);
-    return Cursor_Territory(cursor);
-}
+// 0x355830 Find_WDT_Territory: claimed in src/m85/src/worlddom.cpp
 
 // 0x3558d0 (no callers found)
 bool WDT_Available()

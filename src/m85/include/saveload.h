@@ -18,25 +18,5 @@ bool Save_Game(const char *file_name, wchar_t const * descr, bool bargraph=false
 
 extern unsigned int ExpectedGameVersion;
 
-class SavegameInformation
-{
-	public:
-		SavegameInformation(void);
-
-		void Set_Version(int num);
-		int Get_Version(void);
-
-		int InternalVersion;
-		int Version;
-		wchar_t ScenarioDescription[128];
-		wchar_t PlayerHouse[64];
-		int Campaign;
-		int ScenarioNumber;
-		char UnknownString[260];
-		char PlayerName[64];
-		char ExecutableName[260];
-		FILETIME StartTime;
-		FILETIME PlayTime;
-		FILETIME LastSaveTime;
-		int GameType;
-};
+// level-2 1.001: the save-file header is one class, SaveVersionInfo (savever.h, TS name); the separate
+// SavegameInformation declaration that held its constructor and Set/Get_Version was merged into it (names2).

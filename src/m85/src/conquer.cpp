@@ -345,180 +345,180 @@ void Ingame_Menu_Dialog(void)
  * HISTORY:                                                                                    *
  *   10/01/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-void Main_Game(int argc, char * argv[])
-{
-	static bool fade = true;
+// level-2 1.001: REMOVED Main_Game - unclaimed 1.006 twin; claim 0x81e20 is Main_Game(int, char *[]) in ra2 Conquer.CPP (names2)
 
-	/*
-	**	Perform one-time-only initializations
-	*/
-	int ret = Init_Game(argc, argv);
-	if (ret) {
-		if (ret < 0) {
-			char text[5120];	// RA2: the message text and caption are converted to ANSI into buffers of 5120 and 2048 bytes
-			char caption[2048];	// RA2: as above
-			MSGBOXPARAMS params;
-			WideCharToMultiByte(CP_ACP, 0, StringTable::LoadString("TXT_INITGAME_FAILED", NULL, "C:\\RA2\\Conquer.CPP", 562), -1, text, sizeof(text), NULL, NULL);	// RA2: the text is a string table entry, line 562 of the source
-			WideCharToMultiByte(CP_ACP, 0, StringTable::LoadString("TXT_SHORT_TITLE", NULL, "C:\\RA2\\Conquer.CPP", 563), -1, caption, sizeof(caption), NULL, NULL);	// RA2: as above, line 563
-			params.cbSize = sizeof(MSGBOXPARAMS);
-			params.hwndOwner = MainWindow;
-			params.hInstance = ProgramInstance;
-			params.lpszText = text;	// RA2: the text points at the converted buffer
-			params.lpszCaption = caption;	// RA2: as above
-			params.dwStyle = (MB_OK | MB_ICONSTOP | MB_SETFOREGROUND | MB_TOPMOST);
-			params.lpszIcon = NULL;
-			params.dwContextHelpId = NULL;
-			params.lpfnMsgBoxCallback = NULL;
-			params.dwLanguageId = MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT);
-			MessageBoxIndirect(&params);
-		}
-		return;
-	}
 
-	__asm {
-		mov ExceptionReturnStack, esp
-		mov ExceptionReturnFrame, ebp
-		lea eax, ret_addr
-		mov ExceptionReturnAddress, eax
-	}
 
-ret_addr:
-	DebugString("ExceptionReturnStack = %08X\n", ExceptionReturnStack);
-	DebugString("ExceptionReturnAddress = %08X\n", ExceptionReturnAddress);
 
-	/*
-	**	Game processing loop:
-	**	1) Select which game to play, or whether to exit (don't fade the palette
-	**		on the first game selection, but fade it in on subsequent calls)
-	**	2) Invoke either the main-loop routine, or the editor-loop routine,
-	**		until they indicate that the user wants to exit the scenario.
-	*/
-	while (Select_Game(fade)) {
-		fade = false;
-		ScenarioInit = 0;		// Kludge.
-		fade = true;
 
-		/*
-		**	Make the game screen visible, clear the keyboard buffer of spurious
-		**	values, and then show the mouse.  This PRESUMES that Select_Game() has
-		**	told the map to draw itself.
-		*/
-		Set_Palette(GamePalette, FADE_PALETTE_MEDIUM, NULL);
-		Keyboard->Clear();
-		/*
-		**	Only show the mouse if we're not playing back a recording.
-		*/
-		if (Session.Play) {
-			MouseCursor->Hide_Mouse();	// RA2: virtual call on MouseCursor, not the Hide_Mouse helper
-			TeamEvent = 0;
-			TeamNumber = 0;
-		}
 
-		if (Session.Type == GAME_INTERNET) {
-			Register_Game_Start_Time();
-			GameStatisticsPacketSent = false;
-			PacketLater = NULL;
-			ConnectionLost = false;
-		}
 
-		if (ToolTips != NULL) {
-			ToolTips->Activate(Options.ToolTips);
-		}
 
-		IgnoreInput = Scen->IsInputLocked;	// RA2: no Show_Mouse after it
 
-		SpecialDialog = SDLG_NONE;
-		_special_dialog_flag = true;
-		Session.Resume();	// RA2: the session resumes before the game loop starts
 
-		/*
-		**	Call the game's main loop
-		*/
-		for (;;) {	// RA2: no editor loop; the loop ends when the game is over, which Process_Game_End decides
-			if (Main_Loop()) {	// RA2: as above
-				if (Process_Game_End()) {	// RA2: as above
-					break;
-				}
-			}
 
-			/*
-			**	If the SpecialDialog flag is set, invoke the given special dialog.
-			**	This must be done outside the main loop, since the dialog will call
-			**	Main_Loop(), allowing the game to run in the background.
-			*/
-			Ingame_Menu_Dialog();
-			if (Process_Game_End()) {	// RA2: the end of the game is also checked after the dialog
-				break;
-			}
-		}
-		Reload_Art_Set();	// RA2: replaces Stop_Ingame_Movie, the tooltip deactivation and Hide_Mouse
-		Session.Leave_Game();	// RA2: as above
-		ScenarioActive = false;
-		TacticalActive = false;
 
-		DebugString("Game loop finished. Average FPS = %d\n", SecondsPassed ? TotalFrames / SecondsPassed : 0);
 
-		Print_MP_Stats();
 
-		/*
-		**	Scenario is done; fade palette to black
-		*/
-		if (!HicolorFlag) Set_Palette(BlackPalette, FADE_PALETTE_SLOW, NULL);
-		//VisiblePage.Clear();
-		Title_Screen_Restore(true);
 
-		/*
-		**	Un-initialize whatever needs it, for each game played.
-		**
-		**	Shut down either the modem or network; they'll get re-initialized if
-		**	the user selections those options again in Select_Game().  This
-		**	"re-boots" the modem & network code, which I currently feel is safer
-		**	than just letting it hang around.
-		** (Skip this step if we're in playback mode; the modem or net won't have
-		**	been initialized in that case.)
-		*/
-		if (Session.Record || Session.Play) {
-			Session.RecordFile.Close();
-		}
 
-		if (Session.Type == GAME_NULL_MODEM || Session.Type == GAME_MODEM) {
-			if (!Session.Play) {
-				Modem_Signoff();
-			}
-		} else {
-			if (Session.Type == GAME_IPX) {
-				if (!Session.Play) {
-					Shutdown_Network();
-				}
-			}
-		}
 
-		if (Session.Type == GAME_IPX || Session.Type == GAME_INTERNET || Session.Type == GAME_NULL_MODEM || Session.Type == GAME_MODEM) {	// RA2: the chat settings are written for every networked game
-			if (!Session.Play) {	// RA2: as above
-				Session.Write_Chat_Settings();	// RA2: as above
-			}
-		}
 
-		/*
-		**	If we're playing back, the mouse will be hidden; show it.
-		**	Also, set all variables back to normal, to return to the main menu.
-		*/
-		if (Session.Play) {
-			Session.Type = GAME_NORMAL;
-			Session.Play = 0;
-			MouseCursor->Show_Mouse();	// RA2: virtual call on MouseCursor
-		}
-	}
 
-	if (MouseCursor != NULL) {
-		MouseCursor->Release_Mouse();
-	}
 
-	/*
-	**	Free the scenario description buffers
-	*/
-	//Session.Free_Scenario_Descriptions();
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

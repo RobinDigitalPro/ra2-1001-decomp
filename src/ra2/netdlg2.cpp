@@ -1007,7 +1007,7 @@ bool Guest_Start_Game()
 }
 
 // 0x5b9a30
-BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
+LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)   // dialog 0xBB; m85 netdlg2.cpp name
 {
     switch (message) {
         case WM_ERASEBKGND:
@@ -1219,7 +1219,7 @@ void Send_Chat_Message(HWND dialog, int color, int id)
 BOOL CALLBACK Options_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);   // 0x5baae0
 
 // 0x5ba220
-BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
+LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)   // dialog 0xBC; m85 netdlg2.cpp name
 {
     if (message != 0x497) {
         Options_Dialog_Proc(dialog, message, wparam, lparam);
@@ -1667,7 +1667,7 @@ bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address)
 // 0x5bb510 Get_Join_Responses() (6592 bytes, the global packet loop) is not reconstructed yet.
 
 // 0x5bced0
-BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
+LRESULT CALLBACK MPlayer_Guest_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)   // dialog 0xBD; m85 netdlg2.cpp name
 {
     switch (message) {
         case WM_DESTROY:

@@ -90,12 +90,12 @@ public:
     unsigned char Saturation;
     unsigned char Value;
 };
-class ColorSchemeClass {
+class ColorScheme {
 public:
     char Unknown0[0x308];
     HSVClass BaseColor;                     // +0x308
 };
-extern DynamicVectorClass<ColorSchemeClass *> ColorSchemes;   // 0xa9ea00
+extern DynamicVectorClass<ColorScheme *> ColorSchemes;   // 0xa9ea00
 
 // Network types (see NetDlg.CPP).
 #pragma pack(push, 1)
@@ -461,7 +461,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
                 if (wcscmp(CampaignSortedScores[index]->Name, StringTable::LoadString("TXT_COMPUTER", NULL, __FILE__, __LINE__)) != 0) {
                     Set_Flag(index, false);
                 }
-                ColorSchemeClass * scheme = ColorSchemes[CampaignSortedScores[index]->Scheme];
+                ColorScheme * scheme = ColorSchemes[CampaignSortedScores[index]->Scheme];
                 RGBClass rgb = scheme->BaseColor;
                 COLORREF color = RGB(rgb.Red, rgb.Green, rgb.Blue);
 
@@ -805,7 +805,7 @@ BOOL CALLBACK CampaignEndScoreClass::Dialog_Proc(HWND dialog, UINT message, WPAR
             SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)buffer);
 
             for (int index = 0; index < EndScoreCount; index++) {
-                ColorSchemeClass * scheme = ColorSchemes[EndSortedScores[index]->Scheme];
+                ColorScheme * scheme = ColorSchemes[EndSortedScores[index]->Scheme];
                 RGBClass rgb = scheme->BaseColor;
                 COLORREF color = RGB(rgb.Red, rgb.Green, rgb.Blue);
 

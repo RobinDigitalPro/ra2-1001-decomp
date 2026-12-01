@@ -17536,7 +17536,7 @@
  {
   "rva": "0x81e20",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "?Main_Game@@YIXXZ",
+  "symbol": "?Main_Game@@YIXHQAPAD@Z",
   "name": "Main_Game"
  },
  {
@@ -57702,8 +57702,8 @@
  {
   "rva": "0x1b9a30",
   "tu": "src/ra2/netdlg2.cpp",
-  "symbol": "?Lobby_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
-  "name": "Lobby_Dialog_Proc"
+  "symbol": "?MPlayer_Game_List_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
+  "name": "MPlayer_Game_List_Dialog_Proc"
  },
  {
   "rva": "0x1ba060",
@@ -57714,8 +57714,8 @@
  {
   "rva": "0x1ba220",
   "tu": "src/ra2/netdlg2.cpp",
-  "symbol": "?Host_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
-  "name": "Host_Dialog_Proc"
+  "symbol": "?MPlayer_Host_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
+  "name": "MPlayer_Host_Dialog_Proc"
  },
  {
   "rva": "0x1baae0",
@@ -57768,8 +57768,8 @@
  {
   "rva": "0x1bced0",
   "tu": "src/ra2/netdlg2.cpp",
-  "symbol": "?Join_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
-  "name": "Join_Dialog_Proc"
+  "symbol": "?MPlayer_Guest_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
+  "name": "MPlayer_Guest_Dialog_Proc"
  },
  {
   "rva": "0x1bd470",
@@ -58086,8 +58086,8 @@
  {
   "rva": "0x1c1280",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Map_Dialog_Accept@@YI_NPAUHWND__@@@Z",
-  "name": "Map_Dialog_Accept"
+  "symbol": "?Accept_Map_Selection@@YI_NPAUHWND__@@@Z",
+  "name": "Accept_Map_Selection"
  },
  {
   "rva": "0x1c1550",
@@ -58224,8 +58224,8 @@
  {
   "rva": "0x1c2bf0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Parse_Player_Text@@YIXPBG@Z",
-  "name": "Parse_Player_Text"
+  "symbol": "?Set_Slot_Names@@YIXPBG@Z",
+  "name": "Set_Slot_Names"
  },
  {
   "rva": "0x1c2cf0",
@@ -72019,20 +72019,20 @@
  {
   "rva": "0x2502d0",
   "tu": "src/m85/src/savever.cpp",
-  "symbol": "??0SavegameInformation@@QAE@XZ",
-  "name": "??0SavegameInformation@@QAE@XZ"
+  "symbol": "??0SaveVersionInfo@@QAE@XZ",
+  "name": "??0SaveVersionInfo@@QAE@XZ"
  },
  {
   "rva": "0x250340",
   "tu": "src/m85/src/savever.cpp",
-  "symbol": "?Set_Version@SavegameInformation@@QAEXH@Z",
-  "name": "?Set_Version@SavegameInformation@@QAEXH@Z"
+  "symbol": "?Set_Version@SaveVersionInfo@@QAEXH@Z",
+  "name": "?Set_Version@SaveVersionInfo@@QAEXH@Z"
  },
  {
   "rva": "0x250350",
   "tu": "src/m85/src/savever.cpp",
-  "symbol": "?Get_Version@SavegameInformation@@QAEHXZ",
-  "name": "?Get_Version@SavegameInformation@@QAEHXZ"
+  "symbol": "?Get_Version@SaveVersionInfo@@QAEHXZ",
+  "name": "?Get_Version@SaveVersionInfo@@QAEHXZ"
  },
  {
   "rva": "0x250360",
@@ -83827,8 +83827,8 @@
  {
   "rva": "0x2a8440",
   "tu": "src/m85/src/taction.cpp",
-  "symbol": "?Action_Flags@@YIHH@Z",
-  "name": "?Action_Flags@@YIHH@Z"
+  "symbol": "?Attaches_To@@YI?AW4AttachType@@W4TActionType@@@Z",
+  "name": "Attaches_To(TActionType)"
  },
  {
   "rva": "0x2a84d0",
@@ -90973,8 +90973,8 @@
  {
   "rva": "0x2e36d0",
   "tu": "src/ra2/unnamed/TU_6E2F80.cpp",
-  "symbol": "?Flags@TriggerTypeClass@@QBEHXZ",
-  "name": "TriggerTypeClass::Flags"
+  "symbol": "?Attaches_To@TriggerTypeClass@@QBE?AW4AttachType@@XZ",
+  "name": "TriggerTypeClass::Attaches_To"
  },
  {
   "rva": "0x2e3730",
@@ -104228,8 +104228,8 @@
  {
   "rva": "0x355030",
   "tu": "src/ra2/WorldDom.cpp",
-  "symbol": "?Main@WorldDominationTour@@YIH_N@Z",
-  "name": "WorldDominationTour::Main"
+  "symbol": "?WDT_Setup_Game@@YIH_N@Z",
+  "name": "WDT_Setup_Game"
  },
  {
   "rva": "0x355530",

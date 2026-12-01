@@ -141,6 +141,7 @@ public:
     static GadgetClass * LastList;              // 0x84e324
     static GadgetClass * Focused;               // 0x84e328
     static GadgetClass * MouseOver;             // 0x84e32c (name provisional)
+    static char const * CurrentColorScheme;     // 0x7c34a4 (m85 gadget.h; colour scheme name)
 };
 
 // RTTI .?AVControlClass@@ (vtable 0x788ea4, 34 slots); see CONTROL.CPP. No explicit destructor.
@@ -181,7 +182,7 @@ public:
     // 0x65ace0 Fetch_Scheme_By_Name (a free function in m85 scheme.cpp) is declared after the class
     int ID;                                     // +0x00, index in ColorSchemes (name provisional)
 };
-extern char const * MessageColorName;           // 0x7c34a4 (provisional; see Egos.CPP)
+// 0x7c34a4: GadgetClass::CurrentColorScheme (in the class above)
 ColorScheme * Fetch_Scheme_By_Name(char const * name, int shades);    // 0x65ace0
 class WWKeyboardClass {
 public:
@@ -208,7 +209,7 @@ GadgetClass * GadgetClass::MouseOver;           // 0x84e32c, gadget under the mo
 // 0x4ceba0
 int GadgetClass::Get_Color_Scheme()
 {
-    ColorScheme * scheme = Fetch_Scheme_By_Name(MessageColorName, 1);
+    ColorScheme * scheme = Fetch_Scheme_By_Name(CurrentColorScheme, 1);
     if (scheme) {
         return scheme->ID;
     }

@@ -44,7 +44,7 @@ class HouseTypeClass : public AbstractTypeClass {
 };
 
 enum TEventType {}; enum AttachType {}; AttachType Attaches_To(TEventType event);   // 0x6dbcf0
-int Action_Flags(int action);               // 0x6a8440 (name provisional)
+enum TActionType {}; AttachType Attaches_To(TActionType action);   // 0x6a8440 (TibSun name)
 
 // {C02D1591-0A2A-11D2-ACA7-006008055BB5} (GAME.EXE 0x78cd60)
 class __declspec(uuid("C02D1591-0A2A-11D2-ACA7-006008055BB5")) TriggerTypeClass : public AbstractTypeClass {
@@ -71,7 +71,7 @@ public:
     bool Has_Action_0F() const;
     bool Has_Event_1B_1C(int data) const;
     bool Has_Event_24_25(int data) const;
-    int Flags() const;
+    AttachType Attaches_To() const;    // TibSun / m85 trigtype.h name
 
     static TriggerTypeClass * From_Name(char const * name);
     static TriggerTypeClass * Find_Or_Make(char const * name);
@@ -257,21 +257,21 @@ char const * TriggerTypeClass::Name_From_Persistence(int persistence)
     return PersistenceNames[persistence];
 }
 
-int TriggerTypeClass::Flags() const
+AttachType TriggerTypeClass::Attaches_To() const
 {
     int flags = 0;
     TEventClass * event;
     for (event = Events; event != NULL; event = event->Next) {
-        flags |= Attaches_To(TEventType(event->Event));
+        flags |= ::Attaches_To(TEventType(event->Event));
     }
     TActionClass * action;
     for (action = Actions; action != NULL; action = action->Next) {
-        flags |= Action_Flags(action->Action);
+        flags |= ::Attaches_To(TActionType(action->Action));
     }
     if (Next != NULL) {
-        return Next->Flags() | flags;
+        return AttachType(Next->Attaches_To() | flags);
     }
-    return flags;
+    return AttachType(flags);
 }
 
 TriggerTypeClass * TriggerTypeClass::Find_Or_Make(char const * name)

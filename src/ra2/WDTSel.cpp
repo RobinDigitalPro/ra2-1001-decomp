@@ -737,7 +737,7 @@ public:
 
 void Func_724B40(rc_ptr<WorldDominationTour::Campaign> const & campaign, int theater);   // 0x324b40
 bool Func_724B80(rc_ptr<WorldDominationTour::Campaign> const & campaign, int theater);   // 0x324b80
-rc_ptr<WDTTerritory> Conflict_Territory(int id);   // 0x355830 (WorldDom.cpp)
+rc_ptr<WDTTerritory> Find_WDT_Territory(int id);   // 0x355830 (src/m85/src/worlddom.cpp)
 namespace WorldDominationTour {
 Wstring const & Side_Code(int side);       // 0x354740 (WorldDom.cpp)
 }
@@ -1428,7 +1428,7 @@ bool Func_724B80(rc_ptr<WorldDominationTour::Campaign> const & campaign, int the
     bool result = territory.Get() != NULL;
     if (result) {
         Session.WDTScenarioID = territory->ID;
-        rc_ptr<WDTTerritory> conflict = Conflict_Territory(territory->ID);
+        rc_ptr<WDTTerritory> conflict = Find_WDT_Territory(territory->ID);
         if (conflict.Get() != NULL) {
             Session.WDTSetting_A25600 = conflict->Value0E;
             BuildLevel = conflict->Value0F;

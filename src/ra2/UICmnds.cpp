@@ -499,8 +499,8 @@ class DisplayClass : public GScreenClass { public:   // m85 display.h; only the 
     void Repair_Mode_Control(int control);      // 0x49c7c0 (-1 toggles repair mode)
     void Center_Map();                          // 0x49e0e0
     void Place_Beacon_Mode_Control(int control);   // 0x49c860
-}; class MouseClass : public DisplayClass { public:
-    void Func_59BF60(int shape, bool flag);     // 0x59bf60 (mouse shape; name provisional)
+}; enum MouseType {}; class MouseClass : public DisplayClass { public:   // MouseType: m85 defines.h (values passed as numbers)
+    int Get_Mouse_Start_Frame(MouseType mouse, bool wsmall) const;   // 0x59bf60 (m85 mouse.h)
 };
 extern MouseClass Map;                          // 0x81a820
 
@@ -962,13 +962,13 @@ int Attack_Move_Shape()
 // 0x2eb5b0
 void Attack_Move_Mouse()
 {
-    Map.Func_59BF60(0x4D, false);
+    Map.Get_Mouse_Start_Frame(MouseType(0x4D), false);
 }
 
 // 0x2eb5c0
 void Attack_Move_Mouse_Small()
 {
-    Map.Func_59BF60(0x4C, false);
+    Map.Get_Mouse_Start_Frame(MouseType(0x4C), false);
 }
 
 // 0x2eb5d0

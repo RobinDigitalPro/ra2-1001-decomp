@@ -606,16 +606,17 @@ extern RulesClass * Rule;                       // 0x821b88
 
 class GadgetClass { public: static int Get_Color_Scheme(); };   // 0x4ceba0 (GADGET.CPP claim)
 
-// Global map object at 0x81a820 (its exact class is not yet bound).
+// Global map object at 0x81a820: MouseClass Map (m85 externs.h); MapClass part with the fields used here.
 class MapClass {
 public:
-    void Func_498CF0(int value);                // 0x498cf0 (meaning unknown)
     char Unknown0000[0x11A0];
     int Field11A0;                              // +0x11a0 (0x81b9c0)
     int Field11A4;                              // +0x11a4
     int Field11A8;                              // +0x11a8
 };
-extern MapClass Map;
+class DisplayClass : public MapClass { public: void Set_Cursor_Shape(Cell const * list); };   // 0x498cf0 (m85 display.h)
+class MouseClass : public DisplayClass { };
+extern MouseClass Map;
 
 // Score records of MPScore.cpp (0xa27534); only the field used here.
 struct MPScoreRecord {
@@ -1696,7 +1697,7 @@ void MPCooperative::Slot34(bool won)
     SavedCrapEngineers = Session.CrapEngineers;
     SavedGameSpeed = Session.GameSpeed;
     Session.Field2B0 = 0;
-    Map.Func_498CF0(0);
+    Map.Set_Cursor_Shape(NULL);
     Map.Field11A0 = 0;
     Map.Field11A4 = 0;
     Map.Field11A8 = -1;

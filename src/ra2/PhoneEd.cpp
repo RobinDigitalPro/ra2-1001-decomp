@@ -40,18 +40,18 @@ private:
     wchar_t * Buffer;
 };
 
-// Owner-draw list column item (ownrdraw.cpp, constructor 0x5d6f90; name and fields provisional).
+// Owner-draw list column item (OwnerDraw::CellData, m85 ownrdraw.cpp, constructor 0x5d6f90; fields provisional).
 // Sent with the list message 0x4a8 to set the text of one column of a row.
-class ColumnItemClass {
-public:
-    ColumnItemClass();
+namespace OwnerDraw {
+struct CellData {
+    CellData();
     int Flags;                                  // +0x00, 1 = text valid
     WideWstring Text;                       // +0x04
     WideWstring Text2;                      // +0x08
     int Unknown0C;                              // +0x0c
     int Unknown10;                              // +0x10
     int Unknown14;                              // +0x14
-};
+}; }
 
 // Serial port settings (Session + 0x282c and the phone book entries), 0x70 bytes.
 enum DialMethodType { DIAL_TOUCH_TONE, DIAL_PULSE };
@@ -282,7 +282,7 @@ bool PhoneBookDialogClass::Accept_Number()
 
 void PhoneBookDialogClass::Fill_List()
 {
-    ColumnItemClass item;
+    OwnerDraw::CellData item;
     wchar_t buffer[80];
     char number[80];
 

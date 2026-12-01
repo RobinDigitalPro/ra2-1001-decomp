@@ -184,9 +184,10 @@ extern Surface * LogicalSurface;                   // 0x821c9c (provisional)
 extern RectangleStruct VisibleRect;             // 0x821980 (window of the shape draw; name provisional)
 
 // Shape drawing (0x49ebd0, __fastcall, 13 stack dwords); see Power.CPP.
-void CC_Draw_Shape(Surface * surface, ConvertClass * convert, void const * shape, int frame,
-    Point2D const * point, RectangleStruct const * window, int flags, int arg8, int arg9, int arg10,
-    int arg11, int arg12, int arg13, Point2D offset);
+class ShapeSet; enum ShapeFlags_Type {}; enum ZGradientType {};   // m85 drawshape / zbuffer (values passed as numbers)
+void Draw_Shape(Surface & surface, ConvertClass & convert, ShapeSet const * shapefile, int shapenum, Point2D const & point,
+    RectangleStruct const & window, ShapeFlags_Type flags, unsigned char const * remap, int height_offset, ZGradientType zgrad,
+    int intensity, ShapeSet const * z_shapefile, int z_shapenum, Point2D z_off);   // m85 draw.h
 
 enum {
     SHAPE_DARKEN = 0x800                        // shape draw flag (name provisional)
@@ -339,8 +340,8 @@ int ShapeButtonClass::Draw_Me(int forced)
         }
 
         Surface * surface = IsSidebarButton ? SidebarSurface : LogicalSurface;
-        CC_Draw_Shape(surface, Drawer, Shape, shapenum, &Point2D(X + XOffset, Y + YOffset), &VisibleRect,
-            IsDarkened ? SHAPE_DARKEN : 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+        Draw_Shape(*surface, *Drawer, (ShapeSet const *)Shape, shapenum, Point2D(X + XOffset, Y + YOffset), VisibleRect,
+            ShapeFlags_Type(IsDarkened ? SHAPE_DARKEN : 0), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0));
         IsDrawn = true;
         return true;
     }

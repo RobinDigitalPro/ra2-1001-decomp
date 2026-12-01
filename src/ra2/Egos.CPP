@@ -222,8 +222,8 @@ ColorScheme * Fetch_Scheme_By_Name(char const * name, int shades);    // 0x65ace
 Point2D __cdecl Fancy_Text_Print(char const * text, Surface * surface, RectangleStruct const & rect,
     Point2D const & xy, ColorScheme * fore, unsigned back, int flags, ...);
 
-// Draws a wide string into a surface rectangle (0x5f5e90). Parameter names provisional.
-int Print_Wide_Text(unsigned color, int unknown1, RectangleStruct & rect, wchar_t const * text, int length,
+// Draws a wide string into a surface rectangle (0x5f5e90, m85 ownrdraw.cpp OD_Draw_Text). Parameter names provisional.
+class BitFont; int OD_Draw_Text(unsigned color, BitFont * font, RectangleStruct const & rect, wchar_t const * text, int length,
     int justify, int unknown2, Surface * surface, int unknown3);
 
 // DirectDraw surface (RTTI .?AVDSurface@@ 38 slots, 0x24 bytes).
@@ -455,7 +455,7 @@ void EgoClass::Render(bool forced)
             justify = 4;
         }
         if (GameInFocus) {
-            Print_Wide_Text(0x80ffff, 0, rect, Text, wcslen(Text), justify, 0, CreditSurface, 0);
+            OD_Draw_Text(0x80ffff, NULL, rect, Text, wcslen(Text), justify, 0, CreditSurface, 0);
         }
     }
 }

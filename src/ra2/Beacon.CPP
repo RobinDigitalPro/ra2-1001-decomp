@@ -113,9 +113,10 @@ struct ShapeFileStruct {
 
 // Shape drawing (0x49ebd0); see Power.CPP.
 class ConvertClass;
-void CC_Draw_Shape(Surface * surface, ConvertClass * convert, void const * shape, int frame,
-    Point2D const * point, RectangleStruct const * window, int flags, int arg8, int arg9, int arg10,
-    int arg11, int arg12, int arg13, Point2D offset);
+class ShapeSet; enum ShapeFlags_Type {}; enum ZGradientType {};   // m85 drawshape / zbuffer (values passed as numbers)
+void Draw_Shape(Surface & surface, ConvertClass & convert, ShapeSet const * shapefile, int shapenum, Point2D const & point,
+    RectangleStruct const & window, ShapeFlags_Type flags, unsigned char const * remap, int height_offset, ZGradientType zgrad,
+    int intensity, ShapeSet const * z_shapefile, int z_shapenum, Point2D z_off);   // m85 draw.h
 
 // Colours (see LdPrgMgr.cpp).
 class RGBClass { public:   // m85 rgb.h class
@@ -379,8 +380,8 @@ void BeaconClass::Draw(Surface * surface, RectangleStruct window)
     Point2D pixel;
     if (TacticalMap->Coord_To_Pixel(Coord, pixel)) {
         int half = BeaconManager.BeaconFrames / 2;
-        CC_Draw_Shape(surface, scheme->Convert, BeaconShape, Frame % half + (IsSelected ? half : 0),
-            &pixel, &window, 0x600, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+        Draw_Shape(*surface, *scheme->Convert, (ShapeSet const *)BeaconShape, Frame % half + (IsSelected ? half : 0),
+            pixel, window, ShapeFlags_Type(0x600), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0));
         if (wcslen(Text) != 0) {
             wchar_t text[128];
             memcpy(text, Text, sizeof(text));
@@ -465,8 +466,8 @@ void BeaconClass::Draw_Radar(Surface * surface, RectangleStruct window, bool for
     if (frame < BeaconManager.RadarFrames + 1 || forced) {
         Point2D pixel = Map.Coord_To_Radar_Pixel(Coord, true);
         if (frame < BeaconManager.RadarFrames && !forced) {
-            CC_Draw_Shape(surface, ColorSchemes[Houses[Owner]->ColorSchemeIndex]->Convert, RadarBeaconShape, frame,
-                &pixel, &window, 0x600, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+            Draw_Shape(*surface, *ColorSchemes[Houses[Owner]->ColorSchemeIndex]->Convert, (ShapeSet const *)RadarBeaconShape, frame,
+                pixel, window, ShapeFlags_Type(0x600), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0));
         }
         int width = BeaconManager.RadarWidth;
         int height = BeaconManager.RadarHeight;

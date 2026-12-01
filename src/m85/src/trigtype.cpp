@@ -309,43 +309,7 @@ static char const * PersistentName[3] = {
 
 
 
-/***********************************************************************************************
- * TriggerTypeClass::Attaches_To -- Determines what trigger can attach to.                     *
- *                                                                                             *
- *    This routine will examine the trigger events and return with a composit bitfield that    *
- *    indicates what this trigger can be attached to. This is used for trigger placement       *
- *    and logic processing.                                                                    *
- *                                                                                             *
- * INPUT:   none                                                                               *
- *                                                                                             *
- * OUTPUT:  Returns with AttachType bitfield representing what this trigger can be attached    *
- *          to.                                                                                *
- *                                                                                             *
- * WARNINGS:   none                                                                            *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   11/30/1995 JLB : Created.                                                                 *
- *=============================================================================================*/
-AttachType TriggerTypeClass::Attaches_To(void) const
-{
-	AttachType attach = ATTACH_NONE;
-	TEventClass * tevent = FirstEvent;
-	while (tevent != NULL) {
-		attach = AttachType(attach | ::Attaches_To(tevent->Event));
-		tevent = tevent->Next;
-	}
-	TActionClass * taction = FirstAction;
-	while (taction != NULL) {
-		attach = AttachType(attach | ::Attaches_To(taction->Action));
-		taction = taction->Next;
-	}
-
-	assert(LinkedTo != this);
-	if (LinkedTo != NULL) {
-		return(AttachType(attach | LinkedTo->Attaches_To()));
-	}
-	return(attach);
-}
+// level-2 1.001: TriggerTypeClass::Attaches_To (0x2e36d0) is defined and claimed in src/ra2/unnamed/TU_6E2F80.cpp; this 1.006 twin body was removed (one definition).
 
 
 /***********************************************************************************************

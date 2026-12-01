@@ -415,11 +415,12 @@ class MapClass : public GScreenClass { public: CellClass & operator [] (CoordStr
     void Repair_Mode_Control(int control);      // 0x49c7c0 (-1 toggles repair mode)
     void Center_Map();                          // 0x49e0e0
     void Set_To_Follow(ObjectClass * object);   // 0x49e990
+    Cell Set_Cursor_Pos(Cell const & pos);      // 0x4992b0 (m85 display.h; Init passes the object at 0xa28e20 as the cell)
 }; class SidebarClass : public DisplayClass { public: void Select_Tab(int tab); bool Scroll(bool up, int column); bool Page(bool up, int column); }; class MouseClass : public SidebarClass { public:   // Select_Tab 0x673150 (m85 sidebar.h)
     // 0x49a3b0 / 0x49a450: DisplayClass::Next_Object / Prev_Object (above)
 
     // 0x49e970 / 0x49e990 / 0x673150: DisplayClass::Object_To_Follow, Set_To_Follow and SidebarClass::Select_Tab (above)
-    CellStruct Func_4992B0(Object_A28E20 & object);     // 0x4992b0 (meaning unknown)
+    // 0x4992b0: DisplayClass::Set_Cursor_Pos (above)
     // 0x545490 / 0x557070: MapClass::operator [] and Get_Height_GL (above)
 
     // 0x672590 / 0x672650: SidebarClass::Scroll / Page (above), column -1 = both
@@ -621,7 +622,7 @@ inline void Jump_To_View(int index)
     coord.Z = Map.Get_Height_GL(coord);
     TacticalMap->Set_Tactical_Position(coord);
     if (Map.Field_11A4) {
-        Map.Func_4992B0(Object_A28E20_Instance);
+        Map.Set_Cursor_Pos((Cell const &)Object_A28E20_Instance);
     }
 }
 
@@ -1136,7 +1137,7 @@ public:
             coord -= CoordStruct(height, height, 0);
             TacticalMap->Set_Tactical_Position(coord);
             if (Map.Field_11A4) {
-                Map.Func_4992B0(Object_A28E20_Instance);
+                Map.Set_Cursor_Pos((Cell const &)Object_A28E20_Instance);
             }
         }
     }
@@ -1560,7 +1561,7 @@ void CenterBaseCommandClass::Execute(int) const
         TacticalMap->Set_Tactical_Position(other);
     }
     if (Map.Field_11A4) {
-        Map.Func_4992B0(Object_A28E20_Instance);
+        Map.Set_Cursor_Pos((Cell const &)Object_A28E20_Instance);
     }
     Map.Set_To_Follow(NULL);
     Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);

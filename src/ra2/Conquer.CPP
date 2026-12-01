@@ -529,7 +529,7 @@ extern bool ScenarioActive;                        // 0xa28944 (see Restate.cpp)
 extern bool TacticalActive;                        // 0xa27fd0 (meaning unknown)
 extern bool HicolorFlag;                        // 0x7b8f98 (initially true, meaning unknown)
 
-int Init_Game();                                // 0x510af0 (name provisional): <0 failed, >0 quit
+int Init_Game(int argc, char * argv[]);         // 0x510af0 (m85 init.h): <0 failed, >0 quit
 bool Select_Game(bool fade);                    // 0x512e00 (name provisional)
 bool Main_Loop();                             // 0x53dc10 (meaning unknown)
 bool Process_Game_End();                               // 0x53d940 (name provisional), true when the game ends
@@ -661,11 +661,11 @@ void Special_Dialog()
     Resume_Scenario();
 }
 
-void Main_Game()
+void Main_Game(int argc, char * argv[])   // m85 conquer.h; argc/argv stay in ECX/EDX for Init_Game
 {
     static bool fade = true;
 
-    int init = Init_Game();
+    int init = Init_Game(argc, argv);
     if (init != 0) {
         if (init < 0) {
             char text[0x1400];

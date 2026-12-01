@@ -19,7 +19,7 @@ ColorScheme * Fetch_Scheme_By_Name(char const * name, int shades);    // 0x65ace
 extern Surface * HiddenSurface;                         // 0x821c94
 void * Load_Alloc_Data(char const * name, bool & allocated);   // 0x495050
 Surface * Country_Flag(int side);                        // 0x4d0b50 (m85 name)
-void Set_Load_Palette(void * palette, bool redraw);      // 0x515020 (fastcall; name provisional)
+void Load_Title_Page(char const * name, bool visible);  // 0x515020 (m85 init.cpp; Set_Shape passes its palette argument)
 
 struct NodeNameType {
     int Get_Color();                                         // 0x664e90
@@ -194,7 +194,7 @@ void ProgressScreenClass::Set_Shape(char const * name, void * palette, int x74)
         if (Shape != 0) {
             if (palette != 0) {
                 Palette = palette;
-                Set_Load_Palette(palette, false);
+                Load_Title_Page((char const *)palette, false);
             }
             X74 = x74;
         }

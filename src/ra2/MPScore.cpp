@@ -106,12 +106,12 @@ public:
     unsigned char Saturation;
     unsigned char Value;
 };
-class ColorSchemeClass {
+class ColorScheme {
 public:
     char Unknown0[0x308];
     HSVClass BaseColor;                     // +0x308
 };
-extern DynamicVectorClass<ColorSchemeClass *> ColorSchemes;   // 0xa9ea00
+extern DynamicVectorClass<ColorScheme *> ColorSchemes;   // 0xa9ea00
 
 // Per-house build counters (four at HouseClass+0x54a0).
 class CounterClass : public VectorClass<int> {
@@ -398,7 +398,7 @@ BOOL CALLBACK MPScore_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
             Sort_Scores();
 
             for (int index = 0; index < ScoreData.PlayerCount; index++) {
-                ColorSchemeClass * scheme = ColorSchemes[SortedScores[index]->Scheme];
+                ColorScheme * scheme = ColorSchemes[SortedScores[index]->Scheme];
                 RGBClass rgb = scheme->BaseColor;
                 COLORREF color = RGB(rgb.Red, rgb.Green, rgb.Blue);
 

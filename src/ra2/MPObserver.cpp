@@ -36,12 +36,14 @@ private:
     char * Buffer;
 };
 
-// Global map object at 0x81a820 (its exact class is not yet bound).
+// Global map object at 0x81a820: MouseClass Map (m85 externs.h).
 class MapClass {
 public:
     void Reveal_The_Map();      // 0x556fe0: marks PlayerPtr+0x188 and reveals every cell to it
 };
-extern MapClass Map;
+class DisplayClass : public MapClass { };
+class MouseClass : public DisplayClass { };
+extern MouseClass Map;
 
 // RTTI .?AVMultiplayerTeam@@, vtable 0x7922e4 (3 slots), size 0xc.
 class MultiplayerTeam {

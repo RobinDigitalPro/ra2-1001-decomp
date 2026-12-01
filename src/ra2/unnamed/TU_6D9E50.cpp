@@ -21,9 +21,10 @@ public:
     int Get_Int(char const * section, char const * entry, int defvalue) const;         // 0x50cc40
     double Get_Float(char const * section, char const * entry, double defvalue) const; // 0x50d7f0
 };
+enum BSizeType {};   // m85 defines.h (values passed as numbers)
 class CCINIClass : public INIClass {
 public:
-    int Get_Foundation(char const * section, char const * entry, int defvalue) const;  // 0x469e80
+    BSizeType Get_BSizeType(char const * section, char const * entry, BSizeType defvalue) const;  // 0x469e80 (m85 ccini.h)
 };
 extern CCINIClass ArtINI;                       // 0x821b30
 
@@ -321,7 +322,7 @@ bool TerrainTypeClass::Read_INI(CCINIClass const & ini)
         WaterBound = ini.Get_Bool(ID, "WaterBound", WaterBound);
         SpawnsTiberium = ini.Get_Bool(ID, "SpawnsTiberium", SpawnsTiberium);
         IsFlammable = ini.Get_Bool(ID, "IsFlammable", IsFlammable);
-        Foundation = ArtINI.Get_Foundation(GraphicName, "Foundation", Foundation);
+        Foundation = ArtINI.Get_BSizeType(GraphicName, "Foundation", BSizeType(Foundation));
         FoundationList = Foundations[Foundation];
         if (!IsTheater) {
             char fullname[512];

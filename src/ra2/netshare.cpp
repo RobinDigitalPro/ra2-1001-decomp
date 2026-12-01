@@ -122,7 +122,7 @@ public:
     char Unknown08[0x3C - 0x08];
     unsigned long OptionFlags;                  // +0x3c, allowed game options (meaning provisional)
 };
-rc_ptr<WDTTerritory> Conflict_Territory(int id);   // 0x755830 (WorldDom.cpp)
+rc_ptr<WDTTerritory> Find_WDT_Territory(int id);   // 0x755830 (src/m85/src/worlddom.cpp)
 
 class RulesClass {
 public:
@@ -1688,8 +1688,8 @@ void Build_Player_Text(wchar_t * buffer)
     }
 }
 
-// 0x5c2bf0
-void Parse_Player_Text(wchar_t const * text)
+// 0x5c2bf0 (name: m85 / meastes netshare.cpp Set_Slot_Names)
+void Set_Slot_Names(wchar_t const * text)
 {
     if (text[0] == 0) {
         return;
@@ -2488,8 +2488,8 @@ int Select_Random_Map()
     return index;
 }
 
-// 0x5c1280
-bool Map_Dialog_Accept(HWND dialog)
+// 0x5c1280 (name: m85 / meastes netshare.cpp Accept_Map_Selection)
+bool Accept_Map_Selection(HWND dialog)
 {
     int index = SendDlgItemMessageA(MapDialog, IDC_MAP_LIST, LB_GETCURSEL, 0, 0);
     int scenario = -1;
@@ -2751,7 +2751,7 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 						if (!MultiplayerMapPreview->Image) Update_Network_Dialog_Preview(window);
 						Session.Options.Scenario = MapDialogStartScenario;
 						Set_Scenario(MapDialogStartScenario);
-						bool accepted = Map_Dialog_Accept(window);
+						bool accepted = Accept_Map_Selection(window);
 						Darken_Surface(NULL, true);
 						if (accepted) break;
 			}
@@ -2760,7 +2760,7 @@ BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 					break;
 		}
 				case 1733: // RA2: the accept button
-					Map_Dialog_Accept(window);
+					Accept_Map_Selection(window);
 					break;
 				case 1771: // RA2: the game mode list
 					if (!MapListBusy && HIWORD(wparam) == LBN_SELCHANGE) {
