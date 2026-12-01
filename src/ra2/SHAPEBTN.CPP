@@ -197,16 +197,16 @@ enum {
 class ShapeButtonClass : public ToggleClass {
 public:
     ShapeButtonClass();                         // 0x66a9a0
-    ShapeButtonClass(unsigned id, void const * shapes, int x, int y, int w = 0, int h = 0, bool darken = false);  // 0x66a9e0
+    ShapeButtonClass(unsigned id, ShapeSet const * shapes, int x, int y, int w = 0, int h = 0, bool darken = false);  // 0x66a9e0
     virtual ~ShapeButtonClass();                // 0x66aa70 (scalar deleting 0x4a54b0)
     virtual int Draw_Me(int forced = false);    // slot 27 (0x66ab60)
-    virtual void Set_Shape(void const * data, int w = 0, int h = 0);  // slot 34 (0x66aab0)
+    virtual void Set_Shape(ShapeSet const * data, int w = 0, int h = 0);  // slot 34 (0x66aab0)
 
-    void Free_Shape();                          // 0x66ab20
-    void Set_Shape_Allocated(bool allocated);   // 0x66ab50
-    bool Start_Flash(int rate, int delay, bool state);  // 0x66ac50
-    bool Stop_Flash();                          // 0x66ac80
-    bool Update_Flash();                        // 0x66aca0
+    void Clear_Shape();                          // 0x66ab20
+    void Set_Shape_Loaded(bool allocated);   // 0x66ab50
+    bool Start_Flashing(int rate, int delay, bool state);  // 0x66ac50
+    bool Stop_Flashing();                          // 0x66ac80
+    bool AI();                        // 0x66aca0
     bool Is_Flashing() const;                   // 0x66ace0
     bool Get_Flash_State() const;               // 0x66acf0
 
@@ -220,8 +220,8 @@ public:
     ConvertClass * Drawer;                      // +0x50
     bool IsDrawn;                               // +0x54, set by Draw_Me
     bool IsDarkened;                            // +0x55, adds SHAPE_DARKEN
-    void const * Shape;                         // +0x58
-    bool IsShapeAllocated;                      // +0x5c, Shape is freed by Free_Shape
+    ShapeSet const * Shape;                     // +0x58
+    bool IsShapeAllocated;                      // +0x5c, Shape is freed by Clear_Shape
 };
 
 // ---- end of local declarations ----
@@ -245,7 +245,7 @@ ShapeButtonClass::ShapeButtonClass() :
 
 
 // 0x66a9e0
-ShapeButtonClass::ShapeButtonClass(unsigned id, void const * shapes, int x, int y, int w, int h, bool darken) :
+ShapeButtonClass::ShapeButtonClass(unsigned id, ShapeSet const * shapes, int x, int y, int w, int h, bool darken) :
     ToggleClass(id, x, y, 0, 0),
     FlashState(false),
     FlashRate(0),
@@ -277,14 +277,14 @@ ShapeButtonClass::ShapeButtonClass(unsigned id, void const * shapes, int x, int 
 // 0x66aa70
 ShapeButtonClass::~ShapeButtonClass()
 {
-    Free_Shape();
+    Clear_Shape();
 }
 
 
 // 0x66aab0
-void ShapeButtonClass::Set_Shape(void const * data, int w, int h)
+void ShapeButtonClass::Set_Shape(ShapeSet const * data, int w, int h)
 {
-    Free_Shape();
+    Clear_Shape();
     Shape = data;
     if (data) {
         Width = ((ShapeFileStruct const *)data)->Width;
@@ -303,7 +303,7 @@ void ShapeButtonClass::Set_Shape(void const * data, int w, int h)
 
 
 // 0x66ab20
-void ShapeButtonClass::Free_Shape()
+void ShapeButtonClass::Clear_Shape()
 {
     if (IsShapeAllocated && Shape) {
         operator delete((void *)Shape);
@@ -316,7 +316,7 @@ void ShapeButtonClass::Free_Shape()
 
 
 // 0x66ab50
-void ShapeButtonClass::Set_Shape_Allocated(bool allocated)
+void ShapeButtonClass::Set_Shape_Loaded(bool allocated)
 {
     IsShapeAllocated = allocated;
 }
@@ -350,7 +350,7 @@ int ShapeButtonClass::Draw_Me(int forced)
 
 
 // 0x66ac50
-bool ShapeButtonClass::Start_Flash(int rate, int delay, bool state)
+bool ShapeButtonClass::Start_Flashing(int rate, int delay, bool state)
 {
     if (!FlashRate) {
         FlashRate = rate;
@@ -363,7 +363,7 @@ bool ShapeButtonClass::Start_Flash(int rate, int delay, bool state)
 
 
 // 0x66ac80
-bool ShapeButtonClass::Stop_Flash()
+bool ShapeButtonClass::Stop_Flashing()
 {
     if (FlashRate) {
         FlashState = false;
@@ -376,10 +376,10 @@ bool ShapeButtonClass::Stop_Flash()
 
 
 // 0x66aca0
-bool ShapeButtonClass::Update_Flash()
+bool ShapeButtonClass::AI()
 {
     if (IsDisabled) {
-        return Stop_Flash();
+        return Stop_Flashing();
     }
     if (FlashTimer && --FlashTimer == 0) {
         FlashState = !FlashState;

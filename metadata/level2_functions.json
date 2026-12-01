@@ -4736,7 +4736,7 @@
  {
   "rva": "0x107c0",
   "tu": "src/ra2/AbsType.cpp",
-  "symbol": "??8AbstractTypeClass@@QBEHPBD@Z",
+  "symbol": "??8AbstractTypeClass@@QBE_NPBD@Z",
   "name": "AbstractTypeClass::operator==(char const *) const"
  },
  {
@@ -17230,13 +17230,13 @@
  {
   "rva": "0x805d0",
   "tu": "src/ra2/unnamed/TU_47FCC0.cpp",
-  "symbol": "?Avg_Response_Time@CommBufferClass@@QAEKXZ",
+  "symbol": "?Avg_Response_Time@CommBufferClass@@QAEIXZ",
   "name": "CommBufferClass::Avg_Response_Time"
  },
  {
   "rva": "0x805e0",
   "tu": "src/ra2/unnamed/TU_47FCC0.cpp",
-  "symbol": "?Max_Response_Time@CommBufferClass@@QAEKXZ",
+  "symbol": "?Max_Response_Time@CommBufferClass@@QAEIXZ",
   "name": "CommBufferClass::Max_Response_Time"
  },
  {
@@ -20028,6 +20028,12 @@
   "tu": "src/m85/src/copyprotection.cpp",
   "symbol": "?DispatchLauncherMessage@CopyProtection@@YIXPAUtagMSG@@@Z",
   "name": "?DispatchLauncherMessage@CopyProtection@@YIXPAUtagMSG@@@Z"
+ },
+ {
+  "rva": "0x917f0",
+  "tu": "src/m85/src/copyprotection.cpp",
+  "symbol": "?CheckProtectedData@CopyProtection@@YI_NXZ",
+  "name": "CopyProtection::CheckProtectedData (matched with repack patch)"
  },
  {
   "rva": "0x918e0",
@@ -28471,6 +28477,12 @@
   "tu": "src/ra2/GDlgSupp.cpp",
   "symbol": "?Color_Combo_Data@@YIHPAUHWND__@@HH@Z",
   "name": "Get_Color_Data"
+ },
+ {
+  "rva": "0xd2010",
+  "tu": "src/m85/src/getcd.cpp",
+  "symbol": "??0GetCDClass@@QAE@XZ",
+  "name": "GetCDClass::GetCDClass (matched with repack patch)"
  },
  {
   "rva": "0xd20e0",
@@ -44412,7 +44424,7 @@
  {
   "rva": "0x1371e0",
   "tu": "src/ra2/LINK.CPP",
-  "symbol": "??4LinkClass@@QAEAAV0@AAV0@@Z",
+  "symbol": "??4LinkClass@@QAEAAV0@ABV0@@Z",
   "name": "LinkClass::operator ="
  },
  {
@@ -54780,8 +54792,8 @@
  {
   "rva": "0x1a8b00",
   "tu": "src/ra2/MPSiegeTeam.cpp",
-  "symbol": "?Get_Performance_Frequency@@YIKPAK@Z",
-  "name": "Get_Performance_Frequency"
+  "symbol": "?Get_CPU_Rate@@YIIAAI@Z",
+  "name": "Get_CPU_Rate"
  },
  {
   "rva": "0x1a8b40",
@@ -64302,7 +64314,7 @@
  {
   "rva": "0x207ad0",
   "tu": "src/ra2/PKSTRAW.CPP",
-  "symbol": "?Key@PKStraw@@QAEXPAVPKey@@@Z",
+  "symbol": "?Key@PKStraw@@QAEXPBVPKey@@@Z",
   "name": "PKStraw::Key"
  },
  {
@@ -74803,7 +74815,7 @@
  {
   "rva": "0x26a9e0",
   "tu": "src/ra2/SHAPEBTN.CPP",
-  "symbol": "??0ShapeButtonClass@@QAE@IPBXHHHH_N@Z",
+  "symbol": "??0ShapeButtonClass@@QAE@IPBVShapeSet@@HHHH_N@Z",
   "name": "ShapeButtonClass::ShapeButtonClass(id, shapes, x, y, w, h, darken)"
  },
  {
@@ -74815,20 +74827,20 @@
  {
   "rva": "0x26aab0",
   "tu": "src/ra2/SHAPEBTN.CPP",
-  "symbol": "?Set_Shape@ShapeButtonClass@@UAEXPBXHH@Z",
+  "symbol": "?Set_Shape@ShapeButtonClass@@UAEXPBVShapeSet@@HH@Z",
   "name": "ShapeButtonClass::Set_Shape (slot 34)"
  },
  {
   "rva": "0x26ab20",
   "tu": "src/ra2/SHAPEBTN.CPP",
-  "symbol": "?Free_Shape@ShapeButtonClass@@QAEXXZ",
-  "name": "ShapeButtonClass::Free_Shape"
+  "symbol": "?Clear_Shape@ShapeButtonClass@@QAEXXZ",
+  "name": "ShapeButtonClass::Clear_Shape"
  },
  {
   "rva": "0x26ab50",
   "tu": "src/ra2/SHAPEBTN.CPP",
-  "symbol": "?Set_Shape_Allocated@ShapeButtonClass@@QAEX_N@Z",
-  "name": "ShapeButtonClass::Set_Shape_Allocated"
+  "symbol": "?Set_Shape_Loaded@ShapeButtonClass@@QAEX_N@Z",
+  "name": "ShapeButtonClass::Set_Shape_Loaded"
  },
  {
   "rva": "0x26ab60",
@@ -74839,20 +74851,20 @@
  {
   "rva": "0x26ac50",
   "tu": "src/ra2/SHAPEBTN.CPP",
-  "symbol": "?Start_Flash@ShapeButtonClass@@QAE_NHH_N@Z",
-  "name": "ShapeButtonClass::Start_Flash"
+  "symbol": "?Start_Flashing@ShapeButtonClass@@QAE_NHH_N@Z",
+  "name": "ShapeButtonClass::Start_Flashing"
  },
  {
   "rva": "0x26ac80",
   "tu": "src/ra2/SHAPEBTN.CPP",
-  "symbol": "?Stop_Flash@ShapeButtonClass@@QAE_NXZ",
-  "name": "ShapeButtonClass::Stop_Flash"
+  "symbol": "?Stop_Flashing@ShapeButtonClass@@QAE_NXZ",
+  "name": "ShapeButtonClass::Stop_Flashing"
  },
  {
   "rva": "0x26aca0",
   "tu": "src/ra2/SHAPEBTN.CPP",
-  "symbol": "?Update_Flash@ShapeButtonClass@@QAE_NXZ",
-  "name": "ShapeButtonClass::Update_Flash"
+  "symbol": "?AI@ShapeButtonClass@@QAE_NXZ",
+  "name": "ShapeButtonClass::AI"
  },
  {
   "rva": "0x26ace0",
@@ -100250,8 +100262,8 @@
  {
   "rva": "0x3254c0",
   "tu": "src/ra2/unnamed/TU_7250F0.cpp",
-  "symbol": "?Get_Score@State@WorldDominationTour@@QAEHH@Z",
-  "name": "WorldDominationTour::State::Get_Score"
+  "symbol": "?Count_Owned@State@WorldDominationTour@@QBEHH@Z",
+  "name": "WorldDominationTour::State::Count_Owned"
  },
  {
   "rva": "0x325510",

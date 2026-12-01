@@ -13,7 +13,7 @@ public:
     AbstractTypeClass(NoInitClass const & x);
     virtual ~AbstractTypeClass();
 
-    int operator == (char const * name) const;
+    bool operator == (char const * name) const;
 
     virtual void Compute_CRC(CRCEngine & crc) const;
     virtual void Load_Theater_Art(int theater);

@@ -174,7 +174,7 @@ public:
     virtual ~CommBufferClass();
     void Init_Send_Queue();                     // 0x47ff80
     SendQueueType * Get_Send(int index);        // 0x4802c0
-    unsigned long Avg_Response_Time();          // 0x4805d0
+    unsigned int Avg_Response_Time();           // 0x4805d0
     void Reset_Response_Time(bool clear);       // 0x4805f0
     void Configure_Debug(int offset, int size, char ** names, int namestart, int namecount); // 0x480620
 

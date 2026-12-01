@@ -71,7 +71,7 @@ public:
 };
 
 // Processor speed measurement (provisional names).
-unsigned long Get_Performance_Frequency(unsigned long * high);
+unsigned int Get_CPU_Rate(unsigned int & high);
 void Read_Time_Stamp();
 int Get_RDTSC_CPU_Speed();
 
@@ -114,14 +114,14 @@ MultiplayerSiegeAttackerTeam::~MultiplayerSiegeAttackerTeam()
 }
 
 // 0x1a8b00
-unsigned long Get_Performance_Frequency(unsigned long * high)
+unsigned int Get_CPU_Rate(unsigned int & high)
 {
     LARGE_INTEGER frequency;
     if (QueryPerformanceFrequency(&frequency)) {
-        *high = frequency.HighPart;
+        high = frequency.HighPart;
         return frequency.LowPart;
     }
-    *high = 0;
+    high = 0;
     return 0;
 }
 

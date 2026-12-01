@@ -22079,12 +22079,6 @@
   "note": "data3 type/name unification: same target as ?Get_State@History@WorldDominationTour@@QAE?AV?$rc_ptr@VState@WorldDominationTour@@@@H@Z; ",
   "source": "WDTSel.claims.json"
  },
- "?Get_Score@State@WorldDominationTour@@QAEHH@Z": {
-  "address": "0x7254c0",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Get_Score@State@WorldDominationTour@@QBEHH@Z; ",
-  "source": "WDTSel.claims.json"
- },
  "?Set_Frame@MSOverlayAnim@@QAEXH@Z": {
   "address": "0x5aa400",
   "evidence": "function_start",
@@ -22390,12 +22384,6 @@
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ?Is_Equal@SpecialClass@@QBE_NPBU1@@Z; SpecialClass compare (provisional)",
   "source": "ModemGst.claims.json"
- },
- "??0ShapeButtonClass@@QAE@IPBXHHHH_N@Z": {
-  "address": "0x66a9e0",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ??0ShapeButtonClass@@QAE@IPBXHHHHH@Z; ShapeButtonClass ctor, ret 0x1c (7 args; last three types provisional)",
-  "source": "SLIDER.claims.json"
  },
  "?Dialog@SoundControlsClass@@QAEXXZ": {
   "address": "0x67e400",

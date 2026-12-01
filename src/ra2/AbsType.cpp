@@ -35,7 +35,7 @@ AbstractTypeClass::~AbstractTypeClass()
     AbstractTypes.Delete(this);
 }
 
-int AbstractTypeClass::operator == (char const * name) const
+bool AbstractTypeClass::operator == (char const * name) const
 {
     return stricmp(name, ID) == 0;
 }

@@ -75,10 +75,10 @@
 /// <summary>
 /// RA2
 /// </summary>
-bool AbstractTypeClass::operator == (char const * string) const
-{
-	return(stricmp(string, IniName) == 0);
-}
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): AbstractTypeClass::operator== 0x4107c0 is the claim in src/ra2/AbsType.cpp
+
+
+
 
 
 /***********************************************************************************************

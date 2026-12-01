@@ -88,7 +88,7 @@ public:
     static rc_ptr<State> Create();                                             // 0x325350
 
     int Owner_Of(unsigned int terr) const;    // 0x325450 (m85 wdtnet.h name; body moved from src/m85/src/wdtstate.cpp, merge2)
-    int Get_Score(int side);                                             // 0x3254c0
+    int Count_Owned(int side) const;                                     // 0x3254c0
     bool Is_Valid() const { return TourState.Get() != NULL && Owners != NULL; }
 
     rc_ptr<WDTState> TourState;      // +08
@@ -159,7 +159,7 @@ State::~State()
 }
 
 // 0x3254c0
-int State::Get_Score(int side)
+int State::Count_Owned(int side) const
 {
     if (Is_Valid()) {
         int score = 0;

@@ -106,15 +106,15 @@
  * HISTORY:                                                                                    *
  *   07/08/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-void PKStraw::Key(PKey const * key)
-{
-	CipherKey = key;
-	if (key != NULL) {
-		IsGettingKey = true;
-	}
-	Counter = 0;
-	BytesLeft = 0;
-}
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): PKStraw::Key 0x607ad0 is the claim in src/ra2/PKSTRAW.CPP
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

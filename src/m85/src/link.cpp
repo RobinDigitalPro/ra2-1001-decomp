@@ -133,15 +133,15 @@ LinkClass::LinkClass(LinkClass const & link) :
  * HISTORY:                                                                                    *
  *   01/16/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-LinkClass & LinkClass::operator = (LinkClass const & link)
-{
-	if (&link == this) return(*this);
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): LinkClass::operator= 0x5371e0 is the claim in src/ra2/LINK.CPP
 
-	Remove();
-	Add((LinkClass &)link);
 
-	return(*this);
-}
+
+
+
+
+
+
 
 
 /***********************************************************************************************

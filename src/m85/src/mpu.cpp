@@ -62,23 +62,23 @@ typedef union {
  * HISTORY:                                                                                    *
  *   05/20/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
-unsigned int Get_CPU_Rate(unsigned int & high)
-{
-	union {
-		LARGE_INTEGER LargeInt;
-		struct {
-			unsigned int LowPart;
-			unsigned int HighPart;
-		} QuadPart;
-	} value;
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): Get_CPU_Rate 0x5a8b00 is the claim in src/ra2/MPSiegeTeam.cpp
 
-	if (QueryPerformanceFrequency(&value.LargeInt)) {
-		high = value.QuadPart.HighPart;
-		return(value.QuadPart.LowPart);
-	}
-	high = 0;
-	return(0);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 #if 0

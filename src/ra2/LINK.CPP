@@ -18,7 +18,7 @@ public:
     LinkClass() : Next(0), Prev(0) {}
     LinkClass(LinkClass & link);                // 0x537140
     virtual ~LinkClass();                       // 0x537180, slot 0 (scalar deleting 0x4cf2f0)
-    LinkClass & operator = (LinkClass & link);  // 0x5371e0
+    LinkClass & operator = (LinkClass const & link);  // 0x5371e0
 
     virtual LinkClass * Get_Next() const;       // slot 1 (0x537200)
     virtual LinkClass * Get_Prev() const;       // slot 2 (0x537210)
@@ -62,11 +62,11 @@ void LinkClass::Zap()
 
 
 // 0x5371e0
-LinkClass & LinkClass::operator = (LinkClass & link)
+LinkClass & LinkClass::operator = (LinkClass const & link)
 {
     if (&link != this) {
         Remove();
-        Add(link);
+        Add((LinkClass &)link);
     }
     return *this;
 }

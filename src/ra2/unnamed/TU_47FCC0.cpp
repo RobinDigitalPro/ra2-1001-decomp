@@ -80,8 +80,8 @@ public:
     int UnQueue_Receive(void * buf, int * buflen, int index, void * extrabuf, int * extralen); // 0x4803e0
     ReceiveQueueType * Get_Receive(int index);                                  // 0x480530
     void Add_Delay(unsigned long delay);                                        // 0x480560
-    unsigned long Avg_Response_Time();                                          // 0x4805d0
-    unsigned long Max_Response_Time();                                          // 0x4805e0
+    unsigned int Avg_Response_Time();                                           // 0x4805d0
+    unsigned int Max_Response_Time();                                           // 0x4805e0
     void Reset_Response_Time(bool clear);                                       // 0x4805f0
     void Configure_Debug(int offset, int size, char ** names, int namestart, int namecount); // 0x480620
     void Mono_Debug_Print(int refresh);                                         // 0x480650
@@ -434,12 +434,12 @@ void CommBufferClass::Add_Delay(unsigned long delay)
     }
 }
 
-unsigned long CommBufferClass::Avg_Response_Time()
+unsigned int CommBufferClass::Avg_Response_Time()
 {
     return MeanDelay;
 }
 
-unsigned long CommBufferClass::Max_Response_Time()
+unsigned int CommBufferClass::Max_Response_Time()
 {
     return MaxDelay;
 }

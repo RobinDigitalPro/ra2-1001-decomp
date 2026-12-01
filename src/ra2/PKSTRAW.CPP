@@ -77,7 +77,7 @@ public:
     virtual void Get_From(Straw * straw);
     virtual void Get_From(Straw & straw) { Get_From(&straw); }
     virtual int Get(void * source, int length);
-    void Key(PKey * key);
+    void Key(PKey const * key);
 
     int Encrypted_Key_Length() const;
     int Plain_Key_Length() const;
@@ -86,7 +86,7 @@ public:
     RandomStraw & Rand;     // +0x10
     BlowStraw BF;           // +0x14
     CryptControl Control;   // +0x34
-    PKey * CipherKey;       // +0x38
+    PKey const * CipherKey; // +0x38
     char Buffer[256];       // +0x3c
     int Counter;            // +0x13c
     int BytesLeft;          // +0x140
@@ -128,7 +128,7 @@ void PKStraw::Get_From(Straw * straw)
 }
 
 // 0x607ad0
-void PKStraw::Key(PKey * key)
+void PKStraw::Key(PKey const * key)
 {
     CipherKey = key;
     if (key != 0) {

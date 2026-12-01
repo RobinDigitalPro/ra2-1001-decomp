@@ -50,27 +50,27 @@ using namespace WorldDominationTour;
 /// </summary>
 /// <param name="owner">The side to count for, 2 or 3.</param>
 /// <returns>Returns with the number of territories the side holds.</returns>
-int State::Count_Owned(int owner) const // RA2: how many territories the snapshot gives the owner, 2 for the byte 1 and 3 for the byte 2, nothing for other owners (0x00730900)
-{
-	if (TourState.Get() != NULL && Owners != NULL) { // RA2: as above
-		int count = 0; // RA2: as above
-		unsigned char const * owners = Owners; // RA2: as above
-		unsigned int i = TourState->NumTerritories; // RA2: as above
-		while (i--) { // RA2: as above
-			switch (*owners++) { // RA2: as above
-				case WDTState::GDI: // RA2: as above
-					if (owner == 2) { // RA2: as above
-						count++; // RA2: as above
-					}
-					break;
-				case WDTState::NOD: // RA2: as above
-					if (owner == 3) { // RA2: as above
-						count++; // RA2: as above
-					}
-					break;
-			}
-		}
-		return(count); // RA2: as above
-	}
-	return(0); // RA2: as above
-}
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): WorldDominationTour::State::Count_Owned 0x7254c0 is the claim in src/ra2/unnamed/TU_7250F0.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

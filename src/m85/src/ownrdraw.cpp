@@ -6928,7 +6928,7 @@ int __fastcall Edit_Text(HWND window, wchar_t *text, int size, int *caret) // RA
     *text = 0;
     MultiByteToWideChar(0, 0, buffer, -1, text, size); // RA2: as above
     if (caret) { // RA2: as above
-        *caret = _mbsnbcnt((unsigned char *)buffer, start);
+        *caret = _mbsnccnt((unsigned char *)buffer, start); // level-2 1.001: retail calls __mbsnccnt 0x77068d (reach1 2026-12-01; was _mbsnbcnt, accepted only by relocation pairing)
     }
     if (size > 0) { // RA2: as above
         text[size - 1] = 0; // RA2: as above

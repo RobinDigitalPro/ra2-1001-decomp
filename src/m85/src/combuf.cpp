@@ -341,11 +341,11 @@ void CommBufferClass::Add_Delay(unsigned int delay)
  * HISTORY:                                                                *
  *   01/19/1995 BR : Created.                                              *
  *=========================================================================*/
-unsigned int CommBufferClass::Avg_Response_Time(void)
-{
-	return(MeanDelay);
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): CommBufferClass::Avg_Response_Time 0x4805d0 is the claim in src/ra2/unnamed/TU_47FCC0.cpp
 
-}	/* end of Avg_Response_Time */
+
+
+
 
 
 /***************************************************************************
@@ -363,11 +363,11 @@ unsigned int CommBufferClass::Avg_Response_Time(void)
  * HISTORY:                                                                *
  *   01/19/1995 BR : Created.                                              *
  *=========================================================================*/
-unsigned int CommBufferClass::Max_Response_Time(void)
-{
-	return(MaxDelay);
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): CommBufferClass::Max_Response_Time 0x4805e0 is the claim in src/ra2/unnamed/TU_47FCC0.cpp
 
-}	/* end of Max_Response_Time */
+
+
+
 
 
 /***************************************************************************

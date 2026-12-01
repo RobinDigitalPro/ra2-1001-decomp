@@ -914,4 +914,10 @@ of the three functions (repack_nocd.asm, 2026-11-21 .. 2026-12-01).
   must choose deliberately.
 - `src/m85/src/drv_dsnd.cpp` _AUD_system_master: `mmioFOURCC('A','U','D','m')` (needs <mmsystem.h> through windows.h; a
   non-Windows build needs an equivalent byte-order macro).
+# claim3 REMATCH additions
+
+None. No STEERING, STEERING-COUNT or COUNT ANCHOR line was added. The only casts added are source forms with a reason:
+- LINK.CPP `Add((LinkClass &)link)`: the m85 / Westwood body text of LinkClass::operator=(LinkClass const &);
+- SLIDER.CPP `(ShapeSet const *)MixFileClass::Retrieve(...)`: replaces the previous `(void *)` cast for the typed parameter.
+The removed twin bodies carry `// level-2 1.001: unclaimed 1.006 twin removed (claim3): <function> <VA> is the claim in <TU>`.
 

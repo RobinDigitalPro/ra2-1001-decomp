@@ -142,10 +142,11 @@ public:
     char ToggleData[0x10];                      // +0x2c
 };
 
+class ShapeSet;
 // RTTI .?AVShapeButtonClass@@ (vtable 0x78b6a0, 35 slots); 0x60 bytes, layout not reconstructed.
 class ShapeButtonClass : public ToggleClass {
 public:
-    ShapeButtonClass(unsigned id, void const * shapes, int x, int y, int a5 = 0, int a6 = 0, bool a7 = false);  // 0x66a9e0
+    ShapeButtonClass(unsigned id, ShapeSet const * shapes, int x, int y, int a5 = 0, int a6 = 0, bool a7 = false);  // 0x66a9e0
     char ShapeButtonData[0x24];                 // +0x3c
 };
 
@@ -210,8 +211,8 @@ SliderClass::SliderClass(unsigned id, int x, int y, int w, int h, int belong_to_
     MinusGadget = 0;
 
     if (!BelongToList) {
-        PlusGadget = new ShapeButtonClass(id, (void *)MixFileClass::Retrieve("BTN-PLUS.SHP"), X + Width + 2, Y);
-        MinusGadget = new ShapeButtonClass(id, (void *)MixFileClass::Retrieve("BTN-MINS.SHP"), X - 6, Y);
+        PlusGadget = new ShapeButtonClass(id, (ShapeSet const *)MixFileClass::Retrieve("BTN-PLUS.SHP"), X + Width + 2, Y);
+        MinusGadget = new ShapeButtonClass(id, (ShapeSet const *)MixFileClass::Retrieve("BTN-MINS.SHP"), X - 6, Y);
 
         if (PlusGadget) {
             PlusGadget->Make_Peer(*this);

@@ -85,20 +85,20 @@
  * HISTORY:                                                                                    *
  *   01/15/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-ShapeButtonClass::ShapeButtonClass(unsigned id, ShapeSet const * shape, int x, int y, int override_width, int override_height, bool faded) :
-	BASECLASS(id, x, y, 0, 0),
-	IsFlashOn(false), // RA2: not flashing; this constructor leaves FlashCounter as is
-	FlashDelay(0), // RA2: not flashing
-	ReflectButtonState(false),
-	DrawOffsetX(0),
-	DrawOffsetY(0),
-	DrawOnSidebar(0),
-	ShapeDrawer(NormalDrawer),
-	DrawFaded(faded),
-	IsShapeLoaded(false) // RA2: the shape is not owned
-{
-	Set_Shape(shape, override_width, override_height);
-}
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): ShapeButtonClass::ShapeButtonClass 0x66a9e0 is the claim in src/ra2/SHAPEBTN.CPP
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -118,42 +118,42 @@ ShapeButtonClass::ShapeButtonClass(unsigned id, ShapeSet const * shape, int x, i
  * HISTORY:                                                                                    *
  *   09/20/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-void ShapeButtonClass::Set_Shape(ShapeSet const * data, int override_width, int override_height)
-{
-	Clear_Shape(); // RA2: frees an owned shape first
-	ShapeData = data;
-	if (ShapeData) {
-		Width = ShapeData->Get_Width();
-		Height = ShapeData->Get_Height();
-	} else { // RA2: a null shape clears the size
-		Width = 0; // RA2: no shape, no size
-		Height = 0; // RA2: no shape, no size
-	}
-	if (override_width != 0) {
-		Width = override_width;
-	}
-	if (override_height != 0) {
-		Height = override_height;
-	}
-}
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): ShapeButtonClass::Set_Shape 0x66aab0 is the claim in src/ra2/SHAPEBTN.CPP
 
 
-void ShapeButtonClass::Clear_Shape(void) // RA2: frees the shape if the button owns it
-{
-	if (IsShapeLoaded && ShapeData) {
-		delete (void *)ShapeData;
-		ShapeData = 0;
-		IsShapeLoaded = false;
-		Width = 0;
-		Height = 0;
-	}
-}
 
 
-void ShapeButtonClass::Set_Shape_Loaded(bool loaded) // RA2: records whether the button owns its shape
-{
-	IsShapeLoaded = loaded;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): ShapeButtonClass::Clear_Shape 0x66ab20 is the claim in src/ra2/SHAPEBTN.CPP
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): ShapeButtonClass::Set_Shape_Loaded 0x66ab50 is the claim in src/ra2/SHAPEBTN.CPP
+
+
+
 
 
 /***********************************************************************************************
@@ -175,49 +175,49 @@ void ShapeButtonClass::Set_Shape_Loaded(bool loaded) // RA2: records whether the
 
 
 
-bool ShapeButtonClass::Start_Flashing(int delay, int initdelay, bool start) // RA2: starts flashing unless already flashing
-{
-	if (FlashDelay == 0) {
-		FlashDelay = delay;
-		FlashCounter = delay + initdelay;
-		IsFlashOn = start;
-		return(true);
-	}
-	return(false);
-}
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): ShapeButtonClass::Start_Flashing 0x66ac50 is the claim in src/ra2/SHAPEBTN.CPP
 
 
-bool ShapeButtonClass::Stop_Flashing(void) // RA2: stops flashing; false if not flashing
-{
-	if (FlashDelay != 0) {
-		IsFlashOn = false;
-		FlashCounter = 0;
-		FlashDelay = 0;
-		return(true);
-	}
-	return(false);
-}
 
 
-bool ShapeButtonClass::AI(void) // RA2: counts down the flash period; true when the imagery changes
-{
-	if (IsDisabled) {
-		if (FlashDelay != 0) {
-			IsFlashOn = false;
-			FlashCounter = 0;
-			FlashDelay = 0;
-			return(true);
-		}
-	} else if (FlashCounter != 0) {
-		FlashCounter--;
-		if (FlashCounter == 0) {
-			IsFlashOn = !IsFlashOn;
-			FlashCounter = FlashDelay;
-			return(true);
-		}
-	}
-	return(false);
-}
+
+
+
+
+
+
+
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): ShapeButtonClass::Stop_Flashing 0x66ac80 is the claim in src/ra2/SHAPEBTN.CPP
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: unclaimed 1.006 twin removed (claim3): ShapeButtonClass::AI 0x66aca0 is the claim in src/ra2/SHAPEBTN.CPP
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // level-2 1.001: REMOVED ShapeButtonClass::Is_Flashing - uncalled extra, twin of a claim (extra1 class 1); extra2 qualified-name review + whole-object gate
