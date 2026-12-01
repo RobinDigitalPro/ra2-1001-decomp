@@ -211,7 +211,7 @@
 #include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses); MERGED (merge2): at the module start, as the retail block
 
 extern HouseClass * ObserverHouse; // RA2: 0x00A72D28, the house of the observer (the player with team -1), as stats.cpp declares it
-extern int MuteSWLaunches; // RA2: 0x00A3D548, nonzero while the launch announcements are muted (as super.cpp declares it)
+extern int MuteSWLaunches; // level-2 1.001: COUNT ANCHOR (end phase, link8): no use left (MuteSWLaunches is Session.MultiplayerObserver, Session+0x2B0); removing the declaration changes AI_Build_Defense 0xf0690 (W46). // RA2: 0x00A3D548, nonzero while the launch announcements are muted (as super.cpp declares it)
 int __fastcall Sidebar_Which_Tab_By_Category(RTTIType, int, bool); // RA2: 0x681940, the sidebar tab of a kind and build category (defined in sidebar.cpp)
 
 ThreatType __fastcall Quarry_To_Threat(int quarry); // RA2: 0x6220E0, a script quarry as a threat type
@@ -1266,7 +1266,7 @@ int HouseClass::Can_Build(ObjectTypeClass const * type, bool forced, bool includ
 		if (ttype->ForbiddenHouses != -1 && (ttype->ForbiddenHouses & House_Owner_Bit(Class)) != 0) { // RA2: houses that may never build it
 			return(0); // RA2: as above
 		}
-		if (!AllowDisableableSupers && type->Fetch_RTTI() == RTTI_BUILDINGTYPE) { // RA2: a building's super weapon can be disabled from the shell
+		if (!Session.Options.SWAllowed && type->Fetch_RTTI() == RTTI_BUILDINGTYPE) { // RA2: a building's super weapon can be disabled from the shell
 			BuildingTypeClass const * btype = (BuildingTypeClass const *)type; // RA2: as above
 			if (btype->SuperWeapon != -1 && SuperWeapon[btype->SuperWeapon]->Class->DisableableFromShell) { // RA2: as above
 				return(0); // RA2: as above
@@ -2349,7 +2349,7 @@ void HouseClass::Make_Ally(HouseClass * house, bool announce) // RA2: the execut
 
 				if (announce) { // RA2: EVA announces the alliance, or the request for one
 					if (house->Is_Ally(this)) { // RA2: as above
-						if (!MuteSWLaunches) { // RA2: as above
+						if (!Session.MultiplayerObserver) { // RA2: as above
 							if (PlayerPtr->Is_Ally(house) && PlayerPtr->Is_Ally(this)) { // RA2: as above
 								Queue_Speech("EVA_AllianceFormed", -1, -1); // RA2: as above
 							} else { // RA2: as above
@@ -7675,7 +7675,7 @@ BuildingTypeClass const * HouseClass::Get_First_Ownable(DynamicVectorClass<Build
 			&& (building->RequiredHouses == -1 || (building->RequiredHouses & (1 << Class->House)) != 0) // RA2: as above
 			&& (building->ForbiddenHouses == -1 || (building->ForbiddenHouses & (1 << Class->House)) == 0) // RA2: as above
 			&& (building->AIBasePlanningSide == -1 || building->AIBasePlanningSide == Class->Side)) { // RA2: as above
-			if (AllowDisableableSupers || building->SuperWeapon == -1 || !SuperWeapon[building->SuperWeapon]->Class->DisableableFromShell) { // RA2: as above
+			if (Session.Options.SWAllowed || building->SuperWeapon == -1 || !SuperWeapon[building->SuperWeapon]->Class->DisableableFromShell) { // RA2: as above
 				return(building); // RA2: as above
 			}
 		}
@@ -7811,7 +7811,7 @@ void HouseClass::Make_Base_Nodes(void) // RA2: the body follows the executable
 			&& type->CanAIBuildThis && type->Level <= Control.TechLevel // RA2: as above
 			&& (type->RequiredHouses == -1 || (type->RequiredHouses & (1 << Class->House))) // RA2: as above
 			&& (type->ForbiddenHouses == -1 || !(type->ForbiddenHouses & (1 << Class->House))) // RA2: as above
-			&& (AllowDisableableSupers || type->SuperWeapon == -1 || !SuperWeapon[type->SuperWeapon]->Class->DisableableFromShell)) { // RA2: as above
+			&& (Session.Options.SWAllowed || type->SuperWeapon == -1 || !SuperWeapon[type->SuperWeapon]->Class->DisableableFromShell)) { // RA2: as above
 			eligible.Add(type); // RA2: as above
 			included.Add(false); // RA2: as above
 		}

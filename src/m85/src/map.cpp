@@ -114,7 +114,7 @@ static inline bool Is_Occupy_Offset(Point2D const & offset) // RA2: an offset is
 {
 	return(offset.X != 0xFFFF || offset.Y != 0xFFFF); // RA2: as above
 }
-extern int MuteSWLaunches; // RA2: 0x00A3D548
+// level-2 1.001: MuteSWLaunches is Session.MultiplayerObserver (Session+0x2B0, offsetof probe; link8). // RA2: 0x00A3D548
 bool __fastcall Is_Bridge_Span_End(int tile, int kind, CellClass const * cell); // RA2: 0x556B30, defined after its first caller
 
 Cell const MapClass::RadiusOffset[] = {
@@ -12286,7 +12286,7 @@ bool MapClass::Is_Fogged(Coord const & coord) // RA2: RA2's form
 {
 	CellClass * cptr;
 
-	if (Session.Type == GAME_NORMAL || !PlayerPtr->IsDefeated || !MuteSWLaunches) { // RA2: as above
+	if (Session.Type == GAME_NORMAL || !PlayerPtr->IsDefeated || !Session.MultiplayerObserver) { // RA2: as above
 		int level_height = coord.Z / LEVEL_LEPTON_H; // RA2: as above
 		if ((level_height & 1) != 0) { // RA2: as above
 			int offset = level_height / 2 + 1; // RA2: as above

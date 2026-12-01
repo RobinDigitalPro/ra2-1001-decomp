@@ -56,7 +56,7 @@ typedef void (__fastcall * TechnoAction)(TechnoClass * techno, int argument); //
 
 extern TechnoList * TypeSelectList; // level-2 1.001: defined in ra2 UICmnds.cpp, 0xaa8dc0 (datatwin1); RA2: 0x00AC1344; the objects a selection by type or state works on
 
-extern int MuteSWLaunches; // RA2: 0x00A3D548, nonzero while the launch announcements are muted
+// level-2 1.001: MuteSWLaunches is Session.MultiplayerObserver (Session+0x2B0, offsetof probe; link8). // RA2: 0x00A3D548, nonzero while the launch announcements are muted
 extern PlanningNodeClass * Planning_Selected_Node(void); // RA2: 0x00617A00 (planmgr); the planned node the player has selected, if any
 extern void __fastcall Planning_Show_Help(bool sound, bool enable); // RA2: 0x00616EC0 (planmgr); shows the help text of planning mode (when it is turned on or off), the number of times per kind it allows
 extern void __fastcall Planning_Refuse_Area_Guard(void); // RA2: 0x00616E70 (planmgr); refuses the guard command while planning mode is on
@@ -254,7 +254,7 @@ int CheerFrame; // RA2: 0x00AC134C; the frame the last cheer was queued, plus th
 /// </summary>
 void __cdecl Command_Cheer(void) // RA2: 0x006F5C50
 {
-	if (Frame >= CheerFrame && MuteSWLaunches == 0) { // RA2: as above
+	if (Frame >= CheerFrame && Session.MultiplayerObserver == 0) { // RA2: as above
 		OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::ALL_CHEER)); // RA2: a cheer event goes out at most once per MaximumCheerRate frames, never while launch announcements are muted
 		CheerFrame = Rule->MaximumCheerRate + Frame; // RA2: as above
 	}
@@ -423,7 +423,7 @@ void __cdecl Command_Delete_Plan_Or_Beacon(void) // RA2: 0x006F6490
 /// </summary>
 void __cdecl Command_Beacon(void) // RA2: 0x006F64B0
 {
-	if (MuteSWLaunches == 0) { // RA2: as above
+	if (Session.MultiplayerObserver == 0) { // RA2: as above
 		Map.Place_Beacon_Mode_Control(-1); // RA2: -1 asks for the beacon placement mode (DisplayClass::Place_Beacon_Mode_Control, 0x0049CAC0)
 	}
 }

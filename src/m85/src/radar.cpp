@@ -122,7 +122,7 @@
 #define RA2_SOURCE "C:\\RA2\\Radar.CPP"
 
 extern RGBClass TooltipColor; // RA2: the outline colour of a tooltip
-extern int MuteSWLaunches; // RA2: 0x00A3D548
+// level-2 1.001: MuteSWLaunches is Session.MultiplayerObserver (Session+0x2B0, offsetof probe; link8). // RA2: 0x00A3D548
 extern int SidebarWidth; // RA2: 0x007ADD80
 
 /*
@@ -2257,7 +2257,7 @@ bool RadarClass::Is_Radar_Active(void)
  *=============================================================================================*/
 void RadarClass::Radar_Activate(int control, bool sound)
 {
-	if (Session.Type != GAME_NORMAL && PlayerPtr->IsDefeated && MuteSWLaunches) {
+	if (Session.Type != GAME_NORMAL && PlayerPtr->IsDefeated && Session.MultiplayerObserver) {
 		control = 1;
 	}
 	if (RadarMode == control) {
@@ -2651,7 +2651,7 @@ static int const Diplomacy_Name_Controls[8] = {1041, 1042, 1043, 1044, 1045, 104
 static int const Diplomacy_Kill_Controls[8] = {1049, 1050, 1051, 1052, 1053, 1054, 1055, 1056}; // RA2: 0x007EE08C, the kill count labels
 static int const Diplomacy_Ally_Controls[8] = {-1, 1743, 1744, 1745, 1746, 1747, 1748, 1749}; // RA2: 0x007EE0AC, the alliance check boxes
 static int const Diplomacy_Chat_Controls[8] = {-1, 1750, 1751, 1752, 1753, 1762, 1763, 1764}; // RA2: 0x007EE0CC, the chat check boxes
-extern bool DiplomacyChatFlags[8]; // RA2: 0x00A3F118, whether each player's chat is shown
+// level-2 1.001: DiplomacyChatFlags is Session.PlayerChatEnabled (Session+0x1E7E, offsetof probe; link8). // RA2: 0x00A3F118, whether each player's chat is shown
 
 void __fastcall Send_Control_Value(HWND window, unsigned char value); // RA2: 0x005E1FB0
 void __fastcall Send_Control_Flag(HWND window, unsigned char flag); // RA2: 0x005E1FD0
@@ -2757,7 +2757,7 @@ BOOL CALLBACK Diplomacy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LP
 					if (!house->Is_Human_Player()) { // RA2: as above
 						ShowWindow(chat, SW_HIDE); // RA2: a computer house has no chat box
 					} else {
-						SendMessage(chat, BM_SETCHECK, DiplomacyChatFlags[slot], 0); // level-2 1.001: no MuteSWLaunches lock; the chat box shows whether that player's chat is listened to
+						SendMessage(chat, BM_SETCHECK, Session.PlayerChatEnabled[slot], 0); // level-2 1.001: no MuteSWLaunches lock; the chat box shows whether that player's chat is listened to
 						any_chat = true; // RA2: as above
 					}
 				} else {
@@ -2848,7 +2848,7 @@ BOOL CALLBACK Diplomacy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LP
 					if (house == PlayerPtr->HeapID) { // RA2: as above
 						house = 0; // RA2: as above
 					}
-					DiplomacyChatFlags[house] = checked; // RA2: as above
+					Session.PlayerChatEnabled[house] = checked; // RA2: as above
 					return(FALSE); // RA2: as above
 				}
 			} else if (id == 1840) { // RA2: the team chat check box

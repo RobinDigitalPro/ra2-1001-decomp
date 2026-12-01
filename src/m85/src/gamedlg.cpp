@@ -53,7 +53,7 @@
 
 #include "special.hh"
 
-extern int MuteSWLaunches; // RA2: 0x00A3D548, nonzero while the launch announcements are muted (as the other files declare it)
+// level-2 1.001: MuteSWLaunches is Session.MultiplayerObserver (Session+0x2B0, offsetof probe; link8). // RA2: 0x00A3D548, nonzero while the launch announcements are muted (as the other files declare it)
 namespace Game { extern int SpecialDialog; }
 
 
@@ -239,7 +239,7 @@ BOOL CALLBACK Game_Controls_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 				Slider_SetPos(handle, (OptionsClass::MAX_SPEED_SETTING-1) - Options.GameSpeed); // RA2: as above
 			}
 
-			if (MuteSWLaunches) { // RA2: muted launches hide the game speed slider as well
+			if (Session.MultiplayerObserver) { // RA2: muted launches hide the game speed slider as well
 				handle = GetDlgItem(window, IDC_GAME_SPEED_SLIDER); // RA2: as above
 				ShowWindow(handle, SW_HIDE); // RA2: as above
 				handle = GetDlgItem(window, 1812 /* RA2: the game speed caption, no name in language.h */); // RA2: as above

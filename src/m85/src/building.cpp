@@ -3984,7 +3984,7 @@ AbstractClass * BuildingClass::Greatest_Threat(ThreatType threat, Coord const & 
 
 
 
-extern int MuteSWLaunches; // RA2: 0x00A3D548, nonzero while the launch announcements are muted
+// level-2 1.001: MuteSWLaunches is Session.MultiplayerObserver (Session+0x2B0, offsetof probe; link8). // RA2: 0x00A3D548, nonzero while the launch announcements are muted
 
 /***********************************************************************************************
  * BuildingClass::Grand_Opening -- Handles construction completed special operations.          *
@@ -4103,7 +4103,7 @@ void BuildingClass::Grand_Opening(bool captured)
 		Submit_Radar_Event(RadarEventType(1), Cell(Get_Coord())); // level-2 1.001: radar event type 1
 	}
 
-	if (!House->Is_Player_Control() && MuteSWLaunches == 0 && Session.Type != GAME_NORMAL && (Class->SuperWeapon == -1 || !Supers[Class->SuperWeapon]->Class->AuxBuilding || House->ABQuantity.Value(Supers[Class->SuperWeapon]->Class->AuxBuilding->HeapID) != 0)) { // RA2: other players hear about the detected super weapon
+	if (!House->Is_Player_Control() && Session.MultiplayerObserver == 0 && Session.Type != GAME_NORMAL && (Class->SuperWeapon == -1 || !Supers[Class->SuperWeapon]->Class->AuxBuilding || House->ABQuantity.Value(Supers[Class->SuperWeapon]->Class->AuxBuilding->HeapID) != 0)) { // RA2: other players hear about the detected super weapon
 		switch (Class->SuperWeapon) { // RA2: as above
 			case 0: // RA2: as above
 				Queue_Speech("EVA_NuclearSiloDetected", -1, -1); // RA2: as above

@@ -385,7 +385,7 @@ public:
     int Chosen_Color() const;                          // 0x668c80 (meaning unknown)
 
     int Type;                                   // +0x0000 (0xa255c8)
-    char Unknown0004[0x0018 - 0x0004];
+    class MultiplayerGameMode * MPGameMode; char Unknown0008[0x0018 - 0x0008]; // +0x0004 (0xa255cc; m85 session.h name; was the separate SessionGameMode, link8)
     int Field018;                               // +0x0018 (0xa255e0, meaning unknown)
     int ScenarioIdx;                            // +0x001c (0xa255e4)
     bool Bases;                                 // +0x0020 (0xa255e8)
@@ -484,7 +484,7 @@ public:
     virtual void Slot_17(); virtual void Slot_18(); virtual void Slot_19();
     virtual void Slot_20();                     // slot 20 (meaning unknown)
 };
-extern MultiplayerGameMode * SessionGameMode;   // 0xa255cc  (Session + 0x4)
+// level-2 1.001: SessionGameMode is Session.MPGameMode (link8)   // 0xa255cc  (Session + 0x4)
 
 extern bool ScenarioActive;                        // 0xa28944 (meaning unknown, see Restate.cpp)
 unsigned long Compute_Name_CRC(wchar_t * name); // 0x5b6c30 (NetDlg.CPP)
@@ -1042,7 +1042,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
                 case 0x5aa:
                     if (!Net2OptionsLocked) {
                         int oldscenario = Session.ScenarioIdx;
-                        bool oldmode = !SessionGameMode || SessionGameMode->Slot_12();
+                        bool oldmode = !Session.MPGameMode || Session.MPGameMode->Slot_12();
                         OwnerDraw::WS_Save_Dialog_Values(dialog);
                         ShowWindow(dialog, SW_HIDE);
                         IsRandomMap = false;
@@ -1066,7 +1066,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
                         ShowWindow(dialog, SW_SHOW);
                         Set_Skirmish_Dialog_Text(dialog);
                         Load_Random_Map_Preview(dialog);
-                        bool newmode = !SessionGameMode || SessionGameMode->Slot_12();
+                        bool newmode = !Session.MPGameMode || Session.MPGameMode->Slot_12();
                         if (oldmode && !newmode && Clear_AI_Slots(dialog)) {
                             Session.AIPlayers = 0;
                             GlobalPacketType packet;
@@ -1128,7 +1128,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
             Load_Lobby_Options(dialog, (SessionOptionsClass *)&Session.Field1B8);
             Scenario_Changed(dialog, -1, Session.ScenarioIdx);
             Update_Slot_Icons(dialog);
-            Set_Item_Text(dialog, SessionGameMode);
+            Set_Item_Text(dialog, Session.MPGameMode);
             Set_Skirmish_Dialog_Text(dialog);
             Load_Random_Map_Preview(dialog);
             Options_Dialog_Proc(dialog, message, wparam, lparam);
@@ -1326,8 +1326,8 @@ bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address)
             Ipx.Send_Global_Message(&reply, sizeof(reply), 1, address);
             if (stricmp(packet->Name, Wide_To_Narrow(Session.Players[0]->Name)) == 0) {
                 Send_Lobby_Options(true, true);
-                if (SessionGameMode) {
-                    SessionGameMode->Slot_20();
+                if (Session.MPGameMode) {
+                    Session.MPGameMode->Slot_20();
                 }
             }
             return true;

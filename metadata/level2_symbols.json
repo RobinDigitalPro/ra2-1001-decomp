@@ -737,12 +737,6 @@
   "note": "thiscall on Session, bool(HouseClass *), also called with NULL; name provisional",
   "source": "NetDlg.claims.json"
  },
- "?SessionGameMode@@3PAVMultiplayerGameMode@@A": {
-  "address": "0xa255cc",
-  "evidence": "data",
-  "note": "Session+4, object with bool virtual slot 12; MultiplayerGameMode assumed",
-  "source": "NetDlg.claims.json"
- },
  "?SessionNumPlayers@@3HA": {
   "address": "0xa2588c",
   "evidence": "data",
@@ -11122,11 +11116,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?AllowDisableableSupers@@3_NA": {
-  "address": "0xa255f3",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?Which_Tab@SidebarClass@@SIHW4RTTIType@@H_N@Z": {
   "address": "0x677000",
   "evidence": "function_start",
@@ -13082,11 +13071,6 @@
   "address": "0x510a40",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Session_Busy@@3_NA": {
-  "address": "0xa2793c",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
  "?Counter@@3HA": {
   "address": "0xa27de8",
@@ -16684,12 +16668,6 @@
   "address": "0x4d0a80",
   "evidence": "function_start",
   "note": "claimed in src/ra2/GDlgSupp.cpp as ?Player_Flag_ID@@YIHH@Z",
-  "source": "m85fix_radar.claims.json"
- },
- "?DiplomacyChatFlags@@3PA_NA": {
-  "address": "0xa27446",
-  "evidence": "data",
-  "note": "operand of Diplomacy_Dialog_Proc 0x22b770 and its chat-flag store; 1.006 0xA3F118",
   "source": "m85fix_radar.claims.json"
  },
  "_WSAAsyncSelect@16": {

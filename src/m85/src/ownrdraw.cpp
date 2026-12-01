@@ -375,7 +375,7 @@ extern int RedLeft; // RA2: as above
 extern int RedRight; // RA2: as above
 extern int const LoadScreenHeights[]; // RA2: {480, 600, 768} at 0x007ADD74
 extern int Counter; // RA2: as above
-extern bool Session_Busy; // RA2: as above
+extern bool Session_Busy; // level-2 1.001: COUNT ANCHOR (end phase, link8): no use left (Session_Busy is Session.NetOpen, Session+0x2374); removing the declaration changes Control_Proc 0x1e6550. // RA2: as above
 extern int IMEComposing; // RA2: as above
 extern int IMECompositionCursorPos; // RA2: as above
 extern unsigned short IMECompositionString[256]; // RA2: as above
@@ -11662,7 +11662,7 @@ namespace OwnerDraw { // RA2: as above
 bool Dialog_Message_Handler() // RA2: as above
 {
     Windows_Message_Handler();
-    if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH || Session_Busy || // RA2: as above
+    if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH || Session.NetOpen || // RA2: as above
         Session.Suspended != 0) { // level-2: Session+0x2820 in 1.001 (0xA27DE8), a modal box is open (name from mischa85 src/ownrdraw.cpp @8f715e2)
         Call_Back();
         return false; // RA2: as above
@@ -12093,7 +12093,7 @@ bool __fastcall Prompt_Dialog(unsigned short const *text) // RA2: as above
         OwnerDraw::Display_Dialog(dialog); // RA2: as above
         while (result < 0) { // RA2: as above
             Windows_Message_Handler();
-            if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && !Session_Busy && // RA2: as above
+            if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && !Session.NetOpen && // RA2: as above
                 Session.Suspended == 0 && !Is_In_Main_Loop() && Main_Loop()) { // RA2: as above
                 break;
             }

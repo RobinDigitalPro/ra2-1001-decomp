@@ -451,4 +451,17 @@ and OnGameStart (8 x do-while(0)). No new STEERING line. No kind-3 construct.
 - wonline.cpp Update_Channel_Player_Limit 0x33ce40 now reads `OpenNode` and declares `extern NodeNameType * OpenNode;`
   in place of `LobbyEntries[]` (twins3 proposal 2a). This is one identifier for one identifier, at the same retail address
   0xa5a89c. The m85 netshare.cpp `LobbyEntries[7]` stays for its 1.006-only users.
+## link8 (2026-12-01): count anchors left by the field-twin member accesses
+
+- **src/m85/src/house.cpp line 214 `extern int MuteSWLaunches;`**: COUNT ANCHOR (end phase).
+  - No use is left in house.cpp (MuteSWLaunches = Session.MultiplayerObserver, Session+0x2B0; AllowDisableableSupers =
+    Session.Options.SWAllowed).
+  - Replacing the declaration by a comment changes AI_Build_Defense 0xf0690 (the W46 canary again).
+  - Retire it with the end-phase count work.
+- **src/m85/src/ownrdraw.cpp line 378 `extern bool Session_Busy;`**: COUNT ANCHOR (end phase).
+  - No use is left (Session_Busy = Session.NetOpen, Session+0x2374).
+  - Replacing it by a comment changes OwnerDraw::Control_Proc 0x1e6550.
+- **Not adopted: `#include "session.h"` in super.cpp** (for Session.MultiplayerObserver).
+  - It renumbers _$E/_$S and breaks 0x291c40.
+  - super.cpp keeps `extern int MuteSWLaunches;`, which is still an LNK2001.
 
