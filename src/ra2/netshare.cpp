@@ -1259,7 +1259,7 @@ int Scenario_Max_Players(int scenario)
     return count;
 }
 
-static HWND MapDialog;                          // 0xa5a460 (name provisional)
+// level-2 1.001: the map dialog handle is m85 netshare.cpp's file static ScenarioPick (0xa5a460; twins3, was the twin MapDialog)
 
 // level-2 1.001: REMOVED Map_Dialog_Selection - twin of the claim ?Get_Selected_Scenario_Row@@YIHXZ at 0x1c0830 (src/m85/src/netshare.cpp); no caller
 
@@ -1267,82 +1267,82 @@ static HWND MapDialog;                          // 0xa5a460 (name provisional)
 
 
 
-static int MapDialogScenario;                   // 0xa5a450 (name provisional)
-static wchar_t MapDialogDescription[0x2C];      // 0xa5a5e8 (name provisional)
-static int MapDialogStartScenario;              // 0xa5a7f8 (name provisional)
+// level-2 1.001: MapDialogScenario / MapDialogDescription / MapDialogStartScenario removed with their only users (twins3)
+
+
 void Update_Network_Dialog_Preview(HWND dialog);
 bool Set_Scenario(int scenario);
 
-static inline int Scenario_Index(MultiMission * mission)
-{
-    for (int i = 0; i < Session.Scenarios.ActiveCount; i++) {
-        if (mission == Session.Scenarios[i]) {
-            return i;
-        }
-    }
-    return -1;
-}
+// level-2 1.001: REMOVED Map_Dialog_Callback (0x5c0850), Map_Dialog_Proc (0x5c0a70) and Map_Selection_Dialog (0x5c09f0): twins of the m85 netshare.cpp claims
+// Scenario_Select_Callback / Scenario_DlgProc / Scenario_Dialog, which share the one ScenarioPick static (twins3)
 
-// 0x5c0850
-bool Map_Dialog_Callback()
-{
-    int index = SendDlgItemMessageA(MapDialog, IDC_MAP_LIST, LB_GETCURSEL, 0, 0);
-    if (index != -1) {
-        MultiMission * mission = (MultiMission *)SendDlgItemMessageA(MapDialog, IDC_MAP_LIST, LB_GETITEMDATA, index, 0);
-        int scenario = Scenario_Index(mission);
-        if (scenario != -1 && scenario != MapDialogScenario) {
-            Set_Scenario(scenario);
-            if (Session.Scenarios[scenario]->Is_Random_Map()) {
-                delete MultiplayerMapPreview;
-                MultiplayerMapPreview = new MapPreviewClass;
-                MultiplayerMapPreview->Read_PCX_Preview("RandMap.img");
-                if (MultiplayerMapPreview->Image == NULL) {
-                    Update_Network_Dialog_Preview(MapDialog);
-                }
-                InvalidateRect(MapDialog, NULL, FALSE);
-            } else {
-                Update_Network_Dialog_Preview(MapDialog);
-            }
-            MapDialogScenario = scenario;
-            Session.Options.Scenario = MapDialogStartScenario;
-            Set_Scenario(Session.Options.Scenario);
-        }
-    }
 
-    HWND dialog = MapDialog;
-    index = SendDlgItemMessageA(dialog, IDC_MAP_LIST, LB_GETCURSEL, 0, 0);
-    MultiMission * mission;
-    if (index != -1 && (mission = (MultiMission *)SendDlgItemMessageA(dialog, IDC_MAP_LIST, LB_GETITEMDATA, index, 0)) != NULL) {
-        wcscpy(MapDialogDescription, mission->Description);
-    } else {
-        MapDialogDescription[0] = 0;
-    }
 
-    if (Session.Type == 3) {
-        return Net_Service_Callback();
-    }
-    if (Session.Type == 4) {
-        return WOL_Wait_Callback();
-    }
-    if (Session.Type == 1 || Session.Type == 2) {
-        return ModemHostDialogClass::Message_Callback();
-    }
-    Call_Back();
-    return false;
-}
 
-BOOL CALLBACK Map_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);    // 0x5c0a70 (not yet reconstructed)
 
-// 0x5c09f0
-int Map_Selection_Dialog(HWND parent)
-{
-    Darken_Surface(NULL, true);
-    MapDialog = WS_Create_Dialog(ProgramInstance, DLG_MAP_SELECTION, parent, Map_Dialog_Proc, 0);
-    Show_Dialog(MapDialog, DLG_MAP_SELECTION);
-    SendMessageA(MapDialog, WM_USER + 0xA9, 0, 1);
-    ShowWindow(MapDialog, SW_SHOWNORMAL);
-    return WS_Wait_Dialog(MapDialog, Map_Dialog_Callback, false, true, true);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x5c11f0
 int Select_Map_By_Data(HWND dialog, int data)
@@ -1522,13 +1522,13 @@ char * Random_Map_Digest()
 
 
 
-// Place holder nodes of the player slots (names from the strings at 0x7d11c8).
-static NodeNameType * OpenNode;                 // 0xa5a89c "@Open@"
-static NodeNameType * ClosedNode;               // 0xa5a8a0 "@Closed@"
-static NodeNameType * EasyAINode;               // 0xa5a8a4 "@EasyAI@"
-static NodeNameType * MediumAINode;             // 0xa5a8a8 "@MediumAI@"
-static NodeNameType * HardAINode;               // 0xa5a8ac "@HardAI@"
-static NodeNameType * WaitingNode;              // 0xa5a8b0 "@Waiting@"
+// Place holder nodes of the player slots (names from the strings at 0x7d11c8). level-2 1.001: external, shared with the m85 netshare.cpp / netdlg2.cpp halves of this module (twins3; the 1.006 LobbyEntries[] array is not the 1.001 shape)
+NodeNameType * OpenNode;                 // 0xa5a89c "@Open@"
+NodeNameType * ClosedNode;               // 0xa5a8a0 "@Closed@"
+NodeNameType * EasyAINode;               // 0xa5a8a4 "@EasyAI@"
+NodeNameType * MediumAINode;             // 0xa5a8a8 "@MediumAI@"
+NodeNameType * HardAINode;               // 0xa5a8ac "@HardAI@"
+NodeNameType * WaitingNode;              // 0xa5a8b0 "@Waiting@"
 
 // 0x5c27c0
 void Free_Slot_Nodes()
@@ -2488,97 +2488,97 @@ int Select_Random_Map()
     return index;
 }
 
-// 0x5c1280 (name: m85 / meastes netshare.cpp Accept_Map_Selection)
-bool Accept_Map_Selection(HWND dialog)
-{
-    int index = SendDlgItemMessageA(MapDialog, IDC_MAP_LIST, LB_GETCURSEL, 0, 0);
-    int scenario = -1;
-    if (index != -1) {
-        scenario = Scenario_Index((MultiMission *)SendDlgItemMessageA(MapDialog, IDC_MAP_LIST, LB_GETITEMDATA, index, 0));
-    }
-    if (scenario == -1) {
-        return false;
-    }
+// level-2 1.001: Accept_Map_Selection (0x5c1280) is defined and claimed in src/m85/src/netshare.cpp, the module half that owns ScenarioPick (twins3)
 
-    MultiplayerGameMode * old_mode = Session.GameMode;
-    HWND map_dialog = MapDialog;
-    MultiplayerGameMode * mode = NULL;
-    index = SendDlgItemMessageA(map_dialog, IDC_GAME_MODE_LIST, LB_GETCURSEL, 0, 0);
-    if (index != -1) {
-        mode = (MultiplayerGameMode *)SendDlgItemMessageA(map_dialog, IDC_GAME_MODE_LIST, LB_GETITEMDATA, index, 0);
-    }
-    Session.GameMode = mode;
-    int max = Max_Players(scenario);
-    Session.GameMode = old_mode;
 
-    bool ai = false;
-    bool eject;
-    switch (Session.Type) {
-        case 3:
-            eject = Host_Func_5B7610(max);
-            break;
-        case 4:
-            eject = WOL_Func_74A220(max);
-            break;
-        case 5:
-            eject = Any_AI_From(max);
-            ai = true;
-            break;
-        default:
-            goto changed;
-    }
-    if (eject) {
-#line 2286 "C:\\RA2\\netshare.cpp"
-        wchar_t const * message = StringTable::LoadString(!ai ? "GUI:EjectPlayers" : "GUI:EjectAIPlayers", NULL, __FILE__, __LINE__);
-        wchar_t const * ok = StringTable::LoadString("GUI:Ok", NULL, __FILE__, __LINE__);
-        wchar_t const * cancel = StringTable::LoadString("GUI:Cancel", NULL, __FILE__, __LINE__);
-        if (WWMessageBox().Process(message, ok, cancel) != 0) {
-            return false;
-        }
-    }
 
-changed:
-    if (mode != Session.GameMode) {
-        if (Session.GameMode != NULL) {
-            Session.GameMode->Deactivate();
-        }
-        if (mode != NULL) {
-            Session.GameMode = mode;
-            Session.Options.GameMode = mode->ID;
-            Session.Options.Scenario = scenario;
-            mode->Activate();
-        }
-    }
-    Session.Options.Scenario = scenario;
-    if (mode != NULL) {
-        mode->Slot_09();
-    }
-    mode->Slot_06();
-    mode->Slot_26();
-    WS_Destroy_Dialog(dialog, 1);
-    HWND net_dialog = WS_Find_Dialog(0xC2);
-    if (net_dialog == NULL) {
-        net_dialog = WS_Find_Dialog(0xC9);
-        if (net_dialog == NULL) {
-            net_dialog = WS_Find_Dialog(0xBC);
-            if (net_dialog == NULL) {
-                net_dialog = WS_Find_Dialog(0xBD);
-            }
-        }
-    }
-    Show_Game_Mode_Name(net_dialog, mode);
-    Show_Scenario_Description(net_dialog, Session.Options.Scenario);
-    mode->Slot_20();
-    return true;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Display names of the place holder nodes.
-static wchar_t const * OpenText;                // 0xa5a884
-static wchar_t const * ClosedText;              // 0xa5a888
-static wchar_t const * EasyAIText;              // 0xa5a88c
-static wchar_t const * MediumAIText;            // 0xa5a890
-static wchar_t const * HardAIText;              // 0xa5a894
-static wchar_t const * WaitingText;             // 0xa5a898
+wchar_t const * OpenText;                // 0xa5a884
+wchar_t const * ClosedText;              // 0xa5a888
+wchar_t const * EasyAIText;              // 0xa5a88c
+wchar_t const * MediumAIText;            // 0xa5a890
+wchar_t const * HardAIText;              // 0xa5a894
+wchar_t const * WaitingText;             // 0xa5a898
 
 // 0x5c25a0
 void Create_Slot_Nodes()
@@ -2617,210 +2617,4 @@ void Create_Slot_Nodes()
         wcscpy(WaitingNode->Name, WaitingText);
     }
 }
-
-// Map-selection dialog helpers adapted from the ra2-decomp contributors (GPL-3.0-or-later).
-struct MapTipRequest {
-    HWND Window;
-    int Item;
-    WideWstring Text;
-};
-static bool MapListBusy;
-static bool ModeWarningShown;
-void Fill_Game_Mode_List(HWND list, int mode_index); // 0x5b3cf0
-void Dialog_On_OD_4EC(HWND window); // 0x5e0a50
-namespace OwnerDraw { void Free_Control_Surface(unsigned window); } // 0x5f7040
-bool Save_Dialog_Values(HWND window); // 0x5de430
-namespace OwnerDraw { bool Play_Dialog_Move_In(HWND window); } // 0x5de620
-static inline MultiplayerGameMode * Get_Selected_Game_Mode(HWND window)
-{
-	int selected = SendDlgItemMessage(window, 1771, LB_GETCURSEL, 0, 0);
-	if (selected == -1) return(NULL);
-	return((MultiplayerGameMode *)SendDlgItemMessage(window, 1771, LB_GETITEMDATA, selected, 0));
-}
-
-static inline void Save_Scenario_Name(void)
-{
-	HWND list = MapDialog;
-	int sel = SendDlgItemMessage(MapDialog, IDC_MAP_LIST, LB_GETCURSEL, 0, 0);
-	if (sel != -1) {
-		MultiMission * title = (MultiMission *)SendDlgItemMessage(list, IDC_MAP_LIST, LB_GETITEMDATA, sel, 0);
-		if (title != NULL) {
-			wcscpy(MapDialogDescription, title->Description);
-			return;
-		}
-	}
-	MapDialogDescription[0] = 0;
-}
-
-static inline int Select_Scenario_By_Name(HWND window, wchar_t const * name)
-{
-	if (name == NULL) {
-		return(-1);
-	}
-	int found = 0;
-	int count = SendDlgItemMessage(window, IDC_MAP_LIST, LB_GETCOUNT, 0, 0);
-	for (int i = 0; i < count; i++) {
-		MultiMission * candidate = (MultiMission *)SendDlgItemMessage(window, IDC_MAP_LIST, LB_GETITEMDATA, i, 0);
-		if (wcscmp(candidate->Description, name) == 0) {
-			found = i;
-		}
-	}
-	SendDlgItemMessage(window, IDC_MAP_LIST, LB_SETCURSEL, found, 0);
-	SendDlgItemMessage(window, IDC_MAP_LIST, LB_SETTOPINDEX, found, 0);
-	return(found);
-}
-
-static inline void Select_Scenario_Index(HWND window, int index)
-{
-	if (index < Session.Scenarios.Count()) {
-		Select_Map_By_Data(window, (int)Session.Scenarios[index]);
-	}
-}
-
-static inline void Enable_Random_Scenario(HWND window, MultiplayerGameMode * mode)
-{
-	bool allowed = mode->Allows_Random();
-	HWND button = GetDlgItem(window, 0x583);
-	EnableWindow(button, allowed);
-}
-
-static inline void Populate_Scenario_List(HWND window, MultiplayerGameMode * mode)
-{
-	DynamicVectorClass<MultiMission const *> maps;
-	int count = Session.Scenarios.Count();
-	for (int i = 0; i < count; i++) {
-		MultiMission const * map = Session.Scenarios[i];
-		if (mode->Allows_Map(map)) {
-			maps.Add(map);
-		}
-	}
-	HWND list = GetDlgItem(window, IDC_MAP_LIST);
-	mode->Fill_Map_List(list, &maps, NULL);
-}
-
-
-static inline void Refresh_Selected_Map_Mode(HWND window, MultiplayerGameMode * mode)
-{
-	Populate_Scenario_List(window, mode);
-	Enable_Random_Scenario(window, mode);
-}
-
-/// <summary>
-/// Handles the messages for the multiplayer map selection dialog.
-/// This routine fills the map list, paints the preview of the highlighted map, and services
-/// the random map generator button.
-/// </summary>
-/// <returns>Returns with TRUE if the message was dealt with here, FALSE to leave it to the
-/// dialog manager.</returns>
-BOOL CALLBACK Map_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005C69E0, ra2-decomp's twin text (Yuri's Revenge 0x005E6920) in this tree's names
-{
-	switch (message) {
-		case WM_DRAWITEM:
-			Dialog_On_WM_DRAWITEM(lparam);
-		// Fall through: both messages have been handled.
-		case WM_ERASEBKGND:
-			return(TRUE);
-
-		case WM_PAINT:
-			Dialog_On_WM_PAINT(window); // RA2: the dialog is painted by the owner draw paint (0x005FEE70), not OwnerDraw::Draw_Dialog_Back
-			if (MultiplayerMapPreview) MultiplayerMapPreview->Blit_Preview(window);
-			Slide_Pending_Dialog(window); // RA2: a dialog waiting to slide in does so now (0x005E5F20)
-			ValidateRect(window, NULL);
-			break;
-
-		case WM_NCDESTROY:
-			OwnerDraw::Free_Control_Surface((unsigned)window);
-			break;
-
-		case WM_COMMAND:
-			switch (LOWORD(wparam)) {
-				case 0x5c0:
-					WS_Destroy_Dialog(window, 2);
-					break;
-				case 0x583: {
-					Save_Dialog_Values(window); // RA2: the dialog's values are saved before it is hidden (0x005E5FC0)
-					ShowWindow(window, SW_HIDE);
-					int scenario = Select_Random_Map();
-					if (scenario != -1) {
-						MultiplayerGameMode * mode = Get_Selected_Game_Mode(window);
-						if (mode) {
-							Populate_Scenario_List(window, mode);
-				}
-						Select_Scenario_Index(window, scenario);
-						Set_Scenario(scenario);
-						if (!MultiplayerMapPreview->Image) Update_Network_Dialog_Preview(window);
-						Session.Options.Scenario = MapDialogStartScenario;
-						Set_Scenario(MapDialogStartScenario);
-						bool accepted = Accept_Map_Selection(window);
-						Darken_Surface(NULL, true);
-						if (accepted) break;
-			}
-					OwnerDraw::Play_Dialog_Move_In(window);
-					ShowWindow(window, SW_SHOW);
-					break;
-		}
-				case 1733: // RA2: the accept button
-					Accept_Map_Selection(window);
-					break;
-				case 1771: // RA2: the game mode list
-					if (!MapListBusy && HIWORD(wparam) == LBN_SELCHANGE) {
-						MultiplayerGameMode * mode = Get_Selected_Game_Mode(window);
-						if (mode) {
-							WideWstring error;
-							if (mode->Check_Start(&error)) {
-								mode->Slot_04();
-								Refresh_Selected_Map_Mode(window, mode);
-								Select_Scenario_By_Name(window, MapDialogDescription);
-								Save_Scenario_Name();
-								ModeWarningShown = false;
-							} else {
-								if (!ModeWarningShown) {
-									Message_Box(error.get(), 0, NULL, false);
-									ModeWarningShown = true;
-						}
-								SendDlgItemMessage(window, 1771, LB_SETCURSEL, 0, 0);
-					}
-				}
-			}
-					break;
-		}
-			break;
-
-		case 0x4EC:
-			Dialog_On_OD_4EC(window);
-			break;
-
-		case 0x4E9: { // RA2: the tool tip of a mode in the list
-			MapTipRequest * request = (MapTipRequest *)lparam;
-			int id = GetDlgCtrlID(request->Window);
-			request->Text = (wchar_t const *)NULL;
-			if (id == 1771 && request->Item != -1) {
-				MultiplayerGameMode * mode = (MultiplayerGameMode *)SendDlgItemMessage(window, id, LB_GETITEMDATA, request->Item, 0);
-				if (mode) request->Text = mode->Tooltip.text();
-		}
-			return(TRUE);
-	}
-
-	case 0x497: {
-		MapListBusy = true;
-		MultiplayerGameMode * mode = MultiplayerGameMode::Get(Session.Options.GameMode);
-		if (!mode) mode = MultiplayerGameMode::Default_Game_Mode();
-		HWND list = GetDlgItem(window, 1771);
-		Fill_Game_Mode_List(list, mode->ID);
-		if (mode) {
-			Populate_Scenario_List(window, mode);
-		}
-		Enable_Random_Scenario(window, mode);
-		if (Session.Options.Scenario != -1) {
-			Select_Scenario_Index(window, Session.Options.Scenario);
-		}
-		MapDialogStartScenario = Session.Options.Scenario;
-		MapDialogScenario = -1;
-		MapListBusy = false;
-		break;
-	}
-	}
-	return(FALSE);
-}
-
 

@@ -33,11 +33,11 @@ class Object_A28E20 { public: unsigned char Storage[8]; }; // storage-only stub:
 class RGBClass { public: unsigned char Storage[4]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
 struct AudioController { public: unsigned char Storage[20]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
 struct Channel { public: unsigned char Storage[268]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
-struct GroundType { public: unsigned char Storage[40]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
+struct GroundType { public: unsigned char Storage[36]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size = the game GroundType (float Cost[SPEED_COUNT 8]; bool Build) = 36, also 12 x 36 = the retail spacing of Ground (linkdefs1)
 struct Server { public: unsigned char Storage[248]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
 struct User { public: unsigned char Storage[112]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
 struct WSDialogStruct { public: unsigned char Storage[8]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
-struct tagTEXTMETRICA { public: unsigned char Storage[76]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
+struct tagTEXTMETRICA { public: unsigned char Storage[56]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size = the Win32 TEXTMETRICA (11 LONG + 4 BYTE chars + 5 BYTE, padded) = 56; no definition here uses it (linkdefs1)
 class AudioIDXData { public: static AudioIDXData * Instance; }; // class statics only (the full class is in the game headers)
 class BitFont { public: static BitFont * Instance; }; // class statics only (the full class is in the game headers)
 class BitText { public: static BitText * Instance; }; // class statics only (the full class is in the game headers)
@@ -136,15 +136,15 @@ MixFileClass * Mix_81F83C; // level-2 1.001: retail 0x81f83c (.data), referenced
 MixFileClass * SideCMix; // level-2 1.001: retail 0x81f840 (.data), referenced 2
 MixFileClass * SideNCMix; // level-2 1.001: retail 0x81f844 (.data), referenced 2
 CCINIClass * RuleINI; // level-2 1.001: retail 0x821a10 (.data), referenced 9
-unsigned short NullWString[170]; // level-2 1.001: retail 0x82208c (.data), referenced 12
+unsigned short NullWString[2]; // level-2 1.001: retail 0x82208c (.data), referenced 12; size proven by the next separate retail object (TU_410A40 _ZeroRect at 0x822090, content-verified by claim 0x10a40): was 170 (linkdefs1)
 bool AircraftRearmWhenEmpty; // level-2 1.001: retail 0x824814 (.data), referenced 1
 bool AircraftRearmWhenHalf; // level-2 1.001: retail 0x824815 (.data), referenced 1
-char NullString[236]; // level-2 1.001: retail 0x8248a4 (.data), referenced 14
+char NullString[4]; // level-2 1.001: retail 0x8248a4 (.data), referenced 14; size proven by the next separate retail object (aitrig _ANGLE_90 at 0x8248a8, content-verified by claim 0x1c4a0): was 236 (linkdefs1)
 BitText * BitText::Instance; // level-2 1.001: retail 0x836d18 (.data), referenced 10
 // level-2 1.001: retail 0x836d30 is BitFont::Instance, defined in ra2 unnamed/BitText.cpp (datatwin1 moved it there: one object with the former file static Font)
 Cell EmptyCell; // level-2 1.001: retail 0x83705c (.data), referenced 1
 long LastPumpTime; // level-2 1.001: retail 0x839140 (.data), referenced 1
-GroundType Ground[12]; // level-2 1.001: retail 0x8391d0 (.data), referenced 7
+GroundType Ground[12]; // level-2 1.001: retail 0x8391d0 (.data), referenced 7; LAND_COUNT 12 (globals.h) x 36 ends at the next separate retail object (const.cpp _CELL_DIAG_TILT at 0x839380, claim 0x830e0): was 12 x 40 (linkdefs1)
 double CrateData[19]; // level-2 1.001: retail 0x8393b0 (.data), referenced 3
 bool CrateWater[19]; // level-2 1.001: retail 0x839448 (.data), referenced 3
 void * ExceptionReturnStack; // level-2 1.001: retail 0x84df44 (.data), referenced 1
@@ -192,7 +192,7 @@ int SelectedGame; // level-2 1.001: retail 0xa59a10 (.data), referenced 1
 // level-2 1.001: retail 0xa59a14 is ?JoinState@@3W4JoinStateType@@A, defined in m85 netdlg2.cpp (datatwin1 removed the twin NetState)
 // level-2 1.001: retail 0xa59a18 is ?Net2OptionsLocked@@3_NA, defined in m85 netdlg2.cpp (datatwin1 removed the twin OptionsLocked)
 bool Flag_A5A8BE; // level-2 1.001: retail 0xa5a8be (.data), referenced 3
-char DialString[76]; // level-2 1.001: retail 0xa5a8e0 (.data), referenced 1
+char DialString[36]; // level-2 1.001: retail 0xa5a8e0 (.data), referenced 1; size proven by the next separate retail object (NullDlg.CPP _CELL_NONE at 0xa5a904, claim 0x1c6560): was 76 (linkdefs1)
 SerialSettingsType * DialSettings; // level-2 1.001: retail 0xa5a92c (.data), referenced 1
 int White_Color; // level-2 1.001: retail 0xa5aeec (.data), referenced 1
 int Glow_Color; // level-2 1.001: retail 0xa5af30 (.data), referenced 1
@@ -300,7 +300,7 @@ long GameStartTime; // level-2 1.001: retail 0xb0fb10 (.data), referenced 2
 int g_NewShowAllChannels; // level-2 1.001: retail 0xb0fb1c (.data), referenced 1
 User g_OwnerUser; // level-2 1.001: retail 0xb0fb30 (.data), referenced 1
 int g_BirthYear; // level-2 1.001: retail 0xb0fbac (.data), referenced 1
-char PlayerNickname[24]; // level-2 1.001: retail 0xb0fbb0 (.data), referenced 3
+char PlayerNickname[16]; // level-2 1.001: retail 0xb0fbb0 (.data), referenced 3; size proven by the next separate retail object (TU_72F2B0 _Radians45 at 0xb0fbc0, claim 0x32f320): was 24 (linkdefs1)
 long g_BuddyRefreshTime; // level-2 1.001: retail 0xb0fbc8 (.data), referenced 1
 int g_Col_GamePrivate; // level-2 1.001: retail 0xb0fbcc (.data), referenced 1
 int g_Col_GameIcon; // level-2 1.001: retail 0xb0fbd0 (.data), referenced 1
@@ -322,7 +322,7 @@ long g_MatchStartTime; // level-2 1.001: retail 0xb0fd78 (.data), referenced 1
 int g_Col_GameName; // level-2 1.001: retail 0xb0fd7c (.data), referenced 1
 int g_LadderPort; // level-2 1.001: retail 0xb0fd80 (.data), referenced 1
 char g_OwnSquadName[41]; // level-2 1.001: retail 0xb0fd84 (.data), referenced 1
-unsigned short g_LastErrorMessage[264]; // level-2 1.001: retail 0xb0fdb0 (.data), referenced 1
+unsigned short g_LastErrorMessage[256]; // level-2 1.001: retail 0xb0fdb0 (.data), referenced 1; size proven by the next separate retail object (TU_72F2B0 _BRIDGE_LEPTON_HEIGHT at 0xb0ffb0, claim 0x32f420): was 264 (linkdefs1)
 int g_PingsReceived; // level-2 1.001: retail 0xb0ffc0 (.data), referenced 3
 int g_Col_Wins; // level-2 1.001: retail 0xb0ffc4 (.data), referenced 1
 char g_GameServerHost2[128]; // level-2 1.001: retail 0xb0ffc8 (.data), referenced 1

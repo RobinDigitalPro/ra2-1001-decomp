@@ -145,7 +145,7 @@ extern HWND MainWindow;                         // 0xb0de50
 namespace OwnerDraw { void WideToCharString(char * dest, wchar_t const * src, int length); }    // 0x6eed90 (see NullDlg.CPP)
 
 namespace OwnerDraw { bool WS_Save_Dialog_Values(HWND dialog); }   // 0x5de430 (m85 ownrdraw.h)
-int Map_Selection_Dialog(HWND parent);          // 0x5c09f0, 2 = cancelled (name provisional)
+int Scenario_Dialog(HWND parent);          // 0x5c09f0, 2 = cancelled (m85 netshare.cpp name; twins3)
 
 // Message box with an inline constructor that stores the caption (L" " at 0x7c1624); see NullDlg.CPP.
 class WWMessageBox {
@@ -469,7 +469,7 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
             }
             OwnerDraw::WS_Save_Dialog_Values(dialog);
             ShowWindow(dialog, SW_HIDE);
-            if (Map_Selection_Dialog(MainWindow) == 2) {
+            if (Scenario_Dialog(MainWindow) == 2) {
                 Session.Options.GameMode = old_mode;
                 Session.Options.Scenario = old_scenario;
                 Set_Scenario_Info_From_Index(old_scenario);

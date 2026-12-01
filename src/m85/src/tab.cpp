@@ -466,13 +466,13 @@ void TabClass::AI(KeyNumType &input, Point2D const & xy)	// RA2: a pressed comma
 	if (key >= (KN_BUTTON | BUTTON_COMMAND_FIRST) && key < (KN_BUTTON | (BUTTON_COMMAND_FIRST + BUTTON_COUNT))) {	// RA2: as above
 		int id = (key & ~KN_BUTTON) - BUTTON_COMMAND_FIRST;	// RA2: as above
 		if (id == AttackMoveCommand) {	// RA2: as above
-			Command_Attack_Move();	// RA2: as above
+			Attack_Move_Command();	// RA2: as above
 		} else if (id == BeaconCommand) {	// RA2: as above
 			Command_Beacon();	// RA2: as above
 		} else if (id == CheerCommand) {	// RA2: as above
 			Command_Cheer();	// RA2: as above
 		} else if (id == DeployCommand) {	// RA2: as above
-			Command_Deploy();	// RA2: as above
+			Deploy_Command();	// RA2: as above
 		} else if (id == GuardCommand) {	// RA2: as above
 			Guard_Command();	// RA2: as above
 		} else if (id == PlanningModeCommand) {	// RA2: as above
@@ -482,7 +482,7 @@ void TabClass::AI(KeyNumType &input, Point2D const & xy)	// RA2: a pressed comma
 				Planning_Mode_End(true);	// RA2: as above
 			}
 		} else if (id == StopCommand) {	// RA2: as above
-			Command_Stop();	// RA2: as above
+			Stop_Command();	// RA2: as above
 		} else if (Is_Team_Command(id)) {	// RA2: as above
 			int group = Team_Number(id);	// RA2: as above
 			if (Group_Count(group) == 0) {	// RA2: as above

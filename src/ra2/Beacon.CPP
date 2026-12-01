@@ -320,7 +320,7 @@ public:
     void Func_42DDD0();
     void Deactivate();
     void Set_Text(wchar_t const * text);
-    void Draw_Radar(Surface * surface, RectangleStruct window, bool forced);
+    void Draw_On_Radar(Surface * surface, RectangleStruct window, bool forced);   // 0x2de20, m85 beacon.cpp (twins3)
     bool Is_Visible() const;
 
     CoordStruct Coord;                          // +0x00
@@ -363,8 +363,8 @@ public:
 // ---- end of local declarations ----
 
 BeaconManagerClass BeaconManager;
-static ShapeFileStruct * BeaconShape;           // 0x836cd4
-static ShapeFileStruct * RadarBeaconShape;      // 0x836cd8
+extern ShapeSet const * BeaconArt;              // 0x836cd4; level-2 1.001: defined in m85 beacon.cpp ("Failed to load BeaconArt"; twins3, was the file static BeaconShape)
+extern ShapeSet const * RadarBeaconArt;         // 0x836cd8; level-2 1.001: defined in m85 beacon.cpp, read by its claimed Draw_On_Radar (twins3, was RadarBeaconShape)
 
 BeaconClass::BeaconClass() :
     Coord(COORD_NONE)
@@ -380,7 +380,7 @@ void BeaconClass::Draw(Surface * surface, RectangleStruct window)
     Point2D pixel;
     if (TacticalMap->Coord_To_Pixel(Coord, pixel)) {
         int half = BeaconManager.BeaconFrames / 2;
-        Draw_Shape(*surface, *scheme->Convert, (ShapeSet const *)BeaconShape, Frame % half + (IsSelected ? half : 0),
+        Draw_Shape(*surface, *scheme->Convert, BeaconArt, Frame % half + (IsSelected ? half : 0),
             pixel, window, ShapeFlags_Type(0x600), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0));
         if (wcslen(Text) != 0) {
             wchar_t text[128];
@@ -460,26 +460,26 @@ void BeaconClass::Set_Text(wchar_t const * text)
     }
 }
 
-void BeaconClass::Draw_Radar(Surface * surface, RectangleStruct window, bool forced)
-{
-    int frame = Frame % BeaconManager.BlinkRate;
-    if (frame < BeaconManager.RadarFrames + 1 || forced) {
-        Point2D pixel = Map.Coord_To_Radar_Pixel(Coord, true);
-        if (frame < BeaconManager.RadarFrames && !forced) {
-            Draw_Shape(*surface, *ColorSchemes[Houses[Owner]->ColorSchemeIndex]->Convert, (ShapeSet const *)RadarBeaconShape, frame,
-                pixel, window, ShapeFlags_Type(0x600), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0));
-        }
-        int width = BeaconManager.RadarWidth;
-        int height = BeaconManager.RadarHeight;
-        RectangleStruct area(pixel.X - width / 2, pixel.Y - height / 2, width, height);
-        Map.RadarDirty = Intersect(Union(Map.RadarDirty, RectangleStruct(Map.RadarRect.X + area.X, Map.RadarRect.Y + area.Y, width, height)), Map.RadarRect, NULL, NULL);
-        for (int yy = area.Y; yy < area.Y + area.Height; yy++) {
-            for (int xx = area.X; xx < area.X + area.Width; xx++) {
-                Map.Radar_Pixel(Point2D(xx, yy));
-            }
-        }
-    }
-}
+// level-2 1.001: BeaconClass::Draw_On_Radar (0x2de20) is defined and claimed in src/m85/src/beacon.cpp; this twin (Draw_Radar) was removed and the calls use the claimed name (twins3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool BeaconClass::Is_Visible() const
 {
@@ -519,27 +519,27 @@ void BeaconManagerClass::Clear_Slots()
 void BeaconManagerClass::Load_Art()
 {
     RawFileClass file("PBEACON.SHP");
-    BeaconShape = (ShapeFileStruct *)Load_Alloc_Data(file);
-    if (BeaconShape == NULL) {
-        BeaconShape = (ShapeFileStruct *)MFCD_Retrieve("PBEACON.SHP");
+    BeaconArt = (ShapeSet const *)Load_Alloc_Data(file);
+    if (BeaconArt == NULL) {
+        BeaconArt = (ShapeSet const *)MFCD_Retrieve("PBEACON.SHP");
     }
-    if (BeaconShape != NULL) {
-        BeaconWidth = BeaconShape->Width;
-        BeaconHeight = BeaconShape->Height;
-        BeaconFrames = BeaconShape->Count;
+    if (BeaconArt != NULL) {
+        BeaconWidth = ((ShapeFileStruct const *)BeaconArt)->Width;
+        BeaconHeight = ((ShapeFileStruct const *)BeaconArt)->Height;
+        BeaconFrames = ((ShapeFileStruct const *)BeaconArt)->Count;
     } else {
         DebugString("Failed to load BeaconArt");
     }
 
     RawFileClass radarfile("RDRBEACN.SHP");
-    RadarBeaconShape = (ShapeFileStruct *)Load_Alloc_Data(radarfile);
-    if (RadarBeaconShape == NULL) {
-        RadarBeaconShape = (ShapeFileStruct *)MFCD_Retrieve("RDRBEACN.SHP");
+    RadarBeaconArt = (ShapeSet const *)Load_Alloc_Data(radarfile);
+    if (RadarBeaconArt == NULL) {
+        RadarBeaconArt = (ShapeSet const *)MFCD_Retrieve("RDRBEACN.SHP");
     }
-    if (RadarBeaconShape != NULL) {
-        RadarWidth = RadarBeaconShape->Width;
-        RadarHeight = RadarBeaconShape->Height;
-        RadarFrames = RadarBeaconShape->Count;
+    if (RadarBeaconArt != NULL) {
+        RadarWidth = ((ShapeFileStruct const *)RadarBeaconArt)->Width;
+        RadarHeight = ((ShapeFileStruct const *)RadarBeaconArt)->Height;
+        RadarFrames = ((ShapeFileStruct const *)RadarBeaconArt)->Count;
         BlinkRate = RadarFrames * 4;
     } else {
         DebugString("Failed to load RadarBeaconArt");
@@ -714,7 +714,7 @@ void BeaconManagerClass::Delete(int owner, int slot)
                 return;
             }
             if (beacon->Is_Visible()) {
-                beacon->Draw_Radar(Map.RadarSurface, Map.RadarSurface->Get_Rect(), true);
+                beacon->Draw_On_Radar(Map.RadarSurface, Map.RadarSurface->Get_Rect(), true);
             }
             delete beacon;
             for (int index = 0; index < 3; index++) {
@@ -789,7 +789,7 @@ void BeaconManagerClass::Draw_Radar(Surface * surface, RectangleStruct window)
             for (int index = 0; index < 3; index++) {
                 BeaconClass * beacon = Beacons[house][index];
                 if (beacon != NULL && beacon->Is_Visible()) {
-                    beacon->Draw_Radar(surface, window, false);
+                    beacon->Draw_On_Radar(surface, window, false);
                 }
             }
         }

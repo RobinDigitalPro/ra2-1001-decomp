@@ -166,14 +166,14 @@ void Planning_Set_Sink(INoticeSink * sink); // RA2: 0x613E00 (the planning mode'
 /*
 **	RA2: the commands of the bar's buttons (the module of the user interface commands, D:\Ra2\UICmnds.cpp).
 */
-void __cdecl Command_Attack_Move(void); // RA2: 0x6F6570; refused with nothing selected or a selected object that cannot
+void Attack_Move_Command(void); // RA2: 0x6F6570; 1.001 0x6EB3D0, fastcall (claimed in src/ra2/UICmnds.cpp; twins3, was __cdecl Command_Attack_Move); refused with nothing selected or a selected object that cannot
 void __cdecl Command_Beacon(void); // RA2: 0x6F64B0
 void __cdecl Command_Cheer(void); // RA2: 0x6F5C50; queues a cheer event once MaximumCheerRate frames have passed
-void __cdecl Command_Deploy(void); // RA2: 0x6F5940
+void Deploy_Command(void); // RA2: 0x6F5940; 1.001 0x6EA930, fastcall (claimed in src/ra2/UICmnds.cpp; twins3, was __cdecl Command_Deploy)
 void Guard_Command(void); // RA2: 0x6F5B10
 void Planning_Mode_Begin(bool sound); // RA2: 0x6F64D0
 void Planning_Mode_End(bool sound); // RA2: 0x6F64F0
-void __cdecl Command_Stop(void); // RA2: 0x6F5BC0
+void Stop_Command(void); // RA2: 0x6F5BC0; 1.001 0x6EABB0, fastcall (claimed in src/ra2/UICmnds.cpp; twins3, was __cdecl Command_Stop)
 void Type_Select_Command(void); // RA2: 0x6F7360; 1.001 0x6EC1B0, fastcall (claimed in src/ra2/UICmnds.cpp, meastes Command_Type_Select)
 int Group_Count(int group); // RA2: 0x6F5870; the player's technos in a team
 void Create_Team_Command(int group); // RA2: 0x6F5D90; the selection becomes the team

@@ -121,6 +121,7 @@ void __fastcall Enable_Player_Combos(HWND dialog, bool value); // RA2: 0x005CD03
 void __fastcall Fill_Options_Dialog(HWND dialog, int initial); // RA2: 0x005C3550
 bool __fastcall Is_Lobby_Name(Wstring const & name); // RA2: 0x005CD2F0, one of the seven fixed lobby entry names
 extern wchar_t const * LobbyEntryTexts[7]; // RA2: 0x00A72D0C, the names of the fixed lobby entries
+extern wchar_t const * OpenText, * ClosedText, * EasyAIText, * MediumAIText, * HardAIText, * WaitingText; // level-2 1.001: 0xa5a884..0xa5a898, defined in src/ra2/netshare.cpp (twins3)
 extern int LobbyObserverSlot; // RA2: 0x007E6D90, the slot of the observer, -1 at first
 Wstring __fastcall Wstring_FromWide(WideWstring const & text); // RA2: 0x00771450, keeps the 7 bit characters
 void __fastcall Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0, as msgbox.cpp
@@ -179,7 +180,7 @@ char SerialNumber[23]; // RA2: 0x00A71BC4
 */
 static int Request_To_Join(int join_index); // level-2 1.001: no observer flag; inlined into Net_Join_Dialog
 void Unjoin_Game(int game_index); // RA2: as above
-static void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init = 0);
+void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init = 0); // level-2 1.001: 0x1bae80, defined in src/ra2/netdlg2.cpp
 void Get_Join_Responses(void); // RA2: 0x005C08A0
 void Send_Chat_Message(HWND dialog, int color, int recipients); // RA2: as above
 
@@ -1381,12 +1382,12 @@ static int Request_To_Join(int join_index) // level-2 1.001: no observer flag
 		VocClass::PlayGlobal(Rule->SystemError, 1.0f, 0x2000, NULL); // level-2 1.001: VocClass::VocClass:: compiled to no call
 		return(0);
 	}
-	if (strcmp(Session.Handle, Wide_To_Narrow(LobbyEntryTexts[0])) == 0 // RA2: as above
-		|| strcmp(Session.Handle, Wide_To_Narrow(LobbyEntryTexts[1])) == 0 // RA2: as above
-		|| strcmp(Session.Handle, Wide_To_Narrow(LobbyEntryTexts[2])) == 0 // RA2: as above
-		|| strcmp(Session.Handle, Wide_To_Narrow(LobbyEntryTexts[3])) == 0 // RA2: as above
-		|| strcmp(Session.Handle, Wide_To_Narrow(LobbyEntryTexts[4])) == 0 // RA2: as above
-		|| strcmp(Session.Handle, Wide_To_Narrow(LobbyEntryTexts[5])) == 0 // level-2 1.001: six fixed entries
+	if (strcmp(Session.Handle, Wide_To_Narrow(OpenText)) == 0 // RA2: as above
+		|| strcmp(Session.Handle, Wide_To_Narrow(ClosedText)) == 0 // RA2: as above
+		|| strcmp(Session.Handle, Wide_To_Narrow(EasyAIText)) == 0 // RA2: as above
+		|| strcmp(Session.Handle, Wide_To_Narrow(MediumAIText)) == 0 // RA2: as above
+		|| strcmp(Session.Handle, Wide_To_Narrow(HardAIText)) == 0 // RA2: as above
+		|| strcmp(Session.Handle, Wide_To_Narrow(WaitingText)) == 0 // level-2 1.001: six fixed entries
 		|| Is_Lobby_Name(Session.Handle)) { // RA2: as above
 		Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("ERROR:NameIsReservedWord", NULL, "C:\\RA2\\netdlg2.cpp", 3206)); // RA2: as above
 		VocClass::PlayGlobal(Rule->SystemError, 1.0f, 0x2000, NULL); // level-2 1.001: VocClass::VocClass:: compiled to no call
@@ -1441,59 +1442,59 @@ static int Request_To_Join(int join_index) // level-2 1.001: no observer flag
 
 
 
-/***********************************************************************************************
- * Send_Join_Queries -- sends queries for the Join Dialog                                      *
- *=============================================================================================*/
-static void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init)
-{
-	static CDTimerClass<SystemTimerClass> gametimer; // RA2: as above
-	static CDTimerClass<SystemTimerClass> playertimer; // RA2: as above
-	static CDTimerClass<SystemTimerClass> chattimer; // RA2: as above
-	GlobalPacketType packet;
+// level-2 1.001: Send_Join_Queries (0x1bae80) is defined and claimed in src/ra2/netdlg2.cpp; this 1.006 twin body (NET_CHAT_ANNOUNCE form) was removed (one definition, twins3).
 
-	if (init) {
-		gametimer = 120; // RA2: as above
-		playertimer = 35; // RA2: as above
-		chattimer = 83; // RA2: as above
-	}
 
-	if (!gametimer || gamenow) { // RA2: as above
-		gametimer = 120; // RA2: as above
-		if (WS_Top_Window_ID() != 0xBC || gamenow) { // RA2: as above
-			memset(&packet, 0, sizeof(packet)); // RA2: as above
-			packet.Command = NET_QUERY_GAME;
-			strcpy(packet.Name, Session.Handle);
-			Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL); // RA2: as above
-			if (Session.IsBridge) {
-				Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.BridgeNet);
-			}
-		}
-	}
 
-	if ((CurGame > 0 && CurGame < Session.Games.Count() && !playertimer) || playernow) { // RA2: as above
-		playertimer = 35; // RA2: as above
-		memset(&packet, 0, sizeof(packet)); // RA2: as above
-		packet.Command = NET_QUERY_PLAYER;
-		strcpy(packet.Name, Wide_To_Narrow(Session.Games[CurGame]->Name)); // RA2: as above
-		Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL); // RA2: as above
-		if (Session.IsBridge) {
-			Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.BridgeNet);
-		}
-	}
 
-	if ((!chattimer && JoinState < JOIN_CONFIRMED) || chatnow) { // RA2: as above
-		chattimer = 83; // RA2: as above
-		memset(&packet, 0, sizeof(packet)); // RA2: as above
-		packet.Command = NET_CHAT_ANNOUNCE;
-		strcpy(packet.Name, Session.Handle);
-		packet.Chat.ID = Session.UniqueID;
-		packet.Chat.Color = Session.PrefColor; // RA2: as above
-		Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL); // RA2: as above
-		if (Session.IsBridge) {
-			Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.BridgeNet);
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // level-2 1.001: defined in src/ra2/netdlg2.cpp (one definition per function)

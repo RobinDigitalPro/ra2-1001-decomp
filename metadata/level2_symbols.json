@@ -5346,18 +5346,6 @@
   "note": "global BeaconManagerClass object (0x80 bytes), defined in this TU",
   "source": "Beacon.claims.json"
  },
- "_BeaconShape": {
-  "address": "0x836cd4",
-  "evidence": "data",
-  "note": "file static ShapeFileStruct* (PBEACON.SHP), defined here",
-  "source": "Beacon.claims.json"
- },
- "_RadarBeaconShape": {
-  "address": "0x836cd8",
-  "evidence": "data",
-  "note": "file static ShapeFileStruct* (RDRBEACN.SHP), defined here",
-  "source": "Beacon.claims.json"
- },
  "?ColorSchemes@@3V?$DynamicVectorClass@PAVColorScheme@@@@A": {
   "address": "0xa9ea00",
   "evidence": "data",
@@ -5703,12 +5691,6 @@
  },
  "?Is_Scenario_Allowed@MultiplayerGameMode@@QAE_NPAVMultiMission@@@Z": {
   "address": "0x5b3f30",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?Map_Selection_Dialog@@YIHPAUHWND__@@@Z": {
-  "address": "0x5c09f0",
   "evidence": "function_start",
   "note": "",
   "source": "Skirmish.claims.json"
@@ -7928,12 +7910,6 @@
   "note": "pointer to \"MultiplayerDialogSettings\" (.rdata)",
   "source": "Multiplayer.claims.json"
  },
- "?modes@?1??Game_Modes@MultiplayerGameMode@@SIAAV?$DynamicVectorClass@PAVMultiplayerGameMode@@@@XZ@4V3@A": {
-  "address": "0xa59620",
-  "evidence": "data",
-  "note": "game-mode registry (local static)",
-  "source": "Multiplayer.claims.json"
- },
  "?Random_Country@SessionClass@@QAEHXZ": {
   "address": "0x668bb0",
   "evidence": "aligned_start",
@@ -8606,66 +8582,6 @@
   "note": "",
   "source": "netshare.claims.json"
  },
- "_MapDialog": {
-  "address": "0xa5a460",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_MapDialogScenario": {
-  "address": "0xa5a450",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_MapDialogStartScenario": {
-  "address": "0xa5a7f8",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_MapDialogDescription": {
-  "address": "0xa5a5e8",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_OpenNode": {
-  "address": "0xa5a89c",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_ClosedNode": {
-  "address": "0xa5a8a0",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_EasyAINode": {
-  "address": "0xa5a8a4",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_MediumAINode": {
-  "address": "0xa5a8a8",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_HardAINode": {
-  "address": "0xa5a8ac",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_WaitingNode": {
-  "address": "0xa5a8b0",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
  "_LobbyWide2": {
   "address": "0xa5a464",
   "evidence": "data",
@@ -8729,42 +8645,6 @@
  "?Host_Func_5B7610@@YI_NH@Z": {
   "address": "0x5b7610",
   "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_OpenText": {
-  "address": "0xa5a884",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_ClosedText": {
-  "address": "0xa5a888",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_EasyAIText": {
-  "address": "0xa5a88c",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_MediumAIText": {
-  "address": "0xa5a890",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_HardAIText": {
-  "address": "0xa5a894",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_WaitingText": {
-  "address": "0xa5a898",
-  "evidence": "data",
   "note": "",
   "source": "netshare.claims.json"
  },
@@ -13695,16 +13575,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Cursor_Start_Frame_76@@YIHXZ": {
-  "address": "0x6eb5c0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Cursor_Start_Frame_77@@YIHXZ": {
-  "address": "0x6eb5b0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?MouseShapes@MouseClass@@2PBVShapeSet@@B": {
   "address": "0xa58b7c",
   "evidence": "data",
@@ -16890,12 +16760,6 @@
   "note": "claimed in src/ra2/GDlgSupp.cpp as ?Player_Flag_ID@@YIHH@Z",
   "source": "m85fix_radar.claims.json"
  },
- "?Send_Ally_Event@@YIXK@Z": {
-  "address": "0x6eb140",
-  "evidence": "function_start",
-  "note": "claimed in src/ra2/UICmnds.cpp as ?Request_Alliance@@YIXH@Z",
-  "source": "m85fix_radar.claims.json"
- },
  "?DiplomacyChatFlags@@3PA_NA": {
   "address": "0xa27446",
   "evidence": "data",
@@ -17051,12 +16915,6 @@
   "address": "0x83ab78",
   "evidence": "data",
   "note": "Help_Text's static wchar_t[100] cursor-cheat buffer; swprintf target and return value at 0x9e3f2/0x9e404",
-  "source": "m85fix_display.claims.json"
- },
- "?Clear_Attack_Move_Flag@@YAXXZ": {
-  "address": "0x6eb5d0",
-  "evidence": "function_start",
-  "note": "called at the end of Mouse_Left_Release; the same address is claimed as ?Attack_Move_Cancel@@YIXXZ by src/ra2/UICmnds.cpp (name/convention alias for the integrator)",
   "source": "m85fix_display.claims.json"
  },
  "?Is_Planning_Selection_Valid@@YI_NXZ": {
@@ -19751,12 +19609,6 @@
   "note": "callee of Display_Progress (0x617cef, 0x617d3f); the function itself is still a near miss in this TU (inline cut decisions, see open)",
   "source": "w46_progress.claims.json"
  },
- "?Command_Attack_Move@@YAXXZ": {
-  "address": "0x6eb3d0",
-  "evidence": "function_start",
-  "note": "same function as UICmnds.cpp ?Attack_Move_Command@@YIXXZ (void(void): cdecl/fastcall call sites identical)",
-  "source": "w51_tab.claims.json"
- },
  "?Command_Beacon@@YAXXZ": {
   "address": "0x6eb320",
   "evidence": "function_start",
@@ -19767,12 +19619,6 @@
   "address": "0x6eac40",
   "evidence": "function_start",
   "note": "same function as UICmnds.cpp ?All_To_Cheer_Command@@YIXXZ",
-  "source": "w51_tab.claims.json"
- },
- "?Command_Deploy@@YAXXZ": {
-  "address": "0x6ea930",
-  "evidence": "function_start",
-  "note": "same function as UICmnds.cpp ?Deploy_Command@@YIXXZ",
   "source": "w51_tab.claims.json"
  },
  "?Command_Guard@@YIXXZ": {
@@ -19791,12 +19637,6 @@
   "address": "0x6eb350",
   "evidence": "function_start",
   "note": "same function as UICmnds.cpp ?Planning_Mode_End@@YIX_N@Z",
-  "source": "w51_tab.claims.json"
- },
- "?Command_Stop@@YAXXZ": {
-  "address": "0x6eabb0",
-  "evidence": "function_start",
-  "note": "same function as UICmnds.cpp ?Stop_Command@@YIXXZ",
   "source": "w51_tab.claims.json"
  },
  "?Group_Count@@YIHH@Z": {
@@ -22099,11 +21939,6 @@
   "note": "provisional name (link2 2026-11-30: name of ?As_Int@CharStringClass@@QBEHXZ)",
   "source": "Multiplayer.claims.json"
  },
- "?Read_Game_Modes@MultiplayerGameMode@@SIXABVWstring@@ABVInitializerBase@1@@Z": {
-  "address": "0x5b4d20",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check (link2 2026-11-30: name of ?Read_Game_Modes@MultiplayerGameMode@@SIXABVCharStringClass@@ABVInitializerBase@1@@Z)"
- },
  "?List_Get_Text@@YIXPAUHWND__@@HAAVWideWstring@@@Z": {
   "address": "0x5f8bb0",
   "evidence": "function_start",
@@ -23700,11 +23535,6 @@
   "note": "data4: static key renamed with GAMECONST.H (EmptyCell/EmptyCoord -> CELL_NONE/COORD_NONE); add only if the checker binds static names; ",
   "source": "NullMgr.claims.json"
  },
- "?Draw_Radar@BeaconClass@@QAEXPAVSurface@@V?$TRect@H@@_N@Z": {
-  "address": "0x42de20",
-  "evidence": "aligned_start",
-  "note": "link5 struct type unification: same target as ?Draw_Radar@BeaconClass@@QAEXPAVSurface@@URectangleStruct@@_N@Z; BeaconClass::Draw_Radar (bytes still open)"
- },
  "?Coord_To_Pixel@Tactical@@QAE_NABUCoordStruct@@AAVPoint2D@@@Z": {
   "address": "0x698010",
   "evidence": "function_start",
@@ -24458,12 +24288,6 @@
   "source": "merge1",
   "note": "merge1: old name of the claim moved to src/m85/src/wdtsel.cpp as ?Play_SFX@Selection@WorldDominationTour@@QAEXABVWstring@@@Z"
  },
- "?$S40@?1??Game_Modes@MultiplayerGameMode@@SIAAV?$DynamicVectorClass@PAVMultiplayerGameMode@@@@XZ@4EA": {
-  "address": "0xa59638",
-  "evidence": "data",
-  "note": "its guard byte (renumbered: merge3 batch 8 RECT_NONE initializer added before it)",
-  "source": "Multiplayer.claims.json"
- },
  "?Reconnect_Null_Modem@@YI_NXZ": {
   "address": "0x5c7460",
   "evidence": "function_start",
@@ -24932,5 +24756,150 @@
   "address": "0x5a4f30",
   "evidence": "aligned_start",
   "note": "mpmath1 2026-12-01: MPMATH merge, mpmath.h decoration (digit = unsigned int) of the claimed TU_5A4120 function at this address; replaces ?XMP_Signed_Mult@@YIHPAKPBK1H@Z; evidence aligned_start (Claude 2026-12-01: not in either function map, so function_start left pk.cpp Generate 0x206a10 unverified)"
+ },
+ "?OpenNode@@3PAUNodeNameType@@A": {
+  "address": "0xa5a89c",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[0])"
+ },
+ "?ClosedNode@@3PAUNodeNameType@@A": {
+  "address": "0xa5a8a0",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[1])"
+ },
+ "?EasyAINode@@3PAUNodeNameType@@A": {
+  "address": "0xa5a8a4",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[2])"
+ },
+ "?MediumAINode@@3PAUNodeNameType@@A": {
+  "address": "0xa5a8a8",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[3])"
+ },
+ "?HardAINode@@3PAUNodeNameType@@A": {
+  "address": "0xa5a8ac",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[4])"
+ },
+ "?WaitingNode@@3PAUNodeNameType@@A": {
+  "address": "0xa5a8b0",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[5])"
+ },
+ "?OpenText@@3PBGB": {
+  "address": "0xa5a884",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[0])"
+ },
+ "?ClosedText@@3PBGB": {
+  "address": "0xa5a888",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[1])"
+ },
+ "?EasyAIText@@3PBGB": {
+  "address": "0xa5a88c",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[2])"
+ },
+ "?MediumAIText@@3PBGB": {
+  "address": "0xa5a890",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[3])"
+ },
+ "?HardAIText@@3PBGB": {
+  "address": "0xa5a894",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[4])"
+ },
+ "?WaitingText@@3PBGB": {
+  "address": "0xa5a898",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[5])"
+ },
+ "?BeaconArt@@3PBVShapeSet@@B": {
+  "address": "0x836cd4",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: PBEACON.SHP, the beacon marker shape (m85 beacon.cpp defines it; ra2 Beacon.CPP Load_Art writes it and Draw reads it; 1.001 string 'Failed to load BeaconArt'); replaces the file static BeaconShape"
+ },
+ "?RadarBeaconArt@@3PBVShapeSet@@B": {
+  "address": "0x836cd8",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: RDRBEACN.SHP, the radar beacon shape (m85 beacon.cpp defines it and its claimed Draw_On_Radar reads it; ra2 Beacon.CPP Load_Art writes it; 1.001 string 'Failed to load RadarBeaconArt'); replaces the file static RadarBeaconShape"
+ },
+ "?Attack_Move_Mouse@@YIHXZ": {
+  "address": "0x6eb5b0",
+  "evidence": "function_start",
+  "note": "twins3 2026-12-01: int Attack_Move_Mouse() (0x2eb5b0), the start frame of cursor 0x4D; m85 planmgr.cpp uses the value (was void; m85 twin Cursor_Start_Frame_77)"
+ },
+ "?Attack_Move_Mouse_Small@@YIHXZ": {
+  "address": "0x6eb5c0",
+  "evidence": "function_start",
+  "note": "twins3 2026-12-01: int Attack_Move_Mouse_Small() (0x2eb5c0), the start frame of cursor 0x4C; m85 planmgr.cpp uses the value (was void; m85 twin Cursor_Start_Frame_76)"
+ },
+ "_ScenarioPick": {
+  "address": "0xa5a460",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the map-selection dialog handle (m85 netshare.cpp file static, the one copy: Scenario_Dialog writes it, Scenario_Select_Callback / Scenario_DlgProc / Accept_Map_Selection read it); replaces the ra2 twin key _MapDialog"
+ },
+ "_LastPreviewedScenario": {
+  "address": "0xa5a450",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: m85 netshare.cpp file static (the scenario the preview shows); replaces the ra2 twin key _MapDialogScenario"
+ },
+ "_PickedScenarioDescription": {
+  "address": "0xa5a5e8",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: m85 netshare.cpp file static (description of the highlighted map); replaces the ra2 twin key _MapDialogDescription"
+ },
+ "_OriginalScenario": {
+  "address": "0xa5a7f8",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: m85 netshare.cpp file static (the scenario when the dialog opened); replaces the ra2 twin key _MapDialogStartScenario"
+ },
+ "_?modes@?1??Game_Modes@@YIAAV?$DynamicVectorClass@PAVMultiplayerGameMode@@@@XZ@4V2@A": {
+  "address": "0xa59620",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: the one game-mode registry: static of the free out-of-line Game_Modes() in src/ra2/Multiplayer.cpp (replaces the class-static inline copy and the m85 copy)"
+ },
+ "_?$S40@?1??Game_Modes@@YIAAV?$DynamicVectorClass@PAVMultiplayerGameMode@@@@XZ@4EA": {
+  "address": "0xa59638",
+  "evidence": "data",
+  "note": "twins3 2026-12-01: its guard byte (one guard for every user after the Game_Modes unification)"
+ },
+ "?Attack_Move_Cancel@@YIXXZ": {
+  "address": "0x6eb5d0",
+  "evidence": "function_start",
+  "note": "twins3 2026-12-01: claimed 0x2eb5d0 (src/ra2/UICmnds.cpp); m85 display.cpp calls it (was __cdecl Clear_Attack_Move_Flag)"
+ },
+ "?Attack_Move_Command@@YIXXZ": {
+  "address": "0x6eb3d0",
+  "evidence": "function_start",
+  "note": "twins3 2026-12-01: claimed 0x2eb3d0; m85 tab.h / tab.cpp call it (was __cdecl Command_Attack_Move)"
+ },
+ "?Deploy_Command@@YIXXZ": {
+  "address": "0x6ea930",
+  "evidence": "function_start",
+  "note": "twins3 2026-12-01: claimed 0x2ea930; m85 tab.h / tab.cpp call it (was __cdecl Command_Deploy)"
+ },
+ "?Stop_Command@@YIXXZ": {
+  "address": "0x6eabb0",
+  "evidence": "function_start",
+  "note": "twins3 2026-12-01: claimed 0x2eabb0; m85 tab.h / tab.cpp call it (was __cdecl Command_Stop)"
+ },
+ "?Request_Alliance@@YIXH@Z": {
+  "address": "0x6eb140",
+  "evidence": "function_start",
+  "note": "twins3 2026-12-01: claimed 0x2eb140; m85 radar.cpp calls it (was Send_Ally_Event(unsigned long))"
+ },
+ "?Draw_On_Radar@BeaconClass@@QAEXPAVSurface@@V?$TRect@H@@_N@Z": {
+  "address": "0x42de20",
+  "evidence": "function_start",
+  "note": "twins3 2026-12-01: claimed 0x2de20 (src/m85/src/beacon.cpp); ra2 Beacon.CPP calls it (its twin Draw_Radar removed)"
+ },
+ "?Read_Game_Modes@@YIXABVWstring@@AAVInitializerBase@MultiplayerGameMode@@@Z": {
+  "address": "0x5b4d20",
+  "evidence": "function_start",
+  "note": "twins3 2026-12-01: claimed 0x1b4d20, now in src/ra2/Multiplayer.cpp (free function; Init_Game_Modes calls it)"
  }
 }

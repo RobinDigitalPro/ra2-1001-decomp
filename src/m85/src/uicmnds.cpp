@@ -145,57 +145,57 @@ int Message_Delay(void) // RA2: 0x006F5930; no caller in the executable, Show_Pl
 	return 240; // RA2: as above
 }
 
-/// <summary>
-/// Deploys the selected objects that can deploy, or has an occupied building let its occupants out.
-/// </summary>
-void __cdecl Command_Deploy(void) // RA2: 0x006F5940
-{
-	bool deployed = false; // RA2: the first selected object is a building with occupants: it lets them out (the deploy event) and nothing else happens
-	if (CurrentObject.Count() <= 0) { // RA2: as above
-		return; // RA2: as above
-	}
-	if (CurrentObject[0] != NULL) { // RA2: as above
-		BuildingClass * building = (BuildingClass *)CurrentObject[0]; // RA2: as above
-		if (building != NULL && building->Fetch_RTTI() == RTTI_BUILDING && building->GetOccupantCount() > 0 && building->House->Is_Player_Control()) { // RA2: as above
-			ObjectClass * object = CurrentObject[0]; // RA2: as above
-			if (object != NULL && (object->AbstractFlags & 1) && ((TechnoClass *)object)->ClickedEvent(EventClass::DEPLOY)) { // RA2: as above
-				VocClass::PlayGlobal(Rule->DeploySound, 1.0f, 0x2000); // RA2: as above
-			}
-			return; // RA2: as above
-		}
-	}
-	int count = CurrentObject.Count(); // RA2: as above
-	bool undeployed = false; // RA2: as above
-	int index = 0; // RA2: as above
-	bool deploying = false; // RA2: as above
-	for (; index < count; index++) { // RA2: as above
-		ObjectClass * object = CurrentObject[index]; // RA2: as above
-		if (object != NULL && object->Fetch_RTTI() == RTTI_INFANTRY && ((InfantryClass *)object)->Is_Deployer()) { // RA2: as above
-			if (((InfantryClass *)object)->Is_Deploying()) { // RA2: as above
-				deploying = true; // RA2: as above
-			} else {
-				undeployed = true; // RA2: as above
-			}
-			if (deploying && undeployed) { // RA2: as above
-				break; // RA2: as above
-			}
-		}
-	}
-	for (index = 0; index < count; index++) { // RA2: as above
-		ObjectClass * object = CurrentObject[index]; // RA2: as above
-		if (object != NULL && (object->Can_Player_Move() || object->Can_Player_Fire()) && (object->AbstractFlags & 1) && ((TechnoClass *)object)->Can_Attack_Now() && ((TechnoClass *)object)->Can_Deploy_Now()) { // RA2: as above
-			if (object->Fetch_RTTI() == RTTI_INFANTRY && ((InfantryClass *)object)->Is_Deployer() && deploying && undeployed && ((InfantryClass *)object)->Is_Deploying()) { // RA2: as above
-				continue; // RA2: as above
-			}
-			if (((TechnoClass *)object)->ClickedEvent(EventClass::DEPLOY)) { // RA2: as above
-				deployed = true; // RA2: as above
-			}
-		}
-	}
-	if (deployed) { // RA2: as above
-		VocClass::PlayGlobal(Rule->DeploySound, 1.0f, 0x2000); // RA2: as above
-	}
-}
+// level-2 1.001: Deploy_Command (0x2ea930) is defined and claimed in src/ra2/UICmnds.cpp; this 1.006 twin (Command_Deploy) was removed and its callers use the claimed name (twins3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Orders the selected objects to guard the area they stand in.
@@ -224,28 +224,28 @@ void __cdecl Command_Deploy(void) // RA2: 0x006F5940
 
 
 
-/// <summary>
-/// Orders the selected objects to stop.
-/// </summary>
-void __cdecl Command_Stop(void) // RA2: 0x006F5BC0
-{
-	if (CurrentObject.Count() > 0) { // RA2: as above
-		bool agreed = true; // RA2: every selected techno that can move or fire gets the idle event; the stop sound plays when all agreed
-		int count = CurrentObject.Count(); // RA2: as above
-		for (int index = 0; index < count; index++) { // RA2: as above
-			ObjectClass * object = CurrentObject[index]; // RA2: as above
-			if (object != NULL && (object->AbstractFlags & 1) && (object->Can_Player_Move() || object->Can_Player_Fire())) { // RA2: as above
-				agreed = ((TechnoClass *)object)->ClickedEvent(EventClass::IDLE); // RA2: as above
-				if (!agreed) { // RA2: as above
-					break; // RA2: as above
-				}
-			}
-		}
-		if (agreed) { // RA2: as above
-			VocClass::PlayGlobal(Rule->StopSound, 1.0f, 0x2000); // RA2: as above
-		}
-	}
-}
+// level-2 1.001: Stop_Command (0x2eabb0) is defined and claimed in src/ra2/UICmnds.cpp; this 1.006 twin (Command_Stop) was removed and its callers use the claimed name (twins3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 int CheerFrame; // RA2: 0x00AC134C; the frame the last cheer was queued, plus the cheer rate
 
@@ -389,15 +389,15 @@ static inline void Cancel_Click_Modes(void) // RA2: no function of its own
 /// </summary>
 // level-2 1.001: Group_Select_Members has the same body as ?Add_Team_Command@@YIXH@Z in src/ra2/UICmnds.cpp (claimed 0x2eb060); this unreferenced second copy is removed (dedupe twin1)
 
-/// <summary>
-/// Sends an alliance event for a house in a multiplayer game that allows changing alliances.
-/// </summary>
-void __fastcall Send_Ally_Event(unsigned long house) // RA2: 0x006F62D0
-{
-	if (Session.Type != GAME_NORMAL && !Scen->Special.IsAllianceFixed && Rule->AlliesAllowed) { // RA2: as above
-		OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::ALLY, house)); // RA2: only in a multiplayer game whose scenario does not fix the alliances and where the rules allow them
-	}
-}
+// level-2 1.001: Request_Alliance (0x2eb140) is defined and claimed in src/ra2/UICmnds.cpp; this 1.006 twin (Send_Ally_Event) was removed and its callers use the claimed name (twins3)
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Asks for an alliance with the owner of the selected object when that owner is another human player.
@@ -465,25 +465,25 @@ bool __fastcall Is_Planning_Mode_On(void) // RA2: 0x006F6510
 
 extern bool AttackMoveMode; // level-2 1.001: defined in ra2 UICmnds.cpp, 0xaa8db8 (datatwin1); RA2: 0x00AC1330; the next order the player gives is an attack move
 
-/// <summary>
-/// Makes the next order an attack move, unless a selected object cannot attack while moving.
-/// </summary>
-void __cdecl Command_Attack_Move(void) // RA2: 0x006F6570
-{
-	if (CurrentObject.Count() == 0) { // RA2: as above
-		Show_Player_Message(StringTable::LoadString("MSG:NothingSelected", NULL, "C:\\RA2\\UICmnds.cpp", 745), -1); // RA2: nothing selected: the message MSG:NothingSelected (UICmnds.cpp line 745) and the mode still turns on
-	} else {
-		int count = CurrentObject.Count(); // RA2: as above
-		for (int index = 0; index < count; index++) { // RA2: as above
-			ObjectClass * object = CurrentObject[index]; // RA2: as above
-			if (object != NULL && object->Is_Techno() && !((TechnoClass *)object)->CanAttackOnTheMove()) { // RA2: as above
-				Show_Player_Message(StringTable::LoadString("MSG:AttackMoveUnsupported", NULL, "C:\\RA2\\UICmnds.cpp", 751), -1); // RA2: as above
-				return; // RA2: as above
-			}
-		}
-	}
-	AttackMoveMode = true; // RA2: as above
-}
+// level-2 1.001: Attack_Move_Command (0x2eb3d0) is defined and claimed in src/ra2/UICmnds.cpp; this 1.006 twin (Command_Attack_Move) was removed and its callers use the claimed name (twins3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Ends the attack move mode.
@@ -532,29 +532,29 @@ MouseType Cursor_Area_Guard(void) // RA2: 0x006F6740
 	return MouseType(22); // RA2: the executable returns the constant 22 (the area guard cursor)
 }
 
-/// <summary>
-/// The first frame of cursor 77.
-/// </summary>
-int Cursor_Start_Frame_77(void) // RA2: 0x006F6750
-{
-	return Map.Get_Mouse_Start_Frame(MouseType(77), false); // RA2: MouseClass::Get_Mouse_Start_Frame (0x0059F170) for cursor 77, the small variant off
-}
+// level-2 1.001: Attack_Move_Mouse (0x2eb5b0) is defined and claimed in src/ra2/UICmnds.cpp; this 1.006 twin (Cursor_Start_Frame_77) was removed and its callers use the claimed name (twins3)
 
-/// <summary>
-/// The first frame of cursor 76.
-/// </summary>
-int Cursor_Start_Frame_76(void) // RA2: 0x006F6760
-{
-	return Map.Get_Mouse_Start_Frame(MouseType(76), false); // RA2: the same for cursor 76
-}
 
-/// <summary>
-/// Ends the attack move mode.
-/// </summary>
-void __cdecl Clear_Attack_Move_Flag(void) // RA2: 0x006F6770
-{
-	AttackMoveMode = false; // RA2: called from the display class at 0x0049BDD7, 0x0049BDF5 and 0x0049C3DB
-}
+
+
+
+
+
+// level-2 1.001: Attack_Move_Mouse_Small (0x2eb5c0) is defined and claimed in src/ra2/UICmnds.cpp; this 1.006 twin (Cursor_Start_Frame_76) was removed and its callers use the claimed name (twins3)
+
+
+
+
+
+
+
+// level-2 1.001: Attack_Move_Cancel (0x2eb5d0) is defined and claimed in src/ra2/UICmnds.cpp; this 1.006 twin (Clear_Attack_Move_Flag) was removed and its callers use the claimed name (twins3)
+
+
+
+
+
+
 
 extern int TypeSelectMode; // level-2 1.001: defined in ra2 UICmnds.cpp, 0xaa8db4 (datatwin1); RA2: 0x00AC132C; what the last selection by type, state or rank selected by, 0 for none
 

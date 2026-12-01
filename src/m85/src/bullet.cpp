@@ -302,33 +302,42 @@ static inline int Coord_Dist(Coord const & a, Coord const & b);
 
 /*
  * level-2 1.001: one inline ballistic step on the double velocities (the double twin of bounce.cpp's
- * Ballistic_Move and particle.cpp's Ballistic_Step; structure from gibbo101/ra2-decomp @cb43f59 src/bullet.cpp,
- * adapted to RA2 1.001): gravity, the optional speed limit, the move, the bridge / obstacle classification and
- * the slope bounce. Returns true when the projectile struck a surface. 1.001 calls TPoint3D(int,int,int),
- * TVelocity3D<double>::operator+=, Coord(int,int,int), Vector3(float,float,float) and Vector3::operator*= out of
- * line here, as this compile does.
+ * Ballistic_Move and particle.cpp's Ballistic_Step): gravity, the optional speed limit, the move, the bridge /
+ * obstacle classification and the slope bounce. Ported whole from meastes/redalert2-decomp bab7c11 src/bullet.cpp
+ * (lane F78, RA2 1.006 0x45F710, itself ra2-decomp's helper for YR 0x4666E0): it reports a strike through
+ * impact and forced, leaves by `goto done` when a fired projectile crossed no bridge deck, and returns the new
+ * coordinate converted X, Y, Z. That return value is what holds X and Y in esi/edi across the __ftol calls and
+ * keeps bridge_height in edi, as 1.001 does (the old bool form needed a planar-copy STEERING and stayed 6 bytes
+ * off on the X, Y, Z store order). 1.001 calls TPoint3D(int,int,int), TVelocity3D<double>::operator+=,
+ * Coord(int,int,int), Vector3(float,float,float) and Vector3::operator*= out of line here, as this compile does.
  */
 /*
- * level-2 1.001: the speed of a velocity, summed with each square in its own parentheses as in gibbo101/ra2-decomp
- * @cb43f59 include/velocity.h TVelocity3D::Magnitude, which BulletClass::AI uses for its cruise speed and its
- * half-speed arrival distance (src/bullet.cpp). Same value as TVelocity3D::Speed().
- * level-2 1.001: STEERING (kind 1) TU-local stand-in for that header method: the parenthesised sum makes VC6
- * schedule the max_speed store after the Z * Z multiply as 1.001 does (GUIDE L59); the rework can move it into
- * velocity.h as Magnitude().
+ * level-2 1.001: the speed of a velocity, summed with each square in its own parentheses: the file-local
+ * Flight_Speed of meastes/redalert2-decomp bab7c11 src/bullet.cpp (ra2-decomp's helper from 5f777d26 to
+ * 1368d8de, later its TVelocity3D::Magnitude), used for the cruise speed and the half-speed arrival distance.
+ * Same value as TVelocity3D::Speed().
  */
-static inline double Magnitude(TVelocity3D<double> const & velocity)
+static inline double Flight_Speed(TVelocity3D<double> const & velocity)
 {
 	return(fastmath::sqrt((velocity.X * velocity.X) + (velocity.Y * velocity.Y) + (velocity.Z * velocity.Z)));
 }
 
-static inline bool Ballistic_Move(TVelocity3D<double> & position, TVelocity3D<double> & velocity, double gravity, double elasticity, double max_velocity, TechnoClass * payback)
+static inline Coord Ballistic_Move(TVelocity3D<double> & position, TVelocity3D<double> & velocity, double gravity, double elasticity, double max_velocity, TechnoClass * payback, ImpactType & impact, bool & forced)
 {
 	/*
 	 * Pull the projectile down by gravity, hold it to the speed limit (none
 	 * when the limit is zero) and then step it forward along its arc.
 	 */
 	velocity.Z -= gravity;
-	if (max_velocity > 0.0 && velocity.Speed() > max_velocity) { // level-2 1.001: STEERING the shared step's speed limit, unused by bullets (0.0); its inline cost sends operator+= and Coord(int,int,int) out of line as in 1.001
+	if (max_velocity > 0.0 && velocity.Speed() > max_velocity) {
+		/*
+		 * level-2 1.001: STEERING (kind 1, code-free statement rule, AGENTS rule 9): every caller passes no
+		 * speed limit (0.0), so VC6 removes this block, but its inline sites are charged against the helper's
+		 * share of the budget and decide 1.001's three calls after it (old_coord through TPoint3D(int,int,int),
+		 * operator+=, new_coord's Coord(int,int,int)). meastes' 1.006 spelling `velocity.Set_Speed(max_velocity);`
+		 * (lane F78, Speed + Set_Speed) is one decision short here: new_coord's Coord expands to the TPoint3D call.
+		 * This form (Speed twice and operator*=, the earlier P text) gives all three.
+		 */
 		velocity *= max_velocity / velocity.Speed();
 	}
 	Coord old_coord(position.X, position.Y, position.Z);
@@ -383,12 +392,17 @@ static inline bool Ballistic_Move(TVelocity3D<double> & position, TVelocity3D<do
 
 	/*
 	 * The projectile strikes something unless it is still clear of the
-	 * ground and has struck nothing along the way.
+	 * ground and has struck nothing along the way. Only a projectile without
+	 * a firer is bounced off the slope.
 	 */
-	bool contact = false;
-	if (position.Z < height || fell_through_bridge || rose_through_bridge || hit_obstacle) {
-		contact = true;
-		if (payback == NULL) { // level-2 1.001: only a projectile without a firer is bounced off the slope
+	bool do_bounce = true;
+	if (position.Z >= height) {
+		if (!fell_through_bridge && !rose_through_bridge && !hit_obstacle) {
+			do_bounce = false;
+		}
+	}
+	if (do_bounce) {
+		if (payback == NULL) {
 			/*
 			 * Bring the projectile back to the surface it struck -- the deck it
 			 * dropped onto, the underside of the deck it rose into, or the
@@ -397,9 +411,13 @@ static inline bool Ballistic_Move(TVelocity3D<double> & position, TVelocity3D<do
 			if (fell_through_bridge) {
 				position.Z = bridge_height;
 			} else if (rose_through_bridge) {
-				position.Z = bridge_height - 20;
-			} else if (height - 100 < position.Z) {
-				position.Z = height;
+				bridge_height -= 20;
+				position.Z = bridge_height;
+			} else {
+				bridge_height = height - 100;
+				if (bridge_height < position.Z) {
+					position.Z = height;
+				}
 			}
 
 			/*
@@ -422,13 +440,21 @@ static inline bool Ballistic_Move(TVelocity3D<double> & position, TVelocity3D<do
 			if (fell_through_bridge) {
 				position.Z = bridge_height;
 			} else if (rose_through_bridge) {
-				position.Z = bridge_height - 20;
+				bridge_height -= 20;
+				position.Z = bridge_height;
 			} else {
-				contact = false;
+				goto done; // level-2 1.001: a fired projectile that crossed no bridge deck is no impact (1.001 branches straight to the result)
 			}
 		}
+		impact = IMPACT_NORMAL;
+		forced = true;
 	}
-	return(contact);
+done:
+	Coord result;
+	result.X = (int)position.X;
+	result.Y = (int)position.Y;
+	result.Z = (int)position.Z;
+	return(result);
 }
 
 /*
@@ -544,7 +570,7 @@ void BulletClass::AI(void) // level-2 1.001: at 0x45F380; whole-branch port of g
 	 */
 	if (Class->ROT > 0) {
 		int max_speed = MaxSpeed;
-		double speed = Magnitude(Velocity); // level-2 1.001: gibbo101's Velocity.Magnitude() (see Magnitude)
+		double speed = Flight_Speed(Velocity);
 
 		/*
 		 * The projectile stays in its launch phase until it has worked up to
@@ -641,7 +667,7 @@ void BulletClass::AI(void) // level-2 1.001: at 0x45F380; whole-branch port of g
 		 * is seen on the victim. An airburst projectile is left where it is,
 		 * since it is meant to go off overhead.
 		 */
-		double half_speed = Magnitude(Velocity) * 0.5; // level-2 1.001: gibbo101's Velocity.Magnitude() (see Magnitude)
+		double half_speed = Flight_Speed(Velocity) * 0.5;
 		if (distance <= half_speed || HeightAGL <= 0) {
 			forced = true;
 			impact = IMPACT_NORMAL;
@@ -769,18 +795,7 @@ void BulletClass::AI(void) // level-2 1.001: at 0x45F380; whole-branch port of g
 				}
 			}
 		} else {
-			if (Ballistic_Move(position, velocity, gravity, Class->Elasticity, 0.0, Payback)) {
-				impact = IMPACT_NORMAL;
-				forced = true;
-			}
-			/*
-			 * level-2 1.001: STEERING the planar part is converted into its own point and copied in after the height, so VC6 holds X and Y in esi/edi across the __ftol calls as 1.001 does (fixes the +0x1043 length at its cause; 695 -> 16, sm4 REPORT). Same values and the same X, Y, Z conversion order as three field stores.
-			 */
-			TPoint2D<int> planar;
-			planar.X = (int)position.X;
-			planar.Y = (int)position.Y;
-			coord.Z = (int)position.Z;
-			static_cast<TPoint2D<int> &>(coord) = planar;
+			coord = Ballistic_Move(position, velocity, gravity, Class->Elasticity, 0.0, Payback, impact, forced);
 		}
 
 		/*
@@ -829,7 +844,8 @@ void BulletClass::AI(void) // level-2 1.001: at 0x45F380; whole-branch port of g
 					forced = true;
 					coord = PositionCoord;
 				} else {
-					Set_Horizontal_Velocity(new_velocity, velocity.X, velocity.Y);
+					new_velocity.X = velocity.X; // level-2 1.001: written out here as in meastes bab7c11 F78 (with Set_Horizontal_Velocity at both sites VC6 sums the slow-speed squares X, Y, Z; 1.001 has Y, X, Z)
+					new_velocity.Y = velocity.Y;
 					if (!Class->Vertical) {
 						TVelocity3D<double> updated_velocity = new_velocity;
 						updated_velocity.Z = velocity.Z;

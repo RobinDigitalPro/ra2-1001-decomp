@@ -177,7 +177,7 @@ void Bandbox_Selection_Callback(ObjectClass *object);
 bool Is_Type_Select_Key_Held(void); // RA2: 0x6F76B0 (uicmnds.cpp); reads the flag the type select key sets
 void __fastcall Select_Type(char const * name); // RA2: 0x6F71E0 (uicmnds.cpp)
 void __fastcall Unselect_Type(char const * name); // RA2: 0x006F7020, takes every object of the kind out of the selection (uicmnds.cpp)
-void __cdecl Clear_Attack_Move_Flag(void); // RA2: 0x006F6770 (uicmnds.cpp)
+void Attack_Move_Cancel(void); // RA2: 0x006F6770 (uicmnds.cpp); 1.001 0x6EB5D0, fastcall, claimed in src/ra2/UICmnds.cpp (twins3, was __cdecl Clear_Attack_Move_Flag)
 bool Is_Planning_Selection_Valid(void); // RA2: 0x00615DE0, planning mode accepts the selected objects (planmgr, model name)
 bool __fastcall Planning_Can_Add(void); // RA2: 0x00615ED0 (planmgr.cpp)
 void __fastcall Clear_Sidebar_Tab_Object(TechnoClass * techno); // RA2: 0x006F8A20 (scenario.cpp)
@@ -2403,7 +2403,7 @@ void DisplayClass::Mouse_Left_Release(Coord const & coord, Cell const & cell, Ob
 			IsTentative = false; // RA2: as above
 			drag_select_aborted = true;
 			if (!continue_select) { // RA2: as above
-				Clear_Attack_Move_Flag(); // RA2: as above
+				Attack_Move_Cancel(); // RA2: as above
 				return; // RA2: as above
 			}
 		}
@@ -2490,7 +2490,7 @@ void DisplayClass::Mouse_Left_Release(Coord const & coord, Cell const & cell, Ob
 		}
 		IsTentative = false; // RA2: as above
 	}
-	Clear_Attack_Move_Flag(); // RA2: every path ends by clearing the attack move flag
+	Attack_Move_Cancel(); // RA2: every path ends by clearing the attack move flag
 }
 
 

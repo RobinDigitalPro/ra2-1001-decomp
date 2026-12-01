@@ -591,8 +591,8 @@ enum {
 };
 
 // .bss
-static char NameBuffer[0xA0];                   // 0xa290dc (size provisional)
-static wchar_t UINameBuffer[0xC0];              // 0xa2917c (size provisional)
+static char NameBuffer[0x84];                   // 0xa290dc (size: the next separate retail object, this module's COORD_NONE copy, starts at 0xa29160; was 0xA0, linkdefs1)
+static wchar_t UINameBuffer[0x82];              // 0xa2917c (size: the next separate retail object, Radians45, starts at 0xa29280; was 0xC0, linkdefs1)
 
 // .data
 static int LastTauntTime = -1;                  // 0x7c666c

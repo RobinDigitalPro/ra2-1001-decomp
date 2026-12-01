@@ -783,15 +783,15 @@ public:
     virtual bool Create_Base(HouseClass * house, int & cost);
     virtual bool Create_Units(HouseClass * house, int & budget);
 
-    static DynamicVectorClass<MultiplayerGameMode *> & Game_Modes();
+    // level-2 1.001: Game_Modes() is this module's free function (m85 name), with one static and guard for every user (twins3)
     static MultiplayerGameMode * Default_Game_Mode();
     static int Game_Mode_Count();
-    static MultiplayerGameMode * Game_Mode_From_ID(int id);
+    static MultiplayerGameMode * Get(int id);   // level-2 1.001: m85 name (0x1b3af0; twins3)
     static void Fill_Game_Mode_Combo(HWND combo, int selected);
     static void Fill_Game_Mode_List(HWND list, int selected);
-    static void Read_Game_Modes(Wstring const & section, InitializerBase const & initializer);
-    static void Init_Game_Modes();
-    static void Free_Game_Modes();
+    // level-2 1.001: Read_Game_Modes is this module's free function (m85 form; twins3)
+    // level-2 1.001: Init_Game_Modes / Free_Game_Modes are free functions of this module (m85 names; twins3)
+
 
     bool Is_Scenario_Allowed(MultiMission * scenario);
     MultiplayerTeam * GetTeam(int id);
@@ -851,7 +851,7 @@ public:
 
 static char const * const MPDialogSettings = "MultiplayerDialogSettings";   // 0x792140
 
-inline DynamicVectorClass<MultiplayerGameMode *> & MultiplayerGameMode::Game_Modes()
+DynamicVectorClass<MultiplayerGameMode *> & Game_Modes()   // level-2 1.001: 0x1b3740, free and out of line as in m85 multiplayer.cpp (twins3)
 {
     static DynamicVectorClass<MultiplayerGameMode *> modes;
     return modes;
@@ -899,7 +899,17 @@ int MultiplayerGameMode::Game_Mode_Count()
     return Game_Modes().Count();
 }
 
-// level-2 1.001: MultiplayerGameMode::Game_Mode_From_ID has the same body as ?Get@MultiplayerGameMode@@SIPAV1@H@Z in src/m85/src/multiplayer.cpp (claimed 0x1b3af0); this unreferenced second copy is removed (dedupe twin1)
+// level-2 1.001: 0x1b3af0, the claimed m85 multiplayer.cpp body (moved here by twins3: it expands this module's Game_Modes())
+MultiplayerGameMode * MultiplayerGameMode::Get(int id)
+{
+    for (int index = 0; index < Game_Mode_Count(); index++) {
+        MultiplayerGameMode * mode = Game_Modes()[index];
+        if (mode->ID == id) {
+            return mode;
+        }
+    }
+    return NULL;
+}
 
 // level-2 1.001: STEERING Game_Mode_Name/Game_Mode_ID are one-line inline accessors (form of the matched
 // YR twins in gibbo101 multiplayer.cpp). Together with the placement-new VectorClass constructor they use
@@ -1349,95 +1359,113 @@ MultiplayerGameMode::InitializerBase::InitializerBase()
 }
 
 #line 650 "C:\\RA2\\Multiplayer.cpp"
-void MultiplayerGameMode::Read_Game_Modes(Wstring const & section, InitializerBase const & initializer)
+// level-2 1.001: 0x5b4d20, the claimed body of m85 multiplayer.cpp's Read_Game_Modes (mischa85 form: continue per failed part, the
+// end trim in one inline helper) in this tree's names; moved here by twins3 so that it shares this module's one Game_Modes() static.
+static inline void Trim_Trailing(Wstring & string)
+{
+    string.trimTrailing(" ");
+}
+
+void Read_Game_Modes(Wstring const & section, MultiplayerGameMode::InitializerBase & initializer)
 {
     CCFileClass file("MPModes.ini");
     if (file.Is_Available()) {
         INIClass ini;
         if (ini.Load(file, false) > 0) {
             int count = ini.Entry_Count(section);
-            for (int index = 0; index < count; index++) {
-                Wstring entry = ini.Get_Entry(section, index);
-                int id = entry.toInt();
-                Wstring line;
-                if (ini.Get_String(section, entry, NullString, line) > 0) {
-                    Wstring token;
-                    int pos = line.getToken(0, ",", token);
-                    if (token.length()) {
-                        token.trimLeading(" ");
-                        token.trimTrailing(" ");
-#line 677
-                        WideWstring name(StringTable::LoadString(token.get(), NULL, __FILE__, __LINE__));
-                        Wstring token2;
-                        pos = line.getToken(pos, ",", token2);
-                        if (token2.length()) {
-                            token2.trimLeading(" ");
-                            token2.trimTrailing(" ");
-#line 688
-                            WideWstring description(StringTable::LoadString(token2.get(), NULL, __FILE__, __LINE__));
-                            Wstring ini_file;
-                            pos = line.getToken(pos, ",", ini_file);
-                            if (ini_file.length()) {
-                                ini_file.trimLeading(" ");
-                                ini_file.trimTrailing(" ");
-                                Wstring key;
-                                pos = line.getToken(pos, ",", key);
-                                key.trimLeading(" ");
-                                key.trimTrailing(" ");
-                                Wstring random;
-                                line.getToken(pos, ",", random);
-                                random.trimLeading(" ");
-                                random.trimTrailing(" ");
-                                bool random_maps = true;
-                                if (random.length() > 0) {
-                                    random_maps = (stricmp(random.get(), "false") != 0);
-                                }
-                                if (name.length() > 0 && ini_file.length() > 0 && key.length() > 0) {
-                                    MultiplayerGameMode * mode = initializer.Create(name, description, ini_file, key, random_maps, id);
-                                    int pos2 = 0;
-                                    while (pos2 < Game_Modes().Count()) {
-                                        if (Game_Modes()[pos2]->ID > mode->ID) {
-                                            break;
-                                        }
-                                        pos2++;
-                                    }
-                                    if (pos2 == 0) {
-                                        Game_Modes().Add_Head(mode);
-                                    } else {
-                                        Game_Modes().Add_After(mode, pos2 - 1);
-                                    }
-                                }
-                            }
-                        }
+            for (int i = 0; i < count; i++) {
+                Wstring entry = ini.Get_Entry(section, i);
+                int index = entry.toInt();
+                Wstring value;
+                int length = ini.Get_String(section, entry, "", value);
+                if (length <= 0) {
+                    continue;
+                }
+
+                Wstring name;
+                int pos = value.getToken(0, ",", name);
+                if (!name.length()) {
+                    continue;
+                }
+                name.trimLeading(" ");
+                Trim_Trailing(name);
+                WideWstring title(StringTable::LoadString(name.get(), NULL, "C:\\RA2\\Multiplayer.cpp", 677));
+
+                Wstring tip;
+                pos = value.getToken(pos, ",", tip);
+                if (!tip.length()) {
+                    continue;
+                }
+                tip.trimLeading(" ");
+                Trim_Trailing(tip);
+                WideWstring tooltip(StringTable::LoadString(tip.get(), NULL, "C:\\RA2\\Multiplayer.cpp", 688));
+
+                Wstring inifile;
+                pos = value.getToken(pos, ",", inifile);
+                if (!inifile.length()) {
+                    continue;
+                }
+                inifile.trimLeading(" ");
+                Trim_Trailing(inifile);
+
+                Wstring mapfilter;
+                pos = value.getToken(pos, ",", mapfilter);
+                mapfilter.trimLeading(" ");
+                Trim_Trailing(mapfilter);
+
+                Wstring ai;
+                value.getToken(pos, ",", ai);
+                ai.trimLeading(" ");
+                Trim_Trailing(ai);
+                bool aiallowed = true;
+                if (ai.length() > 0) {
+                    aiallowed = stricmp(ai.get(), "false") != 0;
+                }
+
+                if (title.length() <= 0 || inifile.length() <= 0 || mapfilter.length() <= 0) {
+                    continue;
+                }
+
+                MultiplayerGameMode * mode = initializer.Create(title, tooltip, inifile, mapfilter, aiallowed, index);
+                int at;
+                for (at = 0; at < Game_Modes().Count(); at++) {
+                    if (Game_Modes()[at]->ID > mode->ID) {
+                        break;
                     }
+                }
+                if (at == 0) {
+                    Game_Modes().Add_Head(mode);
+                } else {
+                    Game_Modes().Add_After(mode, at - 1);
                 }
             }
         }
     }
 }
+#line 729 "C:\\RA2\\Multiplayer.cpp"
 
 MultiplayerGameMode::InitializerBase::~InitializerBase()
 {
 }
-
-void MultiplayerGameMode::Init_Game_Modes()
+void Free_Game_Modes(); // level-2 1.001: 0x1b55d0, defined below; Init_Game_Modes expands it (twins3)
+void Init_Game_Modes()   // level-2 1.001: 0x1b5460, free function (m85 name; m85 init.cpp calls it; twins3)
 {
     Free_Game_Modes();
-    Initializer<MultiplayerBattle> battle;
+    MultiplayerGameMode::Initializer<MultiplayerBattle> battle;
     Read_Game_Modes("Battle", battle);
-    Initializer<MultiplayerManBattle> manbattle;
+    MultiplayerGameMode::Initializer<MultiplayerManBattle> manbattle;
     Read_Game_Modes("ManBattle", manbattle);
-    Initializer<MultiplayerSiege> siege;
+    MultiplayerGameMode::Initializer<MultiplayerSiege> siege;
     Read_Game_Modes("Siege", siege);
-    Initializer<UnholyAlliance> unholy;
+    MultiplayerGameMode::Initializer<UnholyAlliance> unholy;
     Read_Game_Modes("Unholy", unholy);
-    Initializer<FreeForAll> freeforall;
+    MultiplayerGameMode::Initializer<FreeForAll> freeforall;
     Read_Game_Modes("FreeForAll", freeforall);
-    Initializer<MPCooperative> cooperative;
+    MultiplayerGameMode::Initializer<MPCooperative> cooperative;
     Read_Game_Modes("Cooperative", cooperative);
 }
 
-void MultiplayerGameMode::Free_Game_Modes()
+void Free_Game_Modes()   // level-2 1.001: 0x1b55d0, free function (m85 name; m85 startup.cpp calls it; twins3)
 {
     for (int index = 0; index < Game_Modes().ActiveCount; index++) {
         delete Game_Modes()[index];

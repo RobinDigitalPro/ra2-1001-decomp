@@ -2371,8 +2371,8 @@ int __fastcall Planning_Mega_Frame(TechnoClass * techno); // RA2: 0x0061A2B0
 Point2D __fastcall Planning_Event_Pixel(EventClass const * event, AbstractClass * object); // RA2: 0x00619FA0
 Coord __fastcall Planning_Event_Or_Object_Coord(EventClass const & event, AbstractClass * object); // RA2: 0x00619810
 bool __fastcall Planning_Idle_Mover(TechnoClass * techno); // RA2: 0x00618BB0
-extern int Cursor_Start_Frame_76(void); // RA2: 0x006F6760 (uicmnds)
-extern int Cursor_Start_Frame_77(void); // RA2: 0x006F6750 (uicmnds)
+extern int Attack_Move_Mouse_Small(void); // RA2: 0x006F6760 (uicmnds); 1.001 0x6EB5C0, claimed in src/ra2/UICmnds.cpp (twins3, was Cursor_Start_Frame_76)
+extern int Attack_Move_Mouse(void); // RA2: 0x006F6750 (uicmnds); 1.001 0x6EB5B0, claimed in src/ra2/UICmnds.cpp (twins3, was Cursor_Start_Frame_77)
 
 bool __fastcall Planning_Left_Press(Point2D xy) // RA2: 0x00617340; planning mode's left button press on the tactical view: takes the node under the mouse as the picked one (the path starts there), else refuses a selection or a node planning mode cannot use; true when it took the input
 {
@@ -2684,7 +2684,7 @@ static inline int Active_Waypoint_Frame(TechnoClass * techno, bool mega_mission,
 {
 	int frame; // RA2: as above
 	if (mega_mission && !attack_move) frame = Planning_Mega_Frame(techno); // RA2: as above
-	else frame = techno->Get_Mission() == MISSION_GUARD_AREA ? Cursor_Start_Frame_76() : -1; // RA2: as above
+	else frame = techno->Get_Mission() == MISSION_GUARD_AREA ? Attack_Move_Mouse_Small() : -1; // RA2: as above
 	return frame; // RA2: as above
 }
 
@@ -2838,7 +2838,7 @@ void __fastcall Planning_Draw_Filled_Techno(TechnoClass * techno)
 				dest = pixel;
 			}
 			Planning_Draw_Line(action, dest, 0, color, true); // RA2: as above
-			frame = techno->GetMegaMission() == MISSION_ATTACK_MOVE ? Cursor_Start_Frame_77() : -1; // RA2: as above
+			frame = techno->GetMegaMission() == MISSION_ATTACK_MOVE ? Attack_Move_Mouse() : -1; // RA2: as above
 			if (frame != -1) Planning_Draw_Midpoint_Shape(action, dest, color, fill, frame); // RA2: as above
 			Planning_Fill_Dot(dest, color); // RA2: as above
 			return;
@@ -3056,7 +3056,7 @@ void __fastcall Planning_Fill_Dot(Point2D center, int color) // RA2: 0x0061A210;
 int __fastcall Planning_Guard_Frame(TechnoClass * techno) // RA2: 0x0061A290; the first cursor frame of the guard order of a techno on guard, else -1
 {
 	if (techno->Get_Mission() == MISSION_GUARD_AREA) { // RA2: as above
-		return Cursor_Start_Frame_76(); // RA2: as above
+		return Attack_Move_Mouse_Small(); // RA2: as above
 	}
 	return -1; // RA2: as above
 }
@@ -3064,7 +3064,7 @@ int __fastcall Planning_Guard_Frame(TechnoClass * techno) // RA2: 0x0061A290; th
 int __fastcall Planning_Mega_Frame(TechnoClass * techno) // RA2: 0x0061A2B0; the first cursor frame of the attack move order of a techno, else -1
 {
 	if (techno->GetMegaMission() == MISSION_ATTACK_MOVE) { // RA2: as above
-		return Cursor_Start_Frame_77(); // RA2: as above
+		return Attack_Move_Mouse(); // RA2: as above
 	}
 	return -1; // RA2: as above
 }
@@ -3073,10 +3073,10 @@ int PlanningFirstTarget::Get_Event_Frame(void) const // RA2: 0x0061A2D0
 {
 	int mission = (signed char)Data.MegaMission.Mission; // RA2: as above
 	if (mission == MISSION_GUARD_AREA) { // RA2: as above
-		return Cursor_Start_Frame_76(); // RA2: as above
+		return Attack_Move_Mouse_Small(); // RA2: as above
 	}
 	if (mission == MISSION_ATTACK_MOVE) { // RA2: as above
-		return Cursor_Start_Frame_77(); // RA2: as above
+		return Attack_Move_Mouse(); // RA2: as above
 	}
 	return -1; // RA2: as above
 }

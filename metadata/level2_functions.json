@@ -13010,6 +13010,12 @@
   "name": "?Mark@BulletClass@@UAE_NW4MarkType@@@Z"
  },
  {
+  "rva": "0x5f380",
+  "tu": "src/m85/src/bullet.cpp",
+  "symbol": "?AI@BulletClass@@UAEXXZ",
+  "name": "BulletClass::AI"
+ },
+ {
   "rva": "0x60c70",
   "tu": "src/m85/src/bullet.cpp",
   "symbol": "?Shape_Number@BulletClass@@UBEHXZ",
@@ -56802,14 +56808,14 @@
  {
   "rva": "0x1b3740",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Game_Modes@MultiplayerGameMode@@SIAAV?$DynamicVectorClass@PAVMultiplayerGameMode@@@@XZ",
-  "name": "MultiplayerGameMode::Game_Modes"
+  "symbol": "?Game_Modes@@YIAAV?$DynamicVectorClass@PAVMultiplayerGameMode@@@@XZ",
+  "name": "Game_Modes"
  },
  {
   "rva": "0x1b37a0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?modes@?1??Game_Modes@MultiplayerGameMode@@SIAAV?$DynamicVectorClass@PAVMultiplayerGameMode@@@@XZ@$AV2@A",
-  "name": "MultiplayerGameMode::Game_Modes local static destructor (atexit)"
+  "symbol": "_$E41",
+  "name": "Game_Modes local static destructor (atexit)"
  },
  {
   "rva": "0x1b37e0",
@@ -56843,9 +56849,9 @@
  },
  {
   "rva": "0x1b3af0",
-  "tu": "src/m85/src/multiplayer.cpp",
+  "tu": "src/ra2/Multiplayer.cpp",
   "symbol": "?Get@MultiplayerGameMode@@SIPAV1@H@Z",
-  "name": "?Get@MultiplayerGameMode@@SIPAV1@H@Z"
+  "name": "MultiplayerGameMode::Get"
  },
  {
   "rva": "0x1b3bc0",
@@ -57035,7 +57041,7 @@
  },
  {
   "rva": "0x1b4d20",
-  "tu": "src/m85/src/multiplayer.cpp",
+  "tu": "src/ra2/Multiplayer.cpp",
   "symbol": "?Read_Game_Modes@@YIXABVWstring@@AAVInitializerBase@MultiplayerGameMode@@@Z",
   "name": "Read_Game_Modes"
  },
@@ -57048,14 +57054,14 @@
  {
   "rva": "0x1b5460",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Init_Game_Modes@MultiplayerGameMode@@SIXXZ",
-  "name": "MultiplayerGameMode::Init_Game_Modes"
+  "symbol": "?Init_Game_Modes@@YIXXZ",
+  "name": "Init_Game_Modes"
  },
  {
   "rva": "0x1b55d0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Free_Game_Modes@MultiplayerGameMode@@SIXXZ",
-  "name": "MultiplayerGameMode::Free_Game_Modes"
+  "symbol": "?Free_Game_Modes@@YIXXZ",
+  "name": "Free_Game_Modes"
  },
  {
   "rva": "0x1b56a0",
@@ -58109,7 +58115,7 @@
  },
  {
   "rva": "0x1c1280",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "?Accept_Map_Selection@@YI_NPAUHWND__@@@Z",
   "name": "Accept_Map_Selection"
  },
@@ -58541,61 +58547,61 @@
  },
  {
   "rva": "0x1c5c20",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "?Clear@?$DynamicVectorClass@PBVMultiMission@@@@UAEXXZ",
   "name": "DynamicVectorClass<MultiMission const *> slot 3 (template instance)"
  },
  {
   "rva": "0x1c5c50",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "?ID@?$DynamicVectorClass@PBVMultiMission@@@@UAEHPBQBVMultiMission@@@Z",
   "name": "DynamicVectorClass<MultiMission const *> slot 5 (template instance)"
  },
  {
   "rva": "0x1c5c70",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "?GetItem@?$VectorClass@PBVMultiMission@@@@UBEPBVMultiMission@@H@Z",
   "name": "VectorClass<MultiMission const *> slot 6 (template instance)"
  },
  {
   "rva": "0x1c5c80",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "??8?$VectorClass@PBVMultiMission@@@@UBE_NABV0@@Z",
   "name": "VectorClass<MultiMission const *> slot 1 (template instance)"
  },
  {
   "rva": "0x1c5cc0",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "?Resize@?$VectorClass@PBVMultiMission@@@@UAE_NHPBQBVMultiMission@@@Z",
   "name": "VectorClass<MultiMission const *> slot 2 (template instance)"
  },
  {
   "rva": "0x1c5d70",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "?Clear@?$VectorClass@PBVMultiMission@@@@UAEXXZ",
   "name": "VectorClass<MultiMission const *> slot 3 (template instance)"
  },
  {
   "rva": "0x1c5da0",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "?ID@?$VectorClass@PBVMultiMission@@@@UAEHABQBVMultiMission@@@Z",
   "name": "VectorClass<MultiMission const *> slot 4 (template instance)"
  },
  {
   "rva": "0x1c5de0",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "?ID@?$VectorClass@PBVMultiMission@@@@UAEHPBQBVMultiMission@@@Z",
   "name": "VectorClass<MultiMission const *> slot 5 (template instance)"
  },
  {
   "rva": "0x1c5e00",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "??0?$DynamicVectorClass@PBVMultiMission@@@@QAE@IPBQBVMultiMission@@@Z",
   "name": "??0?$DynamicVectorClass@PBVMultiMission@@@@QAE@IPBQBVMultiMission@@@Z"
  },
  {
   "rva": "0x1c5e60",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "?Resize@?$DynamicVectorClass@PBVMultiMission@@@@UAE_NHPBQBVMultiMission@@@Z",
   "name": "DynamicVectorClass<MultiMission const *> slot 2 (template instance)"
  },
@@ -92581,13 +92587,13 @@
  {
   "rva": "0x2eb5b0",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "?Attack_Move_Mouse@@YIXXZ",
+  "symbol": "?Attack_Move_Mouse@@YIHXZ",
   "name": "Attack_Move_Mouse"
  },
  {
   "rva": "0x2eb5c0",
   "tu": "src/ra2/UICmnds.cpp",
-  "symbol": "?Attack_Move_Mouse_Small@@YIXXZ",
+  "symbol": "?Attack_Move_Mouse_Small@@YIHXZ",
   "name": "Attack_Move_Mouse_Small"
  },
  {

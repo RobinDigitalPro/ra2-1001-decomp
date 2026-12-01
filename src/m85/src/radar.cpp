@@ -2655,7 +2655,7 @@ extern bool DiplomacyChatFlags[8]; // RA2: 0x00A3F118, whether each player's cha
 
 void __fastcall Send_Control_Value(HWND window, unsigned char value); // RA2: 0x005E1FB0
 void __fastcall Send_Control_Flag(HWND window, unsigned char flag); // RA2: 0x005E1FD0
-void __fastcall Send_Ally_Event(unsigned long house); // RA2: 0x006F62D0
+void Request_Alliance(int house); // RA2: 0x006F62D0; 1.001 0x6EB140, claimed in src/ra2/UICmnds.cpp (twins3, was Send_Ally_Event(unsigned long))
 int __fastcall Player_Control_ID(int player); // RA2: 0x004D0EE0
 Surface * __fastcall Country_Flag(int country); // RA2: 0x004D1120
 namespace OwnerDraw { void __fastcall Set_Control_Image(HWND control, Surface * image); } // RA2: 0x005E1F30
@@ -2837,7 +2837,7 @@ BOOL CALLBACK Diplomacy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LP
 					} else if (code == 1) { // RA2: as above
 						SendMessage((HWND)lparam, BM_SETCHECK, 0, 0); // RA2: as above
 					}
-					Send_Ally_Event(house); // RA2: as above
+					Request_Alliance(house); // RA2: as above
 					return(FALSE); // RA2: as above
 				}
 			} else if (Is_Control(Diplomacy_Chat_Controls, id)) { // RA2: a chat check box: stores the player's chat flag

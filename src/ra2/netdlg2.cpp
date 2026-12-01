@@ -581,7 +581,7 @@ bool Focus_Next_Tab_Item(HWND control, bool flag);     // 0x5d75d0 (message 0x4d
 
 // Host dialog helpers (names from other files' claims where known; others provisional).
 namespace OwnerDraw { bool WS_Save_Dialog_Values(HWND dialog); }   // 0x5de430 (m85 ownrdraw.h)
-int Map_Selection_Dialog(HWND parent);          // 0x5c09f0
+int Scenario_Dialog(HWND parent);          // 0x5c09f0 (m85 netshare.cpp; twins3)
 void Update_Network_Dialog_Preview(HWND dialog);               // 0x5c15d0
 void Show_Game_Mode_Name(HWND dialog, MultiplayerGameMode * mode);   // 0x5bdf90
 void Show_Scenario_Name(HWND dialog);           // 0x5bdff0
@@ -1322,7 +1322,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
                         OwnerDraw::WS_Save_Dialog_Values(dialog);
                         ShowWindow(dialog, SW_HIDE);
                         IsRandomMap = false;
-                        if (Map_Selection_Dialog(MainWindow) == 2) {
+                        if (Scenario_Dialog(MainWindow) == 2) {
                             Session.ScenarioIdx = oldscenario;
                             Set_Scenario_Info_From_Index(oldscenario);
                             Update_Network_Dialog_Preview(dialog);

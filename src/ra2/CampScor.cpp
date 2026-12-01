@@ -265,7 +265,7 @@ int EndScoreCount;                                  // 0x838830
 int EndDifficulty;                                  // 0x838818
 int EndTime;                                        // 0x8387e4, game time in frames
 int EndCampaignNumber;                              // 0x8387d0, shown with GUI:CampaignLabel
-wchar_t EndName[64];                                // 0x83889c (size unknown)
+wchar_t EndName[34];                                // 0x83889c (size: the next separate retail object, ANGLE_90, starts at 0x8388e0; was 64, linkdefs1)
 
 // 0x465820
 CampaignScoreClass::CampaignScoreClass()

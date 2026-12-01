@@ -960,15 +960,15 @@ int Attack_Move_Shape()
 }
 
 // 0x2eb5b0
-void Attack_Move_Mouse()
+int Attack_Move_Mouse()   // level-2 1.001: int, the start frame (m85 planmgr.cpp uses it; twins3)
 {
-    Map.Get_Mouse_Start_Frame(MouseType(0x4D), false);
+    return Map.Get_Mouse_Start_Frame(MouseType(0x4D), false);
 }
 
 // 0x2eb5c0
-void Attack_Move_Mouse_Small()
+int Attack_Move_Mouse_Small()   // level-2 1.001: int, as above (twins3)
 {
-    Map.Get_Mouse_Start_Frame(MouseType(0x4C), false);
+    return Map.Get_Mouse_Start_Frame(MouseType(0x4C), false);
 }
 
 // 0x2eb5d0

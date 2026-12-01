@@ -365,4 +365,33 @@ Notes for the rework list (not steering):
   - lock_x/lock_y are copied from the constructed `Point2D work(x, y)` at the head (meastes [compiler-local], a user ruling in their DECISIONS);
   - the MAX macro (not the max template) is used in the builder's row-offset clamp (meastes [spelling]).
 - The IsoBlitState field types follow meastes: SrcPixel, SrcDepth, ImageBase and DepthBase are `unsigned char const *`, and ClipLeft is signed.
+# twins3 REMATCH additions (2026-12-01)
+
+No STEERING line, no COUNT ANCHOR and no kind-2 / kind-3 construct was added. For the rework phase only, these notes:
+
+- src/ra2/Multiplayer.cpp, Read_Game_Modes (0x1b4d20, moved from m85 multiplayer.cpp): the moved body uses literal
+  `"C:\\RA2\\Multiplayer.cpp", 677 / 688` (the m85 text) instead of `__FILE__, __LINE__`, and a `#line 729 "C:\\RA2\\Multiplayer.cpp"`
+  after the body keeps the line numbering of the rest of the file as it was (the body is 16 lines longer than the replaced ra2 near
+  miss). Same bytes as `#line 677` / `#line 688` with `__LINE__`; the ra2 file already uses `#line` this way.
+- src/m85/src/netshare.cpp, Accept_Map_Selection (0x1c1280, moved from src/ra2/netshare.cpp): literal `"C:\\RA2\\netshare.cpp", 2286..2288`
+  as everywhere in that m85 file; the 1.001 body (no observer / tournament branch of its own: the limit comes from the expanded
+  Get_Scenario_Slot_Limit). Scenario_Index is the ra2 file-local helper, copied with the body.
+- src/ra2/Beacon.CPP, Load_Art: `((ShapeFileStruct const *)BeaconArt)->Width` etc.: the shape header is read through a cast because the
+  one global has the m85 type `ShapeSet const *` (retail stores the loaded file pointer once and reads its header fields).
+## 2026-12-01 BulletClass::AI 0x5f380: MATCHED (Claude agent bullet1, meastes bab7c11 F78 Ballistic_Move)
+- STEERING kept (kind 1, code-free statement rule, AGENTS rule 9): the dead speed-limit block in Ballistic_Move,
+  `if (max_velocity > 0.0 && velocity.Speed() > max_velocity) { velocity *= max_velocity / velocity.Speed(); }`.
+  - Every caller passes 0.0, so VC6 removes it.
+  - Its inline sites decide 1.001's three out-of-line calls after it: TPoint3D(int,int,int), operator+= and
+    Coord(int,int,int).
+  - meastes' 1.006 spelling `velocity.Set_Speed(max_velocity);` falls one decision short on 1.001: new_coord's Coord expands.
+  - Listed for the end-phase review of code-free steering in DEFERRED_TO_END.md.
+  - Rework: drop the block, or give Ballistic_Move a real caller with a limit, and recheck.
+- REMOVED: sm4's planar-copy STEERING at the call site (`TPoint2D<int> planar; ... static_cast<TPoint2D<int> &>(coord) = planar;`).
+  The helper's Coord return replaces it (meastes form).
+- REMOVED: bullet2's TU-local `Magnitude` STEERING (2026-11-29 entry). It is now the file-local `Flight_Speed` of
+  meastes/ra2-decomp (community text, same body and bytes).
+- Unchanged: the RA2_VELOCITY_PLANAR per-TU switch (gp3 entry) stays; `position(previous, previous.Z)` is still used.
+- Community form, not steering: the second velocity site is written out (`new_velocity.X = velocity.X; new_velocity.Y = velocity.Y;`)
+  as in meastes F78. With the wrapper at both sites, VC6 sums the slow-speed squares as X, Y, Z instead of 1.001's Y, X, Z.
 

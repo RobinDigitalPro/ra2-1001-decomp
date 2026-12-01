@@ -85,11 +85,11 @@ static inline bool Has_Settings(CCINIClass * ini) // RA2: the test of the constr
 /// The list of the registered game modes. Its static local is built at the first call; every
 /// caller that is expanded builds it too.
 /// </summary>
-DynamicVectorClass<MultiplayerGameMode *> & Game_Modes(void) // RA2: 0x005B6C30
-{
-	static DynamicVectorClass<MultiplayerGameMode *> modes; // RA2: the static at 0x00A71A10 with its guard bit at 0x00A719E0; its destructor runs at exit
-	return(modes); // RA2: as above
-}
+DynamicVectorClass<MultiplayerGameMode *> & Game_Modes(void); // RA2: 0x005B6C30; level-2 1.001: defined (with its one static and guard) and claimed in src/ra2/Multiplayer.cpp (twins3)
+
+
+
+
 
 // level-2 1.001: MultiplayerGameMode::MultiplayerGameMode is claimed in src/ra2/Multiplayer.cpp (0x1b37e0); this unclaimed second definition is removed (link2: LNK2005 after the Wstring names)
 
@@ -125,16 +125,16 @@ int __cdecl MultiplayerGameMode::GetModeCount(void) // RA2: 0x005B6F80
 /// <summary>
 /// The registered game mode with a mode index, or NULL.
 /// </summary>
-MultiplayerGameMode * __fastcall MultiplayerGameMode::Get(int index) // RA2: 0x005B6FE0
-{
-	for (int i = 0; i < GetModeCount(); i++) { // RA2: as above
-		MultiplayerGameMode * mode = Game_Modes()[i]; // RA2: as above
-		if (mode->MPModeIndex == index) { // RA2: as above
-			return(mode); // RA2: as above
-		}
-	}
-	return(NULL); // RA2: as above
-}
+// level-2 1.001: MultiplayerGameMode::Get (0x1b3af0) is defined and claimed in src/ra2/Multiplayer.cpp, the module half with Game_Modes() (twins3)
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED Fill_Game_Mode_Combo - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
 
@@ -708,10 +708,10 @@ bool MultiplayerGameMode::OnGameStart(void) // RA2: 0x005B8470, slot 0x74 of the
 
 
 
-static inline void Trim_Trailing(Wstring & string) // RA2: the line of the list entry is trimmed at its end the same way for every part
-{
-	string.trimTrailing(" "); // RA2: as above
-}
+// level-2 1.001: Trim_Trailing moved with Read_Game_Modes to src/ra2/Multiplayer.cpp (twins3)
+
+
+
 
 /// <summary>
 /// Reads one section of MPModes.ini; each entry is "index=title,tooltip,inifile,mapfilter[,ai]"
@@ -719,113 +719,113 @@ static inline void Trim_Trailing(Wstring & string) // RA2: the line of the list 
 /// whether the computer may play ("false" or anything else). Every mode is made by the
 /// initializer and put into the list of the game modes in the order of the mode indexes.
 /// </summary>
-void __fastcall Read_Game_Modes(Wstring const & section, MultiplayerGameMode::InitializerBase & init) // RA2: 0x005B8490
-{
-	CCFileClass file("MPModes.ini"); // RA2: as above
-	if (file.Is_Available(false)) { // RA2: as above
-		INIClass ini; // RA2: as above
-		if (ini.Load(file, false) > 0) { // RA2: as above
-			int count = ini.Entry_Count(section); // RA2: as above
-			for (int i = 0; i < count; i++) { // RA2: as above
-				Wstring entry = ini.Get_Entry(section, i); // RA2: as above
-				int index = entry.toInt(); // RA2: as above
-				Wstring value; // RA2: as above
-				int length = ini.Get_String(section, entry, "", value); // RA2: as above
-				if (length <= 0) { // RA2: as above
-					continue; // RA2: as above
-				}
+void __fastcall Read_Game_Modes(Wstring const & section, MultiplayerGameMode::InitializerBase & init); // RA2: 0x005B8490; level-2 1.001: defined and claimed in src/ra2/Multiplayer.cpp (twins3)
 
-				Wstring name; // RA2: as above
-				int pos = value.getToken(0, ",", name); // RA2: as above
-				if (!name.length()) { // RA2: as above
-					continue; // RA2: as above
-				}
-				name.trimLeading(" "); // RA2: as above
-				Trim_Trailing(name); // RA2: as above
-				WideWstring title(StringTable::LoadString(name.get(), NULL, "C:\\RA2\\Multiplayer.cpp", 677)); // RA2: as above; level-2 1.001: line 677 (1.006: 773)
 
-				Wstring tip; // RA2: as above
-				pos = value.getToken(pos, ",", tip); // RA2: as above
-				if (!tip.length()) { // RA2: as above
-					continue; // RA2: as above
-				}
-				tip.trimLeading(" "); // RA2: as above
-				Trim_Trailing(tip); // RA2: as above
-				WideWstring tooltip(StringTable::LoadString(tip.get(), NULL, "C:\\RA2\\Multiplayer.cpp", 688)); // RA2: as above; level-2 1.001: line 688 (1.006: 784)
 
-				Wstring inifile; // RA2: as above
-				pos = value.getToken(pos, ",", inifile); // RA2: as above
-				if (!inifile.length()) { // RA2: as above
-					continue; // RA2: as above
-				}
-				inifile.trimLeading(" "); // RA2: as above
-				Trim_Trailing(inifile); // RA2: as above
 
-				Wstring mapfilter; // RA2: as above
-				pos = value.getToken(pos, ",", mapfilter); // RA2: as above
-				mapfilter.trimLeading(" "); // RA2: as above
-				Trim_Trailing(mapfilter); // RA2: as above
 
-				Wstring ai; // RA2: as above
-				value.getToken(pos, ",", ai); // RA2: as above
-				ai.trimLeading(" "); // RA2: as above
-				Trim_Trailing(ai); // RA2: as above
-				bool aiallowed = true; // RA2: as above
-				if (ai.length() > 0) { // RA2: as above
-					aiallowed = stricmp(ai.get(), "false") != 0; // RA2: as above
-				}
 
-				if (title.length() <= 0 || inifile.length() <= 0 || mapfilter.length() <= 0) { // RA2: as above
-					continue; // RA2: as above
-				}
 
-				MultiplayerGameMode * mode = init.Create(title, tooltip, inifile, mapfilter, aiallowed, index); // RA2: as above
-				int at; // RA2: as above
-				for (at = 0; at < Game_Modes().Count(); at++) { // RA2: as above
-					if (Game_Modes()[at]->MPModeIndex > mode->MPModeIndex) { // RA2: as above
-						break; // RA2: as above
-					}
-				}
-				if (at == 0) { // RA2: as above
-					Game_Modes().Add_Head(mode); // RA2: as above
-				} else { // RA2: as above
-					Game_Modes().Insert_After(at - 1, mode); // RA2: as above
-				}
-			}
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 void Free_Game_Modes(void); // RA2: 0x005B8D40, defined below; Init_Game_Modes expands it
 
-/// <summary>
-/// Makes the game modes of the five kinds MPModes.ini has sections for, in place of those there are.
-/// </summary>
-void Init_Game_Modes(void) // RA2: 0x005B8BD0
-{
-	Free_Game_Modes(); // RA2: as above
-	MultiplayerGameMode::Initializer<MultiplayerBattle> battle; // RA2: as above
-	Read_Game_Modes("Battle", battle); // RA2: as above
-	MultiplayerGameMode::Initializer<MultiplayerManBattle> manbattle; // RA2: as above
-	Read_Game_Modes("ManBattle", manbattle); // RA2: as above
-	MultiplayerGameMode::Initializer<MultiplayerSiege> siege; // RA2: as above
-	Read_Game_Modes("Siege", siege); // RA2: as above
-	MultiplayerGameMode::Initializer<UnholyAlliance> unholy; // RA2: as above
-	Read_Game_Modes("Unholy", unholy); // RA2: as above
-	MultiplayerGameMode::Initializer<FreeForAll> freeforall; // RA2: as above
-	Read_Game_Modes("FreeForAll", freeforall); // RA2: as above
-	MultiplayerGameMode::Initializer<MPCooperative> cooperative; // RA2: as above
-	Read_Game_Modes("Cooperative", cooperative); // RA2: as above
-}
+// level-2 1.001: Init_Game_Modes (0x1b5460) is defined and claimed in src/ra2/Multiplayer.cpp with the one Game_Modes(); this 1.006 twin was removed (twins3)
 
-/// <summary>
-/// Deletes the registered game modes.
-/// </summary>
-void Free_Game_Modes(void) // RA2: 0x005B8D40
-{
-	for (int i = 0; i < Game_Modes().Count(); i++) { // RA2: as above
-		delete Game_Modes()[i]; // RA2: as above
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: Free_Game_Modes (0x1b55d0) is defined and claimed in src/ra2/Multiplayer.cpp with the one Game_Modes(); this 1.006 twin was removed (twins3)
+
+
+
+
+
+
+
+
