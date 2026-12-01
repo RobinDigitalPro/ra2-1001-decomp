@@ -139,10 +139,10 @@ extern RulesClass * Rule;                       // 0x821b88
 
 class BitFont {
 public:
-    virtual ~BitFont();
+    virtual ~BitFont(); static BitFont * Instance;
     bool Text_Dimensions(wchar_t const * text, int * width, int * height, int max_width);    // 0x431370
 };
-extern BitFont * TextFont;                      // 0x836d30 (provisional)
+// BitFont::Instance: 0x836d30
 
 // Dialog support (names provisional; see GameDlg.CPP / WorldDom.cpp).
 extern HWND MainWindow;                         // 0xb0de50
@@ -827,7 +827,7 @@ void Add_Chat_Text(int color, wchar_t const * text, HWND list)
         copy[length] = 0;
         int width;
         int height;
-        TextFont->Text_Dimensions(copy, &width, &height, 0);
+        BitFont::Instance->Text_Dimensions(copy, &width, &height, 0);
         free(copy);
 
         int avail = rect.right - rect.left - margin;

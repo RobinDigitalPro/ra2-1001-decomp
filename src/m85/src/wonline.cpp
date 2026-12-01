@@ -154,8 +154,8 @@ extern int g_Col_GameObserver; // RA2: 0x00B299A0
 extern int g_Col_GamePingTime; // RA2: 0x00B292A8
 extern bool g_GameListRefreshing; // RA2: 0x00B2AC80, set while Refresh_Game_List fills the list
 extern int ObserverMode; // RA2: 0x00A72C68, as in init.cpp
-void __fastcall Clear_Listbox(HWND list); // RA2: 0x00600DB0, removes every row of an owner drawn list box
-void __fastcall Get_Window_Item_Text(HWND list, int row, Wstring & text); // RA2: 0x00600EB0, the text of a row
+int __fastcall Clear_List_Box(HWND list); // RA2: 0x00600DB0, removes every row of an owner drawn list box
+LRESULT __fastcall Get_List_Item_Text(HWND list, WPARAM row, Wstring & text); // RA2: 0x00600EB0, the text of a row
 #define OD_INSERTSTRING (WM_USER + 199) // RA2: 0x4C7, inserts the string at the row of wParam and returns the new row (name guessed from its use)
 #define OD_ADDSTRING_LIST (WM_USER + 200) // RA2: 0x4C8, appends the string of lParam to an owner drawn list box and returns its row (name guessed from its use) // level-2 1.001: moved up for Refresh_Lobby_List
 #define OD_FINDSTRING (WM_USER + 197) // RA2: 0x4C5, the row whose text is lParam, -1 if none (name guessed from its use)
@@ -1223,7 +1223,7 @@ bool WOL_Wait_Callback(void) // RA2: 0x0073E100, no channel list requests (TibSu
 	}
 
 	// level-2 1.001: the game is not started from here
-	Handle_Preview_Download();
+	Receive_Host_Map_Preview();
 	return(false);
 }
 
@@ -1351,9 +1351,9 @@ void Refresh_Lobby_List(void) // RA2: 0x0073EE80, fills the lobby list of dialog
 
 	Wstring selected; // RA2: the text of the first visible row
 	int top_row = SendMessageA(list, LB_GETTOPINDEX, 0, 0); // RA2: the first visible row is kept, not the selected one
-	if (top_row != -1) Get_Window_Item_Text(list, top_row, selected);
+	if (top_row != -1) Get_List_Item_Text(list, top_row, selected);
 	SendMessageA(list, OD_DISABLEPAINT, 0, 1);
-	Clear_Listbox(list);
+	Clear_List_Box(list);
 
 	int count = g_UserChannels.length();
 	for (int i = 0; i < count; ++i) {
@@ -1498,10 +1498,10 @@ void Refresh_Game_List(void) // RA2: 0x0073F8F0, fills the game list of dialog 0
 
 	Wstring selected;
 	int selected_row = SendMessageA(list, LB_GETCURSEL, 0, 0);
-	if (selected_row != -1) Get_Window_Item_Text(list, selected_row, selected);
+	if (selected_row != -1) Get_List_Item_Text(list, selected_row, selected);
 	Wstring top;
 	int top_row = SendMessageA(list, LB_GETTOPINDEX, 0, 0);
-	if (top_row != -1) Get_Window_Item_Text(list, top_row, top);
+	if (top_row != -1) Get_List_Item_Text(list, top_row, top);
 	SendMessageA(list, OD_DISABLEPAINT, 0, 1);
 	// level-2 1.001: no g_GameListRefreshing flag (1.006 addition)
 	SendMessageA(list, LB_RESETCONTENT, 0, 0);
@@ -3105,7 +3105,7 @@ bool Populate_Server_Choices(HWND list, bool combo) // RA2: 0x007454C0, not in T
 	if (combo) { // RA2: as above
 		Clear_ComboBox(list); // RA2: as above
 	} else {
-		Clear_Listbox(list); // RA2: as above
+		Clear_List_Box(list); // RA2: as above
 	}
 	if (g_Servers.length() == 1) { // RA2: only the entry 0 of the list: no server to choose from
 		if (combo) { // RA2: as above
@@ -4145,11 +4145,11 @@ STDMETHODIMP CChatEventSink::OnUserIP(HRESULT res, User *user)
 	return(S_OK);
 }
 
-extern int g_SystemMessageColor;
+extern unsigned long const ColorSystem;
 STDMETHODIMP CChatEventSink::OnSystemMessage(HRESULT res, LPCSTR message)
 {
 	if (!g_PlayingNetGame && res >= 0) {
-		Lobby_Chat_Printf(g_SystemMessageColor, L">>> %hs", message);
+		Lobby_Chat_Printf(ColorSystem, L">>> %hs", message);
 	}
 	return(S_OK);
 }
@@ -5064,14 +5064,14 @@ void Set_Match_State(int state, int timeout, int result) // RA2: 1.001 0x00747ED
 // do/while(0) expansion of a macro (gibbo101 YR Select_WDT_Location_Proc form); the statement shape decides VC6 numbering.
 #define Set_Dialog_Init_Param(window, lparam) do SetWindowLong(window, DWL_USER, ((int *)lparam)[1]); while (0)
 
-int __fastcall Standard_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 1.001 0x005F77C0, the common part of the owner drawn dialog procs (ownrdraw.cpp)
+namespace OwnerDraw { int __fastcall Default_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); } // RA2: 1.001 0x005F77C0, the common part of the owner drawn dialog procs (ownrdraw.cpp)
 
 LRESULT CALLBACK Wonline_Autologin_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00755070 (1.001 0x00743390), the dialog (0x112) after a login: OK keeps the nickname as the auto login persona, Cancel sets the auto login from the check box 0x6F9
 {
 	if (message == WM_INITDIALOG && lparam) {
 		Set_Dialog_Init_Param(window, lparam);
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -5113,7 +5113,7 @@ BOOL CALLBACK Wonline_Select_Limited_Dialog_Proc(HWND window, UINT message, WPAR
 	if (message == WM_INITDIALOG && lparam) {
 		Set_Dialog_Init_Param(window, lparam);
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -5163,7 +5163,7 @@ BOOL CALLBACK Wonline_Select_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 	if (message == WM_INITDIALOG && lparam) {
 		Set_Dialog_Init_Param(window, lparam);
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -5441,7 +5441,7 @@ extern wchar_t NullWString[]; // RA2: 1.001 0x0082208C, the shared empty wide st
 
 BOOL CALLBACK WOL_Page_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 1.001 0x00745B40, a page dialog to the selected buddy (no caller in 1.001)
 {
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -5534,7 +5534,7 @@ static inline void Show_Page_Name(HWND window, Wstring const & name)
 
 BOOL CALLBACK WOL_Page_Reply_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 1.001 0x00745F70, the page dialog (0x11E): the name of the selected row of the list 0x53F is the recipient
 {
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -5650,7 +5650,7 @@ BOOL CALLBACK WOL_Add_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 	if (message == WM_INITDIALOG && lparam) {
 		Set_Dialog_Init_Param(window, lparam);
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -5773,7 +5773,7 @@ BOOL CALLBACK WOL_Add_Opponent_Dialog_Proc(HWND window, UINT message, WPARAM wpa
 	if (message == WM_INITDIALOG && lparam) {
 		Set_Dialog_Init_Param(window, lparam);
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -5896,7 +5896,7 @@ BOOL CALLBACK WOL_Match_Wait_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 
 BOOL CALLBACK WOL_Match_Found_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 1.001 0x0074A020, the dialog (0x11F) of the found quick match with the map preview
 {
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -6060,7 +6060,7 @@ extern int g_NewShowAllChannels; // RA2: 1.001 0x00B0FB1C
 BOOL CALLBACK WOL_Find_Page_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 1.001 0x0073B6E0, the find and page dialog (0xCF): finds a player (0x5C3), pages him (0x5C2) or the own squad (0x607); the page button is enabled while a name and a message are typed
 {
 	User user;
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -6181,7 +6181,7 @@ BOOL CALLBACK WOL_Download_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 	if (message == WM_INITDIALOG && lparam) {
 		Set_Dialog_Init_Param(window, lparam);
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -6227,7 +6227,7 @@ BOOL CALLBACK WOL_New_Game_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 	if (message == WM_INITDIALOG && lparam) {
 		Set_Dialog_Init_Param(window, lparam);
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -6332,7 +6332,7 @@ LRESULT CALLBACK Wonline_Password_Dialog_Proc(HWND window, UINT message, WPARAM 
 	if (message == WM_INITDIALOG && lparam) {
 		Set_Dialog_Init_Param(window, lparam);
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -6553,7 +6553,7 @@ BOOL CALLBACK WOL_New_Nick_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 
 BOOL CALLBACK WOL_Options_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 1.001 0x0073CAE0, the options dialog of the lobby (0x2BC): five check boxes (page, find, language filter, lobby music, all channels); the music box switches the lobby score at once; the sound button opens the sound controls
 {
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -6683,7 +6683,7 @@ BOOL CALLBACK Wonline_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 	if (message == WM_INITDIALOG && lparam) {
 		Set_Dialog_Init_Param(window, lparam);
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -6930,14 +6930,14 @@ BOOL CALLBACK Wonline_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 // level-2 1.001 (wol_i, 2026-11-22): the login dialog of 1.001, adapted from gibbo101/ra2-decomp src/wonline.cpp (YR 1.001, GPL-3.0-or-later; FUN_00799EA0), checked against RA2 1.001 bytes
 extern bool g_LoginControlsUpdating; // RA2: 1.001 0x00B1013C, set while the login dialog writes its own controls (their change notifications are ignored then)
 LRESULT __fastcall Get_Combo_Item_Text(HWND window, WPARAM index, Wstring &text); // RA2: 1.001 0x005F8C10, defined in ownrdraw.cpp
-bool __fastcall Focus_Next_Tab_Item(long lparam, bool flag); // RA2: 1.001 0x005D75D0, message 0x4DB (as in mainopt.cpp and netdlg2.cpp)
+// RA2: 1.001 0x005D75D0 Focus_Next_Tab_Item (declared above), message 0x4DB (as in mainopt.cpp and netdlg2.cpp)
 
 LRESULT CALLBACK Wonline_Account_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x007540A0 (1.001 0x007423C0), the login dialog (0x10F, 0x11D): the nickname, its stored password and the profile of a new persona
 {
 	if (message == WM_INITDIALOG && lparam) {
 		Set_Dialog_Init_Param(window, lparam);
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -7232,7 +7232,7 @@ LRESULT CALLBACK Wonline_Account_Dialog_Proc(HWND window, UINT message, WPARAM w
 				parent = GetParent(child);
 			}
 			if (child) {
-				Focus_Next_Tab_Item((long)child, previous);
+				Focus_Next_Tab_Item(child, previous);
 				return(FALSE);
 			}
 		}
@@ -7401,7 +7401,7 @@ BOOL CALLBACK Locale_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 	if (message == WM_INITDIALOG && lparam) {
 		Set_Dialog_Init_Param(window, lparam); // level-2 1.001: the do/while(0) form of gibbo101's YR Select_WDT_Location_Proc (probably a macro of the original): with it the count of case 0x497 lies in the slot of the window argument, as in the executable
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -7419,7 +7419,7 @@ BOOL CALLBACK Locale_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 		ValidateRect(window, NULL);
 		return(FALSE);
 	case WM_NCDESTROY:
-		On_WM_NCDESTROY(window);
+		OwnerDraw::Free_Control_Surface((unsigned int)window);
 		return(FALSE);
 	case 0x497:
 		{
@@ -7483,10 +7483,10 @@ void Start_Test_Game(void) // level-2 1.001: 0x0073FE10 (YR 0x007970D0), a devel
 	unsigned long size;
 	bool precalc;
 
-	WestwoodOnline_GameID = 0;
-	WestwoodOnline_GameSKU_TS = g_GameSKU;
+	GameID = 0;
+	GameProduct = g_GameSKU;
 	WestwoodOnline_Tournament = 0;
-	strcpy(WestwoodOnline_LoginName, g_NickName.get());
+	strcpy(PlayerNickname, g_NickName.get());
 	Clear_Vector(&Session.Players);
 	size = 0x3F7;
 	GetComputerName(computer, &size);
@@ -7633,8 +7633,8 @@ void Start_Test_Game(void) // level-2 1.001: 0x0073FE10 (YR 0x007970D0), a devel
 	AlternateListenPort = 1236;
 	LoopbackPort = 1237;
 	Frame = 0;
-	WestwoodOnline_Clan1_Players[0] = 0;
-	WestwoodOnline_Clan2_Players[0] = 0;
+	Squad1Names[0] = 0;
+	Squad2Names[0] = 0;
 	PregameSetup();
 }
 
@@ -9317,7 +9317,7 @@ struct WOLToolTipTextRequest { // level-2 1.001: what a combo box asks for with 
 // ---- level-2 1.001 (wol_o): the game setup dialog of a game channel 0x0073D030 ----
 struct SkirmishSettingsType; // RA2: the type src/ra2/netshare.cpp gives Session.WOL in Save_Skirmish_Settings
 void __fastcall Save_Skirmish_Settings(HWND dialog, SkirmishSettingsType * settings); // RA2: 1.001 0x005C51D0, stores the options of the dialog (netshare.cpp)
-void __fastcall Host_Func_5C5350(HWND dialog, void * settings); // RA2: 1.001 0x005C5350, sets the options of the dialog from the stored settings (netshare.cpp)
+void __fastcall Load_Lobby_Options(HWND dialog, SessionOptionsClass * options); // RA2: 1.001 0x005C5350, sets the options of the dialog from the stored settings (netshare.cpp)
 void __fastcall Clear_Accept_States(void); // RA2: 1.001 0x005C3020 (netshare.cpp)
 bool __fastcall Is_Host(void); // RA2: 1.001 0x005C2560 (netshare.cpp)
 void __fastcall Set_Slot_Node(HWND dialog, int id, MPPlayerNode * node, int kind); // RA2: 1.001 0x005C4D30 (netshare.cpp)
@@ -9334,7 +9334,7 @@ void __fastcall Select_Player_Color(HWND dialog, int slot); // RA2: 1.001 0x004D
 BOOL CALLBACK WOL_Game_Setup_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 1.001 0x0073D030 (YR WOL_Game_Options_Proc), the game setup dialog (0xC2) of the host of a game channel: the options, the slots, the scenario and the start button
 {
 	int i;
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -9837,7 +9837,7 @@ BOOL CALLBACK WOL_Game_Setup_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 		Fill_All_Color_Lists(window);
 		Select_Player_Side(window, Session.LocalSlot);
 		Select_Player_Color(window, Session.LocalSlot);
-		Host_Func_5C5350(window, &Session.WOL);
+		Load_Lobby_Options(window, &Session.WOL);
 		Scenario_Changed(window, -1, Session.Options.ScenarioIndex);
 		Update_Channel_Player_Limit();
 		Update_Slot_Icons(window);
@@ -9909,7 +9909,7 @@ BOOL CALLBACK WOL_Game_Setup_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 }
 BOOL CALLBACK WOL_Guest_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 1.001 0x0073E420 (YR WOL_Guest_Dialog_Proc), the dialog (0xC9) of a player that joined a game channel: the chat line, the side and color of the own slot and the accept button
 {
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -10340,7 +10340,7 @@ extern int g_LastGameRow_7E6BAC; // level-2 1.001: 0x007E6BAC (-1), provisional 
 BOOL CALLBACK Wonline_Chat_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // level-2 1.001: 0x0073A680, the chat lobby dialog (0x113): the chat line and its action button, the lobby list, the game list with its new game and join buttons, the options, the squad message, the buddy and ladder buttons and the refresh of the channel list (provisional name)
 {
 	User user;
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -11637,7 +11637,7 @@ BOOL CALLBACK WOL_Buddy_List_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 	if (message == WM_INITDIALOG && lparam) {
 		SetWindowLong(window, 8, ((int *)lparam)[1]);
 	}
-	int result = Standard_Dialog_Proc(window, message, wparam, lparam);
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return(result);
 	}
@@ -12080,14 +12080,14 @@ STDMETHODIMP CChatEventSink::OnGameStart(HRESULT res, Channel *channel, User *us
 		HWND dialog = WS_Find_Dialog(0x117);
 		WS_Destroy_Dialog(dialog, 0);
 	}
-	WestwoodOnline_GameID = gameid;
-	WestwoodOnline_GameSKU_TS = g_GameSKU;
+	GameID = gameid;
+	GameProduct = g_GameSKU;
 	WestwoodOnline_Tournament = g_CurrentChannel.tournament;
 	g_WDTGameSKU = 0x2300;
 	if (Is_Current_Channel_Flag_8()) {
 		WestwoodOnline_Tournament = 2;
 	}
-	strcpy(WestwoodOnline_LoginName, g_NickName.get());
+	strcpy(PlayerNickname, g_NickName.get());
 	User * first = NULL;
 	g_UserList.getPointer(&first, 0);
 	if (first) {
@@ -12209,8 +12209,8 @@ STDMETHODIMP CChatEventSink::OnGameStart(HRESULT res, Channel *channel, User *us
 	if (Session.UseRouter) {
 		OwnerTalk.Wait_For_Router_Shutdown(2000);
 	}
-	WestwoodOnline_Clan1_Players[0] = 0;
-	WestwoodOnline_Clan2_Players[0] = 0;
+	Squad1Names[0] = 0;
+	Squad2Names[0] = 0;
 	if (Session.Type == GAME_INTERNET && Is_Current_Channel_Flag_8()) {
 		unsigned long squad2 = 0;
 		User * member = NULL;
@@ -12219,13 +12219,13 @@ STDMETHODIMP CChatEventSink::OnGameStart(HRESULT res, Channel *channel, User *us
 			g_UserList.getPointer(&member, s);
 			if (squad1 != 0 && squad1 != member->squadID) {
 				if (squad2 == 0 || squad2 == member->squadID) {
-					strcat(WestwoodOnline_Clan2_Players, (char *)member->name);
-					strcat(WestwoodOnline_Clan2_Players, ",");
+					strcat(Squad2Names, (char *)member->name);
+					strcat(Squad2Names, ",");
 					squad2 = member->squadID;
 				}
 			} else {
-				strcat(WestwoodOnline_Clan1_Players, (char *)member->name);
-				strcat(WestwoodOnline_Clan1_Players, ",");
+				strcat(Squad1Names, (char *)member->name);
+				strcat(Squad1Names, ",");
 				squad1 = member->squadID;
 			}
 		}
@@ -12235,11 +12235,11 @@ STDMETHODIMP CChatEventSink::OnGameStart(HRESULT res, Channel *channel, User *us
 		for (int t = 0; t < g_UserList.length(); t++) {
 			g_UserList.getPointer(&member, t);
 			if (g_UserInfo[t].house == 0) {
-				strcat(WestwoodOnline_Clan1_Players, (char *)member->name);
-				strcat(WestwoodOnline_Clan1_Players, ",");
+				strcat(Squad1Names, (char *)member->name);
+				strcat(Squad1Names, ",");
 			} else {
-				strcat(WestwoodOnline_Clan2_Players, (char *)member->name);
-				strcat(WestwoodOnline_Clan2_Players, ",");
+				strcat(Squad2Names, (char *)member->name);
+				strcat(Squad2Names, ",");
 			}
 		}
 	}

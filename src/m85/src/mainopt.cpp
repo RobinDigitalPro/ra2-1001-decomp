@@ -90,7 +90,7 @@ void Relayout_Interface_Art(int width, int height); // RA2: 0x006F33B0 (txtlabel
 void Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0 (init.cpp)
 void Resize_Dialog_To_Screen(HWND dialog, Point2D * old_size); // RA2: 0x005E9F00 (ownrdraw.cpp)
 extern Rect __fastcall Get_Title_Screen_Area(void); // RA2: 0x006F1F30
-extern bool __fastcall Focus_Next_Tab_Item(long lparam, bool flag); // RA2: 0x005DEF80
+extern bool __fastcall Focus_Next_Tab_Item(HWND window, bool previous); // RA2: 0x005DEF80
 
 BOOL CALLBACK Mode_Prompt_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: as above
 bool Mode_Prompt_Dialog(void); // RA2: as above
@@ -586,7 +586,7 @@ BOOL CALLBACK IPX_Options_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 			}
 
 			case OD_TABFOCUS: // RA2: as above
-				Focus_Next_Tab_Item(lparam, wparam != 0); // RA2: as above
+				Focus_Next_Tab_Item((HWND)lparam, wparam != 0); // RA2: as above
 				return(0);
 
 			case WM_COMMAND: {
@@ -808,7 +808,7 @@ bool Change_Display_Mode(int width, int height) // RA2: 0x005434E0
 	Map.Flag_To_Redraw(GS_REDRAW_ALL);
 
 	for (HWND dialog = WS_Top_Window(); dialog != NULL; dialog = WS_Next_Lower_Dialog(dialog)) { // RA2: as above
-		On_WM_NCDESTROY(dialog); // RA2: as above
+		OwnerDraw::Free_Control_Surface((unsigned int)dialog); // RA2: as above
 		Resize_Dialog_To_Screen(dialog, &old_size); // RA2: as above
 	}
 

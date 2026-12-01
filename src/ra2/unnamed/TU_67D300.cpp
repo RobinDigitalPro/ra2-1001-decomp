@@ -47,9 +47,9 @@ extern TheaterSuffixStruct TheaterSuffixes[];   // 0x785bac (names provisional)
 enum TheaterType {}; extern TheaterType LastTheater;   // 0x7c397c
 extern bool Debug_Map;                 // 0xa28953 (name provisional)
 
-class MFCD {
+class MixFileClass {
 public:
-    static void * Retrieve(char const * filename);          // 0x5924c0
+    static void const * Retrieve(char const * filename);          // 0x5924c0
 };
 
 void Detach_This_From_All(AbstractClass const * object, bool all);    // 0x6e1e50 (m85 tracker.cpp)
@@ -226,7 +226,7 @@ void SmudgeTypeClass::Init(int theater)
         if (smudge->IsTheater) {
             char fullname[512];
             _makepath(fullname, NULL, NULL, smudge->ID, TheaterSuffixes[theater].Suffix);
-            smudge->Image = MFCD::Retrieve(fullname);
+            smudge->Image = (void *)MixFileClass::Retrieve(fullname);
         }
     }
 }
@@ -257,7 +257,7 @@ bool SmudgeTypeClass::Read_INI(CCINIClass const & ini)
         } else {
             _makepath(fullname, NULL, NULL, GraphicName, TheaterSuffixes[Scen->Theater].Suffix);
         }
-        Image = MFCD::Retrieve(fullname);
+        Image = (void *)MixFileClass::Retrieve(fullname);
         return true;
     }
     return false;

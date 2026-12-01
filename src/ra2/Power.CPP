@@ -72,7 +72,7 @@ public:
     bool Add(ToolTip const * tip);          // 0x6e0b20
     void Remove(unsigned id);               // 0x6e0cd0
 };
-extern ToolTipManager * ToolTipHandler;    // 0x821cf0
+class CCToolTip : public ToolTipManager {}; extern CCToolTip * ToolTips;    // 0x821cf0 (m85 cctooltip.h)
 
 // Only the field used here; layout not reconstructed (see MPScore.cpp).
 class ScenarioClass {
@@ -508,7 +508,7 @@ void PowerClass::AI(KeyNumType & input, Point2D const & xy)
 void PowerClass::Reposition_Sidebar()
 {
     RadarClass::Reposition_Sidebar();
-    if (ToolTipHandler != NULL) {
+    if (ToolTips != NULL) {
         ToolTip tip;
         tip.ID = POWER_GADGET_ID;
         int shift = Scen->Field2239 ? 5 : 0;
@@ -516,8 +516,8 @@ void PowerClass::Reposition_Sidebar()
         tip.Rect.X = SidebarRect.X + shift;
         tip.Rect.Y = SidebarRect.Y + 0x45;
         tip.Rect.Height = PowerBarHeight;
-        ToolTipHandler->Remove(POWER_GADGET_ID);
-        ToolTipHandler->Add(&tip);
+        ToolTips->Remove(POWER_GADGET_ID);
+        ToolTips->Add(&tip);
     }
 }
 

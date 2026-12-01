@@ -518,7 +518,7 @@ class WWKeyboardClass {
 public:
     bool Down(unsigned short key);              // 0x530af0
 };
-extern WWKeyboardClass * Keyboard;              // 0x81a7a8
+struct KeyboardClass : public WWKeyboardClass {}; extern KeyboardClass * Keyboard;              // 0x81a7a8
 inline bool Key_Down(int key) { return Keyboard->Down(key); }
 extern int KeyForceMove1;                       // 0xa287ec (name provisional)
 extern int KeyForceMove2;                       // 0xa287f0 (name provisional)

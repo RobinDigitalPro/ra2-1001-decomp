@@ -1504,7 +1504,7 @@ int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM l
 		break;
 
 		case WM_NCDESTROY:
-		On_WM_NCDESTROY(window);
+		OwnerDraw::Free_Control_Surface((unsigned int)window);
 		break;
 
 		case WM_COMMAND:
@@ -3986,12 +3986,12 @@ void __fastcall Load_Lobby_Options(HWND dialog, SessionOptionsClass * options) /
 }
 
 
-void __fastcall Get_Window_Wide_Text(HWND window, WideWstring & text); // RA2: 0x00600E50, the text of a window, as Get_List_Item_Wide_Text for a list box item
+LRESULT __fastcall Get_Control_Wide_Text(HWND window, WideWstring & text); // RA2: 0x00600E50, the text of a window, as Get_List_Item_Wide_Text for a list box item
 
 WideWstring __fastcall Limit_Name_Text(HWND control) // RA2: 0x005CCF50, not in TibSun; the text of a name edit with the line breaks cut off; it is cut to what the lobby allows: 120 characters, or the ones below 0x100 after the first wider character (40 at least) in a name with wider characters
 {
 	WideWstring text; // RA2: as above
-	Get_Window_Wide_Text(control, text); // RA2: as above
+	Get_Control_Wide_Text(control, text); // RA2: as above
 	unsigned int limit = 120; // RA2: as above
 	if (!text.Is_Narrow()) { // RA2: as above
 		unsigned int i; // RA2: as above

@@ -28,16 +28,16 @@ enum WonlineResult
 
 extern Wstring g_NickName; // RA2: a Wstring, the persona of the login (0x00B26CB8)
 
-extern char WestwoodOnline_Clan1_Players[];
-extern char WestwoodOnline_Clan2_Players[];
+extern char Squad1Names[];
+extern char Squad2Names[];
 
 extern int WestwoodOnline_StartTime;
 extern int WestwoodOnline_Tournament;
-extern int WestwoodOnline_GameID;
-extern int WestwoodOnline_GameSKU_TS;
+extern int GameID;
+extern int GameProduct;
 extern int WestwoodOnline_GameSKU_FS;
 extern int WestwoodOnline_GameSKU_WDT;
-extern char WestwoodOnline_LoginName[];
+extern char PlayerNickname[];
 extern char WestwoodOnline_UserName[];
 
 extern int g_SuspendChatPump;
@@ -85,7 +85,7 @@ void Fill_Session_Players(struct User * users);
 bool Is_Channel_Owner(char *name);
 User & Get_Channel_Host(void);
 void Sync_Scenario_With_Guests(void);
-bool Handle_Preview_Download(void);
+bool Receive_Host_Map_Preview(void);
 void Poke_The_Host(void);
 void Init_WDT(void);
 int Select_WDT_Server(void);

@@ -437,8 +437,8 @@ inline int __fastcall Key_To_Hotkey(unsigned short key) // RA2: not in TibSun, a
 #define OD_FINDSTRINGW		(WM_USER + 190)		// RA2: 0x4BE, finds a wide string in an owner-drawn combo box
 #define OD_COMBOADDSTRINGW	(WM_USER + 194)		// RA2: 0x4C2, adds a wide string to an owner-drawn combo box
 #define RA2_SOURCE "C:\\RA2\\Options.CPP" // RA2: the file name RA2 passes to StringTable::LoadString
-bool __fastcall Can_Use_Modified_Key(CommandClass const & command, unsigned int key); // RA2: 0x480B20, whether the command accepts the key with its modifiers
-bool __fastcall Can_Use_Hotkey(unsigned int key); // RA2: 0x480B40, whether the key is free to be assigned
+bool __fastcall Can_Assign_Hotkey(CommandClass const * command, int key); // RA2: 0x480B20, whether the command accepts the key with its modifiers
+bool __fastcall Can_Remap_Key(int key); // RA2: 0x480B40, whether the key is free to be assigned
 namespace OwnerDraw { void __fastcall Hotkey_Text(unsigned short hotkey, wchar_t * buffer); } // RA2: 0x5FC600 (YR: UI::GetKeyboardKeyString)
 extern "C" int __cdecl _wcsicmp(wchar_t const * left, wchar_t const * right); // RA2: the category compare
 
@@ -471,10 +471,10 @@ BOOL CALLBACK Hotkey_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 				CommandClass * cmd = (CommandClass *)ListBox_GetItemData(list_commands, selection); // RA2: as above
 				HWND hotkey = GetDlgItem(window, IDC_KEY_HOTKEY);
 				int key = Hotkey_To_Key(SendMessage(hotkey, HKM_GETHOTKEY, 0, 0)); // RA2: the control's value is converted to a key number
-				if (!Can_Use_Modified_Key(*cmd, key)) { // RA2: the command refuses the key with its modifiers
+				if (!Can_Assign_Hotkey(cmd, key)) { // RA2: the command refuses the key with its modifiers
 					HWND error = GetDlgItem(window, HKD_ERROR_TEXT); // RA2: error line
 					SendMessage(error, OD_SETTEXTW, 0, (LPARAM)StringTable::LoadString("Error:CannotMap", NULL, RA2_SOURCE, 990)); // RA2: as above. level-2 1.001: line 990 (1.006: 987)
-				} else if (!Can_Use_Hotkey(key)) { // RA2: the key is reserved
+				} else if (!Can_Remap_Key(key)) { // RA2: the key is reserved
 					HWND error = GetDlgItem(window, HKD_ERROR_TEXT); // RA2: as above
 					SendMessage(error, OD_SETTEXTW, 0, (LPARAM)StringTable::LoadString("Error:CannotRemap", NULL, RA2_SOURCE, 998)); // RA2: as above. level-2 1.001: line 998 (1.006: 995)
 					return(TRUE);

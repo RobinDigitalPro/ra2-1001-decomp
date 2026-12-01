@@ -191,7 +191,7 @@ public:
     int MouseQX;                                // +0x00, mouse x of the last queued mouse key
     int MouseQY;                                // +0x04, mouse y of the last queued mouse key
 };
-extern WWKeyboardClass * Keyboard;              // 0x81a7a8
+struct KeyboardClass : public WWKeyboardClass {}; extern KeyboardClass * Keyboard;              // 0x81a7a8
 
 extern int const LoadScreenWidths[3];           // 0x798bfc {640, 800, 1024} (see LdPrgMgr.cpp)
 extern int const LoadScreenHeights[3];          // 0x798c08 {480, 600, 768}

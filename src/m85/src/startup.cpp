@@ -191,7 +191,7 @@ bool VideoBackBufferAllowed = true;
 // ---- local declarations (to be moved to headers by the integrator) ----
 extern "C" const CLSID CLSID_BombClass; // level-2 1.001: declared locally in bomb.cpp
 extern "C" const CLSID CLSID_ShipLocomotion; // level-2 1.001: declared locally in ship.cpp/building.cpp
-extern ShapeSet * EndGameGraphicsShape; // level-2 1.001: 0xA292B4
+extern ShapeSet const * EndGameGraphicsShape; // level-2 1.001: 0xA292B4
 extern ConvertClass * EndGameGraphicsConvert; // level-2 1.001: 0xA292B8
 extern void * EndGameGraphicsPalette; // level-2 1.001: 0xA292B0, provisional name
 extern CCINIClass UIINI; // level-2 1.001: 0x821BA0
@@ -205,7 +205,7 @@ extern MFCD * Mix_81F7FC; // level-2 1.001: provisional name
 extern DynamicVectorClass<MFCD *> ScenarioMixFiles; // level-2 1.001: provisional name
 void SchemeLibrary_Shutdown(void); // level-2 1.001: 0x5FBB80, deletes TheSchemeLibrary; provisional name
 void Debug_Window_Shutdown(void); // level-2 1.001: 0x59A6F0, provisional name
-void Func_5E2F00(void); // level-2 1.001: 0x5E2F00, empty in 1.001; provisional name
+namespace OwnerDraw { void Shutdown(void); } // level-2 1.001: 0x5E2F00, empty in 1.001 (ownrdraw.cpp)
 void Free_All_Art(void); // level-2 1.001: 0x6E6E00
 void Clear_Cycle_List(void); // level-2 1.001: 0x6EA7D0
 void Load_Progress_Shutdown(void); // level-2 1.001: 0x533BD0
@@ -229,13 +229,13 @@ extern int SidebarWidth; // level-2 1.001: 0x798C14
 extern bool Debug_IngameModeChange;
 
 // level-2 1.001: the WOLAPI registry options (HKLM\SOFTWARE\Westwood\WOLAPI, value "Options"), as in src/ra2/WOLPersonaInformation.cpp
-class WOLAPIOptions {
+class WOLOptionsClass {
 public:
-	WOLAPIOptions() : Flags(0), IsLoaded(false) { Load(); }
+	WOLOptionsClass() : Flags(0), IsLoaded(false) { Load(); }
 	bool Load(void);							// 0x4FE700
-	bool Is_Option_1_Clear(void) const;			// 0x4FE7B0, true when bit 0 is clear (meaning unknown)
-	bool Is_Option_2_Clear(void) const;			// 0x4FE7C0, true when bit 1 is clear (meaning unknown)
-	bool Is_Option_4_Clear(void) const;			// 0x4FE7D0, true when bit 2 is clear (meaning unknown)
+	bool Is_Bit0_Clear(void);			// 0x4FE7B0, true when bit 0 is clear (meaning unknown)
+	bool Is_Bit1_Clear(void);			// 0x4FE7C0, true when bit 1 is clear (meaning unknown)
+	bool Is_Bit2_Clear(void);			// 0x4FE7D0, true when bit 2 is clear (meaning unknown)
 private:
 	unsigned long Flags;
 	bool IsLoaded;
@@ -1097,8 +1097,8 @@ int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , in
 		** at -0x720 above video_success at -0x724, and fileptr at -0x70c directly below visible_bpp;
 		** the names wolopt, diskid and zbufptr give that layout (disk/wolapi did not).
 		*/
-		WOLAPIOptions wolopt;
-		if (!wolopt.Is_Option_1_Clear() && !wolopt.Is_Option_4_Clear() && !wolopt.Is_Option_2_Clear()) {
+		WOLOptionsClass wolopt;
+		if (!wolopt.Is_Bit0_Clear() && !wolopt.Is_Bit2_Clear() && !wolopt.Is_Bit1_Clear()) {
 			Special.IsEscapeMovies = true;
 		}
 
@@ -1193,7 +1193,7 @@ int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , in
 	SchemeLibrary_Shutdown();
 	Debug_Window_Shutdown();
 	ObjectTypeClass::Free_One_Time();
-	Func_5E2F00();
+	OwnerDraw::Shutdown();
 	Planning_Reset_Wrapper();
 	Free_All_Art();
 	Clear_Cycle_List();
@@ -1312,7 +1312,7 @@ void __cdecl Prog_End(void)
 	GameActive = false;
 
 	if (EndGameGraphicsShape != NULL) { // level-2 1.001: the end-game graphics are freed first
-		delete EndGameGraphicsShape;
+		delete (ShapeSet *)EndGameGraphicsShape;
 		EndGameGraphicsShape = NULL;
 	}
 	if (EndGameGraphicsConvert != NULL) { // level-2 1.001: as above
@@ -1574,7 +1574,7 @@ void __cdecl Prog_End(void)
 	SchemeLibrary_Shutdown();
 	Debug_Window_Shutdown();
 	ObjectTypeClass::Free_One_Time();
-	Func_5E2F00();
+	OwnerDraw::Shutdown();
 	Planning_Reset_Wrapper();
 	Free_All_Art();
 	Clear_Cycle_List();

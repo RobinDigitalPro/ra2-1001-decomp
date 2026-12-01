@@ -347,12 +347,6 @@
   "note": "fastcall (resource id, dlgproc, param); name provisional",
   "source": "Restate.claims.json"
  },
- "?Keyboard@@3PAVWWKeyboardClass@@A": {
-  "address": "0x81a7a8",
-  "evidence": "data",
-  "note": "keyboard object pointer; class/name provisional (no RTTI)",
-  "source": "Restate.claims.json"
- },
  "?Flag_A28984@@3_NA": {
   "address": "0xa28984",
   "evidence": "data",
@@ -411,12 +405,6 @@
   "address": "0x42f250",
   "evidence": "function_start",
   "note": "stores vtable 0x78773c; BufferIOFileClass per hierarchy, verify",
-  "source": "Restate.claims.json"
- },
- "?Standard_Dialog_Proc@@YIHPAUHWND__@@IIJ@Z": {
-  "address": "0x5f77c0",
-  "evidence": "function_start",
-  "note": "fastcall common dialog message handler; name provisional",
   "source": "Restate.claims.json"
  },
  "?MPPlayers@@3V?$DynamicVectorClass@PAUMPPlayerNode@@@@A": {
@@ -825,12 +813,6 @@
   "address": "0xa2896c",
   "evidence": "data",
   "note": "nonzero: disconnect is sent as event 0x23 instead of handled locally; meaning provisional",
-  "source": "NetDlg.claims.json"
- },
- "?HostManager@@3VHostManagerClass@@A": {
-  "address": "0xa9e820",
-  "evidence": "data",
-  "note": "object of unknown class",
   "source": "NetDlg.claims.json"
  },
  "?Houses@@3V?$DynamicVectorClass@PAVHouseClass@@@@A": {
@@ -1371,12 +1353,6 @@
   "address": "0x5d1850",
   "evidence": "function_start",
   "note": "OptionsClass thiscall on 0xa28758 after OK; name provisional",
-  "source": "GameDlg.claims.json"
- },
- "?ToolTipHandler@@3PAVToolTipManager@@A": {
-  "address": "0x821cf0",
-  "evidence": "data",
-  "note": "ToolTipManager pointer; name provisional",
   "source": "GameDlg.claims.json"
  },
  "?Set_Active@ToolTipManager@@QAEX_N@Z": {
@@ -3293,12 +3269,6 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?Flag_B100AC@@3HA": {
-  "address": "0xb100ac",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?Func_61E9D0@@YIXPAUGlobalPacketType@@PAVIPXAddressClass@@@Z": {
   "address": "0x61e9d0",
   "evidence": "function_start",
@@ -3335,12 +3305,6 @@
   "note": "fastcall(wchar_t const*), CRC via 0x621b70",
   "source": "Conquer.claims.json"
  },
- "?Recipient_Mask@HostManagerClass@@QAEEPAVIPXAddressClass@@@Z": {
-  "address": "0x6367f0",
-  "evidence": "function_start",
-  "note": "returns unsigned char mask (0xff when no address)",
-  "source": "Conquer.claims.json"
- },
  "?Player_Color@SessionClass@@QAEHH@Z": {
   "address": "0x667a20",
   "evidence": "function_start",
@@ -3351,12 +3315,6 @@
   "address": "0x6eee20",
   "evidence": "function_start",
   "note": "fastcall(char const*), rotating buffers at 0xaace7c",
-  "source": "Conquer.claims.json"
- },
- "?Sound_Effect_708970@@YIXHHMH@Z": {
-  "address": "0x708970",
-  "evidence": "function_start",
-  "note": "",
   "source": "Conquer.claims.json"
  },
  "?SessionLastMessage@@3PAGA": {
@@ -3413,22 +3371,10 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?CrateNames@@3PAPBDA": {
-  "address": "0x788e54",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?From_Name@HouseTypeClass@@SI?AW4HousesType@@PBD@Z": {
   "address": "0x4f89d0",
   "evidence": "function_start",
   "note": "fastcall static; returns -2 for a special name, -1 when not found",
-  "source": "Conquer.claims.json"
- },
- "?NameList_A58C68@@3V?$DynamicVectorClass@PAD@@A": {
-  "address": "0xa58c68",
-  "evidence": "data",
-  "note": "",
   "source": "Conquer.claims.json"
  },
  "?LandNames@@3PAPBDA": {
@@ -4191,12 +4137,6 @@
   "address": "0xa2896c",
   "evidence": "data",
   "note": "frame counter used by every CDTimer here; other TUs call it NetworkEventMode",
-  "source": "Super.claims.json"
- },
- "?SuperTargetMode@@3HA": {
-  "address": "0x81b9d4",
-  "evidence": "data",
-  "note": "provisional; Place sets 4 after a player chronosphere, -1 after other supers; AI skips the animation sound while 4",
   "source": "Super.claims.json"
  },
  "?Supers@@3V?$DynamicVectorClass@PAVSuperClass@@@@A": {
@@ -5207,18 +5147,6 @@
   "note": "string literal",
   "source": "ModemGst.claims.json"
  },
- "?PlayerColorRGB@@3PAHA": {
-  "address": "0x7d1178",
-  "evidence": "data",
-  "note": "player colour RGB table; GDlgSupp.cpp currently defines it static, must become a global",
-  "source": "ModemGst.claims.json"
- },
- "?DefaultColorRGB@@3HA": {
-  "address": "0x79233c",
-  "evidence": "data",
-  "note": ".data int 0x40ffff, default chat colour (provisional)",
-  "source": "ModemGst.claims.json"
- },
  "??_C@_1BA@FNA@?$AA?$FL?$AA?$CF?$AAs?$AA?$FN?$AA?5?$AA?$CF?$AAs?$AA?$AA@": {
   "address": "0x7cc950",
   "evidence": "data",
@@ -6017,18 +5945,6 @@
   "note": "CDFileClass vtable slot 8 (overloads reversed)",
   "source": "WOLPersonaInformation.claims.json"
  },
- "?Load@WOLAPIOptions@@QAE_NXZ": {
-  "address": "0x4fe700",
-  "evidence": "function_start",
-  "note": "reads DWORD HKLM\\SOFTWARE\\Westwood\\WOLAPI\\Options; class and name provisional",
-  "source": "WOLPersonaInformation.claims.json"
- },
- "?Is_Option_2_Clear@WOLAPIOptions@@QBE_NXZ": {
-  "address": "0x4fe7c0",
-  "evidence": "function_start",
-  "note": "returns !(Options & 2); meaning unknown",
-  "source": "WOLPersonaInformation.claims.json"
- },
  "?Load@INIClass@@QAEHAAVFileClass@@_N@Z": {
   "address": "0x50b030",
   "evidence": "function_start",
@@ -6209,12 +6125,6 @@
   "note": "name provisional",
   "source": "ModemHst.claims.json"
  },
- "?Send_Remote_File@@YIXPBDHHH@Z": {
-  "address": "0x662830",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "ModemHst.claims.json"
- },
  "?Is_Available@RawFileClass@@UAE_NH@Z": {
   "address": "0x630240",
   "evidence": "function_start",
@@ -6263,12 +6173,6 @@
   "note": "",
   "source": "ModemHst.claims.json"
  },
- "?Verify@VersionClass@@QAEHHH@Z": {
-  "address": "0x707d30",
-  "evidence": "function_start",
-  "note": "",
-  "source": "ModemHst.claims.json"
- },
  "??0MultiMission@@QAE@PBD00_N@Z": {
   "address": "0x668020",
   "evidence": "function_start",
@@ -6311,12 +6215,6 @@
   "note": "",
   "source": "ModemHst.claims.json"
  },
- "?NonCriticalRandomNumber@@3VRandomClass@@A": {
-  "address": "0x821558",
-  "evidence": "data",
-  "note": "name provisional",
-  "source": "ModemHst.claims.json"
- },
  "?Special@@3VSpecialClass@@A": {
   "address": "0xa28570",
   "evidence": "data",
@@ -6333,12 +6231,6 @@
   "address": "0x7d11a0",
   "evidence": "data",
   "note": ".data, initial 1",
-  "source": "ModemHst.claims.json"
- },
- "?DefaultChatColor@@3HA": {
-  "address": "0x79233c",
-  "evidence": "data",
-  "note": ".rdata 0x0040ffff, name provisional",
   "source": "ModemHst.claims.json"
  },
  "_FirstTime": {
@@ -6414,12 +6306,6 @@
   "evidence": "function_start",
   "note": "thiscall() int, queued global sends; name provisional",
   "source": "SendFile.claims.json"
- },
- "?WWMouse@@3PAVWWMouseClass@@A": {
-  "address": "0x821fa8",
-  "evidence": "data",
-  "note": "only virtual slots +0x0c/+0x10/+0x28/+0x2c/+0x30 used",
-  "source": "WDTSel.claims.json"
  },
  "?WDTScenarioID@@3HA": {
   "address": "0xa255d0",
@@ -6509,12 +6395,6 @@
   "address": "0x5ab0f0",
   "evidence": "function_start",
   "note": "writes +0x30",
-  "source": "WDTSel.claims.json"
- },
- "??0MSFont@@QAE@PBD@Z": {
-  "address": "0x5b0b20",
-  "evidence": "function_start",
-  "note": "vptr 0x79208c",
   "source": "WDTSel.claims.json"
  },
  "??1MSSfxEntry@@QAE@XZ": {
@@ -8064,12 +7944,6 @@
   "note": "CRT",
   "source": "netdlg2.claims.json"
  },
- "?ChatRecipientsAll@@3HA": {
-  "address": "0x792324",
-  "evidence": "data",
-  "note": "global; name provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
  "??_C@_01KMAE@?0?$AA@": {
   "address": "0x7d06dc",
   "evidence": "data",
@@ -8546,18 +8420,6 @@
   "note": "relocation target in MPCooperative::Slot34 (slot 34, end of mission)",
   "source": "MPCoop.claims.json"
  },
- "?Coop_Dialog_Func_5BDF90@@YIXPAUHWND__@@PAVMPCooperative@@@Z": {
-  "address": "0x5bdf90",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot30 (slot 30)",
-  "source": "MPCoop.claims.json"
- },
- "?Coop_Message@@YAXHPBG@Z": {
-  "address": "0x5bd810",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot31 (slot 31)",
-  "source": "MPCoop.claims.json"
- },
  "_atol": {
   "address": "0x76e6b2",
   "evidence": "crt",
@@ -8731,12 +8593,6 @@
   "evidence": "data",
   "note": "enables WM_CHAR text input; meaning provisional",
   "source": "TU_5301B0.claims.json"
- },
- "?Retrieve@MFCD@@SIPAXPBD@Z": {
-  "address": "0x5924c0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "TU_67D300.claims.json"
  },
  "?TheaterSuffixes@@3PAUTheaterSuffixStruct@@A": {
   "address": "0x785bac",
@@ -13500,11 +13356,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?Get_Window_Wide_Text@@YIXPAUHWND__@@AAVWideWstring@@@Z": {
-  "address": "0x5f8af0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?trimTrailing@WideWstring@@QAEXABV1@@Z": {
   "address": "0x75bb70",
   "evidence": "function_start",
@@ -15980,16 +15831,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Broadcast@MSEngine@@QAEXPAX@Z": {
-  "address": "0x5b03e0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Redraw@MSEngine@@QAEXXZ": {
-  "address": "0x5afb70",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "??C?$rc_ptr@VTerritory@WorldDominationTour@@@@QBEPAVTerritory@WorldDominationTour@@XZ": {
   "address": "0x724ee0",
   "evidence": "function_start",
@@ -16682,11 +16523,6 @@
  },
  "_CLSID_CaptureManagerClass": {
   "address": "0x78cde0",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?SourceName@@3QBQBDB": {
-  "address": "0x785b50",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
@@ -17949,12 +17785,6 @@
   "note": "called by Prog_End before Free_Vocs; netdlg2.cpp claims this address as ?Shutdown_Network@@YIXXZ, which clashes with NetDlg.CPP 0x5b6730 (the function Emergency_Exit/Prog_End call as Shutdown_Network); provisional name",
   "source": "m85fix_startup.claims.json"
  },
- "?EndGameGraphicsShape@@3PAVShapeSet@@A": {
-  "address": "0xa292b4",
-  "evidence": "data",
-  "note": "freed first in Prog_End (operator delete); level2_symbols has ?EndGameGraphicsShape@@3PBVShapeSet@@B for the same address",
-  "source": "m85fix_startup.claims.json"
- },
  "?EndGameGraphicsPalette@@3PAXA": {
   "address": "0xa292b0",
   "evidence": "data",
@@ -18606,16 +18436,6 @@
  },
  "?LBSaveSelections@@YIXPAUHWND__@@AAV?$Dictionary@VWideWstring@@_N@@@Z": {
   "address": "0x5c00d0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Can_Use_Modified_Key@@YI_NABVCommandClass@@I@Z": {
-  "address": "0x480dc0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Can_Use_Hotkey@@YI_NI@Z": {
-  "address": "0x480de0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -19329,11 +19149,6 @@
   "address": "0x6e7310",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Dialog_Back_Name@OwnerDraw@@3PBDB": {
-  "address": "0x7d2e84",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
  "?SidebarMovieY@@3HA": {
   "address": "0x81ba10",
@@ -20637,11 +20452,6 @@
   "evidence": "aligned_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?g_SystemMessageColor@@3HA": {
-  "address": "0x792320",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?g_LastIgnoredNetStatus@@3JA": {
   "address": "0xb100c8",
   "evidence": "data",
@@ -21063,12 +20873,6 @@
   "note": "the new nickname dialogs (YR NewLogin 0x788B00); fastcall HWND in ecx; called by the lobby (0x6EA) and login (0x6EA) dialogs; unclaimed wonline.cpp function",
   "source": "w75_i.claims.json"
  },
- "?Focus_Next_Tab_Item@@YI_NJ_N@Z": {
-  "address": "0x5d75d0",
-  "evidence": "function_start",
-  "note": "the (long, bool) prototype of mainopt.cpp/netdlg2.cpp; ownrdraw.cpp defines it as (HWND, unsigned int) (?Focus_Next_Tab_Item@@YI_NPAUHWND__@@I@Z); the login dialog passes the flag in dl only (setne bl; mov dl,bl), so the parameter is a bool",
-  "source": "w75_i.claims.json"
- },
  "?g_LoginPassword@@3VWstring@@A": {
   "address": "0xb0fb14",
   "evidence": "data",
@@ -21151,36 +20955,6 @@
   "address": "0xb0fcd4",
   "evidence": "data",
   "note": "guard byte (bit 0) of _sound_names; the $S number depends on TU history",
-  "source": "w78_h.claims.json"
- },
- "?WestwoodOnline_GameSKU_TS@@3HA": {
-  "address": "0xb1004c",
-  "evidence": "data",
-  "note": "alias of existing GameProduct; wonline.h name",
-  "source": "w78_h.claims.json"
- },
- "?WestwoodOnline_GameID@@3HA": {
-  "address": "0xb0fcd0",
-  "evidence": "data",
-  "note": "alias of existing InternetGameID/GameID; wonline.h name",
-  "source": "w78_h.claims.json"
- },
- "?WestwoodOnline_LoginName@@3PADA": {
-  "address": "0xb0fbb0",
-  "evidence": "data",
-  "note": "alias of existing PlayerNickname; wonline.h name",
-  "source": "w78_h.claims.json"
- },
- "?WestwoodOnline_Clan1_Players@@3PADA": {
-  "address": "0xb0fcf4",
-  "evidence": "data",
-  "note": "alias of existing Squad1Names; wonline.h name",
-  "source": "w78_h.claims.json"
- },
- "?WestwoodOnline_Clan2_Players@@3PADA": {
-  "address": "0xb0e8c8",
-  "evidence": "data",
-  "note": "alias of existing Squad2Names; wonline.h name",
   "source": "w78_h.claims.json"
  },
  "?Find_Local_Scenario@@YI_NPADI0_N1@Z": {
@@ -21609,16 +21383,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Is_Option_1_Clear@WOLAPIOptions@@QBE_NXZ": {
-  "address": "0x4fe7b0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Is_Option_4_Clear@WOLAPIOptions@@QBE_NXZ": {
-  "address": "0x4fe7d0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?NoExceptionHandler@@3_NA": {
   "address": "0xa292cc",
   "evidence": "data",
@@ -21940,11 +21704,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?Audio_Update@@YAXXZ": {
-  "address": "0x406ea0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?AI@ShapeButtonClass@@QAE_NXZ": {
   "address": "0x66aca0",
   "evidence": "function_start",
@@ -21981,16 +21740,6 @@
   "address": "0xa2793e",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Func_5B6C30@@YIHPBG@Z": {
-  "address": "0x5b6c30",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Play_Taunt@@YIXE@Z": {
-  "address": "0x70ab70",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?Num_Connections@ConnectionManagerClass@@QAEHXZ": {
   "address": "0x524450",
@@ -25293,5 +25042,10 @@
   "evidence": "data",
   "note": "int IsColorChangePending (netshare.cpp definition, netshare.h extern); written by OnUserList 0x34e040 (`IsColorChangePending = 1`), retail operand 0xa5a880, inside the netshare data run between g_pDownload 0xa5a87c and LobbyEntryTexts/OpenText 0xa5a884 (agent ne1)",
   "source": "ne1 wonline.claims"
+ },
+ "?SourceName@@3QBQBDB": {
+  "address": "0x785b50",
+  "evidence": "data",
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  }
 }

@@ -2825,10 +2825,10 @@ unsigned int __fastcall Is_General_Kind(int kind)
 
 
 void *__fastcall Get_Drawer(); // RA2: as above
-void *__fastcall Get_Alternate_Drawer(); // RA2: as above
+ConvertClass *__cdecl Get_Button_Anim_Drawer(); // RA2: as above
 void *Get_Chat_Art(); // RA2: as above
 Point2D __fastcall Copy_Point(Point2D const *source); // RA2: as above
-void __cdecl Audio_Update(); // RA2: as above
+void __fastcall Audio_Service(); // RA2: as above
 extern ShapeSet *ArtSlideTop; // RA2: as above
 extern ShapeSet *Slide_Button_Shape; // RA2: as above
 extern ShapeSet *ArtSlideMPButton; // RA2: as above
@@ -2913,7 +2913,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse) // RA2: as above
     bool has_d5 = record->IsLobbyArt; // RA2: as above; level-2 1.001: no null check on the record
 
     ConvertClass *drawer = (ConvertClass *)Get_Drawer(); // RA2: as above
-    ConvertClass *drawer_b = (ConvertClass *)Get_Alternate_Drawer(); // RA2: as above
+    ConvertClass *drawer_b = (ConvertClass *)Get_Button_Anim_Drawer(); // RA2: as above; level-2 1.001: STEERING redundant cast (the callee returns ConvertClass *; removing the casts changes Control_Proc 0x1e6550, names1)
     ShapeSet *shape_e8 = ArtSlideTop; // RA2: as above
     ShapeSet *shape_b8 = Slide_Button_Shape; // RA2: as above
     ShapeSet *shape_ec = ArtSlideMPButton; // RA2: as above
@@ -3083,7 +3083,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse) // RA2: as above
         }
         AlternateSurface->Unlock();
         VisibleSurface->Unlock();
-        Audio_Update(); // RA2: as above
+        Audio_Service(); // RA2: as above
         Sleep(30); // RA2: as above
     }
     delete [] order; // RA2: as above
@@ -6311,8 +6311,8 @@ LRESULT __stdcall Default_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 /// </summary>
 /// <returns>Returns with the result of the original window procedure for anything this
 /// routine does not handle itself.</returns>
-void *__fastcall Get_Network_Drawer(); // RA2: 0x6F45F0
-void *__fastcall Get_Cancel_Drawer(); // RA2: 0x6F2250
+ConvertClass *__cdecl Get_Sidebar_Art_Drawer(); // RA2: 0x6F45F0
+ConvertClass *__cdecl Get_Main_Button_Drawer(); // RA2: 0x6F2250
 extern ShapeSet *Cancel_Button_Shape; // RA2: 0xAC10C0
 extern RGBClass Menu_Disabled_Color; // RA2: 0xAC109C
 extern RGBClass Soviet_Disabled_Color; // RA2: 0xAC1100
@@ -6401,7 +6401,7 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 				ShapeSet * shape = 0; // RA2: as above
 				int frame = 0;
 				if (data->ButtonKind == 1) { // RA2: as above
-					drawer = (ConvertClass *)Get_Alternate_Drawer(); // RA2: as above
+					drawer = (ConvertClass *)Get_Button_Anim_Drawer(); // RA2: as above; level-2 1.001: STEERING redundant cast (the callee returns ConvertClass *; removing the casts changes Control_Proc 0x1e6550, names1)
 					shape = Slide_Button_Shape; // RA2: as above
 					int selected_frame = 2; // RA2: as above
 					if (state & 1) {
@@ -6411,14 +6411,14 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 					}
 					frame = selected_frame;
 				} else if (data->ButtonKind == 2) { // RA2: as above
-					drawer = (ConvertClass *)Get_Network_Drawer(); // RA2: as above
+					drawer = Get_Sidebar_Art_Drawer(); // RA2: as above
 					shape = Button_Strip_Shape; // RA2: as above
 					int selected_frame = 0;
 					if (state & 1) selected_frame = 1;
 					else if (data->IsFlashLit) selected_frame = 2;
 					frame = selected_frame;
 				} else if (data->ButtonKind == 3) { // RA2: as above
-					drawer = (ConvertClass *)Get_Cancel_Drawer(); // RA2: as above
+					drawer = Get_Main_Button_Drawer(); // RA2: as above
 					shape = Cancel_Button_Shape; // RA2: as above
 					int selected_frame = 0;
 					if (state & 1) selected_frame = 1;
@@ -11203,20 +11203,20 @@ void __fastcall Draw_Bits(Rect const *area, Surface *surface) // RA2: as above
 
 bool __fastcall Is_Interface_Art_Loaded(); // RA2: as above
 void __fastcall Draw_Interface_Frame(Surface *surface, Rect const &window, bool arg3); // RA2: as above
-void __fastcall Draw_Dialog_Background_Shapes(Surface *surface, Rect const &window, ConvertClass *drawer, ShapeSet const *shape640, // RA2: as above
-                                 ShapeSet const *shape); // RA2: as above
+void __fastcall Draw_Dialog_Backdrop(Surface *surface, Rect const &window, ConvertClass *drawer, ShapeSet *shape640, // RA2: as above
+                                 ShapeSet *shape); // RA2: as above
 void __fastcall Draw_Slide_MP_Button(Surface *surface, Rect const &window); // RA2: as above
 void __fastcall Draw_Slide_Top(Surface *surface, Rect const &window); // RA2: as above
 void __fastcall Draw_Score_Top(Surface *surface, Rect const &window); // RA2: as above
 void __fastcall Draw_Sidebar_Art(Surface *surface, Rect const &window, bool arg3); // RA2: as above
-void *Get_Popup_Drawer(); // RA2: as above
+ConvertClass *__cdecl Get_Dialog_Drawer(); // RA2: as above
 extern void *Art_Popup_Back; // RA2: as above
 extern void *Art_Popup_Back_Allied; // RA2: as above
 extern void *Art_Popup_Back_Soviet; // RA2: as above
 
 namespace OwnerDraw { // RA2: as above
 
-extern char const *Dialog_Back_Name; // RA2: as above
+using ::Dialog_Back_Name; // RA2: as above
 static inline void __cdecl Lookup(unsigned int const &key, WinData *&record) // RA2: as above
 {
     Control_Table.getPointer(key, &record); // RA2: as above
@@ -11261,9 +11261,9 @@ void __fastcall Dialog_On_WM_PAINT(HWND window) // RA2: as above
                     if (Is_Interface_Art_Loaded()) { // RA2: as above
                         Draw_Interface_Frame(surface, full, !record->IsWaiting); // RA2: as above
                         drawer = (ConvertClass *)Control_Drawer(window); // RA2: as above
-                        ShapeSet const *shape640 = (ShapeSet const *)Control_Shape_640(window); // RA2: as above
-                        ShapeSet const *shape = (ShapeSet const *)Control_Shape(window); // RA2: as above
-                        Draw_Dialog_Background_Shapes(surface, full, drawer, shape640, shape); // RA2: as above
+                        ShapeSet *shape640 = (ShapeSet *)Control_Shape_640(window); // RA2: as above
+                        ShapeSet *shape = (ShapeSet *)Control_Shape(window); // RA2: as above
+                        Draw_Dialog_Backdrop(surface, full, drawer, shape640, shape); // RA2: as above
                         if (record->IsLobbyArt) { // RA2: as above
                             Draw_Slide_Top(surface, full); // RA2: as above
                         }
@@ -11290,7 +11290,7 @@ void __fastcall Dialog_On_WM_PAINT(HWND window) // RA2: as above
                 } else {
                     shape = Art_Popup_Back; // RA2: as above
                 }
-                drawer = (ConvertClass *)Get_Popup_Drawer(); // RA2: as above
+                drawer = Get_Dialog_Drawer(); // RA2: as above
                 Draw_Shape(*surface, *drawer, (ShapeSet const *)shape, 0, Point2D(0, 0), to, ShapeFlags_Type(0x400), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0)); // RA2: as above
             } else {
                 Surface *back = SurfaceCache.GetSurface(OwnerDraw::Dialog_Back_Name, 0); // RA2: as above

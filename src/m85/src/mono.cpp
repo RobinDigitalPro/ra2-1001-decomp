@@ -88,7 +88,7 @@ extern int DebugStreamCount; // 0xA58B10
 extern AudioStreamer * DebugStreams[5]; // 0xA58A04
 extern int DebugToggle; // 0xA58B04
 extern int AudioEventTypeCount; // 0xAB83C0
-int __fastcall Voc_Find_Index(char const * name); // 0x309500
+// 0x309500 is VocClass::From_Name (voc.h)
 void __fastcall Queue_Speech(int index, int a, int b); // 0x30A480
 void __fastcall Audio_Stop_All(void); // 0x006E20
 
@@ -312,11 +312,11 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 				DebugAudioController->End();
 				return FALSE;
 			}
-			VocClass::PlayGlobal(Voc_Find_Index("TestEnvelopeFShift"), 1.0f, 0x2000, DebugAudioController);
+			VocClass::PlayGlobal(VocClass::From_Name("TestEnvelopeFShift"), 1.0f, 0x2000, DebugAudioController);
 			return FALSE;
 		case 'T':
 		case 't':
-			VocClass::PlayGlobal(Voc_Find_Index("TestEffect"), 1.0f, 0x2000, NULL);
+			VocClass::PlayGlobal(VocClass::From_Name("TestEffect"), 1.0f, 0x2000, NULL);
 			return FALSE;
 		case '[':
 			if (DebugStreamCount < 5) {

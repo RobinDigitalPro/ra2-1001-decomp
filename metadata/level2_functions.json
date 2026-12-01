@@ -57630,7 +57630,7 @@
  {
   "rva": "0x1b7610",
   "tu": "src/ra2/netdlg2.cpp",
-  "symbol": "?Host_Func_5B7610@@YIHH@Z",
+  "symbol": "?Host_Func_5B7610@@YI_NH@Z",
   "name": "Host_Func_5B7610"
  },
  {

@@ -292,7 +292,7 @@ class BitFont;
 int OD_Draw_Text(unsigned color, BitFont * font, Rect const & rect, wchar_t const * text, int len, int x_alignment, int y_alignment, Surface * surface, int unused); // RA2: wide text with a BitFont (0x5FE1B0)
 void OD_Draw_Rect(Surface & surf, Rect const & rect, int offset, int color);
 
-void On_WM_NCDESTROY(HWND window);
+namespace OwnerDraw { void Free_Control_Surface(unsigned int key); } // RA2: 1.001 0x5F7040, frees the control surface of a window (WM_NCDESTROY)
 void Slide_Pending_Dialog(HWND window); // RA2: when the dialog's record has its notify flag set, tells control 0x71A (0x4E2), slides the dialog and clears the flag, at 0x005E5F20
 
 int Build_Hotkey_String(KeyNumType key, char * buffer);

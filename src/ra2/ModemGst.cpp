@@ -192,11 +192,11 @@ private:
 };
 
 // Player colours of the colour combo box (GDlgSupp.cpp defines the table).
-extern int PlayerColorRGB[8];                   // 0x7d1178
-extern int DefaultColorRGB;                     // 0x79233c (.data, 0x40ffff; name provisional)
+extern unsigned long PlayerColorTable[8];       // 0x7d1178 (m85 netshare.cpp)
+extern unsigned long const ColorMe;             // 0x79233c (.rdata, 0x40ffff; m85 netshare.cpp)
 
 // level-2 1.001: the colour lookup is written out where it is used (gibbo101 YR / meastes 1.006 text, no helper):
-// (color >= 0 && color < 8) ? PlayerColorRGB[color] : DefaultColorRGB. With it Color_Changed is over VC6's 174-unit
+// (color >= 0 && color < 8) ? PlayerColorTable[color] : ColorMe. With it Color_Changed is over VC6's 174-unit
 // auto-inline limit (C2 R9), so Dialog_Proc and Set_Host call it out of line as 1.001 does.
 //
 
@@ -213,7 +213,7 @@ extern DynamicVectorClass<HouseTypeClass *> HouseTypes;    // 0xa1e038
 // RTTI .?AVVersionClass@@ (vtable 0x78dabc, one slot); the global object is called directly.
 class VersionClass {
 public:
-    int Version_Protocol(int version);          // 0x707cf0 (name provisional)
+    enum CommProtocolType Version_Protocol(unsigned version);   // 0x707cf0
     void Init_Clipping();                       // 0x707d20 (name provisional)
     unsigned Clip_Version(unsigned minver, unsigned maxver);   // 0x707d30, 0 = other side outdated, -1 = we are outdated
     unsigned Min_Version();                     // 0x707d70
@@ -687,7 +687,7 @@ void ModemGuestDialogClass::Init_Dialog()
         SendMessageA(item, WWM_ADD_STRING, -1, (LPARAM)StringTable::LoadString("TXT_PURPLE", NULL, __FILE__, __LINE__));
         SendMessageA(item, WWM_ADD_STRING, -1, (LPARAM)StringTable::LoadString("TXT_PINK", NULL, __FILE__, __LINE__));
         for (index = 0; index < 8; index++) {
-            SendMessageA(item, WWM_SET_ITEM_COLOR, index, PlayerColorRGB[index]);
+            SendMessageA(item, WWM_SET_ITEM_COLOR, index, PlayerColorTable[index]);
         }
         Session.ColorIdx = Session.PrefColor;
         SendMessageA(item, CB_SETCURSEL, Session.ColorIdx, 0);
@@ -905,7 +905,7 @@ void ModemGuestDialogClass::Color_Changed()
             Session.ColorIdx = index;
             SendInfo = true;
             Changed = true;
-            SendMessageA(item, WWM_SET_ITEM_COLOR, 0, (index >= 0 && index < 8) ? PlayerColorRGB[index] : DefaultColorRGB); // level-2: adopted from meastes_redalert2-decomp src/modemgst.cpp @326ef7b (SetColor)
+            SendMessageA(item, WWM_SET_ITEM_COLOR, 0, (index >= 0 && index < 8) ? PlayerColorTable[index] : ColorMe); // level-2: adopted from meastes_redalert2-decomp src/modemgst.cpp @326ef7b (SetColor)
         }
     }
 }
@@ -949,7 +949,7 @@ void ModemGuestDialogClass::Set_Host(wchar_t const * name, int color, int house)
     if (item) {
         swprintf(buffer, L"%s [%s]", name, HouseTypes[house]->UIName);
         SendMessageA(item, WWM_SET_TEXT_WIDE, 0, (LPARAM)buffer);
-        SendMessageA(item, WWM_SET_ITEM_COLOR, 0, (color >= 0 && color < 8) ? PlayerColorRGB[color] : DefaultColorRGB); // level-2: adopted from meastes_redalert2-decomp src/modemgst.cpp @326ef7b (SetOther)
+        SendMessageA(item, WWM_SET_ITEM_COLOR, 0, (color >= 0 && color < 8) ? PlayerColorTable[color] : ColorMe); // level-2: adopted from meastes_redalert2-decomp src/modemgst.cpp @326ef7b (SetOther)
     }
 }
 
@@ -1367,7 +1367,7 @@ void ModemGuestDialogClass::Display_Message(wchar_t const * name, int color, wch
     if (text != NULL) { // level-2 1.001: STEERING-COUNT (front-end size, see Send_Message)
         HWND item = GetDlgItem(Dialog, IDC_GUEST_MESSAGES);
         if (item) {
-            COLORREF rgb = (color >= 0 && color < 8) ? PlayerColorRGB[color] : DefaultColorRGB; // level-2 1.001: STEERING-COUNT (front-end size, see Send_Message)
+            COLORREF rgb = (color >= 0 && color < 8) ? PlayerColorTable[color] : ColorMe; // level-2 1.001: STEERING-COUNT (front-end size, see Send_Message)
             swprintf(buffer, L"[%s] %s", name, text);
             Add_Chat_Text(rgb, buffer, item);
         }

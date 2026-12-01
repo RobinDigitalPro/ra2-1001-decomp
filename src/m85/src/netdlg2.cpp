@@ -82,7 +82,7 @@ WideWstring __fastcall Limit_Name_Text(HWND control); // RA2: 0x005CCF50, the te
 void __fastcall Save_Observer_Mode(void); // RA2: 0x005CD3A0, writes MultiPlayer ObserverMode to RA2.INI
 void __fastcall Update_Observer_Buttons(HWND dialog); // RA2: 0x005CD540, the observer radio buttons of the lobby dialogs
 namespace OwnerDraw { char const * __fastcall Control_Tooltip_Label(unsigned int key, HWND window); void __fastcall Register_Window_Classes(void); bool __fastcall WS_Save_Dialog_Values(HWND dialog); } // RA2: ownrdraw.cpp's 0x005E22B0 (the label of a control's tool tip, or NULL), 0x005EAC30 and 0x005E5FC0
-bool __fastcall Focus_Next_Tab_Item(long lparam, bool flag); // RA2: 0x005DEF80, message 0x4DB
+bool __fastcall Focus_Next_Tab_Item(HWND window, bool previous); // RA2: 0x005DEF80, message 0x4DB
 void __fastcall Dialog_On_OD_4EC(HWND dialog); // RA2: 0x005E8710, message 0x4EC
 extern int ObserverMode; // RA2: 0x00A72C68, [MultiPlayer] ObserverMode of RA2.INI
 extern bool AllowGameSelect; // RA2: 0x007E699C, the join dialog's game list accepts a selection, initially true
@@ -1444,7 +1444,7 @@ LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND window, UINT message, WPARAM
 		break;
 	}
 	case 0x4DB: // RA2: as above
-		Focus_Next_Tab_Item(lparam, wparam != 0); // RA2: as above
+		Focus_Next_Tab_Item((HWND)lparam, wparam != 0); // RA2: as above
 		return(0);
 	case 0x4EC: // RA2: as above
 		Dialog_On_OD_4EC(window); // RA2: as above

@@ -168,7 +168,7 @@ class WWKeyboardClass {
 public:
     void Clear();
 };
-extern WWKeyboardClass * Keyboard;      // 0x81a7a8
+struct KeyboardClass : public WWKeyboardClass {}; extern KeyboardClass * Keyboard;      // 0x81a7a8
 enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 // The display object at 0x81a820 has the MouseClass vtable; Flag_To_Redraw is the
 // GScreenClass virtual 0x4e0030 (not overridden).

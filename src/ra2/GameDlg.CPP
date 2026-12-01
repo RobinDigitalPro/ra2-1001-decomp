@@ -111,7 +111,7 @@ public:
     virtual ~ToolTipManager();
     void Set_Active(bool on);                   // 0x6e0740
 };
-extern ToolTipManager * ToolTipHandler;         // 0x821cf0 (name provisional)
+class CCToolTip : public ToolTipManager {}; extern CCToolTip * ToolTips;   // 0x821cf0 (m85 cctooltip.h)
 
 extern bool GameActive;                        // 0xa285a8, true while a game is in progress (provisional)
 enum SpecialDialogType {}; extern SpecialDialogType SpecialDialog;   // 0xa28988, set to 4 or 6 by buttons 0x52c/0x52d
@@ -227,8 +227,8 @@ void GameControlsClass::Apply_Settings()
     }
     if (HWND item = GetDlgItem(Dialog, IDC_TOOLTIPS)) {
         Options.ToolTips = (SendMessageA(item, BM_GETCHECK, 0, 0) == BST_CHECKED);
-        if (ToolTipHandler != NULL && GameActive == true) {
-            ToolTipHandler->Set_Active(Options.ToolTips);
+        if (ToolTips != NULL && GameActive == true) {
+            ToolTips->Set_Active(Options.ToolTips);
         }
     }
     if (!GameActive) {

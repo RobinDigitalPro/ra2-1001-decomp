@@ -153,7 +153,7 @@ public:
     unsigned short Get();                   // 0x530580
     void Clear();                           // 0x530c50
 };
-extern WWKeyboardClass * Keyboard;          // 0x81a7a8
+struct KeyboardClass : public WWKeyboardClass {}; extern KeyboardClass * Keyboard;          // 0x81a7a8
 
 enum {
     KN_LMOUSE = 0x0001,
@@ -162,9 +162,9 @@ enum {
 };
 
 // Mouse object (0x821fa8); only the virtual slots used here are named.
-class WWMouseClass {
+class Mouse {
 public:
-    virtual ~WWMouseClass();
+    virtual ~Mouse();
     virtual void Virtual_01();
     virtual void Virtual_02();
     virtual void Hide_Mouse();              // +0x0c
@@ -178,7 +178,7 @@ public:
     virtual int Get_Mouse_X();              // +0x2c
     virtual int Get_Mouse_Y();              // +0x30
 };
-extern WWMouseClass * WWMouse;              // 0x821fa8
+extern Mouse * MouseCursor;              // 0x821fa8
 
 extern Surface * AlternateSurface;          // 0x821c98
 extern Surface * HiddenSurface;            // 0x821c94
@@ -199,9 +199,9 @@ extern ThemeClass Theme;                    // 0xa1e0a8
 class BitFont {
 public:
     virtual ~BitFont();
-    unsigned short Set_Color(unsigned short color);   // 0x4312f0 (returns the old colour)
+    unsigned short Set_Color(unsigned short color); static BitFont * Instance;   // 0x4312f0 (returns the old colour)
 };
-extern BitFont * TextFont;                  // 0x836d30 (provisional)
+// BitFont::Instance                          // 0x836d30
 
 extern int Text_Color;                    // 0xa5af44 (RGB value; name provisional)
 extern bool IgnoreInput;                    // 0xa28984 (see Restate.cpp)
@@ -445,23 +445,23 @@ public:
 };
 
 // Shape file name used by the shape animations (0x5ae0a0, size 0x10; class name unknown).
-class MSShapeName : public Wstring {
+class MSAnimEntry : public Wstring {
 public:
-    MSShapeName(Wstring const & name);      // 0x5ae0a0
+    MSAnimEntry(Wstring const & name);      // 0x5ae0a0
     int Unknown04[3];
 };
 
 // Palette loaded from a file (0x5a9140); only the virtual destructor is used.
-class MSPalette {
+class ConvertClass {
 public:
-    virtual ~MSPalette();
+    virtual ~ConvertClass();
 };
-MSPalette * Load_Palette(Wstring const & filename);    // 0x5a9140
+enum ShapeFlags_Type {}; ConvertClass * Create_Drawer(Wstring const & filename);    // 0x5a9140
 
 // RTTI .?AVMSShapeAnim@@ : MSAnim (vtable 0x791d38), size 0x40.
 class MSShapeAnim : public MSAnim {
 public:
-    MSShapeAnim(Wstring const & filename, int x, int y, MSPalette * palette, int a, int b, int c);   // 0x5a9280
+    MSShapeAnim(Wstring const & filename, int x, int y, ConvertClass * drawer, int a, bool b, ShapeFlags_Type flags);   // 0x5a9280
     void Set_Frame(unsigned frame);         // 0x5a9340
     void Set_Start_Frame(unsigned frame);   // 0x5a93f0 (+0x2c)
     void Set_Stop_Frame(unsigned frame);    // 0x5a9410 (+0x30)
@@ -475,7 +475,7 @@ private:
 // RTTI .?AVMSFadeAnim@@ : MSShapeAnim (vtable 0x791d60), size 0x48.
 class MSFadeAnim : public MSShapeAnim {
 public:
-    MSFadeAnim(Wstring const & filename, int x, int y, MSPalette * palette, int a, int b,
+    MSFadeAnim(Wstring const & filename, int x, int y, ConvertClass * drawer, int a, ShapeFlags_Type flags,
         DynamicVectorClass<MSAnim *> * list);   // 0x5a9990
 private:
     char FadeData[0x8];
@@ -496,7 +496,7 @@ private:
 // RTTI .?AVMSFont@@ (vtable 0x79208c), size 0x20.
 class MSFont {
 public:
-    MSFont(char const * name);              // 0x5b0b20
+    MSFont(bool flag);              // 0x5b0b20
     virtual ~MSFont();
 private:
     char FontData[0x1c];
@@ -571,7 +571,7 @@ public:
 class State : public ReferenceCounted {
 public:
     static rc_ptr<State> Create();          // 0x325350
-    int Get_Owner(int territory) const;     // 0x325450
+    int Owner_Of(unsigned int territory) const;     // 0x325450
     int Get_Score(int side);                // 0x3254c0
 };
 
@@ -594,7 +594,7 @@ class Campaign : public ReferenceCounted {
 public:
     int Get_Faction() const { return Side; }
     int Map_Variant(int theater);           // 0x31af30
-    int Stage(int theater);                 // 0x31af60
+    int Get_Last_Day(int theater) const;   // 0x31af60
     void Save_Progress(int theater);        // 0x31af70
     rc_ptr<CampaignProperties> Properties;  // +08
     rc_ptr<History> History;                // +10
@@ -630,24 +630,24 @@ public:
     Voices(int side);                                                   // 0x326080
     ~Voices();                                                          // 0x326240
     void Load(INIClass & ini, Wstring const & section);         // 0x326360
-    MSAnim * Create_Anim();                                             // 0x327610
+    class Anim; Anim * Create_Anim();                                             // 0x327610
     void Say(int category, int type, bool flag, bool queue, int delay);    // 0x3270d0 (m85 name)
-    void Play_Prompt(int type, int unknown, int delay);                 // 0x3272c0
+    void Say_List(int type, bool flag, int delay);                 // 0x3272c0
     bool Is_Speaking();                                                  // 0x327600
 private:
     char VoiceData[0x3dc];
-};
+}; class Voices::Anim : public MSAnim {};
 
 // RTTI .?AVMap@WorldDominationTour@@, vtable 0x79a07c, size 0xd4. Only the members used here.
 class Map : public ReferenceCounted {
 public:
     static rc_ptr<Map> Create(int enabled, int theater, int side);     // 0x31dea0
     void Load(INIClass & ini, MSEngine * engine, int variant);          // 0x31e0d0
-    void Start(MSEngine & engine, Voices & voices);                     // 0x31f1e0
+    void Start_Intro(MSEngine * engine, Voices * voices);                     // 0x31f1e0
     int Territory_At(Point2D const & point) const;                      // 0x31f220
-    void Press_Back(MSEngine & engine, bool pressed);                   // 0x31f290
-    void Highlight_Back(MSEngine & engine, bool highlight);             // 0x31f2e0
-    bool Is_Over_Back(Point2D const & point);                           // 0x31f330
+    void Set_Back_Hot(MSEngine * engine, bool hot);                   // 0x31f290
+    void Set_Back_Down(MSEngine * engine, bool down);             // 0x31f2e0
+    int Is_Over_Back(Point2D const & point) const;                           // 0x31f330
     rc_ptr<Territory> Find_Territory(int id);
 
     char Unknown08[0x2c - 0x08];
@@ -720,9 +720,9 @@ public:
     rc_ptr<Map> Map;                         // +458
     int HoverID;                             // +460
     rc_ptr<Territory> Selected;              // +464
-    MSPalette * Palette;                     // +46C
-    MSShapeName * ZoomingTarget;             // +470
-    MSShapeName * Target;                    // +474
+    ConvertClass * Palette;                     // +46C
+    MSAnimEntry * ZoomingTarget;             // +470
+    MSAnimEntry * Target;                    // +474
     int TargetDividingFrame;                 // +478
     MSBitPrintAnim * Title;                  // +47C
     MSBitPrintAnim * Text;                   // +480
@@ -778,13 +778,13 @@ Selection::Selection(rc_ptr<WorldDominationTour::Campaign> const & campaign, int
     TargetDividingFrame(32),
     Title(NULL),
     Text(NULL),
-    Font(new MSFont(NULL)),
+    Font(new MSFont(false)),
     State(State::Create()),
     ThemeName(NULL)
 {
     int color = Text_Color;
     int pixel = RGB_To_Pixel(Red_Component(color), Green_Component(color), Blue_Component(color));
-    OldTextColor = TextFont->Set_Color(pixel);
+    OldTextColor = BitFont::Instance->Set_Color(pixel);
     Add_Animation(Voice.Create_Anim());
 
     CCFileClass file("WDTMAP.INI");
@@ -850,12 +850,12 @@ void Selection::Load_Layout(INIClass & ini, Wstring const & section)
     Wstring value;
     Wstring prefix(Side_Code(Campaign->Side));
     if (ini.Get_String(section, prefix + "ZoomingTarget", NULL, value) > 0) {
-        ZoomingTarget = new MSShapeName(value);
+        ZoomingTarget = new MSAnimEntry(value);
     }
     ini.Get_String(section, prefix + "TargetPalette", NULL, value);
-    Palette = Load_Palette(value);
+    Palette = Create_Drawer(value);
     ini.Get_String(section, prefix + "Target", NULL, value);
-    Target = new MSShapeName(value);
+    Target = new MSAnimEntry(value);
     TargetDividingFrame = ini.Get_Int(section, prefix + "TargetDividingFrame", 32);
 }
 
@@ -869,13 +869,13 @@ rc_ptr<Territory> Selection::Choose_Territory()
     do {
         WOL_Wait_Callback();
         Wait_For_Focus();
-        Point2D mouse(WWMouse->Get_Mouse_X(), WWMouse->Get_Mouse_Y());
+        Point2D mouse(MouseCursor->Get_Mouse_X(), MouseCursor->Get_Mouse_Y());
         if (Keyboard->Check()) {
             int key = Keyboard->Get();
             if (key == KN_LMOUSE) {
                 Handle_Click(mouse, done);
             } else if (key == (KN_LMOUSE | KN_RLSE_BIT)) {
-                Map->Press_Back(*this, false);
+                Map->Set_Back_Hot(this, false);
                 if (Map->Is_Over_Back(mouse)) {
                     Play_Sound("Canceled");
                     canceled = true;
@@ -1012,8 +1012,8 @@ void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, boo
     for (TerritoryCursor & cursor = territories; cursor.Is_Valid(); ++cursor) {
         rc_ptr<Territory> & current = *cursor;
         int id = current->ID;
-        int oldowner = State->Get_Owner(id);
-        int owner = state->Get_Owner(id);
+        int oldowner = State->Owner_Of(id);
+        int owner = state->Owner_Of(id);
         if (owner != oldowner) {
             Poll_Input();
             Target_Territory(cursor, &*cursor)->Set_State(owner, *this, !Aborted || fast);
@@ -1027,13 +1027,13 @@ void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, boo
             if (ZoomingTarget != NULL) {
                 CCFileClass file(*ZoomingTarget);
                 if (file.Is_Available()) {
-                    MSAnim * anim = new MSFadeAnim(*ZoomingTarget, x, y, Palette, 3, 0x200, &Anims);
+                    MSAnim * anim = new MSFadeAnim(*ZoomingTarget, x, y, Palette, 3, ShapeFlags_Type(0x200), &Anims);
                     zooms.Add(anim);
                 }
             }
             TargetArtFile file(*Target);
             if (file.File.Is_Available()) {
-                MSShapeAnim * anim = new MSShapeAnim(*Target, x, y, Palette, 5, 1, 0x200);
+                MSShapeAnim * anim = new MSShapeAnim(*Target, x, y, Palette, 5, true, ShapeFlags_Type(0x200));
                 anim->Set_Stop_Frame(TargetDividingFrame - 1);
                 anim->Set_Start_Frame(0);
                 anim->Set_Frame(0);
@@ -1101,14 +1101,14 @@ bool Selection::Select(rc_ptr<Territory> const & territory)
     Selected = territory;
     if (Selected.Get() == NULL) {
         Show_Description();
-        Voice.Play_Prompt(1, 0, 30);
+        Voice.Say_List(1, false, 30);
         return result;
     }
 
     result = false;
     WideWstring description;
     WideWstring details;
-    int owner = State->Get_Owner(Selected->ID);
+    int owner = State->Owner_Of(Selected->ID);
     Voice.Say(3, (owner == 1 || owner == 0) ? 2 : (Campaign->Side != owner), false, false, 30);
     switch (owner) {
         case 2:
@@ -1200,7 +1200,7 @@ void Selection::Leave_Map()
 void Selection::Enter_Back()
 {
     if (!Map->BackHighlighted) {
-        Map.Get()->Highlight_Back(*this, true);
+        Map.Get()->Set_Back_Down(this, true);
         Play_Sound("MouseCancel");
         Set_Text(StringTable::LoadString("WOL:WDTTerritoryBack", NULL, __FILE__, __LINE__));
     }
@@ -1211,7 +1211,7 @@ void Selection::Enter_Back()
 void Selection::Leave_Back()
 {
     if (Map->BackHighlighted) {
-        Map.Get()->Highlight_Back(*this, false);
+        Map.Get()->Set_Back_Down(this, false);
         Set_Text(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
     }
 }
@@ -1222,7 +1222,7 @@ void Selection::Review_History(int theater)
     Set_Title(NULL, 0);
     int last = Campaign->Properties->Last_Stage();
     bool fast = true;
-    int first = Campaign->Stage(theater);
+    int first = Campaign->Get_Last_Day(theater);
     if (last - first > 8) {
         first = last - 8;
     }
@@ -1298,7 +1298,7 @@ void Selection::Play_Summary(int theater)
 {
     Set_Title(NullWString, 0);
     int last = Campaign->Properties->Last_Stage();
-    int first = Campaign->Stage(theater);
+    int first = Campaign->Get_Last_Day(theater);
     if (last - first > 8) {
         first = last - 8;
     }
@@ -1460,25 +1460,25 @@ void Selection::Start()
         Theme.Play_Song(Theme.From_Name(ThemeName.get()));
         Theme.Field10 = true;
     }
-    WWMouse->Hide_Mouse();
+    MouseCursor->Hide_Mouse();
     AlternateSurface->Fill(0);
     HiddenSurface->Fill(0);
     VisibleSurface->Copy_From(*HiddenSurface, false, true);
     Keyboard->Clear();
-    Map.Get()->Start(*this, Voice);
-    while (WWMouse->Get_Mouse_State() < 0) {
-        WWMouse->Show_Mouse();
+    Map.Get()->Start_Intro(this, &Voice);
+    while (MouseCursor->Get_Mouse_State() < 0) {
+        MouseCursor->Show_Mouse();
     }
 }
 
 // 0x324df0
 void Selection::Stop()
 {
-    WWMouse->Hide_Mouse();
+    MouseCursor->Hide_Mouse();
     Theme.Queue_Song(ThemeType(-3));
     AlternateSurface->Fill(0);
     HiddenSurface->Fill(0);
-    while (WWMouse->Get_Mouse_State() < 0) {
-        WWMouse->Show_Mouse();
+    while (MouseCursor->Get_Mouse_State() < 0) {
+        MouseCursor->Show_Mouse();
     }
 }

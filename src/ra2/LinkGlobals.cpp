@@ -45,7 +45,7 @@ class SidebarClass { public: static TRect<int> DirtyRect; }; // class statics on
 class UDPInterfaceClass { public: static int UDPListenPort; }; // class statics only (the full class is in the game headers)
 
 extern char const Keys[] = "[PublicKey]\n1=AihRvNoIbTn85FZRYNZRcT+i6KpU+maCsEqr3Q5q+LDB5tH7Tz2qQ38V\n\n"; // level-2 1.001: retail 0x785a70 (.rdata), referenced 1; string only (Init_Keys uses strlen(Keys)); the bytes after its terminator belong to other objects
-char const * SourceName[6] = {"North", "East", "South", "West", "Air", 0}; // level-2 1.001: retail 0x785b50 (.rdata), referenced 2
+extern char const * const SourceName[6] = {"North", "East", "South", "West", "Air", 0}; // level-2 1.001: retail 0x785b50 (.rdata), referenced 2
 extern char const * const ArmorName[11] = {"none", "flak", "plate", "light", "medium", "heavy", "wood", "steel", "concrete", "special_1", "special_2"}; // level-2 1.001: retail 0x788e28 (.rdata), referenced 3
 extern char const * const CrateNames[19] = {"Money", "Unit", "HealBase", "Cloak", "Explosion", "Napalm", "Squad", "Darkness", "Reveal", "Armor", "Speed", "Firepower", "ICBM", "Invulnerability", "Veteran", "IonStorm", "Gas", "Tiberium", "Pod"}; // level-2 1.001: retail 0x788e54 (.rdata), referenced 3
 extern int const LoadScreenWidths[3] = {640, 800, 1024}; // level-2 1.001: retail 0x798bfc (.rdata), referenced 4
@@ -337,7 +337,7 @@ int g_Col_Gameinfo; // level-2 1.001: retail 0xb10048 (.data), referenced 1
 int GameProduct; // level-2 1.001: retail 0xb1004c (.data), referenced 3
 int g_MatchTimeout; // level-2 1.001: retail 0xb10050 (.data), referenced 1
 int WDTUnknownB100A4; // level-2 1.001: retail 0xb100a4 (.data), referenced 2
-int Flag_B100AC; // level-2 1.001: retail 0xb100ac (.data), referenced 2
+int g_SuspendChatPump; // level-2 1.001: invented name 0xb100ac (descriptive, as declared in m85 wonline.h; was the address name Flag_B100AC); retail 0xb100ac (.data), referenced 2
 int g_LobbyNumber; // level-2 1.001: retail 0xb100b4 (.data), referenced 1
 long g_LastIgnoredNetStatus; // level-2 1.001: retail 0xb100c8 (.data), referenced 1
 long g_OnNewNickResult; // level-2 1.001: retail 0xb100d0 (.data), referenced 1

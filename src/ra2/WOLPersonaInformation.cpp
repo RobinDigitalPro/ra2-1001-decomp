@@ -216,11 +216,11 @@ public:
 };
 
 // WOLAPI registry options (HKLM\SOFTWARE\Westwood\WOLAPI\, value "Options"); 0x4fe700 reads them.
-class WOLAPIOptions {
+class WOLOptionsClass {
 public:
-    WOLAPIOptions() : Flags(0), IsLoaded(false) { Load(); }
+    WOLOptionsClass() : Flags(0), IsLoaded(false) { Load(); }
     bool Load();                                 // 0x4fe700
-    bool Is_Option_2_Clear() const;              // 0x4fe7c0, true when bit 1 is clear (meaning unknown)
+    bool Is_Bit1_Clear();                       // 0x4fe7c0, true when bit 1 is clear (meaning unknown)
 private:
     unsigned long Flags;
     bool IsLoaded;
@@ -521,7 +521,7 @@ PlayerProfile::~PlayerProfile()
 // 0x32e190
 void PlayerProfile::Save(Wstring const & name)
 {
-    WOLAPIOptions options;
+    WOLOptionsClass options;
     if (!IsChanged) {
         return;
     }
@@ -531,7 +531,7 @@ void PlayerProfile::Save(Wstring const & name)
         section = DefaultPersonaName;
     } else {
         section.toLower();
-        if (!options.Is_Option_2_Clear()) {
+        if (!options.Is_Bit1_Clear()) {
             return;
         }
     }

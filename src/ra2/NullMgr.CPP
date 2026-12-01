@@ -70,7 +70,7 @@ public:
     unsigned short Check();                     // 0x530530
     void Clear();                               // 0x530c50
 };
-extern WWKeyboardClass * Keyboard;              // 0x81a7a8
+struct KeyboardClass : public WWKeyboardClass {}; extern KeyboardClass * Keyboard;              // 0x81a7a8
 
 extern char EmptyString[];                      // 0x8248a4 (BSS), shared default string
 

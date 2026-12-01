@@ -38,13 +38,13 @@ struct TheaterDataType {
     char Unknown10[0x68 - 0x10];
 };
 
-extern char const * SourceName[SOURCE_COUNT];   // 0x785b50 North/East/South/West/Air
+extern char const * const SourceName[SOURCE_COUNT];   // 0x785b50 North/East/South/West/Air
 extern TheaterDataType const Theaters[THEATER_COUNT];  // 0x785b68
-extern char const * CrateNames[CRATE_COUNT];    // 0x788e54 Money..Pod
+extern char const * const CrateNames[CRATE_COUNT];    // 0x788e54 Money..Pod
 extern char const * LandNames[LAND_COUNT];      // 0x7be9ac Clear..Weeds
 extern char const * SpeedNames[SPEED_COUNT];    // 0x7be9dc Foot..FloatBeach
 extern char const * LayerNames[LAYER_COUNT];    // 0x7be9fc Underground..Top
-extern DynamicVectorClass<char *> NameList_A58C68;  // 0xa58c68, list of names (meaning unknown)
+extern DynamicVectorClass<char const *> Movies;  // 0xa58c68, the movie names (m85 movies.cpp)
 
 class HouseTypeClass {
 public:
@@ -243,7 +243,7 @@ struct INetUtil : public IUnknown {
 extern IChat * g_pChat;                     // 0xa5a874
 extern INetUtil * g_pNetUtil;             // 0xa5a878
 extern bool g_ConnectionLost;                   // 0xb100a2
-extern int Flag_B100AC;                         // 0xb100ac (meaning unknown)
+extern int g_SuspendChatPump;                   // 0xb100ac, set while the chat is not pumped (m85 wonline.h)
 extern time_t LastPumpTime;                     // 0x839140
 
 // Global (session) packet, 0x1c7 bytes. Only the fields used here; the union members are
@@ -329,12 +329,12 @@ public:
 };
 // SessionMessages is Session.Messages (member, see SessionClass above) 0xa25fa0  (Session + 0x9d8)
 
-// Object at 0xa9e820 (class not bound).
-class HostManagerClass {
+// Object at 0xa9e820 (m85 ownertalk.cpp).
+class OwnerTalkClass {
 public:
-    unsigned char Recipient_Mask(IPXAddressClass * address);  // 0x6367f0 (meaning provisional)
+    char Mask_From_Address(IPXAddressClass * address);  // 0x6367f0
 };
-extern HostManagerClass HostManager;            // 0xa9e820
+extern OwnerTalkClass OwnerTalk;            // 0xa9e820
 
 class RulesClass {
 public:
@@ -364,7 +364,8 @@ void Kick_Packet_Received(GlobalPacketType & packet, IPXAddressClass & address);
 void Mark_Player_Heard(int index);                    // 0x61ae90, stores timeGetTime per connection
 void Destroy_Connection(int id, int flag);             // 0x5b6760
 int Play_Taunt(char value);                     // 0x70ab70 (m85 name)
-void Sound_Effect_708970(int voc, int flags, float volume, int priority);  // 0x708970 (provisional)
+struct AudioController;
+class VocClass { public: static void * PlayGlobal(int voc, float volume, int flags, AudioController * controller); };  // 0x708970 (m85 voc.cpp)
 
 void Audio_Service();                             // 0x406ea0 (meaning unknown)
 
@@ -495,14 +496,16 @@ class WWKeyboardClass {
 public:
     void Clear();                               // 0x530c50
 };
-extern WWKeyboardClass * Keyboard;              // 0x81a7a8
+struct KeyboardClass : public WWKeyboardClass {};   // m85 keyboard.h
+extern KeyboardClass * Keyboard;              // 0x81a7a8
 
 class ToolTipManager {
 public:
     virtual ~ToolTipManager();
     void Set_Active(bool on);                   // 0x6e0740
 };
-extern ToolTipManager * ToolTipHandler;         // 0x821cf0 (name provisional)
+class CCToolTip : public ToolTipManager {};      // m85 cctooltip.h
+extern CCToolTip * ToolTips;         // 0x821cf0
 
 class PaletteClass {
 };
@@ -717,8 +720,8 @@ ExceptionReturn:
             ConnectionLost = false;
         }
 
-        if (ToolTipHandler != NULL) {
-            ToolTipHandler->Set_Active(Options.ToolTips);
+        if (ToolTips != NULL) {
+            ToolTips->Set_Active(Options.ToolTips);
         }
 
         IgnoreInput = Scen->Field2306;
@@ -812,7 +815,7 @@ void Call_Back()
 
     if (Session.Type == GAME_INTERNET && !g_ConnectionLost) {
         if (time(NULL) != LastPumpTime) {
-            if (g_pChat != NULL && !Flag_B100AC) {
+            if (g_pChat != NULL && !g_SuspendChatPump) {
                 g_pChat->PumpMessages();
             }
             if (g_pNetUtil != NULL) {
@@ -834,7 +837,7 @@ bool MapGen_Call_Back()
 inline bool Is_Recipient(unsigned char const & recipients)
 {
     if (Session.HostMigration) {
-        return (recipients & HostManager.Recipient_Mask(&Session.Players[0]->Address)) != 0;
+        return (recipients & OwnerTalk.Mask_From_Address(&Session.Players[0]->Address)) != 0;
     }
     return true;
 }
@@ -902,7 +905,7 @@ void Process_Global_Packets()
                     Session.Messages.Add_Message(Narrow_To_Wide(Session.GPacket.Name), Session.GPacket.Message.ID,
                         Session.GPacket.Message.Text, Session.Color_Index_To_Scheme(Session.GPacket.Message.ID), TextPrintType(0x4046),
                         Rule->MessageDelay * 900.0, false);
-                    Sound_Effect_708970(Rule->IncomingMessage, 0x2000, 1.0f, 0);
+                    VocClass::PlayGlobal(Rule->IncomingMessage, 1.0f, 0x2000, NULL);
                     Map.Flag_To_Redraw(GS_REDRAW_ALL);
                     wcscpy(Session.LastMessage, Session.GPacket.Message.Text);
                     break;
@@ -1123,8 +1126,8 @@ void List_Copy(CellStruct const * source, int len, CellStruct * dest)
 int Name_Index_482C00(char const * name)
 {
     if (name != NULL && stricmp("<none>", name) != 0) {
-        for (int index = 0; index < NameList_A58C68.ActiveCount; index++) {
-            if (stricmp(name, NameList_A58C68[index]) == 0) {
+        for (int index = 0; index < Movies.ActiveCount; index++) {
+            if (stricmp(name, Movies[index]) == 0) {
                 return index;
             }
         }

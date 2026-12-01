@@ -639,11 +639,11 @@ extern MPScoreData ScoreData;
 
 // Dialog support.
 HWND WS_Top_Window();                          // 0x72a6d0
-void Coop_Dialog_Func_5BDF90(HWND dialog, class MPCooperative * mode);   // 0x5bdf90 (meaning unknown)
+void Set_Item_Text(HWND dialog, class MultiplayerGameMode * mode);   // 0x5bdf90 (m85 netshare.cpp)
 void Set_Skirmish_Dialog_Text(HWND dialog);      // 0x5bdff0 (meaning unknown)
 void Update_Network_Dialog_Preview(HWND dialog);      // 0x5c15d0 (meaning unknown)
 void Send_Lobby_Options(bool a, bool b);          // 0x5be350 (meaning unknown)
-void __cdecl Coop_Message(int id, wchar_t const * text);    // 0x5bd810 (provisional)
+void __cdecl Lobby_Chat_Printf(int color, wchar_t const * format, ...);    // 0x5bd810 (m85 netshare.cpp)
 HWND WS_Find_Dialog(int id);                       // 0x72a500, NULL when not open
 int WS_Top_Window_ID();                        // 0x72a6e0
 HWND GameoptWindow();                         // 0x5bd7d0 (provisional)
@@ -1865,7 +1865,7 @@ void MPCooperative::Slot30()
         }
         HWND dialog = GameoptWindow();
         if (dialog) {
-            Coop_Dialog_Func_5BDF90(dialog, this);
+            Set_Item_Text(dialog, this);
             Set_Skirmish_Dialog_Text(dialog);
             Update_Network_Dialog_Preview(dialog);
         }
@@ -1924,7 +1924,7 @@ void MPCooperative::Slot31()
         }
     } else {
 #line 1472
-        Coop_Message(-1, StringTable::LoadString("TXT_SAVE_CAMP_AVAILABLE", NULL, __FILE__, __LINE__));
+        Lobby_Chat_Printf(-1, StringTable::LoadString("TXT_SAVE_CAMP_AVAILABLE", NULL, __FILE__, __LINE__));
     }
 }
 

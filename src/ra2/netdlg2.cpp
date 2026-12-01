@@ -575,8 +575,8 @@ void Slot_Side_Changed(HWND dialog, int side);   // 0x5c3310
 void Slot_Color_Changed(HWND dialog, int color);  // 0x5c3360
 void Lock_Slot_Controls(HWND dialog, int value);  // 0x5c35b0
 
-extern int DefaultColorRGB;                     // 0x79233c (.data, 0x40ffff; name provisional)
-extern int ChatRecipientsAll;                   // 0x792324 (.data, 0xf0f0; meaning provisional)
+extern unsigned long const ColorMe;             // 0x79233c (.rdata, 0x40ffff; m85 netshare.cpp)
+extern unsigned long const ColorUser;           // 0x792324 (.rdata, 0xf0f0; m85 netshare.cpp)
 bool Focus_Next_Tab_Item(HWND control, bool flag);     // 0x5d75d0 (message 0x4db)
 
 // Host dialog helpers (names from other files' claims where known; others provisional).
@@ -619,7 +619,7 @@ extern char NetPassword[];                      // 0xa5974c (this file's .bss; m
 
 // Helpers in netshare.cpp and other files (names provisional).
 void Build_Player_Text(wchar_t * buffer);       // 0x5c2b20
-int Lobby_Func_5C4C60(HWND dialog, int value);  // 0x5c4c60
+bool Any_Players_From(HWND dialog, int value);  // 0x5c4c60 (netshare.cpp)
 void Lobby_Add_Message(int color, wchar_t const * text, ...);   // 0x5bd810
 void Net_Func_5C25A0();                         // 0x5c25a0
 void Clear_Slot_Lists();                         // 0x5c28c0
@@ -687,9 +687,9 @@ void Send_Reject(NodeNameType * node)
 }
 
 // 0x5b7610
-int Host_Func_5B7610(int value)
+bool Host_Func_5B7610(int value)
 {
-    return Lobby_Func_5C4C60(WS_Find_Dialog(DLG_LAN_HOST), value);
+    return Any_Players_From(WS_Find_Dialog(DLG_LAN_HOST), value);
 }
 
 
@@ -1054,7 +1054,7 @@ BOOL CALLBACK Lobby_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM
                 case 0x540:
                     Limit_Name_Text((HWND)lparam);
                     if (HIWORD(wparam) == 0x501) {
-                        Send_Chat_Message(dialog, DefaultColorRGB, ChatRecipientsAll);
+                        Send_Chat_Message(dialog, ColorMe, ColorUser);
                         return FALSE;
                     }
                     break;
@@ -1310,7 +1310,7 @@ BOOL CALLBACK Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                 case 0x540:
                     Limit_Name_Text((HWND)lparam);
                     if (HIWORD(wparam) == 0x501) {
-                        Send_Chat_Message(dialog, DefaultColorRGB, ChatRecipientsAll);
+                        Send_Chat_Message(dialog, ColorMe, ColorUser);
                         return FALSE;
                     }
                     break;
@@ -1755,7 +1755,7 @@ BOOL CALLBACK Join_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM 
                 case 0x540:
                     Limit_Name_Text((HWND)lparam);
                     if (HIWORD(wparam) == 0x501) {
-                        Send_Chat_Message(dialog, DefaultColorRGB, ChatRecipientsAll);
+                        Send_Chat_Message(dialog, ColorMe, ColorUser);
                         return FALSE;
                     }
                     break;

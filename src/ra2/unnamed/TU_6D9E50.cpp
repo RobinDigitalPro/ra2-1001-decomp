@@ -59,9 +59,9 @@ extern TheaterSuffixStruct TheaterSuffixes[];   // 0x785bac (names provisional)
 // level-2 1.001: LastTheater (0x7c397c, TheaterType) is declared with enum TheaterType below
 extern bool Debug_Map;                 // 0xa28953 (name provisional)
 
-class MFCD {
+class MixFileClass {
 public:
-    static void * Retrieve(char const * filename);          // 0x5924c0
+    static void const * Retrieve(char const * filename);          // 0x5924c0
 };
 
 void Detach_This_From_All(AbstractClass const * object, bool all);    // 0x6e1e50 (m85 tracker.cpp)
@@ -268,7 +268,7 @@ void TerrainTypeClass::Init(TheaterType theater)
             }
             terrain->Image = NULL;
             terrain->IsImageAllocated = false;
-            terrain->Image = MFCD::Retrieve(fullname);
+            terrain->Image = (void *)MixFileClass::Retrieve(fullname);
         }
     }
 }
@@ -326,7 +326,7 @@ bool TerrainTypeClass::Read_INI(CCINIClass const & ini)
         if (!IsTheater) {
             char fullname[512];
             _makepath(fullname, NULL, NULL, GraphicName, ".SHP");
-            Image = MFCD::Retrieve(fullname);
+            Image = (void *)MixFileClass::Retrieve(fullname);
         }
         ShapeFileStruct const * image = Get_Image();
         if (image != NULL) {

@@ -460,7 +460,7 @@ private:
 class MultiMission {
 public:
     bool Is_Random_Map() const;                                     // 0x668370 (name provisional)
-    bool Is_Game_Mode_Allowed(Wstring const & key) const;   // 0x668390 (name provisional)
+    bool Supports_Game_Mode(Wstring & key) const;   // 0x668390 (m85 session.cpp)
 };
 
 // Entry of the session player list (0x71 bytes; see ModemGst.cpp, MPCoop.cpp).
@@ -1004,7 +1004,7 @@ bool MultiplayerGameMode::Is_Scenario_Allowed(MultiMission * scenario)
     if (scenario->Is_Random_Map()) {
         return Allows_Random_Maps();
     }
-    return scenario->Is_Game_Mode_Allowed(Key);
+    return scenario->Supports_Game_Mode(Key);
 }
 
 int MultiplayerGameMode::Random_Country()

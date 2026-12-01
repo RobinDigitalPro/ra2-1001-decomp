@@ -221,7 +221,7 @@ public:
 };
 extern RulesClass * Rule;                       // 0x821b88
 
-extern int SuperTargetMode;                     // 0x81b9d4, set to 4 after a player chronosphere (warp target pending), -1 after other supers; meaning provisional
+extern SuperWeaponType CurrentSuperWeaponType;                     // 0x81b9d4, set to 4 after a player chronosphere (warp target pending), -1 after other supers; meaning provisional
 
 class SuperClass;
 extern DynamicVectorClass<SuperClass *> Supers;             // 0xa1e058
@@ -1198,7 +1198,7 @@ void SuperClass::Set_Ready(bool ready)
 
 bool SuperClass::AI(bool player)
 {
-    if (SuperTargetMode != 4 && Animation) {
+    if (CurrentSuperWeaponType != 4 && Animation) {
         Animation->Flag17D = true;
         Animation->Sound.End();
     }

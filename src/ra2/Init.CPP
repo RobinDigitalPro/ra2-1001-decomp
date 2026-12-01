@@ -459,9 +459,9 @@ extern DynamicVectorClass<NodeNameType *> Players;   // 0xa27da8 (Session + 0x27
 extern int Session_A256E4;                      // 0xa256e4 (Session + 0x11c, meaning unknown)
 extern bool TauntFlags[10];                     // 0xa27446 (Session + 0x1e7e): per house, then LAN/Internet
 extern wchar_t Session_A2793E[];                // 0xa2793e (Session + 0x2376, meaning unknown)
-int Func_5B6C30(wchar_t const * text);          // 0x5b6c30 (meaning unknown)
+unsigned long Compute_Name_CRC(wchar_t * name);  // 0x5b6c30 (NetDlg.CPP)
 char * Wide_To_Narrow(wchar_t const * text);    // 0x6eedc0 (name provisional)
-void Play_Taunt(unsigned char taunt);           // 0x70ab70 (name provisional)
+int Play_Taunt(char taunt);                     // 0x70ab70 (m85 vox.cpp)
 
 class HouseTypeClass {
 public:
@@ -547,13 +547,13 @@ class PaletteClass;
 extern PaletteClass GamePalette;                // 0x820150 (name provisional)
 int Write_PCX_File(CCFileClass & file, Surface & pic, PaletteClass * palette);   // 0x755a60 (name provisional)
 
-class WWMouseClass {
+class Mouse {
 public:
     virtual void Slot_0(); virtual void Slot_1(); virtual void Slot_2();
     virtual void Hide_Mouse();                  // slot 3 (name provisional)
     virtual void Show_Mouse();                  // slot 4 (name provisional)
 };
-extern WWMouseClass * WWMouse;                  // 0x821fa8 (name provisional)
+extern Mouse * MouseCursor;                     // 0x821fa8 (ra2 TU_40FD00.cpp)
 extern Surface * HiddenSurface;                // 0x821c94 (name provisional)
 extern Surface * VisibleSurface;                 // 0x821c90 (name provisional)
 extern HWND MainWindow;                         // 0xb0de50 (name provisional)
@@ -1586,12 +1586,12 @@ void ScreenCaptureCommandClass::Execute(int) const
                 if (area.Height >= HiddenSurface->Get_Height()) {
                     area.Height = HiddenSurface->Get_Height();
                 }
-                WWMouse->Hide_Mouse();
+                MouseCursor->Hide_Mouse();
                 int width = HiddenSurface->Get_Width();
                 int height = HiddenSurface->Get_Height();
                 RectangleStruct full(0, 0, width, height);
                 HiddenSurface->Copy_From(full, *VisibleSurface, area, false, true);
-                WWMouse->Show_Mouse();
+                MouseCursor->Show_Mouse();
 
                 char filename[0x80];
                 int index = -1;
@@ -1619,7 +1619,7 @@ void TauntCommandClass::Execute(int) const
                 packet.Command = 0x1d;
                 strcpy(packet.Name, Wide_To_Narrow(Players[0]->Name));
                 packet.Field_31 = Session_A256E4;
-                packet.Field_35 = Func_5B6C30(Session_A2793E);
+                packet.Field_35 = Compute_Name_CRC(Session_A2793E);
                 unsigned char house = Players[0]->Field_49 << 4;
                 packet.Taunt.Value = house ^ ((house ^ Number) & 0x0f);
                 Play_Taunt(packet.Taunt.Value);

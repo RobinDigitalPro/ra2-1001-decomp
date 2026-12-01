@@ -385,8 +385,8 @@ void Map::Set_Back_Hot(MSEngine * engine, bool hot) // RA2: when the state chang
 	if (BackFrames.IsHot != hot) { // RA2: as above
 		BackFrames.IsHot = hot; // RA2: as above
 		BackButton.Anim->Set_Frame(BackFrames.IsHot && BackButton.IsDown ? BackFrames.Depressed : BackFrames.Normal); // RA2: as above
-		engine->Broadcast(&BackButtonRect); // RA2: as above
-		engine->Redraw(); // RA2: as above
+		engine->Restore_Anims(BackButtonRect); // RA2: as above
+		engine->Restore_And_Advance(); // RA2: as above
 	}
 }
 
@@ -399,8 +399,8 @@ void Map::Set_Back_Down(MSEngine * engine, bool down) // RA2: as Set_Back_Hot, f
 	if (BackButton.IsDown != down) { // RA2: as above
 		BackButton.IsDown = down; // RA2: as above
 		BackButton.Anim->Set_Frame(BackFrames.IsHot && BackButton.IsDown ? BackFrames.Depressed : BackFrames.Normal); // RA2: as above
-		engine->Broadcast(&BackButtonRect); // RA2: as above
-		engine->Redraw(); // RA2: as above
+		engine->Restore_Anims(BackButtonRect); // RA2: as above
+		engine->Restore_And_Advance(); // RA2: as above
 	}
 }
 

@@ -34,7 +34,7 @@ enum {
     KEYBOARD = 0x0100
 };
 
-void * MFCD_Retrieve(char const * filename);    // 0x5924c0 (see Beacon.CPP; name provisional)
+class MixFileClass { public: static void const * Retrieve(char const * filename); };    // 0x5924c0 (see Beacon.CPP; name provisional)
 enum BoxStyleEnum {                             // m85 dialog.h
     BOXSTYLE_DOWN = 0,                          // style values from the calls here (names provisional)
     BOXSTYLE_RAISED = 1
@@ -210,8 +210,8 @@ SliderClass::SliderClass(unsigned id, int x, int y, int w, int h, int belong_to_
     MinusGadget = 0;
 
     if (!BelongToList) {
-        PlusGadget = new ShapeButtonClass(id, MFCD_Retrieve("BTN-PLUS.SHP"), X + Width + 2, Y);
-        MinusGadget = new ShapeButtonClass(id, MFCD_Retrieve("BTN-MINS.SHP"), X - 6, Y);
+        PlusGadget = new ShapeButtonClass(id, (void *)MixFileClass::Retrieve("BTN-PLUS.SHP"), X + Width + 2, Y);
+        MinusGadget = new ShapeButtonClass(id, (void *)MixFileClass::Retrieve("BTN-MINS.SHP"), X - 6, Y);
 
         if (PlusGadget) {
             PlusGadget->Make_Peer(*this);

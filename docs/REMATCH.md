@@ -326,3 +326,4 @@ edit of wonline.cpp (W17 STEERING-COUNT class). Gauge files: W/analysis/level2/c
 | CChatEventSink::OnGameStart | 0x34e810 (claimed, victim) | 8 x `do { } while (0);` at the top | Keeps the rep movsd tail order (+0x81/+0x85) after the OnUserList loops changed the temporary state. | 4-10 (and 14-16) with the anchors above |
 
 Data symbol needed for the OnUserList claim: `?IsColorChangePending@@3HA` = 0xa5a880 (netshare.cpp definition; retail operand of `IsColorChangePending = 1`).
+- 2026-12-01 (agent names1) ownrdraw.cpp Control_Proc 0x1e6550: STEERING redundant `(ConvertClass *)` casts on Get_Button_Anim_Drawer() results (the callee now returns ConvertClass *; removing them changes Control_Proc). Kind 1, rework: drop the casts when the TU is final.

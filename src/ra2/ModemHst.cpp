@@ -62,7 +62,7 @@ void Add_Chat_Text(int color, wchar_t const * text, HWND list);     // 0x5bd930
 typedef bool (*DialogCallbackType)();
 int Do_Random_Map_Dialog(DialogCallbackType callback);     // 0x574280, 1 = accepted
 void Shutdown_Modem();                  // 0x5c70f0 (NullDlg.CPP)
-void Send_Remote_File(char const * filename, int flag, int a, int b);  // 0x662830 (provisional)
+bool Send_Remote_File(char const * filename, int flag, bool a, bool b);  // 0x662830 (provisional)
 // 0x649690 / 0x6497d0 / 0x6497b0 / 0x6497c0: static members of RulesClass (rule/art/AI INI unique IDs compared with the guest), declared with the class below (m85 rules.h)
 
 
@@ -126,11 +126,11 @@ public:
     long DelayTime;
 };
 
-class RandomClass {
+class Random2Class {
 public:
     int operator()(int minval, int maxval);     // 0x62fe40
 };
-extern RandomClass NonCriticalRandomNumber;     // 0x821558 (name provisional)
+extern Random2Class NonCriticalRandomNumber;    // 0x821558
 
 // File classes (see Options.CPP); only what is used here.
 class FileClass {
@@ -271,9 +271,9 @@ extern NullModemClass NullModem;                // 0xa28668
 // Version information object at 0xa288c8 (names provisional).
 class VersionClass {
 public:
-    int Version_Number(int version);            // 0x707cf0
+    enum CommProtocolType Version_Protocol(unsigned version);  // 0x707cf0
     void Init_Clipping();                       // 0x707d20 (m85 version.h)
-    int Verify(int minversion, int maxversion); // 0x707d30, 0 / -1 = incompatible
+    unsigned Clip_Version(unsigned minver, unsigned maxver);   // 0x707d30, 0 / -1 = incompatible
     unsigned Min_Version();                     // 0x707d70
     unsigned Max_Version();                     // 0x707d80
 };
@@ -556,8 +556,8 @@ extern SessionClass Session;                    // 0xa255c8
 extern char ModemConnectString[];                  // 0xa5a978, 0x50 bytes (name provisional)
 extern int BuildLevel;                           // 0x7c3978 (.data, initial 10; name provisional)
 extern bool RandomMapIdle;                      // 0x7d11a0 (.data, initial true; name provisional)
-extern int PlayerColorRGB[8];                   // 0x7d1178 (GDlgSupp.cpp declares it static)
-extern int DefaultChatColor;                    // 0x79233c (.rdata, 0x40ffff; name provisional)
+extern unsigned long PlayerColorTable[8];       // 0x7d1178 (m85 netshare.cpp)
+extern unsigned long const ColorMe;             // 0x79233c (.rdata, 0x40ffff; m85 netshare.cpp)
 extern wchar_t NullWString[];                   // 0x82208c
 extern HWND MainWindow;                         // 0xb0de50
 
@@ -666,9 +666,9 @@ static inline int Chat_Color(int color)
 {
     int rgb;
     if (color >= 0 && color < 8) {
-        rgb = PlayerColorRGB[color];
+        rgb = PlayerColorTable[color];
     } else {
-        rgb = DefaultChatColor;
+        rgb = ColorMe;
     }
     return rgb;
 }
@@ -916,7 +916,7 @@ void ModemHostDialogClass::Init_Dialog()
         SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)StringTable::LoadString("TXT_PURPLE", NULL, __FILE__, __LINE__));
         SendMessageA(item, CB_ADDSTRING_COLOR, -1, (LPARAM)StringTable::LoadString("TXT_PINK", NULL, __FILE__, __LINE__));
         for (int i = 0; i < 8; i++) {
-            SendMessageA(item, WM_SET_TEXT_COLOR, i, PlayerColorRGB[i]);
+            SendMessageA(item, WM_SET_TEXT_COLOR, i, PlayerColorTable[i]);
         }
         Session.ColorIdx = Session.Color;
         SendMessageA(item, CB_SETCURSEL, Session.Color, 0);
@@ -1627,7 +1627,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
             case SERIAL_GAME_OPTIONS:
             {
                 DebugString("Received game options\n");
-                int version = VerNum.Verify(packet.Options.MinVersion, packet.Options.MaxVersion);
+                int version = VerNum.Clip_Version(packet.Options.MinVersion, packet.Options.MaxVersion);
                 if (version == 0) {
                     if (!quiet) {
 #line 2059
@@ -1662,7 +1662,7 @@ bool ModemHostDialogClass::Get_Message(bool quiet)
                     LastMessageTime = TickCount;
                     return true;
                 }
-                Session.Version = VerNum.Version_Number(version);
+                Session.Version = VerNum.Version_Protocol(version);
                 Set_Guest(Narrow_To_Wide(packet.Name), packet.Options.Color, packet.Options.House);
                 GuestKnown = true;
                 break;
@@ -1938,7 +1938,7 @@ bool ModemHostDialogClass::Start_Game(bool loadgame)
             }
             if (receivepacket.Command == SERIAL_REQ_SCENARIO) {
                 DebugString("About to call 'Send_Remote_File'.\n");
-                Send_Remote_File(Scen->ScenarioName, 1, 0, 0);
+                Send_Remote_File(Scen->ScenarioName, 1, false, false);
                 break;
             }
         }
@@ -2031,5 +2031,5 @@ void ModemHostDialogClass::Send_Preview()
     delete [] buffer;
 
     DebugString("Calling Send_Remote_File to send the preview\n");
-    Send_Remote_File("Preview.bin", 1, 0, 0);
+    Send_Remote_File("Preview.bin", 1, false, false);
 }

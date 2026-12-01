@@ -65,10 +65,10 @@ inline int RGB_Value(RGBClass const & rgb)
 // RTTI .?AVBitFont@@ (vtable 0x787788).
 class BitFont {
 public:
-    virtual ~BitFont();
+    virtual ~BitFont(); static BitFont * Instance;
     bool Text_Dimensions(wchar_t const * text, int * width, int * height, int max_width);  // 0x431370
 };
-extern BitFont * TextFont;                  // 0x836d30 (provisional)
+// BitFont::Instance: 0x836d30
 
 // Wide text printer (0x5f5d00, __fastcall, ret 0x20). Parameter names provisional.
 int Print_Text(Surface * surface, wchar_t const * text, RectangleStruct & rect, BitFont * font,
@@ -508,7 +508,7 @@ void LoadProgressMgr::Draw_It()
                 unsigned color = RGB_To_Pixel(rgb);
                 int width = 0;
                 int height = 0;
-                TextFont->Text_Dimensions(text, &width, &height, 400);
+                BitFont::Instance->Text_Dimensions(text, &width, &height, 400);
                 rect = RectangleStruct(xy.X, xy.Y, width, height);
                 Draw_Text_Box(text, Surface, xy.X, xy.Y, 400, 0, false);
                 Draw_Text(text, Surface, rect, color, 0);
@@ -608,7 +608,7 @@ void Draw_Text_Box(wchar_t const * text, Surface * surface, int x, int y, int wi
     RectangleStruct rect;
     int w = 0;
     int h = 0;
-    TextFont->Text_Dimensions(text, &w, &h, width);
+    BitFont::Instance->Text_Dimensions(text, &w, &h, width);
     if (full_width) {
         w = width;
     }
@@ -626,7 +626,7 @@ void Draw_Text(wchar_t const * text, Surface * surface, RectangleStruct const & 
 {
     RectangleStruct area(rect.X, rect.Y, rect.X + rect.Width, rect.Y + rect.Height);
     RGBClass rgb = Pixel_To_RGB(pixel);
-    Print_Text(surface, text, area, TextFont, RGB_Value(rgb), justify, 0xc, 0, 0, 0);
+    Print_Text(surface, text, area, BitFont::Instance, RGB_Value(rgb), justify, 0xc, 0, 0, 0);
 }
 
 void LoadProgressMgr::Blit_To(::Surface & dest)
