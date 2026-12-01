@@ -476,10 +476,8 @@ struct SessionRecordType {
 };
 // SessionRecord is Session.Record (member, see SessionClass above) 0xa27928  (Session + 0x2360)
 
-class CCFileClass {
-public:
-    virtual void Close();                       // 0x468e10
-};
+// level-2 1.001: file classes from the shared stub CCFILE.H (vtfile1; Session.RecordFile is a full 0x64-byte CCFileClass).
+#include "CCFILE.H"
 class SessionClass {
 public:
     int Color_Index_To_Scheme(int id);                   // 0x667a20 (meaning provisional)
@@ -488,7 +486,7 @@ public:
     void Write_Chat_Settings();                         // 0x667120 (meaning unknown)
 
     int Type;                                   // +0x0000
-char Unknown_0004[0x2dc]; int MaxMaxAhead; char Unknown_02E4[0x8]; NetStatsType NetStats[8]; char Unknown_02EC[0x6ec - sizeof(NetStatsType) * 8]; MessageListClass Messages; char Unknown_09D8[0x14ae - sizeof(MessageListClass)]; bool Flag1E86; bool Flag1E87; wchar_t LastMessage[64]; char Unknown_1F08[0x3f4]; CCFileClass RecordFile; char Unknown_22FC[0x64 - sizeof(CCFileClass)]; SessionRecordType Record; char Unknown_2360[0x13 - sizeof(SessionRecordType)]; bool Flag2373; bool Flag2374; char Unknown_2375[0x1]; wchar_t Name2376[20]; GlobalPacketType GPacket; char Unknown_239E[0x1ca - sizeof(GlobalPacketType)]; int GPacketLength; IPXAddressClass GAddress; unsigned short GProductID; char Unknown_2578[0x268]; DynamicVectorClass<NodeNameType *> Players; char Unknown_27F8[0x2c]; SessionModemFlagsType ModemFlags; char Unknown_2824[0x78 - sizeof(SessionModemFlagsType)]; ModemGameType ModemGameToPlay; char Unknown_28A0[0x68]; int Latency; bool HostMigration; }; // level-2 1.001 (link7): members, not separate globals
+char Unknown_0004[0x2dc]; int MaxMaxAhead; char Unknown_02E4[0x8]; NetStatsType NetStats[8]; char Unknown_02EC[0x6ec - sizeof(NetStatsType) * 8]; MessageListClass Messages; char Unknown_09D8[0x14ae - sizeof(MessageListClass)]; bool Flag1E86; bool Flag1E87; wchar_t LastMessage[64]; char Unknown_1F08[0x3f4]; CCFileClass RecordFile; SessionRecordType Record; char Unknown_2360[0x13 - sizeof(SessionRecordType)]; bool Flag2373; bool Flag2374; char Unknown_2375[0x1]; wchar_t Name2376[20]; GlobalPacketType GPacket; char Unknown_239E[0x1ca - sizeof(GlobalPacketType)]; int GPacketLength; IPXAddressClass GAddress; unsigned short GProductID; char Unknown_2578[0x268]; DynamicVectorClass<NodeNameType *> Players; char Unknown_27F8[0x2c]; SessionModemFlagsType ModemFlags; char Unknown_2824[0x78 - sizeof(SessionModemFlagsType)]; ModemGameType ModemGameToPlay; char Unknown_28A0[0x68]; int Latency; bool HostMigration; }; // level-2 1.001 (link7): members, not separate globals
 extern SessionClass Session;                    // 0xa255c8
 // SessionRecordFile is Session.RecordFile (member, see SessionClass above) 0xa278c4  (Session + 0x22fc)
 

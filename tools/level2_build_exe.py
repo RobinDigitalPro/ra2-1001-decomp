@@ -1,0 +1,778 @@
+"""level2_build_exe.py - build a complete GAME.EXE 1.001 from the level-2 source with documented link steps (end phase, AGENTS rule 22).
+
+Claude agent final3, 2026-12-01.  One repeatable pipeline:
+
+    GAME.EXE identity -> stage the W link tools into <root> -> finallink snapshot (check objects) -> tree manifest
+    -> resources (.res extracted at BUILD TIME from the user's own GAME.EXE into <root>/build) -> standard strict link (GUIDE W53:
+    --cellfix --pickfix --labels --r3fix, aliases, UUID + DXGUID, plus the .res) -> link-step patches (Westwood build stamp check,
+    repack table, split-symbols debug record, header TimeDateStamp, CheckSum) -> verification (step proofs, PE structural comparison
+    with GAME.EXE, imgcheck of every claim in the final image) -> receipt.
+
+The image is NEVER run by this tool (project rule).  Game code is never patched except by the labelled repack table (rule 15).  No game
+asset or GAME.EXE byte is written anywhere except below <root> (default W/build/level2_exe); never commit that folder.
+
+Usage (always `python -I`, one run at a time; heavy disk work, do not overlap with other links or full checks):
+  python -I level2_build_exe.py build [--root DIR] [--tree DIR] [--report CHECK_JSON] [--tag NAME]
+                                      [--repack apply|omit] [--dbg-misc copy|synth|omit] [--timestamp retail|link|0xHEX]
+                                      [--checksum compute|retail|zero] [--audit-cache DIR] [--no-keep] [--skip-snapshot]
+      --root     work root (default W/build/level2_exe).  Gets tool/ (copy of W/tools/level2_link/finallink), work/tools/ (copies of
+                 manifest.py, imgcheck.py and the link JSON tables), build/ (objects, link folder), out/GAME.EXE, out/receipt.json.
+                 The staged copies are hashed in the receipt; W/tools itself is never written.
+      --tree     source tree holding src/ (default P).  --report: full level2_check report (default: newest full one in
+                 W/analysis/level2/reports, i.e. the newest with >= 500 units).
+      --repack   apply (default): metadata/level2_repack_patches.json is applied after the link (shipped-equal 1.001 + repack);
+                 omit: the clean 1.001 (no-CD checks active; repack-patched claims then differ from the shipped GAME.EXE by design).
+      --dbg-misc copy (default): Westwood's split-symbols record (IMAGE_DEBUG_TYPE_MISC, 272 bytes naming tsun.dbg) is copied from
+                 the user's GAME.EXE at build time and appended as overlay, with a debug directory entry in the header slack;
+                 synth: the same record generated (name only, zero fill); omit: no debug directory (the loader does not need it).
+      --timestamp retail (default 0x39f7c4fc, 2000-10-26 05:45:32 UTC) | link (LINK's own) | an explicit hex value.
+      --checksum compute (default: standard PE checksum of the final file, what LINK /RELEASE computes) | retail (0x435fbb, which
+                 describes Westwood's pre-repack retail layout, not this file) | zero.
+      --no-keep  measurement run: delete every image after the verification (agents); default keeps out/GAME.EXE.
+      --skip-snapshot  reuse <root>/build/objects.json from an earlier run of the same report.
+  python -I level2_build_exe.py compare IMAGE [--map MAP]   PE structural comparison of IMAGE with GAME.EXE (JSON on stdout).
+  python -I level2_build_exe.py res OUT.res                  only write the build-time .res from GAME.EXE (for inspection).
+
+Routes per item (inventory: final3 result/INVENTORY.md):
+  .rsrc        build-time .res from GAME.EXE (all 109 leaves, ids, language, data) linked by LINK/CVTRES; verified leaf by leaf
+               and as rebased section bytes.
+  imports      from the import libraries + generated binkw32.lib (finallink); verified per DLL / name.
+  entry / CRT  LIBCMT _WinMainCRTStartup chosen by LINK (/SUBSYSTEM:WINDOWS); verified by map name.
+  TLS / relocs none in retail (/FIXED, no static TLS); verified absent.
+  debug / overlay  --dbg-misc.   build stamp  compiled in source (TU_4D2270 BuildNumber / BuildDate); verified, applied only if the
+               placeholder is found.   repack  --repack.   header  --timestamp / --checksum; other fields come from LINK and are compared.
+Credits: finallink.py / imgcheck.py / manifest.py (Claude agents final1, link6-10, tools2, sizes1; exelink v2 from gibbo101/ra2-decomp
+tools/exelink @308c005, MIT).
+"""
+import argparse
+import collections
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import sys
+import time
+
+sys.dont_write_bytecode = True
+P = Path(r'D:\OneDrive - RDI\Coding\RedAlert2')
+W = Path(r'D:\CodexTemp\RedAlert2Temp')
+GAME = P / 'RA2Original' / 'GAME.EXE'
+GAME_SHA = '7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e'
+WLINK = W / 'tools' / 'level2_link'
+REPORTS = W / 'analysis' / 'level2' / 'reports'
+META = P / 'metadata'
+BASE = 0x400000
+RETAIL_TS = 0x39f7c4fc
+RETAIL_CHECKSUM = 0x435fbb
+# Westwood post-link build stamp (repack2 2026-12-01 proposal level2_link_stamp_PROPOSED.json; used when P/metadata/level2_link_stamp.json
+# does not exist).  Our source already compiles the stamped values, so normally this is a verification only.
+DEFAULT_STAMPS = [
+    dict(rva='0x3c39a0', length=8, symbol='?BuildNumber@@3PADA', placeholder_hex='7878787820202020', stamped_hex='e900000068797500'),
+    dict(rva='0x3c39e0', length=8, symbol='?BuildDate@@3PADA', placeholder_hex='7878787820202020', stamped_hex='009ee05ad53ec001'),
+]
+STAGE_TOOL_FILES = ['manifest.py', 'imgcheck.py', 'link_aliases.json', 'link_exclude.json', 'link_labels.json']
+UASM = W / 'tools' / 'portable' / 'uasm-2.57r' / 'uasm64.exe'     # as level2_check.py (user-approved 2026-11-19)
+UASM_FLAGS = ['-q', '-coff', '-Zg', '-X']
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def rj(p):
+    return json.loads(Path(p).read_text(encoding='utf-8-sig'))
+
+
+def wj(p, v):
+    Path(p).write_text(json.dumps(v, indent=1) + '\n', encoding='utf-8')
+
+
+def game_bytes():
+    d = GAME.read_bytes()
+    if sha(d) != GAME_SHA:
+        raise SystemExit('GAME.EXE sha256 differs from docs/BINARY_ANALYSIS.md: refusing to build')
+    return d
+
+
+# ------------------------------------------------------------------------------------------------------------------ PE model
+class PE:
+    def __init__(self, data):
+        self.d = bytearray(data)
+        d = self.d
+        self.e = struct.unpack_from('<I', d, 0x3c)[0]
+        self.fh = self.e + 4
+        self.oh = self.fh + 20
+        self.nsec = struct.unpack_from('<H', d, self.fh + 2)[0]
+        sopt = struct.unpack_from('<H', d, self.fh + 16)[0]
+        self.so = self.oh + sopt
+        self.nrva = struct.unpack_from('<I', d, self.oh + 92)[0]
+        self.secs = []
+        for i in range(self.nsec):
+            nm, vs, va, rs, ra = struct.unpack_from('<8sIIII', d, self.so + 40 * i)
+            ch = struct.unpack_from('<I', d, self.so + 40 * i + 36)[0]
+            self.secs.append(dict(name=nm.rstrip(b'\0').decode('latin1'), vsize=vs, rva=va, rsize=rs, raw=ra, ch=ch))
+
+    # header fields: (offset from optional header or file header, struct format)
+    F = dict(machine=('fh', 0, 'H'), nsec=('fh', 2, 'H'), timedatestamp=('fh', 4, 'I'), characteristics=('fh', 18, 'H'),
+             linker_major=('oh', 2, 'B'), linker_minor=('oh', 3, 'B'), entry=('oh', 16, 'I'), image_base=('oh', 28, 'I'),
+             section_alignment=('oh', 32, 'I'), file_alignment=('oh', 36, 'I'), os_major=('oh', 40, 'H'), os_minor=('oh', 42, 'H'),
+             image_major=('oh', 44, 'H'), image_minor=('oh', 46, 'H'), subsystem_major=('oh', 48, 'H'), subsystem_minor=('oh', 50, 'H'),
+             size_of_image=('oh', 56, 'I'), size_of_headers=('oh', 60, 'I'), checksum=('oh', 64, 'I'), subsystem=('oh', 68, 'H'),
+             dll_characteristics=('oh', 70, 'H'), stack_reserve=('oh', 72, 'I'), stack_commit=('oh', 76, 'I'),
+             heap_reserve=('oh', 80, 'I'), heap_commit=('oh', 84, 'I'), loader_flags=('oh', 88, 'I'), size_of_code=('oh', 4, 'I'),
+             size_of_initialized_data=('oh', 8, 'I'), size_of_uninitialized_data=('oh', 12, 'I'))
+
+    def get(self, k):
+        base, off, fmt = self.F[k]
+        return struct.unpack_from('<' + fmt, self.d, getattr(self, base) + off)[0]
+
+    def put(self, k, v):
+        base, off, fmt = self.F[k]
+        struct.pack_into('<' + fmt, self.d, getattr(self, base) + off, v)
+
+    def dir(self, i):
+        return struct.unpack_from('<II', self.d, self.oh + 96 + 8 * i) if i < self.nrva else (0, 0)
+
+    def set_dir(self, i, rva, size):
+        struct.pack_into('<II', self.d, self.oh + 96 + 8 * i, rva, size)
+
+    def off(self, rva):
+        if rva < self.get('size_of_headers'):
+            return rva
+        for s in self.secs:
+            if s['rva'] <= rva < s['rva'] + max(s['vsize'], s['rsize']):
+                o = rva - s['rva']
+                return s['raw'] + o if o < s['rsize'] else None
+        return None
+
+    def read(self, rva, n):
+        o = self.off(rva)
+        if o is None or self.off(rva + n - 1) is None:
+            return None
+        return bytes(self.d[o:o + n])
+
+    def write(self, rva, b):
+        o = self.off(rva)
+        if o is None or self.off(rva + len(b) - 1) != o + len(b) - 1:
+            raise SystemExit('write outside raw data at rva %#x' % rva)
+        self.d[o:o + len(b)] = b
+
+    def cstr(self, rva):
+        o = self.off(rva)
+        return bytes(self.d[o:self.d.index(0, o)]).decode('latin1')
+
+    def end_of_sections(self):
+        return max(s['raw'] + s['rsize'] for s in self.secs)
+
+    def imports(self):
+        out = collections.OrderedDict()
+        rva = self.dir(1)[0]
+        if not rva:
+            return out
+        p = rva
+        while True:
+            oft, _, _, nm, ft = struct.unpack_from('<IIIII', self.read(p, 20))
+            if not (oft or nm or ft):
+                break
+            names, q = [], oft or ft
+            while True:
+                v = struct.unpack_from('<I', self.read(q, 4))[0]
+                if not v:
+                    break
+                names.append(('#%d' % (v & 0xffff)) if v & 0x80000000 else self.cstr(v + 2))
+                q += 4
+            out[self.cstr(nm)] = dict(names=names, iat=ft, ilt=oft)
+            p += 20
+        return out
+
+    def resources(self):
+        """[(type, name, lang) -> (data rva, size, codepage)] in directory order."""
+        rva = self.dir(2)[0]
+        out = []
+        if not rva:
+            return out, None
+        base = self.off(rva)
+        d = self.d
+
+        def key(name):
+            if name & 0x80000000:
+                p = base + (name & 0x7fffffff)
+                n = struct.unpack_from('<H', d, p)[0]
+                return d[p + 2:p + 2 + 2 * n].decode('utf-16le')
+            return name
+
+        def walk(o, path):
+            nn, ni = struct.unpack_from('<HH', d, base + o + 12)
+            for k in range(nn + ni):
+                name, tgt = struct.unpack_from('<II', d, base + o + 16 + 8 * k)
+                if tgt & 0x80000000:
+                    walk(tgt & 0x7fffffff, path + [key(name)])
+                else:
+                    drva, dsz, cp, _ = struct.unpack_from('<IIII', d, base + tgt)
+                    out.append((tuple(path + [key(name)]), drva, dsz, cp, tgt))
+        walk(0, [])
+        return out, rva
+
+    def debug_entries(self):
+        rva, size = self.dir(6)
+        rows = []
+        for k in range(size // 28 if rva else 0):
+            c, t, mj, mn, ty, sz, ad, pr = struct.unpack_from('<IIHHIIII', self.read(rva + 28 * k, 28))
+            rows.append(dict(characteristics=c, timedatestamp=t, type=ty, size=sz, rva=ad, raw=pr))
+        return rows
+
+    def checksum(self):
+        d = bytes(self.d)
+        csoff = self.oh + 64
+        if len(d) % 2:
+            d += b'\0'
+        total = 0
+        for i, (w,) in enumerate(struct.iter_unpack('<H', d)):
+            if i * 2 in (csoff, csoff + 2):
+                continue
+            total += w
+            total = (total & 0xffff) + (total >> 16)
+        total = (total & 0xffff) + (total >> 16)
+        return (total & 0xffff) + len(self.d)
+
+
+# ------------------------------------------------------------------------------------------------------------------ resources
+def res_from_pe(pe):
+    """A .res file (32-bit resource file format) with every resource leaf of pe, in directory order."""
+    def idf(v):
+        return struct.pack('<HH', 0xffff, v) if isinstance(v, int) else v.encode('utf-16le') + b'\0\0'
+    out = bytearray(struct.pack('<II', 0, 32) + struct.pack('<HHHH', 0xffff, 0, 0xffff, 0) + struct.pack('<IHHII', 0, 0, 0, 0, 0))
+    leaves, _ = pe.resources()
+    rows = []
+    # data order of the retail section (= Westwood's .res order; CVTRES/LINK place the data in .res order, the directory is sorted)
+    for (typ, name, lang), drva, dsz, cp, _ in sorted(leaves, key=lambda t: t[1]):
+        data = pe.read(drva, dsz)
+        if data is None:
+            raise SystemExit('resource data outside raw data: %r' % ((typ, name, lang),))
+        hdr = idf(typ) + idf(name)
+        while (8 + len(hdr)) % 4:
+            hdr += b'\0'
+        hdr += struct.pack('<IHHII', 0, 0x1030, lang, 0, 0)
+        out += struct.pack('<II', dsz, 8 + len(hdr)) + hdr + data
+        while len(out) % 4:
+            out += b'\0'
+        rows.append(dict(type=typ, name=name, lang=lang, size=dsz, sha256=sha(data)))
+    return bytes(out), rows
+
+
+def compare_resources(img, org):
+    li, lrva = img.resources()
+    lo, orva = org.resources()
+    ki = {k: (img.read(r, s), cp) for k, r, s, cp, _ in li}
+    ko = {k: (org.read(r, s), cp) for k, r, s, cp, _ in lo}
+    res = dict(leaves_image=len(ki), leaves_retail=len(ko), missing=[list(map(str, k)) for k in ko if k not in ki],
+               extra=[list(map(str, k)) for k in ki if k not in ko],
+               data_differs=[list(map(str, k)) for k in ko if k in ki and ki[k][0] != ko[k][0]],
+               codepage_differs=[list(map(str, k)) for k in ko if k in ki and ki[k][1] != ko[k][1]],
+               directory_order_equal=[k for k, *_ in li] == [k for k, *_ in lo])
+    # rebased section compare: shift every data-entry RVA of the image by (retail .rsrc rva - image .rsrc rva)
+    si = next((s for s in img.secs if s['rva'] == lrva), None) if lrva else None
+    so = next((s for s in org.secs if s['rva'] == orva), None) if orva else None
+    if si and so:
+        sec = bytearray(img.d[si['raw']:si['raw'] + si['vsize']])
+        delta = orva - lrva
+        for k, r, s, cp, tgt in li:
+            struct.pack_into('<I', sec, tgt, r + delta)
+        ref = bytes(org.d[so['raw']:so['raw'] + so['vsize']])
+        n = min(len(sec), len(ref))
+        diff = [i for i in range(n) if sec[i] != ref[i]]
+        res['rebased_section'] = dict(size_image=si['vsize'], size_retail=so['vsize'], differing_bytes=len(diff) + abs(len(sec) - len(ref)),
+                                      first_difference=hex(diff[0]) if diff else None, identical=not diff and len(sec) == len(ref))
+    res['equal'] = not (res['missing'] or res['extra'] or res['data_differs'] or res['codepage_differs'])
+    return res
+
+
+# ------------------------------------------------------------------------------------------------------------------ map
+def map_publics(path):
+    import re
+    pub = re.compile(r'^\s*([0-9a-fA-F]{4}):([0-9a-fA-F]{8})\s+(\S+)\s+([0-9a-fA-F]{8})\s+(.*)$')
+    out = collections.defaultdict(list)
+    entry = None
+    for line in Path(path).read_text(encoding='latin1').splitlines():
+        if 'entry point at' in line:
+            entry = line.split()[-1]
+        m = pub.match(line)
+        if m and int(m[4], 16) >= BASE:
+            out[m[3]].append(int(m[4], 16) - BASE)
+    return out, entry
+
+
+def by_address(pubs):
+    rev = collections.defaultdict(list)
+    for n, v in pubs.items():
+        for r in v:
+            rev[r].append(n)
+    return rev
+
+
+# ------------------------------------------------------------------------------------------------------------------ link steps
+def retail_symbol_table():
+    syms = rj(META / 'level2_symbols.json')
+    rev = collections.defaultdict(list)
+    fwd = {}
+    for n, e in syms.items():
+        a = int(e['address'], 16) - BASE
+        rev[a].append(n)
+        fwd[n] = a
+    for c in rj(META / 'level2_functions.json'):
+        a = int(c['rva'], 16)
+        rev[a].append(c['symbol'])
+        fwd.setdefault(c['symbol'], a)
+    return fwd, rev
+
+
+def operand_ok(pe, pubs, rev, at, orig, cur):
+    """Every differing byte of orig vs cur at rva `at` lies in a dword whose orig value is a retail VA of a symbol that is linked at cur's value."""
+    bad, covered = [], set()
+    for i in range(len(orig)):
+        if orig[i] == cur[i] or i in covered:
+            continue
+        ok = False
+        for k in range(max(0, i - 3), i + 1):
+            if k + 4 > len(orig):
+                continue
+            ov, cv = struct.unpack_from('<I', orig, k)[0], struct.unpack_from('<I', cur, k)[0]
+            names = rev.get(ov - BASE, [])
+            if any(cv - BASE in pubs.get(n, []) for n in names):
+                covered.update(range(k, k + 4))
+                ok = True
+                break
+        if not ok:
+            bad.append(i)
+    return bad
+
+
+def apply_repack(pe, pubs, mode):
+    table = rj(META / 'level2_repack_patches.json')
+    fwd, rev = retail_symbol_table()
+    funcs = sorted(((int(f['rva'], 16), f) for f in table['functions']), key=lambda t: t[0])
+    rows = []
+    for e in table['entries']:
+        rva, n = int(e['rva'], 16), int(e['length'])
+        orig, patched = bytes.fromhex(e['original_hex']), bytes.fromhex(e['patched_hex'])
+        row = dict(rva=e['rva'], length=n, function=e.get('function'), kind=e.get('kind', 'code'))
+        if e.get('kind') == 'data':
+            sym, off = e['symbol'], 0
+        else:
+            f = [f for a, f in funcs if a <= rva]
+            if not f:
+                raise SystemExit('repack entry %s: no function record' % e['rva'])
+            f = f[-1]
+            sym, off = f['symbol'], rva - int(f['rva'], 16)
+            if f.get('size') and off + n > int(f['size']):
+                raise SystemExit('repack entry %s outside %s' % (e['rva'], sym))
+        locs = pubs.get(sym, [])
+        row.update(symbol=sym, offset=off, linked=[hex(x + off) for x in locs])
+        if len(locs) != 1:
+            raise SystemExit('repack entry %s: symbol %s linked %d times' % (e['rva'], sym, len(locs)))
+        at = locs[0] + off
+        cur = pe.read(at, n)
+        bad = operand_ok(pe, pubs, rev, at, orig, cur)
+        row['original_verified'] = not bad
+        if bad:
+            raise SystemExit('repack entry %s: image bytes differ from original_hex at offsets %s (not a relocated operand)' % (e['rva'], bad[:8]))
+        new = bytearray(patched)
+        fix = []
+        for fx in e.get('operand_fixups') or []:
+            o = int(fx['offset'])
+            if struct.unpack_from('<I', new, o)[0] != int(fx['value'], 16):
+                raise SystemExit('repack entry %s: operand fixup value mismatch at +%d' % (e['rva'], o))
+            t = pubs.get(fx['target'], [])
+            if len(t) != 1:
+                raise SystemExit('repack entry %s: fixup target %s linked %d times' % (e['rva'], fx['target'], len(t)))
+            struct.pack_into('<I', new, o, t[0] + BASE)
+            fix.append(dict(offset=o, target=fx['target'], linked_va=hex(t[0] + BASE), retail_va=fx['value']))
+        if b'\xe8' in patched[:max(0, n - 4)] and not e.get('operand_fixups'):
+            row['warning'] = 'patched bytes contain 0xE8: if it is a rel32 call, its displacement is placement-dependent; review the entry'
+        row['operand_fixups'] = fix
+        if mode == 'apply':
+            pe.write(at, bytes(new))
+            row['applied'] = True
+        rows.append(row)
+    return rows
+
+
+def stamp_rows():
+    p = META / 'level2_link_stamp.json'
+    if p.is_file():
+        return rj(p).get('stamps', []), str(p)
+    return DEFAULT_STAMPS, 'built-in (repack2 level2_link_stamp_PROPOSED.json)'
+
+
+def apply_stamps(pe, pubs):
+    fwd, _ = retail_symbol_table()
+    stamps, src = stamp_rows()
+    rows = []
+    for s in stamps:
+        sym = s['symbol']
+        off = int(s['rva'], 16) - fwd[sym]
+        locs = pubs.get(sym, [])
+        if len(locs) != 1:
+            raise SystemExit('stamp %s: symbol linked %d times' % (sym, len(locs)))
+        at = locs[0] + off
+        cur = pe.read(at, int(s['length']))
+        ph, st = bytes.fromhex(s['placeholder_hex']), bytes.fromhex(s['stamped_hex'])
+        if cur == st:
+            how = 'compiled stamped in source (no patch)'
+        elif cur == ph:
+            pe.write(at, st)
+            how = 'placeholder found, stamp applied'
+        else:
+            raise SystemExit('stamp %s: neither placeholder nor stamped bytes at %#x' % (sym, at))
+        rows.append(dict(symbol=sym, offset=off, linked=hex(at), result=how))
+    return dict(source=src, rows=rows)
+
+
+def apply_dbg_misc(pe, org, mode, ts):
+    """Westwood split-symbols record: IMAGE_DEBUG_DIRECTORY (type 4 MISC) in the header slack + the MISC record as overlay."""
+    if mode == 'omit':
+        return dict(mode=mode)
+    ent = [r for r in org.debug_entries() if r['type'] == 4]
+    if len(ent) != 1:
+        raise SystemExit('retail debug directory: expected one MISC entry')
+    rec_len = ent[0]['size']
+    if mode == 'copy':
+        rec = bytes(org.d[ent[0]['raw']:ent[0]['raw'] + rec_len])
+    else:
+        name = bytes(org.d[ent[0]['raw'] + 12:ent[0]['raw'] + rec_len]).split(b'\0')[0]
+        rec = struct.pack('<IIB3x', 1, rec_len, 0) + name
+        rec += b'\0' * (rec_len - len(rec))
+    if pe.dir(6)[0]:
+        raise SystemExit('linked image already has a debug directory')
+    if len(pe.d) != pe.end_of_sections():
+        raise SystemExit('linked image already has an overlay')
+    slot = (pe.so + 40 * pe.nsec + 3) & ~3
+    slot = max(slot, (pe.so + 40 * (pe.nsec + 1) + 15) & ~15)    # keep room for one more section header
+    if slot + 28 > pe.get('size_of_headers') or any(pe.d[slot:slot + 28]):
+        raise SystemExit('no zero header slack for the debug directory')
+    raw = len(pe.d)
+    pe.d[slot:slot + 28] = struct.pack('<IIHHIIII', 0, ts, 0, 0, 4, rec_len, 0, raw)
+    pe.d += rec
+    pe.set_dir(6, slot, 28)
+    pe.put('characteristics', pe.get('characteristics') | 0x200)     # IMAGE_FILE_DEBUG_STRIPPED, as retail
+    return dict(mode=mode, directory_rva=hex(slot), record_raw=hex(raw), record_size=rec_len, record_sha256=sha(rec),
+                equals_retail_record=rec == bytes(org.d[ent[0]['raw']:ent[0]['raw'] + rec_len]))
+
+
+# ------------------------------------------------------------------------------------------------------------------ compare
+def compare(img, org, map_path=None):
+    fields = {}
+    for k in PE.F:
+        a, b = img.get(k), org.get(k)
+        fields[k] = dict(image=hex(a), retail=hex(b), equal=a == b)
+    secs = dict(image=[dict(s, rva=hex(s['rva']), vsize=hex(s['vsize']), rsize=hex(s['rsize']), raw=hex(s['raw']), ch=hex(s['ch'])) for s in img.secs],
+                retail=[dict(s, rva=hex(s['rva']), vsize=hex(s['vsize']), rsize=hex(s['rsize']), raw=hex(s['raw']), ch=hex(s['ch'])) for s in org.secs])
+    secs['names_equal'] = [s['name'] for s in img.secs] == [s['name'] for s in org.secs]
+    secs['characteristics_equal'] = {s['name']: s['ch'] == next((o['ch'] for o in org.secs if o['name'] == s['name']), None) for s in img.secs}
+    dirs = {}
+    names = ['export', 'import', 'resource', 'exception', 'security', 'basereloc', 'debug', 'copyright', 'globalptr', 'tls',
+             'load_config', 'bound_import', 'iat', 'delay_import', 'com', 'reserved']
+    for i, n in enumerate(names):
+        a, b = img.dir(i), org.dir(i)
+        if a != (0, 0) or b != (0, 0):
+            dirs[n] = dict(image=[hex(a[0]), hex(a[1])], retail=[hex(b[0]), hex(b[1])], present_both=bool(a[0]) == bool(b[0]))
+    ii, io = img.imports(), org.imports()
+    li = {k.lower(): v for k, v in ii.items()}
+    lo = {k.lower(): v for k, v in io.items()}
+    imp = dict(dlls_image=list(ii), dlls_retail=list(io), missing_dlls=[k for k in lo if k not in li], extra_dlls=[k for k in li if k not in lo],
+               per_dll={})
+    for k in sorted(set(li) | set(lo)):
+        a, b = set(li.get(k, {}).get('names', [])), set(lo.get(k, {}).get('names', []))
+        imp['per_dll'][k] = dict(image=len(a), retail=len(b), missing=sorted(b - a), extra=sorted(a - b),
+                                 order_equal=li.get(k, {}).get('names') == lo.get(k, {}).get('names'))
+    imp['equal_sets'] = not imp['missing_dlls'] and not imp['extra_dlls'] and all(not v['missing'] and not v['extra'] for v in imp['per_dll'].values())
+    res = compare_resources(img, org)
+    entry = dict(image=hex(img.get('entry')), retail=hex(org.get('entry')), retail_symbol=None, image_symbol=None)
+    for f in rj(META / 'level2_library.json')['functions']:
+        if int(f['rva'], 16) == org.get('entry'):
+            entry['retail_symbol'] = f['symbols']
+    if map_path and Path(map_path).is_file():
+        pubs, _ = map_publics(map_path)
+        entry['image_symbol'] = sorted(by_address(pubs).get(img.get('entry'), []))
+    entry['equal'] = bool(entry['retail_symbol']) and bool(entry['image_symbol']) and set(entry['retail_symbol']) <= set(entry['image_symbol'])
+    tls = dict(image=img.dir(9)[0] != 0, retail=org.dir(9)[0] != 0)
+    rel = dict(image_dir=img.dir(5)[0] != 0, retail_dir=org.dir(5)[0] != 0,
+               image_relocs_stripped=bool(img.get('characteristics') & 1), retail_relocs_stripped=bool(org.get('characteristics') & 1),
+               image_reloc_section=any(s['name'] == '.reloc' for s in img.secs))
+    dbg = dict(image=[dict(r, raw=hex(r['raw'])) for r in img.debug_entries()], retail=[dict(r, raw=hex(r['raw'])) for r in org.debug_entries()])
+    ovi, ovo = bytes(img.d[img.end_of_sections():]), bytes(org.d[org.end_of_sections():])
+    overlay = dict(image=len(ovi), retail=len(ovo), equal=ovi == ovo)
+    rich_i, rich_o = img.d.find(b'Rich', 0x80, img.e), org.d.find(b'Rich', 0x80, org.e)
+    out = dict(file_size=dict(image=len(img.d), retail=len(org.d)), fields=fields, sections=secs, directories=dirs, imports=imp,
+               resources=res, entry=entry, tls=tls, relocations=rel, debug=dbg, overlay=overlay,
+               rich_header=dict(image=rich_i > 0, retail=rich_o > 0),
+               checksum=dict(image_field=hex(img.get('checksum')), image_computed=hex(img.checksum()),
+                             valid=img.get('checksum') in (0, img.checksum())))
+    out['field_differences'] = sorted(k for k, v in fields.items() if not v['equal'])
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------ pipeline
+def newest_full_report():
+    for p in sorted(REPORTS.glob('check_*.json'), reverse=True):
+        try:
+            if len(rj(p).get('units', {})) >= 500:
+                return p
+        except Exception:
+            continue
+    raise SystemExit('no full check report')
+
+
+def stage(root):
+    tool, wt = root / 'tool', root / 'work' / 'tools'
+    rows = []
+    if tool.exists():
+        shutil.rmtree(tool)
+    shutil.copytree(WLINK / 'finallink', tool, ignore=shutil.ignore_patterns('__pycache__', 'build', '*.pyc'))
+    wt.mkdir(parents=True, exist_ok=True)
+    for f in STAGE_TOOL_FILES:
+        shutil.copy2(WLINK / f, wt / f)
+    for p in sorted(list(tool.rglob('*')) + [wt / f for f in STAGE_TOOL_FILES]):
+        if p.is_file():
+            rows.append(dict(path=str(p.relative_to(root)), sha256=sha(p.read_bytes())))
+    return rows
+
+
+def run(steps, name, cmd, cwd, env, log, timeout):
+    t0 = time.time()
+    with open(log, 'wb') as fh:
+        p = subprocess.run(cmd, cwd=str(cwd), env=env, stdout=fh, stderr=subprocess.STDOUT, timeout=timeout)
+    steps.append(dict(step=name, returncode=p.returncode, seconds=round(time.time() - t0, 1), log=str(log)))
+    print('%-10s rc=%d %6.1fs' % (name, p.returncode, time.time() - t0), flush=True)
+    if p.returncode:
+        tail = Path(log).read_text(encoding='latin1', errors='replace')[-2000:]
+        raise SystemExit('%s failed (rc %d); log %s\n%s' % (name, p.returncode, log, tail))
+    return Path(log).read_text(encoding='latin1', errors='replace')
+
+
+def unclaimed_code(b):
+    """Every linked .text public of the game objects by proof status: claim / near_equal / retail_named_unclaimed (a 1.001 address,
+    no claim) / no_retail_address (link-step helpers, 1.006 extras, template instances); library and import code apart.
+    Sizes = distance to the next public (approximation)."""
+    import re
+    plan = rj(b / 'plan.json')
+    claims = {c.get('link_symbol') or c['symbol'] for c in plan['claims']} | {c['symbol'] for c in plan['claims']}
+    extra = {e['symbol'] for e in plan.get('extra', [])}
+    syms = rj(META / 'level2_symbols.json')
+    lib = set()
+    for f in rj(META / 'level2_library.json')['functions']:
+        lib.update(f.get('symbols', []))
+    pub = re.compile(r'^\s*0001:([0-9a-f]{8})\s+(\S+)\s+([0-9a-f]{8})\s+(f\s+)?(i\s+)?(\S+)\s*$', re.I)
+    rows, static = [], False
+    for line in (b / 'game.map').read_text(encoding='latin1').splitlines():
+        static = static or 'Static symbols' in line
+        m = pub.match(line)
+        if m:
+            rows.append(dict(off=int(m[1], 16), name=m[2], obj=m[6], static=static))
+    rows.sort(key=lambda r: r['off'])
+    cnt, byt, samples = collections.Counter(), collections.Counter(), collections.defaultdict(list)
+    for i, r in enumerate(rows):
+        size = (rows[i + 1]['off'] - r['off']) if i + 1 < len(rows) else 0
+        if not size:
+            continue
+        if ':' in r['obj'] or r['obj'].lower().startswith(('binkw32', 'aliases')):
+            k = 'library_or_import'
+        elif r['name'] in claims:
+            k = 'claim'
+        elif r['name'] in extra:
+            k = 'near_equal'
+        elif r['name'] in syms or r['name'] in lib:
+            k = 'retail_named_unclaimed'
+        else:
+            k = 'no_retail_address' + ('_static' if r['static'] else '')
+        cnt[k] += 1
+        byt[k] += size
+        if k not in ('claim', 'library_or_import'):
+            samples[k].append(dict(name=r['name'], obj=r['obj'], size=size, va=hex(0x401000 + r['off'])))
+    return dict(counts=dict(cnt), bytes=dict(byt), rows=samples)
+
+
+def build(a):
+    root = Path(a.root).resolve()
+    if ' ' in str(root):
+        raise SystemExit('--root must not contain spaces (finallink writes link.rsp lines unquoted)')
+    org_bytes = game_bytes()
+    org = PE(org_bytes)
+    root.mkdir(parents=True, exist_ok=True)
+    (root / 'build').mkdir(exist_ok=True)
+    out_dir = root / 'out'
+    out_dir.mkdir(exist_ok=True)
+    report = Path(a.report) if a.report else newest_full_report()
+    tag = a.tag or 'exe'
+    receipt = dict(schema='level2_build_exe_v1', utc=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), root=str(root),
+                   tree=str(Path(a.tree).resolve()), report=report.name, game_exe_sha256=GAME_SHA,
+                   options=dict(repack=a.repack, dbg_misc=a.dbg_misc, timestamp=a.timestamp, checksum=a.checksum, keep=not a.no_keep),
+                   staged=stage(root), steps=[])
+    steps = receipt['steps']
+    env = dict(os.environ, FL_META=str(META))
+    py = [sys.executable, '-I']
+    logs = root / 'build' / 'logs'
+    logs.mkdir(exist_ok=True)
+    # 1. objects of the full check (sha256-verified) and the tree manifest (stale / changed TUs compiled into build/tree_cc)
+    if not a.skip_snapshot or not (root / 'build' / 'objects.json').is_file():
+        run(steps, 'snapshot', py + [str(root / 'tool' / 'finallink.py'), 'snapshot', '--report', str(report)], root / 'tool', env,
+            logs / 'snapshot.log', 1800)
+    mcmd = py + ['manifest.py', str(Path(a.tree).resolve()), '--report', str(report), '--exclude', str(root / 'work' / 'tools' / 'link_exclude.json'),
+                 '--out', 'objects_%s.json' % tag]
+    if a.audit_cache:
+        mcmd += ['--audit-cache', str(Path(a.audit_cache).resolve())]
+    run(steps, 'manifest', mcmd, root / 'work' / 'tools', env, logs / 'manifest.log', 7200)
+    receipt['manifest_summary'] = rj(root / 'build' / ('objects_%s_summary.json' % tag))
+    # 2. resources: .res from the user's own GAME.EXE, at build time, below <root>/build only
+    rdir = root / 'build' / 'rsrc'
+    rdir.mkdir(exist_ok=True)
+    res, res_rows = res_from_pe(org)
+    (rdir / 'game.res').write_bytes(res)
+    steps.append(dict(step='res', leaves=len(res_rows), bytes=len(res), sha256=sha(res)))
+    # 2b. repack link-step data (only with --repack apply): src/m85/src/asm/repack_nocd.asm defines _RepackNoCD_LastDisk, the dword the
+    #     repack keeps in the .data page slack (VA 0xB11EE0); it has no claim, so it is not in the check report / tree manifest.
+    extra_inputs = [str(rdir / 'game.res')]
+    if a.repack == 'apply':
+        ldir = root / 'build' / 'linkstep'
+        ldir.mkdir(exist_ok=True)
+        asm = Path(a.tree).resolve() / 'src' / 'm85' / 'src' / 'asm' / 'repack_nocd.asm'
+        obj = ldir / 'repack_nocd.obj'
+        if obj.exists():
+            obj.unlink()
+        run(steps, 'uasm', [str(UASM)] + UASM_FLAGS + ['-Fo' + str(obj), str(asm)], ldir, env, logs / 'uasm.log', 300)
+        extra_inputs.append(str(obj))
+        steps[-1].update(source=str(asm), source_sha256=sha(asm.read_bytes()), object_sha256=sha(obj.read_bytes()))
+    # 3. standard strict link (GUIDE W53) + the .res (LINK runs CVTRES) + link-step objects; finallink writes --lib entries into
+    #    link.rsp verbatim, which LINK takes as inputs by their type (.res / .obj)
+    lcmd = py + [str(root / 'tool' / 'finallink.py'), 'link', '--mode', 'strict', '--cellfix', '--pickfix', '--r3fix',
+                 '--labels', str(root / 'work' / 'tools' / 'link_labels.json'), '--aliases', str(root / 'work' / 'tools' / 'link_aliases.json'),
+                 '--objects', 'objects_%s.json' % tag, '--lib', 'UUID.LIB', '--lib', 'DXGUID.LIB', '--tag', tag, '--keep']
+    for x in extra_inputs:
+        lcmd += ['--lib', x]
+    lb = root / 'build' / tag
+    try:
+        build_after_link(a, root, report, tag, receipt, steps, env, py, logs, lcmd, lb, org, out_dir)
+    finally:
+        for p in list(lb.glob('*.exe')) + (list(out_dir.glob('*.exe')) if a.no_keep else []):
+            p.unlink()                      # never leave an unverified or measurement image behind
+
+
+def build_after_link(a, root, report, tag, receipt, steps, env, py, logs, lcmd, lb, org, out_dir):
+    run(steps, 'link', lcmd, root / 'tool', env, logs / 'link.log', 3600)
+    lres = rj(lb / 'link_result.json')
+    receipt['link'] = lres
+    diags = lres.get('diagnostics', {})
+    if lres.get('returncode') or not lres.get('image') or diags.get('LNK2001') or diags.get('LNK2005'):
+        raise SystemExit('strict link did not resolve: %s' % json.dumps(lres))
+    img_path = lb / 'game.exe'
+    linked = img_path.read_bytes()
+    receipt['linked_sha256'] = sha(linked)
+    pe = PE(linked)
+    pubs, map_entry = map_publics(lb / 'game.map')
+    # 4. link steps (each recorded; game code only through the repack table)
+    ls = receipt['link_steps'] = {}
+    ls['stamp'] = apply_stamps(pe, pubs)
+    ls['repack'] = dict(mode=a.repack, entries=apply_repack(pe, pubs, a.repack))
+    ts = {'retail': RETAIL_TS, 'link': pe.get('timedatestamp')}.get(a.timestamp)
+    ts = int(a.timestamp, 16) if ts is None else ts
+    ls['dbg_misc'] = apply_dbg_misc(pe, org, a.dbg_misc, ts)
+    ls['timestamp'] = dict(linked=hex(pe.get('timedatestamp')), final=hex(ts))
+    pe.put('timedatestamp', ts)
+    cs = {'compute': None, 'retail': RETAIL_CHECKSUM, 'zero': 0}[a.checksum]
+    if cs is None:
+        pe.put('checksum', 0)
+        cs = pe.checksum()
+    pe.put('checksum', cs)
+    ls['checksum'] = dict(mode=a.checksum, value=hex(cs), note='retail 0x435fbb describes the pre-stamp, pre-repack retail layout (repack1)')
+    final = bytes(pe.d)
+    img_path.write_bytes(final)            # imgcheck measures the FINAL image (repack applied = shipped GAME.EXE bytes)
+    receipt['final_sha256'] = sha(final)
+    receipt['final_size'] = len(final)
+    # 5. verification: structural comparison + imgcheck (imgcheck deletes build/<tag>/game.exe)
+    cmpres = compare(PE(final), org, lb / 'game.map')
+    wj(lb / 'pe_compare.json', cmpres)
+    receipt['pe_compare'] = 'build/%s/pe_compare.json' % tag
+    if not a.no_keep:
+        shutil.copy2(img_path, out_dir / 'GAME.EXE')
+        receipt['output'] = str(out_dir / 'GAME.EXE')
+    run(steps, 'imgcheck', py + ['imgcheck.py', str(lb)], root / 'work' / 'tools', env, logs / 'imgcheck.log', 3600)
+    ic = rj(lb / 'imgcheck.json')
+    receipt['imgcheck'] = dict(claims=ic['claims'], status=ic['status'], extent_hits=len(ic.get('extent_hits', [])),
+                               labels=[dict(label=l['label'], references=l['references'], all_at_label=l['all_at_label']) for l in ic.get('labels', [])])
+    # a repack entry with operand_fixups holds the LINKED address of its link-step dword where GAME.EXE holds 0x00B11EE0: imgcheck
+    # (no relocation there; patch bytes) reports exactly those differing bytes.  Anything else stays unexplained.
+    expected = collections.Counter()
+    for e in receipt['link_steps']['repack']['entries']:
+        for fx in e.get('operand_fixups', []):
+            a_, b_ = struct.pack('<I', int(fx['linked_va'], 16)), struct.pack('<I', int(fx['retail_va'], 16))
+            expected[e['symbol']] += sum(1 for x, y in zip(a_, b_) if x != y)
+    explained, unexplained = [], []
+    for r in ic['non_exact']:
+        if r['status'] in ('byte_mismatch', 'reloc_mismatch'):
+            repack_syms = {e['symbol'] for e in receipt['link_steps']['repack']['entries']}
+            if a.repack == 'apply':
+                ok = r['status'] == 'byte_mismatch' and expected.get(r['symbol']) == r['bytes_differing']
+                why = 'repack operand fixup to the linked _RepackNoCD_LastDisk'
+            else:
+                ok = r['status'] == 'byte_mismatch' and r['symbol'] in repack_syms
+                why = '--repack omit: clean 1.001 bytes where GAME.EXE has the repack patch'
+            (explained if ok else unexplained).append(dict(rva=r['rva'], symbol=r['symbol'], status=r['status'], bytes=r['bytes_differing'],
+                                                           reason=why if ok else None))
+    receipt['imgcheck'].update(mismatch_explained_by_repack_fixups=explained, mismatch_unexplained=unexplained)
+    if img_path.exists():
+        img_path.unlink()
+    if a.no_keep:
+        for p in list(lb.glob('*.exe')) + list(out_dir.glob('*.exe')):
+            p.unlink()
+    unc = unclaimed_code(lb)
+    wj(lb / 'unclaimed_code.json', unc)
+    receipt['linked_code_by_proof'] = dict(counts=unc['counts'], bytes=unc['bytes'], file='build/%s/unclaimed_code.json' % tag)
+    left = [str(p) for p in list(lb.glob('*.exe')) + list(out_dir.glob('*.exe'))]
+    receipt['images_left'] = left
+    wj(out_dir / 'receipt.json', receipt)
+    summary = dict(report=report.name, link=dict(rc=lres['returncode'], diagnostics=diags), imgcheck=receipt['imgcheck']['status'],
+                   mismatch_explained=receipt['imgcheck']['mismatch_explained_by_repack_fixups'],
+                   mismatch_unexplained=receipt['imgcheck']['mismatch_unexplained'], linked_code_by_proof=unc['counts'],
+                   field_differences=cmpres['field_differences'], resources_equal=cmpres['resources']['equal'],
+                   rsrc_rebased_identical=cmpres['resources'].get('rebased_section', {}).get('identical'),
+                   imports_equal_sets=cmpres['imports']['equal_sets'], entry_equal=cmpres['entry']['equal'], images_left=left)
+    print(json.dumps(summary, indent=1))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    b = sub.add_parser('build')
+    b.add_argument('--root', default=str(W / 'build' / 'level2_exe'))
+    b.add_argument('--tree', default=str(P))
+    b.add_argument('--report')
+    b.add_argument('--tag')
+    b.add_argument('--repack', choices=('apply', 'omit'), default='apply')
+    b.add_argument('--dbg-misc', choices=('copy', 'synth', 'omit'), default='copy')
+    b.add_argument('--timestamp', default='retail')
+    b.add_argument('--checksum', choices=('compute', 'retail', 'zero'), default='compute')
+    b.add_argument('--audit-cache')
+    b.add_argument('--no-keep', action='store_true')
+    b.add_argument('--skip-snapshot', action='store_true')
+    c = sub.add_parser('compare')
+    c.add_argument('image')
+    c.add_argument('--map')
+    r = sub.add_parser('res')
+    r.add_argument('out')
+    a = ap.parse_args()
+    if a.cmd == 'build':
+        build(a)
+    elif a.cmd == 'compare':
+        print(json.dumps(compare(PE(Path(a.image).read_bytes()), PE(game_bytes()), a.map), indent=1))
+    else:
+        data, rows = res_from_pe(PE(game_bytes()))
+        Path(a.out).write_bytes(data)
+        print(json.dumps(dict(leaves=len(rows), bytes=len(data), sha256=sha(data))))
+
+
+if __name__ == '__main__':
+    main()

@@ -517,32 +517,10 @@ struct TauntPacketType {
 };
 #pragma pack(pop)
 
-// File classes (RTTI: CCFileClass : CDFileClass : BufferIOFileClass : RawFileClass : FileClass,
-// 17 slots). Only what the screen capture uses; slot names follow the Westwood FileClass.
-class BufferIOFileClass {
-public:
-    virtual ~BufferIOFileClass();               // 0x42f250
-    virtual char const * File_Name() const;
-    virtual char const * Set_Name(char const * filename);
-    virtual int Create();
-    virtual int Delete();
-    virtual bool Is_Available(int forced = 0);  // slot 5
-    char Unknown4[0x54 - 0x4];
-};
-
-class CDFileClass : public BufferIOFileClass {
-public:
-    virtual ~CDFileClass() {}                   // out-of-line copy 0x51a280
-};
-
-class CCFileClass : public CDFileClass {
-public:
-    CCFileClass(char const * filename);         // 0x468b70
-    virtual ~CCFileClass() { Position = 0; }    // out-of-line copy 0x51a290
-
-    Buffer Data;                           // +0x54
-    long Position;                              // +0x60
-};
+// File classes: the shared stub CCFILE.H (level-2 1.001, vtfile1: full overrides, so the emitted
+// ??_7CDFileClass / ??_7CCFileClass copies equal the retail tables; Init.CPP's out-of-line copies of the inline
+// destructors are ~CDFileClass 0x51a280 and ~CCFileClass 0x51a290).
+#include "CCFILE.H"
 
 class PaletteClass;
 extern PaletteClass GamePalette;                // 0x820150 (name provisional)

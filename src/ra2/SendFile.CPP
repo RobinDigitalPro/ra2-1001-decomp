@@ -53,91 +53,10 @@ public:
     long DelayTime;
 };
 
-// File class hierarchy (see Options.CPP / Restate.cpp; RTTI FileClass, RawFileClass,
-// BufferIOFileClass, CDFileClass, CCFileClass).
-class FileClass {
-public:
-    virtual ~FileClass();
-    virtual char const * File_Name() const = 0;
-    virtual char const * Set_Name(char const * filename) = 0;
-    virtual int Create() = 0;
-    virtual int Delete() = 0;
-    virtual bool Is_Available(int forced = false) = 0;
-    virtual bool Is_Open() const = 0;
-    virtual int Open(char const * filename, int rights = 1) = 0;
-    virtual int Open(int rights = 1) = 0;
-    virtual int Read(void * buffer, int size) = 0;
-    virtual int Seek(int pos, int dir = 1) = 0;
-    virtual int Size() = 0;
-    virtual int Write(void const * buffer, int size) = 0;
-    virtual void Close() = 0;
-    virtual unsigned int Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned int datetime) = 0;
-    virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
-};
-
+// level-2 1.001: file classes from the shared stub CCFILE.H (vtfile1: full overrides, so the emitted
+// ??_7CDFileClass / ??_7CCFileClass copies equal the retail tables).
+#include "CCFILE.H"
 enum { READ = 1, WRITE = 2 };
-
-class RawFileClass : public FileClass {
-public:
-    RawFileClass(char const * filename);    // 0x6300e0
-    virtual ~RawFileClass();                // 0x630060
-    virtual char const * File_Name() const;
-    virtual char const * Set_Name(char const * filename);
-    virtual int Create();
-    virtual int Delete();                   // 0x6307e0
-    virtual bool Is_Available(int forced = false);  // 0x630240
-    virtual bool Is_Open() const;
-    virtual int Open(char const * filename, int rights = 1);
-    virtual int Open(int rights = 1);       // 0x6301a0
-    virtual int Read(void * buffer, int size);
-    virtual int Seek(int pos, int dir = 1);
-    virtual int Size();
-    virtual int Write(void const * buffer, int size);     // 0x630420
-    virtual void Close();                   // 0x6302f0
-    virtual unsigned int Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned int datetime);
-    virtual void Error(int error, int canretry = false, char const * filename = NULL);
-private:
-    char RawFileData[0x1C];             // +0x04, layout not reconstructed
-};
-
-class BufferIOFileClass : public RawFileClass {
-public:
-    virtual ~BufferIOFileClass();       // 0x42f250
-private:
-    char BufferIOData[0x34];            // +0x20, layout not reconstructed
-};
-
-class CDFileClass : public BufferIOFileClass {
-public:
-    virtual ~CDFileClass() {}
-    virtual char const * Set_Name(char const * filename);   // 0x46fd50
-};
-
-class Buffer {
-public:
-    Buffer(void * buffer = NULL, int size = 0);
-    ~Buffer();                          // 0x438290
-private:
-    void * BufferPtr;
-    long Size;
-    bool IsAllocated;
-};
-
-class CCFileClass : public CDFileClass {
-public:
-    CCFileClass(char const * filename); // 0x468b70
-    virtual ~CCFileClass() { Position = 0; }
-    virtual bool Is_Available(int forced = false);          // 0x468dc0
-    virtual int Open(int rights = 1);                       // 0x468e40
-    virtual int Read(void * buffer, int size);            // 0x468c80
-    virtual int Size();                                    // 0x468d70
-    virtual void Close();               // 0x468e10
-private:
-    Buffer Data;                        // +0x54
-    long Position;                      // +0x60
-};
 
 // Doubly linked list (RTTI: GenericNode, GenericList, List<T>), see Restate.cpp.
 class GenericNode {

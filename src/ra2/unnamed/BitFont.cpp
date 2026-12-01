@@ -17,32 +17,9 @@
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-// File classes (see unnamed/BFIOFILE.CPP); CCFileClass is 0x64 bytes.
-class FileClass {
-public:
-    virtual ~FileClass();
-    virtual char const * File_Name() const;
-    virtual char const * Set_Name(char const * filename);
-    virtual int Create();
-    virtual int Delete();
-    virtual bool Is_Available(int forced = false);
-    virtual bool Is_Open() const;
-    virtual int Open(char const * filename, int rights = 1);
-    virtual int Open(int rights = 1);
-    virtual int Read(void * buffer, int size);
-    virtual int Seek(int pos, int dir = 1);
-    virtual int Size();
-    virtual int Write(void const * buffer, int size);
-    virtual void Close();
-    virtual unsigned int Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned int datetime);
-    virtual void Error(int error, int canretry = false, char const * filename = NULL);
-};
-class CCFileClass : public FileClass {
-public:
-    CCFileClass(char const * filename);     // 0x468b70
-    char Data[0x64 - 4];
-};
+// level-2 1.001: file classes from the shared stub CCFILE.H (vtfile1: full overrides, so the emitted
+// ??_7CDFileClass / ??_7CCFileClass copies equal the retail tables).
+#include "CCFILE.H"
 
 // Colours (see Beacon.CPP / unnamed/TU_4B2C60.cpp).
 class RGBClass { public:

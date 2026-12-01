@@ -250,83 +250,9 @@ private:
     char * Buffer;
 };
 
-// File and INI classes (as in WDTSel.cpp).
-class FileClass {
-public:
-    virtual ~FileClass() {}
-    virtual char const * File_Name() const = 0;
-    virtual char const * Set_Name(char const * filename) = 0;
-    virtual int Create() = 0;
-    virtual int Delete() = 0;
-    virtual bool Is_Available(int forced = false) = 0;
-    virtual bool Is_Open() const = 0;
-    virtual int Open(char const * filename, int rights = 1) = 0;
-    virtual int Open(int rights = 1) = 0;
-    virtual int Read(void * buffer, int size) = 0;
-    virtual int Seek(int pos, int dir = 1) = 0;
-    virtual int Size() = 0;
-    virtual int Write(void const * buffer, int size) = 0;
-    virtual void Close() = 0;
-    virtual unsigned int Get_Date_Time() = 0;
-    virtual bool Set_Date_Time(unsigned int datetime) = 0;
-    virtual void Error(int error, int canretry = false, char const * filename = NULL) = 0;
-};
-
-class RawFileClass : public FileClass {
-public:
-    virtual char const * File_Name() const;
-    virtual char const * Set_Name(char const * filename);
-    virtual int Create();
-    virtual int Delete();
-    virtual bool Is_Available(int forced = false);
-    virtual bool Is_Open() const;
-    virtual int Open(char const * filename, int rights = 1);
-    virtual int Open(int rights = 1);
-    virtual int Read(void * buffer, int size);
-    virtual int Seek(int pos, int dir = 1);
-    virtual int Size();
-    virtual int Write(void const * buffer, int size);
-    virtual void Close();
-    virtual unsigned int Get_Date_Time();
-    virtual bool Set_Date_Time(unsigned int datetime);
-    virtual void Error(int error, int canretry = false, char const * filename = NULL);
-private:
-    char RawFileData[0x1C];
-};
-
-class BufferIOFileClass : public RawFileClass {
-public:
-    virtual ~BufferIOFileClass();       // 0x42f250
-private:
-    char BufferIOData[0x34];
-};
-
-class CDFileClass : public BufferIOFileClass {
-public:
-    virtual ~CDFileClass() {}
-    virtual char const * Set_Name(char const * filename);   // 0x46fd50
-};
-
-class Buffer {
-public:
-    Buffer(void * buffer = NULL, int size = 0);   // 0x438140
-    ~Buffer();                                     // 0x438290
-private:
-    void * BufferPtr;
-    long Size;
-    bool IsAllocated;
-};
-
-class CCFileClass : public CDFileClass {
-public:
-    CCFileClass(char const * filename);                     // 0x468b70
-    virtual ~CCFileClass() { Position = 0; }
-    virtual bool Is_Available(int forced = false);          // 0x468dc0
-    virtual void Close();                                   // 0x468e10
-private:
-    Buffer Data;                        // +0x54
-    long Position;                      // +0x60
-};
+// level-2 1.001: file classes from the shared stub CCFILE.H (vtfile1: full overrides, so the emitted
+// ??_7CDFileClass / ??_7CCFileClass copies equal the retail tables).
+#include "CCFILE.H"
 
 // Doubly linked list. Here the GenericList constructor is inlined; the node constructor and Link
 // are out of line.

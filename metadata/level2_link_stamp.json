@@ -1,0 +1,36 @@
+{
+ "about": "PROPOSAL (repack2, 2026-12-01) for a NEW non-game list P/metadata/level2_link_stamp.json. NOT the repack table (AGENTS rule 15) and not game code (rule 22: non-game parts may be handled by documented post-link steps). Westwood's own build tool wrote the build number/builder and the build date over placeholders in BuildNumber[64] / BuildDate[64] after LINK had computed the PE header CheckSum (repack1: the header CheckSum 0x435fbb is reproduced only with these 16 bytes at their placeholders). These bytes are genuine retail 1.001, not a repack change.",
+ "order_of_final_build": [
+  "link (LINK /RELEASE computes the header CheckSum over the placeholder image)",
+  "apply this stamp list (placeholder -> stamped)",
+  "apply metadata/level2_repack_patches.json (original -> patched)",
+  "the result must equal GAME.EXE; the header CheckSum is NOT recomputed (it describes the pre-stamp, pre-repack file)"
+ ],
+ "stamps": [
+  {
+   "rva": "0x3c39a0",
+   "length": 8,
+   "symbol": "?BuildNumber@@3PADA",
+   "what": "Westwood build stamp: build number 0xE9 (233) and builder \"hyu\" written over the placeholder \"xxxx\" + spaces",
+   "kind": "westwood_post_link_stamp",
+   "placeholder_hex": "7878787820202020",
+   "stamped_hex": "e900000068797500"
+  },
+  {
+   "rva": "0x3c39e0",
+   "length": 8,
+   "symbol": "?BuildDate@@3PADA",
+   "what": "Westwood build stamp: FILETIME 0x01C03ED55AE09E00 = 2000-10-25 22:46:04 (32 s after the PE TimeDateStamp 2000-10-26 05:45:32 UTC, i.e. Pacific time) over the placeholder \"xxxx\" + spaces",
+   "kind": "westwood_post_link_stamp",
+   "placeholder_hex": "7878787820202020",
+   "stamped_hex": "009ee05ad53ec001"
+  }
+ ],
+ "header_checksum": {
+  "value": "0x435fbb",
+  "computed_over": "the linked image before the stamp and the repack patches",
+  "note": "A layout-exact link gives it by itself (/RELEASE). A placement-free link gives a different value; then record the header CheckSum field as a labelled non-game link-stamp field instead of chasing it."
+ },
+ "source_change_proposed": "src/ra2/unnamed/TU_4D2270.cpp today compiles the STAMPED bytes into BuildNumber/BuildDate (behaviourally identical). Optional, for faithfulness to Westwood's pipeline: compile the placeholder (\"Insert1Build2Number3Here4   xxxx    \" + 27 spaces; \"Insert1Build2Date3Here4     xxxx    \" + 27 spaces, as TibSun globals.cpp shows) and let the final build apply this list. That change needs level2_check's unpatched-image mode to revert this list too (same verify/revert mechanics as the repack table; a 'stamps' list read beside it), otherwise the data content checks of BuildNumber/BuildDate fail. Not done in repack2.",
+ "evidence": "repack1 2026-12-01 (docs/level2/compare/repack_diff_20261201.md, claude_agents/repack1/result/tool/checksum_proof.py): with the 4+8 repack table entries and these 2 stamps reverted, the PE checksum of the file equals the header CheckSum 0x435fbb. BuildDate FILETIME 0x01C03ED55AE09E00 = 2000-10-25 22:46:04, 32 s after the link TimeDateStamp (Pacific time)."
+}
