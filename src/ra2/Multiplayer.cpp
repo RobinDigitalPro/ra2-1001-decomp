@@ -779,7 +779,7 @@ public:
     virtual void vt_entry_98();   // slot 38 (claimed at the vtable 0x792188 target; was Virtual_38)
     virtual bool vt_entry_9C(DynamicVectorClass<int> list, int * value);   // slot 39 (claimed at the vtable 0x792188 target; was Virtual_39)
     virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);
-    virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);
+    virtual Cell * AssignStartingPositionsToHouse(Cell * result, int house, DynamicVectorClass<Cell> * coords, unsigned char * satisfied);   // level-2 1.001: high2: the m85 name and form of slot 41 (one decoration for the hierarchy)
     virtual bool SpawnBaseUnits(HouseClass * house, unsigned cost);
     virtual bool GenerateStartingUnits(HouseClass * house, int & budget);
 
@@ -1127,27 +1127,27 @@ CCINIClass * MultiplayerGameMode::GetINI()
     return INI;
 }
 
-Cell MultiplayerGameMode::Pick_Start_Cell(int, DynamicVectorClass<Cell> & cells, bool * used)
+Cell * MultiplayerGameMode::AssignStartingPositionsToHouse(Cell * result, int, DynamicVectorClass<Cell> * coords, unsigned char * used)
 {
     int index;
-    for (index = 0; index < cells.Count(); index++) {
+    for (index = 0; index < coords->Count(); index++) {
         if (used[index]) {
             break;
         }
     }
-    if (index == cells.Count()) {
-        int pick = Scen->RandomNumber(0, cells.Count() - 1);
+    if (index == coords->Count()) {
+        int pick = Scen->RandomNumber(0, coords->Count() - 1);
         used[pick] = true;
-        return cells[pick];
+        *result = (*coords)[pick]; return result;
     }
     int best = -1;
     int bestindex = -1;
-    for (int cell = 0; cell < cells.Count(); cell++) {
+    for (int cell = 0; cell < coords->Count(); cell++) {
         if (!used[cell]) {
             int total = 0;
-            for (int other = 0; other < cells.Count(); other++) {
+            for (int other = 0; other < coords->Count(); other++) {
                 if (used[other]) {
-                    Cell diff = cells[cell] - cells[other];
+                    Cell diff = (*coords)[cell] - (*coords)[other];
                     total += (short)Distance(diff.Y, diff.X);
                 }
             }
@@ -1158,19 +1158,19 @@ Cell MultiplayerGameMode::Pick_Start_Cell(int, DynamicVectorClass<Cell> & cells,
         }
     }
     used[bestindex] = true;
-    return cells[bestindex];
+    *result = (*coords)[bestindex]; return result;
 }
 
 bool MultiplayerGameMode::Assign_Start_Positions(bool flag)
 {
     DynamicVectorClass<Cell> cells = Build_Start_Waypoint_List(flag);
-    bool used[16];
+    unsigned char used[16];
     memset(used, 0, sizeof(used));
     for (int index = 0; index < Houses.Count(); index++) {
         HouseClass * house = Houses[index];
         if (!house->Class->IsMultiplayPassive) {
             DebugString("Assigning Starting Points for house %d (%s)\n", index, house->Class->ID);
-            Cell cell = Pick_Start_Cell(index, cells, used);
+            Cell result; Cell cell = *AssignStartingPositionsToHouse(&result, index, &cells, used);
             house->StartCoord = CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
         }
     }

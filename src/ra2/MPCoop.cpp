@@ -780,7 +780,7 @@ public:
     virtual void vt_entry_98();                              // 0x59f290
     virtual bool Slot39(DynamicVectorClass<struct MPlayerScoreType *> scores, int * result);   // 0x59f2a0
     virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);   // 0x5b41c0 (vslots1: was Slot40)
-    virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);   // 0x5b43c0
+    virtual Cell * AssignStartingPositionsToHouse(Cell * result, int house, DynamicVectorClass<Cell> * coords, unsigned char * satisfied);   // 0x5b43c0; level-2 1.001: high2: the m85 name and form of slot 41 (one decoration for the hierarchy)
     virtual bool SpawnBaseUnits(HouseClass * house, unsigned cost);     // 0x5b4820 (vslots1: was Slot42)
     virtual bool GenerateStartingUnits(HouseClass * house, int & budget);  // 0x5b48f0 (vslots1: was Slot43)
 
@@ -836,7 +836,7 @@ public:
     virtual bool OnGameStart();
     virtual int Slot32();
     virtual bool Slot39(DynamicVectorClass<struct MPlayerScoreType *> scores, int * result);
-    virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);
+    virtual Cell * AssignStartingPositionsToHouse(Cell * result, int house, DynamicVectorClass<Cell> * coords, unsigned char * satisfied);   // level-2 1.001: high2: the m85 name and form of slot 41 (one decoration for the hierarchy)
     virtual void vt_entry_94();                         // slot 37: 0x5a23c0, claimed in m85 mpcoop.cpp (vslots1)
 
     int Find_Scenario();
@@ -1436,71 +1436,71 @@ inline double Distance(double x, double y)
 
 // 0x1a0cc0: picks a free start waypoint; the first one at random, then the ones farthest
 // from the waypoints already taken.
-Cell MPCooperative::Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used)
-{
-    int taken = 0;
-    for (int index = 0; index < cells.Count(); index++) {
-        if (used[index]) {
-            taken++;
-        }
-    }
-    int bestindex;
-    if (taken == 0) {
-        bestindex = Scen->RandomNumber(0, cells.Count() - 1);
-    } else {
-        int nearest = -1;
-        int nearestindex = -1;
-        if (taken == 1) {
-            for (int cell = 0; cell < cells.Count(); cell++) {
-                if (!used[cell]) {
-                    int total = 0;
-                    for (int other = 0; other < cells.Count(); other++) {
-                        if (used[other]) {
-                            Cell diff = cells[cell] - cells[other];
-                            total += (short)Distance(diff.X, diff.Y);
-                        }
-                    }
-                    if (total < nearest || nearest < 0) {
-                        nearest = total;
-                        nearestindex = cell;
-                    }
-                }
-            }
-            used[nearestindex] = true;
-            return cells[nearestindex];
-        }
-        int best = -1;
-        bestindex = -1;
-        for (int cell = 0; cell < cells.Count(); cell++) {
-            if (!used[cell]) {
-                int total = 0;
-                for (int other = 0; other < cells.Count(); other++) {
-                    if (used[other]) {
-                        Cell diff = cells[cell] - cells[other];
-                        total += (short)Distance(diff.X, diff.Y);
-                    }
-                }
-                if (total > best) {
-                    best = total;
-                    bestindex = cell;
-                }
-            }
-        }
-    }
-    used[bestindex] = true;
-    return cells[bestindex];
-}
+// level-2 1.001: high2: twin MPCooperative::Pick_Start_Cell removed; the claimed body (0x5a0cc0) is MPCooperative::AssignStartingPositionsToHouse in src/m85/src/mpcoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool MPCooperative::Slot27(bool flag)
 {
     DynamicVectorClass<Cell> cells = Build_Start_Waypoint_List(flag);
-    bool used[16];
+    unsigned char used[16];
     memset(used, 0, sizeof(used));
     for (int index = 0; index < Houses.Count(); index++) {
         HouseClass * house = Houses[index];
         if (!house->Class->IsMultiplayPassive) {
             DebugString("Assigning Starting Points for house %d (%s)\n", index, house->Class->ID);
-            Cell cell = Pick_Start_Cell(index, cells, used);
+            Cell result; Cell cell = *AssignStartingPositionsToHouse(&result, index, &cells, used);
             house->StartCoord = CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
         }
     }

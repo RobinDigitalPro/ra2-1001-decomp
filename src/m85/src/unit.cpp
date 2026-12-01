@@ -7234,11 +7234,11 @@ plain:
 /// A limpet drone clamped to the vehicle drags its top speed down; otherwise this is the
 /// normal speed for any foot object.
 /// </summary>
-int UnitClass::Get_Max_Speed(void) const
-{
-	int speed = BASECLASS::Get_Max_Speed();
-	return(speed); // RA2: no LimpetType, LimpetSpeedFactor (not in RA2's layout)
-}
+// level-2 1.001: REMOVED UnitClass::Get_Max_Speed - 1.006 override absent in 1.001 (retail UnitClass slot = TechnoClass::Get_Max_Speed 0x6ce400; cleanup1, W49)
+
+
+
+
 
 
 // level-2 1.001: REMOVED UnitClass::EMPulse_Blast - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller

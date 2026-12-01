@@ -9039,11 +9039,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?On_Ground@FootClass@@UBE_NXZ": {
-  "address": "0x5cda70",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "??1WaypointClass@@QAE@XZ": {
   "address": "0x7196c0",
   "evidence": "function_start",
@@ -9838,11 +9833,6 @@
   "address": "0x836d18",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Help_Text@TabClass@@UAEPBDH@Z": {
-  "address": "0x6976f0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?CurrentCDDrive@CDFileClass@@0HA": {
   "address": "0x838be4",
@@ -15905,11 +15895,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Help_Text@DisplayClass@@UAEPBDH@Z": {
-  "address": "0x49e340",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "_CLSID_RadSiteClass": {
   "address": "0x78ce10",
   "evidence": "data",
@@ -15949,11 +15934,6 @@
   "address": "0x78cae0",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Help_Text@SidebarClass@@UAEPBDH@Z": {
-  "address": "0x677600",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "_CLSID_TacticalMapClass": {
   "address": "0x78ce90",
@@ -16295,12 +16275,6 @@
   "note": "row-count term in StripClass::Page and SidebarClass::Help_Text",
   "source": "m85fix_sidebar.claims.json"
  },
- "?Help_Text@PowerClass@@UAEPBDH@Z": {
-  "address": "0x614da0",
-  "evidence": "function_start",
-  "note": "PowerClass vtable slot 33 (RTTI 0x7932ec)",
-  "source": "m85fix_sidebar.claims.json"
- },
  "??0?$VectorClass@PBVInfantryTypeClass@@@@QAE@HPBQBVInfantryTypeClass@@@Z": {
   "address": "0x4faac0",
   "evidence": "function_start",
@@ -16541,12 +16515,6 @@
   "guid": "b48fa168-646f-11d2-9b74-00104b972fe8",
   "note": "pushed as the CLSID of link.CreateInstance in Save_Game/Load_Game",
   "source": "m85fix_saveload.claims.json"
- },
- "_?_buffer@?1??Help_Text@DisplayClass@@UAEPBDH@Z@4PAGA": {
-  "address": "0x83ab78",
-  "evidence": "data",
-  "note": "Help_Text's static wchar_t[100] cursor-cheat buffer; swprintf target and return value at 0x9e3f2/0x9e404",
-  "source": "m85fix_display.claims.json"
  },
  "?Is_Planning_Selection_Valid@@YI_NXZ": {
   "address": "0x60d9c0",
@@ -24162,5 +24130,32 @@
   "evidence": "data",
   "note": "split1: defined in ra2 Power.CPP; was ?PowerShapeAllocated@PowerClass@@2_NA",
   "source": "Power.claims.json"
+ },
+ "?Help_Text@DisplayClass@@UAEPBGH@Z": {
+  "address": "0x49e340",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check; high2: wchar_t const * form (the m85 Help_Text hierarchy unified on the claimed ra2 PowerClass / StripClass form)"
+ },
+ "?Help_Text@SidebarClass@@UAEPBGH@Z": {
+  "address": "0x677600",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check; high2: wchar_t const * form (the m85 Help_Text hierarchy unified on the claimed ra2 PowerClass / StripClass form)"
+ },
+ "?Help_Text@TabClass@@UAEPBGH@Z": {
+  "address": "0x6976f0",
+  "evidence": "function_start",
+  "note": "auto-bound call target (level2_autobind.py); verified by level2_check; high2: wchar_t const * form (the m85 Help_Text hierarchy unified on the claimed ra2 PowerClass / StripClass form)"
+ },
+ "?Help_Text@PowerClass@@UAEPBGH@Z": {
+  "address": "0x614da0",
+  "evidence": "function_start",
+  "note": "PowerClass vtable slot 33 (RTTI 0x7932ec); high2: wchar_t const * form (the m85 Help_Text hierarchy unified on the claimed ra2 PowerClass / StripClass form)",
+  "source": "m85fix_sidebar.claims.json"
+ },
+ "_?_buffer@?1??Help_Text@DisplayClass@@UAEPBGH@Z@4PAGA": {
+  "address": "0x83ab78",
+  "evidence": "data",
+  "note": "Help_Text's static wchar_t[100] cursor-cheat buffer; swprintf target and return value at 0x9e3f2/0x9e404; high2: the static local follows the wchar_t const * decoration",
+  "source": "m85fix_display.claims.json"
  }
 }

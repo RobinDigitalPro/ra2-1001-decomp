@@ -146,7 +146,7 @@ class DisplayClass: public MapClass
 		void Fog_Cell(Cell const & cell);
 		void Encroach_Fog(void);
 		void Center_Map(void);
-		virtual char const * Help_Text(int id);
+		virtual wchar_t const * Help_Text(int id);
 		virtual void Reposition_Sidebar(void);
 		virtual void Abort_Drag_Select(void);
 		virtual bool Map_Cell(Cell const & cell, HouseClass * house);

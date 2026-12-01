@@ -2989,7 +2989,7 @@ void __fastcall Diplomacy_Dialog(MouseClass * map) // RA2: at 0x00634A00; conque
 /// <summary>
 /// The radar has no help text of its own; the display's is used.
 /// </summary>
-char const * RadarClass::Help_Text(int id) // RA2: at 0x00634AA0
+wchar_t const * RadarClass::Help_Text(int id) // RA2: at 0x00634AA0
 {
 	return(DisplayClass::Help_Text(id)); // RA2: the radar adds nothing to the display's help text
 }

@@ -154,7 +154,7 @@ class SidebarClass : public PowerClass
 		virtual void AI(KeyNumType & input, Point2D const & xy) override;
 		virtual void Draw_It(bool complete) override;
 		virtual void Reposition_Sidebar(void) override;
-		virtual char const * Help_Text(int id) override;
+		virtual wchar_t const * Help_Text(int id) override;
 
 		void Zoom_Mode_Control(void);
 		// level-2 1.001: no Abandon_Production(RTTIType, FactoryClass *) (1.006 only; 1.001 takes the object id, 0x681740 form below)

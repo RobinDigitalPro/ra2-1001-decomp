@@ -218,5 +218,5 @@ const char * CCToolTip::ToolTip_Text(int id)
 	if (Get_Mouse_State() < 0) {
 		return(NULL);
 	}
-	return(Map.Help_Text(id));
+	return((char const *)Map.Help_Text(id)); // level-2 1.001: high2: the help text is wide; ToolTip_Text keeps its char const * signature
 }

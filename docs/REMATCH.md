@@ -790,4 +790,67 @@ No STEERING line, no kind-2 COUNT ANCHOR and no kind-3 construct was added. No c
 - **0x5a0cc0 / 0x5b43c0 (slot 41):** see PROPOSALS 2.
 - **0x614da0 (Help_Text):** see PROPOSALS 3.
 - **0x486e60 (BlitForward):** see PROPOSALS 4.
+# trace1 REMATCH / DEFERRED additions (2026-12-01)
+
+## COUNT ANCHOR (end phase, traced), delivered in batch_all
+
+- **m85 foot.h `bool On_Ground_Anchor(void) const;`**
+  - It replaces the 1.006 override `virtual bool On_Ground(void) const override;`. 1.001's FootClass, Infantry, Unit and
+    Aircraft slots, and AircraftClass::On_Ground's base call, are ObjectClass::On_Ground 0x5cda70.
+  - The body is removed from foot.cpp.
+  - Deciding stage: the C1 symbol sequence number (FE record +0x28).
+    - Removing the declaration lowers it by 2 for every later symbol of the TU.
+    - C2 numbers the named register webs from it. The R28 piece ids and the ascending-id latch reloads (R27) then swap
+      two loads in Print_CRCs 0x221b90 (0x9a8, 0xb9e) and AI_Build_Defense 0xf0690 (0x332).
+    - C2 symbol IDs, commutative sorts, the split free list and scheduler priorities are unchanged.
+  - Natural forms tested and failed:
+    - using-declarations;
+    - Print_CRCs without its `ahead` snapshot;
+    - without the Debug_Window_Get_Page redeclaration;
+    - both;
+    - house.cpp without the MuteSWLaunches anchor;
+    - own loop counters.
+  - Neutral forms (FE delta 0):
+    - the non-virtual anchor;
+    - the anchor with a long name;
+    - a plain `virtual` redeclaration (rejected: it keeps the 1.006 slot).
+  - Evidence: trace1/result/trace/TRACE.md.
+- **m85 unit.h `int Get_Max_Speed_Anchor(void) const;`**
+  - It replaces `virtual int Get_Max_Speed(void) const override;`. The retail UnitClass slot is TechnoClass::Get_Max_Speed
+    0x6ce400.
+  - The body is removed from unit.cpp.
+  - Same deciding stage, victims and tests as On_Ground. R_both (both removed) gives -4, and both victims move.
+- **Re-gauge rule:** any later declaration change before queue.cpp's Print_CRCs or house.cpp's AI_Build_Defense in these
+  TUs' include order can need a new anchor size. Check with fetrace FE +0x28 deltas.
+
+## Final-exe list (count-type, end phase, traced; not delivered)
+
+- **m85 _house.h ScoutStruct copy constructor (GetItem fold 0x4f6220).**
+  - `ScoutStruct(ScoutStruct const & that) : House(that.House), IsScouted(that.IsScouted) {}` makes
+    VectorClass<ScoutStruct>::GetItem the retail member-wise copy.
+  - It adds 2 C1 symbol numbers in every _house.h includer (deciding stage as above).
+  - Reposition_Sidebar 0x2770d0 lea operand registers swap at 0xe2. This is compensated exactly by the existing COUNT
+    ANCHOR 30 -> 29 dead locals.
+  - The 153-TU includer gate also moves:
+    - OwnerDraw::Control_Proc 0x1e6550;
+    - WinMain 0x283970;
+    - wonline 0x334590 and 0x34e810.
+  - Kept for the end phase, to fix together with those TUs' count anchors.
+  - Evidence: trace1/result/trace/TRACE.md section 2, gate_GA_with_scout.log.
+
+## Stale symbol key
+
+- `?On_Ground@FootClass@@UBE_NXZ -> 0x5cda70` (autobound) has no reference after the batch. It is proposed for removal
+  with force_unused and the GF gate report.
+# high2 REMATCH additions (2026-12-01)
+
+No STEERING, COUNT ANCHOR, kind-2 or kind-3 construct was added. The form notes below are for the rework phase.
+
+- **Slot 41 explicit result form (MultiplayerGameMode hierarchy).**
+  - `Cell * AssignStartingPositionsToHouse(Cell * result, int, DynamicVectorClass<Cell> *, unsigned char *)` is the m85 form. It is kept because the by-value form `Cell Pick_Start_Cell(int, DynamicVectorClass<Cell> &, bool *)` is count-type in m85 multiplayer.h / mpcoop.h (gates T1, X1: AI_Build_Defense 0xf0690, OnChannelJoin 0x34cb20).
+  - Rework: a non-VC6 build can return Cell by value. The ABI is identical.
+  - Readability note: in ra2 Multiplayer.cpp and MPCoop.cpp, the callers keep `Cell result; Cell cell = *AssignStartingPositionsToHouse(&result, ...)` on one line so that `__LINE__` stays unchanged.
+  - In TU_5A7F90 (MultiplayerSiege), `Cell result;` is declared with the function's other locals. This declaration position matches retail's frame; the in-loop position does not.
+- **CCToolTip::ToolTip_Text (m85 cctooltip.cpp).** It casts the now-wide `Map.Help_Text(id)` to `char const *`, because the ToolTip hierarchy still uses char. Rework: make ToolTip_Text `wchar_t const *` (high2 PROPOSALS 4).
+- **BLIT_INSTANCES.cpp `inline` assembly specializations.** BlitTransXlat<unsigned short> and BlitTransLucent50<unsigned short> are `inline` as in Westwood's TibSun blitblit.h. This is original form, not steering: an inline definition is a pick-any COMDAT next to the m85 instances.
 

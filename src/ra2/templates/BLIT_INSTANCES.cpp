@@ -7,29 +7,29 @@
 // BlitTrans<unsigned char> and BlitTransXlat<unsigned short> were compiled without optimisation
 // (frame with saved this, ebx/esi/edi pushes, int3 padding in GAME.EXE).
 #pragma optimize("", off) // level-2 1.001: ORIGINAL COMPILE PROPERTY: Westwood's TibSun blitblit.h compiles these asm blitters with optimisation off (OpenTS code/blitblit.h:2319); GAME.EXE 0x85fa0/0x3612c0 have the unoptimised frame (push ebp; mov ebp,esp; this saved at [ebp-8]/[ebp-4]); without the pragma both claims are lost (prag1 2026-11-30)
-void BlitTrans<unsigned char>::BlitForward(void * dest, void const * src, int len, int, unsigned short *, unsigned short *, int, int) const // level-2 1.001: member of the class specialization in BLIT.H
-{
-    __asm {
-        mov esi, [src]
-        mov edi, [dest]
-        mov ecx, [len]
-        dec edi
-        inc ecx
-again:
-        dec ecx
-        je done
-        mov al, [esi]
-        inc edi
-        inc esi
-        test al, al
-        je again
-        mov [edi], al
-        jmp again
-done:
-    }
-}
+// level-2 1.001: high2: BlitTrans<unsigned char>::BlitForward (0x7612c0) is claimed in src/m85/src/xsurface.cpp: the inline TibSun text of m85 blitblit.h, same decoration since the void * span parameters
 
-template<> void BlitTransXlat<unsigned short>::BlitForward(void * dest, void const * src, int len, int, unsigned short *, unsigned short *, int, int) const
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+template<> inline void BlitTransXlat<unsigned short>::BlitForward(void * dest, void const * src, int len, int, void *, void *, int, int) const // level-2 1.001: inline as in TibSun blitblit.h (OpenTS code/blitblit.h:2348); a pick-any COMDAT next to the m85 implicit instances (high2)
 {
     unsigned short const * table = TranslateTable;
     __asm {
@@ -56,7 +56,7 @@ done:
 }
 #pragma optimize("", on) // level-2 1.001: ORIGINAL COMPILE PROPERTY, as above
 
-template<> void BlitTransLucent50<unsigned short>::BlitForward(void * dest, void const * src, int len, int, unsigned short *, unsigned short *, int, int) const
+template<> inline void BlitTransLucent50<unsigned short>::BlitForward(void * dest, void const * src, int len, int, void *, void *, int, int) const // level-2 1.001: inline as in TibSun blitblit.h (OpenTS code/blitblit.h:2348); a pick-any COMDAT next to the m85 implicit instances (high2)
 {
     int count = len;
     unsigned int mask = Mask;

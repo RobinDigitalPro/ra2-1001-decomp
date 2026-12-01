@@ -116,7 +116,7 @@ class TabClass: public SidebarClass, public INoticeSink // RA2: INoticeSink adde
 		virtual void Init_IO(void) override; // RA2: 0x6A0C50; sets up the command buttons and the two thumb buttons
 		virtual void DisposeOfArt(void) override; // RA2: 0x6A0B30; frees the command button shapes
 		virtual bool Activate(int control) override; // RA2: 0x6A0DA0 (vtable slot 54); the sidebar shown or hidden: updates the bar's buttons and tool tips
-		virtual char const * Help_Text(int id) override; // RA2: 0x6A20B0; only the sidebar's
+		virtual wchar_t const * Help_Text(int id) override; // RA2: 0x6A20B0; only the sidebar's
 
 		virtual bool Unknown_Virtual_0(int, int) override; // RA2: TabClass's INoticeSink virtual
 

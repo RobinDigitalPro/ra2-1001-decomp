@@ -3368,11 +3368,11 @@ void SidebarClass::Reposition_Sidebar() // RA2: as above
 /// </summary>
 /// <param name="id">The gadget identifier that text is wanted for.</param>
 /// <returns>Returns with a pointer to the help text, or NULL if the gadget has none.</returns>
-const char * SidebarClass::Help_Text(int id) // level-2 1.001: the scroll and tab buttons have tips, with a note while disabled
+wchar_t const * SidebarClass::Help_Text(int id) // level-2 1.001: the scroll and tab buttons have tips, with a note while disabled
 {
-	wchar_t const * text = (wchar_t const *)BASECLASS::Help_Text(id);
+	wchar_t const * text = BASECLASS::Help_Text(id);
 	if (text != NULL) {
-		return((char const *)text);
+		return(text);
 	}
 	bool disabled = false;
 	if (id == 200) {
@@ -3402,14 +3402,14 @@ const char * SidebarClass::Help_Text(int id) // level-2 1.001: the scroll and ta
 		}
 		int rows = (SidebarRect.Y + SidebarRect.Height - StripTop - extra - 7) / 50;
 		if (id >= GADGET_CAMEO && id < GADGET_CAMEO + rows * 2) {
-			return((char const *)Column[ActiveTabIndex].Help_Text(id - GADGET_CAMEO)); // RA2: the cameo text is wide
+			return(Column[ActiveTabIndex].Help_Text(id - GADGET_CAMEO)); // RA2: the cameo text is wide
 		}
 	}
 	if (disabled) {
 		swprintf(SidebarTipBuffer, L"%s\n(%s)", text, StringTable::LoadString("Tip:Disabled", 0, "C:\\RA2\\Sidebar.CPP", 4241));
-		return((char const *)SidebarTipBuffer);
+		return(SidebarTipBuffer);
 	}
-	return((char const *)text);
+	return(text);
 }
 
 

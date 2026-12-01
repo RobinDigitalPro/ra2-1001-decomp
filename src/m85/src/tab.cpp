@@ -951,7 +951,7 @@ bool TabClass::Unknown_Virtual_0(int code, int)	// RA2: the planning mode switch
 
 
 
-char const * TabClass::Help_Text(int id)	// RA2: only the sidebar's
+wchar_t const * TabClass::Help_Text(int id)	// RA2: only the sidebar's
 {
 	return(BASECLASS::Help_Text(id));	// RA2: as above
 }

@@ -3,7 +3,7 @@
 // Class names from RTTI; method, member and global names are provisional.
 // T is the destination pixel type: unsigned char (8 bit) or unsigned short (16 bit). Shape source data
 // is 8 bit (palette index, 0 = transparent); BlitPlain/BlitTrans copy T pixels.
-// Linear blitters take (dest, source, length, zmin, zbuf, abuf, alvl, warp); the RLE blitters take the
+// Linear blitters take (dest, source, length, zmin, zbuffer, abuffer, alvl, warp); the RLE blitters take the
 // encoded source (0, count = skip count pixels) plus the pixels to skip first and a per-pixel depth
 // adjustment. Some alpha blitters use zmin/alvl as alpha base and factor.
 #ifndef BLIT_H
@@ -59,9 +59,9 @@ class Blitter {
 public:
     virtual ~Blitter() {}
     virtual void BlitForward(void * dest, void const * source, int length, int zmin,
-                             unsigned short * zbuf, unsigned short * abuf, int alvl, int warp) const = 0;
+                             void * zbuffer, void * abuffer, int alvl, int warp) const = 0;
     virtual void BlitBackward(void * dest, void const * source, int length, int zmin,
-                              unsigned short * zbuf, unsigned short * abuf, int alvl) const = 0;
+                              void * zbuffer, void * abuffer, int alvl) const = 0;
 };
 
 // Base of all run-length encoded span blitters (vtable 0x78953c: ~RLEBlitter, 1 pure slot).
@@ -75,12 +75,12 @@ public:
 
 // Order independent blitters run backward spans through BlitForward.
 #define BLIT_BACKWARD_FORWARDS \
-    virtual void BlitBackward(void * dest, void const * source, int length, int zmin, unsigned short * zbuf, unsigned short * abuf, int alvl) const \
+    virtual void BlitBackward(void * dest, void const * source, int length, int zmin, void * zbuffer, void * abuffer, int alvl) const \
     { \
-        BlitForward(dest, source, length, zmin, zbuf, abuf, alvl, 0); \
+        BlitForward(dest, source, length, zmin, zbuffer, abuffer, alvl, 0); \
     }
-#define BLIT_FORWARD_DECL virtual void BlitForward(void * dest, void const * source, int length, int zmin, unsigned short * zbuf, unsigned short * abuf, int alvl, int warp) const;
-#define BLIT_FORWARD(C) template<class T> void C<T>::BlitForward(void * dest, void const * source, int length, int zmin, unsigned short * zbuf, unsigned short * abuf, int alvl, int warp) const
+#define BLIT_FORWARD_DECL virtual void BlitForward(void * dest, void const * source, int length, int zmin, void * zbuffer, void * abuffer, int alvl, int warp) const;
+#define BLIT_FORWARD(C) template<class T> void C<T>::BlitForward(void * dest, void const * source, int length, int zmin, void * zbuffer, void * abuffer, int alvl, int warp) const
 #define RLE_BLIT_DECL virtual void Blit(void * dest, void const * source, int length, int leadskip, int zmin, unsigned short * zbuf, unsigned short * abuf, int alvl, int warp, signed char const * zadjust) const;
 #define RLE_BLIT(C) template<class T> void C<T>::Blit(void * dest, void const * source, int length, int leadskip, int zmin, unsigned short * zbuf, unsigned short * abuf, int alvl, int warp, signed char const * zadjust) const
 
@@ -91,11 +91,11 @@ template<class T>
 class BlitPlain : public Blitter {
 public:
     BlitPlain() {}
-    virtual void BlitForward(void * dest, void const * source, int length, int, unsigned short *, unsigned short *, int, int) const
+    virtual void BlitForward(void * dest, void const * source, int length, int, void *, void *, int, int) const
     {
         memcpy(dest, source, length * sizeof(T));
     }
-    virtual void BlitBackward(void * dest, void const * source, int length, int, unsigned short *, unsigned short *, int) const
+    virtual void BlitBackward(void * dest, void const * source, int length, int, void *, void *, int) const
     {
         memmove(dest, source, length * sizeof(T));
     }
@@ -123,7 +123,8 @@ BLIT_FORWARD(BlitTrans)
     }
 }
 
-// level-2 1.001: BlitTrans<unsigned char> has a hand-written BlitForward (templates/BLIT_INSTANCES.cpp). VC6 ignores a
+// level-2 1.001: BlitTrans<unsigned char> has a hand-written BlitForward (Westwood's inline TibSun text in m85 blitblit.h,
+// claimed in src/m85/src/xsurface.cpp since high2; it was in templates/BLIT_INSTANCES.cpp). VC6 ignores a
 // member specialization declaration when it instantiates a vtable: the generic body above was still emitted as a
 // pick-any COMDAT next to the strong specialization (LNK2005 in the final link). A class specialization with the
 // same members avoids that; its BlitForward is an ordinary member.
@@ -175,7 +176,7 @@ public:
 
 BLIT_FORWARD(BlitPlainXlatAlpha)
 {
-    unsigned short * ap = abuf;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -204,7 +205,7 @@ public:
 
 BLIT_FORWARD(BlitPlainXlatZRead)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const *& src = (unsigned char const *&)source;
     T *& dst = (T *&)dest;
@@ -231,7 +232,7 @@ public:
 
 BLIT_FORWARD(BlitPlainXlatZReadWrite)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const *& src = (unsigned char const *&)source;
     T * dst = (T *)dest;
@@ -284,7 +285,7 @@ public:
 
 BLIT_FORWARD(BlitTransDarkenZRead)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T *& dst = (T *&)dest;
@@ -313,7 +314,7 @@ public:
 
 BLIT_FORWARD(BlitTransDarkenZReadWrite)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T *& dst = (T *&)dest;
@@ -376,7 +377,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent25Alpha)
 {
-    unsigned short * ap = abuf;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -414,8 +415,8 @@ public:
 
 BLIT_FORWARD(BlitTransLucent25AlphaZRead)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -457,8 +458,8 @@ public:
 
 BLIT_FORWARD(BlitTransLucent25AlphaZReadWarp)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -500,8 +501,8 @@ public:
 
 BLIT_FORWARD(BlitTransLucent25AlphaZReadWrite)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -539,7 +540,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent25ZRead)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T *& dst = (T *&)dest;
@@ -569,7 +570,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent25ZReadWarp)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T *& dst = (T *&)dest;
@@ -599,7 +600,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent25ZReadWrite)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const *& src = (unsigned char const *&)source;
     T * dst = (T *)dest;
@@ -662,7 +663,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent50Alpha)
 {
-    unsigned short * ap = abuf;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -700,8 +701,8 @@ public:
 
 BLIT_FORWARD(BlitTransLucent50AlphaZRead)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -743,8 +744,8 @@ public:
 
 BLIT_FORWARD(BlitTransLucent50AlphaZReadWarp)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -786,8 +787,8 @@ public:
 
 BLIT_FORWARD(BlitTransLucent50AlphaZReadWrite)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -825,7 +826,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent50ZRead)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T *& dst = (T *&)dest;
@@ -855,7 +856,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent50ZReadWarp)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T *& dst = (T *&)dest;
@@ -885,7 +886,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent50ZReadWrite)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T *& dst = (T *&)dest;
@@ -948,7 +949,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent75Alpha)
 {
-    unsigned short * ap = abuf;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -986,8 +987,8 @@ public:
 
 BLIT_FORWARD(BlitTransLucent75AlphaZRead)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -1029,8 +1030,8 @@ public:
 
 BLIT_FORWARD(BlitTransLucent75AlphaZReadWarp)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -1072,8 +1073,8 @@ public:
 
 BLIT_FORWARD(BlitTransLucent75AlphaZReadWrite)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -1111,7 +1112,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent75ZRead)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T *& dst = (T *&)dest;
@@ -1141,7 +1142,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent75ZReadWarp)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T *& dst = (T *&)dest;
@@ -1171,7 +1172,7 @@ public:
 
 BLIT_FORWARD(BlitTransLucent75ZReadWrite)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const *& src = (unsigned char const *&)source;
     T * dst = (T *)dest;
@@ -1281,7 +1282,7 @@ public:
 
 BLIT_FORWARD(BlitTransXlatAlpha)
 {
-    unsigned short * ap = abuf;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -1318,8 +1319,8 @@ public:
 
 BLIT_FORWARD(BlitTransXlatAlphaZRead)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -1360,8 +1361,8 @@ public:
 
 BLIT_FORWARD(BlitTransXlatAlphaZReadWrite)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
@@ -1397,7 +1398,7 @@ public:
 
 BLIT_FORWARD(BlitTransXlatMultWriteAlpha)
 {
-    unsigned short * ap = abuf;
+    unsigned short * ap = (unsigned short *)abuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T * dst = (T *)dest;
@@ -1423,7 +1424,7 @@ public:
 
 BLIT_FORWARD(BlitTransXlatWriteAlpha)
 {
-    unsigned short * ap = abuf;
+    unsigned short * ap = (unsigned short *)abuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T * dst = (T *)dest;
@@ -1450,7 +1451,7 @@ public:
 
 BLIT_FORWARD(BlitTransXlatZRead)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T *& dst = (T *&)dest;
@@ -1479,7 +1480,7 @@ public:
 
 BLIT_FORWARD(BlitTransXlatZReadWrite)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T *& dst = (T *&)dest;
@@ -1543,7 +1544,7 @@ public:
 
 BLIT_FORWARD(BlitTransZRemapXlatAlpha)
 {
-    unsigned short * ap = abuf;
+    unsigned short * ap = (unsigned short *)abuffer;
     unsigned char const * remap = *RemapTable;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
@@ -1582,8 +1583,8 @@ public:
 
 BLIT_FORWARD(BlitTransZRemapXlatAlphaZRead)
 {
-    unsigned short * zp = zbuf;
-    unsigned short * ap = abuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
+    unsigned short * ap = (unsigned short *)abuffer;
     unsigned char const * remap = *RemapTable;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
@@ -1626,12 +1627,12 @@ public:
 
 BLIT_FORWARD(BlitTransZRemapXlatAlphaZReadWrite)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     unsigned char const * remap = *RemapTable;
     int level = alvl > 0 ? alvl : 0;
     level = (level * 261) >> 11;
     if (level > 254) level = 254;
-    unsigned short * ap = abuf;
+    unsigned short * ap = (unsigned short *)abuffer;
     unsigned short const * alpha = AlphaTable + level * 256;
     if (length <= 0) return;
     unsigned char const *& src = (unsigned char const *&)source;
@@ -1666,7 +1667,7 @@ public:
 
 BLIT_FORWARD(BlitTransZRemapXlatZRead)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     unsigned char const * remap = *RemapTable;
     if (length <= 0) return;
     unsigned char const *& src = (unsigned char const *&)source;
@@ -1697,7 +1698,7 @@ public:
 
 BLIT_FORWARD(BlitTransZRemapXlatZReadWrite)
 {
-    unsigned short * zp = zbuf;
+    unsigned short * zp = (unsigned short *)zbuffer;
     unsigned char const * remap = *RemapTable;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
@@ -1730,7 +1731,7 @@ public:
 
 BLIT_FORWARD(BlitTranslucent50NonzeroAlpha)
 {
-    unsigned short * ap = abuf;
+    unsigned short * ap = (unsigned short *)abuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T * dst = (T *)dest;
@@ -1758,7 +1759,7 @@ public:
 
 BLIT_FORWARD(BlitTranslucent50ZeroAlpha)
 {
-    unsigned short * ap = abuf;
+    unsigned short * ap = (unsigned short *)abuffer;
     if (length <= 0) return;
     unsigned char const * src = (unsigned char const *)source;
     T * dst = (T *)dest;
@@ -1788,6 +1789,7 @@ BLIT_FORWARD(BlitTranslucentWriteAlpha)
     if (length <= 0) return;
     unsigned char const *& src = (unsigned char const *&)source;
     T *& dst = (T *&)dest;
+    unsigned short * abuf = (unsigned short *)abuffer;
     for (; length > 0; length--) {
         unsigned char c = *src++;
         if (c != 0) {
@@ -4223,8 +4225,8 @@ RLE_BLIT(RLEBlitTransZRemapXlatZReadWrite)
     }
 }
 
-// Hand-written assembly versions (defined in templates/BLIT_INSTANCES.cpp; BlitTrans<unsigned char> is a class specialization above).
-template<> void BlitTransXlat<unsigned short>::BlitForward(void * dest, void const * source, int length, int zmin, unsigned short * zbuf, unsigned short * abuf, int alvl, int warp) const;
-template<> void BlitTransLucent50<unsigned short>::BlitForward(void * dest, void const * source, int length, int zmin, unsigned short * zbuf, unsigned short * abuf, int alvl, int warp) const;
+// Hand-written assembly versions (inline definitions in templates/BLIT_INSTANCES.cpp; BlitTrans<unsigned char> is a class specialization above).
+template<> void BlitTransXlat<unsigned short>::BlitForward(void * dest, void const * source, int length, int zmin, void * zbuffer, void * abuffer, int alvl, int warp) const;
+template<> void BlitTransLucent50<unsigned short>::BlitForward(void * dest, void const * source, int length, int zmin, void * zbuffer, void * abuffer, int alvl, int warp) const;
 
 #endif

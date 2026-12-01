@@ -90,7 +90,7 @@ public:
     virtual void vt_entry_98();   // slot 38 (claimed at the vtable 0x792188 target)
     virtual bool vt_entry_9C(DynamicVectorClass<int> list, int * value);   // slot 39 (claimed at the vtable 0x792188 target)
     virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);   // slot 40 (claimed at the vtable 0x792188 target)
-    virtual Cell Pick_Start_Cell(int index, DynamicVectorClass<Cell> & cells, bool * used);   // slot 41 (claimed at the vtable 0x792188 target)
+    virtual Cell * AssignStartingPositionsToHouse(Cell * result, int house, DynamicVectorClass<Cell> * coords, unsigned char * satisfied);   // slot 41 (claimed at the vtable 0x792188 target); level-2 1.001: high2: the m85 name and form of slot 41 (one decoration for the hierarchy)
     virtual bool SpawnBaseUnits(HouseClass * house, unsigned value);   // slot 42 (claimed at the vtable 0x792188 target)
     virtual bool GenerateStartingUnits(HouseClass * house, int & value);   // slot 43 (claimed at the vtable 0x792188 target)
 };

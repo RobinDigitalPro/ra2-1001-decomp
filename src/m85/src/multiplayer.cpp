@@ -408,62 +408,62 @@ static inline bool Is_Observer(HouseClass * house) // RA2: expanded where Assign
 /// <param name="house">The index of the house.</param>
 /// <param name="coords">The starting cells.</param>
 /// <param name="satisfied">One flag per starting cell: taken or not.</param>
-Cell * MultiplayerGameMode::AssignStartingPositionsToHouse(Cell * result, int house, DynamicVectorClass<Cell> * coords, unsigned char * satisfied) // RA2: 0x005B7920
-{
-	int i = 0; // RA2: as above
-	while (i < coords->Count() && !satisfied[i]) { // RA2: as above
-		i++; // RA2: as above
-	}
-	if (i == coords->Count()) { // RA2: as above
-		ObserverCellTaken = false; // RA2: as above
-		ObserverCellShared = false; // RA2: as above
-		if (Is_Observer(Houses[house])) { // RA2: as above
-			i = Scen->RandomNumber(0, coords->Count() - 1); // RA2: as above
-			satisfied[i] = true; // RA2: as above
-			ObserverCellTaken = true; // RA2: as above
-			DebugString("Observer observing random cell: %d (%d,%d)\n", i, (*coords)[i].X, (*coords)[i].Y); // RA2: as above
-			*result = (*coords)[i]; // RA2: as above
-			return(result); // RA2: as above
-		}
-		i = Scen->RandomNumber(0, coords->Count() - 1); // RA2: as above
-		DebugString("First cell taken: %d (%d,%d)\n", i, (*coords)[i].X, (*coords)[i].Y); // RA2: as above
-		satisfied[i] = true; // RA2: as above
-		*result = (*coords)[i]; // RA2: as above
-		return(result); // RA2: as above
-	}
-	if (ObserverCellTaken && !ObserverCellShared) { // RA2: as above
-		ObserverCellShared = true; // RA2: as above
-		*result = (*coords)[i]; // RA2: as above
-		return(result); // RA2: as above
-	}
-	if (Is_Observer(Houses[house])) { // RA2: as above
-		ObserverCellShared = true; // RA2: as above
-		ObserverCellTaken = true; // RA2: as above
-		DebugString("Observer Observing cell: %d (%d,%d)\n", i, (*coords)[i].X, (*coords)[i].Y); // RA2: as above
-		*result = (*coords)[i]; // RA2: as above
-		return(result); // RA2: as above
-	}
-	int best_sum = -1; // RA2: as above
-	int best = -1; // RA2: as above
-	for (int b = 0; b < coords->Count(); b++) { // RA2: as above
-		if (!satisfied[b]) { // RA2: as above
-			int sum = 0; // RA2: as above
-			for (int c = 0; c < coords->Count(); c++) { // RA2: as above
-				if (satisfied[c]) { // RA2: as above
-					sum += (*coords)[b].Distance_To((*coords)[c]); // RA2: as above
-				}
-			}
-			if (sum > best_sum) { // RA2: as above
-				best_sum = sum; // RA2: as above
-				best = b; // RA2: as above
-			}
-		}
-	}
-	satisfied[best] = true; // RA2: as above
-	DebugString("Starting cell taken: %d (%d,%d)\n", best, (*coords)[best].X, (*coords)[best].Y); // RA2: as above
-	*result = (*coords)[best]; // RA2: as above
-	return(result); // RA2: as above
-}
+// level-2 1.001: high2: 1.006 twin MultiplayerGameMode::AssignStartingPositionsToHouse removed; the claimed 1.001 body (0x5b43c0) is in src/ra2/Multiplayer.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern DynamicVectorClass<Cell> Build_Start_Waypoint_List(char); // RA2: 0x0065FFF0 (scenario.cpp), the starting cells of the scenario; the executable's caller also passes its own char argument, which this function ignores // RA2: 0x0065FFF0 (scenario.cpp), the starting cells of the scenario
 extern int __fastcall Scan_Place_Object(ObjectClass * object, Cell const & cell, int start); // RA2: 0x00660B60 (scenario.cpp), puts an object on a cell or as near to it as it fits

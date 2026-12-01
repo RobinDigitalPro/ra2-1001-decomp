@@ -3861,7 +3861,7 @@ void DisplayClass::Update_Cell_Colors(void)
 /// <param name="id">The identifier of the gadget that the mouse is over.</param>
 /// <returns>Returns with a pointer to the help text to display, or NULL if there is nothing
 /// worth saying about this spot.</returns>
-char const * DisplayClass::Help_Text(int id)
+wchar_t const * DisplayClass::Help_Text(int id)
 {
 	static wchar_t _buffer[100];		// RA2: the cursor cheat's coordinate text (0x00852848)
 
@@ -3882,14 +3882,14 @@ char const * DisplayClass::Help_Text(int id)
 
 	if (CursorCheat) { // RA2: as above
 		swprintf(_buffer, L"(%d,%d)", coord.X / 256, coord.Y / 256); // RA2: as above
-		return((char const *)_buffer); // RA2: as above
+		return(_buffer); // RA2: as above
 	}
 
 	/*
 	**	Give a generic help message when over shadow terrain.
 	*/
 	if (!Map[coord].IsMapped && MainWindow) {
-		return((char const *)StringTable::LoadString("TXT_SHADOW", NULL, "C:\\RA2\\Display.CPP", 4934)); // RA2: as above // level-2 1.001: line 4934 (1.006: 4976)
+		return(StringTable::LoadString("TXT_SHADOW", NULL, "C:\\RA2\\Display.CPP", 4934)); // RA2: as above // level-2 1.001: line 4934 (1.006: 4976)
 	}
 
 	if (object == NULL) {
@@ -3910,7 +3910,7 @@ char const * DisplayClass::Help_Text(int id)
 		if (techno == NULL) { // RA2: as above
 			text = (wchar_t const *)(*this)[cell].Tiberium_Name(); // RA2: as above
 		}
-		return((char const *)text); // RA2: as above
+		return(text); // RA2: as above
 	}
 
 	return(NULL);

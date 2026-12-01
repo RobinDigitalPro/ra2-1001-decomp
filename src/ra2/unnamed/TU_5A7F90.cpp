@@ -794,7 +794,7 @@ public:
     virtual void vt_entry_98();   // slot 38 (claimed at the vtable 0x792188 target; was Virtual_38)
     virtual bool vt_entry_9C(DynamicVectorClass<int> list, int * value);   // slot 39 (claimed at the vtable 0x792188 target; was Virtual_39)
     virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);
-    virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);
+    virtual Cell * AssignStartingPositionsToHouse(Cell * result, int house, DynamicVectorClass<Cell> * coords, unsigned char * satisfied);   // level-2 1.001: high2: the m85 name and form of slot 41 (one decoration for the hierarchy)
     virtual bool SpawnBaseUnits(HouseClass * house, unsigned cost);
     virtual bool GenerateStartingUnits(HouseClass * house, int & budget);
 
@@ -972,7 +972,8 @@ static inline int Siege_Cell_Center_Lepton(short component)
 bool MultiplayerSiege::Assign_Start_Positions(bool flag)
 {
     DynamicVectorClass<Cell> cells = Build_Start_Waypoint_List(flag);
-    bool used[16];
+    unsigned char used[16];
+    Cell result;
     memset(used, 0, sizeof(used));
 
     int index;
@@ -1002,7 +1003,7 @@ bool MultiplayerSiege::Assign_Start_Positions(bool flag)
         HouseClass * attacker = Houses[house];
         if (!attacker->Class->IsMultiplayPassive && attacker != defender) {
             DebugString("Assigning Starting Points for Attacking house %d (%s)\n", house, attacker->Class->ID);
-            Cell start = Pick_Start_Cell(house, cells, used);
+            Cell start = *AssignStartingPositionsToHouse(&result, house, &cells, used);
             attacker->StartCoord = CoordStruct(Siege_Cell_Center_Lepton(start.X), Siege_Cell_Center_Lepton(start.Y), 0);
         }
     }

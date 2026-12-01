@@ -5888,15 +5888,15 @@ bool FootClass::RefreshMegaMission(void) // RA2: 0x4CDD70
 /// placed down on the map it still counts as being on the ground.
 /// </summary>
 /// <returns>bool; Is the object on the ground?</returns>
-bool FootClass::On_Ground(void) const
-{
-	if (BASECLASS::On_Ground()) {
-		return(true);
-	}
-	IPersistPtr loco(Locomotion);
+// level-2 1.001: REMOVED FootClass::On_Ground - 1.006 override absent in 1.001 (retail FootClass / Infantry / Unit / Aircraft slots and AircraftClass::On_Ground's base call = ObjectClass::On_Ground 0x5cda70; cleanup1, W49)
 
-	CLSID clsid;
-	loco->GetClassID(&clsid);
 
-	return(IsDown && clsid == CLSID_HoverLocomotion);
-}
+
+
+
+
+
+
+
+
+

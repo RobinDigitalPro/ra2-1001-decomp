@@ -56,7 +56,7 @@ class PowerClass : public RadarClass
 		virtual void Init_For_House(void) override;
 		virtual void DisposeOfArt(void) override; // RA2
 		virtual void Reposition_Sidebar(void) override;
-		virtual char const * Help_Text(int id) override;
+		virtual wchar_t const * Help_Text(int id) override;
 
 		bool IsToRedraw;
 

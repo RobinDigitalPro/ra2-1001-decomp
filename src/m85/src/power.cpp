@@ -448,14 +448,14 @@ inline void PowerClass::Add_Pip(void)
 /// <returns>Returns with a pointer to the help text for the gadget specified.</returns>
 /// <remarks>The power bar text is built in a shared buffer, so use it before calling
 /// this routine again.</remarks>
-const char * PowerClass::Help_Text(int id)
-{
-	static wchar_t _str[128]; // RA2: wide text
+// level-2 1.001: high2: 1.006 twin PowerClass::Help_Text removed; the claimed 1.001 body (0x614da0) is in src/ra2/Power.CPP
 
-	if (id == GADGET_POWER) {
-		swprintf(_str, StringTable::LoadString("TXT_POWER_DRAIN", NULL, RA2_SOURCE, 662), PlayerPtr->Power, PlayerPtr->Drain);
-		return((char const *)_str);
-	}
 
-	return(BASECLASS::Help_Text(id));
-}
+
+
+
+
+
+
+
+
