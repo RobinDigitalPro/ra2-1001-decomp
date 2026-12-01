@@ -89,7 +89,7 @@ extern NodeNameType * ObserverNode; // level-2 1.001: the 1.006 observer entry (
 extern NodeNameType * OpenNode, * ClosedNode, * EasyAINode, * MediumAINode, * HardAINode, * WaitingNode; // level-2 1.001: 0xa5a89c..0xa5a8b0, the six separate place holder nodes, defined in src/ra2/netshare.cpp (twins3)
 extern wchar_t const * OpenText, * ClosedText, * EasyAIText, * MediumAIText, * HardAIText, * WaitingText; // level-2 1.001: 0xa5a884..0xa5a898, as above
 bool __fastcall Is_Real_Player_Entry(NodeNameType * entry); // RA2: 0x005C9320, defined below
-Wstring __fastcall Lobby_Entry_Name(NodeNameType * entry); // RA2: 0x005CD0E0, the lobby's name for a fixed entry
+Wstring __fastcall Slot_Tag(NodeNameType * entry); // RA2: 0x005CD0E0, the lobby's name for a fixed entry; level-2 1.001: 0x1c59d0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Lobby_Entry_Name, wonline2)
 void __fastcall Fill_Observer_Combo(HWND dialog, int id); // RA2: 0x004D1640, as netdlg2.cpp
 void __fastcall Fill_Random_Color_Combo(HWND dialog, int id); // RA2: 0x004D2250
 void __fastcall Select_Color_Combo(HWND dialog, int id, int color); // RA2: 0x004D2480
@@ -102,7 +102,7 @@ void __fastcall Select_Player_Color(HWND dialog, int player); // RA2: 0x004D23C0
 void __fastcall Update_Slot_Controls(HWND dialog, int slot, bool flag); // RA2: 0x005C9B90
 void __fastcall Show_Observer_Slot_Controls(HWND dialog); // RA2: 0x005CAFD0, defined below
 void __fastcall Change_Slot_Count(HWND dialog, int old_count, int count, MultiplayerGameMode * mode); // RA2: 0x005CB300
-NodeNameType * __fastcall Find_Lobby_Name(wchar_t const * name); // RA2: 0x005C8B20, the fixed entry with this name
+// level-2 1.001: Find_Lobby_Name (0x005C8B20) was the 1.006 twin of ?Find_Node@@YIPAUNodeNameType@@PBG@Z (0x1c2970), defined and claimed in src/ra2/netshare.cpp (wonline2)
 NodeNameType * __fastcall Find_Lobby_Entry_By_Name(WideWstring const & name); // RA2: 0x005CD1B0
 void __fastcall Set_Slot_Names(wchar_t const * list); // RA2: 0x005C8DD0, as netdlg2.cpp
 int __fastcall Side_Combo_Data(HWND dialog, int id, int index); // RA2: 0x004D1C70, as netdlg2.cpp
@@ -178,26 +178,26 @@ bool IsRandomMap = true;
 MapPreviewClass *MultiplayerMapPreview;
 
 
-/// <summary>
-/// Computes a hash value for a string.
-/// This routine supplies the bucket value for the dictionaries that the multiplayer dialogs
-/// key by name.
-/// </summary>
-/// <param name="string">The string to hash.</param>
-/// <returns>Returns with the hash value of the string.</returns>
-unsigned int Wstring_Hash(Wstring & string)
-{
-	unsigned int hash = 0;
+// level-2 1.001: Wstring_Hash(Wstring &) (1.006) was the twin of ?Compute_CRC@@YIIAAVWstring@@@Z (0x1bd730), defined and claimed in src/ra2/netshare.cpp; the wonline.cpp dictionaries store the claim (wonline2)
 
-	hash = string.length();
 
-	for (unsigned int i = 0; i < string.length(); i++) {
-		hash += *(string.get() + i);
-		hash += i;
-		hash = (hash << 8) ^ (hash >> 24);
-	}
-	return(hash);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Computes a hash value for a wide string.
@@ -205,7 +205,7 @@ unsigned int Wstring_Hash(Wstring & string)
 /// </summary>
 /// <param name="string">The string to hash.</param>
 /// <returns>Returns with the hash value of the string.</returns>
-unsigned int Wstring_Hash(WideWstring & string) // RA2: 0x005C2BF0, the wide string class has a hash of its own; the character and the index are added in one expression
+unsigned int Compute_CRC(WideWstring & string) // RA2: 0x005C2BF0, the wide string class has a hash of its own; the character and the index are added in one expression; level-2 1.001: the ra2 name Compute_CRC (1.006 Wstring_Hash, renamed with its Wstring overload, wonline2)
 {
 	unsigned int hash = 0;
 
@@ -1049,8 +1049,8 @@ void __fastcall Set_Player_Map_State(char const * name, int state) // RA2: 0x005
 
 
 
-int __fastcall Find_Slot_By_Name(wchar_t const * name); // RA2: 0x005C8C30, defined in address order below; the earlier callers expand it inline
-int Find_First_Player_Slot(void); // RA2: 0x005C8C70, as above
+int __fastcall Find_Slot(wchar_t const * name); // RA2: 0x005C8C30 (1.006 name Find_Slot_By_Name); level-2 1.001: claimed here as 0x1c2a60 (wonline2), defined in address order below; the earlier callers expand it inline
+int Find_Host_Slot(void); // RA2: 0x005C8C70, as above (1.006 name Find_First_Player_Slot); level-2 1.001: claimed here as 0x1c2aa0 (wonline2)
 int __fastcall Get_Slot_Control_Id(int slot); // RA2: 0x005C97A0, as above
 
 
@@ -2161,7 +2161,7 @@ int CreateRandomMap(void)
 // level-2 1.001: the 1.006 arrays LobbyEntryTexts[7] / LobbyEntries[7] (0x00A72D0C / 0x00A72D2C) are the six separate texts / nodes
 // OpenText..WaitingText (0xa5a884..) and OpenNode..WaitingNode (0xa5a89c..) of src/ra2/netshare.cpp in 1.001 (twins3); only the
 // 1.006 observer entry (index 6) has no 1.001 object and lives on here as ObserverText / ObserverNode (twins5: one owner per retail object)
-static wchar_t const * ObserverText; // level-2 1.001: 1.006 only (ObserverText), loaded by Init_Lobby_Entries
+// level-2 1.001: the 1.006-only ObserverText went with the twin Init_Lobby_Entries (wonline2); ObserverNode stays for the unclaimed 1.006 users
 NodeNameType * ObserverNode; // level-2 1.001: 1.006 only (ObserverNode), as above
 int LobbyObserverSlot = -1; // RA2: 0x007E6D90, the slot of the observer, -1 at first
 char SlotColorsOld[36]; // RA2: 0x00A726B0, the color list Refresh_Slot_Settings saw last (cleared by Clear_Slot_Lists)
@@ -2197,79 +2197,79 @@ bool __fastcall Is_Local_Name(wchar_t const * name) // RA2: 0x005C86C0, not in T
 	return(wcscmp(name, Narrow_To_Wide(Session.Handle)) == 0); // RA2: as above
 }
 
-void __fastcall Init_Lobby_Entries(void) // RA2: 0x005C86E0, not in TibSun; the fixed entries of the slot lists with their names
-{
-	if (OpenText == NULL) { // RA2: as above
-		OpenText = StringTable::LoadString("GUI:Open", NULL, "C:\\RA2\\netshare.cpp", 3736); // RA2: as above
-		ClosedText = StringTable::LoadString("GUI:Closed", NULL, "C:\\RA2\\netshare.cpp", 3737); // RA2: as above
-		EasyAIText = StringTable::LoadString("GUI:AIEasy", NULL, "C:\\RA2\\netshare.cpp", 3738); // RA2: as above
-		MediumAIText = StringTable::LoadString("GUI:AINormal", NULL, "C:\\RA2\\netshare.cpp", 3739); // RA2: as above
-		HardAIText = StringTable::LoadString("GUI:AIHard", NULL, "C:\\RA2\\netshare.cpp", 3740); // RA2: as above
-		WaitingText = StringTable::LoadString("GUI:Waiting", NULL, "C:\\RA2\\netshare.cpp", 3741); // RA2: as above
-		ObserverText = StringTable::LoadString("GUI:OpenObserver", NULL, "C:\\RA2\\netshare.cpp", 3742); // RA2: as above
-	}
-	if (OpenNode == NULL) { // RA2: as above
-		OpenNode = new NodeNameType; // RA2: as above
-		wcscpy(OpenNode->Name, OpenText); // RA2: as above
-	}
-	if (ClosedNode == NULL) { // RA2: as above
-		ClosedNode = new NodeNameType; // RA2: as above
-		wcscpy(ClosedNode->Name, ClosedText); // RA2: as above
-	}
-	if (EasyAINode == NULL) { // RA2: as above
-		EasyAINode = new NodeNameType; // RA2: as above
-		wcscpy(EasyAINode->Name, EasyAIText); // RA2: as above
-	}
-	if (MediumAINode == NULL) { // RA2: as above
-		MediumAINode = new NodeNameType; // RA2: as above
-		wcscpy(MediumAINode->Name, MediumAIText); // RA2: as above
-	}
-	if (HardAINode == NULL) { // RA2: as above
-		HardAINode = new NodeNameType; // RA2: as above
-		wcscpy(HardAINode->Name, HardAIText); // RA2: as above
-	}
-	if (WaitingNode == NULL) { // RA2: as above
-		WaitingNode = new NodeNameType; // RA2: as above
-		wcscpy(WaitingNode->Name, WaitingText); // RA2: as above
-	}
-	if (ObserverNode == NULL) { // RA2: as above
-		ObserverNode = new NodeNameType; // RA2: as above
-		wcscpy(ObserverNode->Name, ObserverText); // RA2: as above
-	}
-}
+// level-2 1.001: Init_Lobby_Entries (0x005C86E0) was the 1.006 twin of ?Create_Slot_Nodes@@YIXXZ (0x1c25a0), defined and claimed in src/ra2/netshare.cpp; the callers call the claim (wonline2)
 
-void __fastcall Free_Lobby_Entries(void) // RA2: 0x005C8950, not in TibSun; the fixed entries are freed and the player list emptied
-{
-	if (OpenNode != NULL) { // RA2: as above
-		delete OpenNode; // RA2: as above
-		OpenNode = NULL; // RA2: as above
-	}
-	if (ClosedNode != NULL) { // RA2: as above
-		delete ClosedNode; // RA2: as above
-		ClosedNode = NULL; // RA2: as above
-	}
-	if (EasyAINode != NULL) { // RA2: as above
-		delete EasyAINode; // RA2: as above
-		EasyAINode = NULL; // RA2: as above
-	}
-	if (MediumAINode != NULL) { // RA2: as above
-		delete MediumAINode; // RA2: as above
-		MediumAINode = NULL; // RA2: as above
-	}
-	if (HardAINode != NULL) { // RA2: as above
-		delete HardAINode; // RA2: as above
-		HardAINode = NULL; // RA2: as above
-	}
-	if (WaitingNode != NULL) { // RA2: as above
-		delete WaitingNode; // RA2: as above
-		WaitingNode = NULL; // RA2: as above
-	}
-	if (ObserverNode != NULL) { // RA2: as above
-		delete ObserverNode; // RA2: as above
-		ObserverNode = NULL; // RA2: as above
-	}
-	Clear_Vector(&Session.Players); // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: Free_Lobby_Entries (0x005C8950) was the 1.006 twin of ?Free_Slot_Nodes@@YIXXZ (0x1c27c0), defined and claimed in src/ra2/netshare.cpp; the callers call the claim (wonline2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void __fastcall Fill_Slots(void) // RA2: 0x005C8A10, not in TibSun; the slots up to the limit are open, the others closed
 {
@@ -2305,45 +2305,45 @@ void __fastcall Reset_Slots(void) // RA2: 0x005C8A90, not in TibSun; the slots a
 	SlotNames[0] = L'\0'; // RA2: as above
 }
 
-NodeNameType * __fastcall Find_Lobby_Name(wchar_t const * name) // RA2: 0x005C8B20, not in TibSun; the fixed entry of this name, or the player of the list
-{
-	if (wcscmp(OpenNode->Name, name) == 0) { // RA2: as above
-		return(OpenNode); // RA2: as above
-	}
-	if (wcscmp(ClosedNode->Name, name) == 0) { // RA2: as above
-		return(ClosedNode); // RA2: as above
-	}
-	if (wcscmp(EasyAINode->Name, name) == 0) { // RA2: as above
-		return(EasyAINode); // RA2: as above
-	}
-	if (wcscmp(MediumAINode->Name, name) == 0) { // RA2: as above
-		return(MediumAINode); // RA2: as above
-	}
-	if (wcscmp(HardAINode->Name, name) == 0) { // RA2: as above
-		return(HardAINode); // RA2: as above
-	}
-	if (wcscmp(WaitingNode->Name, name) == 0) { // RA2: as above
-		return(WaitingNode); // RA2: as above
-	}
-	if (wcscmp(ObserverNode->Name, name) == 0) { // RA2: as above
-		return(ObserverNode); // RA2: as above
-	}
-	int count = Session.Players.Count(); // RA2: as above
-	for (int i = 0; i < count; i++) { // RA2: as above
-		NodeNameType * node = Session.Players[i]; // RA2: as above
-		if (wcscmp(node->Name, name) == 0) { // RA2: as above
-			return(node); // RA2: as above
-		}
-	}
-	return(NULL); // RA2: as above
-}
+// level-2 1.001: Find_Lobby_Name (0x005C8B20) was the 1.006 twin of ?Find_Node@@YIPAUNodeNameType@@PBG@Z (0x1c2970), defined and claimed in src/ra2/netshare.cpp; the callers call the claim (wonline2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Finds the lobby slot that holds a player.
 /// </summary>
 /// <param name="name">The player's name.</param>
 /// <returns>The slot, or -1 if no slot holds the name.</returns>
-int __fastcall Find_Slot_By_Name(wchar_t const * name) // RA2: 0x005C8C30, the slots are compared by name; the executable has no Session member for the search, and the callers before it expand it inline
+int __fastcall Find_Slot(wchar_t const * name) // RA2: 0x005C8C30, the slots are compared by name; the executable has no Session member for the search, and the callers before it expand it inline
 {
 	for (int i = 0; i < 8; i++) { // RA2: as above
 		NodeNameType * node = Session.Slots[i]; // level-2 1.001: STEERING-COUNT (kind 1) named slot pointer (label1 pair gauge: another named local in its place is also exact, removal costs 2060): shifts the scratch-register rotation (C2 rule R16; agent c2study5)
@@ -2354,12 +2354,12 @@ int __fastcall Find_Slot_By_Name(wchar_t const * name) // RA2: 0x005C8C30, the s
 	return(-1); // RA2: as above
 }
 
-int Find_First_Player_Slot(void) // RA2: 0x005C8C70, the slot of the first player in the list, or -1 without players
+int Find_Host_Slot(void) // RA2: 0x005C8C70, the slot of the first player in the list, or -1 without players
 {
 	if (Session.Players.Count() == 0) { // RA2: as above
 		return(-1); // RA2: as above
 	}
-	return(Find_Slot_By_Name(Session.Players[0]->Name)); // RA2: as above
+	return(Find_Slot(Session.Players[0]->Name)); // RA2: as above
 }
 
 // level-2 1.001: Set_Player_Slot was a twin of ?Set_Slot@@YIXHPAUNodeNameType@@@Z (0x1c2af0), defined and claimed in src/ra2/netshare.cpp (twins5)
@@ -2447,35 +2447,35 @@ inline HWND Find_Lobby_Dialog(void) // RA2: the lobby dialog of the session type
 
 
 
-void __fastcall Release_Slot_By_Address(IPXAddressClass & address) // RA2: 0x005C91C0, not in TibSun; the address is passed on to IPXAddressClass::operator== (0x005235D0), a non-const reference; frees the slot of the player at an address (an observer's slot reopens for observers)
-{
-	int limit = 4; // RA2: the limit of Get_Lobby_Slot_Limit written out, the executable compares the game type with the same constant 4
-	if (Session.Type == GAME_INTERNET) { // RA2: as above
-		if (Is_Current_Channel_Tournament() && !Is_Current_Channel_Flag_8()) { // RA2: as above
-			limit = 2; // RA2: as above
-		}
-	} else {
-		limit = 8; // RA2: as above
-	}
-	if (LobbyObserverSlot == 0 && limit < 7) { // RA2: as above
-		limit++; // RA2: as above
-	}
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		NodeNameType * node = Session.Slots[i]; // RA2: as above
-		if (node->Address == address) { // RA2: as above
-			if (Session.Slots[i]->Slot.SpectatorFlag == -1) { // RA2: as above
-				Session.Slots[i] = ObserverNode; // RA2: as above
-				return;
-			}
-			NodeNameType * entry = OpenNode; // RA2: as above
-			if (i >= limit) { // RA2: as above
-				entry = ClosedNode; // RA2: as above
-			}
-			Session.Slots[i] = entry; // RA2: as above
-			return;
-		}
-	}
-}
+// level-2 1.001: Release_Slot_By_Address (0x005C91C0) was the 1.006 twin of ?Remove_From_Slot@@YIXAAVIPXAddressClass@@@Z (0x1c2d20), defined and claimed in src/ra2/netshare.cpp; the callers call the claim (wonline2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void __fastcall Release_Slot_By_Name(char const * name) // RA2: 0x005C9270, not in TibSun; frees the slot of the player of this name, as above
 {
@@ -2633,19 +2633,19 @@ inline NodeNameType * __fastcall Get_Kind_Entry(int kind) // RA2: 0x005C96B0, no
 	return(NULL); // level-2 1.001: no observer entry
 }
 
-void __fastcall Enable_Start_Button(void) // RA2: 0x005C9700, not in TibSun; the start button is enabled and every player but the host loses the accept status
-{
-	if (WS_Top_Window_ID() != 188) { // RA2: as above
-		HWND dialog = GameoptWindow(); // RA2: as above
-		EnableWindow(GetDlgItem(dialog, 0x59F), TRUE); // RA2: as above
-	}
-	int count = Session.Players.Count(); // RA2: as above
-	for (int i = 0; i < count; i++) { // RA2: as above
-		if (wcscmp(Session.Players[i]->Name, Session.GameName) != 0 && Session.Players[i]->Player.Status != 0) { // RA2: as above
-			Session.Players[i]->Player.Status = 0; // RA2: as above
-		}
-	}
-}
+// level-2 1.001: Enable_Start_Button (0x005C9700) was the 1.006 twin of ?Clear_Accept_States@@YIXXZ (0x1c3020), defined and claimed in src/ra2/netshare.cpp; the callers call the claim (twins6 / wonline2)
+
+
+
+
+
+
+
+
+
+
+
+
 
 int __fastcall Get_Slot_Control_Id(int slot) // RA2: 0x005C97A0, the id of the control of a slot (1041 to 1048, not in TibSun's resource list), or -1; the callers before it expand it inline
 {
@@ -2987,7 +2987,7 @@ int __fastcall Slot_Color_Control_Id(int slot) // RA2: 0x005CA4E0, not in TibSun
 
 inline void __fastcall Refresh_Slot_Colors(HWND dialog) // RA2: 0x005CA540, not in TibSun; selects each slot's color in its color box, the first player's slot first
 {
-	int own = Find_First_Player_Slot(); // RA2: as above
+	int own = Find_Host_Slot(); // RA2: as above
 	if (own != -1) { // RA2: as above
 		int id = Player_Color_Combo_ID(own); // RA2: as above
 		Select_Color_Combo(dialog, id, Slot_Color(own)); // RA2: as above
@@ -3444,7 +3444,7 @@ void __fastcall Change_Scenario_Slots(HWND dialog, int previous, int scenario) /
 		WideWstring name; // RA2: as above
 		if (entry == NULL || entry == OpenNode || entry == ClosedNode || entry == WaitingNode || entry == ObserverNode // RA2: as above
 			|| entry == EasyAINode || entry == MediumAINode || entry == HardAINode) { // RA2: as above
-			Wstring narrow = Lobby_Entry_Name(entry); // RA2: as above
+			Wstring narrow = Slot_Tag(entry); // RA2: as above
 			name = Wstring_ToWide(narrow); // RA2: as above
 		} else {
 			name = entry->Name; // RA2: as above
@@ -3945,50 +3945,50 @@ WideWstring __fastcall Limit_Name_Text(HWND control) // RA2: 0x005CCF50, not in 
 	return(text); // RA2: as above
 }
 
-void __fastcall Enable_Player_Combos(HWND dialog, bool value) // RA2: 0x005CD030, not in TibSun; enables or disables the side and color boxes of the first player's slot, unless it is the observer's
-{
-	if (dialog != NULL) { // RA2: as above
-		int slot = Find_First_Player_Slot(); // RA2: as above
-		if (slot != LobbyObserverSlot) { // RA2: as above
-			HWND control = GetDlgItem(dialog, Player_Side_Combo_ID(slot)); // RA2: as above
-			if (control != NULL) { // RA2: as above
-				EnableWindow(control, value); // RA2: as above
-			}
-			control = GetDlgItem(dialog, Player_Color_Combo_ID(slot)); // RA2: as above
-			if (control != NULL) { // RA2: as above
-				EnableWindow(control, value); // RA2: as above
-			}
-		}
-	}
-}
+// level-2 1.001: Enable_Player_Combos (0x005CD030) was the 1.006 twin of ?Enable_Host_Controls@@YIXPAUHWND__@@_N@Z (0x1c5930), defined and claimed in src/ra2/netshare.cpp; the callers call the claim (wonline2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 char const * LobbyEntryCodes[7] = { "@Open@", "@Closed@", "@Waiting@", "@EasyAI@", "@MediumAI@", "@HardAI@", "@OpenObserver@" }; // RA2: 0x007E6DE8, the names the fixed entries go by in the slot names the host sends: open, closed, waiting, easy, medium and hard computer player and open observer slot
 
-Wstring __fastcall Lobby_Entry_Name(NodeNameType * entry) // RA2: 0x005CD0E0, not in TibSun; the name of a fixed entry in the slot names the host sends
-{
-	if (entry == OpenNode) { // RA2: as above
-		return(Wstring(LobbyEntryCodes[0])); // RA2: as above
-	}
-	if (entry == ClosedNode) { // RA2: as above
-		return(Wstring(LobbyEntryCodes[1])); // RA2: as above
-	}
-	if (entry == WaitingNode) { // RA2: as above
-		return(Wstring(LobbyEntryCodes[2])); // RA2: as above
-	}
-	if (entry == EasyAINode) { // RA2: as above
-		return(Wstring(LobbyEntryCodes[3])); // RA2: as above
-	}
-	if (entry == MediumAINode) { // RA2: as above
-		return(Wstring(LobbyEntryCodes[4])); // RA2: as above
-	}
-	if (entry == HardAINode) { // RA2: as above
-		return(Wstring(LobbyEntryCodes[5])); // RA2: as above
-	}
-	if (entry == ObserverNode) { // RA2: as above
-		return(Wstring(LobbyEntryCodes[6])); // RA2: as above
-	}
-	return(Wstring(LobbyEntryCodes[2])); // RA2: as above
-}
+// level-2 1.001: Lobby_Entry_Name (0x005CD0E0) was the 1.006 twin of ?Slot_Tag@@YI?AVWstring@@PAUNodeNameType@@@Z (0x1c59d0), defined and claimed in src/ra2/netshare.cpp; the callers call the claim (wonline2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 NodeNameType * __fastcall Find_Lobby_Entry_By_Name(WideWstring const & name) // RA2: 0x005CD1B0, not in TibSun; the fixed entry a name of the slot names stands for, NULL for any other
 {
@@ -4220,8 +4220,8 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 		Set_Slot_Names(names.get()); // RA2: as above
 		HWND dialog = WS_Find_Dialog(IDD_WOL_GUEST); // level-2 1.001: only the guest dialog is looked up here (natural code, not steering: audit steer1 2026-11-30)
 		if (dialog != NULL) { // RA2: as above
-			if (Find_First_Player_Slot() != Session.LocalSlot) { // level-2 1.001: no leave on a missing slot and no observer/side combo refill
-				int slot = Find_First_Player_Slot(); // RA2: as above
+			if (Find_Host_Slot() != Session.LocalSlot) { // level-2 1.001: no leave on a missing slot and no observer/side combo refill
+				int slot = Find_Host_Slot(); // RA2: as above
 				Session.LocalSlot = slot; // RA2: as above
 				for (int i = 0; i < 8; i++) { // RA2: as above
 					HWND control;

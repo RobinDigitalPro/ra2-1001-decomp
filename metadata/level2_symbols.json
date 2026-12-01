@@ -5677,12 +5677,6 @@
   "note": "pointer to the rules INI (name provisional)",
   "source": "Skirmish.claims.json"
  },
- "?Scenario_Max_Players@@YIHH@Z": {
-  "address": "0x5c0690",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
  "?Set_Color_Choice@SessionClass@@QAEXH_N@Z": {
   "address": "0x668d50",
   "evidence": "function_start",
@@ -5904,12 +5898,6 @@
   "evidence": "data",
   "note": "\"GUI:UserProfileLabel\" (used by unmatched 0x32e730)",
   "source": "WOLPersonaInformation.claims.json"
- },
- "?Set_Scenario@@YI_NH@Z": {
-  "address": "0x5c1bd0",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "ModemHst.claims.json"
  },
  "?Is_Available@RawFileClass@@UAE_NH@Z": {
   "address": "0x630240",
@@ -17369,12 +17357,6 @@
   "note": "",
   "source": "m85fix_netshare.claims.json"
  },
- "?Find_Slot_By_Name@@YIHPBG@Z": {
-  "address": "0x5c2a60",
-  "evidence": "function_start",
-  "note": "src/ra2 Find_Slot",
-  "source": "m85fix_netshare.claims.json"
- },
  "?Player_Color_Combo_ID@@YIHH@Z": {
   "address": "0x4d1530",
   "evidence": "function_start",
@@ -17385,12 +17367,6 @@
   "address": "0x4d1bb0",
   "evidence": "function_start",
   "note": "",
-  "source": "m85fix_netshare.claims.json"
- },
- "?Find_First_Player_Slot@@YIHXZ": {
-  "address": "0x5c2aa0",
-  "evidence": "function_start",
-  "note": "src/ra2 Find_Host_Slot",
   "source": "m85fix_netshare.claims.json"
  },
  "?LobbyHostImage@@3PBDB": {
@@ -17537,11 +17513,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Lobby_Entry_Name@@YI?AVWstring@@PAUNodeNameType@@@Z": {
-  "address": "0x5c59d0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?g_pChat@@3PAUIChat@@A": {
   "address": "0xa5a874",
   "evidence": "data",
@@ -17561,11 +17532,6 @@
   "address": "0xb100e0",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Enable_Player_Combos@@YIXPAUHWND__@@_N@Z": {
-  "address": "0x5c5930",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?g_UserInfo@@3PAUChannelUserInfo@@A": {
   "address": "0xb0f1c8",
@@ -17611,11 +17577,6 @@
   "address": "0xb10128",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Free_Lobby_Entries@@YIXXZ": {
-  "address": "0x5c27c0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?g_dwChatAdvise@@3KA": {
   "address": "0xb10108",
@@ -17671,11 +17632,6 @@
   "address": "0xb0e40c",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Init_Lobby_Entries@@YIXXZ": {
-  "address": "0x5c25a0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?g_GameSKU@@3HA": {
   "address": "0x7e6ba0",
@@ -19290,18 +19246,6 @@
   "note": "src/ra2/netshare.cpp claims it as Parse_Player_Text",
   "source": "w29_netdlg2.claims.json"
  },
- "?Release_Slot_By_Address@@YIXAAVIPXAddressClass@@@Z": {
-  "address": "0x5c2d20",
-  "evidence": "function_start",
-  "note": "src/ra2/netshare.cpp claims it as Remove_From_Slot",
-  "source": "w29_netdlg2.claims.json"
- },
- "?Enable_Start_Button@@YIXXZ": {
-  "address": "0x5c3020",
-  "evidence": "function_start",
-  "note": "src/ra2/netshare.cpp claims it as Clear_Accept_States",
-  "source": "w29_netdlg2.claims.json"
- },
  "?Send_Remote_File@@YI_NPBDH_N1@Z": {
   "address": "0x662830",
   "evidence": "function_start",
@@ -19625,11 +19569,6 @@
   "address": "0x7e6bb4",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Find_Lobby_Name@@YIPAUNodeNameType@@PBG@Z": {
-  "address": "0x5c2970",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?g_NextWDTStatePollTime@@3HA": {
   "address": "0xb0e7dc",
@@ -20285,12 +20224,6 @@
   "address": "0x73f8e0",
   "evidence": "aligned_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Wstring_Hash@@YIIAAVWstring@@@Z": {
-  "address": "0x5bd730",
-  "evidence": "function_start",
-  "note": "the Wstring hash every Dictionary<Wstring,...> initializer of wonline.cpp stores (+0x18); CONFLICT: 0x1bd730 is claimed as ?Compute_CRC@@YIKAAVCharStringClass@@@Z (src/ra2/netshare.cpp); m85 netshare.cpp defines this Wstring_Hash(Wstring&) - one of the two names must go",
-  "source": "w79_e.claims.json"
  },
  "?g_SliderMin_7E6B70@@3HA": {
   "address": "0x7e6b70",

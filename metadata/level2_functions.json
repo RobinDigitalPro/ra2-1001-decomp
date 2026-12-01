@@ -57900,14 +57900,14 @@
  {
   "rva": "0x1bd730",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Compute_CRC@@YIKAAVWstring@@@Z",
+  "symbol": "?Compute_CRC@@YIIAAVWstring@@@Z",
   "name": "Compute_CRC(CharStringClass&)"
  },
  {
   "rva": "0x1bd780",
   "tu": "src/m85/src/netshare.cpp",
-  "symbol": "?Wstring_Hash@@YIIAAVWideWstring@@@Z",
-  "name": "?Wstring_Hash@@YIIAAVWideWstring@@@Z"
+  "symbol": "?Compute_CRC@@YIIAAVWideWstring@@@Z",
+  "name": "?Compute_CRC@@YIIAAVWideWstring@@@Z"
  },
  {
   "rva": "0x1bd7d0",
@@ -58223,13 +58223,13 @@
  },
  {
   "rva": "0x1c2a60",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "?Find_Slot@@YIHPBG@Z",
   "name": "Find_Slot"
  },
  {
   "rva": "0x1c2aa0",
-  "tu": "src/ra2/netshare.cpp",
+  "tu": "src/m85/src/netshare.cpp",
   "symbol": "?Find_Host_Slot@@YIHXZ",
   "name": "Find_Host_Slot"
  },

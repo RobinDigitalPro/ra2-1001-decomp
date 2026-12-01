@@ -30,8 +30,8 @@ extern struct IChat *g_pChat;
 extern struct INetUtil * g_pNetUtil;
 extern struct IDownload * g_pDownload;
 
-unsigned int Wstring_Hash(Wstring & string);
-unsigned int Wstring_Hash(WideWstring & string);
+unsigned int Compute_CRC(Wstring & string); // level-2 1.001: 0x1bd730, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Wstring_Hash(Wstring &), wonline2)
+unsigned int Compute_CRC(WideWstring & string); // level-2 1.001: 0x1bd780, defined and claimed in src/m85/src/netshare.cpp (the 1.006 name Wstring_Hash renamed with the Wstring overload, wonline2)
 
 void __cdecl Lobby_Chat_Printf(int color, const wchar_t * fmt, ...); // RA2: 0x005C2C80, named so by netdlg2.cpp
 void __cdecl SMessagePrintf(int color, const wchar_t * fmt, ...);

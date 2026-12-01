@@ -166,11 +166,11 @@ int Count_AI_Slots(void); // RA2: 0x005C9400, the slots holding an easy, medium 
 bool Is_Observer_Slot_Occupied(void); // RA2: 0x005C94B0, the observer slot holds a seated entry whose team is -1
 bool Is_Observer_Slot_Full(void); // RA2: 0x005C9490, defined in netdlg2.cpp
 bool Is_Real_Player_Entry(NodeNameType * entry); // RA2: 0x005C9320, the entry is a player (not open, closed, waiting or a computer player)
-Wstring Lobby_Entry_Name(NodeNameType * entry); // RA2: 0x005CD0E0, the lobby's name for an open, closed, waiting or computer player entry
+Wstring Slot_Tag(NodeNameType * entry); // RA2: 0x005CD0E0, the lobby's name for an open, closed, waiting or computer player entry; level-2 1.001: 0x1c59d0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Lobby_Entry_Name, wonline2)
 void Load_Observer_Mode(void); // RA2: 0x005CD380, reads MultiPlayer ObserverMode from RA2.INI (the counterpart of Save_Observer_Mode)
 void Save_Observer_Mode(void); // RA2: 0x005CD3A0, defined in netdlg2.cpp
 void Update_Observer_Buttons(HWND dialog); // RA2: 0x005CD540, defined in netdlg2.cpp
-void Enable_Player_Combos(HWND dialog, bool value); // RA2: 0x005CD030, defined in netdlg2.cpp
+void Enable_Host_Controls(HWND dialog, bool value); // RA2: 0x005CD030; level-2 1.001: 0x1c5930, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Enable_Player_Combos, wonline2)
 int Player_Side_Combo_ID(int player); // RA2: 0x004D1350, defined in netdlg2.cpp (as the next eight)
 int Player_Color_Combo_ID(int player); // RA2: 0x004D1CB0
 int Side_Combo_Data(HWND dialog, int id, int index); // RA2: 0x004D1C70
@@ -222,12 +222,12 @@ ArrayList<Channel> g_UserChannels; // level-2 1.001: 0x00B0E5C8
 ArrayList<Channel> g_GameChannelList; // level-2 1.001: 0x00B0EE70
 ArrayList<User> g_UserList; // level-2 1.001: 0x00B0FC00
 ArrayList<unsigned int> g_ChanListQueue; // level-2 1.001: 0x00B0E880
-Dictionary<Wstring, Ladder> g_BattleClansLadderDict(Wstring_Hash); // level-2 1.001: 0x00B0EBE0 (name and order as gibbo101 YR)
-Dictionary<Wstring, Ladder> g_WDTLadderDict(Wstring_Hash); // level-2 1.001: 0x00B0E3D0
-Dictionary<Wstring, Ladder> g_GeneralLadderDict(Wstring_Hash); // level-2 1.001: 0x00B10060
-Dictionary<Wstring, int> g_WDTTeams(Wstring_Hash); // level-2 1.001: 0x00B0E9A0 (no YR highscore dictionary before it)
+Dictionary<Wstring, Ladder> g_BattleClansLadderDict(Compute_CRC); // level-2 1.001: 0x00B0EBE0 (name and order as gibbo101 YR)
+Dictionary<Wstring, Ladder> g_WDTLadderDict(Compute_CRC); // level-2 1.001: 0x00B0E3D0
+Dictionary<Wstring, Ladder> g_GeneralLadderDict(Compute_CRC); // level-2 1.001: 0x00B10060
+Dictionary<Wstring, int> g_WDTTeams(Compute_CRC); // level-2 1.001: 0x00B0E9A0 (no YR highscore dictionary before it)
 ArrayList<Wstring> g_WDTTeamLookupQueue; // level-2 1.001: 0x00B0FB20
-Dictionary<Wstring, int> g_UserLocales(Wstring_Hash); // level-2 1.001: 0x00B0E890
+Dictionary<Wstring, int> g_UserLocales(Compute_CRC); // level-2 1.001: 0x00B0E890
 ArrayList<Wstring> g_UserLocaleLookupQueue; // level-2 1.001: 0x00B0E958
 ArrayList<Wstring> g_WDT_NodWinEmphasisSounds; // level-2 1.001: 0x00B0E490, eight WDT sound lists (gibbo101 YR: Nod/GDI win emphasis, territory win and lose sounds); provisional names
 ArrayList<Wstring> g_WDT_GDIWinEmphasisSounds; // level-2 1.001: 0x00B0DFE0
@@ -242,8 +242,8 @@ ArrayList<Wstring> g_BuddyRequests; // level-2 1.001: 0x00B0ED18, the buddies wh
 ArrayList<Wstring> g_BuddyLadderRequests; // level-2 1.001: 0x00B0FCB0, the buddies whose ladder entry waits to be asked for
 Wstring g_BuddyFindName; // level-2 1.001: 0x00B0E3B4, the buddy whose channel was asked for last
 Wstring g_SelectedBuddy; // level-2 1.001: 0x00B0F1B4, the name selected in the buddy dialog
-Dictionary<Wstring, unsigned int> g_BuddyStatus(Wstring_Hash); // level-2 1.001: 0x00B0ED28, the status of a buddy by name
-Dictionary<Wstring, Channel> g_BuddyChannels(Wstring_Hash); // level-2 1.001: 0x00B0E968, the channel a buddy is in, by name
+Dictionary<Wstring, unsigned int> g_BuddyStatus(Compute_CRC); // level-2 1.001: 0x00B0ED28, the status of a buddy by name
+Dictionary<Wstring, Channel> g_BuddyChannels(Compute_CRC); // level-2 1.001: 0x00B0E968, the channel a buddy is in, by name
 extern int g_SliderMin_7E6B70; // level-2 1.001: 0x007E6B70 (4), provisional name: the two ends of a range a dialog control (message 0x4A6) gets
 extern int g_SliderMax_7E6B74; // level-2 1.001: 0x007E6B74 (0xD2)
 extern int g_SliderMin_7E6B80; // level-2 1.001: 0x007E6B80 (0x101), as above for a second range
@@ -435,7 +435,7 @@ void Send_Player_List(void) // RA2: 0x0073C480, sends the names of the eight slo
 		if (Is_Real_Player_Entry(entry)) { // RA2: as above
 			name = Wstring_Narrow(entry->Name); // RA2: as above
 		} else {
-			name = Lobby_Entry_Name(entry); // RA2: as above
+			name = Slot_Tag(entry); // RA2: as above
 		}
 		strncat(text, name.get(), 256); // RA2: as above
 		strncat(text, ",", 256); // RA2: as above
@@ -827,7 +827,7 @@ void SetPlayerAccepted(Wstring const & who, int status) // RA2: 0x0073D150, the 
 	Wstring const nick(who.length() > 0 ? who : g_NickName); // RA2: as above
 	if (nick == g_NickName && status == 0) { // RA2: as above
 		HWND dialog = WS_Find_Dialog(201); // RA2: as above
-		Enable_Player_Combos(dialog, true); // RA2: as above
+		Enable_Host_Controls(dialog, true); // RA2: as above
 	}
 
 	User * user = 0;
@@ -1608,7 +1608,7 @@ void Draw_Player_List(int keep_selection, bool force) // RA2: 0x0073FEE0, fills 
 	userwin = GetDlgItem(win, 0x53E); // RA2: as above
 	if (!win || !userwin) return; // RA2: as above
 
-	Dictionary<WideWstring, bool> lbdict(Wstring_Hash); // RA2: as above
+	Dictionary<WideWstring, bool> lbdict(Compute_CRC); // RA2: as above
 	LBSaveSelections(userwin, lbdict);
 	int topindex = SendDlgItemMessageA(win, 0x53E, LB_GETTOPINDEX, 0, 0); // RA2: as above
 	SendDlgItemMessageA(win, 0x53E, OD_DISABLEPAINT, 0, 1); // RA2: as above
@@ -2091,9 +2091,9 @@ inline int Compare_Users(User * u1, User * u2) // RA2: 0x007416D0, the same as T
 
 namespace OwnerDraw { BOOL __stdcall Set_Paint_Disabled(HWND window, LPARAM lparam); } // RA2: 0x005ECF40, defined in ownrdraw.cpp
 void __fastcall Set_Player_Ping(HWND dialog, int player, int ping); // RA2: 0x004D1060, defined in gdlgsupp.cpp
-void __fastcall Enable_Start_Button(void); // RA2: 0x005C9700, defined in netshare.cpp
+void __fastcall Clear_Accept_States(void); // RA2: 0x005C9700; level-2 1.001: 0x1c3020, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Enable_Start_Button, twins6 / wonline2)
 void __fastcall Release_Slot_By_Name(char const * name); // RA2: 0x005C9270, defined in netshare.cpp
-void __fastcall Release_Slot_By_Address(IPXAddressClass & address); // level-2 1.001: 0x005C2D20, frees the slot of the player of this address, defined in netshare.cpp
+void __fastcall Remove_From_Slot(IPXAddressClass & address); // level-2 1.001: 0x005C2D20, frees the slot of the player of this address; 0x1c2d20, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Release_Slot_By_Address, wonline2)
 int Join_Selected_Lobby(bool join); // RA2: 0x00744930, defined later in the file
 int Pick_Lobby(bool require_room); // RA2: 0x00744090, the index of the lobby channel to join, -1 when none
 void __fastcall Store_User_Ping(char const * name, int ping); // RA2: 0x0075B110, a user's ping (WOL), defined later in the file
@@ -2231,9 +2231,9 @@ void Handle_User_Leave(User & user) // RA2: 0x00741750
 					}
 					if (!g_IsChannelCreator) { // RA2: as above
 						HWND guest = WS_Find_Dialog(0xC9); // RA2: as above
-						Enable_Player_Combos(guest, true); // RA2: a guest gets the combos back
+						Enable_Host_Controls(guest, true); // RA2: a guest gets the combos back
 					}
-					Enable_Start_Button(); // RA2: as above
+					Clear_Accept_States(); // RA2: as above
 				}
 			}
 			if (i == 0 && g_CurrentChannel.type != 0 && g_IsChannelCreator == 0) { // RA2: as above
@@ -2245,7 +2245,7 @@ void Handle_User_Leave(User & user) // RA2: 0x00741750
 
 	if (g_CurrentChannel.type != 0) { // RA2: as above
 		IPXAddressClass address = User_To_IPX_Address(&user); // level-2 1.001: the player is found by its address, not by its name
-		Release_Slot_By_Address(address); // level-2 1.001: frees the slot of the player (0x005C2D20)
+		Remove_From_Slot(address); // level-2 1.001: frees the slot of the player (0x005C2D20)
 		for (int player = 0; player < Session.Players.Count(); player++) { // RA2: as above
 			if (Session.Players[player]->Address == address) { // level-2 1.001: every entry of the address is dropped (no break, no port list)
 				NodeNameType * entry = Session.Players[player]; // RA2: as above
@@ -2255,7 +2255,7 @@ void Handle_User_Leave(User & user) // RA2: 0x00741750
 		}
 		// level-2 1.001: no ping update of the slots here
 		if (g_IsChannelCreator) { // RA2: as above
-			Enable_Start_Button(); // RA2: as above
+			Clear_Accept_States(); // RA2: as above
 			Send_Player_List(); // RA2: as above
 			Send_Lobby_Options(true, true); // RA2: PumpGameopts(true, true)
 			if (WS_Top_Window_ID() == 0x6B) { // RA2: in the game list dialog the game mode of the selected row is told
@@ -2278,7 +2278,7 @@ void Handle_User_Leave(User & user) // RA2: 0x00741750
 }
 
 extern bool g_WOLInitialized; // RA2: 0x00B2AC81, set once the chat services are up, tested by Shutdown_Chat
-void __fastcall Free_Lobby_Entries(void); // RA2: 0x005C8950, defined in netshare.cpp
+void __fastcall Free_Slot_Nodes(void); // RA2: 0x005C8950; level-2 1.001: 0x1c27c0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Free_Lobby_Entries, wonline2)
 
 static inline void Reset_Wait_Event_At(int index) { ResetEvent(g_WaitEventHandles[index]); }
 static inline void Reset_All_Wait_Events(void) { for (int i = 0; i < EV_COUNT; i++) { Reset_Wait_Event_At(i); } }
@@ -2339,7 +2339,7 @@ void Shutdown_Chat(void) // RA2: 0x00742080
 	HWND profile = WS_Find_Dialog(0x11E); // RA2: the profile dialog is closed first
 	if (profile) WS_Destroy_Dialog(profile, 0); // RA2: as above
 	if (g_WOLInitialized) { // RA2: only after Startup_Chat
-		Free_Lobby_Entries(); // RA2: the fixed lobby entries are dropped
+		Free_Slot_Nodes(); // RA2: the fixed lobby entries are dropped
 		if (g_pChat) {
 			AtlUnadvise(g_pChat, IID_IChatEvent, g_dwChatAdvise);
 			g_pChat->Release();
@@ -2403,7 +2403,7 @@ bool Get_WDT_State_Silent(void) // RA2: 0x00742270, returns a bool
 	return(false); // RA2: as above
 }
 
-void __fastcall Init_Lobby_Entries(void); // RA2: 0x005C86E0, defined in netshare.cpp
+void __fastcall Create_Slot_Nodes(void); // RA2: 0x005C86E0; level-2 1.001: 0x1c25a0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Init_Lobby_Entries, wonline2)
 void __fastcall Clear_Slot_Lists(void); // RA2: 0x005C8A70, as above
 void __fastcall Reset_Slots(void); // RA2: 0x005C8A90, as above
 
@@ -2411,7 +2411,7 @@ int Init_Wonline(void) // RA2: 0x00742390, not in TibSun: brings the chat servic
 {
 	if (g_WOLInitialized) return(1); // RA2: as above
 	g_WOLInitialized = true; // RA2: set before the services come up
-	Init_Lobby_Entries(); // RA2: the fixed lobby entries (open, closed, computers)
+	Create_Slot_Nodes(); // RA2: the fixed lobby entries (open, closed, computers)
 	Clear_Slot_Lists(); // RA2: as above
 	Reset_Slots(); // RA2: as above
 
@@ -3248,11 +3248,11 @@ void Update_Channel_Player_Limit(void) // RA2: 0x00749F20, not in TibSun: tells 
 }
 
 extern wchar_t g_PingTooltip[]; // RA2: 0x00B28DE4, the text Player_Ping_Tooltip returns
-int __fastcall Find_Slot_By_Name(wchar_t const * name); // RA2: 0x005C8C30, defined in netshare.cpp
+int __fastcall Find_Slot(wchar_t const * name); // RA2: 0x005C8C30; level-2 1.001: 0x1c2a60, defined and claimed in src/m85/src/netshare.cpp (was the 1.006 name Find_Slot_By_Name, wonline2)
 
 wchar_t * __fastcall Player_Ping_Tooltip(wchar_t const * name) // RA2: 0x0074A4E0, not in TibSun: the tooltip of the ping icon of the player of this slot name: "unknown" when no ping is known, else good (below 300), fair (below 500) or poor with the number
 {
-	int ping = g_PlayerPings[Find_Slot_By_Name(name)]; // RA2: as above
+	int ping = g_PlayerPings[Find_Slot(name)]; // RA2: as above
 	if (ping < 0) { // RA2: no ping known
 		swprintf(g_PingTooltip, StringTable::LoadString("TXT_LATENCY_ICON_TOOLTIP_NOPING", NULL, "C:\\RA2\\wonline.cpp", 14063), name, StringTable::LoadString("TXT_UNKNOWN", NULL, "C:\\RA2\\wonline.cpp", 14063), StringTable::LoadString("TXT_UNKNOWN_PING", NULL, "C:\\RA2\\wonline.cpp", 14063)); // RA2: as above
 	} else if (ping < 300) { // RA2: as above
@@ -3423,7 +3423,7 @@ void Close_Wait_Window(unsigned int event) // RA2: 0x0074D780, not in TibSun: ta
 }
 
 extern int PlayerPings[8]; // RA2: 0x00B2A734, as in mpcoop.cpp
-NodeNameType * __fastcall Find_Lobby_Name(wchar_t const * name); // RA2: 0x005C8B20, defined in netshare.cpp
+NodeNameType * __fastcall Find_Node(wchar_t const * name); // RA2: 0x005C8B20; level-2 1.001: 0x1c2970, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Find_Lobby_Name, wonline2)
 #include "wsproto.h" // RA2: PacketTransport
 
 void __fastcall User_List_To_Session_Players(User * user) // RA2: 0x0074D7D0, not in TibSun (the executable's debug text names it): copies what the chat knows about the users into the session: the squad of each player, the address of the channel owner (the host), the pings, and the broadcast addresses of the players; the argument is not used
@@ -3432,13 +3432,13 @@ void __fastcall User_List_To_Session_Players(User * user) // RA2: 0x0074D7D0, no
 	User entry; // RA2: a copy of each user of the channel
 	for (int i = 0; i < g_UserList.length(); i++) { // RA2: as above
 		g_UserList.get(entry, i); // RA2: as above
-		NodeNameType * player = Find_Lobby_Name(Narrow_To_Wide((char const *)entry.name)); // RA2: as above
+		NodeNameType * player = Find_Node(Narrow_To_Wide((char const *)entry.name)); // RA2: as above
 		if (player && Is_Real_Player_Entry(player)) { // RA2: as above
 			player->Player.SquadID = entry.squadID; // RA2: as above
 		}
 		if (stricmp((char const *)entry.name, g_NickName.get())) { // RA2: the others
 			if (entry.flags & 1) { // RA2: the owner of the channel hosts the game
-				Session.HostAddress = Find_Lobby_Name(Narrow_To_Wide((char const *)entry.name))->Address; // level-2 1.001: the whole address is copied (10 bytes)
+				Session.HostAddress = Find_Node(Narrow_To_Wide((char const *)entry.name))->Address; // level-2 1.001: the whole address is copied (10 bytes)
 			}
 			int ping = 0; // RA2: as above
 			g_pNetUtil->GetAvgPing(entry.ipaddr, &ping); // RA2: virtual 0x20
@@ -10725,7 +10725,7 @@ STDMETHODIMP CChatEventSink::OnPublicGameOptions(HRESULT res, Channel *channel, 
 	}
 	if (Is_Tournament_Session()) {
 		WideWstring nickname = Wstring_ToWide(g_NickName);
-		NodeNameType * local = Find_Lobby_Name(nickname.get());
+		NodeNameType * local = Find_Node(nickname.get());
 		if (local == NULL) {
 			return(S_OK);
 		}
@@ -11278,9 +11278,9 @@ STDMETHODIMP CChatEventSink::OnChannelJoin(HRESULT res, Channel *channel, User *
 			}
 			if (!g_IsChannelCreator) {
 				HWND dialog = WS_Find_Dialog(0xC9);
-				Enable_Player_Combos(dialog, true);
+				Enable_Host_Controls(dialog, true);
 			}
-			Enable_Start_Button();
+			Clear_Accept_States();
 		}
 	}
 
@@ -11358,7 +11358,7 @@ STDMETHODIMP CChatEventSink::OnChannelJoin(HRESULT res, Channel *channel, User *
 						Set_Scenario_Info_From_Index(0);
 					}
 				}
-				Enable_Start_Button();
+				Clear_Accept_States();
 				Handle_Mode_Selection();
 				Send_Player_List();
 				Send_Lobby_Options(true, false);
@@ -11372,8 +11372,8 @@ STDMETHODIMP CChatEventSink::OnChannelJoin(HRESULT res, Channel *channel, User *
 			node->Set_Color(-2);
 			Session.Players.Add(node);
 			HWND dialog = WS_Find_Dialog(0xC9);
-			Enable_Player_Combos(dialog, true);
-			Enable_Start_Button();
+			Enable_Host_Controls(dialog, true);
+			Clear_Accept_States();
 		}
 	}
 	SetEvent(g_WaitEventHandles[EV_CHAN_JOINED]);

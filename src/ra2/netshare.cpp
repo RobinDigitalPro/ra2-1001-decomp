@@ -705,10 +705,10 @@ void _DrawMessage(int color, wchar_t const * text, HWND list);   // 0x5bd930, sr
 void Add_Chat_Line(HWND list, wchar_t const * text, int length, int color);
 void Lobby_Chat_Printf(int color, wchar_t const * format, ...);   // 0x5bd810, src/m85/src/netshare.cpp (was the twin Lobby_Add_Message, twins5)
 void Send_Public_Game_Options(char const * options);
-int Scenario_Max_Players(int scenario); int RandomMapWaypointCount(int scenario);   // 0x1c0690, src/m85/src/netshare.cpp (twins6: Max_Players calls the claim)
+int RandomMapWaypointCount(int scenario);   // 0x1c0690, src/m85/src/netshare.cpp (twins6: Max_Players calls the claim; the twin Scenario_Max_Players left with its last caller, wonline2)
 
 // 0x5bd730
-unsigned long Compute_CRC(Wstring & string)
+unsigned int Compute_CRC(Wstring & string)   // level-2 1.001: unsigned int, the hash type Dictionary<Wstring, ...> stores (the claimed wonline.cpp initializers take its address; same code as unsigned long, wonline2)
 {
     unsigned long crc = string.length();
     for (unsigned i = 0; i < string.length(); i++) {
@@ -719,7 +719,7 @@ unsigned long Compute_CRC(Wstring & string)
 }
 
 // 0x5bd780
-// level-2 1.001: LINK Compute_CRC is defined out of line once, as ?Wstring_Hash@@YIIAAVWideWstring@@@Z in src/m85/src/netshare.cpp (claimed 0x1bd780); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+// level-2 1.001: LINK Compute_CRC is defined out of line once, as ?Compute_CRC@@YIIAAVWideWstring@@@Z in src/m85/src/netshare.cpp (claimed 0x1bd780; 1.006 name Wstring_Hash until wonline2); this same-body copy is inline so that it emits no second definition (dedupe twin1)
 inline unsigned long Compute_CRC(WideWstring const & string)
 {
     unsigned long crc = string.length();
@@ -1226,31 +1226,31 @@ inline int Max_Players(int scenario)
 }
 
 // 0x5c0690
-int Scenario_Max_Players(int scenario)
-{
-    if (scenario < 0 || scenario >= Session.Scenarios.ActiveCount) {
-        return 0;
-    }
-    char filename[132];
-    strcpy(filename, Session.Scenarios[scenario]->FileName);
-    CCFileClass file(filename);
-    INIClass ini;
-    if (!ini.Load(file, false)) {
-        return 0;
-    }
-    int count = 0;
-    for (int index = 0; index < 8; index++) {
-        char buffer[32];
-        sprintf(buffer, "%d", index);
-        if (ini.Get_Int("Waypoints", buffer, -1) != -1) {
-            count++;
-        }
-    }
-    if (count == 0) {
-        count = ini.Get_Int("RandomMap", "NumPlayers", 0);
-    }
-    return count;
-}
+// level-2 1.001: REMOVED Scenario_Max_Players - twin of the claim ?RandomMapWaypointCount@@YIHH@Z at 0x1c0690 (src/m85/src/netshare.cpp); the callers call the claim (twins6 / wonline2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: the map dialog handle is m85 netshare.cpp's file static ScenarioPick (0xa5a460; twins3, was the twin MapDialog)
 
@@ -1264,7 +1264,7 @@ int Scenario_Max_Players(int scenario)
 
 
 void Update_Network_Dialog_Preview(HWND dialog);
-bool Set_Scenario(int scenario);
+// level-2 1.001: Set_Scenario is the claim Set_Scenario_Info_From_Index (0x1c1bd0, src/m85/src/netshare.cpp; wonline2)
 
 // level-2 1.001: REMOVED Map_Dialog_Callback (0x5c0850), Map_Dialog_Proc (0x5c0a70) and Map_Selection_Dialog (0x5c09f0): twins of the m85 netshare.cpp claims
 // Scenario_Select_Callback / Scenario_DlgProc / Scenario_Dialog, which share the one ScenarioPick static (twins3)
@@ -1411,40 +1411,40 @@ int Select_Map_By_Data(HWND dialog, int data)
 
 
 // 0x5c1bd0
-bool Set_Scenario(int index)
-{
-    if (index == -1) {
-        Session.Field87C = 0;
-        Session.Flag880 = false;
-        Session.Field884 = 0;
-        Session.Options.ScenarioName[0] = 0;
-        Session.ScenarioFile[0] = Session.Field85A[0] = 0;
-        return false;
-    }
-    bool missing = !CCFileClass(Session.Scenarios[index]->FileName).Is_Available();
-    if (missing) {
-        if (RequiredCD != -2) {
-            if (!Session.Scenarios[index]->Is_On_CD(CD::Get_Current_Disk(60))) {
-                if (!CD().Force_Available(DiskID(Session.Scenarios[index]->On_Which_CD()))) {
-                    return false;
-                }
-            }
-        } else {
-#line 2905 "C:\\RA2\\netshare.cpp"
-            WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_READ_SCENARIO", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
-            return false;
-        }
-    }
-    wcscpy(Session.Options.ScenarioName, Session.Scenarios[index]->Description);
-    strcpy(Session.Field85A, Session.Scenarios[index]->Digest);
-    strcpy(Session.ScenarioFile, Session.Scenarios[index]->FileName);
-    strcpy(Scen->ScenarioName, Session.ScenarioFile);
-    Session.Flag880 = Session.Scenarios[index]->IsOfficial;
-    Session.Field884 = Max_Players(index);
-    Session.Field87C = CCFileClass(Session.ScenarioFile).Size();
-    Session.Field87C = CCFileClass(Session.ScenarioFile).Size();
-    return true;
-}
+// level-2 1.001: REMOVED Set_Scenario - twin of the claim ?Set_Scenario_Info_From_Index@@YI_NH@Z at 0x1c1bd0 (src/m85/src/netshare.cpp); the callers call the claim (twins6 / wonline2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x5c1550
 // level-2 1.001: Setup_Network_Game has the same body as ?PregameSetup@@YIXXZ in src/m85/src/netshare.cpp (claimed 0x1c1550); this unreferenced second copy is removed (dedupe twin1)
@@ -1606,8 +1606,8 @@ NodeNameType * Find_Node(wchar_t const * name)
     return NULL;
 }
 
-// 0x5c2a60
-int Find_Slot(wchar_t const * name)
+// 0x5c2a60 level-2 1.001: LINK Find_Slot is defined out of line once, as ?Find_Slot@@YIHPBG@Z in src/m85/src/netshare.cpp (claimed 0x1c2a60, wonline2); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Find_Slot(wchar_t const * name)
 {
     for (int i = 0; i < 8; i++) {
         NodeNameType * node = Session.Slots[i];
@@ -1618,8 +1618,8 @@ int Find_Slot(wchar_t const * name)
     return -1;
 }
 
-// 0x5c2aa0
-int Find_Host_Slot()
+// 0x5c2aa0 level-2 1.001: LINK Find_Host_Slot is defined out of line once, as ?Find_Host_Slot@@YIHXZ in src/m85/src/netshare.cpp (claimed 0x1c2aa0, wonline2); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Find_Host_Slot()
 {
     if (Session.Players.ActiveCount == 0) {
         return -1;

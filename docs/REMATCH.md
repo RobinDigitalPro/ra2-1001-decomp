@@ -498,4 +498,32 @@ Name decisions to revisit in the rework phase:
 - **TechnoClass::GetLastFlightMapCoords / SetLastFlightMapCoords / IsParalyzed / Crash.**
   - These are header inlines defined after class BuildingClass in building.h, because EmptyCell is declared there.
   - Moving them (and EmptyCell) into techno.h is count-type (gate t1b).
+# wonline2 REMATCH additions (2026-12-01)
+
+No STEERING, COUNT ANCHOR, kind-2 or kind-3 construct was added or changed. The wonline.cpp COUNT ANCHORs are unchanged:
+OnChannelJoin 2, OnGameStart 8, the Create_Game_Channel blocks and OnUserList's four loops. They were re-gauged after every
+step and on the rebased final tree (result/evidence/gauges.txt).
+
+## Notes for existing entries
+
+- **netshare.cpp `NodeNameType * node = Session.Slots[i];` in Find_Slot_By_Name (REMATCH line "kind-1 STEERING; shifts the
+  scratch-register rotation").** The function is now `Find_Slot` and is the CLAIMED out-of-line body of 0x1c2a60 (m85
+  netshare.cpp, wonline2 claim move). The former ra2 claim body (now inline-only in src/ra2/netshare.cpp) has the same named
+  local in the natural community form. The local is therefore the natural 1.001 shape, not a steering construct.
+  - Proposal for the rework audit: relabel the m85 comment from "STEERING-COUNT (kind 1)" to a plain note, and close this
+    REMATCH entry.
+  - This was not edited here, because the m85 netshare.cpp text is count-sensitive for its inline callers. A comment-only
+    change is neutral, but it was kept out of the batch to keep the batch small.
+
+## Evidence of the rejected anchor route (for DEFERRED_TO_END "end-phase review of count anchors")
+
+- Renaming only the Wstring overload in netshare.h (`Wstring_Hash(Wstring &)` -> `Compute_CRC`) ADDS an identifier while
+  `Wstring_Hash(WideWstring &)` stays. That form:
+  - broke the Print_CRCs canary (queue.cpp 0x221b90);
+  - moved the OnChannelJoin and OnGameStart anchors. The exact pairs were 7/5, 8/4, 9/3, 10/2, 11/1, 11/12, 12/11 and 12/12
+    (gauge/work_s2sweep*.txt).
+- Removing that one overload line alone also broke Print_CRCs (probe t_hdr_rm1).
+- The accepted form renames BOTH overloads to Compute_CRC, one identifier for one identifier. It is neutral for Print_CRCs and
+  for all 366 wonline claims, so no anchor was re-tuned. Its OnChannelJoin window is still 2, 10 and 11, and its OnGameStart
+  window is 1 and 5-9 (gauge/work_s2bsweep.txt).
 

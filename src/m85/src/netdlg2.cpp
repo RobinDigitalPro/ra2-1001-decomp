@@ -69,9 +69,9 @@ namespace UI { bool __fastcall Is_Host_Player(int player); } // RA2: 0x005C8680
 int Net2_g_Col_Name; // RA2: the columns of the users list
 int Net2_g_Col_House; // RA2: as above
 int Net2_g_Col_Accept; // RA2: as above
-void __fastcall Free_Lobby_Entries(void); // RA2: 0x005C8950
+void __fastcall Free_Slot_Nodes(void); // RA2: 0x005C8950; level-2 1.001: 0x1c27c0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Free_Lobby_Entries, wonline2)
 void __fastcall Fill_Slots(void); // RA2: 0x005C8A10
-void __fastcall Init_Lobby_Entries(void); // RA2: 0x005C86E0
+void __fastcall Create_Slot_Nodes(void); // RA2: 0x005C86E0; level-2 1.001: 0x1c25a0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Init_Lobby_Entries, wonline2)
 void __fastcall Clear_Slot_Lists(void); // RA2: 0x005C8A70
 void __fastcall Reset_Slots(void); // RA2: 0x005C8A90
 void __fastcall Build_Player_Text(wchar_t * list); // RA2: 0x005C8CF0, fills the slot names the host sends; level-2 1.001: 0x1c2b20, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Get_Slot_Names, twins5)
@@ -118,7 +118,7 @@ void __fastcall Send_Player_Choice(char const * name, char const * text); // RA2
 void __fastcall Send_Host_Option(char * text); // RA2: 0x005C3C60, sends an option command to the host
 extern bool LobbyDialogFlag; // RA2: 0x00A72D52, cleared when the joiner's lobby dialog is set up
 void __fastcall Send_Lobby_Options(bool force, bool now); // RA2: 0x005C3810, sends the game options when one changed
-void __fastcall Enable_Player_Combos(HWND dialog, bool value); // RA2: 0x005CD030, enables the first player's side and color boxes unless the player is the observer
+void __fastcall Enable_Host_Controls(HWND dialog, bool value); // RA2: 0x005CD030, enables the first player's side and color boxes unless the player is the observer; level-2 1.001: 0x1c5930, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Enable_Player_Combos, wonline2)
 void __fastcall Fill_Options_Dialog(HWND dialog, int initial); // RA2: 0x005C3550
 bool __fastcall Is_Slot_Tag(Wstring const & name); // RA2: 0x005CD2F0, one of the fixed lobby entry names; level-2 1.001: 0x1c5ba0, defined and claimed in src/ra2/netshare.cpp (six names; was the 1.006 twin Is_Lobby_Name, twins6)
 extern wchar_t const * OpenText, * ClosedText, * EasyAIText, * MediumAIText, * HardAIText, * WaitingText; // level-2 1.001: 0xa5a884..0xa5a898, defined in src/ra2/netshare.cpp (twins3)
@@ -151,7 +151,7 @@ void __fastcall Set_Slot_Names(wchar_t const * list); // RA2: 0x005C8DD0
 bool __fastcall Is_Host(void); // RA2: 0x005C86A0
 void __fastcall Clear_Accept_States(void); // RA2: 0x005C9700; level-2 1.001: 0x1c3020, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Enable_Start_Button, twins6)
 bool __fastcall Is_Color_Used(int color); // RA2: 0x005C95D0; level-2 1.001: 0x5C2F10, claimed as Is_Color_Used (src/ra2/netshare.cpp); Is_Color_Taken is the different GDlgSupp function 0x4D18A0
-void __fastcall Release_Slot_By_Address(IPXAddressClass & address); // RA2: 0x005C91C0, the address is compared with IPXAddressClass::operator== (0x005235D0), which takes a non-const reference
+void __fastcall Remove_From_Slot(IPXAddressClass & address); // RA2: 0x005C91C0, the address is compared with IPXAddressClass::operator== (0x005235D0), which takes a non-const reference; level-2 1.001: 0x1c2d20, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Release_Slot_By_Address, wonline2)
 int __fastcall Add_To_Open_Slot(NodeNameType * node); // RA2: 0x005C9170; level-2 1.001: 0x1c2cf0, src/ra2/netshare.cpp (was the twin Assign_Slot, twins5)
 bool __fastcall Net2DecodeGameopt(char const * options, char const * name); // RA2: 0x005C3FF0, returns true when the scenario changed (the executable ends with sete al on its same flag), TibSun's DecodePubGameopt returns bool too
 void __fastcall Handle_Start_Reminder(void); // RA2: 0x005C3C20, the host's start message reached the joiner
@@ -275,7 +275,7 @@ void __fastcall Net2DisplayUsersFull(bool full) // RA2: 0x005BBDD0; with a game 
 		OwnerDraw::CellData cell; // RA2: as above
 		int top = SendDlgItemMessage(dialog, 0x53E, 0x18E, 0, 0); // RA2: as above
 		SendDlgItemMessage(dialog, 0x53E, 0x49D, 0, 1); // RA2: as above
-		Dictionary<WideWstring, bool> selections(Wstring_Hash); // RA2: as above
+		Dictionary<WideWstring, bool> selections(Compute_CRC); // RA2: as above
 		LBSaveSelections(list, selections); // RA2: as above
 		SendDlgItemMessage(dialog, 0x53E, 0x184, 0, 0); // RA2: as above
 		if (CurGame == 0) {
@@ -368,7 +368,7 @@ bool Net2Init_Network(void) // RA2: as above
 		Session.BridgeNet.Get_Address(net, node); // RA2: as above
 		Ipx.Set_Bridge(net);
 	}
-	Init_Lobby_Entries(); // RA2: the fixed lobby entries (open, closed, computers)
+	Create_Slot_Nodes(); // RA2: the fixed lobby entries (open, closed, computers)
 	Clear_Slot_Lists(); // RA2: as above
 	Reset_Slots(); // RA2: as above
 	return(true);
@@ -1738,7 +1738,7 @@ void Get_Join_Responses(void) // RA2: as above
 				}
 				Clear_Accept_States(); // RA2: as above
 				HWND dialog = WS_Find_Dialog(0xBD); // RA2: as above
-				Enable_Player_Combos(dialog, true); // RA2: as above
+				Enable_Host_Controls(dialog, true); // RA2: as above
 				DebugString("New Player");
 				display_users = true;
 				if (JoinState >= JOIN_CONFIRMED) { // RA2: as above
@@ -1925,7 +1925,7 @@ void Get_Join_Responses(void) // RA2: as above
 				}
 			}
 			bool player_removed = false;
-			Release_Slot_By_Address(Session.GAddress); // RA2: as above
+			Remove_From_Slot(Session.GAddress); // RA2: as above
 			for (i = 0; i < Session.Players.Count(); i++) {
 				if (Session.Players[i]->Address == Session.GAddress) {
 					delete Session.Players[i];
@@ -1945,7 +1945,7 @@ void Get_Join_Responses(void) // RA2: as above
 			if (player_removed) {
 				Clear_Accept_States(); // RA2: as above
 				HWND dialog = WS_Find_Dialog(0xBD); // RA2: as above
-				Enable_Player_Combos(dialog, true); // RA2: as above
+				Enable_Host_Controls(dialog, true); // RA2: as above
 				if (WS_Top_Window_ID() == 0x6B) { // RA2: as above
 					HWND window = WS_Top_Window();
 					int index = SendDlgItemMessageA(window, 0x6EB, 0x188, 0, 0); // RA2: as above

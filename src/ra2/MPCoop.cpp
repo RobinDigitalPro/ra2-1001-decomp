@@ -494,7 +494,7 @@ public:
 };
 extern SessionClass Session;                    // 0xa255c8
 
-bool Set_Scenario(int index);                   // 0x5c1bd0
+bool Set_Scenario_Info_From_Index(int index);   // 0x5c1bd0, src/m85/src/netshare.cpp (was the twin Set_Scenario, wonline2)
 extern wchar_t NullWString[];                   // 0x82208c
 
 // RTTI .?AVHouseTypeClass@@; only the field used here.
@@ -528,7 +528,7 @@ extern DynamicVectorClass<HouseTypeClass *> HouseTypes;    // 0xa1e038
 
 double __cdecl Square_Root(double value);       // 0x4ba080 (provisional)
 DynamicVectorClass<Cell> Build_Start_Waypoint_List(char flag);    // 0x656fd0 (provisional)
-int Scenario_Max_Players(int index);            // 0x5c0690
+int RandomMapWaypointCount(int index);          // 0x5c0690, src/m85/src/netshare.cpp (was the twin Scenario_Max_Players, wonline2)
 
 // RTTI .?AVHouseTypeClass@@ / .?AVHouseClass@@; only the fields used here.
 class HouseTypeClass2;
@@ -1046,13 +1046,13 @@ void MPCooperative::Slot08()
                 char const * filename = Session.Scenarios[scenario]->FileName;
                 if (_strnicmp(filename, name, strlen(name)) == 0) {
                     Session.ScenarioIdx = scenario;
-                    Set_Scenario(scenario);
+                    Set_Scenario_Info_From_Index(scenario);
                     break;
                 }
             }
             if (scenario == Session.Scenarios.Count()) {
                 Session.ScenarioIdx = 0;
-                Set_Scenario(0);
+                Set_Scenario_Info_From_Index(0);
             }
         } else {
             CoopCampaignType * campaign;
@@ -1509,7 +1509,7 @@ bool MPCooperative::Slot27(bool flag)
 
 bool MPCooperative::Slot22()
 {
-    int ai = Scenario_Max_Players(Session.ScenarioIdx) - 2;
+    int ai = RandomMapWaypointCount(Session.ScenarioIdx) - 2;
     DebugString("@@@@ Adding %d AI players\n", ai);
     if (ai <= 0) {
         return false;
@@ -1862,7 +1862,7 @@ void MPCooperative::Slot30()
             }
             Session.ScenarioIdx = index;
             Scen->ScenarioIndex = index;
-            Set_Scenario(index);
+            Set_Scenario_Info_From_Index(index);
         }
         HWND dialog = GameoptWindow();
         if (dialog) {
