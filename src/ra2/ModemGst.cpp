@@ -32,7 +32,7 @@ void Title_Screen_Restore(bool flag);       // 0x5168e0, called while the dialog
 void Windows_Message_Handler();                       // 0x5b29f0 (provisional)
 void Call_Back();                     // 0x4821e0 (provisional; see CampScor.cpp)
 int ComboBox_Find_Item_Data(HWND combo, unsigned start, long data);    // 0x72b9d0
-void Add_Chat_Text(int rgb, wchar_t const * text, HWND list);  // 0x5bd930 (name provisional)
+void _DrawMessage(int rgb, wchar_t const * text, HWND list);  // 0x5bd930, defined and claimed in src/m85/src/netshare.cpp (was the twin Add_Chat_Text, twins5)
 void Update_Network_Dialog_Preview(HWND dialog);       // 0x5c15d0 (name as in ModemHst.cpp)
 void Shutdown_Modem();                  // 0x5c70f0 (NullDlg.CPP)
 struct AudioController; class VocClass { public: static void * PlayGlobal(int voc, float volume, int panning, AudioController * controller = 0); };   // 0x708970 (m85 voc.h)
@@ -1369,7 +1369,7 @@ void ModemGuestDialogClass::Display_Message(wchar_t const * name, int color, wch
         if (item) {
             COLORREF rgb = (color >= 0 && color < 8) ? PlayerColorTable[color] : ColorMe; // level-2 1.001: STEERING-COUNT (front-end size, see Send_Message)
             swprintf(buffer, L"[%s] %s", name, text);
-            Add_Chat_Text(rgb, buffer, item);
+            _DrawMessage(rgb, buffer, item);
         }
     }
 }

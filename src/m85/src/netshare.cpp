@@ -85,7 +85,7 @@ int __fastcall Assign_House_And_Color(Wstring const & name, int country, int col
 bool Is_Tournament_Session(void); // RA2: 0x0073BDB0, Online_Session_State (Session.TournamentState) is 1 or 2
 WideWstring __fastcall Wide_From_7_Bit(Wstring const & string); // level-2 1.001: decode a 7-bit scenario description
 extern int WolOptionsLocked; // RA2: 0x00B2AC40, the Internet game options are not accepted any more
-extern NodeNameType * LobbyEntries[7]; // RA2: 0x00A72D2C, the fixed lobby entries: open, closed, easy, medium and hard computer, waiting and player (level-2 1.001: only the 1.006 entries 6 and 7 and wonline.cpp still use the array; twins3)
+extern NodeNameType * ObserverNode; // level-2 1.001: the 1.006 observer entry (1.006 ObserverNode, 0x00A72D44); 1.001 has no observer entry and no retail object for it (no "GUI:OpenObserver" string; twins5). Defined below
 extern NodeNameType * OpenNode, * ClosedNode, * EasyAINode, * MediumAINode, * HardAINode, * WaitingNode; // level-2 1.001: 0xa5a89c..0xa5a8b0, the six separate place holder nodes, defined in src/ra2/netshare.cpp (twins3)
 extern wchar_t const * OpenText, * ClosedText, * EasyAIText, * MediumAIText, * HardAIText, * WaitingText; // level-2 1.001: 0xa5a884..0xa5a898, as above
 bool __fastcall Is_Real_Player_Entry(NodeNameType * entry); // RA2: 0x005C9320, defined below
@@ -114,10 +114,10 @@ void __fastcall Color_Combo_Changed(HWND dialog, int id); // RA2: 0x004D2700, a 
 Surface * __fastcall Country_Flag(int country); // RA2: 0x004D1120, the flag picture of a country
 namespace OwnerDraw { void __fastcall Set_Control_Image(HWND control, Surface * image); } // RA2: 0x005E1F30, as ownrdraw.cpp
 void Store_Slot_Pings(void); // RA2: 0x0075B0C0, defined in wonline.cpp
-int __fastcall Slot_Country(int slot); // RA2: 0x005CA3F0, defined below
+int __fastcall Slot_Side(int slot); // RA2: 0x005CA3F0; level-2 1.001: 0x1c3c90, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Slot_Country, twins5)
 int __fastcall Slot_Color(int slot); // RA2: 0x005CA480, defined below
 int __fastcall Slot_Color_Control_Id(int slot); // RA2: 0x005CA4E0, defined below
-int __fastcall Is_Slot_Accepted(int slot); // RA2: 0x005CA3B0, defined below
+int __fastcall Is_Slot_Ready(int slot); // RA2: 0x005CA3B0; level-2 1.001: 0x1c3c50, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Is_Slot_Accepted, twins5)
 inline void __fastcall Refresh_Slot_Colors(HWND dialog); // RA2: 0x005CA540, defined below; level-2 1.001: inline (1.001 has no out-of-line copy)
 void __fastcall Refresh_Slot_Combos(HWND dialog); // RA2: 0x005CA6C0, defined below
 extern char const * LobbyHostImage; // RA2: 0x007E6DB8, the picture of the host in the slot list
@@ -397,7 +397,7 @@ void _DrawMessage(int color, const wchar_t * message, HWND window) // RA2: 0x005
 			}
 			length = found;
 		} else {
-			_SetMessageString(window, message, length, color);
+			Add_Chat_Line(window, message, length, color);
 			message += length;
 			while (*message == L' ') { // RA2: as above
 				message++; // RA2: as above
@@ -411,53 +411,53 @@ void _DrawMessage(int color, const wchar_t * message, HWND window) // RA2: 0x005
 
 
 
-/// <summary>
-/// Adds a single line of text to a message list box.
-/// This is the low level routine that _DrawMessage uses once it has decided where the text
-/// should break. The list box is capped, so a long game does not pile up messages without
-/// limit.
-/// </summary>
-/// <param name="window">The message list box to add the line to.</param>
-/// <param name="message">The text to add; only the leading characters are taken.</param>
-/// <param name="length">Number of characters of the message to add.</param>
-/// <param name="color">Color to display the line in, or -1 for the list box default.</param>
-void _SetMessageString(HWND window, const wchar_t * message, int length, int color) // RA2: 0x005C2F20, the text is wide; the list only scrolls to the new line when it was showing its end
-{
-	static wchar_t buffer[512]; // RA2: as above
-	memset(buffer, 0, sizeof(buffer));
-	wcsncpy(buffer, message, length); // RA2: as above
-	wchar_t * line_end = wcschr(buffer, L'\r'); // RA2: as above
-	if (line_end != NULL) {
-		line_end[0] = L'\0'; // RA2: as above
-	} else {
-		line_end = wcschr(buffer, L'\n'); // RA2: as above
-		if (line_end != NULL) {
-			line_end[0] = L'\0'; // RA2: as above
-		}
-	}
+// level-2 1.001: _SetMessageString (the 1.006 body of 0x005C2F20, with its own static buffer and the scroll-only-at-the-end
+// logic) was a twin of ?Add_Chat_Line@@YIXPAUHWND__@@PBGHH@Z (0x5bdab0, claimed in src/ra2/netshare.cpp with the one retail
+// buffer ChatLine 0xa59a28). _DrawMessage calls the claim; this body was removed (twins5)
 
-	int old = SendMessage(window, OD_DISABLEPAINT, 0, 1);
-	int topindex = SendMessage(window, LB_GETTOPINDEX, 0, 0); // RA2: as above
-	int count = SendMessage(window, LB_GETCOUNT, 0, 0); // RA2: as above
-	int itemheight = SendMessage(window, LB_GETITEMHEIGHT, topindex, 0); // RA2: as above
-	RECT rect;
-	GetWindowRect(window, &rect); // RA2: as above
-	bool atbottom = (count - topindex) <= (rect.bottom - rect.top) / itemheight; // RA2: as above
-	if (count > 500) { // RA2: as above
-		SendMessage(window, LB_DELETESTRING, 0, 0); // RA2: as above
-		count--; // RA2: as above
-	}
 
-	int index = SendMessage(window, OD_ADDSTRINGW, 0, (LPARAM)buffer); // RA2: as above
-	if (color != -1) {
-		SendMessage(window, OD_SETCOLOR, index, color);
-	}
 
-	if (atbottom) { // RA2: as above
-		SendMessage(window, LB_SETTOPINDEX, count, 0); // RA2: as above
-	}
-	SendMessage(window, OD_DISABLEPAINT, 0, old);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -2158,8 +2158,11 @@ int CreateRandomMap(void)
 
 // RA2: the lobby's slot logic starts here (0x005C8660): the fixed entries, the slot table and its lists, in address order
 
-wchar_t const * LobbyEntryTexts[7]; // RA2: 0x00A72D0C, the names of the fixed lobby entries, loaded by Init_Lobby_Entries
-NodeNameType * LobbyEntries[7]; // RA2: 0x00A72D2C, as above
+// level-2 1.001: the 1.006 arrays LobbyEntryTexts[7] / LobbyEntries[7] (0x00A72D0C / 0x00A72D2C) are the six separate texts / nodes
+// OpenText..WaitingText (0xa5a884..) and OpenNode..WaitingNode (0xa5a89c..) of src/ra2/netshare.cpp in 1.001 (twins3); only the
+// 1.006 observer entry (index 6) has no 1.001 object and lives on here as ObserverText / ObserverNode (twins5: one owner per retail object)
+static wchar_t const * ObserverText; // level-2 1.001: 1.006 only (ObserverText), loaded by Init_Lobby_Entries
+NodeNameType * ObserverNode; // level-2 1.001: 1.006 only (ObserverNode), as above
 int LobbyObserverSlot = -1; // RA2: 0x007E6D90, the slot of the observer, -1 at first
 char SlotColorsOld[36]; // RA2: 0x00A726B0, the color list Refresh_Slot_Settings saw last (cleared by Clear_Slot_Lists)
 char SlotColors[36]; // RA2: 0x00A726D4, the color list of the slots now
@@ -2203,7 +2206,7 @@ void __fastcall Init_Lobby_Entries(void) // RA2: 0x005C86E0, not in TibSun; the 
 		MediumAIText = StringTable::LoadString("GUI:AINormal", NULL, "C:\\RA2\\netshare.cpp", 3739); // RA2: as above
 		HardAIText = StringTable::LoadString("GUI:AIHard", NULL, "C:\\RA2\\netshare.cpp", 3740); // RA2: as above
 		WaitingText = StringTable::LoadString("GUI:Waiting", NULL, "C:\\RA2\\netshare.cpp", 3741); // RA2: as above
-		LobbyEntryTexts[6] = StringTable::LoadString("GUI:OpenObserver", NULL, "C:\\RA2\\netshare.cpp", 3742); // RA2: as above
+		ObserverText = StringTable::LoadString("GUI:OpenObserver", NULL, "C:\\RA2\\netshare.cpp", 3742); // RA2: as above
 	}
 	if (OpenNode == NULL) { // RA2: as above
 		OpenNode = new NodeNameType; // RA2: as above
@@ -2229,9 +2232,9 @@ void __fastcall Init_Lobby_Entries(void) // RA2: 0x005C86E0, not in TibSun; the 
 		WaitingNode = new NodeNameType; // RA2: as above
 		wcscpy(WaitingNode->Name, WaitingText); // RA2: as above
 	}
-	if (LobbyEntries[6] == NULL) { // RA2: as above
-		LobbyEntries[6] = new NodeNameType; // RA2: as above
-		wcscpy(LobbyEntries[6]->Name, LobbyEntryTexts[6]); // RA2: as above
+	if (ObserverNode == NULL) { // RA2: as above
+		ObserverNode = new NodeNameType; // RA2: as above
+		wcscpy(ObserverNode->Name, ObserverText); // RA2: as above
 	}
 }
 
@@ -2261,9 +2264,9 @@ void __fastcall Free_Lobby_Entries(void) // RA2: 0x005C8950, not in TibSun; the 
 		delete WaitingNode; // RA2: as above
 		WaitingNode = NULL; // RA2: as above
 	}
-	if (LobbyEntries[6] != NULL) { // RA2: as above
-		delete LobbyEntries[6]; // RA2: as above
-		LobbyEntries[6] = NULL; // RA2: as above
+	if (ObserverNode != NULL) { // RA2: as above
+		delete ObserverNode; // RA2: as above
+		ObserverNode = NULL; // RA2: as above
 	}
 	Clear_Vector(&Session.Players); // RA2: as above
 }
@@ -2322,8 +2325,8 @@ NodeNameType * __fastcall Find_Lobby_Name(wchar_t const * name) // RA2: 0x005C8B
 	if (wcscmp(WaitingNode->Name, name) == 0) { // RA2: as above
 		return(WaitingNode); // RA2: as above
 	}
-	if (wcscmp(LobbyEntries[6]->Name, name) == 0) { // RA2: as above
-		return(LobbyEntries[6]); // RA2: as above
+	if (wcscmp(ObserverNode->Name, name) == 0) { // RA2: as above
+		return(ObserverNode); // RA2: as above
 	}
 	int count = Session.Players.Count(); // RA2: as above
 	for (int i = 0; i < count; i++) { // RA2: as above
@@ -2359,10 +2362,10 @@ int Find_First_Player_Slot(void) // RA2: 0x005C8C70, the slot of the first playe
 	return(Find_Slot_By_Name(Session.Players[0]->Name)); // RA2: as above
 }
 
-void __fastcall Set_Player_Slot(int slot, NodeNameType * node) // RA2: 0x005C8CC0, not in TibSun; seats an entry in a slot
-{
-	Session.Slots[slot] = node; // RA2: as above
-}
+// level-2 1.001: Set_Player_Slot was a twin of ?Set_Slot@@YIXHPAUNodeNameType@@@Z (0x1c2af0), defined and claimed in src/ra2/netshare.cpp (twins5)
+
+
+
 
 void __fastcall Seat_First_Player(int slot) // RA2: 0x005C8CD0, not in TibSun; the first player of the list takes the slot and the local slot is told
 {
@@ -2370,24 +2373,24 @@ void __fastcall Seat_First_Player(int slot) // RA2: 0x005C8CD0, not in TibSun; t
 	Session.Slots[slot] = Session.Players[0]; // RA2: as above
 }
 
-void __fastcall Get_Slot_Names(wchar_t * list) // RA2: 0x005C8CF0, not in TibSun; the names of the eight slots, each followed by a comma
-{
-	*list = L'\0'; // RA2: as above
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		NodeNameType * entry = Session.Slots[i]; // RA2: as above
-		WideWstring name; // RA2: as above
-		if (entry == NULL || entry == OpenNode || entry == ClosedNode // RA2: the test of Is_Real_Player_Entry is written out, the executable does not call it here
-			|| entry == WaitingNode || entry == LobbyEntries[6] // RA2: as above
-			|| entry == EasyAINode || entry == MediumAINode || entry == HardAINode) { // RA2: as above
-			Wstring text = Lobby_Entry_Name(entry); // RA2: as above
-			name = Wstring_ToWide(text); // RA2: as above
-		} else {
-			name = entry->Name; // RA2: as above
-		}
-		wcscat(list, name.get()); // RA2: as above
-		wcscat(list, L","); // RA2: as above
-	}
-}
+// level-2 1.001: Get_Slot_Names (1.006, with the observer entry) was a twin of ?Build_Player_Text@@YIXPAG@Z (0x1c2b20), defined and claimed
+// in src/ra2/netshare.cpp; its callers here and in netdlg2.cpp call the claim, this body was removed (twins5)
+void __fastcall Build_Player_Text(wchar_t * list); // level-2 1.001: 0x1c2b20 (src/ra2/netshare.cpp)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 inline int __fastcall Slot_Control_Id_Expanded(int slot) // RA2: the executable expands Get_Slot_Control_Id (0x005C97A0, which stands later in the file) into Set_Slot_Names; this twin with the same body does that, it has no address of its own
 {
@@ -2432,17 +2435,17 @@ inline HWND Find_Lobby_Dialog(void) // RA2: the lobby dialog of the session type
 
 // level-2 1.001: Set_Slot_Names is defined and claimed in src/ra2/netshare.cpp; this 1.006 twin body was removed (one definition).
 
-int __fastcall Assign_Slot(NodeNameType * entry) // RA2: 0x005C9170, not in TibSun; seats a joining entry in an open slot, or an observer in an observer slot, and gives the slot
-{
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		if ((Session.Slots[i] == OpenNode && entry->Slot.SpectatorFlag != -1) // RA2: as above
-			|| (Session.Slots[i] == LobbyEntries[6] && entry->Slot.SpectatorFlag == -1)) { // RA2: as above
-			Session.Slots[i] = entry; // RA2: as above
-			return(i); // RA2: as above
-		}
-	}
-	return(-1); // RA2: as above
-}
+// level-2 1.001: Assign_Slot (1.006, with the observer slot) was a twin of ?Add_To_Open_Slot@@YIHPAUNodeNameType@@@Z (0x1c2cf0),
+// defined and claimed in src/ra2/netshare.cpp; netdlg2.cpp calls the claim, this body was removed (twins5)
+
+
+
+
+
+
+
+
+
 
 void __fastcall Release_Slot_By_Address(IPXAddressClass & address) // RA2: 0x005C91C0, not in TibSun; the address is passed on to IPXAddressClass::operator== (0x005235D0), a non-const reference; frees the slot of the player at an address (an observer's slot reopens for observers)
 {
@@ -2461,7 +2464,7 @@ void __fastcall Release_Slot_By_Address(IPXAddressClass & address) // RA2: 0x005
 		NodeNameType * node = Session.Slots[i]; // RA2: as above
 		if (node->Address == address) { // RA2: as above
 			if (Session.Slots[i]->Slot.SpectatorFlag == -1) { // RA2: as above
-				Session.Slots[i] = LobbyEntries[6]; // RA2: as above
+				Session.Slots[i] = ObserverNode; // RA2: as above
 				return;
 			}
 			NodeNameType * entry = OpenNode; // RA2: as above
@@ -2484,7 +2487,7 @@ void __fastcall Release_Slot_By_Name(char const * name) // RA2: 0x005C9270, not 
 		NodeNameType * node = Session.Slots[i]; // RA2: as above
 		if (node != NULL && _stricmp(name, Wide_To_Narrow(node->Name)) == 0) { // RA2: as above
 			if (Session.Slots[i]->Slot.SpectatorFlag == -1) { // RA2: as above
-				Session.Slots[i] = LobbyEntries[6]; // RA2: as above
+				Session.Slots[i] = ObserverNode; // RA2: as above
 				return;
 			}
 			NodeNameType * entry = OpenNode; // RA2: as above
@@ -2509,7 +2512,7 @@ bool __fastcall Is_AI_Entry(NodeNameType * entry) // RA2: 0x005C9370, not in Tib
 
 bool __fastcall Is_Seated_Entry(NodeNameType * entry) // RA2: 0x005C93A0, not in TibSun; the entry is a player or a computer player: not open, closed, waiting or observer, as above
 {
-	return(entry != NULL && entry != OpenNode && entry != ClosedNode && entry != LobbyEntries[6] && entry != WaitingNode); // RA2: as above
+	return(entry != NULL && entry != OpenNode && entry != ClosedNode && entry != ObserverNode && entry != WaitingNode); // RA2: as above
 }
 
 int __fastcall Get_AI_Difficulty(NodeNameType * entry) // RA2: 0x005C93D0, not in TibSun; 2 for the easy, 1 for the medium and 0 for the hard computer player, -1 for any other entry
@@ -2542,24 +2545,24 @@ int Count_AI_Slots(void) // RA2: 0x005C9400, not in TibSun; the slots holding an
 	return(count); // RA2: as above
 }
 
-bool __fastcall Is_All_Slots_Filled(void) // RA2: 0x005C9440, not in TibSun; no slot up to the player limit is open (the observer's slot counts when it is the first)
-{
-	int count = Session.MaxPlayers < Session.ScenarioMaxPlayers ? Session.MaxPlayers : Session.ScenarioMaxPlayers; // RA2: as above
-	for (int i = 0; i < count; i++) { // RA2: as above
-		if (Session.Slots[i] == OpenNode) { // RA2: as above
-			return(false); // RA2: as above
-		}
-	}
-	if (LobbyObserverSlot == 0 && count < 8 && Session.Slots[count] == OpenNode) { // RA2: as above
-		return(false); // RA2: as above
-	}
-	return(true); // RA2: as above
-}
+// level-2 1.001: Is_All_Slots_Filled (1.006, with the observer slot) was a twin of ?Is_Game_Full@@YI_NXZ (0x1c2eb0), defined and claimed
+// in src/ra2/netshare.cpp; netdlg2.cpp calls the claim, this body was removed (twins5)
+
+
+
+
+
+
+
+
+
+
+
 
 bool __fastcall Is_Observer_Slot_Full(void) // RA2: 0x005C9490, not in TibSun; no slot is left for an observer
 {
 	for (int i = 0; i < 8; i++) { // RA2: as above
-		if (Session.Slots[i] == LobbyEntries[6]) { // RA2: as above
+		if (Session.Slots[i] == ObserverNode) { // RA2: as above
 			return(false); // RA2: as above
 		}
 	}
@@ -2606,7 +2609,7 @@ int __fastcall Get_Entry_Kind(NodeNameType * entry) // RA2: 0x005C9650, not in T
 	if (entry == HardAINode) { // RA2: as above
 		return(6); // RA2: as above
 	}
-	return(entry == LobbyEntries[6] ? 7 : 2); // RA2: as above
+	return(entry == ObserverNode ? 7 : 2); // RA2: as above
 }
 
 // level-2 1.001: LINK Get_Kind_Entry is defined out of line once, as ?Slot_Type_Node@@YIPAVMPPlayerNode@@H@Z in src/ra2/netshare.cpp (claimed 0x1c2fe0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
@@ -2713,7 +2716,7 @@ wchar_t const * __fastcall Entry_Type_Name(NodeNameType * entry) // RA2: 0x005C9
 	if (entry == HardAINode) { // RA2: as above
 		return(StringTable::LoadString("STT:PlayerGeniusAI", NULL, "C:\\RA2\\netshare.cpp", 4546)); // RA2: as above
 	}
-	if (entry == LobbyEntries[6]) { // RA2: as above
+	if (entry == ObserverNode) { // RA2: as above
 		return(StringTable::LoadString("STT:PlayerOpenObserver", NULL, "C:\\RA2\\netshare.cpp", 4548)); // RA2: as above
 	}
 	return(StringTable::LoadString("STT:PlayerHuman", NULL, "C:\\RA2\\netshare.cpp", 4550)); // RA2: as above
@@ -2775,7 +2778,7 @@ void __fastcall Update_Slot_Controls(HWND dialog, int slot, bool redraw) // RA2:
 	int side_id = Player_Side_Combo_ID(slot); // RA2: as above
 	int color_id = Player_Color_Combo_ID(slot); // RA2: as above
 	if (LobbyObserverSlot >= 0 && slot == LobbyObserverSlot // RA2: as above
-		&& (Session.Slots[slot] == LobbyEntries[6] || slot == 0 || Session.Slots[slot]->Slot.SpectatorFlag == -1)) { // RA2: as above
+		&& (Session.Slots[slot] == ObserverNode || slot == 0 || Session.Slots[slot]->Slot.SpectatorFlag == -1)) { // RA2: as above
 		Select_Side_Combo(dialog, side_id, -3); // RA2: as above
 		Select_Color_Combo(dialog, color_id, -2); // RA2: as above
 		HWND side = GetDlgItem(dialog, side_id); // RA2: as above
@@ -2847,7 +2850,7 @@ inline void Refresh_Country_Flags(HWND dialog) // RA2: not in TibSun; the flag p
 {
 	for (int i = 0; i < 8; i++) { // RA2: as above
 		HWND control = GetDlgItem(dialog, Player_Control_ID(i)); // RA2: as above
-		Surface * flag = Country_Flag(Slot_Country(i)); // RA2: as above
+		Surface * flag = Country_Flag(Slot_Side(i)); // RA2: as above
 		OwnerDraw::Set_Control_Image(control, flag); // RA2: as above
 	}
 }
@@ -2856,7 +2859,7 @@ inline void Refresh_Side_Combos(HWND dialog) // RA2: not in TibSun; selects each
 {
 	for (int i = 0; i < 8; i++) { // RA2: as above
 		int id = Player_Side_Combo_ID(i); // RA2: as above
-		Select_Side_Combo(dialog, id, Slot_Country(i)); // RA2: as above
+		Select_Side_Combo(dialog, id, Slot_Side(i)); // RA2: as above
 	}
 }
 
@@ -2866,7 +2869,7 @@ inline void Refresh_Slot_Image(HWND dialog, int slot) // RA2: not in TibSun; the
 	Surface * image = NULL; // RA2: as above
 	if (Is_Real_Player_Entry(Session.Slots[slot]) && Is_Host_Name(Session.Slots[slot]->Name)) { // RA2: as above
 		image = SurfaceCache.GetSurface(LobbyHostImage, NULL); // RA2: as above
-	} else if (Is_Slot_Accepted(slot) == 1) { // RA2: as above
+	} else if (Is_Slot_Ready(slot) == 1) { // RA2: as above
 		image = SurfaceCache.GetSurface(LobbyAcceptImage, NULL); // RA2: as above
 	}
 	OwnerDraw::Set_Control_Image(control, image); // RA2: as above
@@ -2878,7 +2881,7 @@ inline bool Country_List_Changed(void) // RA2: not in TibSun; rebuilds the count
 	SlotCountries[0] = '\0'; // RA2: as above
 	for (int i = 0; i < 8; i++) { // RA2: as above
 		char text[4]; // RA2: the executable's frame holds only four bytes for the text (push ecx), enough for "-2,"
-		sprintf(text, "%d,", Slot_Country(i)); // RA2: as above
+		sprintf(text, "%d,", Slot_Side(i)); // RA2: as above
 		strcat(SlotCountries, text); // RA2: as above
 	}
 	return strcmp(SlotCountriesOld, SlotCountries) != 0; // RA2: as above
@@ -2909,7 +2912,7 @@ void __fastcall Refresh_Slot_Settings(HWND dialog, bool full) // RA2: 0x005CA000
 		Refresh_Slot_Image(dialog, slot); // RA2: as above
 	}
 	wcscpy(SlotNamesOld, SlotNames); // level-2 1.001: the slot names are compared in place (the inline helper costs the inline budget that expands the last Refresh_Slot_Colors)
-	Get_Slot_Names(SlotNames); // level-2 1.001: as above
+	Build_Player_Text(SlotNames); // level-2 1.001: as above
 	if (wcscmp(SlotNamesOld, SlotNames) != 0) { // level-2 1.001: as above
 		Refresh_Slot_Combos(dialog); // level-2 1.001: no slot pings are stored
 	}
@@ -2923,35 +2926,35 @@ void __fastcall Refresh_Slot_Settings(HWND dialog, bool full) // RA2: 0x005CA000
 }
 
 
-int __fastcall Is_Slot_Accepted(int slot) // RA2: 0x005CA3B0, not in TibSun; the slot holds a computer player or a player who accepted
-{
-	NodeNameType * entry = Session.Slots[slot]; // RA2: as above
-	int accepted = 0; // RA2: as above
-	if ((entry != NULL && (entry == EasyAINode || entry == MediumAINode || entry == HardAINode)) // RA2: as above
-		|| entry->Player.Status == 1) { // RA2: as above
-		accepted = 1; // RA2: as above
-	}
-	return(accepted); // RA2: as above
-}
+// level-2 1.001: Is_Slot_Accepted (0x005CA3B0 in 1.006) was a twin of ?Is_Slot_Ready@@YIHH@Z (0x1c3c50), defined and claimed in
+// src/ra2/netshare.cpp; Refresh_Slot_Settings calls the claim, this body was removed (twins5)
 
-int __fastcall Slot_Country(int slot) // RA2: 0x005CA3F0, not in TibSun; the side of a slot: the game mode's default for a lobby of its own, a computer player's choice, -2 for an open, closed or waiting slot, -3 for the observer's
-{
-	int country = -2; // RA2: as above
-	NodeNameType * entry = Session.Slots[slot]; // RA2: as above
-	if (Session.MPGameMode != NULL && (Session.Type == GAME_IPX || Session.Type == GAME_INTERNET)) { // RA2: as above
-		country = Session.MPGameMode->DefaultCountry(); // RA2: as above
-	}
-	if (entry != NULL && (entry == EasyAINode || entry == MediumAINode || entry == HardAINode)) { // RA2: as above
-		return(Session.Options.AISlots.Countries[slot]); // RA2: as above
-	}
-	if (entry == OpenNode || entry == ClosedNode || entry == WaitingNode) { // RA2: as above
-		return(country); // RA2: as above
-	}
-	if (entry == LobbyEntries[6]) { // RA2: as above
-		return(-3); // RA2: as above
-	}
-	return(entry->Get_Country()); // RA2: as above
-}
+
+
+
+
+
+
+
+
+// level-2 1.001: Slot_Country (0x005CA3F0 in 1.006, with the 1.006 observer side -3) was a twin of ?Slot_Side@@YIHH@Z (0x1c3c90),
+// defined and claimed in src/ra2/netshare.cpp; Refresh_Slot_Settings calls the claim, this body was removed (twins5)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: defined in src/ra2/netshare.cpp (one definition per function)
 int __fastcall Slot_Color(int slot);
@@ -3192,7 +3195,7 @@ void __fastcall Show_Observer_Slot_Controls(HWND dialog) // RA2: 0x005CAFD0, not
 	int side_combo_id = Player_Side_Combo_ID(slot); // RA2: as above
 	NodeNameType * entry = Session.Slots[slot]; // RA2: as above
 	bool observer; // RA2: as above
-	if (entry == LobbyEntries[6] || (entry != NULL && entry != OpenNode && entry != ClosedNode && entry != WaitingNode && entry->Slot.SpectatorFlag == -1)) { // RA2: as above
+	if (entry == ObserverNode || (entry != NULL && entry != OpenNode && entry != ClosedNode && entry != WaitingNode && entry->Slot.SpectatorFlag == -1)) { // RA2: as above
 		observer = true; // RA2: as above
 	} else {
 		observer = false; // RA2: as above
@@ -3314,7 +3317,7 @@ void __fastcall Change_Slot_Range(HWND dialog, int first, int count) // RA2: 0x0
 		NodeNameType * entry = (NodeNameType *)SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, index, 0); // RA2: as above
 		NodeNameType * open = OpenNode; // RA2: the open and closed entries are read once, before the test: the executable loads both into registers there
 		NodeNameType * closed = ClosedNode; // RA2: as above
-		if (entry != (NodeNameType *)-1 && entry != NULL && entry != open && entry != closed && entry != LobbyEntries[6] && entry != WaitingNode) { // RA2: as above
+		if (entry != (NodeNameType *)-1 && entry != NULL && entry != open && entry != closed && entry != ObserverNode && entry != WaitingNode) { // RA2: as above
 			Change_Slot_Type(dialog, id, (int)entry, 0); // RA2: as above
 		} else if (i != LobbyObserverSlot) { // RA2: as above
 			if (i < limit) { // RA2: as above
@@ -3338,11 +3341,11 @@ void __fastcall Clear_Observer_Slots(HWND dialog) // RA2: 0x005CB560, not in Tib
 			int id = Get_Slot_Control_Id(slot); // RA2: as above
 			NodeNameType * entry = Session.Slots[slot]; // RA2: as above
 			if (slot < limit) { // RA2: as above
-				if (entry == LobbyEntries[6] || entry->Slot.SpectatorFlag == -1) { // RA2: as above
+				if (entry == ObserverNode || entry->Slot.SpectatorFlag == -1) { // RA2: as above
 					Change_Slot_Type(dialog, id, (int)OpenNode, 1); // RA2: as above
 					changed = true; // RA2: as above
 				}
-			} else if (entry == LobbyEntries[6] || entry->Slot.SpectatorFlag == -1) { // RA2: as above
+			} else if (entry == ObserverNode || entry->Slot.SpectatorFlag == -1) { // RA2: as above
 				Change_Slot_Type(dialog, id, (int)ClosedNode, 1); // RA2: as above
 				changed = true; // RA2: as above
 			}
@@ -3439,7 +3442,7 @@ void __fastcall Change_Scenario_Slots(HWND dialog, int previous, int scenario) /
 		char text[256]; // RA2: as above
 		NodeNameType * entry = Session.Slots[LobbyObserverSlot]; // RA2: as above
 		WideWstring name; // RA2: as above
-		if (entry == NULL || entry == OpenNode || entry == ClosedNode || entry == WaitingNode || entry == LobbyEntries[6] // RA2: as above
+		if (entry == NULL || entry == OpenNode || entry == ClosedNode || entry == WaitingNode || entry == ObserverNode // RA2: as above
 			|| entry == EasyAINode || entry == MediumAINode || entry == HardAINode) { // RA2: as above
 			Wstring narrow = Lobby_Entry_Name(entry); // RA2: as above
 			name = Wstring_ToWide(narrow); // RA2: as above
@@ -3476,7 +3479,7 @@ bool __fastcall Lobby_Update_Dialog(HWND dialog, int count, bool flag1, bool fla
 			return(true); // RA2: as above
 		}
 		if (i >= count) { // RA2: as above
-			bool player = entry != NULL && entry != OpenNode && entry != ClosedNode && entry != LobbyEntries[6] && entry != WaitingNode; // RA2: as above
+			bool player = entry != NULL && entry != OpenNode && entry != ClosedNode && entry != ObserverNode && entry != WaitingNode; // RA2: as above
 			if (player && entry->Get_Country() != -3) { // RA2: as above
 				return(true); // RA2: as above
 			}
@@ -3520,7 +3523,7 @@ void __fastcall Change_Slot_Type(HWND dialog, int id, int data, int mode) // RA2
 	NodeNameType * seated = Session.Slots[slot]; // RA2: as above
 	NodeNameType * previous = seated; // RA2: as above
 	if (!(Is_AI_Entry(choice) && slot != LobbyObserverSlot)) { // RA2: as above
-		if (choice == LobbyEntries[6]) { // RA2: as above
+		if (choice == ObserverNode) { // RA2: as above
 			bool booted = false; // RA2: as above
 			for (int i = 0; i < 8; i++) { // RA2: as above
 				NodeNameType * closed = ClosedNode; // RA2: as above
@@ -3561,7 +3564,7 @@ void __fastcall Change_Slot_Type(HWND dialog, int id, int data, int mode) // RA2
 				Lobby_Chat_Printf(-1, StringTable::LoadString("TXT_OBSERVER_BOOTED_AI", NULL, "C:\\RA2\\netshare.cpp", 5567)); // RA2: as above
 			}
 		}
-	} else if (ObserverMode != 0 || (LobbyObserverSlot > 0 && (Session.Slots[LobbyObserverSlot]->Slot.SpectatorFlag == -1 || Session.Slots[LobbyObserverSlot] == LobbyEntries[6]))) { // RA2: as above
+	} else if (ObserverMode != 0 || (LobbyObserverSlot > 0 && (Session.Slots[LobbyObserverSlot]->Slot.SpectatorFlag == -1 || Session.Slots[LobbyObserverSlot] == ObserverNode))) { // RA2: as above
 		Lobby_Chat_Printf(-1, StringTable::LoadString("TXT_NO_AI_WITH_OBSERVER", NULL, "C:\\RA2\\netshare.cpp", 5538)); // RA2: as above
 		previous = choice; // RA2: as above
 		choice = seated; // RA2: as above
@@ -3610,7 +3613,7 @@ void __fastcall Change_Slot_Type(HWND dialog, int id, int data, int mode) // RA2
 		ai_before = false; // RA2: as above
 	}
 	bool observer_now; // RA2: as above
-	if (entry == LobbyEntries[6]) { // RA2: as above
+	if (entry == ObserverNode) { // RA2: as above
 		observer_now = true; // RA2: as above
 	} else if (!Is_Real_Player_Entry(entry)) { // RA2: as above
 		observer_now = false; // RA2: as above
@@ -3619,7 +3622,7 @@ void __fastcall Change_Slot_Type(HWND dialog, int id, int data, int mode) // RA2
 	} else {
 		observer_now = false; // RA2: as above
 	}
-	bool observer_before = previous == LobbyEntries[6] || (Is_Real_Player_Entry(previous) && previous->Slot.SpectatorFlag == -1); // RA2: as above
+	bool observer_before = previous == ObserverNode || (Is_Real_Player_Entry(previous) && previous->Slot.SpectatorFlag == -1); // RA2: as above
 	if (observer_now || observer_before) { // RA2: as above
 		if (observer_now) { // RA2: as above
 			int side = Player_Side_Combo_ID(slot); // RA2: as above
@@ -3981,7 +3984,7 @@ Wstring __fastcall Lobby_Entry_Name(NodeNameType * entry) // RA2: 0x005CD0E0, no
 	if (entry == HardAINode) { // RA2: as above
 		return(Wstring(LobbyEntryCodes[5])); // RA2: as above
 	}
-	if (entry == LobbyEntries[6]) { // RA2: as above
+	if (entry == ObserverNode) { // RA2: as above
 		return(Wstring(LobbyEntryCodes[6])); // RA2: as above
 	}
 	return(Wstring(LobbyEntryCodes[2])); // RA2: as above
@@ -4010,7 +4013,7 @@ NodeNameType * __fastcall Find_Lobby_Entry_By_Name(WideWstring const & name) // 
 			return(HardAINode); // RA2: as above
 		}
 		if (narrow == LobbyEntryCodes[6]) { // RA2: as above
-			return(LobbyEntries[6]); // RA2: as above
+			return(ObserverNode); // RA2: as above
 		}
 	}
 	return(NULL); // RA2: as above

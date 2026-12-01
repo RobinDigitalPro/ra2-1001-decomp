@@ -583,8 +583,8 @@ bool Focus_Next_Tab_Item(HWND control, bool flag);     // 0x5d75d0 (message 0x4d
 namespace OwnerDraw { bool WS_Save_Dialog_Values(HWND dialog); }   // 0x5de430 (m85 ownrdraw.h)
 int Scenario_Dialog(HWND parent);          // 0x5c09f0 (m85 netshare.cpp; twins3)
 void Update_Network_Dialog_Preview(HWND dialog);               // 0x5c15d0
-void Show_Game_Mode_Name(HWND dialog, MultiplayerGameMode * mode);   // 0x5bdf90
-void Show_Scenario_Name(HWND dialog);           // 0x5bdff0
+void Set_Item_Text(HWND dialog, MultiplayerGameMode * mode);   // 0x5bdf90, src/m85/src/netshare.cpp (was the twin Show_Game_Mode_Name, twins5)
+void Set_Skirmish_Dialog_Text(HWND dialog);           // 0x5bdff0, as above (was Show_Scenario_Name, twins5)
 bool Is_Host();                        // 0x5c2560
 void Update_Slot_Icons(HWND dialog);             // 0x5c3740
 bool Clear_AI_Slots(HWND dialog);             // 0x5c41a0
@@ -620,7 +620,7 @@ extern char SerialNumber[];                     // 0xa5974c; level-2 1.001: defi
 // Helpers in netshare.cpp and other files (names provisional).
 void Build_Player_Text(wchar_t * buffer);       // 0x5c2b20
 bool Any_Players_From(HWND dialog, int value);  // 0x5c4c60 (netshare.cpp)
-void Lobby_Add_Message(int color, wchar_t const * text, ...);   // 0x5bd810
+void Lobby_Chat_Printf(int color, wchar_t const * text, ...);   // 0x5bd810, defined and claimed in src/m85/src/netshare.cpp (was the twin Lobby_Add_Message, twins5)
 void Net_Func_5C25A0();                         // 0x5c25a0
 void Clear_Slot_Lists();                         // 0x5c28c0
 void Net_Func_5C28E0();                         // 0x5c28e0
@@ -914,7 +914,7 @@ void Send_Chat_Message(HWND dialog, int color, int id)
     InvalidateRect(dialog, NULL, TRUE);
 
     if (len > 2) {
-        Lobby_Add_Message(color, L"[%s] %s", Narrow_To_Wide(Session.Handle), buffer);
+        Lobby_Chat_Printf(color, L"[%s] %s", Narrow_To_Wide(Session.Handle), buffer);
 
         GlobalPacketType packet;
         memset(&packet, 0, sizeof(packet));
@@ -1064,7 +1064,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
                         }
                         IsRandomMap = true;
                         ShowWindow(dialog, SW_SHOW);
-                        Show_Scenario_Name(dialog);
+                        Set_Skirmish_Dialog_Text(dialog);
                         Load_Random_Map_Preview(dialog);
                         bool newmode = !SessionGameMode || SessionGameMode->Slot_12();
                         if (oldmode && !newmode && Clear_AI_Slots(dialog)) {
@@ -1128,8 +1128,8 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
             Load_Lobby_Options(dialog, (SessionOptionsClass *)&Session.Field1B8);
             Scenario_Changed(dialog, -1, Session.ScenarioIdx);
             Update_Slot_Icons(dialog);
-            Show_Game_Mode_Name(dialog, SessionGameMode);
-            Show_Scenario_Name(dialog);
+            Set_Item_Text(dialog, SessionGameMode);
+            Set_Skirmish_Dialog_Text(dialog);
             Load_Random_Map_Preview(dialog);
             Options_Dialog_Proc(dialog, message, wparam, lparam);
             Net2DisplayGameList();
@@ -1517,7 +1517,7 @@ void Host_Update_Start_Button()
     if (Net2GetAccept(NULL) != 1) {
         SendMessageA(item, 0x4dc, 0, 1);
 #line 4655
-        Lobby_Add_Message(-1, StringTable::LoadString("GUI:HostGameStartJoiner", NULL, __FILE__, __LINE__));
+        Lobby_Chat_Printf(-1, StringTable::LoadString("GUI:HostGameStartJoiner", NULL, __FILE__, __LINE__));
     }
 }
 

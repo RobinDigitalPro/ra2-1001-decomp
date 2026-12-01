@@ -58,7 +58,7 @@ int Scenario_Dialog(HWND parent);     // 0x5c09f0, 2 = cancelled (provisional)
 bool Set_Scenario(int index);           // 0x5c1bd0
 void Update_Network_Dialog_Preview(HWND dialog);       // 0x5c15d0
 char * Random_Map_Digest();             // 0x5c22e0, allocated with new
-void Add_Chat_Text(int color, wchar_t const * text, HWND list);     // 0x5bd930
+void _DrawMessage(int color, wchar_t const * text, HWND list);     // 0x5bd930, src/m85/src/netshare.cpp (was Add_Chat_Text, twins5)
 typedef bool (*DialogCallbackType)();
 int Do_Random_Map_Dialog(DialogCallbackType callback);     // 0x574280, 1 = accepted
 void Shutdown_Modem();                  // 0x5c70f0 (NullDlg.CPP)
@@ -1787,7 +1787,7 @@ void ModemHostDialogClass::Display_Message(wchar_t const * name, int color, wcha
         if (item) {
             int rgb = Chat_Color(color);
             swprintf(buffer, L"[%s] %s", name, message);
-            Add_Chat_Text(rgb, buffer, item);
+            _DrawMessage(rgb, buffer, item);
         }
     }
 }

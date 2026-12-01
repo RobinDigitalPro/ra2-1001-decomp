@@ -25,7 +25,7 @@
 #include "session.h" // RA2: as above
 #include "netshare.h" // RA2: as above
 
-extern NodeNameType * LobbyEntries[7]; // RA2: 0x00A72D2C, the fixed lobby entries; entry 6 is the player entry (netshare.cpp)
+extern NodeNameType * ObserverNode; // level-2 1.001: the 1.006 observer entry (1.006 ObserverNode); defined in netshare.cpp, no 1.001 object (twins5)
 int __fastcall Combo_Selected_Data(HWND dialog, int id, int index); // RA2: 0x005C99D0 (netshare.cpp)
 namespace OwnerDraw { void __fastcall Set_Control_Image(HWND control, Surface * image); } // RA2: 0x005E1F30, as ownrdraw.cpp
 
@@ -316,7 +316,7 @@ void __fastcall Fill_Side_Combos(HWND dialog) // RA2: 0x004D16D0, not in TibSun
 	for (int player = 0; player < 8; player++) { // RA2: a slot whose entry is the player entry (lobby entry 6) gets the observer combo box
 		int data = Combo_Selected_Data(dialog, player, -1); // RA2: as above
 		bool observer = false; // RA2: as above
-		if (LobbyEntries[6] != NULL && data == (int)LobbyEntries[6]) { // RA2: as above
+		if (ObserverNode != NULL && data == (int)ObserverNode) { // RA2: as above
 			observer = true; // RA2: as above
 		}
 		int id = Player_Side_Combo_ID(player); // RA2: as above
@@ -511,7 +511,7 @@ void __fastcall Fill_Color_Combos(HWND dialog) // RA2: 0x004D2300, not in TibSun
 	for (int player = 0; player < 8; player++) { // RA2: game types 3 and 4 are IPX and Internet games
 		int id = Player_Color_Combo_ID(player); // RA2: as above
 		if ((Session.Type == GAME_IPX || Session.Type == GAME_INTERNET) // RA2: as above
-			&& (Session.Slots[player] == LobbyEntries[6] || Session.Slots[player]->Slot.SpectatorFlag == -1)) { // RA2: as above
+			&& (Session.Slots[player] == ObserverNode || Session.Slots[player]->Slot.SpectatorFlag == -1)) { // RA2: as above
 			Fill_Random_Color_Combo(dialog, id); // RA2: as above
 		} else { // RA2: as above
 			Fill_Color_Combo(dialog, id); // RA2: as above

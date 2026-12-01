@@ -233,7 +233,7 @@ int TargetScanDelay; // level-2 1.001: retail 0xaa7cd4 (.data), referenced 1
 // level-2 1.001: ?ArtPopupBack@@3PAXA is defined in m85 txtlabel2.cpp (datatwin1 removed the twin ?Art_Popup_Back@@3PAXA)
 // level-2 1.001: ?ArtPopupBackAllied@@3PAXA is defined in m85 txtlabel2.cpp (datatwin1 removed the twin ?Art_Popup_Back_Allied@@3PAXA)
 // level-2 1.001: ?ArtPopupBackSoviet@@3PAXA is defined in m85 txtlabel2.cpp (datatwin1 removed the twin ?Art_Popup_Back_Soviet@@3PAXA)
-int AudioEventTypeCount; // level-2 1.001: retail 0xab83c0 (.data), referenced 1
+// level-2 1.001: ?AudioEventTypeCount@@3HA (0xab83c0) is Voxs.ActiveCount (m85 vox.cpp Voxs 0xab83b0 + 0x10; twins5 removed the field twin)
 WSDialogStruct g_Dialogs[64]; // level-2 1.001: retail 0xb0d630 (.data), referenced 2
 HWND__ * g_TopWindow; // level-2 1.001: retail 0xb0d84c (.data), referenced 3
 int g_TopWindowID; // level-2 1.001: retail 0xb0d850 (.data), referenced 2

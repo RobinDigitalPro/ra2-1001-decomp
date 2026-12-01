@@ -37,7 +37,7 @@ void __cdecl Lobby_Chat_Printf(int color, const wchar_t * fmt, ...); // RA2: 0x0
 void __cdecl SMessagePrintf(int color, const wchar_t * fmt, ...);
 
 void _DrawMessage(int color, const wchar_t * msg, HWND window);
-void _SetMessageString(HWND window, const wchar_t * msg, int len, int color);
+void Add_Chat_Line(HWND window, const wchar_t * msg, int len, int color); // level-2 1.001: 0x5bdab0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin _SetMessageString, twins5)
 
 HWND GameoptWindow(void);
 

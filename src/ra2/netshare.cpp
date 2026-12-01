@@ -701,9 +701,9 @@ extern SessionClass Session;                    // 0xa255c8
 
 // ---- end of local declarations ----
 
-void Add_Chat_Text(int color, wchar_t const * text, HWND list);
+void _DrawMessage(int color, wchar_t const * text, HWND list);   // 0x5bd930, src/m85/src/netshare.cpp (was the twin Add_Chat_Text, twins5)
 void Add_Chat_Line(HWND list, wchar_t const * text, int length, int color);
-void Lobby_Add_Message(int color, wchar_t const * format, ...);
+void Lobby_Chat_Printf(int color, wchar_t const * format, ...);   // 0x5bd810, src/m85/src/netshare.cpp (was the twin Lobby_Add_Message, twins5)
 void Send_Public_Game_Options(char const * options);
 int Scenario_Max_Players(int scenario);
 
@@ -742,24 +742,24 @@ inline HWND Find_Network_Dialog()
 }
 
 // 0x5bd810
-void Lobby_Add_Message(int color, wchar_t const * format, ...)
-{
-    wchar_t buffer[1024];
-    memset(buffer, 0, sizeof(buffer));
-    va_list va;
-    va_start(va, format);
-    vswprintf(buffer, format, va);
+// level-2 1.001: Lobby_Add_Message was a twin of ?Lobby_Chat_Printf@@YAXHPBGZZ, defined and claimed in src/m85/src/netshare.cpp;
+// its callers (Set_Player_Has_Scenario below, src/ra2/netdlg2.cpp) call the claim, this body was removed (twins5)
 
-    if (WS_Top_Window()) {
-        HWND dialog = WS_Top_Window();
-        HWND list;
-        while ((list = GetDlgItem(dialog, IDC_CHAT_LIST)) == NULL) {
-            dialog = WS_Next_Lower_Dialog(dialog);
-            if (dialog == NULL) return;
-        }
-        Add_Chat_Text(color, buffer, list);
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x5bd8a0
 // level-2 1.001: Add_Lobby_Message has the same body as ?SMessagePrintf@@YAXHPBGZZ in src/m85/src/netshare.cpp (claimed 0x1bd8a0); this unreferenced second copy is removed (dedupe twin1)
@@ -789,161 +789,161 @@ void Add_Chat_Line(HWND list, wchar_t const * text, int length, int color)
     SendMessageA(list, LB_SET_REDRAW, 0, redraw);
 }
 
-// Index of the last blank before length in text, -1 when none.
-static inline int Find_Line_Break(wchar_t const * text, int length)
-{
-    for (int i = length - 1; i > 0; i--) {
-        if (iswspace(text[i])) {
-            return i;
-        }
-    }
-    return -1;
-}
+// (Find_Line_Break: an inline helper of the removed Add_Chat_Text twin)
+
+
+
+
+
+
+
+
+
 
 // 0x5bd930
-void Add_Chat_Text(int color, wchar_t const * text, HWND list)
-{
-    int length = wcslen(text);
-    int margin = 18;
-    RECT rect;
-    Get_Display_Rect(list, &rect);
-    if (SendMessageA(list, LB_HAS_SCROLLBAR, 0, 0)) {
-        margin = 1;
-    }
-    HDC dc = GetDC(list);
-    SendMessageA(list, LB_SET_DC, 0, (LPARAM)dc);
+// level-2 1.001: Add_Chat_Text was a twin of ?_DrawMessage@@YIXHPBGPAUHWND__@@@Z, defined and claimed in src/m85/src/netshare.cpp;
+// its callers (src/ra2/ModemGst.cpp / ModemHst.cpp) call the claim, this body was removed (twins5)
 
-    while (length) {
-        if (text != NULL) {
-            wchar_t const * newline = wcschr(text, L'\n');
-            if (newline != NULL) {
-                int n = newline - text + 1;
-                if (length >= n) {
-                    length = n;
-                }
-            }
-        }
-        wchar_t * copy = _wcsdup(text);
-        copy[length] = 0;
-        int width;
-        int height;
-        BitFont::Instance->Text_Dimensions(copy, &width, &height, 0);
-        free(copy);
 
-        int avail = rect.right - rect.left - margin;
-        if (width >= avail - 4) {
-            int step;
-            if (width / 2 > avail) {
-                step = 10;
-                length -= 10;
-            } else {
-                step = 1;
-            }
-            int i = Find_Line_Break(text, length);
-            if (i == -1) {
-                length -= step;
-            } else {
-                length = i;
-            }
-        } else {
-            Add_Chat_Line(list, text, length, color);
-            text += length;
-            while (*text == L' ') {
-                text++;
-            }
-            length = wcslen(text);
-        }
-    }
-    ReleaseDC(list, dc);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 // 0x5bdc90
 // level-2 1.001: Count_Teams has the same body as ?CountAliveTeams@@YIHPAVHouseClass@@@Z in src/m85/src/netshare.cpp (claimed 0x1bdc90); this unreferenced second copy is removed (dedupe twin1)
 
-static BOOL CALLBACK Message_Box_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);
+// level-2 1.001: Message_Box / Message_Box_Proc / Show_Button below were twins of the m85 claims (twins5)
 
-static inline void Show_Button(HWND dialog, int id)
-{
-    HWND button = GetDlgItem(dialog, id);
-    SetWindowLongA(button, GWL_STYLE, GetWindowLongA(button, GWL_STYLE) | WS_VISIBLE);
-}
+// (Show_Button: an inline helper of the removed Message_Box twin)
+
+
+
+
 
 // 0x5bdd70
-int Message_Box(wchar_t const * text, int buttons, MessageCallback callback, bool flag)
-{
-    if (text == NULL || wcslen(text) == 0) {
-        return 0;
-    }
-    int id;
-    if (flag) {
-        id = 0xFB;
-    } else if (buttons == 0) {
-        id = 0xD0;
-    } else if (buttons == 1) {
-        id = 0xFC;
-    } else {
-        id = (buttons == 4) ? 0x126 : 0xFB;
-    }
-    HWND dialog = WS_Create_Dialog(ProgramInstance, id, MainWindow, Message_Box_Proc, 0);
-    Show_Dialog(dialog, id);
-    if (buttons == 0) {
-        HWND button = GetDlgItem(dialog, 1);
-        SetWindowLongA(button, GWL_STYLE, GetWindowLongA(button, GWL_STYLE) | WS_VISIBLE);
-        if (flag) {
-            OwnerDraw::Move_Default_Button_Owner(button);
-        }
-    } else if (buttons == 1) {
-        Show_Button(dialog, 1);
-        Show_Button(dialog, 2);
-    } else if (buttons == 4) {
-        Show_Button(dialog, 6);
-        Show_Button(dialog, 7);
-    }
-    HWND item = GetDlgItem(dialog, 0x5B0);
-    SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)text);
-    ShowWindow(dialog, SW_SHOWNORMAL);
-    return WS_Wait_Dialog(dialog, callback, false, true, true);
-}
+// level-2 1.001: Message_Box was a twin of ?ODMessageBox@@YIHPBGHP6I_NXZ_N@Z, defined and claimed in src/m85/src/netshare.cpp;
+// its caller in src/ra2/WorldDom.cpp calls the claim, this body was removed (twins5)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x5bdee0
-static BOOL CALLBACK Message_Box_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
-{
-    switch (message) {
-        case WM_ERASEBKGND:
-            return TRUE;
+// level-2 1.001: Message_Box_Proc was a twin of ?ODMessageBox_Proc@@YGHPAUHWND__@@IIJ@Z (src/m85/src/netshare.cpp, claimed),
+// the dialog procedure of ODMessageBox; this body was removed with Message_Box (twins5)
 
-        case WM_PAINT:
-            Dialog_On_WM_PAINT(dialog);
-            Slide_Pending_Dialog(dialog);
-            ValidateRect(dialog, NULL);
-            return TRUE;
 
-        case WM_DRAWITEM:
-            Dialog_On_WM_DRAWITEM(lparam);
-            return TRUE;
 
-        case WM_COMMAND:
-            switch (LOWORD(wparam)) {
-                case 1:
-                case 2:
-                case 6:
-                case 7:
-                    WS_Destroy_Dialog(dialog, LOWORD(wparam));
-                    return TRUE;
-            }
-            break;
-    }
-    return FALSE;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x5bdf90
-void Show_Game_Mode_Name(HWND dialog, MultiplayerGameMode * mode)
-{
-    HWND item = GetDlgItem(dialog, IDC_GAME_MODE_NAME);
-    SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)mode->Name.text());
-}
+// level-2 1.001: Show_Game_Mode_Name was a twin of ?Set_Item_Text@@YIXPAUHWND__@@PAVMultiplayerGameMode@@@Z, defined and claimed in
+// src/m85/src/netshare.cpp; its callers in src/ra2/Skirmish.cpp / netdlg2.cpp call the claim, this body was removed (twins5)
+
+
+
 
 // 0x5bdfc0
 // level-2 1.001: LINK Show_Scenario_Description is defined out of line once, as ?Set_Scenario_Item_Text@@YIXPAUHWND__@@H@Z in src/m85/src/netshare.cpp (claimed 0x1bdfc0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
@@ -955,11 +955,11 @@ inline void Show_Scenario_Description(HWND dialog, int scenario)
 }
 
 // 0x5bdff0
-void Show_Scenario_Name(HWND dialog)
-{
-    HWND item = GetDlgItem(dialog, IDC_SCENARIO_NAME);
-    SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)Session.Options.ScenarioName);
-}
+// level-2 1.001: Show_Scenario_Name was a twin of ?Set_Skirmish_Dialog_Text@@YIXPAUHWND__@@@Z (src/m85/src/netshare.cpp, claimed);
+// its callers call the claim, this body was removed (twins5)
+
+
+
 
 // level-2 1.001: 0x5be010 is Get_Current_Game_Mode, defined and claimed in src/m85/src/netshare.cpp; this twin body
 // (Current_Game_Mode) was removed, its caller in src/ra2/Skirmish.cpp calls the claim (twins4).
@@ -1183,7 +1183,7 @@ void Set_Player_Has_Scenario(char const * name, int has_scenario)
         Session.Players[index]->HasScenario = has_scenario;
         if (!has_scenario) {
 #line 1088 "C:\\RA2\\netshare.cpp"
-            Lobby_Add_Message(-1, StringTable::LoadString("GUI:HostNoMap", NULL, __FILE__, __LINE__), Session.Players[index]->Name, Session.Options.ScenarioName);
+            Lobby_Chat_Printf(-1, StringTable::LoadString("GUI:HostNoMap", NULL, __FILE__, __LINE__), Session.Players[index]->Name, Session.Options.ScenarioName);
         }
     }
 }

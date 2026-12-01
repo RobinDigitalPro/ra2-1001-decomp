@@ -136,8 +136,8 @@ public:
 MultiplayerGameMode * Default_Game_Mode();     // 0x5b39d0 (Multiplayer.cpp; a free function, twins4)
 
 MultiplayerGameMode * Get_Current_Game_Mode();      // 0x5be010 (m85 netshare.cpp claim), mode of Session.Options.GameMode or the default
-void Show_Game_Mode_Name(HWND dialog, MultiplayerGameMode * mode);  // 0x5bdf90 (name provisional)
-void Show_Scenario_Name(HWND dialog);           // 0x5bdff0 (name provisional)
+void Set_Item_Text(HWND dialog, MultiplayerGameMode * mode);  // 0x5bdf90, defined and claimed in src/m85/src/netshare.cpp (was the twin Show_Game_Mode_Name, twins5)
+void Set_Skirmish_Dialog_Text(HWND dialog);           // 0x5bdff0, as above (was the twin Show_Scenario_Name, twins5)
 void Update_Network_Dialog_Preview(HWND dialog);           // 0x5c15d0 (name provisional)
 
 extern HWND MainWindow;                         // 0xb0de50
@@ -493,8 +493,8 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
             Update_Player_Slots(dialog, old_scenario, Session.Options.Scenario);
             ShowWindow(dialog, SW_SHOW);
             if (Set_Scenario_Info_From_Index(Session.Options.Scenario)) {
-                Show_Game_Mode_Name(dialog, MultiplayerGameMode::Get(Session.Options.GameMode));
-                Show_Scenario_Name(dialog);
+                Set_Item_Text(dialog, MultiplayerGameMode::Get(Session.Options.GameMode));
+                Set_Skirmish_Dialog_Text(dialog);
                 if (Session.Scenarios[Session.Options.Scenario]->Is_Random_Map()) {
                     if (MultiplayerMapPreview != NULL) {
                         delete MultiplayerMapPreview;
@@ -920,8 +920,8 @@ BOOL Skirmish_Init(HWND dialog, WPARAM, LPARAM)
 
     Session.GameMode = mode;
     mode->Activate();
-    Show_Game_Mode_Name(dialog, mode);
-    Show_Scenario_Name(dialog);
+    Set_Item_Text(dialog, mode);
+    Set_Skirmish_Dialog_Text(dialog);
     Clear_Vector(&Session.Players);
 
     Session.Options.GameSpeed = Session.Skirmish.GameSpeed;

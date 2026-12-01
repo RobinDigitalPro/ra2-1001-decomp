@@ -19,6 +19,7 @@
 #include "audplay.h"
 #include "auddsnd.h"
 #include "voc.h"
+#include "vector.h" // level-2 1.001: Voxs, the EVA voice list (the debug keys stop at its count; twins5)
 
 
 // level-2 1.001: MERGED split module mono (0x19a570..0x19b94f): the debug text window below was moved verbatim
@@ -53,7 +54,8 @@ extern int DebugEventChannel; // 0xA58B14
 extern int DebugStreamCount; // 0xA58B10
 extern AudioStreamer * DebugStreams[5]; // 0xA58A04
 extern int DebugToggle; // 0xA58B04
-extern int AudioEventTypeCount; // 0xAB83C0
+class VoxClass;
+extern DynamicVectorClass<VoxClass *> Voxs; // 0xAB83B0, the EVA voices (vox.cpp); level-2 1.001: the debug keys stop at Voxs.Count() (ActiveCount +0x10 = 0xAB83C0, offsetof probe; was the LinkGlobals field twin AudioEventTypeCount, twins5)
 // 0x309500 is VocClass::From_Name (voc.h)
 void __fastcall Queue_Speech(int index, int a, int b); // 0x30A480
 void __fastcall Audio_Stop_All(void); // 0x006E20
@@ -242,7 +244,7 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 			return FALSE;
 		case 'Q':
 		case 'q':
-			if (DebugEventCursor > 16 || DebugEventCursor >= AudioEventTypeCount) {
+			if (DebugEventCursor > 16 || DebugEventCursor >= Voxs.Count()) {
 				DebugEventCursor = 0;
 			}
 			Queue_Speech(DebugEventCursor, 1, DebugEventChannel);
@@ -250,7 +252,7 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 			return FALSE;
 		case 'W':
 		case 'w':
-			if (DebugEventCursor > 16 || DebugEventCursor >= AudioEventTypeCount) {
+			if (DebugEventCursor > 16 || DebugEventCursor >= Voxs.Count()) {
 				DebugEventCursor = 0;
 			}
 			Queue_Speech(DebugEventCursor, 0, DebugEventChannel);
@@ -258,7 +260,7 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 			return FALSE;
 		case 'E':
 		case 'e':
-			if (DebugEventCursor > 16 || DebugEventCursor >= AudioEventTypeCount) {
+			if (DebugEventCursor > 16 || DebugEventCursor >= Voxs.Count()) {
 				DebugEventCursor = 0;
 			}
 			Queue_Speech(DebugEventCursor, 2, DebugEventChannel);
@@ -266,7 +268,7 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 			return FALSE;
 		case 'O':
 		case 'o':
-			if (DebugEventCursor > 16 || DebugEventCursor >= AudioEventTypeCount) {
+			if (DebugEventCursor > 16 || DebugEventCursor >= Voxs.Count()) {
 				DebugEventCursor = 0;
 			}
 			Queue_Speech(DebugEventCursor, -1, -1);

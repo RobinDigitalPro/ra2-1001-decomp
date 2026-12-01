@@ -164,7 +164,7 @@ public:
 extern MapGeneratorClass RandomMapGen;   // 0xa57980
 
 typedef bool (*MessageCallback)();
-int Message_Box(wchar_t const * text, int buttons, MessageCallback callback, bool flag);   // 0x5bdd70 (6 = yes)
+int ODMessageBox(wchar_t const * text, int buttons, MessageCallback callback, bool flag);   // 0x5bdd70 (6 = yes), defined and claimed in src/m85/src/netshare.cpp (was the twin Message_Box, twins5)
 bool WOL_Wait_Callback();                     // 0x732a40 (see CampScor.cpp), used as a message box callback
 bool Test_Display_Mode_Dialog(int width, int height);   // 0x540f00
 class Surface; void Darken_Surface(Surface * surface, bool flag);        // 0x514f50 (m85 init.cpp)
@@ -567,7 +567,7 @@ int WDT_Setup_Game(bool resume)
     if (VideoModeWidth > 640) {
 #line 385
         WideWstring text(StringTable::LoadString("WOL:WDTResolutionQuery", NULL, __FILE__, __LINE__));
-        if (Message_Box(text.get(), 4, WOL_Wait_Callback, true) != 6) {
+        if (ODMessageBox(text.get(), 4, WOL_Wait_Callback, true) != 6) {
             return 0;
         }
         if (!Test_Display_Mode_Dialog(640, 480)) {

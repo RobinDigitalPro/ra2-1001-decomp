@@ -74,7 +74,7 @@ void __fastcall Fill_Slots(void); // RA2: 0x005C8A10
 void __fastcall Init_Lobby_Entries(void); // RA2: 0x005C86E0
 void __fastcall Clear_Slot_Lists(void); // RA2: 0x005C8A70
 void __fastcall Reset_Slots(void); // RA2: 0x005C8A90
-void __fastcall Get_Slot_Names(wchar_t * list); // RA2: 0x005C8CF0, fills the slot names the host sends
+void __fastcall Build_Player_Text(wchar_t * list); // RA2: 0x005C8CF0, fills the slot names the host sends; level-2 1.001: 0x1c2b20, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Get_Slot_Names, twins5)
 bool __fastcall Lobby_Update_Dialog(HWND dialog, int count, bool flag1, bool flag2); // RA2: 0x005CBDB0
 void __fastcall Dialog_On_WM_PAINT(HWND dialog); // RA2: 0x005FEE70, before a dialog paints
 void __fastcall Dialog_On_WM_DRAWITEM(long item); // RA2: 0x005FE380
@@ -121,13 +121,12 @@ void __fastcall Send_Lobby_Options(bool force, bool now); // RA2: 0x005C3810, se
 void __fastcall Enable_Player_Combos(HWND dialog, bool value); // RA2: 0x005CD030, enables the first player's side and color boxes unless the player is the observer
 void __fastcall Fill_Options_Dialog(HWND dialog, int initial); // RA2: 0x005C3550
 bool __fastcall Is_Lobby_Name(Wstring const & name); // RA2: 0x005CD2F0, one of the seven fixed lobby entry names
-extern wchar_t const * LobbyEntryTexts[7]; // RA2: 0x00A72D0C, the names of the fixed lobby entries
 extern wchar_t const * OpenText, * ClosedText, * EasyAIText, * MediumAIText, * HardAIText, * WaitingText; // level-2 1.001: 0xa5a884..0xa5a898, defined in src/ra2/netshare.cpp (twins3)
 extern int LobbyObserverSlot; // RA2: 0x007E6D90, the slot of the observer, -1 at first
 Wstring __fastcall Wstring_FromWide(WideWstring const & text); // RA2: 0x00771450, keeps the 7 bit characters
 void __fastcall Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0, as msgbox.cpp
 LRESULT CALLBACK Options_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x005BF9B0
-bool __fastcall Is_All_Slots_Filled(void); // RA2: 0x005C9440
+bool __fastcall Is_Game_Full(void); // RA2: 0x005C9440; level-2 1.001: 0x1c2eb0, src/ra2/netshare.cpp (was the twin Is_All_Slots_Filled, twins5)
 bool __fastcall Is_Observer_Slot_Full(void); // RA2: 0x005C9490, no slot is left for an observer
 void __fastcall Fill_Observer_Combo(HWND dialog, int id); // RA2: 0x004D1640
 void __fastcall Fill_Random_Color_Combo(HWND dialog, int id); // RA2: 0x004D2250
@@ -147,13 +146,13 @@ void __fastcall Clear_Observer_Slots(HWND dialog); // RA2: 0x005CB560
 bool __fastcall Reset_AI_Slots(HWND dialog); // RA2: 0x005CACB0
 void __fastcall Change_Slot_Type(HWND dialog, int id, int data, int mode); // RA2: 0x005CBF20
 void __fastcall Seat_First_Player(int slot); // RA2: 0x005C8CD0
-void __fastcall Set_Player_Slot(int slot, NodeNameType * node); // RA2: 0x005C8CC0
+void __fastcall Set_Slot(int slot, NodeNameType * node); // RA2: 0x005C8CC0; level-2 1.001: 0x1c2af0, src/ra2/netshare.cpp (was the twin Set_Player_Slot, twins5)
 void __fastcall Set_Slot_Names(wchar_t const * list); // RA2: 0x005C8DD0
 bool __fastcall Is_Host(void); // RA2: 0x005C86A0
 void __fastcall Enable_Start_Button(void); // RA2: 0x005C9700
 bool __fastcall Is_Color_Used(int color); // RA2: 0x005C95D0; level-2 1.001: 0x5C2F10, claimed as Is_Color_Used (src/ra2/netshare.cpp); Is_Color_Taken is the different GDlgSupp function 0x4D18A0
 void __fastcall Release_Slot_By_Address(IPXAddressClass & address); // RA2: 0x005C91C0, the address is compared with IPXAddressClass::operator== (0x005235D0), which takes a non-const reference
-int __fastcall Assign_Slot(NodeNameType * node); // RA2: 0x005C9170
+int __fastcall Add_To_Open_Slot(NodeNameType * node); // RA2: 0x005C9170; level-2 1.001: 0x1c2cf0, src/ra2/netshare.cpp (was the twin Assign_Slot, twins5)
 bool __fastcall Net2DecodeGameopt(char const * options, char const * name); // RA2: 0x005C3FF0, returns true when the scenario changed (the executable ends with sete al on its same flag), TibSun's DecodePubGameopt returns bool too
 void __fastcall Handle_Start_Reminder(void); // RA2: 0x005C3C20, the host's start message reached the joiner
 void __fastcall Handle_Mode_Selection(void); // RA2: 0x005C34F0
@@ -200,7 +199,7 @@ void Send_Slot_Names(void) // RA2: 0x005BBD20; sends the lobby's slot names to e
 	memset(&packet, 0, sizeof(packet)); // RA2: as above
 	packet.Command = NET_COMMAND_16; // RA2: as above
 	strcpy(packet.Name, Session.Handle);
-	Get_Slot_Names(packet.Slots.Names); // RA2: as above
+	Build_Player_Text(packet.Slots.Names); // RA2: as above
 	int count = Session.Players.Count(); // RA2: as above
 	for (int i = 1; i < count; i++) { // RA2: as above
 		Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[i]->Address); // RA2: as above
@@ -1129,7 +1128,7 @@ bool Net_Join_Dialog(void) // RA2: as above
 						memset(&packet, 0, sizeof(packet)); // RA2: as above
 						packet.Command = NET_COMMAND_16; // RA2: as above
 						strcpy(packet.Name, Session.Handle);
-						Get_Slot_Names(packet.Slots.Names); // RA2: as above
+						Build_Player_Text(packet.Slots.Names); // RA2: as above
 						int players = Session.Players.Count(); // RA2: as above
 						for (i = 1; i < players; i++) { // RA2: as above
 							Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[i]->Address); // RA2: as above
@@ -1783,7 +1782,7 @@ void Get_Join_Responses(void) // RA2: as above
 				who->Set_Country(Session.GPacket.PlayerInfo.House); // RA2: as above
 				who->Set_Color(Session.GPacket.PlayerInfo.Color); // RA2: as above
 				Session.Players.Add(who); // level-2 1.001: no observer flag
-				Set_Player_Slot(Session.GPacket.PlayerInfo.unknown_24, who); // RA2: as above
+				Set_Slot(Session.GPacket.PlayerInfo.unknown_24, who); // RA2: as above
 				for (i = 1; i < Session.Chat.Count(); i++) {
 					if (Session.Chat[i]->Address == Session.GAddress) { // RA2: as above
 						delete Session.Chat[i];
@@ -2113,7 +2112,7 @@ void Get_Join_Responses(void) // RA2: as above
 				continue;
 			}
 			if (!resend) {
-				if (Is_All_Slots_Filled()) { // level-2 1.001: no observer joins
+				if (Is_Game_Full()) { // level-2 1.001: no observer joins
 					memset(&packet, 0, sizeof(packet)); // RA2: as above
 					packet.Command = NET_REJECT_JOIN;
 					packet.Reject.Why = REJECT_GAME_FULL; // RA2: as above
@@ -2181,7 +2180,7 @@ void Get_Join_Responses(void) // RA2: as above
 				}
 				who->Set_Color(color); // level-2 1.001: no observer seat
 				Session.Players.Add(who);
-				int slot = Assign_Slot(who); // RA2: as above
+				int slot = Add_To_Open_Slot(who); // RA2: as above
 				Enable_Start_Button(); // RA2: as above
 				memset(&packet, 0, sizeof(packet)); // RA2: as above
 				packet.Command = NET_CONFIRM_JOIN;
@@ -2203,7 +2202,7 @@ void Get_Join_Responses(void) // RA2: as above
 				memset(&slots, 0, sizeof(slots)); // RA2: as above
 				slots.Command = NET_COMMAND_16; // RA2: as above
 				strcpy(slots.Name, Session.Handle); // RA2: as above
-				Get_Slot_Names(slots.Slots.Names); // RA2: as above
+				Build_Player_Text(slots.Slots.Names); // RA2: as above
 				int count = Session.Players.Count(); // RA2: as above
 				for (i = 1; i < count; i++) { // RA2: as above
 					Ipx.Send_Global_Message(&slots, sizeof(slots), 1, &Session.Players[i]->Address); // RA2: as above

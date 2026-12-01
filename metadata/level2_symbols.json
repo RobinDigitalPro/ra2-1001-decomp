@@ -3562,12 +3562,6 @@
   "note": "",
   "source": "WorldDom.claims.json"
  },
- "?Message_Box@@YIHPBGHP6I_NXZ_N@Z": {
-  "address": "0x5bdd70",
-  "evidence": "function_start",
-  "note": "",
-  "source": "WorldDom.claims.json"
- },
  "?WDTPlayingSoviet@@3HA": {
   "address": "0xa256ec",
   "evidence": "data",
@@ -5011,12 +5005,6 @@
   "note": "string literal",
   "source": "ModemGst.claims.json"
  },
- "?Add_Chat_Text@@YIXHPBGPAUHWND__@@@Z": {
-  "address": "0x5bd930",
-  "evidence": "function_start",
-  "note": "adds a coloured line to the chat list (name provisional)",
-  "source": "ModemGst.claims.json"
- },
  "??_C@_1BA@DLOG@?$AA?$CF?$AAs?$AA?5?$AA?$FL?$AA?$CF?$AAs?$AA?$FN?$AA?$AA@": {
   "address": "0x7ccb78",
   "evidence": "data",
@@ -5709,18 +5697,6 @@
  },
  "?Set_Side_Choice@SessionClass@@QAEXH_N@Z": {
   "address": "0x668ca0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?Show_Game_Mode_Name@@YIXPAUHWND__@@PAVMultiplayerGameMode@@@Z": {
-  "address": "0x5bdf90",
-  "evidence": "function_start",
-  "note": "",
-  "source": "Skirmish.claims.json"
- },
- "?Show_Scenario_Name@@YIXPAUHWND__@@@Z": {
-  "address": "0x5bdff0",
   "evidence": "function_start",
   "note": "",
   "source": "Skirmish.claims.json"
@@ -7614,12 +7590,6 @@
   "address": "0x5a4070",
   "evidence": "function_start",
   "note": "same function as ?Delete_All@@YIXAAV?$DynamicVectorClass@PAUNodeNameType@@@@@Z (MPLayer.CPP); this TU types Session.Players as MPPlayerNode*, integrator must unify",
-  "source": "netdlg2.claims.json"
- },
- "?Lobby_Add_Message@@YAXHPBGZZ": {
-  "address": "0x5bd810",
-  "evidence": "function_start",
-  "note": "cdecl varargs (color, format, ...) in netshare.cpp; name provisional",
   "source": "netdlg2.claims.json"
  },
  "?Net_Func_5C25A0@@YIXXZ": {
@@ -12828,11 +12798,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?_SetMessageString@@YIXPAUHWND__@@PBGHH@Z": {
-  "address": "0x5bdab0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?Show_Dialog@@YIXPAUHWND__@@H@Z": {
   "address": "0x5f74a0",
   "evidence": "function_start",
@@ -17420,12 +17385,6 @@
   "note": "Save_Game calls info.Set_Version(1) at 0x64c5e8; savever.cpp now defines this method as SavegameInformation::Set_Version (claimed at 0x250340), while savever.h still declares it in SaveVersionInfo",
   "source": "m85fix_saveload2.claims.json"
  },
- "?Slot_Country@@YIHH@Z": {
-  "address": "0x5c3c90",
-  "evidence": "function_start",
-  "note": "src/ra2 claims it as Slot_Side",
-  "source": "m85fix_netshare.claims.json"
- },
  "?Player_Side_Combo_ID@@YIHH@Z": {
   "address": "0x4d0d70",
   "evidence": "function_start",
@@ -17456,28 +17415,10 @@
   "note": "",
   "source": "m85fix_netshare.claims.json"
  },
- "?Is_Slot_Accepted@@YIHH@Z": {
-  "address": "0x5c3c50",
-  "evidence": "function_start",
-  "note": "src/ra2 Is_Slot_Ready",
-  "source": "m85fix_netshare.claims.json"
- },
- "?Get_Slot_Names@@YIXPAG@Z": {
-  "address": "0x5c2b20",
-  "evidence": "function_start",
-  "note": "src/ra2 Build_Player_Text",
-  "source": "m85fix_netshare.claims.json"
- },
  "?Find_First_Player_Slot@@YIHXZ": {
   "address": "0x5c2aa0",
   "evidence": "function_start",
   "note": "src/ra2 Find_Host_Slot",
-  "source": "m85fix_netshare.claims.json"
- },
- "?LobbyEntries@@3PAPAUNodeNameType@@A": {
-  "address": "0xa5a89c",
-  "evidence": "data",
-  "note": "1.001 has six fixed entries (0xa5a89c..0xa5a8b0); 0xa5a8b4 is the next global",
   "source": "m85fix_netshare.claims.json"
  },
  "?LobbyHostImage@@3PBDB": {
@@ -18851,12 +18792,6 @@
   "note": "referenced by Debug_Window_Proc",
   "source": "g9_motlib.claims.json"
  },
- "?AudioEventTypeCount@@3HA": {
-  "address": "0xab83c0",
-  "evidence": "data",
-  "note": "referenced by Debug_Window_Proc",
-  "source": "g9_motlib.claims.json"
- },
  "?Audio_Play_Test_Event@@YIXHHH@Z": {
   "address": "0x70a480",
   "evidence": "function_start",
@@ -19389,34 +19324,16 @@
   "note": "unclaimed m85 netshare.cpp function (see w27_m85_netshare open list)",
   "source": "w29_netdlg2.claims.json"
  },
- "?Set_Player_Slot@@YIXHPAUNodeNameType@@@Z": {
-  "address": "0x5c2af0",
-  "evidence": "function_start",
-  "note": "src/ra2/netshare.cpp claims it as Set_Slot",
-  "source": "w29_netdlg2.claims.json"
- },
  "?Set_Slot_Names@@YIXPBG@Z": {
   "address": "0x5c2bf0",
   "evidence": "function_start",
   "note": "src/ra2/netshare.cpp claims it as Parse_Player_Text",
   "source": "w29_netdlg2.claims.json"
  },
- "?Assign_Slot@@YIHPAUNodeNameType@@@Z": {
-  "address": "0x5c2cf0",
-  "evidence": "function_start",
-  "note": "src/ra2/netshare.cpp claims it as Add_To_Open_Slot",
-  "source": "w29_netdlg2.claims.json"
- },
  "?Release_Slot_By_Address@@YIXAAVIPXAddressClass@@@Z": {
   "address": "0x5c2d20",
   "evidence": "function_start",
   "note": "src/ra2/netshare.cpp claims it as Remove_From_Slot",
-  "source": "w29_netdlg2.claims.json"
- },
- "?Is_All_Slots_Filled@@YI_NXZ": {
-  "address": "0x5c2eb0",
-  "evidence": "function_start",
-  "note": "src/ra2/netshare.cpp claims it as Is_Game_Full",
   "source": "w29_netdlg2.claims.json"
  },
  "?Enable_Start_Button@@YIXXZ": {
@@ -19435,12 +19352,6 @@
   "address": "0x662830",
   "evidence": "function_start",
   "note": "symmap has ?Send_Remote_File@@YIXPBDHHH@Z at the same address",
-  "source": "w29_netdlg2.claims.json"
- },
- "?LobbyEntryTexts@@3PAPBGA": {
-  "address": "0xa5a884",
-  "evidence": "data",
-  "note": "symmap _OpenText at the same address; 1.001 compares Session.Handle against entries 0..5",
   "source": "w29_netdlg2.claims.json"
  },
  "??0EventClass@@QAE@HEW4RTTIType@@HH@Z": {
@@ -24835,5 +24746,11 @@
   "address": "0x5b4d20",
   "evidence": "function_start",
   "note": "twins3 2026-12-01: claimed 0x1b4d20, now in src/ra2/Multiplayer.cpp (free function; Init_Game_Modes calls it)"
+ },
+ "?Voxs@@3V?$DynamicVectorClass@PAVVoxClass@@@@A": {
+  "address": "0xab83b0",
+  "evidence": "data",
+  "note": "the EVA voice list (m85 vox.cpp, object-defined 24 bytes); read by mono.cpp Debug_Window_Proc as Voxs.Count() (+0x10 = 0xab83c0, was the field twin AudioEventTypeCount; twins5)",
+  "source": "twins5"
  }
 }
