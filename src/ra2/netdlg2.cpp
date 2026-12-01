@@ -506,7 +506,7 @@ public:
 };
 extern ScenarioClass * Scen;                    // 0xa255c0
 
-bool Is_Scenario_Available(char const * filename, int crc, char const * name, bool random, int unknown);  // 0x663180 (provisional)
+bool Find_Local_Scenario(char * filename, unsigned length, char * digest, bool official, bool checkcd);  // 0x663180; level-2 1.001: 0x263180 Find_Local_Scenario, defined and claimed in src/ra2/SendFile.CPP; the claimed callers push (digest, official byte, check-CD flag) (twins7) (was the provisional Find_Local_Scenario(char const *, int, char const *, bool, int), a link alias)
 bool Get_File_From_Host(char * filename, int flag, bool unknown);           // 0x661e50 (name from a debug string)
 void Fill_Options_Dialog(HWND dialog, int value);   // 0x5be090 (meaning unknown)
 
@@ -850,7 +850,7 @@ bool Guest_Start_Game(int load_game)   // level-2 1.001: the claimed caller (m85
 {
     Ipx.Set_Timing(Ipx.Global_Response_Time() + 2 > 30 ? Ipx.Global_Response_Time() + 2 : 30, -1, 1000, true);
 
-    if (Is_Scenario_Available(Session.ScenarioFile, Session.Field87C, Session.Field85A, Session.Flag880, 1) == true) {
+    if (Find_Local_Scenario(Session.ScenarioFile, Session.Field87C, Session.Field85A, Session.Flag880, 1) == true) {
         DebugString("Found local scenario, file name is %d\n", Session.ScenarioFile);
         GlobalPacketType packet;
         memset(&packet, 0, sizeof(packet));

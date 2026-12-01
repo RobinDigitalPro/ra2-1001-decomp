@@ -58272,7 +58272,7 @@
  {
   "rva": "0x1c2da0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Is_Real_Player@@YIHPAUNodeNameType@@@Z",
+  "symbol": "?Is_Real_Player@@YI_NPAUNodeNameType@@@Z",
   "name": "Is_Real_Player"
  },
  {
@@ -73831,7 +73831,7 @@
  {
   "rva": "0x263180",
   "tu": "src/ra2/SendFile.CPP",
-  "symbol": "?Find_Local_Scenario@@YI_NPADI00_N@Z",
+  "symbol": "?Find_Local_Scenario@@YI_NPADI0_N1@Z",
   "name": "Find_Local_Scenario"
  },
  {
@@ -101732,7 +101732,7 @@
  {
   "rva": "0x32e5b0",
   "tu": "src/ra2/WOLPersonaInformation.cpp",
-  "symbol": "?Set_Ladder@PlayerProfile@@QAEXABULadder@WOL@@@Z",
+  "symbol": "?Set_Ladder@PlayerProfile@@QAEXABULadder@@@Z",
   "name": "PlayerProfile::Set_Ladder"
  },
  {

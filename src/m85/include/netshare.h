@@ -43,7 +43,7 @@ HWND GameoptWindow(void);
 
 void __fastcall Send_Lobby_Options(bool force, bool now = false); // RA2: 0x005C3810, named so by netdlg2.cpp
 bool __fastcall Net2DecodeGameopt(char const * options, char const * name); // RA2: 0x005C3FF0, replaces TibSun's DecodePubGameopt; named so by netdlg2.cpp; returns true when the scenario changed
-void __fastcall Send_Host_Option(char * options); // RA2: 0x005C3C60, named so by netdlg2.cpp
+void __fastcall Send_Public_Game_Options(char const * options); // RA2: 0x005C3C60, named Send_Host_Option by netdlg2.cpp; level-2 1.001: 0x1be7a0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Send_Host_Option(char *), twins7)
 void __fastcall Send_Player_Choice(char const * player, char const * options); // RA2: 0x005C3D90, named so by netdlg2.cpp
 void __fastcall Fill_Options_Dialog(HWND window, int initialize); // RA2: 0x005C3550, named so by netdlg2.cpp
 

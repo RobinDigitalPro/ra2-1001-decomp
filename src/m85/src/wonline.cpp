@@ -165,7 +165,7 @@ WideWstring operator+(wchar_t const * first, WideWstring const & second); // RA2
 int Count_AI_Slots(void); // RA2: 0x005C9400, the slots holding an easy, medium or hard computer player
 bool Is_Observer_Slot_Occupied(void); // RA2: 0x005C94B0, the observer slot holds a seated entry whose team is -1
 bool Is_Observer_Slot_Full(void); // RA2: 0x005C9490, defined in netdlg2.cpp
-bool Is_Real_Player_Entry(NodeNameType * entry); // RA2: 0x005C9320, the entry is a player (not open, closed, waiting or a computer player)
+bool Is_Real_Player(NodeNameType * entry); // RA2: 0x005C9320, the entry is a player (not open, closed, waiting or a computer player); level-2 1.001: 0x1c2da0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Is_Real_Player_Entry, twins7)
 Wstring Slot_Tag(NodeNameType * entry); // RA2: 0x005CD0E0, the lobby's name for an open, closed, waiting or computer player entry; level-2 1.001: 0x1c59d0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Lobby_Entry_Name, wonline2)
 void Load_Observer_Mode(void); // RA2: 0x005CD380, reads MultiPlayer ObserverMode from RA2.INI (the counterpart of Save_Observer_Mode)
 void Save_Observer_Mode(void); // RA2: 0x005CD3A0, defined in netdlg2.cpp
@@ -432,7 +432,7 @@ void Send_Player_List(void) // RA2: 0x0073C480, sends the names of the eight slo
 	for (int i = 0; i < 8; ++i) { // RA2: as above
 		NodeNameType * entry = Session.Slots[i]; // RA2: as above
 		Wstring name;
-		if (Is_Real_Player_Entry(entry)) { // RA2: as above
+		if (Is_Real_Player(entry)) { // RA2: as above
 			name = Wstring_Narrow(entry->Name); // RA2: as above
 		} else {
 			name = Slot_Tag(entry); // RA2: as above
@@ -2549,10 +2549,10 @@ bool Connect_To_Server(Server * server) // RA2: 0x007424C0, not in TibSun (its L
 	if (Online_Session_State == 3 || Online_Session_State == 4) { // RA2: as above
 		{
 			Wstring name(Server_Name_Without_Prefix(server)); // RA2: as above
-			profile->SetName(&name); // RA2: the server's name is kept in the profile
+			profile->Set_Server(name); // RA2: the server's name is kept in the profile
 		}
 		if (options.Is_Bit1_Clear()) { // RA2: as above
-			profile->Save(&g_NickName); // RA2: as above
+			profile->Save(g_NickName); // RA2: as above
 		}
 	}
 	strcpy(Session.Handle, g_NickName.get()); // RA2: as above
@@ -2602,7 +2602,7 @@ bool Connect_To_Server(Server * server) // RA2: 0x007424C0, not in TibSun (its L
 			if (profile.Get() != NULL && profile->Locale != locale) { // RA2: as above
 				if (profile->Locale == 0) { // RA2: the profile had none yet
 					profile->SetLocale(locale, 2); // RA2: as above
-					profile->Save(&g_NickName); // RA2: as above
+					profile->Save(g_NickName); // RA2: as above
 				}
 				int current = profile->Locale; // RA2: read once into a register (the executable uses esi)
 				g_pChat->RequestSetLocale((Locale)current); // RA2: virtual 0xB8
@@ -2618,7 +2618,7 @@ bool Connect_To_Server(Server * server) // RA2: 0x007424C0, not in TibSun (its L
 		chosen = Ask_Locale(); // RA2: as above
 		if (profile.Get() != NULL) { // RA2: as above
 			profile->SetLocale(chosen, 3); // RA2: as above
-			profile->Save(&g_NickName); // RA2: as above
+			profile->Save(g_NickName); // RA2: as above
 		}
 	}
 	if (chosen != 0) { // RA2: as above
@@ -3227,7 +3227,7 @@ void Update_Channel_Player_Limit(void) // RA2: 0x00749F20, not in TibSun: tells 
 		NodeNameType * entry = Session.Slots[i]; // RA2: as above
 		if (entry == OpenNode) { // RA2: as above
 			++open_slots; // RA2: as above
-		} else if (Is_Real_Player_Entry(entry)) { // RA2: as above
+		} else if (Is_Real_Player(entry)) { // RA2: as above
 			++fixed_slots; // RA2: as above
 		} else if (Is_AI_Entry(entry)) { // RA2: as above
 			++player_slots; // RA2: as above
@@ -3433,7 +3433,7 @@ void __fastcall User_List_To_Session_Players(User * user) // RA2: 0x0074D7D0, no
 	for (int i = 0; i < g_UserList.length(); i++) { // RA2: as above
 		g_UserList.get(entry, i); // RA2: as above
 		NodeNameType * player = Find_Node(Narrow_To_Wide((char const *)entry.name)); // RA2: as above
-		if (player && Is_Real_Player_Entry(player)) { // RA2: as above
+		if (player && Is_Real_Player(player)) { // RA2: as above
 			player->Player.SquadID = entry.squadID; // RA2: as above
 		}
 		if (stricmp((char const *)entry.name, g_NickName.get())) { // RA2: the others
@@ -3665,7 +3665,7 @@ int __fastcall Build_Connection_Pairs(int (* pairs)[2]) // RA2: 0x0074E070, not 
 	int i = 0; // RA2: as above
 	int * out = order; // RA2: as above
 	for (; i < 8; i++) { // RA2: the slots that hold real players
-		if (Is_Real_Player_Entry(Session.Slots[i])) { // RA2: as above
+		if (Is_Real_Player(Session.Slots[i])) { // RA2: as above
 			*out++ = i;
 		}
 	}
@@ -6755,8 +6755,8 @@ BOOL CALLBACK Wonline_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 				Get_Control_Text((HWND)lparam, text);
 				rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName);
 				if (profile.Get()) {
-					profile->SetName(&text);
-					profile->Save(&g_NickName);
+					profile->Set_Server(text);
+					profile->Save(g_NickName);
 				}
 				return(FALSE);
 			}
@@ -6773,7 +6773,7 @@ BOOL CALLBACK Wonline_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 				rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName);
 				if (profile.Get()) {
 					profile->SetLocale(locale, 3);
-					profile->Save(&g_NickName);
+					profile->Save(g_NickName);
 				}
 				return(FALSE);
 			}
@@ -6790,7 +6790,7 @@ BOOL CALLBACK Wonline_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 				rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName);
 				if (profile.Get()) {
 					profile->SetCountry(country);
-					profile->Save(&g_NickName);
+					profile->Save(g_NickName);
 				}
 				return(FALSE);
 			}
@@ -6807,7 +6807,7 @@ BOOL CALLBACK Wonline_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 				rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName);
 				if (profile.Get()) {
 					profile->SetColor(color);
-					profile->Save(&g_NickName);
+					profile->Save(g_NickName);
 				}
 				return(FALSE);
 			}
@@ -6851,7 +6851,7 @@ BOOL CALLBACK Wonline_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 					}
 					SendMessage(combo, CB_SETCURSEL, -1, 0);
 				}
-				WOL_Unknown_Stats_Text(window, true);
+				PlayerProfile::Clear_Dialog(window, true);
 				InvalidateRect(combo, NULL, FALSE);
 				EnableWindow(GetDlgItem(window, 0x6EB), FALSE);
 				SendMessage(combo, CB_SETCURSEL, 0, 0);
@@ -6959,7 +6959,7 @@ LRESULT CALLBACK Wonline_Account_Dialog_Proc(HWND window, UINT message, WPARAM w
 			if (WS_Find_Dialog(0x11D) && g_PlayerProfile.Get()) {
 				Wstring text;
 				Get_Control_Text(GetDlgItem(window, 0x629), text);
-				g_PlayerProfile.Get()->SetName(&text);
+				g_PlayerProfile.Get()->Set_Server(text);
 				return(FALSE);
 			}
 			break;
@@ -9250,8 +9250,8 @@ STDMETHODIMP CNetUtilEventSink::OnLadderList(HRESULT res, Ladder *list, int tota
 		if (my_name == ladder_name) {
 			rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName);
 			if (profile.Get()) {
-				profile->UpdateStats(temp);
-				profile->Save(&ladder_name);
+				profile->Set_Ladder(*temp);
+				profile->Save(ladder_name);
 			}
 		}
 
@@ -10146,7 +10146,7 @@ STDMETHODIMP CChatEventSink::OnUserLocale(HRESULT res, User *users) // level-2 1
 			}
 			profile->SetLocale(users->locale, 2);
 			if (options.Is_Bit1_Clear()) {
-				profile->Save(&g_NickName);
+				profile->Save(g_NickName);
 			}
 			DebugString("OnUserLocale callback - Locale is %d\n", users->locale);
 			found = true;

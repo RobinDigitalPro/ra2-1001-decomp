@@ -1651,14 +1651,14 @@ static char * SlotTags[6] = {
 };
 
 // 0x5c2da0
-int Is_Real_Player(NodeNameType * node)
+bool Is_Real_Player(NodeNameType * node)   // level-2 1.001: bool, as the claimed wonline.cpp callers test al (twins7)
 {
-    if (node == NULL || node == OpenNode || node == ClosedNode || node == WaitingNode
-        || node == EasyAINode || node == MediumAINode || node == HardAINode) {
-        return 0;
-    }
-    return 1;
+    // one bool expression: VC6 gives it the same eax code as the former int `return 0; ... return 1;` form (twins6 LESSONS 3)
+    return node != NULL
+        && node != OpenNode && node != ClosedNode && node != WaitingNode
+        && node != EasyAINode && node != MediumAINode && node != HardAINode;
 }
+
 
 Wstring Slot_Tag(NodeNameType * node);
 NodeNameType * Slot_Tag_Node(WideWstring const & tag);

@@ -217,56 +217,12 @@ static inline void Profile_Put_String(INIClass & ini, Wstring const & section, c
 /// <summary>
 /// Writes the profile into wolinfo.ini when it changed: under the given persona name in lower case, or under _Default_ without a name. A named profile is only written when the options allow it.
 /// </summary>
-void PlayerProfile::Save(Wstring const * name) // RA2: 0x007395D0
-{
-	WOLOptionsClass options; // RA2: the registry options are read first, whether or not anything is saved
-	options.Load(); // RA2: as above; the constructor only clears the two members
-	if (IsDirty) { // RA2: only a changed profile is written
-		Wstring section(*name); // RA2: as above
-		if (!name->length()) { // RA2: as above
-			section = DefaultProfileSection; // RA2: as above
-		} else {
-			section.toLower(); // RA2: as above
-			if (!options.Is_Bit1_Clear()) { // RA2: a persona's section is only written when bit 1 of the options is clear
-				return; // RA2: as above
-			}
-		}
-		CDFileClass file("wolinfo.ini"); // RA2: as above
-		if (!file.Is_Available()) { // RA2: as above
-			file.Create(); // RA2: as above
-			file.Close(); // RA2: as above
-			file.Open("wolinfo.ini", 1); // RA2: as above
-		}
-		if (file.Is_Available()) { // RA2: as above
-			INIClass ini; // RA2: as above
-			ini.Load(file, false); // RA2: as above
-			Profile_Put_String(ini, section, "Server", Name); // RA2: through the helper
-			{ Wstring k("Locale"); ini.Put_Int(section, k, Locale, 0); } // RA2: as above
-			{ Wstring k("LocaleVerified"); ini.Put_Bool(section, k, IsLocaleVerified); } // RA2: as above
-			{ Wstring k("Country"); ini.Put_Int(section, k, Country, 0); } // RA2: as above
-			{ Wstring k("Color"); ini.Put_Int(section, k, Color, 0); } // RA2: as above
-			{ Wstring k("Rank"); ini.Put_Int(section, k, Rank, 0); } // RA2: as above
-			{ Wstring k("Points"); ini.Put_Int(section, k, Points, 0); } // RA2: as above
-			{ Wstring k("Wins"); ini.Put_Int(section, k, Wins, 0); } // RA2: as above
-			{ Wstring k("Losses"); ini.Put_Int(section, k, Losses, 0); } // RA2: as above
-			{ Wstring k("Disconnects"); ini.Put_Int(section, k, Disconnects, 0); } // RA2: as above
-			ini.Save(file); // RA2: as above
-			file.Close(); // RA2: as above
-			IsDirty = false; // RA2: as above
-		}
-	}
-}
+// level-2 1.001: Save(Wstring const *) (0x007395D0) was the 1.006 twin of ?Save@PlayerProfile@@QAEXABVWstring@@@Z (0x32e190), defined and claimed in src/ra2/WOLPersonaInformation.cpp; the callers call the claim (twins7)
 
 /// <summary>
 /// Sets the name the server knows the persona by.
 /// </summary>
-void PlayerProfile::SetName(Wstring const * name) // RA2: 0x00739920
-{
-	if (!(*name == Name)) { // RA2: as above
-		Name = *name; // RA2: as above
-		IsDirty = true; // RA2: as above
-	}
-}
+// level-2 1.001: SetName(Wstring const *) (0x00739920) was the 1.006 twin of ?Set_Server@PlayerProfile@@QAEXABVWstring@@@Z (0x32e4e0), defined and claimed in src/ra2/WOLPersonaInformation.cpp; the callers call the claim (twins7)
 
 /// <summary>
 /// Sets the locale when the new one is allowed to replace the old: the same locale only upgrades the verified flag (state 2), another one must not have a lower status than the one held, and 0 is never taken.
@@ -322,55 +278,12 @@ void PlayerProfile::SetName(Wstring const * name) // RA2: 0x00739920
 /// <summary>
 /// Takes rank, points, wins, losses and disconnects over from a ladder record.
 /// </summary>
-void PlayerProfile::UpdateStats(Ladder const * record) // RA2: 0x007399F0
-{
-	if (record->rung != Rank) { // RA2: the rank is the ladder's rung (+0x1C of the record)
-		Rank = record->rung; // RA2: as above
-		IsDirty = true; // RA2: as above
-	}
-	if (record->points != Points) { // RA2: as above
-		Points = record->points; // RA2: as above
-		IsDirty = true; // RA2: as above
-	}
-	if (record->wins != Wins) { // RA2: as above
-		Wins = record->wins; // RA2: as above
-		IsDirty = true; // RA2: as above
-	}
-	if (record->losses != Losses) { // RA2: as above
-		Losses = record->losses; // RA2: as above
-		IsDirty = true; // RA2: as above
-	}
-	if (record->disconnects != Disconnects) { // RA2: as above
-		Disconnects = record->disconnects; // RA2: as above
-		IsDirty = true; // RA2: as above
-	}
-}
+// level-2 1.001: UpdateStats(Ladder const *) (0x007399F0) was the 1.006 twin of ?Set_Ladder@PlayerProfile@@QAEXABULadder@@@Z (0x32e5b0), defined and claimed in src/ra2/WOLPersonaInformation.cpp; the callers call the claim (twins7)
 
 /// <summary>
 /// Puts the "unknown" text into the statistics of the profile dialog (title, wins, losses, disconnects, rank and points) and, when asked, empties the nickname list.
 /// </summary>
-void __fastcall WOL_Unknown_Stats_Text(HWND dialog, bool clearNames) // RA2: 0x00739A50
-{
-	HWND item; // RA2: as above
-	if (clearNames) { // RA2: as above
-		item = GetDlgItem(dialog, PERSONA_NICKNAMES); // RA2: as above
-		SendMessageA(item, PM_SET_TEXT, 0, (LPARAM)""); // RA2: as above
-		InvalidateRect(item, NULL, FALSE); // RA2: as above
-	}
-	item = GetDlgItem(dialog, PERSONA_TITLE); // RA2: as above
-	SendMessageA(item, PM_SET_TEXT_WIDE, 0, (LPARAM)L""); // RA2: as above
-	WideWstring unknown(StringTable::LoadString("GUI:UnknownStats", NULL, "C:\\RA2\\WOLPersonaInformation.cpp", 639)); // RA2: as above
-	item = GetDlgItem(dialog, PERSONA_WINS); // RA2: as above
-	SendMessageA(item, PM_SET_TEXT_WIDE, 0, (LPARAM)unknown.text()); // RA2: as above
-	item = GetDlgItem(dialog, PERSONA_LOSSES); // RA2: as above
-	SendMessageA(item, PM_SET_TEXT_WIDE, 0, (LPARAM)unknown.text()); // RA2: as above
-	item = GetDlgItem(dialog, PERSONA_DISCONNECTS); // RA2: as above
-	SendMessageA(item, PM_SET_TEXT_WIDE, 0, (LPARAM)unknown.text()); // RA2: as above
-	item = GetDlgItem(dialog, PERSONA_RANK); // RA2: as above
-	SendMessageA(item, PM_SET_TEXT_WIDE, 0, (LPARAM)unknown.text()); // RA2: as above
-	item = GetDlgItem(dialog, PERSONA_POINTS); // RA2: as above
-	SendMessageA(item, PM_SET_TEXT_WIDE, 0, (LPARAM)unknown.text()); // RA2: as above
-}
+// level-2 1.001: WOL_Unknown_Stats_Text (0x00739A50) was the 1.006 twin of ?Clear_Dialog@PlayerProfile@@SIXPAUHWND__@@_N@Z (0x32e610), defined and claimed in src/ra2/WOLPersonaInformation.cpp; the callers call the claim (twins7)
 
 static inline void Profile_Set_Text(HWND dialog, int id, WideWstring const & text) // RA2: the statistics are set through a helper (as in the YR decompilation, which matches the temporaries of the conditional expressions of its caller)
 {

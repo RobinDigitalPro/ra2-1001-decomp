@@ -20,12 +20,13 @@ class PlayerProfile : public ReferenceCounted
 		virtual ~PlayerProfile(void); // RA2: 0x007395B0, the scalar deleting destructor is at 0x0073A090
 		static rc_ptr<PlayerProfile> Load_Default(void); // RA2: 0x00738670, the profile of no persona (the _Default_ section of wolinfo.ini)
 		static rc_ptr<PlayerProfile> Load(Wstring const & name); // RA2: 0x00738880, the profile of a persona (its section of wolinfo.ini)
-		void SetName(Wstring const * name); // RA2: 0x00739920
+		static void Clear_Dialog(HWND dialog, bool clear_name); // RA2: 0x00739A50, writes the "unknown" text into the statistics controls of the profile dialog (and empties the name list when asked); level-2 1.001: 0x32e610, defined and claimed in src/ra2/WOLPersonaInformation.cpp (was the 1.006 free function WOL_Unknown_Stats_Text, twins7)
+		void Set_Server(Wstring const & server); // RA2: 0x00739920; level-2 1.001: 0x32e4e0, defined and claimed in src/ra2/WOLPersonaInformation.cpp (was the 1.006 twin SetName(Wstring const *), twins7)
 		void SetLocale(int locale, int state); // RA2: 0x00739950
 		void SetCountry(int country); // RA2: 0x007399B0
 		void SetColor(int color); // RA2: 0x007399D0, renamed from the YR decompilation's SetField20: the member is the color
-		void UpdateStats(Ladder const * record); // RA2: 0x007399F0
-		void Save(Wstring const * name); // RA2: 0x007395D0
+		void Set_Ladder(Ladder const & ladder); // RA2: 0x007399F0; level-2 1.001: 0x32e5b0, defined and claimed in src/ra2/WOLPersonaInformation.cpp (was the 1.006 twin UpdateStats(Ladder const *), twins7)
+		void Save(Wstring const & name); // RA2: 0x007395D0; level-2 1.001: 0x32e190, defined and claimed in src/ra2/WOLPersonaInformation.cpp (was the 1.006 twin Save(Wstring const *), twins7)
 		void PopulateDialog(HWND window, Wstring const * name, bool update); // RA2: 0x00739B70, fills the profile dialog's controls from the profile
 
 		bool IsDirty; // RA2: +0x08, set by every change; Save writes only then and clears it
@@ -42,7 +43,7 @@ class PlayerProfile : public ReferenceCounted
 		int Disconnects; // RA2: +0x34
 };
 
-void __fastcall WOL_Unknown_Stats_Text(HWND dialog, bool clearNames); // RA2: 0x00739A50, writes the "unknown" text into the statistics controls of the profile dialog (and empties the name list when asked)
+// level-2 1.001: WOL_Unknown_Stats_Text (0x00739A50) is the static PlayerProfile::Clear_Dialog above (twins7)
 bool __fastcall WOL_Get_Auto_Login(void); // RA2: 0x00738CB0, the AutoLogin setting of the [Ask] section of wolinfo.ini (true when the file is there and says nothing)
 void __fastcall WOL_Set_Auto_Login(bool value); // RA2: 0x00738DA0
 bool __fastcall WOL_Get_Add_Match_Buddies(void); // RA2: 0x00738EB0, the AddMatchBuddies setting of the [Ask] section

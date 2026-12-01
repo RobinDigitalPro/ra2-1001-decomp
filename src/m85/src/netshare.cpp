@@ -88,7 +88,7 @@ extern int WolOptionsLocked; // RA2: 0x00B2AC40, the Internet game options are n
 extern NodeNameType * ObserverNode; // level-2 1.001: the 1.006 observer entry (1.006 ObserverNode, 0x00A72D44); 1.001 has no observer entry and no retail object for it (no "GUI:OpenObserver" string; twins5). Defined below
 extern NodeNameType * OpenNode, * ClosedNode, * EasyAINode, * MediumAINode, * HardAINode, * WaitingNode; // level-2 1.001: 0xa5a89c..0xa5a8b0, the six separate place holder nodes, defined in src/ra2/netshare.cpp (twins3)
 extern wchar_t const * OpenText, * ClosedText, * EasyAIText, * MediumAIText, * HardAIText, * WaitingText; // level-2 1.001: 0xa5a884..0xa5a898, as above
-bool __fastcall Is_Real_Player_Entry(NodeNameType * entry); // RA2: 0x005C9320, defined below
+inline bool __fastcall Is_Real_Player(NodeNameType * entry); // RA2: 0x005C9320, defined below; level-2 1.001: 0x1c2da0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Is_Real_Player_Entry, twins7); inline here: every use in this module is inlined (dedupe pattern)
 Wstring __fastcall Slot_Tag(NodeNameType * entry); // RA2: 0x005CD0E0, the lobby's name for a fixed entry; level-2 1.001: 0x1c59d0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Lobby_Entry_Name, wonline2)
 void __fastcall Fill_Observer_Combo(HWND dialog, int id); // RA2: 0x004D1640, as netdlg2.cpp
 void __fastcall Fill_Random_Color_Combo(HWND dialog, int id); // RA2: 0x004D2250
@@ -874,10 +874,10 @@ void __fastcall Send_Lobby_Options(bool force, bool now) // RA2: 0x005C3810, RA2
 
 			if (g_pChat != NULL) {
 				Encode_Game_Options(buffer);
-				Send_Host_Option(buffer); // RA2: as above
+				Send_Public_Game_Options(buffer); // RA2: as above
 			} else {
 				Net2EncodeGameopt(buffer);
-				Send_Host_Option(buffer); // RA2: as above
+				Send_Public_Game_Options(buffer); // RA2: as above
 			}
 		}
 	}
@@ -957,28 +957,7 @@ void __fastcall Handle_Reset_Ready(void) // RA2: 0x005C3C40, TibSun has no such 
 /// network layer, so the game options only have to be encoded once.
 /// </summary>
 /// <param name="options">The encoded option string to send.</param>
-void __fastcall Send_Host_Option(char * options) // RA2: 0x005C3C60, the options go out as a plain string and the player color is the preferred one; main names it Send_Host_Option (netdlg2.cpp)
-{
-	if (g_pChat != NULL) {
-		char buffer[0x400]; // RA2: as above
-		strncpy(buffer, options, 0x3ff); // RA2: as above
-		g_pChat->RequestPublicGameOptions((LPCSTR)buffer); // RA2: as above
-	} else {
-		GlobalPacketType packet;
-		memset(&packet, 0, sizeof(packet));
-		packet.Command = NET_PUB_GAMEOPT;
-		strcpy(packet.Name, Session.Handle);
-		strcpy(packet.Options.Buf, options);
-		packet.Options.Color = Session.PrefColor; // RA2: as above
-		packet.Options.NameCRC = Compute_Name_CRC(Session.GameName);
-		for (int i = 1; i < Session.Players.Count(); i++) {
-			NodeNameType * node = Session.Players[i]; // RA2: as above
-			DebugString("Sending public game options to %s\n", Wide_To_Narrow(node->Name)); // RA2: as above
-			Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &node->Address); // level-2 1.001: no port/packet ID (was RA2: as above)
-			Call_Back();
-		}
-	}
-}
+// level-2 1.001: Send_Public_Game_Options(char *) (0x005C3C60) was the 1.006 twin of ?Send_Public_Game_Options@@YIXPBD@Z (0x1be7a0), defined and claimed in src/ra2/netshare.cpp; the callers call the claim (twins7)
 
 
 
@@ -2500,7 +2479,7 @@ void __fastcall Release_Slot_By_Name(char const * name) // RA2: 0x005C9270, not 
 	}
 }
 
-bool __fastcall Is_Real_Player_Entry(NodeNameType * entry) // RA2: 0x005C9320, not in TibSun; the entry is a player: not open, closed, waiting, observer or a computer player; the value is a plain expression, the executable returns it in eax
+inline bool __fastcall Is_Real_Player(NodeNameType * entry) // RA2: 0x005C9320, not in TibSun; the entry is a player: not open, closed, waiting, observer or a computer player; the value is a plain expression, the executable returns it in eax; level-2 1.001: 0x1c2da0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Is_Real_Player_Entry, twins7)
 {
 	return(entry != NULL && entry != OpenNode && entry != ClosedNode && entry != WaitingNode && entry != EasyAINode && entry != MediumAINode && entry != HardAINode); // level-2 1.001: no observer entry
 }
@@ -2837,7 +2816,7 @@ void __fastcall Refresh_Slot_Images(HWND dialog) // RA2: 0x005C9EC0, not in TibS
 	for (int i = 0; i < 8; i++) { // RA2: as above
 		HWND control = GetDlgItem(dialog, Slot_Color_Control_Id(i)); // RA2: as above
 		Surface * image = NULL; // RA2: as above
-		if (Is_Real_Player_Entry(Session.Slots[i]) && Is_Host_Name(Session.Slots[i]->Name)) { // RA2: as above
+		if (Is_Real_Player(Session.Slots[i]) && Is_Host_Name(Session.Slots[i]->Name)) { // RA2: as above
 			image = SurfaceCache.GetSurface(LobbyHostImage, NULL); // RA2: as above
 		} else if (Is_AI_Entry(Session.Slots[i]) || Session.Slots[i]->Player.Status == 1) { // RA2: as above
 			image = SurfaceCache.GetSurface(LobbyAcceptImage, NULL); // RA2: as above
@@ -2867,7 +2846,7 @@ inline void Refresh_Slot_Image(HWND dialog, int slot) // RA2: not in TibSun; the
 {
 	HWND control = GetDlgItem(dialog, Slot_Color_Control_Id(slot)); // RA2: as above
 	Surface * image = NULL; // RA2: as above
-	if (Is_Real_Player_Entry(Session.Slots[slot]) && Is_Host_Name(Session.Slots[slot]->Name)) { // RA2: as above
+	if (Is_Real_Player(Session.Slots[slot]) && Is_Host_Name(Session.Slots[slot]->Name)) { // RA2: as above
 		image = SurfaceCache.GetSurface(LobbyHostImage, NULL); // RA2: as above
 	} else if (Is_Slot_Ready(slot) == 1) { // RA2: as above
 		image = SurfaceCache.GetSurface(LobbyAcceptImage, NULL); // RA2: as above
@@ -3036,7 +3015,7 @@ void __fastcall Refresh_Slot_Combos(HWND dialog) // RA2: 0x005CA6C0, not in TibS
 		}
 		WideWstring current(text); // RA2: as above
 		if (Is_Host()) { // RA2: as above
-			if (Is_Real_Player_Entry(entry)) { // RA2: as above
+			if (Is_Real_Player(entry)) { // RA2: as above
 				Add_Combo_Entry(combo, text, entry); // RA2: as above
 			}
 			if (!Is_Local_Name(text)) { // RA2: as above
@@ -3453,7 +3432,7 @@ void __fastcall Change_Scenario_Slots(HWND dialog, int previous, int scenario) /
 			WideWstring wide(name.get()); // RA2: as above
 			sprintf(text, "O%d%s", LobbyObserverSlot, Wstring_Narrow(wide).get()); // RA2: as above
 		}
-		Send_Host_Option(text); // RA2: as above
+		Send_Public_Game_Options(text); // RA2: as above
 	}
 	LobbySlotCount = players; // RA2: as above
 	LobbyExtraSlot = extra; // RA2: as above
@@ -3587,7 +3566,7 @@ void __fastcall Change_Slot_Type(HWND dialog, int id, int data, int mode) // RA2
 	}
 	Session.Slots[slot] = entry; // RA2: as above
 	if (mode == 1 || mode == 2) { // RA2: as above
-		if (!Is_Real_Player_Entry(entry) && Is_Real_Player_Entry(previous)) { // RA2: as above
+		if (!Is_Real_Player(entry) && Is_Real_Player(previous)) { // RA2: as above
 			if (g_pChat == NULL) { // RA2: as above
 				Reject_Join(previous); // RA2: as above
 			} else {
@@ -3615,14 +3594,14 @@ void __fastcall Change_Slot_Type(HWND dialog, int id, int data, int mode) // RA2
 	bool observer_now; // RA2: as above
 	if (entry == ObserverNode) { // RA2: as above
 		observer_now = true; // RA2: as above
-	} else if (!Is_Real_Player_Entry(entry)) { // RA2: as above
+	} else if (!Is_Real_Player(entry)) { // RA2: as above
 		observer_now = false; // RA2: as above
 	} else if (entry->Slot.SpectatorFlag == -1) { // RA2: as above
 		observer_now = true; // RA2: as above
 	} else {
 		observer_now = false; // RA2: as above
 	}
-	bool observer_before = previous == ObserverNode || (Is_Real_Player_Entry(previous) && previous->Slot.SpectatorFlag == -1); // RA2: as above
+	bool observer_before = previous == ObserverNode || (Is_Real_Player(previous) && previous->Slot.SpectatorFlag == -1); // RA2: as above
 	if (observer_now || observer_before) { // RA2: as above
 		if (observer_now) { // RA2: as above
 			int side = Player_Side_Combo_ID(slot); // RA2: as above
@@ -4411,12 +4390,12 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 			Flag_A5A8BE = false; // RA2: as above
 			EnableWindow(GetDlgItem(GameoptWindow(), IDC_ACCEPT), FALSE); // RA2: as above
 			InvalidateRect(GetDlgItem(GameoptWindow(), IDC_ACCEPT), 0, FALSE); // RA2: as above
-			Send_Host_Option("K0"); // RA2: as above
+			Send_Public_Game_Options("K0"); // RA2: as above
 		} else {
 			Flag_A5A8BE = true; // RA2: as above
 			EnableWindow(GetDlgItem(GameoptWindow(), IDC_ACCEPT), TRUE); // RA2: as above
 			InvalidateRect(GetDlgItem(GameoptWindow(), IDC_ACCEPT), 0, FALSE); // RA2: as above
-			Send_Host_Option("K1"); // level-2 1.001: no map transfer of an unofficial scenario
+			Send_Public_Game_Options("K1"); // level-2 1.001: no map transfer of an unofficial scenario
 		}
 		Update_Network_Dialog_Preview(GameoptWindow()); // RA2: as above
 	}
@@ -4551,7 +4530,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 			}
 			char buffer[64]; // RA2: as above
 			sprintf(buffer, "A0"); // RA2: as above
-			Send_Host_Option(buffer); // RA2: as above
+			Send_Public_Game_Options(buffer); // RA2: as above
 			if (Flag_A5A8BE) { // RA2: as above
 				EnableWindow(GetDlgItem(GameoptWindow(), IDC_ACCEPT), TRUE); // RA2: as above
 			} else {

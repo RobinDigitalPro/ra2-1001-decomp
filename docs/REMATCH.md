@@ -550,4 +550,20 @@ For the rework (information only):
   the address of `money`. The parameter is unused in the base, so behaviour is unchanged.
 - FreeForAll has no IsSkirmishAllowed override in 1.001 (retail slot 12 = base 0x5b3ec0). A later 1.006 back-port would
   re-add it.
+# twins7 REMATCH additions (2026-12-01)
+
+No STEERING, COUNT ANCHOR or kind-3 construct was added or changed. No bridge macro is left.
+
+Before the mpcoop1 rebase, m85 mpcoop.cpp still called `Send_Host_Option`, and a labelled temporary
+`#define Send_Host_Option Send_Public_Game_Options` in netshare.h had been gated. After mpcoop1's integration (P 13:09Z)
+mpcoop.cpp has no such call any more. The step was replayed without the macro, and the 17 netshare.h includers + the canaries
+stayed exact and whole-object SAME.
+
+## Notes (no action)
+- m85 netshare.cpp: `inline bool __fastcall Is_Real_Player(...)` is the dedupe copy of the claim in ra2 netshare.cpp (0x1c2da0).
+  Every m85 use is inlined (scripts/refs.py), so no out-of-line copy is emitted.
+- ra2 SendFile.CPP Find_Local_Scenario: the 4th parameter `official` is unread in 1.001, while the 5th `checkcd` drives the
+  CD request. The names follow the m85 / TibSun source. The callers push the official byte and the check-CD flag.
+- ra2 WOLPersonaInformation.cpp: the former `namespace WOL {` / `}` lines are comment lines, so that `__LINE__` (line 665)
+  stays unchanged.
 

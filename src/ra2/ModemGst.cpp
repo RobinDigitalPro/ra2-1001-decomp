@@ -37,7 +37,7 @@ void Update_Network_Dialog_Preview(HWND dialog);       // 0x5c15d0 (name as in M
 void Shutdown_Modem();                  // 0x5c70f0 (NullDlg.CPP)
 struct AudioController; class VocClass { public: static void * PlayGlobal(int voc, float volume, int panning, AudioController * controller = 0); };   // 0x708970 (m85 voc.h)
 bool Get_File_From_Host(char * filename, int flag, bool unknown);           // 0x661e50 (name from a debug string)
-bool Is_Scenario_Available(char const * filename, int crc, char const * name, bool random, int unknown);  // 0x663180 (provisional)
+bool Find_Local_Scenario(char * filename, unsigned length, char * digest, bool official, bool checkcd);  // 0x663180; level-2 1.001: 0x263180 Find_Local_Scenario, defined and claimed in src/ra2/SendFile.CPP; the claimed callers push (digest, official byte, check-CD flag) (twins7) (was the provisional Find_Local_Scenario(char const *, int, char const *, bool, int), a link alias)
 // 0x649690 / 0x6497d0 / 0x6497b0 / 0x6497c0: static members of RulesClass, declared with the class below (m85 rules.h)
 
 
@@ -1152,7 +1152,7 @@ bool ModemGuestDialogClass::Receive()
             case SERIAL_GO:
             case SERIAL_LOAD_GAME:
                 DebugString("Received go\n");
-                if (Is_Scenario_Available(Session.ScenarioFile, Session.ScenarioCRC, Session.ScenarioDesc, Session.IsRandomScenario, 1) == true) {
+                if (Find_Local_Scenario(Session.ScenarioFile, Session.ScenarioCRC, Session.ScenarioDesc, Session.IsRandomScenario, 1) == true) {
                     memset(&sendpacket, 0, sizeof(sendpacket));
                     sendpacket.Command = SERIAL_READY_TO_GO;
                     NullModem.Send_Message(&sendpacket, sizeof(sendpacket), 1);

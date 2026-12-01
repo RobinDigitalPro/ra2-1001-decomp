@@ -606,7 +606,7 @@ bool CoopCampaignClass::Send_Campaign_Options(CoopCampListClass & campaigns) // 
 	strcat(message, ","); // RA2: as above
 	strcat(message, Quoted_Printable_Encode(SecondName)); // RA2: as above
 	DebugString("@@@@ Sending campaign game option string: %s\n", message); // RA2: as above
-	Send_Host_Option(message); // RA2: sent to the partner with the game options
+	Send_Public_Game_Options(message); // RA2: sent to the partner with the game options
 	DebugString("@@@@ Sent\n"); // RA2: as above
 	return(true); // RA2: as above
 }

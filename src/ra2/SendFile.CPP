@@ -626,7 +626,7 @@ bool Receive_Remote_File(char * name, unsigned file_length, int commtype, bool s
 /***********************************************************************************************
  * Find_Local_Scenario -- looks for the scenario file in the local scenario list.              *
  *=============================================================================================*/
-bool Find_Local_Scenario(char * filename, unsigned length, char * digest, char * description, bool official)
+bool Find_Local_Scenario(char * filename, unsigned length, char * digest, bool official, bool checkcd)   // level-2 1.001: the claimed callers push the official byte (Session +0x880) 4th and the check-CD flag 5th; 1.001 does not read `official` (twins7; was (..., char * description, bool official))
 {
     if (stricmp(filename, "RandMap.Sed") == 0) {
         return false;
@@ -634,7 +634,7 @@ bool Find_Local_Scenario(char * filename, unsigned length, char * digest, char *
     for (int i = 0; i < Session.Scenarios.ActiveCount; i++) {
         if (strcmp(Session.Scenarios[i]->Filename, filename) == 0) {
             CCFileClass file(Session.Scenarios[i]->Filename);
-            if (!file.Is_Available() && official == true) {
+            if (!file.Is_Available() && checkcd == true) {
                 MultiMission * scenario = Session.Scenarios[i];
                 if (!scenario->Is_On_CD(CD::Get_Current_Disk(60))) {
                     CD::Set_Required_Disk(scenario->On_Which_CD());

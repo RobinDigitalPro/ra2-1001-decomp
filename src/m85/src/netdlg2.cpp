@@ -115,7 +115,7 @@ int __fastcall Control_Slot(int id); // RA2: 0x005C9800, the slot a control belo
 wchar_t const * __fastcall Entry_Type_Name(NodeNameType * entry); // RA2: 0x005C9870
 int __fastcall Combo_Selected_Data(HWND dialog, int id, int index); // RA2: 0x005C99D0
 void __fastcall Send_Player_Choice(char const * name, char const * text); // RA2: 0x005C3D90, sends "R<side>,<color>" to the host
-void __fastcall Send_Host_Option(char * text); // RA2: 0x005C3C60, sends an option command to the host
+void __fastcall Send_Public_Game_Options(char const * text); // RA2: 0x005C3C60, sends an option command to the host; level-2 1.001: 0x1be7a0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Send_Host_Option(char *), twins7)
 extern bool LobbyDialogFlag; // RA2: 0x00A72D52, cleared when the joiner's lobby dialog is set up
 void __fastcall Send_Lobby_Options(bool force, bool now); // RA2: 0x005C3810, sends the game options when one changed
 void __fastcall Enable_Host_Controls(HWND dialog, bool value); // RA2: 0x005CD030, enables the first player's side and color boxes unless the player is the observer; level-2 1.001: 0x1c5930, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Enable_Player_Combos, wonline2)

@@ -226,7 +226,7 @@ private:
     bool IsLoaded;
 };
 
-namespace WOL {
+// level-2 1.001: Ladder is global, the WOLAPI struct the claimed m85 wonline.cpp caller passes (twins7; was namespace WOL)
 // Ladder entry as delivered by WOLAPI; only the fields read here are named.
 struct Ladder {
     unsigned int SKU;
@@ -239,7 +239,7 @@ struct Ladder {
     unsigned int Rung;          // +1C
     unsigned int Disconnects;   // +20
 };
-}
+// (twins7: end of the former namespace WOL)
 
 // RTTI .?AVPlayerProfile@@ : ReferenceCounted, vtable 0x79a3e4, size 0x38.
 class PlayerProfile : public ReferenceCounted {
@@ -257,7 +257,7 @@ public:
     void SetLocale(int locale, int source);
     void SetCountry(int country);
     void SetColor(int color);
-    void Set_Ladder(WOL::Ladder const & ladder);
+    void Set_Ladder(Ladder const & ladder);
     void Update_Dialog(HWND dialog, Wstring const & name, bool full) const;
 
     bool IsChanged;             // +08
@@ -617,7 +617,7 @@ void PlayerProfile::SetColor(int color)
 }
 
 // 0x32e5b0
-void PlayerProfile::Set_Ladder(WOL::Ladder const & ladder)
+void PlayerProfile::Set_Ladder(Ladder const & ladder)
 {
     if (ladder.Rung != Rank) {
         Rank = ladder.Rung;

@@ -5089,12 +5089,6 @@
   "note": "string literal",
   "source": "ModemGst.claims.json"
  },
- "?Is_Scenario_Available@@YI_NPBDH0_NH@Z": {
-  "address": "0x663180",
-  "evidence": "function_start",
-  "note": "scenario availability check (provisional)",
-  "source": "ModemGst.claims.json"
- },
  "??_C@_0M@FDHG@RandMap?4Sed?$AA@": {
   "address": "0x7cc1c0",
   "evidence": "data",
@@ -10278,11 +10272,6 @@
  },
  "?Get_Color@NodeNameType@@QAEHXZ": {
   "address": "0x664e90",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Send_Host_Option@@YIXPAD@Z": {
-  "address": "0x5be7a0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -17491,11 +17480,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?Is_Real_Player_Entry@@YI_NPAUNodeNameType@@@Z": {
-  "address": "0x5c2da0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?g_pChat@@3PAUIChat@@A": {
   "address": "0xa5a874",
   "evidence": "data",
@@ -20061,18 +20045,6 @@
   "note": "Refresh_Lobby_List: low word of the OD_SETCELL wParam",
   "source": "w75_f.claims.json"
  },
- "?SetName@PlayerProfile@@QAEXPBVWstring@@@Z": {
-  "address": "0x72e4e0",
-  "evidence": "function_start",
-  "note": "playerprofile.h name; same address as src/ra2/WOLPersonaInformation.cpp ?Set_Server@PlayerProfile@@QAEXABVCharStringClass@@@Z (alias, different string class)",
-  "source": "w75_i.claims.json"
- },
- "?Save@PlayerProfile@@QAEXPBVWstring@@@Z": {
-  "address": "0x72e190",
-  "evidence": "function_start",
-  "note": "playerprofile.h name; alias of ?Save@PlayerProfile@@QAEXABVCharStringClass@@@Z (src/ra2/WOLPersonaInformation.cpp)",
-  "source": "w75_i.claims.json"
- },
  "?SetLocale@PlayerProfile@@QAEXHH@Z": {
   "address": "0x72e510",
   "evidence": "function_start",
@@ -20089,12 +20061,6 @@
   "address": "0x72e590",
   "evidence": "function_start",
   "note": "playerprofile.h name; alias of ?Set_Color@PlayerProfile@@QAEXH@Z",
-  "source": "w75_i.claims.json"
- },
- "?WOL_Unknown_Stats_Text@@YIXPAUHWND__@@_N@Z": {
-  "address": "0x72e610",
-  "evidence": "function_start",
-  "note": "playerprofile.h name (1.006 0x739A50); alias of ?Clear_Dialog@PlayerProfile@@SIXPAUHWND__@@_N@Z; called with (window, true) by the lobby dialog 0x6EB case",
   "source": "w75_i.claims.json"
  },
  "?WOL_Set_Last_Valid_Persona@@YIXABVWstring@@@Z": {
@@ -20407,12 +20373,6 @@
   "address": "0xb0ee7c",
   "evidence": "data",
   "note": "ladder list column of Ladder::disconnects; provisional name",
-  "source": "w85_n.claims.json"
- },
- "?UpdateStats@PlayerProfile@@QAEXPBULadder@@@Z": {
-  "address": "0x72e5b0",
-  "evidence": "function_start",
-  "note": "playerprofile.h name; alias of ?Set_Ladder@PlayerProfile@@QAEXABULadder@WOL@@@Z (src/ra2/WOLPersonaInformation.cpp), like the existing SetName/Save/SetLocale aliases; called by OnLadderList 0x74B2AE",
   "source": "w85_n.claims.json"
  },
  "_inet_ntoa@4": {
