@@ -425,4 +425,30 @@ Rework notes:
 - MultiplayerGameMode registry: Default_Game_Mode (0x1b39d0) and Fill_Game_Mode_List (0x1b3cf0) are free functions,
   Game_Mode_Count (0x1b3a90) a static member; the names are provisional (community: First_Game_Mode / GetModeCount), no binary
   evidence for either form (calling convention and member/free are byte-neutral here).
+# wonline1 REMATCH additions (2026-12-01)
+
+## src/m85/src/wonline.cpp CChatEventSink::OnChannelJoin 0x34cb20: COUNT ANCHOR re-tuned 3 -> 2 (end phase, kind 2)
+- Updates the agent ne1 entry ("3 x `do { } while (0);` at the top", window 2-4).
+- Cause: wonline1 removed the unused local `struct MPScoreRecord` / `struct MPScoreData` declarations and the
+  `extern MPScoreData ScoreData;` of Run_Lobby_Session 0x337c50. Run_Lobby_Session now reads `Session.Winner` and
+  `Session.Score[Session.Winner].Name`, which are the same retail addresses: 0xa278bc and 0xa27534.
+- Measured (scripts/var.py with specs/s1.json and s2.json, all 366 wonline claims):
+  - removing the extern alone is neutral;
+  - removing the two struct declarations moves OnChannelJoin +0xd4d/+0xd5a (2 instructions), which is the same site ne1 anchored.
+- Re-gauged window with the structs removed:
+  - do-while(0) count 2, 10 or 11: all 366 claims exact;
+  - 0, 1, 3 or 12: OnChannelJoin breaks;
+  - 4 to 9: OnGameStart +0x81/+0x85 also breaks, or OnGameStart alone at 7 to 9.
+- 2 was chosen as the smallest exact count. The window is narrow (one point at the low end), so it must be re-gauged after any
+  later wonline.cpp edit (ne1 var.py <file> <spec> oul,cgc,ogs,ocj --claims).
+- Alternative, not chosen: keep the two dead struct declarations as a COUNT ANCHOR and leave the anchor at 3 (variant `bl`,
+  also exact). Dead type declarations would be a second kind of anchor in the same function chain.
+
+The other anchors were re-gauged after the edits and are unchanged: Create_Game_Channel (two blocks), OnUserList (four loops)
+and OnGameStart (8 x do-while(0)). No new STEERING line. No kind-3 construct.
+
+## Notes for the rework phase (not steering)
+- wonline.cpp Update_Channel_Player_Limit 0x33ce40 now reads `OpenNode` and declares `extern NodeNameType * OpenNode;`
+  in place of `LobbyEntries[]` (twins3 proposal 2a). This is one identifier for one identifier, at the same retail address
+  0xa5a89c. The m85 netshare.cpp `LobbyEntries[7]` stays for its 1.006-only users.
 

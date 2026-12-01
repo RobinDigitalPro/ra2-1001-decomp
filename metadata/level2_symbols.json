@@ -995,12 +995,6 @@
   "note": "thiscall, ret 4; name provisional",
   "source": "MPScore.claims.json"
  },
- "?ScoreData@@3UMPScoreData@@A": {
-  "address": "0xa27534",
-  "evidence": "data",
-  "note": "defined in this TU (BSS): Records[8] x 0x70, GameNumber 0xa278b4, PlayerCount 0xa278b8, WinnerIndex 0xa278bc; owner TU not proven",
-  "source": "MPScore.claims.json"
- },
  "?SortedScores@@3PAPAUMPScoreRecord@@A": {
   "address": "0xa59208",
   "evidence": "data",

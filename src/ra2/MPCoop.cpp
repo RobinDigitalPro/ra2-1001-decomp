@@ -424,6 +424,23 @@ public:
     char FileName[0x104];                       // +0x58
 };
 
+struct MPScoreRecord {
+    wchar_t Name[20];                       // +0x00
+    int Scheme;                             // +0x28
+    int Wins;                               // +0x2c
+    int Lost[4];                            // +0x30
+    int Kills[4];                           // +0x40
+    int Built[4];                           // +0x50
+    int Score[4];                           // +0x60
+};
+struct MPScoreData {
+    MPScoreRecord Records[8];               // 0xa27534
+    int GameNumber;                         // 0xa278b4
+    int PlayerCount;                        // 0xa278b8
+    int WinnerIndex;                        // 0xa278bc
+    int Game;                               // 0xa278c0: reloaded after each store below, so it is
+                                            // part of this aggregate (MPScore.cpp ends it at 0xa278bc)
+};
 // Session object at 0xa255c8 (class name provisional); only the members used here, at their
 // binary offsets (names as in ModemHst.cpp where known).
 class SessionClass {
@@ -466,7 +483,7 @@ public:
     int Field884;                               // +0x0884 (0xa25e4c, number of player slots?)
     char Unknown0888[0x0894 - 0x0888];
     IPXAddressClass MyAddress;                  // +0x0894 (0xa25e5c, provisional)
-    char Unknown089E[0x2376 - 0x089E];
+    char Unknown089E[0x1F6C - 0x089E]; MPScoreData Score; char Unknown22FC[0x2376 - 0x22FC]; // +0x1f6c (0xa27534): the score table is SessionClass::Score..Winner (Session+0x1F6C = 0xa27534; m85 session.h Score[8], GamesPlayed, NumScores, Winner; offsetof probe, fieldtwin1), not a separate ScoreData object
     wchar_t Handle[20];                         // +0x2376 (0xa2793e), the local player name
     char Unknown239E[0x27E0 - 0x239E];
     DynamicVectorClass<NodeNameType *> Players; // +0x27e0 (0xa27da8)
@@ -619,24 +636,7 @@ class MouseClass : public DisplayClass { };
 extern MouseClass Map;
 
 // Score records of MPScore.cpp (0xa27534); only the field used here.
-struct MPScoreRecord {
-    wchar_t Name[20];                       // +0x00
-    int Scheme;                             // +0x28
-    int Wins;                               // +0x2c
-    int Lost[4];                            // +0x30
-    int Kills[4];                           // +0x40
-    int Built[4];                           // +0x50
-    int Score[4];                           // +0x60
-};
-struct MPScoreData {
-    MPScoreRecord Records[8];               // 0xa27534
-    int GameNumber;                         // 0xa278b4
-    int PlayerCount;                        // 0xa278b8
-    int WinnerIndex;                        // 0xa278bc
-    int Game;                               // 0xa278c0: reloaded after each store below, so it is
-                                            // part of this aggregate (MPScore.cpp ends it at 0xa278bc)
-};
-extern MPScoreData ScoreData;
+// ScoreData is Session.Score (member, see SessionClass above; the records are declared before it)
 
 // Dialog support.
 HWND WS_Top_Window();                          // 0x72a6d0
@@ -1702,7 +1702,7 @@ void MPCooperative::Slot34(bool won)
     Map.Field11A4 = 0;
     Map.Field11A8 = -1;
     for (int record = 0; record < 4; record++) {
-        ScoreData.Records[record].Kills[ScoreData.Game] = -1;
+        Session.Score.Records[record].Kills[Session.Score.Game] = -1;
     }
 }
 

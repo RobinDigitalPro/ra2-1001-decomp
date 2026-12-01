@@ -3215,7 +3215,7 @@ bool __fastcall Join_Game_Channel(Channel const * channel) // level-2 1.001: 0x3
 
 bool __fastcall Is_AI_Entry(NodeNameType * entry); // RA2: 0x005C9370, defined in netshare.cpp
 int __fastcall Get_Scenario_Slot_Limit(int index); // RA2: 0x005C65A0, defined in netshare.cpp
-extern NodeNameType * LobbyEntries[]; // RA2: 0x00A72D2C, the fixed entries of the lobby (open, closed, ...), as in netshare.cpp
+extern NodeNameType * OpenNode; // level-2 1.001: 0x00A5A89C, the open place holder node (1.006 LobbyEntries[0]), defined in src/ra2/netshare.cpp (twins3)
 
 void Update_Channel_Player_Limit(void) // RA2: 0x00749F20, not in TibSun: tells the chat service how many players the game channel takes (the slots that are open or hold players, plus the host) by a "mode #<channel> +l <number>" command, sends the channel info and the number of players with the computer players
 {
@@ -3225,7 +3225,7 @@ void Update_Channel_Player_Limit(void) // RA2: 0x00749F20, not in TibSun: tells 
 	int fixed_slots = 0; // RA2: the slots held by players
 	for (int i = 1; i < limit; ++i) { // RA2: the slots the scenario has // level-2 1.001: only these, and only the open entry counts as open
 		NodeNameType * entry = Session.Slots[i]; // RA2: as above
-		if (entry == LobbyEntries[0]) { // RA2: as above
+		if (entry == OpenNode) { // RA2: as above
 			++open_slots; // RA2: as above
 		} else if (Is_Real_Player_Entry(entry)) { // RA2: as above
 			++fixed_slots; // RA2: as above
@@ -8345,17 +8345,7 @@ bool Create_Game_Channel(void) // RA2: 1.001 0x00739DF0, not in TibSun: the new 
 
 // level-2 1.001 (wol_l): NOT MATCHING (near miss, not claimed): faithful to the disassembly; with 4..7 dead inline calls after the tour voice block the bytes are equal apart from two `xor ebx,ebx` placements, so 1.001 has about 4 more inline call sites after that block (natural source not found); ArrayList<Wstring>::get 0x752730 is then called out of line in the three by-value copies for Play_WDT_Sound
 // level-2 1.001 (wol_l): the lobby session of Wonline_Main (state 3), after Login_Wonline in the module
-struct MPScoreRecord { // level-2 1.001: the score line of a player (MPScore.cpp, 0x70 bytes); only the name is read here
-	wchar_t Name[20]; // +0x00
-	int Data[18]; // +0x28, the scheme and the counts (see MPScore.cpp)
-};
-struct MPScoreData { // level-2 1.001: as declared in MPScore.cpp
-	MPScoreRecord Records[8]; // 0x00A27534
-	int GameNumber; // 0x00A278B4
-	int PlayerCount; // 0x00A278B8
-	int WinnerIndex; // 0x00A278BC
-};
-extern MPScoreData ScoreData; // level-2 1.001: 0x00A27534, defined in MPScore.cpp
+// level-2 1.001: the score table of the tour voice is Session.Score / Session.Winner (0x00A27534 / 0x00A278BC, fieldtwin1 offsetof probe)
 BOOL CALLBACK Wonline_Chat_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // level-2 1.001: 0x0073A680, the chat lobby dialog (0x113), provisional name, not yet defined
 
 int __fastcall Run_Lobby_Session(int dialog_arg) // level-2 1.001: 0x00737C50 (1.006 0x00743720), the chat lobby: plays the voice of the last World Domination Tour game, logs in again after a lost connection, opens the lobby dialog (0x113) with the message of the day, requests the channel list, joins a lobby and waits until the player leaves (0), quits (2) or a game starts (1); the argument is the HWND of a lobby dialog that is already open (Wonline_Main passes 0)
@@ -8363,8 +8353,8 @@ int __fastcall Run_Lobby_Session(int dialog_arg) // level-2 1.001: 0x00737C50 (1
 	int result = 0;
 	HWND & dialog = (HWND &)dialog_arg; // level-2 1.001: the argument itself holds the dialog (ebp), it is replaced by the new dialog
 
-	if (g_PlayingNetGame && Session.Type == GAME_INTERNET && Online_Session_State == 2 && ScoreData.WinnerIndex != -1 && ScoreData.WinnerIndex < 8) { // level-2 1.001: the voice of the tour after a game
-		Wstring winner = Wstring_Narrow(ScoreData.Records[ScoreData.WinnerIndex].Name);
+	if (g_PlayingNetGame && Session.Type == GAME_INTERNET && Online_Session_State == 2 && Session.Winner != -1 && Session.Winner < 8) { // level-2 1.001: the voice of the tour after a game
+		Wstring winner = Wstring_Narrow(Session.Score[Session.Winner].Name);
 		if (strnicmp(winner.get(), Session.Handle, 20) == 0) { // level-2 1.001: the player won
 			if (Session.House == 0) {
 				Play_WDT_Sound(g_WDT_GDIWinEmphasisSounds);
@@ -11080,8 +11070,7 @@ void __fastcall Handle_Mode_Selection(void); // level-2 1.001: 0x005BE030 (src/m
 
 STDMETHODIMP CChatEventSink::OnChannelJoin(HRESULT res, Channel *channel, User *user) // level-2 1.001: 0x0074CB20, a user (or the persona itself) joined a channel: a failed join is reported and the pending channel forgotten; the persona's own join of a lobby enables the lobby dialog, of a game channel sets up the session and opens the guest dialog (0xC9); another user is queued for its team, locale and ladder, added to the sorted user list and to the slots (by the host); body after gibbo101 YR CChatEventSink::OnChannelJoin, without YR's observers, highscores and mangler code
 {
-	// level-2 1.001: COUNT ANCHOR 3 empty do-while(0) statements (no code): compiler temporaries that keep the order of the two constant loads after the rep movsd (+0xd4d/+0xd5a) once the Create_Game_Channel anchors changed the temporaries before this function; window 2-4, agent ne1 (end phase)
-	do { } while (0);
+	// level-2 1.001: COUNT ANCHOR 2 empty do-while(0) statements (no code): compiler temporaries that keep the order of the two constant loads after the rep movsd (+0xd4d/+0xd5a) once the Create_Game_Channel anchors changed the temporaries before this function; agent ne1 (end phase): 3 in window 2-4; re-tuned to 2 by wonline1 (2026-12-01) after the unused MPScoreRecord / MPScoreData declarations of Run_Lobby_Session were removed, gauged window 2 and 10-11
 	do { } while (0);
 	do { } while (0);
 	if (res == 0x8004006C) {

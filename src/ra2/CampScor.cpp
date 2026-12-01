@@ -75,7 +75,7 @@ struct MPScoreData {
     int PlayerCount;                        // 0xa278b8
     int WinnerIndex;                        // 0xa278bc
 };
-extern MPScoreData ScoreData;
+// ScoreData is Session.Score (member, see SessionClass below): level-2 1.001: the score table is SessionClass::Score..Winner (Session+0x1F6C = 0xa27534; m85 session.h Score[8], GamesPlayed, NumScores, Winner; offsetof probe, fieldtwin1), not a separate ScoreData object
 
 // Colour schemes (see MPScore.cpp).
 class RGBClass { public:   // m85 rgb.h class
@@ -130,7 +130,7 @@ extern IPXManagerClass Ipx;                     // 0xa285c8
 class SessionClass {
 public:
     int Type;                               // +0x00: 3 = LAN?, 4 = internet game, 5 = skirmish (provisional)
-char Unknown_0004[0xa6]; wchar_t ScenarioName[64]; char Unknown_012A[0x2274]; GlobalPacketType GPacket; char Unknown_239E[0x1ca - sizeof(GlobalPacketType)]; int GPacketLength; IPXAddressClass GAddress; unsigned short GProductID; char Unknown_2578[0x268]; DynamicVectorClass<NodeNameType *> Players; }; // level-2 1.001 (link7): members, not separate globals
+char Unknown_0004[0xa6]; wchar_t ScenarioName[64]; char Unknown_012A[0x1f6c - 0x12a]; MPScoreData Score; char Unknown_22F8[0x239e - 0x22f8]; GlobalPacketType GPacket; char Unknown_239E[0x1ca - sizeof(GlobalPacketType)]; int GPacketLength; IPXAddressClass GAddress; unsigned short GProductID; char Unknown_2578[0x268]; DynamicVectorClass<NodeNameType *> Players; }; // level-2 1.001 (link7): members, not separate globals
 extern SessionClass Session;                // 0xa255c8
 // SessionScenarioName is Session.ScenarioName (member, see SessionClass above) 0xa25672 (Session + 0xaa, meaning provisional)
 // SessionGPacket is Session.GPacket (member, see SessionClass above) 0xa27966 (Session + 0x239e)
@@ -308,23 +308,23 @@ void CampaignScoreClass::Set_Dialog_Number(HWND dialog, int id, int value)
 // 0x465940
 void CampaignScoreClass::Compute_Scores()
 {
-    ScoreData.PlayerCount = 0;
+    Session.Score.PlayerCount = 0;
     int count = Houses.ActiveCount;
     for (int index = 0; index < count; index++) {
         HouseClass * house = Houses[index];
         if (house == NULL || house->Class->IsMultiplayPassive == true) continue;
 
-        int player = ScoreData.PlayerCount++;
-        ScoreData.Records[player].Wins = 0;
-        wcscpy(ScoreData.Records[player].Name, house->IniName);
-        ScoreData.Records[player].Lost = 0;
-        ScoreData.Records[player].Kills = 0;
-        ScoreData.Records[player].Built = 0;
-        ScoreData.Records[player].Score = 0;
-        ScoreData.Records[player].Scheme = house->ColorSchemeIndex;
+        int player = Session.Score.PlayerCount++;
+        Session.Score.Records[player].Wins = 0;
+        wcscpy(Session.Score.Records[player].Name, house->IniName);
+        Session.Score.Records[player].Lost = 0;
+        Session.Score.Records[player].Kills = 0;
+        Session.Score.Records[player].Built = 0;
+        Session.Score.Records[player].Score = 0;
+        Session.Score.Records[player].Scheme = house->ColorSchemeIndex;
         if (!house->IsDefeated) {
-            ScoreData.Records[player].Wins += 1;
-            ScoreData.WinnerIndex = player;
+            Session.Score.Records[player].Wins += 1;
+            Session.Score.WinnerIndex = player;
         }
 
         int kills = 0;
@@ -335,29 +335,29 @@ void CampaignScoreClass::Compute_Scores()
         for (i = 0; i < count; i++) {
             kills += house->BuildingsKilled[i];
         }
-        ScoreData.Records[player].Kills = kills;
-        ScoreData.Records[player].Lost = house->UnitsLost + house->BuildingsLost;
+        Session.Score.Records[player].Kills = kills;
+        Session.Score.Records[player].Lost = house->UnitsLost + house->BuildingsLost;
         int total = house->Trackers5460[0].Total();
         total += house->Trackers5460[1].Total();
         total += house->Trackers5460[2].Total();
         total += house->Trackers5460[3].Total();
-        ScoreData.Records[player].Built = house->UnitsLost + house->BuildingsLost + total;
+        Session.Score.Records[player].Built = house->UnitsLost + house->BuildingsLost + total;
         if (house->Points > 0) {
-            ScoreData.Records[player].Score += house->Points;
+            Session.Score.Records[player].Score += house->Points;
         }
         DebugString("%s: %s\n Scheme: %d\n Lost = %d\n Kills = %d\n Built = %d\n Score = %d\n",
-            ScoreData.Records[player].Name, ScoreData.Records[player].Wins > 0 ? "Winner" : "Loser",
-            ScoreData.Records[player].Scheme, ScoreData.Records[player].Lost, ScoreData.Records[player].Kills,
-            ScoreData.Records[player].Built, ScoreData.Records[player].Score);
+            Session.Score.Records[player].Name, Session.Score.Records[player].Wins > 0 ? "Winner" : "Loser",
+            Session.Score.Records[player].Scheme, Session.Score.Records[player].Lost, Session.Score.Records[player].Kills,
+            Session.Score.Records[player].Built, Session.Score.Records[player].Score);
     }
 }
 
 // 0x465b10
 void CampaignScoreClass::Sort_Scores()
 {
-    int count = ScoreData.PlayerCount;
+    int count = Session.Score.PlayerCount;
     for (int index = 0; index < count; index++) {
-        CampaignSortedScores[index] = &ScoreData.Records[index];
+        CampaignSortedScores[index] = &Session.Score.Records[index];
     }
     if (count > 1) {
         qsort(CampaignSortedScores, count, sizeof(CampaignSortedScores[0]), Score_Compare);
@@ -456,7 +456,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
             SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)buffer);
 
             Clear_Flags(0);
-            for (int index = 0; index < ScoreData.PlayerCount; index++) {
+            for (int index = 0; index < Session.Score.PlayerCount; index++) {
 #line 303 "C:\\RA2\\CampScor.cpp"
                 if (wcscmp(CampaignSortedScores[index]->Name, StringTable::LoadString("TXT_COMPUTER", NULL, __FILE__, __LINE__)) != 0) {
                     Set_Flag(index, false);
@@ -540,7 +540,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
                         if (Session.Type == 3 || Session.Type == 4) {
                             Send_Campaign_Packet(PACKET_CAMPAIGN_READY);
                         }
-                        for (int index = 0; index < ScoreData.PlayerCount; index++) {
+                        for (int index = 0; index < Session.Score.PlayerCount; index++) {
                             int id = CampaignControls[index][5];
                             if (wcscmp(Session.Players[0]->Name, CampaignSortedScores[index]->Name) == 0) {
 #line 411 "C:\\RA2\\CampScor.cpp"
@@ -563,7 +563,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
                         if (Session.Type == 3 || Session.Type == 4) {
                             Send_Campaign_Packet(PACKET_CAMPAIGN_WAITING);
                         }
-                        for (int index = 0; index < ScoreData.PlayerCount; index++) {
+                        for (int index = 0; index < Session.Score.PlayerCount; index++) {
                             int id = CampaignControls[index][5];
                             if (wcscmp(Session.Players[0]->Name, CampaignSortedScores[index]->Name) == 0) {
 #line 430 "C:\\RA2\\CampScor.cpp"
@@ -638,7 +638,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
             Windows_Message_Handler();
             if (result == 1) {
                 int index;
-                for (index = 0; index < ScoreData.PlayerCount; index++) {
+                for (index = 0; index < Session.Score.PlayerCount; index++) {
                     if (wcscmp(Session.Players[0]->Name, CampaignSortedScores[index]->Name) == 0) break;
                 }
                 if (CampaignIsReady) {
@@ -663,7 +663,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                 && Session.GProductID == CAMPAIGN_PRODUCT_ID && !Process_Global_Packet(&Session.GPacket, &Session.GAddress)) {
 
                 if (Session.GPacket.Command == PACKET_CAMPAIGN_READY) {
-                    for (int index = 0; index < ScoreData.PlayerCount; index++) {
+                    for (int index = 0; index < Session.Score.PlayerCount; index++) {
                         if (strcmp(Session.GPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
                             int id = CampaignControls[index][5];
 #line 574 "C:\\RA2\\CampScor.cpp"
@@ -678,7 +678,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                         break;
                     }
                 } else if (Session.GPacket.Command == PACKET_CAMPAIGN_ABORT) {
-                    for (int index = 0; index < ScoreData.PlayerCount; index++) {
+                    for (int index = 0; index < Session.Score.PlayerCount; index++) {
                         if (strcmp(Session.GPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
                             int id = CampaignControls[index][5];
 #line 594 "C:\\RA2\\CampScor.cpp"
@@ -697,7 +697,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                     EnableWindow(GetDlgItem(dialog, IDC_CAMPAIGN_OK), FALSE);
                     EnableWindow(GetDlgItem(dialog, IDC_CAMPAIGN_CANCEL), TRUE);
                 } else if (Session.GPacket.Command == PACKET_CAMPAIGN_WAITING) {
-                    for (int index = 0; index < ScoreData.PlayerCount; index++) {
+                    for (int index = 0; index < Session.Score.PlayerCount; index++) {
                         if (strcmp(Session.GPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
                             int id = CampaignControls[index][5];
 #line 617 "C:\\RA2\\CampScor.cpp"

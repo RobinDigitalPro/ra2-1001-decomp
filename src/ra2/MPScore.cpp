@@ -86,11 +86,11 @@ public:
 };
 extern ScenarioClass * Scen;                // 0xa255c0
 
-class SessionClass {
-public:
-    int Type;                               // +0x00: 4 = internet game, 5 = skirmish (provisional)
-};
-extern SessionClass Session;                // 0xa255c8
+// SessionClass (Session, 0xa255c8) is declared below MPScoreData. level-2 1.001: the score table is
+// SessionClass::Score..Winner (Session+0x1F6C = 0xa27534; m85 session.h Score[8], GamesPlayed, NumScores,
+// Winner; offsetof probe, fieldtwin1), not a separate ScoreData object: Records = Score[8] (0x70 each =
+// sizeof(MPlayerScoreType)), GameNumber = GamesPlayed, PlayerCount = NumScores, WinnerIndex = Winner.
+// m85 init.cpp clears GamesPlayed / NumScores and m85 campscor.cpp reads Score through Session.
 extern int GameID;                  // 0xb0fcd0 (provisional)
 
 // Colour schemes.
@@ -200,7 +200,7 @@ struct MPScoreData {
     int PlayerCount;                                // 0xa278b8
     int WinnerIndex;                                // 0xa278bc
 };
-MPScoreData ScoreData;
+class SessionClass { public: int Type; char Unknown_0004[0x1f6c - 4]; MPScoreData Score; }; extern SessionClass Session; // 0xa255c8; +0 Type: 4 = internet game, 5 = skirmish (provisional); +0x1F6C Score (see above)
 MPScoreRecord * SortedScores[MAX_SCORE_PLAYERS];    // 0xa59208
 int ScoreUnknownA5929C;                             // 0xa5929c, only cleared here
 int ScoreUnknownA592A0;                             // 0xa592a0, only cleared here
@@ -266,23 +266,23 @@ void Set_Dialog_Number(HWND dialog, int id, int value)
 // 0x5a77c0
 void Compute_Scores()
 {
-    ScoreData.PlayerCount = 0;
+    Session.Score.PlayerCount = 0;
     int count = Houses.ActiveCount;
     for (int index = 0; index < count; index++) {
         HouseClass * house = Houses[index];
         if (house == NULL || house->Class->IsMultiplayPassive == true) continue;
 
-        int player = ScoreData.PlayerCount++;
-        ScoreData.Records[player].Wins = 0;
-        wcscpy(ScoreData.Records[player].Name, house->IniName);
-        ScoreData.Records[player].Lost = 0;
-        ScoreData.Records[player].Kills = 0;
-        ScoreData.Records[player].Built = 0;
-        ScoreData.Records[player].Score = 0;
-        ScoreData.Records[player].Scheme = house->ColorSchemeIndex;
+        int player = Session.Score.PlayerCount++;
+        Session.Score.Records[player].Wins = 0;
+        wcscpy(Session.Score.Records[player].Name, house->IniName);
+        Session.Score.Records[player].Lost = 0;
+        Session.Score.Records[player].Kills = 0;
+        Session.Score.Records[player].Built = 0;
+        Session.Score.Records[player].Score = 0;
+        Session.Score.Records[player].Scheme = house->ColorSchemeIndex;
         if (!house->IsDefeated) {
-            ScoreData.Records[player].Wins += 1;
-            ScoreData.WinnerIndex = player;
+            Session.Score.Records[player].Wins += 1;
+            Session.Score.WinnerIndex = player;
         }
 
         int kills = 0;
@@ -293,33 +293,33 @@ void Compute_Scores()
         for (i = 0; i < count; i++) {
             kills += house->BuildingsKilled[i];
         }
-        ScoreData.Records[player].Kills = kills;
-        ScoreData.Records[player].Lost = house->BuildingsLost + house->UnitsLost;
+        Session.Score.Records[player].Kills = kills;
+        Session.Score.Records[player].Lost = house->BuildingsLost + house->UnitsLost;
         int built = house->AircraftTotals.Total();
         built += house->InfantryTotals.Total();
         built += house->UnitTotals.Total();
         built += house->BuildingTotals.Total();
-        ScoreData.Records[player].Built = built;
+        Session.Score.Records[player].Built = built;
         if (house->Points > 0) {
-            ScoreData.Records[player].Score += house->Points;
+            Session.Score.Records[player].Score += house->Points;
         }
         if (!house->IsDefeated) {
-            int score = ScoreData.Records[player].Score;
-            ScoreData.Records[player].Score = Scen->RandomNumber(score / 2, score) + score / 2 + score;
+            int score = Session.Score.Records[player].Score;
+            Session.Score.Records[player].Score = Scen->RandomNumber(score / 2, score) + score / 2 + score;
         }
         DebugString("%s: %s\n Scheme: %d\n Lost = %d\n Kills = %d\n Built = %d\n Score = %d\n",
-            ScoreData.Records[player].Name, ScoreData.Records[player].Wins > 0 ? "Winner" : "Loser",
-            ScoreData.Records[player].Scheme, ScoreData.Records[player].Lost, ScoreData.Records[player].Kills,
-            ScoreData.Records[player].Built, ScoreData.Records[player].Score);
+            Session.Score.Records[player].Name, Session.Score.Records[player].Wins > 0 ? "Winner" : "Loser",
+            Session.Score.Records[player].Scheme, Session.Score.Records[player].Lost, Session.Score.Records[player].Kills,
+            Session.Score.Records[player].Built, Session.Score.Records[player].Score);
     }
 }
 
 // 0x5a79b0 (also inlined into MPScore_Dialog_Proc)
 void Sort_Scores()
 {
-    int count = ScoreData.PlayerCount;
+    int count = Session.Score.PlayerCount;
     for (int index = 0; index < count; index++) {
-        SortedScores[index] = &ScoreData.Records[index];
+        SortedScores[index] = &Session.Score.Records[index];
     }
     if (count > 1) {
         qsort(SortedScores, count, sizeof(SortedScores[0]), Score_Compare);
@@ -350,7 +350,7 @@ BOOL CALLBACK MPScore_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
             RECT last;
             HWND item = GetDlgItem(dialog, IDC_MPSCORE_GAME);
             Get_Display_Rect(item, &first);
-            int id = ScoreControls[ScoreData.PlayerCount - 1][4];
+            int id = ScoreControls[Session.Score.PlayerCount - 1][4];
             item = GetDlgItem(dialog, id);
             Get_Display_Rect(item, &last);
             RectangleStruct rect(first.left, first.top, last.right - first.left, last.bottom - first.top);
@@ -375,7 +375,7 @@ BOOL CALLBACK MPScore_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
                 swprintf(buffer, StringTable::LoadString("TXT_GAME", NULL, __FILE__, __LINE__), GameID);
             } else {
 #line 282 "C:\\RA2\\MPScore.cpp"
-                swprintf(buffer, StringTable::LoadString("TXT_GAME", NULL, __FILE__, __LINE__), ScoreData.GameNumber);
+                swprintf(buffer, StringTable::LoadString("TXT_GAME", NULL, __FILE__, __LINE__), Session.Score.GameNumber);
             }
             wchar_t const * title;
             if (Session.Type == 5) {
@@ -397,7 +397,7 @@ BOOL CALLBACK MPScore_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
             Compute_Scores();
             Sort_Scores();
 
-            for (int index = 0; index < ScoreData.PlayerCount; index++) {
+            for (int index = 0; index < Session.Score.PlayerCount; index++) {
                 ColorScheme * scheme = ColorSchemes[SortedScores[index]->Scheme];
                 RGBClass rgb = scheme->BaseColor;
                 COLORREF color = RGB(rgb.Red, rgb.Green, rgb.Blue);
