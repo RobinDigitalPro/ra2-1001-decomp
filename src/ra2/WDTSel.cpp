@@ -517,8 +517,8 @@ class MSEngine {
 public:
     MSEngine();                                      // 0x5af7c0
     virtual ~MSEngine();                             // 0x5af850 (deleting 0x5b0420)
-    virtual void Virtual_01();
-    virtual void Virtual_02();
+    virtual void Virtual_01(int value);              // 0x58cb90 (inline in ra2 MapSel.CPP; m85 msengine.h calls this slot Do_Custom_Draw) (vslots1: was Virtual_01())
+    virtual void Process_Idle();                     // 0x5b0410 (vslots1: was Virtual_02)
     int Add_Animation(MSAnim * anim);                // 0x5af940 (m85 msengine.h)
     void Remove_Anim(MSAnim * anim);                 // 0x5afaa0
     void Wait_For_Anim(MSAnim * anim, unsigned delay);  // 0x5afb10 (m85 msengine.h)

@@ -20,8 +20,8 @@ void ReferenceCounted::Release(void)
 	}
 }
 
-// 0x230ce0: vtable +0x4; always false here, its name is not known.
-bool ReferenceCounted::Unknown_Virtual_4(int)
+// 0x230ce0: vtable +0x4; always false here. level-2 1.001: INVENTED NAME Is_Kind (vslots1), the real name is not known.
+bool ReferenceCounted::Is_Kind(int) const
 {
 	return false;
 }

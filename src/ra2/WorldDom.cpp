@@ -188,10 +188,10 @@ namespace OwnerDraw {
 class DialogControl {
 public:
     virtual ~DialogControl() {}
-    virtual void End(HWND dialog, int result) = 0;
-    virtual bool Is_Done() const = 0;
-    virtual bool Virtual_03() = 0;
-    virtual bool Virtual_04() = 0;
+    virtual void Set_Window(unsigned int key, HWND window) = 0;   // vslots1: names as in m85 ownrdraw.cpp (were End / Is_Done const / Virtual_03 / Virtual_04)
+    virtual bool Is_Done() = 0;
+    virtual HWND Get_Window() = 0;
+    virtual bool Is_Cancelled() = 0;
 };
 
 // RTTI .?AVSimpleDialogControl@OwnerDraw@@, vtable 0x792b00, size 0xc.
@@ -199,10 +199,10 @@ class SimpleDialogControl : public DialogControl {
 public:
     SimpleDialogControl();                          // 0x5f8d70
     virtual ~SimpleDialogControl();                 // 0x5f8d90
-    virtual void End(HWND dialog, int result);      // 0x5f8da0
-    virtual bool Is_Done() const;                   // 0x5f8e20
-    virtual bool Virtual_03();                      // 0x5f8e30
-    virtual bool Virtual_04();                      // 0x5f8e40
+    virtual void Set_Window(unsigned int key, HWND window);   // 0x5f8da0: key = the dialog, window = its result
+    virtual bool Is_Done();                         // 0x5f8e20
+    virtual HWND Get_Window();                      // 0x5f8e30
+    virtual bool Is_Cancelled();                    // 0x5f8e40
     int Result;                                     // +04
     bool Done;                                      // +08
 };
@@ -483,14 +483,14 @@ static BOOL CALLBACK Faction_Select_Dialog_Proc(HWND dialog, UINT message, WPARA
 
         case WM_COMMAND:
             if (LOWORD(wparam) == 0x686) {
-                control->End(dialog, -1);
+                control->Set_Window((unsigned int)dialog, (HWND)-1);
                 return FALSE;
             }
             break;
 
         case WM_LBUTTONUP:
             if (control->Side != 0) {
-                control->End(dialog, 1);
+                control->Set_Window((unsigned int)dialog, (HWND)1);
             }
             break;
 

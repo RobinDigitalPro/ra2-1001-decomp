@@ -394,7 +394,7 @@ class BuildingClass : public TechnoClass
 		virtual void Compute_CRC(CRCEngine &) const override;
 		virtual void const * Get_Image_Data(void) const override;
 		virtual int How_Many_Survivors(void) const override;
-		void Scatter_Incoming_Infantry(void) const; // RA2: not a virtual
+		virtual void GotHijacked(void) override; // RA2: vtable slot 173 (+0x2B4), 0x452530: scatters the infantry heading into the building (level-2 1.001, vslots1: was the non-virtual Scatter_Incoming_Infantry)
 		int Get_Collateral_Damage(void) const; // RA2: not a virtual
 		virtual int Get_Z_Adjust(void) const override;
 		virtual bool Is_Move_Override(void) const override;
@@ -413,12 +413,9 @@ class BuildingClass : public TechnoClass
 		virtual bool Is_In_Team(void) const override {return(false);} // RA2: 0x453B50
 		virtual bool Is_In_Same_Zone_As(ObjectClass const *) const override {return(true);} // RA2: 0x453B60
 		virtual ZGradientType Get_Z_Gradient(void) const override {return(ZGRAD_90DEG);} // RA2: 0x453B70
-		virtual Cell GetLastFlightMapCoords(void) const override {return(EmptyCell);} // RA2: 0x453B80
-		virtual void SetLastFlightMapCoords(Cell) override {} // RA2: 0x453B90
+		// level-2 1.001 (vslots1): GetLastFlightMapCoords, SetLastFlightMapCoords, IsParalyzed and Crash are TechnoClass's inlines below the class
 		virtual bool Is_Allowed_To_Leave_Map(void) const override {return(false);} // RA2: 0x453BA0
 		virtual void Advance_Waypoint_Path(void) override {} // RA2: 0x453BB0
-		virtual bool IsParalyzed(void) const override {return(false);} // RA2: 0x453BC0
-		virtual bool Crash(ObjectClass *) override {return(false);} // RA2: 0x453BD0
 		virtual void Draw_Action_Line(bool, int) const override {} // RA2: 0x453BE0
 		virtual bool Can_Demolish(void) const override;
 		bool Can_Upgrade(BuildingTypeClass const * upgrade, HouseClass const * upgrader) const;
@@ -653,6 +650,14 @@ class BuildingClass : public TechnoClass
 		 */
 		static char const * const INI_NAME;
 };
+
+// level-2 1.001 (vslots1): TechnoClass's own bodies of vtable slots 178/179/202/224; BuildingClass does not override them (the retail
+// TechnoClass and BuildingClass vtables both hold 0x4537D0/0x4537E0/0x453810/0x453820; FootClass overrides all four). Defined here,
+// after EmptyCell, as header inlines (their COMDATs sit in building.cpp's address range).
+inline Cell TechnoClass::GetLastFlightMapCoords(void) const {return(EmptyCell);} // RA2: 0x4537D0
+inline void TechnoClass::SetLastFlightMapCoords(Cell) {} // RA2: 0x4537E0
+inline bool TechnoClass::IsParalyzed(void) const {return(false);} // RA2: 0x453810
+inline bool TechnoClass::Crash(ObjectClass *) {return(false);} // RA2: 0x453820
 
 void Adjust_House_Power(HouseClass * house);
 void Draw_Radial_Ellipse(Coord center, RGBClass color, unsigned radius, bool sweep, bool faded, bool in_pixels); // RA2: 0x451BF0 (1.001 0x004518D0); level-2: parameter order adopted from meastes include/building.h @885dbc0 (ra2-decomp YR twin order; same fastcall ABI, decides the evaluation order in Tactical::Draw_Radial_Indicators)

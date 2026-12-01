@@ -11812,8 +11812,8 @@
  {
   "rva": "0x52530",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?Scatter_Incoming_Infantry@BuildingClass@@QBEXXZ",
-  "name": "?Scatter_Incoming_Infantry@BuildingClass@@QBEXXZ"
+  "symbol": "?GotHijacked@BuildingClass@@UAEXXZ",
+  "name": "?GotHijacked@BuildingClass@@UAEXXZ"
  },
  {
   "rva": "0x525b0",
@@ -11932,14 +11932,14 @@
  {
   "rva": "0x537d0",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?GetLastFlightMapCoords@BuildingClass@@UBE?AVCell@@XZ",
-  "name": "?GetLastFlightMapCoords@BuildingClass@@UBE?AVCell@@XZ"
+  "symbol": "?GetLastFlightMapCoords@TechnoClass@@UBE?AVCell@@XZ",
+  "name": "?GetLastFlightMapCoords@TechnoClass@@UBE?AVCell@@XZ"
  },
  {
   "rva": "0x537e0",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?SetLastFlightMapCoords@BuildingClass@@UAEXVCell@@@Z",
-  "name": "?SetLastFlightMapCoords@BuildingClass@@UAEXVCell@@@Z"
+  "symbol": "?SetLastFlightMapCoords@TechnoClass@@UAEXVCell@@@Z",
+  "name": "?SetLastFlightMapCoords@TechnoClass@@UAEXVCell@@@Z"
  },
  {
   "rva": "0x537f0",
@@ -11956,14 +11956,14 @@
  {
   "rva": "0x53810",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?IsParalyzed@BuildingClass@@UBE_NXZ",
-  "name": "?IsParalyzed@BuildingClass@@UBE_NXZ"
+  "symbol": "?IsParalyzed@TechnoClass@@UBE_NXZ",
+  "name": "?IsParalyzed@TechnoClass@@UBE_NXZ"
  },
  {
   "rva": "0x53820",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?Crash@BuildingClass@@UAE_NPAVObjectClass@@@Z",
-  "name": "?Crash@BuildingClass@@UAE_NPAVObjectClass@@@Z"
+  "symbol": "?Crash@TechnoClass@@UAE_NPAVObjectClass@@@Z",
+  "name": "?Crash@TechnoClass@@UAE_NPAVObjectClass@@@Z"
  },
  {
   "rva": "0x53830",
@@ -69643,8 +69643,8 @@
  {
   "rva": "0x230ce0",
   "tu": "src/m85/src/refcount.cpp",
-  "symbol": "?Unknown_Virtual_4@ReferenceCounted@@UAE_NH@Z",
-  "name": "ReferenceCounted::Unknown_Virtual_4"
+  "symbol": "?Is_Kind@ReferenceCounted@@UBE_NH@Z",
+  "name": "ReferenceCounted::Is_Kind"
  },
  {
   "rva": "0x230cf0",
@@ -93649,8 +93649,8 @@
  {
   "rva": "0x2fee00",
   "tu": "src/m85/src/unit.cpp",
-  "symbol": "?Is_Immobilized@UnitClass@@QBE_NXZ",
-  "name": "?Is_Immobilized@UnitClass@@QBE_NXZ"
+  "symbol": "?IsUnderEMP@UnitClass@@UBE_NXZ",
+  "name": "?IsUnderEMP@UnitClass@@UBE_NXZ"
  },
  {
   "rva": "0x2fee20",

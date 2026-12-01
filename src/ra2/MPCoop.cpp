@@ -742,7 +742,7 @@ public:
     virtual ~MultiplayerGameMode();                     // 0x5b3930
     virtual bool Slot01();                              // 0x59f150
     virtual bool Slot02();                              // 0x59f160
-    virtual bool Slot03(int);                           // 0x59f170
+    virtual bool vt_entry_0C(WideWstring * text);       // 0x59f170 (vslots1: was Slot03)
     virtual bool Init();                                // 0x5b3e40
     virtual bool Slot05(int value);                     // 0x5b3e70
     virtual bool Slot06();                              // 0x5b3ea0
@@ -751,12 +751,12 @@ public:
     virtual void Request_Refresh();                     // 0x59f190
     virtual int Slot10();                               // 0x5b39c0
     virtual bool Slot11();                              // 0x5b3eb0
-    virtual void Slot12();                              // 0x5b3ec0
+    virtual bool Is_Skirmish_Allowed();                 // 0x5b3ec0 (vslots1: was Slot12)
     virtual int Slot13();                               // 0x5b3ed0
-    virtual void Slot14();                              // 0x5b3f80
+    virtual void Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected);   // 0x5b3f80 (vslots1: was Slot14)
     virtual void Fill_Scenario_List(HWND list, DynamicVectorClass<MultiMission *> & scenarios, int unused);   // 0x5b3ff0
     virtual void Slot16(int a, int b);                  // 0x5b4070
-    virtual bool Slot17(int a, DynamicVectorClass<int> b);  // 0x59f1c0
+    virtual bool Virtual_17(int a, DynamicVectorClass<int> b);  // 0x59f1c0 (vslots1: was Slot17)
     virtual bool Slot18(int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1);   // 0x59f1a0
     virtual bool Slot19(int map, int time, MPlayerScoreType * scores);   // 0x59f1e0
     virtual bool Slot20();                              // 0x5b3e80
@@ -776,13 +776,13 @@ public:
     virtual void Slot34(bool won);                      // 0x59f250
     virtual void Slot35(bool flag);                     // 0x59f260
     virtual bool Slot36();                              // 0x59f270
-    virtual void Slot37();                              // 0x59f280
+    virtual void vt_entry_94();                         // 0x59f280; MPCooperative overrides it (0x5a23c0) (vslots1: was Slot37)
     virtual void Slot38();                              // 0x59f290
     virtual bool Slot39(DynamicVectorClass<struct MPlayerScoreType *> scores, int * result);   // 0x59f2a0
-    virtual void Slot40();                              // 0x5b41c0
+    virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);   // 0x5b41c0 (vslots1: was Slot40)
     virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);   // 0x5b43c0
-    virtual void Slot42();                              // 0x5b4820
-    virtual void Slot43();                              // 0x5b48f0
+    virtual bool Create_Base(HouseClass * house, int & cost);     // 0x5b4820 (vslots1: was Slot42)
+    virtual bool Create_Units(HouseClass * house, int & budget);  // 0x5b48f0 (vslots1: was Slot43)
 
     bool Field04;                                       // +0x04
     char Teams[0x18];                                   // +0x08 DynamicVectorClass<MultiplayerTeam *>
@@ -795,7 +795,6 @@ public:
     void * INI;                                         // +0x38 CCINIClass *
     int Field3C;                                        // +0x3c
 };
-
 
 // RTTI .?AVMPCooperative@@ : MultiplayerGameMode, vtable 0x791764.
 class MPCooperative : public MultiplayerGameMode {
@@ -838,6 +837,7 @@ public:
     virtual int Slot32();
     virtual bool Slot39(DynamicVectorClass<struct MPlayerScoreType *> scores, int * result);
     virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);
+    virtual void vt_entry_94();                         // slot 37: 0x5a23c0, claimed in m85 mpcoop.cpp (vslots1)
 
     int Find_Scenario();
     void Fill_Side_List(HWND dialog, int id);

@@ -11505,7 +11505,7 @@ SuperWeaponType BuildingClass::Fetch_Super_Weapon2(void) const
 /// This routine is used when the building can no longer take the infantry that were on
 /// their way to it, so that they do not gather on its doorstep.
 /// </summary>
-void BuildingClass::Scatter_Incoming_Infantry(void) const
+void BuildingClass::GotHijacked(void)
 {
 	for (int i = 0; i < Infantry.Count(); i++) {
 		InfantryClass * infantry = Infantry[i];

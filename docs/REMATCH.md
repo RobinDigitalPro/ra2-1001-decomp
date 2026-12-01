@@ -483,3 +483,19 @@ No new STEERING line, no COUNT ANCHOR and no kind-3 construct. Every changed cla
   expression; this is the natural bool form, not a steering form, and it gives the same bytes as the old int body.
 
 - 2026-12-01 Claude: the Random_Map_Digest STEERING pointer local entry above (ra2 netshare Select_Random_Map) is CLOSED by twins6.
+# vslots1 additions for REMATCH.md (2026-12-01)
+
+No STEERING lines, COUNT ANCHORs or kind-3 constructs were added.
+
+Name decisions to revisit in the rework phase:
+- **ReferenceCounted::Is_Kind(int) const** (0x230ce0, vtable +0x4). This is an INVENTED NAME: no retail override, always false, no
+  community name. The ra2 stubs had already used it.
+- **BuildingClass::GotHijacked / UnitClass::IsUnderEMP.**
+  - These are the slot 173 / 201 overrides, named after the base slot (count-neutral form). The bodies were formerly named
+    Scatter_Incoming_Infantry / Is_Immobilized.
+  - TechnoClass's base bodies keep those names and are bound by link aliases.
+  - The end-phase choice of one name per slot is in PROPOSALS 1.
+- **TechnoClass::GetLastFlightMapCoords / SetLastFlightMapCoords / IsParalyzed / Crash.**
+  - These are header inlines defined after class BuildingClass in building.h, because EmptyCell is declared there.
+  - Moving them (and EmptyCell) into techno.h is count-type (gate t1b).
+
