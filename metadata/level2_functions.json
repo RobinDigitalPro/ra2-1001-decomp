@@ -24929,13 +24929,13 @@
  {
   "rva": "0xb5f00",
   "tu": "src/ra2/Event.CPP",
-  "symbol": "??0EventClass@@QAE@HVTargetClass@@W4MissionType@@00HH@Z",
+  "symbol": "??0EventClass@@QAE@HVTargetClass@@W4MissionType@@00W4SpeedType@@W4MPHType@@@Z",
   "name": "EventClass::EventClass [MEGAMISSION_F]"
  },
  {
   "rva": "0xb5f90",
   "tu": "src/ra2/Event.CPP",
-  "symbol": "??0EventClass@@QAE@HEHHH@Z",
+  "symbol": "??0EventClass@@QAE@HEW4RTTIType@@HH@Z",
   "name": "EventClass::EventClass(int, EventType, int, int, int) [production]"
  },
  {
@@ -24971,7 +24971,7 @@
  {
   "rva": "0xb6270",
   "tu": "src/ra2/Event.CPP",
-  "symbol": "??0EventClass@@QAE@HAAVIPXAddressClass@@E@Z",
+  "symbol": "??0EventClass@@QAE@HAAVIPXAddressClass@@C@Z",
   "name": "EventClass::EventClass(int, IPXAddressClass &, unsigned char) [ADDRESSCHANGE]"
  },
  {
@@ -99008,7 +99008,7 @@
  {
   "rva": "0x31e0d0",
   "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "?Load@Map@WorldDominationTour@@QAEXAAVINIClass@@PAVMSEngine@@H@Z",
+  "symbol": "?Load@Map@WorldDominationTour@@QAEXAAVINIClass@@PAVMSEngine@@_N@Z",
   "name": "WorldDominationTour::Map::Load"
  },
  {
@@ -100022,7 +100022,7 @@
  {
   "rva": "0x324e90",
   "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "??C?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@QAEPAVCampaignProperties@WorldDominationTour@@XZ",
+  "symbol": "??C?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@QBEPAVCampaignProperties@WorldDominationTour@@XZ",
   "name": "rc_ptr<CampaignProperties>::operator->"
  },
  {
@@ -100040,13 +100040,13 @@
  {
   "rva": "0x324ee0",
   "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "??C?$rc_ptr@VTerritory@WorldDominationTour@@@@QAEPAVTerritory@WorldDominationTour@@XZ",
+  "symbol": "??C?$rc_ptr@VTerritory@WorldDominationTour@@@@QBEPAVTerritory@WorldDominationTour@@XZ",
   "name": "rc_ptr<Territory>::operator->"
  },
  {
   "rva": "0x324ef0",
   "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "??C?$rc_ptr@VMap@WorldDominationTour@@@@QAEPAVMap@WorldDominationTour@@XZ",
+  "symbol": "??C?$rc_ptr@VMap@WorldDominationTour@@@@QBEPAVMap@WorldDominationTour@@XZ",
   "name": "rc_ptr<Map>::operator->"
  },
  {

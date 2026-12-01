@@ -47,6 +47,7 @@ enum {
 // RTTI ids (values from Kind_Of comparisons; see Conquer.CPP).
 enum RTTIType { RTTI_NONE = 0, RTTI_UNIT = 1, RTTI_AIRCRAFT = 2, RTTI_BUILDING = 6 };
 enum MissionType { MISSION_NONE = -1 };         // mission (values below from usage, names unknown)
+enum SpeedType { SPEED_NONE = -1 }; enum MPHType { MPH_IMMOBILE = 0 };   // level-2 1.001: LINK names6 2026-12-01: the speed argument types of the MEGAMISSION_F constructor (m85 / Westwood decoration, claim 0xb5f00)
 enum {
     MISSION_5 = 5, MISSION_7 = 7, MISSION_10 = 10, MISSION_11 = 11, MISSION_12 = 12,
     MISSION_16 = 16, MISSION_18 = 18, MISSION_19 = 19
@@ -115,14 +116,14 @@ public:
     EventClass(int house, EventType type, TargetClass src, TargetClass dest);   // 0x4b5da0
     EventClass(int house, int anim, int owner, Point2D const & where);      // 0x4b5e20 (ANIMATION)
     EventClass(int house, TargetClass whom, MissionType mission, TargetClass target, TargetClass destination, TargetClass follow);  // 0x4b5e80 (MEGAMISSION)
-    EventClass(int house, TargetClass whom, MissionType mission, TargetClass target, TargetClass destination, int speed, int maxspeed);  // 0x4b5f00 (MEGAMISSION_F)
-    EventClass(int house, EventType type, int rtti, int id, int flag);      // 0x4b5f90 (production)
+    EventClass(int house, TargetClass whom, MissionType mission, TargetClass target, TargetClass destination, SpeedType speed, MPHType maxspeed);  // 0x4b5f00 (MEGAMISSION_F)
+    EventClass(int house, EventType type, RTTIType rtti, int id, int flag); // 0x4b5f90 (production)
     EventClass(int house, EventType type, RTTIType rtti, CellStruct const & cell);  // 0x4b6000
     EventClass(int house, EventType type, RTTIType rtti, int id, CellStruct const & cell);  // 0x4b6080
     EventClass(int house, EventType type, RTTIType rtti, int id, int flag, CellStruct const & cell);  // 0x4b6100
     EventClass(int house, EventType type, int id, CellStruct const & cell); // 0x4b6180
     EventClass(int house, EventType type, int a, int b);                    // 0x4b6200
-    EventClass(int house, IPXAddressClass & address, unsigned char id);     // 0x4b6270 (ADDRESSCHANGE)
+    EventClass(int house, IPXAddressClass & address, signed char id);       // 0x4b6270 (ADDRESSCHANGE)
 
     void Execute();                                                         // 0x4b62d0
 
@@ -724,7 +725,7 @@ EventClass::EventClass(int house, TargetClass whom, MissionType mission, TargetC
     Frame = ::Frame;
 }
 
-EventClass::EventClass(int house, TargetClass whom, MissionType mission, TargetClass target, TargetClass destination, int speed, int maxspeed)
+EventClass::EventClass(int house, TargetClass whom, MissionType mission, TargetClass target, TargetClass destination, SpeedType speed, MPHType maxspeed)
 {
     DebugString("Adding event MEGAMISSION_F\n");
     if (house >= 0) {
@@ -743,7 +744,7 @@ EventClass::EventClass(int house, TargetClass whom, MissionType mission, TargetC
     Frame = ::Frame;
 }
 
-EventClass::EventClass(int house, EventType type, int rtti, int id, int flag)
+EventClass::EventClass(int house, EventType type, RTTIType rtti, int id, int flag)
 {
     DebugString("Adding event %s\n", EventNames[type]);
     if (house >= 0) {
@@ -844,7 +845,7 @@ EventClass::EventClass(int house, EventType type, int a, int b)
     Frame = ::Frame;
 }
 
-EventClass::EventClass(int house, IPXAddressClass & address, unsigned char id)
+EventClass::EventClass(int house, IPXAddressClass & address, signed char id)
 {
     if (house >= 0) {
         HouseID = house;

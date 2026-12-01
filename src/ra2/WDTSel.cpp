@@ -334,14 +334,13 @@ public:
     rc_ptr<T> & operator = (rc_ptr<T> const & other) { Assign(other.Pointer); return *this; }
     void Clear() { Assign(NULL); }
     T * Get() const { return (T *)Pointer; }
-    T * operator -> () const { return (T *)Pointer; }
-    T * operator -> ();
+    T * operator -> () const;   // level-2 1.001: LINK names6 2026-12-01: one const accessor (the m85 rcptr.h / Westwood decoration); its out-of-line copies are the claims 0x324e90 / 0x324ee0 / 0x324ef0
     bool operator == (rc_ptr<T> const & other) const { return Pointer == other.Pointer; }
     bool operator != (rc_ptr<T> const & other) const { return Pointer != other.Pointer; }
 };
 
 template<class T>
-T * rc_ptr<T>::operator -> ()
+T * rc_ptr<T>::operator -> () const
 {
     if (Pointer != NULL) {
         return (T *)Pointer;
@@ -526,7 +525,7 @@ public:
 class Campaign : public ReferenceCounted {
 public:
     int Get_Faction() const { return Side; }
-    int Map_Variant(int theater);           // 0x31af30
+    bool Is_Different(int faction) const;   // 0x31af30 (level-2 1.001: LINK names6 2026-12-01: the claim in src/m85/src/wdtcampaign.cpp; was int Map_Variant(int): the body sets only al, and the caller pushes eax unextended, so Map::Load takes a bool)
     int Get_Last_Day(int theater) const;   // 0x31af60
     void Save_Progress(int theater);        // 0x31af70
     rc_ptr<CampaignProperties> Properties;  // +08
@@ -575,7 +574,7 @@ private:
 class Map : public ReferenceCounted {
 public:
     static rc_ptr<Map> Create(int enabled, int theater, int side);     // 0x31dea0
-    void Load(INIClass & ini, MSEngine * engine, int variant);          // 0x31e0d0
+    void Load(INIClass & ini, MSEngine * engine, bool differs);         // 0x31e0d0
     void Start_Intro(MSEngine * engine, Voices * voices);                     // 0x31f1e0
     int Territory_At(Point2D const & point) const;                      // 0x31f220
     void Set_Back_Hot(MSEngine * engine, bool hot);                   // 0x31f290
@@ -698,12 +697,12 @@ static inline WideWstring Selection_Text(char const * label, int line)
 #line 130 "C:\\RA2\\WDTSel.cpp"
 Selection::Selection(rc_ptr<WorldDominationTour::Campaign> const & campaign, int theater) :
     Campaign(campaign),
-    Voice(campaign->Get_Faction()),
+    Voice(campaign.Get()->Get_Faction()),
     Aborted(false),
     LastMouse(-1, -1),
-    LastStage(campaign->Properties->Last_Stage()),
+    LastStage(campaign.Get()->Properties->Last_Stage()),
     MouseState(-1),
-    Map(Map::Create(campaign->Properties->Is_Enabled(), theater, campaign->Get_Faction())),
+    Map(Map::Create(campaign.Get()->Properties->Is_Enabled(), theater, campaign.Get()->Get_Faction())),
     HoverID(-1),
     Palette(NULL),
     ZoomingTarget(NULL),
@@ -726,9 +725,9 @@ Selection::Selection(rc_ptr<WorldDominationTour::Campaign> const & campaign, int
     Load_Voice_Overs(ini, "VoiceOvers");
     Load_Sounds(ini, "SOUNDS");
     Wstring layout;
-    ini.Get_String("LAYOUTS", Wstring_FromInt(campaign->Properties->Is_Available()), NullString, layout);
+    ini.Get_String("LAYOUTS", Wstring_FromInt(campaign.Get()->Properties->Is_Available()), NullString, layout);
     Init_Target(ini, layout);
-    Map->Load(ini, this, campaign->Map_Variant(theater));
+    Map->Load(ini, this, campaign.Get()->Is_Different(theater));
 
     WideWstring play(Selection_Text("GUI:PlayWDT", 157));
     MSBitPrintAnim * anim = new MSBitPrintAnim(play, Map->PlayRect, true);
@@ -925,12 +924,12 @@ void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, boo
 {
     {
         // level-2 1.001: STEERING retain the opening map accessor call.
-        WorldDominationTour::Map * (rc_ptr<WorldDominationTour::Map>::* get_map)() = &rc_ptr<WorldDominationTour::Map>::operator ->;
+        WorldDominationTour::Map * (rc_ptr<WorldDominationTour::Map>::* get_map)() const = &rc_ptr<WorldDominationTour::Map>::operator ->;
         TargetTerritoryRange range((Map.*get_map)()->Territories, 0);
         TerritoryCursor & territories = range.Cursor;
         for (TerritoryCursor & cursor = territories; cursor.Is_Valid(); ++cursor) {
             // level-2 1.001: STEERING retain the pending-territory accessor call.
-            Territory * (rc_ptr<Territory>::* get_territory)() = &rc_ptr<Territory>::operator ->;
+            Territory * (rc_ptr<Territory>::* get_territory)() const = &rc_ptr<Territory>::operator ->;
             MSAnim * anim = (MSAnim *)((*cursor).*get_territory)()->Remove_Target_Anim();
             if (anim != NULL) {
                 Remove_Anim(anim);
@@ -1342,7 +1341,7 @@ void Selection::Play_Sound(Wstring const & name)
 #line 1227
 void Selection::Show_Description()
 {
-    Set_Text(Campaign->Properties->LongDescription, 0);
+    Set_Text(Campaign.Get()->Properties->LongDescription, 0);
     Set_Tooltip(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
 }
 

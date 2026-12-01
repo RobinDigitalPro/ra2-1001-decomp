@@ -1018,4 +1018,29 @@ the m85 / ra2 module split is merged):
   `(UnitTypeClass *)` cast of the const result), MapSel.CPP (MSPrintAnim::Word_Wrap, short MapChoice::Get_Stage_ID),
   WDTSel.cpp (MSAnim * Territory::Remove_Target_Anim), Beacon.CPP (MixFileClass::Retrieve), BitText.cpp (unused Char_Data
   declaration).
+# names6 REMATCH additions (2026-12-01)
+
+No STEERING, COUNT ANCHOR, kind-2 or kind-3 construct was added. New LINK labels (rework phase: remove the twin text entirely when
+the m85 / ra2 module split is merged):
+
+- src/m85/src/uicmnds.cpp: the four remaining twins are now `inline` same-body copies under the claimed src/ra2/UICmnds.cpp
+  decorations: `Collect_Visible(TechnoFilterFunc, void const *)` (claim 0x2eb850, was Collect_Visible_Technos(TechnoTest, int)),
+  `Collect_Selected()` (0x2eb930, was Collect_Selected_Technos), `Find_Name(DynamicVectorClass<char const *> &, char const *)`
+  (0x2ebaf0, was Find_Name_Index(... const &)), `bool Is_Own_Active_Unit(TechnoClass *, void const *)` (0x2ecc20, was
+  int Is_Selectable_Player_Techno(TechnoClass *, int)). New typedef `TechnoFilterFunc` (bool (__fastcall *)(TechnoClass *, void const *)).
+  The TU still emits all four as pick-any COMDATs (out-of-line calls / address taken); finallink `--pickfix` (names5 NODUP rule)
+  retires them next to the NODUPLICATES claims. The emitted Is_Own_Active_Unit copy differs from the claim (int -> bool body) and
+  is never linked.
+- src/ra2/Event.CPP: three constructors carry the m85 / Westwood decorations (claims 0xb5f00 `SpeedType, MPHType`, 0xb5f90
+  `RTTIType`, 0xb6270 `signed char`); `enum SpeedType { SPEED_NONE = -1 }; enum MPHType { MPH_IMMOBILE = 0 };` added (one line).
+  src/m85/src/event.cpp: the three twin bodies `#if 0`.
+- src/ra2/WDTSel.cpp: the rc_ptr<T> model has ONE accessor, `T * operator -> () const`, defined out of line in the statement form
+  (claims 0x324e90 / 0x324ee0 / 0x324ef0, now QBE = the m85 rcptr.h decoration). The former plain const accessor is replaced by
+  `.Get()` at the const-object sites that need the plain access (Selection ctor `campaign.Get()->` x6, Show_Description
+  `Campaign.Get()->`). The two STEERING member-pointer locals in Show_State now have type `T * (rc_ptr<T>::*)() const` (same
+  STEERING, same bytes). Rework: one accessor in a shared rcptr.h once the module split is merged.
+- Map_Variant: src/ra2/WDTSel.cpp declares `bool Campaign::Is_Different(int faction) const` (the m85 claim 0x31af30; was
+  `int Map_Variant(int)`), and Map::Load takes `bool differs` in src/ra2/WDTSel.cpp, src/m85/include/wdtnet.h and
+  src/m85/src/wdtmap.cpp (claim 0x31e0d0 renamed `..._N@Z`). Evidence: 0x31af30 sets only `al` (mov al,1 / setne al); the only
+  caller 0x322120 pushes eax without zero extension; Load never reads the parameter. Not an original-bug or steering construct.
 

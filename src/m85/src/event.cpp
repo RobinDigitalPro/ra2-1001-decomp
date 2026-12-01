@@ -386,6 +386,7 @@ inline EventClass::EventClass(int index, unsigned char type)
  * HISTORY:                                                                                    *
  *   05/18/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
+#if 0 // level-2 1.001: LINK names6 2026-12-01: these two constructors are defined once, as the claims 0xb5f00 (MEGAMISSION_F) and 0xb5f90 (production) in src/ra2/Event.CPP, which now carry these decorations; the twin bodies are compiled out
 EventClass::EventClass(int index, TargetClass src, MissionType mission, TargetClass target, TargetClass destination, SpeedType speed, MPHType maxspeed)
 {
 	DebugString("Adding event MEGAMISSION_F\n");
@@ -424,6 +425,7 @@ EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, B
 		Frame = ::Frame;
 	}
 }
+#endif
 
 
 /***********************************************************************************************
@@ -510,6 +512,7 @@ EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, B
 // level-2 1.001: EventClass::EventClass has the same body as ??0EventClass@@QAE@HEHH@Z in src/ra2/Event.CPP (claimed 0xb6200); this unreferenced second copy is removed (dedupe twin1)
 
 
+#if 0 // level-2 1.001: LINK names6 2026-12-01: this constructor is defined once, as the claim 0xb6270 (ADDRESSCHANGE) in src/ra2/Event.CPP, which now carries this decoration; the twin body is compiled out
 EventClass::EventClass(int index, IPXAddressClass & addr, signed char value) // RA2: YR's, at 0x4B6560
 {
 	NetNumType net;
@@ -528,6 +531,7 @@ EventClass::EventClass(int index, IPXAddressClass & addr, signed char value) // 
 		Frame = ::Frame;
 	}
 }
+#endif
 
 
 /***********************************************************************************************

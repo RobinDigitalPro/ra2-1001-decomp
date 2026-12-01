@@ -53,6 +53,7 @@
 typedef DynamicVectorClass<TechnoClass *> TechnoList; // RA2: as above
 typedef bool (__fastcall * TechnoTest)(TechnoClass * techno, int argument); // RA2: a test the selection routines apply to an object
 typedef void (__fastcall * TechnoAction)(TechnoClass * techno, int argument); // RA2: an action the selection routines apply to an object
+typedef bool (__fastcall * TechnoFilterFunc)(TechnoClass * techno, void const * argument); // level-2 1.001: LINK names6 2026-12-01: the test type of the claimed src/ra2/UICmnds.cpp helpers (Collect_Visible, Is_Own_Active_Unit)
 
 extern TechnoList * TypeSelectList; // level-2 1.001: defined in ra2 UICmnds.cpp, 0xaa8dc0 (datatwin1); RA2: 0x00AC1344; the objects a selection by type or state works on
 
@@ -636,7 +637,8 @@ inline TechnoList * __fastcall Collect_Technos(TechnoTest test, int argument) //
 /// <summary>
 /// Collects every object on the screen that passes the test.
 /// </summary>
-TechnoList * __fastcall Collect_Visible_Technos(TechnoTest test, int argument) // RA2: 0x006F69F0
+// level-2 1.001: LINK names6 2026-12-01: Collect_Visible is defined out of line once, as the claim 0x2eb850 in src/ra2/UICmnds.cpp (was Collect_Visible_Technos(TechnoTest, int)); this same-body copy is inline (Select_Type and Refresh_Type_Select_List expand it; a copy emitted for an out-of-line call is pick-any and retired by finallink --pickfix)
+inline TechnoList * __fastcall Collect_Visible(TechnoFilterFunc test, void const * argument) // RA2: 0x006F69F0
 {
 	TechnoList * list = new TechnoList(0, NULL); // RA2: walks the objects of the last render pass (Tactical 0x006AC7B0 and 0x006AC7C0)
 	int count = TacticalMap->Selectable_Count(); // RA2: as above
@@ -655,7 +657,8 @@ TechnoList * __fastcall Collect_Visible_Technos(TechnoTest test, int argument) /
 /// <summary>
 /// Collects the selected objects that are technos.
 /// </summary>
-TechnoList * Collect_Selected_Technos(void) // RA2: 0x006F6AD0
+// level-2 1.001: LINK names6 2026-12-01: Collect_Selected is defined out of line once, as the claim 0x2eb930 in src/ra2/UICmnds.cpp (was Collect_Selected_Technos); this same-body copy is inline (a copy emitted for an out-of-line call is pick-any and retired by finallink --pickfix)
+inline TechnoList * Collect_Selected(void) // RA2: 0x006F6AD0
 {
 	TechnoList * list = new TechnoList(0, NULL); // RA2: the selected objects that are technos, in selection order
 	int count = CurrentObject.Count(); // RA2: as above
@@ -711,7 +714,8 @@ inline bool __fastcall All_Technos_Pass(TechnoList * list, TechnoTest test, int 
 /// <summary>
 /// Finds a name in a list of names; -1 when it is not there.
 /// </summary>
-int __fastcall Find_Name_Index(DynamicVectorClass<char const *> const & names, char const * name) // RA2: 0x006F6C90
+// level-2 1.001: LINK names6 2026-12-01: Find_Name is defined out of line once, as the claim 0x2ebaf0 in src/ra2/UICmnds.cpp (was Find_Name_Index(... const &)); this same-body copy is inline (Collect_Selected_Type_Names expands it; a copy emitted for an out-of-line call is pick-any and retired by finallink --pickfix)
+inline int __fastcall Find_Name(DynamicVectorClass<char const *> & names, char const * name) // RA2: 0x006F6C90
 {
 	for (int index = 0; index < names.Count(); index++) { // RA2: as above
 		if (strcmp(name, names[index]) == 0) { // RA2: as above
@@ -816,7 +820,7 @@ void __fastcall Unselect_Type(char const * name) // RA2: 0x006F7020
 	if (SelectAcrossMap) { // RA2: as above
 		list = Collect_Technos(test, (int)name); // RA2: as above
 	} else {
-		list = Collect_Visible_Technos(test, (int)name); // RA2: as above
+		list = Collect_Visible((TechnoFilterFunc)test, name); // RA2: as above
 	}
 	int count = list->Count(); // RA2: as above
 	for (int index = 0; index < count; index++) { // RA2: as above
@@ -846,7 +850,7 @@ void __fastcall Select_Type(char const * name) // RA2: 0x006F71E0
 	bool voice = AllowVoice; // RA2: the voice flag is saved, switched off while the objects are selected and put back at the end
 	AllowVoice = false; // RA2: as above
 	TechnoTest test = (TechnoTest)Is_Type_Match; // RA2: as above
-	TechnoList * list = SelectAcrossMap ? Collect_Technos(test, (int)name) : Collect_Visible_Technos(test, (int)name); // RA2: as above
+	TechnoList * list = SelectAcrossMap ? Collect_Technos(test, (int)name) : Collect_Visible((TechnoFilterFunc)test, name); // RA2: as above
 	int count = list->Count(); // RA2: as above
 	for (int index = 0; index < count; index++) { // RA2: as above
 		(*list)[index]->Select(); // RA2: as above
@@ -883,7 +887,7 @@ inline DynamicVectorClass<char const *> * Collect_Selected_Type_Names(void) // R
 	int count = CurrentObject.Count(); // RA2: as above
 	for (int index = 0; index < count; index++) { // RA2: as above
 		char const * name = CurrentObject[index]->Class_Of()->Name(); // RA2: as above
-		if (Find_Name_Index(*names, name) == -1) { // RA2: as above
+		if (Find_Name(*names, name) == -1) { // RA2: as above
 			names->Add(name); // RA2: as above
 		}
 	}
@@ -900,7 +904,7 @@ void __fastcall For_Each_Of_Type(char const * name, TechnoAction action, int arg
 	if (SelectAcrossMap) { // RA2: as above
 		list = Collect_Technos(test, (int)name); // RA2: as above
 	} else {
-		list = Collect_Visible_Technos(test, (int)name); // RA2: as above
+		list = Collect_Visible((TechnoFilterFunc)test, name); // RA2: as above
 	}
 	int count = list->Count(); // RA2: as above
 	for (int index = 0; index < count; index++) { // RA2: as above
@@ -924,7 +928,7 @@ void __fastcall Detach_From_Command_List(AbstractClass * object) // RA2: 0x006F7
 	}
 }
 
-int __fastcall Is_Selectable_Player_Techno(TechnoClass * techno, int argument); // RA2: 0x006F7DF0; defined below
+bool __fastcall Is_Own_Active_Unit(TechnoClass * techno, void const * data); // RA2: 0x006F7DF0; defined below; level-2 1.001: LINK names6 2026-12-01: the claim 0x2ecc20 in src/ra2/UICmnds.cpp (was Is_Selectable_Player_Techno, int / int)
 
 /// <summary>
 /// Makes the list a state or rank selection works on: the selected objects, or when none is a techno, the player's objects on the screen that are not buildings.
@@ -935,11 +939,11 @@ void __cdecl Refresh_Type_Select_List(void) // RA2: 0x006F79C0
 		delete TypeSelectList; // RA2: as above
 		TypeSelectList = NULL; // RA2: as above
 	}
-	TypeSelectList = Collect_Selected_Technos(); // RA2: as above
+	TypeSelectList = Collect_Selected(); // RA2: as above
 	if (TypeSelectList->Count() == 0) { // RA2: as above
 		delete TypeSelectList; // RA2: as above
 		TypeSelectList = NULL; // RA2: as above
-		TypeSelectList = Collect_Visible_Technos((TechnoTest)Is_Selectable_Player_Techno, 0); // RA2: as above
+		TypeSelectList = Collect_Visible(Is_Own_Active_Unit, NULL); // RA2: as above
 	}
 }
 
@@ -948,7 +952,8 @@ void __cdecl Refresh_Type_Select_List(void) // RA2: 0x006F79C0
 /// <summary>
 /// Whether the object is active, the player's, and not a building.
 /// </summary>
-int __fastcall Is_Selectable_Player_Techno(TechnoClass * techno, int argument) // RA2: 0x006F7DF0
+// level-2 1.001: LINK names6 2026-12-01: Is_Own_Active_Unit is defined out of line once, as the claim 0x2ecc20 in src/ra2/UICmnds.cpp (bool; was Is_Selectable_Player_Techno, int / int); this same-body copy is inline (Refresh_Type_Select_List expands it through the constant test pointer; its address is taken, so a pick-any copy is emitted and retired by finallink --pickfix)
+inline bool __fastcall Is_Own_Active_Unit(TechnoClass * techno, void const * data) // RA2: 0x006F7DF0
 {
 	if (techno != NULL && techno->IsActive && Is_Player_Side(techno) && techno->Fetch_RTTI() != RTTI_BUILDING) { // RA2: the test the function above passes to Collect_Visible_Technos; RA2 expands it there
 		return 1; // RA2: returns an int, 1 or 0, like Is_Owned_Active
@@ -1057,7 +1062,7 @@ void __fastcall Select_By_Cost(bool clear)
 	For_Each_Techno_If(TypeSelectList, Cost_Type_Matches, Select_Cost_Member, (int)name, 0);
 
 	wchar_t const * label = NULL;
-	TechnoList * selected = Collect_Selected_Technos();
+	TechnoList * selected = Collect_Selected();
 	if (!All_Technos_Pass(selected, Cost_Type_Matches, (int)name)) {
 		label = StringTable::LoadString("MSG:Mixed", NULL, "C:\\RA2\\UICmnds.cpp", 1485);
 	}
@@ -1091,7 +1096,7 @@ inline DynamicVectorClass<char const *> * __fastcall Collect_Type_Names(TechnoLi
 	int count = objects.Count(); // RA2: as above
 	for (int index = 0; index < count; index++) { // RA2: as above
 		char const * name = objects[index]->Class_Of()->Name(); // RA2: as above
-		if (Find_Name_Index(*names, name) == -1) { // RA2: as above
+		if (Find_Name(*names, name) == -1) { // RA2: as above
 			names->Add(name); // RA2: as above
 		}
 	}
@@ -1113,7 +1118,7 @@ char * __fastcall Pick_Type_By_Cost(TechnoList const & objects, char const * nam
 	for (int item = 0; item < total; item++) { // RA2: as above
 		TechnoClass * object = objects[item]; // RA2: as above
 		char const * id = object->Class_Of()->Name(); // RA2: as above
-		int found = Find_Name_Index(*names, id); // RA2: as above
+		int found = Find_Name(*names, id); // RA2: as above
 		HouseClass * house = object->House; // RA2: as above
 		int sum = (*costs)[found]; // RA2: as above
 		int cost = ((TechnoTypeClass const *)object->Class_Of())->Cost_Of(house); // RA2: as above

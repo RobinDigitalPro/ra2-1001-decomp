@@ -5980,12 +5980,6 @@
   "note": "",
   "source": "WDTSel.claims.json"
  },
- "?Map_Variant@Campaign@WorldDominationTour@@QAEHH@Z": {
-  "address": "0x71af30",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "WDTSel.claims.json"
- },
  "?Stage@Campaign@WorldDominationTour@@QAEHH@Z": {
   "address": "0x71af60",
   "evidence": "function_start",
@@ -14618,11 +14612,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Find_Name_Index@@YIHABV?$DynamicVectorClass@PBD@@PBD@Z": {
-  "address": "0x6ebaf0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "_getc": {
   "address": "0x77033c",
   "evidence": "function_start",
@@ -20196,21 +20185,6 @@
   "evidence": "data",
   "note": "operand of both select-bracket Draw_Shape calls in Draw_Health_Bar 0x2b9570; the dword directly before ?PipShapes@ObjectTypeClass@@2PBXB 0xa5ab4c (already bound), matching the definition order in objtype.cpp. Not yet verified by a matched writer (ObjectTypeClass::One_Time).",
   "source": "w247_x.claims.json"
- },
- "?Collect_Selected_Technos@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@XZ": {
-  "address": "0x6eb930",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Is_Selectable_Player_Techno@@YIHPAVTechnoClass@@H@Z": {
-  "address": "0x6ecc20",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Collect_Visible_Technos@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@H@ZH@Z": {
-  "address": "0x6eb850",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?Get_Selection_Info_Text@@YIXPAGPBG@Z": {
   "address": "0x6eb670",
