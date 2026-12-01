@@ -143,21 +143,21 @@ unsigned int Get_CPU_Clock(unsigned int & high)
 static unsigned long TSC_Low;
 static unsigned long TSC_High;
 
-/// <summary>
-/// Samples the processor's time stamp counter.
-/// This routine executes the RDTSC opcode and stashes the two halves of the 64 bit cycle
-/// count in the module's time stamp globals, where the timing code can pick them up.
-/// </summary>
-/// <remarks>Only call this routine on a processor that supports the RDTSC opcode.</remarks>
-void RDTSC(void)
-{
-	_asm
-	{
-		ASM_RDTSC;
-		mov	TSC_Low, eax
-		mov	TSC_High, edx
-	}
-}
+// level-2 1.001: REMOVED RDTSC - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

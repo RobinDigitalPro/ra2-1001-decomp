@@ -193,19 +193,19 @@ void Send_Chat_Message(HWND dialog, int color, int recipients); // RA2: as above
 
 
 
-void Send_Slot_Names(void) // RA2: 0x005BBD20; sends the lobby's slot names to every other player
-{
-	GlobalPacketType packet;
-	memset(&packet, 0, sizeof(packet)); // RA2: as above
-	packet.Command = NET_COMMAND_16; // RA2: as above
-	strcpy(packet.Name, Session.Handle);
-	Build_Player_Text(packet.Slots.Names); // RA2: as above
-	int count = Session.Players.Count(); // RA2: as above
-	for (int i = 1; i < count; i++) { // RA2: as above
-		Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[i]->Address); // RA2: as above
-		Call_Back();
-	}
-}
+// level-2 1.001: REMOVED Send_Slot_Names - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -340,20 +340,20 @@ void __fastcall Net2DisplayUsersFull(bool full) // RA2: 0x005BBDD0; with a game 
 }
 
 
-void __fastcall Reject_Join(NodeNameType * node) // RA2: 0x005BC3E0; turns a joiner down
-{
-	memset(&Session.GPacket, 0, sizeof(Session.GPacket));
-	Session.GPacket.Command = NET_REJECT_JOIN;
-	Session.GPacket.Reject.Why = REJECT_BY_OWNER; // RA2: as above
-	Ipx.Send_Global_Message(&Session.GPacket, sizeof(Session.GPacket), 1, &node->Address); // RA2: as above
-}
+// level-2 1.001: REMOVED Reject_Join - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
 
-bool __fastcall Update_Lobby_Count(int count, bool flag1, bool flag2) // RA2: 0x005BC430
-{
-	HWND dialog = WS_Find_Dialog(0xBC); // RA2: as above
-	return Lobby_Update_Dialog(dialog, count, flag1, flag2); // RA2: as above
-}
+
+
+
+
+
+
+// level-2 1.001: REMOVED Update_Lobby_Count - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
 
 
 bool Net2Init_Network(void) // RA2: as above

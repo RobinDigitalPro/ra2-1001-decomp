@@ -62,16 +62,16 @@ extern PlanningNodeClass * Planning_Selected_Node(void); // RA2: 0x00617A00 (pla
 extern void __fastcall Planning_Show_Help(bool sound, bool enable); // RA2: 0x00616EC0 (planmgr); shows the help text of planning mode (when it is turned on or off), the number of times per kind it allows
 extern void __fastcall Planning_Refuse_Area_Guard(void); // RA2: 0x00616E70 (planmgr); refuses the guard command while planning mode is on
 
-/// <summary>
-/// Frees the list of objects a type, state or rank selection works on.
-/// </summary>
-void Free_Type_Select_List(void) // RA2: 0x006F57E0
-{
-	if (TypeSelectList != NULL) { // RA2: as above
-		delete TypeSelectList; // RA2: the list is deleted through its virtual destructor (the call at 0x006F57EE passes 1) and the pointer cleared
-		TypeSelectList = NULL; // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Free_Type_Select_List - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Whether an object belongs to the player's side, which depends on the game type.
@@ -130,21 +130,21 @@ inline void __fastcall Show_Player_Message(wchar_t const * text, int delay) // l
 	Session.Messages.Add_Message(NULL, 0, text, color, TextPrintType(0x4046), delay, true); // RA2: as above
 }
 
-/// <summary>
-/// The style the player's messages are printed in.
-/// </summary>
-int Message_Style(void) // RA2: 0x006F5920; no caller in the executable, Show_Player_Message has the value inline
-{
-	return 0x4046; // RA2: as above
-}
+// level-2 1.001: REMOVED Message_Style - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-/// <summary>
-/// How many frames the player's messages stay by default.
-/// </summary>
-int Message_Delay(void) // RA2: 0x006F5930; no caller in the executable, Show_Player_Message has the value inline
-{
-	return 240; // RA2: as above
-}
+
+
+
+
+
+
+// level-2 1.001: REMOVED Message_Delay - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
 
 // level-2 1.001: Deploy_Command (0x2ea930) is defined and claimed in src/ra2/UICmnds.cpp; this 1.006 twin (Command_Deploy) was removed and its callers use the claimed name (twins3)
 
@@ -406,18 +406,18 @@ static inline void Cancel_Click_Modes(void) // RA2: no function of its own
 // level-2 1.001: Command_Ally has the same body as ?Alliance_Command@@YIXXZ in src/ra2/UICmnds.cpp (claimed 0x2eb1f0); this unreferenced second copy is removed (dedupe twin1)
 
 
-/// <summary>
-/// Deletes the planned node the player has selected, or else the player's beacon.
-/// </summary>
-void __cdecl Command_Delete_Plan_Or_Beacon(void) // RA2: 0x006F6490
-{
-	PlanningNodeClass * node = Planning_Selected_Node(); // RA2: 0x00617A00 returns the planned node the player picked (PlanningSelectedNode)
-	if (node != NULL) { // RA2: as above
-		node->Send_Delete_Event(); // RA2: as above
-	} else {
-		BeaconManager.Remove_Beacon(-1, -1); // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Command_Delete_Plan_Or_Beacon - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Starts placing a beacon.
@@ -451,13 +451,13 @@ void __cdecl Command_Delete_Plan_Or_Beacon(void) // RA2: 0x006F6490
 
 
 
-/// <summary>
-/// Whether planning mode is on.
-/// </summary>
-bool __fastcall Is_Planning_Mode_On(void) // RA2: 0x006F6510
-{
-	return Planning_Is_Active(); // RA2: a plain jump to Planning_Is_Active (0x00614840)
-}
+// level-2 1.001: REMOVED Is_Planning_Mode_On - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
 
 /// <summary>
 /// Whether every selected object can attack while moving.
@@ -486,13 +486,13 @@ extern bool AttackMoveMode; // level-2 1.001: defined in ra2 UICmnds.cpp, 0xaa8d
 
 
 
-/// <summary>
-/// Ends the attack move mode.
-/// </summary>
-void __cdecl Cancel_Attack_Move(void) // RA2: 0x006F6660
-{
-	AttackMoveMode = false; // RA2: the same store as Clear_Attack_Move_Flag, at its own address with no caller in the executable
-}
+// level-2 1.001: REMOVED Cancel_Attack_Move - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
 
 /// <summary>
 /// Whether an order is given as a forced attack move: the mode is on, or both the force-fire and force-move keys are held and every selected object can attack while moving.
@@ -517,21 +517,21 @@ bool __fastcall Can_Force_Order(void); // level-2 1.001: twin of 0x2eb4d0 (claim
 
 
 
-/// <summary>
-/// A cursor number, 71, that the display class sets at 0x0049B924.
-/// </summary>
-MouseType Cursor_Type_71(void) // RA2: 0x006F6730
-{
-	return MouseType(71); // RA2: the executable returns the constant 71, a cursor number (the display class passes it on at 0x0049B924)
-}
+// level-2 1.001: REMOVED Cursor_Type_71 - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-/// <summary>
-/// The area guard cursor.
-/// </summary>
-MouseType Cursor_Area_Guard(void) // RA2: 0x006F6740
-{
-	return MouseType(22); // RA2: the executable returns the constant 22 (the area guard cursor)
-}
+
+
+
+
+
+
+// level-2 1.001: REMOVED Cursor_Area_Guard - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
 
 // level-2 1.001: Attack_Move_Mouse (0x2eb5b0) is defined and claimed in src/ra2/UICmnds.cpp; this 1.006 twin (Cursor_Start_Frame_77) was removed and its callers use the claimed name (twins3)
 
@@ -961,22 +961,22 @@ inline bool __fastcall Is_Own_Active_Unit(TechnoClass * techno, void const * dat
 	return 0; // RA2: as above
 }
 
-/// <summary>
-/// The message that says which health state a selection by health picked.
-/// </summary>
-wchar_t const * __fastcall Health_Message(int kind) // RA2: 0x006F7E40
-{
-	if (kind == 0) { // RA2: MSG:Critical, MSG:HeavilyDamaged, MSG:Healthy by UICmnds.cpp lines 1454, 1456, 1458; an empty string otherwise
-		return StringTable::LoadString("MSG:Critical", NULL, "C:\\RA2\\UICmnds.cpp", 1454); // RA2: UICmnds.cpp lines 1454, 1456 and 1458
-	}
-	if (kind == 1) { // RA2: as above
-		return StringTable::LoadString("MSG:HeavilyDamaged", NULL, "C:\\RA2\\UICmnds.cpp", 1456); // RA2: as above
-	}
-	if (kind == 2) { // RA2: as above
-		return StringTable::LoadString("MSG:Healthy", NULL, "C:\\RA2\\UICmnds.cpp", 1458); // RA2: as above
-	}
-	return L""; // RA2: as above
-}
+// level-2 1.001: REMOVED Health_Message - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED Next_Health_Kind - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
@@ -993,22 +993,22 @@ wchar_t const * __fastcall Health_Message(int kind) // RA2: 0x006F7E40
 
 
 
-/// <summary>
-/// The message that says which rank a selection by rank picked.
-/// </summary>
-wchar_t const * __fastcall Rank_Message(int kind) // RA2: 0x006F8130
-{
-	if (kind == 0) { // RA2: MSG:Elite, MSG:Veteran, MSG:LittleExperience by UICmnds.cpp lines 1528, 1530, 1532; an empty string otherwise
-		return StringTable::LoadString("MSG:Elite", NULL, "C:\\RA2\\UICmnds.cpp", 1528); // RA2: UICmnds.cpp lines 1528, 1530 and 1532
-	}
-	if (kind == 1) { // RA2: as above
-		return StringTable::LoadString("MSG:Veteran", NULL, "C:\\RA2\\UICmnds.cpp", 1530); // RA2: as above
-	}
-	if (kind == 2) { // RA2: as above
-		return StringTable::LoadString("MSG:LittleExperience", NULL, "C:\\RA2\\UICmnds.cpp", 1532); // RA2: as above
-	}
-	return L""; // RA2: as above
-}
+// level-2 1.001: REMOVED Rank_Message - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED Next_Rank_Kind - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
@@ -1175,17 +1175,17 @@ char * __fastcall Pick_Type_By_Cost(TechnoList const & objects, char const * nam
 TechnoClass * SidebarStructureTabObject; // RA2: 0x00AC1334; the building the structure tab shows
 TechnoClass * SidebarDefenseTabObject; // RA2: 0x00AC1338; the building the defense tab shows
 
-/// <summary>
-/// Makes a building the one the structure tab or the defense tab shows, by the building type's build category.
-/// </summary>
-void __fastcall Set_Tab_Building(BuildingClass * building) // RA2: 0x006F8A00
-{
-	if (building->Class->BuildCat == 5) { // RA2: build category 5 (BuildCat at +0xBA0 of the type) goes to the defense tab slot, any other to the structure tab slot
-		SidebarDefenseTabObject = building; // RA2: as above
-	} else {
-		SidebarStructureTabObject = building; // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Set_Tab_Building - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED Clear_Sidebar_Tab_Object - uncalled extra, m85 1.006 definition, no 1.001 counterpart (extra1 class 2m); extra2 qualified-name review + whole-object gate
 
@@ -1206,20 +1206,20 @@ void __fastcall Set_Tab_Building(BuildingClass * building) // RA2: 0x006F8A00
 
 
 
-/// <summary>
-/// The building the structure tab shows.
-/// </summary>
-TechnoClass * Get_Structure_Tab_Object(void) // RA2: 0x006F8A50
-{
-	return SidebarStructureTabObject; // RA2: returns the slot at 0x00AC1334
-}
+// level-2 1.001: REMOVED Get_Structure_Tab_Object - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-/// <summary>
-/// The building the defense tab shows.
-/// </summary>
-TechnoClass * Get_Defense_Tab_Object(void) // RA2: 0x006F8A60
-{
-	return SidebarDefenseTabObject; // RA2: returns the slot at 0x00AC1338
-}
+
+
+
+
+
+
+// level-2 1.001: REMOVED Get_Defense_Tab_Object - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
 
 // level-2 1.001: AbstractClass::Is_Techno is now inline in abstract.h (HEADER_BATCH #26); out-of-line definition removed

@@ -426,47 +426,47 @@ int IPXGlobalConnClass::Get_Packet (void * buf, int *buflen,
 }	/* end of Get_Packet */
 
 
-/// <summary>
-/// RA2: Fetches the packet at the index of the receive queue without removing it.
-/// </summary>
-int IPXGlobalConnClass::Peek_Packet(int index, int buf, int buflen, int address, int product_id, int packet_id)
-{
-	ReceiveQueueType *rec_entry;
-	GlobalHeaderType *packet;
-	int packetlen;
-
-	if (Queue->Num_Receive() >= index) {
-		rec_entry = Queue->Get_Receive(index);
-
-		if (rec_entry != NULL && rec_entry->IsRead == 0) {
-			packet = (GlobalHeaderType *)(rec_entry->Buffer);
-			packetlen = rec_entry->BufLen - sizeof(GlobalHeaderType);
-			if (packetlen > 0) {
-				memcpy((void *)buf, rec_entry->Buffer + sizeof(GlobalHeaderType), packetlen);
-			}
-			*(int *)buflen = packetlen;
-			*(unsigned short *)product_id = packet->ProductID;
-			*(IPXAddressClass *)address = *((IPXAddressClass *)(rec_entry->ExtraBuffer));
-			if (packet_id != 0) {
-				*(unsigned int *)packet_id = packet->Header.PacketID;
-			}
-			return(1);
-		}
-	}
-
-	return(0);
-}
+// level-2 1.001: REMOVED IPXGlobalConnClass::Peek_Packet - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
 
-/// <summary>
-/// RA2: Marks the packet at the index of the receive queue as read.
-/// </summary>
-void IPXGlobalConnClass::Mark_Packet_Read(int index)
-{
-	if (index < Queue->Num_Receive()) {
-		Queue->Get_Receive(index)->IsRead = 1;
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED IPXGlobalConnClass::Mark_Packet_Read - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
 
 
 /***************************************************************************

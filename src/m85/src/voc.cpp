@@ -798,16 +798,16 @@ VocType VocClass::Voc_Type(void)
 }
 
 
-/// <summary>
-/// Can this sound effect be played?
-/// A sound whose sample could not be found in the mixfiles is silent, as is every sound
-/// while the game is running in quiet mode.
-/// </summary>
-/// <returns>bool; Is this sound effect available to be played?</returns>
-bool VocClass::Has_Event(void) const // RA2: a test of the event type
-{
-	return(Event != NULL); // RA2: as above
-}
+// level-2 1.001: REMOVED VocClass::Has_Event - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

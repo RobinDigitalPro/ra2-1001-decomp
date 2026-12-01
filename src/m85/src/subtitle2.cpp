@@ -371,8 +371,8 @@ void __fastcall Parse_Text(wchar_t * value, SubTitle * subtitle) // RA2: 0x0069B
 	subtitle->Set_Caption(value); // RA2: as above
 }
 
-template class DynamicVectorClass<SubTitle *>; // RA2: the virtual functions of the subtitle list (0x0069BF80, 0x0069BFB0, 0x0069BFD0, 0x0069BFE0, 0x0069C020, 0x0069C0D0)
-template class VectorClass<SubTitle *>; // RA2: the virtual functions of its base (0x0069C1D0 onward)
+// level-2 1.001: REMOVED `template class DynamicVectorClass<SubTitle *>;` - dead1: explicit instantiation removed; its members are unreached in the level-2 link with no 1.001 address (W26); members claimed code needs are emitted by their users
+// level-2 1.001: REMOVED `template class VectorClass<SubTitle *>;` - dead1: explicit instantiation removed; its members are unreached in the level-2 link with no 1.001 address (W26); members claimed code needs are emitted by their users
 
 /// <summary>
 /// RA2: reads one line of unicode text from the straw into the buffer, without the carriage returns;

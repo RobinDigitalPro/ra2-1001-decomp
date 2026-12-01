@@ -148,24 +148,24 @@ int ToolTipManager::Get_Timer_Delay(void)
 
 
 
-/// <summary>
-/// Fetches how long a tooltip stays on screen.
-/// </summary>
-/// <returns>Returns with the display time, in milliseconds.</returns>
-int ToolTipManager::Get_Lifetime(void)
-{
-	return(ToolTipLifetime);
-}
+// level-2 1.001: REMOVED ToolTipManager::Get_Lifetime - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
 
-/// <summary>
-/// Sets how long a tooltip stays on screen.
-/// </summary>
-/// <param name="lifetime">The display time, in milliseconds.</param>
-void ToolTipManager::Set_Lifetime(int lifetime)
-{
-	ToolTipLifetime = lifetime;
-}
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED ToolTipManager::Set_Lifetime - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
 
 
 /// <summary>

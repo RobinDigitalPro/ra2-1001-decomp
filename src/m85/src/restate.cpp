@@ -25,24 +25,24 @@ int CALLBACK Restate_Mission_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 
 
 
-int CALLBACK Restate_Mission_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
-{
-	int rc = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
-	if (rc != 0) {
-		return rc;
-	}
-	switch (message) {
-		case WM_COMMAND:
-			if (GetDlgCtrlID((HWND)lparam) == 0x423 && HIWORD(wparam) == 0) {
-				*(int *)GetWindowLong(window, DWL_USER) = 0x423;
-			}
-			break;
-		case 0x497:
-			{
-				HWND item = GetDlgItem(window, 0x6e7);
-				SendMessage(item, 0x4b2, 0, (LPARAM)RestateText);
-			}
-			break;
-	}
-	return 0;
-}
+// level-2 1.001: REMOVED Restate_Mission_Dialog_Proc - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

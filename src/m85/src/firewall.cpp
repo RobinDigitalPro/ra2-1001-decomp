@@ -81,55 +81,55 @@ void FirewallHelperClass::Clear(void) // RA2: 0x005B9E70
 
 
 
-/// <summary>
-/// Hands out the next port of the pool, stepping by the given amount; over the internet a port that cannot be opened is skipped.
-/// </summary>
-unsigned short FirewallHelperClass::Next_Port(int step) // RA2: 0x005B9F10
-{
-	unsigned short port; // RA2: as above
+// level-2 1.001: REMOVED FirewallHelperClass::Next_Port - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-	if (step == 0) { // RA2: as above
-		step = 1; // RA2: as above
-	}
-	int tries = 255; // RA2: as above
-	do {
-		Port += step; // RA2: as above
-		port = (unsigned short)Port; // RA2: as above
-		if (Port > 0xFFFF) { // RA2: as above
-			Port = 0x800; // RA2: as above
-		}
-		// level-2 1.001: no UDP port sockets (1.006 port machinery absent; no 1.001 counterpart of this module)
-		return port;
-	} while (tries-- != 0); // RA2: as above
-	return port;
-}
 
-/// <summary>
-/// Sends one probe from a port to a mangler server and waits until it has gone out.
-/// </summary>
-bool FirewallHelperClass::Send_Probe(IPXAddressClass * address, unsigned short port, int packet_id, bool flag) // RA2: 0x005B9F90
-{
-	GlobalPacketType packet; // RA2: as above
 
-	packet.Command = NET_MANGLER_REQUEST; // RA2: as above
-	strcpy(packet.Name, "WW"); // RA2: as above
-	// level-2 1.001: no UDP port sockets (1.006 port machinery absent; no 1.001 counterpart of this module)
-	packet.ManglerData.OriginalPortNumber = port; // RA2: as above
-	packet.ManglerData.BlitzMe = (flag == true); // RA2: as above
-	int pending = Ipx.Global_Num_Send(); // RA2: as above
-	DebugString("Sending from port %d to %s\n", (unsigned short)port, address->As_String()); // RA2: as above // level-2 1.001: As_String takes no argument (call site only)
-	Ipx.Send_Global_Message(&packet, 0x38, 0, address); // level-2 1.001: no port/packet ID
-	CDTimerClass<SystemTimerClass> timer(180); // RA2: as above
-	while (Ipx.Global_Num_Send() > pending || PacketTransport->OutBuffers.Count()) { // RA2: as above
-		if (timer() == 0) { // RA2: as above
-			break;
-		}
-		Ipx.Service(); // RA2: as above
-		Call_Back(); // RA2: as above
-	}
-	// level-2 1.001: no UDP port sockets (1.006 port machinery absent; no 1.001 counterpart of this module)
-	return true;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED FirewallHelperClass::Send_Probe - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Waits for the mangler's answer to a probe and returns the port it saw the probe come from, or 0 when none came in time.
@@ -169,16 +169,16 @@ bool FirewallHelperClass::Send_Probe(IPXAddressClass * address, unsigned short p
 
 
 
-/// <summary>
-/// Writes the detection result to RA2.INI.
-/// </summary>
-void FirewallHelperClass::Write_Settings(void) // RA2: 0x005BA210
-{
-	RawFileClass file("RA2.INI"); // RA2: as above
-	ConfigINI.Put_Int("MultiPlayer", "FirewallSettings", Detected, 0); // RA2: as above
-	ConfigINI.Put_Int("MultiPlayer", "FirewallDelta", Delta, 0); // RA2: as above
-	ConfigINI.Save(file, false); // RA2: as above
-}
+// level-2 1.001: REMOVED FirewallHelperClass::Write_Settings - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Reads the saved detection result (what Detect found last time) from RA2.INI's [MultiPlayer] section.
@@ -441,107 +441,107 @@ void FirewallHelperClass::Read_Settings(void) // RA2: 0x005BA280
 
 
 
-/// <summary>
-/// Sorts the mangled ports (with the ports they were sent from) and looks for the pattern the router allocates them
-/// in; returns the delta between two allocations, or 0 when there is none.
-/// </summary>
-int FirewallHelperClass::Analyse_Ports(int num_ports, unsigned short * original_ports, unsigned short * mangled_ports, bool & relative_delta, bool & looks_good) // RA2: 0x005BAC50
-{
-	DebugString("Looking for port allocation pattern in original_ports %d, %d, %d, %d\n", original_ports[0], original_ports[1], original_ports[2], original_ports[3]); // RA2: as above
+// level-2 1.001: REMOVED FirewallHelperClass::Analyse_Ports - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-	for (int x = 0; x < num_ports; x++) { // RA2: as above
-		for (int y = 0; y < num_ports - 1; y++) { // RA2: as above
-			if (mangled_ports[y] > mangled_ports[y + 1]) { // RA2: as above
-				int temp = mangled_ports[y]; // RA2: as above
-				mangled_ports[y] = mangled_ports[y + 1]; // RA2: as above
-				mangled_ports[y + 1] = temp; // RA2: as above
-				temp = original_ports[y]; // RA2: as above
-				original_ports[y] = original_ports[y + 1]; // RA2: as above
-				original_ports[y + 1] = temp; // RA2: as above
-			}
-		}
-	}
 
-	if (mangled_ports[1] - mangled_ports[0] == 1) { // RA2: as above
-		if (mangled_ports[2] - mangled_ports[1] == 1) { // RA2: as above
-			if (mangled_ports[3] - mangled_ports[2] == 1) { // RA2: as above
-				DebugString("Incremental port allocation detected\n"); // RA2: as above
-				relative_delta = false; // RA2: as above
-				looks_good = true; // RA2: as above
-				return 1;
-			}
-		}
-	}
 
-	if (mangled_ports[1] - mangled_ports[0] == 2) { // RA2: as above
-		if (mangled_ports[2] - mangled_ports[1] == 2) { // RA2: as above
-			if (mangled_ports[3] - mangled_ports[2] == 2) { // RA2: as above
-				DebugString("Semi-incremental port allocation detected\n"); // RA2: as above
-				relative_delta = false; // RA2: as above
-				looks_good = true; // RA2: as above
-				return 2;
-			}
-		}
-	}
 
-	int diff1 = mangled_ports[1] - mangled_ports[0]; // RA2: as above
-	int diff2 = mangled_ports[2] - mangled_ports[1]; // RA2: as above
-	int diff3 = mangled_ports[3] - mangled_ports[2]; // RA2: as above
 
-	if (diff1 == diff2 && diff2 == diff3) { // RA2: as above
-		DebugString("Looks good for absolute allocation sequence delta of %d\n", diff1); // RA2: as above
-		relative_delta = false; // RA2: as above
-		looks_good = true; // RA2: as above
-		return diff1;
-	}
 
-	if (diff1 == diff2) { // RA2: as above
-		DebugString("Probable absolute allocation sequence delta of %d\n", diff1); // RA2: as above
-		relative_delta = false; // RA2: as above
-		looks_good = false; // RA2: as above
-		return diff1;
-	}
 
-	if (diff2 == diff3) { // RA2: as above
-		DebugString("Probable absolute allocation sequence delta of %d\n", diff2); // RA2: as above
-		relative_delta = false; // RA2: as above
-		looks_good = false; // RA2: as above
-		return diff2;
-	}
 
-	for (int i = 0; i < num_ports; i++) { // RA2: as above
-		mangled_ports[i] -= original_ports[i]; // RA2: as above
-	}
 
-	diff1 = mangled_ports[1] - mangled_ports[0]; // RA2: as above
-	diff2 = mangled_ports[2] - mangled_ports[1]; // RA2: as above
-	diff3 = mangled_ports[3] - mangled_ports[2]; // RA2: as above
 
-	if (diff1 == diff2 && diff2 == diff3) { // RA2: as above
-		DebugString("Looks good for a relative port range delta of %d\n", diff1); // RA2: as above
-		relative_delta = true; // RA2: as above
-		looks_good = true; // RA2: as above
-		return diff1;
-	}
 
-	if (diff1 == diff2 || diff1 == diff3) { // RA2: as above
-		DebugString("Detected probable broken relative port range delta of %d\n", diff1); // RA2: as above
-		relative_delta = true; // RA2: as above
-		looks_good = false; // RA2: as above
-		return diff1;
-	}
 
-	if (diff2 == diff3) { // RA2: as above
-		DebugString("Detected probable broken relative port range delta of %d\n", diff2); // RA2: as above
-		relative_delta = true; // RA2: as above
-		looks_good = false; // RA2: as above
-		return diff2;
-	}
 
-	looks_good = false; // RA2: as above
-	relative_delta = false; // RA2: as above
-	return 0;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Rates a detection result by how awkward the connection it describes is (the higher, the worse).

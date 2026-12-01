@@ -665,25 +665,25 @@ void XSurface::Draw_Ellipse(int x, int y, int rx, int ry, RectangleStruct clip, 
     Unlock();
 }
 
-void XSurface::Fill_Circle(int x, int y, int radius, RectangleStruct clip, unsigned color)
-{
-    int d = 3 - 2 * radius;
-    int yy = radius;
-    int xx = 0;
-    do {
-        Draw_Line(clip, Point2D(x - yy, y + xx), Point2D(x + yy, y + xx), color);
-        Draw_Line(clip, Point2D(x - xx, y + yy), Point2D(x + xx, y + yy), color);
-        Draw_Line(clip, Point2D(x - yy, y - xx), Point2D(x + yy, y - xx), color);
-        Draw_Line(clip, Point2D(x - xx, y - yy), Point2D(x + xx, y - yy), color);
-        if (d < 0) {
-            d += 4 * xx + 6;
-        } else {
-            d += 4 * (xx - yy) + 10;
-            yy--;
-        }
-        xx++;
-    } while (xx <= yy);
-}
+// level-2 1.001: REMOVED XSurface::Fill_Circle - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool XSurface::Fill(int color)
 {

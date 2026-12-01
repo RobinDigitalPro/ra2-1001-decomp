@@ -148,19 +148,19 @@ int __stdcall Campaign_End_Score_Dialog_Proc(HWND window, UINT message, WPARAM w
 
 
 
-/// <summary>
-/// Sets the text of a control of the dialog to a number.
-/// </summary>
-/// <param name="dialog">The dialog that holds the control.</param>
-/// <param name="id">The control's resource id.</param>
-/// <param name="value">The number to show.</param>
-void __fastcall Campaign_Score_Set_Number(HWND dialog, int id, int value) // RA2: 0x00465CC0
-{
-	wchar_t text[32]; // RA2: as above
-	swprintf(text, L"%d", value); // RA2: as above
-	HWND item = GetDlgItem(dialog, id); // RA2: as above
-	SendMessage(item, CAMPSCORE_SET_TEXT, 0, (LPARAM)text); // RA2: as above
-}
+// level-2 1.001: REMOVED Campaign_Score_Set_Number - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // level-2 1.001: LINK (merge2 2026-11-29) dead second copy removed: CampaignScoreClass::Tally_Scores = ?Compute_Scores@CampaignScoreClass@@QAEXXZ in src/ra2/CampScor.cpp (claimed 0x65940); its only caller here was the removed Presentation

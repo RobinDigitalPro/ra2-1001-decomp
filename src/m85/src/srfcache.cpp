@@ -364,17 +364,17 @@ void SurfaceCacheClass::Remove(char const *name) // RA2: not in TibSun, at 0x68C
 
 
 
-/// <summary>
-/// Do-nothing draw variant; never draws.
-/// </summary>
-/// <param name="rect">Unused.</param>
-/// <param name="tosurface">Unused.</param>
-/// <param name="fromsurface">Unused.</param>
-/// <returns>Always false.</returns>
-bool SurfaceCacheClass::DrawNullsub(Rect const & rect, Surface & tosurface, Surface & fromsurface) // RA2: defined here
-{
-	return(false);
-}
+// level-2 1.001: REMOVED SurfaceCacheClass::DrawNullsub - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

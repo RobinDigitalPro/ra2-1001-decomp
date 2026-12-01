@@ -1008,27 +1008,27 @@ void Leave_Lobby()
     }
 }
 
-// 0x5be760
-void Set_Flag281C()
-{
-    Session.Flag281C = true;
-    if (g_pChat != NULL) {
-        Wol_Handle_Start_Reminder();
-    } else {
-        Host_Update_Start_Button();
-    }
-}
+// level-2 1.001: REMOVED Set_Flag281C - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-// 0x5be780
-void Clear_Flag281C()
-{
-    Session.Flag281C = false;
-    if (g_pChat != NULL) {
-        Wol_Reset_Ready();
-    } else {
-        Host_Clear_Start_Button();
-    }
-}
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Clear_Flag281C - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
 
 // 0x5be7a0
 void Send_Public_Game_Options(char const * options)
@@ -1260,23 +1260,23 @@ void Update_Network_Dialog_Preview(HWND dialog);
 
 
 
-// 0x5c11f0
-int Select_Map_By_Data(HWND dialog, int data)
-{
-    if (data == 0) {
-        return -1;
-    }
-    int index = 0;
-    int count = SendDlgItemMessageA(dialog, IDC_MAP_LIST, LB_GETCOUNT, 0, 0);
-    for (int i = 0; i < count; i++) {
-        if (SendDlgItemMessageA(dialog, IDC_MAP_LIST, LB_GETITEMDATA, i, 0) == data) {
-            index = i;
-        }
-    }
-    SendDlgItemMessageA(dialog, IDC_MAP_LIST, LB_SETCURSEL, index, 0);
-    SendDlgItemMessageA(dialog, IDC_MAP_LIST, LB_SETTOPINDEX, index, 0);
-    return index;
-}
+// level-2 1.001: REMOVED Select_Map_By_Data - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED Download_Map_Preview - twin of the claim ?Receive_Random_Map_Preview@@YIXXZ at 0x1c1940 (src/m85/src/netshare.cpp); no caller
 

@@ -1347,42 +1347,42 @@ void Selection::Show_Description()
 
 // 0x324b40
 // level-2 1.001: REMOVED Func_724B40 - unclaimed same-body copy; claim 0x724b40 is Selection::Show in m85 wdtsel.cpp; no caller (merge2)
-// 0x324b80
-bool Func_724B80(rc_ptr<WorldDominationTour::Campaign> const & campaign, int theater)
-{
-    if (campaign.Get() == NULL) {
-        return false;
-    }
-    Selection selection(campaign, theater);
-    selection.Show_Description();
-    selection.Do_Target_Selection(theater);
-    rc_ptr<Territory> territory = selection.Choose_Territory();
-    bool result = territory.Get() != NULL;
-    if (result) {
-        Session.WDTScenarioID = territory->ID;
-        rc_ptr<WDTTerritory> conflict = Find_WDT_Territory(territory->ID);
-        if (conflict.Get() != NULL) {
-            Session.WDTSetting_A25600 = conflict->Value0E;
-            BuildLevel = conflict->Value0F;
-            Session.WDTSetting_A255EC = conflict->Value10;
-            Session.WDTSetting_A2566D = false;
-            Session.WDTSetting_A2566C = conflict->Flag2;
-            Session.WDTSetting_A255E8 = conflict->Flag4;
-            Session.WDTSetting_A2566F = false;
-            Session.WDTSetting_A25670 = conflict->Flag5;
-            Session.WDTSetting_A255F0 = true;
-            Session.WDTSetting_A255F1 = conflict->Flag8;
-            Session.WDTSetting_A255F2 = conflict->Flag10;
-            Session.WDTSetting_A255F4 = false;
-            Session.WDTSetting_A255F3 = conflict->Flag9;
-            Session.WDTSetting_A25604 = 0;
-            Session.WDTSetting_A25608 = 1;
-        } else {
-            result = false;
-        }
-    }
-    return result;
-}
+// level-2 1.001: REMOVED Func_724B80 - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x324d20
 void Selection::Start()

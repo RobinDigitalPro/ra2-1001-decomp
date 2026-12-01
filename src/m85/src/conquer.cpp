@@ -194,132 +194,132 @@ static inline bool Same_Name(NodeNameType * a, NodeNameType * b)	// RA2: the inl
 }
 
 
-/// <summary>
-/// Handles the in-game menu dialogs.
-/// This routine is called by the main loop whenever a dialog has been requested. The
-/// scenario is paused for as long as the player stays in the menus, and one menu chains
-/// into the next until the player leaves them behind. In a multiplayer game the menus are
-/// refused unless the player has already been defeated.
-/// </summary>
-void Ingame_Menu_Dialog(void)
-{
-	if (SpecialDialog != SDLG_NONE) {
-		if (Session.Type != GAME_NORMAL) {
-			if (PlayerPtr->IsToLose || PlayerPtr->IsToWin || PlayerPtr->IsToDie) {
-				SpecialDialog = SDLG_NONE;
-				return;
-			}
-			if (!_special_dialog_flag) {
-				if (PlayerPtr->IsDefeated) {
-					_special_dialog_flag = true;
-				} else {
-					SpecialDialog = SDLG_NONE;
-					return;
-				}
-			}
-		}
+// level-2 1.001: REMOVED Ingame_Menu_Dialog - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-		Pause_Scenario();
-		MouseCursor->Release_Mouse();	// RA2: the mouse is released and shown until its state is clear, then the dialogs run
-		while (MouseCursor->Get_Mouse_State()) {	// RA2: as above
-			MouseCursor->Show_Mouse();	// RA2: as above
-		}
 
-		while (SpecialDialog != SDLG_NONE) {
-			switch (SpecialDialog) {
-				case SDLG_RESTATE:	// RA2: dialog 9 restates the mission (0x0063B090)
-					Restate_Mission(Scen); // RA2: as above
-					if (SpecialDialog == SDLG_RESTATE) { // RA2: as above
-						SpecialDialog = SDLG_NONE;
-					}
-					break;
 
-				case SDLG_SPECIAL:	// RA2: dialog 8 is the diplomacy dialog of the map (0x00634A00)
-					Diplomacy_Dialog(&Map); // RA2: as above
-					if (SpecialDialog == SDLG_SPECIAL) { // RA2: as above
-						SpecialDialog = SDLG_NONE;
-					}
-					break;
 
-				case SDLG_OPTIONS:
-					Game_Options_Dialog();	// RA2: 0x004DD7D0, the options menu (the abort menu below is Abort_Dialog, 0x004DDF20)
-					if (SpecialDialog != SDLG_OPTIONS) {
-						break;
-					}
-					SpecialDialog = SDLG_NONE;
-					break;
 
-				case SDLG_SETTINGS:
-					GameControlsClass().Dialog();
-					if (SpecialDialog != SDLG_SETTINGS) {
-						break;
-					}
-					SpecialDialog = SDLG_OPTIONS;
-					break;
 
-				case SDLG_SOUND:
-					SoundControlsClass().Dialog();
-					SpecialDialog = SDLG_SETTINGS;
-					break;
 
-				case SDLG_KEYBOARD:
-					Options.Keyboard_Options();
-					SpecialDialog = SDLG_SETTINGS;
-					break;
 
-				case SDLG_ABORT:
-					switch (Abort_Dialog()) {	// RA2: the abort menu returns 2 (leave), 3 (leave and destruct), 4 (destruct) or 5 (restart)
 
-						case 3:
-							OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::DESTRUCT));	// RA2: queues the event inline, then leaves like case 2
-							_special_dialog_flag = false;
-						case 2:
-							Queue_Exit();
-							break;
 
-						case 4: // RA2: the abort menu's third answer queues the destruct event without leaving
-							OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::DESTRUCT));	// RA2: as above
-							_special_dialog_flag = false;
-							break;
 
-						case 5: // RA2: its fourth answer restarts the mission
-							PlayerRestarts = true;
-							break;
 
-					}
-					SpecialDialog = SDLG_NONE;
-					break;
 
-				case SDLG_SURRENDER:
-					if (ObserverMode) {	// RA2: an observer just leaves
-						Queue_Exit();
-					} else if (!PlayerPtr->IsDefeated && !PlayerPtr->IsToWin && !PlayerPtr->IsToLose && !PlayerPtr->IsToDie && Surrender_Dialog(StringTable::LoadString("TXT_SURRENDER", NULL, "C:\\RA2\\Conquer.CPP", 487))) {	// RA2: the text is a string table entry, line 487 of the source
-						OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::DESTRUCT));	// RA2: no Flag_To_Lose branch for single player
-						_special_dialog_flag = false;
-					}
-					SpecialDialog = SDLG_NONE;
-					break;
 
-				case SDLG_WOL_OPTIONS:
-					DoFindPage();
-					SpecialDialog = SDLG_NONE;
-					break;
 
-				default:
-					break;
-			}
-		}
 
-		UpdateWindow(MainWindow);	// RA2: after the dialogs the window is redrawn, input is locked again if the scenario wants it, and the mouse is taken back
-		if (Scen->IsInputLocked) {	// RA2: as above
-			MouseCursor->Hide_Mouse();	// RA2: as above
-		}
-		MouseCursor->Capture_Mouse();	// RA2: as above
-		Session.Resume();	// RA2: as above
 
-		Resume_Scenario();
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -522,31 +522,31 @@ void Ingame_Menu_Dialog(void)
 
 
 
-/// <summary>
-/// Handles the modem maintenance for a serial game.
-/// This routine services the null modem connection and, while a scenario is being read in,
-/// picks up the loading progress the other player reports so that the progress bar can
-/// follow along.
-/// </summary>
-void Serial_Call_Back(void)	// RA2: not static; RA2 keeps an out-of-line copy before Call_Back, which inlines the same text
-{
-	int packetlen;
-	SerialPacketType packet;
+// level-2 1.001: REMOVED Serial_Call_Back - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-	/*
-	**	Serial game maintenance.
-	*/
-	if (Session.Type == GAME_NULL_MODEM || Session.ModemService) {
-		NullModem.Service();
-		if (Scen->IsReadingScenario) {
-			while (NullModem.Get_Message(&packet, &packetlen) > 0) {
-				if (packet.Command == SERIAL_PROGRESS_REPORT && packet.ID != Session.ModemType) {
-					Progress.Set_Progress_Percent(1, packet.Progress.Percent);
-				}
-			}
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -1402,52 +1402,52 @@ VQType VQ_From_Name(char const * name)
 
 
 
-/// <summary>
-/// Writes the multiplayer connection statistics out to a text file.
-/// Use this routine to dump the round trip times, resends, stalls, and packet loss that
-/// were recorded for each player. Only an internet game is reported upon.
-/// </summary>
-void Print_MP_Stats(void)
-{
-	if (Session.Type == GAME_INTERNET) {
-		FILE *file = fopen("mpstats.txt", "wt");
-		if (file != NULL) {
-			fprintf(file, "Frames: %d\n", Frame);
+// level-2 1.001: REMOVED Print_MP_Stats - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-			fprintf(file, "Average FPS: %d\n", SecondsPassed != 0 ? TotalFrames / SecondsPassed : 0);
-			fprintf(file, "Max MaxAhead: %d\n", Session.MaxMaxAhead);
-			fprintf(file, "Latency setting: %d\n", Session.LatencyFudge);
-			fprintf(file, "Game speed setting: %d\n", Options.GameSpeed);
 
-			if (PacketTransport != NULL) {
-				for (int i = 0; i < PacketTransport->Get_Num_Local_Addresses(); i++) {
-					unsigned char *addr = PacketTransport->Get_Local_Address(i);
-					if (addr != NULL) {
-						unsigned int a = *(unsigned int *)addr;
-						fprintf(file, "Local address: %d.%d.%d.%d\n", (a) & 0xFF, (a >> 8) & 0xFF, (a >> 16) & 0xFF, (a >> 24) & 0xFF);
-					}
-				}
-			}
 
-			for (int i = 0; i < MAX_PLAYERS; i++) {
 
-				MPStatsType &stats = Session.ConnectionStats[i];;
-				if (stats.Name[0] == '\0') {
-					continue;
-				}
 
-				fprintf(file, "\nName: %s\n", stats.Name);
-				fprintf(file, "Address: %s\n", stats.Address.As_String());	// RA2: the address prints as text // level-2 1.001: As_String takes no argument (call site only)
-				fprintf(file, "Max avg round trip: %d\n", stats.MaxAvgRoundTrip);
-				fprintf(file, "Max round trip: %d\n", stats.MaxRoundTrip);
-				fprintf(file, "Resends: %d\n", stats.Resends);
-				fprintf(file, "Frame sync stalls: %d\n", stats.FrameSyncStalls);
-				fprintf(file, "Command cound stalls: %d\n", stats.CommandCountStalls);
-				fprintf(file, "Lost: %d\n", stats.Lost);
-				fprintf(file, "Percent lost: %d\n", stats.PercentLost);
-			}
 
-			fclose(file);
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

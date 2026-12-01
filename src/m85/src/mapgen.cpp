@@ -10671,148 +10671,148 @@ double MapGeneratorClass::Get_Tile_Patch_Score(const Cell & cell1, const Cell & 
 
 
 
-/// <summary>
-/// Turns part of a water body into swamp.
-/// This routine is used on a mutated map to spoil an otherwise respectable lake. The water is
-/// soured out from a seed cell, the transitions along the new shore are tidied, and a little
-/// foliage is dropped on top to finish the job.
-/// </summary>
-/// <param name="cells">The water cells the swamp may claim.</param>
-/// <param name="last">The size of the water body, which decides how far the swamp may
-/// spread.</param>
-/// <param name="nodes">Scratch storage for the spread.</param>
-/// <param name="queue">The queue that orders the spread.</param>
-void MapGeneratorClass::Generate_Swamp(DynamicVectorClass<Cell> &cells, int last, CellNode *nodes, PriorityQueueClass<CellNode> *queue)
-{
-	Cell swamp_origin = CELL_NONE;
-	int tries = 0;
+// level-2 1.001: REMOVED MapGeneratorClass::Generate_Swamp - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-	DebugString("Generating swamp\n");
 
-	while (swamp_origin == CELL_NONE) {
-		Cell c = cells[Pick_Random_UInt(0, cells.Count() - 1)];
-		if (!Map[c].Is_Tile_Clear_To_Green_LAT()) {
-			swamp_origin = c;
-		}
 
-		tries++;
-		if (tries >= 200) {
-			break;
-		}
-	}
 
-	if (swamp_origin == CELL_NONE) {
-		return;
-	}
 
-	DynamicVectorClass<Cell> swamp_cells;
-	swamp_cells.Set_Growth_Step(500);
 
-	int max_spread = MIN(last / 2, 200);
-	int min_spread = MIN(last / 8, 50);
 
-	int spread_count = Pick_Random_UInt(min_spread, max_spread);
-	queue->Clear();
 
-	int marker_index = 1;
-	nodes[0].Element = swamp_origin;
-	nodes[0].Score = 0;
-	queue->Insert(nodes[0]);
 
-	CellNode * node = queue->Extract_Min();
-	int spread_step = 0;
-	while (spread_step < spread_count && node != NULL) {
-		CellClass * cptr = &Map[node->Element];
-		cptr->ITType = IsometricTileTypeClass::SwampTile;
-		cptr->SubTile = 0;
-		swamp_cells.Add(cptr->CellID);
 
-		CellNode * newnode = &nodes[marker_index];
-		for (FacingType dir = FACING_FIRST; dir < FACING_COUNT; dir = FacingType(dir + FACING_90)) {
-			Cell newcell = Adjacent_Cell(node->Element, dir);
-			if (My_In_Radar(newcell)) {
-				MapRegionClass::CellData & data = MapRegionClass::Get_Cell_Data(newcell);
-				CellClass * newcellptr = &Map[newcell];
-				if (newcellptr->ITType >= IsometricTileTypeClass::WaterSet && newcellptr->ITType < IsometricTileTypeClass::WaterSet + WATER_COUNT) {
-					newnode->Element = newcell;
-					newnode->Score = Get_Spread_Score(swamp_origin, newcell, spread_step);
-					data.SpreadID = WorkingRegionID;
-					marker_index++;
-					queue->Insert(*newnode++);
-				}
-			}
-		}
 
-		spread_step++;
-		node = queue->Extract_Min();
-	}
 
-	int i;
-	for (i = 0; i < swamp_cells.Count(); i++) {
-		Map[swamp_cells[i]].Fixup_LAT();
-	}
 
-	DynamicVectorClass<unsigned short> swamp_tiles;
 
-	for (i = 0; i < SWAMP_COUNT - 1; i++) {
-		swamp_tiles.Add((unsigned short)(IsometricTileTypeClass::SwampTile + i + 1));
-	}
 
-	int patch_count = Pick_Random_UInt(1, 8);
-	for (i = 0; i < patch_count; i++) {
-		int patch_index = Pick_Random_UInt(0, swamp_tiles.Count() - 1);
-		IsometricTileTypeClass * itype = IsometricTileTypes[swamp_tiles[patch_index]];
-		int width = itype->Width;
-		int height = itype->Height;
 
-		Cell patch_cell = CELL_NONE;
-		int patch_tries = 0;
-		while (patch_cell == CELL_NONE) {
-			Cell base = swamp_cells[Pick_Random_UInt(0, swamp_cells.Count() - 1)];
-			patch_cell = base;
-			for (int y = 0; y < height; y++) {
-				for (int x = 0; x < width; x++) {
-					if (Map[base + Cell(x, y)].ITType != IsometricTileTypeClass::SwampTile) {
-						patch_cell = CELL_NONE;
-					}
-				}
-			}
 
-			patch_tries++;
-			if (patch_tries >= 200) {
-				break;
-			}
-		}
 
-		if (patch_cell == CELL_NONE) {
-			break;
-		}
 
-		for (int y = 0; y < height; y++) {
-			char subtile = width * y;
-			for (int x = 0; x < width; x++) {
-				Cell c = patch_cell + Cell(x, y);
-				Map[c].ITType = (IsometricTileType)swamp_tiles[patch_index];
-				Map[c].SubTile = subtile + x;
-			}
-		}
 
-		swamp_tiles.Delete_Index(patch_index);
-	}
 
-	int foliage_count = Pick_Random_UInt(0, 4);
-	for (i = 0; i < foliage_count; i++) {
-		Cell c = swamp_cells[Pick_Random_UInt(0, swamp_cells.Count() - 1)];
-		if (Map[c].Cell_Terrain(false) == NULL) {
-			char terrain_name[8];
-			int terrain_index = Pick_Random_UInt(1, 5);
-			sprintf(terrain_name, "FONA0%d", terrain_index);
-			new TerrainClass(TerrainTypes[TerrainTypeClass::From_Name(terrain_name)], c);
-		}
-	}
 
-	DebugString("Swamp heap size:?? -- Marker Index:%d\n", marker_index);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -11488,39 +11488,39 @@ inline double MapGeneratorClass::Get_Ice_Score(const Cell & cell1, const Cell & 
 
 
 
-/// <summary>
-/// Determines if an area of the map is clear ground.
-/// This routine is used before dropping down something that needs elbow room -- a mold seed,
-/// or the ground beside a crystal cliff face. Any part of the area lying off the map counts
-/// against it.
-/// </summary>
-/// <param name="rect">The area of cells to examine.</param>
-/// <param name="check_data">Should cells the generator has protected be rejected too?</param>
-/// <returns>bool; Is the whole area clear?</returns>
-bool MapGeneratorClass::Is_Cell_Area_Clear(Rect const & rect, bool check_data)
-{
-	if (My_In_Radar(Cell(rect.X, rect.Y)) &&
-		My_In_Radar(Cell(rect.X + rect.Width - 1, rect.Y)) &&
-		My_In_Radar(Cell(rect.X, rect.Y + rect.Height - 1)) &&
-		My_In_Radar(Cell(rect.X + rect.Width - 1,rect.Y + rect.Height - 1))) {
-		for (int y = rect.Y; y < rect.Y + rect.Height; y++) {
-			for (int x = rect.X; x < rect.X + rect.Width; x++) {
-				CellClass *cptr = &Map[Cell(x,y)];
-				if (!cptr->Is_Tile_Clear()) {
-					return(false);
-				}
-				if (check_data && !MapRegionClass::CellData::Is_Not_Inviolate(cptr->CellID)) {
-					return(false);
-				}
-				if (cptr->Overlay != OVERLAY_NONE) {
-					return(false);
-				}
-			}
-		}
-		return(true);
-	}
-	return(false);
-}
+// level-2 1.001: REMOVED MapGeneratorClass::Is_Cell_Area_Clear - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // level-2 1.001: REMOVED MapGeneratorClass::Smooth_Ice - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller

@@ -1018,35 +1018,35 @@ ObjectTypeClass const * ParticleClass::Class_Of(void) const
 }
 
 
-/// <summary>
-/// Handles the per frame logic for a web particle.
-/// The web applies its warhead to everything sharing its cell, which is how the
-/// tangling effect is delivered, and then advances its animation state.
-/// </summary>
-void ParticleClass::Web_Behavior_AI(void) // RA2: RA2's Behavior_AI never calls it; defined last
-{
-	CellClass * cptr = &Map[Get_Coord()];
+// level-2 1.001: REMOVED ParticleClass::Web_Behavior_AI - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-	if (Class->Warhead != NULL) {
-		ObjectClass * occupier = cptr->Cell_Occupier();
-		while (occupier) {
-			ObjectClass * next = occupier->Next;
-			int damage = 0;
-			occupier->Take_Damage(damage, 0, Class->Warhead);
-			occupier = next;
-		}
-	}
 
-	if (((Class->MaxEC - RemainingEC + Fetch_ID()) % int(Class->StateAIAdvance + ((unsigned)Fetch_ID() % 2))) == 0) {
-		StateAI++;
-	}
 
-	if (StateAI == Class->EndStateAI) {
-		if (Class->DeleteOnStateLimit) {
-			IsToDie = true;
-		} else {
-			StateAI = 0;
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

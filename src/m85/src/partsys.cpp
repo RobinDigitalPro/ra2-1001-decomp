@@ -980,37 +980,37 @@ ObjectTypeClass const * ParticleSystemClass::Class_Of(void) const
 }
 
 
-/// <summary>
-/// Handles the per-frame logic for a web particle system.
-/// This routine drifts the system's particles along and, as each one expires,
-/// spawns the successor particle its type calls for in its place.
-/// </summary>
-void ParticleSystemClass::Web_AI(void) // RA2: RA2's AI never calls it; defined last
-{
-	int i;
+// level-2 1.001: REMOVED ParticleSystemClass::Web_AI - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-	for (i = SystemParticles.Count()-1; i >= 0; i--) {
-		SystemParticles[i]->Behavior_AI();
-	}
 
-	for (i = SystemParticles.Count()-1; i >= 0; i--) {
-		ParticleClass *spart = SystemParticles[i];
-		if (spart->IsToDie) {
-			if (spart->Class->NextParticle != PARTICLE_NONE) {
-				Coord coord = spart->PositionCoord;
-				ParticleTypeClass *next = ParticleTypes[spart->Class->NextParticle];
-				Coord ncoord = coord + spart->Class->NextParticleOffset;
-				ParticleClass *npart = new ParticleClass(next, ncoord);
-				if (npart != NULL) {
-					SystemParticles.Add(npart);
-					npart->Speed = spart->Speed;
-					npart->GasDrift = spart->GasDrift;
-				}
-			}
-			spart->Delete_Me();
-		} else {
-			spart->Motion_AI();
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

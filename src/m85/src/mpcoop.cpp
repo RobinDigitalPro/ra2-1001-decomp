@@ -176,28 +176,28 @@ MPCooperative::MPCooperative(WideWstring const & title, WideWstring const & tool
 
 
 
-/// <summary>
-/// Finds the campaign whose first map is the selected scenario.
-/// </summary>
-int MPCooperative::Find_Campaign_Index(void) // RA2: 0x005A2E50
-{
-	if (Campaigns == NULL) { // RA2: as above
-		return(-1); // RA2: as above
-	}
-	int found = -1; // RA2: as above
-	for (int i = 0; i < Campaigns->Count; i++) { // RA2: as above
-		CoopCampaignType * record; // RA2: as above
-		Campaigns->Get_Campaign(i, &record); // RA2: as above
-		for (int map = 0; map < 3; map++) { // RA2: as above
-			if (Session.Options.ScenarioIndex != 0) { // RA2: as above
-				if (strnicmp(Session.Scenarios[Session.Options.ScenarioIndex]->Get_Filename(), &record->Maps[map * _MAX_PATH], strlen(&record->Maps[map * _MAX_PATH])) == 0) { // RA2: as above
-					found = i; // RA2: as above
-				}
-			}
-		}
-	}
-	return(found); // RA2: as above
-}
+// level-2 1.001: REMOVED MPCooperative::Find_Campaign_Index - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Called when the lobby opens: tells the host there is no observer (O8), keeps or makes the campaign object and selects its campaign and first map.
@@ -437,40 +437,40 @@ bool MPCooperative::AssignTeamsAtStart(void) // RA2: 0x005A3320
 
 
 
-/// <summary>
-/// Fills a side combo box with the houses the campaign lets the players pick (and the random choice when there is more than one).
-/// </summary>
-void MPCooperative::Fill_House_Combo(HWND dialog, int id) // RA2: 0x005A3650
-{
-	int count = HouseTypes.Count(); // RA2: as above
-	if (count != 0) { // RA2: as above
-		HWND combo = GetDlgItem(dialog, id); // RA2: as above
-		ShowWindow(combo, SW_HIDE); // RA2: as above
-		SendMessageA(combo, CB_RESETCONTENT, 0, 0); // RA2: as above
-		CoopCampaignType * record; // RA2: as above
-		Campaigns->Get_Campaign(CampaignIndex, &record); // RA2: as above
-		if (record != NULL) { // RA2: as above
-			int players = record->Players.Count(); // RA2: as above
-			if (players != 0) { // RA2: as above
-				if (players > 1) { // RA2: as above
-					wchar_t const * name = StringTable::LoadString("GUI:Random", NULL, "C:\\RA2\\MPCoop.cpp", 0x225); // RA2: as above
-					LRESULT index = SendMessageA(combo, CB_ADDITEM, 0, (LPARAM)name); // RA2: as above
-					SendMessageA(combo, CB_SETITEMDATA, index, -2); // RA2: as above
-				}
-				for (int i = 0; i < players; i++) { // RA2: as above
-					int house = Coop_House_From_Name(record->Players[i]); // RA2: as above
-					if (house >= 0 && house < count) { // RA2: as above
-						wchar_t const * name = HouseTypes[house]->UIName; // RA2: as above
-						LRESULT index = SendMessageA(combo, CB_ADDITEM, 0, (LPARAM)name); // RA2: as above
-						SendMessageA(combo, CB_SETITEMDATA, index, house); // RA2: as above
-					}
-				}
-				SendMessageA(combo, CB_SETCURSEL, 0, 0); // RA2: as above
-				ShowWindow(combo, SW_SHOW); // RA2: as above
-			}
-		}
-	}
-}
+// level-2 1.001: REMOVED MPCooperative::Fill_House_Combo - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Fills the side combo boxes of the player slots with the campaign's houses and selects the only house, or the random choice; hides the slots that are not used and shows the campaign's description.
@@ -1060,22 +1060,22 @@ void MPCooperative::DrawTeamDropdown(HWND list, DynamicVectorClass<MultiMission 
 	SendMessageA(list, LB_SETCURSEL, 0, 0); // RA2: as above
 }
 
-/// <summary>
-/// Makes the campaign object again: the first campaign, named after the two players when there are two.
-/// </summary>
-bool MPCooperative::Recreate_Campaign(void) // RA2: 0x005A4F20
-{
-	if (Campaign != NULL) { // RA2: as above
-		delete Campaign; // RA2: as above
-	}
-	Campaign = NULL; // RA2: as above
-	Campaign = new CoopCampaignClass; // RA2: as above
-	Campaign->Start(0); // RA2: as above
-	if (Session.Players.Count() == 2) { // RA2: as above
-		Campaign->Set_Players(Session.Players[0]->Name, Session.Players[1]->Name); // RA2: as above
-	}
-	return((Campaign != NULL) ? true : false); // RA2: as above
-}
+// level-2 1.001: REMOVED MPCooperative::Recreate_Campaign - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Leaves the lobby: hides the description of the campaign and puts every player on his own team.

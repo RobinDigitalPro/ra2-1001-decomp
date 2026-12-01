@@ -60,28 +60,28 @@ class ListClass;
 
 BOOL CALLBACK Select_MPlayer_Game_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 
-/// <summary>
-/// Handles the messages for the multiplayer game type dialog.
-/// This routine gives the ownerdraw system first crack at the message and hands the
-/// control the player pressed back to the caller.
-/// </summary>
-/// <returns>Returns with the result of the ownerdraw handler, or false when the message was
-/// left unhandled.</returns>
-BOOL CALLBACK Select_MPlayer_Game_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
-{
-	int rc = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
+// level-2 1.001: REMOVED Select_MPlayer_Game_Dialog_Proc - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-	/*
-	**	RA2: there is no world domination button to disable.
-	*/
-	if (rc == 0) {
-		if (message == WM_COMMAND) {
-			*(int *)GetWindowLong(window, DWL_USER) = LOWORD(wparam);
-		}
-		return(false);
-	}
-	return(rc);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***************************************************************************

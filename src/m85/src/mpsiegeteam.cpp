@@ -24,15 +24,15 @@
 
 
 // RA2: true when no player other than self is on the defender team
-bool __stdcall Is_Last_Defender(int self)
-{
-	for (int i = 0; i < Session.Players.Count(); i++) {
-		if (self != i && Session.Players[i]->Slot.SpectatorFlag == 1) {
-			return(false);
-		}
-	}
-	return(true);
-}
+// level-2 1.001: REMOVED Is_Last_Defender - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
 
 
 

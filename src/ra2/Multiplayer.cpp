@@ -1102,69 +1102,69 @@ bool MultiplayerGameMode::Assign_Start_Positions(bool flag)
     return true;
 }
 
-bool MultiplayerGameMode::Create_Starting_Forces()
-{
-    int budget = 0;
-    if (Session.Options.UnitCount > 0) {
-        unsigned int owners = 0;
-        for (int index = 0; index < Houses.Count(); index++) {
-            if (!Houses[index]->Class->IsMultiplayPassive) {
-                owners |= 1 << Houses[index]->Class->CountryIndex;
-            }
-        }
-        int total = 0;
-        int count = 0;
-        for (int unit = 0; unit < UnitTypes.Count(); unit++) {
-            UnitTypeClass * type = UnitTypes[unit];
-            if (type->AllowedToStartInMultiplayer && (owners & type->Ownable) && type->BuildLevel <= BuildLevel) {
-                bool found = false;
-                for (int base = 0; base < Rule->BaseUnit.Count(); base++) {
-                    if (Rule->BaseUnit[base] == type) {
-                        found = true;
-                        break;
-                    }
-                }
-                if (!found) {
-                    count++;
-                    total += type->Cost_Of();
-                }
-            }
-        }
-        for (int infantry = 0; infantry < InfantryTypes.Count(); infantry++) {
-            InfantryTypeClass * type = InfantryTypes[infantry];
-            if (type->AllowedToStartInMultiplayer && (owners & type->Ownable) && type->BuildLevel <= BuildLevel) {
-                count++;
-                total += type->Cost_Of();
-            }
-        }
-        if (count == 0) {
-            count = 1;
-        }
-        budget = ((count / 2 + total) / count) * Session.Options.UnitCount;
-    }
+// level-2 1.001: REMOVED MultiplayerGameMode::Create_Starting_Forces - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-    for (int index = 0; index < Houses.Count(); index++) {
-        HouseClass * house = Houses[index];
-        if (!house->Class->IsMultiplayPassive) {
-            int money = budget;
-            if (!SpawnBaseUnits(house, money)) {
-                return false;
-            }
-            if (!GenerateStartingUnits(house, money)) {
-                return false;
-            }
-            if (money > 0) {
-                house->Refund_Money(money);
-            }
-            house->List54A0.Clear();
-            house->List54D0.Clear();
-            house->List54C0.Clear();
-            house->List54B0.Clear();
-        }
-    }
-    DebugString("Finished unit generation. Random number is %d\n", Scen->RandomNumber(0, 0xFFFF));
-    return true;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool MultiplayerGameMode::SpawnBaseUnits(HouseClass * house, unsigned)
 {

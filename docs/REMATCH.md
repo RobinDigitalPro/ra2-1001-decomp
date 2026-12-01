@@ -1062,3 +1062,20 @@ the m85 / ra2 module split is merged):
   - Send_Statistics_Packet is not count-type: there is no C1 or temp sensitivity, and 30 micro forms never give 1.001's code.
 
 - 2026-12-01 Claude: the earlier Exit_Object STEERING entries are SUPERSEDED by the ne2 match (two STEERING lines removed from building.cpp).
+# dead1 REMATCH / DEFERRED additions (2026-12-01)
+
+- W26 removals (no rematch needed): 77 unreached, address-less function bodies in 26 TUs and 3 explicit instantiation lines
+  (subtitle2 DynamicVectorClass<SubTitle*> / VectorClass<SubTitle*>, combuf2 IndexClass<int, CommandClass const*>) were removed
+  with `// level-2 1.001: REMOVED <name> - dead1: ...` markers (line counts kept). Every claim of the 28 touched TUs stays exact
+  and every retained symbol of those objects is byte/relocation identical (gate a3).
+- DEFERRED_TO_END (count-type, end phase): wonline.cpp's 20 unreached no-address bodies (4,736 B). Removing the early 3 changes
+  Draw_Player_List 0x334590 / Pick_Lobby 0x3384e0; removing the late 17 changes CChatEventSink::OnChannelJoin 0x34cb20 /
+  OnGameStart 0x34e810. Remove with the final-exe gauge (or a count anchor) only.
+- Kept, claimed callers inline them (no rematch): BitFont::Missing_Char (Print_Char 0x317a0), netshare Set_Slot_Country,
+  uicmnds Select_All_Combatants / Group_Is_Selection / Is_Owned_Active (their removal loses the claimed AbstractClass::Is_Techno
+  COMDAT 0x2ed710).
+- Kept, explicit instantiations with claimed members (VC6 cannot trim them): savever `_com_ptr_t<IStream>` (2 extra OLE imports,
+  see PROPOSALS 2), blight TPoint3D<int>, missile TVelocity3D<double>, movies VectorClass / DynamicVectorClass <char const*> and
+  <MovieHandle*>, wdtconflict VectorCursor<rc_ptr<GameOption>>, WDTSel rc_ptr / VectorCursor / VectorClass<MSSfxEntry*>,
+  xsurface BlitPlain / BlitTrans, BLIT_INSTANCES (all 81 class lines hold claims).
+

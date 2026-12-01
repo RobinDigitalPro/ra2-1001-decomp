@@ -961,70 +961,70 @@ void __fastcall Handle_Reset_Ready(void) // RA2: 0x005C3C40, TibSun has no such 
 
 
 
-/// <summary>
-/// Sends an encoded game options string to one player.
-/// This routine hides the difference between the internet chat service and the direct
-/// network layer, so the caller only has to name the player who is to receive the options.
-/// </summary>
-/// <param name="player">Name of the player to send the options to.</param>
-/// <param name="options">The encoded option string to send.</param>
-void __fastcall Send_Player_Choice(char const * player, char const * options) // RA2: 0x005C3D90, the packet carries the chosen color and the wide host name; main names it Send_Player_Choice (netdlg2.cpp)
-{
-	if (g_pChat != NULL) {
-		User user;
-		memset(&user, '\0', sizeof(user));
-		strcpy((char *)user.name, player);
-		g_pChat->RequestPrivateGameOptions(&user, (LPCSTR)options);
-	} else {
-		GlobalPacketType packet;
-		memset(&packet, 0, sizeof(packet));
-		packet.Command = NET_PRIV_GAMEOPT; // RA2: as above
-		strcpy(packet.Name, Session.Handle);
-		strcpy(packet.Options.Buf, options);
-		Session.GPacket.Options.Color = Session.Chosen_Color(); // RA2: as above
-		Session.GPacket.Options.NameCRC = Compute_Name_CRC(Session.GameName);
-		for (int i = 1; i < Session.Players.Count(); i++) {
-			if (stricmp(Wide_To_Narrow(Session.Players[i]->Name), player) == 0) { // RA2: as above
-				DebugString("Sending private game options to %ls\n", Session.Players[i]->Name); // RA2: as above
-				Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[i]->Address); // level-2 1.001: no port/packet ID (was RA2: as above)
-				Call_Back();
-			}
-		}
-	}
-}
+// level-2 1.001: REMOVED Send_Player_Choice - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
 
-/// <summary>
-/// Records whether a player has the host's map.
-/// The state is kept with the player; when a player lacks the map or is being sent it, the lobby
-/// chat says so. The host always has the map.
-/// </summary>
-/// <param name="name">Name of the player, or NULL for the local player.</param>
-/// <param name="state">The map state: 0 for none, 1 for present, 2 for being transferred.</param>
-void __fastcall Set_Player_Map_State(char const * name, int state) // RA2: 0x005C3F00, TibSun has no such routine
-{
-	if (name == NULL) { // RA2: as above
-		name = Session.Handle; // RA2: as above
-	}
-	if (wcscmp(Narrow_To_Wide(name), Session.GameName) == 0) { // RA2: as above
-		state = 1; // RA2: as above
-	}
-	int found = -1;
-	for (int i = 0; i < Session.Players.Count(); i++) { // RA2: as above
-		if (stricmp(Wide_To_Narrow(Session.Players[i]->Name), name) == 0) { // RA2: as above
-			found = i; // RA2: as above
-			break;
-		}
-	}
-	if (found != -1) { // RA2: as above
-		Session.Players[found]->Slot.Unknown7F = state; // RA2: as above
-		if (state == 0) { // RA2: as above
-			Lobby_Chat_Printf(-1, StringTable::LoadString("GUI:HostNoMap", NULL, "C:\\RA2\\netshare.cpp", 1115), Session.Players[found]->Name, Session.Options.ScenarioDescription); // RA2: as above
-		} else if (state == 2) { // RA2: as above
-			Lobby_Chat_Printf(-1, StringTable::LoadString("GUI:HostMapTransfer", NULL, "C:\\RA2\\netshare.cpp", 1119), Session.Players[found]->Name, Session.Options.ScenarioDescription); // RA2: as above
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Set_Player_Map_State - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1149,18 +1149,18 @@ int Get_Lobby_Slot_Limit(void) // RA2: 0x005C6520, not in TibSun; a restricted I
 }
 
 
-int Get_Lobby_Slot_Limit_Plus_One(void) // RA2: 0x005C6550, not in TibSun; the limit with room for one observer
-{
-	int limit = Get_Lobby_Slot_Limit(); // RA2: as above
-	if (Session.Type == GAME_INTERNET) { // RA2: as above
-		if (limit >= 4) { // RA2: as above
-			return(limit); // RA2: as above
-		}
-	} else if (limit >= 8) { // RA2: as above
-		return(limit); // RA2: as above
-	}
-	return(limit + 1); // RA2: as above
-}
+// level-2 1.001: REMOVED Get_Lobby_Slot_Limit_Plus_One - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
 
 
 int RandomMapWaypointCount(int index); // RA2: defined below, after its caller as in the executable
@@ -2456,28 +2456,28 @@ inline HWND Find_Lobby_Dialog(void) // RA2: the lobby dialog of the session type
 
 
 
-void __fastcall Release_Slot_By_Name(char const * name) // RA2: 0x005C9270, not in TibSun; frees the slot of the player of this name, as above
-{
-	int limit = Get_Lobby_Slot_Limit(); // RA2: as above
-	if (LobbyObserverSlot == 0 && limit < 7) { // RA2: as above
-		limit++; // RA2: as above
-	}
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		NodeNameType * node = Session.Slots[i]; // RA2: as above
-		if (node != NULL && _stricmp(name, Wide_To_Narrow(node->Name)) == 0) { // RA2: as above
-			if (Session.Slots[i]->Slot.SpectatorFlag == -1) { // RA2: as above
-				Session.Slots[i] = ObserverNode; // RA2: as above
-				return;
-			}
-			NodeNameType * entry = OpenNode; // RA2: as above
-			if (i >= limit) { // RA2: as above
-				entry = ClosedNode; // RA2: as above
-			}
-			Session.Slots[i] = entry; // RA2: as above
-			return;
-		}
-	}
-}
+// level-2 1.001: REMOVED Release_Slot_By_Name - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 inline bool __fastcall Is_Real_Player(NodeNameType * entry) // RA2: 0x005C9320, not in TibSun; the entry is a player: not open, closed, waiting, observer or a computer player; the value is a plain expression, the executable returns it in eax; level-2 1.001: 0x1c2da0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Is_Real_Player_Entry, twins7)
 {
@@ -2538,15 +2538,15 @@ int Count_AI_Slots(void) // RA2: 0x005C9400, not in TibSun; the slots holding an
 
 
 
-bool __fastcall Is_Observer_Slot_Full(void) // RA2: 0x005C9490, not in TibSun; no slot is left for an observer
-{
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		if (Session.Slots[i] == ObserverNode) { // RA2: as above
-			return(false); // RA2: as above
-		}
-	}
-	return(true); // RA2: as above
-}
+// level-2 1.001: REMOVED Is_Observer_Slot_Full - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
 
 bool __fastcall Is_Observer_Slot_Occupied(void) // RA2: 0x005C94B0, not in TibSun; the observer slot holds a seated entry whose spectator flag is set
 {
@@ -2558,38 +2558,38 @@ bool __fastcall Is_Observer_Slot_Occupied(void) // RA2: 0x005C94B0, not in TibSu
 	return(false); // RA2: as above
 }
 
-bool Is_Channel_Full(void) // RA2: 0x005C9510, not in TibSun; more players than the channel takes, the observer not counted
-{
-	int limit = Session.MaxPlayers < Session.ScenarioMaxPlayers ? Session.MaxPlayers : Session.ScenarioMaxPlayers; // RA2: as above
-	if (Session.Players.Count() - Is_Observer_Slot_Occupied() > limit) { // RA2: as above
-		DebugString("Channel full - Session.ScenarioMaxPlayers = %d\n", Session.ScenarioMaxPlayers); // RA2: as above
-		return(true); // RA2: as above
-	}
-	return(false); // RA2: as above
-}
+// level-2 1.001: REMOVED Is_Channel_Full - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
 
 // level-2 1.001: defined in src/ra2/GDlgSupp.cpp (one definition per function)
 bool __fastcall Is_Color_Taken(int color);
 
-int __fastcall Get_Entry_Kind(NodeNameType * entry) // RA2: 0x005C9650, not in TibSun; the type of a fixed entry: 2 open, 3 closed, 4 easy, 5 medium, 6 hard computer, 7 observer (other entries count as open)
-{
-	if (entry == OpenNode) { // RA2: as above
-		return(2); // RA2: as above
-	}
-	if (entry == ClosedNode) { // RA2: as above
-		return(3); // RA2: as above
-	}
-	if (entry == EasyAINode) { // RA2: as above
-		return(4); // RA2: as above
-	}
-	if (entry == MediumAINode) { // RA2: as above
-		return(5); // RA2: as above
-	}
-	if (entry == HardAINode) { // RA2: as above
-		return(6); // RA2: as above
-	}
-	return(entry == ObserverNode ? 7 : 2); // RA2: as above
-}
+// level-2 1.001: REMOVED Get_Entry_Kind - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: LINK Get_Kind_Entry is defined out of line once, as ?Slot_Type_Node@@YIPAVMPPlayerNode@@H@Z in src/ra2/netshare.cpp (claimed 0x1c2fe0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
 inline NodeNameType * __fastcall Get_Kind_Entry(int kind) // RA2: 0x005C96B0, not in TibSun; the fixed entry of a type (see Get_Entry_Kind), NULL for any other
@@ -2678,28 +2678,28 @@ int __fastcall Control_Slot(int id) // RA2: 0x005C9800, not in TibSun; the slot 
 	return(id == 1048 ? 7 : -1); // RA2: as above
 }
 
-wchar_t const * __fastcall Entry_Type_Name(NodeNameType * entry) // RA2: 0x005C9870, not in TibSun; the tool tip text of an entry's type
-{
-	if (entry == OpenNode) { // RA2: as above
-		return(StringTable::LoadString("STT:PlayerOpen", NULL, "C:\\RA2\\netshare.cpp", 4538)); // RA2: as above
-	}
-	if (entry == ClosedNode) { // RA2: as above
-		return(StringTable::LoadString("STT:PlayerClosed", NULL, "C:\\RA2\\netshare.cpp", 4540)); // RA2: as above
-	}
-	if (entry == EasyAINode) { // RA2: as above
-		return(StringTable::LoadString("STT:PlayerDumbAI", NULL, "C:\\RA2\\netshare.cpp", 4542)); // RA2: as above
-	}
-	if (entry == MediumAINode) { // RA2: as above
-		return(StringTable::LoadString("STT:PlayerSmartAI", NULL, "C:\\RA2\\netshare.cpp", 4544)); // RA2: as above
-	}
-	if (entry == HardAINode) { // RA2: as above
-		return(StringTable::LoadString("STT:PlayerGeniusAI", NULL, "C:\\RA2\\netshare.cpp", 4546)); // RA2: as above
-	}
-	if (entry == ObserverNode) { // RA2: as above
-		return(StringTable::LoadString("STT:PlayerOpenObserver", NULL, "C:\\RA2\\netshare.cpp", 4548)); // RA2: as above
-	}
-	return(StringTable::LoadString("STT:PlayerHuman", NULL, "C:\\RA2\\netshare.cpp", 4550)); // RA2: as above
-}
+// level-2 1.001: REMOVED Entry_Type_Name - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void __fastcall Select_Combo_By_Data(HWND dialog, int id, int data) // RA2: 0x005C9950, not in TibSun; selects the item of a combo box that carries this data, with the box hidden while it is searched
 {
@@ -2736,94 +2736,94 @@ void __fastcall Set_Slot_Country(HWND dialog, int id) // RA2: 0x005C9A10, not in
 	}
 }
 
-void __fastcall Set_Slot_Color(HWND dialog, int id) // RA2: 0x005C9AB0, not in TibSun; a color combo box was changed: the local player takes the color unless it is taken, other slots keep theirs
-{
-	int color = Color_Combo_Data(dialog, id, -1); // RA2: as above
-	int slot = Color_Combo_Player(id); // RA2: as above
-	if (slot == Session.LocalSlot) { // RA2: as above
-		Color_Combo_Changed(dialog, id); // RA2: as above
-		if (Is_Color_Taken(color)) { // RA2: as above
-			color = -2; // RA2: as above
-		}
-		Session.Set_Color(color, false); // RA2: as above
-		Session.Players[0]->Set_Color(color); // level-2 1.001: the player list is not checked
-	} else {
-		Session.Options.AISlots.Colors[slot] = color; // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Set_Slot_Color - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-void __fastcall Update_Slot_Controls(HWND dialog, int slot, bool redraw) // RA2: 0x005C9B90, not in TibSun; shows, enables and fills the side and color boxes of a slot, the observer's slot keeps them closed
-{
-	int side_id = Player_Side_Combo_ID(slot); // RA2: as above
-	int color_id = Player_Color_Combo_ID(slot); // RA2: as above
-	if (LobbyObserverSlot >= 0 && slot == LobbyObserverSlot // RA2: as above
-		&& (Session.Slots[slot] == ObserverNode || slot == 0 || Session.Slots[slot]->Slot.SpectatorFlag == -1)) { // RA2: as above
-		Select_Side_Combo(dialog, side_id, -3); // RA2: as above
-		Select_Color_Combo(dialog, color_id, -2); // RA2: as above
-		HWND side = GetDlgItem(dialog, side_id); // RA2: as above
-		EnableWindow(side, FALSE); // RA2: as above
-		HWND control = GetDlgItem(dialog, color_id); // RA2: as above
-		EnableWindow(control, FALSE); // RA2: as above
-		ShowWindow(control, SW_HIDE); // RA2: as above
-		return;
-	}
-	if (!redraw) { // RA2: as above
-		Select_Side_Combo(dialog, side_id, -2); // RA2: as above
-		Select_Color_Combo(dialog, color_id, -2); // RA2: as above
-	}
-	HWND side = GetDlgItem(dialog, side_id); // RA2: as above
-	EnableWindow(side, redraw); // RA2: as above
-	HWND control = GetDlgItem(dialog, color_id); // RA2: as above
-	EnableWindow(control, redraw); // RA2: as above
-	int limit = Get_Scenario_Slot_Limit(Session.Options.ScenarioIndex); // RA2: as above
-	if (LobbyObserverSlot == 0 && limit < 7) { // RA2: as above
-		limit++; // RA2: as above
-	}
-	if (slot < limit || slot == LobbyObserverSlot) { // RA2: as above
-		ShowWindow(control, SW_SHOW); // RA2: as above
-	}
-}
 
-void __fastcall Unlock_Slots(HWND dialog, int slot) // RA2: 0x005C9CF0, not in TibSun; every slot's control is enabled again, the slot's boxes are shown as for Lock_Slots
-{
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		HWND control = GetDlgItem(dialog, Get_Slot_Control_Id(i)); // RA2: as above
-		EnableWindow(control, TRUE); // RA2: as above
-		Update_Slot_Controls(dialog, i, false); // RA2: as above
-	}
-	Update_Slot_Controls(dialog, slot, true); // RA2: as above
-}
 
-void __fastcall Lock_Slots(HWND dialog, int slot) // RA2: 0x005C9DA0, not in TibSun; every slot's control is disabled but the one of this slot
-{
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		HWND control = GetDlgItem(dialog, Get_Slot_Control_Id(i)); // RA2: as above
-		EnableWindow(control, FALSE); // RA2: as above
-		Update_Slot_Controls(dialog, i, false); // RA2: as above
-	}
-	HWND control = GetDlgItem(dialog, Get_Slot_Control_Id(slot)); // RA2: as above
-	EnableWindow(control, TRUE); // RA2: as above
-	Update_Slot_Controls(dialog, slot, true); // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Update_Slot_Controls - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Unlock_Slots - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Lock_Slots - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
 
 char const * LobbyHostImage = "wolhost.pcx"; // RA2: 0x007E6DB8, the host's picture of the slot list (a variable holding the file name, not a literal at the call)
 char const * LobbyAcceptImage = "wolacpt.pcx"; // RA2: 0x007E6DBC, the picture of a player who accepted
 int LobbySlotCount = 8; // RA2: 0x007E6DE4, the number of slots the scenario gave the lobby last (8 before one was chosen)
 int LobbyExtraSlot; // RA2: 0x00A72D5C, 1 when the observer takes a slot of its own beyond the scenario's
 
-void __fastcall Refresh_Slot_Images(HWND dialog) // RA2: 0x005C9EC0, not in TibSun; shows the host's or accepted picture at every slot's control
-{
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		HWND control = GetDlgItem(dialog, Slot_Color_Control_Id(i)); // RA2: as above
-		Surface * image = NULL; // RA2: as above
-		if (Is_Real_Player(Session.Slots[i]) && Is_Host_Name(Session.Slots[i]->Name)) { // RA2: as above
-			image = SurfaceCache.GetSurface(LobbyHostImage, NULL); // RA2: as above
-		} else if (Is_AI_Entry(Session.Slots[i]) || Session.Slots[i]->Player.Status == 1) { // RA2: as above
-			image = SurfaceCache.GetSurface(LobbyAcceptImage, NULL); // RA2: as above
-		}
-		OwnerDraw::Set_Control_Image(control, image); // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Refresh_Slot_Images - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
 
 inline void Refresh_Country_Flags(HWND dialog) // RA2: not in TibSun; the flag picture at each player's control; the executable expands it twice in Refresh_Slot_Settings
 {
@@ -3040,29 +3040,29 @@ void __fastcall Refresh_Slot_Combos(HWND dialog) // RA2: 0x005CA6C0, not in TibS
 }
 
 
-bool __fastcall Reset_AI_Slots(HWND dialog) // RA2: 0x005CACB0, not in TibSun; a computer player picked in a slot's combo box is replaced by an open slot, or by a closed one beyond the lobby's limit; tells whether any was
-{
-	bool changed = false; // RA2: as above
-	int limit = Get_Lobby_Slot_Limit(); // RA2: as above
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		int id = Get_Slot_Control_Id(i); // RA2: as above
-		int selected = SendDlgItemMessageA(dialog, id, CB_GETCURSEL, 0, 0); // RA2: as above
-		NodeNameType * data = (NodeNameType *)SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, selected, 0); // RA2: as above
-		if (Is_AI_Entry(data)) { // RA2: as above
-			if (i < limit) { // RA2: as above
-				Session.Slots[i] = OpenNode; // RA2: as above
-			} else {
-				Session.Slots[i] = ClosedNode; // RA2: as above
-			}
-			Update_Slot_Controls(dialog, i, false); // RA2: as above
-			Session.Options.AISlots.Difficulties[i] = -1; // RA2: as above
-			Session.Options.AISlots.Countries[i] = -1; // RA2: as above
-			Session.Options.AISlots.Colors[i] = -1; // RA2: as above
-			changed = true; // RA2: as above
-		}
-	}
-	return(changed); // RA2: as above
-}
+// level-2 1.001: REMOVED Reset_AI_Slots - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 inline void Show_Slot(HWND dialog, int slot) // RA2: not in TibSun; shows the color picture, entry combo, flag and boxes of a slot, the color box stays hidden for an observer
 {
@@ -3127,74 +3127,74 @@ void __fastcall Show_Slot_Controls(HWND dialog, int first, int count) // RA2: 0x
 }
 // level-2 1.001: `pragma auto_inline()` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
-void __fastcall Show_Observer_Slot_Controls(HWND dialog) // RA2: 0x005CAFD0, not in TibSun; shows the controls of the observer's slot (the last one when the observer is the first), the color box stays hidden for an observer
-{
-	int slot = LobbyObserverSlot; // RA2: as above
-	if (slot < 0) { // RA2: as above
-		return; // RA2: as above
-	}
-	if (slot == 0) { // RA2: as above
-		slot = Session.ScenarioMaxPlayers; // RA2: as above
-	}
-	if (slot >= 8) { // RA2: as above
-		return; // RA2: as above
-	}
-	int color_id; // RA2: as above
-	int slot_id; // RA2: as above
-	if (slot == 0) { // RA2: as above
-		color_id = 1746; // RA2: as above
-		slot_id = 1041; // RA2: as above
-	} else if (slot == 1) { // RA2: as above
-		color_id = 1747; // RA2: as above
-		slot_id = 1042; // RA2: as above
-	} else if (slot == 2) { // RA2: as above
-		color_id = 1748; // RA2: as above
-		slot_id = 1043; // RA2: as above
-	} else if (slot == 3) { // RA2: as above
-		color_id = 1749; // RA2: as above
-		slot_id = 1044; // RA2: as above
-	} else if (slot == 4) { // RA2: as above
-		color_id = 1750; // RA2: as above
-		slot_id = 1045; // RA2: as above
-	} else if (slot == 5) { // RA2: as above
-		color_id = 1751; // RA2: as above
-		slot_id = 1046; // RA2: as above
-	} else if (slot == 6) { // RA2: as above
-		color_id = 1752; // RA2: as above
-		slot_id = 1047; // RA2: as above
-	} else if (slot == 7) { // RA2: as above
-		color_id = 1753; // RA2: as above
-		slot_id = 1048; // RA2: as above
-	} else {
-		color_id = -1; // RA2: as above
-		slot_id = -1; // RA2: as above
-	}
-	int player_id = Player_Control_ID(slot); // RA2: as above
-	int color_combo_id = Player_Color_Combo_ID(slot); // RA2: as above
-	int side_combo_id = Player_Side_Combo_ID(slot); // RA2: as above
-	NodeNameType * entry = Session.Slots[slot]; // RA2: as above
-	bool observer; // RA2: as above
-	if (entry == ObserverNode || (entry != NULL && entry != OpenNode && entry != ClosedNode && entry != WaitingNode && entry->Slot.SpectatorFlag == -1)) { // RA2: as above
-		observer = true; // RA2: as above
-	} else {
-		observer = false; // RA2: as above
-	}
-	HWND color = GetDlgItem(dialog, color_id); // RA2: as above
-	HWND combo = GetDlgItem(dialog, slot_id); // RA2: as above
-	HWND player = GetDlgItem(dialog, player_id); // RA2: as above
-	HWND color_combo = GetDlgItem(dialog, color_combo_id); // RA2: as above
-	HWND side_combo = GetDlgItem(dialog, side_combo_id); // RA2: as above
-	ShowWindow(color, SW_SHOW); // RA2: as above
-	ShowWindow(combo, SW_SHOW); // RA2: as above
-	ShowWindow(player, SW_SHOW); // RA2: as above
-	if (!observer) { // RA2: as above
-		ShowWindow(color_combo, SW_SHOW); // RA2: as above
-		ShowWindow(side_combo, SW_SHOW); // RA2: as above
-	} else {
-		ShowWindow(color_combo, SW_HIDE); // RA2: as above
-		ShowWindow(side_combo, SW_SHOW); // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Show_Observer_Slot_Controls - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // RA2: as for Show_Slot_Controls: the executable calls Hide_Slot_Controls; the loop written with while compiles to the executable's size, but it would be expanded into the callers, so Change_Slot_Count calls it through a STEERING function-pointer local (debt)
 // level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
@@ -3255,31 +3255,31 @@ void __fastcall Hide_Slot_Controls(HWND dialog, int first) // RA2: 0x005CB170, n
 }
 // level-2 1.001: `pragma auto_inline()` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
-void __fastcall Change_Slot_Count(HWND dialog, int old_count, int count, MultiplayerGameMode * mode) // RA2: 0x005CB300, not in TibSun; shows or hides the controls of the slots that were added or removed, both counts limited to the lobby's
-{
-	if (Session.MPGameMode != NULL && !Session.MPGameMode->IsSkirmishAllowed() && !Is_Current_Channel_Tournament()) { // RA2: as above
-		int limit = Get_Lobby_Slot_Limit(); // RA2: as above
-		if (old_count > limit) { // RA2: as above
-			old_count = limit; // RA2: as above
-		}
-	}
-	if ((mode != NULL && !mode->IsSkirmishAllowed()) || Is_Current_Channel_Tournament()) { // RA2: as above
-		int limit = Get_Lobby_Slot_Limit(); // RA2: as above
-		if (count > limit) { // RA2: as above
-			count = limit; // RA2: as above
-		}
-	}
-	int added = count - old_count; // RA2: as above
-	if (added > 0) { // RA2: as above
-		void (__fastcall * show)(HWND, int, int) = Show_Slot_Controls; show(dialog, old_count, added); // level-2 1.001: STEERING function-pointer local: the executable calls Show_Slot_Controls out of line here (replaces a pragma auto_inline pair)
-		Show_Observer_Slot_Controls(dialog); // RA2: as above
-	} else {
-		if (added < 0) { // RA2: as above
-			void (__fastcall * hide)(HWND, int) = Hide_Slot_Controls; hide(dialog, count); // level-2 1.001: STEERING function-pointer local: the executable calls Hide_Slot_Controls out of line here (replaces a pragma auto_inline pair)
-		}
-		Show_Observer_Slot_Controls(dialog); // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Change_Slot_Count - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 void __fastcall Change_Slot_Type(HWND dialog, int id, int data, int mode); // RA2: 0x005CBF20, defined below
@@ -3748,29 +3748,29 @@ void __fastcall Load_Random_Map_Preview(HWND dialog) // RA2: 0x005CC800, not in 
 	}
 }
 
-void __fastcall Save_Lobby_Options(HWND dialog, SessionOptionsClass * options) // RA2: 0x005CC890, not in TibSun; the game mode, map, the type, side and color of every slot but the first and the game settings are kept in the options
-{
-	options->MPGameMode = Session.Options.MPModeIndex; // RA2: as above
-	options->ScenIndex = Session.Options.ScenarioIndex; // RA2: as above
-	for (int slot = 1; slot < 8; slot++) { // RA2: as above
-		int id = Get_Slot_Control_Id(slot); // RA2: as above
-		int index = SendDlgItemMessageA(dialog, id, CB_GETCURSEL, 0, 0); // RA2: as above
-		int data = SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, index, 0); // RA2: as above
-		options->SlotData[slot][0] = Get_Entry_Kind((NodeNameType *)(data == -1 ? 0 : data)); // RA2: as above
-		int side_id = Player_Side_Combo_ID(slot); // RA2: as above
-		options->SlotData[slot][1] = Side_Combo_Data(dialog, side_id, -1); // RA2: as above
-		int color_id = Player_Color_Combo_ID(slot); // RA2: as above
-		options->SlotData[slot][2] = Color_Combo_Data(dialog, color_id, -1); // RA2: as above
-	}
-	options->GameSpeed = Session.Options.GameSpeed; // RA2: as above
-	options->Credits = Session.Options.Credits; // RA2: as above
-	options->UnitCount = Session.Options.UnitCount; // RA2: as above
-	options->ShortGame = Session.Options.ShortGame; // RA2: as above
-	options->SuperWeaponsAllowed = Session.Options.SWAllowed; // RA2: as above
-	options->BuildOffAlly = Session.Options.BuildOffAlly; // RA2: as above
-	options->MCVRepacks = Session.Options.MCVRedeploy; // RA2: as above
-	options->CratesAppear = Session.Options.Goodies; // RA2: as above
-}
+// level-2 1.001: REMOVED Save_Lobby_Options - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 struct NodeNameType;
 void __fastcall Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int kind); // level-2 1.001: src/ra2/netshare.cpp, RVA 0x1c4d30
@@ -3969,112 +3969,112 @@ char const * LobbyEntryCodes[7] = { "@Open@", "@Closed@", "@Waiting@", "@EasyAI@
 
 
 
-NodeNameType * __fastcall Find_Lobby_Entry_By_Name(WideWstring const & name) // RA2: 0x005CD1B0, not in TibSun; the fixed entry a name of the slot names stands for, NULL for any other
-{
-	if (name.Is_Narrow()) { // RA2: as above
-		Wstring narrow = Wstring_Narrow(name); // RA2: as above
-		if (narrow == LobbyEntryCodes[0]) { // RA2: as above
-			return(OpenNode); // RA2: as above
-		}
-		if (narrow == LobbyEntryCodes[1]) { // RA2: as above
-			return(ClosedNode); // RA2: as above
-		}
-		if (narrow == LobbyEntryCodes[2]) { // RA2: as above
-			return(WaitingNode); // RA2: as above
-		}
-		if (narrow == LobbyEntryCodes[3]) { // RA2: as above
-			return(EasyAINode); // RA2: as above
-		}
-		if (narrow == LobbyEntryCodes[4]) { // RA2: as above
-			return(MediumAINode); // RA2: as above
-		}
-		if (narrow == LobbyEntryCodes[5]) { // RA2: as above
-			return(HardAINode); // RA2: as above
-		}
-		if (narrow == LobbyEntryCodes[6]) { // RA2: as above
-			return(ObserverNode); // RA2: as above
-		}
-	}
-	return(NULL); // RA2: as above
-}
+// level-2 1.001: REMOVED Find_Lobby_Entry_By_Name - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: Is_Lobby_Name (seven 1.006 names) was a twin of ?Is_Slot_Tag@@YI_NABVWstring@@@Z (0x1c5ba0), defined and claimed in src/ra2/netshare.cpp (twins6)
 
 
 
 
-void Load_Observer_Mode(void) // RA2: 0x005CD380, not in TibSun; reads the observer mode from RA2.INI
-{
-	ObserverMode = ConfigINI.Get_Int("MultiPlayer", "ObserverMode", 0); // RA2: as above
-}
+// level-2 1.001: REMOVED Load_Observer_Mode - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-void __fastcall Save_Observer_Mode(void) // RA2: 0x005CD3A0, not in TibSun; writes the observer mode to RA2.INI
-{
-	RawFileClass file("RA2.INI"); // RA2: as above
-	ConfigINI.Put_Int("MultiPlayer", "ObserverMode", ObserverMode); // RA2: as above
-	ConfigINI.Save(file, false); // RA2: as above
-}
 
-void __fastcall Update_Observer_Button(HWND dialog) // RA2: 0x005CD3F0, not in TibSun; the observer radio button, its picture and the text of the join button follow the observer mode
-{
-	if (dialog != NULL) { // RA2: as above
-		HWND control = GetDlgItem(dialog, 1888); // RA2: as above
-		if (control != NULL) { // RA2: as above
-			SendMessageA(control, 0xF1, ObserverMode != 0, 0); // RA2: as above
-		}
-		Surface * image; // RA2: as above
-		if (ObserverMode) { // RA2: as above
-			image = SurfaceCache.GetSurface("wolob.pcx", NULL); // RA2: as above
-		} else {
-			image = SurfaceCache.GetSurface("wolnob.pcx", NULL); // RA2: as above
-		}
-		HWND picture = GetDlgItem(dialog, 1887); // RA2: as above
-		OwnerDraw::Set_Control_Image(picture, image); // RA2: as above
-		control = GetDlgItem(dialog, 1741); // RA2: as above
-		if (control != NULL) { // RA2: as above
-			wchar_t const * text; // RA2: as above
-			if (ObserverMode) { // RA2: as above
-				text = StringTable::LoadString("GUI:Observe", NULL, "C:\\RA2\\netshare.cpp", 6072); // RA2: as above
-			} else {
-				text = StringTable::LoadString("GUI:Join", NULL, "C:\\RA2\\netshare.cpp", 6074); // RA2: as above
-			}
-			SendMessageA(control, 0x4B2, 0, (LPARAM)text); // RA2: as above
-			InvalidateRect(control, NULL, FALSE); // RA2: as above
-		}
-		control = GetDlgItem(dialog, 1581); // RA2: as above
-		if (control != NULL) { // RA2: as above
-			wchar_t const * text; // RA2: as above
-			if (ObserverMode) { // RA2: as above
-				text = StringTable::LoadString("GUI:Observe", NULL, "C:\\RA2\\netshare.cpp", 6083); // RA2: as above
-			} else if (WS_Find_Dialog(0x113) == dialog) { // RA2: as above
-				text = StringTable::LoadString("GUI:JoinGame", NULL, "C:\\RA2\\netshare.cpp", 6087); // RA2: as above
-			} else {
-				text = StringTable::LoadString("GUI:Join", NULL, "C:\\RA2\\netshare.cpp", 6089); // RA2: as above
-			}
-			SendMessageA(control, 0x4B2, 0, (LPARAM)text); // RA2: as above
-			InvalidateRect(control, NULL, FALSE); // RA2: as above
-		}
-	}
-}
 
-void __fastcall Update_Observer_Buttons(HWND dialog) // RA2: 0x005CD540, not in TibSun; the observer buttons of the dialog and of every lobby dialog that is open follow the observer mode
-{
-	if (dialog != NULL) { // RA2: as above
-		Update_Observer_Button(dialog); // RA2: as above
-	}
-	HWND other = WS_Find_Dialog(0x116); // RA2: as above
-	if (other != NULL) { // RA2: as above
-		Update_Observer_Button(other); // RA2: as above
-	}
-	other = WS_Find_Dialog(0x113); // RA2: as above
-	if (other != NULL) { // RA2: as above
-		Update_Observer_Button(other); // RA2: as above
-	}
-	other = WS_Find_Dialog(0xBB); // RA2: as above
-	if (other != NULL) { // RA2: as above
-		Update_Observer_Button(other); // RA2: as above
-	}
-}
+
+// level-2 1.001: REMOVED Save_Observer_Mode - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+// level-2 1.001: REMOVED Update_Observer_Button - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Update_Observer_Buttons - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 void __fastcall Enable_Slot_Controls(HWND dialog, int slot, bool enabled);

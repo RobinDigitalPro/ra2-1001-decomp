@@ -104,12 +104,12 @@ struct BeaconTextPacket { // RA2: as above
 
 
 
-/// <summary>
-/// Does nothing (a stub the executable keeps).
-/// </summary>
-void __stdcall Beacon_Stub_Seven(int, int, int, int, int, int, int) // RA2: 0x0042DD50; ret 28
-{
-}
+// level-2 1.001: REMOVED Beacon_Stub_Seven - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
 
 /// <summary>
 /// Takes the position (unless it is COORD_NONE) and, for an owner below 8, the owner, and makes the beacon active.

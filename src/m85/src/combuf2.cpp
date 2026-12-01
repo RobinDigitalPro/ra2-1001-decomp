@@ -39,4 +39,4 @@ bool __fastcall Can_Remap_Key(int input)
 }
 
 // level-2: adopted from gibbo101 combuf2.cpp (explicit instantiation of the hotkey index)
-template class IndexClass<int, CommandClass const *>;
+// level-2 1.001: REMOVED `template class IndexClass<int, CommandClass const *>;` - dead1: explicit instantiation removed; its members are unreached in the level-2 link with no 1.001 address (W26); members claimed code needs are emitted by their users

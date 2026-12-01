@@ -448,65 +448,65 @@ int BitFont::String_Pixel_Width_Bold(wchar_t const * text, int maxwidth)
     return width;
 }
 
-// 0x4315d0: number of characters that fit into maxwidth (wrap: stop at a line end and break at a space).
-int BitFont::Chars_That_Fit(wchar_t const * text, int maxwidth, int maxchars, int wrap)
-{
-    int width = 0;
-    int count = 0;
-    if (Header && text) {
-        wchar_t c = *text;
-        while (c) {
-            switch (c) {
-                case '\t':
-                    width += TabWidth;
-                    width -= width % TabWidth;
-                    break;
+// level-2 1.001: REMOVED BitFont::Chars_That_Fit - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
-                case '\n':
-                case '\r':
-                    break;
 
-                default:
-                {
-                    unsigned char const * data = Char_Bitmap(c);
-                    if (data == NULL && (data = Missing) == NULL) {
-                        break;
-                    }
-                    width += Spacing + *data;
-                    break;
-                }
-            }
-            count++;
-            if (width > maxwidth) {
-                count--;
-                if (wrap && c > ' ') {
-                    text--;
-                    int back = count;
-                    while (back) {
-                        if (*text <= ' ') {
-                            break;
-                        }
-                        back--;
-                        text--;
-                    }
-                    if (back) {
-                        count = back;
-                    }
-                }
-                return count;
-            }
-            if (maxchars && count == maxchars) {
-                return count;
-            }
-            if (wrap && (c == '\r' || c == '\n')) {
-                return count;
-            }
-            c = *++text;
-        }
-        return count;
-    }
-    return 0;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x431720
 bool BitFont::String_Pixel_Rect_Bold(wchar_t const * text, int * width, int * height, int maxwidth)
