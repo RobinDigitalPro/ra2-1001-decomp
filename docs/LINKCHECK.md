@@ -1,0 +1,46 @@
+# Link check (level2_build_exe.py, tools4 2026-12-01)
+
+## Standard link check (P, after an integration's full check)
+
+    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_build_exe.py build --root D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck --tag linkcheck --no-keep
+
+Unchanged by tools4: tree P, metadata P/metadata, newest full report in W/analysis/level2/reports, objects of W/build/level2.
+Pass: exit 0 (the tool already stops on LINK rc != 0, LNK2001, LNK2005 or a manifest-guard problem), and in out/receipt.json
+`imgcheck.mismatch_unexplained == []`, `images_left == []`, `manifest_cache_guard.after_manifest == []`.
+`--audit-cache <twin-audit build dir>` is safe again: repack_nocd.asm can no longer enter the manifest (see below).
+
+## Link check for agents (paragraph for the briefs)
+
+> **Link check of your batch.** After your full check of your own scratch tree (a full check, not a TU subset: the snapshot
+> takes the objects of the report, every other TU is recompiled), run once, sequentially, with your own root (no spaces):
+>
+>     python -I D:\CodexTemp\RedAlert2Temp\tools\level2_build_exe.py build --root <your agent dir>\linkcheck --tag <batch>
+>         --tree <your scratch tree> --meta <your scratch metadata folder> --report <your full check report> --no-keep
+>
+> `--meta` is the folder holding your level2_functions / symbols / near_equal / library / import_thunks / repack_patches json
+> (claim moves applied); omit it only when your batch leaves P/metadata unchanged. A report outside W/analysis/level2/reports is
+> read as a scratch report: its objects come from `<report dir>\obj` (level2_check `--out DIR`) or `<report dir>` (chk.py);
+> `--check-objects DIR` names another folder. Do not patch a copy of the tool for this any more.
+> Pass: exit 0, receipt (`<root>\out\receipt.json`) `check.scratch == true`, `imgcheck.mismatch_unexplained == []`,
+> `images_left == []`, `manifest_cache_guard.after_manifest == []`; report LINK rc, LNK2001 / LNK2005 counts, imgcheck exact and
+> the receipt path. `--no-keep` is mandatory for agents: no image stays on disk, and no image is ever run. Keep `--root` your own:
+> a warm root reuses its tree_cc cache (about 1 min), a cold root recompiles every TU your report does not cover.
+> Do not start it while a full check is writing W/build/level2 (or your own check folder): the tool now stops early when an asm
+> object no longer matches the report. Run your check at least one second after your last source edit (the manifest trusts a
+> report only for files older than its whole-second utc; otherwise that TU is recompiled, which is still correct but slower).
+
+Measured (tools4, report check_2026-12-01T220521Z, nothing else running): cold root 71 s (manifest 31 s, 45 TUs compiled),
+warm 55-58 s (manifest 21-23 s, link 22-23 s, imgcheck 6 s, reach 3-4 s).
+
+## What tools4 changed
+
+- `--meta DIR` (default P/metadata) for the tool itself and, as FL_META, for the staged finallink / imgcheck / level2_reach.
+- `--report` outside W/analysis/level2/reports: finallink runs through a generated `tool/fl_scratch.py` (REPORTS / CHECKOBJ of
+  the scratch check; finallink.py itself unchanged); manifest `--ref-root` defaults to `--tree`. `--check-objects`, `--ref-root`
+  override. The snapshot still verifies every object sha256 against the report.
+- `--skip-snapshot` re-snapshots when build/objects.json was made from another report.
+- The build stops after the snapshot when an .asm TU has no verified check object (before: LNK2001 x50 after minutes).
+- repack_nocd.asm (assembled by the tool in step 2b) is excluded from the manifest (`work/tools/link_exclude_build.json`).
+- Manifest cache guard: before the manifest, poisoned build/tree_cc/cache.json entries (excluded / link-step TU, .asm TU, TU not in
+  the tree, missing or sha-mismatched object) are dropped after a backup; after the manifest, a link-step / excluded TU, a TU listed
+  twice or an .asm unit not from the check stops the build before LINK and drops that cache entry.

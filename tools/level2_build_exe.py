@@ -12,7 +12,8 @@ The image is NEVER run by this tool (project rule).  Game code is never patched 
 asset or GAME.EXE byte is written anywhere except below <root> (default W/build/level2_exe); never commit that folder.
 
 Usage (always `python -I`, one run at a time; heavy disk work, do not overlap with other links or full checks):
-  python -I level2_build_exe.py build [--root DIR] [--tree DIR] [--report CHECK_JSON] [--tag NAME]
+  python -I level2_build_exe.py build [--root DIR] [--tree DIR] [--report CHECK_JSON] [--tag NAME] [--meta DIR]
+                                      [--check-objects DIR] [--ref-root DIR]
                                       [--repack apply|omit] [--dbg-misc copy|synth|omit] [--timestamp retail|link|0xHEX]
                                       [--checksum compute|retail|zero] [--audit-cache DIR] [--no-keep] [--skip-snapshot]
                                       [--stage-from DIR]
@@ -36,6 +37,32 @@ Usage (always `python -I`, one run at a time; heavy disk work, do not overlap wi
   After imgcheck (tools3, 2026-12-01): unclaimed_code() classifies the linked .text per address (aliases at one address = one body;
   statics count as claims only in the claim's own object) and level2_reach.py (staged from W/tools) writes build/<tag>/reach/; the
   receipt gets imgcheck name_check / library_status and the reach summary (counts, claim -> library name audit).
+  tools4 (2026-12-01): link check of an agent's scratch batch, and the --audit-cache duplicate.
+      --meta DIR  metadata folder (level2_functions / symbols / near_equal / library / import_thunks / repack_patches, optional
+                 level2_link_stamp); default P/metadata.  Used by this tool, and passed as FL_META to the staged finallink,
+                 imgcheck and level2_reach.  The folder and the sha256 of every file read are in the receipt ('meta').
+      --report   a check report OUTSIDE W/analysis/level2/reports is a SCRATCH report: its objects are read from
+                 --check-objects DIR, default <report dir>/obj when that folder exists (level2_check --out DIR layout), else
+                 <report dir> (chk.py layout).  The staged finallink is then run through tool/fl_scratch.py, which sets
+                 finallink.REPORTS = <report dir> and finallink.CHECKOBJ = <objects dir> (finallink.py itself stays the W copy;
+                 the wrapper is hashed in the receipt).  The manifest's --ref-root (the tree the report compiled) defaults to
+                 --tree for a scratch report, P otherwise; --ref-root overrides.  The snapshot still verifies every object sha256
+                 against the report; a snapshot in which no unit has an object stops the build (wrong objects folder), and so
+                 does an .asm TU without a verified object (the manifest cannot rebuild asm; before, this surfaced only as
+                 LNK2001 x50 after the manifest compiled for minutes, e.g. while a full check was rewriting W/build/level2).
+                 A report inside W/analysis/level2/reports (the default) runs exactly as before: no wrapper, ref-root P.
+      Agents: build --root <own dir> --tree <scratch tree> --meta <scratch metadata> --report <scratch full check> --no-keep
+                 (result/LINKCHECK.md "Link check for agents").
+      --skip-snapshot now re-snapshots when build/objects.json names another report than --report (stale snapshot).
+      Link-step TU: src/m85/src/asm/repack_nocd.asm is assembled by this tool (step 2b), so it is added to the manifest's exclude
+                 list (work/tools/link_exclude_build.json = link_exclude.json + that row; both hashed in the receipt).  Before,
+                 --audit-cache supplied its object as well, which gave LNK2005 _RepackNoCD_LastDisk (kbfix1 PROPOSALS 2).
+      Manifest cache guard (before the manifest): build/tree_cc/cache.json entries for an excluded or link-step TU, for an .asm
+                 TU (the manifest never assembles; only the check snapshot provides split asm objects), for a TU absent from
+                 the tree, or whose object is missing / differs from its sha256 are POISONED: the cache is backed up to
+                 cache.json.bak_<utc>, those entries are dropped (rebuilt by the manifest) and listed in receipt
+                 'manifest_cache_guard'.  After the manifest: a link-step or excluded TU, a TU listed twice, or an .asm unit
+                 not taken from the check stops the build before LINK (the bad cache entry is dropped first).
   python -I level2_build_exe.py compare IMAGE [--map MAP]   PE structural comparison of IMAGE with GAME.EXE (JSON on stdout).
   python -I level2_build_exe.py res OUT.res                  only write the build-time .res from GAME.EXE (for inspection).
 
@@ -84,6 +111,25 @@ STAGE_TOOL_FILES = ['manifest.py', 'imgcheck.py', 'link_aliases.json', 'link_exc
 REACH_TOOL = W / 'tools' / 'level2_reach.py'   # tools3: staged into work/tools and run after imgcheck (image-free)
 UASM = W / 'tools' / 'portable' / 'uasm-2.57r' / 'uasm64.exe'     # as level2_check.py (user-approved 2026-11-19)
 UASM_FLAGS = ['-q', '-coff', '-Zg', '-X']
+# tools4: the TU that this tool assembles itself (step 2b); never taken by the manifest (check, cache or --audit-cache)
+LINK_STEP_TUS = {'src/m85/src/asm/repack_nocd.asm': 'tools4: link-step input assembled by level2_build_exe (step 2b, --repack apply); '
+                                                    'a manifest copy (e.g. from --audit-cache) gave LNK2005 _RepackNoCD_LastDisk'}
+META_REQUIRED = ['level2_functions.json', 'level2_symbols.json', 'level2_near_equal.json', 'level2_library.json',
+                 'level2_import_thunks.json', 'level2_repack_patches.json']
+META_OPTIONAL = ['level2_link_stamp.json']
+# tools4: run the staged finallink with REPORTS / CHECKOBJ of a scratch check (finallink.py itself stays byte-identical)
+FL_SCRATCH = '''"""fl_scratch.py - generated by level2_build_exe.py (tools4): run the staged finallink.py with the report folder and the check
+objects folder of a SCRATCH check (env FL_REPORTS / FL_CHECKOBJ).  finallink.py is not modified."""
+import os
+import sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import finallink as F                              # noqa: E402
+F.REPORTS = Path(os.environ['FL_REPORTS'])
+F.CHECKOBJ = Path(os.environ['FL_CHECKOBJ'])
+F.main()
+'''
 
 
 def sha(b):
@@ -534,6 +580,106 @@ def newest_full_report():
     raise SystemExit('no full check report')
 
 
+# ------------------------------------------------------------------------------------------------------------------ tools4 helpers
+def meta_files(meta):
+    """Validate a metadata folder; return [{file, sha256}] of the files this pipeline reads (required + present optional)."""
+    meta = Path(meta)
+    if not meta.is_dir():
+        raise SystemExit('--meta %s is not a directory' % meta)
+    missing = [f for f in META_REQUIRED if not (meta / f).is_file()]
+    if missing:
+        raise SystemExit('--meta %s lacks %s' % (meta, missing))
+    return [dict(file=f, sha256=sha((meta / f).read_bytes())) for f in META_REQUIRED + META_OPTIONAL if (meta / f).is_file()]
+
+
+def check_source(report, check_objects=None, reports_dir=None):
+    """(scratch, report folder, objects folder) for a check report.  A report in W/analysis/level2/reports with no explicit
+    --check-objects is canonical (scratch False: finallink's own REPORTS / CHECKOBJ, as before tools4)."""
+    report = Path(report).resolve()
+    rdir = report.parent
+    canonical = Path(reports_dir or REPORTS).resolve()
+    if check_objects:
+        od = Path(check_objects).resolve()
+        if not od.is_dir():
+            raise SystemExit('--check-objects %s is not a directory' % od)
+        return True, rdir, od
+    if os.path.normcase(str(rdir)) == os.path.normcase(str(canonical)):
+        return False, rdir, None
+    od = rdir / 'obj' if (rdir / 'obj').is_dir() else rdir
+    return True, rdir, od
+
+
+def write_exclude(src, dst):
+    """link_exclude.json + LINK_STEP_TUS (rows already present keep their own reason).  Returns the added TUs."""
+    ex = rj(src)
+    added = []
+    for tu, why in LINK_STEP_TUS.items():
+        if tu not in ex:
+            ex[tu] = why
+            added.append(tu)
+    wj(dst, ex)
+    return added
+
+
+def guard_cache(cc, tree_tus, excluded):
+    """Pre-manifest guard of build/tree_cc/cache.json (the manifest's own object cache).  Poisoned entries are dropped after a
+    backup: excluded / link-step TU, .asm TU, TU not in the tree, missing object, object sha256 differs.  Returns the receipt row."""
+    cpath = Path(cc) / 'cache.json'
+    row = dict(cache=str(cpath), entries=0, dropped=[], backup=None)
+    if not cpath.is_file():
+        return row
+    cache = rj(cpath)
+    row['entries'] = len(cache)
+    tus = set(tree_tus)
+    keep = {}
+    for tu, e in cache.items():
+        why = None
+        obj = Path(cc) / (e.get('object') or '')
+        if tu in excluded or tu in LINK_STEP_TUS:
+            why = 'excluded or link-step TU'
+        elif tu.lower().endswith('.asm'):
+            why = 'asm TU (only the check snapshot provides asm objects)'
+        elif tu not in tus:
+            why = 'TU not in the tree'
+        elif not e.get('object') or not obj.is_file():
+            why = 'object missing'
+        elif sha(obj.read_bytes()) != e.get('object_sha256'):
+            why = 'object sha256 differs'
+        if why:
+            row['dropped'].append(dict(tu=tu, object=e.get('object'), origin=e.get('origin'), reason=why))
+        else:
+            keep[tu] = e
+    if row['dropped']:
+        bak = cpath.with_name('cache.json.bak_' + datetime.datetime.utcnow().strftime('%Y%m%dT%H%M%SZ'))
+        shutil.copy2(cpath, bak)
+        row['backup'] = str(bak)
+        wj(cpath, keep)
+    return row
+
+
+def guard_manifest(units, excluded, cc=None):
+    """Post-manifest guard: problems that would give LNK2005 or an unsplit asm object.  A problem's cache entry is dropped from
+    build/tree_cc/cache.json (when cc is given) so that the next run rebuilds it.  Returns the problem list (empty = clean)."""
+    bad, seen = [], collections.Counter(u['tu'] for u in units)
+    for u in units:
+        tu = u['tu']
+        if tu in LINK_STEP_TUS or tu in excluded:
+            bad.append(dict(tu=tu, origin=u.get('origin'), problem='link-step or excluded TU in the manifest'))
+        elif tu.lower().endswith('.asm') and u.get('origin') not in ('check', 'replace'):
+            bad.append(dict(tu=tu, origin=u.get('origin'), problem='asm object not from the check snapshot'))
+    for tu, n in seen.items():
+        if n > 1:
+            bad.append(dict(tu=tu, problem='TU listed %d times' % n))
+    if bad and cc and (Path(cc) / 'cache.json').is_file():
+        cache = rj(Path(cc) / 'cache.json')
+        drop = [b['tu'] for b in bad if b['tu'] in cache]
+        if drop:
+            for tu in drop:
+                cache.pop(tu)
+            wj(Path(cc) / 'cache.json', cache)
+    return bad
+
+
 def stage(root, overrides=None):
     """Copy the link tools below <root>.  overrides (tools3, testing a patched tool before installation): directory whose files
     with a STAGE_TOOL_FILES / level2_reach.py name replace the W copies; every staged file is hashed in the receipt."""
@@ -636,37 +782,97 @@ def unclaimed_code(b):
     return dict(counts=dict(cnt), bytes=dict(byt), legacy_counts=dict(lcnt), legacy_bytes=dict(lbyt), rows=samples)
 
 
+def tree_tus(root):
+    """The TUs of a source tree, exactly as manifest.py tree_tus() lists them (same folders and extensions)."""
+    out = []
+    for d, ext in [('src/m85/src', ('.cpp', '.c')), ('src/ra2', ('.cpp', '.c')), ('src/ra2/unnamed', ('.cpp', '.c')),
+                   ('src/ra2/templates', ('.cpp', '.c')), ('src/m85/src/asm', ('.asm',))]:
+        p = Path(root) / d
+        if p.is_dir():
+            out += [d + '/' + f for f in sorted(os.listdir(p)) if f.lower().endswith(ext) and (p / f).is_file()]
+    return out
+
+
 def build(a):
+    global META
+    META = Path(a.meta).resolve()          # tools4: --meta (default P/metadata); every META reader below uses it
     root = Path(a.root).resolve()
     if ' ' in str(root):
         raise SystemExit('--root must not contain spaces (finallink writes link.rsp lines unquoted)')
+    meta_rows = meta_files(META)
     org_bytes = game_bytes()
     org = PE(org_bytes)
     root.mkdir(parents=True, exist_ok=True)
     (root / 'build').mkdir(exist_ok=True)
     out_dir = root / 'out'
     out_dir.mkdir(exist_ok=True)
-    report = Path(a.report) if a.report else newest_full_report()
+    report = Path(a.report).resolve() if a.report else newest_full_report()
+    if not report.is_file():
+        raise SystemExit('--report %s does not exist' % report)
+    scratch, rep_dir, obj_dir = check_source(report, a.check_objects)
+    tree = Path(a.tree).resolve()
+    ref_root = Path(a.ref_root).resolve() if a.ref_root else (tree if scratch else None)
     tag = a.tag or 'exe'
     receipt = dict(schema='level2_build_exe_v1', utc=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), root=str(root),
-                   tree=str(Path(a.tree).resolve()), report=report.name, game_exe_sha256=GAME_SHA,
+                   tree=str(tree), report=report.name, game_exe_sha256=GAME_SHA,
                    options=dict(repack=a.repack, dbg_misc=a.dbg_misc, timestamp=a.timestamp, checksum=a.checksum, keep=not a.no_keep),
                    staged=stage(root, a.stage_from), steps=[])
+    receipt['meta'] = dict(dir=str(META), files=meta_rows)
+    receipt['check'] = dict(scratch=scratch, report=str(report), report_sha256=sha(report.read_bytes()), objects=str(obj_dir) if obj_dir else None,
+                            ref_root=str(ref_root) if ref_root else 'manifest default (P)')
     steps = receipt['steps']
     env = dict(os.environ, FL_META=str(META))
+    fl = [str(root / 'tool' / 'finallink.py')]
+    if scratch:                             # tools4: finallink with the scratch check's report / objects folders
+        wrap = root / 'tool' / 'fl_scratch.py'
+        wrap.write_text(FL_SCRATCH, encoding='utf-8')
+        receipt['staged'].append(dict(path=str(wrap.relative_to(root)), sha256=sha(wrap.read_bytes()), generated='tools4 scratch wrapper'))
+        env.update(FL_REPORTS=str(rep_dir), FL_CHECKOBJ=str(obj_dir))
+        fl = [str(wrap)]
     py = [sys.executable, '-I']
     logs = root / 'build' / 'logs'
     logs.mkdir(exist_ok=True)
     # 1. objects of the full check (sha256-verified) and the tree manifest (stale / changed TUs compiled into build/tree_cc)
-    if not a.skip_snapshot or not (root / 'build' / 'objects.json').is_file():
-        run(steps, 'snapshot', py + [str(root / 'tool' / 'finallink.py'), 'snapshot', '--report', str(report)], root / 'tool', env,
-            logs / 'snapshot.log', 1800)
-    mcmd = py + ['manifest.py', str(Path(a.tree).resolve()), '--report', str(report), '--exclude', str(root / 'work' / 'tools' / 'link_exclude.json'),
-                 '--out', 'objects_%s.json' % tag]
+    ojs = root / 'build' / 'objects.json'
+    snap_report = rj(ojs).get('report') if ojs.is_file() else None
+    if a.skip_snapshot and snap_report and snap_report != report.name:
+        receipt['snapshot_note'] = 'tools4: --skip-snapshot ignored, build/objects.json was made from %s' % snap_report
+    if not a.skip_snapshot or snap_report != report.name:
+        run(steps, 'snapshot', py + fl + ['snapshot', '--report', str(report)], root / 'tool', env, logs / 'snapshot.log', 1800)
+    snap = rj(ojs)
+    receipt['snapshot'] = dict(report=snap['report'], units=len(snap['units']), with_object=sum(1 for u in snap['units'] if u['object']),
+                               problems=len(snap.get('problems', [])), problem_sample=snap.get('problems', [])[:10])
+    if snap['units'] and not receipt['snapshot']['with_object']:
+        raise SystemExit('snapshot: no unit has a verified object (check objects folder %s?)' % (obj_dir or 'W/build/level2'))
+    # tools4: the manifest cannot rebuild an asm TU (only the check's split objects are linkable); a missing / overwritten asm
+    # object ends in dozens of LNK2001 after minutes of compiling, so stop here (t1: a concurrent full check was rewriting
+    # W/build/level2 -> 'object sha256 differs ... (overwritten later)' for every asm TU, LINK LNK2001 x50)
+    asm_bad = [p for p in snap.get('problems', []) if p['tu'].lower().endswith('.asm') and p['tu'] not in LINK_STEP_TUS]
+    if asm_bad:
+        wj(out_dir / 'receipt.json', receipt)
+        raise SystemExit('snapshot: %d asm TU(s) without a verified check object (%s): the check objects were overwritten after the '
+                         'report (a check running?) or are missing; rerun with the newest full report when no check is writing them'
+                         % (len(asm_bad), asm_bad[0]))
+    # tools4: the link-step TU leaves the manifest; the manifest cache is guarded before and after
+    wt = root / 'work' / 'tools'
+    excl_path = wt / 'link_exclude_build.json'
+    added = write_exclude(wt / 'link_exclude.json', excl_path)
+    excluded = set(rj(excl_path))
+    receipt['exclude'] = dict(file=str(excl_path.relative_to(root)), sha256=sha(excl_path.read_bytes()), added=added)
+    cc = root / 'build' / 'tree_cc'
+    receipt['manifest_cache_guard'] = guard_cache(cc, tree_tus(tree), excluded)
+    mcmd = py + ['manifest.py', str(tree), '--report', str(report), '--exclude', str(excl_path), '--out', 'objects_%s.json' % tag]
+    if ref_root:
+        mcmd += ['--ref-root', str(ref_root)]
     if a.audit_cache:
         mcmd += ['--audit-cache', str(Path(a.audit_cache).resolve())]
-    run(steps, 'manifest', mcmd, root / 'work' / 'tools', env, logs / 'manifest.log', 7200)
+    run(steps, 'manifest', mcmd, wt, env, logs / 'manifest.log', 7200)
     receipt['manifest_summary'] = rj(root / 'build' / ('objects_%s_summary.json' % tag))
+    bad = guard_manifest(rj(root / 'build' / ('objects_%s.json' % tag))['units'], excluded, cc)
+    receipt['manifest_cache_guard']['after_manifest'] = bad
+    if bad:
+        wj(out_dir / 'receipt.json', receipt)
+        raise SystemExit('manifest guard: %s (cache entries dropped; rerun)' % json.dumps(bad[:5]))
     # 2. resources: .res from the user's own GAME.EXE, at build time, below <root>/build only
     rdir = root / 'build' / 'rsrc'
     rdir.mkdir(exist_ok=True)
@@ -688,7 +894,7 @@ def build(a):
         steps[-1].update(source=str(asm), source_sha256=sha(asm.read_bytes()), object_sha256=sha(obj.read_bytes()))
     # 3. standard strict link (GUIDE W53) + the .res (LINK runs CVTRES) + link-step objects; finallink writes --lib entries into
     #    link.rsp verbatim, which LINK takes as inputs by their type (.res / .obj)
-    lcmd = py + [str(root / 'tool' / 'finallink.py'), 'link', '--mode', 'strict', '--cellfix', '--pickfix', '--r3fix',
+    lcmd = py + fl + ['link', '--mode', 'strict', '--cellfix', '--pickfix', '--r3fix',
                  '--labels', str(root / 'work' / 'tools' / 'link_labels.json'), '--aliases', str(root / 'work' / 'tools' / 'link_aliases.json'),
                  '--objects', 'objects_%s.json' % tag, '--lib', 'UUID.LIB', '--lib', 'DXGUID.LIB', '--tag', tag, '--keep']
     for x in extra_inputs:
@@ -815,6 +1021,9 @@ def main():
     b.add_argument('--no-keep', action='store_true')
     b.add_argument('--skip-snapshot', action='store_true')
     b.add_argument('--stage-from', help='directory with patched copies of the staged tools (testing before installation)')
+    b.add_argument('--meta', default=str(P / 'metadata'), help='tools4: metadata folder (default P/metadata)')
+    b.add_argument('--check-objects', help='tools4: objects folder of a scratch --report (default <report dir>/obj or <report dir>)')
+    b.add_argument('--ref-root', help='tools4: tree the --report compiled (manifest --ref-root; default --tree for a scratch report, else P)')
     c = sub.add_parser('compare')
     c.add_argument('image')
     c.add_argument('--map')
