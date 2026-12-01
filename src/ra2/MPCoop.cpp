@@ -8,7 +8,7 @@
 // directly before this TU's GAMECONST .bss, and is not reconstructed) to 0x1a3a70. The template
 // tail (0x1a2ed0..0x1a3a67) is this TU's COMDAT output. 0x1a3a70 (zeroes 0xa58d70) belongs to the
 // next TU (FreeForAll, first initializer block at 0x1a3a90). 0x1a1070 in the function map is a
-// fragment inside Slot22 (0x1a0f80..0x1a10e8), not a function.
+// fragment inside vt_entry_58 (0x1a0f80..0x1a10e8), not a function.
 // Not reconstructed yet: slot 37 (0x1a23c0, 2152 bytes).
 #include <stddef.h>
 #include <stdio.h>
@@ -743,46 +743,46 @@ public:
     virtual bool Slot01();                              // 0x59f150
     virtual bool Slot02();                              // 0x59f160
     virtual bool vt_entry_0C(WideWstring * text);       // 0x59f170 (vslots1: was Slot03)
-    virtual bool Init();                                // 0x5b3e40
-    virtual bool Slot05(int value);                     // 0x5b3e70
+    virtual bool AssignTeams();                                // 0x5b3e40
+    virtual bool CheckStartConditions(WideWstring * message);                     // 0x5b3e70
     virtual bool Slot06();                              // 0x5b3ea0
-    virtual bool Is_Valid_House(int house);             // 0x5b42d0
-    virtual void Slot08();                              // 0x59f180
+    virtual bool IsCountryAllowed(int house);             // 0x5b42d0
+    virtual void vt_entry_20();                              // 0x59f180
     virtual void Request_Refresh();                     // 0x59f190
-    virtual int Slot10();                               // 0x5b39c0
+    virtual int DefaultCountry();                               // 0x5b39c0
     virtual bool Slot11();                              // 0x5b3eb0
-    virtual bool Is_Skirmish_Allowed();                 // 0x5b3ec0 (vslots1: was Slot12)
-    virtual int Slot13();                               // 0x5b3ed0
+    virtual bool IsSkirmishAllowed();                 // 0x5b3ec0 (vslots1: was Slot12)
+    virtual int FirstValidMapIndex();                               // 0x5b3ed0
     virtual void Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected);   // 0x5b3f80 (vslots1: was Slot14)
     virtual void Fill_Scenario_List(HWND list, DynamicVectorClass<MultiMission *> & scenarios, int unused);   // 0x5b3ff0
-    virtual void Slot16(int a, int b);                  // 0x5b4070
+    virtual void PopulateTeamDropdownForPlayer(HWND a, int b);                  // 0x5b4070
     virtual bool Virtual_17(int a, DynamicVectorClass<int> b);  // 0x59f1c0 (vslots1: was Slot17)
-    virtual bool Slot18(int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1);   // 0x59f1a0
-    virtual bool Slot19(int map, int time, MPlayerScoreType * scores);   // 0x59f1e0
-    virtual bool Slot20();                              // 0x5b3e80
-    virtual bool Slot21();                              // 0x5b3e90
-    virtual bool Slot22();                              // 0x59f1f0
-    virtual int Slot23();                               // 0x5b3f60
-    virtual int Slot24();                               // 0x5b3f70
+    virtual bool vt_entry_48(int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1);   // 0x59f1a0
+    virtual bool vt_entry_4C(unsigned map, unsigned time, MPlayerScoreType * scores);   // 0x59f1e0
+    virtual bool vt_entry_50();                              // 0x5b3e80
+    virtual bool vt_entry_54();                              // 0x5b3e90
+    virtual bool vt_entry_58();                              // 0x59f1f0
+    virtual int RandomHumanCountryIndex();                               // 0x5b3f60
+    virtual int RandomAICountryIndex();                               // 0x5b3f70
     virtual void Slot25(int type, char * text);         // 0x59f200
-    virtual bool Slot26();                              // 0x5b42c0
+    virtual bool UnfixAlliances();                              // 0x5b42c0
     virtual bool Slot27(bool flag);                     // 0x5b44f0
-    virtual bool Slot28();                              // 0x5b4cb0
-    virtual bool Reveal_Map();                          // 0x5b4d00 returns true
-    virtual void Slot30();                              // 0x59f210
-    virtual void Slot31();                              // 0x59f220
+    virtual bool vt_entry_70();                              // 0x5b4cb0
+    virtual bool OnGameStart();                          // 0x5b4d00 returns true
+    virtual void vt_entry_78();                              // 0x59f210
+    virtual void vt_entry_7C();                              // 0x59f220
     virtual int Slot32();                               // 0x59f230
-    virtual void Slot33();                              // 0x59f240
-    virtual void Slot34(bool won);                      // 0x59f250
+    virtual void vt_entry_84();                              // 0x59f240
+    virtual void vt_entry_88(bool won);                      // 0x59f250
     virtual void Slot35(bool flag);                     // 0x59f260
     virtual bool Slot36();                              // 0x59f270
     virtual void vt_entry_94();                         // 0x59f280; MPCooperative overrides it (0x5a23c0) (vslots1: was Slot37)
-    virtual void Slot38();                              // 0x59f290
+    virtual void vt_entry_98();                              // 0x59f290
     virtual bool Slot39(DynamicVectorClass<struct MPlayerScoreType *> scores, int * result);   // 0x59f2a0
     virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);   // 0x5b41c0 (vslots1: was Slot40)
     virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);   // 0x5b43c0
-    virtual bool Create_Base(HouseClass * house, int & cost);     // 0x5b4820 (vslots1: was Slot42)
-    virtual bool Create_Units(HouseClass * house, int & budget);  // 0x5b48f0 (vslots1: was Slot43)
+    virtual bool SpawnBaseUnits(HouseClass * house, unsigned cost);     // 0x5b4820 (vslots1: was Slot42)
+    virtual bool GenerateStartingUnits(HouseClass * house, int & budget);  // 0x5b48f0 (vslots1: was Slot43)
 
     bool Field04;                                       // +0x04
     char Teams[0x18];                                   // +0x08 DynamicVectorClass<MultiplayerTeam *>
@@ -804,36 +804,36 @@ public:
     virtual ~MPCooperative();
     virtual bool Slot01() { return true; }
     virtual bool Slot02() { return true; }
-    virtual bool Init();
-    virtual bool Slot05(int value);
+    virtual bool AssignTeams();
+    virtual bool CheckStartConditions(WideWstring * message);
     virtual bool Slot06();
-    virtual bool Is_Valid_House(int house);
-    virtual void Slot08();
+    virtual bool IsCountryAllowed(int house);
+    virtual void vt_entry_20();
     virtual void Request_Refresh();
-    virtual int Slot10();
+    virtual int DefaultCountry();
     virtual bool Slot11();
-    virtual int Slot13();
-    virtual void Slot16(int a, int b);
-    virtual bool Slot18(int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1);
-    virtual bool Slot19(int map, int time, MPlayerScoreType * scores);
-    virtual bool Slot20();
-    virtual bool Slot21();
-    virtual bool Slot22();
+    virtual int FirstValidMapIndex();
+    virtual void PopulateTeamDropdownForPlayer(HWND a, int b);
+    virtual bool vt_entry_48(int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1);
+    virtual bool vt_entry_4C(unsigned map, unsigned time, MPlayerScoreType * scores);
+    virtual bool vt_entry_50();
+    virtual bool vt_entry_54();
+    virtual bool vt_entry_58();
     virtual void Slot25(int type, char * text);
-    virtual bool Slot26();
+    virtual bool UnfixAlliances();
     virtual bool Slot27(bool flag);
-    virtual bool Slot28();
-    virtual int Slot23();
-    virtual int Slot24();
-    virtual void Slot33();
-    virtual void Slot34(bool won);
+    virtual bool vt_entry_70();
+    virtual int RandomHumanCountryIndex();
+    virtual int RandomAICountryIndex();
+    virtual void vt_entry_84();
+    virtual void vt_entry_88(bool won);
     virtual void Fill_Scenario_List(HWND list, DynamicVectorClass<MultiMission *> & scenarios, int unused);
-    virtual void Slot30();
-    virtual void Slot31();
+    virtual void vt_entry_78();
+    virtual void vt_entry_7C();
     virtual bool Slot36();
     virtual void Slot35(bool flag);
-    virtual void Slot38();
-    virtual bool Reveal_Map();
+    virtual void vt_entry_98();
+    virtual bool OnGameStart();
     virtual int Slot32();
     virtual bool Slot39(DynamicVectorClass<struct MPlayerScoreType *> scores, int * result);
     virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);
@@ -938,7 +938,7 @@ MPCooperative::~MPCooperative()
     Field04 = false;
 }
 
-bool MPCooperative::Is_Valid_House(int house)
+bool MPCooperative::IsCountryAllowed(int house)
 {
     if (CampaignList == NULL) {
         return true;
@@ -961,7 +961,7 @@ bool MPCooperative::Is_Valid_House(int house)
     return valid;
 }
 
-bool MPCooperative::Init()
+bool MPCooperative::AssignTeams()
 {
     for (int index = Campaigns.Count() - 1; index >= 0; index--) {
         delete Campaigns[index];
@@ -1007,7 +1007,7 @@ int MPCooperative::Find_Scenario()
 }
 
 #line 300 "C:\\RA2\\MPCoop.cpp"
-void MPCooperative::Slot08()
+void MPCooperative::vt_entry_20()
 {
     int description;
     if (CampaignList == NULL) {
@@ -1090,7 +1090,7 @@ void MPCooperative::Request_Refresh()
     NeedsRefresh = true;
 }
 
-int MPCooperative::Slot13()
+int MPCooperative::FirstValidMapIndex()
 {
     int count = 0;
     char * name = NULL;
@@ -1110,17 +1110,17 @@ int MPCooperative::Slot13()
                 return index;
             }
         }
-        Init();
+        AssignTeams();
     }
     return -1;
 }
 
-bool MPCooperative::Slot05(int value)
+bool MPCooperative::CheckStartConditions(WideWstring * message)
 {
     if (Session.Players.Count() == 2 && Current) {
         Current->Set_Players(Session.Players[0]->Name, Session.Players[1]->Name);
     }
-    return MultiplayerGameMode::Slot05(value);
+    return MultiplayerGameMode::CheckStartConditions(message);
 }
 
 bool MPCooperative::Slot06()
@@ -1160,14 +1160,14 @@ bool MPCooperative::Slot06()
     }
     Refresh_Player_Sides(GameoptWindow());
     for (int player = 0; player < Session.Players.Count(); player++) {
-        if (!Is_Valid_House(Session.Players[player]->Get_Country())) {
+        if (!IsCountryAllowed(Session.Players[player]->Get_Country())) {
             Session.Players[player]->Set_Country(sides > 1 ? -2 : Coop_House_From_Name(campaign->Players[0]));
         }
     }
     return true;
 }
 
-int MPCooperative::Slot10()
+int MPCooperative::DefaultCountry()
 {
     CoopCampaignType * campaign;
     CampaignList->Get_Campaign(CampaignIndex, &campaign);
@@ -1184,7 +1184,7 @@ int MPCooperative::Slot10()
     return Coop_House_From_Name(campaign->Players[0]);
 }
 
-bool MPCooperative::Slot18(int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1)
+bool MPCooperative::vt_entry_48(int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1)
 {
     if (Current == NULL) {
         { bool (MPCooperative::* start)() = &MPCooperative::New_Campaign; (this->*start)(); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
@@ -1203,7 +1203,7 @@ bool MPCooperative::Slot18(int campaign, DynamicVectorClass<int> picks, char con
     return false;
 }
 
-bool MPCooperative::Slot19(int map, int time, MPlayerScoreType * scores)
+bool MPCooperative::vt_entry_4C(unsigned map, unsigned time, MPlayerScoreType * scores)
 {
     if (Current == NULL) {
         return false;
@@ -1292,7 +1292,7 @@ void MPCooperative::Refresh_Player_Sides(HWND dialog)
     }
 }
 
-bool MPCooperative::Slot20()
+bool MPCooperative::vt_entry_50()
 {
     if (Current == NULL) {
         return false;
@@ -1321,7 +1321,7 @@ void Init_Coop_Player_Colors()
 }
 
 // 0x1a0690: sends the AI houses and colours of every campaign mission.
-bool MPCooperative::Slot21()
+bool MPCooperative::vt_entry_54()
 {
     CoopCampaignType * campaign;
     char buffer[400];
@@ -1340,10 +1340,10 @@ bool MPCooperative::Slot21()
         Init_Coop_Player_Colors();
         for (slot = 0; slot < 8; slot++) {
             if (slot < players) {
-                Lists1[slot].Add(Slot23());
+                Lists1[slot].Add(RandomHumanCountryIndex());
                 Lists2[slot].Add(PlayerColors[slot]);
             } else {
-                Lists1[slot].Add(Slot24());
+                Lists1[slot].Add(RandomAICountryIndex());
                 int color;
                 bool used;
                 do {
@@ -1372,7 +1372,7 @@ bool MPCooperative::Slot21()
     return true;
 }
 
-// 0x1a09d0: receives the AI houses and colours sent by Slot21.
+// 0x1a09d0: receives the AI houses and colours sent by vt_entry_54.
 void MPCooperative::Slot25(int type, char * text)
 {
     if (type == 1) {
@@ -1405,7 +1405,7 @@ void MPCooperative::Slot25(int type, char * text)
 }
 
 #line 770
-bool MPCooperative::Slot26()
+bool MPCooperative::UnfixAlliances()
 {
     HWND dialog = GameoptWindow();
     if (dialog && Current) {
@@ -1424,9 +1424,9 @@ bool MPCooperative::Slot26()
     return true;
 }
 
-void MPCooperative::Slot16(int a, int b)
+void MPCooperative::PopulateTeamDropdownForPlayer(HWND a, int b)
 {
-    MultiplayerGameMode::Slot16(a, b);
+    MultiplayerGameMode::PopulateTeamDropdownForPlayer(a, b);
 }
 
 inline double Distance(double x, double y)
@@ -1507,7 +1507,7 @@ bool MPCooperative::Slot27(bool flag)
     return true;
 }
 
-bool MPCooperative::Slot22()
+bool MPCooperative::vt_entry_58()
 {
     int ai = RandomMapWaypointCount(Session.ScenarioIdx) - 2;
     DebugString("@@@@ Adding %d AI players\n", ai);
@@ -1548,7 +1548,7 @@ bool MPCooperative::Slot22()
 }
 
 // 0x1a10f0: makes all human houses allies of each other.
-bool MPCooperative::Slot28()
+bool MPCooperative::vt_entry_70()
 {
     DebugString("@@@@ Making Alliances\n");
     for (int index = 0; index < Houses.Count(); index++) {
@@ -1572,7 +1572,7 @@ bool MPCooperative::Slot28()
 }
 
 // 0x1a1260: a random house among the campaign's player sides.
-int MPCooperative::Slot23()
+int MPCooperative::RandomHumanCountryIndex()
 {
     int count = HouseTypes.Count();
     bool found = false;
@@ -1594,7 +1594,7 @@ int MPCooperative::Slot23()
 }
 
 // 0x1a1310: a random house among the campaign's AI sides.
-int MPCooperative::Slot24()
+int MPCooperative::RandomAICountryIndex()
 {
     int count = HouseTypes.Count();
     bool found = false;
@@ -1615,9 +1615,9 @@ int MPCooperative::Slot24()
     return house;
 }
 
-bool MPCooperative::Reveal_Map()
+bool MPCooperative::OnGameStart()
 {
-    return MultiplayerGameMode::Reveal_Map();
+    return MultiplayerGameMode::OnGameStart();
 }
 
 bool MPCooperative::Slot11()
@@ -1627,7 +1627,7 @@ bool MPCooperative::Slot11()
 
 // 0x1a13e0: end of a campaign mission: saves the campaign and remembers the game settings.
 #line 1040
-void MPCooperative::Slot34(bool won)
+void MPCooperative::vt_entry_88(bool won)
 {
     bool alive = false;
     for (int index = 0; index < Houses.Count(); index++) {
@@ -1789,7 +1789,7 @@ void MPCooperative::Fill_Scenario_List(HWND list, DynamicVectorClass<MultiMissio
     SendMessageA(list, LB_SETCURSEL, 0, 0);
 }
 
-// Not inlined into Slot18 in the original although VC6 would auto-inline it here; Slot18's STEERING
+// Not inlined into vt_entry_48 in the original although VC6 would auto-inline it here; vt_entry_48's STEERING
 // member-pointer local reproduces that decision (cause unknown, see the claims file).
 // level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 bool MPCooperative::New_Campaign()
@@ -1805,7 +1805,7 @@ bool MPCooperative::New_Campaign()
 }
 // level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
-void MPCooperative::Slot33()
+void MPCooperative::vt_entry_84()
 {
     HWND dialog = GameoptWindow();
     if (dialog) {
@@ -1822,7 +1822,7 @@ void MPCooperative::Slot33()
 }
 
 // 0x1a1ca0
-void MPCooperative::Slot30()
+void MPCooperative::vt_entry_78()
 {
     if (WS_Top_Window_ID() == 0x6b) {
         if (SaveListed) {
@@ -1879,7 +1879,7 @@ void MPCooperative::Slot30()
 
 // 0x1a1e30: offers a saved campaign game in the scenario list.
 #line 1440
-void MPCooperative::Slot31()
+void MPCooperative::vt_entry_7C()
 {
     if (Current == NULL) {
         Current = new CoopCampaignClass;
@@ -1891,7 +1891,7 @@ void MPCooperative::Slot31()
     if (Session.Players.Count() == 2) {
         Current->Set_Players(Session.Players[0]->Name, Session.Players[1]->Name);
     }
-    Slot20();
+    vt_entry_50();
     if (!Current->Is_Saved()) {
         return;
     }
@@ -2031,7 +2031,7 @@ void MPCooperative::Slot35(bool flag)
 }
 
 // 0x1a2c50: rebuilds the session player list from the saved player names.
-void MPCooperative::Slot38()
+void MPCooperative::vt_entry_98()
 {
     Clear_Vector(&Session.Players);
     Session.NumPlayers = 0;

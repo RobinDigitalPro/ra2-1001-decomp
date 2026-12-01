@@ -124,57 +124,57 @@ MPCooperative::MPCooperative(WideWstring const & title, WideWstring const & tool
 /// <summary>
 /// Tells whether the campaign lets a player pick a house: the houses the campaign lists are the allowed ones, and the random and observer choices are when it lists more than one.
 /// </summary>
-bool MPCooperative::IsCountryAllowed(int country) // RA2: 0x005A2CD0
-{
-	if (Campaigns == NULL) { // RA2: as above
-		return(true); // RA2: as above
-	}
-	CoopCampEntry * record; // RA2: as above
-	Campaigns->Get_Record(CampaignIndex, &record); // RA2: as above
-	if (record == NULL) { // RA2: as above
-		return(true); // RA2: as above
-	}
-	bool found = false; // RA2: as above
-	if (country == -2) { // RA2: as above
-		if (record->Players.Count() > 1) { // RA2: as above
-			return(true); // RA2: as above
-		}
-	} else if (country == -3) { // RA2: as above
-		return(true); // RA2: as above
-	}
-	for (int i = 0; i < record->Players.Count(); i++) { // RA2: as above
-		if (Find_Country_Index(record->Players[i]) == country) { // RA2: as above
-			found = true; // RA2: as above
-			break; // RA2: as above
-		}
-	}
-	return(found); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::IsCountryAllowed removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Reads the campaign objects again: one for every campaign of CoopCamp.ini.
 /// </summary>
-bool MPCooperative::AssignTeams(void) // RA2: 0x005A2D70
-{
-	for (int j = CampaignStates.Count() - 1; j >= 0; j--) { // RA2: as above
-		CoopCampaignClass * state = CampaignStates[j]; // RA2: as above
-		if (state) { // RA2: as above
-			delete state; // RA2: as above
-		}
-	}
-	DynamicVectorClass<CoopCampaignClass *> * states = &CampaignStates; // RA2: as in the constructor
-	int max = states->Length(); // RA2: as above
-	states->Clear(); // RA2: as above
-	states->Resize(max, NULL); // RA2: as above
-	int count; // RA2: as above
-	Campaigns->Get_Count(&count); // RA2: as above
-	for (int i = 0; i < count; i++) { // RA2: as above
-		CoopCampaignClass * state = new CoopCampaignClass; // RA2: as above
-		state->Load_Campaign(i); // RA2: as above
-		states->Add(state); // RA2: as above
-	}
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::AssignTeams removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Finds the campaign whose first map is the selected scenario.
@@ -202,85 +202,85 @@ int MPCooperative::Find_Campaign_Index(void) // RA2: 0x005A2E50
 /// <summary>
 /// Called when the lobby opens: tells the host there is no observer (O8), keeps or makes the campaign object and selects its campaign and first map.
 /// </summary>
-void MPCooperative::vt_entry_20(void) // RA2: 0x005A2EF0
-{
-	if (Campaigns == NULL) { // RA2: as above
-		return; // RA2: as above
-	}
-	LobbyObserverSlot = -1; // RA2: as above
-	DebugString("Sending observer slot of 8"); // RA2: as above
-	Send_Host_Option("O8"); // RA2: as above
-	if (WS_Find_Dialog(0xC2) != NULL || WS_Find_Dialog(0xBC) != NULL) { // RA2: as above
-		if (Campaign != NULL) { // RA2: as above
-			int type; // RA2: as above
-			Campaign->Get_Campaign_Type(&type); // RA2: as above
-			if ((Find_Campaign_Index() != type && WS_Top_Window_ID() == 0x6B) || WS_Top_Window_ID() != 0x6B) { // RA2: as above
-				delete Campaign; // RA2: as above
-				Campaign = NULL; // RA2: as above
-			}
-		}
-		if (Campaign != NULL) { // RA2: as above
-			if (Session.Players.Count() == 2) { // RA2: as above
-				Campaign->Set_Names(Session.Players[0]->Name, Session.Players[1]->Name); // RA2: as above
-			} else { // RA2: as above
-				Campaign->Set_Names(L"", L""); // RA2: as above
-			}
-		}
-	}
-	if (Campaign == NULL) { // RA2: as above
-		Campaign = new CoopCampaignClass; // RA2: as above
-		if (Campaign == NULL) { // RA2: as above
-			return; // RA2: as above
-		}
-		Campaign->Load_Campaign(0); // RA2: as above
-		int index = Find_Campaign_Index(); // RA2: as above
-		if (index < 0) { // RA2: as above
-			CampaignIndex = 0; // RA2: as above
-			char * name = NULL; // RA2: as above
-			Campaign->Get_Map_Name(&name, 0); // RA2: as above
-			int i; // RA2: as above
-			for (i = 0; i < Session.Scenarios.Count(); i++) { // RA2: as above
-				if (strnicmp(Session.Scenarios[i]->Get_Filename(), name, strlen(name)) == 0) { // RA2: as above
-					Session.Options.ScenarioIndex = i; // RA2: as above
-					Set_Scenario_Info_From_Index(i); // RA2: as above
-					break; // RA2: as above
-				}
-			}
-			if (i == Session.Scenarios.Count()) { // RA2: as above
-				Session.Options.ScenarioIndex = 0; // RA2: as above
-				Set_Scenario_Info_From_Index(0); // RA2: as above
-			}
-		} else { // RA2: as above
-			CampaignIndex = index; // RA2: as above
-			CoopCampEntry * record; // RA2: as above
-			Campaigns->Get_Record(index, &record); // RA2: as above
-			char * name = NULL; // RA2: as above
-			Campaign->Get_Map_Name(&name, 0); // RA2: as above
-			DebugString("@@@ Looking for %s", Session.Scenarios[Session.Options.ScenarioIndex]->Get_Filename()); // RA2: as above
-			if (strnicmp(Session.Scenarios[Session.Options.ScenarioIndex]->Get_Filename(), name, strlen(name)) != 0) { // RA2: as above
-				int other = (index == 0); // RA2: as above
-				do { // RA2: as above
-					Campaign->Load_Campaign(other); // RA2: as above
-					Campaign->Load_Campaign(index); // RA2: as above
-					Campaign->Get_Map_Name(&name, 0); // RA2: as above
-				} while (strnicmp(Session.Scenarios[Session.Options.ScenarioIndex]->Get_Filename(), name, strlen(name)) != 0); // RA2: as above
-			}
-		}
-	}
-	PlayersChanged = true; // RA2: as above
-	int type; // RA2: as above
-	HWND dialog = GameoptWindow(); // RA2: as above
-	if (dialog != NULL) { // RA2: as above
-		Refresh_Player_Sides(dialog); // RA2: as above
-		HWND item = GetDlgItem(dialog, IDC_CAMPAIGN_DESCRIPTION); // RA2: as above
-		if (item != NULL && Campaign != NULL && Campaign->Get_Campaign_Type(&type)) { // RA2: as above
-			char label[64]; // RA2: as above
-			sprintf(label, "NAME:COOPDESC%d", type + 1); // RA2: as above
-			SendMessageA(item, ST_SETTEXT, 0, (LPARAM)StringTable::LoadString(label, NULL, "C:\\RA2\\MPCoop.cpp", 0x157)); // RA2: as above
-			ShowWindow(item, SW_SHOW); // RA2: as above
-		}
-	}
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_20 removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Marks the lobby's player section as changed.
@@ -293,40 +293,40 @@ void MPCooperative::vt_entry_24(void) // RA2: 0x005A31F0
 /// <summary>
 /// Makes the campaign object for the first campaign and returns the index of the scenario that is its first map.
 /// </summary>
-int MPCooperative::FirstValidMapIndex(void) // RA2: 0x005A3200
-{
-	int count = 0; // RA2: as above
-	char * name = NULL; // RA2: as above
-	if (Campaigns == NULL) { // RA2: as above
-		Campaigns = new CoopCampListClass; // RA2: as above
-	}
-	Campaigns->Get_Count(&count); // RA2: as above
-	if (count != 0) { // RA2: as above
-		if (Campaign == NULL) { // RA2: as above
-			Campaign = new CoopCampaignClass; // RA2: as above
-		}
-		Campaign->Load_Campaign(0); // RA2: as above
-		Campaign->Get_Map_Name(&name, 0); // RA2: as above
-		for (int i = 0; i < Session.Scenarios.Count(); i++) { // RA2: as above
-			if (strnicmp(Session.Scenarios[i]->Get_Filename(), name, strlen(name)) == 0) { // RA2: as above
-				return(i); // RA2: as above
-			}
-		}
-		AssignTeams(); // RA2: as above
-	}
-	return(-1); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::FirstValidMapIndex removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Gives the campaign the names of the two players, then lets the base class check.
 /// </summary>
-bool MPCooperative::CheckStartConditions(WideWstring * message) // RA2: 0x005A32E0
-{
-	if (Session.Players.Count() == 2 && Campaign != NULL) { // RA2: as above
-		Campaign->Set_Names(Session.Players[0]->Name, Session.Players[1]->Name); // RA2: as above
-	}
-	return(MultiplayerGameMode::CheckStartConditions(message)); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::CheckStartConditions removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
 
 /// <summary>
 /// Picks the campaign (or the saved one) the host selected and gives it the players; a player whose house the campaign does not allow gets a random or the only allowed one.
@@ -383,59 +383,59 @@ bool MPCooperative::AssignTeamsAtStart(void) // RA2: 0x005A3320
 /// <summary>
 /// The house a player starts with: the only one the campaign lists, else random.
 /// </summary>
-int MPCooperative::DefaultCountry(void) // RA2: 0x005A34B0
-{
-	CoopCampEntry * record; // RA2: as above
-	Campaigns->Get_Record(CampaignIndex, &record); // RA2: as above
-	if (record == NULL) { // RA2: as above
-		return(-2); // RA2: as above
-	}
-	if (record->Players.Count() == 0) { // RA2: as above
-		return(-2); // RA2: as above
-	}
-	if (record->Players.Count() > 1) { // RA2: as above
-		return(-2); // RA2: as above
-	}
-	return(Find_Country_Index(record->Players[0])); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::DefaultCountry removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Takes the campaign settings the host sent: the campaign, the choices of houses and colors, and the names of the players.
 /// </summary>
-bool MPCooperative::vt_entry_48(int index, DynamicVectorClass<int> picks, char const * map, char const * name) // RA2: 0x005A3500
-{
-	if (Campaign == NULL) { // RA2: as above
-		Recreate_Campaign(); // RA2: as above
-		PlayersChanged = true; // RA2: as above
-	}
-	if (Campaign != NULL && Campaigns != NULL) { // RA2: as above
-		int type; // RA2: as above
-		Campaign->Get_Campaign_Type(&type); // RA2: as above
-		if (type != index) { // RA2: as above
-			PlayersChanged = true; // RA2: as above
-		}
-		Campaign->Set_Campaign_Info(*Campaigns, index, picks, map, name); // RA2: as above
-		CampaignIndex = index; // RA2: as above
-		return(true); // RA2: as above
-	}
-	return(false); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_48 removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Adds the scores of the two players to the campaign's.
 /// </summary>
-bool MPCooperative::vt_entry_4C(unsigned index, unsigned time, MPlayerScoreType * scores) // RA2: 0x005A35D0
-{
-	if (Campaign == NULL) { // RA2: as above
-		return(false); // RA2: as above
-	}
-	HWND lobby = GameoptWindow(); // RA2: as above
-	if (lobby != NULL && PlayersChanged) { // RA2: as above
-		Refresh_Player_Sides(lobby); // RA2: as above
-		PlayersChanged = false; // RA2: as above
-	}
-	return(Campaign->Add_Score(index, time, scores[0], scores[1])); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_4C removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Fills a side combo box with the houses the campaign lets the players pick (and the random choice when there is more than one).
@@ -517,19 +517,19 @@ void MPCooperative::Fill_House_Combo(HWND dialog, int id) // RA2: 0x005A3650
 /// <summary>
 /// Sends the campaign's options to the other player: the selected campaign is taken from the campaign object and the player section is filled again when it changed.
 /// </summary>
-bool MPCooperative::vt_entry_50(void) // RA2: 0x005A38D0
-{
-	if (Campaign == NULL) { // RA2: as above
-		return(false); // RA2: as above
-	}
-	Campaign->Get_Campaign_Type(&CampaignIndex); // RA2: as above
-	HWND lobby = GameoptWindow(); // RA2: as above
-	if (lobby != NULL && PlayersChanged) { // RA2: as above
-		Refresh_Player_Sides(lobby); // RA2: as above
-		PlayersChanged = false; // RA2: as above
-	}
-	return(Campaign->Send_Campaign_Options(*Campaigns)); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_50 removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Sets the colors of the eight slots to random (-2) and then the colors the players of the session chose.
@@ -550,56 +550,56 @@ inline void MPCooperative::Fill_Player_Colors(void) // RA2: 0x005A3920; the exec
 /// <summary>
 /// Chooses the houses and colors of the players and of the computer players for every map of the campaign and sends them to the other player as the game option C1.
 /// </summary>
-bool MPCooperative::vt_entry_54(void) // RA2: 0x005A3960
-{
-	CoopCampEntry * record; // RA2: as above
-	Campaigns->Get_Record(CampaignIndex, &record); // RA2: as above
-	char message[400]; // RA2: as above
-	sprintf(message, "C1,%d", record->MapCount); // RA2: as above
-	for (int list = 0; list < 8; list++) { // RA2: as above
-		int length = HouseChoices[list].Length(); // RA2: as above
-		HouseChoices[list].Clear(); // RA2: as above
-		HouseChoices[list].Resize(length); // RA2: as above
-		length = ColorChoices[list].Length(); // RA2: as above
-		ColorChoices[list].Clear(); // RA2: as above
-		ColorChoices[list].Resize(length); // RA2: as above
-	}
-	int players = Session.Players.Count(); // RA2: as above
-	for (int map = 0; map < record->MapCount; map++) { // RA2: as above
-		Fill_Player_Colors(); // RA2: as above
-		for (int slot = 0; slot < 8; slot++) { // RA2: as above
-			if (slot < players) { // RA2: as above
-				HouseChoices[slot].Add(RandomHumanCountryIndex()); // RA2: as above
-				ColorChoices[slot].Add(PlayerColors[slot]); // RA2: as above
-			} else { // RA2: as above
-				HouseChoices[slot].Add(RandomAICountryIndex()); // RA2: as above
-				int color; // RA2: as above
-				bool taken; // RA2: as above
-				do { // RA2: as above
-					color = Scen->RandomNumber(0, 7); // RA2: as above
-					taken = false; // RA2: as above
-					if (color != -2) { // RA2: as above
-						for (int i = 0; i < 8; i++) { // RA2: as above
-							if (PlayerColors[i] == color) { // RA2: as above
-								taken = true; // RA2: as above
-								break; // RA2: as above
-							}
-						}
-					}
-				} while (taken); // RA2: as above
-				PlayerColors[slot] = color; // RA2: as above
-				ColorChoices[slot].Add(color); // RA2: as above
-			}
-			char text[16]; // RA2: as above
-			sprintf(text, ",%d,%d", HouseChoices[slot][map], ColorChoices[slot][map]); // RA2: as above
-			strcat(message, text); // RA2: as above
-		}
-	}
-	DebugString("@@@@ Sending campaign game AI settings: %s\n", message); // RA2: as above
-	Send_Host_Option(message); // RA2: as above
-	DebugString("@@@@ Sent\n"); // RA2: as above
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_54 removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Takes the game option C1 the host sent: the number of maps and the house and color of every slot for each of them.
@@ -641,31 +641,31 @@ void MPCooperative::vt_entry_64(unsigned kind, char * text) // RA2: 0x005A3CA0
 /// <summary>
 /// Shows the description of the selected campaign in the lobby.
 /// </summary>
-bool MPCooperative::UnfixAlliances(void) // RA2: 0x005A3EE0
-{
-	HWND dialog = GameoptWindow(); // RA2: as above
-	if (dialog != NULL && Campaign != NULL) { // RA2: as above
-		int type; // RA2: as above
-		if (Campaign->Get_Campaign_Type(&type)) { // RA2: as above
-			char label[64]; // RA2: as above
-			sprintf(label, "NAME:COOPDESC%d", type + 1); // RA2: as above
-			HWND item = GetDlgItem(dialog, IDC_CAMPAIGN_DESCRIPTION); // RA2: as above
-			if (item != NULL) { // RA2: as above
-				SendMessageA(item, ST_SETTEXT, 0, (LPARAM)StringTable::LoadString(label, NULL, "C:\\RA2\\MPCoop.cpp", 0x31E)); // RA2: as above
-				ShowWindow(item, SW_SHOW); // RA2: as above
-			}
-		}
-	}
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::UnfixAlliances removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// The teams of the dropdown are the base class's.
 /// </summary>
-void MPCooperative::PopulateTeamDropdownForPlayer(HWND hwnd, int index) // RA2: 0x005A3F70
-{
-	MultiplayerGameMode::PopulateTeamDropdownForPlayer(hwnd, index); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::PopulateTeamDropdownForPlayer removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
 
 /// <summary>
 /// Picks the starting cell of a house and marks it taken: the first house gets a random cell, the second the free cell nearest to the first, and every other the free cell farthest from the taken ones.
@@ -758,130 +758,130 @@ bool MPCooperative::StartingPositionsToHouseBaseCells(char unused) // RA2: 0x005
 /// <summary>
 /// Sets up the computer players of the selected map: all the slots from the third on that the map has players for, with the difficulty the campaign names.
 /// </summary>
-bool MPCooperative::vt_entry_58(void) // RA2: 0x005A4250
-{
-	int players = RandomMapWaypointCount(Session.Options.ScenarioIndex) - 2; // RA2: as above
-	DebugString("@@@@ Adding %d AI players\n", players); // RA2: as above
-	if (players <= 0) { // RA2: as above
-		return(false); // RA2: as above
-	}
-	int added = 0; // RA2: as above
-	Session.Options.AIPlayers = players; // RA2: as above
-	CoopCampEntry * record; // RA2: as above
-	Campaigns->Get_Record(CampaignIndex, &record); // RA2: as above
-	if (record == NULL) { // RA2: as above
-		return(false); // RA2: as above
-	}
-	if (record->Enemies.Count() == 0) { // RA2: as above
-		return(false); // RA2: as above
-	}
-	for (int slot = 2; slot < 8; slot++) { // RA2: as above
-		if (added < players) { // RA2: as above
-			DebugString("@@@@ Setting slot %d for AI\n", slot); // RA2: as above
-			char * name = record->AIName; // RA2: as above
-			if (strcmp(name, "Normal") == 0) { // RA2: as above
-				Session.Options.AISlots.Difficulties[slot] = 1; // RA2: as above
-			} else if (strcmp(name, "Hard") == 0) { // RA2: as above
-				Session.Options.AISlots.Difficulties[slot] = 0; // RA2: as above
-			} else { // RA2: as above
-				Session.Options.AISlots.Difficulties[slot] = 2; // RA2: as above
-			}
-			DebugString("@@@@     AI difficulty: %d\n", Session.Options.AISlots.Difficulties[slot]); // RA2: as above
-			Session.Options.AISlots.Countries[slot] = -2; // RA2: as above
-			Session.Options.AISlots.Colors[slot] = -2; // RA2: as above
-			added++; // RA2: as above
-		} else { // RA2: as above
-			Session.Options.AISlots.Difficulties[slot] = -1; // RA2: as above
-			Session.Options.AISlots.Countries[slot] = -1; // RA2: as above
-			Session.Options.AISlots.Colors[slot] = -1; // RA2: as above
-		}
-	}
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_58 removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Makes allies of all the human houses.
 /// </summary>
-bool MPCooperative::vt_entry_70(void) // RA2: 0x005A43C0
-{
-	DebugString("@@@@ Making Alliances\n"); // RA2: as above
-	for (int i = 0; i < Houses.Count(); i++) { // RA2: as above
-		HouseClass * first = Houses[i]; // RA2: as above
-		DebugString("@@@@     House1 = %s\n", Wide_To_Narrow(first->UIName)); // RA2: as above
-		if (!first->Class->IsMultiplayPassive && first->IsHuman) { // RA2: as above
-			for (int j = i + 1; j < Houses.Count(); j++) { // RA2: as above
-				HouseClass * second = Houses[j]; // RA2: as above
-				DebugString("@@@@         House2 = %s\n", Wide_To_Narrow(second->UIName)); // RA2: as above
-				if (!second->Class->IsMultiplayPassive && second->IsHuman) { // RA2: as above
-					char * second_name = Wide_To_Narrow(second->UIName); // RA2: as above
-					char * first_name = Wide_To_Narrow(first->UIName); // RA2: as above
-					DebugString("@@@@ Making Allies of %s(%d/%d/%d) and %s(%d/%d/%d)\n", // RA2: as above
-						first_name, first->Class->House, first->Class->Side, first->Class->Scheme, // RA2: as above
-						second_name, second->Class->House, second->Class->Side, second->Class->Scheme); // RA2: as above
-					first->Make_Ally(second, false); // RA2: as above
-					second->Make_Ally(first, false); // RA2: as above
-				}
-			}
-		}
-	}
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_70 removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Picks a random house of the ones the campaign lists for the players.
 /// </summary>
-int MPCooperative::RandomHumanCountryIndex(void) // RA2: 0x005A4540
-{
-	int count = HouseTypes.Count(); // RA2: as above
-	bool found = false; // RA2: as above
-	int campaign = 0; // RA2: as above
-	Campaign->Get_Campaign_Type(&campaign); // RA2: as above
-	CoopCampEntry * record; // RA2: as above
-	Campaigns->Get_Record(campaign, &record); // RA2: as above
-	int house; // RA2: as above
-	do { // RA2: as above
-		house = Scen->RandomNumber(0, count - 1); // RA2: as above
-		for (int i = 0; i < record->Players.Count(); i++) { // RA2: as above
-			if (house == Find_Country_Index(record->Players[i])) { // RA2: as above
-				found = true; // RA2: as above
-			}
-		}
-	} while (!found); // RA2: as above
-	DebugString("@@@@ Choosing a random player house: %d(%s)\n", house, Wide_To_Narrow(HouseTypes[house]->UIName)); // RA2: as above
-	return(house); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::RandomHumanCountryIndex removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Picks a random house of the ones the campaign lists for the computer players.
 /// </summary>
-int MPCooperative::RandomAICountryIndex(void) // RA2: 0x005A45F0
-{
-	int count = HouseTypes.Count(); // RA2: as above
-	bool found = false; // RA2: as above
-	int campaign = 0; // RA2: as above
-	Campaign->Get_Campaign_Type(&campaign); // RA2: as above
-	CoopCampEntry * record; // RA2: as above
-	Campaigns->Get_Record(campaign, &record); // RA2: as above
-	int house; // RA2: as above
-	do { // RA2: as above
-		house = Scen->RandomNumber(0, count - 1); // RA2: as above
-		for (int i = 0; i < record->Enemies.Count(); i++) { // RA2: as above
-			if (house == Find_Country_Index(record->Enemies[i])) { // RA2: as above
-				found = true; // RA2: as above
-			}
-		}
-	} while (!found); // RA2: as above
-	DebugString("@@@@ Choosing a random AI house: %d(%s)\n", house, Wide_To_Narrow(HouseTypes[house]->UIName)); // RA2: as above
-	return(house); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::RandomAICountryIndex removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// The start of the game is the base class's.
 /// </summary>
-bool MPCooperative::OnGameStart(void) // RA2: 0x005A46A0
-{
-	return(MultiplayerGameMode::OnGameStart()); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::OnGameStart removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
 
 /// <summary>
 /// The mode never allows computer players (it sets up its own).
@@ -895,84 +895,84 @@ bool MPCooperative::IsAIAllowed(void) // RA2: 0x005A46B0
 /// Called when a map is over: when a human player is still alive the campaign goes on to its next map and is saved; the players and the settings of the lobby are kept so that the lobby can be made again.
 /// </summary>
 /// <param name="player_wins">Whether the local player won.</param>
-void MPCooperative::vt_entry_88(bool player_wins) // RA2: 0x005A46C0
-{
-	bool win = false; // RA2: as above
-	for (int i = 0; i < Houses.Count(); i++) { // RA2: as above
-		if (Houses[i] != NULL && Houses[i]->Is_Human_Player() && !Houses[i]->IsDefeated) { // RA2: as above
-			win = true; // RA2: as above
-		}
-	}
-	DebugString("@@@@ End-of-Game: PlayerWins:%d, win:%d\n", player_wins, win); // RA2: as above
-	if (win) { // RA2: as above
-		int scheme = GadgetClass::Get_Color_Scheme(); // RA2: as above
-		if (Campaign != NULL) { // RA2: as above
-			Campaign->Next_Map(); // RA2: as above
-			if (Campaign->Save_Campaign()) { // RA2: as above
-				Session.Messages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_SUCCESS", NULL, "C:\\RA2\\MPCoop.cpp", 0x42E), scheme, TextPrintType(0x16), (int)(Rule->MessageDelay * 900.0), false); // RA2: as above
-			} else { // RA2: as above
-				Session.Messages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_FAILED", NULL, "C:\\RA2\\MPCoop.cpp", 0x430), scheme, TextPrintType(0x16), (int)(Rule->MessageDelay * 900.0), false); // RA2: as above
-			}
-		}
-	}
-	wcscpy(HostName, Session.GameName); // RA2: as above
-	Scen->IsSkipScore = true; // RA2: as above
-	Scen->IsEndOfGame = false; // RA2: as above
-	Scen->IsNoMapSel = true; // RA2: as above
-	Scen->IsOneTimeOnly = false; // RA2: as above
-	Clear_Vector(&SavedPlayers); // RA2: as above
-	LocalPlayer = 0; // RA2: as above
-	for (int p = 0; p < Session.Players.Count(); p++) { // RA2: as above
-		NodeNameType * entry = new NodeNameType; // RA2: as above
-		wcscpy(entry->Name, Session.Players[p]->Name); // RA2: as above
-		entry->Slot.Clan = Session.Players[p]->Slot.Clan; // RA2: as above
-		entry->Slot.Country = Session.Players[p]->Slot.Country; // RA2: as above
-		entry->Slot.ColorIdx = Session.Players[p]->Slot.ColorIdx; // RA2: as above
-		entry->Slot.HouseIndex = Session.Players[p]->Slot.HouseIndex; // RA2: as above
-		strcpy(entry->Player.Serial, Session.Players[p]->Player.Serial); // RA2: as above
-		entry->Slot.InitialCountry = Session.Players[p]->Slot.InitialCountry; // RA2: as above
-		entry->Slot.InitialColor = Session.Players[p]->Slot.InitialColor; // RA2: as above
-		entry->Slot.SpectatorFlag = Session.Players[p]->Slot.SpectatorFlag; // RA2: as above
-		entry->Slot.Time = Session.Players[p]->Slot.Time; // RA2: as above
-		entry->Slot.Unknown77 = Session.Players[p]->Slot.Unknown77; // RA2: as above
-		entry->Slot.Clan = Session.Players[p]->Slot.Clan; // RA2: as above
-		entry->Address = Session.Players[p]->Address; // RA2: as above
-		SavedPlayers.Add(entry); // RA2: as above
-		if (Session.HostAddress == Session.Players[p]->Address) { // RA2: as above
-			LocalPlayer = p; // RA2: as above
-		}
-	}
-	// level-2 1.001: no Session.SlotAddresses to save (1.006: memcpy(Addresses, Session.SlotAddresses, ...))
-	// level-2 1.001: the WOL player states, port bases, ports and master player are not saved (1.006 fields, absent from the 1.001 layout)
-	SavedField74 = Session.House; // RA2: as above
-	Seed = ::Seed; // RA2: as above
-	TechLevel = BuildLevel; // RA2: as above
-	UnitCount = Session.Options.UnitCount; // RA2: as above
-	Credits = Session.Options.Credits; // RA2: as above
-	FogOfWar = Session.Options.FogOfWar; // RA2: as above
-	BridgeDestruction = Session.Options.BridgeDestruction; // RA2: as above
-	Goodies = Session.Options.Goodies; // RA2: as above
-	MCVRedeploy = Session.Options.MCVRedeploy; // RA2: as above
-	AlliesAllowed = Session.Options.AlliesAllowed; // RA2: as above
-	HarvTruce = Session.Options.HarvTruce; // RA2: as above
-	Bases = Session.Options.Bases; // RA2: as above
-	CTF = Session.Options.CTF; // RA2: as above
-	AIPlayers = Session.Options.AIPlayers; // RA2: as above
-	AIDifficulty = Session.Options.AIDifficulty; // RA2: as above
-	ShortGame = Session.Options.ShortGame; // RA2: as above
-	SWAllowed = Session.Options.SWAllowed; // RA2: as above
-	BuildOffAlly = Session.Options.BuildOffAlly; // RA2: as above
-	CrapEngineers = Session.Options.CrapEngineers; // RA2: as above
-	GameSpeed = Session.Options.GameSpeed; // RA2: as above
-	Session.MultiplayerObserver = false; // RA2: as above
-	Map.Set_Cursor_Shape(NULL); // RA2: as above
-	Map.PendingObjectPtr = 0; // RA2: nothing is being placed any more
-	Map.PendingObject = 0; // RA2: as above
-	Map.PendingHouse = HOUSE_NONE; // RA2: as above
-	for (int row = 0; row < 4; row++) { // RA2: as above
-		Session.Score[row].Kills[Session.CurGame] = -1; // RA2: the first four score records have no kills for the game that follows
-	}
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_88 removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Shows the lobby's list of campaigns and the campaign object of the two players. The map list holds one row for each campaign, and one for the saved campaign when there is one.
@@ -1080,128 +1080,128 @@ bool MPCooperative::Recreate_Campaign(void) // RA2: 0x005A4F20
 /// <summary>
 /// Leaves the lobby: hides the description of the campaign and puts every player on his own team.
 /// </summary>
-void MPCooperative::vt_entry_84(void) // RA2: 0x005A4F90
-{
-	HWND dialog = GameoptWindow(); // RA2: as above
-	if (dialog != NULL) { // RA2: as above
-		HWND item = GetDlgItem(dialog, IDC_CAMPAIGN_DESCRIPTION); // RA2: as above
-		if (item != NULL) { // RA2: as above
-			SendMessageA(item, ST_SETTEXT, 0, (LPARAM)L""); // RA2: as above
-			ShowWindow(item, SW_HIDE); // RA2: as above
-		}
-		Fill_Side_Combos(dialog); // RA2: as above
-	}
-	for (int i = 0; i < Session.Players.Count(); i++) { // RA2: as above
-		Session.Players[i]->Slot.SpectatorFlag = i; // RA2: as above
-	}
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_84 removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Called when the lobby is left or entered again: in the map dialog it takes the row of the saved campaign off the list; in the lobby it loads the campaign again when the saved one was chosen, selects its map, and sends the options.
 /// </summary>
-void MPCooperative::vt_entry_78(void) // RA2: 0x005A5000
-{
-	if (WS_Top_Window_ID() == 0x6B) { // RA2: as above
-		if (SaveListed) { // RA2: as above
-			HWND list = GetDlgItem(WS_Top_Window(), IDC_SCENARIO_LIST); // RA2: as above
-			int count = SendMessageA(list, LB_GETCOUNT, 0, 0); // RA2: as above
-			if (count == -1) { // RA2: as above
-				if (Campaign != NULL) { // RA2: as above
-					Campaign->Set_Names(L"", L""); // RA2: as above
-				}
-				return; // RA2: as above
-			}
-			if (SendMessageA(list, LB_GETCURSEL, 0, 0) == count - 1) { // RA2: as above
-				SendMessageA(list, LB_SETCURSEL, count - 2, 0); // RA2: as above
-			}
-			SendMessageA(list, LB_DELETESTRING, count - 1, 0); // RA2: as above
-			SaveListed = false; // RA2: as above
-		}
-	} else { // RA2: as above
-		if (Campaign != NULL && SavedCampaignChosen) { // RA2: as above
-			if (LoadedRecord != 0) { // RA2: as above
-				Campaign->Load_Campaign(0); // RA2: as above
-				Campaign->Load_Campaign(LoadedRecord); // RA2: as above
-			} else { // RA2: as above
-				Campaign->Load_Campaign(1); // RA2: as above
-				Campaign->Load_Campaign(LoadedRecord); // RA2: as above
-			}
-			char * map; // RA2: as above
-			Campaign->Get_Map_Name(&map, -1); // RA2: as above
-			int count = Session.Scenarios.Count(); // RA2: as above
-			char name[260]; // RA2: as above
-			sprintf(name, "%s.MAP", map); // RA2: as above
-			int i; // RA2: as above
-			for (i = 0; i < count; i++) { // RA2: as above
-				char const * scenario = Session.Scenarios[i]->Get_Filename(); // RA2: as above
-				if (stricmp(scenario, name) == 0) { // RA2: as above
-					break; // RA2: as above
-				}
-			}
-			Session.Options.ScenarioIndex = i; // RA2: as above
-			Scen->Scenario = i; // RA2: as above
-			Set_Scenario_Info_From_Index(i); // RA2: as above
-		}
-		HWND dialog = GameoptWindow(); // RA2: as above
-		if (dialog != NULL) { // RA2: as above
-			Set_Item_Text(dialog, this); // RA2: as above
-			Set_Skirmish_Dialog_Text(dialog); // RA2: as above
-			Update_Network_Dialog_Preview(dialog); // RA2: as above
-		}
-		Send_Lobby_Options(true, true); // RA2: as above
-	}
-	if (Campaign != NULL) { // RA2: as above
-		Campaign->Set_Names(L"", L""); // RA2: as above
-	}
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_78 removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Makes the campaign object when there is none and, when the saved campaign is there, offers it: as a row in the list of maps, or as a lobby message.
 /// </summary>
-void MPCooperative::vt_entry_7C(void) // RA2: 0x005A5190
-{
-	if (Campaign == NULL) { // RA2: as above
-		Campaign = new CoopCampaignClass; // RA2: as above
-		Campaign->Load_Campaign(0); // RA2: as above
-	}
-	if (Campaign != NULL) { // RA2: as above
-		if (Session.Players.Count() == 2) { // RA2: as above
-			Campaign->Set_Names(Session.Players[0]->Name, Session.Players[1]->Name); // RA2: as above
-		}
-		vt_entry_50(); // RA2: as above
-		if (Campaign->Has_Saved_Campaign()) { // RA2: as above
-			if (WS_Top_Window_ID() == 0x6B) { // RA2: as above
-				if (!SaveListed) { // RA2: as above
-					char name[260]; // RA2: as above
-					Campaign->Saved_Map_Is_Undefined(name); // RA2: as above
-					strcat(name, ".MAP"); // RA2: as above
-					MultiMission * map = NULL; // RA2: as above
-					int count = Session.Scenarios.Count(); // RA2: as above
-					for (int i = 0; i < count; i++) { // RA2: as above
-						if (map != NULL) { // RA2: as above
-							break; // RA2: as above
-						}
-						char const * scenario = Session.Scenarios[i]->Get_Filename(); // RA2: as above
-						if (stricmp(scenario, name) == 0) { // RA2: as above
-							map = Session.Scenarios[i]; // RA2: as above
-						}
-					}
-					if (map != NULL) { // RA2: as above
-						HWND list = GetDlgItem(WS_Top_Window(), IDC_SCENARIO_LIST); // RA2: as above
-						int rows = SendMessageA(list, LB_GETCOUNT, 0, 0); // RA2: as above
-						if (rows != -1) { // RA2: as above
-							SendMessageA(list, LB_ADDITEM, 0, (LPARAM)StringTable::LoadString("TXT_COOP_USE_SAVE", NULL, "C:\\RA2\\MPCoop.cpp", 0x5E1)); // RA2: as above
-							SendMessageA(list, LB_SETITEMDATA, rows, (LPARAM)map); // RA2: as above
-							SaveListed = true; // RA2: as above
-						}
-					}
-				}
-			} else { // RA2: as above
-				Lobby_Chat_Printf(-1, StringTable::LoadString("TXT_SAVE_CAMP_AVAILABLE", NULL, "C:\\RA2\\MPCoop.cpp", 0x5E7)); // RA2: as above
-			}
-		}
-	}
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_7C removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Returns 2 (the base class returns -1).
@@ -1516,38 +1516,38 @@ void MPCooperative::vt_entry_94(void) // RA2: 0x005A5720
 /// <summary>
 /// Makes the lobby's players again from the saved ones: every saved player whose name is a house of the game is given the house's index.
 /// </summary>
-void MPCooperative::vt_entry_98(void) // RA2: 0x005A6040
-{
-	Clear_Vector(&Session.Players); // RA2: as above
-	Session.NumPlayers = 0; // RA2: as above
-	for (int i = 0; i < SavedPlayers.Count(); i++) { // RA2: as above
-		for (int h = 0; h < Houses.Count(); h++) { // RA2: as above
-			if (wcsicmp(Houses[h]->UIName, SavedPlayers[i]->Name) == 0) { // RA2: as above
-				SavedPlayers[i]->Slot.HouseIndex = h; // RA2: as above
-				NodeNameType * entry = new NodeNameType; // RA2: as above
-				wcscpy(entry->Name, SavedPlayers[i]->Name); // RA2: as above
-				entry->Slot.Clan = SavedPlayers[i]->Slot.Clan; // RA2: as above
-				entry->Slot.Country = SavedPlayers[i]->Slot.Country; // RA2: as above
-				entry->Slot.ColorIdx = SavedPlayers[i]->Slot.ColorIdx; // RA2: as above
-				strcpy(entry->Player.Serial, SavedPlayers[i]->Player.Serial); // RA2: as above
-				entry->Slot.InitialCountry = SavedPlayers[i]->Slot.InitialCountry; // RA2: as above
-				entry->Slot.InitialColor = SavedPlayers[i]->Slot.InitialColor; // RA2: as above
-				entry->Slot.SpectatorFlag = SavedPlayers[i]->Slot.SpectatorFlag; // RA2: as above
-				entry->Slot.Time = SavedPlayers[i]->Slot.Time; // RA2: as above
-				entry->Slot.Unknown77 = SavedPlayers[i]->Slot.Unknown77; // RA2: as above
-				entry->Slot.Clan = SavedPlayers[i]->Slot.Clan; // RA2: as above
-				NetNumType net; // RA2: as above
-				NetNodeType node; // RA2: as above
-				unsigned short socket; // RA2: as above
-				SavedPlayers[i]->Address.Get_Address(net, node, &socket); // RA2: as above
-				entry->Address.Set_Address(net, node, socket); // RA2: as above
-				Session.Players.Add(entry); // RA2: as above
-				Session.NumPlayers++; // RA2: as above
-				break; // RA2: as above
-			}
-		}
-	}
-}
+// level-2 1.001: mpcoop1: 1.006 twin MPCooperative::vt_entry_98 removed; the claimed 1.001 body is in src/ra2/MPCoop.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Sets the result to zero and tells whether there is a campaign.

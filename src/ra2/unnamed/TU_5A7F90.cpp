@@ -1,7 +1,7 @@
 // C:\RA2\MPSiege.cpp (level-2 reconstruction of GAME.EXE 1.001); placeholder name TU_5A7F90.
 // MultiplayerSiege: the Siege multiplayer game mode (one defender, the other players attack).
 // Evidence for the file name: the __FILE__ literal 0x7d012c "C:\RA2\MPSiege.cpp" passed by
-// Can_Start; RTTI .?AVMultiplayerSiege@@ (vtable 0x791b64) names the class. All other names are
+// CheckStartConditions; RTTI .?AVMultiplayerSiege@@ (vtable 0x791b64) names the class. All other names are
 // provisional.
 // TU span: the 12 GAMECONST initializers 0x1a7f90..0x1a8140, the 16-byte zeroing initializer
 // 0x1a8160 (.bss 0xa592b0), then the code 0x1a8180..0x1a87a3 in source order followed by the
@@ -481,7 +481,7 @@ struct GameOptionsType {
 
 class SessionClass {
 public:
-    int Random_Country();                       // 0x668bb0 (name provisional)
+    int RandomHumanCountryIndex();                       // 0x668bb0 (name provisional)
 
     int Type;                                   // +0x000 0xa255c8
     char Unknown004[0x18 - 0x04];
@@ -504,7 +504,7 @@ public:
 // Only the fields used here; layout not reconstructed.
 class ScenarioClass {
 public:
-    unsigned long Flags;                        // +0x000 (bit 10 cleared by Prepare_Scenario)
+    unsigned long Flags;                        // +0x000 (bit 10 cleared by UnfixAlliances)
     char Unknown004[0x218 - 0x004];
     RandomClass RandomNumber;                   // +0x218
 };
@@ -757,32 +757,32 @@ public:
     virtual bool vt_entry_04();   // slot 1 (claimed at the vtable 0x792188 target; was Virtual_01)
     virtual bool vt_entry_08();   // slot 2 (claimed at the vtable 0x792188 target; was Virtual_02)
     virtual bool vt_entry_0C(WideWstring * text);   // slot 3 (claimed at the vtable 0x792188 target; was Virtual_03)
-    virtual bool Assign_Teams();
-    virtual bool Can_Start(WideWstring & reason);
-    virtual bool Virtual_06();
-    virtual bool Is_Valid_House(int house);
+    virtual bool AssignTeams();
+    virtual bool CheckStartConditions(WideWstring * reason);
+    virtual bool AssignTeamsAtStart();
+    virtual bool IsCountryAllowed(int house);
     virtual void vt_entry_20();   // slot 8 (claimed at the vtable 0x792188 target; was Activate)
     virtual void vt_entry_24();   // slot 9 (claimed at the vtable 0x792188 target; was Request_Refresh)
-    virtual int Virtual_10();
-    virtual bool Allows_Random_Maps();
-    virtual bool Is_Skirmish_Allowed();
-    virtual int Default_Scenario();
+    virtual int DefaultCountry();
+    virtual bool IsAIAllowed();
+    virtual bool IsSkirmishAllowed();
+    virtual int FirstValidMapIndex();
     virtual void Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected);
     virtual void Fill_List_Box(HWND list, DynamicVectorClass<int> const & items, int selected);
-    virtual void Fill_Team_List(HWND combo, int player);
+    virtual void PopulateTeamDropdownForPlayer(HWND combo, int player);
     virtual bool Virtual_17(int, DynamicVectorClass<int>);          // 0x59f1c0 (signature as in MPCoop.cpp)
     virtual bool vt_entry_48(int value, DynamicVectorClass<int> list, char const * a, char const * b);   // slot 18 (claimed at the vtable 0x792188 target; was Virtual_18)
     virtual bool vt_entry_4C(unsigned a, unsigned b, MPlayerScoreType * score);   // slot 19 (claimed at the vtable 0x792188 target; was Virtual_19)
-    virtual bool Virtual_20();
-    virtual bool Virtual_21();
+    virtual bool vt_entry_50();
+    virtual bool vt_entry_54();
     virtual bool vt_entry_58();   // slot 22 (claimed at the vtable 0x792188 target; was Virtual_22)
-    virtual int Random_Country();
-    virtual int Random_AI_Country();
+    virtual int RandomHumanCountryIndex();
+    virtual int RandomAICountryIndex();
     virtual void vt_entry_64(unsigned a, char * b);   // slot 25 (claimed at the vtable 0x792188 target; was Virtual_25)
-    virtual bool Prepare_Scenario();
+    virtual bool UnfixAlliances();
     virtual bool Assign_Start_Positions(bool flag);
-    virtual bool Virtual_28();
-    virtual bool Reveal_Map();
+    virtual bool vt_entry_70();
+    virtual bool OnGameStart();
     virtual void vt_entry_78();   // slot 30 (claimed at the vtable 0x792188 target; was Virtual_30)
     virtual void vt_entry_7C();   // slot 31 (claimed at the vtable 0x792188 target; was Virtual_31)
     virtual int vt_entry_80();   // slot 32 (claimed at the vtable 0x792188 target; was Virtual_32)
@@ -795,8 +795,8 @@ public:
     virtual bool vt_entry_9C(DynamicVectorClass<int> list, int * value);   // slot 39 (claimed at the vtable 0x792188 target; was Virtual_39)
     virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);
     virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);
-    virtual bool Create_Base(HouseClass * house, int & cost);
-    virtual bool Create_Units(HouseClass * house, int & budget);
+    virtual bool SpawnBaseUnits(HouseClass * house, unsigned cost);
+    virtual bool GenerateStartingUnits(HouseClass * house, int & budget);
 
     static DynamicVectorClass<MultiplayerGameMode *> & Game_Modes();
     static MultiplayerGameMode * Default_Game_Mode();
@@ -845,14 +845,14 @@ public:
     MultiplayerSiege(WideWstring const & name, WideWstring const & description,
         Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x5a8180
     virtual ~MultiplayerSiege();
-    virtual bool Assign_Teams();
-    virtual bool Can_Start(WideWstring & reason);
-    virtual bool Virtual_06();
-    virtual bool Allows_Random_Maps();
-    virtual bool Prepare_Scenario();
+    virtual bool AssignTeams();
+    virtual bool CheckStartConditions(WideWstring * reason);
+    virtual bool AssignTeamsAtStart();
+    virtual bool IsAIAllowed();
+    virtual bool UnfixAlliances();
     virtual bool Assign_Start_Positions(bool flag);
     virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);
-    virtual bool Create_Base(HouseClass * house, int & cost);
+    virtual bool SpawnBaseUnits(HouseClass * house, unsigned cost);
 };
 class UnholyAlliance : public MultiplayerGameMode {
 public:
@@ -888,9 +888,9 @@ MultiplayerSiege::~MultiplayerSiege()
 
 // The first player defends (team 1); the others attack (team 2).
 // The original loop stores into player 1 on every pass (it never uses the loop index).
-bool MultiplayerSiege::Assign_Teams()
+bool MultiplayerSiege::AssignTeams()
 {
-    if (!MultiplayerGameMode::Assign_Teams()) {
+    if (!MultiplayerGameMode::AssignTeams()) {
         return false;
     }
     if (Session.Players.ActiveCount > 0) {
@@ -903,9 +903,9 @@ bool MultiplayerSiege::Assign_Teams()
 }
 
 // Exactly one defender and at least one attacker; observers (team 0) are allowed.
-bool MultiplayerSiege::Can_Start(WideWstring & reason)
+bool MultiplayerSiege::CheckStartConditions(WideWstring * reason)
 {
-    if (!MultiplayerGameMode::Can_Start(reason)) {
+    if (!MultiplayerGameMode::CheckStartConditions(reason)) {
         return false;
     }
     bool defender = false;
@@ -918,7 +918,7 @@ bool MultiplayerSiege::Can_Start(WideWstring & reason)
             case 1:
                 if (defender) {
 #line 51 "C:\\RA2\\MPSiege.cpp"
-                    reason = StringTable::LoadString("MP:OnlyOneBeseiged", NULL, __FILE__, __LINE__);
+                    *reason = StringTable::LoadString("MP:OnlyOneBeseiged", NULL, __FILE__, __LINE__);
                     return false;
                 }
                 defender = true;
@@ -930,36 +930,36 @@ bool MultiplayerSiege::Can_Start(WideWstring & reason)
 
             default:
 #line 60 "C:\\RA2\\MPSiege.cpp"
-                reason = StringTable::LoadString("MP:IllegalTeam", NULL, __FILE__, __LINE__);
+                *reason = StringTable::LoadString("MP:IllegalTeam", NULL, __FILE__, __LINE__);
                 return false;
         }
     }
     if (!defender) {
 #line 65 "C:\\RA2\\MPSiege.cpp"
-        reason = StringTable::LoadString("MP:NoDefender", NULL, __FILE__, __LINE__);
+        *reason = StringTable::LoadString("MP:NoDefender", NULL, __FILE__, __LINE__);
         return false;
     }
     if (attackers < 1) {
 #line 70 "C:\\RA2\\MPSiege.cpp"
-        reason = StringTable::LoadString("MP:NoAttackers", NULL, __FILE__, __LINE__);
+        *reason = StringTable::LoadString("MP:NoAttackers", NULL, __FILE__, __LINE__);
         return false;
     }
     return true;
 }
 
-bool MultiplayerSiege::Virtual_06()
+bool MultiplayerSiege::AssignTeamsAtStart()
 {
-    return MultiplayerGameMode::Virtual_06();
+    return MultiplayerGameMode::AssignTeamsAtStart();
 }
 
-bool MultiplayerSiege::Allows_Random_Maps()
+bool MultiplayerSiege::IsAIAllowed()
 {
     return false;
 }
 
-bool MultiplayerSiege::Prepare_Scenario()
+bool MultiplayerSiege::UnfixAlliances()
 {
-    return MultiplayerGameMode::Prepare_Scenario();
+    return MultiplayerGameMode::UnfixAlliances();
 }
 
 // level-2 1.001: INFERRED conversion from a cell component to its center in leptons.
@@ -1019,7 +1019,7 @@ void MultiplayerSiege::Create_Teams(DynamicVectorClass<MultiplayerTeam *> & team
 // The defender starts with the first ownable building of the siege base list instead of the
 // normal base unit. The original returns false after the normal base of a house without a
 // player node.
-bool MultiplayerSiege::Create_Base(HouseClass * house, int & cost)
+bool MultiplayerSiege::SpawnBaseUnits(HouseClass * house, unsigned cost)
 {
     int index;
     for (index = 0; index < Session.Players.Count(); index++) {
@@ -1028,11 +1028,11 @@ bool MultiplayerSiege::Create_Base(HouseClass * house, int & cost)
         }
     }
     if (index >= Session.Players.Count()) {
-        MultiplayerGameMode::Create_Base(house, cost);
+        MultiplayerGameMode::SpawnBaseUnits(house, cost);
         return false;
     }
     if (Session.Players[index]->Team != 1) {
-        return MultiplayerGameMode::Create_Base(house, cost);
+        return MultiplayerGameMode::SpawnBaseUnits(house, cost);
     }
 
     BuildingTypeClass const * type = house->Get_First_Ownable(Rule->SiegeBase);

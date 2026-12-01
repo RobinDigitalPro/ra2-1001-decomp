@@ -15,7 +15,7 @@
 // block 0x1b61e0 belong to the next file (MultiplayerTeam, 0x1b63b0).
 //
 // Open (see W/analysis/level2/agents/Multiplayer.claims.json): Game_Mode_From_ID,
-// Read_Game_Modes and Create_Units differ only in how far VC6 inlined
+// Read_Game_Modes and GenerateStartingUnits differ only in how far VC6 inlined
 // the static-initialisation (VectorClass constructor) or VectorClass::Clear; Create_Starting_Forces
 // differs in register allocation of its first loop.
 #include "GAMECONST.H"
@@ -516,7 +516,7 @@ public:
 // Only the fields used here; layout not reconstructed.
 class ScenarioClass {
 public:
-    unsigned long Flags;                        // +0x000 (bit 10 cleared by Prepare_Scenario)
+    unsigned long Flags;                        // +0x000 (bit 10 cleared by UnfixAlliances)
     char Unknown004[0x218 - 0x004];
     Random2Class RandomNumber;                   // +0x218
 };
@@ -742,32 +742,32 @@ public:
     virtual bool vt_entry_04();   // slot 1 (claimed at the vtable 0x792188 target; was Virtual_01)
     virtual bool vt_entry_08();   // slot 2 (claimed at the vtable 0x792188 target; was Virtual_02)
     virtual bool vt_entry_0C(WideWstring * text);   // slot 3 (claimed at the vtable 0x792188 target; was Virtual_03)
-    virtual bool Assign_Teams();
-    virtual bool Can_Start(WideWstring & reason);
-    virtual bool Virtual_06();
-    virtual bool Is_Valid_House(int house);
+    virtual bool AssignTeams();
+    virtual bool CheckStartConditions(WideWstring * reason);
+    virtual bool AssignTeamsAtStart();
+    virtual bool IsCountryAllowed(int house);
     virtual void vt_entry_20();   // slot 8 (claimed at the vtable 0x792188 target; was Activate)
     virtual void vt_entry_24();   // slot 9 (claimed at the vtable 0x792188 target; was Request_Refresh)
-    virtual int Virtual_10();
-    virtual bool Allows_Random_Maps();
-    virtual bool Is_Skirmish_Allowed();
-    virtual int Default_Scenario();
+    virtual int DefaultCountry();
+    virtual bool IsAIAllowed();
+    virtual bool IsSkirmishAllowed();
+    virtual int FirstValidMapIndex();
     virtual void Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected);
     virtual void Fill_List_Box(HWND list, DynamicVectorClass<int> const & items, int selected);
-    virtual void Fill_Team_List(HWND combo, int player);
+    virtual void PopulateTeamDropdownForPlayer(HWND combo, int player);
     virtual bool Virtual_17(int, DynamicVectorClass<int>);          // 0x59f1c0 (signature as in MPCoop.cpp)
     virtual bool vt_entry_48(int value, DynamicVectorClass<int> list, char const * a, char const * b);   // slot 18 (claimed at the vtable 0x792188 target; was Virtual_18)
     virtual bool vt_entry_4C(unsigned a, unsigned b, MPlayerScoreType * score);   // slot 19 (claimed at the vtable 0x792188 target; was Virtual_19)
-    virtual bool Virtual_20();
-    virtual bool Virtual_21();
+    virtual bool vt_entry_50();
+    virtual bool vt_entry_54();
     virtual bool vt_entry_58();   // slot 22 (claimed at the vtable 0x792188 target; was Virtual_22)
-    virtual int Random_Country();
-    virtual int Random_AI_Country();
+    virtual int RandomHumanCountryIndex();
+    virtual int RandomAICountryIndex();
     virtual void vt_entry_64(unsigned a, char * b);   // slot 25 (claimed at the vtable 0x792188 target; was Virtual_25)
-    virtual bool Prepare_Scenario();
+    virtual bool UnfixAlliances();
     virtual bool Assign_Start_Positions(bool flag);
-    virtual bool Virtual_28();
-    virtual bool Reveal_Map();
+    virtual bool vt_entry_70();
+    virtual bool OnGameStart();
     virtual void vt_entry_78();   // slot 30 (claimed at the vtable 0x792188 target; was Virtual_30)
     virtual void vt_entry_7C();   // slot 31 (claimed at the vtable 0x792188 target; was Virtual_31)
     virtual int vt_entry_80();   // slot 32 (claimed at the vtable 0x792188 target; was Virtual_32)
@@ -780,8 +780,8 @@ public:
     virtual bool vt_entry_9C(DynamicVectorClass<int> list, int * value);   // slot 39 (claimed at the vtable 0x792188 target; was Virtual_39)
     virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);
     virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);
-    virtual bool Create_Base(HouseClass * house, int & cost);
-    virtual bool Create_Units(HouseClass * house, int & budget);
+    virtual bool SpawnBaseUnits(HouseClass * house, unsigned cost);
+    virtual bool GenerateStartingUnits(HouseClass * house, int & budget);
 
     // level-2 1.001: Game_Modes() is this module's free function (m85 name), with one static and guard for every user (twins3)
     // level-2 1.001: Default_Game_Mode (0x1b39d0) is a free function of this module (twins4)
@@ -881,7 +881,7 @@ MultiplayerGameMode::~MultiplayerGameMode()
     delete INI;
 }
 
-int MultiplayerGameMode::Virtual_10()
+int MultiplayerGameMode::DefaultCountry()
 {
     return -2;
 }
@@ -932,7 +932,7 @@ void MultiplayerGameMode::Fill_Game_Mode_Combo(HWND combo, int selected)
     bool skirmish = (Session.Type == GAME_SKIRMISH);
     for (int index = 0; index < Game_Mode_Count(); index++) {
         MultiplayerGameMode * mode = Game_Modes()[index];
-        if (!skirmish || mode->Is_Skirmish_Allowed()) {
+        if (!skirmish || mode->IsSkirmishAllowed()) {
             int item = SendMessageA(combo, CB_ADDSTRING, 0, (LPARAM)Game_Mode_Name(*mode).text());
             if (Game_Mode_ID(*mode) == selected) {
                 SendMessageA(combo, CB_SETCURSEL, item, 0);
@@ -952,7 +952,7 @@ void Fill_Game_Mode_List(HWND list, int selected)
         if (mode->Value3C == 0 && Session.Type == GAME_INTERNET && Is_Current_Channel_Tournament()) {
             continue;
         }
-        if (!skirmish || mode->Is_Skirmish_Allowed()) {
+        if (!skirmish || mode->IsSkirmishAllowed()) {
             int item = SendMessageA(list, CB_ADD_WIDE_STRING, 0, (LPARAM)Game_Mode_Name(*mode).text());
             if (Game_Mode_ID(*mode) == selected) {
                 SendMessageA(list, LB_SETCURSEL, item, 0);
@@ -962,7 +962,7 @@ void Fill_Game_Mode_List(HWND list, int selected)
     }
 }
 
-bool MultiplayerGameMode::Assign_Teams()
+bool MultiplayerGameMode::AssignTeams()
 {
     for (int index = 0; index < Session.Players.ActiveCount; index++) {
         Session.Players[index]->Team = index;
@@ -970,37 +970,37 @@ bool MultiplayerGameMode::Assign_Teams()
     return true;
 }
 
-bool MultiplayerGameMode::Can_Start(WideWstring &)
+bool MultiplayerGameMode::CheckStartConditions(WideWstring *)
 {
     return true;
 }
 
-bool MultiplayerGameMode::Virtual_20()
+bool MultiplayerGameMode::vt_entry_50()
 {
     return true;
 }
 
-bool MultiplayerGameMode::Virtual_21()
+bool MultiplayerGameMode::vt_entry_54()
 {
     return true;
 }
 
-bool MultiplayerGameMode::Virtual_06()
+bool MultiplayerGameMode::AssignTeamsAtStart()
 {
     return true;
 }
 
-bool MultiplayerGameMode::Allows_Random_Maps()
+bool MultiplayerGameMode::IsAIAllowed()
 {
     return RandomMaps;
 }
 
-bool MultiplayerGameMode::Is_Skirmish_Allowed()
+bool MultiplayerGameMode::IsSkirmishAllowed()
 {
     return false;
 }
 
-int MultiplayerGameMode::Default_Scenario()
+int MultiplayerGameMode::FirstValidMapIndex()
 {
     int count = Session.Scenarios.ActiveCount;
     for (int index = 0; index < count; index++) {
@@ -1014,19 +1014,19 @@ int MultiplayerGameMode::Default_Scenario()
 bool MultiplayerGameMode::Is_Scenario_Allowed(MultiMission * scenario)
 {
     if (scenario->Is_Random_Map()) {
-        return Allows_Random_Maps();
+        return IsAIAllowed();
     }
     return scenario->Supports_Game_Mode(Key);
 }
 
-int MultiplayerGameMode::Random_Country()
+int MultiplayerGameMode::RandomHumanCountryIndex()
 {
     return Session.Random_Side();
 }
 
-int MultiplayerGameMode::Random_AI_Country()
+int MultiplayerGameMode::RandomAICountryIndex()
 {
-    return Random_Country();
+    return RandomHumanCountryIndex();
 }
 
 void MultiplayerGameMode::Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected)
@@ -1055,7 +1055,7 @@ void MultiplayerGameMode::Fill_List_Box(HWND list, DynamicVectorClass<int> const
     }
 }
 
-void MultiplayerGameMode::Fill_Team_List(HWND combo, int player)
+void MultiplayerGameMode::PopulateTeamDropdownForPlayer(HWND combo, int player)
 {
     Clear_ComboBox(combo);
     Clear_Teams();
@@ -1104,13 +1104,13 @@ void MultiplayerGameMode::Clear_Teams()
     Teams.Clear();
 }
 
-bool MultiplayerGameMode::Prepare_Scenario()
+bool MultiplayerGameMode::UnfixAlliances()
 {
     Scen->Flags &= ~0x400;
     return true;
 }
 
-bool MultiplayerGameMode::Is_Valid_House(int)
+bool MultiplayerGameMode::IsCountryAllowed(int)
 {
     return true;
 }
@@ -1222,10 +1222,10 @@ bool MultiplayerGameMode::Create_Starting_Forces()
         HouseClass * house = Houses[index];
         if (!house->Class->IsMultiplayPassive) {
             int money = budget;
-            if (!Create_Base(house, money)) {
+            if (!SpawnBaseUnits(house, money)) {
                 return false;
             }
-            if (!Create_Units(house, money)) {
+            if (!GenerateStartingUnits(house, money)) {
                 return false;
             }
             if (money > 0) {
@@ -1241,7 +1241,7 @@ bool MultiplayerGameMode::Create_Starting_Forces()
     return true;
 }
 
-bool MultiplayerGameMode::Create_Base(HouseClass * house, int &)
+bool MultiplayerGameMode::SpawnBaseUnits(HouseClass * house, unsigned)
 {
     if (!Session.Options.Bases) {
         return true;
@@ -1288,7 +1288,7 @@ static inline void On_Starting_Unit_Placed(TechnoClass * techno, TechnoTypeClass
     }
 }
 
-bool MultiplayerGameMode::Create_Units(HouseClass * house, int & budget)
+bool MultiplayerGameMode::GenerateStartingUnits(HouseClass * house, int & budget)
 {
     if (budget > 0) {
         int start = budget;
@@ -1336,7 +1336,7 @@ bool MultiplayerGameMode::Create_Units(HouseClass * house, int & budget)
     return true;
 }
 
-bool MultiplayerGameMode::Virtual_28()
+bool MultiplayerGameMode::vt_entry_70()
 {
     return true;
 }
@@ -1351,7 +1351,7 @@ int MultiplayerGameMode::Player_Team(int id)
     return -1;
 }
 
-bool MultiplayerGameMode::Reveal_Map()
+bool MultiplayerGameMode::OnGameStart()
 {
     return true;
 }

@@ -480,7 +480,7 @@ struct GameOptionsType {
 
 class SessionClass {
 public:
-    int Random_Country();                       // 0x668bb0 (name provisional)
+    int RandomHumanCountryIndex();                       // 0x668bb0 (name provisional)
 
     int Type;                                   // +0x000 0xa255c8
     char Unknown004[0x18 - 0x04];
@@ -503,7 +503,7 @@ public:
 // Only the fields used here; layout not reconstructed.
 class ScenarioClass {
 public:
-    unsigned long Flags;                        // +0x000 (bit 10 cleared by Prepare_Scenario)
+    unsigned long Flags;                        // +0x000 (bit 10 cleared by UnfixAlliances)
     char Unknown004[0x218 - 0x004];
     RandomClass RandomNumber;                   // +0x218
 };
@@ -756,32 +756,32 @@ public:
     virtual bool vt_entry_04();   // slot 1 (claimed at the vtable 0x792188 target; was Virtual_01)
     virtual bool vt_entry_08();   // slot 2 (claimed at the vtable 0x792188 target; was Virtual_02)
     virtual bool vt_entry_0C(WideWstring * text);   // slot 3 (claimed at the vtable 0x792188 target; was Virtual_03)
-    virtual bool Assign_Teams();
-    virtual bool Can_Start(WideWstring & reason);
-    virtual bool Virtual_06();
-    virtual bool Is_Valid_House(int house);
+    virtual bool AssignTeams();
+    virtual bool CheckStartConditions(WideWstring * reason);
+    virtual bool AssignTeamsAtStart();
+    virtual bool IsCountryAllowed(int house);
     virtual void vt_entry_20();   // slot 8 (claimed at the vtable 0x792188 target; was Activate)
     virtual void vt_entry_24();   // slot 9 (claimed at the vtable 0x792188 target; was Request_Refresh)
-    virtual int Virtual_10();
-    virtual bool Allows_Random_Maps();
-    virtual bool Is_Skirmish_Allowed();
-    virtual int Default_Scenario();
+    virtual int DefaultCountry();
+    virtual bool IsAIAllowed();
+    virtual bool IsSkirmishAllowed();
+    virtual int FirstValidMapIndex();
     virtual void Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected);
     virtual void Fill_List_Box(HWND list, DynamicVectorClass<int> const & items, int selected);
-    virtual void Fill_Team_List(HWND combo, int player);
+    virtual void PopulateTeamDropdownForPlayer(HWND combo, int player);
     virtual bool Virtual_17(int, DynamicVectorClass<int>);          // 0x59f1c0 (signature as in MPCoop.cpp)
     virtual bool vt_entry_48(int value, DynamicVectorClass<int> list, char const * a, char const * b);   // slot 18 (claimed at the vtable 0x792188 target; was Virtual_18)
     virtual bool vt_entry_4C(unsigned a, unsigned b, MPlayerScoreType * score);   // slot 19 (claimed at the vtable 0x792188 target; was Virtual_19)
-    virtual bool Virtual_20();
-    virtual bool Virtual_21();
+    virtual bool vt_entry_50();
+    virtual bool vt_entry_54();
     virtual bool vt_entry_58();   // slot 22 (claimed at the vtable 0x792188 target; was Virtual_22)
-    virtual int Random_Country();
-    virtual int Random_AI_Country();
+    virtual int RandomHumanCountryIndex();
+    virtual int RandomAICountryIndex();
     virtual void vt_entry_64(unsigned a, char * b);   // slot 25 (claimed at the vtable 0x792188 target; was Virtual_25)
-    virtual bool Prepare_Scenario();
+    virtual bool UnfixAlliances();
     virtual bool Assign_Start_Positions(bool flag);
-    virtual bool Virtual_28();
-    virtual bool Reveal_Map();
+    virtual bool vt_entry_70();
+    virtual bool OnGameStart();
     virtual void vt_entry_78();   // slot 30 (claimed at the vtable 0x792188 target; was Virtual_30)
     virtual void vt_entry_7C();   // slot 31 (claimed at the vtable 0x792188 target; was Virtual_31)
     virtual int vt_entry_80();   // slot 32 (claimed at the vtable 0x792188 target; was Virtual_32)
@@ -794,8 +794,8 @@ public:
     virtual bool vt_entry_9C(DynamicVectorClass<int> list, int * value);   // slot 39 (claimed at the vtable 0x792188 target; was Virtual_39)
     virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);
     virtual Cell Pick_Start_Cell(int house, DynamicVectorClass<Cell> & cells, bool * used);
-    virtual bool Create_Base(HouseClass * house, int & cost);
-    virtual bool Create_Units(HouseClass * house, int & budget);
+    virtual bool SpawnBaseUnits(HouseClass * house, unsigned cost);
+    virtual bool GenerateStartingUnits(HouseClass * house, int & budget);
 
     static DynamicVectorClass<MultiplayerGameMode *> & Game_Modes();
     static MultiplayerGameMode * Default_Game_Mode();
@@ -844,10 +844,10 @@ public:
     UnholyAlliance(WideWstring const & name, WideWstring const & description,
         Wstring const & ini_file, Wstring const & key, bool random_maps, int id);  // 0x5a8f10
     virtual ~UnholyAlliance();
-    virtual bool Assign_Teams();
-    virtual bool Can_Start(WideWstring & reason);
-    virtual bool Virtual_06();
-    virtual bool Create_Base(HouseClass * house, int & cost);
+    virtual bool AssignTeams();
+    virtual bool CheckStartConditions(WideWstring * reason);
+    virtual bool AssignTeamsAtStart();
+    virtual bool SpawnBaseUnits(HouseClass * house, unsigned cost);
 };
 class FreeForAll : public MultiplayerGameMode {
 public:
@@ -877,18 +877,18 @@ UnholyAlliance::~UnholyAlliance()
 }
 
 // Every player builds a base.
-bool UnholyAlliance::Assign_Teams()
+bool UnholyAlliance::AssignTeams()
 {
     Session.Options.Bases = true;
     return true;
 }
 
-bool UnholyAlliance::Can_Start(WideWstring & reason)
+bool UnholyAlliance::CheckStartConditions(WideWstring * reason)
 {
-    return(Session.Options.Bases && MultiplayerGameMode::Can_Start(reason));
+    return(Session.Options.Bases && MultiplayerGameMode::CheckStartConditions(reason));
 }
 
-bool UnholyAlliance::Virtual_06()
+bool UnholyAlliance::AssignTeamsAtStart()
 {
     Session.Options.Bases = true;
     return true;
@@ -896,7 +896,7 @@ bool UnholyAlliance::Virtual_06()
 
 // Each house gets the first two base units of the rules: the first is unlimboed three cells
 // south-east of the start position, the second (or a failed first) is placed near the start cell.
-bool UnholyAlliance::Create_Base(HouseClass * house, int &)
+bool UnholyAlliance::SpawnBaseUnits(HouseClass * house, unsigned)
 {
     bool failed = false;
     for (int index = 0; index < 2; index++) {

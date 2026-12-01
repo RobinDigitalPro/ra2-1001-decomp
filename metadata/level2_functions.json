@@ -52962,8 +52962,8 @@
  {
   "rva": "0x19f140",
   "tu": "src/ra2/MPBattle.cpp",
-  "symbol": "?Is_Skirmish_Allowed@MultiplayerBattle@@UAE_NXZ",
-  "name": "MultiplayerBattle::Is_Skirmish_Allowed"
+  "symbol": "?IsSkirmishAllowed@MultiplayerBattle@@UAE_NXZ",
+  "name": "MultiplayerBattle::IsSkirmishAllowed"
  },
  {
   "rva": "0x19f150",
@@ -53220,14 +53220,14 @@
  {
   "rva": "0x19fa70",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Is_Valid_House@MPCooperative@@UAE_NH@Z",
-  "name": "MPCooperative::Is_Valid_House (slot 7)"
+  "symbol": "?IsCountryAllowed@MPCooperative@@UAE_NH@Z",
+  "name": "MPCooperative::IsCountryAllowed"
  },
  {
   "rva": "0x19fb00",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Init@MPCooperative@@UAE_NXZ",
-  "name": "MPCooperative::Init (slot 4)"
+  "symbol": "?AssignTeams@MPCooperative@@UAE_NXZ",
+  "name": "MPCooperative::AssignTeams"
  },
  {
   "rva": "0x19fbe0",
@@ -53238,8 +53238,8 @@
  {
   "rva": "0x19fc80",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot08@MPCooperative@@UAEXXZ",
-  "name": "MPCooperative::Slot08 (slot 8)"
+  "symbol": "?vt_entry_20@MPCooperative@@UAEXXZ",
+  "name": "MPCooperative::vt_entry_20"
  },
  {
   "rva": "0x19ff40",
@@ -53250,14 +53250,14 @@
  {
   "rva": "0x19ff50",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot13@MPCooperative@@UAEHXZ",
-  "name": "MPCooperative::Slot13 (slot 13)"
+  "symbol": "?FirstValidMapIndex@MPCooperative@@UAEHXZ",
+  "name": "MPCooperative::FirstValidMapIndex"
  },
  {
   "rva": "0x1a0030",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot05@MPCooperative@@UAE_NH@Z",
-  "name": "MPCooperative::Slot05 (slot 5)"
+  "symbol": "?CheckStartConditions@MPCooperative@@UAE_NPAVWideWstring@@@Z",
+  "name": "MPCooperative::CheckStartConditions"
  },
  {
   "rva": "0x1a0070",
@@ -53268,20 +53268,20 @@
  {
   "rva": "0x1a0200",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot10@MPCooperative@@UAEHXZ",
-  "name": "MPCooperative::Slot10 (slot 10)"
+  "symbol": "?DefaultCountry@MPCooperative@@UAEHXZ",
+  "name": "MPCooperative::DefaultCountry"
  },
  {
   "rva": "0x1a0250",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot18@MPCooperative@@UAE_NHV?$DynamicVectorClass@H@@PBD1@Z",
-  "name": "MPCooperative::Slot18 (slot 18)"
+  "symbol": "?vt_entry_48@MPCooperative@@UAE_NHV?$DynamicVectorClass@H@@PBD1@Z",
+  "name": "MPCooperative::vt_entry_48"
  },
  {
   "rva": "0x1a0320",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot19@MPCooperative@@UAE_NHHPAUMPlayerScoreType@@@Z",
-  "name": "MPCooperative::Slot19 (slot 19)"
+  "symbol": "?vt_entry_4C@MPCooperative@@UAE_NIIPAUMPlayerScoreType@@@Z",
+  "name": "MPCooperative::vt_entry_4C"
  },
  {
   "rva": "0x1a03a0",
@@ -53298,8 +53298,8 @@
  {
   "rva": "0x1a0600",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot20@MPCooperative@@UAE_NXZ",
-  "name": "MPCooperative::Slot20 (slot 20)"
+  "symbol": "?vt_entry_50@MPCooperative@@UAE_NXZ",
+  "name": "MPCooperative::vt_entry_50"
  },
  {
   "rva": "0x1a0650",
@@ -53310,8 +53310,8 @@
  {
   "rva": "0x1a0690",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot21@MPCooperative@@UAE_NXZ",
-  "name": "MPCooperative::Slot21 (slot 21, sends AI settings)"
+  "symbol": "?vt_entry_54@MPCooperative@@UAE_NXZ",
+  "name": "MPCooperative::vt_entry_54"
  },
  {
   "rva": "0x1a09d0",
@@ -53322,14 +53322,14 @@
  {
   "rva": "0x1a0c10",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot26@MPCooperative@@UAE_NXZ",
-  "name": "MPCooperative::Slot26 (slot 26)"
+  "symbol": "?UnfixAlliances@MPCooperative@@UAE_NXZ",
+  "name": "MPCooperative::UnfixAlliances"
  },
  {
   "rva": "0x1a0ca0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot16@MPCooperative@@UAEXHH@Z",
-  "name": "MPCooperative::Slot16 (slot 16)"
+  "symbol": "?PopulateTeamDropdownForPlayer@MPCooperative@@UAEXPAUHWND__@@H@Z",
+  "name": "MPCooperative::PopulateTeamDropdownForPlayer"
  },
  {
   "rva": "0x1a0cc0",
@@ -53346,32 +53346,32 @@
  {
   "rva": "0x1a0f80",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot22@MPCooperative@@UAE_NXZ",
-  "name": "MPCooperative::Slot22 (slot 22, AI players)"
+  "symbol": "?vt_entry_58@MPCooperative@@UAE_NXZ",
+  "name": "MPCooperative::vt_entry_58"
  },
  {
   "rva": "0x1a10f0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot28@MPCooperative@@UAE_NXZ",
-  "name": "MPCooperative::Slot28 (slot 28, alliances)"
+  "symbol": "?vt_entry_70@MPCooperative@@UAE_NXZ",
+  "name": "MPCooperative::vt_entry_70"
  },
  {
   "rva": "0x1a1260",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot23@MPCooperative@@UAEHXZ",
-  "name": "MPCooperative::Slot23 (slot 23)"
+  "symbol": "?RandomHumanCountryIndex@MPCooperative@@UAEHXZ",
+  "name": "MPCooperative::RandomHumanCountryIndex"
  },
  {
   "rva": "0x1a1310",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot24@MPCooperative@@UAEHXZ",
-  "name": "MPCooperative::Slot24 (slot 24)"
+  "symbol": "?RandomAICountryIndex@MPCooperative@@UAEHXZ",
+  "name": "MPCooperative::RandomAICountryIndex"
  },
  {
   "rva": "0x1a13c0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Reveal_Map@MPCooperative@@UAE_NXZ",
-  "name": "MPCooperative::Reveal_Map (slot 29)"
+  "symbol": "?OnGameStart@MPCooperative@@UAE_NXZ",
+  "name": "MPCooperative::OnGameStart"
  },
  {
   "rva": "0x1a13d0",
@@ -53382,8 +53382,8 @@
  {
   "rva": "0x1a13e0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot34@MPCooperative@@UAEX_N@Z",
-  "name": "MPCooperative::Slot34 (slot 34, end of mission)"
+  "symbol": "?vt_entry_88@MPCooperative@@UAEX_N@Z",
+  "name": "MPCooperative::vt_entry_88"
  },
  {
   "rva": "0x1a1810",
@@ -53400,20 +53400,20 @@
  {
   "rva": "0x1a1c30",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot33@MPCooperative@@UAEXXZ",
-  "name": "MPCooperative::Slot33 (slot 33)"
+  "symbol": "?vt_entry_84@MPCooperative@@UAEXXZ",
+  "name": "MPCooperative::vt_entry_84"
  },
  {
   "rva": "0x1a1ca0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot30@MPCooperative@@UAEXXZ",
-  "name": "MPCooperative::Slot30 (slot 30)"
+  "symbol": "?vt_entry_78@MPCooperative@@UAEXXZ",
+  "name": "MPCooperative::vt_entry_78"
  },
  {
   "rva": "0x1a1e30",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot31@MPCooperative@@UAEXXZ",
-  "name": "MPCooperative::Slot31 (slot 31)"
+  "symbol": "?vt_entry_7C@MPCooperative@@UAEXXZ",
+  "name": "MPCooperative::vt_entry_7C"
  },
  {
   "rva": "0x1a1fe0",
@@ -53442,8 +53442,8 @@
  {
   "rva": "0x1a2c50",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot38@MPCooperative@@UAEXXZ",
-  "name": "MPCooperative::Slot38 (slot 38)"
+  "symbol": "?vt_entry_98@MPCooperative@@UAEXXZ",
+  "name": "MPCooperative::vt_entry_98"
  },
  {
   "rva": "0x1a2e40",
@@ -54360,8 +54360,8 @@
  {
   "rva": "0x1a7360",
   "tu": "src/ra2/MPObserver.cpp",
-  "symbol": "?Reveal_Map@Megawealth@@UAE_NXZ",
-  "name": "Megawealth::Reveal_Map (vtable slot 29)"
+  "symbol": "?OnGameStart@Megawealth@@UAE_NXZ",
+  "name": "Megawealth::OnGameStart"
  },
  {
   "rva": "0x1a7370",
@@ -54606,32 +54606,32 @@
  {
   "rva": "0x1a81d0",
   "tu": "src/ra2/unnamed/TU_5A7F90.cpp",
-  "symbol": "?Assign_Teams@MultiplayerSiege@@UAE_NXZ",
-  "name": "MultiplayerSiege::Assign_Teams"
+  "symbol": "?AssignTeams@MultiplayerSiege@@UAE_NXZ",
+  "name": "MultiplayerSiege::AssignTeams"
  },
  {
   "rva": "0x1a8220",
   "tu": "src/ra2/unnamed/TU_5A7F90.cpp",
-  "symbol": "?Can_Start@MultiplayerSiege@@UAE_NAAVWideWstring@@@Z",
-  "name": "MultiplayerSiege::Can_Start"
+  "symbol": "?CheckStartConditions@MultiplayerSiege@@UAE_NPAVWideWstring@@@Z",
+  "name": "MultiplayerSiege::CheckStartConditions"
  },
  {
   "rva": "0x1a8320",
   "tu": "src/ra2/unnamed/TU_5A7F90.cpp",
-  "symbol": "?Virtual_06@MultiplayerSiege@@UAE_NXZ",
-  "name": "MultiplayerSiege::Virtual_06"
+  "symbol": "?AssignTeamsAtStart@MultiplayerSiege@@UAE_NXZ",
+  "name": "MultiplayerSiege::AssignTeamsAtStart"
  },
  {
   "rva": "0x1a8330",
   "tu": "src/ra2/unnamed/TU_5A7F90.cpp",
-  "symbol": "?Allows_Random_Maps@MultiplayerSiege@@UAE_NXZ",
-  "name": "MultiplayerSiege::Allows_Random_Maps"
+  "symbol": "?IsAIAllowed@MultiplayerSiege@@UAE_NXZ",
+  "name": "MultiplayerSiege::IsAIAllowed"
  },
  {
   "rva": "0x1a8340",
   "tu": "src/ra2/unnamed/TU_5A7F90.cpp",
-  "symbol": "?Prepare_Scenario@MultiplayerSiege@@UAE_NXZ",
-  "name": "MultiplayerSiege::Prepare_Scenario"
+  "symbol": "?UnfixAlliances@MultiplayerSiege@@UAE_NXZ",
+  "name": "MultiplayerSiege::UnfixAlliances"
  },
  {
   "rva": "0x1a8350",
@@ -54648,8 +54648,8 @@
  {
   "rva": "0x1a8660",
   "tu": "src/ra2/unnamed/TU_5A7F90.cpp",
-  "symbol": "?Create_Base@MultiplayerSiege@@UAE_NPAVHouseClass@@AAH@Z",
-  "name": "MultiplayerSiege::Create_Base"
+  "symbol": "?SpawnBaseUnits@MultiplayerSiege@@UAE_NPAVHouseClass@@I@Z",
+  "name": "MultiplayerSiege::SpawnBaseUnits"
  },
  {
   "rva": "0x1a8780",
@@ -54888,26 +54888,26 @@
  {
   "rva": "0x1a8f60",
   "tu": "src/ra2/unnamed/TU_5A8D20.cpp",
-  "symbol": "?Assign_Teams@UnholyAlliance@@UAE_NXZ",
-  "name": "UnholyAlliance::Assign_Teams"
+  "symbol": "?AssignTeams@UnholyAlliance@@UAE_NXZ",
+  "name": "UnholyAlliance::AssignTeams"
  },
  {
   "rva": "0x1a8f70",
   "tu": "src/ra2/unnamed/TU_5A8D20.cpp",
-  "symbol": "?Can_Start@UnholyAlliance@@UAE_NAAVWideWstring@@@Z",
-  "name": "UnholyAlliance::Can_Start"
+  "symbol": "?CheckStartConditions@UnholyAlliance@@UAE_NPAVWideWstring@@@Z",
+  "name": "UnholyAlliance::CheckStartConditions"
  },
  {
   "rva": "0x1a8fa0",
   "tu": "src/ra2/unnamed/TU_5A8D20.cpp",
-  "symbol": "?Virtual_06@UnholyAlliance@@UAE_NXZ",
-  "name": "UnholyAlliance::Virtual_06"
+  "symbol": "?AssignTeamsAtStart@UnholyAlliance@@UAE_NXZ",
+  "name": "UnholyAlliance::AssignTeamsAtStart"
  },
  {
   "rva": "0x1a8fb0",
   "tu": "src/ra2/unnamed/TU_5A8D20.cpp",
-  "symbol": "?Create_Base@UnholyAlliance@@UAE_NPAVHouseClass@@AAH@Z",
-  "name": "UnholyAlliance::Create_Base(HouseClass *, int &)"
+  "symbol": "?SpawnBaseUnits@UnholyAlliance@@UAE_NPAVHouseClass@@I@Z",
+  "name": "UnholyAlliance::SpawnBaseUnits"
  },
  {
   "rva": "0x1a90f0",
@@ -56832,8 +56832,8 @@
  {
   "rva": "0x1b39c0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Virtual_10@MultiplayerGameMode@@UAEHXZ",
-  "name": "MultiplayerGameMode::Virtual_10 (slot 10)"
+  "symbol": "?DefaultCountry@MultiplayerGameMode@@UAEHXZ",
+  "name": "MultiplayerGameMode::DefaultCountry"
  },
  {
   "rva": "0x1b39d0",
@@ -56868,50 +56868,50 @@
  {
   "rva": "0x1b3e40",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Assign_Teams@MultiplayerGameMode@@UAE_NXZ",
-  "name": "MultiplayerGameMode::Assign_Teams (slot 4)"
+  "symbol": "?AssignTeams@MultiplayerGameMode@@UAE_NXZ",
+  "name": "MultiplayerGameMode::AssignTeams"
  },
  {
   "rva": "0x1b3e70",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Can_Start@MultiplayerGameMode@@UAE_NAAVWideWstring@@@Z",
-  "name": "MultiplayerGameMode::Can_Start (slot 5)"
+  "symbol": "?CheckStartConditions@MultiplayerGameMode@@UAE_NPAVWideWstring@@@Z",
+  "name": "MultiplayerGameMode::CheckStartConditions"
  },
  {
   "rva": "0x1b3e80",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Virtual_20@MultiplayerGameMode@@UAE_NXZ",
-  "name": "MultiplayerGameMode::Virtual_20 (slot 20)"
+  "symbol": "?vt_entry_50@MultiplayerGameMode@@UAE_NXZ",
+  "name": "MultiplayerGameMode::vt_entry_50"
  },
  {
   "rva": "0x1b3e90",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Virtual_21@MultiplayerGameMode@@UAE_NXZ",
-  "name": "MultiplayerGameMode::Virtual_21 (slot 21)"
+  "symbol": "?vt_entry_54@MultiplayerGameMode@@UAE_NXZ",
+  "name": "MultiplayerGameMode::vt_entry_54"
  },
  {
   "rva": "0x1b3ea0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Virtual_06@MultiplayerGameMode@@UAE_NXZ",
-  "name": "MultiplayerGameMode::Virtual_06 (slot 6)"
+  "symbol": "?AssignTeamsAtStart@MultiplayerGameMode@@UAE_NXZ",
+  "name": "MultiplayerGameMode::AssignTeamsAtStart"
  },
  {
   "rva": "0x1b3eb0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Allows_Random_Maps@MultiplayerGameMode@@UAE_NXZ",
-  "name": "MultiplayerGameMode::Allows_Random_Maps (slot 11)"
+  "symbol": "?IsAIAllowed@MultiplayerGameMode@@UAE_NXZ",
+  "name": "MultiplayerGameMode::IsAIAllowed"
  },
  {
   "rva": "0x1b3ec0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Is_Skirmish_Allowed@MultiplayerGameMode@@UAE_NXZ",
-  "name": "MultiplayerGameMode::Is_Skirmish_Allowed (slot 12)"
+  "symbol": "?IsSkirmishAllowed@MultiplayerGameMode@@UAE_NXZ",
+  "name": "MultiplayerGameMode::IsSkirmishAllowed"
  },
  {
   "rva": "0x1b3ed0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Default_Scenario@MultiplayerGameMode@@UAEHXZ",
-  "name": "MultiplayerGameMode::Default_Scenario (slot 13)"
+  "symbol": "?FirstValidMapIndex@MultiplayerGameMode@@UAEHXZ",
+  "name": "MultiplayerGameMode::FirstValidMapIndex"
  },
  {
   "rva": "0x1b3f30",
@@ -56922,14 +56922,14 @@
  {
   "rva": "0x1b3f60",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Random_Country@MultiplayerGameMode@@UAEHXZ",
-  "name": "MultiplayerGameMode::Random_Country (slot 23)"
+  "symbol": "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+  "name": "MultiplayerGameMode::RandomHumanCountryIndex"
  },
  {
   "rva": "0x1b3f70",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Random_AI_Country@MultiplayerGameMode@@UAEHXZ",
-  "name": "MultiplayerGameMode::Random_AI_Country (slot 24)"
+  "symbol": "?RandomAICountryIndex@MultiplayerGameMode@@UAEHXZ",
+  "name": "MultiplayerGameMode::RandomAICountryIndex"
  },
  {
   "rva": "0x1b3f80",
@@ -56946,8 +56946,8 @@
  {
   "rva": "0x1b4070",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Fill_Team_List@MultiplayerGameMode@@UAEXPAUHWND__@@H@Z",
-  "name": "MultiplayerGameMode::Fill_Team_List (slot 16)"
+  "symbol": "?PopulateTeamDropdownForPlayer@MultiplayerGameMode@@UAEXPAUHWND__@@H@Z",
+  "name": "MultiplayerGameMode::PopulateTeamDropdownForPlayer"
  },
  {
   "rva": "0x1b4150",
@@ -56970,14 +56970,14 @@
  {
   "rva": "0x1b42c0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Prepare_Scenario@MultiplayerGameMode@@UAE_NXZ",
-  "name": "MultiplayerGameMode::Prepare_Scenario (slot 26)"
+  "symbol": "?UnfixAlliances@MultiplayerGameMode@@UAE_NXZ",
+  "name": "MultiplayerGameMode::UnfixAlliances"
  },
  {
   "rva": "0x1b42d0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Is_Valid_House@MultiplayerGameMode@@UAE_NH@Z",
-  "name": "MultiplayerGameMode::Is_Valid_House (slot 7)"
+  "symbol": "?IsCountryAllowed@MultiplayerGameMode@@UAE_NH@Z",
+  "name": "MultiplayerGameMode::IsCountryAllowed"
  },
  {
   "rva": "0x1b42e0",
@@ -57006,20 +57006,20 @@
  {
   "rva": "0x1b4820",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Create_Base@MultiplayerGameMode@@UAE_NPAVHouseClass@@AAH@Z",
-  "name": "MultiplayerGameMode::Create_Base (slot 42)"
+  "symbol": "?SpawnBaseUnits@MultiplayerGameMode@@UAE_NPAVHouseClass@@I@Z",
+  "name": "MultiplayerGameMode::SpawnBaseUnits"
  },
  {
   "rva": "0x1b48f0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Create_Units@MultiplayerGameMode@@UAE_NPAVHouseClass@@AAH@Z",
-  "name": "MultiplayerGameMode::Create_Units"
+  "symbol": "?GenerateStartingUnits@MultiplayerGameMode@@UAE_NPAVHouseClass@@AAH@Z",
+  "name": "MultiplayerGameMode::GenerateStartingUnits"
  },
  {
   "rva": "0x1b4cb0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Virtual_28@MultiplayerGameMode@@UAE_NXZ",
-  "name": "MultiplayerGameMode::Virtual_28 (slot 28)"
+  "symbol": "?vt_entry_70@MultiplayerGameMode@@UAE_NXZ",
+  "name": "MultiplayerGameMode::vt_entry_70"
  },
  {
   "rva": "0x1b4cc0",
@@ -57030,8 +57030,8 @@
  {
   "rva": "0x1b4d00",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Reveal_Map@MultiplayerGameMode@@UAE_NXZ",
-  "name": "MultiplayerGameMode::Reveal_Map (slot 29)"
+  "symbol": "?OnGameStart@MultiplayerGameMode@@UAE_NXZ",
+  "name": "MultiplayerGameMode::OnGameStart"
  },
  {
   "rva": "0x1b4d10",

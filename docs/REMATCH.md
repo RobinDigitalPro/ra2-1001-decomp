@@ -540,4 +540,14 @@ the rework phase.
 
 Link-only change: m85 slider.cpp and connect.cpp leave the link (link_exclude.json, with reasons). They are claimless 1.006
 copies whose pick-any vtable / `??_G` were executed instead of the claims.
+# mpcoop1 REMATCH additions (2026-12-01)
+
+No STEERING, COUNT ANCHOR, KIND-3 or ORIGINAL BUG line was added or removed. Nothing for REMATCH.md.
+
+For the rework (information only):
+- MultiplayerGameMode::SpawnBaseUnits(HouseClass *, unsigned) is the 1.001 form chosen by the byte gate (claimed caller
+  GenerateUnits 0x1b45d0). The unclaimed ra2 Create_Starting_Forces, a twin of GenerateUnits, now passes the value instead of
+  the address of `money`. The parameter is unused in the base, so behaviour is unchanged.
+- FreeForAll has no IsSkirmishAllowed override in 1.001 (retail slot 12 = base 0x5b3ec0). A later 1.006 back-port would
+  re-add it.
 

@@ -8056,12 +8056,6 @@
   "note": "relocation target in MPCooperative::Slot13 (slot 13)",
   "source": "MPCoop.claims.json"
  },
- "?Slot05@MultiplayerGameMode@@UAE_NH@Z": {
-  "address": "0x5b3e70",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot05 (slot 5)",
-  "source": "MPCoop.claims.json"
- },
  "??0?$DynamicVectorClass@H@@QAE@ABV0@@Z": {
   "address": "0x46ca20",
   "evidence": "function_start",
@@ -8102,12 +8096,6 @@
   "address": "0x664ea0",
   "evidence": "function_start",
   "note": "relocation target in MPCooperative::Slot21 (slot 21, sends AI settings)",
-  "source": "MPCoop.claims.json"
- },
- "?Slot16@MultiplayerGameMode@@UAEXHH@Z": {
-  "address": "0x5b4070",
-  "evidence": "function_start",
-  "note": "relocation target in MPCooperative::Slot16 (slot 16)",
   "source": "MPCoop.claims.json"
  },
  "?Wide_To_Ascii@@YIPBDPBG@Z": {

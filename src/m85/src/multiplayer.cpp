@@ -98,10 +98,10 @@ DynamicVectorClass<MultiplayerGameMode *> & Game_Modes(void); // RA2: 0x005B6C30
 /// <summary>
 /// The country a player of this mode gets when the lobby does not choose one: none (-2).
 /// </summary>
-int MultiplayerGameMode::DefaultCountry(void) // RA2: 0x005B6EB0, slot 0x28 of the vtable
-{
-	return(-2); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::DefaultCountry removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 // level-2 1.001: First_Game_Mode is Default_Game_Mode (0x1b39d0), defined and claimed in src/ra2/Multiplayer.cpp; this twin body was removed (twins4)
 
@@ -147,79 +147,79 @@ int MultiplayerGameMode::DefaultCountry(void) // RA2: 0x005B6EB0, slot 0x28 of t
 /// Gives every player a team of their own (the team is the player's number), except those
 /// that have no country, who are observers (team -1).
 /// </summary>
-bool MultiplayerGameMode::AssignTeams(void) // RA2: 0x005B7350
-{
-	for (int i = 0; i < Session.Players.Count(); i++) { // RA2: as above
-		if (Session.Players[i]->Get_Country() == -3) { // RA2: as above
-			Session.Players[i]->Slot.SpectatorFlag = -1; // RA2: as above
-		} else { // RA2: as above
-			Session.Players[i]->Slot.SpectatorFlag = i; // RA2: as above
-		}
-	}
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::AssignTeams removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Every player is allowed to start; a mode may refuse and say why.
 /// </summary>
-bool MultiplayerGameMode::CheckStartConditions(WideWstring * message) // RA2: 0x005B73A0
-{
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::CheckStartConditions removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 /// <summary>
 /// A slot of the vtable not named yet: this mode answers true (what it is asked is open).
 /// </summary>
-bool MultiplayerGameMode::vt_entry_50(void) // RA2: 0x005B73B0, slot 0x50 of the vtable; true
-{
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::vt_entry_50 removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 /// <summary>
 /// A slot of the vtable not named yet: this mode answers true (what it is asked is open).
 /// </summary>
-bool MultiplayerGameMode::vt_entry_54(void) // RA2: 0x005B73C0, slot 0x54 of the vtable; true
-{
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::vt_entry_54 removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 /// <summary>
 /// The teams need no change when the game starts.
 /// </summary>
-bool MultiplayerGameMode::AssignTeamsAtStart(void) // RA2: 0x005B73D0
-{
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::AssignTeamsAtStart removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 /// <summary>
 /// Whether the computer may play in this mode (the last entry of the mode's line in MPModes.ini).
 /// </summary>
-bool MultiplayerGameMode::IsAIAllowed(void) // RA2: 0x005B73E0
-{
-	return(AIAllowed); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::IsAIAllowed removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 /// <summary>
 /// A skirmish does not offer the mode unless it says so.
 /// </summary>
-bool MultiplayerGameMode::IsSkirmishAllowed(void) // RA2: 0x005B73F0
-{
-	return(false); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::IsSkirmishAllowed removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 /// <summary>
 /// The index of the first map in the session's list that this mode allows, or -1.
 /// </summary>
-int MultiplayerGameMode::FirstValidMapIndex(void) // RA2: 0x005B7400
-{
-	int count = Session.Scenarios.Count(); // RA2: as above
-	for (int i = 0; i < count; i++) { // RA2: as above
-		if (IsMapAllowed(Session.Scenarios[i])) { // RA2: as above
-			return(i); // RA2: as above
-		}
-	}
-	return(-1); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::FirstValidMapIndex removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Whether a map suits this mode: a random map needs a mode that allows the computer; another
@@ -239,18 +239,18 @@ bool MultiplayerGameMode::IsMapAllowed(MultiMission const * map) // RA2: 0x005B7
 /// <summary>
 /// The country of a human player who has none chosen: the session picks a random side.
 /// </summary>
-int MultiplayerGameMode::RandomHumanCountryIndex(void) // RA2: 0x005B74C0
-{
-	return(Session.Random_Side()); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::RandomHumanCountryIndex removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 /// <summary>
 /// The computer's countries are chosen as the humans' are.
 /// </summary>
-int MultiplayerGameMode::RandomAICountryIndex(void) // RA2: 0x005B74D0
-{
-	return(RandomHumanCountryIndex()); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::RandomAICountryIndex removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 /// <summary>
 /// Fills a combo box with the entries of a team list (each entry is its own item data) and
@@ -289,26 +289,26 @@ void MultiplayerGameMode::DrawTeamDropdown(HWND hwnd, DynamicVectorClass<MultiMi
 /// Makes the teams again and fills a combo box with their titles (each team is the item's
 /// data), selecting the team of the player with the list index.
 /// </summary>
-void MultiplayerGameMode::PopulateTeamDropdownForPlayer(HWND hwnd, int index) // RA2: 0x005B75D0
-{
-	Clear_ComboBox(hwnd); // RA2: as above
-	for (int i = 0; i < MPTeams.Count(); i++) { // RA2: as above
-		delete MPTeams[i]; // RA2: as above
-	}
-	MPTeams.Clear(); // RA2: as above
-	CreateMPTeams(&MPTeams); // RA2: as above
-	if (index >= 0 && index < Session.Players.Count()) { // RA2: as above
-		int slot = Session.Players[index]->Slot.SpectatorFlag; // RA2: as above
-		for (int i = 0; i < MPTeams.Count(); i++) { // RA2: as above
-			MultiplayerTeam * entry = MPTeams[i]; // RA2: as above
-			int item = SendMessage(hwnd, CB_ADDSTRING, 0, (LPARAM)entry->Title.text()); // RA2: as above
-			if (entry->Index == slot) { // RA2: as above
-				SendMessage(hwnd, CB_SETCURSEL, item, 0); // RA2: as above
-			}
-			SendMessage(hwnd, CB_SETITEMDATA, item, (LPARAM)entry); // RA2: as above
-		}
-	}
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::PopulateTeamDropdownForPlayer removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// The team with a team number; the teams are made first when there are fewer than three.
@@ -351,19 +351,19 @@ void MultiplayerGameMode::CreateMPTeams(DynamicVectorClass<MultiplayerTeam *> * 
 /// <summary>
 /// The scenario's alliances may be changed.
 /// </summary>
-bool MultiplayerGameMode::UnfixAlliances(void) // RA2: 0x005B7820
-{
-	Scen->Special.IsAllianceFixed = false; // RA2: as above
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::UnfixAlliances removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
+
 
 /// <summary>
 /// Every country may be picked in this mode.
 /// </summary>
-bool MultiplayerGameMode::IsCountryAllowed(int country) // RA2: 0x005B7830, slot 0x1C of the vtable; every country is allowed
-{
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::IsCountryAllowed removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 /// <summary>
 /// The mode's INI file: made at the first call, and read when the file is there.
@@ -563,26 +563,26 @@ bool MultiplayerGameMode::GenerateUnits(void) // RA2: 0x005B7CE0
 /// may own) on the center of its base, or as near as it fits.
 /// </summary>
 /// <returns>Returns false when there is no base unit or it cannot be placed.</returns>
-bool MultiplayerGameMode::SpawnBaseUnits(HouseClass * house, unsigned unused) // RA2: 0x005B7F90
-{
-	if (!Session.Options.Bases) { // RA2: as above
-		return(true); // RA2: as above
-	}
-	UnitTypeClass const * type = house->Get_First_Ownable(Rule->BaseUnit); // RA2: as above
-	if (type != NULL) { // RA2: as above
-		UnitClass * unit = new UnitClass(type, house); // RA2: as above
-		if (unit != NULL) { // RA2: as above
-			if (unit->Unlimbo(house->Center)) { // RA2: as above
-				return(true); // RA2: as above
-			}
-			if (Scan_Place_Object(unit, Cell(house->Center), 1)) { // RA2: as above
-				return(true); // RA2: as above
-			}
-			delete unit; // RA2: as above
-		}
-	}
-	return(false); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::SpawnBaseUnits removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Spends the money of a house on random starting units, as long as that is possible: units
@@ -592,66 +592,66 @@ bool MultiplayerGameMode::SpawnBaseUnits(HouseClass * house, unsigned unused) //
 /// units guard the area. Gives up after 20 failed placements.
 /// </summary>
 /// <returns>Returns false when no type fits the house.</returns>
-bool MultiplayerGameMode::GenerateStartingUnits(HouseClass * house, int & amount) // RA2: 0x005B8060
-{
-	if (amount > 0) { // RA2: as above
-		int total = amount; // RA2: as above
-		DynamicVectorClass<UnitTypeClass *> units; // RA2: as above
-		DynamicVectorClass<InfantryTypeClass *> infantry; // RA2: as above
-		int owner = 1 << house->Class->HeapID; // RA2: as above
-		for (int u = 0; u < UnitTypes.Count(); u++) { // RA2: as above
-			UnitTypeClass * type = UnitTypes[u]; // RA2: as above
-			if (type->IsAllowedToStartInMultiplayer && (type->Ownable & owner) && type->Level <= house->Control.TechLevel) { // RA2: as above
-				if (!Rule->BaseUnit.Is_In_List(type)) { // RA2: as above
-					units.Add(type); // RA2: as above
-				}
-			}
-		}
-		for (int n = 0; n < InfantryTypes.Count(); n++) { // RA2: as above
-			InfantryTypeClass * type = InfantryTypes[n]; // RA2: as above
-			if (type->IsAllowedToStartInMultiplayer && (type->Ownable & owner) && type->Level <= house->Control.TechLevel) { // RA2: as above
-				infantry.Add(type); // RA2: as above
-			}
-		}
-		if (units.Count() == 0 && infantry.Count() == 0) { // RA2: as above
-			return(false); // RA2: as above
-		}
-		int tries = 20; // RA2: as above
-		while (amount > 0 && tries > 0) { // RA2: as above
-			TechnoTypeClass * type; // RA2: as above
-			if (amount > total / 3 && units.Count() != 0) { // RA2: as above
-				type = units[Scen->RandomNumber(0, units.Count() - 1)]; // RA2: as above
-			} else { // RA2: as above
-				type = infantry[Scen->RandomNumber(0, infantry.Count() - 1)]; // RA2: as above
-			}
-			ObjectClass * object = type->Create_One_Of(house); // RA2: as above
-			TechnoClass * techno = dynamic_cast<TechnoClass *>(object); // RA2: as above
-			if (!Scan_Place_Object(techno, Cell(house->Center), 4)) { // RA2: as above
-				delete techno; // RA2: as above
-				tries--; // RA2: as above
-			} else { // RA2: as above
-				amount -= type->Raw_Cost(); // RA2: as above
-				if (Scen->Special.IsInitialVeteran) { // RA2: as above
-					techno->Veterancy.Set_Elite(true); // RA2: as above
-				}
-				if (house->Is_Human_Player()) { // RA2: as above
-					techno->Set_Mission(MISSION_GUARD); // RA2: as above
-				} else { // RA2: as above
-					techno->Set_Mission(MISSION_GUARD_AREA); // RA2: as above
-				}
-			}
-		}
-	}
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::GenerateStartingUnits removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// A slot of the vtable not named yet: this mode answers true (what it is asked is open).
 /// </summary>
-bool MultiplayerGameMode::vt_entry_70(void) // RA2: 0x005B8420, slot 0x70 of the vtable; true
-{
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::vt_entry_70 removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 /// <summary>
 /// The team of the player that has a house (the player's team is -1 for an observer), or -1
@@ -662,10 +662,10 @@ bool MultiplayerGameMode::vt_entry_70(void) // RA2: 0x005B8420, slot 0x70 of the
 /// <summary>
 /// Nothing to do when the game starts.
 /// </summary>
-bool MultiplayerGameMode::OnGameStart(void) // RA2: 0x005B8470, slot 0x74 of the vtable; true
-{
-	return(true); // RA2: as above
-}
+// level-2 1.001: mpcoop1: 1.006 twin MultiplayerGameMode::OnGameStart removed; the claimed 1.001 body is in src/ra2/Multiplayer.cpp
+
+
+
 
 
 

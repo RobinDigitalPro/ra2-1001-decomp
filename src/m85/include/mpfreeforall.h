@@ -15,6 +15,6 @@ class FreeForAll : public MultiplayerGameMode
 		virtual bool AssignTeams(void) override;
 		virtual bool CheckStartConditions(WideWstring * message) override;
 		virtual bool AssignTeamsAtStart(void) override;
-		virtual bool IsSkirmishAllowed(void) override;
+		// level-2 1.001: no IsSkirmishAllowed override (the retail FreeForAll vtable 0x7918ec slot 12 is the base body 0x5b3ec0; mpcoop1)
 		virtual void PopulateTeamDropdownForPlayer(HWND hwnd, int index) override;
 };

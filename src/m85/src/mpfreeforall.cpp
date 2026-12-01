@@ -71,9 +71,9 @@ void FreeForAll::PopulateTeamDropdownForPlayer(HWND hwnd, int index)
 	SendMessage(hwnd, CB_SETCURSEL, 0, 0);
 }
 
-bool FreeForAll::IsSkirmishAllowed(void)
-{
-	return(true);
-}
+// level-2 1.001: mpcoop1: no 1.006 IsSkirmishAllowed override in 1.001 (retail FreeForAll slot 12 = base 0x5b3ec0)
+
+
+
 
 
