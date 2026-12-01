@@ -594,7 +594,7 @@ void Load_Random_Map_Preview(HWND dialog);             // 0x5c5140
 struct SkirmishSettingsType; void Save_Skirmish_Settings(HWND dialog, SkirmishSettingsType * settings);    // 0x5c51d0
 struct SessionOptionsClass; void Load_Lobby_Options(HWND dialog, SessionOptionsClass * options);    // 0x5c5350
 void Center_Window_Within_Window(HWND dialog);             // 0x72bc20
-extern bool RandomMapIdle;                      // 0x7d11a0 (.data, initial true; see ModemHst.cpp)
+extern bool IsRandomMap;                      // 0x7d11a0 (.data, initial true; see ModemHst.cpp)
 extern HWND MainWindow;                         // 0xb0de50
 
 class VersionClass {
@@ -611,11 +611,11 @@ public:
 extern Random2Class NonCriticalRandomNumber;     // 0x821558
 
 extern bool Flag_A5A8BE;                        // 0xa5a8be (meaning unknown)
-extern int NetDialogResult;                     // 0xa59a0c (this file's .bss; name provisional)
+extern int _netresponse;                        // 0xa59a0c; level-2 1.001: the one retail object, defined in m85 netdlg2.cpp (datatwin1)
 
-extern bool OptionsLocked;                      // 0xa59a18 (this file's .bss; name provisional)
-extern int NetState;                            // 0xa59a14 (this file's .bss; 1/2 = joined/hosting? provisional)
-extern char NetPassword[];                      // 0xa5974c (this file's .bss; meaning provisional)
+extern bool Net2OptionsLocked;                      // 0xa59a18; level-2 1.001: defined in m85 netdlg2.cpp (datatwin1)
+enum JoinStateType {}; extern JoinStateType JoinState; // 0xa59a14; level-2 1.001: m85 netdlg.h JoinStateType, defined in m85 netdlg2.cpp (datatwin1)
+extern char SerialNumber[];                     // 0xa5974c; level-2 1.001: defined in m85 netdlg2.cpp (datatwin1)
 
 // Helpers in netshare.cpp and other files (names provisional).
 void Build_Player_Text(wchar_t * buffer);       // 0x5c2b20
@@ -1028,7 +1028,7 @@ LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND dialog, UINT message, WPARAM
             int id = LOWORD(wparam);
             switch (id) {
                 case 0x541:
-                    if (IsWindowEnabled(dialog) && NetDialogResult == 0) {
+                    if (IsWindowEnabled(dialog) && _netresponse == 0) {
                         wchar_t name[0x14];
                         name[0] = 0;
                         HWND item = GetDlgItem(dialog, 0x541);
@@ -1060,7 +1060,7 @@ LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND dialog, UINT message, WPARAM
                     break;
 
                 case 0x549:
-                    if (NetState <= 0) {
+                    if (JoinState <= 0) {
                         int oldgame = SelectedGame;
                         int sel = SendDlgItemMessageA(dialog, 0x549, LB_GETCURSEL, 0, 0);
                         if (sel >= 0 && AllowGameSelect) {
@@ -1076,14 +1076,14 @@ LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND dialog, UINT message, WPARAM
                             return FALSE;
                         }
                         if (HIWORD(wparam) == LBN_DBLCLK) {
-                            NetDialogResult = 0x6cd;
+                            _netresponse = 0x6cd;
                             return FALSE;
                         }
                     }
                     break;
 
                 case 0x5c0:
-                    NetDialogResult = 0x5c0;
+                    _netresponse = 0x5c0;
                     return FALSE;
 
                 case 0x6cc:
@@ -1094,7 +1094,7 @@ LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND dialog, UINT message, WPARAM
                     if (item != NULL) {
                         EnableWindow(item, FALSE);
                     }
-                    NetDialogResult = id;
+                    _netresponse = id;
                     return FALSE;
                 }
             }
@@ -1200,7 +1200,7 @@ void Send_Chat_Message(HWND dialog, int color, int id)
         packet.Message.ID = id;
         packet.Message.NameCRC = Compute_Name_CRC(Session.GameName);
 
-        if (NetState == 2) {
+        if (JoinState == 2) {
             int count = Session.Players.ActiveCount;
             for (int i = 1; i < count; i++) {
                 Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[i]->Address);
@@ -1281,7 +1281,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
             switch (id) {
                 case 0x411: case 0x412: case 0x413: case 0x414:
                 case 0x415: case 0x416: case 0x417: case 0x418:
-                    if (HIWORD(wparam) == CBN_SELCHANGE && !OptionsLocked && Is_Host()) {
+                    if (HIWORD(wparam) == CBN_SELCHANGE && !Net2OptionsLocked && Is_Host()) {
                         int value = Get_Combo_Data(dialog, id, -1);
                         Set_Slot_Node(dialog, id, (NodeNameType *)value, 2);
                         return FALSE;
@@ -1289,22 +1289,22 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
                     break;
 
                 case IDCANCEL:
-                    if (!OptionsLocked) {
+                    if (!Net2OptionsLocked) {
                         if (MultiplayerMapPreview != NULL) {
                             delete MultiplayerMapPreview;
                             MultiplayerMapPreview = NULL;
                         }
                         Save_Skirmish_Settings(dialog, (SkirmishSettingsType *)&Session.Field1B8);
-                        NetDialogResult = 2;
+                        _netresponse = 2;
                         return FALSE;
                     }
                     break;
 
                 case 0x588:
                     EnableWindow(GetDlgItem(dialog, 0x588), FALSE);
-                    OptionsLocked = true;
+                    Net2OptionsLocked = true;
                     Save_Skirmish_Settings(dialog, (SkirmishSettingsType *)&Session.Field1B8);
-                    NetDialogResult = 0x588;
+                    _netresponse = 0x588;
                     return FALSE;
 
                 case 0x540:
@@ -1316,17 +1316,17 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
                     break;
 
                 case 0x5aa:
-                    if (!OptionsLocked) {
+                    if (!Net2OptionsLocked) {
                         int oldscenario = Session.ScenarioIdx;
                         bool oldmode = !SessionGameMode || SessionGameMode->Slot_12();
                         OwnerDraw::WS_Save_Dialog_Values(dialog);
                         ShowWindow(dialog, SW_HIDE);
-                        RandomMapIdle = false;
+                        IsRandomMap = false;
                         if (Map_Selection_Dialog(MainWindow) == 2) {
                             Session.ScenarioIdx = oldscenario;
                             Set_Scenario_Info_From_Index(oldscenario);
                             Update_Network_Dialog_Preview(dialog);
-                            RandomMapIdle = true;
+                            IsRandomMap = true;
                             ShowWindow(dialog, SW_SHOW);
                             Load_Random_Map_Preview(dialog);
                             Send_Lobby_Options(true, false);
@@ -1338,7 +1338,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
                         } else {
                             Scenario_Changed(dialog, oldscenario, Session.ScenarioIdx);
                         }
-                        RandomMapIdle = true;
+                        IsRandomMap = true;
                         ShowWindow(dialog, SW_SHOW);
                         Show_Scenario_Name(dialog);
                         Load_Random_Map_Preview(dialog);
@@ -1366,7 +1366,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 
                 case 0x510: case 0x513: case 0x514: case 0x51e: case 0x51f: case 0x520: case 0x521:
                 case 0x6a1:
-                    if (HIWORD(wparam) == CBN_SELCHANGE && !OptionsLocked) {
+                    if (HIWORD(wparam) == CBN_SELCHANGE && !Net2OptionsLocked) {
                         Slot_Side_Changed(dialog, id);
                         Send_Lobby_Options(true, false);
                         Net2DisplayUsersFull(false);
@@ -1376,7 +1376,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 
                 case 0x522: case 0x523: case 0x524: case 0x525: case 0x526: case 0x527: case 0x528:
                 case 0x6a2:
-                    if (HIWORD(wparam) == CBN_SELCHANGE && !OptionsLocked) {
+                    if (HIWORD(wparam) == CBN_SELCHANGE && !Net2OptionsLocked) {
                         Slot_Color_Changed(dialog, id);
                         Send_Lobby_Options(true, false);
                         Net2DisplayUsersFull(false);
@@ -1413,7 +1413,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 
         case WM_HSCROLL:
         case WM_VSCROLL:
-            if (!OptionsLocked) {
+            if (!Net2OptionsLocked) {
                 Session.GameSpeed = 6 - SendDlgItemMessageA(dialog, 0x529, TBM_GETPOS, 0, 0);
                 Session.Credits = SendDlgItemMessageA(dialog, 0x402, TBM_GETPOS, 0, 0);
                 Session.UnitCount = SendDlgItemMessageA(dialog, 0x54f, TBM_GETPOS, 0, 0);
@@ -1466,7 +1466,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 // 0x5baae0
 BOOL CALLBACK Options_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    if (!OptionsLocked) {
+    if (!Net2OptionsLocked) {
         switch (message) {
             case 0x497:
                 Fill_Options_Dialog(dialog, 1);
@@ -1552,7 +1552,7 @@ void Unjoin_Game(int game)
         Call_Back();
     }
 
-    if (NetState == 1 || NetState == 2) {
+    if (JoinState == 1 || JoinState == 2) {
         if (!Session.Games[game]->Address.Is_Broadcast()) {
             Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Games[game]->Address);
         }
@@ -1604,7 +1604,7 @@ void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init)
         }
     }
 
-    if ((chat_timer == 0 && NetState < 2) || chatnow) {
+    if ((chat_timer == 0 && JoinState < 2) || chatnow) {
         chat_timer = 83;
         GlobalPacketType packet;
         memset(&packet, 0, sizeof(packet));
@@ -1641,12 +1641,12 @@ bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address)
 
     if (packet->Command == NET_QUERY_PLAYER) {
         if (stricmp(packet->Name, Wide_To_Narrow(Session.GameName)) == 0 && wcslen(Session.GameName) > 0
-            && !Session.Flag2372 && NetState >= 2) {
+            && !Session.Flag2372 && JoinState >= 2) {
             GlobalPacketType reply;
             memset(&reply, 0, sizeof(reply));
             reply.Command = NET_ANSWER_PLAYER;
             strcpy(reply.Name, Session.Handle);
-            strcpy(reply.Name2, NetPassword);
+            strcpy(reply.Name2, SerialNumber);
             reply.PlayerInfo.Value1 = Session.Chosen_House();
             reply.PlayerInfo.Value2 = Session.Chosen_Color();
             reply.PlayerInfo.NameCRC = Compute_Name_CRC(Session.GameName);
@@ -1746,8 +1746,8 @@ LRESULT CALLBACK MPlayer_Guest_Dialog_Proc(HWND dialog, UINT message, WPARAM wpa
             int id = LOWORD(wparam);
             switch (id) {
                 case IDCANCEL:
-                    if (!OptionsLocked) {
-                        NetDialogResult = 2;
+                    if (!Net2OptionsLocked) {
+                        _netresponse = 2;
                         return FALSE;
                     }
                     break;

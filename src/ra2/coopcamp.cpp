@@ -582,7 +582,7 @@ int Coop_House_From_Name(char const * name);
 
 // ---- end of local declarations ----
 
-static char EncodeBuffer[1024];                 // 0x8394a0
+extern char EncodedBuffer[1024];                // 0x8394a0; level-2 1.001: defined in m85 coopcamp.cpp, the one retail buffer (datatwin1: was a file-static twin EncodedBuffer)
 static char DecodeBuffer[1024];                 // 0x8398a0
 static char CampaignBuffer[128];                // 0x839cf8
 
@@ -626,18 +626,18 @@ inline char * Encode_Name(char const * string)
 {
     int index = 0;
     for (; *string; string++) {
-        if (index >= (int)sizeof(EncodeBuffer) - 3) break;
+        if (index >= (int)sizeof(EncodedBuffer) - 3) break;
         if (!isalnum(*string)) {
-            EncodeBuffer[index++] = '=';
-            EncodeBuffer[index++] = Hex_Digit(*string >> 4);
-            EncodeBuffer[index] = Hex_Digit(*string & 0x0F);
+            EncodedBuffer[index++] = '=';
+            EncodedBuffer[index++] = Hex_Digit(*string >> 4);
+            EncodedBuffer[index] = Hex_Digit(*string & 0x0F);
         } else {
-            EncodeBuffer[index] = *string;
+            EncodedBuffer[index] = *string;
         }
         index++;
     }
-    EncodeBuffer[index] = 0;
-    return EncodeBuffer;
+    EncodedBuffer[index] = 0;
+    return EncodedBuffer;
 }
 
 // 0x48dd50

@@ -6313,10 +6313,10 @@ LRESULT __stdcall Default_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 /// routine does not handle itself.</returns>
 ConvertClass *__cdecl Get_Sidebar_Art_Drawer(); // RA2: 0x6F45F0
 ConvertClass *__cdecl Get_Main_Button_Drawer(); // RA2: 0x6F2250
-extern ShapeSet *Cancel_Button_Shape; // RA2: 0xAC10C0
-extern RGBClass Menu_Disabled_Color; // RA2: 0xAC109C
-extern RGBClass Soviet_Disabled_Color; // RA2: 0xAC1100
-extern RGBClass Allied_Disabled_Color; // RA2: 0xAC1008
+extern void *ArtMainButton; // level-2 1.001: defined in txtlabel2.cpp (datatwin1: was the LinkGlobals twin Cancel_Button_Shape); RA2: 0xAC10C0
+extern RGBClass DarkRedColor1; // level-2 1.001: defined (72, 0, 0) in txtlabel2.cpp (datatwin1: was the never-initialised LinkGlobals twin Menu_Disabled_Color); RA2: 0xAC109C
+extern RGBClass DarkRedColor2; // level-2 1.001: defined (72, 0, 0) in txtlabel2.cpp (datatwin1: was Soviet_Disabled_Color); RA2: 0xAC1100
+extern RGBClass TealColor; // level-2 1.001: defined (0, 82, 117) in txtlabel2.cpp (datatwin1: was Allied_Disabled_Color); RA2: 0xAC1008
 
 namespace OwnerDraw { // RA2: as above
 
@@ -6419,14 +6419,14 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 					frame = selected_frame;
 				} else if (data->ButtonKind == 3) { // RA2: as above
 					drawer = Get_Main_Button_Drawer(); // RA2: as above
-					shape = Cancel_Button_Shape; // RA2: as above
+					shape = (ShapeSet *)ArtMainButton; // RA2: as above
 					int selected_frame = 0;
 					if (state & 1) selected_frame = 1;
 					else if (data->IsFlashLit) selected_frame = 2;
 					frame = selected_frame;
 				}
 				if (style & WS_DISABLED) {
-					int pixel = Session.Is_In_Game() ? (Scen->IsGDI ? Button_Disabled_Pixel(Allied_Disabled_Color) : DSurface::Build_Hicolor_Pixel(Soviet_Disabled_Color)) : DSurface::Build_Hicolor_Pixel(Menu_Disabled_Color);
+					int pixel = Session.Is_In_Game() ? (Scen->IsGDI ? Button_Disabled_Pixel(TealColor) : DSurface::Build_Hicolor_Pixel(DarkRedColor2)) : DSurface::Build_Hicolor_Pixel(DarkRedColor1);
 					color = Pixel_To_Color((unsigned short)pixel); // RA2: as above
 				}
 				Point2D point = Copy_Point((Point2D const *)&rect); // RA2: as above
@@ -11210,9 +11210,9 @@ void __fastcall Draw_Slide_Top(Surface *surface, Rect const &window); // RA2: as
 void __fastcall Draw_Score_Top(Surface *surface, Rect const &window); // RA2: as above
 void __fastcall Draw_Sidebar_Art(Surface *surface, Rect const &window, bool arg3); // RA2: as above
 ConvertClass *__cdecl Get_Dialog_Drawer(); // RA2: as above
-extern void *Art_Popup_Back; // RA2: as above
-extern void *Art_Popup_Back_Allied; // RA2: as above
-extern void *Art_Popup_Back_Soviet; // RA2: as above
+extern void *ArtPopupBack; // level-2 1.001: defined in txtlabel2.cpp (datatwin1: was the LinkGlobals twin Art_Popup_Back); RA2: as above
+extern void *ArtPopupBackAllied; // level-2 1.001: txtlabel2.cpp (datatwin1); RA2: as above
+extern void *ArtPopupBackSoviet; // level-2 1.001: txtlabel2.cpp (datatwin1); RA2: as above
 
 namespace OwnerDraw { // RA2: as above
 
@@ -11283,12 +11283,12 @@ void __fastcall Dialog_On_WM_PAINT(HWND window) // RA2: as above
                 void *shape; // RA2: as above
                 if (Session.Is_In_Game()) { // RA2: as above
                     if (Scen->IsGDI) { // RA2: as above
-                        shape = Art_Popup_Back_Allied; // RA2: as above
+                        shape = ArtPopupBackAllied; // RA2: as above
                     } else {
-                        shape = Art_Popup_Back_Soviet; // RA2: as above
+                        shape = ArtPopupBackSoviet; // RA2: as above
                     }
                 } else {
-                    shape = Art_Popup_Back; // RA2: as above
+                    shape = ArtPopupBack; // RA2: as above
                 }
                 drawer = Get_Dialog_Drawer(); // RA2: as above
                 Draw_Shape(*surface, *drawer, (ShapeSet const *)shape, 0, Point2D(0, 0), to, ShapeFlags_Type(0x400), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0)); // RA2: as above

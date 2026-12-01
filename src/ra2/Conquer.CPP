@@ -519,8 +519,8 @@ extern void * ExceptionReturnAddress;           // 0x84df48
 extern void * ExceptionReturnFrame;             // 0x84df4c
 
 extern int ScenarioInit;                       // 0xa283c4 (meaning unknown)
-extern int Global_A567EC;                       // 0xa567ec (meaning unknown)
-extern int Global_A567F0;                       // 0xa567f0 (meaning unknown)
+extern int TeamEvent;                           // 0xa567ec; level-2 1.001: the one retail object, defined in m85 mainloop.cpp (datatwin1: was a LinkGlobals twin)
+extern int TeamNumber;                          // 0xa567f0; level-2 1.001: the one retail object, defined in m85 mainloop.cpp (datatwin1: was a LinkGlobals twin)
 extern bool GameStatisticsPacketSent;                        // 0xa29408 (meaning unknown)
 extern int Global_AA5038;                       // 0xaa5038 (meaning unknown)
 extern bool ConnectionLost;                     // 0xaa5008
@@ -709,8 +709,8 @@ ExceptionReturn:
 
         if (Session.Record.IsPlayback) {
             MouseCursor->Hide_Mouse();
-            Global_A567EC = 0;
-            Global_A567F0 = 0;
+            TeamEvent = 0;
+            TeamNumber = 0;
         }
 
         if (Session.Type == GAME_INTERNET) {

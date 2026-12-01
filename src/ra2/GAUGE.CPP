@@ -162,7 +162,7 @@ public:
     bool IsDisabled;                            // +0x1e
     unsigned Flags;                             // +0x20
 
-    static GadgetClass * StuckOn;               // 0x84e320
+protected:  static GadgetClass * StuckOn;    // 0x84e320; level-2 1.001: protected as in m85 gadget.h / EA GADGET.H (one decoration @@1, defined in GADGET.CPP; datatwin1)
 };
 
 // RTTI .?AVControlClass@@ (vtable 0x788ea4, 34 slots).

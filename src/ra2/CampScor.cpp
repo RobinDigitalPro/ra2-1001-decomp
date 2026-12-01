@@ -255,7 +255,7 @@ int CampaignControls[MAX_SCORE_PLAYERS][6] = {
 };
 
 bool CampaignFlags[MAX_SCORE_PLAYERS];              // 0x838810, true = player ready (or computer)
-bool CampaignContinue;                              // 0x83884c, true when the campaign goes on
+bool CampaignScoreDone;                             // 0x83884c, true when the campaign goes on; level-2 1.001: m85 campscor.h name, one definition (datatwin1)
 int CampaignRecordCount;                            // 0x838854
 bool CampaignIsReady;                               // 0x838858
 wchar_t CampaignName[64];                           // 0x83885c (size unknown)
@@ -529,7 +529,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
             switch (LOWORD(wparam)) {
                 case IDC_CAMPAIGN_CANCEL:
                     *retval = 2;
-                    CampaignContinue = false;
+                    CampaignScoreDone = false;
                     if (Session.Type == 3 || Session.Type == 4) {
                         Send_Campaign_Packet(PACKET_CAMPAIGN_ABORT);
                     }
@@ -647,12 +647,12 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                     Set_Flag(index, false);
                 }
                 if (All_Flags_Set() && ishost) {
-                    CampaignContinue = true;
+                    CampaignScoreDone = true;
                     Send_Campaign_Packet(PACKET_CAMPAIGN_CONTINUE);
                     break;
                 }
                 if (!ishost) {
-                    CampaignContinue = false;
+                    CampaignScoreDone = false;
                     break;
                 }
                 result = 0;
@@ -673,7 +673,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                         }
                     }
                     if (All_Flags_Set() && ishost) {
-                        CampaignContinue = true;
+                        CampaignScoreDone = true;
                         Send_Campaign_Packet(PACKET_CAMPAIGN_CONTINUE);
                         break;
                     }
@@ -707,11 +707,11 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                         }
                     }
                 } else if (Session.GPacket.Command == PACKET_CAMPAIGN_CONTINUE) {
-                    CampaignContinue = true;
+                    CampaignScoreDone = true;
                     break;
                 } else {
                     if (All_Flags_Set() && ishost) {
-                        CampaignContinue = true;
+                        CampaignScoreDone = true;
                         Send_Campaign_Packet(PACKET_CAMPAIGN_CONTINUE);
                         break;
                     }

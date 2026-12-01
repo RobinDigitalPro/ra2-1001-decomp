@@ -22,7 +22,7 @@
 //   failure, our compile merges into the copy after TXT_ERROR_TOO_MANY).
 
 // Dynamic initializer 0x1c8460: zeroes 16 bytes at 0xa5a968 (this TU's .bss, next to
-// ModemConnectString 0xa5a978); nothing else references them. Meaning unknown.
+// ModemRXString 0xa5a978); nothing else references them. Meaning unknown.
 struct NullMgrUnknownStruct {
     NullMgrUnknownStruct() : A(0), B(0), C(0), D(0) {}
     int A;
@@ -346,7 +346,7 @@ struct SerialHeaderType {
 #define SERIAL_MAGIC        0xDABD
 #define SERIAL_MAGIC2       0xDEAF
 
-bool ConnectCancelled;                          // 0xa5aa2c (set by the cancel dialog and Abort_Modem)
+bool ModemDialogIsOpen;                         // 0xa5aa2c (set by the cancel dialog and Abort_Modem); level-2 1.001: m85 nullmgr.h name, one definition (datatwin1)
 
 // ---- end of local declarations ----
 
@@ -357,7 +357,7 @@ static char ModemResponseNames[4][20] = {       // 0x7d1a54
     "MODEM_CMD_0",
 };
 
-char ModemConnectString[80];                    // 0xa5a978, the modem's connect message
+char ModemRXString[80];                         // 0xa5a978, the modem's connect message; level-2 1.001: m85 name, one definition (datatwin1)
 
 
 
@@ -757,9 +757,9 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
         text = StringTable::LoadString("TXT_DIALING", NULL, __FILE__, __LINE__);
     }
 
-    ConnectCancelled = false;
+    ModemDialogIsOpen = false;
 #line 1415
-    HWND dialog = OwnerDraw::Custom_Message_Box(text, StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
+    HWND dialog = OwnerDraw::Custom_Message_Box(text, StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ModemDialogIsOpen);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
 
@@ -778,7 +778,7 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
         DebugString("Waiting for dial result\n");
 
         while (process == true) {
-            if (OwnerDraw::Dialog_Message_Handler() == true || ConnectCancelled) {
+            if (OwnerDraw::Dialog_Message_Handler() == true || ModemDialogIsOpen) {
                 status = DIAL_CANCELLED;
                 if (SerialPort) {
                     char abortbuf[3] = "\r";
@@ -809,8 +809,8 @@ int NullModemClass::Dial_Modem(char * string, DialMethodType method, bool reconn
             }
 
             if (strstr(buffer, "CON")) {
-                memset(ModemConnectString, 0, sizeof(ModemConnectString));
-                strncpy(ModemConnectString, buffer, sizeof(ModemConnectString) - 1);
+                memset(ModemRXString, 0, sizeof(ModemRXString));
+                strncpy(ModemRXString, buffer, sizeof(ModemRXString) - 1);
                 status = DIAL_CONNECTED;
                 DebugString("Dial result is %s\n", buffer);
                 process = false;
@@ -874,9 +874,9 @@ int NullModemClass::Answer_Modem(bool reconnect)
     DebugString("Waiting for ring\n");
 
     process = true;
-    ConnectCancelled = false;
+    ModemDialogIsOpen = false;
 #line 1589
-    HWND dialog = OwnerDraw::Custom_Message_Box(text, StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ConnectCancelled);
+    HWND dialog = OwnerDraw::Custom_Message_Box(text, StringTable::LoadString("TXT_CANCEL", NULL, __FILE__, __LINE__), &ModemDialogIsOpen);
     if (dialog) {
         OwnerDraw::Display_Dialog(dialog);
 
@@ -885,7 +885,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
         delay = 3600;
 
         while (process == true) {
-            if (OwnerDraw::Dialog_Message_Handler() == true || ConnectCancelled) {
+            if (OwnerDraw::Dialog_Message_Handler() == true || ModemDialogIsOpen) {
                 status = DIAL_CANCELLED;
                 DebugString("Answering cancelled\n");
                 if (SerialPort) {
@@ -925,8 +925,8 @@ int NullModemClass::Answer_Modem(bool reconnect)
                 ring = true;
                 delay = ModemWaitCarrier;
             } else if (strstr(buffer, "CONNECT")) {
-                memset(ModemConnectString, 0, sizeof(ModemConnectString));
-                strncpy(ModemConnectString, buffer, sizeof(ModemConnectString) - 1);
+                memset(ModemRXString, 0, sizeof(ModemRXString));
+                strncpy(ModemRXString, buffer, sizeof(ModemRXString) - 1);
                 status = DIAL_CONNECTED;
                 DebugString("Result is %s\n", buffer);
                 process = false;
@@ -951,7 +951,7 @@ int NullModemClass::Answer_Modem(bool reconnect)
                     delay = 3600;
                 } else {
                     if (SerialPort->Get_Modem_Status() & CD_SET) {
-                        sprintf(ModemConnectString, "%s", "Connected");
+                        sprintf(ModemRXString, "%s", "Connected");
                         status = DIAL_CONNECTED;
                         DebugString("Connected\n");
                     } else {
@@ -1070,24 +1070,24 @@ int NullModemClass::Abort_Modem()
     if (key) {
         Keyboard->Clear();
         if (key == VK_ESCAPE) {
-            ConnectCancelled = true;
+            ModemDialogIsOpen = true;
             return ASYNC_ABORT;
         }
     }
 
-    return ConnectCancelled ? ASYNC_ABORT : 0;
+    return ModemDialogIsOpen ? ASYNC_ABORT : 0;
 }
 
 void NullModemClass::Setup_Abort_Modem()
 {
     SerialPort->Set_Abort_Function(Abort_Modem);
-    ConnectCancelled = false;
+    ModemDialogIsOpen = false;
 }
 
 void NullModemClass::Remove_Abort_Modem()
 {
     SerialPort->Set_Abort_Function(NULL);
-    ConnectCancelled = false;
+    ModemDialogIsOpen = false;
 }
 
 int NullModemClass::Change_IRQ_Priority(int)

@@ -559,21 +559,21 @@ int LastVeteranState = -1;                      // 0x7e2428
 
 // .bss
 static char LastTypeName[0xDC];                 // 0xaa8cd8 (size provisional)
-static int LastCommand;                         // 0xaa8db4
-static bool AttackMoveArmed;                    // 0xaa8db8
-static bool SelectAcrossMap;                    // 0xaa8db9
+int TypeSelectMode;                             // 0xaa8db4; level-2 1.001: m85/1.006 name, one definition shared with m85 uicmnds.cpp (datatwin1)
+bool AttackMoveMode;                            // 0xaa8db8; level-2 1.001: m85/1.006 name, shared (datatwin1)
+bool SelectAcrossMap;                           // 0xaa8db9; level-2 1.001: shared with m85 uicmnds.cpp (datatwin1)
 static bool TypeSelectDown;                     // 0xaa8dba
 static unsigned long TypeSelectTime;            // 0xaa8dbc
-DynamicVectorClass<TechnoClass *> * CycleList;          // 0xaa8dc0
+DynamicVectorClass<TechnoClass *> * TypeSelectList;     // 0xaa8dc0; level-2 1.001: m85/1.006 name, shared (datatwin1)
 static int LastTypeCost;                        // 0xaa8dc4
 static int NextCheerFrame;                      // 0xaa8dc8
 
 // 0x2ea7d0
 void Clear_Cycle_List()
 {
-    if (CycleList) {
-        delete CycleList;
-        CycleList = 0;
+    if (TypeSelectList) {
+        delete TypeSelectList;
+        TypeSelectList = 0;
     }
 }
 
@@ -924,19 +924,19 @@ void Attack_Move_Command()
         Show_Command_Message(StringTable::LoadString("MSG:AttackMoveUnsupported", NULL, __FILE__, __LINE__));
         return;
     }
-    AttackMoveArmed = true;
+    AttackMoveMode = true;
 }
 
 // 0x2eb4c0
 void Attack_Move_Disarm()
 {
-    AttackMoveArmed = false;
+    AttackMoveMode = false;
 }
 
 // 0x2eb4d0
 bool Can_Force_Order()
 {
-    if (AttackMoveArmed) {
+    if (AttackMoveMode) {
         return true;
     }
     bool move = Key_Down(KeyForceMove1) || Key_Down(KeyForceMove2);
@@ -974,14 +974,14 @@ void Attack_Move_Mouse_Small()
 // 0x2eb5d0
 void Attack_Move_Cancel()
 {
-    AttackMoveArmed = false;
+    AttackMoveMode = false;
 }
 
 // 0x2eb5e0
 void Set_Last_Command(int command)
 {
-    LastCommand = command;
-    AttackMoveArmed = false;
+    TypeSelectMode = command;
+    AttackMoveMode = false;
 }
 
 // 0x2eb5f0
@@ -1003,7 +1003,7 @@ void Selection_Scope_Message(wchar_t * buffer)
 void Get_Selection_Info_Text(wchar_t * buffer, wchar_t const * text)
 {
     wchar_t name[100];
-    if (CycleList->Count() && text) {
+    if (TypeSelectList->Count() && text) {
         wcscpy(name, text);
         _wcsupr(name);
         int count = CurrentObject.Count();
@@ -1160,7 +1160,7 @@ static inline void Select_Techno(TechnoClass * techno, void const *)
 void Combatant_Select_Command(bool clear)
 {
     TacticalMap->Unselect_Foreign_Object();
-    if (LastCommand != 1) {
+    if (TypeSelectMode != 1) {
         SelectAcrossMap = false;
     }
     TechnoFilterFunc test = Is_Own_Active;
@@ -1185,8 +1185,8 @@ void Combatant_Select_Command(bool clear)
     Selection_Scope_Message(buffer);
     Show_Command_Message(buffer, -1);
     delete list;
-    LastCommand = 1;
-    AttackMoveArmed = false;
+    TypeSelectMode = 1;
+    AttackMoveMode = false;
 }
 
 #line 990
@@ -1243,7 +1243,7 @@ void Type_Select_Command()
     wchar_t buffer[256];
 
     TacticalMap->Unselect_Foreign_Object();
-    if (LastCommand != 2) {
+    if (TypeSelectMode != 2) {
         SelectAcrossMap = false;
     }
     DynamicVectorClass<char const *> * names = Collect_Selected_Names();
@@ -1266,8 +1266,8 @@ void Type_Select_Command()
     For_Each_If(*list, Accept_Named, Select_Techno, names, NULL);
     Selection_Scope_Message(buffer);
     Show_Command_Message(buffer, -1);
-    LastCommand = 2;
-    AttackMoveArmed = false;
+    TypeSelectMode = 2;
+    AttackMoveMode = false;
     delete names;
     delete list;
 }
@@ -1359,11 +1359,11 @@ int Next_Health_State(int state);
 static void Refresh_Cycle_List()
 {
     Clear_Cycle_List();
-    CycleList = Collect_Selected();
-    if (CycleList->Count() == 0) {
-        delete CycleList;
-        CycleList = 0;
-        CycleList = Collect_Visible(Is_Own_Active_Unit, NULL);
+    TypeSelectList = Collect_Selected();
+    if (TypeSelectList->Count() == 0) {
+        delete TypeSelectList;
+        TypeSelectList = 0;
+        TypeSelectList = Collect_Visible(Is_Own_Active_Unit, NULL);
     }
 }
 
@@ -1373,7 +1373,7 @@ void Health_Nav_Command(bool clear)
     wchar_t buffer[256];
     int state;
 
-    if (LastCommand != 3) {
+    if (TypeSelectMode != 3) {
         Refresh_Cycle_List();
         TacticalMap->Unselect_All();
         state = 0;
@@ -1384,7 +1384,7 @@ void Health_Nav_Command(bool clear)
         }
     }
 
-    DynamicVectorClass<TechnoClass *> * cycle = CycleList;
+    DynamicVectorClass<TechnoClass *> * cycle = TypeSelectList;
     int count = cycle->Count();
     for (int index = 0; index < count; index++) {
         TechnoClass * techno = (*cycle)[index];
@@ -1408,12 +1408,12 @@ void Health_Nav_Command(bool clear)
     Get_Selection_Info_Text(buffer, text);
     Show_Command_Message(buffer);
     LastHealthState = state;
-    int commands = CycleList->Count();
-    LastCommand = 0;
+    int commands = TypeSelectList->Count();
+    TypeSelectMode = 0;
     if (commands) {
-        LastCommand = 3;
+        TypeSelectMode = 3;
     }
-    AttackMoveArmed = false;
+    AttackMoveMode = false;
 }
 
 // 0x2ecc20
@@ -1460,7 +1460,7 @@ void Veterancy_Nav_Command(bool clear)
     wchar_t buffer[256];
     int state;
 
-    if (LastCommand != 4) {
+    if (TypeSelectMode != 4) {
         Refresh_Cycle_List();
         TacticalMap->Unselect_All();
         state = 0;
@@ -1471,7 +1471,7 @@ void Veterancy_Nav_Command(bool clear)
         }
     }
 
-    DynamicVectorClass<TechnoClass *> * cycle = CycleList;
+    DynamicVectorClass<TechnoClass *> * cycle = TypeSelectList;
     int count = cycle->Count();
     for (int index = 0; index < count; index++) {
         TechnoClass * techno = (*cycle)[index];
@@ -1496,12 +1496,12 @@ void Veterancy_Nav_Command(bool clear)
     Get_Selection_Info_Text(buffer, text);
     Show_Command_Message(buffer);
     LastVeteranState = state;
-    int commands = CycleList->Count();
-    LastCommand = 0;
+    int commands = TypeSelectList->Count();
+    TypeSelectMode = 0;
     if (commands) {
-        LastCommand = 4;
+        TypeSelectMode = 4;
     }
-    AttackMoveArmed = false;
+    AttackMoveMode = false;
 }
 
 #line 1431

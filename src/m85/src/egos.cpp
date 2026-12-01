@@ -75,7 +75,7 @@
 **	List of Ego Class instances
 **	There will be one instance for each line of text.
 */
-DynamicVectorClass<EgoClass *> EgoList;
+extern DynamicVectorClass<EgoClass *> EgoList; // level-2 1.001: 0x83dc60, defined and constructed in ra2 Egos.CPP (claims 0xb32b0 / 0xb32f0; datatwin1 removed this second constructed copy)
 
 /*
 **	Number of slideshow pictures
@@ -93,9 +93,9 @@ DynamicVectorClass<EgoClass *> EgoList;
 */
 #define FADE_DELAY		37
 
-Surface * CreditsSurface; // RA2: the credits' surface (0x853118), set by Show_Credits (TibSun: CreditsSurface, the copy the text is undrawn from)
+extern Surface * CreditsSurface; // level-2 1.001: 0x83b448, defined in ra2 Egos.CPP (datatwin1); RA2: the credits' surface (0x853118), set by Show_Credits (TibSun: CreditsSurface, the copy the text is undrawn from)
 
-wchar_t CreditsText[5120]; // RA2: 0x85311C, the current credits line as wide text; its size is not shown, the next variable lies 10260 bytes on
+extern wchar_t CreditsText[5120]; // level-2 1.001: 0x83b44c, defined in ra2 Egos.CPP (datatwin1); RA2: 0x85311C, the current credits line as wide text; its size is not shown, the next variable lies 10260 bytes on
 
 
 /***********************************************************************************************

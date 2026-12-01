@@ -141,7 +141,7 @@ bool AircraftRearmWhenEmpty; // level-2 1.001: retail 0x824814 (.data), referenc
 bool AircraftRearmWhenHalf; // level-2 1.001: retail 0x824815 (.data), referenced 1
 char NullString[236]; // level-2 1.001: retail 0x8248a4 (.data), referenced 14
 BitText * BitText::Instance; // level-2 1.001: retail 0x836d18 (.data), referenced 10
-BitFont * BitFont::Instance; // level-2 1.001: retail 0x836d30 (.data), referenced 15
+// level-2 1.001: retail 0x836d30 is BitFont::Instance, defined in ra2 unnamed/BitText.cpp (datatwin1 moved it there: one object with the former file static Font)
 Cell EmptyCell; // level-2 1.001: retail 0x83705c (.data), referenced 1
 long LastPumpTime; // level-2 1.001: retail 0x839140 (.data), referenced 1
 GroundType Ground[12]; // level-2 1.001: retail 0x8391d0 (.data), referenced 7
@@ -167,8 +167,8 @@ int TrailerMovieIndex; // level-2 1.001: retail 0xa292d8 (.data), referenced 1
 bool GameStatisticsPacketSent; // level-2 1.001: retail 0xa29408 (.data), referenced 5
 int MessageLoopCount; // level-2 1.001: retail 0xa39ed8 (.data), referenced 7
 namespace FPSCounter { bool ReducedEffects; } // level-2 1.001: retail 0xa56758 (.data), referenced 1
-int Global_A567EC; // level-2 1.001: retail 0xa567ec (.data), referenced 1
-int Global_A567F0; // level-2 1.001: retail 0xa567f0 (.data), referenced 1
+// level-2 1.001: retail 0xa567ec is ?TeamEvent@@3HA, defined in m85 mainloop.cpp (datatwin1 removed the twin Global_A567EC)
+// level-2 1.001: retail 0xa567f0 is ?TeamNumber@@3HA, defined in m85 mainloop.cpp (datatwin1 removed the twin Global_A567F0)
 int LastNetFrameTimer; // level-2 1.001: retail 0xa567f4 (.data), referenced 1
 bool ScenarioSaveNameSet; // level-2 1.001: retail 0xa567f8 (.data), referenced 4
 int ChatTarget; // level-2 1.001: retail 0xa56804 (.data), referenced 1
@@ -186,11 +186,11 @@ bool DebugEnabled; // level-2 1.001: retail 0xa58b20 (.data), referenced 1
 bool DebugShowPending; // level-2 1.001: retail 0xa58b21 (.data), referenced 1
 bool MovieAudioSuspended; // level-2 1.001: retail 0xa58c34 (.data), referenced 1
 VQHandle * CurrentVQ; // level-2 1.001: retail 0xa58cc4 (.data), referenced 1
-char NetPassword[644]; // level-2 1.001: retail 0xa5974c (.data), referenced 1
-int NetDialogResult; // level-2 1.001: retail 0xa59a0c (.data), referenced 1
+// level-2 1.001: retail 0xa5974c is ?SerialNumber@@3PADA, defined in m85 netdlg2.cpp (datatwin1 removed the twin NetPassword)
+// level-2 1.001: retail 0xa59a0c is ?_netresponse@@3HA, defined in m85 netdlg2.cpp (datatwin1 removed the twin NetDialogResult)
 int SelectedGame; // level-2 1.001: retail 0xa59a10 (.data), referenced 1
-int NetState; // level-2 1.001: retail 0xa59a14 (.data), referenced 1
-bool OptionsLocked; // level-2 1.001: retail 0xa59a18 (.data), referenced 1
+// level-2 1.001: retail 0xa59a14 is ?JoinState@@3W4JoinStateType@@A, defined in m85 netdlg2.cpp (datatwin1 removed the twin NetState)
+// level-2 1.001: retail 0xa59a18 is ?Net2OptionsLocked@@3_NA, defined in m85 netdlg2.cpp (datatwin1 removed the twin OptionsLocked)
 bool Flag_A5A8BE; // level-2 1.001: retail 0xa5a8be (.data), referenced 3
 char DialString[76]; // level-2 1.001: retail 0xa5a8e0 (.data), referenced 1
 SerialSettingsType * DialSettings; // level-2 1.001: retail 0xa5a92c (.data), referenced 1
@@ -233,13 +233,13 @@ int Global_AA5038; // level-2 1.001: retail 0xaa5038 (.data), referenced 1
 AudioController ScoreAudio; // level-2 1.001: retail 0xaa51a8 (.data), referenced 1
 int ScoreAudioInitialized; // level-2 1.001: retail 0xaa51dc (.data), referenced 1
 int TargetScanDelay; // level-2 1.001: retail 0xaa7cd4 (.data), referenced 1
-RGBClass Allied_Disabled_Color; // level-2 1.001: retail 0xaa8b04 (.data), referenced 1
-RGBClass Menu_Disabled_Color; // level-2 1.001: retail 0xaa8b5c (.data), referenced 1
-ShapeSet * Cancel_Button_Shape; // level-2 1.001: retail 0xaa8b78 (.data), referenced 1
-RGBClass Soviet_Disabled_Color; // level-2 1.001: retail 0xaa8ba4 (.data), referenced 1
-void * Art_Popup_Back; // level-2 1.001: retail 0xaa8ca8 (.data), referenced 1
-void * Art_Popup_Back_Allied; // level-2 1.001: retail 0xaa8cac (.data), referenced 1
-void * Art_Popup_Back_Soviet; // level-2 1.001: retail 0xaa8cb0 (.data), referenced 1
+// level-2 1.001: ?TealColor@@3VRGBClass@@A is defined in m85 txtlabel2.cpp (datatwin1 removed the twin ?Allied_Disabled_Color@@3VRGBClass@@A)
+// level-2 1.001: ?DarkRedColor1@@3VRGBClass@@A is defined in m85 txtlabel2.cpp (datatwin1 removed the twin ?Menu_Disabled_Color@@3VRGBClass@@A)
+// level-2 1.001: ?ArtMainButton@@3PAXA is defined in m85 txtlabel2.cpp (datatwin1 removed the twin ?Cancel_Button_Shape@@3PAVShapeSet@@A)
+// level-2 1.001: ?DarkRedColor2@@3VRGBClass@@A is defined in m85 txtlabel2.cpp (datatwin1 removed the twin ?Soviet_Disabled_Color@@3VRGBClass@@A)
+// level-2 1.001: ?ArtPopupBack@@3PAXA is defined in m85 txtlabel2.cpp (datatwin1 removed the twin ?Art_Popup_Back@@3PAXA)
+// level-2 1.001: ?ArtPopupBackAllied@@3PAXA is defined in m85 txtlabel2.cpp (datatwin1 removed the twin ?Art_Popup_Back_Allied@@3PAXA)
+// level-2 1.001: ?ArtPopupBackSoviet@@3PAXA is defined in m85 txtlabel2.cpp (datatwin1 removed the twin ?Art_Popup_Back_Soviet@@3PAXA)
 int AudioEventTypeCount; // level-2 1.001: retail 0xab83c0 (.data), referenced 1
 WSDialogStruct g_Dialogs[64]; // level-2 1.001: retail 0xb0d630 (.data), referenced 2
 HWND__ * g_TopWindow; // level-2 1.001: retail 0xb0d84c (.data), referenced 3

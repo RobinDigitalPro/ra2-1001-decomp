@@ -9543,7 +9543,7 @@
  {
   "rva": "0x32130",
   "tu": "src/ra2/unnamed/BitText.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E3",
   "name": "dynamic initializer of static ZeroRect (.bss 0x836d20)"
  },
  {
@@ -24232,13 +24232,13 @@
  },
  {
   "rva": "0xb4040",
-  "tu": "src/m85/src/egos.cpp",
+  "tu": "src/ra2/Egos.CPP",
   "symbol": "?Clear@?$DynamicVectorClass@PAVEgoClass@@@@UAEXXZ",
   "name": "DynamicVectorClass<EgoClass *> slot 3 (template instance)"
  },
  {
   "rva": "0xb4070",
-  "tu": "src/m85/src/egos.cpp",
+  "tu": "src/ra2/Egos.CPP",
   "symbol": "?ID@?$DynamicVectorClass@PAVEgoClass@@@@UAEHPBQAVEgoClass@@@Z",
   "name": "DynamicVectorClass<EgoClass *> slot 5 (template instance)"
  },
@@ -24250,49 +24250,49 @@
  },
  {
   "rva": "0xb40a0",
-  "tu": "src/m85/src/egos.cpp",
+  "tu": "src/ra2/Egos.CPP",
   "symbol": "??8?$VectorClass@PAVEgoClass@@@@UBE_NABV0@@Z",
   "name": "VectorClass<EgoClass *> slot 1 (template instance)"
  },
  {
   "rva": "0xb40e0",
-  "tu": "src/m85/src/egos.cpp",
+  "tu": "src/ra2/Egos.CPP",
   "symbol": "?Resize@?$VectorClass@PAVEgoClass@@@@UAE_NHPBQAVEgoClass@@@Z",
   "name": "VectorClass<EgoClass *> slot 2 (template instance)"
  },
  {
   "rva": "0xb4190",
-  "tu": "src/m85/src/egos.cpp",
+  "tu": "src/ra2/Egos.CPP",
   "symbol": "?Clear@?$VectorClass@PAVEgoClass@@@@UAEXXZ",
   "name": "VectorClass<EgoClass *> slot 3 (template instance)"
  },
  {
   "rva": "0xb41c0",
-  "tu": "src/m85/src/egos.cpp",
+  "tu": "src/ra2/Egos.CPP",
   "symbol": "?ID@?$VectorClass@PAVEgoClass@@@@UAEHABQAVEgoClass@@@Z",
   "name": "VectorClass<EgoClass *> slot 4 (template instance)"
  },
  {
   "rva": "0xb4200",
-  "tu": "src/m85/src/egos.cpp",
+  "tu": "src/ra2/Egos.CPP",
   "symbol": "?ID@?$VectorClass@PAVEgoClass@@@@UAEHPBQAVEgoClass@@@Z",
   "name": "VectorClass<EgoClass *> slot 5 (template instance)"
  },
  {
   "rva": "0xb4220",
-  "tu": "src/m85/src/egos.cpp",
+  "tu": "src/ra2/Egos.CPP",
   "symbol": "?Resize@?$DynamicVectorClass@PAVEgoClass@@@@UAE_NHPBQAVEgoClass@@@Z",
   "name": "DynamicVectorClass<EgoClass *> slot 2 (template instance)"
  },
  {
   "rva": "0xb42d0",
-  "tu": "src/m85/src/egos.cpp",
+  "tu": "src/ra2/Egos.CPP",
   "symbol": "?ID@?$DynamicVectorClass@PAVEgoClass@@@@UAEHABQAVEgoClass@@@Z",
   "name": "DynamicVectorClass<EgoClass *> slot 4 (template instance)"
  },
  {
   "rva": "0xb4300",
-  "tu": "src/m85/src/egos.cpp",
+  "tu": "src/ra2/Egos.CPP",
   "symbol": "??_G?$VectorClass@PAVEgoClass@@@@UAEPAXI@Z",
   "name": "VectorClass<EgoClass *> slot 0 (template instance)"
  },
@@ -29230,80 +29230,80 @@
  },
  {
   "rva": "0xd3e00",
-  "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E319",
-  "name": "dynamic initializer of MirrorList (QueueClass<EventClass, MAX_EVENTS * 2>)"
+  "tu": "src/m85/src/queue.cpp",
+  "symbol": "_$E205",
+  "name": "dynamic initializer of MegaMissionQueue (QueueClass<EventClass, 256>, 0xa1e260; claim moved from TU_4D2270 by datatwin1)"
  },
  {
   "rva": "0xd3e30",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E324",
+  "symbol": "_$E321",
   "name": "dynamic initializer of MapTags (DynamicVectorClass<TagClass *>) + atexit"
  },
  {
   "rva": "0xd3e70",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E322",
+  "symbol": "_$E319",
   "name": "atexit destructor of MapTags"
  },
  {
   "rva": "0xd3eb0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E329",
+  "symbol": "_$E326",
   "name": "dynamic initializer of LogicTags (DynamicVectorClass<TagClass *>) + atexit"
  },
  {
   "rva": "0xd3ef0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E327",
+  "symbol": "_$E324",
   "name": "atexit destructor of LogicTags"
  },
  {
   "rva": "0xd3f30",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E334",
+  "symbol": "_$E331",
   "name": "dynamic initializer of Session (SessionClass) + atexit"
  },
  {
   "rva": "0xd3f50",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E332",
+  "symbol": "_$E329",
   "name": "atexit destructor of Session"
  },
  {
   "rva": "0xd3f60",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E339",
+  "symbol": "_$E336",
   "name": "dynamic initializer of NullModem (NullModemClass) + atexit"
  },
  {
   "rva": "0xd3f90",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E337",
+  "symbol": "_$E334",
   "name": "atexit destructor of NullModem"
  },
  {
   "rva": "0xd3fa0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E344",
+  "symbol": "_$E341",
   "name": "dynamic initializer of Ipx (IPXManagerClass) + atexit"
  },
  {
   "rva": "0xd3fe0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E342",
+  "symbol": "_$E339",
   "name": "atexit destructor of Ipx"
  },
  {
   "rva": "0xd3ff0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E349",
+  "symbol": "_$E346",
   "name": "dynamic initializer of CDList (GetCDClass) + atexit"
  },
  {
   "rva": "0xd4010",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E347",
+  "symbol": "_$E344",
   "name": "atexit destructor of CDList"
  },
  {
@@ -66737,9 +66737,9 @@
  },
  {
   "rva": "0x2168a0",
-  "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E41",
-  "name": "ProgressScreen atexit destructor thunk (dynamic atexit destructor of the global)"
+  "tu": "src/m85/src/progress.cpp",
+  "symbol": "_$E48",
+  "name": "Progress atexit destructor thunk (dynamic atexit destructor of the one Progress object; claim moved from TU_6166B0 by datatwin1)"
  },
  {
   "rva": "0x2168e0",
@@ -81240,9 +81240,9 @@
  },
  {
   "rva": "0x291c40",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E41",
-  "name": "CellOffsets[9] dynamic initializer (bss 0xaa52a8, nine CellStruct offsets used by Place)"
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E146",
+  "name": "CellAndNeighbors[9] dynamic initializer (bss 0xaa52a8, the nine cell offsets read by SuperClass::Place; claim moved from ra2 Super.CPP by datatwin1)"
  },
  {
   "rva": "0x291d00",

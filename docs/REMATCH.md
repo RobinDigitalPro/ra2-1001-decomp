@@ -335,4 +335,17 @@ Data symbol needed for the OnUserList claim: `?IsColorChangePending@@3HA` = 0xa5
 | src/m85/src/queue.cpp line 510, `DebugPage * __fastcall Debug_Window_Get_Page(int index);` | STEERING-COUNT | redundant local redeclaration (mono.h declares it), replacing the old `Get_Mono` prototype one for one | Deleting it swaps two loads in Print_CRCs 0x221b90 (+0x9a9). Re-gauge in the end phase (W17 / L130). |
 | src/m85/src/mono.cpp Debug_Window_Proc, 4 lines `void (DebugPage::* clear)(void) = &DebugPage::Clear; ...` | STEERING (existing, renamed) | the member-pointer locals now name Clear (the former twin Reset) | Natural `page->Clear()` or `CurrentDebugPage->View()` inline Clear (0x19aad0 not matched). |
 | src/m85/include/mono.h `static bool Enabled; static DebugPage * Current;` | evidence (count-sensitive) | the 1.001 globals 0xa58b22 / 0xa58b24 as DebugPage statics (TibSun names) | Without two static data members queue.cpp's `_$E` / `_$S` shift by -2; real state, not a dummy. |
+# datatwin1 REMATCH additions (2026-12-01)
+
+No new STEERING, COUNT ANCHOR, kind-2 or kind-3 lines.
+
+Notes for the rework list (not steering):
+- src/ra2/netdlg2.cpp: `enum JoinStateType {}; extern JoinStateType JoinState;` on one line. The empty enum is a stub of m85
+  netdlg.h's JoinStateType (the src/ra2 tree does not include m85 headers); it exists for the shared decoration
+  `?JoinState@@3W4JoinStateType@@A`. Replace by the real enum when netdlg2 is merged.
+- src/ra2/unnamed/BitText.cpp: `static BitFont * Instance;` added on the line of `virtual ~BitFont();` in the local BitFont stub
+  (keeps `__LINE__`). It is the real retail object 0x836d30 (BitFont::Instance), not a padding declaration; as a static data member it
+  shifts the TU's `_$E` / `_$S` numbering by one (W40), absorbed by the claim rename `_$E2 -> _$E3` (0x32130).
+- src/m85/src/ownrdraw.cpp: `shape = (ShapeSet *)ArtMainButton;` - txtlabel2 defines the main button art as `void *`; the cast is
+  byte-neutral (claims exact).
 

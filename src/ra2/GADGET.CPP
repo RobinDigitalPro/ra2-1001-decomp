@@ -137,10 +137,10 @@ public:
     bool IsDisabled;                            // +0x1e
     unsigned Flags;                             // +0x20
 
-    static GadgetClass * StuckOn;               // 0x84e320
+protected:  static GadgetClass * StuckOn;    // 0x84e320; level-2 1.001: protected as in m85 gadget.h / EA GADGET.H (one decoration @@1; datatwin1)
     static GadgetClass * LastList;              // 0x84e324
     static GadgetClass * Focused;               // 0x84e328
-    static GadgetClass * MouseOver;             // 0x84e32c (name provisional)
+    static GadgetClass * MouseOver; public:     // 0x84e32c (name provisional)
     static char const * CurrentColorScheme;     // 0x7c34a4 (m85 gadget.h; colour scheme name)
 };
 

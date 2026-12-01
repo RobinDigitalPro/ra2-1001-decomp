@@ -32,7 +32,7 @@ int RGB_To_Pixel(int red, int green, int blue);     // 0x432c50
 class BitFont {
 public:
     BitFont(char const * filename);                                         // 0x430f00
-    virtual ~BitFont();
+    virtual ~BitFont(); static BitFont * Instance;   // 0x836d30: the shared GAME.FNT font (m85 bittext.h BitFont::Instance)
     int Print_Char(wchar_t c, int x, int y, int color);                     // 0x4317a0
     int Print_Fade(wchar_t const * text, int x, int y, int maxchars, int fade);   // 0x431b80
     unsigned char const * Get_Char_Data(wchar_t c) const;                   // 0x431d40
@@ -61,7 +61,7 @@ public:
 // ---- end of local declarations ----
 
 static RectangleStruct const ZeroRect(0, 0, 0, 0);
-static BitFont * Font;          // 0x836d30
+BitFont * BitFont::Instance;    // 0x836d30; level-2 1.001: one definition of the shared font (datatwin1: was the file static Font + a LinkGlobals twin)
 
 class BitText {
 public:
@@ -90,7 +90,7 @@ inline RGBClass Pixel_To_RGB(unsigned short pixel)
 // 0x432150
 BitText::BitText()
 {
-    Font = new BitFont("GAME.FNT");
+    BitFont::Instance = new BitFont("GAME.FNT");
 }
 
 
@@ -289,13 +289,13 @@ int BitText::Print_Fade(BitFont * font, Surface * surface, wchar_t const * text,
 // 0x432b50
 void BitText::Load_Font()
 {
-    Font = new BitFont("GAME.FNT");
+    BitFont::Instance = new BitFont("GAME.FNT");
 }
 
 // 0x432b80
 void BitText::Free_Font()
 {
-    Delete_Font(Font);
+    Delete_Font(BitFont::Instance);
 }
 
 // 0x432bb0
@@ -304,8 +304,8 @@ void BitText::Delete_Font(BitFont * font)
     if (font) {
         delete font;
     }
-    if (font == Font) {
-        Font = NULL;
+    if (font == BitFont::Instance) {
+        BitFont::Instance = NULL;
     }
 }
 

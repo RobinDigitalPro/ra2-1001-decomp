@@ -416,10 +416,10 @@ void Show_Who_Was_Responsible();
 static RectangleStruct const ZeroRectA(0, 0, 0, 0);
 
 // 0x83dc60, initializer 0xb32b0 (destructor registered with atexit: 0xb32f0).
-DynamicVectorClass<EgoClass *> Egos;
+DynamicVectorClass<EgoClass *> EgoList;    // level-2 1.001: TS / m85 name, the one object (datatwin1: m85 egos.cpp held a second constructed copy)
 
-DSurface * CreditSurface;                   // 0x83b448
-wchar_t EgoText[5120];                      // 0x83b44c (size not proven)
+Surface * CreditsSurface;                   // 0x83b448; level-2 1.001: TS / m85 name and type, one definition (datatwin1: was the twin CreditsSurface; Show_Credits writes it)
+wchar_t CreditsText[5120];                  // 0x83b44c (size not proven); level-2 1.001: m85 name, one definition (datatwin1: was the twin CreditsText)
 
 // 0xb3330
 EgoClass::EgoClass(int x, int y, wchar_t const * text, int flags)
@@ -455,16 +455,16 @@ void EgoClass::Render(bool forced)
             justify = 4;
         }
         if (GameInFocus) {
-            OD_Draw_Text(0x80ffff, NULL, rect, Text, wcslen(Text), justify, 0, CreditSurface, 0);
+            OD_Draw_Text(0x80ffff, NULL, rect, Text, wcslen(Text), justify, 0, CreditsSurface, 0);
         }
     }
 }
 
-// Copies a credits line into EgoText, replacing every {label} with its string table text.
+// Copies a credits line into CreditsText, replacing every {label} with its string table text.
 static wchar_t const * Expand_Labels(char const * text)
 {
-    EgoText[0] = 0;
-    wchar_t * out = EgoText;
+    CreditsText[0] = 0;
+    wchar_t * out = CreditsText;
     char const * in = text;
     if (*text) {
         while (*in) {
@@ -509,7 +509,7 @@ static wchar_t const * Expand_Labels(char const * text)
         }
     }
     *out = 0;
-    return EgoText;
+    return CreditsText;
 }
 
 // level-2 1.001: REMOVED Show_Who_Was_Responsible - twin of the claim ?Show_Credits@@YIXXZ at 0xb34d0 (src/m85/src/egos.cpp); no caller

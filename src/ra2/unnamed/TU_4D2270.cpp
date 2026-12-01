@@ -297,7 +297,7 @@ ThemeClass Theme;                                                     // 0xa1e0a
 CreditClass CreditDisplay;                                            // 0xa1e1a8
 QueueClass<EventClass, MAX_EVENTS> OutList;                           // 0xa1a668
 QueueClass<EventClass, (MAX_EVENTS * 128)> DoList;                    // 0x84e5a0
-QueueClass<EventClass, (MAX_EVENTS * 2)> MirrorEventQueue;                  // 0xa1e260
+// level-2 1.001: 0xa1e260 is MegaMissionQueue (QueueClass<EventClass, 256>), defined in m85 queue.cpp; datatwin1 removed this second copy and moved its initializer claim 0xd3e00 to queue.cpp's identical _$E205
 DynamicVectorClass<TagClass *> MapTags;                               // 0x84e568
 DynamicVectorClass<TagClass *> LogicTags;                             // 0x84e490
 SessionClass Session;                                                 // 0xa255c8

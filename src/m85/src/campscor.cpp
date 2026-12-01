@@ -103,7 +103,7 @@ static MPlayerScoreType * EndScores[MAX_MULTI_NAMES]; // RA2: 0x008504A8, the sc
 static bool ScoreReady[MAX_MULTI_NAMES]; // RA2: 0x008504C8, whether each row is ready for the next map
 static int EndScoreDifficulty; // RA2: 0x008504D0, the difficulty on the end screen
 static int EndScoreCount; // RA2: 0x008504E8, how many players the end screen lists
-bool CampaignScoreDone; // RA2: 0x00850504, set when the players are done with the screens
+// level-2 1.001: CampaignScoreDone (0x83884c) is defined in ra2 CampScor.cpp, the retail CAMPSCOR module (datatwin1 removed this twin); RA2: 0x00850504
 static int ScoreTime; // RA2: 0x00850508, the time the map took
 static int ScoreCount; // RA2: 0x0085050C, how many players the screen of the map lists
 static bool ScoreIsReady; // RA2: 0x00850510, true while this player has pressed the continue button

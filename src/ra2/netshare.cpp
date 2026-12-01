@@ -2450,7 +2450,7 @@ void Scenario_Changed(HWND dialog, int old_scenario, int new_scenario)
     SlotCount = max;
 }
 
-bool RandomMapIdle = true;                      // 0x7d11a0 (name as in ModemHst.cpp)
+extern bool IsRandomMap;                        // 0x7d11a0; level-2 1.001: defined (= true) in m85 netshare.cpp, the one retail object (datatwin1 removed the twin IsRandomMap)
 
 // 0x5c23a0
 int Select_Random_Map()
@@ -2468,7 +2468,7 @@ int Select_Random_Map()
     if (Do_Random_Map_Dialog(callback) != 1) {
         return -1;
     }
-    RandomMapIdle = true;
+    IsRandomMap = true;
     RandomMapGen.SeedData.Save("RandMap.Sed");
     delete MultiplayerMapPreview;
     MultiplayerMapPreview = new MapPreviewClass;

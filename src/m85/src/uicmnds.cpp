@@ -54,7 +54,7 @@ typedef DynamicVectorClass<TechnoClass *> TechnoList; // RA2: as above
 typedef bool (__fastcall * TechnoTest)(TechnoClass * techno, int argument); // RA2: a test the selection routines apply to an object
 typedef void (__fastcall * TechnoAction)(TechnoClass * techno, int argument); // RA2: an action the selection routines apply to an object
 
-TechnoList * TypeSelectList; // RA2: 0x00AC1344; the objects a selection by type or state works on
+extern TechnoList * TypeSelectList; // level-2 1.001: defined in ra2 UICmnds.cpp, 0xaa8dc0 (datatwin1); RA2: 0x00AC1344; the objects a selection by type or state works on
 
 extern int MuteSWLaunches; // RA2: 0x00A3D548, nonzero while the launch announcements are muted
 extern PlanningNodeClass * Planning_Selected_Node(void); // RA2: 0x00617A00 (planmgr); the planned node the player has selected, if any
@@ -463,7 +463,7 @@ bool __fastcall Is_Planning_Mode_On(void) // RA2: 0x006F6510
 /// </summary>
 // level-2 1.001: Selection_Can_Attack_Move has the same body as ?All_Can_Attack_Move@@YI_NXZ in src/ra2/UICmnds.cpp (claimed 0x2eb380); this unreferenced second copy is removed (dedupe twin1)
 
-bool AttackMoveMode; // RA2: 0x00AC1330; the next order the player gives is an attack move
+extern bool AttackMoveMode; // level-2 1.001: defined in ra2 UICmnds.cpp, 0xaa8db8 (datatwin1); RA2: 0x00AC1330; the next order the player gives is an attack move
 
 /// <summary>
 /// Makes the next order an attack move, unless a selected object cannot attack while moving.
@@ -556,7 +556,7 @@ void __cdecl Clear_Attack_Move_Flag(void) // RA2: 0x006F6770
 	AttackMoveMode = false; // RA2: called from the display class at 0x0049BDD7, 0x0049BDF5 and 0x0049C3DB
 }
 
-int TypeSelectMode; // RA2: 0x00AC132C; what the last selection by type, state or rank selected by, 0 for none
+extern int TypeSelectMode; // level-2 1.001: defined in ra2 UICmnds.cpp, 0xaa8db4 (datatwin1); RA2: 0x00AC132C; what the last selection by type, state or rank selected by, 0 for none
 
 /// <summary>
 /// Sets how the next selection by type works and ends the attack move mode.
@@ -567,7 +567,7 @@ void __fastcall Set_Type_Select_Mode(unsigned mode) // RA2: 0x006F6780
 	AttackMoveMode = false; // RA2: as above
 }
 
-bool SelectAcrossMap; // RA2: 0x00AC133C; a selection by type or state reaches over the whole map, not only the screen
+extern bool SelectAcrossMap; // level-2 1.001: defined in ra2 UICmnds.cpp, 0xaa8db9 (datatwin1); RA2: 0x00AC133C; a selection by type or state reaches over the whole map, not only the screen
 
 /// <summary>
 /// Puts the message that says what the last selection by type or state covered in the buffer.

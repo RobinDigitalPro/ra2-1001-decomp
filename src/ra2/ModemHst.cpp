@@ -553,9 +553,9 @@ public:
 };
 extern SessionClass Session;                    // 0xa255c8
 
-extern char ModemConnectString[];                  // 0xa5a978, 0x50 bytes (name provisional)
+extern char ModemRXString[];                  // 0xa5a978, 0x50 bytes (name provisional)
 extern int BuildLevel;                           // 0x7c3978 (.data, initial 10; name provisional)
-extern bool RandomMapIdle;                      // 0x7d11a0 (.data, initial true; name provisional)
+extern bool IsRandomMap;                      // 0x7d11a0 (.data, initial true; name provisional)
 extern unsigned long PlayerColorTable[8];       // 0x7d1178 (m85 netshare.cpp)
 extern unsigned long const ColorMe;             // 0x79233c (.rdata, 0x40ffff; m85 netshare.cpp)
 extern wchar_t NullWString[];                   // 0x82208c
@@ -1068,14 +1068,14 @@ void ModemHostDialogClass::Init_Dialog()
         PostMessageA(Dialog, WM_PAINT, 0, 0);
     }
 
-    if (strlen(ModemConnectString) > 0x4E) {
-        ModemConnectString[0x4F] = 0;
+    if (strlen(ModemRXString) > 0x4E) {
+        ModemRXString[0x4F] = 0;
     }
-    if (strlen(ModemConnectString)) {
-        Char_To_Wide(message, ModemConnectString, -1);
+    if (strlen(ModemRXString)) {
+        Char_To_Wide(message, ModemRXString, -1);
         Display_Message(message, -1, NullWString);
     }
-    ModemConnectString[0] = 0;
+    ModemRXString[0] = 0;
 
     item = GetDlgItem(Dialog, IDOK);
     if (item) {
@@ -1518,9 +1518,9 @@ void ModemHostDialogClass::Select_Random_Map()
 {
     DebugString("ModemHost.SelectRandomMap(enter)\n");
 
-    RandomMapIdle = false;
+    IsRandomMap = false;
     if (Do_Random_Map_Dialog(Message_Callback) == 1) {
-        RandomMapIdle = true;
+        IsRandomMap = true;
         RandomMapGen.SeedData.Save("RandMap.Sed");
         if (MultiplayerMapPreview) {
             delete MultiplayerMapPreview;
@@ -1560,7 +1560,7 @@ void ModemHostDialogClass::Select_Random_Map()
         OptionsChanged = true;
     }
 
-    RandomMapIdle = true;
+    IsRandomMap = true;
     DebugString("ModemHost.SelectMultiMap(exit)\n");
 }
 

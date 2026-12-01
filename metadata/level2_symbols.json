@@ -1468,12 +1468,6 @@
   "note": "wcscmp (disassembly checked)",
   "source": "CampScor.claims.json"
  },
- "?CampaignContinue@@3_NA": {
-  "address": "0x83884c",
-  "evidence": "data",
-  "note": "defined here",
-  "source": "CampScor.claims.json"
- },
  "?CampaignControls@@3PAY05HA": {
   "address": "0x7bc41c",
   "evidence": "data",
@@ -2258,24 +2252,6 @@
   "note": "provisional",
   "source": "Egos.claims.json"
  },
- "?Egos@@3V?$DynamicVectorClass@PAVEgoClass@@@@A": {
-  "address": "0x83dc60",
-  "evidence": "data",
-  "note": "defined here",
-  "source": "Egos.claims.json"
- },
- "?CreditSurface@@3PAVDSurface@@A": {
-  "address": "0x83b448",
-  "evidence": "data",
-  "note": "defined here",
-  "source": "Egos.claims.json"
- },
- "?EgoText@@3PAGA": {
-  "address": "0x83b44c",
-  "evidence": "data",
-  "note": "defined here; array size not proven",
-  "source": "Egos.claims.json"
- },
  "?Adjust@RGBClass@@QAEXHABV1@@Z": {
   "address": "0x634310",
   "evidence": "function_start",
@@ -2332,12 +2308,6 @@
   "address": "0x5c9d70",
   "evidence": "function_start",
   "note": "thiscall(bool reconnect) on NullModem, returns DIAL_* status",
-  "source": "NullDlg.claims.json"
- },
- "?ConnectCancelled@@3_NA": {
-  "address": "0xa5aa2c",
-  "evidence": "data",
-  "note": "bool set by the cancel dialog 0x5f7e80; probably a global of this file",
   "source": "NullDlg.claims.json"
  },
  "?Create_Cancel_Dialog@@YIPAUHWND__@@PBG0PA_N@Z": {
@@ -3135,18 +3105,6 @@
   "address": "0xa27928",
   "evidence": "data",
   "note": "dword bitfield (and al,0xfd on a dword); NullDlg declares the same address as unsigned char SessionRecordFlags",
-  "source": "Conquer.claims.json"
- },
- "?Global_A567EC@@3HA": {
-  "address": "0xa567ec",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Global_A567F0@@3HA": {
-  "address": "0xa567f0",
-  "evidence": "data",
-  "note": "",
   "source": "Conquer.claims.json"
  },
  "?Global_AA5038@@3HA": {
@@ -4841,12 +4799,6 @@
   "note": "debug string \"WinModemClass - Leaving failsafe ...\"",
   "source": "NullMgr.claims.json"
  },
- "?ModemConnectString@@3PADA": {
-  "address": "0xa5a978",
-  "evidence": "data",
-  "note": "char[80], defined in this TU (.bss); connect message copied by Dial/Answer_Modem",
-  "source": "NullMgr.claims.json"
- },
  "?Read_From_Serial_Port@WinModemClass@@QAEHPADH@Z": {
   "address": "0x7296f0",
   "evidence": "function_start",
@@ -5639,32 +5591,14 @@
   "note": "",
   "source": "UICmnds.claims.json"
  },
- "_AttackMoveArmed": {
-  "address": "0xaa8db8",
-  "evidence": "data",
-  "note": ".bss of this TU",
-  "source": "UICmnds.claims.json"
- },
  "_CycleList": {
   "address": "0xaa8dc0",
   "evidence": "data",
   "note": ".bss of this TU (cycle list pointer)",
   "source": "UICmnds.claims.json"
  },
- "_LastCommand": {
-  "address": "0xaa8db4",
-  "evidence": "data",
-  "note": ".bss of this TU (last command id)",
-  "source": "UICmnds.claims.json"
- },
  "_NextCheerFrame": {
   "address": "0xaa8dc8",
-  "evidence": "data",
-  "note": ".bss of this TU",
-  "source": "UICmnds.claims.json"
- },
- "_SelectAcrossMap": {
-  "address": "0xaa8db9",
   "evidence": "data",
   "note": ".bss of this TU",
   "source": "UICmnds.claims.json"
@@ -6167,12 +6101,6 @@
   "note": "",
   "source": "ModemHst.claims.json"
  },
- "?RandomMapIdle@@3_NA": {
-  "address": "0x7d11a0",
-  "evidence": "data",
-  "note": ".data, initial 1",
-  "source": "ModemHst.claims.json"
- },
  "_FirstTime": {
   "address": "0x7ccee8",
   "evidence": "data",
@@ -6550,12 +6478,6 @@
   "address": "0x81a704",
   "evidence": "data",
   "note": "ConvertClass pointer; +4 bytes per pixel, +0x174 colour table (name provisional; neighbour of SidebarDrawer 0x81a70c)",
-  "source": "GAUGE.claims.json"
- },
- "?StuckOn@GadgetClass@@2PAV1@A": {
-  "address": "0x84e320",
-  "evidence": "data",
-  "note": "gadget that holds the sticky mouse capture (name provisional)",
   "source": "GAUGE.claims.json"
  },
  "??_C@_05DNFN@View2?$AA@": {
@@ -7992,12 +7914,6 @@
   "note": "global; name provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
  },
- "?NetPassword@@3PADA": {
-  "address": "0xa5974c",
-  "evidence": "data",
-  "note": "global; name provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
  "_?player_timer@?1??Send_Join_Queries@@YIXHHHH@Z@4V?$CDTimerClass@VSystemTimerClass@@@@A": {
   "address": "0xa599d0",
   "evidence": "data",
@@ -8016,28 +7932,10 @@
   "note": "global; name provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
  },
- "?NetDialogResult@@3HA": {
-  "address": "0xa59a0c",
-  "evidence": "data",
-  "note": "global; name provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
  "?SelectedGame@@3HA": {
   "address": "0xa59a10",
   "evidence": "data",
   "note": "global; name provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?NetState@@3HA": {
-  "address": "0xa59a14",
-  "evidence": "data",
-  "note": "global; name provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
- "?OptionsLocked@@3_NA": {
-  "address": "0xa59a18",
-  "evidence": "data",
-  "note": ".bss of this TU (name provisional)",
   "source": "netdlg2.claims.json"
  },
  "?Flag_A5A8BE@@3_NA": {
@@ -8624,24 +8522,6 @@
   "note": "GadgetClass vtable slot 27 (GADGET.CPP)",
   "source": "CONTROL.claims.json"
  },
- "?Focused@GadgetClass@@2PAV1@A": {
-  "address": "0x84e328",
-  "evidence": "data",
-  "note": "own static, .bss 0x84e328",
-  "source": "GADGET.claims.json"
- },
- "?LastList@GadgetClass@@2PAV1@A": {
-  "address": "0x84e324",
-  "evidence": "data",
-  "note": "own static, .bss 0x84e324",
-  "source": "GADGET.claims.json"
- },
- "?MouseOver@GadgetClass@@2PAV1@A": {
-  "address": "0x84e32c",
-  "evidence": "data",
-  "note": "own static, .bss 0x84e32c (name provisional)",
-  "source": "GADGET.claims.json"
- },
  "?Get_Foundation@CCINIClass@@QBEHPBD0H@Z": {
   "address": "0x469e80",
   "evidence": "function_start",
@@ -8682,12 +8562,6 @@
   "address": "0x515020",
   "evidence": "function_start",
   "note": "fastcall(palette, bool); fills PrimarySurface, sets palette; name provisional",
-  "source": "TU_6166B0.claims.json"
- },
- "?ProgressScreen@@3VProgressScreenClass@@A": {
-  "address": "0xa5e540",
-  "evidence": "data",
-  "note": "global defined in this TU (constructed by 0x216880)",
   "source": "TU_6166B0.claims.json"
  },
  "?Names@SuperWeaponTypeClass@@2QBQBDB": {
@@ -18998,21 +18872,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Art_Popup_Back_Allied@@3PAXA": {
-  "address": "0xaa8cac",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Art_Popup_Back_Soviet@@3PAXA": {
-  "address": "0xaa8cb0",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Art_Popup_Back@@3PAXA": {
-  "address": "0xaa8ca8",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?Get_Popup_Drawer@@YIPAXXZ": {
   "address": "0x6e7310",
   "evidence": "function_start",
@@ -21425,26 +21284,6 @@
   "address": "0x6e7330",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Cancel_Button_Shape@@3PAVShapeSet@@A": {
-  "address": "0xaa8b78",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Allied_Disabled_Color@@3VRGBClass@@A": {
-  "address": "0xaa8b04",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Soviet_Disabled_Color@@3VRGBClass@@A": {
-  "address": "0xaa8ba4",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Menu_Disabled_Color@@3VRGBClass@@A": {
-  "address": "0xaa8b5c",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
  "?Read_Text_File@@YIHXZ": {
   "address": "0x6ee430",
@@ -24961,5 +24800,125 @@
   "address": "0x59b5e0",
   "evidence": "function_start",
   "note": "mono1 2026-12-01: MonoClass / DebugPage unified (one class, one set of globals); claimed in m85 mono.cpp (was ?Printf@MonoClass)"
+ },
+ "?TeamEvent@@3HA": {
+  "address": "0xa567ec",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail TeamEvent (m85 mainloop.cpp defines it; ra2 Conquer.CPP's Main_Loop playback branch clears it); replaces the twin Global_A567EC"
+ },
+ "?TeamNumber@@3HA": {
+  "address": "0xa567f0",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail TeamNumber (m85 mainloop.cpp defines it; ra2 Conquer.CPP clears it); replaces the twin Global_A567F0"
+ },
+ "?_netresponse@@3HA": {
+  "address": "0xa59a0c",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail _netresponse (m85 netdlg2.cpp defines it; ra2 netdlg2.cpp uses it); replaces the twin NetDialogResult"
+ },
+ "?Net2OptionsLocked@@3_NA": {
+  "address": "0xa59a18",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail Net2OptionsLocked (m85 netdlg2.cpp defines it; ra2 netdlg2.cpp uses it); replaces the twin OptionsLocked"
+ },
+ "?SerialNumber@@3PADA": {
+  "address": "0xa5974c",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail SerialNumber (m85 netdlg2.cpp defines it; ra2 netdlg2.cpp uses it); replaces the twin NetPassword"
+ },
+ "?JoinState@@3W4JoinStateType@@A": {
+  "address": "0xa59a14",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail JoinState (m85 netdlg2.cpp defines it; ra2 netdlg2.cpp reads it); replaces the twin NetState"
+ },
+ "?StuckOn@GadgetClass@@1PAV1@A": {
+  "address": "0x84e320",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: protected GadgetClass static (m85 gadget.h / EA GADGET.H access), defined once in ra2 GADGET.CPP (retail GADGET module statics 0x84e320..0x84e32c); replaces the public twin @@2 and the m85 gadget.cpp copy"
+ },
+ "?Focused@GadgetClass@@1PAV1@A": {
+  "address": "0x84e328",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: protected GadgetClass static (m85 gadget.h / EA GADGET.H access), defined once in ra2 GADGET.CPP (retail GADGET module statics 0x84e320..0x84e32c); replaces the public twin @@2 and the m85 gadget.cpp copy"
+ },
+ "?MouseOver@GadgetClass@@1PAV1@A": {
+  "address": "0x84e32c",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: protected GadgetClass static (m85 gadget.h / EA GADGET.H access), defined once in ra2 GADGET.CPP (retail GADGET module statics 0x84e320..0x84e32c); replaces the public twin @@2 and the m85 gadget.cpp copy"
+ },
+ "?TypeSelectMode@@3HA": {
+  "address": "0xaa8db4",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail TypeSelectMode, defined in ra2 UICmnds.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin _LastCommand"
+ },
+ "?AttackMoveMode@@3_NA": {
+  "address": "0xaa8db8",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail AttackMoveMode, defined in ra2 UICmnds.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin _AttackMoveArmed"
+ },
+ "?SelectAcrossMap@@3_NA": {
+  "address": "0xaa8db9",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail SelectAcrossMap, defined in ra2 UICmnds.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin _SelectAcrossMap (file static)"
+ },
+ "?TypeSelectList@@3PAV?$DynamicVectorClass@PAVTechnoClass@@@@A": {
+  "address": "0xaa8dc0",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail TypeSelectList, defined in ra2 UICmnds.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin CycleList"
+ },
+ "?TealColor@@3VRGBClass@@A": {
+  "address": "0xaa8b04",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail object, defined in m85 txtlabel2.cpp (claimed loaders / initialisers); ownrdraw.cpp now reads it instead of a never-written LinkGlobals twin"
+ },
+ "?DarkRedColor1@@3VRGBClass@@A": {
+  "address": "0xaa8b5c",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail object, defined in m85 txtlabel2.cpp (claimed loaders / initialisers); ownrdraw.cpp now reads it instead of a never-written LinkGlobals twin"
+ },
+ "?ArtMainButton@@3PAXA": {
+  "address": "0xaa8b78",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail object, defined in m85 txtlabel2.cpp (claimed loaders / initialisers); ownrdraw.cpp now reads it instead of a never-written LinkGlobals twin"
+ },
+ "?DarkRedColor2@@3VRGBClass@@A": {
+  "address": "0xaa8ba4",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail object, defined in m85 txtlabel2.cpp (claimed loaders / initialisers); ownrdraw.cpp now reads it instead of a never-written LinkGlobals twin"
+ },
+ "?ArtPopupBack@@3PAXA": {
+  "address": "0xaa8ca8",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail object, defined in m85 txtlabel2.cpp (claimed loaders / initialisers); ownrdraw.cpp now reads it instead of a never-written LinkGlobals twin"
+ },
+ "?ArtPopupBackAllied@@3PAXA": {
+  "address": "0xaa8cac",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail object, defined in m85 txtlabel2.cpp (claimed loaders / initialisers); ownrdraw.cpp now reads it instead of a never-written LinkGlobals twin"
+ },
+ "?ArtPopupBackSoviet@@3PAXA": {
+  "address": "0xaa8cb0",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: the one retail object, defined in m85 txtlabel2.cpp (claimed loaders / initialisers); ownrdraw.cpp now reads it instead of a never-written LinkGlobals twin"
+ },
+ "?EgoList@@3V?$DynamicVectorClass@PAVEgoClass@@@@A": {
+  "address": "0x83dc60",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: one definition in ra2 Egos.CPP (retail EGOS module; m85 egos.cpp declares it extern)"
+ },
+ "?CreditsSurface@@3PAVSurface@@A": {
+  "address": "0x83b448",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: one definition in ra2 Egos.CPP (retail EGOS module; m85 egos.cpp declares it extern)"
+ },
+ "?CreditsText@@3PAGA": {
+  "address": "0x83b44c",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: one definition in ra2 Egos.CPP (retail EGOS module; m85 egos.cpp declares it extern)"
+ },
+ "?EncodedBuffer@@3PADA": {
+  "address": "0x8394a0",
+  "evidence": "data",
+  "note": "datatwin1 2026-12-01: one buffer, defined in m85 coopcamp.cpp; ra2 coopcamp.cpp uses it (was the file static EncodeBuffer)"
  }
 }

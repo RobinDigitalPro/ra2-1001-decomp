@@ -106,7 +106,7 @@ public:
 
 // ---- end of local declarations ----
 
-ProgressScreenClass ProgressScreen;     // 0xa5e540
+// level-2 1.001: 0xa5e540 is Progress, constructed in m85 progress.cpp (claims 0x216880 + 0x2168a0; datatwin1 removed this second constructed copy and moved the destructor claim 0x2168a0 to progress.cpp's identical _$E48)
 
 
 

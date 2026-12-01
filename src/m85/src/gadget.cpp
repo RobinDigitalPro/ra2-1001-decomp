@@ -67,21 +67,21 @@
 **	gadget will be processed to the exclusion of all others until the mouse button
 **	is no longer pressed.
 */
-GadgetClass * GadgetClass::StuckOn = 0;
+// level-2 1.001: GadgetClass::StuckOn (0x84e320) is defined in ra2 GADGET.CPP, the retail GADGET module (datatwin1 removed this twin)
 
 /*
 **	This is a copy of a pointer to the last list used by the gadget input system.
 **	If a change of list is detected, then all gadgets are forced to be redrawn.
 */
-GadgetClass * GadgetClass::LastList = 0;
+// level-2 1.001: GadgetClass::LastList (0x84e324) is defined in ra2 GADGET.CPP (datatwin1 removed this twin)
 
 
 /*
 **	This points to the gadget that is intercepting all keyboard events.
 */
-GadgetClass * GadgetClass::Focused = 0;
+// level-2 1.001: GadgetClass::Focused (0x84e328) is defined in ra2 GADGET.CPP (datatwin1 removed this twin)
 
-GadgetClass * GadgetClass::MouseOver = 0; // RA2: the gadget under the mouse
+// level-2 1.001: GadgetClass::MouseOver (0x84e32c) is defined in ra2 GADGET.CPP (datatwin1 removed this twin)
 
 extern int const ScreenWidths[]; // RA2: {640, 800, 1024} at 0x007ADD68
 extern int const ScreenHeights[]; // RA2: {480, 600, 768} at 0x007ADD74

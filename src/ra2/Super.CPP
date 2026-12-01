@@ -295,10 +295,10 @@ public:
 
 // ---- end of local declarations ----
 
-static CellStruct const CellOffsets[9] = {
-    CellStruct(0, 0), CellStruct(1, 0), CellStruct(1, -1), CellStruct(0, -1), CellStruct(-1, -1),
-    CellStruct(-1, 0), CellStruct(-1, 1), CellStruct(0, 1), CellStruct(1, 1)
-};
+// level-2 1.001: 0xaa52a8 is CellAndNeighbors[9] of m85 super.cpp (the same nine offsets, read by the claimed SuperClass::Place);
+// datatwin1 removed this second copy (CellOffsets) and moved its initializer claim 0x291c40 to super.cpp's byte-identical _$E146:
+// one retail object, one initializer.
+//
 
 SuperClass::SuperClass() :
     Class(NULL),

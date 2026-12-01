@@ -85,9 +85,9 @@
 /*
 **	Ugly hack: this string stores the string received from the modem
 */
-char ModemRXString[80];
+extern char ModemRXString[80]; // level-2 1.001: 0xa5a978, defined in ra2 NullMgr.CPP, the retail NULLMGR module (datatwin1 removed this twin)
 
-bool ModemDialogIsOpen;
+// level-2 1.001: ModemDialogIsOpen (0xa5aa2c) is defined in ra2 NullMgr.CPP (datatwin1 removed this twin)
 
 char _send_resp[NullModemClass::MODEM_CMD_0+1][20] = {
 	"MODEM_CMD_TIMEOUT",
