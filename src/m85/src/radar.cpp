@@ -140,7 +140,7 @@ void Remove_Speech_Hold(void); // RA2: 0x00716950
 void Flush_Speech(void); // RA2: 0x007157B0
 void __fastcall Queue_Speech(int voice, int position, int priority); // RA2: 0x007158C0
 bool __fastcall Is_Speech_Finished(int voice); // RA2: 0x00716690
-void Pause_Game_Audio(void); // RA2: 0x005A0B10
+void Movie_Audio_Suspend(void); // RA2: 0x005A0B10
 void Movie_Audio_Resume(void); // RA2: 0x005A0AC0; level-2 1.001: 0x59d8b0, the movie.cpp function (was declared here as Resume_Game_Audio)
 void __fastcall Set_Frame_Rate_Limit(int value); // RA2: 0x0053D820
 void __fastcall Hold_Scenario(int seconds); // RA2: 0x0065C1F0
@@ -2528,7 +2528,7 @@ void RadarClass::Update_Transmission(void) // RA2
 			if (IngameVQ.Count() == 0 || AudioStreamerAllFaded()) {
 				if (IngameVQ.Count()) {
 					Remove_Speech_Hold();
-					Pause_Game_Audio();
+					Movie_Audio_Suspend();
 				}
 				Radar_Activate(RMODE_MOVIE, false);
 				MovieSound.EndLooping();

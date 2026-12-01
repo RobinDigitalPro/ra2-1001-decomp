@@ -226,7 +226,7 @@ extern int SuperTargetMode;                     // 0x81b9d4, set to 4 after a pl
 class SuperClass;
 extern DynamicVectorClass<SuperClass *> Supers;             // 0xa1e058
 extern DynamicVectorClass<SuperClass *> SuperShowTimers;         // 0xa1e0e8
-extern DynamicVectorClass<AbstractClass *> SuperAnimList;   // 0xaa8700, supers that own an animation
+extern DynamicVectorClass<AbstractClass *> AnimPtrTracker;   // 0xaa8700, supers that own an animation
 extern DynamicVectorClass<AbstractClass *> AbstractTypePtrTracker; // 0xaa87b8, meaning unknown
 extern DynamicVectorClass<AbstractClass *> HousePtrTracker; // 0xaa8810, meaning unknown
 
@@ -313,7 +313,7 @@ SuperClass::SuperClass() :
     IsSuspended(false),
     CameoState(-1)
 {
-    UIName = EmptyUIName;
+    UIName = NullWString;
     Supers.Add(this);
 }
 
@@ -351,10 +351,10 @@ void SuperClass::Remove_Animation()
     if (Animation) {
         Animation->IsSuperAnim = false;
         Animation = NULL;
-        SuperAnimList.Delete(this);
+        AnimPtrTracker.Delete(this);
     }
     if (AnimationGotInvalid) {
-        SuperAnimList.Delete(this);
+        AnimPtrTracker.Delete(this);
         AnimationGotInvalid = false;
     }
 }

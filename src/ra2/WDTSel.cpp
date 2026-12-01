@@ -203,27 +203,27 @@ public:
 };
 extern BitFont * TextFont;                  // 0x836d30 (provisional)
 
-extern int WDTTextColor;                    // 0xa5af44 (RGB value; name provisional)
+extern int Text_Color;                    // 0xa5af44 (RGB value; name provisional)
 extern bool IgnoreInput;                    // 0xa28984 (see Restate.cpp)
 bool WOL_Wait_Callback();                         // 0x732a40 (see CampScor.cpp/WorldDom.cpp)
 
 // Game setup globals written for the chosen battle (Session fields 0xa255c8 + n; names provisional).
-extern int WDTScenarioID;                   // 0xa255d0
-extern int WDTSetting_A25600;               // 0xa25600
+class SessionClass { public: char Unknown_0000[0x8]; int WDTScenarioID; char Unknown_000C[0x14]; bool WDTSetting_A255E8; char Unknown_0021[0x3]; int WDTSetting_A255EC; bool WDTSetting_A255F0; bool WDTSetting_A255F1; bool WDTSetting_A255F2; bool WDTSetting_A255F3; bool WDTSetting_A255F4; char Unknown_002D[0xb]; int WDTSetting_A25600; int WDTSetting_A25604; int WDTSetting_A25608; char Unknown_0044[0x60]; bool WDTSetting_A2566C; bool WDTSetting_A2566D; char Unknown_00A6[0x1]; bool WDTSetting_A2566F; bool WDTSetting_A25670; }; extern SessionClass Session; // level-2 1.001 (link7): the Session object, members not separate globals; // 0xa255d0
+// WDTSetting_A25600 is Session.WDTSetting_A25600 (member, see SessionClass above) 0xa25600
 extern int BuildLevel;                      // 0x7c3978
-extern int WDTSetting_A255EC;               // 0xa255ec
-extern bool WDTSetting_A2566D;              // 0xa2566d
-extern bool WDTSetting_A2566C;              // 0xa2566c
-extern bool WDTSetting_A255E8;              // 0xa255e8
-extern bool WDTSetting_A2566F;              // 0xa2566f
-extern bool WDTSetting_A25670;              // 0xa25670
-extern bool WDTSetting_A255F0;              // 0xa255f0
-extern bool WDTSetting_A255F1;              // 0xa255f1
-extern bool WDTSetting_A255F2;              // 0xa255f2
-extern bool WDTSetting_A255F4;              // 0xa255f4
-extern bool WDTSetting_A255F3;              // 0xa255f3
-extern int WDTSetting_A25604;               // 0xa25604
-extern int WDTSetting_A25608;               // 0xa25608
+// WDTSetting_A255EC is Session.WDTSetting_A255EC (member, see SessionClass above) 0xa255ec
+// WDTSetting_A2566D is Session.WDTSetting_A2566D (member, see SessionClass above) 0xa2566d
+// WDTSetting_A2566C is Session.WDTSetting_A2566C (member, see SessionClass above) 0xa2566c
+// WDTSetting_A255E8 is Session.WDTSetting_A255E8 (member, see SessionClass above) 0xa255e8
+// WDTSetting_A2566F is Session.WDTSetting_A2566F (member, see SessionClass above) 0xa2566f
+// WDTSetting_A25670 is Session.WDTSetting_A25670 (member, see SessionClass above) 0xa25670
+// WDTSetting_A255F0 is Session.WDTSetting_A255F0 (member, see SessionClass above) 0xa255f0
+// WDTSetting_A255F1 is Session.WDTSetting_A255F1 (member, see SessionClass above) 0xa255f1
+// WDTSetting_A255F2 is Session.WDTSetting_A255F2 (member, see SessionClass above) 0xa255f2
+// WDTSetting_A255F4 is Session.WDTSetting_A255F4 (member, see SessionClass above) 0xa255f4
+// WDTSetting_A255F3 is Session.WDTSetting_A255F3 (member, see SessionClass above) 0xa255f3
+// WDTSetting_A25604 is Session.WDTSetting_A25604 (member, see SessionClass above) 0xa25604
+// WDTSetting_A25608 is Session.WDTSetting_A25608 (member, see SessionClass above) 0xa25608
 
 // 16-bit pixel from RGB components with the shifts of BLIT.H (as in LdPrgMgr.cpp).
 // level-2 1.001: STEERING split packed channels before font colour conversion (GetRValue/GetGValue/GetBValue
@@ -485,7 +485,7 @@ private:
 class MSBitPrintAnim : public MSAnim {
 public:
     MSBitPrintAnim(WideWstring const & text, RectangleStruct const & rect, bool unknown);   // 0x5ab060
-    void Set_Centered(bool centered);       // 0x5ab0f0 (+0x30)
+    void Set_Flag(bool centered);       // 0x5ab0f0 (+0x30)
     virtual void Virtual_04();
     virtual void Virtual_05();
     virtual void Virtual_06();
@@ -782,7 +782,7 @@ Selection::Selection(rc_ptr<WorldDominationTour::Campaign> const & campaign, int
     State(State::Create()),
     ThemeName(NULL)
 {
-    int color = WDTTextColor;
+    int color = Text_Color;
     int pixel = RGB_To_Pixel(Red_Component(color), Green_Component(color), Blue_Component(color));
     OldTextColor = TextFont->Set_Color(pixel);
     Add_Animation(Voice.Create_Anim());
@@ -799,12 +799,12 @@ Selection::Selection(rc_ptr<WorldDominationTour::Campaign> const & campaign, int
 
     WideWstring play(Selection_Text("GUI:PlayWDT", 157));
     MSBitPrintAnim * anim = new MSBitPrintAnim(play, Map->PlayRect, true);
-    anim->Set_Centered(true);
+    anim->Set_Flag(true);
     Add_Animation(anim);
 
     WideWstring back(Selection_Text("TXT_BACK", 164));
     anim = new MSBitPrintAnim(back, Map->BackRect, true);
-    anim->Set_Centered(true);
+    anim->Set_Flag(true);
     Add_Animation(anim);
 
     Start();
@@ -1368,7 +1368,7 @@ void Selection::Set_Title(WideWstring const & text, int)
     if (text.length() > 0) {
         WideWstring string(text);
         Title = new MSBitPrintAnim(string, Map->TitleRect, true);
-        Title->Set_Centered(true);
+        Title->Set_Flag(true);
         Add_Animation(Title);
     }
 }
@@ -1386,7 +1386,7 @@ void Selection::Set_Text(WideWstring const & text)
     if (text.length() > 0) {
         WideWstring string(text);
         Text = new MSBitPrintAnim(string, rect, false);
-        Text->Set_Centered(true);
+        Text->Set_Flag(true);
         Add_Animation(Text);
     }
 }
@@ -1427,24 +1427,24 @@ bool Func_724B80(rc_ptr<WorldDominationTour::Campaign> const & campaign, int the
     rc_ptr<Territory> territory = selection.Choose_Territory();
     bool result = territory.Get() != NULL;
     if (result) {
-        WDTScenarioID = territory->ID;
+        Session.WDTScenarioID = territory->ID;
         rc_ptr<WDTTerritory> conflict = Conflict_Territory(territory->ID);
         if (conflict.Get() != NULL) {
-            WDTSetting_A25600 = conflict->Value0E;
+            Session.WDTSetting_A25600 = conflict->Value0E;
             BuildLevel = conflict->Value0F;
-            WDTSetting_A255EC = conflict->Value10;
-            WDTSetting_A2566D = false;
-            WDTSetting_A2566C = conflict->Flag2;
-            WDTSetting_A255E8 = conflict->Flag4;
-            WDTSetting_A2566F = false;
-            WDTSetting_A25670 = conflict->Flag5;
-            WDTSetting_A255F0 = true;
-            WDTSetting_A255F1 = conflict->Flag8;
-            WDTSetting_A255F2 = conflict->Flag10;
-            WDTSetting_A255F4 = false;
-            WDTSetting_A255F3 = conflict->Flag9;
-            WDTSetting_A25604 = 0;
-            WDTSetting_A25608 = 1;
+            Session.WDTSetting_A255EC = conflict->Value10;
+            Session.WDTSetting_A2566D = false;
+            Session.WDTSetting_A2566C = conflict->Flag2;
+            Session.WDTSetting_A255E8 = conflict->Flag4;
+            Session.WDTSetting_A2566F = false;
+            Session.WDTSetting_A25670 = conflict->Flag5;
+            Session.WDTSetting_A255F0 = true;
+            Session.WDTSetting_A255F1 = conflict->Flag8;
+            Session.WDTSetting_A255F2 = conflict->Flag10;
+            Session.WDTSetting_A255F4 = false;
+            Session.WDTSetting_A255F3 = conflict->Flag9;
+            Session.WDTSetting_A25604 = 0;
+            Session.WDTSetting_A25608 = 1;
         } else {
             result = false;
         }

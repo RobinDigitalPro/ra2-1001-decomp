@@ -75,7 +75,7 @@ Campaign::Campaign(Wstring const & name, rc_ptr<CampaignProperties> const & prop
 {
 	memset(LastDay, 0, sizeof(LastDay)); // RA2: one last day per faction instead of a single previous tick
 	if (props->TourState.Get() != NULL) { // RA2: as above
-		rc_ptr<State> state = CycleHistory->Get_State(props->Get_Current_Tick()); // RA2: a counted state
+		rc_ptr<State> state = CycleHistory->Get_State(props->Last_Stage()); // RA2: a counted state
 		unsigned int terrnum = props->TourState->NumTerritories; // RA2: as above
 		while (terrnum--) {
 			if (state->Owner_Of(terrnum) == 1) { // RA2: Owner_Of 1 is a disputed territory
@@ -100,7 +100,7 @@ Campaign::Campaign(Wstring const & name, rc_ptr<CampaignProperties> const & prop
 			cycle_id = ini.Get_Int(Name, key, -1); // RA2: as above
 		}
 		CycleID = cycle_id < 0 ? 0 : cycle_id;
-		if (CycleID == props->Get_Cycle_ID()) { // RA2: as above
+		if (CycleID == props->Campaign_ID()) { // RA2: as above
 			for (int faction = 0; faction < 4; faction++) { // RA2: every faction has its own last day, saved as LastDay<faction name>
 				Wstring key = Wstring("LastDay") + Faction_Code(faction); // RA2: as above
 				int day = ini.Get_Int(Name, key, 0); // RA2: as above
@@ -134,7 +134,7 @@ Campaign::~Campaign(void)
 /// <returns>bool; Has the tour moved on to a cycle this campaign has not seen?</returns>
 bool Campaign::Is_Different_Cycle(void) const // RA2: const (0x00726350)
 {
-	int cycle = Properties->Get_Cycle_ID(); // RA2: the properties are a counted pointer; the value is read into a local first
+	int cycle = Properties->Campaign_ID(); // RA2: the properties are a counted pointer; the value is read into a local first
 	return(CycleID != cycle); // RA2: as above
 }
 
@@ -148,11 +148,11 @@ bool Campaign::Is_Different_Cycle(void) const // RA2: const (0x00726350)
 /// <returns>bool; Is either the cycle or the faction's last day out of date?</returns>
 bool Campaign::Is_Different(int faction) const // RA2: const, one last day per faction (0x00726370)
 {
-	int cycle = Properties->Get_Cycle_ID(); // RA2: not a call of Is_Different_Cycle, the test is expanded
+	int cycle = Properties->Campaign_ID(); // RA2: not a call of Is_Different_Cycle, the test is expanded
 	if (CycleID != cycle) { // RA2: as above
 		return(true); // RA2: as above
 	}
-	cycle = Properties->Get_Current_Tick(); // RA2: as above
+	cycle = Properties->Last_Stage(); // RA2: as above
 	return(LastDay[faction] != cycle ? true : false); // RA2: as above
 }
 
@@ -176,8 +176,8 @@ int Campaign::Get_Last_Day(int faction) const // RA2: 0x007263A0
 /// <param name="faction">The faction whose progress is saved.</param>
 void Campaign::Save_Progress(int faction) // RA2: the day is saved per faction (0x007263B0, TibSun's Write_INI)
 {
-	CycleID = Properties->Get_Cycle_ID(); // RA2: as above
-	LastDay[faction] = Properties->Get_Current_Tick(); // RA2: one last day per faction
+	CycleID = Properties->Campaign_ID(); // RA2: as above
+	LastDay[faction] = Properties->Last_Stage(); // RA2: one last day per faction
 	INIClass ini;
 	Load_INI(ini);
 	Wstring key = Wstring("LastDay") + Faction_Code(faction); // RA2: the entry is named after the faction

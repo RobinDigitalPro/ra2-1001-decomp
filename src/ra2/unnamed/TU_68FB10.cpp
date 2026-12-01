@@ -135,8 +135,8 @@ public:
     int ScoreAnimSound;
 };
 extern RulesClass * Rule;
-extern HouseClass ** ScoreHouseList;       // 0xa1a5cc
-extern int ScoreHouseCount;                // 0xa1a5d8
+template <class T> class DynamicVectorClass { public: char Unknown_0000[4]; T * Vector; char Unknown_0008[8]; int ActiveCount; }; // level-2 1.001 (link7): only the members read here
+extern DynamicVectorClass<HouseClass *> Houses; // 0xa1a5c8; the former ScoreHouseList (0xa1a5cc) / ScoreHouseCount (0xa1a5d8) are its Vector and ActiveCount
 extern AudioController ScoreAudio;         // 0xaa51a8
 extern int ScoreAudioInitialized;          // 0xaa51dc
 namespace OwnerDraw { int __fastcall Default_Dialog_Proc(HWND, UINT, WPARAM, LPARAM); }
@@ -205,9 +205,9 @@ int __stdcall STL_Score_Dialog_Proc(HWND window, UINT message, UINT wparam, LONG
         HWND detailControl = GetDlgItem(window, 0x6f4);
         SendMessageA(detailControl, 0x4b2, 0, (LPARAM)detail);
         int destroyed = 0;
-        int count = ScoreHouseCount;
+        int count = Houses.ActiveCount;
         for (int i = 0; i < count; ++i) {
-            HouseClass * house = ScoreHouseList[i];
+            HouseClass * house = Houses.Vector[i];
             if (house->PlayerControlled) {
                 destroyed += house->DestroyedAircraft.Get_Unit_Total();
                 destroyed += house->DestroyedInfantry.Get_Unit_Total();

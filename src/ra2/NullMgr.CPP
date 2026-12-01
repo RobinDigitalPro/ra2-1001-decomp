@@ -97,8 +97,8 @@ enum { CTS_SET = 0x10, DSR_SET = 0x20, RI_SET = 0x40, CD_SET = 0x80 };
 struct SessionModemFlagsType {
     unsigned ModemService : 1;
 };
-extern SessionModemFlagsType SessionModemFlags; // 0xa27dec  (Session + 0x2824)
-extern DynamicVectorClass<char *> SessionInitStrings;   // 0xa27e80 (Session + 0x28b8)
+class SessionClass { public: char Unknown_0000[0x2824]; SessionModemFlagsType ModemFlags; // level-2 1.001 (link7): the Session object; members, not separate globals
+char Unknown_2824[0x94 - sizeof(SessionModemFlagsType)]; DynamicVectorClass<char *> InitStrings; }; extern SessionClass Session;
 
 // Windows modem registry entry, 0x1c bytes, no vtable (see SerialEd.cpp).
 class ModemRegistryEntryClass {
@@ -987,10 +987,10 @@ bool NullModemClass::Hangup_Modem()
         return false;
     }
 
-    SessionModemFlags.ModemService = false;
+    Session.ModemFlags.ModemService = false;
 
     if (SerialPort->Send_Command_To_Modem("AT", '\r', buffer, 81, 90, 1, -1) == MODEM_CMD_OK) {
-        SessionModemFlags.ModemService = true;
+        Session.ModemFlags.ModemService = true;
         return true;
     }
 
@@ -999,7 +999,7 @@ bool NullModemClass::Hangup_Modem()
     SerialPort->Set_Serial_DTR(TRUE);
 
     if (SerialPort->Send_Command_To_Modem("AT", '\r', buffer, 81, 90, 1, -1) == MODEM_CMD_OK) {
-        SessionModemFlags.ModemService = true;
+        Session.ModemFlags.ModemService = true;
         return true;
     }
 
@@ -1024,14 +1024,14 @@ bool NullModemClass::Hangup_Modem()
 
     if (SerialPort->Send_Command_To_Modem("ATH", '\r', buffer, 81, ModemHangupDelay, 1, -1) == MODEM_CMD_OK) {
         if (SerialPort->Send_Command_To_Modem("ATZ", '\r', buffer, 81, 60, 1, -1) != MODEM_CMD_OK) {
-            SessionModemFlags.ModemService = true;
+            Session.ModemFlags.ModemService = true;
             return false;
         }
-        SessionModemFlags.ModemService = true;
+        Session.ModemFlags.ModemService = true;
         return true;
     }
 
-    SessionModemFlags.ModemService = true;
+    Session.ModemFlags.ModemService = true;
     return false;
 }
 

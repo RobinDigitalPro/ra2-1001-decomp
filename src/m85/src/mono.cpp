@@ -77,8 +77,8 @@ extern TEXTMETRIC DebugTextMetric; // 0xA58AB8
 extern int DebugBackColor; // 0xA58A18
 extern int DebugTextColor; // 0xA58A00
 extern void Create_Debug_Window(void); // 0x19A920
-extern void __fastcall Set_Debug_Window_Style(HWND window); // 0x122060
-extern void __fastcall Release_Debug_Window_Style(HWND window); // 0x1220C0
+extern void __fastcall Add_Audio_File_Window(HWND window); // 0x122060
+extern void __fastcall Remove_Audio_File_Window(HWND window); // 0x1220C0
 extern BOOL CALLBACK Debug_Window_Proc(HWND, UINT, WPARAM, LPARAM); // 0x19AAD0
 extern AudioController * DebugAudioController; // 0xA58B0C
 extern AudioController DebugAudioControllerObject; // 0xA58A88
@@ -89,7 +89,7 @@ extern AudioStreamer * DebugStreams[5]; // 0xA58A04
 extern int DebugToggle; // 0xA58B04
 extern int AudioEventTypeCount; // 0xAB83C0
 int __fastcall Voc_Find_Index(char const * name); // 0x309500
-void __fastcall Audio_Play_Test_Event(int index, int a, int b); // 0x30A480
+void __fastcall Queue_Speech(int index, int a, int b); // 0x30A480
 void __fastcall Audio_Stop_All(void); // 0x006E20
 
 void __fastcall Debug_Window_Init(HINSTANCE instance, HWND window, bool enabled) // level-2 1.001: 0x19A570, adopted from gibbo101 (FUN_005BC180)
@@ -124,7 +124,7 @@ void __fastcall Debug_Window_Shutdown(void) // level-2 1.001: 0x19A6F0, adopted 
 	}
 	if (DebugWindow != NULL) {
 		DeleteObject(DebugFont);
-		Release_Debug_Window_Style(DebugWindow);
+		Remove_Audio_File_Window(DebugWindow);
 		DestroyWindow(DebugWindow);
 		DebugFont = NULL;
 		DebugWindow = NULL;
@@ -204,7 +204,7 @@ void __fastcall Debug_Window_Reset_Pages(void) // level-2 1.001: 0x19A8C0, adopt
 void Create_Debug_Window(void) // level-2 1.001: 0x19A920, adopted from gibbo101 (FUN_005BC530)
 {
 	DebugWindow = CreateDialogParamA(DebugInstance, MAKEINTRESOURCE(248), DebugParentWindow, (DLGPROC)Debug_Window_Proc, 0);
-	Set_Debug_Window_Style(DebugWindow);
+	Add_Audio_File_Window(DebugWindow);
 	HDC dc = GetDC(DebugWindow);
 
 	LOGFONT lf;
@@ -279,7 +279,7 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 			if (DebugEventCursor > 16 || DebugEventCursor >= AudioEventTypeCount) {
 				DebugEventCursor = 0;
 			}
-			Audio_Play_Test_Event(DebugEventCursor, 1, DebugEventChannel);
+			Queue_Speech(DebugEventCursor, 1, DebugEventChannel);
 			DebugEventCursor++;
 			return FALSE;
 		case 'W':
@@ -287,7 +287,7 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 			if (DebugEventCursor > 16 || DebugEventCursor >= AudioEventTypeCount) {
 				DebugEventCursor = 0;
 			}
-			Audio_Play_Test_Event(DebugEventCursor, 0, DebugEventChannel);
+			Queue_Speech(DebugEventCursor, 0, DebugEventChannel);
 			DebugEventCursor++;
 			return FALSE;
 		case 'E':
@@ -295,7 +295,7 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 			if (DebugEventCursor > 16 || DebugEventCursor >= AudioEventTypeCount) {
 				DebugEventCursor = 0;
 			}
-			Audio_Play_Test_Event(DebugEventCursor, 2, DebugEventChannel);
+			Queue_Speech(DebugEventCursor, 2, DebugEventChannel);
 			DebugEventCursor++;
 			return FALSE;
 		case 'O':
@@ -303,7 +303,7 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 			if (DebugEventCursor > 16 || DebugEventCursor >= AudioEventTypeCount) {
 				DebugEventCursor = 0;
 			}
-			Audio_Play_Test_Event(DebugEventCursor, -1, -1);
+			Queue_Speech(DebugEventCursor, -1, -1);
 			DebugEventCursor++;
 			return FALSE;
 		case 'L':

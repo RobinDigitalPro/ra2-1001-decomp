@@ -91,7 +91,7 @@ public:
     int Type;                               // +0x00: 4 = internet game, 5 = skirmish (provisional)
 };
 extern SessionClass Session;                // 0xa255c8
-extern int InternetGameID;                  // 0xb0fcd0 (provisional)
+extern int GameID;                  // 0xb0fcd0 (provisional)
 
 // Colour schemes.
 class RGBClass { public:   // m85 rgb.h class
@@ -372,7 +372,7 @@ BOOL CALLBACK MPScore_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
             Theme.Play_Song(Theme.From_Name("SCORE"));
             if (Session.Type == 4) {
 #line 280 "C:\\RA2\\MPScore.cpp"
-                swprintf(buffer, StringTable::LoadString("TXT_GAME", NULL, __FILE__, __LINE__), InternetGameID);
+                swprintf(buffer, StringTable::LoadString("TXT_GAME", NULL, __FILE__, __LINE__), GameID);
             } else {
 #line 282 "C:\\RA2\\MPScore.cpp"
                 swprintf(buffer, StringTable::LoadString("TXT_GAME", NULL, __FILE__, __LINE__), ScoreData.GameNumber);

@@ -588,7 +588,7 @@ extern ScenarioClass * Scen;                // 0xa255c0
 
 void Send_Public_Game_Options(char const * text);         // 0x5be7a0 (provisional)
 
-extern int TechLevel;                           // 0x7c3978 (.data, initial 10; name provisional)
+extern int BuildLevel;                           // 0x7c3978 (.data, initial 10; name provisional)
 class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 class MessageListClass {
 public:
@@ -1677,7 +1677,7 @@ void MPCooperative::Slot34(bool won)
     }
     SavedHouse = Session.House;
     SavedField33B4 = Session.Field33B4;
-    SavedTechLevel = TechLevel;
+    SavedTechLevel = BuildLevel;
     SavedUnitCount = Session.UnitCount;
     SavedCredits = Session.Credits;
     SavedFogOfWar = Session.FogOfWar;

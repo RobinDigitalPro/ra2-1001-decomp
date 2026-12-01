@@ -439,7 +439,7 @@ inline int __fastcall Key_To_Hotkey(unsigned short key) // RA2: not in TibSun, a
 #define RA2_SOURCE "C:\\RA2\\Options.CPP" // RA2: the file name RA2 passes to StringTable::LoadString
 bool __fastcall Can_Use_Modified_Key(CommandClass const & command, unsigned int key); // RA2: 0x480B20, whether the command accepts the key with its modifiers
 bool __fastcall Can_Use_Hotkey(unsigned int key); // RA2: 0x480B40, whether the key is free to be assigned
-namespace OwnerDraw { void __fastcall Get_Keyboard_Key_String(unsigned short hotkey, wchar_t * buffer); } // RA2: 0x5FC600 (YR: UI::GetKeyboardKeyString)
+namespace OwnerDraw { void __fastcall Hotkey_Text(unsigned short hotkey, wchar_t * buffer); } // RA2: 0x5FC600 (YR: UI::GetKeyboardKeyString)
 extern "C" int __cdecl _wcsicmp(wchar_t const * left, wchar_t const * right); // RA2: the category compare
 
 
@@ -512,7 +512,7 @@ BOOL CALLBACK Hotkey_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 				}
 
 				HWND key_label = GetDlgItem(window, IDC_KEY_CURRENT_SHORTCUT);
-				OwnerDraw::Get_Keyboard_Key_String(Key_To_Hotkey(key), buffer); // RA2: as above
+				OwnerDraw::Hotkey_Text(Key_To_Hotkey(key), buffer); // RA2: as above
 				SendMessage(key_label, OD_SETTEXTW, 0, (LPARAM)buffer); // RA2: as above
 
 				HWND hotkey = GetDlgItem(window, IDC_KEY_HOTKEY);

@@ -351,7 +351,7 @@ extern int Light_Grey_Color; // RA2: as above
 extern int Olive_Color; // RA2: as above
 extern int Online_Session_State; // RA2: as above
 extern int Pressed_Fill_Color; // RA2: as above
-extern int const ScreenWidths[]; // RA2: {640, 800, 1024} at 0x007ADD68
+extern int const LoadScreenWidths[]; // RA2: {640, 800, 1024} at 0x007ADD68
 extern int ObserverMode; // RA2: as above
 extern int Tab_Text_Color; // RA2: as above
 extern int Text_Color; // RA2: as above
@@ -373,7 +373,7 @@ extern int GreenRight; // RA2: as above
 extern int Mouse_Release_Depth; // RA2: as above
 extern int RedLeft; // RA2: as above
 extern int RedRight; // RA2: as above
-extern int const ScreenHeights[]; // RA2: {480, 600, 768} at 0x007ADD74
+extern int const LoadScreenHeights[]; // RA2: {480, 600, 768} at 0x007ADD74
 extern int Counter; // RA2: as above
 extern bool Session_Busy; // RA2: as above
 extern int IMEComposing; // RA2: as above
@@ -2827,7 +2827,7 @@ unsigned int __fastcall Is_General_Kind(int kind)
 void *__fastcall Get_Drawer(); // RA2: as above
 void *__fastcall Get_Alternate_Drawer(); // RA2: as above
 void *Get_Chat_Art(); // RA2: as above
-Point2D __fastcall Point_Copy(Point2D const *source); // RA2: as above
+Point2D __fastcall Copy_Point(Point2D const *source); // RA2: as above
 void __cdecl Audio_Update(); // RA2: as above
 extern ShapeSet *ArtSlideTop; // RA2: as above
 extern ShapeSet *Slide_Button_Shape; // RA2: as above
@@ -2988,7 +2988,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse) // RA2: as above
 
     for (int step = 0; step < steps; step++) { // RA2: as above
         if (has_d6) { // RA2: as above
-            Point2D point = Point_Copy((Point2D const *)&rect_b8); // RA2: as above
+            Point2D point = Copy_Point((Point2D const *)&rect_b8); // RA2: as above
             int phase = Slide_Phase(step - order[pieces - 3]); // RA2: as above
             if (phase == -1) { // RA2: as above
                 Draw_Shape(*AlternateSurface, *drawer, shape_ec, reverse ? 6 : 0, point, window, ShapeFlags_Type(0x400), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0)); // RA2: as above
@@ -2999,21 +2999,21 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse) // RA2: as above
             }
         }
         if (has_d5) { // RA2: as above
-            Point2D point = Point_Copy((Point2D const *)&rect_bc); // RA2: as above
+            Point2D point = Copy_Point((Point2D const *)&rect_bc); // RA2: as above
             int phase = Slide_Phase(step - order[pieces - 2]); // RA2: as above
             if (phase == -1) { // RA2: as above
                 Draw_Shape(*AlternateSurface, *drawer, shape_e8, !reverse, point, window, ShapeFlags_Type(0x400), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0)); // RA2: as above
             } else if (phase == -2) { // RA2: as above
                 Draw_Shape(*AlternateSurface, *drawer, shape_e8, reverse != 0, point, window, ShapeFlags_Type(0x400), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0)); // RA2: as above
             } else {
-                point = Point_Copy((Point2D const *)&rect_c4); // RA2: as above
+                point = Copy_Point((Point2D const *)&rect_c4); // RA2: as above
                 Draw_Shape(*AlternateSurface, *drawer, shape_e8, 1, point, window, ShapeFlags_Type(0x400), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0)); // RA2: as above
-                point = Point_Copy((Point2D const *)&rect_bc); // RA2: as above
+                point = Copy_Point((Point2D const *)&rect_bc); // RA2: as above
                 Draw_Shape(*AlternateSurface, *drawer, shape_b4, phase * dir + base_88, point, window, ShapeFlags_Type(0x400), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0)); // RA2: as above
             }
         }
         if (has_d6) { // RA2: as above
-            Point2D point = Point_Copy((Point2D const *)&rect_b8); // RA2: as above
+            Point2D point = Copy_Point((Point2D const *)&rect_b8); // RA2: as above
             int phase = Slide_Phase(step - order[pieces - 3]); // RA2: as above
             if (phase == -2) { // RA2: as above
                 if (reverse) { // RA2: as above
@@ -3058,7 +3058,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse) // RA2: as above
             }
         }
         if (has_d7) { // RA2: as above
-            Point2D point = Point_Copy((Point2D const *)&rect_c0); // RA2: as above
+            Point2D point = Copy_Point((Point2D const *)&rect_c0); // RA2: as above
             int phase = Slide_Phase(step - order[total - 1]); // RA2: as above
             if (phase == -1) { // RA2: as above
                 if (!reverse) { // RA2: as above
@@ -3289,7 +3289,7 @@ bool __fastcall Select_Control_Rect(HWND dialog,HWND control,Rect *bounds) // RA
     int id = GetDlgCtrlID(control); // RA2: as above
     Rect *selected = 0; // RA2: as above
     if (kind == 0x94) { // RA2: as above
-        if (VideoModeWidth < ScreenWidths[1]) return false; // RA2: as above
+        if (VideoModeWidth < LoadScreenWidths[1]) return false; // RA2: as above
         if (id == 0x6ea) selected = new Rect(0x1e,0x1a,0x23a,0x87); // RA2: as above
         else if (id == 0x6eb) selected = new Rect(0x52,0xbb,0x1d4,0x6c); // RA2: as above
         else if (id == 0x6ec) selected = new Rect(0x62,0x12a,0x1bc,0x95); // RA2: as above
@@ -3300,7 +3300,7 @@ bool __fastcall Select_Control_Rect(HWND dialog,HWND control,Rect *bounds) // RA
     }
     else if (kind == 0x103) { // RA2: as above
         if (id != 0x72b) return false; // RA2: as above
-        if (VideoModeWidth >= ScreenWidths[1]) { // RA2: as above
+        if (VideoModeWidth >= LoadScreenWidths[1]) { // RA2: as above
             if (Scen->IsGDI) selected = new Rect(0x68,0x8e,0x1a8,0xdc); // RA2: as above
             else selected = new Rect(0x67,0x82,0x1a8,0xe6); // RA2: as above
         } else {
@@ -3310,7 +3310,7 @@ bool __fastcall Select_Control_Rect(HWND dialog,HWND control,Rect *bounds) // RA
     }
     else if (kind == 0xbc7) { // RA2: as above
         if (id != 0x72b) return false; // RA2: as above
-        if (VideoModeWidth >= ScreenWidths[1]) { // RA2: as above
+        if (VideoModeWidth >= LoadScreenWidths[1]) { // RA2: as above
             if (Scen->IsGDI) selected = new Rect(0x68,0x8e,0x1a8,0xdc); // RA2: as above
             else selected = new Rect(0x67,0x82,0x1a8,0xe6); // RA2: as above
         } else {
@@ -3320,26 +3320,26 @@ bool __fastcall Select_Control_Rect(HWND dialog,HWND control,Rect *bounds) // RA
     }
     else if (kind == 0xbc) { // RA2: as above
         if (id != 0x72f) return false; // RA2: as above
-        if (VideoModeWidth == ScreenWidths[0]) selected = new Rect(0x13,0x4e,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
-        else if (VideoModeWidth == ScreenWidths[1] || VideoModeWidth == ScreenWidths[2]) selected = new Rect(0x63,0x8a,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
+        if (VideoModeWidth == LoadScreenWidths[0]) selected = new Rect(0x13,0x4e,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
+        else if (VideoModeWidth == LoadScreenWidths[1] || VideoModeWidth == LoadScreenWidths[2]) selected = new Rect(0x63,0x8a,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
         else return false; // RA2: as above
     }
     else if (kind == 0xbd) { // RA2: as above
         if (id != 0x72f) return false; // RA2: as above
-        if (VideoModeWidth == ScreenWidths[0]) selected = new Rect(0x13,0x4e,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
-        else if (VideoModeWidth == ScreenWidths[1] || VideoModeWidth == ScreenWidths[2]) selected = new Rect(0x63,0x8a,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
+        if (VideoModeWidth == LoadScreenWidths[0]) selected = new Rect(0x13,0x4e,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
+        else if (VideoModeWidth == LoadScreenWidths[1] || VideoModeWidth == LoadScreenWidths[2]) selected = new Rect(0x63,0x8a,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
         else return false; // RA2: as above
     }
     else if (kind == 0xc2) { // RA2: as above
         if (id != 0x72f) return false; // RA2: as above
-        if (VideoModeWidth == ScreenWidths[0]) selected = new Rect(0x13,0x4e,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
-        else if (VideoModeWidth == ScreenWidths[1] || VideoModeWidth == ScreenWidths[2]) selected = new Rect(0x63,0x8a,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
+        if (VideoModeWidth == LoadScreenWidths[0]) selected = new Rect(0x13,0x4e,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
+        else if (VideoModeWidth == LoadScreenWidths[1] || VideoModeWidth == LoadScreenWidths[2]) selected = new Rect(0x63,0x8a,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
         else return false; // RA2: as above
     }
     else if (kind == 0xc9) { // RA2: as above
         if (id != 0x72f) return false; // RA2: as above
-        if (VideoModeWidth == ScreenWidths[0]) selected = new Rect(0x13,0x4e,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
-        else if (VideoModeWidth == ScreenWidths[1] || VideoModeWidth == ScreenWidths[2]) selected = new Rect(0x63,0x8a,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
+        if (VideoModeWidth == LoadScreenWidths[0]) selected = new Rect(0x13,0x4e,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
+        else if (VideoModeWidth == LoadScreenWidths[1] || VideoModeWidth == LoadScreenWidths[2]) selected = new Rect(0x63,0x8a,0x1ae,0x8f); // RA2: as above; level-2 1.001: rect constants
         else return false; // RA2: as above
     }
     else return false; // RA2: as above
@@ -4345,13 +4345,13 @@ void __fastcall Adjust_Control_Position(HWND window) // RA2: as above
     } else if (kind == 0x103) { // RA2: as above
         if (id == 0x6f3 || id == 0x6f4 || id == 0x69f || id == 0x6f6 || id == 0x6ef || id == 0x6f1 || id == 0x6f0 || id == 0x6f2) { // RA2: as above
             if (VideoModeWidth >= Base_Screen_Width) { // RA2: as above
-                y -= (Base_Screen_Height - ScreenHeights[0]) / 2; // RA2: as above
+                y -= (Base_Screen_Height - LoadScreenHeights[0]) / 2; // RA2: as above
             }
         }
     } else if (kind == 0xbc7) { // RA2: as above
         if (id == 0x733 || id == 0x735 || id == 0x732 || id == 0x3ea || id == 0x73c || id == 0x411 || id == 0x412 || id == 0x73d || id == 0x419 || id == 0x41a || id == 0x73e || id == 0x6a3 || id == 0x6a4 || id == 0x73f || id == 0x6a5 || id == 0x6a7 || id == 0x740 || id == 0x6a6 || id == 0x6a8 || id == 0x736 || id == 0x73a || id == 0x73b || id == 0x737 || id == 0x739 || id == 0x738) { // RA2: as above
             if (VideoModeWidth >= Base_Screen_Width) { // RA2: as above
-                y -= (Base_Screen_Height - ScreenHeights[0]) / 2; // RA2: as above
+                y -= (Base_Screen_Height - LoadScreenHeights[0]) / 2; // RA2: as above
             }
         }
     }
@@ -6429,7 +6429,7 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 					int pixel = Session.Is_In_Game() ? (Scen->IsGDI ? Button_Disabled_Pixel(Allied_Disabled_Color) : DSurface::Build_Hicolor_Pixel(Soviet_Disabled_Color)) : DSurface::Build_Hicolor_Pixel(Menu_Disabled_Color);
 					color = Pixel_To_Color((unsigned short)pixel); // RA2: as above
 				}
-				Point2D point = Point_Copy((Point2D const *)&rect); // RA2: as above
+				Point2D point = Copy_Point((Point2D const *)&rect); // RA2: as above
 				Rect window_rect = AlternateSurface->Get_Rect(); // RA2: as above
 				if (drawer && shape) { // RA2: as above
 					Draw_Shape(*AlternateSurface, *drawer, shape, frame, point, window_rect, ShapeFlags_Type(0x400), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0)); // RA2: as above
@@ -11201,14 +11201,14 @@ void __fastcall Draw_Bits(Rect const *area, Surface *surface) // RA2: as above
 }
 
 
-bool __fastcall Get_Back_Art(); // RA2: as above
+bool __fastcall Is_Interface_Art_Loaded(); // RA2: as above
 void __fastcall Draw_Interface_Frame(Surface *surface, Rect const &window, bool arg3); // RA2: as above
 void __fastcall Draw_Dialog_Background_Shapes(Surface *surface, Rect const &window, ConvertClass *drawer, ShapeSet const *shape640, // RA2: as above
                                  ShapeSet const *shape); // RA2: as above
-void __fastcall Draw_Lobby_Back(Surface *surface, Rect const &window); // RA2: as above
-void __fastcall Draw_Chat_Back(Surface *surface, Rect const &window); // RA2: as above
-void __fastcall Draw_Setup_Back(Surface *surface, Rect const &window); // RA2: as above
-void __fastcall Draw_Framed_Back(Surface *surface, Rect const &window, bool arg3); // RA2: as above
+void __fastcall Draw_Slide_MP_Button(Surface *surface, Rect const &window); // RA2: as above
+void __fastcall Draw_Slide_Top(Surface *surface, Rect const &window); // RA2: as above
+void __fastcall Draw_Score_Top(Surface *surface, Rect const &window); // RA2: as above
+void __fastcall Draw_Sidebar_Art(Surface *surface, Rect const &window, bool arg3); // RA2: as above
 void *Get_Popup_Drawer(); // RA2: as above
 extern void *Art_Popup_Back; // RA2: as above
 extern void *Art_Popup_Back_Allied; // RA2: as above
@@ -11256,22 +11256,22 @@ void __fastcall Dialog_On_WM_PAINT(HWND window) // RA2: as above
             }
             if (record->ButtonKind == 1) { // RA2: as above
                 if (Session.Is_In_Game()) { // RA2: as above
-                    Draw_Framed_Back(surface, full, false); // RA2: as above
+                    Draw_Sidebar_Art(surface, full, false); // RA2: as above
                 } else {
-                    if (Get_Back_Art()) { // RA2: as above
+                    if (Is_Interface_Art_Loaded()) { // RA2: as above
                         Draw_Interface_Frame(surface, full, !record->IsWaiting); // RA2: as above
                         drawer = (ConvertClass *)Control_Drawer(window); // RA2: as above
                         ShapeSet const *shape640 = (ShapeSet const *)Control_Shape_640(window); // RA2: as above
                         ShapeSet const *shape = (ShapeSet const *)Control_Shape(window); // RA2: as above
                         Draw_Dialog_Background_Shapes(surface, full, drawer, shape640, shape); // RA2: as above
                         if (record->IsLobbyArt) { // RA2: as above
-                            Draw_Chat_Back(surface, full); // RA2: as above
+                            Draw_Slide_Top(surface, full); // RA2: as above
                         }
                         if (record->IsLobbyFrame) { // RA2: as above
-                            Draw_Lobby_Back(surface, full); // RA2: as above
+                            Draw_Slide_MP_Button(surface, full); // RA2: as above
                         }
                         if (Is_Chat_Dialog(window)) { // RA2: as above
-                            Draw_Setup_Back(surface, full); // RA2: as above
+                            Draw_Score_Top(surface, full); // RA2: as above
                         }
                     }
                 }
@@ -11511,7 +11511,7 @@ void __fastcall Show_Dialog(HWND dialog, int kind) // RA2: as above; level-2: ad
     Update_Setup_Dialog(dialog);
     Assign_All_Control_Sounds(dialog);
     if (Is_Framed_Dialog(dialog)) {
-        int layout[2] = { ScreenWidths[0], ScreenHeights[0] };
+        int layout[2] = { LoadScreenWidths[0], LoadScreenHeights[0] };
         Resize_Dialog_To_Screen(dialog, (Point2D *)layout);
     } else {
         Centre_Dialog(dialog);
@@ -11545,7 +11545,7 @@ static inline void Show_Dialog_Inline(HWND dialog, int kind)
     Update_Setup_Dialog(dialog);
     Assign_All_Control_Sounds(dialog);
     if (Is_Framed_Dialog(dialog)) {
-        int layout[2] = { ScreenWidths[0], ScreenHeights[0] };
+        int layout[2] = { LoadScreenWidths[0], LoadScreenHeights[0] };
         Resize_Dialog_To_Screen(dialog, (Point2D *)layout);
     } else {
         Centre_Dialog(dialog);

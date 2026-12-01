@@ -380,8 +380,8 @@ public:
     void Set_Socket(unsigned short socket);     // 0x524e40
 };
 extern IPXManagerClass Ipx;                     // 0xa285c8
-extern int SessionIsBridge;                     // 0xa2792c  (Session + 0x2364)
-extern IPXAddressClass SessionBridgeNet;        // 0xa27930  (Session + 0x2368)
+class SessionClass { public: char Unknown_0000[0x2364]; int IsBridge; // level-2 1.001 (link7): the Session object; members, not separate globals
+IPXAddressClass BridgeNet; }; extern SessionClass Session;
 
 // The display object at 0x81a820 (MouseClass); 0x671200 is an empty method in this build.
 class SidebarClass {
@@ -760,9 +760,9 @@ void OptionsClass::Apply_Network_Settings()
         }
 
         if (i >= 4) {
-            SessionIsBridge = 1;
+            Session.IsBridge = 1;
             memset(node, 0xFF, sizeof(node));
-            SessionBridgeNet = IPXAddressClass(net, node);
+            Session.BridgeNet = IPXAddressClass(net, node);
         }
     }
 }

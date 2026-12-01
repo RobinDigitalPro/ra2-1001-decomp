@@ -42,11 +42,11 @@ extern char const * FlagImageNames[10];         // 0x7e1f28
 // Owner-draw control registry: attaches an image to a control window (0x5da440). Provisional.
 namespace OwnerDraw { void Set_Control_Image(HWND window, class Surface * image); }   // 0x5da440 (m85 ownrdraw.h)
 
-// Session members (see NetDlg.CPP for the convention of separate globals).
-extern int SessionColor;                        // 0xa256f4 (Session + 0x12c)
-extern int SessionColorPref;                    // 0xa256f8 (Session + 0x130), -2 = random
-extern int SessionSide;                         // 0xa256fc (Session + 0x134)
-extern int SessionSidePref;                     // 0xa25700 (Session + 0x138), -2 = random
+class SessionClass { // the Session object at 0xa255c8 (level-2 1.001, link7: members, not separate globals); only the members used here
+public: char Unknown_0000[0x12c]; int Color; // 0xa256f4 (Session + 0x12c)
+int ColorPref;                  // 0xa256f8 (Session + 0x130), -2 = random
+int Side;                       // 0xa256fc (Session + 0x134)
+int SidePref; }; extern SessionClass Session; // 0xa25700 (Session + 0x138), -2 = random
 
 // ---- end of local declarations ----
 
@@ -224,8 +224,8 @@ void Select_Side_Combo(HWND dialog, int id, int side);
 
 void Select_Player_Side(HWND dialog, int slot)
 {
-    int side = SessionSide;
-    if (SessionSidePref == SIDE_RANDOM) {
+    int side = Session.Side;
+    if (Session.SidePref == SIDE_RANDOM) {
         side = SIDE_RANDOM;
     }
     Select_Side_Combo(dialog, Player_Side_Combo_ID(slot), side);
@@ -384,8 +384,8 @@ void Select_Color_Combo(HWND dialog, int id, int color);
 
 void Select_Player_Color(HWND dialog, int slot)
 {
-    int color = SessionColor;
-    if (SessionColorPref == COLOR_RANDOM) {
+    int color = Session.Color;
+    if (Session.ColorPref == COLOR_RANDOM) {
         color = COLOR_RANDOM;
     }
     Select_Color_Combo(dialog, Player_Color_Combo_ID(slot), color);

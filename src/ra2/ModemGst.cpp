@@ -265,7 +265,7 @@ public:
     void * Data;
 };
 extern MapPreviewClass * MultiplayerMapPreview;           // 0xa5a860
-extern char PendingMessage[0x50];               // 0xa5a978 (shown once when the dialog opens; provisional)
+extern char ModemConnectString[0x50];               // 0xa5a978 (shown once when the dialog opens; provisional)
 
 // Serial game packet, 0xfa bytes. The layout after the header depends on the command; the
 // fields below are those of the guest/host game options packet (union members provisional).
@@ -816,14 +816,14 @@ void ModemGuestDialogClass::Init_Dialog()
         MultiplayerMapPreview = NULL;
     }
 
-    if (strlen(PendingMessage) > 0x4E) {
-        PendingMessage[0x4F] = 0;
+    if (strlen(ModemConnectString) > 0x4E) {
+        ModemConnectString[0x4F] = 0;
     }
-    if (strlen(PendingMessage)) {
-        Char_To_Wide(buffer, PendingMessage, -1);
+    if (strlen(ModemConnectString)) {
+        Char_To_Wide(buffer, ModemConnectString, -1);
         Display_Message(buffer, -1, NullWString);
     }
-    PendingMessage[0] = 0;
+    ModemConnectString[0] = 0;
     NullModem.Reset_Response_Time(1);
     Session.Flag2374 = true;
     Clear_Vector(&Session.Players);

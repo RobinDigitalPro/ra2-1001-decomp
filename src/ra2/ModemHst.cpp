@@ -436,7 +436,7 @@ struct SerialOptionsType {
     unsigned Unused3 : 1;
     unsigned IsOfficial : 1;
     int Version54;                              // +0x86
-    unsigned char TechLevel;                    // +0x8a
+    unsigned char BuildLevel;                    // +0x8a
     unsigned char UnitCount;                    // +0x8b
     unsigned char AIPlayers;                    // +0x8c
     unsigned char AIDifficulty;                 // +0x8d
@@ -553,8 +553,8 @@ public:
 };
 extern SessionClass Session;                    // 0xa255c8
 
-extern char LastChatMessage[];                  // 0xa5a978, 0x50 bytes (name provisional)
-extern int TechLevel;                           // 0x7c3978 (.data, initial 10; name provisional)
+extern char ModemConnectString[];                  // 0xa5a978, 0x50 bytes (name provisional)
+extern int BuildLevel;                           // 0x7c3978 (.data, initial 10; name provisional)
 extern bool RandomMapIdle;                      // 0x7d11a0 (.data, initial true; name provisional)
 extern int PlayerColorRGB[8];                   // 0x7d1178 (GDlgSupp.cpp declares it static)
 extern int DefaultChatColor;                    // 0x79233c (.rdata, 0x40ffff; name provisional)
@@ -948,11 +948,11 @@ void ModemHostDialogClass::Init_Dialog()
 
     item = GetDlgItem(Dialog, IDC_TECH_LEVEL);
     if (item) {
-        value = TechLevel;
+        value = BuildLevel;
         SendMessageA(item, TBM_SETRANGE, TRUE, MAKELONG(1, 10));
         SendMessageA(item, TBM_SETPOS, TRUE, value);
     }
-    DebugString("TechLevel: %d\n", TechLevel);
+    DebugString("TechLevel: %d\n", BuildLevel);
 
     item = GetDlgItem(Dialog, IDC_CREDITS);
     if (item) {
@@ -1068,14 +1068,14 @@ void ModemHostDialogClass::Init_Dialog()
         PostMessageA(Dialog, WM_PAINT, 0, 0);
     }
 
-    if (strlen(LastChatMessage) > 0x4E) {
-        LastChatMessage[0x4F] = 0;
+    if (strlen(ModemConnectString) > 0x4E) {
+        ModemConnectString[0x4F] = 0;
     }
-    if (strlen(LastChatMessage)) {
-        Char_To_Wide(message, LastChatMessage, -1);
+    if (strlen(ModemConnectString)) {
+        Char_To_Wide(message, ModemConnectString, -1);
         Display_Message(message, -1, NullWString);
     }
-    LastChatMessage[0] = 0;
+    ModemConnectString[0] = 0;
 
     item = GetDlgItem(Dialog, IDOK);
     if (item) {
@@ -1132,9 +1132,9 @@ bool ModemHostDialogClass::Read_Dialog()
 
     item = GetDlgItem(Dialog, IDC_TECH_LEVEL);
     if (item) {
-        TechLevel = SendMessageA(item, TBM_GETPOS, 0, 0);
+        BuildLevel = SendMessageA(item, TBM_GETPOS, 0, 0);
     }
-    DebugString("TechLevel: %d\n", TechLevel);
+    DebugString("TechLevel: %d\n", BuildLevel);
 
     item = GetDlgItem(Dialog, IDC_CREDITS);
     if (item) {
@@ -1319,7 +1319,7 @@ void ModemHostDialogClass::Tech_Level_Changed()
 {
     HWND item = GetDlgItem(Dialog, IDC_TECH_LEVEL);
     if (item) {
-        TechLevel = SendMessageA(item, TBM_GETPOS, 0, 0);
+        BuildLevel = SendMessageA(item, TBM_GETPOS, 0, 0);
         OptionsChanged = true;
     }
 }
@@ -1751,7 +1751,7 @@ void ModemHostDialogClass::Send_Game_Options()
     packet.Options.HarvesterTruce = Session.HarvesterTruce;
     packet.Options.FogOfWar = Session.FogOfWar;
     packet.Options.AIDifficulty = Session.AIDifficulty;
-    packet.Options.TechLevel = TechLevel;
+    packet.Options.BuildLevel = BuildLevel;
     packet.Options.UnitCount = Session.UnitCount;
     wcscpy(packet.Options.Description, Session.Scenarios[Session.ScenarioIdx]->Description);
     CCFileClass file(Session.Scenarios[Session.ScenarioIdx]->FileName);

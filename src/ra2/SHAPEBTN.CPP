@@ -181,7 +181,7 @@ class ConvertClass;
 extern ConvertClass * NormalDrawer;             // 0x81a704 (name provisional; see GAUGE.CPP)
 extern Surface * SidebarSurface;                // 0x821c88 (see Power.CPP)
 extern Surface * LogicalSurface;                   // 0x821c9c (provisional)
-extern RectangleStruct SurfaceRect;             // 0x821980 (window of the shape draw; name provisional)
+extern RectangleStruct VisibleRect;             // 0x821980 (window of the shape draw; name provisional)
 
 // Shape drawing (0x49ebd0, __fastcall, 13 stack dwords); see Power.CPP.
 void CC_Draw_Shape(Surface * surface, ConvertClass * convert, void const * shape, int frame,
@@ -339,7 +339,7 @@ int ShapeButtonClass::Draw_Me(int forced)
         }
 
         Surface * surface = IsSidebarButton ? SidebarSurface : LogicalSurface;
-        CC_Draw_Shape(surface, Drawer, Shape, shapenum, &Point2D(X + XOffset, Y + YOffset), &SurfaceRect,
+        CC_Draw_Shape(surface, Drawer, Shape, shapenum, &Point2D(X + XOffset, Y + YOffset), &VisibleRect,
             IsDarkened ? SHAPE_DARKEN : 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
         IsDrawn = true;
         return true;

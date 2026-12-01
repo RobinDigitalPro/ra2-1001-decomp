@@ -93,19 +93,19 @@ inline int Random_Pick(int a, int b) { return Scen->RandomNumber(a, b); }
 inline unsigned Random_Number() { return Scen->RandomNumber(); }
 
 // Session object at 0xa255c8; only the member used here.
-class SessionClass {
-public:
-    char Unknown0[0x2B0];
-    int Field2B0;                               // +0x2b0 (0xa25878), meaning unknown
-};
-extern SessionClass Session;                    // 0xa255c8
 class TextLabelClass; enum TextPrintType {}; enum ShapeFlags_Type {}; enum LandType {}; class TechnoClass;    // m85 txtlabel.h, dialog.hh, drawshape, ccini.h (values passed as numbers)
 class MessageListClass {
 public:
     TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
         TextPrintType style, int timeout, bool flag);     // 0x5b1980
 };
-extern MessageListClass SessionMessages;        // 0xa25fa0 (Session + 0x9d8)
+class SessionClass {
+public:
+    char Unknown0[0x2B0];
+    int Field2B0;                               // +0x2b0 (0xa25878), meaning unknown
+char Unknown_02B4[0x724]; MessageListClass Messages; }; // level-2 1.001 (link7): members, not separate globals
+extern SessionClass Session;                    // 0xa255c8
+// SessionMessages is Session.Messages (member, see SessionClass above) 0xa25fa0 (Session + 0x9d8)
 
 struct ShapeFileStruct {
     short Type;                                 // +0
@@ -514,7 +514,7 @@ void LightningStormClass::Start(int duration, int deferment, CellStruct cell, Ho
         }
         VocClass::PlayGlobal(Rule->StormSound, 1.0f, 0x2000);
 #line 462 "C:\\RA2\\Ion.cpp"
-        SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_LIGHTNING_STORM", NULL, __FILE__, __LINE__), color, TextPrintType(0x4046), 0x96, false);
+        Session.Messages.Add_Message(NULL, 0, StringTable::LoadString("TXT_LIGHTNING_STORM", NULL, __FILE__, __LINE__), color, TextPrintType(0x4046), 0x96, false);
     }
     Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
 }
@@ -746,7 +746,7 @@ void LightningStormClass::AI()
                 }
                 Queue_Speech("EVA_LightningStormCreated");
 #line 901 "C:\\RA2\\Ion.cpp"
-                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_LIGHTNING_STORM_APPROACHING", NULL, __FILE__, __LINE__), color, TextPrintType(0x46), 0x96, false);
+                Session.Messages.Add_Message(NULL, 0, StringTable::LoadString("TXT_LIGHTNING_STORM_APPROACHING", NULL, __FILE__, __LINE__), color, TextPrintType(0x46), 0x96, false);
             }
         }
     }
@@ -832,5 +832,5 @@ void LightningStormClass::Print_Message()
     if (PlayerPtr) {
         color = PlayerPtr->ColorScheme;
     }
-    SessionMessages.Add_Message(NULL, 0, text, color, TextPrintType(0x4046), 0x96, false);
+    Session.Messages.Add_Message(NULL, 0, text, color, TextPrintType(0x4046), 0x96, false);
 }

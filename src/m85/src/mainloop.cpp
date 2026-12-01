@@ -373,25 +373,25 @@ bool InMainLoop = false; // RA2: as above
 /// to shut down, waits up to 480 ticks for it, and then reports the port as unreachable
 /// unless the game mode says it handled the departure itself.
 /// </summary>
-void Disconnect_Gracefully(void) // RA2 0x0053F780: leaves an internet game through the packet router; its own debug text names it
-{
-	DebugString("Disconnect_Gracefully\n"); // RA2 0x0053F780: leaves an internet game through the packet router; its own debug text names it
-	if (Session.Type == GAME_INTERNET && PacketTransport != NULL && Session.ViaPacketRouter) { // RA2: as above
-		if (PacketRouterConnection != NULL) { // RA2: as above
-			OwnerTalk.Send_Shutdown(); // RA2: as above
-			CDTimerClass<SystemTimerClass> timer(480); // RA2: as above
-			while (timer()) { // RA2: as above
-				Call_Back(); // RA2: as above
-				if (OwnerTalk.Wait_For_Router_Shutdown(10)) { // RA2: as above
-					break;
-				}
-			}
-		} // RA2 0x0053F780: leaves an internet game through the packet router; its own debug text names it
-		if (Session.MPGameMode == NULL || !Session.MPGameMode->vt_entry_08()) { // RA2: as above
-			Send_Port_Unreachable(); // RA2: as above
-		} // RA2: as above
-	} // RA2: as above
-}
+// level-2 1.001: extra (no retail evidence; W26) ?Disconnect_Gracefully@@YIXXZ removed (link7)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

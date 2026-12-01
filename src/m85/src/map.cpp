@@ -13848,95 +13848,95 @@ inline bool MapClass::Is_Tile_Water_Ice(IsometricTileType tile)   // level-2 1.0
 /// <param name="object">The object breaking the ice; its facing decides which way the
 /// block lies. May be NULL.</param>
 /// <returns>bool; Was the ice broken?</returns>
-bool MapClass::Break_Ice(CellClass * cellptr, FootClass * object)
-{
-	static const Point2D _directions[] = {
-		Point2D(1,-1),
-		Point2D(1,-1),
-		Point2D(1,1),
-		Point2D(1,1),
-		Point2D(1,1),
-		Point2D(-1,1),
-		Point2D(-1,1),
-		Point2D(-1,-1),
-		Point2D(0,0)
-	};
+// level-2 1.001: extra (no retail evidence; W26) ?Break_Ice@MapClass@@QAE_NPAVCellClass@@PAVFootClass@@@Z removed (link7)
 
-	if (Scen->Theater == THEATER_SNOW) {
-		FacingType facing = FACING_NONE;
-		if (object != NULL) {
-			if (object->IsOnBridge || object->Is_Moving_Onto_Bridge()) {
-				return(false);
-			}
-			facing = object->PrimaryFacing.Current().As_Dir8();
-		} else {
-			facing = FACING_COUNT;
-		}
 
-		//Point2D direction = _directions[facing];
-		Cell cell = cellptr->Fetch_CellID();
 
-		int x, y;
-		for (x = 0; x < 2; x++) {
-			for (y = 0; y < 2; y++) {
-				Cell newcell = Cell(x * _directions[facing].X, y * _directions[facing].Y) + cell;
-				CellClass * newcellptr = &Map[newcell];
-				if (!Is_Tile_Water_Ice(newcellptr->ITType)) {
-					return(false);
-				}
-			}
-		}
 
-		for (x = 0; x < 2; x++) {
-			for (y = 0; y < 2; y++) {
-				Cell newcell = Cell(x * _directions[facing].X, y * _directions[facing].Y) + cell;
-				CellClass * newcellptr = &Map[newcell];
 
-				newcellptr->ITType = IsometricTileType(Pick_Ice_Tile_Set() + ICE_EDGE + 1);
-				newcellptr->SubTile = 0;
-				newcellptr->Recalc_Attributes();
 
-				Smoothen_Ice(newcellptr->Fetch_CellID(), false);
-				newcellptr->Recalc_Attributes();
-			}
-		}
 
-		for (x = 0; x < 2; x++) {
-			for (y = 0; y < 2; y++) {
-				Cell newcell = Cell(x * _directions[facing].X, y * _directions[facing].Y) + cell;
-				CellClass * newcellptr = &Map[newcell];
 
-				ObjectClass * occupier = newcellptr->Cell_Occupier();
-				while (occupier != NULL) {
-					FootClass * foot = dynamic_cast<FootClass *>(occupier);
-					occupier = occupier->Next;
 
-					if (foot != NULL) {
-						MZoneType mzone = foot->TClass->MZone;
-						if (foot->RTTI != RTTI_AIRCRAFT && foot->RTTI != RTTI_INFANTRY) {
-							if (mzone != MZONE_AMPHIBIOUS_DESTROYER && mzone != MZONE_AMPHIBIOUS_CRUSHER && mzone != MZONE_AMPHIBIOUS) {
-								foot->IsSinking = true;
-								foot->Stun();
-								new AnimClass(Rule->Wake, foot->PositionCoord);
-							}
-						} else {
-							if (foot->IsActive && foot->Tag != NULL) {
-								foot->Tag->Spring(TEVENT_DESTROYED_ANY, foot);
-							}
-							if (foot->IsActive && foot->Tag != NULL) {
-								foot->Tag->Spring(TEVENT_DESTROYED_ANY_X, foot);
-							}
-							foot->Delete_Me();
-							new AnimClass(Rule->Wake, foot->PositionCoord);
-						}
-					}
-				}
-			}
-		}
-		return(true);
-	}
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // level-2 1.001: REMOVED MapClass::Ice_Growth_AI - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller

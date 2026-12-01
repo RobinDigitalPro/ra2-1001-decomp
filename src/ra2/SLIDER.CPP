@@ -59,7 +59,7 @@ public:
     virtual int Get_Mouse_X() = 0;              // slot 11 (+0x2c)
     virtual int Get_Mouse_Y() = 0;              // slot 12 (+0x30)
 };
-extern Mouse * WWMouse;                         // 0x821fa8
+extern Mouse * MouseCursor;                         // 0x821fa8
 
 // RTTI .?AVLinkClass@@ (vtable 0x78c8b4, 10 slots).
 class LinkClass {
@@ -296,10 +296,10 @@ int SliderClass::Action(unsigned flags, KeyNumType & key)
         int mouse;
         int edge;
         if (IsHorizontal) {
-            mouse = WWMouse->Get_Mouse_X();
+            mouse = MouseCursor->Get_Mouse_X();
             edge = X;
         } else {
-            mouse = WWMouse->Get_Mouse_Y();
+            mouse = MouseCursor->Get_Mouse_Y();
             edge = Y;
         }
         edge += 1;

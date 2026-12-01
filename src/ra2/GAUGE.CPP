@@ -98,7 +98,7 @@ public:
     virtual int Get_Mouse_X() = 0;              // slot 11 (+0x2c)
     virtual int Get_Mouse_Y() = 0;              // slot 12 (+0x30)
 };
-extern Mouse * WWMouse;                         // 0x821fa8
+extern Mouse * MouseCursor;                         // 0x821fa8
 
 // RTTI .?AVLinkClass@@ (vtable 0x78c8b4, 10 slots).
 class LinkClass {
@@ -307,7 +307,7 @@ int GaugeClass::Value_To_Pixel(int value)
 int GaugeClass::Draw_Me(int forced)
 {
     if (ControlClass::Draw_Me(forced)) {
-        WWMouse->Conditional_Hide_Mouse(RectangleStruct(X, Y, Width, Height));
+        MouseCursor->Conditional_Hide_Mouse(RectangleStruct(X, Y, Width, Height));
         Draw_Box(RectangleStruct(X, Y, Width, Height), BOXSTYLE_DOWN, true);
 
         if (IsColorized) {
@@ -327,7 +327,7 @@ int GaugeClass::Draw_Me(int forced)
         if (HasThumb) {
             Draw_Thumb();
         }
-        WWMouse->Conditional_Show_Mouse();
+        MouseCursor->Conditional_Show_Mouse();
         return true;
     }
     return false;
@@ -346,20 +346,20 @@ int GaugeClass::Action(unsigned flags, KeyNumType & key)
     if ((flags & LEFTPRESS) || ((flags & LEFTHELD) && StuckOn == this)) {
         if (flags & LEFTPRESS) {
             int curpix = Value_To_Pixel(CurValue);
-            int clickpix = IsHorizontal ? WWMouse->Get_Mouse_X() : WWMouse->Get_Mouse_Y();
+            int clickpix = IsHorizontal ? MouseCursor->Get_Mouse_X() : MouseCursor->Get_Mouse_Y();
             if (clickpix > curpix && clickpix - curpix < Thumb_Pixels()) {
                 ClickDiff = clickpix - curpix;
             } else {
                 ClickDiff = 0;
             }
-            int testval = Pixel_To_Value(IsHorizontal ? WWMouse->Get_Mouse_X() - ClickDiff : WWMouse->Get_Mouse_Y() - ClickDiff);
+            int testval = Pixel_To_Value(IsHorizontal ? MouseCursor->Get_Mouse_X() - ClickDiff : MouseCursor->Get_Mouse_Y() - ClickDiff);
             while (testval < CurValue && ClickDiff > 0) {
                 ClickDiff--;
-                testval = Pixel_To_Value(IsHorizontal ? WWMouse->Get_Mouse_X() - ClickDiff : WWMouse->Get_Mouse_Y() - ClickDiff);
+                testval = Pixel_To_Value(IsHorizontal ? MouseCursor->Get_Mouse_X() - ClickDiff : MouseCursor->Get_Mouse_Y() - ClickDiff);
             }
         }
 
-        if (!Set_Value(Pixel_To_Value((IsHorizontal ? WWMouse->Get_Mouse_X() : WWMouse->Get_Mouse_Y()) - ClickDiff))) {
+        if (!Set_Value(Pixel_To_Value((IsHorizontal ? MouseCursor->Get_Mouse_X() : MouseCursor->Get_Mouse_Y()) - ClickDiff))) {
             ControlClass::Action(0, key);
             key = KN_NONE;
             return true;
@@ -428,7 +428,7 @@ int TriColorGaugeClass::Set_Yellow_Limit(int value)
 int TriColorGaugeClass::Draw_Me(int forced)
 {
     if (GaugeClass::Draw_Me(forced)) {
-        WWMouse->Conditional_Hide_Mouse(RectangleStruct(X, Y, Width, Height));
+        MouseCursor->Conditional_Hide_Mouse(RectangleStruct(X, Y, Width, Height));
         Draw_Box(RectangleStruct(X, Y, Width, Height), IsDisabled ? BOXSTYLE_RAISED : BOXSTYLE_DOWN, true);
 
         int red = Value_To_Pixel(RedLimit);
@@ -464,7 +464,7 @@ int TriColorGaugeClass::Draw_Me(int forced)
         if (HasThumb) {
             Draw_Thumb();
         }
-        WWMouse->Conditional_Show_Mouse();
+        MouseCursor->Conditional_Show_Mouse();
         return true;
     }
     return false;

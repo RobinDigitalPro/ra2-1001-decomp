@@ -253,6 +253,19 @@ extern MouseClass Map;                          // 0x81a820
 // Session object at 0xa255c8; members used here are separate globals (offsets in comments).
 enum GameType { GAME_NORMAL, GAME_MODEM, GAME_NULL_MODEM };
 enum ModemGameType { MODEM_NULL_HOST, MODEM_NULL_JOIN, MODEM_DIALER, MODEM_ANSWERER };
+extern int SessionUniqueID;                     // 0xa256e4  (Session + 0x11c, meaning provisional)
+// SessionNumPlayers is Session.NumPlayers (member, see SessionClass above) 0xa2588c  (Session + 0x2c4)
+// SessionMessages is Session.Messages (member, see SessionClass above) 0xa25fa0  (Session + 0x9d8)
+// SessionRecordFlags is Session.RecordFlags (member, see SessionClass above) 0xa27928  (Session + 0x2360, bit 1 = playback, provisional)
+// SessionPlayers is Session.Players (member, see SessionClass above) 0xa27da8 (Session + 0x27e0)
+struct SessionModemFlagsType {
+    unsigned ModemService : 1;
+};
+// SessionModemFlags is Session.ModemFlags (member, see SessionClass above) 0xa27dec  (Session + 0x2824)
+// SessionCurPhoneIdx is Session.CurPhoneIdx (member, see SessionClass above) 0xa27df0  (Session + 0x2828)
+// SessionSerialSettings is Session.SerialSettings (member, see SessionClass above) 0xa27df4 (Session + 0x282c)
+// SessionModemGameToPlay is Session.ModemGameToPlay (member, see SessionClass above) 0xa27e64  (Session + 0x289c)
+// SessionPhoneBook is Session.PhoneBook (member, see SessionClass above) 0xa27e68 (Session + 0x28a0)
 class SessionClass {
 public:
     void Write_MultiPlayer_Settings();          // 0x666d70 (name provisional)
@@ -260,22 +273,9 @@ public:
     GameType Type;                              // +0x0000
     char Unknown_0004[0x118];
     int PrefColor;                              // +0x011c (m85 session.h; also bound as SessionUniqueID)
-};
+char Unknown_0120[0x1a4]; int NumPlayers; char Unknown_02C8[0x710]; MessageListClass Messages; char Unknown_09D8[0x1988 - sizeof(MessageListClass)]; unsigned char RecordFlags; char Unknown_2361[0x47f]; DynamicVectorClass<NodeNameType *> Players; char Unknown_27F8[0x2c]; SessionModemFlagsType ModemFlags; int CurPhoneIdx; SerialSettingsType SerialSettings; char Unknown_282C[0x70 - sizeof(SerialSettingsType)]; ModemGameType ModemGameToPlay; DynamicVectorClass<PhoneEntryClass *> PhoneBook; char Unknown_28B8[0x18]; DynamicVectorClass<wchar_t *> CallWaitStrings; }; // level-2 1.001 (link7): members, not separate globals
 extern SessionClass Session;                    // 0xa255c8
-extern int SessionUniqueID;                     // 0xa256e4  (Session + 0x11c, meaning provisional)
-extern int SessionNumPlayers;                   // 0xa2588c  (Session + 0x2c4)
-extern MessageListClass SessionMessages;        // 0xa25fa0  (Session + 0x9d8)
-extern unsigned char SessionRecordFlags;        // 0xa27928  (Session + 0x2360, bit 1 = playback, provisional)
-extern DynamicVectorClass<NodeNameType *> SessionPlayers;  // 0xa27da8 (Session + 0x27e0)
-struct SessionModemFlagsType {
-    unsigned ModemService : 1;
-};
-extern SessionModemFlagsType SessionModemFlags; // 0xa27dec  (Session + 0x2824)
-extern int SessionCurPhoneIdx;                  // 0xa27df0  (Session + 0x2828)
-extern SerialSettingsType SessionSerialSettings;    // 0xa27df4 (Session + 0x282c)
-extern ModemGameType SessionModemGameToPlay;    // 0xa27e64  (Session + 0x289c)
-extern DynamicVectorClass<PhoneEntryClass *> SessionPhoneBook;  // 0xa27e68 (Session + 0x28a0)
-extern DynamicVectorClass<wchar_t *> SessionCallWaitStrings;    // 0xa27e98 (Session + 0x28d0)
+// SessionCallWaitStrings is Session.CallWaitStrings (member, see SessionClass above) 0xa27e98 (Session + 0x28d0)
 
 enum { RECORD_PLAYBACK = 2 };
 
@@ -438,8 +438,8 @@ int Select_Serial_Dialog()
         Move_Window(dialog, -1, (HiddenSurface->Get_Height() - 400) / 2 + 0x93);
         OwnerDraw::Display_Dialog(dialog);
 
-        if (SessionSerialSettings.Port == 0 || SessionSerialSettings.IRQ == -1 || SessionSerialSettings.Baud == -1
-            || NullModem.Detect_Port(&SessionSerialSettings)) {
+        if (Session.SerialSettings.Port == 0 || Session.SerialSettings.IRQ == -1 || Session.SerialSettings.Baud == -1
+            || NullModem.Detect_Port(&Session.SerialSettings)) {
             selection = IDC_SERIAL_652;
         }
 
@@ -456,9 +456,9 @@ int Select_Serial_Dialog()
                     ShowWindow(dialog, SW_HIDE);
                     UpdateWindow(MainWindow);
                     if (PhoneBookDialogClass().Process() == true) {
-                        SerialSettingsType * settings = &SessionPhoneBook[SessionCurPhoneIdx]->Settings;
+                        SerialSettingsType * settings = &Session.PhoneBook[Session.CurPhoneIdx]->Settings;
                         if (settings->Port == 0) {
-                            settings = &SessionSerialSettings;
+                            settings = &Session.SerialSettings;
                         }
 
                         if (SerialPort) {
@@ -470,12 +470,12 @@ int Select_Serial_Dialog()
                             if (settings->CallWaitStringIndex == CALL_WAIT_CUSTOM) {
                                 strcpy(DialString, settings->CallWaitString);
                             } else {
-                                OwnerDraw::WideToCharString(DialString, SessionCallWaitStrings[settings->CallWaitStringIndex], -1);
+                                OwnerDraw::WideToCharString(DialString, Session.CallWaitStrings[settings->CallWaitStringIndex], -1);
                             }
-                            strcat(DialString, SessionPhoneBook[SessionCurPhoneIdx]->Number);
+                            strcat(DialString, Session.PhoneBook[Session.CurPhoneIdx]->Number);
 
                             if (Dial_Modem(settings, false)) {
-                                SessionModemGameToPlay = MODEM_DIALER;
+                                Session.ModemGameToPlay = MODEM_DIALER;
                                 Session.Type = GAME_MODEM;
                                 if (ModemHostDialogClass().Process()) {
                                     retval = 1;
@@ -502,9 +502,9 @@ int Select_Serial_Dialog()
                     }
                     SerialPort = new WinModemClass;
 
-                    if (Init_Null_Modem(&SessionSerialSettings)) {
-                        if (Answer_Modem(&SessionSerialSettings, false)) {
-                            SessionModemGameToPlay = MODEM_ANSWERER;
+                    if (Init_Null_Modem(&Session.SerialSettings)) {
+                        if (Answer_Modem(&Session.SerialSettings, false)) {
+                            Session.ModemGameToPlay = MODEM_ANSWERER;
                             Session.Type = GAME_MODEM;
                             if (ModemGuestDialogClass().Process()) {
                                 retval = 1;
@@ -525,10 +525,10 @@ int Select_Serial_Dialog()
                     ShowWindow(dialog, SW_HIDE);
                     UpdateWindow(MainWindow);
 
-                    if (NullModem.Init(SessionSerialSettings.Port, SessionSerialSettings.IRQ, SessionSerialSettings.ModemName, SessionSerialSettings.Baud, 0, 8, 1)) {
+                    if (NullModem.Init(Session.SerialSettings.Port, Session.SerialSettings.IRQ, Session.SerialSettings.ModemName, Session.SerialSettings.Baud, 0, 8, 1)) {
                         switch (Test_Serial_Cable()) {
                             case 1:
-                                SessionModemGameToPlay = MODEM_NULL_HOST;
+                                Session.ModemGameToPlay = MODEM_NULL_HOST;
                                 Session.Type = GAME_NULL_MODEM;
                                 if (ModemHostDialogClass().Process() == true) {
                                     retval = 2;
@@ -538,7 +538,7 @@ int Select_Serial_Dialog()
                                 break;
 
                             case 2:
-                                SessionModemGameToPlay = MODEM_NULL_JOIN;
+                                Session.ModemGameToPlay = MODEM_NULL_JOIN;
                                 Session.Type = GAME_NULL_MODEM;
                                 if (ModemGuestDialogClass().Process() == true) {
                                     retval = 2;
@@ -567,7 +567,7 @@ int Select_Serial_Dialog()
                 case IDC_SERIAL_652:
                     ShowWindow(dialog, SW_HIDE);
                     UpdateWindow(MainWindow);
-                    if (SerialSettingsDialogClass().Process(&SessionSerialSettings)) {
+                    if (SerialSettingsDialogClass().Process(&Session.SerialSettings)) {
                         Session.Write_MultiPlayer_Settings();
                     }
                     Update_Serial_Buttons(dialog);
@@ -615,13 +615,13 @@ BOOL CALLBACK Serial_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARA
 void Update_Serial_Buttons(HWND dialog)
 {
     bool valid = true;
-    if (SessionSerialSettings.Port == 0) {
+    if (Session.SerialSettings.Port == 0) {
         valid = false;
-    } else if (SessionSerialSettings.IRQ == -1) {
+    } else if (Session.SerialSettings.IRQ == -1) {
         valid = false;
-    } else if (SessionSerialSettings.Baud == -1) {
+    } else if (Session.SerialSettings.Baud == -1) {
         valid = false;
-    } else if (NullModem.Detect_Port(&SessionSerialSettings)) {
+    } else if (NullModem.Detect_Port(&Session.SerialSettings)) {
         valid = false;
     }
 
@@ -649,7 +649,7 @@ bool Init_Null_Modem(SerialSettingsType * settings)
 
 void Shutdown_Modem()
 {
-    if (!(SessionRecordFlags & RECORD_PLAYBACK)) {
+    if (!(Session.RecordFlags & RECORD_PLAYBACK)) {
         if (Session.Type == GAME_MODEM) {
             NullModem.Hangup_Modem();
         }
@@ -662,7 +662,7 @@ void Modem_Signoff()
     unsigned long starttime;
     EventClass event;
 
-    if (!(SessionRecordFlags & RECORD_PLAYBACK)) {
+    if (!(Session.RecordFlags & RECORD_PLAYBACK)) {
         memset(&event, 0, sizeof(EventClass));
         event.Type = EVENT_EXIT;
         NullModem.Send_Message(&event, sizeof(EventClass), 0);
@@ -679,7 +679,7 @@ bool Reconnect_Modem()
 {
     bool retval = false;
 
-    switch (SessionModemGameToPlay) {
+    switch (Session.ModemGameToPlay) {
         case MODEM_NULL_HOST:
         case MODEM_NULL_JOIN:
             retval = Reconnect_Null_Modem();
@@ -709,7 +709,7 @@ void Destroy_Null_Connection(int id, int error)
     HouseClass * housep;
     wchar_t txt[80];
 
-    if (SessionNumPlayers == 1) {
+    if (Session.NumPlayers == 1) {
         return;
     }
 
@@ -736,26 +736,26 @@ void Destroy_Null_Connection(int id, int error)
     }
 
     if (wcslen(txt)) {
-        SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
+        Session.Messages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
             (int)(Rule->MessageDelay * 900), false);
         Map.Flag_To_Redraw(GS_REDRAW_DIRTY);
     }
 
-    for (int i = 0; i < SessionPlayers.ActiveCount; i++) {
-        if (!_wcsicmp(SessionPlayers[i]->Name, housep->UIName)) {
-            delete SessionPlayers[i];
-            SessionPlayers.Delete(SessionPlayers[i]);
+    for (int i = 0; i < Session.Players.ActiveCount; i++) {
+        if (!_wcsicmp(Session.Players[i]->Name, housep->UIName)) {
+            delete Session.Players[i];
+            Session.Players.Delete(Session.Players[i]);
             break;
         }
     }
 
     housep->AI_Takeover();
 
-    SessionNumPlayers--;
-    if (SessionNumPlayers == 1) {
+    Session.NumPlayers--;
+    if (Session.NumPlayers == 1) {
 #line 6453
         swprintf(txt, L"%s", StringTable::LoadString("TXT_JUST_YOU_AND_ME", NULL, __FILE__, __LINE__));
-        SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
+        Session.Messages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
             (int)(Rule->MessageDelay * 900), false);
         Map.Flag_To_Redraw(GS_REDRAW_DIRTY);
     }
@@ -841,7 +841,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
 
     DebugString("Dial Modem\n");
 
-    SessionModemFlags.ModemService = false;
+    Session.ModemFlags.ModemService = false;
     DialSettings = settings;
 
     modemstatus = NullModem.Get_Modem_Status();
@@ -853,13 +853,13 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
 
     if (reconnect) {
         if (modemstatus & CD_SET) {
-            SessionModemFlags.ModemService = true;
+            Session.ModemFlags.ModemService = true;
             return true;
         }
     } else if (modemstatus & CD_SET) {
         DebugString("Modem already on-line - hanging up\n");
         NullModem.Hangup_Modem();
-        SessionModemFlags.ModemService = false;
+        Session.ModemFlags.ModemService = false;
     }
 
     NullModem.Setup_Modem_Echo(Modem_Echo);
@@ -885,7 +885,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
                     NullModem.Reset_EchoBuf();
 #line 6664
                     WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
-                    SessionModemFlags.ModemService = true;
+                    Session.ModemFlags.ModemService = true;
                     return false;
                 }
                 break;
@@ -903,7 +903,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
                     NullModem.Reset_EchoBuf();
 #line 6685
                     WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
-                    SessionModemFlags.ModemService = true;
+                    Session.ModemFlags.ModemService = true;
                     return false;
                 }
                 break;
@@ -911,7 +911,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
             default:
 #line 6692
                 WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
-                SessionModemFlags.ModemService = true;
+                Session.ModemFlags.ModemService = true;
                 return false;
         }
     } else if (status == -1) {
@@ -920,7 +920,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
         NullModem.Reset_EchoBuf();
 #line 6705
         WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_IN_INITSTRING", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
-        SessionModemFlags.ModemService = true;
+        Session.ModemFlags.ModemService = true;
         return false;
     }
 
@@ -976,7 +976,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
         case DIAL_CANCELLED:
             DebugString("Dial_Modem returned 'DIAL_CANCELLED'\n");
             NullModem.Hangup_Modem();
-            SessionModemFlags.ModemService = false;
+            Session.ModemFlags.ModemService = false;
 #line 6790
             WWMessageBox().Process(StringTable::LoadString("TXT_DIALING_CANCELED", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
             connected = false;
@@ -987,7 +987,7 @@ bool Dial_Modem(SerialSettingsType * settings, bool reconnect)
     NullModem.Print_EchoBuf();
     NullModem.Reset_EchoBuf();
 
-    SessionModemFlags.ModemService = true;
+    Session.ModemFlags.ModemService = true;
     return connected;
 }
 
@@ -999,7 +999,7 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
 
     DebugString("Answer Modem\n");
 
-    SessionModemFlags.ModemService = false;
+    Session.ModemFlags.ModemService = false;
     DialSettings = settings;
 
     modemstatus = NullModem.Get_Modem_Status();
@@ -1011,13 +1011,13 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
 
     if (reconnect) {
         if (modemstatus & CD_SET) {
-            SessionModemFlags.ModemService = true;
+            Session.ModemFlags.ModemService = true;
             return true;
         }
     } else if (modemstatus & CD_SET) {
         DebugString("Modem already on-line - hanging up\n");
         NullModem.Hangup_Modem();
-        SessionModemFlags.ModemService = false;
+        Session.ModemFlags.ModemService = false;
     }
 
     NullModem.Setup_Modem_Echo(Modem_Echo);
@@ -1043,7 +1043,7 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
                     NullModem.Reset_EchoBuf();
 #line 6887
                     WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
-                    SessionModemFlags.ModemService = true;
+                    Session.ModemFlags.ModemService = true;
                     return false;
                 }
                 break;
@@ -1061,7 +1061,7 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
                     NullModem.Reset_EchoBuf();
 #line 6908
                     WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
-                    SessionModemFlags.ModemService = true;
+                    Session.ModemFlags.ModemService = true;
                     return false;
                 }
                 break;
@@ -1069,7 +1069,7 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
             default:
 #line 6915
                 WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_FIND_MODEM", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
-                SessionModemFlags.ModemService = true;
+                Session.ModemFlags.ModemService = true;
                 return false;
         }
     } else if (status == -1) {
@@ -1078,7 +1078,7 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
         NullModem.Reset_EchoBuf();
 #line 6925
         WWMessageBox().Process(StringTable::LoadString("TXT_ERROR_IN_INITSTRING", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
-        SessionModemFlags.ModemService = true;
+        Session.ModemFlags.ModemService = true;
         return false;
     }
 
@@ -1124,7 +1124,7 @@ bool Answer_Modem(SerialSettingsType * settings, bool reconnect)
     NullModem.Print_EchoBuf();
     NullModem.Reset_EchoBuf();
 
-    SessionModemFlags.ModemService = true;
+    Session.ModemFlags.ModemService = true;
     return connected;
 }
 

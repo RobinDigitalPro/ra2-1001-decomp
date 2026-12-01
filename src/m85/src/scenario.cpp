@@ -196,7 +196,7 @@ void __fastcall Set_Frame_Rate_Limit(int value); // RA2: 0x53D820 (logic.cpp)
 void __fastcall Set_Buffer_Zone_Width(int value); // RA2: 0x53D830 (logic.cpp)
 ConvertClass * __cdecl Get_Splash_Bar_Drawer(void); // RA2: 0x6F2490
 int Player_Side(void); // RA2: defined at the end of the file (level-2 1.001: an ordinary function, out-of-line copy 0x65a440)
-void Process_All_Task_Forces(void); // RA2: 0x6C0220, calls TeamTypeClass::Process_Task_Force (0x6C0180, YR name) for every team type
+void Team_Types_Recalc_Task_Forces(void); // RA2: 0x6C0220, calls TeamTypeClass::Process_Task_Force (0x6C0180, YR name) for every team type
 extern CCINIClass UIINI; // RA2: 0x00839860, UI.INI (init.cpp declares it the same way)
 class MPScoreScreen { public: MPScoreScreen(void); void Presentation_005AAA40(void); }; // RA2: the multiplayer score screen (YR: MPScoreScreen, ctor 0x5AAA20); 0x5AAA40 shows it (placeholder name)
 void Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0 (init.cpp declares it the same way)
@@ -2387,7 +2387,7 @@ bool Read_Scenario_INI(CCINIClass const & ini, bool is_mapgen)
 	AITriggerTypeClass::Read_All(AIINI, SCOPE_GLOBAL);
 	AITriggerTypeClass::Read_All(ini, SCOPE_LOCAL);
 
-	Process_All_Task_Forces(); // RA2: every team type is given its task force's attributes (0x6C0220)
+	Team_Types_Recalc_Task_Forces(); // RA2: every team type is given its task force's attributes (0x6C0220)
 
 	Session.Update_Progress(60);
 

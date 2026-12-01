@@ -5437,7 +5437,7 @@ Wstring Buddy_Name_From_List(HWND list) // RA2: 1.001 0x00745EB0, the name in pa
 
 // level-2 1.001 (wol_j, 2026-11-22): structure adapted from gibbo101/ra2-decomp src/wonline.cpp (YR 1.001, GPL-3.0-or-later; FUN_0079D720..FUN_0079DFE0), checked against RA2 1.001 bytes.
 long __fastcall Get_Control_Wide_Text(HWND control, WideWstring & text); // RA2: 1.001 0x005F8AF0, the wide text of an owner drawn control (ownrdraw.cpp)
-extern wchar_t EmptyUIName[]; // RA2: 1.001 0x0082208C, the shared empty wide string
+extern wchar_t NullWString[]; // RA2: 1.001 0x0082208C, the shared empty wide string
 
 BOOL CALLBACK WOL_Page_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 1.001 0x00745B40, a page dialog to the selected buddy (no caller in 1.001)
 {
@@ -5480,7 +5480,7 @@ BOOL CALLBACK WOL_Page_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 				WideWstring text;
 				HWND edit = GetDlgItem(window, 0x540);
 				Get_Control_Wide_Text(edit, text);
-				SendMessage(edit, OD_SETLABEL, 0, (LPARAM)EmptyUIName);
+				SendMessage(edit, OD_SETLABEL, 0, (LPARAM)NullWString);
 				if (text.length() > 0) {
 					text.trimTrailing(L"\n\r");
 					User user;
@@ -5503,7 +5503,7 @@ BOOL CALLBACK WOL_Page_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 		{
 			HWND edit = GetDlgItem(window, 0x540);
 			SendMessage(edit, EM_LIMITTEXT, 0x78, 0);
-			SendMessage(edit, OD_SETLABEL, 0, (LPARAM)EmptyUIName);
+			SendMessage(edit, OD_SETLABEL, 0, (LPARAM)NullWString);
 			EnableWindow(GetDlgItem(window, 0x5C2), FALSE);
 			HWND label = GetDlgItem(window, 0x712);
 			SendMessage(label, OD_SETTEXT, 0, (LPARAM)g_SelectedBuddy.text());
@@ -5592,7 +5592,7 @@ BOOL CALLBACK WOL_Page_Reply_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 				WideWstring text;
 				HWND edit = GetDlgItem(window, 0x540);
 				Get_Control_Wide_Text(edit, text);
-				SendMessage(edit, OD_SETLABEL, 0, (LPARAM)EmptyUIName);
+				SendMessage(edit, OD_SETLABEL, 0, (LPARAM)NullWString);
 				Wstring name = Buddy_Name_From_List(GetDlgItem(window, 0x53F));
 				if (name.length() > 0 && text.length() > 0) {
 					text.trimTrailing(L"\n\r");
@@ -5617,7 +5617,7 @@ BOOL CALLBACK WOL_Page_Reply_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 		{
 			HWND edit = GetDlgItem(window, 0x540);
 			SendMessage(edit, EM_LIMITTEXT, 0x78, 0);
-			SendMessage(edit, OD_SETLABEL, 0, (LPARAM)EmptyUIName);
+			SendMessage(edit, OD_SETLABEL, 0, (LPARAM)NullWString);
 			EnableWindow(GetDlgItem(window, 0x5C2), FALSE);
 			Show_Page_Name(window, Buddy_Name_From_List(GetDlgItem(window, 0x53F)));
 			if (MouseCursor) {
@@ -8531,31 +8531,31 @@ void __fastcall Fill_Buddy_List(HWND dialog) // RA2: 0x00755180 (1.001 0x007434A
 		OwnerDraw::CellData name;
 		name.type = OwnerDraw::CellData::TEXT;
 		name.string.set(display.get());
-		name.hint.set(EmptyUIName);
+		name.hint.set(NullWString);
 
 		OwnerDraw::CellData status;
 		status.type = OwnerDraw::CellData::TEXT;
-		status.hint.set(EmptyUIName);
+		status.hint.set(NullWString);
 
 		OwnerDraw::CellData mode;
 		mode.type = OwnerDraw::CellData::INVALID;
-		mode.string.set(EmptyUIName);
-		mode.hint.set(EmptyUIName);
+		mode.string.set(NullWString);
+		mode.hint.set(NullWString);
 
 		OwnerDraw::CellData password;
 		password.type = OwnerDraw::CellData::INVALID;
-		password.string.set(EmptyUIName);
-		password.hint.set(EmptyUIName);
+		password.string.set(NullWString);
+		password.hint.set(NullWString);
 
 		OwnerDraw::CellData gametype;
 		gametype.type = OwnerDraw::CellData::INVALID;
-		gametype.string.set(EmptyUIName);
-		gametype.hint.set(EmptyUIName);
+		gametype.string.set(NullWString);
+		gametype.hint.set(NullWString);
 
 		OwnerDraw::CellData ping;
 		ping.type = OwnerDraw::CellData::INVALID;
-		ping.string.set(EmptyUIName);
-		ping.hint.set(EmptyUIName);
+		ping.string.set(NullWString);
+		ping.hint.set(NullWString);
 
 		switch (state) {
 		case 1:
@@ -8628,7 +8628,7 @@ void __fastcall Fill_Buddy_List(HWND dialog) // RA2: 0x00755180 (1.001 0x007434A
 						mode.hint.set(StringTable::LoadString("TXT_BATTLECLAN_GAME", NULL, "C:\\RA2\\wonline.cpp", 17768));
 					} else {
 						mode.surf = SurfaceCache.GetSurface("gt18.bmp", false);
-						mode.hint.set(EmptyUIName);
+						mode.hint.set(NullWString);
 					}
 
 					if (game.reserved & 0x400) { // level-2 1.001: the resource lock icon, in the password column

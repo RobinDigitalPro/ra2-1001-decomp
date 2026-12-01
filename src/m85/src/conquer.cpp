@@ -587,262 +587,262 @@ void Call_Back(void);
 /// have arrived -- players signing off, chat messages, kick proposals, and the loading
 /// progress the other machines report. It needs to be called as often as possible.
 /// </summary>
-void IPX_Call_Back(void)
-{
-	static CDTimerClass<SystemTimerClass> _probe_timer(ProbeDelay); // RA2: a static timer paces the port probes of an internet game (restarted with ProbeDelay)
+// level-2 1.001: extra (no retail evidence; W26) ?IPX_Call_Back@@YIXXZ removed (link7)
 
-	Windows_Message_Handler();
 
-	Ipx.Service();
 
-	/*
-	**	Read packets only if the game is "closed", so we don't steal global
-	**	messages from the connection dialogs.
-	*/
-	if (Session.Type == GAME_INTERNET && !Session.NetOpen) { // RA2: an internet game first sends NET_PORT_PROBE packets to the other players when the timer ran out or a probe is due
-		if ((_probe_timer == 0 || Session.PortProbeDue) && Session.Players.Count()) { // RA2: as above
-			Windows_Message_Handler();
-			Ipx.Service();
-			if (Ipx.Global_Num_Send() == 0) { // RA2: as above
-				GlobalPacketType packet; // RA2: as above
-				memset(&packet, 0, 0x5b); // RA2: as above
-				packet.Command = NET_PORT_PROBE; // RA2: as above
-				OwnerDraw::WideToCharString(packet.Name, Session.Players[0]->Name, -1); // RA2: as above
-				Queue_Ipx_Clear(); // RA2: as above
-				DebugString("Sending NET_PORT_PROBE packets in Call_Back\n"); // RA2: as above
 
-				for (int i = 1; i < Session.Players.Count(); i++) { // RA2: as above
-					unsigned short port = Session.PlayerPorts[i]; // RA2: as above
-					if (port) { // RA2: as above
-						DebugString("Sending to %s\n", Wide_To_Narrow(Session.Players[i]->Name)); // RA2: as above
-						Ipx.Send_Global_Message(&packet, 0x5b, 0, &Session.Players[i]->Address); // level-2 1.001: no port/packet ID
-						Windows_Message_Handler();
-						Ipx.Service();
 
-						for (int index = 0; index < 8; index++) { // RA2: as above
-							if (Same_Name(Session.Slots[index], Session.Players[i])) { // RA2: as above
-								if (TickCount - Session.PlayerLastTime[index] > 2400) { // RA2: as above
-									DebugString("No PORT_PROBE from %s in the last 40 seconds\n", Wide_To_Narrow(Session.Players[i]->Name)); // RA2: as above
-									// level-2 1.001: NodeNameType has no Slot.Port, so no resend on the pserver's mangled port
-									// (1.001 contains none of these NET_PORT_PROBE debug strings)
-								}
-								break;
-							}
-						}
-					}
-				}
 
-				CDTimerClass<SystemTimerClass> timer(120); // RA2: as above
-				while (Ipx.Global_Num_Send() > 0 && timer > 0) { // RA2: as above
-					Windows_Message_Handler();
-					Ipx.Service();
-				}
 
-				_probe_timer = ProbeDelay; // RA2: as above
-				Session.PortProbeDue = false; // RA2: as above
-				Ipx.Set_Global_Routed(); // RA2: as above
-			}
-		}
-	}
 
-	if (!Session.NetOpen) {
-		while (Ipx.Get_Global_Message(&Session.GPacket, &Session.GPacketlen, &Session.GAddress, &Session.GProductID)) { // RA2: the same loop, written without the space before the arguments
 
-			if (Session.GProductID == IPXGlobalConnClass::COMMAND_AND_CONQUER3) { // RA2: RA2's product id is 0xAA03
 
-				switch (Session.GPacket.Command) { // RA2: the brace is on the same line
 
-					case NET_PROPOSE_KICK:
-					{
-						Kick_Packet_Received(Session.GPacket, Session.GAddress);
-						break;
-					}
 
-					case NET_IM_STILL_HERE: // RA2: a keep-alive packet of a router connection (0x27) stamps that connection's timing
-					{
-						if (Session.Type == GAME_INTERNET && Session.ViaPacketRouter) { // RA2: as above
-							for (int i = 0; i < Ipx.Num_Connections(); i++) {
-								if (Ipx.Connection_ID(i) == Session.GPacket.Chat.ID) { // RA2: as above
-									DebugString("Got NET_IM_STILL_HERE packet from %s.\n", Wide_To_Narrow(Ipx.Connection_Name(Session.GPacket.Chat.ID))); // RA2: as above
-									Stamp_Their_Timing(i); // RA2: as above
-									break;
-								}
-							}
-						}
-						break;
-					}
 
-					case NET_PORT_PROBE: // RA2: as above
-					{
-						DebugString("Got NET_PORT_PROBE packet from %s - port = %d\n", Session.GPacket.Name, Session.GAddress.Get_Port()); // RA2: as above
-						for (int i = 0; i < Session.Players.Count(); i++) {
-							if (Session.Players[i]->Address.Is_Same_Node(Session.GAddress) && stricmp(Wide_To_Narrow(Session.Players[i]->Name), Session.GPacket.Name) == 0) { // RA2: as above
-								for (int index = 0; index < 8; index++) { // RA2: as above
-									if (Same_Name(Session.Slots[index], Session.Players[i])) { // RA2: as above
-										Session.PlayerLastTime[index] = TickCount; // RA2: as above
-										break;
-									}
-								}
-								unsigned short port = Session.GAddress.Get_Port(); // RA2: as above
-								if (port != Session.Players[i]->Address.Get_Port() || port != Session.PlayerPorts[i]) { // RA2: as above
-									DebugString("Strange port number in PORT_PROBE packet\n"); // RA2: as above
-									int old = Session.PlayerPorts[i]; // RA2: as above
-									if (port == 0) { // RA2: as above
-										port = 1234; // RA2: as above
-									}
-									Session.PlayerPorts[i] = port; // RA2: as above
-									Session.Players[i]->Address.Set_Port(port); // RA2: as above
-									DebugString("Adjusting port number for player %s from %d to %d\n", Session.GPacket.Name, old, port); // RA2: as above
-								}
-							}
-						}
-						break;
-					}
 
-					case NET_PLACE_BEACON: // RA2: as above
-					{
-						BeaconManager.Place_Beacon(Session.GPacket.Beacon.House, Coord(Session.GPacket.Beacon.X, Session.GPacket.Beacon.Y, Session.GPacket.Beacon.Z), Session.GPacket.Beacon.ID); // RA2: as above
-						break;
-					}
 
-					case NET_REMOVE_BEACON: // RA2: as above
-					{
-						BeaconManager.Remove_Beacon(Session.GPacket.Beacon.House, Session.GPacket.Beacon.ID); // RA2: as above
-						break;
-					}
 
-					case NET_BEACON_TEXT: // RA2: as above
-					{
-						BeaconManager.EditBeaconMessage(Session.GPacket.BeaconText.Text, Session.GPacket.BeaconText.House, Session.GPacket.BeaconText.ID, false); // RA2: as above
-						break;
-					}
 
-					/*
-					**	If this is another player signing off, remove the connection &
-					**	mark that player's house as non-human, so the computer will take
-					**	it over.
-					*/
-					case NET_SIGN_OFF:
-					{
-						for (int i = 0; i < Ipx.Num_Connections(); i++) {
 
-							int id = Ipx.Connection_ID(i);
 
-							if (Session.GAddress == (*Ipx.Connection_Address(id))) {
-								Destroy_Connection(id, 0);
-							}
-						}
-						break;
-					}
 
-					// level-2 1.001: no NET_PORT_UNREACHABLE case (1.006 only: the UDP transport has no Add_Peer and the
-					// binary lacks its "Got NET_PORT_UNREACHABLE" text; 1.001 IPX_Call_Back is 0x482440).
 
-					/*
-					**	Process a message from another user.
-					*/
-					case NET_MESSAGE:
-					{
-						bool msg_ok = false;
 
-						/*
-						**	If NetProtect is set, make sure this message came from within
-						**	this game.
-						*/
-						if (!Session.NetProtect) {
-							msg_ok = true;
-						} else {
-							if (Session.GPacket.Message.NameCRC == Compute_Name_CRC(Session.GameName)) { // RA2: the game name is wide, so the wide CRC is used
-								msg_ok = true;
-							} else {
-								msg_ok = false;
-							}
-						}
-						if (msg_ok && Session.ViaPacketRouter) { // RA2: behind the packet router a message only counts for the players in its recipient mask
-							msg_ok = (Session.GPacket.Message.Recipients & OwnerTalk.Mask_From_ID(Session.Players[0]->Player.ID)) != 0; // RA2: as above
-						}
 
-						if (msg_ok) {
-							wchar_t * name = Narrow_To_Wide(Session.GPacket.Name); // RA2: the sender's name is converted to wide text
-							Session.Messages.Add_Message(name, // RA2: as above
-								Session.GPacket.Message.Color,
-								(wchar_t *)Session.GPacket.Message.Buf, // RA2: the message text is wide
-								Session.Color_Index_To_Scheme(Session.GPacket.Message.Color),
-								(TextPrintType)(TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_FULLSHADOW),
-								int(Rule->MessageDelay * TICKS_PER_MINUTE), false); // RA2: Add_Message takes the single player flag; no Concat_Message try first
 
-							VocClass::PlayGlobal(Rule->IncomingMessage, 1.0f, 0x2000, NULL); // RA2: the message sound plays through VocClass::PlayGlobal
 
-							/*
-							**	Tell the map to do a partial update (just to force the messages
-							**	to redraw).
-							*/
-							Map.Flag_To_Redraw(GS_REDRAW_ALL);
 
-							/*
-							**	Save this message in our last-message buffer
-							*/
-							wcscpy(Session.LastMessage, (wchar_t *)Session.GPacket.Message.Buf); // RA2: the last message is wide text
-						}
-						break;
-					}
 
-					case NET_TAUNT: // RA2: as above
-					{
-						bool msg_ok = false;
-						if (!Session.NetProtect) {
-							msg_ok = true;
-						} else {
-							if (Session.GPacket.Taunt.NameCRC == Compute_Name_CRC(Session.GameName)) { // RA2: as above
-								msg_ok = true;
-							} else {
-								msg_ok = false;
-							}
-						}
-						if (msg_ok && Session.ViaPacketRouter) { // RA2: as above
-							msg_ok = (Session.GPacket.Taunt.Recipients & OwnerTalk.Mask_From_ID(Session.Players[0]->Player.ID)) != 0; // RA2: as above
-						}
-						if (msg_ok) {
-							if ((Session.LANTaunts && Session.Type == GAME_IPX) || (Session.WOLTaunts && Session.Type == GAME_INTERNET)) { // RA2: as above
-								Play_Taunt(Session.GPacket.Taunt.ID); // RA2: as above
-							}
-						}
-						break;
-					}
 
-					case NET_PROGRESS_REPORT:
-					{
-						DebugString("Processing NET_PROGRESS_REPORT\n"); // RA2: the report is logged, then matched to its player by node address and name
-						for (int i = 0; i < Session.Players.Count(); i++) {
-							if (Session.Players[i]->Address.Is_Same_Node(Session.GAddress) && stricmp(Wide_To_Narrow(Session.Players[i]->Name), Session.GPacket.Name) == 0) { // RA2: the sender is found by node address and name, not by address alone
-								Progress.Set_Progress_Percent(i, Session.GPacket.Progress.Percent, Point2D(-1, -1)); // RA2: as above
-								break;
-							}
-						}
-						break;
-					}
 
-					case NET_REQ_SCENARIO:
-					{
-						break;
-					}
 
-					case NET_READY_TO_GO:
-					{
-						break;
-					}
 
-					default:
-						Process_Global_Packet(&Session.GPacket, &Session.GAddress);
-						break;
-				}
-			}
 
-			Windows_Message_Handler();
-			Ipx.Service();
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

@@ -259,4 +259,4 @@ inline bool Audio_Available(void)
 	return(Audio.SoundObject && !Audio.AudioDone);
 }
 
-int Convert_HMI_To_Direct_Sound_Volume(int volume);
+int AudioGetLogVolume(int volume);

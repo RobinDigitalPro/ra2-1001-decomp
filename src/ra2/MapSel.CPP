@@ -130,7 +130,7 @@ public:
 };
 
 extern char NullString[];                   // 0x8248a4 (.bss), shared empty string
-extern bool MapSelectFlag;                  // 0xa567f8 (.bss), cleared by MapSelect::Run; meaning unknown
+extern bool ScenarioSaveNameSet;                  // 0xa567f8 (.bss), cleared by MapSelect::Run; meaning unknown
 
 // Fastcall helper that prepares a stage text for the given font and width (0x5ab580; provisional).
 class MSFont;
@@ -313,7 +313,7 @@ bool MapSelect::Run(ScenarioClass * scen)
         return false;
     }
 
-    MapSelectFlag = false;
+    ScenarioSaveNameSet = false;
     MapStage * stage = Choices.Find_Stage_By_Scenario(scen->ScenarioName);
     DebugString("MapSelect: Stage: %s\n", stage->Name);
     if (stage->Field08 != NULL) {

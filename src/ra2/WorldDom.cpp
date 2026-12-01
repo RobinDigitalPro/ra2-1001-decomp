@@ -154,7 +154,7 @@ public:
 };
 extern OptionsClass Options;
 
-extern int WDTPlayingSoviet;            // 0xa256ec (Session + 0x124; name provisional)
+class SessionClass { public: char Unknown_0000[0x124]; int WDTPlayingSoviet; }; extern SessionClass Session; // level-2 1.001 (link7): the Session object, members not separate globals; // 0xa256ec (Session + 0x124; name provisional)
 extern int WDTUnknownB100A4;            // 0xb100a4
 class MapSeedClass { public: void Fixup_WDT_Settings(); };   // 0x5759b0 (m85 mapgen.h)
 class MapGeneratorClass {
@@ -637,7 +637,7 @@ int WorldDominationTour::Main(bool resume)
                         Func_724B40(campaign2, CurrentTheater);
                     }
                 }
-                WDTPlayingSoviet = (CurrentSide == 3);
+                Session.WDTPlayingSoviet = (CurrentSide == 3);
                 if (Func_724B80(campaign, CurrentTheater)) {
                     WDTUnknownB100A4 = 0;
                     RandomMapGen.SeedData.Fixup_WDT_Settings();

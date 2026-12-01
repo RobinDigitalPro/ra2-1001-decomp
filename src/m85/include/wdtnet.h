@@ -511,10 +511,10 @@ namespace WorldDominationTour
 			virtual ~CampaignProperties(void); // RA2: 0x0072D1C0
 			static rc_ptr<CampaignProperties> __fastcall Create(rc_ptr<WDTState> const & tour); // RA2: 0x0072D180
 
-			int Get_Cycle_ID(void) const; // RA2: 0x0072D290; 0 without a state
+			int Campaign_ID(void) const; // RA2: 0x0072D290; 0 without a state
 			int Get_Layout(void) const; // RA2: 0x0072D2A0; the key into [LAYOUTS]
 			int Get_Map_ID(void) const; // RA2: 0x0072D2B0; 1 without a state
-			int Get_Current_Tick(void) const; // RA2: 0x0072D2D0; the state's conflict count less one
+			int Last_Stage(void) const; // RA2: 0x0072D2D0; the state's conflict count less one
 
 		public:
 			rc_ptr<WDTState> TourState; // RA2: +0x08

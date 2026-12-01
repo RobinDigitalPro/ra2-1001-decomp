@@ -153,19 +153,9 @@ struct NetStatsType {
 
 enum GameEnum { GAME_NORMAL = 0, GAME_MODEM = 1, GAME_NULL_MODEM = 2, GAME_IPX = 3,
     GAME_INTERNET = 4, GAME_SKIRMISH = 5 };     // values from usage; names provisional
-class SessionClass {
-public:
-    int Color_Index_To_Scheme(int id);                   // 0x667a20 (meaning provisional)
-    void Resume();                         // 0x669010 (meaning unknown)
-    void Leave_Game();                         // 0x6690a0 (meaning unknown)
-    void Write_Chat_Settings();                         // 0x667120 (meaning unknown)
-
-    int Type;                                   // +0x0000
-};
-extern SessionClass Session;                    // 0xa255c8
-extern int SessionMaxMaxAhead;                  // 0xa258a8  (Session + 0x2e0)
-extern NetStatsType SessionNetStats[8];         // 0xa258b4  (Session + 0x2ec)
-extern int SessionLatency;                      // 0xa27ed0  (Session + 0x2908)
+// SessionMaxMaxAhead is Session.MaxMaxAhead (member, see SessionClass above) 0xa258a8  (Session + 0x2e0)
+// SessionNetStats is Session.NetStats (member, see SessionClass above) 0xa258b4  (Session + 0x2ec)
+// SessionLatency is Session.Latency (member, see SessionClass above) 0xa27ed0  (Session + 0x2908)
 
 extern int Frame;                    // 0xa2896c, printed as the frame count
 
@@ -190,9 +180,9 @@ inline unsigned Average_FPS()
 struct SessionModemFlagsType {
     unsigned ModemService : 1;
 };
-extern SessionModemFlagsType SessionModemFlags; // 0xa27dec  (Session + 0x2824), see NullDlg.CPP
+// SessionModemFlags is Session.ModemFlags (member, see SessionClass above) 0xa27dec  (Session + 0x2824), see NullDlg.CPP
 enum ModemGameType { MODEM_NULL_HOST, MODEM_NULL_JOIN, MODEM_DIALER, MODEM_ANSWERER };
-extern ModemGameType SessionModemGameToPlay;    // 0xa27e64  (Session + 0x289c), see NullDlg.CPP
+// SessionModemGameToPlay is Session.ModemGameToPlay (member, see SessionClass above) 0xa27e64  (Session + 0x289c), see NullDlg.CPP
 
 // Null-modem manager at 0xa28668 (class not bound).
 class NullModemClass {
@@ -319,25 +309,25 @@ struct NodeNameType {
     IPXAddressClass Address;                    // +0x28
 };
 
-extern bool SessionFlag2373;                    // 0xa2793b  (Session + 0x2373, meaning unknown)
-extern bool SessionFlag2374;                    // 0xa2793c  (Session + 0x2374, meaning unknown)
-extern wchar_t SessionName2376[];               // 0xa2793e  (Session + 0x2376); same address as SessionWord2376
-extern GlobalPacketType SessionGPacket;         // 0xa27966  (Session + 0x239e)
-extern int SessionGPacketLength;                // 0xa27b30  (Session + 0x2568)
-extern IPXAddressClass SessionGAddress;         // 0xa27b34  (Session + 0x256c)
-extern unsigned short SessionGProductID;        // 0xa27b3e  (Session + 0x2576)
-extern bool SessionFlag1E86;                    // 0xa2744e  (Session + 0x1e86, meaning unknown)
-extern bool SessionFlag1E87;                    // 0xa2744f  (Session + 0x1e87, meaning unknown)
-extern wchar_t SessionLastMessage[];            // 0xa27450  (Session + 0x1e88, meaning provisional)
-extern DynamicVectorClass<NodeNameType *> SessionPlayers;  // 0xa27da8 (Session + 0x27e0)
-extern bool SessionHostMigration;               // 0xa27ed4  (Session + 0x290c, meaning provisional)
+// SessionFlag2373 is Session.Flag2373 (member, see SessionClass above) 0xa2793b  (Session + 0x2373, meaning unknown)
+// SessionFlag2374 is Session.Flag2374 (member, see SessionClass above) 0xa2793c  (Session + 0x2374, meaning unknown)
+// SessionName2376 is Session.Name2376 (member, see SessionClass above) 0xa2793e  (Session + 0x2376); same address as SessionWord2376
+// SessionGPacket is Session.GPacket (member, see SessionClass above) 0xa27966  (Session + 0x239e)
+// SessionGPacketLength is Session.GPacketLength (member, see SessionClass above) 0xa27b30  (Session + 0x2568)
+// SessionGAddress is Session.GAddress (member, see SessionClass above) 0xa27b34  (Session + 0x256c)
+// SessionGProductID is Session.GProductID (member, see SessionClass above) 0xa27b3e  (Session + 0x2576)
+// SessionFlag1E86 is Session.Flag1E86 (member, see SessionClass above) 0xa2744e  (Session + 0x1e86, meaning unknown)
+// SessionFlag1E87 is Session.Flag1E87 (member, see SessionClass above) 0xa2744f  (Session + 0x1e87, meaning unknown)
+// SessionLastMessage is Session.LastMessage (member, see SessionClass above) 0xa27450  (Session + 0x1e88, meaning provisional)
+// SessionPlayers is Session.Players (member, see SessionClass above) 0xa27da8 (Session + 0x27e0)
+// SessionHostMigration is Session.HostMigration (member, see SessionClass above) 0xa27ed4  (Session + 0x290c, meaning provisional)
 class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 class MessageListClass {
 public:
     TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
         TextPrintType style, int timeout, bool flag);     // 0x5b1980
 };
-extern MessageListClass SessionMessages;        // 0xa25fa0  (Session + 0x9d8)
+// SessionMessages is Session.Messages (member, see SessionClass above) 0xa25fa0  (Session + 0x9d8)
 
 // Object at 0xa9e820 (class not bound).
 class HostManagerClass {
@@ -395,7 +385,7 @@ public:
     virtual void Slot9() = 0;
     virtual int Get_Mouse_State() = 0;          // slot 10, hide count (meaning provisional)
 };
-extern Mouse * WWMouse;                         // 0x821fa8
+extern Mouse * MouseCursor;                         // 0x821fa8
 
 // Mode for Special_Dialog (values from its switch; names provisional).
 enum SpecialDialogType {
@@ -464,7 +454,7 @@ public:
     void Dialog();                              // 0x67e400 (m85 name)
 };
 
-extern bool Flag_7C3980;                        // 0x7c3980 (meaning unknown; cleared after an abort event)
+extern bool _special_dialog_flag;                        // 0x7c3980 (meaning unknown; cleared after an abort event)
 extern bool PlayerRestarts;                        // 0x84e580 (meaning unknown)
 extern HWND MainWindow;                         // 0xb0de50 (name provisional)
 
@@ -483,13 +473,23 @@ struct SessionRecordType {
     unsigned IsRecording : 1;                   // bit 0 (meaning provisional)
     unsigned IsPlayback : 1;                    // bit 1 (meaning provisional)
 };
-extern SessionRecordType SessionRecord;         // 0xa27928  (Session + 0x2360)
+// SessionRecord is Session.Record (member, see SessionClass above) 0xa27928  (Session + 0x2360)
 
 class CCFileClass {
 public:
     virtual void Close();                       // 0x468e10
 };
-extern CCFileClass SessionRecordFile;           // 0xa278c4  (Session + 0x22fc)
+class SessionClass {
+public:
+    int Color_Index_To_Scheme(int id);                   // 0x667a20 (meaning provisional)
+    void Resume();                         // 0x669010 (meaning unknown)
+    void Leave_Game();                         // 0x6690a0 (meaning unknown)
+    void Write_Chat_Settings();                         // 0x667120 (meaning unknown)
+
+    int Type;                                   // +0x0000
+char Unknown_0004[0x2dc]; int MaxMaxAhead; char Unknown_02E4[0x8]; NetStatsType NetStats[8]; char Unknown_02EC[0x6ec - sizeof(NetStatsType) * 8]; MessageListClass Messages; char Unknown_09D8[0x14ae - sizeof(MessageListClass)]; bool Flag1E86; bool Flag1E87; wchar_t LastMessage[64]; char Unknown_1F08[0x3f4]; CCFileClass RecordFile; char Unknown_22FC[0x64 - sizeof(CCFileClass)]; SessionRecordType Record; char Unknown_2360[0x13 - sizeof(SessionRecordType)]; bool Flag2373; bool Flag2374; char Unknown_2375[0x1]; wchar_t Name2376[20]; GlobalPacketType GPacket; char Unknown_239E[0x1ca - sizeof(GlobalPacketType)]; int GPacketLength; IPXAddressClass GAddress; unsigned short GProductID; char Unknown_2578[0x268]; DynamicVectorClass<NodeNameType *> Players; char Unknown_27F8[0x2c]; SessionModemFlagsType ModemFlags; char Unknown_2824[0x78 - sizeof(SessionModemFlagsType)]; ModemGameType ModemGameToPlay; char Unknown_28A0[0x68]; int Latency; bool HostMigration; }; // level-2 1.001 (link7): members, not separate globals
+extern SessionClass Session;                    // 0xa255c8
+// SessionRecordFile is Session.RecordFile (member, see SessionClass above) 0xa278c4  (Session + 0x22fc)
 
 class WWKeyboardClass {
 public:
@@ -518,13 +518,13 @@ extern void * ExceptionReturnFrame;             // 0x84df4c
 extern int ScenarioInit;                       // 0xa283c4 (meaning unknown)
 extern int Global_A567EC;                       // 0xa567ec (meaning unknown)
 extern int Global_A567F0;                       // 0xa567f0 (meaning unknown)
-extern bool Flag_A29408;                        // 0xa29408 (meaning unknown)
+extern bool GameStatisticsPacketSent;                        // 0xa29408 (meaning unknown)
 extern int Global_AA5038;                       // 0xaa5038 (meaning unknown)
 extern bool ConnectionLost;                     // 0xaa5008
 extern bool IgnoreInput;                        // 0xa28984 (see Restate.cpp)
 extern bool ScenarioActive;                        // 0xa28944 (see Restate.cpp)
 extern bool TacticalActive;                        // 0xa27fd0 (meaning unknown)
-extern bool Flag_7B8F98;                        // 0x7b8f98 (initially true, meaning unknown)
+extern bool HicolorFlag;                        // 0x7b8f98 (initially true, meaning unknown)
 
 int Init_Game();                                // 0x510af0 (name provisional): <0 failed, >0 quit
 bool Select_Game(bool fade);                    // 0x512e00 (name provisional)
@@ -551,19 +551,19 @@ void Special_Dialog()
 
     if (Session.Type != GAME_NORMAL) {
         if (PlayerPtr->Field140 || PlayerPtr->Field13F || PlayerPtr->Field13E
-            || (!Flag_7C3980 && !PlayerPtr->IsDefeated)) {
+            || (!_special_dialog_flag && !PlayerPtr->IsDefeated)) {
             SpecialDialog = SDLG_NONE;
             return;
         }
-        if (!Flag_7C3980) {
-            Flag_7C3980 = true;
+        if (!_special_dialog_flag) {
+            _special_dialog_flag = true;
         }
     }
 
     Pause_Scenario();
-    WWMouse->Release_Mouse();
-    while (WWMouse->Get_Mouse_State()) {
-        WWMouse->Show_Mouse();
+    MouseCursor->Release_Mouse();
+    while (MouseCursor->Get_Mouse_State()) {
+        MouseCursor->Show_Mouse();
     }
 
     while (SpecialDialog != SDLG_NONE) {
@@ -612,7 +612,7 @@ void Special_Dialog()
                 switch (Abort_Dialog()) {
                     case 3:
                         OutList.Add(EventClass(PlayerPtr->ArrayIndex, EVENT_8));
-                        Flag_7C3980 = false;
+                        _special_dialog_flag = false;
                         // fall through
 
                     case 2:
@@ -621,7 +621,7 @@ void Special_Dialog()
 
                     case 4:
                         OutList.Add(EventClass(PlayerPtr->ArrayIndex, EVENT_8));
-                        Flag_7C3980 = false;
+                        _special_dialog_flag = false;
                         break;
 
                     case 5:
@@ -636,7 +636,7 @@ void Special_Dialog()
 #line 470 "C:\\RA2\\Conquer.CPP"
                     if (OK_Cancel_Box(StringTable::LoadString("TXT_SURRENDER", NULL, __FILE__, __LINE__))) {
                         OutList.Add(EventClass(PlayerPtr->ArrayIndex, EVENT_8));
-                        Flag_7C3980 = false;
+                        _special_dialog_flag = false;
                     }
                 }
                 SpecialDialog = SDLG_NONE;
@@ -651,9 +651,9 @@ void Special_Dialog()
 
     UpdateWindow(MainWindow);
     if (Scen->Field2306) {
-        WWMouse->Hide_Mouse();
+        MouseCursor->Hide_Mouse();
     }
-    WWMouse->Capture_Mouse();
+    MouseCursor->Capture_Mouse();
     Session.Resume();
     Resume_Scenario();
 }
@@ -704,15 +704,15 @@ ExceptionReturn:
         Set_Palette(GamePalette, 15, NULL);
         Keyboard->Clear();
 
-        if (SessionRecord.IsPlayback) {
-            WWMouse->Hide_Mouse();
+        if (Session.Record.IsPlayback) {
+            MouseCursor->Hide_Mouse();
             Global_A567EC = 0;
             Global_A567F0 = 0;
         }
 
         if (Session.Type == GAME_INTERNET) {
             Register_Game_Start_Time();
-            Flag_A29408 = false;
+            GameStatisticsPacketSent = false;
             Global_AA5038 = 0;
             ConnectionLost = false;
         }
@@ -723,7 +723,7 @@ ExceptionReturn:
 
         IgnoreInput = Scen->Field2306;
         SpecialDialog = SDLG_NONE;
-        Flag_7C3980 = true;
+        _special_dialog_flag = true;
         Session.Resume();
 
         for (;;) {
@@ -743,41 +743,41 @@ ExceptionReturn:
         DebugString("Game loop finished. Average FPS = %d\n", Average_FPS());
         Write_MPStats();
 
-        if (!Flag_7B8F98) {
+        if (!HicolorFlag) {
             Set_Palette(BlackPalette, 30, NULL);
         }
         Title_Screen_Restore(true);
 
-        if (SessionRecord.IsRecording || SessionRecord.IsPlayback) {
-            SessionRecordFile.Close();
+        if (Session.Record.IsRecording || Session.Record.IsPlayback) {
+            Session.RecordFile.Close();
         }
 
         if (Session.Type == GAME_NULL_MODEM || Session.Type == GAME_MODEM) {
-            if (!SessionRecord.IsPlayback) {
+            if (!Session.Record.IsPlayback) {
                 Modem_Signoff();
             }
         } else if (Session.Type == GAME_IPX) {
-            if (!SessionRecord.IsPlayback) {
+            if (!Session.Record.IsPlayback) {
                 Shutdown_Network();
             }
         }
 
         if (Session.Type == GAME_IPX || Session.Type == GAME_INTERNET || Session.Type == GAME_NULL_MODEM
             || Session.Type == GAME_MODEM) {
-            if (!SessionRecord.IsPlayback) {
+            if (!Session.Record.IsPlayback) {
                 Session.Write_Chat_Settings();
             }
         }
 
-        if (SessionRecord.IsPlayback) {
-            SessionRecord.IsPlayback = false;
+        if (Session.Record.IsPlayback) {
+            Session.Record.IsPlayback = false;
             Session.Type = GAME_NORMAL;
-            WWMouse->Show_Mouse();
+            MouseCursor->Show_Mouse();
         }
     }
 
-    if (WWMouse != NULL) {
-        WWMouse->Release_Mouse();
+    if (MouseCursor != NULL) {
+        MouseCursor->Release_Mouse();
     }
 }
 
@@ -786,11 +786,11 @@ void Modem_Call_Back()
     SerialPacketType packet;
     int packetlen;
 
-    if (Session.Type == GAME_NULL_MODEM || SessionModemFlags.ModemService) {
+    if (Session.Type == GAME_NULL_MODEM || Session.ModemFlags.ModemService) {
         NullModem.Service();
         if (Scen->Field22FC) {
             while (NullModem.Get_Message(&packet, &packetlen) > 0) {
-                if (packet.Command == SERIAL_COMMAND_6C && packet.ID != SessionModemGameToPlay) {
+                if (packet.Command == SERIAL_COMMAND_6C && packet.ID != Session.ModemGameToPlay) {
                     Progress.Set_Progress_Percent(1, packet.Value);
                 }
             }
@@ -833,8 +833,8 @@ bool MapGen_Call_Back()
 // true without host migration.
 inline bool Is_Recipient(unsigned char const & recipients)
 {
-    if (SessionHostMigration) {
-        return (recipients & HostManager.Recipient_Mask(&SessionPlayers[0]->Address)) != 0;
+    if (Session.HostMigration) {
+        return (recipients & HostManager.Recipient_Mask(&Session.Players[0]->Address)) != 0;
     }
     return true;
 }
@@ -844,22 +844,22 @@ void Process_Global_Packets()
     Windows_Message_Handler();
     Ipx.Service();
 
-    if (SessionFlag2374) {
+    if (Session.Flag2374) {
         return;
     }
 
-    while (Ipx.Get_Global_Message(&SessionGPacket, &SessionGPacketLength, &SessionGAddress, &SessionGProductID)) {
-        if (SessionGProductID == GLOBAL_PRODUCT_ID) {
-            switch (SessionGPacket.Command) {
+    while (Ipx.Get_Global_Message(&Session.GPacket, &Session.GPacketLength, &Session.GAddress, &Session.GProductID)) {
+        if (Session.GProductID == GLOBAL_PRODUCT_ID) {
+            switch (Session.GPacket.Command) {
                 case NET_COMMAND_28:
-                    Kick_Packet_Received(SessionGPacket, SessionGAddress);
+                    Kick_Packet_Received(Session.GPacket, Session.GAddress);
                     break;
 
                 case NET_IM_STILL_HERE: {
                     for (int index = 0; index < Ipx.Num_Connections(); index++) {
-                        if (Ipx.Connection_ID(index) == SessionGPacket.ID) {
+                        if (Ipx.Connection_ID(index) == Session.GPacket.ID) {
                             DebugString("Got NET_IM_STILL_HERE packet from %s\n",
-                                Wide_To_Narrow(Ipx.Connection_Name(SessionGPacket.ID)));
+                                Wide_To_Narrow(Ipx.Connection_Name(Session.GPacket.ID)));
                             Mark_Player_Heard(index);
                             break;
                         }
@@ -868,24 +868,24 @@ void Process_Global_Packets()
                 }
 
                 case NET_COMMAND_32:
-                    BeaconManager.Place(SessionGPacket.Location.A,
-                        CoordStruct(SessionGPacket.Location.X, SessionGPacket.Location.Y, SessionGPacket.Location.Z),
-                        SessionGPacket.Location.B);
+                    BeaconManager.Place(Session.GPacket.Location.A,
+                        CoordStruct(Session.GPacket.Location.X, Session.GPacket.Location.Y, Session.GPacket.Location.Z),
+                        Session.GPacket.Location.B);
                     break;
 
                 case NET_COMMAND_33:
-                    BeaconManager.Delete(SessionGPacket.Location.A, SessionGPacket.Location.B);
+                    BeaconManager.Delete(Session.GPacket.Location.A, Session.GPacket.Location.B);
                     break;
 
                 case NET_COMMAND_34:
-                    BeaconManager.Set_Text((wchar_t const *)SessionGPacket.Raw.Data, SessionGPacket.Raw.A,
-                        SessionGPacket.Raw.B, false);
+                    BeaconManager.Set_Text((wchar_t const *)Session.GPacket.Raw.Data, Session.GPacket.Raw.A,
+                        Session.GPacket.Raw.B, false);
                     break;
 
                 case NET_COMMAND_10: {
                     for (int index = 0; index < Ipx.Num_Connections(); index++) {
                         int id = Ipx.Connection_ID(index);
-                        if (SessionGAddress == *Ipx.Connection_Address(id)) {
+                        if (Session.GAddress == *Ipx.Connection_Address(id)) {
                             Destroy_Connection(id, 0);
                         }
                     }
@@ -893,36 +893,36 @@ void Process_Global_Packets()
                 }
 
                 case NET_MESSAGE:
-                    if (SessionFlag2373 && SessionGPacket.Message.NameCRC != Compute_Name_CRC(SessionName2376)) {
+                    if (Session.Flag2373 && Session.GPacket.Message.NameCRC != Compute_Name_CRC(Session.Name2376)) {
                         break;
                     }
-                    if (!Is_Recipient(SessionGPacket.Message.Recipients)) {
+                    if (!Is_Recipient(Session.GPacket.Message.Recipients)) {
                         break;
                     }
-                    SessionMessages.Add_Message(Narrow_To_Wide(SessionGPacket.Name), SessionGPacket.Message.ID,
-                        SessionGPacket.Message.Text, Session.Color_Index_To_Scheme(SessionGPacket.Message.ID), TextPrintType(0x4046),
+                    Session.Messages.Add_Message(Narrow_To_Wide(Session.GPacket.Name), Session.GPacket.Message.ID,
+                        Session.GPacket.Message.Text, Session.Color_Index_To_Scheme(Session.GPacket.Message.ID), TextPrintType(0x4046),
                         Rule->MessageDelay * 900.0, false);
                     Sound_Effect_708970(Rule->IncomingMessage, 0x2000, 1.0f, 0);
                     Map.Flag_To_Redraw(GS_REDRAW_ALL);
-                    wcscpy(SessionLastMessage, SessionGPacket.Message.Text);
+                    wcscpy(Session.LastMessage, Session.GPacket.Message.Text);
                     break;
 
                 case NET_COMMAND_29:
-                    if (SessionFlag2373 && SessionGPacket.Signal.NameCRC != Compute_Name_CRC(SessionName2376)) {
+                    if (Session.Flag2373 && Session.GPacket.Signal.NameCRC != Compute_Name_CRC(Session.Name2376)) {
                         break;
                     }
-                    if (!Is_Recipient(SessionGPacket.Signal.Recipients)) {
+                    if (!Is_Recipient(Session.GPacket.Signal.Recipients)) {
                         break;
                     }
-                    if ((SessionFlag1E86 && Session.Type == GAME_IPX) || (SessionFlag1E87 && Session.Type == GAME_INTERNET)) {
-                        Play_Taunt(SessionGPacket.Signal.Value);
+                    if ((Session.Flag1E86 && Session.Type == GAME_IPX) || (Session.Flag1E87 && Session.Type == GAME_INTERNET)) {
+                        Play_Taunt(Session.GPacket.Signal.Value);
                     }
                     break;
 
                 case NET_COMMAND_15: {
-                    for (int index = 0; index < SessionPlayers.ActiveCount; index++) {
-                        if (SessionPlayers[index]->Address == SessionGAddress) {
-                            Progress.Set_Progress_Percent(index, SessionGPacket.ID);
+                    for (int index = 0; index < Session.Players.ActiveCount; index++) {
+                        if (Session.Players[index]->Address == Session.GAddress) {
+                            Progress.Set_Progress_Percent(index, Session.GPacket.ID);
                             break;
                         }
                     }
@@ -934,7 +934,7 @@ void Process_Global_Packets()
                     break;
 
                 default:
-                    Process_Global_Packet(&SessionGPacket, &SessionGAddress);
+                    Process_Global_Packet(&Session.GPacket, &Session.GAddress);
                     break;
             }
         }
@@ -1199,8 +1199,8 @@ void Write_MPStats()
         if (fp != NULL) {
             fprintf(fp, "Frames: %d\n", Frame);
             fprintf(fp, "Average FPS: %d\n", Average_FPS());
-            fprintf(fp, "Max MaxAhead: %d\n", SessionMaxMaxAhead);
-            fprintf(fp, "Latency setting: %d\n", SessionLatency);
+            fprintf(fp, "Max MaxAhead: %d\n", Session.MaxMaxAhead);
+            fprintf(fp, "Latency setting: %d\n", Session.Latency);
             fprintf(fp, "Game speed setting: %d\n", Options.GameSpeed);
 
             if (PacketTransport != NULL) {
@@ -1215,7 +1215,7 @@ void Write_MPStats()
             }
 
             for (int player = 0; player < 8; player++) {
-                NetStatsType & stats = SessionNetStats[player];
+                NetStatsType & stats = Session.NetStats[player];
                 if (stats.Name[0] != '\0') {
                     NetNumType net;
                     NetNodeType node;

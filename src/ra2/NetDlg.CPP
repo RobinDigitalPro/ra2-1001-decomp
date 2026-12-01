@@ -148,24 +148,24 @@ public:
     bool Am_I_Master(HouseClass * house);   // 0x665c40 (meaning provisional)
 
     int Type;                                   // +0x0000
-};
+MultiplayerGameMode * GameMode; char Unknown_0008[0x2bc]; int NumPlayers; char Unknown_02C8[0x710]; MessageListClass Messages; char Unknown_09D8[0x198c - sizeof(MessageListClass)]; int IsBridge; IPXAddressClass BridgeNet; char Unknown_2368[0xe - sizeof(IPXAddressClass)]; unsigned short Word2376; char Unknown_2378[0x468]; DynamicVectorClass<NodeNameType *> Players; char Unknown_27E0[0x12c - sizeof(DynamicVectorClass<NodeNameType *>)]; bool HostMigration; IPXAddressClass HostAddress; char Unknown_290D[0x15 - sizeof(IPXAddressClass)]; wchar_t HostName[21]; int HostID; char Unknown_2950[0xc]; bool HostChanged; }; // level-2 1.001 (link7): members, not separate globals
 extern SessionClass Session;                    // 0xa255c8
-extern MultiplayerGameMode * SessionGameMode;   // 0xa255cc  (Session + 0x4)
-extern int SessionNumPlayers;                   // 0xa2588c  (Session + 0x2c4)
-extern MessageListClass SessionMessages;        // 0xa25fa0  (Session + 0x9d8)
-extern int SessionIsBridge;                     // 0xa2792c  (Session + 0x2364)
-extern IPXAddressClass SessionBridgeNet;        // 0xa27930  (Session + 0x2368)
-extern unsigned short SessionWord2376;          // 0xa2793e  (Session + 0x2376, meaning unknown)
-extern DynamicVectorClass<NodeNameType *> SessionPlayers;  // 0xa27da8 (Session + 0x27e0)
-extern bool SessionHostMigration;               // 0xa27ed4  (Session + 0x290c, meaning provisional)
-extern IPXAddressClass SessionHostAddress;      // 0xa27ed5  (Session + 0x290d)
-extern wchar_t SessionHostName[];               // 0xa27eea  (Session + 0x2922)
-extern int SessionHostID;                       // 0xa27f14  (Session + 0x294c)
-extern bool SessionHostChanged;                 // 0xa27f24  (Session + 0x295c)
+// SessionGameMode is Session.GameMode (member, see SessionClass above) 0xa255cc  (Session + 0x4)
+// SessionNumPlayers is Session.NumPlayers (member, see SessionClass above) 0xa2588c  (Session + 0x2c4)
+// SessionMessages is Session.Messages (member, see SessionClass above) 0xa25fa0  (Session + 0x9d8)
+// SessionIsBridge is Session.IsBridge (member, see SessionClass above) 0xa2792c  (Session + 0x2364)
+// SessionBridgeNet is Session.BridgeNet (member, see SessionClass above) 0xa27930  (Session + 0x2368)
+// SessionWord2376 is Session.Word2376 (member, see SessionClass above) 0xa2793e  (Session + 0x2376, meaning unknown)
+// SessionPlayers is Session.Players (member, see SessionClass above) 0xa27da8 (Session + 0x27e0)
+// SessionHostMigration is Session.HostMigration (member, see SessionClass above) 0xa27ed4  (Session + 0x290c, meaning provisional)
+// SessionHostAddress is Session.HostAddress (member, see SessionClass above) 0xa27ed5  (Session + 0x290d)
+// SessionHostName is Session.HostName (member, see SessionClass above) 0xa27eea  (Session + 0x2922)
+// SessionHostID is Session.HostID (member, see SessionClass above) 0xa27f14  (Session + 0x294c)
+// SessionHostChanged is Session.HostChanged (member, see SessionClass above) 0xa27f24  (Session + 0x295c)
 
 extern bool Debug_Print_Events;                       // 0xa2895c
 extern int Frame;                    // 0xa2896c (meaning unknown)
-extern int Flag_B0FCC0;                         // 0xb0fcc0 (meaning unknown)
+extern int WestwoodOnline_Tournament;                         // 0xb0fcc0 (meaning unknown)
 
 // Router connection object 0xa9e820 (m85 ownertalk.h).
 class OwnerTalkClass {
@@ -227,8 +227,8 @@ bool Init_Network()
     }
 
     if (Session.Type != GAME_INTERNET) {
-        if (SessionIsBridge) {
-            SessionBridgeNet.Get_Address(net, node);
+        if (Session.IsBridge) {
+            Session.BridgeNet.Get_Address(net, node);
             Ipx.Set_Bridge(net);
         }
     }
@@ -238,7 +238,7 @@ bool Init_Network()
 
 void Shutdown_Network()
 {
-    SessionWord2376 = 0;
+    Session.Word2376 = 0;
     if (PacketTransport != NULL) {
         delete PacketTransport;
     }
@@ -268,7 +268,7 @@ void Destroy_Connection(int id, int error)
     }
 
     if (wcslen(txt)) {
-        SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
+        Session.Messages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
             (int)(Rule->MessageDelay * 900), false);
         Map.Flag_To_Redraw(GS_REDRAW_DIRTY);
     }
@@ -282,37 +282,37 @@ void Destroy_Connection(int id, int error)
             OutList.Add(EventClass(PlayerPtr->ArrayIndex, EVENT_DESTRUCT_CONNECTION, id));
         }
     } else if (Session.Type == GAME_INTERNET) {
-        if (Flag_B0FCC0) {
+        if (WestwoodOnline_Tournament) {
             housep->Flag_To_Die();
         }
-        if (Session.Type == GAME_INTERNET && SessionHostMigration) {
+        if (Session.Type == GAME_INTERNET && Session.HostMigration) {
             OwnerTalk.Send_Remove_Player(id);
         }
     }
 
-    if (Session.Type == GAME_INTERNET && SessionHostMigration && Session.Am_I_Master(housep)) {
-        SessionHostChanged = true;
+    if (Session.Type == GAME_INTERNET && Session.HostMigration && Session.Am_I_Master(housep)) {
+        Session.HostChanged = true;
         int newhost = OwnerTalk.Update_Master();
         if (newhost != -1) {
             HouseClass * hostp = Houses[newhost];
             if (hostp) {
-                if (SessionPlayers.ActiveCount > 2) {
+                if (Session.Players.ActiveCount > 2) {
                     IPXAddressClass * address = NULL;
-                    for (int i = 0; i < SessionPlayers.ActiveCount; i++) {
-                        if (SessionPlayers[i]->ID == newhost) {
-                            address = &SessionPlayers[i]->Address;
+                    for (int i = 0; i < Session.Players.ActiveCount; i++) {
+                        if (Session.Players[i]->ID == newhost) {
+                            address = &Session.Players[i]->Address;
                             break;
                         }
                     }
                     NetNumType net;
                     NetNodeType node;
                     address->Get_Address(net, node);
-                    SessionHostAddress.Set_Address(net, node);
-                    Ipx.Set_Lobby_Address(&SessionHostAddress);
+                    Session.HostAddress.Set_Address(net, node);
+                    Ipx.Set_Lobby_Address(&Session.HostAddress);
                 }
-                wcscpy(SessionHostName, hostp->UIName);
-                DebugString("New game host is %ls\n", SessionHostName);
-                SessionHostID = newhost;
+                wcscpy(Session.HostName, hostp->UIName);
+                DebugString("New game host is %ls\n", Session.HostName);
+                Session.HostID = newhost;
                 if (Session.Am_I_Master(NULL)) {
                     OwnerTalk.Send_Player_List();
                 }
@@ -320,23 +320,23 @@ void Destroy_Connection(int id, int error)
         }
     }
 
-    for (int i = 0; i < SessionPlayers.ActiveCount; i++) {
-        if (SessionPlayers[i]->ID == id) {
-            delete SessionPlayers[i];
-            SessionPlayers.Delete(SessionPlayers[i]);
-            if (Session.Type == GAME_INTERNET && SessionHostMigration) {
+    for (int i = 0; i < Session.Players.ActiveCount; i++) {
+        if (Session.Players[i]->ID == id) {
+            delete Session.Players[i];
+            Session.Players.Delete(Session.Players[i]);
+            if (Session.Type == GAME_INTERNET && Session.HostMigration) {
                 OwnerTalk.Send_Remove_Player(id);
             }
             break;
         }
     }
 
-    SessionNumPlayers--;
-    if (SessionNumPlayers == 1) {
-        if (!SessionGameMode || SessionGameMode->Announce_Last_Player()) {
+    Session.NumPlayers--;
+    if (Session.NumPlayers == 1) {
+        if (!Session.GameMode || Session.GameMode->Announce_Last_Player()) {
 #line 630
             swprintf(txt, L"%s", StringTable::LoadString("TXT_JUST_YOU_AND_ME", NULL, __FILE__, __LINE__));
-            SessionMessages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
+            Session.Messages.Add_Message(NULL, 0, txt, housep->Class->ColorScheme, TextPrintType(0x4046),
                 (int)(Rule->MessageDelay * 900), false);
             Map.Flag_To_Redraw(GS_REDRAW_DIRTY);
         }

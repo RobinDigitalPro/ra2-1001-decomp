@@ -85,7 +85,7 @@ namespace OwnerDraw { char const * __fastcall Control_Tooltip_Label(unsigned int
 bool __fastcall Focus_Next_Tab_Item(long lparam, bool flag); // RA2: 0x005DEF80, message 0x4DB
 void __fastcall Dialog_On_OD_4EC(HWND dialog); // RA2: 0x005E8710, message 0x4EC
 extern int ObserverMode; // RA2: 0x00A72C68, [MultiPlayer] ObserverMode of RA2.INI
-extern bool Net2JoinListEnabled; // RA2: 0x007E699C, the join dialog's game list accepts a selection, initially true
+extern bool AllowGameSelect; // RA2: 0x007E699C, the join dialog's game list accepts a selection, initially true
 #include "progress.h" // RA2: the includes this file needs
 #include "preview.h" // RA2: the includes this file needs
 extern ProgressScreenClass Progress; // RA2: 0x00A769E8 (progress.h)
@@ -595,54 +595,54 @@ int Net2GetAccept(char const * who) // RA2: as above
 /// </summary>
 /// <param name="who">The name of the player to adjust.</param>
 /// <returns>Returns with TRUE if the player's house actually changed.</returns>
-int Net2SetHouseAndColor(char const * who, int house, int color) // RA2: 0x005BCCF0; a player's side and color changed (by the host's message): the lobby dialog's boxes follow
-{
-	int slot = -1; // RA2: as above
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		if (_stricmp(Wide_To_Narrow(Session.Slots[i]->Name), who) == 0) { // RA2: as above
-			slot = i; // RA2: as above
-			break;
-		}
-	}
-	int changed = 0; // RA2: as above
-	if (slot == -1) { // RA2: as above
-		return(0);
-	}
-	HWND dialog = WS_Find_Dialog(0xBC); // RA2: as above
-	if (dialog == NULL) { // RA2: as above
-		dialog = WS_Find_Dialog(0xBD); // RA2: as above
-	}
-	NodeNameType * node = Session.Slots[slot]; // RA2: as above
-	if (node->Get_Country() != house) { // RA2: as above
-		node->Set_Country(house); // RA2: as above
-		changed = 1; // RA2: as above
-	}
-	int side_id = Player_Side_Combo_ID(slot); // RA2: as above
-	bool observer_side = Side_Combo_Data(dialog, side_id, -1) == -3; // RA2: as above
-	if (house == -3) { // RA2: as above
-		if (!observer_side) { // RA2: as above
-			Fill_Observer_Combo(dialog, side_id); // RA2: as above
-			SendMessage(GetDlgItem(dialog, Get_Slot_Control_Id(slot)), 0x4F1, 0, 1); // RA2: as above
-			int color_id = Player_Color_Combo_ID(slot); // RA2: as above
-			Fill_Random_Color_Combo(dialog, color_id); // RA2: as above
-			Select_Color_Combo(dialog, color_id, 8); // RA2: as above
-		}
-	} else if (observer_side) { // RA2: as above
-		Fill_Side_Combo(dialog, side_id); // RA2: as above
-		SendMessage(GetDlgItem(dialog, Get_Slot_Control_Id(slot)), 0x4F1, 0, 0); // RA2: as above
-		int color_id = Player_Color_Combo_ID(slot); // RA2: as above
-		Fill_Color_Combo(dialog, color_id); // RA2: as above
-		Select_Color_Combo(dialog, color_id, -2); // RA2: as above
-	}
-	if (Session.Slots[slot]->Get_Color() != color) { // RA2: as above
-		node->Set_Color(color); // RA2: as above
-	}
-	if (Session.Slots[slot] == Session.Players[0]) { // RA2: as above
-		Session.PrefColor = color;
-	}
-	Net2DisplayUsers();
-	return(changed); // RA2: as above
-}
+// level-2 1.001: extra (no retail evidence; W26) ?Net2SetHouseAndColor@@YIHPBDHH@Z removed (link7)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -769,7 +769,7 @@ bool Net_Join_Dialog(void) // RA2: as above
 	CurGame = 0;
 	_netresponse = 0;
 	JoinState = JOIN_NOTHING;
-	Net2JoinListEnabled = true; // RA2: as above
+	AllowGameSelect = true; // RA2: as above
 
 	while (true) {
 		//.....................................................................
@@ -1304,7 +1304,7 @@ LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND window, UINT message, WPARAM
 			if (JoinState <= 0) { // RA2: as above
 				int old_index = CurGame; // RA2: as above
 				int index = SendDlgItemMessage(window, 0x549, 0x188, 0, 0); // RA2: as above
-				if (index >= 0 && Net2JoinListEnabled) { // RA2: as above
+				if (index >= 0 && AllowGameSelect) { // RA2: as above
 					CurGame = index; // RA2: as above
 					wcscpy(Session.GameName, Session.Games[index]->Name); // RA2: as above
 				}
@@ -1411,7 +1411,7 @@ LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND window, UINT message, WPARAM
 	}
 	case 0x497: { // RA2: as above
 		CurGame = 0;
-		Net2JoinListEnabled = true; // RA2: as above
+		AllowGameSelect = true; // RA2: as above
 		Update_Observer_Buttons(window); // RA2: as above
 		SendDlgItemMessage(window, 0x541, 0xC5, 16, 0); // RA2: as above
 		SendDlgItemMessage(window, 0x541, 0x4EB, 0, (LPARAM)L","); // RA2: as above
@@ -2056,7 +2056,7 @@ void Get_Join_Responses(void) // RA2: as above
 				who->Set_Country(Session.Chosen_House()); // RA2: as above
 				who->Set_Color(Session.Chosen_Color()); // RA2: as above
 				Session.Players.Add(who); // level-2 1.001: no observer slot
-				Net2JoinListEnabled = false; // RA2: as above
+				AllowGameSelect = false; // RA2: as above
 				WS_Destroy_Dialog(0, 0);
 				_netresponse = 0;
 				Clear_Slot_Lists(); // RA2: as above
@@ -2093,7 +2093,7 @@ void Get_Join_Responses(void) // RA2: as above
 				Clear_Vector(&Session.Players);
 				Clear_Vector(&Session.Chat);
 				CurGame = 0;
-				Net2JoinListEnabled = true; // RA2: as above
+				AllowGameSelect = true; // RA2: as above
 				JoinState = JOIN_REJECTED;
 				why = REJECT_BY_OWNER;
 				display_users = true;

@@ -1250,7 +1250,7 @@ extern void __fastcall Free_Side_Animation_Art(void); // RA2: 0x006F2D00, frees 
 extern void __fastcall Show_Credits(void); // RA2: 0x004B37C0, scrolls CREDITS.TXT over the screen
 extern int __fastcall Wonline_Main(bool returning); // RA2: 0x0073A300, the Internet game dialogs; returns -2 or 0 (back), -1 (quit), 1 (a game is ready), 2 (skirmish)
 extern int __fastcall Dialog_Box(int resource, int (__stdcall * proc)(struct HWND__ *, unsigned int, unsigned int, long), bool show); // RA2: 0x005EAB60 (ownrdraw.cpp)
-extern bool MovieListShown; // RA2: 0x00A40D10, the trailer button plays the movies of the list in turn
+extern bool Debug_Flag; // RA2: 0x00A40D10, the trailer button plays the movies of the list in turn
 extern int TrailerMovieIndex; // RA2: 0x00A41698, the movie the trailer button plays next
 int WolGameResult = -1; // RA2: 0x007DB55C, 2 when a game is ready after the Internet dialogs, -1 when not
 extern void Play_Movie(char const * name, ThemeType theme, bool clrscrn_after, bool stretch, bool clrscrn_before, bool fullscreen); // RA2: 0x005A02D0, the overload with the fullscreen flag (movie.cpp)
@@ -1539,7 +1539,7 @@ restart:
 
 				case MENU_TRAILER: // RA2: as above
 					selection = MENU_EXTRAS; // RA2: as above
-					if (MovieListShown) { // RA2: as above
+					if (Debug_Flag) { // RA2: as above
 						if (TrailerMovieIndex <= 0) { // RA2: as above
 							TrailerMovieIndex = Movies.Count(); // RA2: as above
 						}

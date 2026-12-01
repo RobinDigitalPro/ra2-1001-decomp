@@ -289,12 +289,12 @@ public:
     char Filename[1];                           // +0x58 (size unknown)
 };
 
-extern DynamicVectorClass<MultiMission *> SessionScenarios;    // 0xa25c08 (Session + 0x640)
+class SessionClass { public: char Unknown_0000[0x640]; DynamicVectorClass<MultiMission *> Scenarios; char Unknown_0658[0x2188]; DynamicVectorClass<NodeNameType *> Players; char Unknown_27F8[0x28]; int Counter2820; char Unknown_2824[0xe9]; IPXAddressClass HostAddress; }; extern SessionClass Session; // level-2 1.001 (link7): the Session object, members not separate globals; // 0xa25c08 (Session + 0x640)
 extern signed char SessionRecipients[];         // 0xa25e50 (Session + 0x888), player indices (provisional)
 extern int SessionRecipientCount;               // 0xa25e58 (Session + 0x890) (provisional)
-extern IPXAddressClass SessionHostAddress;      // 0xa25e5c (Session + 0x894) (provisional)
-extern DynamicVectorClass<NodeNameType *> SessionPlayers;  // 0xa27da8 (Session + 0x27e0)
-extern int SessionCounter2820;                  // 0xa27de8 (Session + 0x2820), counted around the CD check
+// SessionHostAddress is Session.HostAddress (member, see SessionClass above) 0xa25e5c (Session + 0x894) (provisional)
+// SessionPlayers is Session.Players (member, see SessionClass above) 0xa27da8 (Session + 0x27e0)
+// SessionCounter2820 is Session.Counter2820 (member, see SessionClass above) 0xa27de8 (Session + 0x2820), counted around the CD check
 
 // Two ints passed by value (meaning provisional).
 // Point2D (two ints passed by value) comes from POINT.H (link5).
@@ -631,20 +631,20 @@ bool Find_Local_Scenario(char * filename, unsigned length, char * digest, char *
     if (stricmp(filename, "RandMap.Sed") == 0) {
         return false;
     }
-    for (int i = 0; i < SessionScenarios.ActiveCount; i++) {
-        if (strcmp(SessionScenarios[i]->Filename, filename) == 0) {
-            CCFileClass file(SessionScenarios[i]->Filename);
+    for (int i = 0; i < Session.Scenarios.ActiveCount; i++) {
+        if (strcmp(Session.Scenarios[i]->Filename, filename) == 0) {
+            CCFileClass file(Session.Scenarios[i]->Filename);
             if (!file.Is_Available() && official == true) {
-                MultiMission * scenario = SessionScenarios[i];
+                MultiMission * scenario = Session.Scenarios[i];
                 if (!scenario->Is_On_CD(CD::Get_Current_Disk(60))) {
                     CD::Set_Required_Disk(scenario->On_Which_CD());
                 }
-                SessionCounter2820++;
+                Session.Counter2820++;
                 if (!CD().Force_Available(DiskID(RequiredCD))) {
-                    SessionCounter2820--;
+                    Session.Counter2820--;
                     return false;
                 }
-                SessionCounter2820--;
+                Session.Counter2820--;
             }
             if (file.Is_Available() && file.Size() == length) {
                 INIClass ini;
@@ -652,7 +652,7 @@ bool Find_Local_Scenario(char * filename, unsigned length, char * digest, char *
                 ini.Load(file);
                 ini.Get_String("Digest", "1", "No digest here mate. Nope.", buffer, sizeof(buffer));
                 if (digest == NULL || *digest == '\0' || strcmp(digest, buffer) == 0) {
-                    strcpy(filename, SessionScenarios[i]->Filename);
+                    strcpy(filename, Session.Scenarios[i]->Filename);
                     return true;
                 }
             }

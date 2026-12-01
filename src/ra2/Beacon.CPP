@@ -176,11 +176,6 @@ extern RulesClass * Rule;                       // 0x821b88
 
 enum GameEnum { GAME_NORMAL = 0, GAME_MODEM = 1, GAME_NULL_MODEM = 2, GAME_IPX = 3,
     GAME_INTERNET = 4, GAME_SKIRMISH = 5 };     // see Conquer.CPP
-class SessionClass {
-public:
-    int Type;                                   // +0x0000
-};
-extern SessionClass Session;                    // 0xa255c8
 class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 class MessageListClass {
 public:
@@ -189,7 +184,7 @@ public:
     char Unknown00[0x19];
     bool IsEditing;                             // +0x19, a message is being typed (provisional)
 };
-extern MessageListClass SessionMessages;        // 0xa25fa0  (Session + 0x9d8)
+// SessionMessages is Session.Messages (member, see SessionClass above) 0xa25fa0  (Session + 0x9d8)
 
 // IPX addresses and the global packet (see Conquer.CPP).
 class IPXAddressClass {
@@ -200,7 +195,12 @@ struct NodeNameType {
     wchar_t Name[20];                           // +0x00 (assumed)
     IPXAddressClass Address;                    // +0x28
 };
-extern DynamicVectorClass<NodeNameType *> SessionPlayers;  // 0xa27da8 (Session + 0x27e0)
+class SessionClass {
+public:
+    int Type;                                   // +0x0000
+char Unknown_0004[0x9d4]; MessageListClass Messages; char Unknown_09D8[0x1e08 - sizeof(MessageListClass)]; DynamicVectorClass<NodeNameType *> Players; }; // level-2 1.001 (link7): members, not separate globals
+extern SessionClass Session;                    // 0xa255c8
+// SessionPlayers is Session.Players (member, see SessionClass above) 0xa27da8 (Session + 0x27e0)
 
 #pragma pack(push, 1)
 struct GlobalPacketType {
@@ -384,7 +384,7 @@ void BeaconClass::Draw(Surface * surface, RectangleStruct window)
         if (wcslen(Text) != 0) {
             wchar_t text[128];
             memcpy(text, Text, sizeof(text));
-            if (IsSelected && SessionMessages.IsEditing) {
+            if (IsSelected && Session.Messages.IsEditing) {
                 if (timeGetTime() % 500 < 250) {
                     wchar_t * cursor = wcsrchr(text, '_');
                     if (cursor != NULL && wcslen(cursor) == 1) {
@@ -392,7 +392,7 @@ void BeaconClass::Draw(Surface * surface, RectangleStruct window)
                     }
                 }
             }
-            if (!IsSelected || !SessionMessages.IsEditing) {
+            if (!IsSelected || !Session.Messages.IsEditing) {
                 wchar_t * cursor;
                 if ((cursor = wcsrchr(text, '_')) != NULL && wcslen(cursor) == 1 ||
                     (cursor = wcsrchr(text, ' ')) != NULL && wcslen(cursor) == 1) {
@@ -596,21 +596,21 @@ void BeaconManagerClass::Place(int owner, CoordStruct coord, int slot)
     if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH) {
         if (owner == PlayerPtr->ArrayIndex) {
 #line 810 "C:\\RA2\\Beacon.CPP"
-            SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP1", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, TextPrintType(0x4046), 225, false);
-            SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP2", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, TextPrintType(0x4046), 225, false);
+            Session.Messages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP1", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, TextPrintType(0x4046), 225, false);
+            Session.Messages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP2", NULL, __FILE__, __LINE__), PlayerPtr->ColorSchemeIndex, TextPrintType(0x4046), 225, false);
             Queue_Speech("EVA_BeaconPlaced");
             VocClass::PlayGlobal(Rule->BeaconSound, 1.0f, 0x2000);
             GlobalPacketType packet;
             packet.Command = NET_BEACON_PLACE;
-            strcpy(packet.Name, Wide_To_Narrow(SessionPlayers[0]->Name));
+            strcpy(packet.Name, Wide_To_Narrow(Session.Players[0]->Name));
             packet.Location.X = coord.X;
             packet.Location.Y = coord.Y;
             packet.Location.Z = coord.Z;
             packet.Location.B = slot;
             packet.Location.A = owner;
-            for (int index = 1; index < SessionPlayers.ActiveCount; index++) {
-                DebugString("Sending beacon placement to %s\n", SessionPlayers[index]->Name);
-                Ipx.Send_Global_Message(&packet, 0x3d, 1, &SessionPlayers[index]->Address);
+            for (int index = 1; index < Session.Players.ActiveCount; index++) {
+                DebugString("Sending beacon placement to %s\n", Session.Players[index]->Name);
+                Ipx.Send_Global_Message(&packet, 0x3d, 1, &Session.Players[index]->Address);
             }
         } else if (beacon->Is_Visible()) {
             Submit_Radar_Event(RadarEventType(1), Coord_Cell(coord));
@@ -723,12 +723,12 @@ void BeaconManagerClass::Delete(int owner, int slot)
                     if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && house == PlayerPtr->ArrayIndex && local) {
                         GlobalPacketType packet;
                         packet.Command = NET_BEACON_DELETE;
-                        strcpy(packet.Name, Wide_To_Narrow(SessionPlayers[0]->Name));
+                        strcpy(packet.Name, Wide_To_Narrow(Session.Players[0]->Name));
                         packet.Location.A = house;
                         packet.Location.B = index;
-                        for (int player = 1; player < SessionPlayers.ActiveCount; player++) {
-                            DebugString("Sending beacon delete to %s\n", SessionPlayers[player]->Name);
-                            Ipx.Send_Global_Message(&packet, 0x3d, 1, &SessionPlayers[player]->Address);
+                        for (int player = 1; player < Session.Players.ActiveCount; player++) {
+                            DebugString("Sending beacon delete to %s\n", Session.Players[player]->Name);
+                            Ipx.Send_Global_Message(&packet, 0x3d, 1, &Session.Players[player]->Address);
                         }
                     }
                     return;
@@ -754,7 +754,7 @@ void BeaconManagerClass::Set_Text(wchar_t const * text, int owner, int slot, boo
             if (local && beacon->Owner == PlayerPtr->ArrayIndex && send) {
                 GlobalPacketType packet;
                 packet.Command = NET_BEACON_TEXT;
-                strcpy(packet.Name, Wide_To_Narrow(SessionPlayers[0]->Name));
+                strcpy(packet.Name, Wide_To_Narrow(Session.Players[0]->Name));
                 if (text != NULL) {
                     wcsncpy(packet.Raw.Text, text, 128);
                 } else {
@@ -768,9 +768,9 @@ void BeaconManagerClass::Set_Text(wchar_t const * text, int owner, int slot, boo
                     }
                 }
                 if (packet.Raw.B != -1) {
-                    for (int player = 1; player < SessionPlayers.ActiveCount; player++) {
-                        DebugString("Sending beacon text to %s\n", SessionPlayers[player]->Name);
-                        Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &SessionPlayers[player]->Address);
+                    for (int player = 1; player < Session.Players.ActiveCount; player++) {
+                        DebugString("Sending beacon text to %s\n", Session.Players[player]->Name);
+                        Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[player]->Address);
                     }
                 }
             } else if (beacon->Owner != PlayerPtr->ArrayIndex && beacon->Is_Visible()) {

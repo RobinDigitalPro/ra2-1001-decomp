@@ -841,7 +841,7 @@ void MapRegionClass::Create_Water_Regions(void)
 		Cell cell = RMGCellData[i].CellID;
 		CellClass *cptr = &Map[cell];
 		if (RMGCellData[i].RegionID == -1 && RMGCellData[i].CellID != Cell(0,0)) {
-			if (cptr->Is_Tile_With_Water() || cptr->Is_Tile_Swamp()) {
+			if (cptr->Is_Tile_With_Water() || cptr->Is_Tile_Clear_To_Green_LAT()) {
 				Create_Region_From_Cell(cptr);
 			}
 		}
@@ -10691,7 +10691,7 @@ void MapGeneratorClass::Generate_Swamp(DynamicVectorClass<Cell> &cells, int last
 
 	while (swamp_origin == CELL_NONE) {
 		Cell c = cells[Pick_Random_UInt(0, cells.Count() - 1)];
-		if (!Map[c].Is_Tile_Swamp()) {
+		if (!Map[c].Is_Tile_Clear_To_Green_LAT()) {
 			swamp_origin = c;
 		}
 
@@ -10824,159 +10824,159 @@ void MapGeneratorClass::Generate_Swamp(DynamicVectorClass<Cell> &cells, int last
 /// <param name="cell">The cell to grow the lake from, or Cell(0,0) to let the routine choose
 /// one.</param>
 /// <returns>bool; Was a lake of usable size seeded?</returns>
-bool MapGeneratorClass::Seed_Arctic_Lake(const Cell & cell)
-{
-	float ratios[BIOME_COUNT] = {
-		0.40f,
-		0.35f,
-		0.35f,
-		0.10f,
-		0.30f,
-	};
+// level-2 1.001: extra (no retail evidence; W26) ?Seed_Arctic_Lake@MapGeneratorClass@@QAE_NABVCell@@@Z removed (link7)
 
-	int water_value;
-	if (SeedData.WaterAmount == 0) {
-		water_value = 0;
-	} else {
-		water_value = (int)(ratios[SeedData.Biome] * (double)LocalWidth * (double)LocalHeight * (double)SeedData.WaterAmount * 0.02 + 100.0);
-	}
 
-	int spread_limit = water_value - SeededWaterAmount;
-	IsometricTileType ice1 = IsometricTileTypeClass::Ice1Set;
-	if (spread_limit <= 0) {
-		return(false);
-	}
 
-	CellNode *nodes = new CellNode[MAX((2 * spread_limit) + 2, 100)];
-	PriorityQueueClass<CellNode> *queue = new PriorityQueueClass<CellNode>(MAX((2 * spread_limit) + 2, 100));
 
-	Map.Reset_Iterator();
-	CellClass *cptr = Map.Iterate();
-	while (cptr != NULL) {
-		Set_Cell_Data_Spread(cptr->Fetch_CellID(), 0);
-		cptr = Map.Iterate();
-	}
 
-	Cell seed_cell;
-	if (cell == Cell(0, 0)) {
-		int tries = 0;
-		while (true) {
-			unsigned int x = Pick_Random_UInt(0, Map.PlayRect.Width - 1);
-			unsigned int y = Pick_Random_UInt(0, Map.PlayRect.Height - 1);
 
-			seed_cell = Cell(1, Map.PlayRect.Width) + Cell(x, -x) + Cell(y, y);
 
-			tries++;
-			if (tries >= 200) {
-				return(false);
-			}
 
-			if (MapRegionClass::CellData::Get_Region(seed_cell) == 0 && Map[seed_cell].Is_Tile_Clear()) {
-				if (tries < 200) {
-					break;
-				}
-				return(false);
-			}
-		}
-	} else {
-		seed_cell = cell;
-	}
 
-	bool success = true;
-	int seeded_count = 0;
 
-	int max_spread = MAX(spread_limit, 76);
-	double scale = (double)(spread_limit / 6);
-	double mean = (double)(spread_limit / 4);
 
-	int spread_count = (int)Sample_Truncated_Normal(mean, scale, 75.0, (double)max_spread);
 
-	queue->Clear();
 
-	int marker_index = 1;
-	nodes[0].Element = seed_cell;
-	nodes[0].Score = 0.0f;
-	Set_Cell_Data_Spread(seed_cell, WorkingRegionID);
-	queue->Insert(nodes[0]);
 
-	CellNode *node = queue->Extract_Min();
 
-	DynamicVectorClass<Cell> *ice_cells = new DynamicVectorClass<Cell>();
-	ice_cells->Set_Growth_Step(spread_count + 1);
 
-	while (seeded_count < spread_count && node != NULL) {
-		Set_Cell_Data_Region(node->Element, WorkingRegionID);
 
-		CellClass *node_cellptr = &Map[node->Element];
-		node_cellptr->ITType = ice1;
-		node_cellptr->SubTile = 0;
-		node_cellptr->IsIceGrowthAllowed = true;
-		ice_cells->Add(node_cellptr->Fetch_CellID());
 
-		CellNode *newnode = &nodes[marker_index];
-		for (FacingType dir = FACING_FIRST; dir < FACING_COUNT; dir = FacingType(dir + FACING_90)) {
-			Cell newcell = Adjacent_Cell(node->Element, dir);
 
-			if (My_In_Radar(newcell)) {
 
-				if (RMGCellData != NULL) {
-					MapRegionClass::CellData &data = MapRegionClass::Get_Cell_Data(newcell);
-					if (!data.RegionID && data.SpreadID != WorkingRegionID) {
-						CellClass *newcellptr = &Map[newcell];
-						if (newcellptr->Is_Tile_Clear()) {
-							newnode->Element = newcell;
-							newnode->Score = Get_Spread_Score(seed_cell, newcell, seeded_count);
-							Set_Cell_Data_Spread(newcell, WorkingRegionID);
-							marker_index++;
-							queue->Insert(*newnode++);
-						}
-					}
-				}
-			}
-		}
 
-		seeded_count++;
-		node = queue->Extract_Min();
-	}
 
-	CellNode *remaining = queue->Extract_Min();
-	while (remaining != NULL) {
-		if (!success) {
-			break;
-		}
 
-		MapRegionClass::CellData &data = MapRegionClass::Get_Cell_Data(remaining->Element);
-		if (data.RegionID || !Map[remaining->Element].Is_Tile_Clear()) {
-			success = false;
-		} else {
-			CellClass *cellptr = &Map[remaining->Element];
-			cellptr->ITType = IsometricTileTypeClass::Ice1Set;
-			cellptr->SubTile = 0;
-			cellptr->IsIceGrowthAllowed = true;
-			data.RegionID = WorkingRegionID;
-			//ice_cells->Add(cellptr->Fetch_CellID());
-			ice_cells->Add(cellptr->CellID);
-		}
 
-		remaining = queue->Extract_Min();
-		seeded_count++;
-	}
 
-	Seed_Ice(*ice_cells, (IsometricTileType)(IsometricTileTypeClass::Ice1Set + ICE_CRACKED));
-	Seed_Ice(*ice_cells, (IsometricTileType)(IsometricTileTypeClass::Ice1Set + ICE_EDGE));
 
-	delete queue;
-	delete[] nodes;
-	delete ice_cells;
 
-	if (success) {
-		SeededWaterAmount += seeded_count;
-		return(true);
-	}
 
-	Clear_Region_Cells(WorkingRegionID, 0, -1, ISOTILE_CLEAR); // RA2: the fourth argument
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -10987,65 +10987,65 @@ bool MapGeneratorClass::Seed_Arctic_Lake(const Cell & cell)
 /// </summary>
 /// <param name="cells">The ice cells that may be painted.</param>
 /// <param name="last">The ice variant to paint with.</param>
-void MapGeneratorClass::Seed_Ice(DynamicVectorClass<Cell> & cells, IsometricTileType last)
-{
-	double rand_scale = last == IsometricTileTypeClass::Ice1Set + ICE_CRACKED ? ICE_CRACKED - 1 : 1;
+// level-2 1.001: extra (no retail evidence; W26) ?Seed_Ice@MapGeneratorClass@@QAEXAAV?$DynamicVectorClass@VCell@@@@W4IsometricTileType@@@Z removed (link7)
 
-	int seed_count = Pick_Random_UInt(0, 15);
 
-	CellNode * nodes = new CellNode[MAX(cells.Count() * 2, 64)];
-	PriorityQueueClass<CellNode> * queue = new PriorityQueueClass<CellNode>(MAX(cells.Count() * 2, 64));
 
-	for (int i = cells.Count() - 1; i >= 0; i--) {
-		MapRegionClass::Get_Cell_Data(cells[i]).Iced = false;
-	}
 
-	while (seed_count > 0) {
-		int spread_step = 0;
-		int spread_limit = MAX(4, cells.Count() / 20);
-		int spread_count = Pick_Random_UInt(3, spread_limit);
-		queue->Clear();
 
-		int seed_index = Pick_Random_UInt(0, cells.Count() - 1);
-		int node_count = 1;
-		Cell seed_cell = cells[seed_index];
-		nodes[0].Element = seed_cell;
-		nodes[0].Score = 0.0f;
 
-		MapRegionClass::Get_Cell_Data(seed_cell).Iced = true;
-		queue->Insert(nodes[0]);
 
-		CellNode * node = queue->Extract_Min();
-		while (spread_step < spread_count && node != NULL) {
-			Map[node->Element].ITType = (IsometricTileType)last;
 
-			CellNode * newnode = &nodes[node_count];
-			for (FacingType dir = FACING_FIRST; dir < FACING_COUNT; dir = FacingType(dir + FACING_90)) {
-				Cell newcell = Adjacent_Cell(node->Element, dir);
-				if (My_In_Radar(newcell)) {
-					CellClass * newcellptr = &Map[newcell];
-					MapRegionClass::CellData & data = MapRegionClass::Get_Cell_Data(newcell);
-					if (newcellptr->Is_Tile_Ice() && !data.Iced) {
-						newnode->Element = newcell;
-						newnode->Score = Get_Ice_Score(seed_cell, newcell, rand_scale);
-						data.Iced = true;
-						node_count++;
-						queue->Insert(*newnode++);
-					}
-				}
-			}
 
-			spread_step++;
-			node = queue->Extract_Min();
-		}
 
-		seed_count--;
-	}
 
-	delete[] nodes;
 
-	delete queue;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

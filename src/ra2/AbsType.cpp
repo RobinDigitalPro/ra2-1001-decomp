@@ -15,7 +15,7 @@ AbstractTypeClass::AbstractTypeClass(char const * ini_name) : AbstractClass()
         ID = ini_name;
     }
     Name = (char const *)ID;
-    UIName = EmptyUIName;
+    UIName = NullWString;
     AbstractTypes.Add(this);
 }
 
@@ -26,7 +26,7 @@ AbstractTypeClass::AbstractTypeClass(NoInitClass const & x) : AbstractClass(x), 
         // Original __LINE__ is 127.
         UIName = StringTable::LoadString(UINameLabel, NULL, __FILE__, __LINE__);
     } else {
-        UIName = EmptyUIName;
+        UIName = NullWString;
     }
 }
 
@@ -52,7 +52,7 @@ bool AbstractTypeClass::Read_INI(CCINIClass const & ini)
 #line 205
             UIName = StringTable::LoadString(UINameLabel, NULL, __FILE__, __LINE__);
         } else {
-            UIName = EmptyUIName;
+            UIName = NullWString;
         }
         return true;
     }

@@ -39,9 +39,9 @@ enum { GAME_INTERNET = 4 };
 class SessionClass {
 public:
     int Type;                                   // +0x0000
-};
+char Unknown_0004[0x2908]; bool HostMigration; }; // level-2 1.001 (link7): members, not separate globals
 extern SessionClass Session;                    // 0xa255c8
-extern bool SessionHostMigration;               // 0xa27ed4  (Session + 0x290c, meaning provisional)
+// SessionHostMigration is Session.HostMigration (member, see SessionClass above) 0xa27ed4  (Session + 0x290c, meaning provisional)
 
 // Packet header in front of every packet, 8 bytes.
 struct CommHeaderType {
@@ -152,7 +152,7 @@ public:
 };
 
 // Connection used for global (broadcast) packets; Ipx + 0x4c (0xa28614). Name provisional.
-extern ConnectionClass * GlobalChannel;
+class IPXManagerClass { public: char Unknown_0000[0x4c]; ConnectionClass * GlobalChannel; }; extern IPXManagerClass Ipx; // level-2 1.001 (link7): the Ipx object, members not separate globals; 
 
 // ---- ConnectionClass ----
 
@@ -202,7 +202,7 @@ int ConnectionClass::Send_Packet(void * buf, int buflen, int ack_req, unsigned c
         ((CommHeaderType *)PacketBuf)->PacketID = NumSendNoAck;
     }
 
-    if (Session.Type == GAME_INTERNET && SessionHostMigration) {
+    if (Session.Type == GAME_INTERNET && Session.HostMigration) {
         ((CommHeaderType *)PacketBuf)->Flags = flags;
     }
 
@@ -318,7 +318,7 @@ send_ack:
         ackpacket.Code = PACKET_ACK;
         ackpacket.Flags = 0;
         ackpacket.PacketID = packet->PacketID;
-        Send((char *)&ackpacket, sizeof(CommHeaderType), NULL, 0, this == GlobalChannel);
+        Send((char *)&ackpacket, sizeof(CommHeaderType), NULL, 0, this == Ipx.GlobalChannel);
         return 1;
     }
 
@@ -397,7 +397,7 @@ int ConnectionClass::Service_Send_Queue()
         curtime = Time();
         if (curtime - send_entry->LastTime > RetryDelta) {
             Send(send_entry->Buffer, send_entry->BufLen, send_entry->ExtraBuffer, send_entry->ExtraLen,
-                this == GlobalChannel);
+                this == Ipx.GlobalChannel);
             send_entry->LastTime = curtime;
             if (send_entry->SendCount == 0) {
                 send_entry->FirstTime = curtime;

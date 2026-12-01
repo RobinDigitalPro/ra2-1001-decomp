@@ -53,7 +53,7 @@ struct NodeNameType {
 
 // DynamicVectorClass at 0xa27da8 (Vector 0xa27dac, ActiveCount 0xa27db8); also read by
 // MultiplayerTeam::IsTeamIncluded. Its owner (a session object or a global) is not bound.
-extern DynamicVectorClass<NodeNameType *> MPPlayers;
+class SessionClass { public: char Unknown_0000[0x27e0]; DynamicVectorClass<NodeNameType *> MPPlayers; }; extern SessionClass Session; // level-2 1.001 (link7): the Session object, members not separate globals; 
 
 // RTTI .?AVMultiplayerSiegeDefenderTeam@@ : MultiplayerTeam, vtable 0x791c2c.
 class MultiplayerSiegeDefenderTeam : public MultiplayerTeam {
@@ -92,9 +92,9 @@ MultiplayerSiegeDefenderTeam::~MultiplayerSiegeDefenderTeam()
 // Only one player may be on the defender team.
 bool MultiplayerSiegeDefenderTeam::IsTeamIncluded(int index)
 {
-    int count = MPPlayers.ActiveCount;
+    int count = Session.MPPlayers.ActiveCount;
     for (int i = 0; i < count; i++) {
-        if (index != i && MPPlayers[i]->Team == 1) {
+        if (index != i && Session.MPPlayers[i]->Team == 1) {
             return false;
         }
     }

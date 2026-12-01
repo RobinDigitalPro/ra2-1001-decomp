@@ -424,7 +424,7 @@ struct ToolTipText {
     wchar_t Text[256];              // +0x10
 };
 
-extern bool InstantToolTips;        // 0xa292fc: nonzero shows a tip at once on mouse move
+extern bool CursorCheat;        // 0xa292fc: nonzero shows a tip at once on mouse move
 
 enum { TOOLTIP_TIMER = 0x54544950 };    // 'TTIP' timer ID
 
@@ -529,7 +529,7 @@ void ToolTipManager::Message(MSG const * msg)
                 break;
 
             case WM_MOUSEMOVE:
-                if (Delay != 0 && !InstantToolTips) {
+                if (Delay != 0 && !CursorCheat) {
                     KillTimer(Window, TOOLTIP_TIMER);
                     SetTimer(Window, TOOLTIP_TIMER, Delay, NULL);
                     Hide();

@@ -203,8 +203,8 @@ extern MFCD * Mix_81F818; // level-2 1.001: provisional name
 extern MFCD * Mix_81F83C; // level-2 1.001: provisional name
 extern MFCD * Mix_81F7FC; // level-2 1.001: provisional name
 extern DynamicVectorClass<MFCD *> ScenarioMixFiles; // level-2 1.001: provisional name
-void Free_Scheme_Library(void); // level-2 1.001: 0x5FBB80, deletes TheSchemeLibrary; provisional name
-void Func_59A6F0(void); // level-2 1.001: 0x59A6F0, provisional name
+void SchemeLibrary_Shutdown(void); // level-2 1.001: 0x5FBB80, deletes TheSchemeLibrary; provisional name
+void Debug_Window_Shutdown(void); // level-2 1.001: 0x59A6F0, provisional name
 void Func_5E2F00(void); // level-2 1.001: 0x5E2F00, empty in 1.001; provisional name
 void Free_All_Art(void); // level-2 1.001: 0x6E6E00
 void Clear_Cycle_List(void); // level-2 1.001: 0x6EA7D0
@@ -223,7 +223,7 @@ int Audio_File_Init(int count, int size); // level-2 1.001: 0x521AA0 (audfile.cp
 int Audio_File_Create_Stream(char const * name); // level-2 1.001: 0x522190 (audfile.cpp)
 int Audio_File_Open_Stream(char const * name); // level-2 1.001: 0x5221F0 (audfile.cpp)
 void Free_Game_Modes(void); // level-2 1.001: 0x5B55D0 (multiplayer.cpp; src/ra2 names it MultiplayerGameMode::Free_Game_Modes)
-void Func_59A570(HINSTANCE instance, HWND window, bool windowed); // level-2 1.001: 0x59A570, creates the eight buffers Func_59A6F0 frees; provisional name
+void Debug_Window_Init(HINSTANCE instance, HWND window, bool windowed); // level-2 1.001: 0x59A570, creates the eight buffers Func_59A6F0 frees; provisional name
 extern int RecordPlayRequest; // level-2 1.001: 0xA292A4, 1 with -record, 2 with -play
 extern int SidebarWidth; // level-2 1.001: 0x798C14
 extern bool Debug_IngameModeChange;
@@ -1047,7 +1047,7 @@ int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , in
 			VisibleSurface->Fill(0);
 		}
 
-		Func_59A570(ProgramInstance, MainWindow, WindowedMode); // level-2 1.001: as above
+		Debug_Window_Init(ProgramInstance, MainWindow, WindowedMode); // level-2 1.001: as above
 		Planning_Reset(); // level-2 1.001: as above
 
 		/*
@@ -1190,8 +1190,8 @@ int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , in
 	Free_Game_Modes();
 	RadarEventClass::Clear();
 	Map.DisposeOfArt();
-	Free_Scheme_Library();
-	Func_59A6F0();
+	SchemeLibrary_Shutdown();
+	Debug_Window_Shutdown();
 	ObjectTypeClass::Free_One_Time();
 	Func_5E2F00();
 	Planning_Reset_Wrapper();
@@ -1571,8 +1571,8 @@ void __cdecl Prog_End(void)
 	// level-2 1.001: the further subsystem shutdowns of 1.001
 	RadarEventClass::Clear();
 	Map.DisposeOfArt();
-	Free_Scheme_Library();
-	Func_59A6F0();
+	SchemeLibrary_Shutdown();
+	Debug_Window_Shutdown();
 	ObjectTypeClass::Free_One_Time();
 	Func_5E2F00();
 	Planning_Reset_Wrapper();

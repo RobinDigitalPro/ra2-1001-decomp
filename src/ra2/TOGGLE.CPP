@@ -59,7 +59,7 @@ public:
     virtual int Get_Mouse_X() = 0;              // slot 11 (+0x2c)
     virtual int Get_Mouse_Y() = 0;              // slot 12 (+0x30)
 };
-extern Mouse * WWMouse;                         // 0x821fa8
+extern Mouse * MouseCursor;                         // 0x821fa8
 
 // RTTI .?AVLinkClass@@ (vtable 0x78c8b4, 10 slots); see LINK.CPP.
 class LinkClass {
@@ -203,8 +203,8 @@ void ToggleClass::Turn_Off()
 // 0x6e0440
 int ToggleClass::Action(unsigned flags, KeyNumType & key)
 {
-    bool overbutton = ((unsigned)(WWMouse->Get_Mouse_X() - X) < (unsigned)Width
-        && (unsigned)(WWMouse->Get_Mouse_Y() - Y) < (unsigned)Height);
+    bool overbutton = ((unsigned)(MouseCursor->Get_Mouse_X() - X) < (unsigned)Width
+        && (unsigned)(MouseCursor->Get_Mouse_Y() - Y) < (unsigned)Height);
 
     if (!flags) {
         if (overbutton) {

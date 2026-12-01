@@ -46,8 +46,8 @@
 
 #include "geometry.h" // RA2: this module holds its own copy of the geometry constants (initialized after the rectangle, 0x00535740 to 0x005358F0)
 
-extern int const ScreenWidths[]; // RA2: {640, 800, 1024} at 0x007ADD68
-extern int const ScreenHeights[]; // RA2: {480, 600, 768} at 0x007ADD74
+extern int const LoadScreenWidths[]; // RA2: {640, 800, 1024} at 0x007ADD68
+extern int const LoadScreenHeights[]; // RA2: {480, 600, 768} at 0x007ADD74
 char const * __fastcall Get_Title_Bar_File(int width, int height, int side); // RA2: 0x006F2400 (txtlabel2.cpp)
 char const * __fastcall Get_Splash_Bar_File(int width, int height, int side); // RA2: 0x006F2420 (txtlabel2.cpp)
 ConvertClass * __cdecl Get_Load_Screen_Drawer(void); // RA2: 0x006F2450 (txtlabel2.cpp)
@@ -130,9 +130,9 @@ void LoadProgressManager::Compute_Rects(void) // RA2: 0x005359E0
 {
 	int render_width = VideoModeWidth; // RA2: the screen size decides everything
 	bool low_res = render_width == 640; // RA2: 640 wide uses the first size of each table, anything else the second
-	int width = low_res ? ScreenWidths[0] : ScreenWidths[1]; // RA2: as above
+	int width = low_res ? LoadScreenWidths[0] : LoadScreenWidths[1]; // RA2: as above
 	if (Session.Type == GAME_NORMAL) { // RA2: a campaign
-		int height = (low_res ? ScreenHeights[0] : ScreenHeights[1]) - 80; // RA2: the picture leaves room for the two bars of 40
+		int height = (low_res ? LoadScreenHeights[0] : LoadScreenHeights[1]) - 80; // RA2: the picture leaves room for the two bars of 40
 		int x = (render_width - width) / 2; // RA2: centred
 		int y = (VideoModeHeight - height - 80) / 2; // RA2: as above
 		TextBarRect.Width = PictureRect.Width = TitleBarRect.Width = width; // RA2: the three areas are as wide as the screen size
@@ -147,7 +147,7 @@ void LoadProgressManager::Compute_Rects(void) // RA2: 0x005359E0
 		TextBarRect.Y = y; // RA2: as above
 		TextBarRect.Height = 40; // RA2: as above
 	} else {
-		int height = low_res ? ScreenHeights[0] : ScreenHeights[1]; // RA2: a multiplayer game has the picture only
+		int height = low_res ? LoadScreenHeights[0] : LoadScreenHeights[1]; // RA2: a multiplayer game has the picture only
 		PictureRect.Set((render_width - width) / 2, (VideoModeHeight - height) / 2, width, height); // RA2: as above
 	}
 }
@@ -163,7 +163,7 @@ Point2D LoadProgressManager::Text_Origin(void) // RA2: 0x00535AB0
 	Point2D p; // RA2: the result
 	if (Session.Type == GAME_NORMAL) { // RA2: a campaign
 		p.X = TextBarRect.X; // RA2: inside the bar below the picture
-		if (VideoModeWidth == ScreenWidths[0]) { // RA2: the offset depends on the screen size
+		if (VideoModeWidth == LoadScreenWidths[0]) { // RA2: the offset depends on the screen size
 			p.X += 0x54; // RA2: as above
 		} else {
 			p.X += 0xA4; // RA2: as above
@@ -171,7 +171,7 @@ Point2D LoadProgressManager::Text_Origin(void) // RA2: 0x00535AB0
 		p.Y = TextBarRect.Y + 7; // RA2: as above
 	} else {
 		p = Copy_Point((Point2D const *)&PictureRect); // RA2: the picture's corner
-		if (VideoModeWidth == ScreenWidths[0]) { // RA2: the offset depends on the screen size
+		if (VideoModeWidth == LoadScreenWidths[0]) { // RA2: the offset depends on the screen size
 			p.X += 0xC; // RA2: as above
 			p.Y += 0x100; // RA2: as above
 		} else {
@@ -189,7 +189,7 @@ int LoadProgressManager::Get_Row_Width(void) // RA2: 0x00535B60
 {
 	int width = -1; // RA2: a campaign has no names
 	if (Session.Type != GAME_NORMAL) { // RA2: as above
-		width = VideoModeWidth == ScreenWidths[0] ? 326 : 406; // RA2: the width follows the screen size
+		width = VideoModeWidth == LoadScreenWidths[0] ? 326 : 406; // RA2: the width follows the screen size
 	}
 	return width; // RA2: as above
 }
@@ -252,9 +252,9 @@ inline void Loading_Filename(char * filename, int side, char const * suffix) // 
 /// </summary>
 inline void Center_Area(Rect & area) // RA2: centres an area on screens past 800 by 600
 {
-	if (VideoModeWidth >= ScreenWidths[1]) { // RA2: as above
-		area.X += (VideoModeWidth - ScreenWidths[1]) / 2; // RA2: as above
-		area.Y += (VideoModeHeight - ScreenHeights[1]) / 2; // RA2: as above
+	if (VideoModeWidth >= LoadScreenWidths[1]) { // RA2: as above
+		area.X += (VideoModeWidth - LoadScreenWidths[1]) / 2; // RA2: as above
+		area.Y += (VideoModeHeight - LoadScreenHeights[1]) / 2; // RA2: as above
 	}
 }
 
@@ -264,7 +264,7 @@ inline void Center_Area(Rect & area) // RA2: centres an area on screens past 800
 inline Rect Name_Area(void) // RA2: built field by field like the unit's area (level-2 mst6: the rectangle form 1.001's code shows; meastes @ab17dba builds it in place)
 {
 	Rect area; // RA2: the result
-	if (VideoModeWidth == ScreenWidths[0]) { // RA2: the area depends on the screen size
+	if (VideoModeWidth == LoadScreenWidths[0]) { // RA2: the area depends on the screen size
 		area.X = 385; // RA2: as above
 		area.Y = 436; // RA2: as above
 	} else {
@@ -283,7 +283,7 @@ inline Rect Name_Area(void) // RA2: built field by field like the unit's area (l
 inline Rect Unit_Area(void) // RA2: as above
 {
 	Rect area; // RA2: the result
-	if (VideoModeWidth == ScreenWidths[0]) { // RA2: the area depends on the screen size
+	if (VideoModeWidth == LoadScreenWidths[0]) { // RA2: the area depends on the screen size
 		area.X = 16; // RA2: as above
 		area.Y = 72; // RA2: as above
 	} else {
@@ -422,7 +422,7 @@ inline wchar_t const * Briefing(int side) // RA2: as above
 void LoadProgressManager::Draw(void) // RA2: 0x00535BF0
 {
 
-	bool low_res = VideoModeWidth == ScreenWidths[0]; // RA2: 640 wide uses the first size of each table
+	bool low_res = VideoModeWidth == LoadScreenWidths[0]; // RA2: 640 wide uses the first size of each table
 	ProgressSurface = new BSurface(VideoModeWidth, VideoModeHeight, 2); // RA2: a surface the size of the screen, two bytes a pixel
 	if (ProgressSurface == NULL) { // RA2: nothing to draw into
 		return; // RA2: as above
@@ -502,7 +502,7 @@ void LoadProgressManager::Draw(void) // RA2: 0x00535BF0
 	{
 		int side = Session.Players[0]->Get_Country(); // RA2: a multiplayer game shows the player's country
 		char filename[32]; // RA2: the picture's file name
-		char const * suffix = VideoModeWidth == ScreenWidths[0] ? Suffix640 : Suffix800; // RA2: the picture follows the screen size
+		char const * suffix = VideoModeWidth == LoadScreenWidths[0] ? Suffix640 : Suffix800; // RA2: the picture follows the screen size
 		Loading_Filename(filename, side, suffix); // RA2: as above
 		PictureShape = Load_Alloc_Data(filename, PictureShapeLoaded); // RA2: the picture
 		ConvertClass * drawer = Get_MP_Load_Drawer(); // RA2: as above
@@ -548,14 +548,14 @@ void LoadProgressManager::Draw(void) // RA2: 0x00535BF0
 Rect __fastcall Get_Briefing_Area(void) // RA2: 0x00536B80
 {
 	Rect area; // RA2: the result
-	if (VideoModeWidth == ScreenWidths[0]) { // RA2: the area depends on the screen size
+	if (VideoModeWidth == LoadScreenWidths[0]) { // RA2: the area depends on the screen size
 		area = Rect(16, 126, 318, 104); // RA2: as above
 	} else {
 		area = Rect(20, 158, 398, 130); // RA2: as above
 	}
-	if (VideoModeWidth >= ScreenWidths[1]) { // RA2: centred on screens past 800 by 600
-		area.X += (VideoModeWidth - ScreenWidths[1]) / 2; // RA2: as above
-		area.Y += (VideoModeHeight - ScreenHeights[1]) / 2; // RA2: as above
+	if (VideoModeWidth >= LoadScreenWidths[1]) { // RA2: centred on screens past 800 by 600
+		area.X += (VideoModeWidth - LoadScreenWidths[1]) / 2; // RA2: as above
+		area.Y += (VideoModeHeight - LoadScreenHeights[1]) / 2; // RA2: as above
 	}
 	return area; // RA2: as above
 }
@@ -566,14 +566,14 @@ Rect __fastcall Get_Briefing_Area(void) // RA2: 0x00536B80
 Rect __fastcall Get_Loading_Text_Area(void) // RA2: 0x00536C00
 {
 	Rect area; // RA2: the result
-	if (VideoModeWidth == ScreenWidths[0]) { // RA2: the area depends on the screen size
+	if (VideoModeWidth == LoadScreenWidths[0]) { // RA2: the area depends on the screen size
 		area = Rect(16, 235, 200, 20); // RA2: as above
 	} else {
 		area = Rect(20, 300, 200, 20); // RA2: as above
 	}
-	if (VideoModeWidth >= ScreenWidths[1]) { // RA2: centred on screens past 800 by 600
-		area.X += (VideoModeWidth - ScreenWidths[1]) / 2; // RA2: as above
-		area.Y += (VideoModeHeight - ScreenHeights[1]) / 2; // RA2: as above
+	if (VideoModeWidth >= LoadScreenWidths[1]) { // RA2: centred on screens past 800 by 600
+		area.X += (VideoModeWidth - LoadScreenWidths[1]) / 2; // RA2: as above
+		area.Y += (VideoModeHeight - LoadScreenHeights[1]) / 2; // RA2: as above
 	}
 	return area; // RA2: as above
 }

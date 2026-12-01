@@ -29,4 +29,4 @@ public:
 extern DynamicVectorClass<AbstractTypeClass *> AbstractTypes;
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
-extern wchar_t EmptyUIName[];
+extern wchar_t NullWString[]; // level-2 1.001 (link7, W18): 0x0082208C, the shared empty wide string (was EmptyUIName)

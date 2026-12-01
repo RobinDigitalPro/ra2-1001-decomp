@@ -41,7 +41,7 @@ int ComboBox_Find_Item_Data(HWND combo, unsigned start, long data);    // 0x72b9
 // Removes leading and trailing white space in place. Name provisional.
 char * strtrim(char * buffer);          // 0x6e41d0
 
-extern char EmptyString[];              // 0x8248a4
+extern char NullString[];              // 0x8248a4
 
 // Message box with an inline constructor that stores the caption (L" " at 0x7c1624).
 class WWMessageBox {
@@ -92,8 +92,8 @@ public:
 };
 
 // Session members (see NullDlg.CPP for the convention of separate globals).
-extern DynamicVectorClass<char *> SessionInitStrings;           // 0xa27e80 (Session + 0x28b8)
-extern DynamicVectorClass<wchar_t *> SessionCallWaitStrings;    // 0xa27e98 (Session + 0x28d0)
+class SessionClass { public: char Unknown_0000[0x28b8]; DynamicVectorClass<char *> InitStrings; // level-2 1.001 (link7): the Session object; members, not separate globals
+DynamicVectorClass<wchar_t *> CallWaitStrings; }; extern SessionClass Session;
 
 #define IDD_SERIAL_SETTINGS     0xED
 #define IDC_OPTION_3EA          0x3EA
@@ -399,7 +399,7 @@ bool SerialSettingsDialogClass::Read_Settings()
     item = GetDlgItem(Dialog, IDC_INIT_STRINGS);
     if (item) {
         int index = SendMessageA(item, LB_GETCURSEL, 0, 0);
-        if (index != LB_ERR && SessionInitStrings.ActiveCount) {
+        if (index != LB_ERR && Session.InitStrings.ActiveCount) {
             Settings.InitStringIndex = index;
         } else {
             Settings.InitStringIndex = -1;
@@ -484,10 +484,10 @@ void SerialSettingsDialogClass::Init(SerialSettingsType * settings)
     Build_Call_Wait_List();
     Update_Dial_Method();
 
-    if (!SessionInitStrings.ActiveCount) {
+    if (!Session.InitStrings.ActiveCount) {
         char * temp = new char[8];
         strcpy(temp, "ATZ");
-        SessionInitStrings.Add(temp);
+        Session.InitStrings.Add(temp);
         Settings.InitStringIndex = 0;
     }
     Build_Init_String_List();
@@ -634,7 +634,7 @@ void SerialSettingsDialogClass::Build_Call_Wait_List()
     if (item) {
         SendMessageA(item, CB_RESETCONTENT, 0, 0);
         for (int i = 0; i < 4; i++) {
-            wchar_t const * name = SessionCallWaitStrings[i];
+            wchar_t const * name = Session.CallWaitStrings[i];
             int index = SendMessageA(item, CB_ADDSTRING_WIDE, 0, (LPARAM)name);
             SendMessageA(item, CB_SETITEMDATA, index, i);
         }
@@ -648,8 +648,8 @@ void SerialSettingsDialogClass::Build_Init_String_List()
     HWND item = GetDlgItem(Dialog, IDC_INIT_STRINGS);
     if (item) {
         SendMessageA(item, LB_RESETCONTENT, 0, 0);
-        for (int i = 0; i < SessionInitStrings.ActiveCount; i++) {
-            SendMessageA(item, LB_ADDSTRING_NARROW, 0, (LPARAM)SessionInitStrings[i]);
+        for (int i = 0; i < Session.InitStrings.ActiveCount; i++) {
+            SendMessageA(item, LB_ADDSTRING_NARROW, 0, (LPARAM)Session.InitStrings[i]);
         }
 
         if (SendMessageA(item, LB_GETCOUNT, 0, 0) && Settings.InitStringIndex >= -1) {
@@ -691,7 +691,7 @@ void SerialSettingsDialogClass::Show_Custom_Edit(int id)
             text++;
             strtrim(text);
         } else {
-            text = EmptyString;
+            text = NullString;
         }
         SendMessageA(item, WM_SET_TEXT_NARROW, 0, (LPARAM)text);
         SetFocus(item);
@@ -803,7 +803,7 @@ void SerialSettingsDialogClass::Add_Init_String()
     HWND list = GetDlgItem(Dialog, IDC_INIT_STRINGS);
     if (edit && list) {
         SendMessageA(edit, WM_GET_TEXT_NARROW, sizeof(Buffer), (LPARAM)Buffer);
-        SendMessageA(edit, WM_SET_TEXT_NARROW, 0, (LPARAM)EmptyString);
+        SendMessageA(edit, WM_SET_TEXT_NARROW, 0, (LPARAM)NullString);
         strtrim(Buffer);
         if (strlen(Buffer)) {
             _strupr(Buffer);
@@ -815,7 +815,7 @@ void SerialSettingsDialogClass::Add_Init_String()
                 if (index == LB_ERR) {
                     return;
                 }
-                SessionInitStrings.Add(temp);
+                Session.InitStrings.Add(temp);
             }
             SendMessageA(list, LB_SETCURSEL, index, 0);
             SendMessageA(list, LB_SETTOPINDEX, index, 0);
@@ -832,7 +832,7 @@ void SerialSettingsDialogClass::Remove_Init_String()
             int index = SendMessageA(list, LB_GETCURSEL, 0, 0);
             if (index != LB_ERR) {
                 SendMessageA(list, LB_DELETESTRING, index, 0);
-                SessionInitStrings.Delete(index);
+                Session.InitStrings.Delete(index);
                 if (index >= SendMessageA(list, LB_GETCOUNT, 0, 0)) {
                     index--;
                 }

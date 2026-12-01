@@ -652,7 +652,7 @@ public:
     virtual int Cost_Of() const;                // slot 43 (+0xac)
 
     char Unknown004[0x55C - 0x004];
-    int TechLevel;                              // +0x55c
+    int BuildLevel;                              // +0x55c
     char Unknown560[0x5E8 - 0x560];
     unsigned int Ownable;                       // +0x5e8, bit per country
     char Unknown5EC[0x5F1 - 0x5EC];
@@ -664,7 +664,7 @@ class InfantryTypeClass : public TechnoTypeClass {
 };
 extern DynamicVectorClass<UnitTypeClass *> UnitTypes;          // 0xa1e078
 extern DynamicVectorClass<InfantryTypeClass *> InfantryTypes;  // 0xa27fa0
-extern int TechLevel;                           // 0x7c3978 (as in ModemHst.cpp)
+extern int BuildLevel;                           // 0x7c3978 (as in ModemHst.cpp)
 
 class RulesClass {
 public:
@@ -694,7 +694,7 @@ public:
     char Unknown0000[0x34];
     HouseTypeClass * Class;                     // +0x34
     char Unknown0038[0x11C - 0x38];
-    int TechLevel;                              // +0x11c (name provisional)
+    int BuildLevel;                              // +0x11c (name provisional)
     char Unknown0120[0x53BC - 0x120];
     CoordStruct StartCoord;                     // +0x53bc (as in MPCoop.cpp)
     char Unknown53C8[0x54A0 - 0x53C8];
@@ -1179,7 +1179,7 @@ bool MultiplayerGameMode::Create_Starting_Forces()
         int count = 0;
         for (int unit = 0; unit < UnitTypes.Count(); unit++) {
             UnitTypeClass * type = UnitTypes[unit];
-            if (type->AllowedToStartInMultiplayer && (owners & type->Ownable) && type->TechLevel <= TechLevel) {
+            if (type->AllowedToStartInMultiplayer && (owners & type->Ownable) && type->BuildLevel <= BuildLevel) {
                 bool found = false;
                 for (int base = 0; base < Rule->BaseUnit.Count(); base++) {
                     if (Rule->BaseUnit[base] == type) {
@@ -1195,7 +1195,7 @@ bool MultiplayerGameMode::Create_Starting_Forces()
         }
         for (int infantry = 0; infantry < InfantryTypes.Count(); infantry++) {
             InfantryTypeClass * type = InfantryTypes[infantry];
-            if (type->AllowedToStartInMultiplayer && (owners & type->Ownable) && type->TechLevel <= TechLevel) {
+            if (type->AllowedToStartInMultiplayer && (owners & type->Ownable) && type->BuildLevel <= BuildLevel) {
                 count++;
                 total += type->Cost_Of();
             }
@@ -1286,7 +1286,7 @@ bool MultiplayerGameMode::Create_Units(HouseClass * house, int & budget)
 
         for (int unit = 0; unit < UnitTypes.Count(); unit++) {
             UnitTypeClass * type = UnitTypes[unit];
-            if (type->AllowedToStartInMultiplayer && (type->Ownable & owner) && type->TechLevel <= house->TechLevel) {
+            if (type->AllowedToStartInMultiplayer && (type->Ownable & owner) && type->BuildLevel <= house->BuildLevel) {
                 if (!Is_Base_Unit(type)) {
                     units.Add(type);
                 }
@@ -1294,7 +1294,7 @@ bool MultiplayerGameMode::Create_Units(HouseClass * house, int & budget)
         }
         for (int inf = 0; inf < InfantryTypes.Count(); inf++) {
             InfantryTypeClass * type = InfantryTypes[inf];
-            if (type->AllowedToStartInMultiplayer && (type->Ownable & owner) && type->TechLevel <= house->TechLevel) {
+            if (type->AllowedToStartInMultiplayer && (type->Ownable & owner) && type->BuildLevel <= house->BuildLevel) {
                 infantry.Add(type);
             }
         }

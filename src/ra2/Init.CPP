@@ -441,7 +441,7 @@ public:
 extern Tactical * TacticalMap;             // 0x821cac
 
 extern DynamicVectorClass<ObjectClass *> CurrentObject;    // 0xa288a0 (name provisional)
-extern CellStruct RadarEventCell;               // 0xa9e2e0, last radar event (name provisional)
+extern CellStruct LastRadarEventCell;               // 0xa9e2e0, last radar event (name provisional)
 extern bool ExtraSyncInfo;                      // 0xa9de44 (name provisional)
 extern bool CursorCheat;                        // 0xa292fc (name provisional)
 void Unselect_All();                            // 0x482960 (Conquer.CPP)
@@ -1129,7 +1129,7 @@ public:
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_RADAR_EVENT_DESC", NULL, __FILE__, __LINE__); }
     virtual void Execute(int) const
     {
-        CellStruct cell = RadarEventCell;
+        CellStruct cell = LastRadarEventCell;
         if (cell.X || cell.Y) {
             CoordStruct coord(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
             int height = (Map[coord].Level * 256) / 2;

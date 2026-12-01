@@ -130,14 +130,14 @@ extern IPXManagerClass Ipx;                     // 0xa285c8
 class SessionClass {
 public:
     int Type;                               // +0x00: 3 = LAN?, 4 = internet game, 5 = skirmish (provisional)
-};
+char Unknown_0004[0xa6]; wchar_t ScenarioName[64]; char Unknown_012A[0x2274]; GlobalPacketType GPacket; char Unknown_239E[0x1ca - sizeof(GlobalPacketType)]; int GPacketLength; IPXAddressClass GAddress; unsigned short GProductID; char Unknown_2578[0x268]; DynamicVectorClass<NodeNameType *> Players; }; // level-2 1.001 (link7): members, not separate globals
 extern SessionClass Session;                // 0xa255c8
-extern wchar_t SessionScenarioName[];       // 0xa25672 (Session + 0xaa, meaning provisional)
-extern GlobalPacketType SessionGPacket;     // 0xa27966 (Session + 0x239e)
-extern int SessionGPacketLength;            // 0xa27b30 (Session + 0x2568)
-extern IPXAddressClass SessionGAddress;     // 0xa27b34 (Session + 0x256c)
-extern unsigned short SessionGProductID;    // 0xa27b3e (Session + 0x2576)
-extern DynamicVectorClass<NodeNameType *> SessionPlayers;  // 0xa27da8 (Session + 0x27e0)
+// SessionScenarioName is Session.ScenarioName (member, see SessionClass above) 0xa25672 (Session + 0xaa, meaning provisional)
+// SessionGPacket is Session.GPacket (member, see SessionClass above) 0xa27966 (Session + 0x239e)
+// SessionGPacketLength is Session.GPacketLength (member, see SessionClass above) 0xa27b30 (Session + 0x2568)
+// SessionGAddress is Session.GAddress (member, see SessionClass above) 0xa27b34 (Session + 0x256c)
+// SessionGProductID is Session.GProductID (member, see SessionClass above) 0xa27b3e (Session + 0x2576)
+// SessionPlayers is Session.Players (member, see SessionClass above) 0xa27da8 (Session + 0x27e0)
 
 char * Wide_To_Narrow(wchar_t const * string);   // 0x6eedc0, rotating 8 x 1024-byte buffers
 void Windows_Message_Handler();                           // 0x5b29f0 (provisional)
@@ -410,9 +410,9 @@ static inline void Send_Campaign_Packet(int command)
     GlobalPacketType packet;
     memset(&packet, 0, sizeof(packet));
     packet.Command = command;
-    strcpy(packet.Name, Wide_To_Narrow(SessionPlayers[0]->Name));
-    for (int index = 1; index < SessionPlayers.ActiveCount; index++) {
-        Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &SessionPlayers[index]->Address);
+    strcpy(packet.Name, Wide_To_Narrow(Session.Players[0]->Name));
+    for (int index = 1; index < Session.Players.ActiveCount; index++) {
+        Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[index]->Address);
         Ipx.Service();
     }
 }
@@ -434,7 +434,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
 
             item = GetDlgItem(dialog, IDC_CAMPAIGN_SCENARIO);
 
-            SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)SessionScenarioName);
+            SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)Session.ScenarioName);
 #line 281 "C:\\RA2\\CampScor.cpp"
             swprintf(buffer, L"%s: ", StringTable::LoadString("GUI:Difficulty", NULL, __FILE__, __LINE__));
             if (CampaignDifficulty == 0) {
@@ -492,10 +492,10 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
                 item = GetDlgItem(dialog, id);
                 SendMessageA(item, WM_SET_COLOR, 0, color);
 
-                int count = SessionPlayers.ActiveCount;
+                int count = Session.Players.ActiveCount;
                 bool waiting = false;
                 for (int player = 0; player < count; player++) {
-                    if (wcscmp(SessionPlayers[player]->Name, CampaignSortedScores[index]->Name) == 0) {
+                    if (wcscmp(Session.Players[player]->Name, CampaignSortedScores[index]->Name) == 0) {
                         waiting = true;
                         break;
                     }
@@ -542,7 +542,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
                         }
                         for (int index = 0; index < ScoreData.PlayerCount; index++) {
                             int id = CampaignControls[index][5];
-                            if (wcscmp(SessionPlayers[0]->Name, CampaignSortedScores[index]->Name) == 0) {
+                            if (wcscmp(Session.Players[0]->Name, CampaignSortedScores[index]->Name) == 0) {
 #line 411 "C:\\RA2\\CampScor.cpp"
                                 wchar_t const * text = StringTable::LoadString("TXT_READY", NULL, __FILE__, __LINE__);
                                 item = GetDlgItem(dialog, id);
@@ -565,7 +565,7 @@ BOOL CALLBACK CampaignScoreClass::Dialog_Proc(HWND dialog, UINT message, WPARAM 
                         }
                         for (int index = 0; index < ScoreData.PlayerCount; index++) {
                             int id = CampaignControls[index][5];
-                            if (wcscmp(SessionPlayers[0]->Name, CampaignSortedScores[index]->Name) == 0) {
+                            if (wcscmp(Session.Players[0]->Name, CampaignSortedScores[index]->Name) == 0) {
 #line 430 "C:\\RA2\\CampScor.cpp"
                                 wchar_t const * text = StringTable::LoadString("TXT_WAITING", NULL, __FILE__, __LINE__);
                                 item = GetDlgItem(dialog, id);
@@ -639,7 +639,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
             if (result == 1) {
                 int index;
                 for (index = 0; index < ScoreData.PlayerCount; index++) {
-                    if (wcscmp(SessionPlayers[0]->Name, CampaignSortedScores[index]->Name) == 0) break;
+                    if (wcscmp(Session.Players[0]->Name, CampaignSortedScores[index]->Name) == 0) break;
                 }
                 if (CampaignIsReady) {
                     Set_Flag(index, true);
@@ -659,12 +659,12 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
             }
 
             Ipx.Service();
-            if (Ipx.Get_Global_Message(&SessionGPacket, &SessionGPacketLength, &SessionGAddress, &SessionGProductID)
-                && SessionGProductID == CAMPAIGN_PRODUCT_ID && !Process_Global_Packet(&SessionGPacket, &SessionGAddress)) {
+            if (Ipx.Get_Global_Message(&Session.GPacket, &Session.GPacketLength, &Session.GAddress, &Session.GProductID)
+                && Session.GProductID == CAMPAIGN_PRODUCT_ID && !Process_Global_Packet(&Session.GPacket, &Session.GAddress)) {
 
-                if (SessionGPacket.Command == PACKET_CAMPAIGN_READY) {
+                if (Session.GPacket.Command == PACKET_CAMPAIGN_READY) {
                     for (int index = 0; index < ScoreData.PlayerCount; index++) {
-                        if (strcmp(SessionGPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
+                        if (strcmp(Session.GPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
                             int id = CampaignControls[index][5];
 #line 574 "C:\\RA2\\CampScor.cpp"
                             Set_Text(dialog, id, StringTable::LoadString("TXT_READY", NULL, __FILE__, __LINE__));
@@ -677,9 +677,9 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                         Send_Campaign_Packet(PACKET_CAMPAIGN_CONTINUE);
                         break;
                     }
-                } else if (SessionGPacket.Command == PACKET_CAMPAIGN_ABORT) {
+                } else if (Session.GPacket.Command == PACKET_CAMPAIGN_ABORT) {
                     for (int index = 0; index < ScoreData.PlayerCount; index++) {
-                        if (strcmp(SessionGPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
+                        if (strcmp(Session.GPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
                             int id = CampaignControls[index][5];
 #line 594 "C:\\RA2\\CampScor.cpp"
                             Set_Text(dialog, id, StringTable::LoadString("TXT_ABORTED", NULL, __FILE__, __LINE__));
@@ -687,18 +687,18 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                             break;
                         }
                     }
-                    for (int player = 0; player < SessionPlayers.ActiveCount; player++) {
-                        if (strcmp(SessionGPacket.Name, Wide_To_Narrow(SessionPlayers[player]->Name)) == 0) {
-                            delete SessionPlayers[player];
-                            SessionPlayers.Delete(SessionPlayers[player]);
+                    for (int player = 0; player < Session.Players.ActiveCount; player++) {
+                        if (strcmp(Session.GPacket.Name, Wide_To_Narrow(Session.Players[player]->Name)) == 0) {
+                            delete Session.Players[player];
+                            Session.Players.Delete(Session.Players[player]);
                             break;
                         }
                     }
                     EnableWindow(GetDlgItem(dialog, IDC_CAMPAIGN_OK), FALSE);
                     EnableWindow(GetDlgItem(dialog, IDC_CAMPAIGN_CANCEL), TRUE);
-                } else if (SessionGPacket.Command == PACKET_CAMPAIGN_WAITING) {
+                } else if (Session.GPacket.Command == PACKET_CAMPAIGN_WAITING) {
                     for (int index = 0; index < ScoreData.PlayerCount; index++) {
-                        if (strcmp(SessionGPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
+                        if (strcmp(Session.GPacket.Name, Wide_To_Narrow(CampaignSortedScores[index]->Name)) == 0) {
                             int id = CampaignControls[index][5];
 #line 617 "C:\\RA2\\CampScor.cpp"
                             Set_Text(dialog, id, StringTable::LoadString("TXT_WAITING", NULL, __FILE__, __LINE__));
@@ -706,7 +706,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> record
                             break;
                         }
                     }
-                } else if (SessionGPacket.Command == PACKET_CAMPAIGN_CONTINUE) {
+                } else if (Session.GPacket.Command == PACKET_CAMPAIGN_CONTINUE) {
                     CampaignContinue = true;
                     break;
                 } else {

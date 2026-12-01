@@ -182,7 +182,7 @@ extern MouseClass Map;                  // 0x81a820
 
 extern bool ScenarioActive;                // 0xa28944, saved/cleared/restored here; meaning unknown
 extern bool IgnoreInput;                // 0xa28984, set while the briefing is shown; meaning unknown
-extern char EmptyString[];              // 0x8248a4 (BSS), shared default string
+extern char NullString[];              // 0x8248a4 (BSS), shared default string
 
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 namespace OwnerDraw { HWND Begin_Dialog(int resource_id, DLGPROC proc, LPARAM param); }            // 0x5f72d0
@@ -222,7 +222,7 @@ void Restate_Mission(ScenarioClass * scenario)
         char const * section = scenario->ScenarioName;
         if (ini.Is_Present(section, BriefingEntryName)) {
             char buffer[256];
-            ini.Get_String(section, BriefingEntryName, EmptyString, buffer, sizeof(buffer));
+            ini.Get_String(section, BriefingEntryName, NullString, buffer, sizeof(buffer));
 #line 135 "C:\\RA2\\Restate.cpp"
             BriefingText = StringTable::LoadString(buffer, NULL, __FILE__, __LINE__);
         } else {

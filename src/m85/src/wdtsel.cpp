@@ -411,7 +411,7 @@ bool Selection::Select_Territory(rc_ptr<Territory> const & territory) // RA2: co
 
 	MousedTerritory->Set_Highlight(true, this); // RA2: the conflict and the territory are counted pointers
 
-	if (TourCampaign->Properties->Get_Current_Tick() == StartTick) { // RA2: as above
+	if (TourCampaign->Properties->Last_Stage() == StartTick) { // RA2: as above
 		CONFLICT_ITER it(TourCampaign->Conflicts, 0); // RA2: as above
 		while (it) { // RA2: as above
 			rc_ptr<Conflict> const & conflict = *it; // RA2: as above
@@ -540,7 +540,7 @@ void Selection::Do_Target_Selection(int faction) // RA2: replays the days since 
 {
 	Set_Text(NULL, 0); // RA2: RA2 string table text (label, source path and line as the executable passes them)
 
-	int tick = TourCampaign->Properties->Get_Current_Tick(); // RA2: as above
+	int tick = TourCampaign->Properties->Last_Stage(); // RA2: as above
 	bool won = true; // RA2: as above
 	int last_day = TourCampaign->Get_Last_Day(faction); // RA2: as above
 	if (tick - last_day > 8) { // RA2: as above
@@ -644,7 +644,7 @@ bool Selection::Present_Ticks(int tick_from, int tick_to) // RA2: shows each day
 void Selection::Presentation(int faction) // RA2: the voice-over for the campaign so far, then the days in review
 {
 	Set_Text(L"", 0); // RA2: RA2 string table text (label, source path and line as the executable passes them)
-	int tick = TourCampaign->Properties->Get_Current_Tick(); // RA2: as above
+	int tick = TourCampaign->Properties->Last_Stage(); // RA2: as above
 	int last_day = TourCampaign->Get_Last_Day(faction); // RA2: as above
 	if (tick - last_day > 8) { // RA2: as above
 		last_day = tick - 8; // RA2: as above
