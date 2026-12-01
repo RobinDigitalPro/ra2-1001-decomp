@@ -352,23 +352,23 @@ void MultiplayerGameMode::PopulateTeamDropdownForPlayer(HWND hwnd, int index) //
 /// <summary>
 /// The team with a team number; the teams are made first when there are fewer than three.
 /// </summary>
-MultiplayerTeam * MultiplayerGameMode::GetTeam(int index) // RA2: 0x005B76B0
-{
-	if (MPTeams.Count() < 3) { // RA2: as above
-		for (int i = 0; i < MPTeams.Count(); i++) { // RA2: as above
-			delete MPTeams[i]; // RA2: as above
-		}
-		MPTeams.Clear(); // RA2: as above
-		CreateMPTeams(&MPTeams); // RA2: as above
-	}
-	for (int i = 0; i < MPTeams.Count(); i++) { // RA2: as above
-		MultiplayerTeam * team = MPTeams[i]; // RA2: as above
-		if (team != NULL && team->Index == index) { // RA2: as above
-			return(team); // RA2: as above
-		}
-	}
-	return(NULL); // RA2: as above
-}
+// level-2 1.001: twin of 0x1b4150 (claimed in src/ra2/Multiplayer.cpp as GetTeam; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Makes the teams of the mode: the observers, then one for each team number up to the
@@ -407,17 +407,17 @@ bool MultiplayerGameMode::IsCountryAllowed(int country) // RA2: 0x005B7830, slot
 /// <summary>
 /// The mode's INI file: made at the first call, and read when the file is there.
 /// </summary>
-CCINIClass * MultiplayerGameMode::GetINI(void) // RA2: 0x005B7840
-{
-	if (INI == NULL) { // RA2: as above
-		INI = new CCINIClass; // RA2: as above
-		CCFileClass file(INIFilename); // RA2: as above
-		if (file.Is_Available(false)) { // RA2: as above
-			INI->Load(file, false, false); // RA2: as above
-		}
-	}
-	return(INI); // RA2: as above
-}
+// level-2 1.001: twin of 0x1b42e0 (claimed in src/ra2/Multiplayer.cpp as GetINI; twins1)
+
+
+
+
+
+
+
+
+
+
 
 static bool ObserverCellTaken; // RA2: 0x00A71A3C, set when an observer was given a cell; AssignStartingPositionsToHouse lets the next house share it once
 static bool ObserverCellShared; // RA2: 0x00A71A3D, set when the next house was given the observer's cell

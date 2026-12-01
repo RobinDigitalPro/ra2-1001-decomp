@@ -42,7 +42,7 @@ class IonStormClass
 		static void Set_Lighting(int red, int green, int blue, bool ion_light); // RA2: 0x00520B00; tints every tile drawer and color scheme (thousandths, -1 for the scenario's own light)
 		static void Ion_Storm_Active_Message(void); // RA2: 0x00520BF0; tells the local player (Msg:LightningStormActive) that a storm is already running
 
-	private:
+	public: // level-2 1.001: the storm statics are defined (public) in src/ra2/Ion.cpp (one storm state; twins1)
 		friend struct NukeFlash;
 
 		static bool IsActive; // RA2: 0x00A51934
@@ -55,7 +55,7 @@ class IonStormClass
 		static int NukeFlashStart; // RA2: 0x007DDB18
 		static int NukeFlashDelay; // RA2: 0x007DDB1C
 		static Cell Coords; // RA2: 0x00A51878; the cell the storm is aimed at
-		static DynamicVectorClass<AnimClass *> CloudsManifesting; // RA2: 0x00A51880; clouds that have yet to strike
-		static DynamicVectorClass<AnimClass *> CloudsPresent; // RA2: 0x00A518C8
-		static DynamicVectorClass<AnimClass *> BoltsPresent; // RA2: 0x00A51908
+		static DynamicVectorClass<AnimClass const *> CloudsManifesting; // RA2: 0x00A51880; clouds that have yet to strike
+		static DynamicVectorClass<AnimClass const *> CloudsPresent; // RA2: 0x00A518C8
+		static DynamicVectorClass<AnimClass const *> BoltsPresent; // RA2: 0x00A51908
 };

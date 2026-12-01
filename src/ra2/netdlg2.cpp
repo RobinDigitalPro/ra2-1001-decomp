@@ -633,10 +633,10 @@ void Enable_Host_Controls(HWND dialog, bool flag);  // 0x5c5930
 extern int SelectedGame;                        // 0xa59a10 (this file's .bss, name provisional)
 
 void Net2DisplayUsersFull(bool flag);             // 0x5b6fb0, defined below
-void Update_Game_List();                        // 0x5b7960, defined below
+void Net2DisplayGameList();                        // 0x5b7960, defined below
 void Send_Chat_Message(HWND dialog, int color, int id);   // 0x5ba060, defined below
 void Get_Join_Responses();                             // 0x5bb510, defined below
-int Player_Accept_State(char const * name);     // 0x5b7e20, defined below
+int Net2GetAccept(char const * name);     // 0x5b7e20, defined below
 void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init);   // 0x5bae80, defined below
 
 // ---- end of local declarations ----
@@ -706,7 +706,7 @@ void Shutdown_Network_5B76A0()   // provisional name; Shutdown_Network is 0x5b67
 }
 
 // 0x5b76d0
-void Check_Timeouts()
+void Net2ServiceGameList()
 {
     for (int i = 1; i < Session.Games.ActiveCount; i++) {
         if (wcscmp(Session.Games[i]->Name, Session.GameName) != 0) {
@@ -714,7 +714,7 @@ void Check_Timeouts()
                 DebugString("Game '%ls' has timed out\n", Session.Games[i]->Name);
                 delete Session.Games[i];
                 Session.Games.Delete(Session.Games[i]);
-                Update_Game_List();
+                Net2DisplayGameList();
                 if (i <= SelectedGame) {
                     Net2DisplayUsersFull(false);
                     Send_Join_Queries(0, 1, 0, 0);
@@ -744,7 +744,7 @@ void Check_Timeouts()
 }
 
 // 0x5b7960
-void Update_Game_List()
+void Net2DisplayGameList()
 {
     wchar_t buffer[80];
 
@@ -820,7 +820,7 @@ void Build_Options_String(char * buffer)
 }
 
 // 0x5b7d80
-void Set_Player_Accept(char const * name, int state)
+void Net2SetAccept(char const * name, int state)
 {
     if (name == NULL) {
         name = Session.Handle;
@@ -848,7 +848,7 @@ void Set_Player_Accept(char const * name, int state)
 }
 
 // 0x5b7e20
-int Player_Accept_State(char const * name)
+int Net2GetAccept(char const * name)
 {
     if (name == NULL) {
         name = Session.Handle;
@@ -905,7 +905,7 @@ int Set_Player_Side_Color(char const * name, int side, int color)
 }
 
 // 0x5b7f70
-bool Get_Serial_Number(char * buffer)
+bool Decrypt_Serial(char * buffer)
 {
     HKEY key;
     DWORD size;
@@ -1166,7 +1166,7 @@ LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND dialog, UINT message, WPARAM
             Session.Games.Add(game);
 
             Send_Join_Queries(1, 0, 1, 1);
-            Update_Game_List();
+            Net2DisplayGameList();
             Net2DisplayUsersFull(false);
             Dialog_On_WM_PAINT(dialog);
             SetFocus(GetDlgItem(dialog, 0x540));
@@ -1408,7 +1408,7 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
             Show_Scenario_Name(dialog);
             Load_Random_Map_Preview(dialog);
             Options_Dialog_Proc(dialog, message, wparam, lparam);
-            Update_Game_List();
+            Net2DisplayGameList();
             return FALSE;
 
         case WM_HSCROLL:
@@ -1539,7 +1539,7 @@ BOOL CALLBACK Options_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
 }
 
 // 0x5bad70
-void Leave_Game(int game)
+void Unjoin_Game(int game)
 {
     GlobalPacketType packet;
 
@@ -1733,9 +1733,9 @@ LRESULT CALLBACK MPlayer_Guest_Dialog_Proc(HWND dialog, UINT message, WPARAM wpa
             Select_Player_Color(dialog, Session.Field27F8);
             EnableWindow(GetDlgItem(dialog, 0x59f), FALSE);
             Flag_A5A8BE = false;
-            Set_Player_Accept(NULL, 0);
+            Net2SetAccept(NULL, 0);
             Net2DisplayUsersFull(false);
-            Update_Game_List();
+            Net2DisplayGameList();
             Fill_Options_Dialog(dialog, 1);
             Set_Scenario_Info_From_Index(-1);
             Session.Field884 = 8;
@@ -1842,7 +1842,7 @@ void Host_Update_Start_Button()
 {
     HWND dialog = WS_Top_Window();
     HWND item = GetDlgItem(dialog, 0x59f);
-    if (Player_Accept_State(NULL) != 1) {
+    if (Net2GetAccept(NULL) != 1) {
         SendMessageA(item, 0x4dc, 0, 1);
 #line 4655
         Lobby_Add_Message(-1, StringTable::LoadString("GUI:HostGameStartJoiner", NULL, __FILE__, __LINE__));

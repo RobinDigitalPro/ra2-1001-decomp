@@ -172,12 +172,9 @@ int Global_A567F0; // level-2 1.001: retail 0xa567f0 (.data), referenced 1
 int LastNetFrameTimer; // level-2 1.001: retail 0xa567f4 (.data), referenced 1
 bool ScenarioSaveNameSet; // level-2 1.001: retail 0xa567f8 (.data), referenced 4
 int ChatTarget; // level-2 1.001: retail 0xa56804 (.data), referenced 1
-int DebugTextColor; // level-2 1.001: retail 0xa58a00 (.data), referenced 1
 AudioStreamer * DebugStreams[5]; // level-2 1.001: retail 0xa58a04 (.data), referenced 1
-int DebugBackColor; // level-2 1.001: retail 0xa58a18 (.data), referenced 1
 DebugPage * DebugPages[8]; // level-2 1.001: retail 0xa58a58 (.data), referenced 1
 AudioController DebugAudioControllerObject; // level-2 1.001: retail 0xa58a88 (.data), referenced 1
-tagTEXTMETRICA DebugTextMetric; // level-2 1.001: retail 0xa58ab8 (.data), referenced 1
 int DebugToggle; // level-2 1.001: retail 0xa58b04 (.data), referenced 1
 int DebugEventCursor; // level-2 1.001: retail 0xa58b08 (.data), referenced 1
 AudioController * DebugAudioController; // level-2 1.001: retail 0xa58b0c (.data), referenced 1
@@ -187,10 +184,6 @@ HINSTANCE__ * DebugInstance; // level-2 1.001: retail 0xa58b18 (.data), referenc
 HWND__ * DebugParentWindow; // level-2 1.001: retail 0xa58b1c (.data), referenced 1
 bool DebugEnabled; // level-2 1.001: retail 0xa58b20 (.data), referenced 1
 bool DebugShowPending; // level-2 1.001: retail 0xa58b21 (.data), referenced 1
-bool DebugVisible; // level-2 1.001: retail 0xa58b22 (.data), referenced 1
-DebugPage * CurrentDebugPage; // level-2 1.001: retail 0xa58b24 (.data), referenced 1
-HWND__ * DebugWindow; // level-2 1.001: retail 0xa58b28 (.data), referenced 1
-void * DebugFont; // level-2 1.001: retail 0xa58b2c (.data), referenced 1
 bool MovieAudioSuspended; // level-2 1.001: retail 0xa58c34 (.data), referenced 1
 VQHandle * CurrentVQ; // level-2 1.001: retail 0xa58cc4 (.data), referenced 1
 char NetPassword[644]; // level-2 1.001: retail 0xa5974c (.data), referenced 1

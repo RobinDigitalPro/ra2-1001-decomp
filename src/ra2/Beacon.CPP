@@ -334,20 +334,20 @@ class BeaconManagerClass {
 public:
     BeaconManagerClass();
     ~BeaconManagerClass();
-    void Clear();
-    void Init();
+    void Clear_Slots();
+    void Load_Art();
     void Draw(Surface * surface, RectangleStruct window);
     void Place(int owner, CoordStruct coord, int slot);
-    bool Has_Free_Slot(int owner);
+    bool CanPlaceBeacon(int owner);
     Point2D Func_42E6E0();
-    bool Select_Near(CoordStruct coord);
+    bool Select_Beacon(CoordStruct coord);
     void Unselect_All();
-    BeaconClass * Find_Near(CoordStruct coord);
-    BeaconClass * Find_Selected(int owner);
+    BeaconClass * FindBeaconAt(CoordStruct coord);
+    BeaconClass * FindSelected(int owner);
     void Delete(int owner, int slot);
     void Set_Text(wchar_t const * text, int owner, int slot, bool send);
     void Draw_Radar(Surface * surface, RectangleStruct window);
-    bool Is_Blinking();
+    bool Is_Flashing();
 
     BeaconClass * Beacons[8][3];                // +0x00
     int Count;                                  // +0x60
@@ -498,10 +498,10 @@ BeaconManagerClass::BeaconManagerClass()
 
 BeaconManagerClass::~BeaconManagerClass()
 {
-    Clear();
+    Clear_Slots();
 }
 
-void BeaconManagerClass::Clear()
+void BeaconManagerClass::Clear_Slots()
 {
     if (Count) {
         for (int house = 0; house < 8; house++) {
@@ -516,7 +516,7 @@ void BeaconManagerClass::Clear()
     }
 }
 
-void BeaconManagerClass::Init()
+void BeaconManagerClass::Load_Art()
 {
     RawFileClass file("PBEACON.SHP");
     BeaconShape = (ShapeFileStruct *)Load_Alloc_Data(file);
@@ -562,7 +562,7 @@ void BeaconManagerClass::Draw(Surface * surface, RectangleStruct window)
 
 void BeaconManagerClass::Place(int owner, CoordStruct coord, int slot)
 {
-    if (!Has_Free_Slot(owner) && slot == -1) {
+    if (!CanPlaceBeacon(owner) && slot == -1) {
         return;
     }
     bool full = false;
@@ -620,7 +620,7 @@ void BeaconManagerClass::Place(int owner, CoordStruct coord, int slot)
     }
 }
 
-bool BeaconManagerClass::Has_Free_Slot(int owner)
+bool BeaconManagerClass::CanPlaceBeacon(int owner)
 {
     for (int index = 0; index < 3; index++) {
         if (Beacons[owner][index] == NULL) {
@@ -635,9 +635,9 @@ Point2D BeaconManagerClass::Func_42E6E0()
     return Point2D(0, 0);
 }
 
-bool BeaconManagerClass::Select_Near(CoordStruct coord)
+bool BeaconManagerClass::Select_Beacon(CoordStruct coord)
 {
-    BeaconClass * beacon = Find_Near(coord);
+    BeaconClass * beacon = FindBeaconAt(coord);
     if (beacon != NULL) {
         ::Unselect_All();
         beacon->IsSelected = true;
@@ -659,7 +659,7 @@ void BeaconManagerClass::Unselect_All()
     }
 }
 
-BeaconClass * BeaconManagerClass::Find_Near(CoordStruct coord)
+BeaconClass * BeaconManagerClass::FindBeaconAt(CoordStruct coord)
 {
     if (Count) {
         for (int house = 0; house < 8; house++) {
@@ -675,7 +675,7 @@ BeaconClass * BeaconManagerClass::Find_Near(CoordStruct coord)
     return NULL;
 }
 
-BeaconClass * BeaconManagerClass::Find_Selected(int owner)
+BeaconClass * BeaconManagerClass::FindSelected(int owner)
 {
     if (Count) {
         for (int house = 0; house < 8; house++) {
@@ -702,7 +702,7 @@ void BeaconManagerClass::Delete(int owner, int slot)
         BeaconClass * beacon;
         local = owner == -1 && slot == -1;
         if (local) {
-            beacon = Find_Selected(-1);
+            beacon = FindSelected(-1);
         } else {
             beacon = Beacons[owner][slot];
         }
@@ -745,7 +745,7 @@ void BeaconManagerClass::Set_Text(wchar_t const * text, int owner, int slot, boo
     BeaconClass * beacon;
     local = owner == -1 && slot == -1;
     if (local) {
-        beacon = Find_Selected(-1);
+        beacon = FindSelected(-1);
     } else {
         beacon = Beacons[owner][slot];
     }
@@ -796,7 +796,7 @@ void BeaconManagerClass::Draw_Radar(Surface * surface, RectangleStruct window)
     }
 }
 
-bool BeaconManagerClass::Is_Blinking()
+bool BeaconManagerClass::Is_Flashing()
 {
     if (Count) {
         bool found = false;

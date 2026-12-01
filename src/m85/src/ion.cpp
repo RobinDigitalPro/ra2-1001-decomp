@@ -84,19 +84,19 @@ struct NukeFlash { // RA2: as above
 	static bool IsFadingOut(void); // RA2: 0x0051FC70
 };
 
-bool IonStormClass::IsActive = false; // RA2: 0x00A51934
-int IonStormClass::Deferment = 0; // RA2: 0x00A51938
-int IonStormClass::NukeFlashState = 0; // RA2: 0x00A5193C
-HouseClass * IonStormClass::Owner = NULL; // RA2: 0x00A51940
-bool IonStormClass::IsEnding = false; // RA2: 0x00A51944
-int IonStormClass::StartFrame = -1; // RA2: 0x007DDB10
-int IonStormClass::Duration = -1; // RA2: 0x007DDB14
-int IonStormClass::NukeFlashStart = -1; // RA2: 0x007DDB18
-int IonStormClass::NukeFlashDelay = -1; // RA2: 0x007DDB1C
-Cell IonStormClass::Coords; // RA2: 0x00A51878
-DynamicVectorClass<AnimClass *> IonStormClass::CloudsManifesting; // RA2: 0x00A51880
-DynamicVectorClass<AnimClass *> IonStormClass::CloudsPresent; // RA2: 0x00A518C8
-DynamicVectorClass<AnimClass *> IonStormClass::BoltsPresent; // RA2: 0x00A51908
+// level-2 1.001: the storm statics are defined once, in src/ra2/Ion.cpp (twins1)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -104,93 +104,93 @@ DynamicVectorClass<AnimClass *> IonStormClass::BoltsPresent; // RA2: 0x00A51908
 /// This routine is called as a scenario is being set up, so that no storm or pending
 /// storm is carried over from the previous mission.
 /// </summary>
-void IonStormClass::Init(void)
-{
-	Coords = CELL_NONE; // RA2: Init at 0x51F2F0 matches only so
-	IsActive = false;
-	NukeFlashState = 0; // RA2: as above
-	StartFrame = -1;
-	Duration = -1;
-	NukeFlashStart = -1; // RA2: as above
-	NukeFlashDelay = -1; // RA2: as above
-	Deferment = 0;
-	Owner = NULL; // RA2: as above
-	CloudsManifesting.Clear(); // RA2: as above
-	CloudsPresent.Clear(); // RA2: as above
-	BoltsPresent.Clear(); // RA2: as above
-	Scen->DesiredAmbientLight = Scen->AmbientLight; // RA2: as above
-	Set_Lighting(-1, -1, -1, false); // RA2: as above
-}
+// level-2 1.001: twin of 0x11e830; the 1.001 body is claimed in src/ra2/Ion.cpp (one definition, twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
 /// Saves the ion storm state to the save game stream.
 /// </summary>
 /// <returns>Returns with the result of the last stream operation attempted.</returns>
-HRESULT IonStormClass::Save(IStream * stream)
-{
-	HRESULT hr = stream->Write(&IsActive, sizeof(IsActive), NULL);
-	if (FAILED(hr)) return(hr);
+// level-2 1.001: twin of 0x11e930; the 1.001 body is claimed in src/ra2/Ion.cpp (one definition, twins1)
 
-	hr = stream->Write(&StartFrame, sizeof(StartFrame), NULL);
-	if (FAILED(hr)) return(hr);
 
-	hr = stream->Write(&Duration, sizeof(Duration), NULL);
-	if (FAILED(hr)) return(hr);
 
-	hr = stream->Write(&Deferment, sizeof(Deferment), NULL);
-	if (FAILED(hr)) return(hr); // RA2: Save at 0x51F3F0 matches only so
 
-	hr = stream->Write(&IsEnding, sizeof(IsEnding), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	hr = stream->Write(&NukeFlashStart, sizeof(NukeFlashStart), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	hr = stream->Write(&NukeFlashDelay, sizeof(NukeFlashDelay), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	hr = stream->Write(&NukeFlashState, sizeof(NukeFlashState), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	hr = stream->Write(&Coords, sizeof(Coords), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	hr = stream->Write(&Owner, sizeof(Owner), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	int count = CloudsManifesting.Count(); // RA2: as above
-	hr = stream->Write(&count, sizeof(count), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	for (int i = 0; i < count; i++) { // RA2: as above
-		AnimClass * anim = CloudsManifesting[i]; // RA2: as above
-		hr = stream->Write(&anim, sizeof(anim), NULL); // RA2: as above
-		if (FAILED(hr)) return(hr); // RA2: as above
-	}
 
-	count = CloudsPresent.Count(); // RA2: as above
-	hr = stream->Write(&count, sizeof(count), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	for (int j = 0; j < count; j++) { // RA2: as above
-		AnimClass * anim = CloudsPresent[j]; // RA2: as above
-		hr = stream->Write(&anim, sizeof(anim), NULL); // RA2: as above
-		if (FAILED(hr)) return(hr); // RA2: as above
-	}
 
-	count = BoltsPresent.Count(); // RA2: as above
-	hr = stream->Write(&count, sizeof(count), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	for (int k = 0; k < count; k++) { // RA2: as above
-		AnimClass * anim = BoltsPresent[k]; // RA2: as above
-		hr = stream->Write(&anim, sizeof(anim), NULL); // RA2: as above
-		if (FAILED(hr)) return(hr); // RA2: as above
-	}
 
-	return(hr);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -199,85 +199,85 @@ HRESULT IonStormClass::Save(IStream * stream)
 /// <returns>Returns with the result of the last stream operation attempted.</returns>
 /// <remarks>Only the bookkeeping is restored here. Post_Load_Game must still call
 /// Apply_Secondary_Effect to put the world back into its storm bound state.</remarks>
-HRESULT IonStormClass::Load(IStream * stream)
-{
-	HRESULT hr = stream->Read(&IsActive, sizeof(IsActive), NULL);
-	if (FAILED(hr)) return(hr);
+// level-2 1.001: twin of 0x11eb20; the 1.001 body is claimed in src/ra2/Ion.cpp (one definition, twins1)
 
-	hr = stream->Read(&StartFrame, sizeof(StartFrame), NULL);
-	if (FAILED(hr)) return(hr);
 
-	hr = stream->Read(&Duration, sizeof(Duration), NULL);
-	if (FAILED(hr)) return(hr);
 
-	hr = stream->Read(&Deferment, sizeof(Deferment), NULL);
-	if (FAILED(hr)) return(hr); // RA2: Load at 0x51F5E0 matches only so
 
-	hr = stream->Read(&IsEnding, sizeof(IsEnding), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	hr = stream->Read(&NukeFlashStart, sizeof(NukeFlashStart), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	hr = stream->Read(&NukeFlashDelay, sizeof(NukeFlashDelay), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	hr = stream->Read(&NukeFlashState, sizeof(NukeFlashState), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	hr = stream->Read(&Coords, sizeof(Coords), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	hr = stream->Read(&Owner, sizeof(Owner), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	Swizzle_Pointer(&Owner); // RA2: as above
 
-	int count; // RA2: as above
-	hr = stream->Read(&count, sizeof(count), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	for (int i = 0; i < count; i++) { // RA2: as above
-		AnimClass * anim; // RA2: as above
-		hr = stream->Read(&anim, sizeof(anim), NULL); // RA2: as above
-		if (FAILED(hr)) return(hr); // RA2: as above
-		CloudsManifesting.Add(anim); // RA2: as above
-	}
 
-	for (i = 0; i < count; i++) { // RA2: as above
-		Swizzle_Pointer(&CloudsManifesting[i]); // RA2: as above
-	}
 
-	hr = stream->Read(&count, sizeof(count), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	for (int j = 0; j < count; j++) { // RA2: as above
-		AnimClass * anim; // RA2: as above
-		hr = stream->Read(&anim, sizeof(anim), NULL); // RA2: as above
-		if (FAILED(hr)) return(hr); // RA2: as above
-		CloudsPresent.Add(anim); // RA2: as above
-	}
 
-	for (j = 0; j < count; j++) { // RA2: as above
-		Swizzle_Pointer(&CloudsPresent[j]); // RA2: as above
-	}
 
-	hr = stream->Read(&count, sizeof(count), NULL); // RA2: as above
-	if (FAILED(hr)) return(hr); // RA2: as above
 
-	for (int k = 0; k < count; k++) { // RA2: as above
-		AnimClass * anim; // RA2: as above
-		hr = stream->Read(&anim, sizeof(anim), NULL); // RA2: as above
-		if (FAILED(hr)) return(hr); // RA2: as above
-		BoltsPresent.Add(anim); // RA2: as above
-	}
 
-	for (k = 0; k < count; k++) { // RA2: as above
-		Swizzle_Pointer(&BoltsPresent[k]); // RA2: as above
-	}
 
-	return(hr);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // level-2 1.001: REMOVED IonStormClass::Set_Ion_Storm_Active - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
@@ -304,56 +304,56 @@ HRESULT IonStormClass::Load(IStream * stream)
 /// <param name="duration">The number of game frames the storm should last.</param>
 /// <param name="warning">The number of game frames to wait before the storm breaks. Use
 /// zero to start it right now.</param>
-void IonStormClass::Ion_Storm_Begin(int duration, int deferment, Cell cell, HouseClass * owner) // RA2: a storm aimed at a cell for a house, with a deferment; no tint loops (0x51F930)
-{
-	if (cell == CELL_NONE) { // RA2: as above
-		while (!Map.In_Radar(cell)) { // RA2: as above
-			cell = Cell(Random_Pick(0, Map.MapRect.Width), Random_Pick(0, Map.MapRect.Height)); // RA2: as above
-		}
-	}
-	Coords = cell; // RA2: as above
-	Owner = owner; // RA2: as above
-	if (IsActive) { // RA2: as above
-		return; // RA2: as above
-	}
-	if (deferment) { // RA2: as above
-		if (Deferment == 0 || Deferment >= deferment) { // RA2: as above
-			Deferment = deferment; // RA2: as above
-		}
-		Duration = duration;
-		return; // RA2: as above
-	}
-	Submit_Radar_Event(RadarEventType(RADAREVENT_SUPERWEAPON_ACTIVATED), cell); // RA2: as above
-	Duration = duration;
-	StartFrame = Frame;
-	IsActive = true; // RA2: as above
-	for (int index = 0; index < Houses.Count(); index++) { // RA2: as above
-		if (Owner == NULL || !Owner->Is_Ally(Houses[index])) { // RA2: as above
-			if (!Houses[index]->IsDefeated && !MuteSWLaunches) { // RA2: as above
-				Houses[index]->Begin_Radar_Blackout(duration); // RA2: as above
-			}
-		}
-	}
-	if (PlayerPtr != NULL) { // RA2: as above
-		PlayerPtr->RecalcRadar = true;
-	}
-	if (NukeFlashState != 1) { // RA2: as above
-		Scen->DesiredAmbientLight = Scen->IonAmbientLight;
-		Set_Lighting(Scen->IonRedTint * 1000 / 100, // RA2: as above
-			Scen->IonGreenTint * 1000 / 100, // RA2: as above
-			Scen->IonBlueTint * 1000 / 100, true); // RA2: as above
-	}
-	if (Rule->LightningPrintText) { // RA2: as above
-		int color = 3; // RA2: as above
-		if (PlayerPtr != NULL) { // RA2: as above
-			color = PlayerPtr->Scheme; // RA2: as above
-		}
-		VocClass::PlayGlobal(Rule->StormSound, 1.0f, 0x2000, NULL); // RA2: as above
-		Session.Messages.Add_Message(NULL, 0, // RA2: as above
-			StringTable::LoadString("TXT_LIGHTNING_STORM", NULL, "C:\\RA2\\Ion.cpp", 465), color, TextPrintType(0x4046), 150, false); // RA2: as above
-	}
-	Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
-}
+// level-2 1.001: twin of 0x11ee70; the 1.001 body is claimed in src/ra2/Ion.cpp (one definition, twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -363,15 +363,15 @@ void IonStormClass::Ion_Storm_Begin(int duration, int deferment, Cell cell, Hous
 /// the music that was playing when the storm rolled in is resumed. The screen static is
 /// shown while the palettes are rebuilt, since that is a lengthy business.
 /// </summary>
-void IonStormClass::Ion_Storm_End(void)
-{
-	if (IsActive) { // RA2: Ion_Storm_End at 0x51FBB0 matches only so
-		IsEnding = true; // RA2: as above
-	}
-} // RA2: Ion_Storm_End at 0x51FBB0 has no Scen, DesiredAmbientLight, AmbientLight and 12 more
+// level-2 1.001: twin of 0x11f0f0; the 1.001 body is claimed in src/ra2/Ion.cpp (one definition, twins1)
 
 
-// level-2 1.001: LINK IonStormClass::Ion_Storm_Stop is defined out of line once, as ?Stop@LightningStormClass@@SIXXZ in src/ra2/Ion.cpp (claimed 0x11f110); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+
+
+
+
+
+// level-2 1.001: LINK IonStormClass::Ion_Storm_Stop is defined out of line once, as ?Ion_Storm_Stop@IonStormClass@@SIXXZ in src/ra2/Ion.cpp (claimed 0x11f110); this same-body copy is inline so that it emits no second definition (dedupe twin1)
 inline void IonStormClass::Ion_Storm_Stop(void) // RA2: the storm is over (0x51FBD0)
 {
 	if (IsActive) { // RA2: as above
@@ -390,26 +390,26 @@ inline void IonStormClass::Ion_Storm_Stop(void) // RA2: the storm is over (0x51F
 // level-2 1.001: declared bool (its caller SuperClass::Discharged 0x292730 tests al). VC6 evaluates the
 // returned || expression as int, so this still emits the original xor eax,eax / mov eax,1 at 0x51F170;
 // an if/return(1)/return(0) form in a bool function would give xor al,al / mov al,1 instead.
-bool IonStormClass::Is_Ion_Storm_Pending(void) // RA2: active or deferred (0x51FC30)
-{
-	return(IsActive || Deferment > 0); // RA2: as above
-}
+// level-2 1.001: twin of 0x11f170; the 1.001 body is claimed in src/ra2/Ion.cpp (one definition, twins1)
+
+
+
 
 
 /// <summary>
 /// Determines if an ion storm is currently raging.
 /// </summary>
 /// <returns>bool; Is an ion storm in progress?</returns>
-bool IonStormClass::Is_Ion_Storm_Active(void)
-{
-	return(IsActive);
-}
+// level-2 1.001: twin of 0x11f190; the 1.001 body is claimed in src/ra2/Ion.cpp (one definition, twins1)
 
 
-bool NukeFlash::IsFadingIn(void) // RA2: nuke flash state 1 (0x51FC60)
-{
-	return(IonStormClass::NukeFlashState == 1); // RA2: as above
-}
+
+
+
+// level-2 1.001: twin of 0x11f1a0; the 1.001 body is claimed in src/ra2/Ion.cpp (one definition, twins1)
+
+
+
 
 
 // level-2 1.001: REMOVED NukeFlash::IsFadingOut - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
@@ -418,10 +418,10 @@ bool NukeFlash::IsFadingIn(void) // RA2: nuke flash state 1 (0x51FC60)
 
 
 
-bool HouseClass::Ion_Sensitives_Should_Be_Offline(void) // RA2: always false (0x51FC80)
-{
-	return(false); // RA2: as above
-}
+// level-2 1.001: twin of 0x11f1c0; the 1.001 body is claimed in src/ra2/Ion.cpp (one definition, twins1)
+
+
+
 
 
 /// <summary>
@@ -615,27 +615,27 @@ void IonStormClass::Lightning_Strike(Coord coord) // RA2: the bolt of a cloud la
 /// scenario that was saved while a storm was in progress.
 /// </summary>
 /// <param name="do_static">Should the screen static be shown while the tinting proceeds?</param>
-void IonStormClass::Apply_Secondary_Effect(void) // RA2: puts the lighting of a nuke flash or a running storm back (0x520770)
-{
-	if (NukeFlashState == 1) { // RA2: as above
-		Scen->DesiredAmbientLight = Scen->NukeAmbient; // RA2: as above
-		Set_Lighting(Scen->NukeRedTint * 1000 / 100, // RA2: as above
-			Scen->NukeGreenTint * 1000 / 100, // RA2: as above
-			Scen->NukeBlueTint * 1000 / 100, true); // RA2: as above
-	} else if (IsActive) { // RA2: as above
-		PlayerPtr->RecalcRadar = true;
-		Scen->DesiredAmbientLight = Scen->IonAmbientLight;
-		Set_Lighting(Scen->IonRedTint * 1000 / 100, // RA2: as above
-			Scen->IonGreenTint * 1000 / 100, // RA2: as above
-			Scen->IonBlueTint * 1000 / 100, true); // RA2: as above
-	}
-}
+// level-2 1.001: twin of 0x11fcb0; the 1.001 body is claimed in src/ra2/Ion.cpp (one definition, twins1)
 
 
-// level-2 1.001: IonStormClass::Start_Nuke_Flash has the same body as ?Flash_Start@LightningStormClass@@SIXXZ in src/ra2/Ion.cpp (claimed 0x11fde0); this unreferenced second copy is removed (dedupe twin1)
 
 
-// level-2 1.001: LINK IonStormClass::End_Nuke_Flash is defined out of line once, as ?Flash_Fade@LightningStormClass@@SIXXZ in src/ra2/Ion.cpp (claimed 0x11fec0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: IonStormClass::Start_Nuke_Flash has the same body as ?Start_Nuke_Flash@IonStormClass@@SIXXZ in src/ra2/Ion.cpp (claimed 0x11fde0); this unreferenced second copy is removed (dedupe twin1)
+
+
+// level-2 1.001: LINK IonStormClass::End_Nuke_Flash is defined out of line once, as ?End_Nuke_Flash@IonStormClass@@SIXXZ in src/ra2/Ion.cpp (claimed 0x11fec0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
 inline void IonStormClass::End_Nuke_Flash(void) // RA2: back to the storm light or the scenario light for 15 frames (0x520980)
 {
 	NukeFlashState = 2; // RA2: as above
@@ -683,12 +683,12 @@ void IonStormClass::Set_Lighting(int red, int green, int blue, bool unknown4) //
 }
 
 
-void IonStormClass::Ion_Storm_Active_Message(void) // RA2: tells the local player that a storm is already running (0x520BF0)
-{
-	wchar_t const * text = StringTable::LoadString("Msg:LightningStormActive", NULL, "C:\\RA2\\Ion.cpp", 1066); // RA2: as above
-	int color = 3; // RA2: as above
-	if (PlayerPtr != NULL) { // RA2: as above
-		color = PlayerPtr->Scheme; // RA2: as above
-	}
-	Session.Messages.Add_Message(NULL, 0, text, color, TextPrintType(0x4046), 150, false); // RA2: as above
-}
+// level-2 1.001: twin of 0x120130; the 1.001 body is claimed in src/ra2/Ion.cpp (one definition, twins1)
+
+
+
+
+
+
+
+

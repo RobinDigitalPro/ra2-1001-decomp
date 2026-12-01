@@ -27,7 +27,7 @@ enum ZGradientType {};   // m85 zbuffer (value passed as a number)
 bool Bit_Blit(Surface & dest, RectangleStruct const & destrect, Surface const & source, RectangleStruct const & sourcerect,
                   Blitter const & blitter, int zmin = 0, ZGradientType level = ZGradientType(3), int alpha = 1000, int warp = 0);
 
-bool Clip_Rects(RectangleStruct & torect, RectangleStruct const & tobounds, RectangleStruct & fromrect, RectangleStruct const & frombounds);
+bool Blit_Clip(RectangleStruct & torect, RectangleStruct const & tobounds, RectangleStruct & fromrect, RectangleStruct const & frombounds);
 bool Lock_Surfaces(Surface & dest, RectangleStruct const & destbounds, RectangleStruct & destrect,
                    Surface & source, RectangleStruct const & sourcebounds, RectangleStruct & sourcerect,
                    bool & overlap, void * & destptr, void * & sourceptr);
@@ -710,7 +710,7 @@ bool XSurface::Copy_From(RectangleStruct & toclip, RectangleStruct & toarea, Sur
 {
     RectangleStruct torect = toarea;
     RectangleStruct fromrect = fromarea;
-    if (Clip_Rects(torect, toclip, fromrect, fromclip)) {
+    if (Blit_Clip(torect, toclip, fromrect, fromclip)) {
         if (trans) {
             return Blit_Trans(*this, torect, from, fromrect);
         }
@@ -719,7 +719,7 @@ bool XSurface::Copy_From(RectangleStruct & toclip, RectangleStruct & toarea, Sur
     return false;
 }
 
-bool Clip_Rects(RectangleStruct & torect, RectangleStruct const & tobounds, RectangleStruct & fromrect, RectangleStruct const & frombounds)
+bool Blit_Clip(RectangleStruct & torect, RectangleStruct const & tobounds, RectangleStruct & fromrect, RectangleStruct const & frombounds)
 {
     if (torect.Width == fromrect.Width && torect.Height == fromrect.Height) {
         if (torect.X < 0) {
@@ -794,7 +794,7 @@ bool Lock_Surfaces(Surface & dest, RectangleStruct const & destbounds, Rectangle
         return false;
     }
 
-    if (!Clip_Rects(destrect, destbounds, sourcerect, sourcebounds)) {
+    if (!Blit_Clip(destrect, destbounds, sourcerect, sourcebounds)) {
         return false;
     }
 

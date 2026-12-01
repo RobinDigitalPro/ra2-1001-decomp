@@ -86,12 +86,12 @@ namespace FPSCounter { extern unsigned CurrentFrameRate; extern bool ReducedEffe
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 // level-2 1.001: the nuke-flash state tests of C:\RA2\Ion.cpp (0x51F1A0 / 0x51F1B0, claimed in src/ra2/Ion.cpp)
-class LightningStormClass
+struct NukeFlash
 {
-	public:
-		static bool Is_Flash_Rising(void);
-		static bool Is_Flash_Fading(void);
-		static void AI(void);
+		static bool IsFadingIn(void); // level-2 1.001: 0x51F1A0, src/ra2/Ion.cpp (m85 ion.cpp name)
+		static bool IsFadingOut(void); // level-2 1.001: 0x51F1B0
+		// level-2 1.001: the storm AI is IonStormClass::AI (ion.h)
+
 };
 
 
@@ -243,7 +243,7 @@ void LogicClass::AI(void)
 
 	if (Scen->DesiredAmbientLight != Scen->CurrentAmbientLight && Rule->AmbientLightChangeRate != 0 && Scen->AmbientChangeTimer == 0) {
 		// level-2 1.001: during a nuke flash the ambient light changes at the scenario's nuke rate
-		if (LightningStormClass::Is_Flash_Rising() || LightningStormClass::Is_Flash_Fading()) {
+		if (NukeFlash::IsFadingIn() || NukeFlash::IsFadingOut()) {
 			Scen->AmbientChangeTimer = Scen->NukeAmbientChangeRate;
 		} else {
 			Scen->AmbientChangeTimer = TICKS_PER_MINUTE * Rule->AmbientLightChangeRate;
@@ -288,7 +288,7 @@ void LogicClass::AI(void)
 
 	SpotLightClass::Update_All();
 	LaserDrawClass::Update_All();
-	LightningStormClass::AI(); // level-2 1.001: C:\RA2\Ion.cpp's storm class (0x51F740)
+	IonStormClass::AI(); // level-2 1.001: C:\RA2\Ion.cpp's storm class (0x51F740)
 
 	// level-2 1.001: the radiation sites are processed here, last to first (as in gibbo YR)
 	for (index = RadSites.Count() - 1; index >= 0; index--) {

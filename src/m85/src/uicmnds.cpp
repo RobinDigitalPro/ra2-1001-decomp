@@ -86,33 +86,33 @@ static inline bool Is_Player_Side(TechnoClass * techno) // RA2: no function of i
 /// <summary>
 /// Whether every object of the player's control group is selected.
 /// </summary>
-bool __fastcall Group_Is_All_Selected(int group) // RA2: 0x006F5800
-{
-	int count = Technos.Count(); // RA2: the executable walks the whole object list of the game (Technos), skipping empty slots and objects in limbo
-	for (int index = 0; index < count; index++) { // RA2: as above
-		TechnoClass * techno = Technos[index]; // RA2: as above
-		if (techno != NULL && !techno->IsInLimbo && Is_Player_Side(techno) && !techno->IsSelected && techno->Group == group - 1) { // RA2: as above
-			return false; // RA2: as above
-		}
-	}
-	return true; // RA2: as above
-}
+bool __fastcall Group_Is_All_Selected(int group); // level-2 1.001: twin of 0x2ea7f0 (claimed in src/ra2/UICmnds.cpp as Group_Is_All_Selected; twins1)
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Counts the player's objects in a control group.
 /// </summary>
-int __fastcall Group_Count(int group) // RA2: 0x006F5870
-{
-	int members = 0; // RA2: counts the player's objects whose Group (the number minus 1) matches
-	int count = Technos.Count(); // RA2: as above
-	for (int index = 0; index < count; index++) { // RA2: as above
-		TechnoClass * techno = Technos[index]; // RA2: as above
-		if (techno != NULL && !techno->IsInLimbo && Is_Player_Side(techno) && techno->Group == group - 1) { // RA2: as above
-			members++; // RA2: as above
-		}
-	}
-	return members; // RA2: as above
-}
+int __fastcall Group_Count(int group); // level-2 1.001: twin of 0x2ea860 (claimed in src/ra2/UICmnds.cpp as Group_Count; twins1)
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Puts a text on the player's message list in the player's color.
@@ -287,16 +287,16 @@ void __fastcall Group_Assign(int group) // RA2: 0x006F5D90
 /// <summary>
 /// Takes every object of the player out of a control group.
 /// </summary>
-void __fastcall Group_Clear(int group) // RA2: 0x006F5E10
-{
-	int count = Technos.Count(); // RA2: the group number is stored minus 1 in Group; -1 means no group
-	for (int index = 0; index < count; index++) { // RA2: as above
-		TechnoClass * techno = Technos[index]; // RA2: as above
-		if (techno != NULL && !techno->IsInLimbo && Is_Player_Side(techno) && techno->Group == group - 1) { // RA2: as above
-			techno->Group = -1; // RA2: as above
-		}
-	}
-}
+void __fastcall Group_Clear(int group); // level-2 1.001: twin of 0x2eadf0 (claimed in src/ra2/UICmnds.cpp as Group_Clear; twins1)
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -496,25 +496,25 @@ void __cdecl Cancel_Attack_Move(void) // RA2: 0x006F6660
 /// <summary>
 /// Whether an order is given as a forced attack move: the mode is on, or both the force-fire and force-move keys are held and every selected object can attack while moving.
 /// </summary>
-bool __fastcall Can_Force_Order(void) // RA2: 0x006F6670
-{
-	if (AttackMoveMode) { // RA2: as above
-		return true; // RA2: the mode is on, or the force-attack and the select keys are both held (Options at +0x94, +0x98 and +0x9C, +0xA0)
-	}
-	bool fire = Keyboard->Down(Options.KeyForceAttack1) || Keyboard->Down(Options.KeyForceAttack2); // RA2: as above
-	bool select = Keyboard->Down(Options.KeySelect1) || Keyboard->Down(Options.KeySelect2); // RA2: as above
-	if (!fire || !select) { // RA2: as above
-		return false; // RA2: as above
-	}
-	int count = CurrentObject.Count(); // RA2: as above
-	for (int index = 0; index < count; index++) { // RA2: as above
-		ObjectClass * object = CurrentObject[index]; // RA2: as above
-		if (object != NULL && object->Is_Techno() && !((TechnoClass *)object)->CanAttackOnTheMove()) { // RA2: as above
-			return false; // RA2: as above
-		}
-	}
-	return true; // RA2: as above
-}
+bool __fastcall Can_Force_Order(void); // level-2 1.001: twin of 0x2eb4d0 (claimed in src/ra2/UICmnds.cpp as Can_Force_Order; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// A cursor number, 71, that the display class sets at 0x0049B924.
@@ -589,31 +589,31 @@ inline void __fastcall Get_Selection_Scope_Text(wchar_t * buffer) // RA2: 0x006F
 /// <summary>
 /// Puts the message that says how many objects of a kind are selected and what they are worth in the buffer.
 /// </summary>
-void __fastcall Get_Selection_Info_Text(wchar_t * buffer, wchar_t const * name) // RA2: 0x006F6810
-{
-	if (TypeSelectList->Count() == 0 || name == NULL) { // RA2: as above
-		wcscpy(buffer, StringTable::LoadString("MSG:NavEmpty", NULL, "C:\\RA2\\UICmnds.cpp", 911)); // RA2: an empty list or no name: MSG:NavEmpty (line 911); the name is upper-cased for the messages
-		return; // RA2: as above
-	}
-	wchar_t upper[100]; // RA2: as above
-	wcscpy(upper, name); // RA2: as above
-	_wcsupr(upper); // RA2: as above
-	int count = CurrentObject.Count(); // RA2: as above
-	if (count == 0) { // RA2: as above
-		swprintf(buffer, StringTable::LoadString("MSG:NoUnitsSel", NULL, "C:\\RA2\\UICmnds.cpp", 921), upper); // RA2: as above
-		return; // RA2: as above
-	}
-	int total = 0; // RA2: as above
-	for (int index = 0; index < count; index++) { // RA2: as above
-		ObjectClass * object = CurrentObject[index]; // RA2: as above
-		if (object != NULL && object->Is_Techno()) { // RA2: as above
-			TechnoClass * techno = (TechnoClass *)object; // RA2: as above
-			HouseClass * owner = techno->House; // RA2: as above
-			total += techno->Class_Of()->Cost_Of(owner); // RA2: as above
-		}
-	}
-	swprintf(buffer, StringTable::LoadString("MSG:UnitsWorth", NULL, "C:\\RA2\\UICmnds.cpp", 941), count, upper, total); // RA2: as above
-}
+void __fastcall Get_Selection_Info_Text(wchar_t * buffer, wchar_t const * name); // level-2 1.001: twin of 0x2eb670 (claimed in src/ra2/UICmnds.cpp as Get_Selection_Info_Text; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Collects every object of the game that passes the test.
@@ -865,10 +865,10 @@ unsigned long TypeSelectKeyTime; // RA2: 0x00AC1340; timeGetTime when the type s
 /// <summary>
 /// Whether the type select key is down.
 /// </summary>
-bool Is_Type_Select_Key_Held(void) // RA2: 0x006F76B0
-{
-	return TypeSelectKeyHeld; // RA2: returns the flag at 0x00AC133D
-}
+bool Is_Type_Select_Key_Held(void); // level-2 1.001: twin of 0x2ec4f0 (claimed in src/ra2/UICmnds.cpp as Is_Type_Select_Key_Held; twins1)
+
+
+
 
 /// <summary>
 /// Collects the type names of the selected objects, each once.

@@ -342,8 +342,8 @@ public:
     Surface * CurrentImage;     // +1C
 };
 
-Wstring const & Side_Code(int side);
-Wstring const & Region_Code(int region);
+
+
 int Faction_Select();
 int Theater_Choice(int side);
 
@@ -354,11 +354,11 @@ extern int CurrentTheater;
 
 }
 // ---- end of local declarations ----
-
+Wstring const & Faction_Name(int faction); Wstring const & Faction_Code(int faction);   // level-2 1.001: m85 wdtnet.h names (callers in wdtmap/wdtsel/wdtvoice/wdtcampaign); twins1
 using namespace WorldDominationTour;
 
 // 0x354740 (static destructors 0x354830..0x354860)
-Wstring const & WorldDominationTour::Side_Code(int side)
+Wstring const & Faction_Name(int side)
 {
     static Wstring const dis("DIS");
     static Wstring const all("ALL");
@@ -379,7 +379,7 @@ Wstring const & WorldDominationTour::Side_Code(int side)
 }
 
 // 0x354870 (static destructors 0x354960..0x354990)
-Wstring const & WorldDominationTour::Region_Code(int region)
+Wstring const & Faction_Code(int region)
 {
     static Wstring const na("NA");
     static Wstring const eu("EU");
@@ -535,7 +535,7 @@ int WorldDominationTour::Faction_Select()
 int WorldDominationTour::Theater_Choice(int side)
 {
     char section[128];
-    sprintf(section, "TheaterChoice%sMenu", Side_Code(side).Buffer);
+    sprintf(section, "TheaterChoice%sMenu", Faction_Name(side).Buffer);
     GraphicMenu * menu = Do_Graphic_Menu("WDTChoice.ini", section);
     if (menu == NULL) {
         return 0;
@@ -686,7 +686,7 @@ int WorldDominationTour::CurrentSide;                       // 0xb1023c
 int WorldDominationTour::CurrentTheater;                    // 0xb10240
 
 // 0x3556b0
-rc_ptr<WDTState> & Current_State()
+rc_ptr<WDTState> const & Current_WDT_State()   // level-2 1.001: m85 name (caller wonline Pick_Lobby); twins1
 {
     return CurrentState;
 }

@@ -578,18 +578,18 @@ void BitFont::Lock(Surface * surface)
 
 
 
-int BitFont::Char_Width(wchar_t ch)
-{
-	InternalData * data = Data;
-	if (data) {
-		int index = data->SymbolTable[ch];
-		if (index) {
-			unsigned char * bitmap = (unsigned char *)(data->SymbolDataSize * (index - 1) + data->Bitmaps);
-			if (bitmap) return *bitmap;
-		}
-	}
-	return 0;
-}
+// level-2 1.001: twin of 0x32030 (claimed in src/ra2/unnamed/BitFont.cpp as Char_Width; twins1)
+
+
+
+
+
+
+
+
+
+
+
 
 
 // level-2 1.001: BitFont::Reset has the same body as ?Init@BitFont@@QAEXXZ in src/ra2/unnamed/BitFont.cpp (claimed 0x32070); this unreferenced second copy is removed (dedupe twin1)

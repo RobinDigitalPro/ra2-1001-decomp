@@ -327,3 +327,12 @@ edit of wonline.cpp (W17 STEERING-COUNT class). Gauge files: W/analysis/level2/c
 
 Data symbol needed for the OnUserList claim: `?IsColorChangePending@@3HA` = 0xa5a880 (netshare.cpp definition; retail operand of `IsColorChangePending = 1`).
 - 2026-12-01 (agent names1) ownrdraw.cpp Control_Proc 0x1e6550: STEERING redundant `(ConvertClass *)` casts on Get_Button_Anim_Drawer() results (the callee now returns ConvertClass *; removing them changes Control_Proc). Kind 1, rework: drop the casts when the TU is final.
+# mono1 REMATCH additions (2026-12-01)
+
+| where | label | what | why / evidence |
+|---|---|---|---|
+| src/m85/src/mono.cpp `inline void DebugPage::Blank(void)` (declared in mono.h) | STEERING | Clear's grid loop written as gibbo101's helper `Blank()` | With the TibSun loop directly in Clear, the second inlined Clear in Debug_Window_Init 0x19a570 has `lea edx,[ecx+edi]` for `[edi+ecx]` (+0xf2). The body inside the class in mono.h is count-type in queue Print_CRCs, so the definition is `inline` in mono.cpp. |
+| src/m85/src/queue.cpp line 510, `DebugPage * __fastcall Debug_Window_Get_Page(int index);` | STEERING-COUNT | redundant local redeclaration (mono.h declares it), replacing the old `Get_Mono` prototype one for one | Deleting it swaps two loads in Print_CRCs 0x221b90 (+0x9a9). Re-gauge in the end phase (W17 / L130). |
+| src/m85/src/mono.cpp Debug_Window_Proc, 4 lines `void (DebugPage::* clear)(void) = &DebugPage::Clear; ...` | STEERING (existing, renamed) | the member-pointer locals now name Clear (the former twin Reset) | Natural `page->Clear()` or `CurrentDebugPage->View()` inline Clear (0x19aad0 not matched). |
+| src/m85/include/mono.h `static bool Enabled; static DebugPage * Current;` | evidence (count-sensitive) | the 1.001 globals 0xa58b22 / 0xa58b24 as DebugPage statics (TibSun names) | Without two static data members queue.cpp's `_$E` / `_$S` shift by -2; real state, not a dummy. |
+

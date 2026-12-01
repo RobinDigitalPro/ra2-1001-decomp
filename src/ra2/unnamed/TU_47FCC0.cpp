@@ -20,14 +20,13 @@ static RectangleStruct const ZeroRectA(0, 0, 0, 0); // level-2 1.001: zeroing in
 
 void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
 
-// Monochrome debug screen. Not polymorphic; layout not reconstructed.
-class MonoClass {
-public:
-    static MonoClass * Get_Page(int page);      // 0x59a840, returns Pages[page] (0xa58a58)
+// Monochrome debug screen (m85 mono.h DebugPage, the 1.006 MonoClass). Not polymorphic; layout not reconstructed.
+struct DebugPage {
     void Set_Cursor(int x, int y);              // 0x59b030
     void Clear();                               // 0x59b080
     void Printf(char const * text, ...);        // 0x59b5e0
 };
+DebugPage * Debug_Window_Get_Page(int page);    // 0x59a840, returns DebugPages[page] (0xa58a58)
 
 // Declared in Connect.CPP; only the static member used here.
 class ConnectionClass {
@@ -476,7 +475,7 @@ void CommBufferClass::Mono_Debug_Print(int refresh)
     int i;
     int row;
     int col;
-    MonoClass * mono;
+    DebugPage * mono;
     CommHeaderType * hdr;
 
     if (MaxSend <= 16) {
@@ -484,7 +483,7 @@ void CommBufferClass::Mono_Debug_Print(int refresh)
         return;
     }
 
-    mono = MonoClass::Get_Page(4);
+    mono = Debug_Window_Get_Page(4);
 
     if (refresh) {
         mono->Clear();
@@ -560,10 +559,10 @@ void CommBufferClass::Mono_Debug_Print2(int refresh)
     int i;
     char txt[80];
     int val;
-    MonoClass * mono;
+    DebugPage * mono;
     CommHeaderType * hdr;
 
-    mono = MonoClass::Get_Page(4);
+    mono = Debug_Window_Get_Page(4);
 
     if (refresh) {
         mono->Clear();

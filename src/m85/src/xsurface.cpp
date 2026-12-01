@@ -1338,90 +1338,90 @@ bool XSurface::Blit_From(Rect const & dcliprect, Rect const & destrect, Surface 
  * HISTORY:                                                                                    *
  *   05/19/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool Blit_Clip(Rect & drect, Rect const & dwindow, Rect & srect, Rect const & swindow)
-{
-	/*
-	**	If the rectangles are of the same dimensions, then a coordinated clipping process is
-	**	possible. This results in an intelligent blit even if the source or destination
-	**	rectangles is partially outside the clipping rectangle.
-	*/
-	if (drect.Width == srect.Width && drect.Height == srect.Height) {
-		/*
-		**	Clip the left and top edges against the clipping window.
-		*/
-		if (drect.X < 0) {
-			srect.X += -drect.X;
-			srect.Width -= -drect.X;
-			drect.Width -= -drect.X;
-			drect.X = 0;
-		}
-		if (drect.Y < 0) {
-			srect.Y += -drect.Y;
-			srect.Height -= -drect.Y;
-			drect.Height -= -drect.Y;
-			drect.Y = 0;
-		}
+// level-2 1.001: twin of 0x360ad0 (claimed in src/ra2/unnamed/TU_75F270.cpp as Blit_Clip; twins1)
 
-		/*
-		**	Clip the right and bottom edges if they spill past the
-		**	clipping window boundaries.
-		*/
-		int rightspill = (drect.X+drect.Width) - dwindow.Width;
-		if (rightspill > 0) {
-			srect.Width -= rightspill;
-			drect.Width -= rightspill;
-		}
-		int bottomspill = (drect.Y+drect.Height) - dwindow.Height;
-		if (bottomspill > 0) {
-			srect.Height -= bottomspill;
-			drect.Height -= bottomspill;
-		}
 
-		/*
-		**	Clip the left and top edges against the clipping
-		**	window.
-		*/
-		if (srect.X < 0) {
-			drect.X += -srect.X;
-			srect.Width -= -srect.X;
-			drect.Width -= -srect.X;
-			srect.X = 0;
-		}
-		if (srect.Y < 0) {
-			drect.Y += -srect.Y;
-			srect.Height -= -srect.Y;
-			drect.Height -= -srect.Y;
-			srect.Y = 0;
-		}
 
-		/*
-		**	Clip the right and bottom edges agaist the clipping window.
-		*/
-		rightspill = (srect.X+srect.Width) - swindow.Width;
-		if (rightspill > 0) {
-			srect.Width -= rightspill;
-			drect.Width -= rightspill;
-		}
-		bottomspill = (srect.Y+srect.Height) - swindow.Height;
-		if (bottomspill > 0) {
-			srect.Height -= bottomspill;
-			drect.Height -= bottomspill;
-		}
 
-	} else {
 
-		/*
-		**	Since the rectangles are not of the same dimensions, scaling is presumed. Clipping
-		**	in such a case is merely a legality clip against the bounding rectangle. No coordinated
-		**	adjustments can occur. For best results, boundary clipping should be performed prior to
-		**	calling this routine.
-		*/
-		drect = Intersect(drect, dwindow);
-		srect = Intersect(srect, swindow);
-	}
 
-	return(drect.Is_Valid() && srect.Is_Valid());
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

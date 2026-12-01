@@ -119,19 +119,19 @@ char const * const TriggerTypeClass::INI_EVENT_NAME = "Events";
 /// vertical line crossing event out of that list.
 /// </summary>
 /// <returns>bool; Is one of this trigger's events a vertical line crossing?</returns>
-bool TriggerTypeClass::Is_Cross_Vertical(void) const
-{
-	bool found = false;
-	TEventClass * tevent = FirstEvent;
-	while (tevent != NULL) {
-		if (tevent->Event == TEVENT_CROSS_VERTICAL) {
-			found = true;
-			break;
-		}
-		tevent = tevent->Next;
-	}
-	return(found);
-}
+// level-2 1.001: twin of 0x2e3440 (claimed in src/ra2/unnamed/TU_6E2F80.cpp as Is_Cross_Vertical; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -140,19 +140,19 @@ bool TriggerTypeClass::Is_Cross_Vertical(void) const
 /// horizontal line crossing event out of that list.
 /// </summary>
 /// <returns>bool; Is one of this trigger's events a horizontal line crossing?</returns>
-bool TriggerTypeClass::Is_Cross_Horizontal(void) const
-{
-	bool found = false;
-	TEventClass * tevent = FirstEvent;
-	while (tevent != NULL) {
-		if (tevent->Event == TEVENT_CROSS_HORIZONTAL) {
-			found = true;
-			break;
-		}
-		tevent = tevent->Next;
-	}
-	return(found);
-}
+// level-2 1.001: twin of 0x2e3470 (claimed in src/ra2/unnamed/TU_6E2F80.cpp as Is_Cross_Horizontal; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -161,19 +161,19 @@ bool TriggerTypeClass::Is_Cross_Horizontal(void) const
 /// enters zone event out of that list.
 /// </summary>
 /// <returns>bool; Is one of this trigger's events an enters zone event?</returns>
-bool TriggerTypeClass::Is_Enters_Zone(void) const
-{
-	bool found = false;
-	TEventClass * tevent = FirstEvent;
-	while (tevent != NULL) {
-		if (tevent->Event == TEVENT_ENTERS_ZONE) {
-			found = true;
-			break;
-		}
-		tevent = tevent->Next;
-	}
-	return(found);
-}
+// level-2 1.001: twin of 0x2e34a0 (claimed in src/ra2/unnamed/TU_6E2F80.cpp as Is_Enters_Zone; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -182,19 +182,19 @@ bool TriggerTypeClass::Is_Enters_Zone(void) const
 /// carries it has sprung. This routine checks the trigger's action list for it.
 /// </summary>
 /// <returns>bool; Is one of this trigger's actions the allow win action?</returns>
-bool TriggerTypeClass::Is_Allow_Win(void) const
-{
-	bool found = false;
-	TActionClass * taction = FirstAction;
-	while (taction != NULL) {
-		if (taction->Action == TACTION_ALLOWWIN) {
-			found = true;
-			break;
-		}
-		taction = taction->Next;
-	}
-	return(found);
-}
+// level-2 1.001: twin of 0x2e34d0 (claimed in src/ra2/unnamed/TU_6E2F80.cpp as Is_Allow_Win; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -204,19 +204,19 @@ bool TriggerTypeClass::Is_Allow_Win(void) const
 /// </summary>
 /// <param name="global">The global variable number to check for.</param>
 /// <returns>bool; Does one of this trigger's events watch that global variable?</returns>
-bool TriggerTypeClass::Is_Linked_To_Global(int global) const
-{
-	bool found = false;
-	TEventClass * event = FirstEvent;
-	while (event != NULL) {
-		if ((event->Event == TEVENT_GLOBAL_SET || event->Event == TEVENT_GLOBAL_CLEAR) && event->Data.Value == global) {
-			found = true;
-			break;
-		}
-		event = event->Next;
-	}
-	return(found);
-}
+// level-2 1.001: twin of 0x2e3500 (claimed in src/ra2/unnamed/TU_6E2F80.cpp as Is_Linked_To_Global; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -226,19 +226,19 @@ bool TriggerTypeClass::Is_Linked_To_Global(int global) const
 /// </summary>
 /// <param name="local">The local variable number to check for.</param>
 /// <returns>bool; Does one of this trigger's events watch that local variable?</returns>
-bool TriggerTypeClass::Is_Linked_To_Local(int local) const
-{
-	bool found = false;
-	TEventClass * event = FirstEvent;
-	while (event != NULL) {
-		if ((event->Event == TEVENT_LOCAL_SET || event->Event == TEVENT_LOCAL_CLEAR) && event->Data.Value == local) {
-			found = true;
-			break;
-		}
-		event = event->Next;
-	}
-	return(found);
-}
+// level-2 1.001: twin of 0x2e3540 (claimed in src/ra2/unnamed/TU_6E2F80.cpp as Is_Linked_To_Local; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

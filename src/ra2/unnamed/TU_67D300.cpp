@@ -162,7 +162,7 @@ public:
 
     static void Init(int theater);
     static int Find_Index(char const * name);
-    static SmudgeTypeClass * From_Name(char const * name);
+    static SmudgeTypeClass * Find_Or_Make(char const * name);
 
     int ArrayIndex;                             // +0x264
     int Width;                                  // +0x268
@@ -303,7 +303,7 @@ HRESULT __stdcall SmudgeTypeClass::GetClassID(CLSID * pClassID)
     return S_OK;
 }
 
-SmudgeTypeClass * SmudgeTypeClass::From_Name(char const * name)
+SmudgeTypeClass * SmudgeTypeClass::Find_Or_Make(char const * name)
 {
     if (stricmp("<none>", name) == 0 || stricmp("none", name) == 0) {
         return NULL;

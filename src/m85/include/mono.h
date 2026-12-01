@@ -33,7 +33,15 @@
 
 #include "win.h"
 
-class MonoClass {
+/*
+**	level-2 1.001: ONE class (Claude agent mono1, 2026-12-01). The 1.006 / TibSun MonoClass and the 1.001 DebugPage of the
+**	Debug_Window_* code are the same 0x2738-byte page (constructor 0x19AF80, Clear 0x19B080, Refresh 0x19B880 are called by both
+**	sides). 1.001 keeps one set of window state: Enabled 0xA58B22 and Current 0xA58B24 below, and the Debug* globals of mono.cpp
+**	(DebugWindow, DebugFont, DebugTextMetric, DebugTextColor, DebugBackColor), which Debug_Window_* writes; the 1.006 statics Enable,
+**	Disable and Get_Page are the free functions Debug_Window_Show, Debug_Window_Hide and Debug_Window_Get_Page. The struct tag
+**	DebugPage is the one the 1.001 callers decorate (PAUDebugPage); the member names are the TibSun / 1.006 ones.
+*/
+struct DebugPage {
 	public:
 		enum MonoClassPageEnums {
 			COLUMNS=80,						// Number of columns.
@@ -49,17 +57,13 @@ class MonoClass {
 			INVERSE=0x70    // Black on white.
 		};
 
-		MonoClass(int handle); // RA2: 0x0059E190, TibSun has a default constructor
-		~MonoClass(void);
-
-		static void Enable(void); // RA2: 0x0059D9C0, shows the mono window
-		static void Disable(void); // RA2: 0x0059DA00, hides it
-		static bool Is_Enabled(void) {return(Enabled);};
-		static MonoClass * Get_Page(int index); // RA2: returns the mono page of that index
+		DebugPage(int handle); // RA2: 0x0059E190, TibSun has a default constructor
+		~DebugPage(void);
 
 		void Sub_Window(int x=0, int y=0, int w=80, int h=25);
 		void Fill_Attrib(int x, int y, int w, int h, MonoAttribute attrib);
 		void Clear(void);
+		void Blank(void); // level-2 1.001: STEERING helper form (gibbo101 DebugPage::Blank) of Clear's grid loop, inline in mono.cpp (see there)
 		void Set_Cursor(int x, int y);
 		void Print(char const *text);
 		void Print(int text);
@@ -81,11 +85,7 @@ class MonoClass {
 		**	This merely makes a duplicate of the mono object into a newly created mono
 		**	object.
 		*/
-		MonoClass (MonoClass const &);
-
-		static MonoClass * Current;
-
-	private:
+		DebugPage (DebugPage const &);
 
 		/*
 		**	The page of RA2 is a grid of characters with an attribute for each, drawn on a
@@ -109,10 +109,23 @@ class MonoClass {
 		bool Changed; // RA2: +0x2734
 
 		/*
-		**	If this is true, then monochrome output is allowed. It defaults to false
-		**	so that monochrome output must be explicitly enabled.
+		**	level-2 1.001: the window state the Debug_Window_* functions write and the members read: output is allowed
+		**	while Enabled is true (0xA58B22, set by Debug_Window_Show, cleared by Debug_Window_Hide), Current is the page
+		**	on display (0xA58B24). The TibSun names; two static data members are also what the includers' VC6 counts
+		**	require (queue.cpp `_$E` / `_$S` numbering, mono1), gibbo101's provisional globals were DebugVisible /
+		**	CurrentDebugPage.
 		*/
 		static bool Enabled;
+		static DebugPage * Current;
 
-		MonoClass & operator = (MonoClass const & );
+	private:
+		DebugPage & operator = (DebugPage const & );
 };
+
+/*
+**	level-2 1.001: the window functions of mono.cpp that the 1.006 code reached through MonoClass statics.
+**	Output is allowed while DebugPage::Enabled (0xA58B22) is set; the page on display is DebugPage::Current (0xA58B24).
+*/
+void __fastcall Debug_Window_Show(void); // level-2 1.001: 0x19A7B0 (1.006 MonoClass::Enable)
+void __fastcall Debug_Window_Hide(void); // level-2 1.001: 0x19A7F0 (1.006 MonoClass::Disable)
+DebugPage * __fastcall Debug_Window_Get_Page(int index); // level-2 1.001: 0x19A840 (1.006 MonoClass::Get_Page)

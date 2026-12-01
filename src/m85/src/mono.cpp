@@ -1,5 +1,5 @@
 /**
- *  RA2: the monochrome debug window (MonoClass): an 80 x 25 character page drawn with GDI.
+ *  RA2: the monochrome debug window (MonoClass, 1.001 DebugPage): an 80 x 25 character page drawn with GDI.
  *  In the executable these functions lie directly before motlib.cpp's (0x0059E160-0x0059EB60).
  */
 
@@ -27,55 +27,21 @@
 // debugpage.h; the names are provisional, the layout (0x2738 bytes) was checked against 1.001's constructor.
 #include <string.h>
 
-struct DebugPage { // level-2 1.001: one 80 x 25 page of text and attributes, drawn into the debug window
-	char Text[80][25];
-	int Attr[80][25];
-	int Pad[2];
-	int Index;
-	int Field271C;
-	int Field2720;
-	int Field2724;
-	int Field2728;
-	int Columns;
-	int Rows;
-	bool Dirty;
-
-	DebugPage(int index) :
-		Index(index), Field271C(0), Field2720(0), Field2724(0), Field2728(0), Columns(80), Rows(25)
-	{
-		Clear(); // level-2 1.001: expanded inline, the executable's Reset is a separate call
-	}
-	void Reset(void); // 0x19B080: the same steps as Clear, but the executable calls it out of line (the A, I and M keys of the window)
-	void Clear(void)
-	{
-		Blank();
-		Dirty = true;
-		Refresh(0, 0, 80, 25);
-	}
-	void Blank(void)
-	{
-		for (int row = 0; row < 25; row++) {
-			for (int col = 0; col < 80; col++) {
-				Text[col][row] = ' ';
-				Attr[col][row] = 0;
-			}
-		}
-	}
-	void Refresh(int x, int y, int w, int h); // 0x19B880
-};
+// level-2 1.001: one 80 x 25 page of text and attributes, drawn into the debug window: struct DebugPage of mono.h (mono1: the
+// former local DebugPage of this file and the 1.006 MonoClass are one class; its Reset 0x19B080 is DebugPage::Clear).
 
 extern DebugPage * DebugPages[8]; // 0xA58A58
 extern HINSTANCE DebugInstance; // 0xA58B18
 extern HWND DebugParentWindow; // 0xA58B1C
 extern bool DebugEnabled; // 0xA58B20
 extern bool DebugShowPending; // 0xA58B21
-extern bool DebugVisible; // 0xA58B22
-extern DebugPage * CurrentDebugPage; // 0xA58B24
-extern HWND DebugWindow; // 0xA58B28
-extern HGDIOBJ DebugFont; // 0xA58B2C
-extern TEXTMETRIC DebugTextMetric; // 0xA58AB8
-extern int DebugBackColor; // 0xA58A18
-extern int DebugTextColor; // 0xA58A00
+bool DebugPage::Enabled; // 0xA58B22, level-2 1.001: the one enable flag (gibbo101 DebugVisible); defined here (mono1)
+DebugPage * DebugPage::Current; // 0xA58B24, level-2 1.001: the page on display (gibbo101 CurrentDebugPage); defined here (mono1)
+HWND DebugWindow; // 0xA58B28, level-2 1.001: the dialog the pages are drawn on (1.006 MonoWindow); defined here (mono1)
+HGDIOBJ DebugFont; // 0xA58B2C, level-2 1.001: its Courier font (1.006 MonoFont); defined here (mono1)
+TEXTMETRIC DebugTextMetric; // 0xA58AB8, level-2 1.001: the font's metrics (1.006 MonoMetrics); defined here (mono1)
+int DebugBackColor; // 0xA58A18, level-2 1.001: COLOR_BTNFACE (1.006 MonoBackColor); defined here (mono1)
+int DebugTextColor; // 0xA58A00, level-2 1.001: COLOR_WINDOWTEXT (1.006 MonoTextColor); defined here (mono1)
 extern void Create_Debug_Window(void); // 0x19A920
 extern void __fastcall Add_Audio_File_Window(HWND window); // 0x122060
 extern void __fastcall Remove_Audio_File_Window(HWND window); // 0x1220C0
@@ -100,7 +66,7 @@ void __fastcall Debug_Window_Init(HINSTANCE instance, HWND window, bool enabled)
 	for (int i = 0; i < 8; i++) {
 		DebugPages[i] = new DebugPage(i);
 	}
-	CurrentDebugPage = DebugPages[0];
+	DebugPage::Current = DebugPages[0];
 	for (int j = 0; j < 8; j++) {
 		DebugPages[j]->Clear(); // level-2 1.001: inline
 	}
@@ -108,7 +74,7 @@ void __fastcall Debug_Window_Init(HINSTANCE instance, HWND window, bool enabled)
 		if (DebugWindow == NULL) {
 			Create_Debug_Window();
 		}
-		DebugVisible = true;
+		DebugPage::Enabled = true;
 		ShowWindow(DebugWindow, SW_SHOWNORMAL);
 		SetFocus(DebugParentWindow);
 	}
@@ -141,7 +107,7 @@ void __fastcall Debug_Window_Show_Or_Defer(void) // level-2 1.001: 0x19A760, ado
 		if (DebugWindow == NULL) {
 			Create_Debug_Window();
 		}
-		DebugVisible = true;
+		DebugPage::Enabled = true;
 		ShowWindow(DebugWindow, SW_SHOWNORMAL);
 		SetFocus(DebugParentWindow);
 	}
@@ -153,7 +119,7 @@ void __fastcall Debug_Window_Show(void) // level-2 1.001: 0x19A7B0, adopted from
 		if (DebugWindow == NULL) {
 			Create_Debug_Window();
 		}
-		DebugVisible = true;
+		DebugPage::Enabled = true;
 		ShowWindow(DebugWindow, SW_SHOWNORMAL);
 		SetFocus(DebugParentWindow);
 	}
@@ -163,14 +129,14 @@ void __fastcall Debug_Window_Hide(void) // level-2 1.001: 0x19A7F0, adopted from
 {
 	DebugShowPending = false;
 	if (DebugWindow != NULL) {
-		DebugVisible = false;
+		DebugPage::Enabled = false;
 		ShowWindow(DebugWindow, SW_HIDE);
 	}
 }
 
 int __fastcall Debug_Window_Is_Shown(void) // level-2 1.001: 0x19A810, adopted from gibbo101 (FUN_005BC420)
 {
-	if (DebugVisible || DebugShowPending) {
+	if (DebugPage::Enabled || DebugShowPending) {
 		return 1;
 	}
 	return 0;
@@ -178,7 +144,7 @@ int __fastcall Debug_Window_Is_Shown(void) // level-2 1.001: 0x19A810, adopted f
 
 DebugPage * __fastcall Debug_Window_Current_Page(void) // level-2 1.001: 0x19A830, written from the disassembly; name INFERRED
 {
-	return CurrentDebugPage;
+	return DebugPage::Current;
 }
 
 DebugPage * __fastcall Debug_Window_Get_Page(int index) // level-2 1.001: 0x19A840, written from the disassembly; name INFERRED
@@ -189,9 +155,9 @@ DebugPage * __fastcall Debug_Window_Get_Page(int index) // level-2 1.001: 0x19A8
 void __fastcall Debug_Window_Select_Page(int index) // level-2 1.001: 0x19A850, adopted from gibbo101 (FUN_005BC460)
 {
 	DebugPage * page = DebugPages[index];
-	CurrentDebugPage = page;
+	DebugPage::Current = page;
 	page->Clear(); // level-2 1.001: inline
-	CurrentDebugPage->Refresh(0, 0, 80, 25);
+	DebugPage::Current->Refresh(0, 0, 80, 25);
 }
 
 void __fastcall Debug_Window_Reset_Pages(void) // level-2 1.001: 0x19A8C0, adopted from gibbo101 (FUN_005BC4D0)
@@ -250,11 +216,11 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 		InvalidateRect(hwnd, NULL, TRUE);
 		PAINTSTRUCT ps;
 		BeginPaint(hwnd, &ps);
-		DebugPage * page = CurrentDebugPage;
-		if (page != NULL && DebugVisible) {
-			if (CurrentDebugPage != page) {
-				CurrentDebugPage = page;
-				void (DebugPage::* reset)(void) = &DebugPage::Reset; (page->*reset)(); // level-2 1.001: STEERING member-pointer local: Reset out of line (replaces a pragma auto_inline pair)
+		DebugPage * page = DebugPage::Current;
+		if (page != NULL && DebugPage::Enabled) {
+			if (DebugPage::Current != page) {
+				DebugPage::Current = page;
+				void (DebugPage::* clear)(void) = &DebugPage::Clear; (page->*clear)(); // level-2 1.001: STEERING member-pointer local: Clear (the former Reset) out of line (replaces a pragma auto_inline pair)
 			}
 			page->Refresh(0, 0, 80, 25);
 		}
@@ -349,42 +315,42 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 			return FALSE;
 		case 'A':
 		case 'a':
-			CurrentDebugPage = DebugPages[5];
-			{ void (DebugPage::* reset)(void) = &DebugPage::Reset; (CurrentDebugPage->*reset)(); } // level-2 1.001: STEERING member-pointer local: Reset out of line (replaces a pragma auto_inline pair)
-			CurrentDebugPage->Refresh(0, 0, 80, 25);
+			DebugPage::Current = DebugPages[5];
+			{ void (DebugPage::* clear)(void) = &DebugPage::Clear; (DebugPage::Current->*clear)(); } // level-2 1.001: STEERING member-pointer local: Clear (the former Reset) out of line (replaces a pragma auto_inline pair)
+			DebugPage::Current->Refresh(0, 0, 80, 25);
 			return FALSE;
 		case 'I':
 		case 'i':
-			CurrentDebugPage = DebugPages[7];
-			{ void (DebugPage::* reset)(void) = &DebugPage::Reset; (CurrentDebugPage->*reset)(); } // level-2 1.001: STEERING member-pointer local: Reset out of line (replaces a pragma auto_inline pair)
-			CurrentDebugPage->Refresh(0, 0, 80, 25);
+			DebugPage::Current = DebugPages[7];
+			{ void (DebugPage::* clear)(void) = &DebugPage::Clear; (DebugPage::Current->*clear)(); } // level-2 1.001: STEERING member-pointer local: Clear (the former Reset) out of line (replaces a pragma auto_inline pair)
+			DebugPage::Current->Refresh(0, 0, 80, 25);
 			return FALSE;
 		case 'M':
 		case 'm':
-			CurrentDebugPage = DebugPages[6];
-			{ void (DebugPage::* reset)(void) = &DebugPage::Reset; (CurrentDebugPage->*reset)(); } // level-2 1.001: STEERING member-pointer local: Reset out of line (replaces a pragma auto_inline pair)
-			CurrentDebugPage->Refresh(0, 0, 80, 25);
+			DebugPage::Current = DebugPages[6];
+			{ void (DebugPage::* clear)(void) = &DebugPage::Clear; (DebugPage::Current->*clear)(); } // level-2 1.001: STEERING member-pointer local: Clear (the former Reset) out of line (replaces a pragma auto_inline pair)
+			DebugPage::Current->Refresh(0, 0, 80, 25);
 			return FALSE;
 		case ',':
 		case '<': {
-			int next = CurrentDebugPage->Index + 1;
+			int next = DebugPage::Current->Handle + 1;
 			if (next == 8) {
 				next = 0;
 			}
-			CurrentDebugPage = DebugPages[next];
-			CurrentDebugPage->Clear();
-			CurrentDebugPage->Refresh(0, 0, 80, 25);
+			DebugPage::Current = DebugPages[next];
+			DebugPage::Current->Clear();
+			DebugPage::Current->Refresh(0, 0, 80, 25);
 			return FALSE;
 		}
 		case '.':
 		case '>': {
-			int prev = CurrentDebugPage->Index - 1;
+			int prev = DebugPage::Current->Handle - 1;
 			if (prev < 0) {
 				prev = 7;
 			}
-			CurrentDebugPage = DebugPages[prev];
-			CurrentDebugPage->Clear();
-			CurrentDebugPage->Refresh(0, 0, 80, 25);
+			DebugPage::Current = DebugPages[prev];
+			DebugPage::Current->Clear();
+			DebugPage::Current->Refresh(0, 0, 80, 25);
 			return FALSE;
 		}
 		default:
@@ -394,7 +360,7 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 	if (msg == WM_COMMAND) {
 		DebugShowPending = false;
 		if (DebugWindow != NULL) {
-			DebugVisible = false;
+			DebugPage::Enabled = false;
 			ShowWindow(DebugWindow, SW_HIDE);
 		}
 		return TRUE;
@@ -403,22 +369,10 @@ BOOL CALLBACK Debug_Window_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpara
 }
 
 
-/// <summary>
-/// Whether the mono window is on and the page it shows.
-/// </summary>
-bool MonoClass::Enabled = false; // RA2: 0x00A70F0A
-MonoClass * MonoClass::Current; // RA2: 0x00A70F0C
-
-static HWND MonoWindow; // RA2: 0x00A70F10, the dialog the pages are drawn on
-static HFONT MonoFont; // RA2: 0x00A70F14, the Courier font of the dialog
-static TEXTMETRICA MonoMetrics; // RA2: 0x00A70EA0, the font's metrics (height, external leading and maximum width are read)
-static COLORREF MonoTextColor; // RA2: 0x00A70DE8
-static COLORREF MonoBackColor; // RA2: 0x00A70E00
+// level-2 1.001: the 1.006 file statics MonoWindow / MonoFont / MonoMetrics / MonoTextColor / MonoBackColor are the Debug*
+// globals defined above, and Enabled / Current are DebugPage's statics (mono1): 1.001 has one set, written by Debug_Window_* and read here.
 
 
-/// <summary>
-/// The pixel position of a character cell.
-/// </summary>
 struct MonoPoint : public Point2D // RA2: as above
 {
 	MonoPoint(int column, int row); // RA2: as above
@@ -427,13 +381,13 @@ struct MonoPoint : public Point2D // RA2: as above
 
 MonoPoint::MonoPoint(int column, int row) // RA2: 0x0059E160, the cell size from the font metrics with a margin of ten pixels
 {
-	Point2D p(MonoMetrics.tmMaxCharWidth * column + 10, (MonoMetrics.tmHeight + MonoMetrics.tmExternalLeading) * row + 10); // RA2: as above
+	Point2D p(DebugTextMetric.tmMaxCharWidth * column + 10, (DebugTextMetric.tmHeight + DebugTextMetric.tmExternalLeading) * row + 10); // RA2: as above
 	X = p.X; // RA2: as above
 	Y = p.Y; // RA2: as above
 }
 
 
-MonoClass::MonoClass(int handle) // RA2: 0x0059E190, starts a blank 80 x 25 window at the top left
+DebugPage::DebugPage(int handle) // RA2: 0x0059E190, starts a blank 80 x 25 window at the top left
 {
 	Handle = handle; // RA2: as above
 	X = 0; // RA2: as above
@@ -446,25 +400,25 @@ MonoClass::MonoClass(int handle) // RA2: 0x0059E190, starts a blank 80 x 25 wind
 }
 
 
-MonoClass::~MonoClass(void) // RA2: 0x0059E220, an empty destructor
+DebugPage::~DebugPage(void) // RA2: 0x0059E220, an empty destructor
 {
 }
 
 
-int MonoClass::Get_Handle(void) const // RA2: 0x0059E230
+int DebugPage::Get_Handle(void) const // RA2: 0x0059E230
 {
 	return(Handle); // RA2: as above
 }
 
 
-void MonoClass::Set_Cursor(int x, int y) // RA2: 0x0059E240
+void DebugPage::Set_Cursor(int x, int y) // RA2: 0x0059E240
 {
 	X = x; // RA2: as above
 	Y = y; // RA2: as above
 }
 
 
-void MonoClass::Sub_Window(int x, int y, int w, int h) // RA2: 0x0059E260, stores the window without clipping it
+void DebugPage::Sub_Window(int x, int y, int w, int h) // RA2: 0x0059E260, stores the window without clipping it
 {
 	WindowX = x; // RA2: as above
 	WindowY = y; // RA2: as above
@@ -473,26 +427,33 @@ void MonoClass::Sub_Window(int x, int y, int w, int h) // RA2: 0x0059E260, store
 }
 
 
-void MonoClass::Clear(void) // RA2: 0x0059E290, blanks the whole 80 x 25 grid and redraws it
+inline void DebugPage::Blank(void) // level-2 1.001: STEERING helper form (gibbo101 DebugPage::Blank) of Clear's grid loop: with the loop written
+// directly in Clear, Debug_Window_Init's inlined second Clear has lea edx,[ecx+edi] for [edi+ecx]; its body in the class (mono.h) is count-type in queue Print_CRCs (mono1)
 {
-	for (int y = 0; y < LINES; y++) { // RA2: as above
-		for (int x = 0; x < COLUMNS; x++) { // RA2: as above
-			Characters[x][y] = ' '; // RA2: as above
-			Attributes[x][y] = 0; // RA2: as above
+	for (int y = 0; y < LINES; y++) {
+		for (int x = 0; x < COLUMNS; x++) {
+			Characters[x][y] = ' ';
+			Attributes[x][y] = 0;
 		}
 	}
+}
+
+
+void DebugPage::Clear(void) // RA2: 0x0059E290, blanks the whole 80 x 25 grid and redraws it
+{
+	Blank(); // level-2 1.001: the grid loop (mono.h)
 	Changed = true; // RA2: as above
 	Refresh(0, 0, COLUMNS, LINES); // RA2: as above
 }
 
 
-bool MonoClass::Is_Changed(void) const // RA2: 0x0059E2E0
+bool DebugPage::Is_Changed(void) const // RA2: 0x0059E2E0
 {
 	return(Changed); // RA2: as above
 }
 
 
-void MonoClass::View(void) // RA2: 0x0059E2F0, a page that was not on display is cleared first
+void DebugPage::View(void) // RA2: 0x0059E2F0, a page that was not on display is cleared first
 {
 	if (Enabled) { // RA2: as above
 		if (Current != this) { // RA2: as above
@@ -504,7 +465,7 @@ void MonoClass::View(void) // RA2: 0x0059E2F0, a page that was not on display is
 }
 
 
-void MonoClass::Set_Default_Attribute(MonoAttribute attrib) // RA2: 0x0059E370
+void DebugPage::Set_Default_Attribute(MonoAttribute attrib) // RA2: 0x0059E370
 {
 	if (Enabled) { // RA2: as above
 		Attribute = attrib; // RA2: as above
@@ -512,7 +473,7 @@ void MonoClass::Set_Default_Attribute(MonoAttribute attrib) // RA2: 0x0059E370
 }
 
 
-void MonoClass::Fill_Attrib(int x, int y, int w, int h, MonoAttribute attrib) // RA2: 0x0059E390, window relative block
+void DebugPage::Fill_Attrib(int x, int y, int w, int h, MonoAttribute attrib) // RA2: 0x0059E390, window relative block
 {
 	if (Enabled) { // RA2: as above
 		int left = WindowX + x; // RA2: as above
@@ -529,7 +490,7 @@ void MonoClass::Fill_Attrib(int x, int y, int w, int h, MonoAttribute attrib) //
 }
 
 
-void MonoClass::Scroll(int lines) // RA2: 0x0059E410, positive moves the window's text up, negative down
+void DebugPage::Scroll(int lines) // RA2: 0x0059E410, positive moves the window's text up, negative down
 {
 	if (Enabled) { // RA2: as above
 		int x = WindowX; // RA2: as above
@@ -560,7 +521,7 @@ void MonoClass::Scroll(int lines) // RA2: 0x0059E410, positive moves the window'
 }
 
 
-void MonoClass::Pan(int cols) // RA2: 0x0059E590, positive moves the window's text left, negative right
+void DebugPage::Pan(int cols) // RA2: 0x0059E590, positive moves the window's text left, negative right
 {
 	if (Enabled) { // RA2: as above
 		int x = WindowX; // RA2: as above
@@ -591,7 +552,7 @@ void MonoClass::Pan(int cols) // RA2: 0x0059E590, positive moves the window's te
 }
 
 
-void MonoClass::Print(char const * text) // RA2: 0x0059E6D0, writes at the cursor clipped to the window width, a newline returns the cursor to column 0 one line down
+void DebugPage::Print(char const * text) // RA2: 0x0059E6D0, writes at the cursor clipped to the window width, a newline returns the cursor to column 0 one line down
 {
 	if (Enabled) { // RA2: as above
 		int cx = X; // RA2: as above
@@ -619,7 +580,7 @@ void MonoClass::Print(char const * text) // RA2: 0x0059E6D0, writes at the curso
 }
 
 
-void __cdecl MonoClass::Printf(char const * text, ...) // RA2: 0x0059E7F0
+void __cdecl DebugPage::Printf(char const * text, ...) // RA2: 0x0059E7F0
 {
 	if (Enabled) { // RA2: as above
 		char buffer[256]; // RA2: as above
@@ -632,7 +593,7 @@ void __cdecl MonoClass::Printf(char const * text, ...) // RA2: 0x0059E7F0
 }
 
 
-void __cdecl MonoClass::Printf(wchar_t const * text, ...) // RA2: 0x0059E840, formats wide, then prints narrow through %S
+void __cdecl DebugPage::Printf(wchar_t const * text, ...) // RA2: 0x0059E840, formats wide, then prints narrow through %S
 {
 	if (Enabled) { // RA2: as above
 		wchar_t wide[256]; // RA2: as above
@@ -646,7 +607,7 @@ void __cdecl MonoClass::Printf(wchar_t const * text, ...) // RA2: 0x0059E840, fo
 }
 
 
-void MonoClass::Text_Print(char const * text, int x, int y, MonoAttribute attrib) // RA2: 0x0059E8A0
+void DebugPage::Text_Print(char const * text, int x, int y, MonoAttribute attrib) // RA2: 0x0059E8A0
 {
 	if (Enabled) { // RA2: as above
 		Set_Cursor(x, y); // RA2: as above
@@ -656,7 +617,7 @@ void MonoClass::Text_Print(char const * text, int x, int y, MonoAttribute attrib
 }
 
 
-void MonoClass::Text_Print(wchar_t const * text, int x, int y, MonoAttribute attrib) // RA2: 0x0059E8E0, prints a wide string through %S
+void DebugPage::Text_Print(wchar_t const * text, int x, int y, MonoAttribute attrib) // RA2: 0x0059E8E0, prints a wide string through %S
 {
 	if (Enabled) { // RA2: as above
 		char buffer[1024]; // RA2: as above
@@ -668,7 +629,7 @@ void MonoClass::Text_Print(wchar_t const * text, int x, int y, MonoAttribute att
 }
 
 
-char MonoClass::Map_Character(char character) // RA2: 0x0059E960, line drawing characters of the IBM set become + | - =
+char DebugPage::Map_Character(char character) // RA2: 0x0059E960, line drawing characters of the IBM set become + | - =
 {
 	if (character == '\n') { // RA2: as above
 		return(' '); // RA2: as above
@@ -689,16 +650,16 @@ char MonoClass::Map_Character(char character) // RA2: 0x0059E960, line drawing c
 }
 
 
-void MonoClass::Draw_Character(HDC dc, int x, int y) // RA2: 0x0059E9D0, attribute 1 is inverse video
+void DebugPage::Draw_Character(HDC dc, int x, int y) // RA2: 0x0059E9D0, attribute 1 is inverse video
 {
 	int attribute = Attributes[x][y]; // RA2: as above
 	if (attribute != DrawnAttribute) { // RA2: as above
 		if (attribute == 1) { // RA2: as above
-			SetBkColor(dc, MonoTextColor); // RA2: as above
-			SetTextColor(dc, MonoBackColor); // RA2: as above
+			SetBkColor(dc, DebugTextColor); // RA2: as above
+			SetTextColor(dc, DebugBackColor); // RA2: as above
 		} else {
-			SetBkColor(dc, MonoBackColor); // RA2: as above
-			SetTextColor(dc, MonoTextColor); // RA2: as above
+			SetBkColor(dc, DebugBackColor); // RA2: as above
+			SetTextColor(dc, DebugTextColor); // RA2: as above
 		}
 		DrawnAttribute = attribute; // RA2: as above
 	}
@@ -708,33 +669,22 @@ void MonoClass::Draw_Character(HDC dc, int x, int y) // RA2: 0x0059E9D0, attribu
 }
 
 
-void MonoClass::Refresh(int x, int y, int w, int h) // RA2: 0x0059EA90, redraws a block of cells when this is the page on display
+void DebugPage::Refresh(int x, int y, int w, int h) // RA2: 0x0059EA90, redraws a block of cells when this is the page on display
 {
 	if (Enabled && this == Current) { // RA2: as above
-		HDC dc = GetDC(MonoWindow); // RA2: as above
+		HDC dc = GetDC(DebugWindow); // RA2: as above
 		SetBkMode(dc, OPAQUE); // RA2: as above
-		SetBkColor(dc, MonoBackColor); // RA2: as above
-		SetTextColor(dc, MonoTextColor); // RA2: as above
+		SetBkColor(dc, DebugBackColor); // RA2: as above
+		SetTextColor(dc, DebugTextColor); // RA2: as above
 		if (dc != NULL) { // RA2: as above
-			HGDIOBJ old_font = SelectObject(dc, MonoFont); // RA2: as above
+			HGDIOBJ old_font = SelectObject(dc, DebugFont); // RA2: as above
 			for (int row = y; row < y + h; row++) { // RA2: as above
 				for (int column = x; column < x + w; column++) { // RA2: as above
 					Draw_Character(dc, column, row); // RA2: as above
 				}
 			}
 			SelectObject(dc, old_font); // RA2: as above
-			ReleaseDC(MonoWindow, dc); // RA2: as above
+			ReleaseDC(DebugWindow, dc); // RA2: as above
 		}
 	}
 }
-
-
-// level-2 1.001: MERGED from motlib.cpp with the debug text window (DebugPage is declared above)
-// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site; was: level-2 1.001: the executable calls Reset out of line from the window procedure
-void DebugPage::Reset(void) // level-2 1.001: 0x19B080, adopted from gibbo101 (DebugPage::Reset)
-{
-	Blank();
-	Dirty = true;
-	Refresh(0, 0, 80, 25);
-}
-// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site

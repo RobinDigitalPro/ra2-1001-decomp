@@ -578,7 +578,7 @@ void Clear_Cycle_List()
 }
 
 // 0x2ea7f0: true when no unselected member of the team is left.
-bool Is_Team_Selected(int team)
+bool Group_Is_All_Selected(int team)
 {
     int count = Technos.Count();
     for (int index = 0; index < count; index++) {
@@ -591,7 +591,7 @@ bool Is_Team_Selected(int team)
 }
 
 // 0x2ea860
-int Team_Member_Count(int team)
+int Group_Count(int team)
 {
     int members = 0;
     int count = Technos.Count();
@@ -773,7 +773,7 @@ void Create_Team_Command(int team)
 }
 
 // 0x2eadf0
-void Clear_Team(int team)
+void Group_Clear(int team)
 {
     int count = Technos.Count();
     for (int index = 0; index < count; index++) {
@@ -934,7 +934,7 @@ void Attack_Move_Disarm()
 }
 
 // 0x2eb4d0
-bool Is_Attack_Move()
+bool Can_Force_Order()
 {
     if (AttackMoveArmed) {
         return true;
@@ -1000,7 +1000,7 @@ void Selection_Scope_Message(wchar_t * buffer)
 }
 
 // 0x2eb670
-void Cycle_Message(wchar_t * buffer, wchar_t const * text)
+void Get_Selection_Info_Text(wchar_t * buffer, wchar_t const * text)
 {
     wchar_t name[100];
     if (CycleList->Count() && text) {
@@ -1307,7 +1307,7 @@ void Type_Select_Key_Up()
 }
 
 // 0x2ec4f0
-bool Is_Type_Select_Down()
+bool Is_Type_Select_Key_Held()
 {
     return TypeSelectDown;
 }
@@ -1405,7 +1405,7 @@ void Health_Nav_Command(bool clear)
     }
     delete selected;
 
-    Cycle_Message(buffer, text);
+    Get_Selection_Info_Text(buffer, text);
     Show_Command_Message(buffer);
     LastHealthState = state;
     int commands = CycleList->Count();
@@ -1493,7 +1493,7 @@ void Veterancy_Nav_Command(bool clear)
     }
     delete selected;
 
-    Cycle_Message(buffer, text);
+    Get_Selection_Info_Text(buffer, text);
     Show_Command_Message(buffer);
     LastVeteranState = state;
     int commands = CycleList->Count();

@@ -475,44 +475,44 @@ void MPCooperative::Fill_House_Combo(HWND dialog, int id) // RA2: 0x005A3650
 /// <summary>
 /// Fills the side combo boxes of the player slots with the campaign's houses and selects the only house, or the random choice; hides the slots that are not used and shows the campaign's description.
 /// </summary>
-void MPCooperative::Refresh_Player_Sides(HWND dialog) // RA2: 0x005A3760
-{
-	if (dialog != NULL) { // RA2: as above
-		int count = Session.ScenarioMaxPlayers; // RA2: as above
-		CoopCampEntry * record; // RA2: as above
-		Campaigns->Get_Record(CampaignIndex, &record); // RA2: as above
-		if (record != NULL) { // RA2: as above
-			int players = record->Players.Count(); // RA2: as above
-			if (players != 0) { // RA2: as above
-				for (int i = 0; i < count; i++) { // RA2: as above
-					int id = Player_Side_Combo_ID(i); // RA2: as above
-					Fill_House_Combo(dialog, id); // RA2: as above
-					if (players > 1) { // RA2: as above
-						Select_Side_Combo(dialog, id, -2); // RA2: as above
-						Session.Slots[i]->Set_Country(-2); // RA2: as above
-					} else { // RA2: as above
-						int house = Find_Country_Index(record->Players[0]); // RA2: as above
-						Select_Side_Combo(dialog, id, house); // RA2: as above
-						Session.Slots[i]->Set_Country(house); // RA2: as above
-					}
-				}
-				Hide_Slot_Controls(dialog, count); // RA2: as above
-				HWND lobby = GameoptWindow(); // RA2: as above
-				int type; // RA2: as above
-				if (lobby != NULL && Campaign != NULL && Campaign->Get_Campaign_Type(&type)) { // RA2: as above
-					char label[64]; // RA2: as above
-					sprintf(label, "NAME:COOPDESC%d", type + 1); // RA2: as above
-					HWND item = GetDlgItem(lobby, IDC_CAMPAIGN_DESCRIPTION); // RA2: as above
-					if (item != NULL) { // RA2: as above
-						SendMessageA(item, ST_SETTEXT, 0, (LPARAM)StringTable::LoadString(label, NULL, "C:\\RA2\\MPCoop.cpp", 0x273)); // RA2: as above
-						ShowWindow(item, SW_SHOW); // RA2: as above
-						InvalidateRect(item, NULL, FALSE); // RA2: as above
-					}
-				}
-			}
-		}
-	}
-}
+// level-2 1.001: twin of 0x1a0490 (claimed in src/ra2/MPCoop.cpp as Refresh_Player_Sides; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Sends the campaign's options to the other player: the selected campaign is taken from the campaign object and the player section is filled again when it changed.

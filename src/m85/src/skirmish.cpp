@@ -547,38 +547,38 @@ void __fastcall Skirmish_Hide_Players(HWND dialog, int first) // RA2: as above
 /// <summary>
 /// Runs the skirmish dialog.
 /// </summary>
-bool Skirmish_Mode_Dialog(void)
-{
-	int result = -1; // RA2: as above
-	Rule->Do_HouseTypes(*RuleINI);
-	Rule->Do_Sides(*RuleINI);
-	for (int index = 0; index < HouseTypes.Count(); index++) { // RA2: as above
-		HouseTypes[index]->Read_INI(*RuleINI); // RA2: as above
-	}
-	HWND dialog = OwnerDraw::Begin_Dialog(0x102, Skirmish_Dialog_Proc, 0); // RA2: as above
-	if (dialog != NULL) { // RA2: as above
-		SkirmishDialog = dialog; // RA2: as above
-		SetWindowLong(dialog, 8, (LONG)&result); // RA2: as above
-		OwnerDraw::Display_Dialog(dialog);
-		while (result != 0x617 && result != 0x5C0 && OwnerDraw::Dialog_Message_Handler() != true) { // RA2: as above
-			Title_Screen_Restore(false); // RA2: as above
-		}
-		OwnerDraw::End_Dialog(dialog);
-		SkirmishDialog = NULL; // RA2: as above
-	}
-	if (MultiplayerMapPreview != NULL) {
-		delete MultiplayerMapPreview;
-		MultiplayerMapPreview = NULL;
-	}
-	Session.Write_MultiPlayer_Settings();
-	if (result == 0x5C0) { // RA2: as above
-		Darken_Surface(NULL, true); // RA2: as above
-	}
-	if (result == 0x617) { // RA2: as above
-		return(true);
-	}
-	return(false);
-}
+// level-2 1.001: twin of 0x279320 (claimed in src/ra2/Skirmish.cpp as Skirmish_Mode_Dialog; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// The dialog procedure of the skirmish dialog.

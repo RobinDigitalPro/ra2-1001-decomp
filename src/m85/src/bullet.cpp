@@ -104,10 +104,10 @@
 
 
 // ---- local declarations (to be moved to headers by the integrator) ----
-class LightningStormClass // level-2 1.001: src/ra2/Ion.cpp; only the routine BulletClass::AI calls
+class IonStormClass // level-2 1.001: src/ra2/Ion.cpp; only the routine BulletClass::AI calls (m85 ion.h name)
 {
 	public:
-		static void Flash_Start(void);
+		static void Start_Nuke_Flash(void);
 };
 
 
@@ -950,7 +950,7 @@ void BulletClass::AI(void) // level-2 1.001: at 0x45F380; whole-branch port of g
 					if (HeightAGL < 0) {
 						HeightAGL = 0;
 					}
-					LightningStormClass::Flash_Start();
+					IonStormClass::Start_Nuke_Flash();
 					AnimType anim = AnimTypeClass::From_Name("NUKEBALL");
 					if (anim != ANIM_NONE) {
 						AnimTypeClass * anim_type = AnimTypes[anim];

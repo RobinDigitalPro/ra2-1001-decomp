@@ -253,10 +253,10 @@ void SmudgeTypeClass::Draw_It(Point2D const & point, Rect const & cliprect, int 
 /// </summary>
 /// <returns>Returns with a pointer to the smudge type, which is created and added to the
 /// heap if no type of that name exists yet.</returns>
-SmudgeTypeClass * SmudgeTypeClass::Find_Or_Make(const char *name)
-{
-	return(TFind_Or_Make<SmudgeTypeClass>(name, SmudgeTypes));
-}
+// level-2 1.001: twin of 0x27db00 (claimed in src/ra2/unnamed/TU_67D300.cpp as Find_Or_Make; twins1)
+
+
+
 
 
 /// <summary>

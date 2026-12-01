@@ -109,10 +109,10 @@ void ProgressScreenClass::Initialize(double progress, char count, HWND dialog)
 /// <summary>
 /// RA2: ends the job; later progress requests are ignored.
 /// </summary>
-void ProgressScreenClass::End(void)
-{
-	IsActive = false;
-} // RA2: End at 0x61EDF0 has no MainProgress
+// level-2 1.001: twin of 0x2169e0 (claimed in src/ra2/unnamed/TU_6166B0.cpp as End; twins1)
+
+
+
 
 
 
@@ -225,10 +225,10 @@ void ProgressScreenClass::Set_Layout(Point2D pt, wchar_t const * string, bool fl
 /// <summary>
 /// RA2: sets the width of the name column (-1 for the box's).
 /// </summary>
-void ProgressScreenClass::Set_Row_Width(int width)
-{
-	RowWidth = width;
-}
+// level-2 1.001: twin of 0x216cf0 (claimed in src/ra2/unnamed/TU_6166B0.cpp as Set_Row_Width; twins1)
+
+
+
 
 
 /// <summary>
@@ -627,10 +627,10 @@ void ProgressScreenClass::Clear_Dialog(void)
 /// <summary>
 /// RA2: sets the notice sink that is told of the progress (0x6203E0).
 /// </summary>
-void ProgressScreenClass::Unknown_Virtual_0(int callback)
-{
-	Callback = (INoticeSink *)callback;
-}
+// level-2 1.001: twin of 0x217f90 (claimed in src/ra2/unnamed/TU_6166B0.cpp as Unknown_Virtual_0; twins1)
+
+
+
 
 
 /// <summary>

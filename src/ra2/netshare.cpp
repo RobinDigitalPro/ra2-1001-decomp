@@ -332,7 +332,7 @@ void WOL_Kick_Player(NodeNameType * node);      // 0x74a2c0 (name provisional)
 void Send_Reject(NodeNameType * node);          // 0x5b75c0 (netdlg2.cpp, declared there with NodeNameType)
 void Send_Chat_Announce();                      // 0x5b6f00 (netdlg2.cpp)
 void Refresh_Player_List();                             // 0x5b6fa0 (netdlg2.cpp, meaning unknown)
-void Update_Game_Options(bool force, bool flag);    // 0x5be350
+void Send_Lobby_Options(bool force, bool flag);    // 0x5be350
 void Build_Options_String(char * buffer);       // 0x5b7b10 (netdlg2.cpp)
 void Encode_Game_Options(char * buffer);   // 0x731d10 (name provisional)
 
@@ -995,75 +995,75 @@ static bool SentMCVRedeploy;                    // 0xa5a8bc
 static bool SentCrates;                         // 0xa5a8bd
 
 // 0x5be350
-void Update_Game_Options(bool force, bool now)
-{
-    bool changed = false;
-    if (time(NULL) - SentTime == 0) {
-        if (force) {
-            SendPending = true;
-        }
-        if (!now) {
-            return;
-        }
-    }
-    if (SendPending) {
-        force = true;
-    }
-    SendPending = false;
-    if (g_pChat != NULL) {
-        if (time(NULL) - SentTime >= 5) {
-            changed = true;
-        }
-    } else {
-        if (time(NULL) - SentTime >= 2) {
-            changed = true;
-        }
-    }
-    if (force) changed = true;
-    if (SentGameSpeed != Session.Options.GameSpeed) changed = true;
-    if (SentCredits != Session.Options.Credits) changed = true;
-    if (SentUnitCount != Session.Options.UnitCount) changed = true;
-    if (SentShortGame != Session.Options.ShortGame) changed = true;
-    if (SentSuperWeapons != Session.Options.SuperWeapons) changed = true;
-    if (SentBuildOffAlly != Session.Options.BuildOffAlly) changed = true;
-    if (SentMCVRedeploy != Session.Options.MCVRedeploy) changed = true;
-    if (SentCrates != Session.Options.Crates) changed = true;
-    SentScenarioName[43] = 0;
-    if (_wcsicmp(SentScenarioName, Session.Options.ScenarioName) != 0) changed = true;
-    SentScenarioFile[13] = 0;
-    if (_stricmp(SentScenarioFile, Session.ScenarioFile) != 0) changed = true;
-    SentField85A[32] = 0;
-    if (_stricmp(SentField85A, Session.Field85A) != 0) changed = true;
-    if (SentField87C != Session.Field87C) changed = true;
-    if (SentFlag880 == Session.Flag880 && !changed) {
-        return;
-    }
+void Send_Lobby_Options(bool force, bool now); // level-2 1.001: twin of 0x1be350 (claimed in src/m85/src/netshare.cpp as Update_Game_Options; twins1)
 
-    SentTime = time(NULL);
-    SentGameSpeed = Session.Options.GameSpeed;
-    SentCredits = Session.Options.Credits;
-    SentUnitCount = Session.Options.UnitCount;
-    SentShortGame = Session.Options.ShortGame;
-    SentSuperWeapons = Session.Options.SuperWeapons;
-    SentBuildOffAlly = Session.Options.BuildOffAlly;
-    SentMCVRedeploy = Session.Options.MCVRedeploy;
-    SentCrates = Session.Options.Crates;
-    wcscpy(SentScenarioName, Session.Options.ScenarioName);
-    strcpy(SentField85A, Session.Field85A);
-    strcpy(SentScenarioFile, Session.ScenarioFile);
-    SentField87C = Session.Field87C;
-    SentFlag880 = Session.Flag880;
 
-    char buffer[0x208];
-    memset(buffer, 0, sizeof(buffer));
-    if (g_pChat != NULL) {
-        Encode_Game_Options(buffer);
-        Send_Public_Game_Options(buffer);
-    } else {
-        Build_Options_String(buffer);
-        Send_Public_Game_Options(buffer);
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x5be620
 void Send_Lobby_Leave()
@@ -2188,50 +2188,50 @@ static inline void Slot_IDs(int slot, int & name_id, int & control_id)
 }
 
 // 0x5c4330
-void Show_Slots(HWND dialog, int first, int count)
-{
-    for (int i = first; i < first + count; i++) {
-        int name_id;
-        int control_id;
-        Slot_IDs(i, name_id, control_id);
-        int flag_id = Player_Control_ID(i);
-        int color_id = Player_Color_Combo_ID(i);
-        int side_id = Player_Side_Combo_ID(i);
-        HWND name = GetDlgItem(dialog, name_id);
-        HWND control = GetDlgItem(dialog, control_id);
-        HWND flag = GetDlgItem(dialog, flag_id);
-        HWND color = GetDlgItem(dialog, color_id);
-        HWND side = GetDlgItem(dialog, side_id);
-        ShowWindow(name, SW_SHOW);
-        ShowWindow(control, SW_SHOW);
-        ShowWindow(flag, SW_SHOW);
-        ShowWindow(color, SW_SHOW);
-        ShowWindow(side, SW_SHOW);
-    }
-}
+void Show_Slot_Controls(HWND dialog, int first, int count); // level-2 1.001: twin of 0x1c4330 (claimed in src/m85/src/netshare.cpp as Show_Slots; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x5c44c0
-void Hide_Slots(HWND dialog, int first)
-{
-    for (int i = first; i < 8; i++) {
-        int name_id;
-        int control_id;
-        Slot_IDs(i, name_id, control_id);
-        int flag_id = Player_Control_ID(i);
-        int side_id = Player_Side_Combo_ID(i);
-        int color_id = Player_Color_Combo_ID(i);
-        HWND name = GetDlgItem(dialog, name_id);
-        HWND control = GetDlgItem(dialog, control_id);
-        HWND flag = GetDlgItem(dialog, flag_id);
-        HWND side = GetDlgItem(dialog, side_id);
-        HWND color = GetDlgItem(dialog, color_id);
-        ShowWindow(name, SW_HIDE);
-        ShowWindow(control, SW_HIDE);
-        ShowWindow(flag, SW_HIDE);
-        ShowWindow(side, SW_HIDE);
-        ShowWindow(color, SW_HIDE);
-    }
-}
+void Hide_Slot_Controls(HWND dialog, int first); // level-2 1.001: twin of 0x1c44c0 (claimed in src/m85/src/netshare.cpp as Hide_Slots; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 static inline int Limit_Players(MultiplayerGameMode * mode, int count)
 {
@@ -2262,9 +2262,9 @@ void Update_Slot_Count(HWND dialog, int old_count, int new_count, MultiplayerGam
     int change = new_count - old_count;
     if (change != 0) {
         if (change > 0) {
-            Show_Slots(dialog, old_count, change);
+            Show_Slot_Controls(dialog, old_count, change);
         } else if (change < 0) {
-            Hide_Slots(dialog, new_count);
+            Hide_Slot_Controls(dialog, new_count);
         }
     }
 }
@@ -2282,9 +2282,9 @@ void Open_Slots(HWND dialog, int first, int count)
             Set_Slot_Node(dialog, id, ClosedNode, false);
         }
     }
-    Show_Slots(dialog, first, count);
+    Show_Slot_Controls(dialog, first, count);
     Refresh_Player_List();
-    Update_Game_Options(true, false);
+    Send_Lobby_Options(true, false);
 }
 
 // 0x5c4840
@@ -2299,13 +2299,13 @@ void Close_Slots(HWND dialog, int first)
             Set_Slot_Node(dialog, id, ClosedNode, true);
         }
     }
-    Hide_Slots(dialog, first);
+    Hide_Slot_Controls(dialog, first);
     if (g_pChat != NULL) {
         Redraw_Player_List();
     } else {
         Refresh_Player_List();
     }
-    Update_Game_Options(true, false);
+    Send_Lobby_Options(true, false);
 }
 
 // 0x5c4c60
@@ -2421,7 +2421,7 @@ void Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int mode)
             } else {
                 Refresh_Player_List();
             }
-            Update_Game_Options(true, false);
+            Send_Lobby_Options(true, false);
         }
     }
 }

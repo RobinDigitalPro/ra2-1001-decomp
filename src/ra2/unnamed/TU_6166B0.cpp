@@ -62,10 +62,10 @@ class ProgressScreenClass {
 public:
     ProgressScreenClass();
     ~ProgressScreenClass();
-    virtual void Set_Notice(int value);
+    virtual void Unknown_Virtual_0(int value);
 
     void Init(int x48, int x4c, int count, void * x64);
-    void Deactivate(void);
+    void End(void);
     void Free_Shape(void);
     void Set_Side(int side);
     int Get_Side(void) const;
@@ -73,7 +73,7 @@ public:
     ColorScheme * Bar_Scheme(void) const;
     ColorScheme * Player_Scheme(int index);
     void Set_Shape(char const * name, void * palette, int x74);
-    void Set_X78(int value);
+    void Set_Row_Width(int value);
     void Shape_Size(int & width, int & height);
     void Flag_Size(int & width, int & height);
     bool Has_X64(void) const;
@@ -135,7 +135,7 @@ void ProgressScreenClass::Init(int x48, int x4c, int count, void * x64)
     X7C = -1;
 }
 
-void ProgressScreenClass::Deactivate(void)
+void ProgressScreenClass::End(void)
 {
     IsActive = false;
 }
@@ -201,7 +201,7 @@ void ProgressScreenClass::Set_Shape(char const * name, void * palette, int x74)
     }
 }
 
-void ProgressScreenClass::Set_X78(int value)
+void ProgressScreenClass::Set_Row_Width(int value)
 {
     X78 = value;
 }
@@ -241,7 +241,7 @@ void ProgressScreenClass::Flag_Size(int & width, int & height)
 
 
 
-void ProgressScreenClass::Set_Notice(int value)
+void ProgressScreenClass::Unknown_Virtual_0(int value)
 {
     Notice = value;
 }

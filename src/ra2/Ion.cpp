@@ -1,9 +1,9 @@
 // C:\RA2\Ion.cpp (level-2 reconstruction of GAME.EXE 1.001)
 // Lightning (ion) storm weather: clouds appear over a target cell, lightning bolts strike from
-// them, and the scene ambient/tint is changed while the storm (or a nuke flash, FlashStatus 1/2)
+// them, and the scene ambient/tint is changed while the storm (or a nuke flash, NukeFlashState 1/2)
 // is active. The file name is proven by __FILE__ ("C:\RA2\Ion.cpp") in 0x11ee70, 0x11f740 and
 // 0x120130; the strings name the effect "LightningStorm". There is no RTTI for the storm class;
-// the class name LightningStormClass and all member, function and global names are provisional.
+// the class name IonStormClass and all member, function and global names are provisional.
 //
 // TU boundary: 0x11e450 .. 0x1204d7. 0x11e450..0x11e611 is this TU's own GAMECONST.H block, then
 // the 16-byte zero initializer 0x11e620 (.bss 0xa394d8), Coords 0x11e640 (.bss 0xa394b8), the
@@ -159,6 +159,7 @@ class HouseClass {
 public:
     bool Is_Ally(HouseClass const * house) const;   // 0x4e4be0
     void Begin_Radar_Blackout(int duration);             // 0x4f4d40 (storm warning, meaning provisional)
+    bool Ion_Sensitives_Should_Be_Offline();     // 0x51f1c0, defined below (m85 name; twins1)
     char Unknown0[0x13D];
     bool IsDefeated;                            // +0x13d (name provisional)
     char Unknown13E[0x5669 - 0x13E];
@@ -267,25 +268,26 @@ int Scheme_List_Count();                         // 0x5fb7f0
 void Adjust_Scheme_Set_Tints(int red, int green, int blue, bool flag);   // 0x51ffc0
 void Adjust_Tints(int red, int green, int blue, bool flag);              // 0x520040
 
-class LightningStormClass {
+class IonStormClass {
 public:
-    static void Init_Clear();                   // 0x51e830
+    static void Init();                   // 0x51e830
     static HRESULT Save(IStream * pStm);        // 0x51e930
     static HRESULT Load(IStream * pStm);        // 0x51eb20
-    static void Set_Active(bool active);        // 0x51ee60
-    static void Start(int duration, int deferment, CellStruct cell, HouseClass * owner);   // 0x51ee70
-    static void Request_Stop();                 // 0x51f0f0
-    static void Stop();                         // 0x51f110
-    static int Active_Or_Deferred();           // 0x51f170
-    static bool Is_Active();                    // 0x51f190
-    static bool Is_Flash_Rising();              // 0x51f1a0
-    static bool Is_Flash_Fading();              // 0x51f1b0
-    static bool Func_51F1C0();                  // 0x51f1c0
+    static void Set_Ion_Storm_Active(bool active);        // 0x51ee60
+    static void Ion_Storm_Begin(int duration, int deferment, CellStruct cell, HouseClass * owner);   // 0x51ee70
+    static void Ion_Storm_End();                 // 0x51f0f0
+    static void Ion_Storm_Stop();                         // 0x51f110
+    static bool Is_Ion_Storm_Pending();           // 0x51f170
+    static bool Is_Ion_Storm_Active();                    // 0x51f190
+    // level-2 1.001: 0x51f1a0 / 0x51f1b0 are NukeFlash::IsFadingIn / IsFadingOut (m85 names), declared below
+
+    // level-2 1.001: 0x51f1c0 is HouseClass::Ion_Sensitives_Should_Be_Offline (m85 name)
     static void AI();                           // 0x51f740
-    static void Update_Ambient();               // 0x51fcb0
-    static void Flash_Start();                  // 0x51fde0
-    static void Flash_Fade();                   // 0x51fec0
-    static void Print_Message();                // 0x520130
+    static void Apply_Secondary_Effect();               // 0x51fcb0
+    static void Start_Nuke_Flash();                  // 0x51fde0
+    static void End_Nuke_Flash();                   // 0x51fec0
+    static void Ion_Storm_Active_Message();                // 0x520130
+    static void Lightning_Bolt(CellStruct cell); static void Lightning_Strike(CoordStruct coord);   // 0x51f1d0 / 0x51f390 (src/m85/src/ion.cpp)
 
     static CellStruct Coords;                   // 0xa394b8
     static DynamicVectorClass<AnimClass const *> CloudsManifesting;   // 0xa39548
@@ -293,46 +295,46 @@ public:
     static DynamicVectorClass<AnimClass const *> BoltsPresent;        // 0xa39508
     static int StartFrame;                      // 0x7c8bd0
     static int Duration;                        // 0x7c8bd4
-    static int FlashStart;                      // 0x7c8bd8
-    static int FlashDuration;                   // 0x7c8bdc
+    static int NukeFlashStart;                      // 0x7c8bd8
+    static int NukeFlashDelay;                   // 0x7c8bdc
     static bool IsActive;                       // 0xa39574
     static int Deferment;                       // 0xa39578
-    static int FlashStatus;                     // 0xa3957c (1 rising, 2 fading)
+    static int NukeFlashState;                     // 0xa3957c (1 rising, 2 fading)
     static HouseClass * Owner;                  // 0xa39580
-    static bool TimeToEnd;                      // 0xa39584
+    static bool IsEnding;                      // 0xa39584
 };
 
 // The cloud and bolt bodies of the storm (0x51f1d0, 0x51f390) are defined in src/m85/src/ion.cpp (m85 ion.h names).
-class IonStormClass { public: static void Lightning_Bolt(CellStruct cell); static void Lightning_Strike(CoordStruct coord); };
+struct NukeFlash { static bool IsFadingIn(); static bool IsFadingOut(); };   // level-2 1.001: m85 ion.cpp names (twins1)
 
 // ---- end of local declarations ----
 
 static RectangleStruct const ZeroRect(0, 0, 0, 0);
 
-CellStruct LightningStormClass::Coords = CELL_NONE;
-DynamicVectorClass<AnimClass const *> LightningStormClass::CloudsManifesting;
-DynamicVectorClass<AnimClass const *> LightningStormClass::CloudsPresent;
-DynamicVectorClass<AnimClass const *> LightningStormClass::BoltsPresent;
-int LightningStormClass::StartFrame = -1;
-int LightningStormClass::Duration = -1;
-int LightningStormClass::FlashStart = -1;
-int LightningStormClass::FlashDuration = -1;
-bool LightningStormClass::IsActive;
-int LightningStormClass::Deferment;
-int LightningStormClass::FlashStatus;
-HouseClass * LightningStormClass::Owner;
-bool LightningStormClass::TimeToEnd;
+CellStruct IonStormClass::Coords = CELL_NONE;
+DynamicVectorClass<AnimClass const *> IonStormClass::CloudsManifesting;
+DynamicVectorClass<AnimClass const *> IonStormClass::CloudsPresent;
+DynamicVectorClass<AnimClass const *> IonStormClass::BoltsPresent;
+int IonStormClass::StartFrame = -1;
+int IonStormClass::Duration = -1;
+int IonStormClass::NukeFlashStart = -1;
+int IonStormClass::NukeFlashDelay = -1;
+bool IonStormClass::IsActive;
+int IonStormClass::Deferment;
+int IonStormClass::NukeFlashState;
+HouseClass * IonStormClass::Owner;
+bool IonStormClass::IsEnding;
 
 // 0x11e830
-void LightningStormClass::Init_Clear()
+void IonStormClass::Init()
 {
     Coords = CELL_NONE;
     IsActive = false;
-    FlashStatus = 0;
+    NukeFlashState = 0;
     StartFrame = -1;
     Duration = -1;
-    FlashStart = -1;
-    FlashDuration = -1;
+    NukeFlashStart = -1;
+    NukeFlashDelay = -1;
     Deferment = 0;
     Owner = NULL;
     CloudsManifesting.Clear();
@@ -343,7 +345,7 @@ void LightningStormClass::Init_Clear()
 }
 
 // 0x11e930
-HRESULT LightningStormClass::Save(IStream * pStm)
+HRESULT IonStormClass::Save(IStream * pStm)
 {
     HRESULT hr;
     hr = pStm->Write(&IsActive, sizeof(IsActive), NULL);
@@ -354,13 +356,13 @@ HRESULT LightningStormClass::Save(IStream * pStm)
     if (FAILED(hr)) return hr;
     hr = pStm->Write(&Deferment, sizeof(Deferment), NULL);
     if (FAILED(hr)) return hr;
-    hr = pStm->Write(&TimeToEnd, sizeof(TimeToEnd), NULL);
+    hr = pStm->Write(&IsEnding, sizeof(IsEnding), NULL);
     if (FAILED(hr)) return hr;
-    hr = pStm->Write(&FlashStart, sizeof(FlashStart), NULL);
+    hr = pStm->Write(&NukeFlashStart, sizeof(NukeFlashStart), NULL);
     if (FAILED(hr)) return hr;
-    hr = pStm->Write(&FlashDuration, sizeof(FlashDuration), NULL);
+    hr = pStm->Write(&NukeFlashDelay, sizeof(NukeFlashDelay), NULL);
     if (FAILED(hr)) return hr;
-    hr = pStm->Write(&FlashStatus, sizeof(FlashStatus), NULL);
+    hr = pStm->Write(&NukeFlashState, sizeof(NukeFlashState), NULL);
     if (FAILED(hr)) return hr;
     hr = pStm->Write(&Coords, sizeof(Coords), NULL);
     if (FAILED(hr)) return hr;
@@ -401,7 +403,7 @@ HRESULT LightningStormClass::Save(IStream * pStm)
 }
 
 // 0x11eb20
-HRESULT LightningStormClass::Load(IStream * pStm)
+HRESULT IonStormClass::Load(IStream * pStm)
 {
     HRESULT hr;
     hr = pStm->Read(&IsActive, sizeof(IsActive), NULL);
@@ -412,13 +414,13 @@ HRESULT LightningStormClass::Load(IStream * pStm)
     if (FAILED(hr)) return hr;
     hr = pStm->Read(&Deferment, sizeof(Deferment), NULL);
     if (FAILED(hr)) return hr;
-    hr = pStm->Read(&TimeToEnd, sizeof(TimeToEnd), NULL);
+    hr = pStm->Read(&IsEnding, sizeof(IsEnding), NULL);
     if (FAILED(hr)) return hr;
-    hr = pStm->Read(&FlashStart, sizeof(FlashStart), NULL);
+    hr = pStm->Read(&NukeFlashStart, sizeof(NukeFlashStart), NULL);
     if (FAILED(hr)) return hr;
-    hr = pStm->Read(&FlashDuration, sizeof(FlashDuration), NULL);
+    hr = pStm->Read(&NukeFlashDelay, sizeof(NukeFlashDelay), NULL);
     if (FAILED(hr)) return hr;
-    hr = pStm->Read(&FlashStatus, sizeof(FlashStatus), NULL);
+    hr = pStm->Read(&NukeFlashState, sizeof(NukeFlashState), NULL);
     if (FAILED(hr)) return hr;
     hr = pStm->Read(&Coords, sizeof(Coords), NULL);
     if (FAILED(hr)) return hr;
@@ -466,13 +468,13 @@ HRESULT LightningStormClass::Load(IStream * pStm)
 }
 
 // 0x11ee60
-void LightningStormClass::Set_Active(bool active)
+void IonStormClass::Set_Ion_Storm_Active(bool active)
 {
     IsActive = active;
 }
 
 // 0x11ee70
-void LightningStormClass::Start(int duration, int deferment, CellStruct cell, HouseClass * owner)
+void IonStormClass::Ion_Storm_Begin(int duration, int deferment, CellStruct cell, HouseClass * owner)
 {
     if (cell == CELL_NONE) {
         while (!Map.In_Radar(cell)) {
@@ -504,7 +506,7 @@ void LightningStormClass::Start(int duration, int deferment, CellStruct cell, Ho
     if (PlayerPtr) {
         PlayerPtr->Field5669 = true;
     }
-    if (FlashStatus != 1) {
+    if (NukeFlashState != 1) {
         Scen->CurrentAmbient = Scen->IonAmbient;
         Adjust_Tints(Scen->IonRed * 1000 / 100, Scen->IonGreen * 1000 / 100, Scen->IonBlue * 1000 / 100, true);
     }
@@ -521,21 +523,21 @@ void LightningStormClass::Start(int duration, int deferment, CellStruct cell, Ho
 }
 
 // 0x11f0f0
-void LightningStormClass::Request_Stop()
+void IonStormClass::Ion_Storm_End()
 {
     if (IsActive) {
-        TimeToEnd = true;
+        IsEnding = true;
     }
 }
 
 // 0x11f110
-void LightningStormClass::Stop()
+void IonStormClass::Ion_Storm_Stop()
 {
     if (IsActive) {
         IsActive = false;
         Coords = CELL_NONE;
         Owner = NULL;
-        if (FlashStatus != 1) {
+        if (NukeFlashState != 1) {
             Scen->CurrentAmbient = Scen->NormalAmbient;
             Adjust_Tints(-1, -1, -1, false);
             Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
@@ -544,34 +546,34 @@ void LightningStormClass::Stop()
 }
 
 // 0x11f170
-int LightningStormClass::Active_Or_Deferred()
+bool IonStormClass::Is_Ion_Storm_Pending()   // level-2 1.001: bool (SuperClass::Discharged tests al); the returned || is evaluated as int (m85 form)
 {
-    if (IsActive || Deferment > 0) {
-        return true;
-    }
-    return false;
+    return IsActive || Deferment > 0;
+
+
+
 }
 
 // 0x11f190
-bool LightningStormClass::Is_Active()
+bool IonStormClass::Is_Ion_Storm_Active()
 {
     return IsActive;
 }
 
 // 0x11f1a0
-bool LightningStormClass::Is_Flash_Rising()
+bool NukeFlash::IsFadingIn()
 {
-    return FlashStatus == 1;
+    return IonStormClass::NukeFlashState == 1;
 }
 
 // 0x11f1b0
-bool LightningStormClass::Is_Flash_Fading()
+bool NukeFlash::IsFadingOut()
 {
-    return FlashStatus == 2;
+    return IonStormClass::NukeFlashState == 2;
 }
 
 // 0x11f1c0
-bool LightningStormClass::Func_51F1C0()
+bool HouseClass::Ion_Sensitives_Should_Be_Offline()
 {
     return false;
 }
@@ -579,13 +581,13 @@ bool LightningStormClass::Func_51F1C0()
 // 0x11f1d0 IonStormClass::Lightning_Bolt and 0x11f390 IonStormClass::Lightning_Strike: claimed in src/m85/src/ion.cpp
 
 // 0x11f740
-void LightningStormClass::AI()
+void IonStormClass::AI()
 {
-    if (FlashStatus == 1) {
-        if (FlashDuration != -1 && FlashStart + FlashDuration < Frame) {
-            FlashStart = Frame;
-            FlashStatus = 2;
-            FlashDuration = 15;
+    if (NukeFlashState == 1) {
+        if (NukeFlashDelay != -1 && NukeFlashStart + NukeFlashDelay < Frame) {
+            NukeFlashStart = Frame;
+            NukeFlashState = 2;
+            NukeFlashDelay = 15;
             if (IsActive) {
                 Scen->CurrentAmbient = Scen->IonAmbient;
                 Adjust_Tints(Scen->IonRed * 1000 / 100, Scen->IonGreen * 1000 / 100, Scen->IonBlue * 1000 / 100, true);
@@ -595,9 +597,9 @@ void LightningStormClass::AI()
             }
             Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);
         }
-    } else if (FlashStatus == 2) {
-        if (FlashDuration != -1 && FlashStart + FlashDuration < Frame) {
-            FlashStatus = 0;
+    } else if (NukeFlashState == 2) {
+        if (NukeFlashDelay != -1 && NukeFlashStart + NukeFlashDelay < Frame) {
+            NukeFlashState = 0;
         }
     }
 
@@ -629,14 +631,14 @@ void LightningStormClass::AI()
                 CloudsPresent.Delete(index);
             }
         }
-    } else if (TimeToEnd) {
-        Stop();
-        TimeToEnd = false;
+    } else if (IsEnding) {
+        Ion_Storm_Stop();
+        IsEnding = false;
     }
 
-    if (IsActive && !TimeToEnd) {
+    if (IsActive && !IsEnding) {
         if (Duration != -1 && StartFrame + Duration < Frame) {
-            TimeToEnd = true;
+            IsEnding = true;
             return;
         }
         if (Frame % Rule->CloudDelay == 0) {
@@ -673,7 +675,7 @@ void LightningStormClass::AI()
     } else if (Deferment > 0) {
         Deferment--;
         if (Deferment == 0) {
-            Start(Duration, 0, Coords, Owner);
+            Ion_Storm_Begin(Duration, 0, Coords, Owner);
         } else if (Deferment % 225 == 0) {
             if (Rule->StormMessages) {
                 int color = 3;
@@ -689,9 +691,9 @@ void LightningStormClass::AI()
 }
 
 // 0x11fcb0
-void LightningStormClass::Update_Ambient()
+void IonStormClass::Apply_Secondary_Effect()
 {
-    if (FlashStatus == 1) {
+    if (NukeFlashState == 1) {
         Scen->CurrentAmbient = Scen->NukeAmbient;
         Adjust_Tints(Scen->NukeRed * 1000 / 100, Scen->NukeGreen * 1000 / 100, Scen->NukeBlue * 1000 / 100, true);
     } else if (IsActive) {
@@ -702,11 +704,11 @@ void LightningStormClass::Update_Ambient()
 }
 
 // 0x11fde0
-void LightningStormClass::Flash_Start()
+void IonStormClass::Start_Nuke_Flash()
 {
-    FlashStatus = 1;
-    FlashDuration = 30;
-    FlashStart = Frame;
+    NukeFlashState = 1;
+    NukeFlashDelay = 30;
+    NukeFlashStart = Frame;
     Scen->AmbientTimer = 1;
     Scen->CurrentAmbient = Scen->NukeAmbient;
     Adjust_Tints(Scen->NukeRed * 1000 / 100, Scen->NukeGreen * 1000 / 100, Scen->NukeBlue * 1000 / 100, true);
@@ -714,11 +716,11 @@ void LightningStormClass::Flash_Start()
 }
 
 // 0x11fec0
-void LightningStormClass::Flash_Fade()
+void IonStormClass::End_Nuke_Flash()
 {
-    FlashStatus = 2;
-    FlashStart = Frame;
-    FlashDuration = 15;
+    NukeFlashState = 2;
+    NukeFlashStart = Frame;
+    NukeFlashDelay = 15;
     if (IsActive) {
         Scen->CurrentAmbient = Scen->IonAmbient;
         Adjust_Tints(Scen->IonRed * 1000 / 100, Scen->IonGreen * 1000 / 100, Scen->IonBlue * 1000 / 100, true);
@@ -760,7 +762,7 @@ void Adjust_Tints(int red, int green, int blue, bool flag)
 }
 
 // 0x120130
-void LightningStormClass::Print_Message()
+void IonStormClass::Ion_Storm_Active_Message()
 {
 #line 1063 "C:\\RA2\\Ion.cpp"
     wchar_t const * text = StringTable::LoadString("Msg:LightningStormActive", NULL, __FILE__, __LINE__);

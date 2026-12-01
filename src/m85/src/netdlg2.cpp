@@ -399,45 +399,45 @@ bool Net2Init_Network(void) // RA2: as above
 /// advertising has its game dropped from the list, and a silent chatter is prodded once
 /// before it too is forgotten.
 /// </summary>
-void Net2ServiceGameList(void)
-{
-	int i;
+// level-2 1.001: twin of 0x1b76d0 (claimed in src/ra2/netdlg2.cpp as Net2ServiceGameList; twins1)
 
-	for (i = 1; i < Session.Games.Count(); i++) {
-		if (wcscmp(Session.Games[i]->Name, Session.GameName) != 0) { // RA2: as above
-			if (TickCount - Session.Games[i]->Game.LastTime > 300) { // RA2: as above
-				DebugString("Game '%ls' has timed out\n", Session.Games[i]->Name); // RA2: as above
-				delete Session.Games[i];
-				Session.Games.Delete(Session.Games[i]);
 
-				Net2DisplayGameList();
-				if (i <= CurGame) {
-					Net2DisplayUsersFull(false); // RA2: as above
-					Send_Join_Queries(0, 1, 0, 0);
-				}
-			}
-		}
-	}
 
-	for (i = 1; i < Session.Chat.Count(); i++) {
-		if (Session.Chat[i]->Chat.LastTime == 0) {
-			Session.Chat[i]->Chat.LastTime = TickCount;
-		}
-		if (TickCount - Session.Chat[i]->Chat.LastTime > 360) { // RA2: as above
-			delete Session.Chat[i];
-			Session.Chat.Delete(Session.Chat[i]);
-			Net2DisplayUsersFull(false); // RA2: as above
-		} else if (TickCount - Session.Chat[i]->Chat.LastTime > 300 && Session.Chat[i]->Chat.LastChance == 0) { // RA2: as above
-			GlobalPacketType packet;
-			memset(&packet, 0, sizeof(packet)); // RA2: as above
-			strcpy(packet.Name, Session.Handle);
-			packet.Command = NET_CHAT_REQUEST;
-			Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.Chat[i]->Address); // RA2: as above
-			Call_Back();
-			Session.Chat[i]->Chat.LastChance = 1;
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -446,40 +446,40 @@ void Net2ServiceGameList(void)
 /// current selection is clamped and re-applied, since a game can vanish out from under
 /// the player at any moment.
 /// </summary>
-void Net2DisplayGameList(void)
-{
-	wchar_t text[80]; // RA2: as above
+// level-2 1.001: twin of 0x1b7960 (claimed in src/ra2/netdlg2.cpp as Net2DisplayGameList; twins1)
 
-	if (WS_Top_Window_ID() == 0xBB) { // RA2: as above
-		HWND dialog = WS_Top_Window(); // RA2: as above
-		HWND list = GetDlgItem(dialog, 0x549); // RA2: as above
-		if (CurGame >= Session.Games.Count()) { // RA2: as above
-			CurGame = Session.Games.Count() - 1;
-			Send_Join_Queries(0, 1, 0, 0);
-		}
-		if (CurGame < 0) {
-			CurGame = 0;
-		}
-		int top = SendDlgItemMessage(dialog, 0x549, 0x18E, 0, 0); // RA2: as above
-		SendDlgItemMessage(dialog, 0x549, 0x49D, 0, 1); // RA2: as above
-		SendMessage(list, 0x184, 0, 0); // RA2: as above
-		SendMessage(list, 0x4CD, 0, (LPARAM)StringTable::LoadString("TXT_LOBBY", NULL, "C:\\RA2\\netdlg2.cpp", 490)); // RA2: as above
-		for (int i = 1; i < Session.Games.Count(); i++) {
-			if (Session.Games[i]->Game.IsOpen) {
-				swprintf(text, StringTable::LoadString("TXT_THATGUYS_GAME", NULL, "C:\\RA2\\netdlg2.cpp", 496), Session.Games[i]->Name); // RA2: as above
-			} else {
-				swprintf(text, StringTable::LoadString("TXT_THATGUYS_GAME_BRACKET", NULL, "C:\\RA2\\netdlg2.cpp", 498), Session.Games[i]->Name); // RA2: as above
-			}
-			SendMessage(list, 0x4CD, 0, (LPARAM)text); // RA2: as above
-		}
-		SendDlgItemMessage(dialog, 0x549, 0x186, CurGame, 0); // RA2: as above
-		SendDlgItemMessage(dialog, 0x549, 0x197, top, 0); // RA2: as above
-		SendDlgItemMessage(dialog, 0x549, 0x49D, 0, 0); // RA2: as above
-		list = GetDlgItem(dialog, 0x549); // RA2: as above
-		InvalidateRect(list, NULL, 0); // RA2: as above
-		UpdateWindow(list); // RA2: as above
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -527,33 +527,33 @@ void Net2EncodeGameopt(char *out)
 /// <param name="who">The name of the player to adjust. NULL means this machine's own
 /// player.</param>
 /// <param name="status">The accept status to record against the player.</param>
-void Net2SetAccept(char const * who, int status) // RA2: as above
-{
-	if (who == NULL) {
-		who = Session.Handle;
-		if (status == 0) { // RA2: as above
-			HWND dialog = WS_Find_Dialog(0xBD); // RA2: the player's own side and color boxes follow the status
-			Enable_Player_Combos(dialog, true); // RA2: as above
-		}
-	}
-	if (wcscmp(Narrow_To_Wide(who), Session.GameName) == 0) { // RA2: the host's own entry is always accepted
-		status = 1; // RA2: as above
-	}
+// level-2 1.001: twin of 0x1b7d80 (claimed in src/ra2/netdlg2.cpp as Net2SetAccept; twins1)
 
-	int offset = -1;
 
-	for (int i = 0; i < Session.Players.Count(); i++) {
-		if (_stricmp(Wide_To_Narrow(Session.Players[i]->Name), who) == 0) { // RA2: names are wide, compared without case
-			offset = i;
-			break; // RA2: the first match
-		}
-	}
 
-	if (offset != -1) {
-		Session.Players[offset]->Player.Status = status;
-	}
-	Net2DisplayUsersFull(false); // RA2: the full refresh of the lobby
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -563,28 +563,28 @@ void Net2SetAccept(char const * who, int status) // RA2: as above
 /// player.</param>
 /// <returns>Returns with the player's accept status, or -1 if no such player is in the
 /// game.</returns>
-int Net2GetAccept(char const * who) // RA2: as above
-{
-	if (who == NULL) {
-		who = Session.Handle;
-	}
-	if (wcscmp(Narrow_To_Wide(who), Session.GameName) == 0) { // RA2: the host is always accepted
-		return(1); // RA2: as above
-	}
+// level-2 1.001: twin of 0x1b7e20 (claimed in src/ra2/netdlg2.cpp as Net2GetAccept; twins1)
 
-	int offset = -1;
 
-	for (int i = 0; i < Session.Players.Count(); i++) {
-		if (_stricmp(Wide_To_Narrow(Session.Players[i]->Name), who) == 0) { // RA2: names are wide, compared without case
-			offset = i;
-		}
-	}
 
-	if (offset != -1) {
-		return (Session.Players[offset]->Player.Status);
-	}
-	return (-1);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -680,55 +680,55 @@ static void Get_Serial_From_Registry(char * serial, char const * reg_key)
 /// <returns>bool; Was the serial number recovered? Failure means the key file was not
 /// available.</returns>
 /// <remarks>Be sure the destination buffer is big enough to hold an entire serial number.</remarks>
-bool Decrypt_Serial(char * buffer)
-{
-	char serial[ENCRYPTION_STRING_LENGTH];
+// level-2 1.001: twin of 0x1b7f70 (claimed in src/ra2/netdlg2.cpp as Decrypt_Serial; twins1)
 
-	bool encrypt = false;
 
-	memset(serial, '0', SERIAL_MAX-1);
-	serial[SERIAL_MAX-1] = 0;
-	strcpy(buffer, serial);
-	memset(serial, 0, sizeof(serial));
 
-	Get_Serial_From_Registry(serial, "SOFTWARE\\Westwood\\Red Alert 2"); // RA2: Red Alert 2's key
 
-	strcpy(buffer, serial);
 
-	int sign = encrypt ? 1 : -1;
 
-	int number;
-	int temp;
-	int pos = 0;
 
-	FILE *in = fopen("woldata.key", "r");
 
-	if (in == NULL) {
-		return(false);
-	}
 
-	while ((number = fgetc(in)) != EOF) {
-		temp = serial[pos] - '0';
-		temp %= 10;
-		number *= sign;
-		temp += number;
-		temp += 1000;
-		temp %= 10;
-		temp += '0';
-		serial[pos] = temp;
 
-		pos++;
-		if (pos == (int)strlen(serial)) {
-			pos = 0;
-		}
-	}
 
-	fclose(in);
 
-	strcpy(buffer, serial);
 
-	return(true);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -1418,27 +1418,27 @@ static int Request_To_Join(int join_index) // level-2 1.001: no observer flag
 /***********************************************************************************************
  * Unjoin_Game -- Sends a SIGN_OFF to the game's owner and the other players                   *
  *=============================================================================================*/
-void Unjoin_Game(int game_index) // RA2: as above
-{
-	GlobalPacketType packet;
-	memset(&packet, 0, sizeof(packet)); // RA2: as above
-	packet.Command = NET_SIGN_OFF;
-	strcpy(packet.Name, Session.Handle);
-	for (int i = 1; i < Session.Players.Count(); i++) {
-		Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[i]->Address); // RA2: as above
-		Call_Back();
-	}
-	if (JoinState == JOIN_WAIT_CONFIRM || JoinState == JOIN_CONFIRMED) {
-		if (!Session.Games[game_index]->Address.Is_Broadcast()) {
-			Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Games[game_index]->Address); // RA2: as above
-		}
-	}
-	Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL); // RA2: as above
-	Clear_Slot_Lists(); // RA2: the lobby's slots are cleared
-	Fill_Slots(); // RA2: as above
-	Clear_Vector(&Session.Players);
-	Session.GameName[0] = 0;
-}
+// level-2 1.001: twin of 0x1bad70 (claimed in src/ra2/netdlg2.cpp as Unjoin_Game; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

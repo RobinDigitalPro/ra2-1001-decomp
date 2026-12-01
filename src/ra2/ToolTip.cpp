@@ -434,15 +434,15 @@ public:
     virtual ~ToolTipManager();
     virtual bool Set_Position(ToolTipText & info);      // slot 1, 0x2e1040
     virtual void Erase(ToolTipText & info);             // slot 2, 0x2e1050
-    virtual void Draw(bool update);                     // slot 3, 0x2e1120
+    virtual void Draw_Current(bool update);                     // slot 3, 0x2e1120
     virtual void Draw_Tip(ToolTipText & info);          // slot 4, 0x2e1150
     virtual wchar_t const * Get_Text(int id);           // slot 5, 0x2e1170
 
     void Set_Active(bool on);
     void Message(MSG const * msg);
-    void Set_Delay(int delay);
-    void Save_Delay();
-    void Restore_Delay();
+    void Set_Timer_Delay(int delay);
+    void Save_Timer_Delay();
+    void Restore_Timer_Delay();
     int Get_Duration() const;
     void Set_Duration(int duration);
     int Count() const;
@@ -562,17 +562,17 @@ void ToolTipManager::Message(MSG const * msg)
     }
 }
 
-void ToolTipManager::Set_Delay(int delay)
+void ToolTipManager::Set_Timer_Delay(int delay)
 {
     Delay = delay;
 }
 
-void ToolTipManager::Save_Delay()
+void ToolTipManager::Save_Timer_Delay()
 {
     SavedDelay = Delay;
 }
 
-void ToolTipManager::Restore_Delay()
+void ToolTipManager::Restore_Timer_Delay()
 {
     Delay = SavedDelay;
 }
@@ -684,7 +684,7 @@ bool ToolTipManager::Update()
     return Current != NULL;
 }
 
-void ToolTipManager::Draw(bool update)
+void ToolTipManager::Draw_Current(bool update)
 {
     if (update == true) {
         Update();

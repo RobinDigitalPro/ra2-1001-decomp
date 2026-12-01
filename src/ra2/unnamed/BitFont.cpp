@@ -116,7 +116,7 @@ public:
     bool Set_Clipping(bool on);
     void Set_Bounds(RECT const * rect);
     bool Set_Bold(bool on);
-    bool String_Pixel_Rect(wchar_t const * text, int * width, int * height, int maxwidth);
+    bool Text_Dimensions(wchar_t const * text, int * width, int * height, int maxwidth);
     int String_Pixel_Width(wchar_t const * text, int maxwidth);
     int String_Pixel_Width_Bold(wchar_t const * text, int maxwidth);
     int Chars_That_Fit(wchar_t const * text, int maxwidth, int maxchars, int wrap);
@@ -133,7 +133,7 @@ public:
     bool Intersect(RECT & result, RECT const & rect1, RECT const & rect2);
     void Lock(Surface * surface);
     void Unlock(Surface * surface);
-    int Get_Char_Width(wchar_t c);
+    int Char_Width(wchar_t c);
     void Init();
 
     unsigned char const * Char_Data(wchar_t c) const
@@ -362,97 +362,97 @@ bool BitFont::Set_Bold(bool on)
 }
 
 // 0x431370: width of the widest line and total height; maxwidth (0 = none) wraps at the last space.
-bool BitFont::String_Pixel_Rect(wchar_t const * text, int * width, int * height, int maxwidth)
-{
-    int maxw = 0;
-    int h;
-    if (Header && text) {
-        int lineheight = LineHeight;
-        int x = 0;
-        int chars = 0;
-        h = lineheight;
-        wchar_t const * space = NULL;
-        int spacewidth;
-        wchar_t prev = 0;
-        wchar_t c = *text++;
-        while (c) {
-            switch (c) {
-                case '\r':
-                case '\n':
-                    if (prev != '\r') {
-                        h += lineheight;
-                        x = 0;
-                        chars = 0;
-                    }
-                    break;
+// level-2 1.001: twin of 0x31370 (claimed in src/m85/src/bitfont.cpp as String_Pixel_Rect; twins1)
 
-                case '\t':
-                    x += TabWidth;
-                    x -= x % TabWidth;
-                    break;
 
-                case ' ':
-                    space = text;
-                    spacewidth = maxw;
-                    // fall through
 
-                default:
-                {
-                    unsigned char const * data = Char_Data(c);
-                    if (data == NULL && (data = Missing) == NULL) {
-                        break;
-                    }
-                    int w = *data;
-                    chars++;
-                    x += Spacing + w;
-                    if (maxwidth && x > maxwidth) {
-                        if (space) {
-                            if (chars > 1) {
-                                text = space;
-                                maxw = spacewidth;
-                            }
-                        } else if (chars > 1) {
-                            x -= Spacing + w;
-                            text--;
-                            if (x > maxw) {
-                                maxw = x;
-                            }
-                        }
-                        h += lineheight;
-                        x = 0;
-                        chars = 0;
-                        space = NULL;
-                    } else if (x > maxw) {
-                        maxw = x;
-                    }
-                    break;
-                }
-            }
-            prev = c;
-            c = *text++;
-        }
-        if (width) {
-            *width = maxw;
-        }
-        if (height) {
-            *height = h;
-        }
-        return true;
-    }
-    if (height) {
-        *height = 0;
-    }
-    if (width) {
-        *width = 0;
-    }
-    return false;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x431550
 int BitFont::String_Pixel_Width(wchar_t const * text, int maxwidth)
 {
     int width;
-    String_Pixel_Rect(text, &width, NULL, maxwidth);
+    Text_Dimensions(text, &width, NULL, maxwidth);
     return width;
 }
 
@@ -462,11 +462,11 @@ int BitFont::String_Pixel_Width_Bold(wchar_t const * text, int maxwidth)
     int width;
     if (IsBold) {
         Spacing = 2;
-        String_Pixel_Rect(text, &width, NULL, maxwidth);
+        Text_Dimensions(text, &width, NULL, maxwidth);
         Spacing = 1;
         return width;
     }
-    String_Pixel_Rect(text, &width, NULL, maxwidth);
+    Text_Dimensions(text, &width, NULL, maxwidth);
     return width;
 }
 
@@ -535,11 +535,11 @@ bool BitFont::String_Pixel_Rect_Bold(wchar_t const * text, int * width, int * he
 {
     if (IsBold) {
         Spacing = 2;
-        bool result = String_Pixel_Rect(text, width, height, maxwidth);
+        bool result = Text_Dimensions(text, width, height, maxwidth);
         Spacing = 1;
         return result;
     }
-    return String_Pixel_Rect(text, width, height, maxwidth);
+    return Text_Dimensions(text, width, height, maxwidth);
 }
 
 // 0x431780
@@ -586,7 +586,7 @@ int BitFont::Print_Fade(wchar_t const * text, int x, int y, int maxchars, int fa
                 if (index >= fade) {
                     Color = oldcolor;
                     int width;
-                    String_Pixel_Rect(text, &width, NULL, 0);
+                    Text_Dimensions(text, &width, NULL, 0);
                     return x + width;
                 }
                 if (left < 8) {
@@ -708,7 +708,7 @@ void BitFont::Unlock(Surface * surface)
 }
 
 // 0x432030
-int BitFont::Get_Char_Width(wchar_t c)
+int BitFont::Char_Width(wchar_t c)
 {
     unsigned char const * data = Char_Data(c);
     if (data) {

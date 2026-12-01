@@ -28,8 +28,8 @@ public:
     void Init(int type);
     PixelFXClass();
     PixelFXClass(int type);
-    void AI(int frames);
-    bool Age(int frames);
+    void Update(int frames);
+    bool Expire(int frames);
     void Set_Offset(int x, int y);
     virtual ~PixelFXClass();
 
@@ -95,7 +95,7 @@ PixelFXClass::PixelFXClass(int type)
 }
 
 // 0x606810
-void PixelFXClass::AI(int frames)
+void PixelFXClass::Update(int frames)
 {
     Phase += Rate * frames;
     if (Phase > 0x2000) {
@@ -113,7 +113,7 @@ void PixelFXClass::AI(int frames)
 }
 
 // 0x6068a0
-bool PixelFXClass::Age(int frames)
+bool PixelFXClass::Expire(int frames)
 {
     Life -= frames;
     if (Life <= 0) {

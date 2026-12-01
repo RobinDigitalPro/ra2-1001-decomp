@@ -841,7 +841,7 @@ public:
 
     int Find_Scenario();
     void Fill_Side_List(HWND dialog, int id);
-    void Update_Dialog(HWND dialog);
+    void Refresh_Player_Sides(HWND dialog);
     bool New_Campaign();
 
     CoopCampaignListClass * CampaignList;               // +0x40
@@ -1158,7 +1158,7 @@ bool MPCooperative::Slot06()
     if (sides == 0) {
         return false;
     }
-    Update_Dialog(GameoptWindow());
+    Refresh_Player_Sides(GameoptWindow());
     for (int player = 0; player < Session.Players.Count(); player++) {
         if (!Is_Valid_House(Session.Players[player]->Get_Country())) {
             Session.Players[player]->Set_Country(sides > 1 ? -2 : Coop_House_From_Name(campaign->Players[0]));
@@ -1210,7 +1210,7 @@ bool MPCooperative::Slot19(int map, int time, MPlayerScoreType * scores)
     }
     HWND dialog = GameoptWindow();
     if (dialog && NeedsRefresh) {
-        Update_Dialog(dialog);
+        Refresh_Player_Sides(dialog);
         NeedsRefresh = false;
     }
     return Current->Set_Progress(map, time, scores[0], scores[1]);
@@ -1247,7 +1247,7 @@ void MPCooperative::Fill_Side_List(HWND dialog, int id)
 }
 
 // 0x1a0490
-void MPCooperative::Update_Dialog(HWND dialog)
+void MPCooperative::Refresh_Player_Sides(HWND dialog)
 {
     if (dialog == NULL) {
         return;
@@ -1300,7 +1300,7 @@ bool MPCooperative::Slot20()
     Current->Get_Campaign_Type(&CampaignIndex);
     HWND dialog = GameoptWindow();
     if (dialog && NeedsRefresh) {
-        Update_Dialog(dialog);
+        Refresh_Player_Sides(dialog);
         NeedsRefresh = false;
     }
     return Current->Send(CampaignList);

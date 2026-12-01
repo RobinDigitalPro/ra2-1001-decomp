@@ -68,7 +68,7 @@ void __cdecl Fatal(char const * message, ...)
 	va_start(va, message);
 	Emergency_Exit();
 	vfprintf(stderr, message, va);
-	MonoClass::Get_Page(4)->Printf(message); // RA2: prints to mono page 4
+	Debug_Window_Get_Page(4)->Printf(message); // RA2: prints to mono page 4
 	Exit_Process(EXIT_FAILURE); // RA2: exits through a function that calls exit
 }
 

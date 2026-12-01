@@ -263,10 +263,10 @@ void BulletTypeClass::Detach(AbstractClass const * target, bool all)
 /**
  *  RA2: Sets the spawn delay scaled for the bullet's speed.
  */
-void BulletTypeClass::SetScaledSpawnDelay(int delay)
-{
-	ScaledSpawnDelay = delay;
-}
+// level-2 1.001: twin of 0x64d80 (claimed in src/ra2/unnamed/TU_463F40.cpp as SetScaledSpawnDelay; twins1)
+
+
+
 
 
 /// <summary>

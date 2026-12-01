@@ -481,7 +481,7 @@ static bool Bootstrap(void) // RA2: as above
 	} while (!GameInFocus); // RA2: as above
 
 	SurfacesRestored = false; // RA2: as above
-	MonoClass::Get_Page(4)->Clear(); // RA2: clears mono page 4 (0x0059DA50) where TibSun calls Mono_Clear_Screen
+	Debug_Window_Get_Page(4)->Clear(); // RA2: clears mono page 4 (0x0059DA50) where TibSun calls Mono_Clear_Screen
 
 	if (!Init_Bootstrap_Mixfiles()) { // RA2: as above
 		DebugString("Failed to initialize bootstrap mixfiles!\n"); // RA2: as above

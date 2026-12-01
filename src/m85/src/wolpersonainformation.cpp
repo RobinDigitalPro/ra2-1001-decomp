@@ -83,36 +83,36 @@ static inline void Profile_Put_String(INIClass & ini, Wstring const & section, c
 /// <summary>
 /// Whether the player is logged in automatically: [Ask] AutoLogin of wolinfo.ini, true when the file exists and has no such entry, false without the file.
 /// </summary>
-bool __fastcall WOL_Get_Auto_Login(void) // RA2: 0x00738CB0
-{
-	CDFileClass file("wolinfo.ini"); // RA2: as above
-	if (!file.Is_Available()) { // RA2: as above
-		return false; // RA2: as above
-	}
-	INIClass ini; // RA2: as above
-	ini.Load(file, false); // RA2: as above
-	file.Close(); // RA2: as above
-	return ini.Get_Bool("Ask", "AutoLogin", true); // RA2: read with the narrow overload; true when the entry is missing
-}
+// level-2 1.001: twin of 0x32d870 (claimed in src/ra2/WOLPersonaInformation.cpp as WOL_Get_Auto_Login; twins1)
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Writes [Ask] AutoLogin of wolinfo.ini, making the file when it is missing.
 /// </summary>
-void __fastcall WOL_Set_Auto_Login(bool value) // RA2: 0x00738DA0
-{
-	CDFileClass file("wolinfo.ini"); // RA2: as above
-	if (!file.Is_Available()) { // RA2: as above
-		file.Create(); // RA2: as above
-		file.Close(); // RA2: as above
-		file.Open("wolinfo.ini", 1); // RA2: as above
-	}
-	INIClass ini; // RA2: as above
-	if (file.Is_Available()) { // RA2: as above
-		ini.Load(file, false); // RA2: as above
-		ini.Put_Bool("Ask", "AutoLogin", value); // RA2: written with the narrow overload
-		ini.Save(file); // RA2: as above
-	}
-}
+// level-2 1.001: twin of 0x32d960 (claimed in src/ra2/WOLPersonaInformation.cpp as WOL_Set_Auto_Login; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Whether the player's matches add their opponents as buddies: [Ask] AddMatchBuddies of wolinfo.ini, true when the file exists and has no such entry, false without the file.
@@ -127,90 +127,90 @@ void __fastcall WOL_Set_Auto_Login(bool value) // RA2: 0x00738DA0
 /// <summary>
 /// The persona that logs in automatically: [DefaultPersona] AutoLogin of wolinfo.ini, empty without the file.
 /// </summary>
-Wstring __fastcall WOL_Auto_Login_Persona(void) // RA2: 0x007390B0
-{
-	CDFileClass file("wolinfo.ini"); // RA2: as above
-	if (!file.Is_Available()) { // RA2: as above
-		return Wstring((char const *)0); // RA2: as above
-	}
-	INIClass ini; // RA2: as above
-	ini.Load(file, false); // RA2: as above
-	file.Close(); // RA2: as above
-	Wstring persona; // RA2: as above
-	{
-		Wstring key("AutoLogin"); // RA2: as above
-		Wstring section("DefaultPersona"); // RA2: as above
-		ini.Get_String(section, key, persona, persona); // RA2: as above
-	}
-	return persona; // RA2: as above
-}
+// level-2 1.001: twin of 0x32dc70 (claimed in src/ra2/WOLPersonaInformation.cpp as WOL_Auto_Login_Persona; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Writes [DefaultPersona] AutoLogin of wolinfo.ini, making the file when it is missing.
 /// </summary>
-void __fastcall WOL_Set_Auto_Login_Persona(Wstring const & persona) // RA2: 0x007391F0
-{
-	CDFileClass file("wolinfo.ini"); // RA2: as above
-	if (!file.Is_Available()) { // RA2: as above
-		file.Create(); // RA2: as above
-		file.Close(); // RA2: as above
-		file.Open("wolinfo.ini", 1); // RA2: as above
-	}
-	INIClass ini; // RA2: as above
-	if (file.Is_Available()) { // RA2: as above
-		ini.Load(file, false); // RA2: as above
-		{
-			Wstring key("AutoLogin"); // RA2: as above
-			Wstring section("DefaultPersona"); // RA2: as above
-			ini.Put_String(section, key, persona); // RA2: as above
-		}
-		ini.Save(file); // RA2: as above
-	}
-}
+// level-2 1.001: twin of 0x32ddb0 (claimed in src/ra2/WOLPersonaInformation.cpp as WOL_Set_Auto_Login_Persona; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// The persona that logged in last: [DefaultPersona] LastValid of wolinfo.ini, empty without the file.
 /// </summary>
-Wstring __fastcall WOL_Last_Valid_Persona(void) // RA2: 0x00739330
-{
-	CDFileClass file("wolinfo.ini"); // RA2: as above
-	if (!file.Is_Available()) { // RA2: as above
-		return Wstring((char const *)0); // RA2: as above
-	}
-	INIClass ini; // RA2: as above
-	ini.Load(file, false); // RA2: as above
-	file.Close(); // RA2: as above
-	Wstring persona; // RA2: as above
-	{
-		Wstring key("LastValid"); // RA2: as above
-		Wstring section("DefaultPersona"); // RA2: as above
-		ini.Get_String(section, key, persona, persona); // RA2: as above
-	}
-	return persona; // RA2: as above
-}
+// level-2 1.001: twin of 0x32def0 (claimed in src/ra2/WOLPersonaInformation.cpp as WOL_Last_Valid_Persona; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Writes [DefaultPersona] LastValid of wolinfo.ini, making the file when it is missing.
 /// </summary>
-void __fastcall WOL_Set_Last_Valid_Persona(Wstring const & persona) // RA2: 0x00739470
-{
-	CDFileClass file("wolinfo.ini"); // RA2: as above
-	if (!file.Is_Available()) { // RA2: as above
-		file.Create(); // RA2: as above
-		file.Close(); // RA2: as above
-		file.Open("wolinfo.ini", 1); // RA2: as above
-	}
-	INIClass ini; // RA2: as above
-	if (file.Is_Available()) { // RA2: as above
-		ini.Load(file, false); // RA2: as above
-		{
-			Wstring key("LastValid"); // RA2: as above
-			Wstring section("DefaultPersona"); // RA2: as above
-			ini.Put_String(section, key, persona); // RA2: as above
-		}
-		ini.Save(file); // RA2: as above
-	}
-}
+// level-2 1.001: twin of 0x32e030 (claimed in src/ra2/WOLPersonaInformation.cpp as WOL_Set_Last_Valid_Persona; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -271,53 +271,53 @@ void PlayerProfile::SetName(Wstring const * name) // RA2: 0x00739920
 /// <summary>
 /// Sets the locale when the new one is allowed to replace the old: the same locale only upgrades the verified flag (state 2), another one must not have a lower status than the one held, and 0 is never taken.
 /// </summary>
-void PlayerProfile::SetLocale(int locale, int state) // RA2: 0x00739950
-{
-	if (locale == Locale) { // RA2: as above
-		if (state == 2 && !IsLocaleVerified) { // RA2: state 2 (the server's answer) verifies the locale already held
-			IsLocaleVerified = true; // RA2: as above
-			IsDirty = true; // RA2: as above
-		}
-		return; // RA2: as above
-	}
-	bool newer = state >= LocaleStatus; // RA2: as above
-	if (Locale == 0) { // RA2: as above
-		newer = true; // RA2: as above
-	} else if (!newer) { // RA2: as above
-		return; // RA2: as above
-	}
-	if (locale == 0 || !newer) { // RA2: as above
-		return; // RA2: as above
-	}
-	if (state == 3) { // RA2: status 3 is a guessed locale, which is not verified
-		IsLocaleVerified = false; // RA2: as above
-	}
-	Locale = locale; // RA2: as above
-	LocaleStatus = state; // RA2: as above
-	IsDirty = true; // RA2: as above
-}
+// level-2 1.001: twin of 0x32e510 (claimed in src/ra2/WOLPersonaInformation.cpp as SetLocale; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Sets the country.
 /// </summary>
-void PlayerProfile::SetCountry(int country) // RA2: 0x007399B0
-{
-	if (country != Country) { // RA2: as above
-		Country = country; // RA2: as above
-		IsDirty = true; // RA2: as above
-	}
-}
+// level-2 1.001: twin of 0x32e570 (claimed in src/ra2/WOLPersonaInformation.cpp as SetCountry; twins1)
+
+
+
+
+
+
 
 /// <summary>
 /// Sets the color.
 /// </summary>
-void PlayerProfile::SetColor(int color) // RA2: 0x007399D0
-{
-	if (color != Color) { // RA2: as above
-		Color = color; // RA2: as above
-		IsDirty = true; // RA2: as above
-	}
-}
+// level-2 1.001: twin of 0x32e590 (claimed in src/ra2/WOLPersonaInformation.cpp as SetColor; twins1)
+
+
+
+
+
+
 
 /// <summary>
 /// Takes rank, points, wins, losses and disconnects over from a ladder record.

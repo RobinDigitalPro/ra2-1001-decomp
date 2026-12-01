@@ -191,53 +191,53 @@ inline bool BeaconClass::Is_Visible_To_Player(void) const // RA2: 0x0042E080   /
 /// <summary>
 /// Deletes every beacon and clears the slots.
 /// </summary>
-void BeaconManagerClass::Clear_Slots(void) // RA2: 0x0042E150
-{
-	if (AllocatedCount) { // RA2: as above
-		for (int house = 0; house < 8; house++) { // RA2: as above
-			for (int slot = 0; slot < 3; slot++) { // RA2: as above
-				if (Beacons[house][slot]) { // RA2: as above
-					delete Beacons[house][slot]; // RA2: as above
-					Beacons[house][slot] = NULL; // RA2: as above
-				}
-			}
-		}
-		AllocatedCount = 0; // RA2: as above
-	}
-}
+// level-2 1.001: twin of 0x2e140 (claimed in src/ra2/Beacon.CPP as Clear_Slots; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Loads the beacon art for the tactical view and the radar, and keeps the sizes and frame counts.
 /// </summary>
-void BeaconManagerClass::Load_Art(void) // RA2: 0x0042E1A0
-{
-	RawFileClass beaconfile("PBEACON.SHP"); // RA2: as above
-	BeaconArt = (ShapeSet const *)Load_Alloc_Data(beaconfile); // RA2: as above
-	if (BeaconArt == NULL) { // RA2: as above
-		BeaconArt = (ShapeSet const *)MixFileClass::Retrieve("PBEACON.SHP"); // RA2: as above
-	}
-	if (BeaconArt != NULL) { // RA2: as above
-		BeaconSize.X = BeaconArt->Get_Width(); // RA2: as above
-		BeaconSize.Y = BeaconArt->Get_Height(); // RA2: as above
-		BeaconFrameCount = BeaconArt->Get_Count(); // RA2: as above
-	} else {
-		DebugString("Failed to load BeaconArt"); // RA2: as above
-	}
+// level-2 1.001: twin of 0x2e190 (claimed in src/ra2/Beacon.CPP as Load_Art; twins1)
 
-	RawFileClass radarfile("RDRBEACN.SHP"); // RA2: as above
-	RadarBeaconArt = (ShapeSet const *)Load_Alloc_Data(radarfile); // RA2: as above
-	if (RadarBeaconArt == NULL) { // RA2: as above
-		RadarBeaconArt = (ShapeSet const *)MixFileClass::Retrieve("RDRBEACN.SHP"); // RA2: as above
-	}
-	if (RadarBeaconArt != NULL) { // RA2: as above
-		RadarBeaconSize.X = RadarBeaconArt->Get_Width(); // RA2: as above
-		RadarBeaconSize.Y = RadarBeaconArt->Get_Height(); // RA2: as above
-		RadarBeaconFrameCount = RadarBeaconArt->Get_Count(); // RA2: as above
-		RadarBeaconAnimPeriod = RadarBeaconFrameCount << 2; // RA2: four ticks per radar frame
-	} else {
-		DebugString("Failed to load RadarBeaconArt"); // RA2: as above
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Adds a beacon of the house, in its first free slot when id is -1 or else in the given slot (replacing the one there). In a network game it announces the beacon.
@@ -302,15 +302,15 @@ void BeaconManagerClass::Place_Beacon(int house, Coord coord, int id) // RA2: 0x
 /// <summary>
 /// Whether the house has a free beacon slot.
 /// </summary>
-bool BeaconManagerClass::CanPlaceBeacon(int house) // RA2: 0x0042E700
-{
-	for (int slot = 0; slot < 3; slot++) { // RA2: as above
-		if (Beacons[house][slot] == NULL) { // RA2: as above
-			return(true); // RA2: as above
-		}
-	}
-	return(false); // RA2: as above
-}
+// level-2 1.001: twin of 0x2e6b0 (claimed in src/ra2/Beacon.CPP as CanPlaceBeacon; twins1)
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED Beacon_Zero_Point - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 
@@ -323,16 +323,16 @@ bool BeaconManagerClass::CanPlaceBeacon(int house) // RA2: 0x0042E700
 /// <summary>
 /// Starts editing the beacon near the position, if there is one.
 /// </summary>
-bool BeaconManagerClass::Select_Beacon(Coord coord) // RA2: 0x0042E740
-{
-	BeaconClass * beacon = FindBeaconAt(coord); // RA2: as above
-	if (beacon) { // RA2: as above
-		Unselect_All(); // RA2: as above
-		beacon->IsFlashing = 1; // RA2: as above
-		return(true); // RA2: as above
-	}
-	return(false); // RA2: as above
-}
+// level-2 1.001: twin of 0x2e6f0 (claimed in src/ra2/Beacon.CPP as Select_Beacon; twins1)
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Stops editing every beacon.
@@ -342,42 +342,42 @@ bool BeaconManagerClass::Select_Beacon(Coord coord) // RA2: 0x0042E740
 /// <summary>
 /// Finds a beacon within 128 leptons of the position.
 /// </summary>
-BeaconClass * BeaconManagerClass::FindBeaconAt(Coord coord) // RA2: 0x0042E860
-{
-	if (AllocatedCount) { // RA2: as above
-		for (int house = 0; house < 8; house++) { // RA2: as above
-			for (int slot = 0; slot < 3; slot++) { // RA2: as above
-				if (Beacons[house][slot] && Beacon_Distance(coord, Beacons[house][slot]->BeaconCoord) < 128) { // RA2: as above
-					return(Beacons[house][slot]); // RA2: as above
-				}
-			}
-		}
-	}
-	return(NULL); // RA2: as above
-}
+// level-2 1.001: twin of 0x2e810 (claimed in src/ra2/Beacon.CPP as FindBeaconAt; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Finds the beacon that is being edited, for the given house or for any house when it is -1.
 /// </summary>
-BeaconClass * BeaconManagerClass::FindSelected(int house) // RA2: 0x0042E940
-{
-	if (AllocatedCount) { // RA2: as above
-		for (int index = 0; index < 8; index++) { // RA2: as above
-			for (int slot = 0; slot < 3; slot++) { // RA2: as above
-				BeaconClass * beacon = Beacons[index][slot]; // RA2: as above
-				if (beacon && beacon->IsFlashing) { // RA2: as above
-					if (house == -1) { // RA2: as above
-						return(beacon); // RA2: as above
-					}
-					if (house == beacon->HouseID) { // RA2: as above
-						return(beacon); // RA2: as above
-					}
-				}
-			}
-		}
-	}
-	return(NULL); // RA2: as above
-}
+// level-2 1.001: twin of 0x2e8f0 (claimed in src/ra2/Beacon.CPP as FindSelected; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Removes a beacon: the one in the slot of the house, or with -1 and -1 the beacon that is being edited. A beacon of the player is announced to the other players.
@@ -506,24 +506,24 @@ void BeaconManagerClass::Draw_On_Radar(Surface * surface, Rect bounds) // RA2: 0
 /// <summary>
 /// Whether a visible beacon of an ally exists and the radar animation is in its lit phase.
 /// </summary>
-bool BeaconManagerClass::Is_Flashing(void) // RA2: 0x0042EFD0
-{
-	if (AllocatedCount) { // RA2: as above
-		bool found = false; // RA2: as above
-		for (int house = 0; house < 8; house++) { // RA2: as above
-			int slot = 0; // RA2: as above
-			do { // RA2: as above
-				BeaconClass * beacon = Beacons[house][slot]; // RA2: as above
-				if (beacon && (beacon->IsActive) && PlayerPtr->Is_Ally((HousesType)beacon->HouseID) && Houses[beacon->HouseID]->Is_Ally(PlayerPtr) && !Houses[beacon->HouseID]->IsDefeated) { // RA2: the visibility test of Is_Visible_To_Player, open-coded
-					found = true; // RA2: as above
-					break; // RA2: as above
-				}
-				slot++; // RA2: as above
-			} while (slot < 3); // RA2: as above
-		}
-		if (found && Frame % RadarBeaconAnimPeriod < BeaconManager.RadarBeaconFrameCount + 1) { // RA2: the frame count is read from the global manager directly, as BeaconClass::Draw_On_Radar does
-			return(true); // RA2: as above
-		}
-	}
-	return(false); // RA2: as above
-}
+// level-2 1.001: twin of 0x2eee0 (claimed in src/ra2/Beacon.CPP as Is_Flashing; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

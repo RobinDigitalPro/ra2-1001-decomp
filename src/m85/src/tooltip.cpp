@@ -124,28 +124,28 @@ int ToolTipManager::Get_Timer_Delay(void)
 /// Sets how long the mouse must hover before a tooltip appears.
 /// </summary>
 /// <param name="delay">The hover time, in milliseconds.</param>
-void ToolTipManager::Set_Timer_Delay(int delay)
-{
-	ToolTipDelay = delay;
-}
+// level-2 1.001: twin of 0x2e0ac0 (claimed in src/ra2/ToolTip.cpp as Set_Timer_Delay; twins1)
+
+
+
 
 
 /// <summary>
 /// RA2: keeps the tooltip delay so that Restore_Timer_Delay can put it back.
 /// </summary>
-void ToolTipManager::Save_Timer_Delay(void)
-{
-	SavedToolTipDelay = ToolTipDelay;
-}
+// level-2 1.001: twin of 0x2e0ad0 (claimed in src/ra2/ToolTip.cpp as Save_Timer_Delay; twins1)
+
+
+
 
 
 /// <summary>
 /// RA2: puts back the tooltip delay kept by Save_Timer_Delay.
 /// </summary>
-void ToolTipManager::Restore_Timer_Delay(void)
-{
-	ToolTipDelay = SavedToolTipDelay;
-}
+// level-2 1.001: twin of 0x2e0ae0 (claimed in src/ra2/ToolTip.cpp as Restore_Timer_Delay; twins1)
+
+
+
 
 
 /// <summary>
@@ -326,16 +326,16 @@ bool ToolTipManager::Process(void)
 /// rested long enough over a region that has a tooltip attached to it.
 /// </summary>
 /// <param name="refresh">Should the tooltip be prepared afresh before it is drawn?</param>
-void ToolTipManager::Draw_Current(bool refresh)
-{
-	if (refresh == true) {
-		Process();
-	}
+// level-2 1.001: twin of 0x2e1120 (claimed in src/ra2/ToolTip.cpp as Draw_Current; twins1)
 
-	if (CurrentToolTip != NULL) {
-		Draw(&CurrentToolTipInfo);
-	}
-}
+
+
+
+
+
+
+
+
 
 
 /// <summary>

@@ -128,7 +128,7 @@ public:
     virtual bool Create_And_Place(CellStruct const & cell, HouseClass * house) const;
     virtual ObjectClass * Create_One_Of(HouseClass * house) const;
 
-    void Set_Field_2B8(int value);              // 0x464d80 (meaning unknown)
+    void SetScaledSpawnDelay(int value);              // 0x464d80 (meaning unknown)
 
     static int Find_Or_Make_Index(char const * name);
     static char const * Name_From(int index);
@@ -431,7 +431,7 @@ void BulletTypeClass::Pointer_Expired(AbstractClass * object, bool)
     }
 }
 
-void BulletTypeClass::Set_Field_2B8(int value)
+void BulletTypeClass::SetScaledSpawnDelay(int value)
 {
     Field2B8 = value;
 }

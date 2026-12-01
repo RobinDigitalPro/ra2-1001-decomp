@@ -404,10 +404,10 @@ void SuperClass::Impatient_Click(void) const
 /// Does the super weapon need power in order to charge?
 /// </summary>
 /// <returns>bool; Is this super weapon dependent upon the owner's power supply?</returns>
-bool SuperClass::Is_Powered(void) const
-{
-	return(Class->IsPowered);
-}
+// level-2 1.001: twin of 0x292e00 (claimed in src/ra2/Super.CPP as Is_Powered; twins1)
+
+
+
 
 
 /// <summary>

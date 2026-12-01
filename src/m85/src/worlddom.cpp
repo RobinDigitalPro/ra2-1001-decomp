@@ -55,21 +55,21 @@ rc_ptr<Campaign> const & __fastcall Previous_WDT_Campaign(void); // RA2: 0x00769
 /// </summary>
 /// <param name="faction">The faction, 1 to 3.</param>
 /// <returns>Returns with the faction's name, or "xx" for any other number.</returns>
-Wstring const & __fastcall Faction_Name(int faction) // RA2: 0x007685A0
-{
-	static Wstring dis("DIS"); // RA2: the three names and the fallback are function statics (0x007685A0); TibSun has no such routine
-	static Wstring all("ALL"); // RA2: as above
-	static Wstring sov("SOV"); // RA2: as above
+// level-2 1.001: twin of 0x354740 Faction_Name (claimed in src/ra2/WorldDom.cpp); 1.006 body removed (one definition, twins1)
 
-	switch (faction) { // RA2: as above
-		case 1: return dis;
-		case 2: return all; // RA2: as above
-		case 3: return sov; // RA2: as above
-		default: break; // RA2: this label is what keeps Theater_Choice_Menu from expanding the routine (the executable calls it)
-	}
-	static Wstring unknown("xx"); // RA2: the fallback is a static of its own, built on first use
-	return unknown; // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -77,20 +77,20 @@ Wstring const & __fastcall Faction_Name(int faction) // RA2: 0x007685A0
 /// </summary>
 /// <param name="faction">The faction, 1 to 3.</param>
 /// <returns>Returns with the faction's code, or "XX" for any other number.</returns>
-Wstring const & __fastcall Faction_Code(int faction) // RA2: 0x007686D0
-{
-	static Wstring na("NA"); // RA2: the short codes are function statics, the same shape (0x007686D0)
-	static Wstring eu("EU"); // RA2: as above
-	static Wstring as("AS"); // RA2: as above
+// level-2 1.001: twin of 0x354870 Faction_Code (claimed in src/ra2/WorldDom.cpp); 1.006 body removed (one definition, twins1)
 
-	switch (faction) { // RA2: as above
-		case 1: return na; // RA2: as above
-		case 2: return eu; // RA2: as above
-		case 3: return as; // RA2: as above
-	}
-	static Wstring unknown("XX"); // RA2: as above
-	return unknown; // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 namespace OwnerDraw { // RA2: the modal dialog control classes live in ownrdraw.cpp and no header declares them; their layout is the executable's
@@ -154,33 +154,33 @@ namespace WorldDominationTour { // RA2: the side choice dialog control (vtable 0
 /// </summary>
 /// <param name="window">The dialog.</param>
 /// <param name="point">The mouse position.</param>
-void WorldDominationTour::FactionSelectDialogControl::Update_Hover(HWND window, Point2D const & point) // RA2: 0x00768840
-{
-	if (Is_Done()) { // RA2: the hover test does nothing once the dialog is done (virtual slot 2, called at 0x00768846)
-		return; // RA2: as above
-	}
-	Current = Image1; // RA2: the neutral picture is shown first and the regions of Allies and Soviets override it
-	int side = 0; // RA2: as above
-	int x = point.X; // RA2: as above
-	do { // RA2: as above
-		if ((x >= 16 && x < 364 && point.Y >= 20 && point.Y < 136) || // RA2: as above
-		(x >= 130 && x < 300 && point.Y >= 100 && point.Y < 216) || // RA2: as above
-		(x >= 175 && x < 245 && point.Y >= 216 && point.Y < 262)) { // RA2: as above
-			side = 2; // RA2: as above
-			Current = Image2; // RA2: as above
-			break;
-		}
-		if ((x >= 252 && x < 466 && point.Y >= 180 && point.Y < 382) || // RA2: the Allied regions are tested first and leave through a break, the Soviet regions follow (the executable lays the Allied body out after the Soviet one)
-			(x >= 212 && x < 496 && point.Y >= 262 && point.Y < 422)) { // RA2: as above
-			side = 3; // RA2: as above
-			Current = Image3; // RA2: as above
-		}
-	} while (false); // RA2: as above
-	if (Selection != side) { // RA2: as above
-		Selection = side; // RA2: as above
-		InvalidateRect(window, NULL, FALSE); // RA2: as above
-	}
-}
+// level-2 1.001: twin of 0x3549e0 (claimed in src/ra2/WorldDom.cpp as FactionSelectDialogControl::Mouse_Over); 1.006 body removed (one definition, twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -212,79 +212,79 @@ struct ToolTipTextRequest { // RA2: what the dialog is asked for with message 0x
 /// <returns>
 /// Returns with the result of the owner draw handler, or FALSE if it left the message alone.
 /// </returns>
-BOOL CALLBACK Faction_Select_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x007689C0
-{
-	if (message == WM_INITDIALOG && lparam != 0) { // RA2: the creation record (resource, control) hands the control to the dialog before the default handler runs (0x007689C0)
-		SetWindowLong(window, DWL_USER, ((int *)lparam)[1]); // RA2: the dialog's parameter is the control (the second field of the creation record)
-	}
+// level-2 1.001: twin of Faction_Select_Dialog_Proc (1.001 dialog procedure is part of src/ra2/WorldDom.cpp); 1.006 body removed (one definition, twins1)
 
-	int rc = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
-	if (rc != 0) { // RA2: the default handler goes first and the answer is returned as it is
-		return(rc);
-	}
 
-	FactionSelectDialogControl * control = (FactionSelectDialogControl *)GetWindowLong(window, DWL_USER); // RA2: the control stored at WM_INITDIALOG
 
-	switch (message) {
-		case WM_NCHITTEST: { // RA2: the mouse position (message 0x84, lparam split into x and y) goes to the hover test
-			Point2D point(LOWORD(lparam), HIWORD(lparam)); // RA2: as above
-			control->Update_Hover(window, point); // RA2: as above
-			return(FALSE);
-		}
 
-		case WM_DRAWITEM: // RA2: the owner draw items are drawn by the dialog draw handler (0x005FE380)
-			Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
-			return(TRUE); // RA2: as above
 
-		case WM_PAINT: // RA2: as above
-			Dialog_On_WM_PAINT(window); // RA2: as above
-			control->Draw(0); // RA2: as above
-			Slide_Pending_Dialog(window); // RA2: as above
-			ValidateRect(window, NULL); // RA2: as above
-			return(TRUE); // RA2: as above
 
-		case WM_ERASEBKGND: // RA2: as above
-			return(TRUE); // RA2: as above
 
-		case WM_COMMAND: // RA2: as above
-			if (LOWORD(wparam) == 0x686) { // RA2: as above
-				control->Set_Window((unsigned int)window, (HWND)-1); // RA2: as above
-				return(FALSE);
-			}
-			break;
 
-		case 0x497: // RA2: message 0x497 is left alone
-			return(FALSE);
 
-		case 0x4E9: { // RA2: the tool tip request; the text depends on the side under the mouse
-			ToolTipTextRequest * request = (ToolTipTextRequest *)lparam; // RA2: as above
-			if (request->Window == window) { // RA2: as above
-				wchar_t const * text; // RA2: as above
-				switch (control->Selection) { // RA2: as above
-					case 2: // RA2: as above
-						text = StringTable::LoadString("WDT:FactionSelectAlliesToolTip", NULL, "C:\\RA2\\WorldDom.cpp", 176); // RA2: as above
-						break;
-					case 3: // RA2: as above
-						text = StringTable::LoadString("WDT:FactionSelectSovietToolTip", NULL, "C:\\RA2\\WorldDom.cpp", 179); // RA2: as above
-						break;
-					default: // RA2: as above
-						text = StringTable::LoadString("WDT:FactionSelectToolTip", NULL, "C:\\RA2\\WorldDom.cpp", 182); // RA2: as above
-						break;
-				}
-				WideWstring tip(text); // RA2: the text is answered as a wide string
-				request->Text = tip; // RA2: as above
-			}
-			return(FALSE);
-		}
 
-		case WM_LBUTTONUP: // RA2: a click on a side ends the dialog with it (Set_Window with 1)
-			if (control->Selection != 0) { // RA2: as above
-				control->Set_Window((unsigned int)window, (HWND)1); // RA2: as above
-			}
-			break;
-	}
-	return(FALSE);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -302,13 +302,13 @@ static inline void Load_Image(WorldDominationTour::FactionImage *& image, char c
 /// This routine darkens the screen behind it and runs the side choice dialog.
 /// </summary>
 /// <returns>Returns with the side the player chose: 2 for the Allies, 3 for the Soviets, or zero if the choice was declined.</returns>
-inline int Faction_Select_Dialog(void) // RA2: 0x00768C70   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
-{
-	Darken_Surface(NULL, true); // RA2: the screen behind the dialog is darkened, and the control is a stack object run by Controlled_Dialog (0x006011A0)
-	FactionSelectDialogControl control; // RA2: as above
-	OwnerDraw::Controlled_Dialog(0x125, (DLGPROC)Faction_Select_Dialog_Proc, &control); // RA2: as above
-	return(control.Selection); // RA2: as above
-}
+// level-2 1.001: twin of the inline-only Faction_Select_Dialog (its only caller, the 1.006 WDT_Setup_Game twin, is gone; 1.001 inlines it in src/ra2/WorldDom.cpp); 1.006 body removed (one definition, twins1)
+
+
+
+
+
+
 
 
 /// <summary>
@@ -317,28 +317,28 @@ inline int Faction_Select_Dialog(void) // RA2: 0x00768C70   // level-2 1.001: IN
 /// </summary>
 /// <param name="faction">The side the player chose.</param>
 /// <returns>Returns with the theater the player picked, or zero if the choice was declined.</returns>
-int __fastcall Theater_Choice_Menu(int faction) // RA2: 0x00768DD0
-{
-	char buffer[128]; // RA2: the menu name is "TheaterChoice<Faction_Name>Menu" in WDTChoice.ini
-
-	sprintf(buffer, "TheaterChoice%sMenu", Faction_Name(faction)); // RA2: as above
-	GraphicMenu *gmenu = Do_Graphic_Menu("WDTChoice.ini", buffer); // RA2: as above
-	if (gmenu == NULL) {
-		return(0);
-	}
-	int rc = gmenu->Presentation();
-	delete gmenu;
-	switch (rc) {
-		case 1: return(1); // RA2: the menu returns 1 to 3, the theater picked
-		case 2: return(2); // RA2: as above
-		case 3: return(3); // RA2: as above
-	}
-	return(0);
-}
+// level-2 1.001: twin of 0x354f70 (claimed in src/ra2/WorldDom.cpp as WorldDominationTour::Theater_Choice); 1.006 body removed (one definition, twins1)
 
 
-int g_WDTChosenSide;
-int g_WDTChosenTheater; // RA2: the theater picked, a global next to the side (0x00B2ADA8)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: g_WDTChosenSide / g_WDTChosenTheater removed: 1.001 WorldDominationTour::CurrentSide / CurrentTheater in src/ra2/WorldDom.cpp (twins1)
+
 
 enum WDTSetupState { // RA2: the steps of Setup_Game
 	WDT_SETUP_DONE = 0, // RA2: as above
@@ -354,22 +354,22 @@ enum WDTSetupState { // RA2: the steps of Setup_Game
 // level-2 1.001: WDT_Setup_Game (0x355030) is defined and claimed in src/ra2/WorldDom.cpp; this 1.006 twin body was removed (one definition).
 
 
-WDTPointer<void> g_WDTUnusedPointer1; // RA2: 0x00B2AD60
-WDTPointer<void> g_WDTUnusedPointer2; // RA2: 0x00B2AD70
-rc_ptr<WDTState> g_WDTNewState; // RA2: 0x00B2AD68
-rc_ptr<WDTState> g_WDTResumedState; // RA2: 0x00B2AD80
-rc_ptr<Campaign> g_WDTNewCampaign; // RA2: 0x00B2AD78
-rc_ptr<Campaign> g_WDTResumedCampaign; // RA2: 0x00B2AD88
+// level-2 1.001: the 1.006 WDT state globals are removed; 1.001 defines them in src/ra2/WorldDom.cpp (twins1)
+
+
+
+namespace WorldDominationTour { extern rc_ptr<Campaign> CurrentCampaign; } // level-2 1.001: 0xb10210 (src/ra2/WorldDom.cpp); was g_WDTNewCampaign
+
 
 
 /// <summary>
 /// Fetches the tour state the new campaign was built from.
 /// </summary>
 /// <returns>Returns with the holder of the new state.</returns>
-rc_ptr<WDTState> const & __fastcall Current_WDT_State(void) // RA2: 0x00769510
-{
-	return(g_WDTNewState); // RA2: the state is a counted pointer; the getter returns the holder itself (0x00769510)
-}
+// level-2 1.001: twin of 0x3556b0 Current_WDT_State (claimed in src/ra2/WorldDom.cpp); 1.006 body removed (one definition, twins1)
+
+
+
 
 
 /// <summary>
@@ -385,10 +385,10 @@ rc_ptr<WDTState> const & __fastcall Current_WDT_State(void) // RA2: 0x00769510
 /// Fetches the tour state the resumed campaign was built from.
 /// </summary>
 /// <returns>Returns with the holder of the resumed state.</returns>
-rc_ptr<WDTState> const & __fastcall Previous_WDT_State(void) // RA2: 0x00769590
-{
-	return(g_WDTResumedState); // RA2: as above (0x00769590)
-}
+// level-2 1.001: twin of Previous_WDT_State (1.001 Current_State2 0x355730, src/ra2/WorldDom.cpp); 1.006 body removed (one definition, twins1)
+
+
+
 
 
 /// <summary>
@@ -397,11 +397,11 @@ rc_ptr<WDTState> const & __fastcall Previous_WDT_State(void) // RA2: 0x00769590
 /// object that the tour screens work through for the logged in player.
 /// </summary>
 /// <param name="state">The tour state to resume the campaign from.</param>
-void __fastcall WDT_Store_Previous(rc_ptr<WDTState> const & state) // RA2: 0x007695A0
-{
-	g_WDTResumedState = state;
-	g_WDTResumedCampaign = Campaign::Create(g_NickName, CampaignProperties::Create(state)); // RA2: as above (0x007695A0)
-}
+// level-2 1.001: twin of WDT_Store_Previous (1.001 Set_Current_State2 0x355740, src/ra2/WorldDom.cpp); 1.006 body removed (one definition, twins1)
+
+
+
+
 
 
 // level-2 1.001: REMOVED WDT_Get_Unused_Pointer1 - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
@@ -448,20 +448,20 @@ void __fastcall WDT_Store_Previous(rc_ptr<WDTState> const & state) // RA2: 0x007
 /// Fetches the campaign the player has just begun.
 /// </summary>
 /// <returns>Returns with the holder of the new campaign.</returns>
-rc_ptr<Campaign> const & __fastcall Current_WDT_Campaign(void) // RA2: 0x00769670
-{
-	return(g_WDTNewCampaign); // RA2: a counted pointer holder is returned (0x00769670)
-}
+// level-2 1.001: twin of Current_WDT_Campaign (1.001 Current_Campaign 0x355810, src/ra2/WorldDom.cpp); 1.006 body removed (one definition, twins1)
+
+
+
 
 
 /// <summary>
 /// Fetches the campaign the player is picking up again.
 /// </summary>
 /// <returns>Returns with the holder of the resumed campaign.</returns>
-rc_ptr<Campaign> const & __fastcall Previous_WDT_Campaign(void) // RA2: 0x00769680
-{
-	return(g_WDTResumedCampaign); // RA2: as above (0x00769680)
-}
+// level-2 1.001: twin of Previous_WDT_Campaign (1.001 Current_Campaign2 0x355820, src/ra2/WorldDom.cpp); 1.006 body removed (one definition, twins1)
+
+
+
 
 
 /// <summary>
@@ -475,7 +475,7 @@ rc_ptr<Campaign> const & __fastcall Previous_WDT_Campaign(void) // RA2: 0x007696
 /// </returns>
 rc_ptr<WDTTerritory> Find_WDT_Territory(int index) // RA2: 0x00769690
 {
-	CONFLICT_ITER it = g_WDTNewCampaign->Get_Conflict_Iterator(index); // RA2: the territory is returned as a counted pointer (0x00769690)
+	CONFLICT_ITER it = WorldDominationTour::CurrentCampaign->Get_Conflict_Iterator(index); // RA2: the territory is returned as a counted pointer (0x00769690)
 	return(it ? (*it)->Territory : rc_ptr<WDTTerritory>()); // RA2: as above
 }
 

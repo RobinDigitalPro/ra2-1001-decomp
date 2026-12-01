@@ -740,7 +740,7 @@ void Hide_Player_Slots(HWND dialog, int first)
     }
 }
 
-bool Skirmish_Dialog()
+bool Skirmish_Mode_Dialog()
 {
     int result = -1;
 

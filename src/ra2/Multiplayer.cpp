@@ -794,9 +794,9 @@ public:
     static void Free_Game_Modes();
 
     bool Is_Scenario_Allowed(MultiMission * scenario);
-    MultiplayerTeam * Find_Team(int id);
+    MultiplayerTeam * GetTeam(int id);
     void Clear_Teams();
-    CCINIClass * Get_INI();
+    CCINIClass * GetINI();
     bool Create_Starting_Forces();
     int Player_Team(int id);
 
@@ -869,7 +869,7 @@ MultiplayerGameMode::MultiplayerGameMode(WideWstring const & name, WideWstring c
 {
     Flag04 = false;
     Value3C = 1;
-    Get_INI();
+    GetINI();
     if (INI && INI->Is_Present(MPDialogSettings)) {
         Value3C = INI->Get_Int(MPDialogSettings, "WonlineTournamentAllowed", Value3C);
     }
@@ -1061,7 +1061,7 @@ void MultiplayerGameMode::Fill_Team_List(HWND combo, int player)
     }
 }
 
-MultiplayerTeam * MultiplayerGameMode::Find_Team(int id)
+MultiplayerTeam * MultiplayerGameMode::GetTeam(int id)
 {
     if (Teams.ActiveCount < 3) {
         Clear_Teams();
@@ -1103,7 +1103,7 @@ bool MultiplayerGameMode::Is_Valid_House(int)
     return true;
 }
 
-CCINIClass * MultiplayerGameMode::Get_INI()
+CCINIClass * MultiplayerGameMode::GetINI()
 {
     if (INI == NULL) {
         INI = new CCINIClass;

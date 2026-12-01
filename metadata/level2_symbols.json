@@ -1391,30 +1391,6 @@
   "note": "type descriptor (type_info vptr 0x79c5cc, name .?AVCommBufferClass@@)",
   "source": "COMBUF.claims.json"
  },
- "?Get_Page@MonoClass@@SIPAV1@H@Z": {
-  "address": "0x59a840",
-  "evidence": "function_start",
-  "note": "static fastcall, returns Pages[page] from 0xa58a58; called with 4; name provisional",
-  "source": "COMBUF.claims.json"
- },
- "?Set_Cursor@MonoClass@@QAEXHH@Z": {
-  "address": "0x59b030",
-  "evidence": "function_start",
-  "note": "thiscall(x, y), stores +0x271c/+0x2720",
-  "source": "COMBUF.claims.json"
- },
- "?Clear@MonoClass@@QAEXXZ": {
-  "address": "0x59b080",
-  "evidence": "function_start",
-  "note": "fills 80x25 cells with spaces",
-  "source": "COMBUF.claims.json"
- },
- "?Printf@MonoClass@@QAAXPBDZZ": {
-  "address": "0x59b5e0",
-  "evidence": "function_start",
-  "note": "cdecl variadic member; checks enable flag 0xa58b22",
-  "source": "COMBUF.claims.json"
- },
  "_?send_col@?1??Mono_Debug_Print@CommBufferClass@@QAEXH@Z@4PAHA": {
   "address": "0x7bdfc4",
   "evidence": "data",
@@ -8729,78 +8705,6 @@
   "address": "0x76e8a6",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?CloudsManifesting@LightningStormClass@@2V?$DynamicVectorClass@PBVAnimClass@@@@A": {
-  "address": "0xa39548",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?IsActive@LightningStormClass@@2_NA": {
-  "address": "0xa39574",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?FlashStatus@LightningStormClass@@2HA": {
-  "address": "0xa3957c",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?StartFrame@LightningStormClass@@2HA": {
-  "address": "0x7c8bd0",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?Duration@LightningStormClass@@2HA": {
-  "address": "0x7c8bd4",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?FlashStart@LightningStormClass@@2HA": {
-  "address": "0x7c8bd8",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?FlashDuration@LightningStormClass@@2HA": {
-  "address": "0x7c8bdc",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?Deferment@LightningStormClass@@2HA": {
-  "address": "0xa39578",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?Owner@LightningStormClass@@2PAVHouseClass@@A": {
-  "address": "0xa39580",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?CloudsPresent@LightningStormClass@@2V?$DynamicVectorClass@PBVAnimClass@@@@A": {
-  "address": "0xa394c0",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?BoltsPresent@LightningStormClass@@2V?$DynamicVectorClass@PBVAnimClass@@@@A": {
-  "address": "0xa39508",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "?TimeToEnd@LightningStormClass@@2_NA": {
-  "address": "0xa39584",
-  "evidence": "data",
-  "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
  },
  "?Converts@@3V?$DynamicVectorClass@PAVConvertClass@@@@A": {
   "address": "0x81a6d8",
@@ -19199,12 +19103,6 @@
   "note": "binding of m85fix9 claim",
   "source": "sw9_queue.claims.json"
  },
- "?Disable@MonoClass@@SIXXZ": {
-  "address": "0x59a7f0",
-  "evidence": "function_start",
-  "note": "binding of m85fix9 claim",
-  "source": "sw9_queue.claims.json"
- },
  "?ConnectionLost@@3_NA": {
   "address": "0xaa5008",
   "evidence": "data",
@@ -19247,12 +19145,6 @@
   "note": "referenced by DebugPage::Reset (bonus)",
   "source": "g9_motlib.claims.json"
  },
- "?CurrentDebugPage@@3PAUDebugPage@@A": {
-  "address": "0xa58b24",
-  "evidence": "data",
-  "note": "referenced by Debug_Window_Proc",
-  "source": "g9_motlib.claims.json"
- },
  "?DebugShowPending@@3_NA": {
   "address": "0xa58b21",
   "evidence": "data",
@@ -19261,12 +19153,6 @@
  },
  "?DebugWindow@@3PAUHWND__@@A": {
   "address": "0xa58b28",
-  "evidence": "data",
-  "note": "referenced by Debug_Window_Proc",
-  "source": "g9_motlib.claims.json"
- },
- "?DebugVisible@@3_NA": {
-  "address": "0xa58b22",
   "evidence": "data",
   "note": "referenced by Debug_Window_Proc",
   "source": "g9_motlib.claims.json"
@@ -19366,11 +19252,6 @@
   "evidence": "data",
   "note": "referenced by Debug_Window_Proc",
   "source": "g9_motlib.claims.json"
- },
- "?Reset@DebugPage@@QAEXXZ": {
-  "address": "0x59b080",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "??8HashString@@QAE_NABV0@@Z": {
   "address": "0x4e0880",
@@ -19721,12 +19602,6 @@
   "address": "0x7384e0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Get_Mono@@YIPAVMonoClass@@H@Z": {
-  "address": "0x59a840",
-  "evidence": "function_start",
-  "note": "mov eax,[ecx*4+0xa58a58]; ret (MonoArray[index]); called by Print_CRCs at +0x49",
-  "source": "w10_queue.claims.json"
  },
  "_?_NO_NAME@?1??Print_CRCs@@YIXPAVEventClass@@@Z@4PADA": {
   "address": "0x7d64a4",
@@ -21360,12 +21235,6 @@
   "address": "0x61c680",
   "evidence": "function_start",
   "note": "callee of Queue_AI_Multiplayer; queue.cpp function after Wait_For_End_Of_Queue (function_map start; body not yet claimed: faithful form parked in parked/queue_g2)",
-  "source": "w126_x.claims.json"
- },
- "?Enable@MonoClass@@SIXXZ": {
-  "address": "0x59a7b0",
-  "evidence": "function_start",
-  "note": "MonoClass::Enable, called by the inlined Generate_Process_Time_Event; beside Disable 0x59a7f0",
   "source": "w126_x.claims.json"
  },
  "?TargetScan@@3HA": {
@@ -24281,12 +24150,6 @@
   "evidence": "function_start",
   "note": "link5 struct type unification: same target as ?Manifest_Cloud@LightningStormClass@@SIXUCellStruct@@@Z; auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Coords@LightningStormClass@@2VCell@@A": {
-  "address": "0xa394b8",
-  "evidence": "data",
-  "note": "link5 struct type unification: same target as ?Coords@LightningStormClass@@2UCellStruct@@A; bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
  "??AMapClass@@QAEAAVCellClass@@ABVCell@@@Z": {
   "address": "0x545500",
   "evidence": "function_start",
@@ -24993,5 +24856,110 @@
   "address": "0x785b50",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+ },
+ "?Coords@IonStormClass@@2VCell@@A": {
+  "address": "0xa394b8",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?Coords@LightningStormClass@@2VCell@@A)"
+ },
+ "?StartFrame@IonStormClass@@2HA": {
+  "address": "0x7c8bd0",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?StartFrame@LightningStormClass@@2HA)"
+ },
+ "?Duration@IonStormClass@@2HA": {
+  "address": "0x7c8bd4",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?Duration@LightningStormClass@@2HA)"
+ },
+ "?NukeFlashStart@IonStormClass@@2HA": {
+  "address": "0x7c8bd8",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?FlashStart@LightningStormClass@@2HA)"
+ },
+ "?NukeFlashDelay@IonStormClass@@2HA": {
+  "address": "0x7c8bdc",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?FlashDuration@LightningStormClass@@2HA)"
+ },
+ "?IsActive@IonStormClass@@2_NA": {
+  "address": "0xa39574",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?IsActive@LightningStormClass@@2_NA)"
+ },
+ "?Deferment@IonStormClass@@2HA": {
+  "address": "0xa39578",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?Deferment@LightningStormClass@@2HA)"
+ },
+ "?NukeFlashState@IonStormClass@@2HA": {
+  "address": "0xa3957c",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?FlashStatus@LightningStormClass@@2HA)"
+ },
+ "?Owner@IonStormClass@@2PAVHouseClass@@A": {
+  "address": "0xa39580",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?Owner@LightningStormClass@@2PAVHouseClass@@A)"
+ },
+ "?IsEnding@IonStormClass@@2_NA": {
+  "address": "0xa39584",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?TimeToEnd@LightningStormClass@@2_NA)"
+ },
+ "?CloudsManifesting@IonStormClass@@2V?$DynamicVectorClass@PBVAnimClass@@@@A": {
+  "address": "0xa39548",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?CloudsManifesting@LightningStormClass@@2V?$DynamicVectorClass@PBVAnimClass@@@@A)"
+ },
+ "?CloudsPresent@IonStormClass@@2V?$DynamicVectorClass@PBVAnimClass@@@@A": {
+  "address": "0xa394c0",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?CloudsPresent@LightningStormClass@@2V?$DynamicVectorClass@PBVAnimClass@@@@A)"
+ },
+ "?BoltsPresent@IonStormClass@@2V?$DynamicVectorClass@PBVAnimClass@@@@A": {
+  "address": "0xa39508",
+  "evidence": "data",
+  "note": "IonStormClass storm static (m85 ion.h name; twins1 merge of the split Ion module, was ?BoltsPresent@LightningStormClass@@2V?$DynamicVectorClass@PBVAnimClass@@@@A)"
+ },
+ "?Enabled@DebugPage@@2_NA": {
+  "address": "0xa58b22",
+  "evidence": "data",
+  "note": "mono1 2026-12-01: MonoClass / DebugPage unified (one class, one set of globals); DebugPage::Enabled, the window enable flag (TibSun MonoClass::Enabled; was DebugVisible), defined in m85 mono.cpp"
+ },
+ "?Current@DebugPage@@2PAU1@A": {
+  "address": "0xa58b24",
+  "evidence": "data",
+  "note": "mono1 2026-12-01: MonoClass / DebugPage unified (one class, one set of globals); DebugPage::Current, the page on display (TibSun MonoClass::Current; was CurrentDebugPage), defined in m85 mono.cpp"
+ },
+ "?Debug_Window_Get_Page@@YIPAUDebugPage@@H@Z": {
+  "address": "0x59a840",
+  "evidence": "function_start",
+  "note": "mono1 2026-12-01: MonoClass / DebugPage unified (one class, one set of globals); claimed in m85 mono.cpp; called by queue Print_CRCs / Queue_AI_Multiplayer, init, jshell, TU_47FCC0 (was MonoClass::Get_Page / Get_Mono)"
+ },
+ "?Debug_Window_Show@@YIXXZ": {
+  "address": "0x59a7b0",
+  "evidence": "function_start",
+  "note": "mono1 2026-12-01: MonoClass / DebugPage unified (one class, one set of globals); claimed in m85 mono.cpp; called by queue (was MonoClass::Enable)"
+ },
+ "?Debug_Window_Hide@@YIXXZ": {
+  "address": "0x59a7f0",
+  "evidence": "function_start",
+  "note": "mono1 2026-12-01: MonoClass / DebugPage unified (one class, one set of globals); claimed in m85 mono.cpp; called by queue (was MonoClass::Disable)"
+ },
+ "?Set_Cursor@DebugPage@@QAEXHH@Z": {
+  "address": "0x59b030",
+  "evidence": "function_start",
+  "note": "mono1 2026-12-01: MonoClass / DebugPage unified (one class, one set of globals); claimed in m85 mono.cpp (was ?Set_Cursor@MonoClass)"
+ },
+ "?Clear@DebugPage@@QAEXXZ": {
+  "address": "0x59b080",
+  "evidence": "function_start",
+  "note": "mono1 2026-12-01: MonoClass / DebugPage unified (one class, one set of globals); claimed in m85 mono.cpp (was ?Clear@MonoClass and the twin DebugPage::Reset)"
+ },
+ "?Printf@DebugPage@@QAAXPBDZZ": {
+  "address": "0x59b5e0",
+  "evidence": "function_start",
+  "note": "mono1 2026-12-01: MonoClass / DebugPage unified (one class, one set of globals); claimed in m85 mono.cpp (was ?Printf@MonoClass)"
  }
 }

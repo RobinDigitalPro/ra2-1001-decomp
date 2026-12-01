@@ -507,7 +507,7 @@ static void Queue_Playback(void);
 static void Compute_Game_CRC(void);
 void Add_CRC(unsigned int *crc, unsigned int val);
 static void Print_CRCs(EventClass *ev);
-MonoClass * __fastcall Get_Mono(int index); // level-2 1.001: RVA 0x19a840, returns MonoArray[index]
+DebugPage * __fastcall Debug_Window_Get_Page(int index); // level-2 1.001: RVA 0x19a840, returns DebugPages[index] (1.006 Get_Mono). STEERING-COUNT redundant local redeclaration (mono.h declares it): without it Print_CRCs 0x221b90 swaps two loads (mono1)
 static void Init_Queue_Mono(ConnManClass *net);
 static void Update_Queue_Mono(ConnManClass *net, int flow_index);
 static void Print_Framesync_Values(int curframe, unsigned int max_ahead,
@@ -1107,7 +1107,7 @@ static void Queue_AI_Multiplayer(void)
 	if (Session.CommProtocol == COMM_PROTOCOL_MULTI_E_COMP) {
 		if (!Process_Send_Period(net)) {	//, 0)) {
 			if (IsMono) {
-				MonoClass::Disable();
+				Debug_Window_Hide();
 			}
 			return;
 		}
@@ -1124,7 +1124,7 @@ static void Queue_AI_Multiplayer(void)
 	//------------------------------------------------------------------------
 	if (Frame==0) {
 		if (IsMono) {
-			MonoClass::Disable();
+			Debug_Window_Hide();
 		}
 		return;
 	}
@@ -1188,7 +1188,7 @@ static void Queue_AI_Multiplayer(void)
 	Clean_DoList(net);
 
 	if (IsMono) {
-		MonoClass::Disable();
+		Debug_Window_Hide();
 	}
 
 }	// end of Queue_AI_Multiplayer
@@ -3806,7 +3806,7 @@ static void Print_CRCs(EventClass *ev)
 	sprintf(filename, "SYNC%01d.TXT", PlayerPtr->HeapID);
 	DebugString("Writing sync data to file %s\n", filename);
 
-	MonoClass *mono = Get_Mono(4); // level-2 1.001: the sync output goes to mono page 4
+	DebugPage *mono = Debug_Window_Get_Page(4); // level-2 1.001: the sync output goes to mono page 4
 	mono->Clear();
 	mono->Set_Cursor(0, 0);
 
@@ -5682,7 +5682,7 @@ static inline void Stop_Game(bool is_cancelled) // RA2: as above
 	Session.EmergencySave = 0; // RA2: as above
 	GameActive = false; // RA2: as above
 	if (IsMono) {
-		MonoClass::Disable();
+		Debug_Window_Hide();
 	}
 	if (Session.Type == GAME_INTERNET) {
 		ConnectionLost = true;
@@ -6455,11 +6455,11 @@ static void Generate_Process_Time_Event(ConnManClass *net)
 	net->Set_Timing (resp_time + TIMER_SECOND / 6, -1, MAX(2 * TIMER_SECOND, (resp_time * 8) + TIMER_SECOND / 4), false);
 
 	if (IsMono) {
-		MonoClass::Enable();
-		MonoClass *page = MonoClass::Get_Page(4); // RA2: the mono pages are objects now
+		Debug_Window_Show();
+		DebugPage *page = Debug_Window_Get_Page(4); // RA2: the mono pages are objects now
 		page->Set_Cursor(0,23); // RA2: as above
 		page->Printf("Processing Ticks:%03d Frames:%03d\n", Session.ProcessTicks,Session.ProcessFrames); // RA2: as above
-		MonoClass::Disable();
+		Debug_Window_Hide();
 	}
 
 	avgticks = Session.ProcessTicks / Session.ProcessFrames;
@@ -6509,7 +6509,7 @@ static int Process_Send_Period(ConnManClass *net)	//, int init)
 		net->Service();
 
 		if (IsMono) {
-			MonoClass::Disable();
+			Debug_Window_Hide();
 		}
 
 		return(0);
@@ -6757,7 +6757,7 @@ static void Init_Queue_Mono(ConnManClass *net)
 	//------------------------------------------------------------------------
 	// Set 'IsMono' so we can steal the mono screen from the engine
 	//------------------------------------------------------------------------
-	if ((Frame==0 || Session.LoadGame) && MonoClass::Is_Enabled()) {
+	if ((Frame==0 || Session.LoadGame) && DebugPage::Enabled) {
 		IsMono = true;
 	}
 
@@ -6766,7 +6766,7 @@ static void Init_Queue_Mono(ConnManClass *net)
 	// control to the engine.
 	//------------------------------------------------------------------------
 	if (IsMono)
-		MonoClass::Enable();
+		Debug_Window_Show();
 
 	if (net->Num_Connections() > 0) {
 		//.....................................................................

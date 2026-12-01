@@ -680,27 +680,27 @@ public:
 
     void Load_Voice_Overs(INIClass & ini, Wstring const & section);
     void Load_Sounds(INIClass & ini, Wstring const & section);
-    void Load_Layout(INIClass & ini, Wstring const & section);
+    void Init_Target(INIClass & ini, Wstring const & section);
     rc_ptr<Territory> Choose_Territory();
     void Handle_Click(Point2D const & mouse, bool & done);
     bool Select_At(Point2D const & mouse);
     void Update_Hover(Point2D const & mouse);
     void Show_State(rc_ptr<State> const & state, bool animate, bool fast);
-    bool Select(rc_ptr<Territory> const & territory);
+    bool Select_Territory(rc_ptr<Territory> const & territory);
     void Clear_Pending();
     void Clear_Pending2();
     void Enter_Map();
     void Leave_Map();
     void Enter_Back();
     void Leave_Back();
-    void Review_History(int theater);
-    int Classify(int stage, bool & mega);
-    bool Play_Stages(int from, int to);
-    void Play_Summary(int theater);
-    bool Play_Change(int from, int to);
+    void Do_Target_Selection(int theater);
+    int Get_Outcome(int stage, bool & mega);
+    bool Present_Ticks(int from, int to);
+    void Presentation(int theater);
+    bool Present_History(int from, int to);
     void Poll_Input();
-    void Set_Title(WideWstring const & text, int unused);
-    void Set_Text(WideWstring const & text);
+    void Set_Text(WideWstring const & text, int unused);
+    void Set_Tooltip(WideWstring const & text);
     void Play_Sound(Wstring const & name);
     void Show_Description();
     void Start();
@@ -794,7 +794,7 @@ Selection::Selection(rc_ptr<WorldDominationTour::Campaign> const & campaign, int
     Load_Sounds(ini, "SOUNDS");
     Wstring layout;
     ini.Get_String("LAYOUTS", Wstring_FromInt(campaign->Properties->Is_Available()), NullString, layout);
-    Load_Layout(ini, layout);
+    Init_Target(ini, layout);
     Map->Load(ini, this, campaign->Map_Variant(theater));
 
     WideWstring play(Selection_Text("GUI:PlayWDT", 157));
@@ -845,19 +845,19 @@ void Selection::Load_Sounds(INIClass & ini, Wstring const & section)
 }
 
 // 0x322a60
-void Selection::Load_Layout(INIClass & ini, Wstring const & section)
-{
-    Wstring value;
-    Wstring prefix(Side_Code(Campaign->Side));
-    if (ini.Get_String(section, prefix + "ZoomingTarget", NULL, value) > 0) {
-        ZoomingTarget = new MSAnimEntry(value);
-    }
-    ini.Get_String(section, prefix + "TargetPalette", NULL, value);
-    Palette = Create_Drawer(value);
-    ini.Get_String(section, prefix + "Target", NULL, value);
-    Target = new MSAnimEntry(value);
-    TargetDividingFrame = ini.Get_Int(section, prefix + "TargetDividingFrame", 32);
-}
+// level-2 1.001: twin of 0x322a60 (claimed in src/m85/src/wdtsel.cpp as Load_Layout; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x322c10
 rc_ptr<Territory> Selection::Choose_Territory()
@@ -938,7 +938,7 @@ bool Selection::Select_At(Point2D const & mouse)
 {
     Update_Hover(mouse);
     rc_ptr<Territory> territory = Map->Find_Territory(HoverID);
-    return Select(territory);
+    return Select_Territory(territory);
 }
 
 // 0x3232e0
@@ -947,7 +947,7 @@ void Selection::Update_Hover(Point2D const & mouse)
     int id = Map.Get()->Territory_At(mouse);
     if (id != HoverID) {
         HoverID = id;
-        Select(Map.Get()->Find_Territory(id));
+        Select_Territory(Map.Get()->Find_Territory(id));
     }
 }
 
@@ -1080,81 +1080,81 @@ void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, boo
 }
 
 // 0x323940
-bool Selection::Select(rc_ptr<Territory> const & territory)
-{
-    bool result = Conflict.Get() != NULL;
-    if (territory == Selected) {
-        return result;
-    }
-    if (Selected.Get() != NULL) {
-        if (Conflict.Get() != NULL) {
-            Conflict.Clear();
-        }
-        Selected->Show_Highlight(false, *this);
-        MSShapeAnim * anim = (MSShapeAnim *)Selected->Pending;
-        if (anim != NULL) {
-            anim->Set_Stop_Frame(TargetDividingFrame - 1);
-            anim->Set_Start_Frame(0);
-            anim->Set_Frame(0);
-        }
-    }
-    Selected = territory;
-    if (Selected.Get() == NULL) {
-        Show_Description();
-        Voice.Say_List(1, false, 30);
-        return result;
-    }
+// level-2 1.001: twin of 0x323940 (claimed in src/m85/src/wdtsel.cpp as Select; twins1)
 
-    result = false;
-    WideWstring description;
-    WideWstring details;
-    int owner = State->Owner_Of(Selected->ID);
-    Voice.Say(3, (owner == 1 || owner == 0) ? 2 : (Campaign->Side != owner), false, false, 30);
-    switch (owner) {
-        case 2:
-#line 685
-            Set_Text(StringTable::LoadString("WDT:AlliedHeldTooltip", NULL, __FILE__, __LINE__));
-            break;
-        case 3:
-#line 689
-            Set_Text(StringTable::LoadString("WDT:SovietHeldTooltip", NULL, __FILE__, __LINE__));
-            break;
-        case 1:
-#line 693
-            Set_Text(StringTable::LoadString("WDT:TerritorySelDispToolTip", NULL, __FILE__, __LINE__));
-            break;
-        default:
-#line 697
-            Set_Text(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
-            break;
-    }
-    Selected->Show_Highlight(true, *this);
-    if (Campaign->Properties->Last_Stage() == LastStage) {
-        ConflictCursor conflicts(Campaign->Conflicts);
-        ConflictCursor & cursor = conflicts;
-        for (; cursor.Is_Valid() && (*cursor)->Get_Territory_Index() != Selected->ID; ++cursor) {
-        }
-        if (cursor.Is_Valid()) {
-            result = true;
-            Conflict = *cursor;
-            description = (*cursor)->Describe_Options();
-            details = description;
-            MSShapeAnim * anim = (MSShapeAnim *)territory->Pending;
-            if (anim != NULL) {
-                anim->Set_Stop_Frame(-1);
-                anim->Set_Start_Frame(TargetDividingFrame);
-                anim->Set_Frame(TargetDividingFrame);
-            }
-        }
-    }
-#line 727
-    WideWstring title = StringTable::LoadString("WDT:TerritoryPrefix", NULL, __FILE__, __LINE__) + Selected->Name + StringTable::LoadString("WDT:TerritorySuffix", NULL, __FILE__, __LINE__);
-    if (details.length() > 0) {
-        title += description;
-    }
-    Set_Title(title, 0);
-    return result;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x323d40
 void Selection::Clear_Pending()
@@ -1192,7 +1192,7 @@ void Selection::Leave_Map()
     Play_Sound("MapLeave");
     HoverID = -1;
     rc_ptr<Territory> none;
-    Select(none);
+    Select_Territory(none);
 }
 
 // 0x323ff0
@@ -1202,7 +1202,7 @@ void Selection::Enter_Back()
     if (!Map->BackHighlighted) {
         Map.Get()->Set_Back_Down(this, true);
         Play_Sound("MouseCancel");
-        Set_Text(StringTable::LoadString("WOL:WDTTerritoryBack", NULL, __FILE__, __LINE__));
+        Set_Tooltip(StringTable::LoadString("WOL:WDTTerritoryBack", NULL, __FILE__, __LINE__));
     }
 }
 
@@ -1212,138 +1212,138 @@ void Selection::Leave_Back()
 {
     if (Map->BackHighlighted) {
         Map.Get()->Set_Back_Down(this, false);
-        Set_Text(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
+        Set_Tooltip(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
     }
 }
 
 // 0x324160
-void Selection::Review_History(int theater)
-{
-    Set_Title(NULL, 0);
-    int last = Campaign->Properties->Last_Stage();
-    bool fast = true;
-    int first = Campaign->Get_Last_Day(theater);
-    if (last - first > 8) {
-        first = last - 8;
-    }
-    if (first != last) {
-        fast = !Play_Change(first, last);
-    } else {
-        bool mega = false;
-        int type = Classify(last, mega);
-        Voice.Say(2, type, mega, true, 0);
-    }
-    Set_Title(NULL, 0);
-    Poll_Input();
-    Show_State(Campaign->History->Get_State(last), true, fast);
-    Campaign->Save_Progress(theater);
-}
+// level-2 1.001: twin of 0x324160 (claimed in src/m85/src/wdtsel.cpp as Review_History; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x3242a0
-int Selection::Classify(int stage, bool & mega)
-{
-    rc_ptr<WorldDominationTour::State> state = Campaign->History->Get_State(stage);
-    if (state.Get() != NULL) {
-        int score = state->Get_Score(Campaign->Side);
-        if (score <= LosingThreshold) {
-            mega = score <= MegaLosingThreshold;
-            return 1;
-        }
-        if (score >= WinningThreshold) {
-            mega = score >= MegaWinningThreshold;
-            return 0;
-        }
-    }
-    mega = false;
-    return 2;
-}
+// level-2 1.001: twin of 0x3242a0 (claimed in src/m85/src/wdtsel.cpp as Classify; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x324360
 #line 990
-bool Selection::Play_Stages(int from, int to)
-{
-    bool first = true;
-    unsigned length = 0;
-    for (int stage = from; stage <= to; stage++) {
-        Poll_Input();
-        if (Aborted) {
-            break;
-        }
-#line 995
-        WideWstring text(StringTable::LoadString("WDT:ReviewingHistory", NULL, __FILE__, __LINE__));
-        text += L"\n";
-        if (first) {
-            length = text.length();
-        }
-#line 1003
-        text += WideWstring(StringTable::LoadString("WDT:ReviewingHistoryDay", NULL, __FILE__, __LINE__)) + WideWstring(L" ") + Int_To_WideString_Width(stage + 1, 2);
-        Set_Title(text, first ? 0 : length);
-        Show_State(Campaign->History->Get_State(stage), false, first);
-        first = false;
-        Wait_For_Anim(Title, 300000);
-        int count = 5;
-        while (!Aborted && count-- != 0) {
-            Wait_Delay(5);
-            Poll_Input();
-        }
-        if (Aborted) {
-            break;
-        }
-    }
-    return first;
-}
+// level-2 1.001: twin of 0x324360 (claimed in src/m85/src/wdtsel.cpp as Play_Stages; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x3245c0
-void Selection::Play_Summary(int theater)
-{
-    Set_Title(NullWString, 0);
-    int last = Campaign->Properties->Last_Stage();
-    int first = Campaign->Get_Last_Day(theater);
-    if (last - first > 8) {
-        first = last - 8;
-    }
-    rc_ptr<WorldDominationTour::State> state = Campaign->History->Get_State(first);
-    if (state.Get() != NULL) {
-        int score = state->Get_Score(Campaign->Side);
-        if (score >= MegaWinningThreshold) {
-            Voice.Say(0, 0, score >= 30, true, 0);
-        } else if (score <= MegaLosingThreshold) {
-            Voice.Say(0, 1, score <= 0, true, 0);
-        } else {
-            Voice.Say(0, 2, true, true, 0);
-        }
-        Play_Stages(first, last);
-        while (Voice.Is_Speaking() && !Aborted) {
-            Wait_Delay(5);
-            Poll_Input();
-        }
-    }
-}
+// level-2 1.001: twin of 0x3245c0 (claimed in src/m85/src/wdtsel.cpp as Play_Summary; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x324720
-bool Selection::Play_Change(int from, int to)
-{
-    rc_ptr<WorldDominationTour::State> state1 = Campaign->History->Get_State(from);
-    int score1 = state1->Get_Score(Campaign->Side);
-    rc_ptr<WorldDominationTour::State> state2 = Campaign->History->Get_State(to);
-    int score2 = state2->Get_Score(Campaign->Side);
-    int change = score2 - score1;
-    int type;
-    bool mega;
-    if (change < -1) {
-        type = 1;
-        mega = (change < -3 || score2 <= MegaLosingThreshold);
-    } else if (change > 1) {
-        type = 0;
-        mega = (change > 3 || score2 >= MegaWinningThreshold);
-    } else {
-        type = 2;
-        mega = false;
-        mega = (Classify(to, mega) == 1 && mega);
-    }
-    Voice.Say(1, type, mega, true, 0);
-    return !Play_Stages(from, to);
-}
+// level-2 1.001: twin of 0x324720 (claimed in src/m85/src/wdtsel.cpp as Play_Change; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x324840
 void Selection::Poll_Input()
@@ -1357,39 +1357,39 @@ void Selection::Poll_Input()
 }
 
 // 0x324890
-void Selection::Set_Title(WideWstring const & text, int)
-{
-    if (Title != NULL) {
-        Remove_Anim(Title);
-        HiddenSurface->Copy_From(Map.Get()->TitleRect, *AlternateSurface, Map.Get()->TitleRect, false, true);
-        Add_Update_Rect(Map.Get()->TitleRect);
-        Title = NULL;
-    }
-    if (text.length() > 0) {
-        WideWstring string(text);
-        Title = new MSBitPrintAnim(string, Map->TitleRect, true);
-        Title->Set_Flag(true);
-        Add_Animation(Title);
-    }
-}
+// level-2 1.001: twin of 0x324890 (claimed in src/m85/src/wdtsel.cpp as Set_Title; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x324960
-void Selection::Set_Text(WideWstring const & text)
-{
-    RectangleStruct rect = Map->TextRect;
-    if (Text != NULL) {
-        Remove_Anim(Text);
-        HiddenSurface->Copy_From(rect, *AlternateSurface, rect, false, true);
-        Add_Update_Rect(rect);
-        Text = NULL;
-    }
-    if (text.length() > 0) {
-        WideWstring string(text);
-        Text = new MSBitPrintAnim(string, rect, false);
-        Text->Set_Flag(true);
-        Add_Animation(Text);
-    }
-}
+// level-2 1.001: twin of 0x324960 (claimed in src/m85/src/wdtsel.cpp as Set_Text; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x324a50
 void Selection::Play_Sound(Wstring const & name)
@@ -1409,8 +1409,8 @@ void Selection::Play_Sound(Wstring const & name)
 #line 1227
 void Selection::Show_Description()
 {
-    Set_Title(Campaign->Properties->LongDescription, 0);
-    Set_Text(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
+    Set_Text(Campaign->Properties->LongDescription, 0);
+    Set_Tooltip(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
 }
 
 // 0x324b40
@@ -1423,7 +1423,7 @@ bool Func_724B80(rc_ptr<WorldDominationTour::Campaign> const & campaign, int the
     }
     Selection selection(campaign, theater);
     selection.Show_Description();
-    selection.Review_History(theater);
+    selection.Do_Target_Selection(theater);
     rc_ptr<Territory> territory = selection.Choose_Territory();
     bool result = territory.Get() != NULL;
     if (result) {

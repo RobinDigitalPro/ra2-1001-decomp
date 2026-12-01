@@ -261,7 +261,7 @@ public:
     int Anim_Stage() const;
     void Impatient_Click();
     void Forced_Charge(bool announce);
-    bool Is_FlagDE() const;
+    bool Is_Powered() const;
     wchar_t const * Status_Text() const;
     bool Can_Fire() const;
     void Place(CellStruct const & cell, bool player);
@@ -1317,7 +1317,7 @@ void SuperClass::Forced_Charge(bool announce)
     }
 }
 
-bool SuperClass::Is_FlagDE() const
+bool SuperClass::Is_Powered() const
 {
     return Class->FlagDE;
 }

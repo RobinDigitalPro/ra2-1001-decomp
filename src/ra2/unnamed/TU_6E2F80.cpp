@@ -65,12 +65,12 @@ public:
     virtual bool Read_INI(CCINIClass const & ini);
     virtual bool Write_INI(CCINIClass & ini) const;
 
-    bool Has_Event_1A() const;
-    bool Has_Event_19() const;
-    bool Has_Event_18() const;
-    bool Has_Action_0F() const;
-    bool Has_Event_1B_1C(int data) const;
-    bool Has_Event_24_25(int data) const;
+    bool Is_Cross_Vertical() const;
+    bool Is_Cross_Horizontal() const;
+    bool Is_Enters_Zone() const;
+    bool Is_Allow_Win() const;
+    bool Is_Linked_To_Global(int data) const;
+    bool Is_Linked_To_Local(int data) const;
     AttachType Attaches_To() const;    // TibSun / m85 trigtype.h name
 
     static TriggerTypeClass * From_Name(char const * name);
@@ -137,7 +137,7 @@ TriggerTypeClass::~TriggerTypeClass()
     EventActionPtrTracker.Delete(this);
 }
 
-bool TriggerTypeClass::Has_Event_1A() const
+bool TriggerTypeClass::Is_Cross_Vertical() const
 {
     bool found = false;
     for (TEventClass * event = Events; event != NULL; event = event->Next) {
@@ -149,7 +149,7 @@ bool TriggerTypeClass::Has_Event_1A() const
     return found;
 }
 
-bool TriggerTypeClass::Has_Event_19() const
+bool TriggerTypeClass::Is_Cross_Horizontal() const
 {
     bool found = false;
     for (TEventClass * event = Events; event != NULL; event = event->Next) {
@@ -161,7 +161,7 @@ bool TriggerTypeClass::Has_Event_19() const
     return found;
 }
 
-bool TriggerTypeClass::Has_Event_18() const
+bool TriggerTypeClass::Is_Enters_Zone() const
 {
     bool found = false;
     for (TEventClass * event = Events; event != NULL; event = event->Next) {
@@ -173,7 +173,7 @@ bool TriggerTypeClass::Has_Event_18() const
     return found;
 }
 
-bool TriggerTypeClass::Has_Action_0F() const
+bool TriggerTypeClass::Is_Allow_Win() const
 {
     bool found = false;
     for (TActionClass * action = Actions; action != NULL; action = action->Next) {
@@ -185,7 +185,7 @@ bool TriggerTypeClass::Has_Action_0F() const
     return found;
 }
 
-bool TriggerTypeClass::Has_Event_1B_1C(int data) const
+bool TriggerTypeClass::Is_Linked_To_Global(int data) const
 {
     bool found = false;
     for (TEventClass * event = Events; event != NULL; event = event->Next) {
@@ -197,7 +197,7 @@ bool TriggerTypeClass::Has_Event_1B_1C(int data) const
     return found;
 }
 
-bool TriggerTypeClass::Has_Event_24_25(int data) const
+bool TriggerTypeClass::Is_Linked_To_Local(int data) const
 {
     bool found = false;
     for (TEventClass * event = Events; event != NULL; event = event->Next) {

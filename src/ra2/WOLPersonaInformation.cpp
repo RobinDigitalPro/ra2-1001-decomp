@@ -254,9 +254,9 @@ public:
 
     void Save(Wstring const & name);
     void Set_Server(Wstring const & server);
-    void Set_Locale(int locale, int source);
-    void Set_Country(int country);
-    void Set_Color(int color);
+    void SetLocale(int locale, int source);
+    void SetCountry(int country);
+    void SetColor(int color);
     void Set_Ladder(WOL::Ladder const & ladder);
     void Update_Dialog(HWND dialog, Wstring const & name, bool full) const;
 
@@ -274,14 +274,14 @@ public:
     int Disconnects;            // +34
 };
 
-bool Get_Auto_Login();
-void Set_Auto_Login(bool value);
+bool WOL_Get_Auto_Login();
+void WOL_Set_Auto_Login(bool value);
 bool Get_Add_Match_Buddies();
 void Set_Add_Match_Buddies(bool value);
-Wstring Get_Default_Persona();
-void Set_Default_Persona(Wstring const & name);
-Wstring Get_Last_Valid_Persona();
-void Set_Last_Valid_Persona(Wstring const & name);
+Wstring WOL_Auto_Login_Persona();
+void WOL_Set_Auto_Login_Persona(Wstring const & name);
+Wstring WOL_Last_Valid_Persona();
+void WOL_Set_Last_Valid_Persona(Wstring const & name);
 
 // Dialog control IDs and messages of the WOL persona dialog (names provisional).
 #define IDC_PERSONA_NAME        0x628
@@ -390,7 +390,7 @@ PlayerProfile::PlayerProfile(Wstring const & server, int locale, bool locale_ver
 }
 
 // 0x32d870
-bool Get_Auto_Login()
+bool WOL_Get_Auto_Login()
 {
     CDFileClass file("wolinfo.ini");
     if (!file.Is_Available()) {
@@ -403,7 +403,7 @@ bool Get_Auto_Login()
 }
 
 // 0x32d960
-void Set_Auto_Login(bool value)
+void WOL_Set_Auto_Login(bool value)
 {
     CDFileClass file("wolinfo.ini");
     if (!file.Is_Available()) {
@@ -450,7 +450,7 @@ void Set_Add_Match_Buddies(bool value)
 }
 
 // 0x32dc70
-Wstring Get_Default_Persona()
+Wstring WOL_Auto_Login_Persona()
 {
     CDFileClass file("wolinfo.ini");
     if (!file.Is_Available()) {
@@ -465,7 +465,7 @@ Wstring Get_Default_Persona()
 }
 
 // 0x32ddb0
-void Set_Default_Persona(Wstring const & name)
+void WOL_Set_Auto_Login_Persona(Wstring const & name)
 {
     CDFileClass file("wolinfo.ini");
     if (!file.Is_Available()) {
@@ -482,7 +482,7 @@ void Set_Default_Persona(Wstring const & name)
 }
 
 // 0x32def0
-Wstring Get_Last_Valid_Persona()
+Wstring WOL_Last_Valid_Persona()
 {
     CDFileClass file("wolinfo.ini");
     if (!file.Is_Available()) {
@@ -497,7 +497,7 @@ Wstring Get_Last_Valid_Persona()
 }
 
 // 0x32e030
-void Set_Last_Valid_Persona(Wstring const & name)
+void WOL_Set_Last_Valid_Persona(Wstring const & name)
 {
     CDFileClass file("wolinfo.ini");
     if (!file.Is_Available()) {
@@ -573,7 +573,7 @@ void PlayerProfile::Set_Server(Wstring const & server)
 }
 
 // 0x32e510
-void PlayerProfile::Set_Locale(int locale, int source)
+void PlayerProfile::SetLocale(int locale, int source)
 {
     if (locale == Locale) {
         if (source == 2 && !LocaleVerified) {
@@ -599,7 +599,7 @@ void PlayerProfile::Set_Locale(int locale, int source)
 }
 
 // 0x32e570
-void PlayerProfile::Set_Country(int country)
+void PlayerProfile::SetCountry(int country)
 {
     if (country != Country) {
         Country = country;
@@ -608,7 +608,7 @@ void PlayerProfile::Set_Country(int country)
 }
 
 // 0x32e590
-void PlayerProfile::Set_Color(int color)
+void PlayerProfile::SetColor(int color)
 {
     if (color != Color) {
         Color = color;
