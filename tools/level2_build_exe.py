@@ -15,6 +15,7 @@ Usage (always `python -I`, one run at a time; heavy disk work, do not overlap wi
   python -I level2_build_exe.py build [--root DIR] [--tree DIR] [--report CHECK_JSON] [--tag NAME]
                                       [--repack apply|omit] [--dbg-misc copy|synth|omit] [--timestamp retail|link|0xHEX]
                                       [--checksum compute|retail|zero] [--audit-cache DIR] [--no-keep] [--skip-snapshot]
+                                      [--stage-from DIR]
       --root     work root (default W/build/level2_exe).  Gets tool/ (copy of W/tools/level2_link/finallink), work/tools/ (copies of
                  manifest.py, imgcheck.py and the link JSON tables), build/ (objects, link folder), out/GAME.EXE, out/receipt.json.
                  The staged copies are hashed in the receipt; W/tools itself is never written.
@@ -30,6 +31,11 @@ Usage (always `python -I`, one run at a time; heavy disk work, do not overlap wi
                  describes Westwood's pre-repack retail layout, not this file) | zero.
       --no-keep  measurement run: delete every image after the verification (agents); default keeps out/GAME.EXE.
       --skip-snapshot  reuse <root>/build/objects.json from an earlier run of the same report.
+      --stage-from DIR  stage patched copies (imgcheck.py, manifest.py, level2_reach.py, link tables) found in DIR instead of the W
+                 copies (agents testing a tool before installation); the staged hashes are in the receipt as always.
+  After imgcheck (tools3, 2026-12-01): unclaimed_code() classifies the linked .text per address (aliases at one address = one body;
+  statics count as claims only in the claim's own object) and level2_reach.py (staged from W/tools) writes build/<tag>/reach/; the
+  receipt gets imgcheck name_check / library_status and the reach summary (counts, claim -> library name audit).
   python -I level2_build_exe.py compare IMAGE [--map MAP]   PE structural comparison of IMAGE with GAME.EXE (JSON on stdout).
   python -I level2_build_exe.py res OUT.res                  only write the build-time .res from GAME.EXE (for inspection).
 
@@ -75,6 +81,7 @@ DEFAULT_STAMPS = [
     dict(rva='0x3c39e0', length=8, symbol='?BuildDate@@3PADA', placeholder_hex='7878787820202020', stamped_hex='009ee05ad53ec001'),
 ]
 STAGE_TOOL_FILES = ['manifest.py', 'imgcheck.py', 'link_aliases.json', 'link_exclude.json', 'link_labels.json']
+REACH_TOOL = W / 'tools' / 'level2_reach.py'   # tools3: staged into work/tools and run after imgcheck (image-free)
 UASM = W / 'tools' / 'portable' / 'uasm-2.57r' / 'uasm64.exe'     # as level2_check.py (user-approved 2026-11-19)
 UASM_FLAGS = ['-q', '-coff', '-Zg', '-X']
 
@@ -527,16 +534,20 @@ def newest_full_report():
     raise SystemExit('no full check report')
 
 
-def stage(root):
+def stage(root, overrides=None):
+    """Copy the link tools below <root>.  overrides (tools3, testing a patched tool before installation): directory whose files
+    with a STAGE_TOOL_FILES / level2_reach.py name replace the W copies; every staged file is hashed in the receipt."""
     tool, wt = root / 'tool', root / 'work' / 'tools'
     rows = []
     if tool.exists():
         shutil.rmtree(tool)
     shutil.copytree(WLINK / 'finallink', tool, ignore=shutil.ignore_patterns('__pycache__', 'build', '*.pyc'))
     wt.mkdir(parents=True, exist_ok=True)
+    ov = Path(overrides) if overrides else None
     for f in STAGE_TOOL_FILES:
-        shutil.copy2(WLINK / f, wt / f)
-    for p in sorted(list(tool.rglob('*')) + [wt / f for f in STAGE_TOOL_FILES]):
+        shutil.copy2(ov / f if ov and (ov / f).is_file() else WLINK / f, wt / f)
+    shutil.copy2(ov / REACH_TOOL.name if ov and (ov / REACH_TOOL.name).is_file() else REACH_TOOL, wt / REACH_TOOL.name)
+    for p in sorted(list(tool.rglob('*')) + [wt / f for f in STAGE_TOOL_FILES + [REACH_TOOL.name]]):
         if p.is_file():
             rows.append(dict(path=str(p.relative_to(root)), sha256=sha(p.read_bytes())))
     return rows
@@ -554,46 +565,75 @@ def run(steps, name, cmd, cwd, env, log, timeout):
     return Path(log).read_text(encoding='latin1', errors='replace')
 
 
+UNCLAIMED_RANK = ('library_or_import', 'claim', 'near_equal', 'retail_named_unclaimed', 'no_retail_address', 'no_retail_address_static',
+                  'static_name_of_other_claim')
+
+
 def unclaimed_code(b):
-    """Every linked .text public of the game objects by proof status: claim / near_equal / retail_named_unclaimed (a 1.001 address,
-    no claim) / no_retail_address (link-step helpers, 1.006 extras, template instances); library and import code apart.
-    Sizes = distance to the next public (approximation)."""
+    """Every linked .text address by proof status: claim / near_equal / retail_named_unclaimed (a 1.001 address, no claim) /
+    no_retail_address(_static) (link-step helpers, 1.006 extras, template instances) / static_name_of_other_claim; library and import
+    code apart.  Sizes = distance to the next linked address (approximation).
+    tools3 (2026-12-01, reach1 classification = level2_reach.classify_text, map only):
+      * map rows that share one address (weak aliases ??_E -> ??_G, aliases.obj names, OLDNAMES) are ONE body; it takes the best
+        class of its names (claim > near_equal > retail_named_unclaimed > no_retail_address).  The old rule gave the size to the
+        LAST name at an address, which counted 427 alias names of claimed bodies as unproven (reach1).
+      * a static body counts as a claim only in the claim's own object; a module-local `_$E` initialiser or pickfix copy whose NAME
+        is claimed in another object is static_name_of_other_claim (unproven; the old rule counted it as a claim).
+    `legacy_counts` / `legacy_bytes` keep the old per-name classification for comparison."""
     import re
     plan = rj(b / 'plan.json')
     claims = {c.get('link_symbol') or c['symbol'] for c in plan['claims']} | {c['symbol'] for c in plan['claims']}
+    claim_obj = {(n, (c.get('object') or '').lower()) for c in plan['claims'] for n in (c.get('link_symbol') or c['symbol'], c['symbol'])}
     extra = {e['symbol'] for e in plan.get('extra', [])}
     syms = rj(META / 'level2_symbols.json')
     lib = set()
     for f in rj(META / 'level2_library.json')['functions']:
         lib.update(f.get('symbols', []))
-    pub = re.compile(r'^\s*0001:([0-9a-f]{8})\s+(\S+)\s+([0-9a-f]{8})\s+(f\s+)?(i\s+)?(\S+)\s*$', re.I)
+    pub = re.compile(r'^\s*([\da-f]{4}):([\da-f]{8})\s+(\S+)\s+([\da-f]{8})\s+(.*?)\s*$', re.I)
     rows, static = [], False
     for line in (b / 'game.map').read_text(encoding='latin1').splitlines():
         static = static or 'Static symbols' in line
         m = pub.match(line)
-        if m:
-            rows.append(dict(off=int(m[1], 16), name=m[2], obj=m[6], static=static))
+        if m and int(m[1], 16) == 1 and int(m[4], 16) >= BASE:
+            rows.append(dict(off=int(m[2], 16), name=m[3], obj=re.sub(r'^(?:(?:f|i)\s+)+', '', m[5], flags=re.I), static=static))
+
+    def one(r, legacy=False):
+        p = r['obj']
+        if ':' in p or p.lower().startswith(('binkw32', 'aliases')):
+            return 'library_or_import'
+        if not legacy and r['static'] and r['name'] in claims and (r['name'], p.lower()) not in claim_obj:
+            return 'static_name_of_other_claim'
+        if r['name'] in claims:
+            return 'claim'
+        if r['name'] in extra:
+            return 'near_equal'
+        if r['name'] in syms or r['name'] in lib:
+            return 'retail_named_unclaimed'
+        return 'no_retail_address' + ('_static' if r['static'] else '')
     rows.sort(key=lambda r: r['off'])
+    groups = collections.OrderedDict()
+    for r in rows:
+        groups.setdefault(r['off'], []).append(r)
+    offs = list(groups)
     cnt, byt, samples = collections.Counter(), collections.Counter(), collections.defaultdict(list)
-    for i, r in enumerate(rows):
-        size = (rows[i + 1]['off'] - r['off']) if i + 1 < len(rows) else 0
+    lcnt, lbyt = collections.Counter(), collections.Counter()
+    for i, off in enumerate(offs):
+        size = (offs[i + 1] - off) if i + 1 < len(offs) else 0
         if not size:
             continue
-        if ':' in r['obj'] or r['obj'].lower().startswith(('binkw32', 'aliases')):
-            k = 'library_or_import'
-        elif r['name'] in claims:
-            k = 'claim'
-        elif r['name'] in extra:
-            k = 'near_equal'
-        elif r['name'] in syms or r['name'] in lib:
-            k = 'retail_named_unclaimed'
-        else:
-            k = 'no_retail_address' + ('_static' if r['static'] else '')
+        g = groups[off]
+        ks = [one(r) for r in g]
+        best = min(range(len(g)), key=lambda j: UNCLAIMED_RANK.index(ks[j]))
+        k, r = ks[best], g[best]
         cnt[k] += 1
         byt[k] += size
+        lk = one(g[-1], legacy=True)   # the old rule: the last name at the address, names only
+        lcnt[lk] += 1
+        lbyt[lk] += size
         if k not in ('claim', 'library_or_import'):
-            samples[k].append(dict(name=r['name'], obj=r['obj'], size=size, va=hex(0x401000 + r['off'])))
-    return dict(counts=dict(cnt), bytes=dict(byt), rows=samples)
+            samples[k].append(dict(name=r['name'], obj=r['obj'], size=size, va=hex(BASE + 0x1000 + off),
+                                   aliases=[x['name'] for j, x in enumerate(g) if j != best]))
+    return dict(counts=dict(cnt), bytes=dict(byt), legacy_counts=dict(lcnt), legacy_bytes=dict(lbyt), rows=samples)
 
 
 def build(a):
@@ -611,7 +651,7 @@ def build(a):
     receipt = dict(schema='level2_build_exe_v1', utc=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), root=str(root),
                    tree=str(Path(a.tree).resolve()), report=report.name, game_exe_sha256=GAME_SHA,
                    options=dict(repack=a.repack, dbg_misc=a.dbg_misc, timestamp=a.timestamp, checksum=a.checksum, keep=not a.no_keep),
-                   staged=stage(root), steps=[])
+                   staged=stage(root, a.stage_from), steps=[])
     steps = receipt['steps']
     env = dict(os.environ, FL_META=str(META))
     py = [sys.executable, '-I']
@@ -702,7 +742,10 @@ def build_after_link(a, root, report, tag, receipt, steps, env, py, logs, lcmd, 
     run(steps, 'imgcheck', py + ['imgcheck.py', str(lb)], root / 'work' / 'tools', env, logs / 'imgcheck.log', 3600)
     ic = rj(lb / 'imgcheck.json')
     receipt['imgcheck'] = dict(claims=ic['claims'], status=ic['status'], extent_hits=len(ic.get('extent_hits', [])),
-                               labels=[dict(label=l['label'], references=l['references'], all_at_label=l['all_at_label']) for l in ic.get('labels', [])])
+                               labels=[dict(label=l['label'], references=l['references'], all_at_label=l['all_at_label']) for l in ic.get('labels', [])],
+                               name_check=ic.get('name_check'), name_check_failures=[r for r in ic.get('name_check_rows', [])][:50],
+                               pairing_name_differs_data=len(ic.get('pairing_name_differs_data', [])),
+                               library_status=ic.get('library_status'), library_bytes=ic.get('library_bytes'))
     # a repack entry with operand_fixups holds the LINKED address of its link-step dword where GAME.EXE holds 0x00B11EE0: imgcheck
     # (no relocation there; patch bytes) reports exactly those differing bytes.  Anything else stays unexplained.
     expected = collections.Counter()
@@ -712,7 +755,7 @@ def build_after_link(a, root, report, tag, receipt, steps, env, py, logs, lcmd, 
             expected[e['symbol']] += sum(1 for x, y in zip(a_, b_) if x != y)
     explained, unexplained = [], []
     for r in ic['non_exact']:
-        if r['status'] in ('byte_mismatch', 'reloc_mismatch'):
+        if r['status'] in ('byte_mismatch', 'reloc_mismatch', 'reloc_name_mismatch', 'reloc_name_unverified'):   # tools3: name statuses
             repack_syms = {e['symbol'] for e in receipt['link_steps']['repack']['entries']}
             if a.repack == 'apply':
                 ok = r['status'] == 'byte_mismatch' and expected.get(r['symbol']) == r['bytes_differing']
@@ -730,13 +773,26 @@ def build_after_link(a, root, report, tag, receipt, steps, env, py, logs, lcmd, 
             p.unlink()
     unc = unclaimed_code(lb)
     wj(lb / 'unclaimed_code.json', unc)
-    receipt['linked_code_by_proof'] = dict(counts=unc['counts'], bytes=unc['bytes'], file='build/%s/unclaimed_code.json' % tag)
+    receipt['linked_code_by_proof'] = dict(counts=unc['counts'], bytes=unc['bytes'], legacy_counts=unc['legacy_counts'],
+                                           legacy_bytes=unc['legacy_bytes'], file='build/%s/unclaimed_code.json' % tag)
+    # tools3 (reach1 proposal 2b): reachability of the unproven linked code + the claim -> library name audit (image-free)
+    try:
+        run(steps, 'reach', py + [REACH_TOOL.name, str(lb), '--out', str(lb / 'reach')], root / 'work' / 'tools', env, logs / 'reach.log', 1800)
+        rr = rj(lb / 'reach' / 'reach.json')
+    except (SystemExit, subprocess.TimeoutExpired, OSError, ValueError) as ex:   # the image is verified already; record, do not abort
+        rr = dict(error=str(ex)[:2000])
+    receipt['reach'] = dict(file='build/%s/reach/reach.json' % tag, entry=rr.get('entry'), roots=rr.get('roots'), graph={k: v for k, v in rr.get('graph', {}).items() if k != 'unresolved_sample'},
+                            claims=rr.get('claims'), text_by_proof=rr.get('text_by_proof'), counts=rr.get('counts'), library=rr.get('library'),
+                            claim_library_refs=rr.get('claim_library_refs'), error=rr.get('error'))
     left = [str(p) for p in list(lb.glob('*.exe')) + list(out_dir.glob('*.exe'))]
     receipt['images_left'] = left
     wj(out_dir / 'receipt.json', receipt)
     summary = dict(report=report.name, link=dict(rc=lres['returncode'], diagnostics=diags), imgcheck=receipt['imgcheck']['status'],
                    mismatch_explained=receipt['imgcheck']['mismatch_explained_by_repack_fixups'],
                    mismatch_unexplained=receipt['imgcheck']['mismatch_unexplained'], linked_code_by_proof=unc['counts'],
+                   name_check=receipt['imgcheck']['name_check'], library_status=receipt['imgcheck']['library_status'],
+                   reach=receipt['reach']['counts'].get('total') if receipt['reach'].get('counts') else None,
+                   claim_library_refs=(receipt['reach'].get('claim_library_refs') or {}).get('counts'),
                    field_differences=cmpres['field_differences'], resources_equal=cmpres['resources']['equal'],
                    rsrc_rebased_identical=cmpres['resources'].get('rebased_section', {}).get('identical'),
                    imports_equal_sets=cmpres['imports']['equal_sets'], entry_equal=cmpres['entry']['equal'], images_left=left)
@@ -758,6 +814,7 @@ def main():
     b.add_argument('--audit-cache')
     b.add_argument('--no-keep', action='store_true')
     b.add_argument('--skip-snapshot', action='store_true')
+    b.add_argument('--stage-from', help='directory with patched copies of the staged tools (testing before installation)')
     c = sub.add_parser('compare')
     c.add_argument('image')
     c.add_argument('--map')

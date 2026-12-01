@@ -1,0 +1,6532 @@
+{
+ "schema": "level2_library_v1",
+ "utc_date": "2026-11-18",
+ "binary_sha256": "7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e",
+ "library_source": "VC6 RTM VC98\\LIB\\LIBCMT.LIB (and LIBC.LIB for 16 shared objects), W/tools/portable/vc6 (PROVENANCE.json)",
+ "evidence": "each function body equals a library COFF function byte for byte with relocated operands masked, and the masked pattern occurs exactly once in GAME.EXE .text (W/analysis/level2/crt_calibrate.py)",
+ "limits": "relocation targets are not yet bound to symbols; these functions are provided by linking the library, not reconstructed as source",
+ "count": 714,
+ "bytes": 86921,
+ "functions": [
+  {
+   "rva": "0x36d5cc",
+   "size": 41,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\typinfo.obj",
+   "symbols": [
+    "??1type_info@@UAE@XZ"
+   ]
+  },
+  {
+   "rva": "0x36d5f5",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\typinfo.obj",
+   "symbols": [
+    "??_Gtype_info@@UAEPAXI@Z"
+   ]
+  },
+  {
+   "rva": "0x36d611",
+   "size": 27,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\typinfo.obj",
+   "symbols": [
+    "??8type_info@@QBEHABV0@@Z"
+   ]
+  },
+  {
+   "rva": "0x36d62c",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\typinfo.obj",
+   "symbols": [
+    "??9type_info@@QBEHABV0@@Z"
+   ]
+  },
+  {
+   "rva": "0x36d648",
+   "size": 31,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\typinfo.obj",
+   "symbols": [
+    "?before@type_info@@QBEHABV1@@Z"
+   ]
+  },
+  {
+   "rva": "0x36d667",
+   "size": 4,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\typinfo.obj",
+   "symbols": [
+    "?raw_name@type_info@@QBEPBDXZ"
+   ],
+   "evidence": "COMDAT/short section filling a residue between library entries exactly (relocated fields masked): the only library code section with these bytes; same member as both neighbours (typinfo before/??0type_info)"
+  },
+  {
+   "rva": "0x36d66b",
+   "size": 11,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\typinfo.obj",
+   "symbols": [
+    "??0type_info@@AAE@ABV0@@Z"
+   ]
+  },
+  {
+   "rva": "0x36d676",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\typinfo.obj",
+   "symbols": [
+    "??4type_info@@AAEAAV0@ABV0@@Z"
+   ],
+   "evidence": "COMDAT/short section filling a residue between library entries exactly (relocated fields masked): the only library code section with these bytes; same member as the preceding entries (typinfo)"
+  },
+  {
+   "rva": "0x36d67b",
+   "size": 11,
+   "library": "LIBCPMT.LIB",
+   "member": "build\\intel\\mt_obj\\delop.obj",
+   "symbols": [
+    "??3@YAXPAX@Z"
+   ]
+  },
+  {
+   "rva": "0x36d686",
+   "size": 340,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\qsort.obj",
+   "symbols": [
+    "_qsort"
+   ]
+  },
+  {
+   "rva": "0x36d7da",
+   "size": 78,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\qsort.obj",
+   "symbols": [
+    "_shortsort"
+   ]
+  },
+  {
+   "rva": "0x36d828",
+   "size": 44,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\qsort.obj",
+   "symbols": [
+    "_swap"
+   ]
+  },
+  {
+   "rva": "0x36d860",
+   "size": 208,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stricmp.obj",
+   "symbols": [
+    "__strcmpi",
+    "__stricmp"
+   ]
+  },
+  {
+   "rva": "0x36d930",
+   "size": 39,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strrchr.obj",
+   "symbols": [
+    "_strrchr"
+   ]
+  },
+  {
+   "rva": "0x36d957",
+   "size": 14,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\new.obj",
+   "symbols": [
+    "??2@YAPAXI@Z"
+   ]
+  },
+  {
+   "rva": "0x36d965",
+   "size": 140,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\bsearch.obj",
+   "symbols": [
+    "_bsearch"
+   ]
+  },
+  {
+   "rva": "0x36da00",
+   "size": 52,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\llmul.obj",
+   "symbols": [
+    "__allmul"
+   ]
+  },
+  {
+   "rva": "0x36da34",
+   "size": 82,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sprintf.obj",
+   "symbols": [
+    "_sprintf"
+   ]
+  },
+  {
+   "rva": "0x36da86",
+   "size": 23,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpinit.obj",
+   "symbols": [
+    "__fpmath"
+   ]
+  },
+  {
+   "rva": "0x36da9d",
+   "size": 1,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpinit.obj",
+   "symbols": [
+    "__fpclear"
+   ],
+   "evidence": "COMDAT/short section filling a residue between library entries exactly (relocated fields masked): a single ret (22 library sections share it); placed by member contiguity: the gap lies between __fpmath and __cfltcvt_init of the same member fpinit.obj"
+  },
+  {
+   "rva": "0x36da9e",
+   "size": 56,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpinit.obj",
+   "symbols": [
+    "__cfltcvt_init"
+   ]
+  },
+  {
+   "rva": "0x36dad6",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpinit.obj",
+   "symbols": [
+    "___setfflag"
+   ]
+  },
+  {
+   "rva": "0x36daf0",
+   "size": 25,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\pow.obj",
+   "symbols": [
+    "__CIpow"
+   ]
+  },
+  {
+   "rva": "0x36db09",
+   "size": 516,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\pow.obj",
+   "symbols": [
+    "_pow"
+   ]
+  },
+  {
+   "rva": "0x36dd10",
+   "size": 254,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strncpy.obj",
+   "symbols": [
+    "_strncpy"
+   ]
+  },
+  {
+   "rva": "0x36de10",
+   "size": 170,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\lldiv.obj",
+   "symbols": [
+    "__alldiv"
+   ]
+  },
+  {
+   "rva": "0x36dec0",
+   "size": 104,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ulldiv.obj",
+   "symbols": [
+    "__aulldiv"
+   ]
+  },
+  {
+   "rva": "0x36df28",
+   "size": 72,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\free.obj",
+   "symbols": [
+    "_free"
+   ]
+  },
+  {
+   "rva": "0x36df70",
+   "size": 18,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\malloc.obj",
+   "symbols": [
+    "_malloc"
+   ]
+  },
+  {
+   "rva": "0x36df82",
+   "size": 44,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\malloc.obj",
+   "symbols": [
+    "__nh_malloc"
+   ]
+  },
+  {
+   "rva": "0x36dfae",
+   "size": 78,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\malloc.obj",
+   "symbols": [
+    "__heap_alloc"
+   ]
+  },
+  {
+   "rva": "0x36dffc",
+   "size": 47,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fread.obj",
+   "symbols": [
+    "_fread"
+   ]
+  },
+  {
+   "rva": "0x36e02b",
+   "size": 232,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fread.obj",
+   "symbols": [
+    "__fread_lk"
+   ]
+  },
+  {
+   "rva": "0x36e113",
+   "size": 47,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fwrite.obj",
+   "symbols": [
+    "_fwrite"
+   ]
+  },
+  {
+   "rva": "0x36e142",
+   "size": 266,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fwrite.obj",
+   "symbols": [
+    "__fwrite_lk"
+   ]
+  },
+  {
+   "rva": "0x36e24c",
+   "size": 126,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\onexit.obj",
+   "symbols": [
+    "__onexit"
+   ]
+  },
+  {
+   "rva": "0x36e2ca",
+   "size": 18,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\onexit.obj",
+   "symbols": [
+    "_atexit"
+   ]
+  },
+  {
+   "rva": "0x36e2dc",
+   "size": 47,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\onexit.obj",
+   "symbols": [
+    "___onexitinit"
+   ]
+  },
+  {
+   "rva": "0x36e30b",
+   "size": 8,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\toupper.obj",
+   "symbols": [
+    "__toupper"
+   ]
+  },
+  {
+   "rva": "0x36e313",
+   "size": 111,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\toupper.obj",
+   "symbols": [
+    "_toupper"
+   ]
+  },
+  {
+   "rva": "0x36e382",
+   "size": 204,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\toupper.obj",
+   "symbols": [
+    "__toupper_lk"
+   ],
+   "tools3_review": "confirmed by 2 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x36e44e",
+   "size": 46,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "_isalpha"
+   ]
+  },
+  {
+   "rva": "0x36e47c",
+   "size": 40,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "_isupper"
+   ]
+  },
+  {
+   "rva": "0x36e4a4",
+   "size": 40,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "_islower"
+   ]
+  },
+  {
+   "rva": "0x36e4cc",
+   "size": 40,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "_isdigit"
+   ]
+  },
+  {
+   "rva": "0x36e4f4",
+   "size": 45,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "_isxdigit"
+   ]
+  },
+  {
+   "rva": "0x36e521",
+   "size": 40,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "_isspace"
+   ]
+  },
+  {
+   "rva": "0x36e549",
+   "size": 40,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "_ispunct"
+   ]
+  },
+  {
+   "rva": "0x36e571",
+   "size": 46,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "_isalnum"
+   ]
+  },
+  {
+   "rva": "0x36e59f",
+   "size": 46,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "_isprint"
+   ]
+  },
+  {
+   "rva": "0x36e5cd",
+   "size": 46,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "_isgraph"
+   ]
+  },
+  {
+   "rva": "0x36e5fb",
+   "size": 40,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "_iscntrl"
+   ]
+  },
+  {
+   "rva": "0x36e623",
+   "size": 13,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "___isascii"
+   ]
+  },
+  {
+   "rva": "0x36e630",
+   "size": 8,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "___toascii"
+   ]
+  },
+  {
+   "rva": "0x36e638",
+   "size": 61,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "___iscsymf"
+   ]
+  },
+  {
+   "rva": "0x36e675",
+   "size": 61,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_ctype.obj",
+   "symbols": [
+    "___iscsym"
+   ]
+  },
+  {
+   "rva": "0x36e6b2",
+   "size": 139,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\atox.obj",
+   "symbols": [
+    "_atol"
+   ]
+  },
+  {
+   "rva": "0x36e73d",
+   "size": 11,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\atox.obj",
+   "symbols": [
+    "_atoi"
+   ]
+  },
+  {
+   "rva": "0x36e748",
+   "size": 186,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\atox.obj",
+   "symbols": [
+    "__atoi64"
+   ]
+  },
+  {
+   "rva": "0x36e802",
+   "size": 164,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strtok.obj",
+   "symbols": [
+    "_strtok"
+   ]
+  },
+  {
+   "rva": "0x36e8a6",
+   "size": 87,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\atof.obj",
+   "symbols": [
+    "_atof"
+   ]
+  },
+  {
+   "rva": "0x36e8fd",
+   "size": 23,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strtol.obj",
+   "symbols": [
+    "_strtol"
+   ]
+  },
+  {
+   "rva": "0x36e914",
+   "size": 517,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strtol.obj",
+   "symbols": [
+    "_strtoxl"
+   ]
+  },
+  {
+   "rva": "0x36eb19",
+   "size": 23,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strtol.obj",
+   "symbols": [
+    "_strtoul"
+   ]
+  },
+  {
+   "rva": "0x36eb30",
+   "size": 145,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\makepath.obj",
+   "symbols": [
+    "__makepath"
+   ]
+  },
+  {
+   "rva": "0x36ebd0",
+   "size": 821,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\memmove.obj",
+   "symbols": [
+    "_memmove"
+   ]
+  },
+  {
+   "rva": "0x36ef05",
+   "size": 64,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcsrchr.obj",
+   "symbols": [
+    "_wcsrchr"
+   ]
+  },
+  {
+   "rva": "0x36ef45",
+   "size": 29,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcslen.obj",
+   "symbols": [
+    "_wcslen"
+   ]
+  },
+  {
+   "rva": "0x36ef62",
+   "size": 61,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcsncpy.obj",
+   "symbols": [
+    "_wcsncpy"
+   ]
+  },
+  {
+   "rva": "0x36ef9f",
+   "size": 42,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcscat.obj",
+   "symbols": [
+    "_wcscat"
+   ]
+  },
+  {
+   "rva": "0x36efc9",
+   "size": 37,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcscat.obj",
+   "symbols": [
+    "_wcscpy"
+   ]
+  },
+  {
+   "rva": "0x36eff0",
+   "size": 128,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strstr.obj",
+   "symbols": [
+    "_strstr"
+   ]
+  },
+  {
+   "rva": "0x36f070",
+   "size": 52,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sscanf.obj",
+   "symbols": [
+    "_sscanf"
+   ]
+  },
+  {
+   "rva": "0x36f0a4",
+   "size": 111,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\swprintf.obj",
+   "symbols": [
+    "_swprintf"
+   ]
+  },
+  {
+   "rva": "0x36f113",
+   "size": 53,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcscmp.obj",
+   "symbols": [
+    "_wcscmp"
+   ]
+  },
+  {
+   "rva": "0x36f150",
+   "size": 56,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strncmp.obj",
+   "symbols": [
+    "_strncmp"
+   ]
+  },
+  {
+   "rva": "0x36f190",
+   "size": 47,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\chkstk.obj",
+   "symbols": [
+    "__alloca_probe",
+    "__chkstk"
+   ]
+  },
+  {
+   "rva": "0x36f1bf",
+   "size": 220,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\time.obj",
+   "symbols": [
+    "_time"
+   ]
+  },
+  {
+   "rva": "0x36f29b",
+   "size": 49,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fclose.obj",
+   "symbols": [
+    "_fclose"
+   ]
+  },
+  {
+   "rva": "0x36f2cc",
+   "size": 76,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fclose.obj",
+   "symbols": [
+    "__fclose_lk"
+   ]
+  },
+  {
+   "rva": "0x36f318",
+   "size": 60,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fprintf.obj",
+   "symbols": [
+    "_fprintf"
+   ],
+   "tools3_review": "confirmed by 5 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x36f354",
+   "size": 49,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fopen.obj",
+   "symbols": [
+    "__fsopen"
+   ],
+   "tools3_review": "confirmed by 3 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x36f385",
+   "size": 19,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fopen.obj",
+   "symbols": [
+    "_fopen"
+   ],
+   "identical_bodies": [
+    "__wfopen"
+   ],
+   "tools3_review": "confirmed by 1 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x36f398",
+   "size": 110,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\vswprint.obj",
+   "symbols": [
+    "_vswprintf"
+   ]
+  },
+  {
+   "rva": "0x36f406",
+   "size": 41,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcschr.obj",
+   "symbols": [
+    "_wcschr"
+   ]
+  },
+  {
+   "rva": "0x36f42f",
+   "size": 130,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "___RTCastToVoid"
+   ]
+  },
+  {
+   "rva": "0x36f4b1",
+   "size": 34,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??0__non_rtti_object@@QAE@PBD@Z"
+   ]
+  },
+  {
+   "rva": "0x36f4d3",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??_G__non_rtti_object@@UAEPAXI@Z"
+   ]
+  },
+  {
+   "rva": "0x36f4ef",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??1__non_rtti_object@@UAE@XZ"
+   ]
+  },
+  {
+   "rva": "0x36f4f4",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??0__non_rtti_object@@QAE@ABV0@@Z"
+   ]
+  },
+  {
+   "rva": "0x36f50c",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??0bad_typeid@@QAE@ABV0@@Z"
+   ]
+  },
+  {
+   "rva": "0x36f524",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??_Gbad_typeid@@UAEPAXI@Z"
+   ]
+  },
+  {
+   "rva": "0x36f540",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??1bad_typeid@@UAE@XZ"
+   ]
+  },
+  {
+   "rva": "0x36f545",
+   "size": 198,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "___RTtypeid"
+   ]
+  },
+  {
+   "rva": "0x36f60b",
+   "size": 25,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??0bad_typeid@@QAE@PBD@Z"
+   ]
+  },
+  {
+   "rva": "0x36f624",
+   "size": 279,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "___RTDynamicCast"
+   ]
+  },
+  {
+   "rva": "0x36f73b",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??0bad_cast@@QAE@ABQBD@Z"
+   ]
+  },
+  {
+   "rva": "0x36f753",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??_Gbad_cast@@UAEPAXI@Z"
+   ]
+  },
+  {
+   "rva": "0x36f76f",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??1bad_cast@@UAE@XZ"
+   ]
+  },
+  {
+   "rva": "0x36f774",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "??0bad_cast@@QAE@ABV0@@Z"
+   ]
+  },
+  {
+   "rva": "0x36f78c",
+   "size": 26,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "?FindCompleteObject@@YAPAXPAPAX@Z"
+   ]
+  },
+  {
+   "rva": "0x36f7a6",
+   "size": 90,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "?FindSITargetTypeInstance@@YAPBU_s_RTTIBaseClassDescriptor@@PAXPBU_s_RTTICompleteObjectLocator@@PAUTypeDescriptor@@H2@Z"
+   ]
+  },
+  {
+   "rva": "0x36f800",
+   "size": 249,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "?FindMITargetTypeInstance@@YAPBU_s_RTTIBaseClassDescriptor@@PAXPBU_s_RTTICompleteObjectLocator@@PAUTypeDescriptor@@H2@Z"
+   ]
+  },
+  {
+   "rva": "0x36f8f9",
+   "size": 312,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "?FindVITargetTypeInstance@@YAPBU_s_RTTIBaseClassDescriptor@@PAXPBU_s_RTTICompleteObjectLocator@@PAUTypeDescriptor@@H2@Z"
+   ]
+  },
+  {
+   "rva": "0x36fa31",
+   "size": 35,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rtti.obj",
+   "symbols": [
+    "?PMDtoOffset@@YAHPAXABUPMD@@@Z"
+   ]
+  },
+  {
+   "rva": "0x36fa60",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strchr.obj",
+   "symbols": [],
+   "evidence": "strchr.obj .text (rva 0x36fa60, 204 bytes, 0 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = code before the first symbol of the section (no symbol)"
+  },
+  {
+   "rva": "0x36fa70",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strchr.obj",
+   "symbols": [
+    "_strchr"
+   ],
+   "evidence": "strchr.obj .text (rva 0x36fa60, 204 bytes, 0 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol _strchr"
+  },
+  {
+   "rva": "0x36fa76",
+   "size": 182,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strchr.obj",
+   "symbols": [
+    "___from_strstr_to_strchr"
+   ]
+  },
+  {
+   "rva": "0x36fb2c",
+   "size": 8,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tolower.obj",
+   "symbols": [
+    "__tolower"
+   ]
+  },
+  {
+   "rva": "0x36fb34",
+   "size": 111,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tolower.obj",
+   "symbols": [
+    "_tolower"
+   ]
+  },
+  {
+   "rva": "0x36fba3",
+   "size": 203,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tolower.obj",
+   "symbols": [
+    "__tolower_lk"
+   ],
+   "tools3_review": "confirmed by 2 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x36fc6e",
+   "size": 110,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\putws.obj",
+   "symbols": [
+    "__putws"
+   ]
+  },
+  {
+   "rva": "0x36fcdc",
+   "size": 47,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fflush.obj",
+   "symbols": [
+    "_fflush"
+   ]
+  },
+  {
+   "rva": "0x36fd0b",
+   "size": 46,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fflush.obj",
+   "symbols": [
+    "__fflush_lk"
+   ]
+  },
+  {
+   "rva": "0x36fd39",
+   "size": 92,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fflush.obj",
+   "symbols": [
+    "__flush"
+   ]
+  },
+  {
+   "rva": "0x36fd95",
+   "size": 9,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fflush.obj",
+   "symbols": [
+    "__flushall"
+   ]
+  },
+  {
+   "rva": "0x36fd9e",
+   "size": 164,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fflush.obj",
+   "symbols": [
+    "_flsall"
+   ]
+  },
+  {
+   "rva": "0x36fe42",
+   "size": 59,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\vfprintf.obj",
+   "symbols": [
+    "_vfprintf"
+   ],
+   "tools3_review": "confirmed by 5 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x36fe7d",
+   "size": 168,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_file.obj",
+   "symbols": [
+    "___initstdio"
+   ]
+  },
+  {
+   "rva": "0x36ff25",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_file.obj",
+   "symbols": [
+    "___endstdio"
+   ]
+  },
+  {
+   "rva": "0x36ff39",
+   "size": 47,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_file.obj",
+   "symbols": [
+    "__lock_file"
+   ]
+  },
+  {
+   "rva": "0x36ff68",
+   "size": 35,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_file.obj",
+   "symbols": [
+    "__lock_file2"
+   ]
+  },
+  {
+   "rva": "0x36ff8b",
+   "size": 47,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_file.obj",
+   "symbols": [
+    "__unlock_file"
+   ]
+  },
+  {
+   "rva": "0x36ffba",
+   "size": 35,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_file.obj",
+   "symbols": [
+    "__unlock_file2"
+   ]
+  },
+  {
+   "rva": "0x36ffdd",
+   "size": 13,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rand.obj",
+   "symbols": [
+    "_srand"
+   ]
+  },
+  {
+   "rva": "0x36ffea",
+   "size": 34,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rand.obj",
+   "symbols": [
+    "_rand"
+   ]
+  },
+  {
+   "rva": "0x37000c",
+   "size": 64,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcsncat.obj",
+   "symbols": [
+    "_wcsncat"
+   ]
+  },
+  {
+   "rva": "0x370050",
+   "size": 291,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strncat.obj",
+   "symbols": [
+    "_strncat"
+   ]
+  },
+  {
+   "rva": "0x370173",
+   "size": 327,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\splitpat.obj",
+   "symbols": [
+    "__splitpath"
+   ]
+  },
+  {
+   "rva": "0x3702ba",
+   "size": 81,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\vsprintf.obj",
+   "symbols": [
+    "_vsprintf"
+   ]
+  },
+  {
+   "rva": "0x37030b",
+   "size": 49,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fgetc.obj",
+   "symbols": [
+    "_fgetc"
+   ]
+  },
+  {
+   "rva": "0x37033c",
+   "size": 11,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fgetc.obj",
+   "symbols": [
+    "_getc"
+   ]
+  },
+  {
+   "rva": "0x370347",
+   "size": 21,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_isleadbyte"
+   ]
+  },
+  {
+   "rva": "0x37035c",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswalpha"
+   ]
+  },
+  {
+   "rva": "0x37036d",
+   "size": 14,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswupper"
+   ]
+  },
+  {
+   "rva": "0x37037b",
+   "size": 14,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswlower"
+   ]
+  },
+  {
+   "rva": "0x370389",
+   "size": 14,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswdigit"
+   ]
+  },
+  {
+   "rva": "0x370397",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswxdigit"
+   ]
+  },
+  {
+   "rva": "0x3703a8",
+   "size": 14,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswspace"
+   ]
+  },
+  {
+   "rva": "0x3703b6",
+   "size": 14,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswpunct"
+   ]
+  },
+  {
+   "rva": "0x3703c4",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswalnum"
+   ]
+  },
+  {
+   "rva": "0x3703d5",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswprint"
+   ]
+  },
+  {
+   "rva": "0x3703e6",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswgraph"
+   ]
+  },
+  {
+   "rva": "0x3703f7",
+   "size": 14,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswcntrl"
+   ]
+  },
+  {
+   "rva": "0x370405",
+   "size": 12,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_wctype.obj",
+   "symbols": [
+    "_iswascii"
+   ]
+  },
+  {
+   "rva": "0x370411",
+   "size": 167,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcstok.obj",
+   "symbols": [
+    "_wcstok"
+   ]
+  },
+  {
+   "rva": "0x3704b8",
+   "size": 23,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcstol.obj",
+   "symbols": [
+    "_wcstol"
+   ]
+  },
+  {
+   "rva": "0x3704cf",
+   "size": 423,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcstol.obj",
+   "symbols": [
+    "_wcstoxl"
+   ]
+  },
+  {
+   "rva": "0x370676",
+   "size": 23,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcstol.obj",
+   "symbols": [
+    "_wcstoul"
+   ]
+  },
+  {
+   "rva": "0x37068d",
+   "size": 78,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbsnccnt.obj",
+   "symbols": [
+    "__mbsnccnt"
+   ]
+  },
+  {
+   "rva": "0x3706db",
+   "size": 54,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\swscanf.obj",
+   "symbols": [
+    "_swscanf"
+   ]
+  },
+  {
+   "rva": "0x370711",
+   "size": 33,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getenv.obj",
+   "symbols": [
+    "_getenv"
+   ],
+   "tools3_review": "confirmed by 3 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x370732",
+   "size": 125,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getenv.obj",
+   "symbols": [
+    "__getenv_lk"
+   ],
+   "tools3_review": "confirmed by 4 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x3707af",
+   "size": 45,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0dat.obj",
+   "symbols": [
+    "__cinit"
+   ]
+  },
+  {
+   "rva": "0x3707dc",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0dat.obj",
+   "symbols": [
+    "_exit"
+   ]
+  },
+  {
+   "rva": "0x3707ed",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0dat.obj",
+   "symbols": [
+    "__exit"
+   ]
+  },
+  {
+   "rva": "0x3707fe",
+   "size": 15,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0dat.obj",
+   "symbols": [
+    "__cexit"
+   ]
+  },
+  {
+   "rva": "0x37080d",
+   "size": 15,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0dat.obj",
+   "symbols": [
+    "__c_exit"
+   ]
+  },
+  {
+   "rva": "0x37081c",
+   "size": 165,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0dat.obj",
+   "symbols": [
+    "_doexit"
+   ]
+  },
+  {
+   "rva": "0x3708c1",
+   "size": 9,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0dat.obj",
+   "symbols": [
+    "__lockexit"
+   ]
+  },
+  {
+   "rva": "0x3708ca",
+   "size": 9,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0dat.obj",
+   "symbols": [
+    "__unlockexit"
+   ]
+  },
+  {
+   "rva": "0x3708d3",
+   "size": 26,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0dat.obj",
+   "symbols": [
+    "__initterm"
+   ]
+  },
+  {
+   "rva": "0x3708ed",
+   "size": 19,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieee87.obj",
+   "symbols": [
+    "__statusfp"
+   ]
+  },
+  {
+   "rva": "0x370900",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieee87.obj",
+   "symbols": [
+    "__clearfp"
+   ]
+  },
+  {
+   "rva": "0x370914",
+   "size": 53,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieee87.obj",
+   "symbols": [
+    "__control87"
+   ]
+  },
+  {
+   "rva": "0x370949",
+   "size": 22,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieee87.obj",
+   "symbols": [
+    "__controlfp"
+   ]
+  },
+  {
+   "rva": "0x37095f",
+   "size": 43,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieee87.obj",
+   "symbols": [
+    "__fpreset"
+   ]
+  },
+  {
+   "rva": "0x37098a",
+   "size": 146,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieee87.obj",
+   "symbols": [
+    "__abstract_cw"
+   ]
+  },
+  {
+   "rva": "0x370a1c",
+   "size": 137,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieee87.obj",
+   "symbols": [
+    "__hw_cw"
+   ]
+  },
+  {
+   "rva": "0x370aa5",
+   "size": 53,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieee87.obj",
+   "symbols": [
+    "__abstract_sw"
+   ]
+  },
+  {
+   "rva": "0x370adc",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup.obj",
+   "symbols": [
+    "__global_unwind2"
+   ]
+  },
+  {
+   "rva": "0x370af4",
+   "size": 8,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup.obj",
+   "symbols": [
+    "_gu_return"
+   ],
+   "evidence": "exsup.obj .text (rva 0x370adc, 238 bytes, 24 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol _gu_return"
+  },
+  {
+   "rva": "0x370afc",
+   "size": 34,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup.obj",
+   "symbols": [
+    "__unwind_handler"
+   ]
+  },
+  {
+   "rva": "0x370b1e",
+   "size": 88,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup.obj",
+   "symbols": [
+    "__local_unwind2"
+   ]
+  },
+  {
+   "rva": "0x370b76",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup.obj",
+   "symbols": [
+    "__NLG_Return2"
+   ]
+  },
+  {
+   "rva": "0x370b86",
+   "size": 35,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup.obj",
+   "symbols": [
+    "__abnormal_termination"
+   ]
+  },
+  {
+   "rva": "0x370ba9",
+   "size": 9,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup.obj",
+   "symbols": [
+    "__NLG_Notify1"
+   ],
+   "evidence": "exsup.obj .text (rva 0x370adc, 238 bytes, 24 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __NLG_Notify1"
+  },
+  {
+   "rva": "0x370bb2",
+   "size": 19,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup.obj",
+   "symbols": [
+    "__NLG_Notify"
+   ]
+  },
+  {
+   "rva": "0x370bc5",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup.obj",
+   "symbols": [
+    "__NLG_Dispatch"
+   ],
+   "evidence": "exsup.obj .text (rva 0x370adc, 238 bytes, 24 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __NLG_Dispatch"
+  },
+  {
+   "rva": "0x370bcc",
+   "size": 8,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup3.obj",
+   "symbols": [],
+   "evidence": "exsup3.obj .text (rva 0x370bcc, 224 bytes, 20 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = code before the first symbol of the section (no symbol)"
+  },
+  {
+   "rva": "0x370bd4",
+   "size": 189,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup3.obj",
+   "symbols": [
+    "__except_handler3"
+   ]
+  },
+  {
+   "rva": "0x370c91",
+   "size": 27,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\exsup3.obj",
+   "symbols": [
+    "__seh_longjmp_unwind@4"
+   ]
+  },
+  {
+   "rva": "0x370cac",
+   "size": 93,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbstowcs.obj",
+   "symbols": [
+    "_mbstowcs"
+   ]
+  },
+  {
+   "rva": "0x370d09",
+   "size": 256,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbstowcs.obj",
+   "symbols": [
+    "__mbstowcs_lk"
+   ]
+  },
+  {
+   "rva": "0x370e09",
+   "size": 62,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcspbrk.obj",
+   "symbols": [
+    "_wcspbrk"
+   ]
+  },
+  {
+   "rva": "0x370e47",
+   "size": 98,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fgets.obj",
+   "symbols": [
+    "_fgets"
+   ]
+  },
+  {
+   "rva": "0x370ea9",
+   "size": 207,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\floor.obj",
+   "symbols": [
+    "_floor"
+   ]
+  },
+  {
+   "rva": "0x370f78",
+   "size": 42,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\unlink.obj",
+   "symbols": [
+    "_remove"
+   ],
+   "tools3_review": "confirmed by 3 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x370fa2",
+   "size": 11,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\unlink.obj",
+   "symbols": [
+    "__unlink"
+   ]
+  },
+  {
+   "rva": "0x370fad",
+   "size": 126,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tmpfile.obj",
+   "symbols": [
+    "_tmpnam"
+   ]
+  },
+  {
+   "rva": "0x37102b",
+   "size": 214,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tmpfile.obj",
+   "symbols": [
+    "_tmpfile"
+   ]
+  },
+  {
+   "rva": "0x371101",
+   "size": 97,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tmpfile.obj",
+   "symbols": [
+    "_init_namebuf"
+   ]
+  },
+  {
+   "rva": "0x371162",
+   "size": 70,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tmpfile.obj",
+   "symbols": [
+    "_genfname"
+   ]
+  },
+  {
+   "rva": "0x3711a8",
+   "size": 7,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tmpfile.obj",
+   "symbols": [
+    "___inc_tmpoff"
+   ],
+   "evidence": "COMDAT/short section filling a residue between library entries exactly (relocated fields masked): the only library code section with these bytes; same member as the preceding entry _genfname (tmpfile)"
+  },
+  {
+   "rva": "0x3711af",
+   "size": 25,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ctime.obj",
+   "symbols": [
+    "_ctime"
+   ],
+   "tools3_review": "confirmed by 2 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x3711d0",
+   "size": 257,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strnicmp.obj",
+   "symbols": [
+    "__strnicmp"
+   ]
+  },
+  {
+   "rva": "0x3712d1",
+   "size": 56,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcsncmp.obj",
+   "symbols": [
+    "_wcsncmp"
+   ]
+  },
+  {
+   "rva": "0x371310",
+   "size": 62,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strcspn.obj",
+   "symbols": [
+    "_strcspn"
+   ]
+  },
+  {
+   "rva": "0x37134e",
+   "size": 65,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcsstr.obj",
+   "symbols": [
+    "_wcsstr"
+   ]
+  },
+  {
+   "rva": "0x37138f",
+   "size": 65,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcscspn.obj",
+   "symbols": [
+    "_wcscspn"
+   ]
+  },
+  {
+   "rva": "0x3713d0",
+   "size": 264,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wincrt0.obj",
+   "symbols": [
+    "_WinMainCRTStartup"
+   ]
+  },
+  {
+   "rva": "0x3714d8",
+   "size": 37,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wincrt0.obj",
+   "symbols": [
+    "__amsg_exit"
+   ]
+  },
+  {
+   "rva": "0x3714fd",
+   "size": 36,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wincrt0.obj",
+   "symbols": [
+    "_fast_error_exit"
+   ]
+  },
+  {
+   "rva": "0x371521",
+   "size": 41,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mlock.obj",
+   "symbols": [
+    "__mtinitlocks"
+   ]
+  },
+  {
+   "rva": "0x37154a",
+   "size": 108,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mlock.obj",
+   "symbols": [
+    "__mtdeletelocks"
+   ]
+  },
+  {
+   "rva": "0x3715b6",
+   "size": 97,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mlock.obj",
+   "symbols": [
+    "__lock"
+   ]
+  },
+  {
+   "rva": "0x371617",
+   "size": 21,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mlock.obj",
+   "symbols": [
+    "__unlock"
+   ]
+  },
+  {
+   "rva": "0x37162c",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mlock.obj",
+   "symbols": [
+    "__lockerr_exit"
+   ]
+  },
+  {
+   "rva": "0x371650",
+   "size": 132,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strcmp.obj",
+   "symbols": [
+    "_strcmp"
+   ]
+  },
+  {
+   "rva": "0x3716d4",
+   "size": 582,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setlocal.obj",
+   "symbols": [
+    "_setlocale"
+   ]
+  },
+  {
+   "rva": "0x37191a",
+   "size": 283,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setlocal.obj",
+   "symbols": [
+    "__setlocale_set_cat"
+   ]
+  },
+  {
+   "rva": "0x371a35",
+   "size": 185,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setlocal.obj",
+   "symbols": [
+    "__setlocale_get_all"
+   ]
+  },
+  {
+   "rva": "0x371aee",
+   "size": 280,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setlocal.obj",
+   "symbols": [
+    "__expandlocale"
+   ]
+  },
+  {
+   "rva": "0x371c06",
+   "size": 3,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setlocal.obj",
+   "symbols": [
+    "___init_dummy"
+   ]
+  },
+  {
+   "rva": "0x371c09",
+   "size": 37,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setlocal.obj",
+   "symbols": [
+    "__strcats"
+   ]
+  },
+  {
+   "rva": "0x371c2e",
+   "size": 204,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setlocal.obj",
+   "symbols": [
+    "___lc_strtolc"
+   ]
+  },
+  {
+   "rva": "0x371cfa",
+   "size": 83,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setlocal.obj",
+   "symbols": [
+    "___lc_lctostr"
+   ]
+  },
+  {
+   "rva": "0x371d4d",
+   "size": 280,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_flsbuf.obj",
+   "symbols": [
+    "__flsbuf"
+   ]
+  },
+  {
+   "rva": "0x371e65",
+   "size": 1857,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\output.obj",
+   "symbols": [
+    "__output"
+   ]
+  },
+  {
+   "rva": "0x3725a6",
+   "size": 53,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\output.obj",
+   "symbols": [
+    "_write_char"
+   ]
+  },
+  {
+   "rva": "0x3725db",
+   "size": 49,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\output.obj",
+   "symbols": [
+    "_write_multi_char"
+   ]
+  },
+  {
+   "rva": "0x37260c",
+   "size": 56,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\output.obj",
+   "symbols": [
+    "_write_string"
+   ]
+  },
+  {
+   "rva": "0x372644",
+   "size": 13,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\output.obj",
+   "symbols": [
+    "_get_int_arg"
+   ]
+  },
+  {
+   "rva": "0x372651",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\output.obj",
+   "symbols": [
+    "_get_int64_arg"
+   ]
+  },
+  {
+   "rva": "0x372661",
+   "size": 14,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\output.obj",
+   "symbols": [
+    "_get_short_arg"
+   ]
+  },
+  {
+   "rva": "0x37266f",
+   "size": 18,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fp8.obj",
+   "symbols": [
+    "__setdefaultprecision"
+   ]
+  },
+  {
+   "rva": "0x372681",
+   "size": 62,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\testfdiv.obj",
+   "symbols": [
+    "__ms_p5_test_fdiv"
+   ]
+  },
+  {
+   "rva": "0x3726bf",
+   "size": 41,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\testfdiv.obj",
+   "symbols": [
+    "__ms_p5_mp_test_fdiv"
+   ]
+  },
+  {
+   "rva": "0x3726e8",
+   "size": 90,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cvt.obj",
+   "symbols": [
+    "__forcdecpt"
+   ]
+  },
+  {
+   "rva": "0x372742",
+   "size": 78,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cvt.obj",
+   "symbols": [
+    "__cropzeros"
+   ]
+  },
+  {
+   "rva": "0x372790",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cvt.obj",
+   "symbols": [
+    "__positive"
+   ]
+  },
+  {
+   "rva": "0x3727a8",
+   "size": 62,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cvt.obj",
+   "symbols": [
+    "__fassign"
+   ]
+  },
+  {
+   "rva": "0x3727e6",
+   "size": 97,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cvt.obj",
+   "symbols": [
+    "__cftoe"
+   ]
+  },
+  {
+   "rva": "0x372847",
+   "size": 194,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cvt.obj",
+   "symbols": [
+    "__cftoe2"
+   ]
+  },
+  {
+   "rva": "0x372909",
+   "size": 85,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cvt.obj",
+   "symbols": [
+    "__cftof"
+   ]
+  },
+  {
+   "rva": "0x37295e",
+   "size": 167,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cvt.obj",
+   "symbols": [
+    "__cftof2"
+   ]
+  },
+  {
+   "rva": "0x372a05",
+   "size": 147,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cvt.obj",
+   "symbols": [
+    "__cftog"
+   ]
+  },
+  {
+   "rva": "0x372a98",
+   "size": 81,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cvt.obj",
+   "symbols": [
+    "__cfltcvt"
+   ]
+  },
+  {
+   "rva": "0x372ae9",
+   "size": 37,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cvt.obj",
+   "symbols": [
+    "__shift"
+   ]
+  },
+  {
+   "rva": "0x372b10",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87tran.obj",
+   "symbols": [],
+   "evidence": "87tran.obj .text (rva 0x372b10, 519 bytes, 76 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = code before the first symbol of the section (no symbol)"
+  },
+  {
+   "rva": "0x372b21",
+   "size": 103,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87tran.obj",
+   "symbols": [
+    "__fFEXP",
+    "fFEXP"
+   ]
+  },
+  {
+   "rva": "0x372b88",
+   "size": 2,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87tran.obj",
+   "symbols": [
+    "__rtinfpopse"
+   ],
+   "evidence": "87tran.obj .text (rva 0x372b10, 519 bytes, 76 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rtinfpopse"
+  },
+  {
+   "rva": "0x372b8a",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87tran.obj",
+   "symbols": [
+    "__rtinfnpopse"
+   ]
+  },
+  {
+   "rva": "0x372b9a",
+   "size": 181,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87tran.obj",
+   "symbols": [
+    "__fFLN"
+   ]
+  },
+  {
+   "rva": "0x372c4f",
+   "size": 2,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87tran.obj",
+   "symbols": [
+    "__rtinfpop"
+   ],
+   "evidence": "87tran.obj .text (rva 0x372b10, 519 bytes, 76 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rtinfpop"
+  },
+  {
+   "rva": "0x372c51",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87tran.obj",
+   "symbols": [
+    "__rtinfnpop"
+   ]
+  },
+  {
+   "rva": "0x372c61",
+   "size": 13,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87tran.obj",
+   "symbols": [
+    "_rtforexpinf"
+   ],
+   "evidence": "87tran.obj .text (rva 0x372b10, 519 bytes, 76 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol _rtforexpinf"
+  },
+  {
+   "rva": "0x372c6e",
+   "size": 169,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87tran.obj",
+   "symbols": [
+    "__ffexpm1"
+   ]
+  },
+  {
+   "rva": "0x372d20",
+   "size": 103,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__trandisp1"
+   ]
+  },
+  {
+   "rva": "0x372d87",
+   "size": 140,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__trandisp2"
+   ]
+  },
+  {
+   "rva": "0x372e13",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rttospopde"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rttospopde"
+  },
+  {
+   "rva": "0x372e18",
+   "size": 2,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rttospop"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rttospop"
+  },
+  {
+   "rva": "0x372e1a",
+   "size": 2,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rtnospop"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rtnospop"
+  },
+  {
+   "rva": "0x372e1c",
+   "size": 1,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rttosnpop"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rttosnpop"
+  },
+  {
+   "rva": "0x372e1d",
+   "size": 7,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rtnospopde"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rtnospopde"
+  },
+  {
+   "rva": "0x372e24",
+   "size": 2,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rtzeropop"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rtzeropop"
+  },
+  {
+   "rva": "0x372e26",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rtzeronpop"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rtzeronpop"
+  },
+  {
+   "rva": "0x372e2b",
+   "size": 2,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rtonepop"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rtonepop"
+  },
+  {
+   "rva": "0x372e2d",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rtonenpop"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rtonenpop"
+  },
+  {
+   "rva": "0x372e32",
+   "size": 43,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__tosnan1"
+   ]
+  },
+  {
+   "rva": "0x372e5d",
+   "size": 2,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__nosnan2"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __nosnan2"
+  },
+  {
+   "rva": "0x372e5f",
+   "size": 40,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__tosnan2"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __tosnan2"
+  },
+  {
+   "rva": "0x372e87",
+   "size": 63,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__nan2"
+   ]
+  },
+  {
+   "rva": "0x372ec6",
+   "size": 2,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rtindfpop"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rtindfpop"
+  },
+  {
+   "rva": "0x372ec8",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rtindfnpop"
+   ]
+  },
+  {
+   "rva": "0x372ed9",
+   "size": 10,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rttosnpopde"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rttosnpopde"
+  },
+  {
+   "rva": "0x372ee3",
+   "size": 7,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87disp.obj",
+   "symbols": [
+    "__rtchsifneg"
+   ],
+   "evidence": "87disp.obj .text (rva 0x372d20, 458 bytes, 16 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __rtchsifneg"
+  },
+  {
+   "rva": "0x372ef0",
+   "size": 23,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\genexcep.obj",
+   "symbols": [
+    "__startTwoArgErrorHandling"
+   ]
+  },
+  {
+   "rva": "0x372f07",
+   "size": 60,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\genexcep.obj",
+   "symbols": [
+    "__startOneArgErrorHandling"
+   ]
+  },
+  {
+   "rva": "0x372f50",
+   "size": 21,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\common.obj",
+   "symbols": [
+    "__twoToTOS"
+   ]
+  },
+  {
+   "rva": "0x372f65",
+   "size": 23,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\common.obj",
+   "symbols": [
+    "__load_CW"
+   ]
+  },
+  {
+   "rva": "0x372f7c",
+   "size": 25,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\common.obj",
+   "symbols": [
+    "__convertTOStoQNaN"
+   ]
+  },
+  {
+   "rva": "0x372f95",
+   "size": 67,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\common.obj",
+   "symbols": [
+    "__fload_withFB"
+   ]
+  },
+  {
+   "rva": "0x372fd8",
+   "size": 22,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\common.obj",
+   "symbols": [
+    "__checkTOS_withFB"
+   ]
+  },
+  {
+   "rva": "0x372fee",
+   "size": 13,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\common.obj",
+   "symbols": [
+    "__fast_exit"
+   ],
+   "evidence": "common.obj .text (rva 0x372f50, 396 bytes, 40 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __fast_exit"
+  },
+  {
+   "rva": "0x372ffb",
+   "size": 42,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\common.obj",
+   "symbols": [
+    "__math_exit"
+   ]
+  },
+  {
+   "rva": "0x373025",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\common.obj",
+   "symbols": [
+    "__check_overflow_exit"
+   ]
+  },
+  {
+   "rva": "0x373039",
+   "size": 163,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\common.obj",
+   "symbols": [
+    "__check_range_exit"
+   ]
+  },
+  {
+   "rva": "0x3730dc",
+   "size": 304,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\powhlp.obj",
+   "symbols": [
+    "__powhlp"
+   ]
+  },
+  {
+   "rva": "0x37320c",
+   "size": 101,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\powhlp.obj",
+   "symbols": [
+    "__d_inttype"
+   ]
+  },
+  {
+   "rva": "0x373271",
+   "size": 60,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\heapinit.obj",
+   "symbols": [
+    "__heap_init"
+   ]
+  },
+  {
+   "rva": "0x3732ad",
+   "size": 117,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\heapinit.obj",
+   "symbols": [
+    "__heap_term"
+   ]
+  },
+  {
+   "rva": "0x373322",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sbheap.obj",
+   "symbols": [
+    "__get_sbh_threshold"
+   ]
+  },
+  {
+   "rva": "0x373328",
+   "size": 23,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sbheap.obj",
+   "symbols": [
+    "__set_sbh_threshold"
+   ]
+  },
+  {
+   "rva": "0x37333f",
+   "size": 62,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sbheap.obj",
+   "symbols": [
+    "___sbh_heap_init"
+   ]
+  },
+  {
+   "rva": "0x37337d",
+   "size": 43,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sbheap.obj",
+   "symbols": [
+    "___sbh_find_block"
+   ]
+  },
+  {
+   "rva": "0x3733a8",
+   "size": 811,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sbheap.obj",
+   "symbols": [
+    "___sbh_free_block"
+   ]
+  },
+  {
+   "rva": "0x3736d3",
+   "size": 777,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sbheap.obj",
+   "symbols": [
+    "___sbh_alloc_block"
+   ]
+  },
+  {
+   "rva": "0x3739dc",
+   "size": 177,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sbheap.obj",
+   "symbols": [
+    "___sbh_alloc_new_region"
+   ]
+  },
+  {
+   "rva": "0x373a8d",
+   "size": 251,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sbheap.obj",
+   "symbols": [
+    "___sbh_alloc_new_group"
+   ]
+  },
+  {
+   "rva": "0x373b88",
+   "size": 758,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sbheap.obj",
+   "symbols": [
+    "___sbh_resize_block"
+   ]
+  },
+  {
+   "rva": "0x373e7e",
+   "size": 209,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sbheap.obj",
+   "symbols": [
+    "___sbh_heapmin"
+   ]
+  },
+  {
+   "rva": "0x373f4f",
+   "size": 815,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\sbheap.obj",
+   "symbols": [
+    "___sbh_heap_check"
+   ]
+  },
+  {
+   "rva": "0x37427e",
+   "size": 36,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\handler.obj",
+   "symbols": [
+    "?_set_new_handler@@YAP6AHI@ZP6AHI@Z@Z"
+   ]
+  },
+  {
+   "rva": "0x3742a2",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\handler.obj",
+   "symbols": [
+    "?_query_new_handler@@YAP6AHI@ZXZ"
+   ]
+  },
+  {
+   "rva": "0x3742a8",
+   "size": 27,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\handler.obj",
+   "symbols": [
+    "__callnewh"
+   ]
+  },
+  {
+   "rva": "0x3742c3",
+   "size": 220,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_filbuf.obj",
+   "symbols": [
+    "__filbuf"
+   ]
+  },
+  {
+   "rva": "0x37439f",
+   "size": 101,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\read.obj",
+   "symbols": [
+    "__read"
+   ]
+  },
+  {
+   "rva": "0x374404",
+   "size": 473,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\read.obj",
+   "symbols": [
+    "__read_lk"
+   ]
+  },
+  {
+   "rva": "0x3745e0",
+   "size": 821,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\memcpy.obj",
+   "symbols": [
+    "_memcpy"
+   ]
+  },
+  {
+   "rva": "0x374915",
+   "size": 101,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\write.obj",
+   "symbols": [
+    "__write"
+   ]
+  },
+  {
+   "rva": "0x37497a",
+   "size": 395,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\write.obj",
+   "symbols": [
+    "__write_lk"
+   ]
+  },
+  {
+   "rva": "0x374b05",
+   "size": 312,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\realloc.obj",
+   "symbols": [
+    "_realloc"
+   ]
+  },
+  {
+   "rva": "0x374c3d",
+   "size": 69,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\msize.obj",
+   "symbols": [
+    "__msize"
+   ]
+  },
+  {
+   "rva": "0x374c82",
+   "size": 548,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\a_map.obj",
+   "symbols": [
+    "___crtLCMapStringA"
+   ]
+  },
+  {
+   "rva": "0x374ea6",
+   "size": 43,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\a_map.obj",
+   "symbols": [
+    "_strncnt"
+   ]
+  },
+  {
+   "rva": "0x374ed1",
+   "size": 117,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\isctype.obj",
+   "symbols": [
+    "__isctype"
+   ]
+  },
+  {
+   "rva": "0x374f46",
+   "size": 84,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tidtable.obj",
+   "symbols": [
+    "__mtinit"
+   ]
+  },
+  {
+   "rva": "0x374f9a",
+   "size": 30,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tidtable.obj",
+   "symbols": [
+    "__mtterm"
+   ]
+  },
+  {
+   "rva": "0x374fb8",
+   "size": 19,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tidtable.obj",
+   "symbols": [
+    "__initptd"
+   ]
+  },
+  {
+   "rva": "0x374fcb",
+   "size": 103,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tidtable.obj",
+   "symbols": [
+    "__getptd"
+   ]
+  },
+  {
+   "rva": "0x375032",
+   "size": 160,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tidtable.obj",
+   "symbols": [
+    "__freeptd"
+   ]
+  },
+  {
+   "rva": "0x3750de",
+   "size": 127,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cfin.obj",
+   "symbols": [
+    "__fltin2"
+   ]
+  },
+  {
+   "rva": "0x375160",
+   "size": 123,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strlen.obj",
+   "symbols": [
+    "_strlen"
+   ]
+  },
+  {
+   "rva": "0x3751db",
+   "size": 115,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\dosmap.obj",
+   "symbols": [
+    "__dosmaperr"
+   ]
+  },
+  {
+   "rva": "0x37524e",
+   "size": 9,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\dosmap.obj",
+   "symbols": [
+    "__errno"
+   ]
+  },
+  {
+   "rva": "0x375257",
+   "size": 9,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\dosmap.obj",
+   "symbols": [
+    "___doserrno"
+   ]
+  },
+  {
+   "rva": "0x375260",
+   "size": 109,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbsdec.obj",
+   "symbols": [
+    "__mbsdec"
+   ]
+  },
+  {
+   "rva": "0x3752cd",
+   "size": 2597,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\input.obj",
+   "symbols": [
+    "__input"
+   ]
+  },
+  {
+   "rva": "0x375cf2",
+   "size": 55,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\cscanf.obj",
+   "symbols": [
+    "__hextodec"
+   ]
+  },
+  {
+   "rva": "0x375d29",
+   "size": 26,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\input.obj",
+   "symbols": [
+    "__inc"
+   ],
+   "tools3_review": "confirmed by 1 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x375d43",
+   "size": 23,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\input.obj",
+   "symbols": [
+    "__un_inc"
+   ]
+  },
+  {
+   "rva": "0x375d5a",
+   "size": 36,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\input.obj",
+   "symbols": [
+    "__whiteout"
+   ]
+  },
+  {
+   "rva": "0x375d7e",
+   "size": 1869,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\woutput.obj",
+   "symbols": [
+    "__woutput"
+   ]
+  },
+  {
+   "rva": "0x3764cb",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\woutput.obj",
+   "symbols": [
+    "_write_char"
+   ]
+  },
+  {
+   "rva": "0x3764eb",
+   "size": 49,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\woutput.obj",
+   "symbols": [
+    "_write_multi_char"
+   ]
+  },
+  {
+   "rva": "0x37651c",
+   "size": 57,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\woutput.obj",
+   "symbols": [
+    "_write_string"
+   ]
+  },
+  {
+   "rva": "0x376555",
+   "size": 13,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\woutput.obj",
+   "symbols": [
+    "_get_int_arg"
+   ]
+  },
+  {
+   "rva": "0x376562",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\woutput.obj",
+   "symbols": [
+    "_get_int64_arg"
+   ]
+  },
+  {
+   "rva": "0x376572",
+   "size": 194,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\dtoxtime.obj",
+   "symbols": [
+    "___loctotime_t"
+   ]
+  },
+  {
+   "rva": "0x376634",
+   "size": 93,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\close.obj",
+   "symbols": [
+    "__close"
+   ]
+  },
+  {
+   "rva": "0x376691",
+   "size": 131,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\close.obj",
+   "symbols": [
+    "__close_lk"
+   ]
+  },
+  {
+   "rva": "0x376714",
+   "size": 43,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_freebuf.obj",
+   "symbols": [
+    "__freebuf"
+   ]
+  },
+  {
+   "rva": "0x37673f",
+   "size": 141,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_sftbuf.obj",
+   "symbols": [
+    "__stbuf"
+   ]
+  },
+  {
+   "rva": "0x3767cc",
+   "size": 42,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_sftbuf.obj",
+   "symbols": [
+    "__ftbuf"
+   ]
+  },
+  {
+   "rva": "0x3767f6",
+   "size": 368,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_open.obj",
+   "symbols": [
+    "__openfile"
+   ]
+  },
+  {
+   "rva": "0x376966",
+   "size": 200,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stream.obj",
+   "symbols": [
+    "__getstream"
+   ]
+  },
+  {
+   "rva": "0x376a2e",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stdexcpt.obj",
+   "symbols": [
+    "??0exception@@QAE@XZ"
+   ]
+  },
+  {
+   "rva": "0x376a3f",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stdexcpt.obj",
+   "symbols": [
+    "??_Gexception@@UAEPAXI@Z"
+   ]
+  },
+  {
+   "rva": "0x376a5b",
+   "size": 61,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stdexcpt.obj",
+   "symbols": [
+    "??0exception@@QAE@ABQBD@Z"
+   ]
+  },
+  {
+   "rva": "0x376a98",
+   "size": 74,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stdexcpt.obj",
+   "symbols": [
+    "??0exception@@QAE@ABV0@@Z"
+   ]
+  },
+  {
+   "rva": "0x376ae2",
+   "size": 31,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stdexcpt.obj",
+   "symbols": [
+    "??4exception@@QAEAAV0@ABV0@@Z"
+   ]
+  },
+  {
+   "rva": "0x376b01",
+   "size": 22,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stdexcpt.obj",
+   "symbols": [
+    "??1exception@@UAE@XZ"
+   ]
+  },
+  {
+   "rva": "0x376b17",
+   "size": 13,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stdexcpt.obj",
+   "symbols": [
+    "?what@exception@@UBEPBDXZ"
+   ]
+  },
+  {
+   "rva": "0x376b24",
+   "size": 58,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\throw.obj",
+   "symbols": [
+    "__CxxThrowException@8"
+   ]
+  },
+  {
+   "rva": "0x376b5e",
+   "size": 42,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fputwc.obj",
+   "symbols": [
+    "_fputwc"
+   ]
+  },
+  {
+   "rva": "0x376b88",
+   "size": 249,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fputwc.obj",
+   "symbols": [
+    "__putwc_lk"
+   ]
+  },
+  {
+   "rva": "0x376c81",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fputwc.obj",
+   "symbols": [
+    "_putwc"
+   ]
+  },
+  {
+   "rva": "0x376c91",
+   "size": 147,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\commit.obj",
+   "symbols": [
+    "__commit"
+   ]
+  },
+  {
+   "rva": "0x376d24",
+   "size": 444,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ioinit.obj",
+   "symbols": [
+    "__ioinit"
+   ]
+  },
+  {
+   "rva": "0x376ee0",
+   "size": 84,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ioinit.obj",
+   "symbols": [
+    "__ioterm"
+   ]
+  },
+  {
+   "rva": "0x376f34",
+   "size": 141,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\calloc.obj",
+   "symbols": [
+    "_calloc"
+   ]
+  },
+  {
+   "rva": "0x376fc1",
+   "size": 129,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\closeall.obj",
+   "symbols": [
+    "__fcloseall"
+   ]
+  },
+  {
+   "rva": "0x377042",
+   "size": 429,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbctype.obj",
+   "symbols": [
+    "__setmbcp"
+   ]
+  },
+  {
+   "rva": "0x3771ef",
+   "size": 74,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbctype.obj",
+   "symbols": [
+    "_getSystemCP"
+   ]
+  },
+  {
+   "rva": "0x377239",
+   "size": 51,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbctype.obj",
+   "symbols": [
+    "_CPtoLCID"
+   ]
+  },
+  {
+   "rva": "0x37726c",
+   "size": 41,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbctype.obj",
+   "symbols": [
+    "_setSBCS"
+   ]
+  },
+  {
+   "rva": "0x377295",
+   "size": 389,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbctype.obj",
+   "symbols": [
+    "_setSBUpLow"
+   ]
+  },
+  {
+   "rva": "0x37741a",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbctype.obj",
+   "symbols": [
+    "__getmbcp"
+   ]
+  },
+  {
+   "rva": "0x37742a",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbctype.obj",
+   "symbols": [
+    "___initmbctable"
+   ]
+  },
+  {
+   "rva": "0x377446",
+   "size": 154,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbsnbcpy.obj",
+   "symbols": [
+    "__mbsnbcpy"
+   ]
+  },
+  {
+   "rva": "0x3774e0",
+   "size": 82,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\iswctype.obj",
+   "symbols": [
+    "_iswctype"
+   ]
+  },
+  {
+   "rva": "0x377532",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\iswctype.obj",
+   "symbols": [
+    "_is_wctype"
+   ]
+  },
+  {
+   "rva": "0x377542",
+   "size": 116,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\towupper.obj",
+   "symbols": [
+    "_towupper"
+   ]
+  },
+  {
+   "rva": "0x3775b6",
+   "size": 119,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\towupper.obj",
+   "symbols": [
+    "__towupper_lk"
+   ],
+   "tools3_review": "confirmed by 2 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x37762d",
+   "size": 2767,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winput.obj",
+   "symbols": [
+    "__winput"
+   ]
+  },
+  {
+   "rva": "0x3780fc",
+   "size": 90,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winput.obj",
+   "symbols": [
+    "__hextodec"
+   ]
+  },
+  {
+   "rva": "0x378156",
+   "size": 11,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winput.obj",
+   "symbols": [
+    "__inc"
+   ]
+  },
+  {
+   "rva": "0x378161",
+   "size": 25,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winput.obj",
+   "symbols": [
+    "__un_inc"
+   ]
+  },
+  {
+   "rva": "0x37817a",
+   "size": 37,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winput.obj",
+   "symbols": [
+    "__whiteout"
+   ]
+  },
+  {
+   "rva": "0x37819f",
+   "size": 63,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbsnbico.obj",
+   "symbols": [
+    "__mbsnbicoll"
+   ]
+  },
+  {
+   "rva": "0x3781de",
+   "size": 110,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wtombenv.obj",
+   "symbols": [
+    "___wtomb_environ"
+   ]
+  },
+  {
+   "rva": "0x37824c",
+   "size": 386,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winsig.obj",
+   "symbols": [
+    "_signal"
+   ]
+  },
+  {
+   "rva": "0x3783ce",
+   "size": 98,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winsig.obj",
+   "symbols": [
+    "_ctrlevent_capture@4"
+   ]
+  },
+  {
+   "rva": "0x378430",
+   "size": 386,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winsig.obj",
+   "symbols": [
+    "_raise"
+   ]
+  },
+  {
+   "rva": "0x3785b2",
+   "size": 61,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winsig.obj",
+   "symbols": [
+    "_siglookup"
+   ]
+  },
+  {
+   "rva": "0x3785ef",
+   "size": 9,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winsig.obj",
+   "symbols": [
+    "___fpecode"
+   ]
+  },
+  {
+   "rva": "0x3785f8",
+   "size": 9,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winsig.obj",
+   "symbols": [
+    "___pxcptinfoptrs"
+   ]
+  },
+  {
+   "rva": "0x378601",
+   "size": 84,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpexcept.obj",
+   "symbols": [
+    "__handle_qnan1"
+   ]
+  },
+  {
+   "rva": "0x378655",
+   "size": 96,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpexcept.obj",
+   "symbols": [
+    "__handle_qnan2"
+   ]
+  },
+  {
+   "rva": "0x3786b5",
+   "size": 152,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpexcept.obj",
+   "symbols": [
+    "__except1"
+   ]
+  },
+  {
+   "rva": "0x37874d",
+   "size": 165,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpexcept.obj",
+   "symbols": [
+    "__except2"
+   ]
+  },
+  {
+   "rva": "0x3787f2",
+   "size": 691,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpexcept.obj",
+   "symbols": [
+    "__raise_exc"
+   ]
+  },
+  {
+   "rva": "0x378aa5",
+   "size": 535,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpexcept.obj",
+   "symbols": [
+    "__handle_exc"
+   ]
+  },
+  {
+   "rva": "0x378cbc",
+   "size": 136,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpexcept.obj",
+   "symbols": [
+    "__umatherr"
+   ]
+  },
+  {
+   "rva": "0x378d44",
+   "size": 40,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpexcept.obj",
+   "symbols": [
+    "__set_errno"
+   ]
+  },
+  {
+   "rva": "0x378d6c",
+   "size": 37,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpexcept.obj",
+   "symbols": [
+    "__get_fname"
+   ]
+  },
+  {
+   "rva": "0x378d91",
+   "size": 45,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpexcept.obj",
+   "symbols": [
+    "__errcode"
+   ]
+  },
+  {
+   "rva": "0x378dbe",
+   "size": 18,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\frnd.obj",
+   "symbols": [
+    "__frnd"
+   ]
+  },
+  {
+   "rva": "0x378dd0",
+   "size": 41,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\util.obj",
+   "symbols": [
+    "__set_exp"
+   ]
+  },
+  {
+   "rva": "0x378df9",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\util.obj",
+   "symbols": [
+    "__get_exp"
+   ]
+  },
+  {
+   "rva": "0x378e0d",
+   "size": 44,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\util.obj",
+   "symbols": [
+    "__add_exp"
+   ]
+  },
+  {
+   "rva": "0x378e39",
+   "size": 36,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\util.obj",
+   "symbols": [
+    "__set_bexp"
+   ]
+  },
+  {
+   "rva": "0x378e5d",
+   "size": 90,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\util.obj",
+   "symbols": [
+    "__sptype"
+   ]
+  },
+  {
+   "rva": "0x378eb7",
+   "size": 193,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\util.obj",
+   "symbols": [
+    "__decomp"
+   ]
+  },
+  {
+   "rva": "0x378f78",
+   "size": 14,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpctrl.obj",
+   "symbols": [
+    "__statfp"
+   ]
+  },
+  {
+   "rva": "0x378f86",
+   "size": 15,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpctrl.obj",
+   "symbols": [
+    "__clrfp"
+   ]
+  },
+  {
+   "rva": "0x378f95",
+   "size": 35,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpctrl.obj",
+   "symbols": [
+    "__ctrlfp"
+   ]
+  },
+  {
+   "rva": "0x378fb8",
+   "size": 86,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\fpctrl.obj",
+   "symbols": [
+    "__set_statfp"
+   ]
+  },
+  {
+   "rva": "0x379010",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbscat.obj",
+   "symbols": [
+    "__mbscpy",
+    "_strcpy"
+   ]
+  },
+  {
+   "rva": "0x379020",
+   "size": 224,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbscat.obj",
+   "symbols": [
+    "__mbscat",
+    "_strcat"
+   ]
+  },
+  {
+   "rva": "0x379100",
+   "size": 70,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\access.obj",
+   "symbols": [
+    "__access"
+   ],
+   "tools3_review": "confirmed by 5 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x379146",
+   "size": 43,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbsdup.obj",
+   "symbols": [
+    "__mbsdup",
+    "__strdup"
+   ]
+  },
+  {
+   "rva": "0x379171",
+   "size": 23,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\open.obj",
+   "symbols": [
+    "__open"
+   ],
+   "tools3_review": "confirmed by 1 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x379188",
+   "size": 719,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\open.obj",
+   "symbols": [
+    "__sopen"
+   ]
+  },
+  {
+   "rva": "0x379457",
+   "size": 45,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\xtoa.obj",
+   "symbols": [
+    "__itoa"
+   ]
+  },
+  {
+   "rva": "0x379484",
+   "size": 92,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\xtoa.obj",
+   "symbols": [
+    "_xtoa"
+   ]
+  },
+  {
+   "rva": "0x3794e0",
+   "size": 42,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\xtoa.obj",
+   "symbols": [
+    "__ltoa"
+   ]
+  },
+  {
+   "rva": "0x37950a",
+   "size": 27,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\xtoa.obj",
+   "symbols": [
+    "__ultoa"
+   ]
+  },
+  {
+   "rva": "0x379525",
+   "size": 49,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\xtoa.obj",
+   "symbols": [
+    "__i64toa"
+   ]
+  },
+  {
+   "rva": "0x379556",
+   "size": 134,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\xtoa.obj",
+   "symbols": [
+    "_x64toa@20"
+   ]
+  },
+  {
+   "rva": "0x3795dc",
+   "size": 27,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\xtoa.obj",
+   "symbols": [
+    "__ui64toa"
+   ]
+  },
+  {
+   "rva": "0x3795f7",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getpid.obj",
+   "symbols": [
+    "__getpid"
+   ]
+  },
+  {
+   "rva": "0x3795fd",
+   "size": 114,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbsrchr.obj",
+   "symbols": [
+    "__mbsrchr"
+   ]
+  },
+  {
+   "rva": "0x37966f",
+   "size": 109,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\rmtmp.obj",
+   "symbols": [
+    "__rmtmp"
+   ]
+  },
+  {
+   "rva": "0x3796dc",
+   "size": 202,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\asctime.obj",
+   "symbols": [
+    "_asctime"
+   ]
+  },
+  {
+   "rva": "0x3797a6",
+   "size": 40,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\asctime.obj",
+   "symbols": [
+    "_store_dt"
+   ]
+  },
+  {
+   "rva": "0x3797ce",
+   "size": 352,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\localtim.obj",
+   "symbols": [
+    "_localtime"
+   ]
+  },
+  {
+   "rva": "0x37992e",
+   "size": 318,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winxfltr.obj",
+   "symbols": [
+    "__XcptFilter"
+   ]
+  },
+  {
+   "rva": "0x379a6c",
+   "size": 58,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\winxfltr.obj",
+   "symbols": [
+    "_xcptlookup"
+   ]
+  },
+  {
+   "rva": "0x379aa6",
+   "size": 88,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wincmdln.obj",
+   "symbols": [
+    "__wincmdln"
+   ]
+  },
+  {
+   "rva": "0x379afe",
+   "size": 185,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stdenvp.obj",
+   "symbols": [
+    "__setenvp"
+   ]
+  },
+  {
+   "rva": "0x379bb7",
+   "size": 153,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stdargv.obj",
+   "symbols": [
+    "__setargv"
+   ]
+  },
+  {
+   "rva": "0x379c50",
+   "size": 436,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\stdargv.obj",
+   "symbols": [
+    "_parse_cmdline"
+   ]
+  },
+  {
+   "rva": "0x379e04",
+   "size": 306,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\a_env.obj",
+   "symbols": [
+    "___crtGetEnvironmentStringsA"
+   ]
+  },
+  {
+   "rva": "0x379f36",
+   "size": 57,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0msg.obj",
+   "symbols": [
+    "__FF_MSGBANNER"
+   ]
+  },
+  {
+   "rva": "0x379f6f",
+   "size": 339,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0msg.obj",
+   "symbols": [
+    "__NMSG_WRITE"
+   ]
+  },
+  {
+   "rva": "0x37a0c2",
+   "size": 49,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0msg.obj",
+   "symbols": [
+    "__GET_RTERRMSG"
+   ]
+  },
+  {
+   "rva": "0x37a0f3",
+   "size": 145,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\inittime.obj",
+   "symbols": [
+    "___init_time"
+   ]
+  },
+  {
+   "rva": "0x37a184",
+   "size": 846,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\inittime.obj",
+   "symbols": [
+    "__get_lc_time"
+   ]
+  },
+  {
+   "rva": "0x37a4d2",
+   "size": 400,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\inittime.obj",
+   "symbols": [
+    "__free_lc_time"
+   ]
+  },
+  {
+   "rva": "0x37a662",
+   "size": 469,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\initnum.obj",
+   "symbols": [
+    "___init_numeric"
+   ]
+  },
+  {
+   "rva": "0x37a837",
+   "size": 55,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\initnum.obj",
+   "symbols": [
+    "_fix_grouping"
+   ]
+  },
+  {
+   "rva": "0x37a86e",
+   "size": 203,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\initmon.obj",
+   "symbols": [
+    "___init_monetary"
+   ]
+  },
+  {
+   "rva": "0x37a939",
+   "size": 290,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\initmon.obj",
+   "symbols": [
+    "__get_lc_lconv"
+   ]
+  },
+  {
+   "rva": "0x37aa5b",
+   "size": 55,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\initmon.obj",
+   "symbols": [
+    "_fix_grouping"
+   ]
+  },
+  {
+   "rva": "0x37aa92",
+   "size": 78,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\initmon.obj",
+   "symbols": [
+    "__free_lc_lconv"
+   ]
+  },
+  {
+   "rva": "0x37aae0",
+   "size": 581,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\initctyp.obj",
+   "symbols": [
+    "___init_ctype"
+   ]
+  },
+  {
+   "rva": "0x37ad25",
+   "size": 3,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\initcoll.obj",
+   "symbols": [
+    "___init_collate"
+   ]
+  },
+  {
+   "rva": "0x37ad30",
+   "size": 58,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strpbrk.obj",
+   "symbols": [
+    "_strpbrk"
+   ]
+  },
+  {
+   "rva": "0x37ad6a",
+   "size": 381,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "___get_qualified_locale"
+   ]
+  },
+  {
+   "rva": "0x37aee7",
+   "size": 88,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_TranslateName"
+   ]
+  },
+  {
+   "rva": "0x37af3f",
+   "size": 135,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_GetLcidFromLangCountry"
+   ]
+  },
+  {
+   "rva": "0x37afc6",
+   "size": 516,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_LangCountryEnumProc@4"
+   ]
+  },
+  {
+   "rva": "0x37b1ca",
+   "size": 86,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_GetLcidFromLanguage"
+   ]
+  },
+  {
+   "rva": "0x37b220",
+   "size": 189,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_LanguageEnumProc@4"
+   ]
+  },
+  {
+   "rva": "0x37b2dd",
+   "size": 55,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_GetLcidFromCountry"
+   ]
+  },
+  {
+   "rva": "0x37b314",
+   "size": 134,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_CountryEnumProc@4"
+   ]
+  },
+  {
+   "rva": "0x37b39a",
+   "size": 26,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_GetLcidFromDefault"
+   ]
+  },
+  {
+   "rva": "0x37b3b4",
+   "size": 102,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_ProcessCodePage"
+   ]
+  },
+  {
+   "rva": "0x37b41a",
+   "size": 31,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_TestDefaultCountry"
+   ]
+  },
+  {
+   "rva": "0x37b439",
+   "size": 98,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_TestDefaultLanguage"
+   ]
+  },
+  {
+   "rva": "0x37b49b",
+   "size": 54,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_IsThisWindowsNT"
+   ]
+  },
+  {
+   "rva": "0x37b4d1",
+   "size": 230,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_crtGetLocaleInfoA@16"
+   ]
+  },
+  {
+   "rva": "0x37b5b7",
+   "size": 57,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_LcidFromHexString"
+   ]
+  },
+  {
+   "rva": "0x37b5f0",
+   "size": 33,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getqloc.obj",
+   "symbols": [
+    "_GetPrimaryLen"
+   ]
+  },
+  {
+   "rva": "0x37b620",
+   "size": 88,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\memset.obj",
+   "symbols": [
+    "_memset"
+   ]
+  },
+  {
+   "rva": "0x37b678",
+   "size": 101,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\lseek.obj",
+   "symbols": [
+    "__lseek"
+   ]
+  },
+  {
+   "rva": "0x37b6dd",
+   "size": 115,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\lseek.obj",
+   "symbols": [
+    "__lseek_lk"
+   ]
+  },
+  {
+   "rva": "0x37b750",
+   "size": 68,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_getbuf.obj",
+   "symbols": [
+    "__getbuf"
+   ]
+  },
+  {
+   "rva": "0x37b794",
+   "size": 41,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\isatty.obj",
+   "symbols": [
+    "__isatty"
+   ]
+  },
+  {
+   "rva": "0x37b7bd",
+   "size": 89,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wctomb.obj",
+   "symbols": [
+    "_wctomb"
+   ]
+  },
+  {
+   "rva": "0x37b816",
+   "size": 105,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wctomb.obj",
+   "symbols": [
+    "__wctomb_lk"
+   ]
+  },
+  {
+   "rva": "0x37b880",
+   "size": 117,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ullrem.obj",
+   "symbols": [
+    "__aullrem"
+   ]
+  },
+  {
+   "rva": "0x37b8f5",
+   "size": 73,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__ZeroTail"
+   ]
+  },
+  {
+   "rva": "0x37b93e",
+   "size": 86,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__IncMan"
+   ]
+  },
+  {
+   "rva": "0x37b994",
+   "size": 140,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__RoundMan"
+   ]
+  },
+  {
+   "rva": "0x37ba20",
+   "size": 27,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__CopyMan"
+   ]
+  },
+  {
+   "rva": "0x37ba3b",
+   "size": 12,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__FillZeroMan"
+   ]
+  },
+  {
+   "rva": "0x37ba47",
+   "size": 27,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__IsZeroMan"
+   ]
+  },
+  {
+   "rva": "0x37ba62",
+   "size": 141,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__ShrMan"
+   ]
+  },
+  {
+   "rva": "0x37baef",
+   "size": 364,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__ld12cvt"
+   ]
+  },
+  {
+   "rva": "0x37bc5b",
+   "size": 22,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__ld12tod"
+   ]
+  },
+  {
+   "rva": "0x37bc71",
+   "size": 22,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__ld12tof"
+   ]
+  },
+  {
+   "rva": "0x37bc87",
+   "size": 122,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__ld12told"
+   ]
+  },
+  {
+   "rva": "0x37bd01",
+   "size": 45,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__atodbl"
+   ]
+  },
+  {
+   "rva": "0x37bd2e",
+   "size": 46,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__atoldbl"
+   ]
+  },
+  {
+   "rva": "0x37bd5c",
+   "size": 45,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\intrncvt.obj",
+   "symbols": [
+    "__atoflt"
+   ]
+  },
+  {
+   "rva": "0x37bd89",
+   "size": 119,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_fptostr.obj",
+   "symbols": [
+    "__fptostr"
+   ]
+  },
+  {
+   "rva": "0x37be00",
+   "size": 92,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cfout.obj",
+   "symbols": [
+    "__fltout2"
+   ]
+  },
+  {
+   "rva": "0x37be5c",
+   "size": 182,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\cfout.obj",
+   "symbols": [
+    "___dtold"
+   ]
+  },
+  {
+   "rva": "0x37bf12",
+   "size": 9,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crt0fp.obj",
+   "symbols": [
+    "__fptrap"
+   ]
+  },
+  {
+   "rva": "0x37bf20",
+   "size": 279,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "_fdiv_main_routine"
+   ]
+  },
+  {
+   "rva": "0x37c037",
+   "size": 13,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fdiv_r"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __adj_fdiv_r"
+  },
+  {
+   "rva": "0x37c044",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label0"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label0"
+  },
+  {
+   "rva": "0x37c04a",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label1"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label1"
+  },
+  {
+   "rva": "0x37c04f",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label2"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label2"
+  },
+  {
+   "rva": "0x37c055",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label3"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label3"
+  },
+  {
+   "rva": "0x37c05a",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label4"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label4"
+  },
+  {
+   "rva": "0x37c060",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label5"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label5"
+  },
+  {
+   "rva": "0x37c066",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label6"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label6"
+  },
+  {
+   "rva": "0x37c06c",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label7"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label7"
+  },
+  {
+   "rva": "0x37c072",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label8"
+   ]
+  },
+  {
+   "rva": "0x37c08e",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label9"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label9"
+  },
+  {
+   "rva": "0x37c093",
+   "size": 22,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label10"
+   ]
+  },
+  {
+   "rva": "0x37c0a9",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label11"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label11"
+  },
+  {
+   "rva": "0x37c0ae",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label12"
+   ]
+  },
+  {
+   "rva": "0x37c0ca",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label13"
+   ]
+  },
+  {
+   "rva": "0x37c0da",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label14"
+   ]
+  },
+  {
+   "rva": "0x37c0ee",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label15"
+   ]
+  },
+  {
+   "rva": "0x37c0fe",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label16"
+   ]
+  },
+  {
+   "rva": "0x37c11e",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label17"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label17"
+  },
+  {
+   "rva": "0x37c123",
+   "size": 26,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label18"
+   ]
+  },
+  {
+   "rva": "0x37c13d",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label19"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label19"
+  },
+  {
+   "rva": "0x37c142",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label20"
+   ]
+  },
+  {
+   "rva": "0x37c162",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label21"
+   ]
+  },
+  {
+   "rva": "0x37c176",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label22"
+   ]
+  },
+  {
+   "rva": "0x37c18e",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label23"
+   ]
+  },
+  {
+   "rva": "0x37c1a2",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label24"
+   ]
+  },
+  {
+   "rva": "0x37c1c2",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label25"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label25"
+  },
+  {
+   "rva": "0x37c1c7",
+   "size": 26,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label26"
+   ]
+  },
+  {
+   "rva": "0x37c1e1",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label27"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label27"
+  },
+  {
+   "rva": "0x37c1e6",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label28"
+   ]
+  },
+  {
+   "rva": "0x37c206",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label29"
+   ]
+  },
+  {
+   "rva": "0x37c21a",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label30"
+   ]
+  },
+  {
+   "rva": "0x37c232",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label31"
+   ]
+  },
+  {
+   "rva": "0x37c246",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label32"
+   ]
+  },
+  {
+   "rva": "0x37c266",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label33"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label33"
+  },
+  {
+   "rva": "0x37c26b",
+   "size": 26,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label34"
+   ]
+  },
+  {
+   "rva": "0x37c285",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label35"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label35"
+  },
+  {
+   "rva": "0x37c28a",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label36"
+   ]
+  },
+  {
+   "rva": "0x37c2aa",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label37"
+   ]
+  },
+  {
+   "rva": "0x37c2be",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label38"
+   ]
+  },
+  {
+   "rva": "0x37c2d6",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label39"
+   ]
+  },
+  {
+   "rva": "0x37c2ea",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label40"
+   ]
+  },
+  {
+   "rva": "0x37c30a",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label41"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label41"
+  },
+  {
+   "rva": "0x37c30f",
+   "size": 26,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label42"
+   ]
+  },
+  {
+   "rva": "0x37c329",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label43"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label43"
+  },
+  {
+   "rva": "0x37c32e",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label44"
+   ]
+  },
+  {
+   "rva": "0x37c34e",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label45"
+   ]
+  },
+  {
+   "rva": "0x37c362",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label46"
+   ]
+  },
+  {
+   "rva": "0x37c37a",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label47"
+   ]
+  },
+  {
+   "rva": "0x37c38e",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label48"
+   ]
+  },
+  {
+   "rva": "0x37c3ae",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label49"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label49"
+  },
+  {
+   "rva": "0x37c3b3",
+   "size": 26,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label50"
+   ]
+  },
+  {
+   "rva": "0x37c3cd",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label51"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label51"
+  },
+  {
+   "rva": "0x37c3d2",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label52"
+   ]
+  },
+  {
+   "rva": "0x37c3f2",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label53"
+   ]
+  },
+  {
+   "rva": "0x37c406",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label54"
+   ]
+  },
+  {
+   "rva": "0x37c41e",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label55"
+   ]
+  },
+  {
+   "rva": "0x37c432",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label56"
+   ]
+  },
+  {
+   "rva": "0x37c452",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label57"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label57"
+  },
+  {
+   "rva": "0x37c457",
+   "size": 26,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label58"
+   ]
+  },
+  {
+   "rva": "0x37c471",
+   "size": 5,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label59"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol label59"
+  },
+  {
+   "rva": "0x37c476",
+   "size": 32,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label60"
+   ]
+  },
+  {
+   "rva": "0x37c496",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label61"
+   ]
+  },
+  {
+   "rva": "0x37c4aa",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label62"
+   ]
+  },
+  {
+   "rva": "0x37c4c2",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "label63"
+   ]
+  },
+  {
+   "rva": "0x37c4d6",
+   "size": 19,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__fdivp_sti_st"
+   ]
+  },
+  {
+   "rva": "0x37c4e9",
+   "size": 19,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__fdivrp_sti_st"
+   ]
+  },
+  {
+   "rva": "0x37c4fc",
+   "size": 76,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fdiv_m32"
+   ]
+  },
+  {
+   "rva": "0x37c548",
+   "size": 76,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fdiv_m64"
+   ]
+  },
+  {
+   "rva": "0x37c594",
+   "size": 52,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fdiv_m16i"
+   ]
+  },
+  {
+   "rva": "0x37c5c8",
+   "size": 52,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fdiv_m32i"
+   ]
+  },
+  {
+   "rva": "0x37c5fc",
+   "size": 76,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fdivr_m32"
+   ]
+  },
+  {
+   "rva": "0x37c648",
+   "size": 76,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fdivr_m64"
+   ]
+  },
+  {
+   "rva": "0x37c694",
+   "size": 52,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fdivr_m16i"
+   ]
+  },
+  {
+   "rva": "0x37c6c8",
+   "size": 52,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fdivr_m32i"
+   ]
+  },
+  {
+   "rva": "0x37c6fc",
+   "size": 21,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__safe_fdiv"
+   ]
+  },
+  {
+   "rva": "0x37c711",
+   "size": 21,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__safe_fdivr"
+   ]
+  },
+  {
+   "rva": "0x37c726",
+   "size": 518,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__fprem_common"
+   ]
+  },
+  {
+   "rva": "0x37c92c",
+   "size": 178,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fprem"
+   ]
+  },
+  {
+   "rva": "0x37c9de",
+   "size": 518,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__fprem1_common"
+   ]
+  },
+  {
+   "rva": "0x37cbe4",
+   "size": 181,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fprem1"
+   ]
+  },
+  {
+   "rva": "0x37cc99",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__safe_fprem"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __safe_fprem"
+  },
+  {
+   "rva": "0x37cc9f",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__safe_fprem1"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __safe_fprem1"
+  },
+  {
+   "rva": "0x37cca5",
+   "size": 3,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fpatan"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __adj_fpatan"
+  },
+  {
+   "rva": "0x37cca8",
+   "size": 3,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\adj_fdiv.obj",
+   "symbols": [
+    "__adj_fptan"
+   ],
+   "evidence": "adj_fdiv.obj .text (rva 0x37bf20, 3467 bytes, 84 masked) is byte-identical to GAME.EXE as a whole; placed by the listed level2_library entry; this range = symbol __adj_fptan"
+  },
+  {
+   "rva": "0x37ccab",
+   "size": 208,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\87except.obj",
+   "symbols": [
+    "__87except"
+   ]
+  },
+  {
+   "rva": "0x37cd7b",
+   "size": 33,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieeemisc.obj",
+   "symbols": [
+    "__copysign"
+   ]
+  },
+  {
+   "rva": "0x37cd9c",
+   "size": 37,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieeemisc.obj",
+   "symbols": [
+    "__chgsign"
+   ]
+  },
+  {
+   "rva": "0x37cdc1",
+   "size": 22,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieeemisc.obj",
+   "symbols": [
+    "__scalb"
+   ]
+  },
+  {
+   "rva": "0x37cdd7",
+   "size": 231,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieeemisc.obj",
+   "symbols": [
+    "__logb"
+   ]
+  },
+  {
+   "rva": "0x37cebe",
+   "size": 661,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieeemisc.obj",
+   "symbols": [
+    "__nextafter"
+   ]
+  },
+  {
+   "rva": "0x37d153",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieeemisc.obj",
+   "symbols": [
+    "__finite"
+   ]
+  },
+  {
+   "rva": "0x37d167",
+   "size": 46,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieeemisc.obj",
+   "symbols": [
+    "__isnan"
+   ]
+  },
+  {
+   "rva": "0x37d195",
+   "size": 146,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ieeemisc.obj",
+   "symbols": [
+    "__fpclass"
+   ]
+  },
+  {
+   "rva": "0x37d227",
+   "size": 291,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\osfinfo.obj",
+   "symbols": [
+    "__alloc_osfhnd"
+   ]
+  },
+  {
+   "rva": "0x37d34a",
+   "size": 124,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\osfinfo.obj",
+   "symbols": [
+    "__set_osfhnd"
+   ]
+  },
+  {
+   "rva": "0x37d3c6",
+   "size": 127,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\osfinfo.obj",
+   "symbols": [
+    "__free_osfhnd"
+   ]
+  },
+  {
+   "rva": "0x37d445",
+   "size": 66,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\osfinfo.obj",
+   "symbols": [
+    "__get_osfhandle"
+   ]
+  },
+  {
+   "rva": "0x37d487",
+   "size": 167,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\osfinfo.obj",
+   "symbols": [
+    "__open_osfhandle"
+   ]
+  },
+  {
+   "rva": "0x37d52e",
+   "size": 95,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\osfinfo.obj",
+   "symbols": [
+    "__lock_fhandle"
+   ]
+  },
+  {
+   "rva": "0x37d58d",
+   "size": 34,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\osfinfo.obj",
+   "symbols": [
+    "__unlock_fhandle"
+   ]
+  },
+  {
+   "rva": "0x37d5af",
+   "size": 329,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\a_str.obj",
+   "symbols": [
+    "___crtGetStringTypeA"
+   ]
+  },
+  {
+   "rva": "0x37d6f8",
+   "size": 1233,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\strgtold.obj",
+   "symbols": [
+    "___strgtold12"
+   ]
+  },
+  {
+   "rva": "0x37dbc9",
+   "size": 60,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\strgtold.obj",
+   "symbols": [
+    "___STRINGTOLD"
+   ]
+  },
+  {
+   "rva": "0x37dc05",
+   "size": 93,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbtowc.obj",
+   "symbols": [
+    "_mbtowc"
+   ]
+  },
+  {
+   "rva": "0x37dc62",
+   "size": 201,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbtowc.obj",
+   "symbols": [
+    "__mbtowc_lk"
+   ]
+  },
+  {
+   "rva": "0x37dd30",
+   "size": 31,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\llshl.obj",
+   "symbols": [
+    "__allshl"
+   ]
+  },
+  {
+   "rva": "0x37dd4f",
+   "size": 41,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ungetc.obj",
+   "symbols": [
+    "_ungetc"
+   ]
+  },
+  {
+   "rva": "0x37dd78",
+   "size": 110,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ungetc.obj",
+   "symbols": [
+    "__ungetc_lk"
+   ],
+   "tools3_review": "confirmed by 1 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x37dde6",
+   "size": 46,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tzset.obj",
+   "symbols": [
+    "___tzset"
+   ]
+  },
+  {
+   "rva": "0x37de14",
+   "size": 22,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tzset.obj",
+   "symbols": [
+    "__tzset"
+   ]
+  },
+  {
+   "rva": "0x37de2a",
+   "size": 647,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tzset.obj",
+   "symbols": [
+    "__tzset_lk"
+   ]
+  },
+  {
+   "rva": "0x37e0b1",
+   "size": 33,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tzset.obj",
+   "symbols": [
+    "__isindst"
+   ]
+  },
+  {
+   "rva": "0x37e0d2",
+   "size": 428,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tzset.obj",
+   "symbols": [
+    "__isindst_lk"
+   ],
+   "tools3_review": "confirmed by 4 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x37e27e",
+   "size": 320,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\tzset.obj",
+   "symbols": [
+    "_cvtdate"
+   ]
+  },
+  {
+   "rva": "0x37e3be",
+   "size": 70,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\unhandld.obj",
+   "symbols": [
+    "?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z"
+   ]
+  },
+  {
+   "rva": "0x37e404",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\unhandld.obj",
+   "symbols": [
+    "?__CxxSetUnhandledExceptionFilter@@YAXXZ"
+   ]
+  },
+  {
+   "rva": "0x37e415",
+   "size": 13,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\unhandld.obj",
+   "symbols": [
+    "?__CxxRestoreUnhandledExceptionFilter@@YAXXZ"
+   ]
+  },
+  {
+   "rva": "0x37e422",
+   "size": 295,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_flswbuf.obj",
+   "symbols": [
+    "__flswbuf"
+   ]
+  },
+  {
+   "rva": "0x37e549",
+   "size": 453,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\w_str.obj",
+   "symbols": [
+    "___crtGetStringTypeW"
+   ]
+  },
+  {
+   "rva": "0x37e70e",
+   "size": 521,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\w_map.obj",
+   "symbols": [
+    "___crtLCMapStringW"
+   ]
+  },
+  {
+   "rva": "0x37e917",
+   "size": 48,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\w_cmp.obj",
+   "symbols": [
+    "_wcsncnt"
+   ]
+  },
+  {
+   "rva": "0x37e947",
+   "size": 93,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcstombs.obj",
+   "symbols": [
+    "_wcstombs"
+   ]
+  },
+  {
+   "rva": "0x37e9a4",
+   "size": 431,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcstombs.obj",
+   "symbols": [
+    "__wcstombs_lk"
+   ]
+  },
+  {
+   "rva": "0x37eb53",
+   "size": 47,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcstombs.obj",
+   "symbols": [
+    "_wcsncnt"
+   ]
+  },
+  {
+   "rva": "0x37eb82",
+   "size": 35,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fgetwc.obj",
+   "symbols": [
+    "_fgetwc"
+   ]
+  },
+  {
+   "rva": "0x37eba5",
+   "size": 241,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fgetwc.obj",
+   "symbols": [
+    "__getwc_lk"
+   ]
+  },
+  {
+   "rva": "0x37ec96",
+   "size": 11,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\fgetwc.obj",
+   "symbols": [
+    "_getwc"
+   ]
+  },
+  {
+   "rva": "0x37eca1",
+   "size": 42,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ungetwc.obj",
+   "symbols": [
+    "_ungetwc"
+   ]
+  },
+  {
+   "rva": "0x37eccb",
+   "size": 237,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ungetwc.obj",
+   "symbols": [
+    "__ungetwc_lk"
+   ]
+  },
+  {
+   "rva": "0x37edb8",
+   "size": 637,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\a_cmp.obj",
+   "symbols": [
+    "___crtCompareStringA"
+   ]
+  },
+  {
+   "rva": "0x37f035",
+   "size": 43,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\a_cmp.obj",
+   "symbols": [
+    "_strncnt"
+   ]
+  },
+  {
+   "rva": "0x37f060",
+   "size": 391,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setenv.obj",
+   "symbols": [
+    "___crtsetenv"
+   ]
+  },
+  {
+   "rva": "0x37f1e7",
+   "size": 88,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setenv.obj",
+   "symbols": [
+    "_findenv"
+   ]
+  },
+  {
+   "rva": "0x37f23f",
+   "size": 103,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setenv.obj",
+   "symbols": [
+    "_copy_environ"
+   ]
+  },
+  {
+   "rva": "0x37f2a6",
+   "size": 3,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\matherr.obj",
+   "symbols": [
+    "__matherr"
+   ]
+  },
+  {
+   "rva": "0x37f2a9",
+   "size": 89,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\chsize.obj",
+   "symbols": [
+    "__chsize"
+   ]
+  },
+  {
+   "rva": "0x37f302",
+   "size": 293,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\chsize.obj",
+   "symbols": [
+    "__chsize_lk"
+   ]
+  },
+  {
+   "rva": "0x37f427",
+   "size": 266,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\gmtime.obj",
+   "symbols": [
+    "_gmtime"
+   ]
+  },
+  {
+   "rva": "0x37f531",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "__ismbbkalnum"
+   ],
+   "tools3_review": "confirmed by 1 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x37f542",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "__ismbbkprint"
+   ]
+  },
+  {
+   "rva": "0x37f553",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "__ismbbkpunct"
+   ]
+  },
+  {
+   "rva": "0x37f564",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "__ismbbalnum"
+   ]
+  },
+  {
+   "rva": "0x37f578",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "__ismbbalpha"
+   ]
+  },
+  {
+   "rva": "0x37f58c",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "__ismbbgraph"
+   ]
+  },
+  {
+   "rva": "0x37f5a0",
+   "size": 20,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "__ismbbprint"
+   ]
+  },
+  {
+   "rva": "0x37f5b4",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "__ismbbpunct"
+   ]
+  },
+  {
+   "rva": "0x37f5c5",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "__ismbblead"
+   ]
+  },
+  {
+   "rva": "0x37f5d6",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "__ismbbtrail"
+   ]
+  },
+  {
+   "rva": "0x37f5e7",
+   "size": 39,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "__ismbbkana"
+   ]
+  },
+  {
+   "rva": "0x37f60e",
+   "size": 49,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\ismbbyte.obj",
+   "symbols": [
+    "_x_ismbbtype"
+   ]
+  },
+  {
+   "rva": "0x37f63f",
+   "size": 137,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\crtmbox.obj",
+   "symbols": [
+    "___crtMessageBoxA"
+   ]
+  },
+  {
+   "rva": "0x37f6c8",
+   "size": 143,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strftime.obj",
+   "symbols": [
+    "__Getdays"
+   ]
+  },
+  {
+   "rva": "0x37f757",
+   "size": 149,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strftime.obj",
+   "symbols": [
+    "__Getmonths"
+   ]
+  },
+  {
+   "rva": "0x37f7ec",
+   "size": 562,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strftime.obj",
+   "symbols": [
+    "__Gettnames"
+   ]
+  },
+  {
+   "rva": "0x37fa1e",
+   "size": 27,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strftime.obj",
+   "symbols": [
+    "_strftime"
+   ]
+  },
+  {
+   "rva": "0x37fa39",
+   "size": 250,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strftime.obj",
+   "symbols": [
+    "__Strftime"
+   ]
+  },
+  {
+   "rva": "0x37fb33",
+   "size": 1007,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strftime.obj",
+   "symbols": [
+    "__expandtime"
+   ]
+  },
+  {
+   "rva": "0x37ff22",
+   "size": 39,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strftime.obj",
+   "symbols": [
+    "__store_str"
+   ]
+  },
+  {
+   "rva": "0x37ff49",
+   "size": 111,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strftime.obj",
+   "symbols": [
+    "__store_num"
+   ]
+  },
+  {
+   "rva": "0x37ffb8",
+   "size": 73,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strftime.obj",
+   "symbols": [
+    "__store_number"
+   ]
+  },
+  {
+   "rva": "0x380001",
+   "size": 719,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strftime.obj",
+   "symbols": [
+    "__store_winword"
+   ]
+  },
+  {
+   "rva": "0x3802d0",
+   "size": 312,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\inithelp.obj",
+   "symbols": [
+    "___getlocaleinfo"
+   ]
+  },
+  {
+   "rva": "0x380408",
+   "size": 6,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\lconv.obj",
+   "symbols": [
+    "_localeconv"
+   ],
+   "evidence": "mov eax,[0x818780]; ret: five library sections have these masked bytes, but only lconv.obj _localeconv reads ___lconv, and 0x818780 is ___lconv by the relocations of the placed initnum.obj (14) and initmon.obj (6) entries"
+  },
+  {
+   "rva": "0x38040e",
+   "size": 33,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\mantold.obj",
+   "symbols": [
+    "___addl"
+   ]
+  },
+  {
+   "rva": "0x38042f",
+   "size": 94,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\mantold.obj",
+   "symbols": [
+    "___add_12"
+   ]
+  },
+  {
+   "rva": "0x38048d",
+   "size": 46,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\mantold.obj",
+   "symbols": [
+    "___shl_12"
+   ]
+  },
+  {
+   "rva": "0x3804bb",
+   "size": 45,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\mantold.obj",
+   "symbols": [
+    "___shr_12"
+   ]
+  },
+  {
+   "rva": "0x3804e8",
+   "size": 199,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\mantold.obj",
+   "symbols": [
+    "___mtold12"
+   ]
+  },
+  {
+   "rva": "0x3805af",
+   "size": 659,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\x10fout.obj",
+   "symbols": [
+    "_$I10_OUTPUT"
+   ]
+  },
+  {
+   "rva": "0x380842",
+   "size": 486,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\ldexp.obj",
+   "symbols": [
+    "_ldexp"
+   ]
+  },
+  {
+   "rva": "0x380a28",
+   "size": 544,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\tenpow.obj",
+   "symbols": [
+    "___ld12mul"
+   ]
+  },
+  {
+   "rva": "0x380c48",
+   "size": 124,
+   "library": "LIBCMT.LIB",
+   "member": "..\\build\\intel\\mt_obj\\tenpow.obj",
+   "symbols": [
+    "___multtenpow12"
+   ]
+  },
+  {
+   "rva": "0x380cc4",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\validate.obj",
+   "symbols": [
+    "?_ValidateRead@@YAHPBXI@Z"
+   ]
+  },
+  {
+   "rva": "0x380ce0",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\validate.obj",
+   "symbols": [
+    "?_ValidateWrite@@YAHPAXI@Z"
+   ]
+  },
+  {
+   "rva": "0x380cfc",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\validate.obj",
+   "symbols": [
+    "?_ValidateExecute@@YAHP6GHXZ@Z"
+   ]
+  },
+  {
+   "rva": "0x380d14",
+   "size": 97,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\hooks.obj",
+   "symbols": [
+    "?terminate@@YAXXZ"
+   ]
+  },
+  {
+   "rva": "0x380d75",
+   "size": 24,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\hooks.obj",
+   "symbols": [
+    "?unexpected@@YAXXZ"
+   ]
+  },
+  {
+   "rva": "0x380d8d",
+   "size": 86,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\hooks.obj",
+   "symbols": [
+    "?_inconsistency@@YAXXZ"
+   ],
+   "tools3_review": "confirmed by 1 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x380de3",
+   "size": 231,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\_filwbuf.obj",
+   "symbols": [
+    "__filwbuf"
+   ]
+  },
+  {
+   "rva": "0x380eca",
+   "size": 151,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\mbschr.obj",
+   "symbols": [
+    "__mbschr"
+   ]
+  },
+  {
+   "rva": "0x380f61",
+   "size": 89,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setmode.obj",
+   "symbols": [
+    "__setmode"
+   ]
+  },
+  {
+   "rva": "0x380fba",
+   "size": 97,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\setmode.obj",
+   "symbols": [
+    "__setmode_lk"
+   ]
+  },
+  {
+   "rva": "0x38101b",
+   "size": 275,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\w_loc.obj",
+   "symbols": [
+    "___crtGetLocaleInfoW"
+   ]
+  },
+  {
+   "rva": "0x38112e",
+   "size": 286,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\a_loc.obj",
+   "symbols": [
+    "___crtGetLocaleInfoA"
+   ]
+  },
+  {
+   "rva": "0x38124c",
+   "size": 23,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\abort.obj",
+   "symbols": [
+    "_abort"
+   ]
+  },
+  {
+   "rva": "0x381270",
+   "size": 14,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comsupp.obj",
+   "symbols": [
+    "?_com_issue_error@@YGXJ@Z"
+   ]
+  },
+  {
+   "rva": "0x38127e",
+   "size": 97,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comsupp.obj",
+   "symbols": [
+    "?_com_issue_errorex@@YGXJPAUIUnknown@@ABU_GUID@@@Z"
+   ]
+  },
+  {
+   "rva": "0x3812df",
+   "size": 60,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comsupp.obj",
+   "symbols": [
+    "?_com_dispatch_raw_method@@YAJPAUIDispatch@@JGGPAXPBGZZ"
+   ]
+  },
+  {
+   "rva": "0x38131b",
+   "size": 1193,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comsupp.obj",
+   "symbols": [
+    "?_com_invoke_helper@@YAJPAUIDispatch@@JGGPAXPBGPADPAPAUIErrorInfo@@@Z"
+   ]
+  },
+  {
+   "rva": "0x3817c4",
+   "size": 58,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comsupp.obj",
+   "symbols": [
+    "?_com_dispatch_method@@YAJPAUIDispatch@@JGGPAXPBGZZ"
+   ]
+  },
+  {
+   "rva": "0x3817fe",
+   "size": 31,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comsupp.obj",
+   "symbols": [
+    "?_com_dispatch_raw_propget@@YGJPAUIDispatch@@JGPAX@Z"
+   ]
+  },
+  {
+   "rva": "0x38181d",
+   "size": 31,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comsupp.obj",
+   "symbols": [
+    "?_com_dispatch_propget@@YGJPAUIDispatch@@JGPAX@Z"
+   ]
+  },
+  {
+   "rva": "0x38183c",
+   "size": 89,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comsupp.obj",
+   "symbols": [
+    "?_com_dispatch_raw_propput@@YAJPAUIDispatch@@JGZZ"
+   ]
+  },
+  {
+   "rva": "0x381895",
+   "size": 87,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comsupp.obj",
+   "symbols": [
+    "?_com_dispatch_propput@@YAJPAUIDispatch@@JGZZ"
+   ]
+  },
+  {
+   "rva": "0x3818ec",
+   "size": 36,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comraise.obj",
+   "symbols": [
+    "?_com_raise_error@@YGXJPAUIErrorInfo@@@Z"
+   ]
+  },
+  {
+   "rva": "0x381910",
+   "size": 50,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comraise.obj",
+   "symbols": [
+    "??0_com_error@@QAE@JPAUIErrorInfo@@_N@Z"
+   ]
+  },
+  {
+   "rva": "0x381942",
+   "size": 28,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comraise.obj",
+   "symbols": [
+    "??_G_com_error@@UAEPAXI@Z"
+   ]
+  },
+  {
+   "rva": "0x38195e",
+   "size": 45,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comraise.obj",
+   "symbols": [
+    "??0_com_error@@QAE@ABV0@@Z"
+   ]
+  },
+  {
+   "rva": "0x38198b",
+   "size": 38,
+   "library": "COMSUPP.LIB",
+   "member": "Release\\comraise.obj",
+   "symbols": [
+    "??1_com_error@@UAE@XZ"
+   ]
+  },
+  {
+   "rva": "0x381b14",
+   "size": 308,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strupr.obj",
+   "symbols": [
+    "__strupr"
+   ]
+  },
+  {
+   "rva": "0x381c48",
+   "size": 223,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcsicmp.obj",
+   "symbols": [
+    "__wcsicmp"
+   ]
+  },
+  {
+   "rva": "0x381d27",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getch.obj",
+   "symbols": [
+    "__getch"
+   ]
+  },
+  {
+   "rva": "0x381d43",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getch.obj",
+   "symbols": [
+    "__getche"
+   ]
+  },
+  {
+   "rva": "0x381d5f",
+   "size": 209,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getch.obj",
+   "symbols": [
+    "__getch_lk"
+   ]
+  },
+  {
+   "rva": "0x381e30",
+   "size": 56,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getch.obj",
+   "symbols": [
+    "__getche_lk"
+   ]
+  },
+  {
+   "rva": "0x381e68",
+   "size": 28,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getch.obj",
+   "symbols": [
+    "__kbhit"
+   ]
+  },
+  {
+   "rva": "0x381e84",
+   "size": 190,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getch.obj",
+   "symbols": [
+    "__kbhit_lk"
+   ]
+  },
+  {
+   "rva": "0x381f42",
+   "size": 33,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getch.obj",
+   "symbols": [
+    "__ungetch"
+   ]
+  },
+  {
+   "rva": "0x381f63",
+   "size": 33,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getch.obj",
+   "symbols": [
+    "__ungetch_lk"
+   ]
+  },
+  {
+   "rva": "0x381f84",
+   "size": 192,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\getch.obj",
+   "symbols": [
+    "__getextendedkeycode"
+   ]
+  },
+  {
+   "rva": "0x382044",
+   "size": 17,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\cprintf.obj",
+   "symbols": [
+    "__cprintf"
+   ],
+   "tools3_review": "confirmed by 1 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x382055",
+   "size": 1837,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\cprintf.obj",
+   "symbols": [
+    "_output"
+   ]
+  },
+  {
+   "rva": "0x382782",
+   "size": 26,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\cprintf.obj",
+   "symbols": [
+    "_write_char"
+   ]
+  },
+  {
+   "rva": "0x38279c",
+   "size": 44,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\cprintf.obj",
+   "symbols": [
+    "_write_multi_char"
+   ]
+  },
+  {
+   "rva": "0x3827c8",
+   "size": 51,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\cprintf.obj",
+   "symbols": [
+    "_write_string"
+   ]
+  },
+  {
+   "rva": "0x3827fb",
+   "size": 13,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\cprintf.obj",
+   "symbols": [
+    "_get_int_arg"
+   ]
+  },
+  {
+   "rva": "0x382808",
+   "size": 16,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\cprintf.obj",
+   "symbols": [
+    "_get_int64_arg"
+   ]
+  },
+  {
+   "rva": "0x382818",
+   "size": 14,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\cprintf.obj",
+   "symbols": [
+    "_get_short_arg"
+   ]
+  },
+  {
+   "rva": "0x382826",
+   "size": 317,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcsupr.obj",
+   "symbols": [
+    "__wcsupr"
+   ]
+  },
+  {
+   "rva": "0x382963",
+   "size": 46,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcsdup.obj",
+   "symbols": [
+    "__wcsdup"
+   ]
+  },
+  {
+   "rva": "0x3829a0",
+   "size": 48,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\strrev.obj",
+   "symbols": [
+    "__strrev"
+   ]
+  },
+  {
+   "rva": "0x3829d0",
+   "size": 248,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\wcsnicmp.obj",
+   "symbols": [
+    "__wcsnicmp"
+   ]
+  },
+  {
+   "rva": "0x382ac8",
+   "size": 138,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\flength.obj",
+   "symbols": [
+    "__filelength"
+   ]
+  },
+  {
+   "rva": "0x382b52",
+   "size": 122,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\towlower.obj",
+   "symbols": [
+    "_towlower"
+   ]
+  },
+  {
+   "rva": "0x382bcc",
+   "size": 117,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\towlower.obj",
+   "symbols": [
+    "__towlower_lk"
+   ],
+   "tools3_review": "confirmed by 2 relocation(s) at the retail address"
+  },
+  {
+   "rva": "0x382c41",
+   "size": 31,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\initcon.obj",
+   "symbols": [
+    "___initconin"
+   ]
+  },
+  {
+   "rva": "0x382c60",
+   "size": 31,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\initcon.obj",
+   "symbols": [
+    "___initconout"
+   ]
+  },
+  {
+   "rva": "0x382c7f",
+   "size": 45,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\initcon.obj",
+   "symbols": [
+    "___termcon"
+   ]
+  },
+  {
+   "rva": "0x382cac",
+   "size": 33,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\putch.obj",
+   "symbols": [
+    "__putch"
+   ]
+  },
+  {
+   "rva": "0x382ccd",
+   "size": 68,
+   "library": "LIBCMT.LIB",
+   "member": "build\\intel\\mt_obj\\putch.obj",
+   "symbols": [
+    "__putch_lk"
+   ]
+  }
+ ],
+ "additions_log": [
+  {
+   "utc": "2026-11-29",
+   "by": "Claude agent lib1",
+   "count": 57,
+   "evidence": "whole placed CRT asm sections compared with 0 differences; short sections placed by member adjacency; 0x380408 _localeconv bound through ___lconv relocations"
+  }
+ ],
+ "tools3_proposal": {
+  "utc_date": "2026-12-01",
+  "tool": "claude_agents/tools3/result/tools/library_rows_review.py",
+  "changes": 20,
+  "note": "proposal only; Claude reviews before replacing P/metadata/level2_library.json"
+ }
+}

@@ -8,12 +8,30 @@ and every relocation is bound to an address with verified evidence.  This never 
 Unpatched-image mode (default since repack2, 2026-12-01): GAME.EXE is loaded, every entry of
 P/metadata/level2_repack_patches.json is verified (patched_hex == GAME.EXE bytes) and reverted to original_hex in memory, and
 all claims are checked against that 1.001 image.  Claims containing table entries are reported as "matched with repack
-patch" (rule 15).  usage: python -I level2_check.py [<tu substring> ...] [--shipped-image]   (--shipped-image: diagnostic,
-check against the shipped bytes without reverting the table).
+patch" (rule 15).  usage: python -I level2_check.py [<tu substring> ...] [--shipped-image] [--out DIR] [--library-json PATH]
+  --shipped-image  diagnostic: check against the shipped bytes without reverting the table.
+  --out DIR        objects go to DIR/obj and the report to DIR (default W/build/level2 and W/analysis/level2/reports); for agents
+                   that must not share the canonical object folder.
+  --library-json   read the VC6 library rows from PATH instead of P/metadata/level2_library.json (review of a proposed row patch).
+
+Library names (tools3, 2026-12-01): a binding whose symbol is a NAMED VC6 library / CRT / import function (a public of the
+libraries finallink links: LIBCMT, LIBCPMT, COMSUPP, OLDNAMES and the import libraries; or a level2_library / crt_calibration /
+import-thunk name) that is neither claimed nor defined by a game object, at a .text address, verifies ONLY by name: the
+level2_library row of that symbol (or of its OLDNAMES default, e.g. _strdup -> __strdup) starts at the address, a verified
+import-thunk row of that name, or a level2_symbols 'crt' / 'import_thunk' entry whose crt_symbol / IAT import is that name.  An
+autobind 'function_start' / 'aligned_start' entry (the original operand's address, i.e. pairing) no longer verifies such a name:
+reach1 found OwnerDraw::Edit_Text calling _mbsnbcnt where retail calls __mbsnccnt, accepted as 'indexed function start'.
+Failures read 'library name without retail row' (no row names it) or 'library function X: retail row at A, not B'.  A name
+listed both as a row's own (first) symbol and as an extra symbol of another row counts only at its own row.
+The report also lists 'name_conflicts' (diagnostic, status unchanged): a game-name binding verified by an autobind
+function_start / aligned_start entry at an address that is the claim RVA of a DIFFERENT symbol (same retail body, two names).
 """
 import hashlib, json, os, re, struct, subprocess, sys, time
 P = r'D:\OneDrive - RDI\Coding\RedAlert2'
 W = r'D:\CodexTemp\RedAlert2Temp'
+CRT_LIBS = ['LIBCMT.LIB', 'LIBCPMT.LIB', 'COMSUPP.LIB', 'OLDNAMES.LIB']   # the libraries finallink.py links (CRT_LIBS + IMPORT_LIBS)
+IMPORT_LIBS = ['KERNEL32.LIB', 'USER32.LIB', 'GDI32.LIB', 'ADVAPI32.LIB', 'SHELL32.LIB', 'OLE32.LIB', 'OLEAUT32.LIB',
+               'WINMM.LIB', 'WSOCK32.LIB', 'DDRAW.LIB', 'DSOUND.LIB', 'VERSION.LIB', 'COMCTL32.LIB', 'IMM32.LIB']
 sys.path.insert(0, os.path.join(W, 'analysis', 'level2'))
 from coffmatch import Obj, match_function  # noqa: E402
 
@@ -338,6 +356,86 @@ def lib_import_ordinal(dll, impsym):
     return res
 
 
+def _archive_members(path):
+    """(member name, body) of a COFF archive, linker members and the long-name member skipped."""
+    data = open(path, 'rb').read()
+    if data[:8] != b'!<arch>\n':
+        return
+    pos, longn = 8, b''
+    while pos + 60 <= len(data):
+        name = data[pos:pos + 16].decode('latin-1').rstrip()
+        size = int(data[pos + 48:pos + 58])
+        body = data[pos + 60:pos + 60 + size]
+        if name == '//':
+            longn = body
+        elif name != '/':
+            if name.startswith('/') and name[1:].isdigit():
+                o = int(name[1:]); name = longn[o:longn.find(b'\0', o)].decode('latin-1')
+            yield name.rstrip('/'), body
+        pos += 60 + size + (size & 1)
+
+
+def _weak_externals(body):
+    """{weak external name: default name} of one COFF object (storage class 105, aux TagIndex)."""
+    if len(body) < 20 or body[:2] not in (b'\x4c\x01', b'\0\0') or body[2:4] == b'\xff\xff':   # OLDNAMES members: machine 0
+        return {}
+    _, _, _, symptr, nsym, _, _ = struct.unpack_from('<HHIIIHH', body, 0)
+    strtab = symptr + 18 * nsym
+
+    def name(i):
+        raw = body[symptr + 18 * i:symptr + 18 * i + 8]
+        if raw[:4] == b'\0\0\0\0':
+            o = strtab + struct.unpack_from('<I', raw, 4)[0]
+            return body[o:body.index(b'\0', o)].decode('latin-1')
+        return raw.rstrip(b'\0').decode('latin-1')
+    out, i = {}, 0
+    while i < nsym:
+        o = symptr + 18 * i
+        cls, naux = body[o + 16], body[o + 17]
+        if cls == 105 and naux:
+            out[name(i)] = name(struct.unpack_from('<I', body, o + 18)[0])
+        i += 1 + naux
+    return out
+
+
+def library_publics():
+    """({public name: library} of CRT_LIBS + IMPORT_LIBS from each archive's first linker member, {OLDNAMES alias: default})."""
+    pubs, alias = {}, {}
+    for lib in CRT_LIBS + IMPORT_LIBS:
+        path = os.path.join(VC6, 'VC98', 'LIB', lib)
+        if not os.path.exists(path):
+            continue
+        data = open(path, 'rb').read()
+        size = int(data[8 + 48:8 + 58])
+        body = data[68:68 + size]
+        n = struct.unpack_from('>I', body)[0]
+        for s in body[4 + 4 * n:].split(b'\0')[:n]:
+            pubs.setdefault(s.decode('latin-1'), lib)
+        if lib == 'OLDNAMES.LIB':
+            for _, mb in _archive_members(path):
+                alias.update(_weak_externals(mb))
+    return pubs, alias
+
+
+def library_rows(path):
+    """(libsyms {(symbol, VA): label}, by_name {symbol: [VA]}, at {VA: [symbols]}, ambiguous [...]) from level2_library.json.
+    A row's FIRST symbol is its own name.  A symbol that is the first symbol of some row and also an extra symbol of another
+    row (e.g. _toupper in the __toupper_lk row) is bound only at its own row; the extra listing is returned in `ambiguous`."""
+    rows = json.load(open(path, encoding='utf-8'))['functions']
+    primary = {x['symbols'][0] for x in rows if x.get('symbols')}
+    libsyms, by_name, at, amb = {}, {}, {}, []
+    for x in rows:
+        va = int(x['rva'], 16) + 0x400000
+        label = '%s %s' % (x.get('library', ''), os.path.basename(x.get('member', '').replace('\\', '/')))
+        at[va] = list(x.get('symbols', []))
+        for i, s in enumerate(x.get('symbols', [])):
+            if i and s in primary and s != x['symbols'][0]:
+                amb.append(dict(symbol=s, row=x['rva'], row_symbols=x['symbols'])); continue
+            libsyms[(s, va)] = label
+            by_name.setdefault(s, []).append(va)
+    return libsyms, by_name, at, amb
+
+
 _CLASSKEY = re.compile(r'(?:(?<=[@$])|(?<=PA)|(?<=PB)|(?<=QA)|(?<=QB)|(?<=AA)|(?<=AB))[UV](?=[A-Za-z_?])')
 
 
@@ -400,6 +498,14 @@ def main():
     only = sys.argv[1:]
     shipped = '--shipped-image' in only   # diagnostic only: check against the shipped bytes (repack table not reverted)
     only = [o for o in only if o != '--shipped-image']
+    opt = {}
+    for k in ('--out', '--library-json'):
+        if k in only:
+            i = only.index(k)
+            if i + 1 >= len(only):
+                raise SystemExit('%s needs a value' % k)
+            opt[k] = only[i + 1]; del only[i:i + 2]
+    libjson = opt.get('--library-json') or os.path.join(P, 'metadata', 'level2_library.json')
     B, repack = (B, []) if shipped else unpatch(B, secs)
     funcs = json.load(open(os.path.join(P, 'metadata', 'level2_functions.json'), encoding='utf-8'))
     allfuncs = funcs
@@ -411,7 +517,7 @@ def main():
     mapstarts = {int(f['rva'], 16) + 0x400000 for f in json.load(open(os.path.join(W, 'analysis', 'level2', 'function_map.json')))['map']}
     crt = {(r['symbol'], int(r['rva'], 16) + 0x400000) for r in json.load(open(CRT))['results']}
     imports = import_map(B, secs)
-    outdir = os.path.join(W, 'build', 'level2'); os.makedirs(outdir, exist_ok=True)
+    outdir = os.path.join(opt['--out'], 'obj') if '--out' in opt else os.path.join(W, 'build', 'level2'); os.makedirs(outdir, exist_ok=True)
     report = dict(schema='level2_check_v1', utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), binary_sha256=SHA,
                   compiler=dict(flags=' '.join(FLAGS)), units={}, functions=[], symbol_conflicts=[],
                   image='shipped GAME.EXE (diagnostic --shipped-image)' if shipped else 'unpatched: GAME.EXE with %d repack table entries verified and reverted' % len(repack),
@@ -430,14 +536,68 @@ def main():
         claimed.setdefault((f['tu'], f['symbol']), set()).add(int(f['rva'], 16) + 0x400000)
         if not f['symbol'].startswith('_$E'):
             claimed_global.setdefault(f['symbol'], set()).add(int(f['rva'], 16) + 0x400000)
-    libsyms = {}    # (symbol, VA) -> 'LIB member' for the VC6 library functions identified in level2_library.json
-    for x in json.load(open(os.path.join(P, 'metadata', 'level2_library.json')))['functions']:
-        for s in x.get('symbols', []):
-            libsyms[(s, int(x['rva'], 16) + 0x400000)] = '%s %s' % (x.get('library', ''), os.path.basename(x.get('member', '').replace('\\', '/')))
+    # (symbol, VA) -> 'LIB member' for the VC6 library functions identified in level2_library.json (tools3: a row's extra
+    # symbol that is another row's own name is not bound here; see library_rows)
+    libsyms, lib_by_name, lib_at, lib_ambiguous = library_rows(libjson)
+    report['library_json'] = libjson
+    report['library_rows_ambiguous'] = lib_ambiguous
     thunk_syms = {}   # (symbol, VA) -> import name, for the verified linker import thunks (level2_import_thunks.json)
+    thunk_by_name = {}
     for x in import_thunks(B, secs, imports)[0]:
         for s in x['symbols']:
             thunk_syms[(s, int(x['rva'], 16) + 0x400000)] = '%s!%s' % (x['member'], x['import_name'])
+            thunk_by_name.setdefault(s, []).append(int(x['rva'], 16) + 0x400000)
+    # tools3: named library / CRT / import functions (see the module docstring)
+    lib_pubs, oldnames = library_publics()
+    crt_names = {s for s, _ in crt}
+    lib_names = set(lib_pubs) | set(oldnames) | set(lib_by_name) | crt_names | set(thunk_by_name)
+    game_defined = set(claimed_global)   # external names a compiled game object defines are game code, not library
+    for o in objs.values():
+        game_defined.update(x['name'] for x in o.by_index.values() if x['section'] > 0 and x['storage'] == 2)
+    claim_at = {}   # VA -> claimed symbols (name_conflicts diagnostic)
+    for f in allfuncs:
+        claim_at.setdefault(int(f['rva'], 16) + 0x400000, set()).add(f['symbol'])
+    name_conflicts = {}
+
+    def lib_aliases(symbol):
+        out = [symbol]
+        while oldnames.get(out[-1]) and oldnames[out[-1]] not in out and len(out) < 4:
+            out.append(oldnames[out[-1]])
+        return out
+
+    def is_library_function(obj, symbol, address):
+        if symbol not in lib_names or symbol in game_defined or symbol.startswith('__imp_'):
+            return False
+        if any(x['name'] == symbol and x['section'] > 0 for x in obj.by_index.values()):
+            return False
+        return section_of(secs, address) == '.text'
+
+    def library_name(symbol, address):
+        names = lib_aliases(symbol)
+        via = lambda n: '' if n == symbol else ' (OLDNAMES alias %s -> %s)' % (symbol, n)
+        for n in names:
+            if (n, address) in libsyms:
+                return True, 'VC6 library function %s (%s)%s' % (n, libsyms[(n, address)], via(n))
+            if (n, address) in thunk_syms:
+                return True, 'linker import thunk %s (jmp [IAT] -> %s)%s' % (n, thunk_syms[(n, address)], via(n))
+        for n in names:
+            e = symmap.get(n)
+            if not e or int(e['address'], 16) != address:
+                continue
+            if e['evidence'] == 'crt' and e.get('crt_symbol') in names and (e['crt_symbol'], address) in crt:
+                return True, 'CRT calibration match %s by name%s' % (e['crt_symbol'], via(n))
+            if e['evidence'] == 'import_thunk':
+                raw = read(B, secs, address, 6)
+                if raw is not None and raw[:2] == b'\xff\x25':
+                    ok, why = check_import('__imp_' + n, int.from_bytes(raw[2:6], 'little'))
+                    if ok:
+                        return True, 'import thunk %s by IAT import name: %s%s' % (n, why, via(n))
+        here = lib_at.get(address) or [k for (k, a) in thunk_syms if a == address] or sorted(claim_at.get(address, ())) or None
+        rows = sorted({a for n in names for a in lib_by_name.get(n, []) + thunk_by_name.get(n, [])})
+        what = 'the retail row of %s' % ', '.join(here) if here else 'no library row'
+        if not rows:
+            return False, 'library name without retail row: %s%s; retail %s is %s' % (symbol, ''.join(via(n) for n in names[1:2]), hex(address), what)
+        return False, 'library function %s: retail row at %s, not %s (%s)' % (symbol, ','.join(hex(a) for a in rows), hex(address), what)
     vt_owner = {}   # catalogued vtable address -> {(class type, subobject offset)}
     for c in catalog['classes']:
         for x in c['vtables']:
@@ -499,6 +659,8 @@ def main():
             return True, 'linker import thunk %s (jmp [IAT] -> %s)' % (symbol, thunk_syms[(symbol, address)])
         if symbol == '__except_list':   # LIBCMT defines it as the absolute 0: fs:[0], the SEH registration list head
             return address == 0, 'LIBCMT absolute __except_list = 0 (fs:[0])'
+        if is_library_function(obj, symbol, address):   # tools3: a named library function verifies by name only
+            return library_name(symbol, address)
         aidx = next((x for x in obj.by_index.values() if x['name'] == symbol and x['section'] == -1), None)   # IMAGE_SYM_ABSOLUTE
         if aidx is not None:
             return (aidx['value'] & 0xffffffff) == address, 'absolute symbol value %s (e.g. __except_list = fs:[0])' % hex(aidx['value'])
@@ -518,6 +680,10 @@ def main():
             if int(e['address'], 16) != address:
                 return False, 'symbol map address %s differs' % e['address']
             kind = e['evidence']
+            if kind in ('function_start', 'aligned_start') and claim_at.get(address) and symbol not in claim_at[address]:
+                # tools3 diagnostic (status unchanged): the autobind address is another symbol's claim RVA
+                name_conflicts.setdefault((symbol, address), dict(symbol=symbol, address=hex(address), evidence=kind,
+                                                                  claimed_there=sorted(claim_at[address]), by=set()))['by'].add(tu)
             if kind == 'function_start':
                 if address in starts:
                     return True, 'indexed function start'
@@ -719,11 +885,18 @@ def main():
     report['data_twin_warnings'] = [dict(address=hex(a), const=all(v or nstat.get(e[-1], 0) >= 5 for e, v in es.items()),
                                          entities=sorted('%s:%s' % (e[1], e[2]) if e[0] == 'S' else e[1] for e in es))
                                     for a, es in sorted(data_ents.items()) if len(es) > 1]
-    os.makedirs(os.path.join(W, 'analysis', 'level2', 'reports'), exist_ok=True)
-    out = os.path.join(W, 'analysis', 'level2', 'reports', 'check_%s.json' % report['utc'].replace(':', ''))
+    report['name_conflicts'] = [dict(v, by=sorted(v['by'], key=str)) for _, v in sorted(name_conflicts.items())]
+    lib_fail = [dict(rva=f['rva'], tu=f['tu'], symbol=f['symbol'], binding=c) for f in report['functions'] for c in f.get('bindings', [])
+                if not c['verified'] and c['evidence'].startswith(('library name without retail row', 'library function '))]
+    report['library_name_failures'] = lib_fail
+    repdir = opt.get('--out') or os.path.join(W, 'analysis', 'level2', 'reports')
+    os.makedirs(repdir, exist_ok=True)
+    out = os.path.join(repdir, 'check_%s.json' % report['utc'].replace(':', ''))
     json.dump(report, open(out, 'w'), indent=1)
     m = sum(1 for f in report['functions'] if f['status'] == 'matched')
     print('matched %d/%d; conflicts %d; report %s' % (m, len(report['functions']), len(report['symbol_conflicts']), out))
+    print('library-name bindings unverified %d (claims %d); ambiguous library row listings %d; name_conflicts (diagnostic) %d' % (
+        len(lib_fail), len({x['rva'] for x in lib_fail}), len(report['library_rows_ambiguous']), len(report['name_conflicts'])))
     rp = [f for f in report['functions'] if f['status'] == 'matched' and f.get('repack_patch')]
     rd_ = [f for f in report['functions'] if f['status'] == 'matched' and f.get('repack_patched_data') and not f.get('repack_patch')]
     print('image: %s; matched with repack patch %d%s; matched claims reading repack-patched data %d' % (

@@ -12811,11 +12811,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "__mbsnbcnt": {
-  "address": "0x77068d",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?Surface_Count@@3HA": {
   "address": "0xa5df2c",
   "evidence": "data",
