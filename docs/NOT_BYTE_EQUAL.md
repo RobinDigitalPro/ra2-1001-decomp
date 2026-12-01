@@ -6,7 +6,6 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 
 | # | Function | RVA | Size | Diff |
 |---:|---|---|---:|---:|
-| 2 | BuildingClass::Exit_Object | 0x402b0 | 6515 | 10 |
 
 ## Other code (UI, network, render, platform), largest first
 

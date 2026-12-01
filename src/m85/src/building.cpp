@@ -3306,7 +3306,27 @@ int BuildingClass::Exit_Object(TechnoClass * base)
 				}
 			}
 
-			if (!Class->IsRefinery && !Class->IsWeeder) {
+			if (Class->IsRefinery || Class->IsWeeder) { // level-2 1.001: refinery arm first, as meastes_redalert2-decomp src/building.cpp @5c9abd3 (GPL-3.0-or-later; agent ne2: decides the C2 IL order of the refinery sum, R12/R13)
+
+				/*
+				 * A unit exits a refinery to the south west corner and heads off to
+				 * harvest. Infantry just scatters out.
+				 */
+				if (base->Fetch_RTTI() == RTTI_UNIT) {
+
+					exitcell = Adjacent_Cell(Center_Coord().As_Cell(), FACING_SW); // RA2: as meastes @5c9abd3 (replaces the earlier STEERING direct sum)
+
+					ScenarioInit++;
+					if (base->Unlimbo(Coord(Adjacent_Cell(exitcell, FACING_S), 0), DIR_SW)) {
+						base->PrimaryFacing.Set(DirType(DIR_S));
+						base->QueueMission(MISSION_HARVEST, false);
+					}
+
+				} else {
+					base->Scatter(COORD_NONE, true, false);
+					return(0);
+				}
+			} else {
 
 				if (Class->IsWeaponsFactory) {
 
@@ -3431,9 +3451,9 @@ int BuildingClass::Exit_Object(TechnoClass * base)
 
 						FootClass * foot = (FootClass *)base;
 						if (foot->NavCom != NULL && !base->Techno_Type_Class()->JumpJet && !base->Techno_Type_Class()->Teleporter) { // level-2 1.001: walkers keep their way to the navigation target
-							AbstractClass * nav = foot->NavCom; // level-2 1.001: STEERING keep the second navigation-target read through the virtual call
-							if (nav != NULL) {
-								base->Assign_Archive_Target(nav);
+							// level-2 1.001: the second NavCom read directly, as meastes @5c9abd3 (replaces the earlier STEERING nav local, agent ne2)
+							if (foot->NavCom != NULL) {
+								base->Assign_Archive_Target(foot->NavCom);
 							}
 							base->QueueMission(MISSION_MOVE, false);
 							base->Assign_Destination(&Map[exitcell]);
@@ -3531,26 +3551,6 @@ int BuildingClass::Exit_Object(TechnoClass * base)
 
 				}
 
-			} else {
-
-				/*
-				 * A unit exits a refinery to the south west corner and heads off to
-				 * harvest. Infantry just scatters out.
-				 */
-				if (base->Fetch_RTTI() == RTTI_UNIT) {
-
-					exitcell = Center_Coord().As_Cell() + AdjacentCell[FACING_SW]; // level-2 1.001: STEERING the shared exit cell (stored to 0x18 as in 1.001) and the direct sum instead of Adjacent_Cell() reproduce the original symbol state
-
-					ScenarioInit++;
-					if (base->Unlimbo(Coord(Adjacent_Cell(exitcell, FACING_S), 0), DIR_SW)) {
-						base->PrimaryFacing.Set(DirType(DIR_S));
-						base->QueueMission(MISSION_HARVEST, false);
-					}
-
-				} else {
-					base->Scatter(COORD_NONE, true, false);
-					return(0);
-				}
 			}
 			ScenarioInit--;
 			break;

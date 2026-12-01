@@ -1043,4 +1043,22 @@ the m85 / ra2 module split is merged):
   `int Map_Variant(int)`), and Map::Load takes `bool differs` in src/ra2/WDTSel.cpp, src/m85/include/wdtnet.h and
   src/m85/src/wdtmap.cpp (claim 0x31e0d0 renamed `..._N@Z`). Evidence: 0x31af30 sets only `al` (mov al,1 / setne al); the only
   caller 0x322120 pushes eax without zero extension; Load never reads the parameter. Not an original-bug or steering construct.
+## Agent ne2 (2026-12-01): BuildingClass::Exit_Object 0x402b0 matched; two STEERING labels removed
 
+- No new STEERING, STEERING-COUNT or COUNT ANCHOR lines.
+- Removed from src/m85/src/building.cpp (REMATCH.md entries to delete or mark superseded):
+  - Refinery: `exitcell = Center_Coord().As_Cell() + AdjacentCell[FACING_SW]; // level-2 1.001: STEERING the shared exit cell ...`
+    It is now `exitcell = Adjacent_Cell(Center_Coord().As_Cell(), FACING_SW);`, the meastes @5c9abd3 form.
+  - Unit factory: `AbstractClass * nav = foot->NavCom; // level-2 1.001: STEERING keep the second navigation-target read ...`
+    It is now a direct `if (foot->NavCom != NULL) { base->Assign_Archive_Target(foot->NavCom); }`, as in meastes.
+- New natural form: the refinery arm is written first (`if (Class->IsRefinery || Class->IsWeeder)`), as in meastes. It decides
+  the C2 R13 ID chunk of the refinery sum's locals (ID 1803 < 2048 instead of 2097), see ne2/result/trace/rt_*.txt.
+- Still labelled in Exit_Object:
+  - the vehicle-arm `Coord const & exitcellcoord` (exit1). meastes' `Coord exitcellcoord(exitcell)` is also exact for
+    Exit_Object, but renames `_$E309` -> `_$E308` and changes Find_Unit_Repair_Facility / Draw_Radial_Indicator, so it stays;
+  - the clone / shipyard notes.
+- DEFERRED_TO_END.md:
+  - Remove Exit_Object from the count-type / final-exe lists. It is closed by natural forms; no anchor is needed.
+  - Send_Statistics_Packet is not count-type: there is no C1 or temp sensitivity, and 30 micro forms never give 1.001's code.
+
+- 2026-12-01 Claude: the earlier Exit_Object STEERING entries are SUPERSEDED by the ne2 match (two STEERING lines removed from building.cpp).

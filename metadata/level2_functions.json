@@ -10885,6 +10885,12 @@
   "name": "?Assign_Target@BuildingClass@@UAEXPAVAbstractClass@@@Z"
  },
  {
+  "rva": "0x402b0",
+  "tu": "src/m85/src/building.cpp",
+  "symbol": "?Exit_Object@BuildingClass@@UAEHPAVTechnoClass@@@Z",
+  "name": ""
+ },
+ {
   "rva": "0x41c30",
   "tu": "src/m85/src/building.cpp",
   "symbol": "?Update_Buildables@BuildingClass@@UAEXXZ",
