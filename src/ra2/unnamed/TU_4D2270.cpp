@@ -200,7 +200,7 @@ class SessionClass
         SessionClass(void);
         ~SessionClass(void);
 
-        unsigned char Data[0x29a8];   // level-2 1.001: size from the retail spacing Session 0xa255c8 .. TerrainTypes 0xa27f70 (1.006 m85: 0x2fac)
+        unsigned char Data[0x29a0];   // level-2 1.001: the 1.001 constructor 0x264f70 ends at CurrentlyInGame +0x299C; SpareTicks follows at 0xa27f68 (link10; was 0x29a8 from the spacing to TerrainTypes 0xa27f70; 1.006 m85: 0x2fac)
 };
 
 // constructor 0x5c8650, destructor 0x5c86e0.
@@ -304,7 +304,6 @@ SessionClass Session;                                                 // 0xa255c
 NullModemClass NullModem(16, 16, 0xE6, 0x1234);                       // 0xa28668
 IPXManagerClass Ipx(0x1C7, 0x234, 0xA0, 0x20, 0x8813, 0xAA03);       // 0xa285c8
 GetCDClass CDList;                                                    // 0xa284f8
-
 // level-2 1.001: plain globals of this module (.bss, retail address order; end phase, data2). Types from the callers' decorated names.
 class ScenarioClass; enum HousesType {};
 bool PlayerRestarts;                     // 0x84e580
@@ -312,6 +311,7 @@ bool PlayerAborts;                       // 0xa1e0e0
 bool PlayerWins;                         // 0xa1e0e1
 int NewMaxAheadFrame1;                   // 0xa25588
 ScenarioClass * Scen;                    // 0xa255c0
+int SpareTicks;                          // 0xa27f68 level-2 1.001 (link10): TS globals.cpp name; .bss bucket 570, between Session (558) and TerrainTypes (574)
 bool TacticalActive;                     // 0xa27fd0
 unsigned ScenarioCRC;                    // 0xa283c0
 int ScenarioInit;                        // 0xa283c4

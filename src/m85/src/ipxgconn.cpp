@@ -299,7 +299,7 @@ int IPXGlobalConnClass::Receive_Packet (void * buf, int buflen,
 				ackpacket.Header.Code = PACKET_ACK;
 				ackpacket.Header.ForwardMask = 0; // RA2
 				ackpacket.Header.PacketID = packet->Header.PacketID;
-				ConnectionClass *router = PacketRouterConnection;
+				ConnectionClass *router = Ipx.LobbyChannel; // level-2 1.001 (link10): was PacketRouterConnection (Ipx + 0x4C)
 				ackpacket.ProductID = ProductID;
 				if (!Send ((char *)&ackpacket, sizeof(GlobalHeaderType),
 					address, sizeof(IPXAddressClass), this == router)) { // RA2: router flag; level-2 1.001: no port

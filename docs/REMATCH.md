@@ -656,4 +656,47 @@ None of these is a STEERING, COUNT ANCHOR or kind-3 construct. They are listed f
 - **Split classes.** ModemGuestDialogClass, ModemHostDialogClass, PhoneBookDialogClass / PhoneEntryDialogClass and ProgressScreenClass
   are each declared in an m85 header (m85 field names) and locally in the ra2 .cpp (ra2 field names), with identical layouts
   (offsetof probes, port2/work/probe). In the rework, keep one declaration.
+# link10 additions for REMATCH.md / DEFERRED_TO_END.md (2026-12-01)
+
+## REMATCH.md (labelled constructs, rework / end phase)
+
+- **m85 connect.h:314 `extern ConnectionClass * PacketRouterConnection;`**: COUNT ANCHOR (end phase, link10).
+  - It has no user left: the 3 claimed users now read `Ipx.LobbyChannel` (Ipx + 0x4C).
+  - Replacing the line by a comment breaks Print_CRCs 0x221b90, AI_Build_Defense 0xf0690 and SidebarClass::Reposition_Sidebar
+    0x2770d0 (canary gate s3c). With the line kept, all 6,320 claims of the 96 includers are exact.
+- **m85 ipxmgr.h:316 `public: IPXGlobalConnClass *LobbyChannel; private:`**: an access change on one line, to give
+  `Ipx.LobbyChannel` its readers.
+  - The access change is byte-neutral in all 22 includers.
+  - Rework: give the class a proper public accessor once inline bodies in shared headers are no longer count-sensitive.
+- **m85 super.cpp:97 `#define MuteSWLaunches (*(int *)((char *)&Session + 0x2B0))`**: LINK ACCESSOR (link10).
+  - It reads `Session.MultiplayerObserver` (Session + 0x2B0, the link8 offsetof probe of m85 session.h) without session.h, because
+    including session.h there is count-type (link8: claim 0x291c40).
+  - The old extern line is now a comment. Gate: 15/15 claims, whole object unchanged.
+  - Rework / end phase: replace it by `Session.MultiplayerObserver` once super.cpp can include session.h. The macro depends on the
+    1.001 layout: a non-VC6 build must use the member.
+- **ra2 MPCoop.cpp:535 `namespace fastmath { double __cdecl sqrt(double value); }`**: a name unification (W18) for the old
+  provisional `Square_Root`. 0x4ba080 is the claimed m85 fastmath.cpp `?sqrt@fastmath@@YANN@Z`.
+  - The unclaimed twin `MPCooperative::Pick_Start_Cell` stays; see DEFERRED.
+
+## DEFERRED_TO_END.md: known behaviour differences of the strict image (link10)
+
+These are link-step definitions in src/ra2/LinkExtras.cpp. Each one is a separate object in the image until its user is matched.
+
+| name | retail owner | users | difference in the image |
+|---|---|---|---|
+| Online_Session_State (int) | Session.TournamentState, Session + 0x0C = 0xa255d4 | claimed wonline / wolstart / ownrdraw (about 30 functions), near-equal stats Send_Statistics_Packet | **split state.** The claimed WOL code writes and reads this copy, while the claimed mapgen / netshare code reads Session.TournamentState. A tournament flag set by WOL code does not reach mapgen / netshare. Fix: convert the claimed users to Session.TournamentState (wonline is count-fragile) together with the Send_Statistics_Packet work. |
+| GameHostName (char[64]) | not proven (1.006 0xb2a808) | near-equal Send_Statistics_Packet only | always empty; size provisional |
+| g_WDTServerHost (char[128]) | not proven (1.006 0xb2ab00) | near-equal Send_Statistics_Packet only | always empty; size provisional |
+| MPPlayers (DynamicVectorClass<NodeNameType *>, storage stub 0x18) | Session.Players, Session + 0x27e0 = 0xa27da8 | unclaimed LoadProgressMgr::Draw_It (no caller in the tree) | empty vector with no vtable; dead code in the image |
+| Start_Talking_To, IPXAddressClass::Get_Node / Is_Same_Node / Set_Address(net,node,port) / Set_Port | none (1.006-only NAT code) | 1.006-only wonline Connect_Player_Pairs -> session Allocate_Player_Ports (no caller) | link-closure bodies (IPX forms; Start_Talking_To returns false); never reached. Removing the block is count-type on wonline claims 0x34cb20 / 0x34e810 (link9): end-phase count anchor |
+
+### Executed twin kept: MPCooperative slot 41
+In the strict link (finallink object order = first claimed RVA per TU), the linked `??_7MPCooperative` is **ra2 MPCoop.cpp's** copy
+(o00104), not the claimed-constructor TU's (m85 mpcoop.cpp, o00272).
+- Slot 41 runs the unclaimed ra2 twin `MPCooperative::Pick_Start_Cell` instead of the claimed m85
+  `MPCooperative::AssignStartingPositionsToHouse` 0x1a0cc0.
+- link10 tried the W26 removal of that twin. Then the slot ran the BASE `MultiplayerGameMode::Pick_Start_Cell`, which is worse, so
+  the removal was rejected.
+- Fix (end phase): one slot name for the whole hierarchy (ra2 Multiplayer.cpp `Pick_Start_Cell` vs m85 `AssignStartingPositionsToHouse`,
+  W49), or make the claimed-constructor TU the first definer in the link order.
 

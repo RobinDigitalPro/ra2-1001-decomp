@@ -223,10 +223,16 @@ class TechnoClass;
 class TechnoTypeClass;
 class ObjectTypeClass;
 
+class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
+class MessageListClass {
+public:
+    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
+        TextPrintType style, int timeout, bool flag);     // 0x5b1980
+};
 // Session object at 0xa255c8 (see Event.CPP); only the game type is used here.
 class SessionClass {
 public:
-    int Type;                                   // +0x0000, 0 = single player
+    int Type; char Unknown0004[0x09D8 - 0x0004]; MessageListClass Messages; // +0x0000, 0 = single player; +0x9d8 (0xa25fa0) Messages, was SessionMessages (link10)
 };
 extern SessionClass Session;                    // 0xa255c8
 
@@ -480,13 +486,7 @@ public:
     bool AllowAlliances;                        // +0x111d (name provisional)
 };
 extern RulesClass * Rule;                       // 0x821b88
-class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
-class MessageListClass {
-public:
-    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
-        TextPrintType style, int timeout, bool flag);     // 0x5b1980
-};
-extern MessageListClass SessionMessages;        // 0xa25fa0  (Session + 0x9d8)
+// SessionMessages is Session.Messages (member, see SessionClass above; MessageListClass is declared before it) 0xa25fa0  (Session + 0x9d8)
 enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 class GScreenClass {
 public:
@@ -614,7 +614,7 @@ void Show_Command_Message(wchar_t const * text, int timeout = -1)
     if (PlayerPtr) {
         color = PlayerPtr->ColorScheme;
     }
-    SessionMessages.Add_Message(NULL, 0, text, color, TextPrintType(0x4046), timeout, true);
+    Session.Messages.Add_Message(NULL, 0, text, color, TextPrintType(0x4046), timeout, true);
 }
 
 // 0x2ea910

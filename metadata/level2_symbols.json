@@ -743,12 +743,6 @@
   "note": "Session+0x2c4, decremented on disconnect",
   "source": "NetDlg.claims.json"
  },
- "?SessionMessages@@3VMessageListClass@@A": {
-  "address": "0xa25fa0",
-  "evidence": "data",
-  "note": "Session+0x9d8 message list",
-  "source": "NetDlg.claims.json"
- },
  "?Add_Message@MessageListClass@@QAEPAXPBGH0HHH_N@Z": {
   "address": "0x5b1980",
   "evidence": "function_start",
@@ -13565,11 +13559,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?MuteSWLaunches@@3HA": {
-  "address": "0xa25878",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?Pause_Game_Audio@@YIXXZ": {
   "address": "0x59d900",
   "evidence": "function_start",
@@ -16704,12 +16693,6 @@
  },
  "?NewMaxAheadFrame2@@3HA": {
   "address": "0xa2556c",
-  "evidence": "data",
-  "note": "referenced by Select_Game",
-  "source": "m85fix_init.claims.json"
- },
- "?PacketRouterConnection@@3PAVConnectionClass@@A": {
-  "address": "0xa28614",
   "evidence": "data",
   "note": "referenced by Select_Game",
   "source": "m85fix_init.claims.json"

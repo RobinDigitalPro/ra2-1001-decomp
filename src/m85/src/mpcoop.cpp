@@ -1505,7 +1505,7 @@ void MPCooperative::vt_entry_94(void) // RA2: 0x005A5720
 		Ipx.Delete_Connection(Ipx.Connection_ID(0)); // RA2: as above
 	}
 	if (Session.ViaPacketRouter) { // RA2: as above
-		if (PacketRouterConnection) { // RA2: as above
+		if (Ipx.LobbyChannel) { // RA2: as above
 			OwnerTalk.Send_Shutdown(); // RA2: as above
 		}
 		Session.ViaPacketRouter = false; // RA2: as above

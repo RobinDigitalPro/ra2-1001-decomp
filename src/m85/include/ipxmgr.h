@@ -313,7 +313,7 @@ class IPXManagerClass : public ConnManClass
 		IPXConnClass * Connection[CONNECT_MAX]; // array of connection object ptrs
 		int NumConnections;                     // # connection objects in use
 		IPXGlobalConnClass *GlobalChannel;      // the Global Channel
-		IPXGlobalConnClass *LobbyChannel;       // RA2
+	public: IPXGlobalConnClass *LobbyChannel; private: // RA2; level-2 1.001 (link10): public, read as Ipx.LobbyChannel by Select_Game, IPXGlobalConnClass::Receive_Packet and MPCooperative::vt_entry_94 (was the provisional global PacketRouterConnection 0xa28614 = Ipx + 0x4C)
 		IPXConnClass *MulticastChannel;         // RA2
 
 		/*.....................................................................

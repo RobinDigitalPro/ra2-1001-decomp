@@ -87,3 +87,38 @@ protected:
     GenericNode LastNode;
 };
 GenericList::~GenericList() { while (FirstNode.Next()->Is_Valid()) { FirstNode.Next()->Unlink(); } }
+
+// level-2 1.001 (link10): link-step definitions for names that only NOT-yet-matched code still uses (end phase, AGENTS rule 22). Each
+// one is a separate object in the image and a known behaviour difference (DEFERRED_TO_END.md); it leaves this file when its user is
+// matched or converted to the retail owner.
+int Online_Session_State; // retail owner: Session.TournamentState (Session + 0x0C = 0xa255d4). Separate here only until the near-equal stats.cpp Send_Statistics_Packet is matched; the claimed wonline / wolstart / ownrdraw users write and read THIS copy, while the claimed mapgen / netshare code reads Session.TournamentState (split state in the image).
+char GameHostName[64]; // no proven 1.001 owner (1.006 0xb2a808); read only by the near-equal Send_Statistics_Packet, written by nothing in the tree (always empty). Size provisional.
+char g_WDTServerHost[128]; // no proven 1.001 owner (1.006 0xb2ab00); read only by the near-equal Send_Statistics_Packet, written by nothing in the tree (always empty). Size provisional.
+struct NodeNameType;
+template <class T> class DynamicVectorClass { public: unsigned char Storage[0x18]; }; // storage-only stub (zero-initialised .bss): sizeof DynamicVectorClass
+DynamicVectorClass<NodeNameType *> MPPlayers; // retail owner: Session.Players (Session + 0x27e0 = 0xa27da8). Used only by the unclaimed LoadProgressMgr::Draw_It (LdPrgMgr.cpp, no caller in the tree); separate (empty, no vtable) until Draw_It is matched (W39: one unit).
+
+// level-2 1.001 (link10): link-closure bodies of the 1.006-only NAT block (wonline Connect_Player_Pairs -> session
+// SessionPortAllocator::Allocate_Player_Ports). Nothing in the tree calls Connect_Player_Pairs (closure: no referencer), so none of
+// these runs. Removing the block is count-type on the wonline claims 0x34cb20 / 0x34e810 (link9), so it stays until the end-phase
+// count anchors. The IPXAddressClass bodies are the IPX forms of mischa85/RedAlert2 src/ipxaddr.cpp (1.006, GPL-3.0-or-later), without the 1.006-only AddressProtocol switch; GAME.EXE 1.001 has
+// no such methods (its IPXAddressClass is 0xA bytes: NetworkNumber[4], NodeAddress[6]).
+class IPXAddressClass {
+public:
+    typedef unsigned char NetNumType[4];
+    typedef unsigned char NetNodeType[6];
+    void Set_Address(NetNumType net, NetNodeType node, unsigned short port);
+    void Get_Node(NetNodeType node);
+    bool Is_Same_Node(IPXAddressClass & addr);
+    void Set_Port(unsigned short port);
+    unsigned char NetworkNumber[4];
+    unsigned char NodeAddress[6];
+};
+extern "C" void * __cdecl memcpy(void *, void const *, unsigned int);
+extern "C" int __cdecl memcmp(void const *, void const *, unsigned int);
+void IPXAddressClass::Set_Address(NetNumType net, NetNodeType node, unsigned short) { memcpy(NodeAddress, node, 6); memcpy(NetworkNumber, net, 4); } // 1.006 IPX form (AddressProtocol 1); the UDP form stores the port in NetworkNumber
+void IPXAddressClass::Get_Node(NetNodeType node) { memcpy(node, NodeAddress, 6); }
+bool IPXAddressClass::Is_Same_Node(IPXAddressClass & addr) { return memcmp(NodeAddress, addr.NodeAddress, 6) == 0; } // 1.006 IPX form (UDP compares 4 bytes)
+void IPXAddressClass::Set_Port(unsigned short) {} // 1.006: only UDP addresses (AddressProtocol 2) have a port; an IPX address ignores it
+bool __fastcall Start_Talking_To(int player, int pair_slot, int retries) { return false; } // 1.006 0x74e5e0 (port probes to one peer); not reconstructed: its only caller Connect_Player_Pairs has no caller
+

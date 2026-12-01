@@ -311,7 +311,7 @@ class ConnectionClass
 /*
 **	RA2: the connection to the packet router of an internet game.
 */
-extern ConnectionClass * PacketRouterConnection;
+extern ConnectionClass * PacketRouterConnection; // level-2 1.001: COUNT ANCHOR (end phase, link10): no user left (it is Ipx.LobbyChannel, Ipx + 0x4C); removing the declaration is count-type
 
 
 /**************************** end of connect.h *****************************/

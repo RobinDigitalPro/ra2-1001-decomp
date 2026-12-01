@@ -1441,7 +1441,7 @@ restart:
 			*/
 			if (PacketTransport != NULL) {
 				if (Session.ViaPacketRouter) { // RA2: as above
-					if (PacketRouterConnection != NULL) { // RA2: as above
+					if (Ipx.LobbyChannel != NULL) { // RA2: as above
 						OwnerTalk.Send_Shutdown(); // RA2: as above
 					}
 					Session.ViaPacketRouter = false; // RA2: as above

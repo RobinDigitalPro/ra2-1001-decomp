@@ -441,6 +441,12 @@ struct MPScoreData {
     int Game;                               // 0xa278c0: reloaded after each store below, so it is
                                             // part of this aggregate (MPScore.cpp ends it at 0xa278bc)
 };
+class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
+class MessageListClass {
+public:
+    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
+        TextPrintType style, int timeout, bool flag);     // 0x5b1980
+};
 // Session object at 0xa255c8 (class name provisional); only the members used here, at their
 // binary offsets (names as in ModemHst.cpp where known).
 class SessionClass {
@@ -483,7 +489,7 @@ public:
     int Field884;                               // +0x0884 (0xa25e4c, number of player slots?)
     char Unknown0888[0x0894 - 0x0888];
     IPXAddressClass MyAddress;                  // +0x0894 (0xa25e5c, provisional)
-    char Unknown089E[0x1F6C - 0x089E]; MPScoreData Score; char Unknown22FC[0x2376 - 0x22FC]; // +0x1f6c (0xa27534): the score table is SessionClass::Score..Winner (Session+0x1F6C = 0xa27534; m85 session.h Score[8], GamesPlayed, NumScores, Winner; offsetof probe, fieldtwin1), not a separate ScoreData object
+    char Unknown089E[0x09D8 - 0x089E]; MessageListClass Messages; /* +0x9d8 (0xa25fa0), was SessionMessages (link10) */ char Unknown09D9[0x1F6C - 0x09D9]; MPScoreData Score; char Unknown22FC[0x2376 - 0x22FC]; // +0x1f6c (0xa27534): the score table is SessionClass::Score..Winner (Session+0x1F6C = 0xa27534; m85 session.h Score[8], GamesPlayed, NumScores, Winner; offsetof probe, fieldtwin1), not a separate ScoreData object
     wchar_t Handle[20];                         // +0x2376 (0xa2793e), the local player name
     char Unknown239E[0x27E0 - 0x239E];
     DynamicVectorClass<NodeNameType *> Players; // +0x27e0 (0xa27da8)
@@ -526,7 +532,7 @@ extern DynamicVectorClass<HouseTypeClass *> HouseTypes;    // 0xa1e038
 
 
 
-double __cdecl Square_Root(double value);       // 0x4ba080 (provisional)
+namespace fastmath { double __cdecl sqrt(double value); }   // 0x4ba080, claimed in m85 fastmath.cpp (level-2 1.001 link10: was Square_Root)
 DynamicVectorClass<Cell> Build_Start_Waypoint_List(char flag);    // 0x656fd0 (provisional)
 int RandomMapWaypointCount(int index);          // 0x5c0690, src/m85/src/netshare.cpp (was the twin Scenario_Max_Players, wonline2)
 
@@ -606,13 +612,7 @@ extern ScenarioClass * Scen;                // 0xa255c0
 void Send_Public_Game_Options(char const * text);         // 0x5be7a0 (provisional)
 
 extern int BuildLevel;                           // 0x7c3978 (.data, initial 10; name provisional)
-class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
-class MessageListClass {
-public:
-    TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
-        TextPrintType style, int timeout, bool flag);     // 0x5b1980
-};
-extern MessageListClass SessionMessages;        // 0xa25fa0  (Session + 0x9d8)
+// SessionMessages is Session.Messages (member, see SessionClass above; MessageListClass is declared before it) 0xa25fa0  (Session + 0x9d8)
 
 class RulesClass {
 public:
@@ -1431,7 +1431,7 @@ void MPCooperative::PopulateTeamDropdownForPlayer(HWND a, int b)
 
 inline double Distance(double x, double y)
 {
-    return Square_Root(x * x + y * y);
+    return fastmath::sqrt(x * x + y * y);
 }
 
 // 0x1a0cc0: picks a free start waypoint; the first one at random, then the ones farthest
@@ -1642,10 +1642,10 @@ void MPCooperative::vt_entry_88(bool won)
             Current->Next_Map();
             if (Current->Save()) {
 #line 1048
-                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_SUCCESS", NULL, __FILE__, __LINE__), color, TextPrintType(0x16), Rule->MessageDelay * 900.0, false);
+                Session.Messages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_SUCCESS", NULL, __FILE__, __LINE__), color, TextPrintType(0x16), Rule->MessageDelay * 900.0, false);
             } else {
 #line 1050
-                SessionMessages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_FAILED", NULL, __FILE__, __LINE__), color, TextPrintType(0x16), Rule->MessageDelay * 900.0, false);
+                Session.Messages.Add_Message(NULL, 0, StringTable::LoadString("TXT_COOP_SAVE_FAILED", NULL, __FILE__, __LINE__), color, TextPrintType(0x16), Rule->MessageDelay * 900.0, false);
             }
         }
     }
