@@ -951,7 +951,7 @@ bool Read_Scenario(char const * fname)
 		DebugString("Scen->IsRandom = false\n");
 	}
 
-	LoadProgressManager * loader = NULL; // RA2: the load screen's manager (0x535910)
+	LoadProgressMgr * loader = NULL; // RA2: the load screen's manager (0x535910)
 
 	if (!Debug_Map) {
 
@@ -971,7 +971,7 @@ bool Read_Scenario(char const * fname)
 			prog_msg = prog_msg_buffer; // RA2: as above
 		}
 
-		loader = LoadProgressManager::Create(); // RA2: the load screen is set up here (0x65C903)
+		loader = LoadProgressMgr::Create(); // RA2: the load screen is set up here (0x65C903)
 		loader->Compute_Rects(); // RA2: as above
 		Progress.Unknown_Virtual_0((int)loader); // RA2: the manager is told of the progress (0x6203E0)
 
@@ -979,7 +979,7 @@ bool Read_Scenario(char const * fname)
 		Scen->IsGDI = (side == 0); // RA2: as above
 		Progress.Set_Side(side); // RA2: as above
 
-		LoadProgressManager::Create()->Load_Mixes(); // RA2: as above
+		LoadProgressMgr::Create()->Load_Mixes(); // RA2: as above
 
 		if (Session.Type == GAME_NORMAL) { // RA2: a campaign shows the splash bar, a multiplayer game the bars of its players
 			Progress.Set_Graphic_Data("SPLDBR.SHP", NULL, Get_Splash_Bar_Drawer()); // RA2: as above
@@ -2241,7 +2241,7 @@ bool Read_Scenario_INI(CCINIClass const & ini, bool is_mapgen)
 		}
 	}
 
-	LoadProgressManager::Create()->Draw(); // RA2: the loading screen prepares its surfaces (0x535910, 0x535BF0)
+	LoadProgressMgr::Create()->Draw(); // RA2: the loading screen prepares its surfaces (0x535910, 0x535BF0)
 
 	/*
 	**

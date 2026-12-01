@@ -74,7 +74,7 @@ char const * KoreaShapeName = "ls%skorea.shp"; // RA2: 0x007DF384
 char const * LibyaShapeName = "ls%slibya.shp"; // RA2: 0x007DF388
 char const * RussiaShapeName = "ls%srussia.shp"; // RA2: 0x007DF38C
 char const * USShapeName = "ls%sustates.shp"; // RA2: 0x007DF390
-char const * ObserverShapeName = "ls%sobs.shp"; // RA2: 0x007DF394, the picture of an observer
+// level-2 1.001: REMOVED (ldprg1) ObserverShapeName ("ls%sobs.shp", 1.006 0x007DF394): GAME.EXE 1.001 has no such string and nothing reads it (W47)
 char const * Suffix640 = "640"; // RA2: 0x007DF398, the picture's size for 640 wide screens
 char const * Suffix800 = "800"; // RA2: 0x007DF39C, the picture's size for larger screens
 
@@ -83,15 +83,15 @@ void __fastcall Free_Loading_Screen_Palettes(void); // RA2: 0x006F2510 (txtlabel
 void __fastcall Load_MP_Load_Palette(void); // RA2: 0x006F25C0 (txtlabel2.cpp)
 void __fastcall Free_MP_Load_Palette(void); // RA2: 0x006F26D0 (txtlabel2.cpp)
 
-LoadProgressManager * LoadProgressManager::Instance; // RA2: 0x00A6E7C4
+// level-2 1.001: LoadProgressMgr::Instance (0xA6E7C4 in 1.006, 0xa563f4 in 1.001) is defined once in src/ra2/LdPrgMgr.cpp (ldprg1)
 
 /// <summary>
 /// The loading screen, made on first use.
-/// </summary>
-LoadProgressManager * LoadProgressManager::Create(void) // RA2: 0x00535910
+/// </summary> // level-2 1.001: INLINE COPY (ldprg1): defined out of line once in src/ra2/LdPrgMgr.cpp (claimed 0x133b70); nothing in this TU calls it, so this copy emits no symbol
+inline LoadProgressMgr * LoadProgressMgr::Create(void) // RA2: 0x00535910
 {
 	if (Instance == NULL) { // RA2: the object is made once
-		Instance = new LoadProgressManager; // RA2: as above
+		Instance = new LoadProgressMgr; // RA2: as above
 	}
 	return Instance; // RA2: as above
 }
@@ -99,13 +99,13 @@ LoadProgressManager * LoadProgressManager::Create(void) // RA2: 0x00535910
 /// <summary>
 /// Releases and deletes the loading screen.
 /// </summary>
-// level-2 1.001: LoadProgressManager::Destroy has the same body as ?Load_Progress_Shutdown@@YIXXZ in src/ra2/LdPrgMgr.cpp (claimed 0x133bd0); this unreferenced second copy is removed (dedupe twin1)
+// level-2 1.001: LoadProgressMgr::Destroy has the same body as ?Load_Progress_Shutdown@@YIXXZ in src/ra2/LdPrgMgr.cpp (claimed 0x133bd0); this unreferenced second copy is removed (dedupe twin1)
 
 /// <summary>
 /// Starts with nothing loaded.
 /// </summary>
-// level-2 1.001: LINK LoadProgressManager::LoadProgressManager is defined out of line once, as ??0LoadProgressMgr@@QAE@XZ in src/ra2/LdPrgMgr.cpp (claimed 0x133c00); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline LoadProgressManager::LoadProgressManager(void) // RA2: 0x005359A0
+// level-2 1.001: LINK LoadProgressMgr::LoadProgressMgr is defined out of line once, as ??0LoadProgressMgr@@QAE@XZ in src/ra2/LdPrgMgr.cpp (claimed 0x133c00); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline LoadProgressMgr::LoadProgressMgr(void) // RA2: 0x005359A0
 {
 	LoadMix = NULL; // RA2: nothing is loaded yet
 	LoadMessage = NULL; // RA2: as above
@@ -126,7 +126,7 @@ inline LoadProgressManager::LoadProgressManager(void) // RA2: 0x005359A0
 /// Places the areas by the screen size: a campaign stacks the title bar, the picture and the bar
 /// below it, centred; a multiplayer game has the picture only, centred.
 /// </summary>
-void LoadProgressManager::Compute_Rects(void) // RA2: 0x005359E0
+void LoadProgressMgr::Compute_Rects(void) // RA2: 0x005359E0
 {
 	int render_width = VideoModeWidth; // RA2: the screen size decides everything
 	bool low_res = render_width == 640; // RA2: 640 wide uses the first size of each table, anything else the second
@@ -158,7 +158,7 @@ Point2D __fastcall Copy_Point(Point2D const * source); // RA2: 0x006F1AE0 (txtla
 /// Where the progress bar's text starts: in a campaign inside the bar below the picture, in a
 /// multiplayer game at an offset from the picture's corner.
 /// </summary>
-Point2D LoadProgressManager::Text_Origin(void) // RA2: 0x00535AB0
+Point2D LoadProgressMgr::Text_Origin(void) // RA2: 0x00535AB0
 {
 	Point2D p; // RA2: the result
 	if (Session.Type == GAME_NORMAL) { // RA2: a campaign
@@ -184,8 +184,8 @@ Point2D LoadProgressManager::Text_Origin(void) // RA2: 0x00535AB0
 
 /// <summary>
 /// The width of the names beside the progress bars: -1 in a campaign, 326 or 406 otherwise.
-/// </summary>
-int LoadProgressManager::Get_Row_Width(void) // RA2: 0x00535B60
+/// </summary> // level-2 1.001: INLINE COPY (ldprg1): defined out of line once in src/ra2/LdPrgMgr.cpp (claimed 0x133dc0); nothing in this TU calls it, so this copy emits no symbol
+inline int LoadProgressMgr::Get_Row_Width(void) // RA2: 0x00535B60
 {
 	int width = -1; // RA2: a campaign has no names
 	if (Session.Type != GAME_NORMAL) { // RA2: as above
@@ -197,8 +197,8 @@ int LoadProgressManager::Get_Row_Width(void) // RA2: 0x00535B60
 /// <summary>
 /// Opens LOAD.MIX once and loads the palettes of the art: the campaign's by the player's side,
 /// the multiplayer one otherwise.
-/// </summary>
-void LoadProgressManager::Load_Mixes(void) // RA2: 0x00535B90
+/// </summary> // level-2 1.001: INLINE COPY (ldprg1): defined out of line once in src/ra2/LdPrgMgr.cpp (claimed 0x133df0); nothing in this TU calls it, so this copy emits no symbol
+inline void LoadProgressMgr::Load_Mixes(void) // RA2: 0x00535B90
 {
 	if (LoadMix == NULL) { // RA2: opened once
 		LoadMix = new MixFileClass("LOAD.MIX", &FastKey); // RA2: as above
@@ -213,13 +213,12 @@ void LoadProgressManager::Load_Mixes(void) // RA2: 0x00535B90
 	}
 }
 
-/// <summary>
-/// Whether the local player watches the game instead of playing it.
-/// </summary>
-inline bool Is_Observer(void) // RA2: the observer's slot has -1 as its team
-{
-	return (Session.Type == GAME_IPX || Session.Type == GAME_INTERNET) && Session.Players[0]->Slot.SpectatorFlag == -1; // RA2: only games over a network have observers
-}
+// level-2 1.001: REMOVED (ldprg1) Is_Observer: 1.006 only (1.001 has no observer picture, name or test; see Loading_Filename and Draw)
+
+
+
+
+
 
 /// <summary>
 /// The name of the picture file of a country, or of the observer, for a screen size.
@@ -419,7 +418,7 @@ inline wchar_t const * Briefing(int side) // RA2: as above
 /// below it with the scenario's texts; in a multiplayer game the picture of the player's country with its
 /// name, the name of its unit, a briefing and the word for loading.
 /// </summary>
-void LoadProgressManager::Draw(void) // RA2: 0x00535BF0
+void LoadProgressMgr::Draw(void) // RA2: 0x00535BF0
 {
 
 	bool low_res = VideoModeWidth == LoadScreenWidths[0]; // RA2: 640 wide uses the first size of each table
@@ -619,7 +618,7 @@ void __fastcall Draw_Area_Text(wchar_t const * text, Surface * surface, Rect con
 /// <summary>
 /// Copies the drawn screen onto a surface.
 /// </summary>
-inline void LoadProgressManager::Copy_Surface(Surface * target) // RA2: 0x00536E00   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
+inline void LoadProgressMgr::Copy_Surface(Surface * target) // RA2: 0x00536E00   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	if (ProgressSurface != NULL) { // RA2: only when the screen has been drawn
 		target->Blit_From(*ProgressSurface, false, true); // RA2: as above
@@ -628,8 +627,8 @@ inline void LoadProgressManager::Copy_Surface(Surface * target) // RA2: 0x00536E
 
 /// <summary>
 /// Frees the shapes the screen loaded itself, the palettes, LOAD.MIX and the surface.
-/// </summary>
-void LoadProgressManager::Release(void) // RA2: 0x00536E20
+/// </summary> // level-2 1.001: INLINE COPY (ldprg1): defined out of line once in src/ra2/LdPrgMgr.cpp (claimed 0x135000); nothing in this TU calls it, so this copy emits no symbol
+inline void LoadProgressMgr::Release(void) // RA2: 0x00536E20
 {
 	if (TitleBarShapeLoaded && TitleBarShape != NULL) { // RA2: only the shapes read from a file are ours
 		operator delete(TitleBarShape); // RA2: as above
@@ -656,8 +655,8 @@ void LoadProgressManager::Release(void) // RA2: 0x00536E20
 /// <summary>
 /// Answers the progress screen's redraw request (message 0x11AE) by copying the screen onto the
 /// hidden surface.
-/// </summary>
-bool LoadProgressManager::Unknown_Virtual_0(int message, int data) // RA2: 0x00536EA0
+/// </summary> // level-2 1.001: INLINE COPY (ldprg1): defined out of line once in src/ra2/LdPrgMgr.cpp (claimed 0x135080 as Notice); nothing in this TU calls it, so this copy emits no symbol
+inline bool LoadProgressMgr::Unknown_Virtual_0(int message, int data) // RA2: 0x00536EA0
 {
 	if (message == 0x11AE) { // RA2: the progress bar is redrawn
 		Copy_Surface(HiddenSurface); // RA2: as above

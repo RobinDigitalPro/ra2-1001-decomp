@@ -407,12 +407,6 @@
   "note": "stores vtable 0x78773c; BufferIOFileClass per hierarchy, verify",
   "source": "Restate.claims.json"
  },
- "?MPPlayers@@3V?$DynamicVectorClass@PAUMPPlayerNode@@@@A": {
-  "address": "0xa27da8",
-  "evidence": "data",
-  "note": "DynamicVectorClass inferred from Vector 0xa27dac / ActiveCount 0xa27db8 accesses; owner, element type (dword at +0x59 compared with team id 1) and name provisional",
-  "source": "MPSiegeTeam.claims.json"
- },
  "_TimeStampHigh": {
   "address": "0xa59394",
   "evidence": "data",
@@ -3592,12 +3586,6 @@
   "note": "+0x49 unless +0x4d == -2",
   "source": "LdPrgMgr.claims.json"
  },
- "?MPPlayers@@3V?$DynamicVectorClass@PAVMPPlayerNode@@@@A": {
-  "address": "0xa27da8",
-  "evidence": "data",
-  "note": "see MPSiegeTeam.cpp (CampScor.cpp calls it SessionPlayers)",
-  "source": "LdPrgMgr.claims.json"
- },
  "?BlitFormat@@3UBlitPixelFormat@@A": {
   "address": "0x83b2e8",
   "evidence": "data",
@@ -3614,78 +3602,6 @@
   "address": "0x798c08",
   "evidence": "data",
   "note": "{480, 600, 768}",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadProgress@@3PAVLoadProgressMgr@@A": {
-  "address": "0xa563f4",
-  "evidence": "data",
-  "note": "defined in this TU (.bss after the GAMECONST block)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadScreenBritain@@3PADA": {
-  "address": "0x7c9fc8",
-  "evidence": "data",
-  "note": "defined in this TU (.data)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadScreenCuba@@3PADA": {
-  "address": "0x7c9fcc",
-  "evidence": "data",
-  "note": "defined in this TU (.data)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadScreenFrance@@3PADA": {
-  "address": "0x7c9fd0",
-  "evidence": "data",
-  "note": "defined in this TU (.data)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadScreenGermany@@3PADA": {
-  "address": "0x7c9fd4",
-  "evidence": "data",
-  "note": "defined in this TU (.data)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadScreenIraq@@3PADA": {
-  "address": "0x7c9fd8",
-  "evidence": "data",
-  "note": "defined in this TU (.data)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadScreenKorea@@3PADA": {
-  "address": "0x7c9fdc",
-  "evidence": "data",
-  "note": "defined in this TU (.data)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadScreenLibya@@3PADA": {
-  "address": "0x7c9fe0",
-  "evidence": "data",
-  "note": "defined in this TU (.data)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadScreenRussia@@3PADA": {
-  "address": "0x7c9fe4",
-  "evidence": "data",
-  "note": "defined in this TU (.data)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadScreenUSA@@3PADA": {
-  "address": "0x7c9fe8",
-  "evidence": "data",
-  "note": "defined in this TU (.data)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadScreenRes640@@3PADA": {
-  "address": "0x7c9fec",
-  "evidence": "data",
-  "note": "defined in this TU (.data)",
-  "source": "LdPrgMgr.claims.json"
- },
- "?LoadScreenRes800@@3PADA": {
-  "address": "0x7c9ff0",
-  "evidence": "data",
-  "note": "defined in this TU (.data)",
   "source": "LdPrgMgr.claims.json"
  },
  "??0ColumnItemClass@@QAE@XZ": {
@@ -16185,18 +16101,6 @@
   "note": "call/operand target in byte-identical ?Multiplayer_Last_Minute_Fixups@@YIX_N@Z",
   "source": "m85fix_scenario.claims.json"
  },
- "?Create@LoadProgressManager@@SIPAV1@XZ": {
-  "address": "0x533b70",
-  "evidence": "function_start",
-  "note": "call/operand target in byte-identical ?Read_Scenario_INI@@YI_NABVCCINIClass@@_N@Z",
-  "source": "m85fix_scenario.claims.json"
- },
- "?Draw@LoadProgressManager@@QAEXXZ": {
-  "address": "0x533e50",
-  "evidence": "function_start",
-  "note": "call/operand target in byte-identical ?Read_Scenario_INI@@YI_NABVCCINIClass@@_N@Z",
-  "source": "m85fix_scenario.claims.json"
- },
  "?Process_All_Task_Forces@@YIXXZ": {
   "address": "0x6b5870",
   "evidence": "function_start",
@@ -18017,18 +17921,8 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Load_Mixes@LoadProgressManager@@QAEXXZ": {
-  "address": "0x533df0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?Get_Splash_Bar_Drawer@@YIPAVConvertClass@@XZ": {
   "address": "0x6e7570",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Get_Row_Width@LoadProgressManager@@QAEHXZ": {
-  "address": "0x533dc0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -18044,11 +17938,6 @@
  },
  "?End@ProgressScreenClass@@QAEXXZ": {
   "address": "0x6169e0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Release@LoadProgressManager@@QAEXXZ": {
-  "address": "0x535000",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -21230,11 +21119,6 @@
   "evidence": "function_start",
   "note": "vtable slot 1 of MultiplayerTeam: 0 <= index < [0xa27db8]; name provisional"
  },
- "?MPPlayers@@3V?$DynamicVectorClass@PAUNodeNameType@@@@A": {
-  "address": "0xa27da8",
-  "evidence": "data",
-  "note": "see MPSiegeTeam.cpp (CampScor.cpp calls it SessionPlayers)"
- },
  "?Read_INI@ObjectTypeClass@@UAE_NABVCCINIClass@@@Z": {
   "address": "0x5cfea0",
   "evidence": "function_start",
@@ -22763,12 +22647,6 @@
   "note": "link5 struct type unification: same target as ?Coord_To_Pixel@Tactical@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z; data3 type/name unification: same target as ?Coord_To_Pixel@TacticalClass@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z; provisional",
   "source": "Beacon.claims.json"
  },
- "?CC_Draw_Shape@@YIXPAVSurface@@PAVConvertClass@@PBXHPBVPoint2D@@PBV?$TRect@H@@HHHHHHHV3@@Z": {
-  "address": "0x49ebd0",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?CC_Draw_Shape@@YIXPAVSurface@@PAVConvertClass@@PBXHPBUPoint2D@@PBURectangleStruct@@HHHHHHHU3@@Z; fastcall, ret 0x34; trailing argument types provisional",
-  "source": "Power.claims.json"
- },
  "?Intersect@@YI?BV?$TRect@H@@ABV1@0PAH1@Z": {
   "address": "0x41fdf0",
   "evidence": "function_start",
@@ -22858,18 +22736,6 @@
   "evidence": "function_start",
   "note": "link5 struct type unification: same target as ?Draw_Score_Frame@@YIXAAURectangleStruct@@PAVSurface@@HH@Z; fastcall 4 args, ret 8; name provisional",
   "source": "MPScore.claims.json"
- },
- "?Print_Text@@YIHPAVSurface@@PBGAAV?$TRect@H@@PAVBitFont@@HHHHHH@Z": {
-  "address": "0x5f5d00",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Print_Text@@YIHPAVSurface@@PBGAAURectangleStruct@@PAVBitFont@@HHHHHH@Z; fastcall, ret 0x20; parameter names provisional",
-  "source": "LdPrgMgr.claims.json"
- },
- "?Rect_XY@@YI?AVPoint2D@@ABV?$TRect@H@@@Z": {
-  "address": "0x6e6bc0",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Rect_XY@@YI?AUPoint2D@@ABURectangleStruct@@@Z; fastcall, hidden return pointer in ecx",
-  "source": "LdPrgMgr.claims.json"
  },
  "?Clear_Surface_Rect@@YIXPAVSurface@@AAV?$TRect@H@@@Z": {
   "address": "0x6e8cc0",
@@ -24157,5 +24023,90 @@
   "evidence": "data",
   "note": "Help_Text's static wchar_t[100] cursor-cheat buffer; swprintf target and return value at 0x9e3f2/0x9e404; high2: the static local follows the wchar_t const * decoration",
   "source": "m85fix_display.claims.json"
+ },
+ "?Create@LoadProgressMgr@@SIPAV1@XZ": {
+  "address": "0x533b70",
+  "evidence": "function_start",
+  "note": "ldprg1: call target of the claimed m85 scenario.cpp callers under the RTTI class name LoadProgressMgr (replaces the LoadProgressManager key)"
+ },
+ "?Draw@LoadProgressMgr@@QAEXXZ": {
+  "address": "0x533e50",
+  "evidence": "function_start",
+  "note": "ldprg1: call target of the claimed m85 scenario.cpp callers under the RTTI class name LoadProgressMgr (replaces the LoadProgressManager key)"
+ },
+ "?Load_Mixes@LoadProgressMgr@@QAEXXZ": {
+  "address": "0x533df0",
+  "evidence": "function_start",
+  "note": "ldprg1: call target of the claimed m85 scenario.cpp callers under the RTTI class name LoadProgressMgr (replaces the LoadProgressManager key)"
+ },
+ "?Get_Row_Width@LoadProgressMgr@@QAEHXZ": {
+  "address": "0x533dc0",
+  "evidence": "function_start",
+  "note": "ldprg1: call target of the claimed m85 scenario.cpp callers under the RTTI class name LoadProgressMgr (replaces the LoadProgressManager key)"
+ },
+ "?Release@LoadProgressMgr@@QAEXXZ": {
+  "address": "0x535000",
+  "evidence": "function_start",
+  "note": "ldprg1: call target of the claimed m85 scenario.cpp callers under the RTTI class name LoadProgressMgr (replaces the LoadProgressManager key)"
+ },
+ "?Instance@LoadProgressMgr@@2PAV1@A": {
+  "address": "0xa563f4",
+  "evidence": "data",
+  "note": "ldprg1: LoadProgressMgr::Instance, defined once in src/ra2/LdPrgMgr.cpp (was the global LoadProgress)"
+ },
+ "?UKShapeName@@3PBDB": {
+  "address": "0x7c9fc8",
+  "evidence": "data",
+  "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
+ },
+ "?CubaShapeName@@3PBDB": {
+  "address": "0x7c9fcc",
+  "evidence": "data",
+  "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
+ },
+ "?FranceShapeName@@3PBDB": {
+  "address": "0x7c9fd0",
+  "evidence": "data",
+  "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
+ },
+ "?GermanyShapeName@@3PBDB": {
+  "address": "0x7c9fd4",
+  "evidence": "data",
+  "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
+ },
+ "?IraqShapeName@@3PBDB": {
+  "address": "0x7c9fd8",
+  "evidence": "data",
+  "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
+ },
+ "?KoreaShapeName@@3PBDB": {
+  "address": "0x7c9fdc",
+  "evidence": "data",
+  "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
+ },
+ "?LibyaShapeName@@3PBDB": {
+  "address": "0x7c9fe0",
+  "evidence": "data",
+  "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
+ },
+ "?RussiaShapeName@@3PBDB": {
+  "address": "0x7c9fe4",
+  "evidence": "data",
+  "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
+ },
+ "?USShapeName@@3PBDB": {
+  "address": "0x7c9fe8",
+  "evidence": "data",
+  "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
+ },
+ "?Suffix640@@3PBDB": {
+  "address": "0x7c9fec",
+  "evidence": "data",
+  "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
+ },
+ "?Suffix800@@3PBDB": {
+  "address": "0x7c9ff0",
+  "evidence": "data",
+  "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
  }
 }

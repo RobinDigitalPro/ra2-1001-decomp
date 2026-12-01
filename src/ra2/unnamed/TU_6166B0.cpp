@@ -219,17 +219,17 @@ void ProgressScreenClass::Shape_Size(int & width, int & height)
     height = rect.Height + 6;
 }
 
-void ProgressScreenClass::Flag_Size(int & width, int & height)
-{
-    Surface * flag = Country_Flag(0);
-    if (flag == 0) {
-        width = 0;
-        height = 0;
-        return;
-    }
-    width = flag->Get_Width();
-    height = flag->Get_Height();
-}
+// level-2 1.001: REMOVED (ldprg1) ProgressScreenClass::Flag_Size: its claim 0x216d70 moved to the byte-identical m85 body (src/m85/src/progress.cpp, (int *, int *)), which the claimed m85 Box_Size, Flag_Offset and Draw_Flag inline and the claimed Draw_Player calls
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED ProgressScreenClass::Has_X64 - no 1.001 counterpart (every 1.001 function of this range is claimed); no caller
 

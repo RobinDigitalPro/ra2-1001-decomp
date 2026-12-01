@@ -94,9 +94,9 @@ GenericList::~GenericList() { while (FirstNode.Next()->Is_Valid()) { FirstNode.N
 // level-2 1.001 (tools2, 2026-12-01): Online_Session_State is no longer defined here. finallink.py --labels (link_labels.json) defines ?Online_Session_State@@3HA as a link-step public label at Session + 0x0C (= Session.TournamentState, retail 0xa255d4), so the claimed wonline / wolstart / ownrdraw users, the near-equal stats.cpp and the mapgen / netshare readers all reach the one retail field (AGENTS rule 22 link step; no code bytes change).
 char GameHostName[64]; // no proven 1.001 owner (1.006 0xb2a808); read only by the near-equal Send_Statistics_Packet, written by nothing in the tree (always empty). Size provisional.
 char g_WDTServerHost[128]; // no proven 1.001 owner (1.006 0xb2ab00); read only by the near-equal Send_Statistics_Packet, written by nothing in the tree (always empty). Size provisional.
-struct NodeNameType;
-template <class T> class DynamicVectorClass { public: unsigned char Storage[0x18]; }; // storage-only stub (zero-initialised .bss): sizeof DynamicVectorClass
-DynamicVectorClass<NodeNameType *> MPPlayers; // retail owner: Session.Players (Session + 0x27e0 = 0xa27da8). Used only by the unclaimed LoadProgressMgr::Draw_It (LdPrgMgr.cpp, no caller in the tree); separate (empty, no vtable) until Draw_It is matched (W39: one unit).
+// level-2 1.001: REMOVED (ldprg1) the MPPlayers storage stub: its only user, the unclaimed LoadProgressMgr::Draw_It (LdPrgMgr.cpp), was the twin of the claimed m85 LoadProgressMgr::Draw, which reads Session.Players (Session + 0x27e0 = 0xa27da8) directly
+
+
 
 // level-2 1.001 (link10): link-closure bodies of the 1.006-only NAT block (wonline Connect_Player_Pairs -> session
 // SessionPortAllocator::Allocate_Player_Ports). Nothing in the tree calls Connect_Player_Pairs (closure: no referencer), so none of

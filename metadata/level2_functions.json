@@ -43830,8 +43830,8 @@
  {
   "rva": "0x133b70",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Load_Progress_Init@@YIPAVLoadProgressMgr@@XZ",
-  "name": "Load_Progress_Init (creates the LoadProgress singleton; ctor inlined)"
+  "symbol": "?Create@LoadProgressMgr@@SIPAV1@XZ",
+  "name": "LoadProgressMgr::Create (creates the LoadProgressMgr::Instance singleton; ctor inlined)"
  },
  {
   "rva": "0x133bd0",
@@ -43848,56 +43848,56 @@
  {
   "rva": "0x133c40",
   "tu": "src/m85/src/ldprgmgr.cpp",
-  "symbol": "?Compute_Rects@LoadProgressManager@@QAEXXZ",
-  "name": "?Compute_Rects@LoadProgressManager@@QAEXXZ"
+  "symbol": "?Compute_Rects@LoadProgressMgr@@QAEXXZ",
+  "name": "?Compute_Rects@LoadProgressMgr@@QAEXXZ"
  },
  {
   "rva": "0x133d10",
   "tu": "src/m85/src/ldprgmgr.cpp",
-  "symbol": "?Text_Origin@LoadProgressManager@@QAE?AVPoint2D@@XZ",
-  "name": "?Text_Origin@LoadProgressManager@@QAE?AVPoint2D@@XZ"
+  "symbol": "?Text_Origin@LoadProgressMgr@@QAE?AVPoint2D@@XZ",
+  "name": "?Text_Origin@LoadProgressMgr@@QAE?AVPoint2D@@XZ"
  },
  {
   "rva": "0x133dc0",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Load_Progress_Bar_Width@@YIHXZ",
-  "name": "Load_Progress_Bar_Width"
+  "symbol": "?Get_Row_Width@LoadProgressMgr@@QAEHXZ",
+  "name": "LoadProgressMgr::Get_Row_Width"
  },
  {
   "rva": "0x133df0",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Init@LoadProgressMgr@@QAEXXZ",
-  "name": "LoadProgressMgr::Init (opens LOAD.MIX)"
+  "symbol": "?Load_Mixes@LoadProgressMgr@@QAEXXZ",
+  "name": "LoadProgressMgr::Load_Mixes (opens LOAD.MIX)"
  },
  {
   "rva": "0x133e50",
   "tu": "src/m85/src/ldprgmgr.cpp",
-  "symbol": "?Draw@LoadProgressManager@@QAEXXZ",
+  "symbol": "?Draw@LoadProgressMgr@@QAEXXZ",
   "name": "LoadProgressManager::Draw"
  },
  {
   "rva": "0x134d60",
-  "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Brief_Rect@@YI?AV?$TRect@H@@XZ",
-  "name": "Brief_Rect"
+  "tu": "src/m85/src/ldprgmgr.cpp",
+  "symbol": "?Get_Briefing_Area@@YI?AV?$TRect@H@@XZ",
+  "name": "Get_Briefing_Area"
  },
  {
   "rva": "0x134de0",
-  "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Loading_Rect@@YI?AV?$TRect@H@@XZ",
-  "name": "Loading_Rect"
+  "tu": "src/m85/src/ldprgmgr.cpp",
+  "symbol": "?Get_Loading_Text_Area@@YI?AV?$TRect@H@@XZ",
+  "name": "Get_Loading_Text_Area"
  },
  {
   "rva": "0x134e50",
-  "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Draw_Text_Box@@YIXPBGPAVSurface@@HHHH_N@Z",
-  "name": "Draw_Text_Box"
+  "tu": "src/m85/src/ldprgmgr.cpp",
+  "symbol": "?Shade_Text_Area@@YIXPBGPAVSurface@@VPoint2D@@HH_N@Z",
+  "name": "Shade_Text_Area"
  },
  {
   "rva": "0x134f10",
-  "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Draw_Text@@YIXPBGPAVSurface@@ABV?$TRect@H@@GH@Z",
-  "name": "Draw_Text"
+  "tu": "src/m85/src/ldprgmgr.cpp",
+  "symbol": "?Draw_Area_Text@@YIXPBGPAVSurface@@ABV?$TRect@H@@GH@Z",
+  "name": "Draw_Area_Text"
  },
  {
   "rva": "0x134fe0",
@@ -43908,8 +43908,8 @@
  {
   "rva": "0x135000",
   "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Free@LoadProgressMgr@@QAEXXZ",
-  "name": "LoadProgressMgr::Free"
+  "symbol": "?Release@LoadProgressMgr@@QAEXXZ",
+  "name": "LoadProgressMgr::Release"
  },
  {
   "rva": "0x135080",
@@ -43919,9 +43919,9 @@
  },
  {
   "rva": "0x1350b0",
-  "tu": "src/ra2/LdPrgMgr.cpp",
-  "symbol": "?Pixel_To_RGB@@YI?AVRGBClass@@G@Z",
-  "name": "Pixel_To_RGB (inline; out-of-line COMDAT emitted by this TU)"
+  "tu": "src/m85/src/ldprgmgr.cpp",
+  "symbol": "?Deconstruct_Hicolor_Pixel@DSurface@@SI?AVRGBClass@@G@Z",
+  "name": "DSurface::Deconstruct_Hicolor_Pixel (inline; out-of-line COMDAT emitted by m85 ldprgmgr.cpp)"
  },
  {
   "rva": "0x135110",
@@ -66839,8 +66839,8 @@
  },
  {
   "rva": "0x216d70",
-  "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "?Flag_Size@ProgressScreenClass@@QAEXAAH0@Z",
+  "tu": "src/m85/src/progress.cpp",
+  "symbol": "?Flag_Size@ProgressScreenClass@@QAEXPAH0@Z",
   "name": "ProgressScreenClass::Flag_Size"
  },
  {

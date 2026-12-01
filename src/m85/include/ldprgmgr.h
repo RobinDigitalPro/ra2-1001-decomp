@@ -25,14 +25,14 @@ class BSurface;
 **	its own, and gives that surface back whenever the progress bar asks for a redraw
 **	(message 0x11AE of the INoticeSink the progress screen is told of).
 */
-class LoadProgressManager : public INoticeSink
+class LoadProgressMgr : public INoticeSink // level-2 1.001: the RTTI name (.?AVLoadProgressMgr@@, vtable 0x79047c); YR calls it LoadProgressManager
 {
 	public:
-		LoadProgressManager(void); // RA2: 0x5359A0
+		LoadProgressMgr(void); // RA2: 0x5359A0
 
 		virtual bool Unknown_Virtual_0(int message, int data) override; // RA2: 0x536EA0, the INoticeSink virtual; 0x11AE copies the picture to the surface
 
-		static LoadProgressManager * Create(void); // RA2: 0x535910, makes the one object on first use
+		static LoadProgressMgr * Create(void); // RA2: 0x535910, makes the one object on first use
 		static void Destroy(void); // RA2: 0x535970
 
 		void Compute_Rects(void); // RA2: 0x5359E0, YR's name
@@ -43,7 +43,7 @@ class LoadProgressManager : public INoticeSink
 		void Copy_Surface(Surface * target); // RA2: 0x536E00
 		void Release(void); // RA2: 0x536E20, frees the shapes, the palettes, LOAD.MIX and the surface
 
-		static LoadProgressManager * Instance; // RA2: 0xA6E7C4
+		static LoadProgressMgr * Instance; // RA2: 0xA6E7C4
 
 		MixFileClass * LoadMix; // RA2: +0x04, LOAD.MIX
 		Rect TitleBarRect; // RA2: +0x08, a campaign's bar above the picture

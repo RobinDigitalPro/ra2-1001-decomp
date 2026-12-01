@@ -853,4 +853,27 @@ No STEERING, COUNT ANCHOR, kind-2 or kind-3 construct was added. The form notes 
   - In TU_5A7F90 (MultiplayerSiege), `Cell result;` is declared with the function's other locals. This declaration position matches retail's frame; the in-loop position does not.
 - **CCToolTip::ToolTip_Text (m85 cctooltip.cpp).** It casts the now-wide `Map.Help_Text(id)` to `char const *`, because the ToolTip hierarchy still uses char. Rework: make ToolTip_Text `wchar_t const *` (high2 PROPOSALS 4).
 - **BLIT_INSTANCES.cpp `inline` assembly specializations.** BlitTransXlat<unsigned short> and BlitTransLucent50<unsigned short> are `inline` as in Westwood's TibSun blitblit.h. This is original form, not steering: an inline definition is a pick-any COMDAT next to the m85 instances.
+# ldprg1 REMATCH / DEFERRED updates
+
+## Close in REMATCH.md
+- Line ~690, link-step table row **MPPlayers** (storage stub, user: unclaimed LoadProgressMgr::Draw_It): CLOSED by ldprg1.
+  Draw_It was the unclaimed twin of the claimed m85 Draw 0x133e50 and is removed; the LinkExtras.cpp stub and its three
+  symbol keys are removed; the claimed Draw reads Session.Players directly.
+- Line ~788, **0x533b70 / 0x534f10 / 0x5350b0 (ldprgmgr): waits for the LdPrgMgr.cpp unit**: CLOSED by ldprg1. Create is the ra2
+  claimed body under the decoration scenario.cpp calls (class LoadProgressMgr, the RTTI name). The claims of Draw_Area_Text 0x134f10
+  and the Deconstruct_Hicolor_Pixel COMDAT 0x1350b0 moved to the m85 bodies that the claimed Draw executes (and partly inlines).
+  The same applies to the low rows 0x134d60 / 0x134de0 / 0x134e50; 0x133dc0 / 0x133df0 / 0x135000 are ra2 renames. Codetwin high 4 -> 1.
+- "Deferred low rows", **ProgressScreen Flag_Size 0x216d70**: CLOSED by ldprg1 without a physical merge. The claim moved to the
+  byte-identical m85 progress.cpp body (`(int *, int *)`), which the claimed callers inline or call; the ra2 TU_6166B0 copy had
+  no caller and is removed.
+
+## Close in DEFERRED_TO_END.md
+- Line ~276, **LoadProgressMgr::Draw_It (unclaimed): Point2D base-class order**: Draw_It no longer exists (removed as a twin). POINT.H's
+  standalone Point2D form stays as is; its comment names a removed reason (PROPOSALS 3).
+
+## New entries
+- None. No STEERING line, COUNT ANCHOR, kind-2 or kind-3 construct was added.
+- Labels added in source (all `// level-2 1.001: ...`): INLINE COPY (ldprg1) on five m85 ldprgmgr.cpp bodies (Create,
+  Get_Row_Width, Load_Mixes, Release, Unknown_Virtual_0: no emitted symbol; the ra2 definitions are the claims). Remove these copies
+  when the module is merged into one TU (rework phase, next to the other INLINE COPY entries).
 
