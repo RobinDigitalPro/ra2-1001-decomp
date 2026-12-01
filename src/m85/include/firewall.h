@@ -15,7 +15,7 @@ class FirewallHelperClass
 {
 	public:
 #ifndef RA2_FIREWALL_NO_CTOR // level-2 1.001: firewall.cpp (the definer of FirewallHelper) sets it: 1.001 has no constructor, so no initializer
-		FirewallHelperClass(void); // level-2 1.001: COUNT ANCHOR declaration without a definition (end phase, init1 2026-12-01): its removal moves wonline OnChannelJoin 0x34cb20 / OnGameStart 0x34e810 (gate g1)
+		FirewallHelperClass(void); // level-2 1.001: COUNT ANCHOR declaration without a definition (end phase, init1 2026-12-01): its removal moves wonline OnChannelJoin 0x34cb20 / OnGameStart 0x34e810 (gate g1). Traced (endB 2026-12-02, W54): the member declaration takes 1 C1 symbol sequence number (FE +0x28) at this place; without it the named locals of OnChannelJoin are -1 (fetrace/numdelta: cls4 -1 x108), C2 renumbers the named webs (OnChannelJoin 4 bytes differ from +0xd4d, OnGameStart 4 bytes from +0x82)
 #endif
 		void Clear(void); // RA2: 0x005B9E70, forgets the detection result
 		void Save_Detected(void); // RA2: 0x005B9E80, detects when nothing was detected yet and saves a reliable result

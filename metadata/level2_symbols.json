@@ -5161,12 +5161,6 @@
   "note": "",
   "source": "Beacon.claims.json"
  },
- "?TextPrinter@@3PAVTextPrinterClass@@A": {
-  "address": "0x836d18",
-  "evidence": "data",
-  "note": "object pointer, class unknown (provisional)",
-  "source": "Beacon.claims.json"
- },
  "?Load_Alloc_Data@@YIPAXAAVFileClass@@@Z": {
   "address": "0x495010",
   "evidence": "function_start",
@@ -5183,12 +5177,6 @@
   "address": "0x4312f0",
   "evidence": "function_start",
   "note": "sets word +0x24, returns old; provisional",
-  "source": "Beacon.claims.json"
- },
- "?Print@TextPrinterClass@@QAEHPAVBitFont@@PAVSurface@@PBGHHHHHHH@Z": {
-  "address": "0x432350",
-  "evidence": "function_start",
-  "note": "thiscall, ret 0x28; provisional",
   "source": "Beacon.claims.json"
  },
  "?Unselect_All@@YIXXZ": {

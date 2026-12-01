@@ -261,12 +261,12 @@ public:
     unsigned short Set_Color(unsigned short color);   // 0x4312f0 (+0x24)
 };
 extern BitFont * TextFont;                      // 0x836d30
-class TextPrinterClass {
+class BitText {   // level-2 1.001: endB 2026-12-02 (names5 form): m85 bittext.h (the claim Draw_Text 0x432350 in m85 bittext.cpp; was TextPrinterClass::Print / TextPrinter)
 public:
-    int Print(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int width,
-        int height, int arg8, int arg9, int arg10);   // 0x432350 (provisional)
+    bool Draw_Text(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int width,
+        int height, int arg8, int arg9, int arg10);   // 0x432350
+    static BitText * Instance;                  // 0x836d18
 };
-extern TextPrinterClass * TextPrinter;          // 0x836d18 (provisional)
 
 class BeaconClass {
 public:
@@ -376,7 +376,7 @@ void BeaconClass::Draw(Surface * surface, RectangleStruct window)
             rect.bottom = window.Y + window.Height - 1;
             font->Set_Bounds((LTRBStruct *)&rect);
             font->Set_Color(color);
-            TextPrinter->Print(font, surface, text, box.X + 4, box.Y + 4, 200, box.Height, 0, 0, 0);
+            BitText::Instance->Draw_Text(font, surface, text, box.X + 4, box.Y + 4, 200, box.Height, 0, 0, 0);
         }
     }
 }

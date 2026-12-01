@@ -375,7 +375,7 @@ extern int RedLeft; // RA2: as above
 extern int RedRight; // RA2: as above
 extern int const LoadScreenHeights[]; // RA2: {480, 600, 768} at 0x007ADD74
 extern int Counter; // RA2: as above
-extern bool Session_Busy; // level-2 1.001: COUNT ANCHOR (end phase, link8): no use left (Session_Busy is Session.NetOpen, Session+0x2374); removing the declaration changes Control_Proc 0x1e6550. // RA2: as above
+extern bool Session_Busy; // level-2 1.001: COUNT ANCHOR (end phase, link8): no use left (Session_Busy is Session.NetOpen, Session+0x2374); removing the declaration changes Control_Proc 0x1e6550. Traced (endB 2026-12-02, W54): 1 C1 symbol sequence number (FE +0x28); without it every named local of Control_Proc is -1 (fetrace/numdelta: cls4 -1 x187), C2 renumbers the named webs (3,396 bytes differ). // RA2: as above
 extern int IMEComposing; // RA2: as above
 extern int IMECompositionCursorPos; // RA2: as above
 extern unsigned short IMECompositionString[256]; // RA2: as above

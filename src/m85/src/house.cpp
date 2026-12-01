@@ -211,7 +211,7 @@
 #include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses); MERGED (merge2): at the module start, as the retail block
 
 extern HouseClass * ObserverHouse; // RA2: 0x00A72D28, the house of the observer (the player with team -1), as stats.cpp declares it
-extern int MuteSWLaunches; // level-2 1.001: COUNT ANCHOR (end phase, link8): no use left (MuteSWLaunches is Session.MultiplayerObserver, Session+0x2B0); removing the declaration changes AI_Build_Defense 0xf0690 (W46). // RA2: 0x00A3D548, nonzero while the launch announcements are muted (as super.cpp declares it)
+extern int MuteSWLaunches; // level-2 1.001: COUNT ANCHOR (end phase, link8): no use left (MuteSWLaunches is Session.MultiplayerObserver, Session+0x2B0); removing the declaration changes AI_Build_Defense 0xf0690 (W46). Traced (endB 2026-12-02, W54): the declaration takes 1 C1 symbol sequence number (FE +0x28); without it every named local of AI_Build_Defense is -1 (fetrace/numdelta: cls4 -1 x145), so C2 renumbers its named webs and 4 bytes at +0x333 change. // RA2: 0x00A3D548, nonzero while the launch announcements are muted (as super.cpp declares it)
 int __fastcall Sidebar_Which_Tab_By_Category(RTTIType, int, bool); // RA2: 0x681940, the sidebar tab of a kind and build category (defined in sidebar.cpp)
 
 ThreatType __fastcall Quarry_To_Threat(int quarry); // RA2: 0x6220E0, a script quarry as a threat type

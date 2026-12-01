@@ -1102,4 +1102,47 @@ the m85 / ra2 module split is merged):
   Clear 0x130c50. ORDER_PLACED Stop_Execution 0x130380 keeps its evidence label (metadata/level2_order_placed.json tu updated).
 - Header constants without retail claims of their own changed name with the module: TU_5301B0 `DEG_TO_RAD` / `FRAMES` are now
   geometry.h `ONE_RAD` / `ISO_TILE_SIZE` (same values; the whole-object gate maps them and finds no other difference).
+# endB REMATCH additions (2026-12-02): end-phase count items
+
+Trace method (GUIDE W54): `scripts/fetrace.py` (read-only hardware-breakpoint observer of C2, FEDUMP=1) on the victim function, BASE
+vs the removal variant, then `scripts/numdelta.py` = histogram of the FE record dword +0x28 deltas (TU-wide C1 symbol sequence
+number) per symbol class. Evidence: result/trace/ (fed_*.txt, fe_number_deltas.txt, variants.json, gate_G1_*.json).
+
+## Resolved (natural form, no anchor)
+- **super.cpp MuteSWLaunches** (link8/link10 item): `#include "session.h"` (alphabetical, after rules.h) and the five reads are
+  `Session.MultiplayerObserver`; the link10 LINK ACCESSOR macro `(*(int *)((char *)&Session + 0x2B0))` and its comment are gone.
+  The include is no longer count-type for code: all 15 super.cpp claims keep their bytes. It renumbers super.cpp's `_$E` / `_$S`
+  by +14 (`_$E140/143/146 -> _$E154/157/160`, `_$S141/144/147 -> _$S155/158/161`): claim 0x291c40 is renamed `_$E146 -> _$E160`.
+  Whole-object gate under that rename map: changed 0, onlyA 0, onlyB 1 = `??_EWstring@@QAEPAXI@Z` (a pick-any vector deleting
+  destructor that sidebar / house / session objects already emit). Remove the REMATCH / link10 LINK ACCESSOR entry.
+- **Beacon.CPP BitText::Print / Instance** (names5 / names6 item): the stub `TextPrinterClass::Print` / `extern TextPrinterClass *
+  TextPrinter` is now `class BitText { bool Draw_Text(...); static BitText * Instance; }` (names5 spec beacon_print). Not count-type
+  for code: the static member renumbers Beacon's `_$E` / `_$S` by +1 only. Claims 0x2d960 `_$E43 -> _$E44`, 0x2d990
+  `_$E41 -> _$E42`. Whole-object gate under the rename map (incl. Print -> Draw_Text, TextPrinter -> BitText::Instance): changed 0,
+  onlyA 0, onlyB 0. Symbol keys `?Print@TextPrinterClass@@...` (0x432350) and `?TextPrinter@@3PAVTextPrinterClass@@A` (0x836d18)
+  are unreferenced (removal proposed); the two link_aliases.json entries for them are unreferenced (pruned copy in result/).
+- **Command_Beacon / Command_Cheer** (twins3 item): already resolved by port3 (tab.h declares `Place_Beacon_Command` /
+  `All_To_Cheer_Command`, the m85 twin bodies are gone); the `??_R3TechnoClass@@8` attribute bit is patched by the standard
+  `--r3fix` link step (W53, non-game RTTI data, rule 22). No anchor needed; remove the item from the final-exe list.
+
+## Existing COUNT ANCHORs: trace added (labels updated in the source)
+| anchor | victim | FE +0x28 delta without the anchor | byte effect |
+|---|---|---|---|
+| house.cpp `extern int MuteSWLaunches;` | AI_Build_Defense 0xf0690 | -1 for every named local (cls4 -1 x145, cls5 -1 x3) | 4 bytes at +0x333 |
+| ownrdraw.cpp `extern bool Session_Busy;` (outside List_Proc) | Control_Proc 0x1e6550 | -1 (cls4 -1 x187, cls5/cls8 -1) | 3,396 bytes (named webs renumbered) |
+| firewall.h `FirewallHelperClass(void);` (init1) | wonline OnChannelJoin 0x34cb20 / OnGameStart 0x34e810 | -1 (cls4 -1 x108 in OnChannelJoin) | 4 bytes from +0xd4d / 4 bytes from +0x82 |
+Deciding stage in all three: one C1 symbol sequence number (W54). Each declaration takes exactly one number; a same-place
+declaration is the only form that restores a uniform -1 over all locals. They stay, labelled COUNT ANCHOR (end phase), now traced.
+
+## Left (with the measurement)
+- **GetItem fold 0x4f6220** (ScoutStruct copy constructor): trace1's trace stands (+2 C1 numbers, 5 victims in 4 TUs).
+  Compensation trial G_swap (the copy constructor in place of `operator!=`, net 0 numbers) does not compile:
+  `VectorClass<ScoutStruct>::operator==` uses `ScoutStruct::operator!=` (vector.h 281). End phase.
+- **CCINIClass getters x5 (coopcamp)**: both placements of the five const declarations in the INIClass stub change the claimed
+  CoopCampaignListClass ctor 0x902f0 (same size; 1,448 bytes differ = the register web, names6): C_n6 (after Put_String) and
+  C_end (a second `public:` after INIClass's data members). Not traced with fetrace in this time box. End phase.
+- **sidebar second zero rectangle** (`RA2_GEO_DROP (GEO_ZERO)` + rect.h first) and **mapgen `_$E7`** (`RA2_GEO_DROP
+  (GEO_LEVEL_LEPTON_H)`): both compile, but level2_check crashes before a verdict (verify(): `read()` returns None for an `_$E`
+  helper whose number moved; the claim renames must be applied first). Not evaluated. End phase.
+- **Set_Notice**, **super 3 / beacon 1 / progress 1 extra initialisers**: not attempted (time box).
 

@@ -67,6 +67,7 @@
 #include "language\language.h"
 #include "mouse.h"
 #include "rules.h"
+#include "session.h"
 #include "sun.h"
 #include "suprtype.h"
 #include "swizzle.h"
@@ -91,10 +92,9 @@
 // RA2: SuperClass in RA2's form, which shares none of YR's and few of TibSun's parts
 
 void __fastcall Queue_Speech(char const * name, int priority, int expire); // RA2: 0x00715B40, an EVA line by name
-// level-2 1.001 (link10): MuteSWLaunches is Session.MultiplayerObserver (Session + 0x2B0), read through the macro below. // RA2: 0x00A3D548
 void __fastcall Speech_Cancel(int voice); // RA2: 0x00715E80, drops the lines of a voice still waiting
 AnimClass * __fastcall Create_Attached_Anim(HouseClass * house, AbstractClass * target, BulletClass * bullet, char const * anim); // RA2: 0x00438B80, the executable takes the bullet before the name (it loads the name from the second stack slot); makes the named animation at the target for the house and attaches the bullet to it
-#define MuteSWLaunches (*(int *)((char *)&Session + 0x2B0)) // level-2 1.001: LINK ACCESSOR (link10): Session.MultiplayerObserver (Session + 0x2B0, link8 offsetof probe of m85 session.h); super.cpp cannot include session.h (count-type, link8). Replace by Session.MultiplayerObserver when it can.
+
 Cell const CellAndNeighbors[9] = { // RA2: 0x00ABD7A0, built by the initializer at 0x0069C5A0: the cell itself, then its eight neighbours clockwise from east
 	Cell(0, 0), // RA2: as above
 	Cell(1, 0), // RA2: as above
@@ -568,7 +568,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 				object = object->Next; // RA2: as above
 			}
 		}
-		if (!MuteSWLaunches) { // RA2: as above
+		if (!Session.MultiplayerObserver) { // RA2: as above
 			Queue_Speech("EVA_ChronosphereActivated", -1, -1); // RA2: as above
 		}
 		if (player) {
@@ -582,7 +582,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 	case SUPER_LIGHTNING_STORM: // RA2: as above
 		if (IsReady) {
 			IonStormClass::Ion_Storm_Begin(Rule->LightningStormDuration, Rule->LightningDeferment, cell, House); // RA2: as above
-			if (!MuteSWLaunches) { // RA2: as above
+			if (!Session.MultiplayerObserver) { // RA2: as above
 				Queue_Speech("EVA_LightningStormCreated", -1, -1); // RA2: as above
 			}
 			if (player) {
@@ -597,7 +597,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 		if (IsReady) {
 			Coord coord = Map[cell].Center_Coord(); // RA2: as above
 			new AnimClass(Rule->IronCurtainInvokeAnim, coord + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0); // RA2: as above
-			if (!MuteSWLaunches) { // RA2: as above
+			if (!Session.MultiplayerObserver) { // RA2: as above
 				Queue_Speech("EVA_IronCurtainActivated", -1, -1); // RA2: as above
 			}
 			// level-2 1.001: no radar event for the iron curtain
@@ -719,7 +719,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 					planarVelocity = TVelocity2D<double>(fastmath::cos(1.5707483884323126) * fastmath::cos(1.5707483884323126) * -100.0, y);
 					velocity.Z = fastmath::sin(1.5707483884323126) * -100.0;
 					bullet->Unlimbo(launch, velocity); // RA2: as above
-					if (!MuteSWLaunches) { // RA2: as above
+					if (!Session.MultiplayerObserver) { // RA2: as above
 						Queue_Speech("EVA_NuclearMissileLaunched", -1, -1); // RA2: as above
 					}
 					VocClass::PlayIndexAtPos(Rule->DigSound, sound, 0); // RA2: as above
@@ -744,7 +744,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 						House->NukeDest = cell;
 						site->LastSuperWeaponIndex = Class->Type; // RA2: as above
 						VocClass::PlayIndexAtPos(Rule->DigSound, sound, 0); // RA2: as above
-						if (!MuteSWLaunches) { // RA2: as above
+						if (!Session.MultiplayerObserver) { // RA2: as above
 							Queue_Speech("EVA_NuclearMissileLaunched", -1, -1); // RA2: as above
 						}
 					}
