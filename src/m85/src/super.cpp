@@ -490,7 +490,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 			}
 			Create_Chrono_Anim(coord + Coord(0, 0, 5)); // RA2: as above
 			if (player) {
-				CurrentSuperWeaponType = SUPER_CHRONO_WARP; // RA2: as above
+				Map.IsTargettingMode = SUPER_CHRONO_WARP; // RA2: as above
 				return; // RA2: as above
 			}
 			if (Animation != 0) { // RA2: as above
@@ -568,7 +568,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 			Queue_Speech("EVA_ChronosphereActivated", -1, -1); // RA2: as above
 		}
 		if (player) {
-			CurrentSuperWeaponType = SUPER_NONE; // RA2: as above
+			Map.IsTargettingMode = SUPER_NONE; // RA2: as above
 			Speech_Cancel(Vox_From_Name("EVA_ChronosphereReady")); // RA2: as above
 			return; // RA2: as above
 		}
@@ -582,7 +582,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 				Queue_Speech("EVA_LightningStormCreated", -1, -1); // RA2: as above
 			}
 			if (player) {
-				CurrentSuperWeaponType = SUPER_NONE; // RA2: as above
+				Map.IsTargettingMode = SUPER_NONE; // RA2: as above
 				Speech_Cancel(Vox_From_Name("EVA_LightningStormReady")); // RA2: as above
 				return; // RA2: as above
 			}
@@ -604,7 +604,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 				}
 			}
 			if (player) {
-				CurrentSuperWeaponType = SUPER_NONE; // RA2: as above
+				Map.IsTargettingMode = SUPER_NONE; // RA2: as above
 				Speech_Cancel(Vox_From_Name("EVA_IronCurtainReady")); // RA2: as above
 				return; // RA2: as above
 			}
@@ -646,7 +646,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 				}
 			}
 			if (player) {
-				CurrentSuperWeaponType = SUPER_NONE; // RA2: as above
+				Map.IsTargettingMode = SUPER_NONE; // RA2: as above
 				Speech_Cancel(Vox_From_Name("EVA_ReinforcementsReady")); // RA2: as above
 				return; // RA2: as above
 			}
@@ -678,7 +678,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 				}
 			}
 			if (player) {
-				CurrentSuperWeaponType = SUPER_NONE; // RA2: as above
+				Map.IsTargettingMode = SUPER_NONE; // RA2: as above
 				Speech_Cancel(Vox_From_Name("EVA_ReinforcementsReady")); // RA2: as above
 			}
 		}
@@ -721,7 +721,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 					VocClass::PlayIndexAtPos(Rule->DigSound, sound, 0); // RA2: as above
 				}
 				if (player) {
-					CurrentSuperWeaponType = SUPER_NONE; // RA2: as above
+					Map.IsTargettingMode = SUPER_NONE; // RA2: as above
 					Speech_Cancel(Vox_From_Name("EVA_NuclearMissileReady")); // RA2: as above
 				}
 				House->IsRecalcNeeded = true;
@@ -748,7 +748,7 @@ void SuperClass::Place(Cell const &cell, bool player)
 				}
 			}
 			if (player) {
-				CurrentSuperWeaponType = SUPER_NONE; // RA2: as above
+				Map.IsTargettingMode = SUPER_NONE; // RA2: as above
 				Speech_Cancel(Vox_From_Name("EVA_NuclearMissileReady")); // RA2: as above
 			}
 			House->IsRecalcNeeded = true;

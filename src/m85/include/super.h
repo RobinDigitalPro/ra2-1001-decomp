@@ -152,5 +152,5 @@ class SuperClass : public AbstractClass
 		int Unused_64; // RA2: +0x64; no code reads it, but the executable allocates 0x68 bytes per super weapon (replaces TibSun's ANIMATION_STAGES enum, which nothing used)
 };
 
-extern SuperWeaponType CurrentSuperWeaponType; // RA2: 0x00833694; the type waiting for a target (SUPER_CHRONO_WARP, while the destination is chosen), else -1
+extern SuperWeaponType CurrentSuperWeaponType; // level-2 1.001: COUNT ANCHOR (end phase): no definition and no user; the retail state is Map.IsTargettingMode (Map+0x11B4, 1.006 0x00833694), which super.cpp now writes. Removing this declaration renumbers house.cpp AI_Build_Defense and sidebar.cpp Reposition_Sidebar (fieldtwin1 gate s1)
 extern DynamicVectorClass<SuperClass *> SuperShowTimers; // RA2: 0x00A35DB8; the super weapons whose timer shows (ShowTimer) while the house has them

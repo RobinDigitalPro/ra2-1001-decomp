@@ -3548,7 +3548,7 @@ int Coop_Camp_Unique_ID(void) // RA2: not in TibSun, at 0x652520
 int RulesClass::Get_Rule_Unique_ID(void)
 {
 	int id = RuleINI->Get_Unique_ID();
-	int count = MultiplayerGameMode::GetModeCount(); // RA2: RA2's form
+	int count = MultiplayerGameMode::Game_Mode_Count(); // RA2: RA2's form
 	for (int index = 1; index <= count; index++) { // RA2: as above
 		MultiplayerGameMode *session = MultiplayerGameMode::Get(index); // RA2: as above
 		if (session != 0) { // RA2: as above

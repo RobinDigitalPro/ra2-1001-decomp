@@ -56838,8 +56838,8 @@
  {
   "rva": "0x1b39d0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Default_Game_Mode@MultiplayerGameMode@@SIPAV1@XZ",
-  "name": "MultiplayerGameMode::Default_Game_Mode"
+  "symbol": "?Default_Game_Mode@@YIPAVMultiplayerGameMode@@XZ",
+  "name": "Default_Game_Mode"
  },
  {
   "rva": "0x1b3a90",
@@ -56862,8 +56862,8 @@
  {
   "rva": "0x1b3cf0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Fill_Game_Mode_List@MultiplayerGameMode@@SIXPAUHWND__@@H@Z",
-  "name": "MultiplayerGameMode::Fill_Game_Mode_List"
+  "symbol": "?Fill_Game_Mode_List@@YIXPAUHWND__@@H@Z",
+  "name": "Fill_Game_Mode_List"
  },
  {
   "rva": "0x1b3e40",
@@ -57677,15 +57677,15 @@
  },
  {
   "rva": "0x1b76d0",
-  "tu": "src/ra2/netdlg2.cpp",
+  "tu": "src/m85/src/netdlg2.cpp",
   "symbol": "?Net2ServiceGameList@@YIXXZ",
-  "name": "Check_Timeouts"
+  "name": "Net2ServiceGameList"
  },
  {
   "rva": "0x1b7960",
-  "tu": "src/ra2/netdlg2.cpp",
+  "tu": "src/m85/src/netdlg2.cpp",
   "symbol": "?Net2DisplayGameList@@YIXXZ",
-  "name": "Update_Game_List"
+  "name": "Net2DisplayGameList"
  },
  {
   "rva": "0x1b7b10",
@@ -57731,7 +57731,7 @@
  },
  {
   "rva": "0x1b9a30",
-  "tu": "src/ra2/netdlg2.cpp",
+  "tu": "src/m85/src/netdlg2.cpp",
   "symbol": "?MPlayer_Game_List_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
   "name": "MPlayer_Game_List_Dialog_Proc"
  },
@@ -57761,26 +57761,26 @@
  },
  {
   "rva": "0x1bae80",
-  "tu": "src/ra2/netdlg2.cpp",
+  "tu": "src/m85/src/netdlg2.cpp",
   "symbol": "?Send_Join_Queries@@YIXHHHH@Z",
   "name": "Send_Join_Queries"
  },
  {
   "rva": "0x1bb270",
-  "tu": "src/ra2/netdlg2.cpp",
-  "symbol": "_$E43",
+  "tu": "src/m85/src/netdlg2.cpp",
+  "symbol": "_$E48",
   "name": "atexit destructor of Send_Join_Queries::chat_timer"
  },
  {
   "rva": "0x1bb280",
-  "tu": "src/ra2/netdlg2.cpp",
-  "symbol": "_$E42",
+  "tu": "src/m85/src/netdlg2.cpp",
+  "symbol": "_$E47",
   "name": "atexit destructor of Send_Join_Queries::player_timer"
  },
  {
   "rva": "0x1bb290",
-  "tu": "src/ra2/netdlg2.cpp",
-  "symbol": "_$E41",
+  "tu": "src/m85/src/netdlg2.cpp",
+  "symbol": "_$E46",
   "name": "atexit destructor of Send_Join_Queries::game_timer"
  },
  {
@@ -57815,9 +57815,9 @@
  },
  {
   "rva": "0x1bd500",
-  "tu": "src/ra2/netdlg2.cpp",
-  "symbol": "?Delete@?$DynamicVectorClass@PAUNodeNameType@@@@QAE_NH@Z",
-  "name": "DynamicVectorClass<NodeNameType *>::Delete(int) (template instance)"
+  "tu": "src/m85/src/netdlg2.cpp",
+  "symbol": "?Delete_Index@?$DynamicVectorClass@PAUNodeNameType@@@@QAE_NH@Z",
+  "name": "DynamicVectorClass<NodeNameType *>::Delete_Index(int) (template instance)"
  },
  {
   "rva": "0x1bd540",

@@ -103,24 +103,9 @@ int MultiplayerGameMode::DefaultCountry(void) // RA2: 0x005B6EB0, slot 0x28 of t
 	return(-2); // RA2: as above
 }
 
-/// <summary>
-/// The first registered game mode, or NULL when there is none.
-/// </summary>
-MultiplayerGameMode * First_Game_Mode(void) // RA2: 0x005B6EC0
-{
-	if (Game_Modes().Count() == 0) { // RA2: as above
-		return(NULL); // RA2: as above
-	}
-	return(Game_Modes()[0]); // RA2: as above
-}
+// level-2 1.001: First_Game_Mode is Default_Game_Mode (0x1b39d0), defined and claimed in src/ra2/Multiplayer.cpp; this twin body was removed (twins4)
 
-/// <summary>
-/// How many game modes are registered.
-/// </summary>
-int __cdecl MultiplayerGameMode::GetModeCount(void) // RA2: 0x005B6F80
-{
-	return(Game_Modes().Count()); // RA2: as above
-}
+// level-2 1.001: Game_Mode_Count (0x1b3a90) is defined and claimed in src/ra2/Multiplayer.cpp; this twin body (GetModeCount) was removed (twins4)
 
 /// <summary>
 /// The registered game mode with a mode index, or NULL.
@@ -156,31 +141,7 @@ int __cdecl MultiplayerGameMode::GetModeCount(void) // RA2: 0x005B6F80
 
 
 
-/// <summary>
-/// Fills the game mode list box of the lobby with the names of the game modes (each mode is
-/// the item's data) and selects the one with the mode index. Left out: a mode that Westwood
-/// Online tournaments may not use while the channel is one, a mode that does not suit an
-/// observer when the local player is one, and in a skirmish the modes that do not allow it.
-/// </summary>
-void __fastcall Fill_Game_Mode_List(HWND list, int index) // RA2: 0x005B71E0
-{
-	SendMessage(list, LB_RESETCONTENT, 0, 0); // RA2: as above
-	bool skirmish = Session.Type == GAME_SKIRMISH; // RA2: as above
-	for (int i = 0; i < MultiplayerGameMode::GetModeCount(); i++) { // RA2: as above
-		MultiplayerGameMode * mode = Game_Modes()[i]; // RA2: as above
-		if (mode->wolTourney == 0 && Session.Type == GAME_INTERNET && Is_Current_Channel_Tournament()) { // RA2: as above
-			continue; // RA2: as above
-		}
-		// level-2 1.001: no observer test (1.006: skips modes whose vt_entry_A0 is false while the local player observes; 1.001 has no such slot)
-		if (!skirmish || mode->IsSkirmishAllowed()) { // RA2: as above
-			int item = SendMessage(list, LB_ADDITEM, 0, (LPARAM)mode->UIName.text()); // RA2: as above
-			if (mode->MPModeIndex == index) { // RA2: as above
-				SendMessage(list, LB_SETCURSEL, item, 0); // RA2: as above
-			}
-			SendMessage(list, LB_SETITEMDATA, item, (LPARAM)mode); // RA2: as above
-		}
-	}
-}
+// level-2 1.001: Fill_Game_Mode_List (0x1b3cf0) is defined and claimed in src/ra2/Multiplayer.cpp; this twin body was removed (twins4)
 
 /// <summary>
 /// Gives every player a team of their own (the team is the player's number), except those

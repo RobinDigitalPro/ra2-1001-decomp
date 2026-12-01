@@ -784,11 +784,11 @@ public:
     virtual bool Create_Units(HouseClass * house, int & budget);
 
     // level-2 1.001: Game_Modes() is this module's free function (m85 name), with one static and guard for every user (twins3)
-    static MultiplayerGameMode * Default_Game_Mode();
+    // level-2 1.001: Default_Game_Mode (0x1b39d0) is a free function of this module (twins4)
     static int Game_Mode_Count();
     static MultiplayerGameMode * Get(int id);   // level-2 1.001: m85 name (0x1b3af0; twins3)
     static void Fill_Game_Mode_Combo(HWND combo, int selected);
-    static void Fill_Game_Mode_List(HWND list, int selected);
+    // level-2 1.001: Fill_Game_Mode_List (0x1b3cf0) is a free function of this module (twins4)
     // level-2 1.001: Read_Game_Modes is this module's free function (m85 form; twins3)
     // level-2 1.001: Init_Game_Modes / Free_Game_Modes are free functions of this module (m85 names; twins3)
 
@@ -886,7 +886,8 @@ int MultiplayerGameMode::Virtual_10()
     return -2;
 }
 
-MultiplayerGameMode * MultiplayerGameMode::Default_Game_Mode()
+// level-2 1.001: free function (wonline.cpp's decoration; community name First_Game_Mode in gibbo101 / meastes / mischa85, twins4)
+MultiplayerGameMode * Default_Game_Mode()
 {
     if (Game_Modes().Count() == 0) {
         return NULL;
@@ -941,7 +942,8 @@ void MultiplayerGameMode::Fill_Game_Mode_Combo(HWND combo, int selected)
     }
 }
 
-void MultiplayerGameMode::Fill_Game_Mode_List(HWND list, int selected)
+// level-2 1.001: free function (the decoration m85 netshare.cpp calls; gibbo101 / meastes / mischa85 form, twins4)
+void Fill_Game_Mode_List(HWND list, int selected)
 {
     SendMessageA(list, LB_RESETCONTENT, 0, 0);
     bool skirmish = (Session.Type == GAME_SKIRMISH);

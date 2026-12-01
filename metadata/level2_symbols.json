@@ -7886,12 +7886,6 @@
   "note": "global; name provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
  },
- "?SelectedGame@@3HA": {
-  "address": "0xa59a10",
-  "evidence": "data",
-  "note": "global; name provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
  "?Flag_A5A8BE@@3_NA": {
   "address": "0xa5a8be",
   "evidence": "data",
@@ -12865,11 +12859,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?First_Game_Mode@@YIPAVMultiplayerGameMode@@XZ": {
-  "address": "0x5b39d0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?WS_Top_Window_ID@@YIHXZ": {
   "address": "0x72a6e0",
   "evidence": "function_start",
@@ -14115,11 +14104,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?GetModeCount@MultiplayerGameMode@@SAHXZ": {
-  "address": "0x5b3a90",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?TagTypes@@3V?$DynamicVectorClass@PAVTagTypeClass@@@@A": {
   "address": "0xaa79a8",
   "evidence": "data",
@@ -14429,11 +14413,6 @@
   "address": "0x4ced40",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?DirtyRect@SidebarClass@@2V?$TRect@H@@A": {
-  "address": "0x81ba28",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
  "?Draw_It@StripClass@SidebarClass@@QAEX_N@Z": {
   "address": "0x674f90",
@@ -16616,18 +16595,6 @@
   "note": "swprintf/wcslen buffer of StripClass::Help_Text 0x674d10",
   "source": "m85fix_sidebar.claims.json"
  },
- "?IsCameoTextShown@@3_NA": {
-  "address": "0x81f700",
-  "evidence": "data",
-  "note": "operand of StripClass::Help_Text at 0x674d69",
-  "source": "m85fix_sidebar.claims.json"
- },
- "?IsSidebarRedrawPending@SidebarClass@@2_NA": {
-  "address": "0x81f703",
-  "evidence": "data",
-  "note": "operand of StripClass::Abandon_Production at 0x676fa7",
-  "source": "m85fix_sidebar.claims.json"
- },
  "?TabButton@SidebarClass@@2PAVShapeButtonClass@@A": {
   "address": "0xaa1008",
   "evidence": "data",
@@ -18251,12 +18218,6 @@
   "note": "TechnoClass vtable 0x797a28 slot 23 (AI) = 0x6bcaa0; BuildingClass vtable 0x787bbc slot 23 = BuildingClass::AI 0x43c7b0; ghidra_index start",
   "source": "m85fix2_building.claims.json"
  },
- "?IsCameoRefreshPending@@3_NA": {
-  "address": "0x81f702",
-  "evidence": "data",
-  "note": "byte global set to 1 by Spied_By 0x452070 in the war-factory and barracks branches after the spying house's Is_Player_Control, exactly where the source sets IsCameoRefreshPending; .data address. Only this one reference was checked.",
-  "source": "m85fix2_building.claims.json"
- },
  "?VoxelRGBColors@@3PAURGBStruct@@A": {
   "address": "0xacaa88",
   "evidence": "data",
@@ -18706,16 +18667,6 @@
   "address": "0x6e7310",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?SidebarMovieY@@3HA": {
-  "address": "0x81ba10",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?SidebarMovieX@@3HA": {
-  "address": "0x81ba0c",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
  "??0MPScoreScreen@@QAE@XZ": {
   "address": "0x5a7610",
@@ -21314,11 +21265,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?CurrentSuperWeaponType@@3W4SuperWeaponType@@A": {
-  "address": "0x81b9d4",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?Func_6A03B0@TacticalClass@@QAEXXZ": {
   "address": "0x6a03b0",
   "evidence": "function_start",
@@ -22205,12 +22151,6 @@
   "address": "0x5b3af0",
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ?Game_Mode_From_ID@@YIPAVMultiplayerGameMode@@H@Z; ",
-  "source": "Skirmish.claims.json"
- },
- "?Default_Game_Mode@MultiplayerGameMode@@SIPAV1@XZ": {
-  "address": "0x5b39d0",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Default_Game_Mode@@YIPAVMultiplayerGameMode@@XZ; ",
   "source": "Skirmish.claims.json"
  },
  "?Set_Control_Image@OwnerDraw@@YIXPAUHWND__@@PAVSurface@@@Z": {

@@ -66,9 +66,9 @@ CSFLanguage Languages[11] = { // RA2: 0x007F8CF0; the table ends with the entry 
 };
 
 char NarrowBuffers[8][1024]; // RA2: 0x00AC136C; the eight results Wide_To_Narrow hands out in turn
-char TextBuffer[4104]; // RA2: 0x00AC3378; the text of one entry of a text file (the executable gives only the distance to the next object)
-char LabelBuffer[4104]; // RA2: 0x00AC4380; the speech name of one entry of a text file
-char CSFName[116]; // RA2: 0x00AC5388; the file name with its extension replaced by .csf
+char TextBuffer[4096]; // RA2: 0x00AC3378; the text of one entry of a text file; level-2 1.001: 0x1000 (Read_Text_Entry limit): retail 0xaaadf8, this module's RADIANS_60 copy (claim-bound) at 0xaabdf8 (fieldtwin1)
+char LabelBuffer[4096]; // RA2: 0x00AC4380; the speech name of one entry of a text file; level-2 1.001: retail 0xaabe00, CellSlopeAngle copy at 0xaace00
+char CSFName[104]; // RA2: 0x00AC5388; the file name with its extension replaced by .csf; level-2 1.001: retail 0xaace08, COORD_NONE copy at 0xaace70
 wchar_t WideBuffers[8][1024]; // RA2: 0x00AC53FC; the eight results Narrow_To_Wide hands out in turn
 wchar_t CSFWideText[8192]; // RA2: 0x00AC93FC; the text of one string while it is made ready
 char ReversedText[8192]; // RA2: 0x00ACD410; the text of one entry with its runs of letters reversed

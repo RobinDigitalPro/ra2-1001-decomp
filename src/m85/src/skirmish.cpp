@@ -79,7 +79,7 @@ MultiplayerGameMode * Get_Current_Game_Mode(void); // RA2: 0x005C34D0, the game 
 void __fastcall Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0, dims the screen behind a dialog (init.cpp)
 namespace OwnerDraw { bool __fastcall WS_Save_Dialog_Values(HWND dialog); bool __fastcall Is_Control_Disabled(HWND control); void __fastcall WideToCharString(char * dest, wchar_t const * src, int count); } // RA2: ownrdraw.cpp's 0x005E5FC0, 0x005E4720 and 0x006FA0F0 (narrows a wide string)
 wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x006FA180, widens a string into a static buffer
-MultiplayerGameMode * First_Game_Mode(void); // RA2: 0x005B6EC0, the first game mode of the list
+MultiplayerGameMode * Default_Game_Mode(void); // RA2: 0x005B6EC0, the first game mode of the list
 
 /// <summary>
 /// The id of the player type combo box of a computer player.
@@ -315,7 +315,7 @@ void __fastcall Skirmish_On_WM_COMMAND(HWND dialog, int id, HWND control, int co
 				EnableWindow(GetDlgItem(dialog, 0x617), TRUE); // RA2: as above
 				return;
 			}
-			First_Game_Mode(); // RA2: as above
+			Default_Game_Mode(); // RA2: as above
 		}
 		Session.Skirmish.MPGameMode = Session.Options.MPModeIndex; // RA2: as above
 		Session.Skirmish.ScenIndex = Session.Options.ScenarioIndex; // RA2: as above
@@ -700,8 +700,8 @@ int __fastcall Skirmish_On_WM_INITDIALOG(HWND dialog, WPARAM wparam, LPARAM lpar
 			Select_Color_Combo(dialog, color, Session.Skirmish.SlotData[player][2]); // RA2: as above
 		}
 	}
-	if (Session.Skirmish.MPGameMode < 0 || Session.Skirmish.MPGameMode >= MultiplayerGameMode::GetModeCount()) { // RA2: as above
-		Session.Skirmish.MPGameMode = First_Game_Mode()->MPModeIndex; // RA2: a saved game mode that does not exist: the first one
+	if (Session.Skirmish.MPGameMode < 0 || Session.Skirmish.MPGameMode >= MultiplayerGameMode::Game_Mode_Count()) { // RA2: as above
+		Session.Skirmish.MPGameMode = Default_Game_Mode()->MPModeIndex; // RA2: a saved game mode that does not exist: the first one
 	}
 	Session.Options.MPModeIndex = Session.Skirmish.MPGameMode; // RA2: as above
 	MultiplayerGameMode * mode = Get_Current_Game_Mode(); // RA2: as above
@@ -715,7 +715,7 @@ int __fastcall Skirmish_On_WM_INITDIALOG(HWND dialog, WPARAM wparam, LPARAM lpar
 	if (!mode->IsMapAllowed(map)) { // RA2: the saved map does not suit the game mode: its first valid map is taken
 		int selection = mode->FirstValidMapIndex(); // RA2: as above
 		if (selection == -1) { // RA2: as above
-			mode = First_Game_Mode(); // RA2: as above
+			mode = Default_Game_Mode(); // RA2: as above
 			Session.Skirmish.MPGameMode = mode->MPModeIndex; // RA2: as above
 			Session.Options.MPModeIndex = mode->MPModeIndex; // RA2: as above
 			selection = mode->FirstValidMapIndex(); // RA2: as above

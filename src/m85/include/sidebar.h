@@ -454,8 +454,8 @@ class SidebarClass : public PowerClass
 		static ShapeButtonClass TabButton[STRIPS]; // RA2: 0xAB9508; the four tab buttons (IDs 203 to 206)
 		static ShapeButtonClass ScrollDownButton; // RA2: 0xABCBE8; ID 201, R-DN.SHP
 		static ShapeButtonClass ScrollUpButton; // RA2: 0xABCCC0; ID 200, R-UP.SHP
-		static Rect DirtyRect; // RA2: 0x8336E8; the part of the sidebar surface a strip drew
-		static bool IsSidebarRedrawPending; // RA2: 0x8373C3; set whenever a button or a strip changed
+		static Rect DirtyRect; // level-2 1.001: no definition and no user (W40 count-bearing static declaration, kept): the dirty part of the sidebar surface is Map.LastDrawRect (Map+0x1208 = retail 0x81ba28, 1.006 0x8336E8)
+		static bool IsSidebarRedrawPending; // level-2 1.001: no definition and no user (W40 count-bearing static declaration, kept): the flag is Map.IsForceCompleteRedraw (Map+0x4EE3 = retail 0x81f703, 1.006 0x8373C3)
 		static SBGadgetClass Background;
 
 		/*

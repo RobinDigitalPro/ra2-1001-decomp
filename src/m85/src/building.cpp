@@ -194,7 +194,7 @@ void Record_Event_Cell(Cell const & cell); // RA2: 0x63C6C0, the ring of recent 
 #include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses)
 
 void Queue_Speech(char const * name, int priority, int expire); // RA2: 0x715B40, an EVA line by name
-extern bool IsCameoRefreshPending; // RA2: 0x8373C2; set when an infiltration changes the buildable cameos, the sidebar then refreshes them
+// level-2 1.001: 1.006's IsCameoRefreshPending (0x8373C2) is Map.SidebarClass::IsToRedraw (Map+0x4EE2 = retail 0x81f702; offsetof probe, fieldtwin1): an infiltration that changes the buildable cameos makes the sidebar redraw
 void __fastcall Cloak_Cell_Occupiers(CellClass * cellptr); // RA2: defined after its first caller
 
 namespace Unsorted { extern int MuteSWLaunches; extern bool ArmageddonMode; }
@@ -11392,7 +11392,7 @@ void BuildingClass::Spied_By(HouseClass * house)
 			house->WarFactoryInfiltrated = true; // RA2: as above
 			house->IsRecalcNeeded = true; // RA2: as above
 			if (house->Is_Player_Control()) { // RA2: as above
-				IsCameoRefreshPending = true; // RA2: as above
+				Map.SidebarClass::IsToRedraw = true; // RA2: as above
 			}
 			if (House->Is_Player_Control()) { // RA2: as above
 				Queue_Speech("EVA_TechnologyStolen", -1, -1); // RA2: as above
@@ -11405,7 +11405,7 @@ void BuildingClass::Spied_By(HouseClass * house)
 			house->BarracksInfiltrated = true; // RA2: as above
 			house->IsRecalcNeeded = true; // RA2: as above
 			if (house->Is_Player_Control()) { // RA2: as above
-				IsCameoRefreshPending = true; // RA2: as above
+				Map.SidebarClass::IsToRedraw = true; // RA2: as above
 			}
 			if (House->Is_Player_Control()) { // RA2: as above
 				Queue_Speech("EVA_TechnologyStolen", -1, -1); // RA2: as above

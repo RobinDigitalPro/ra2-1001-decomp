@@ -31,8 +31,8 @@
 
 extern AudioAttribs * AudioGroupAttribs1; // RA2: 0x00831468
 extern AudioAttribs * AudioGroupAttribs2; // RA2: 0x00831460
-extern int SidebarMovieX; // RA2: 0x008336CC
-extern int SidebarMovieY; // RA2: 0x008336D0
+// level-2 1.001: the in-game movie position is read from Map+0x11EC / +0x11F0 (retail 0x81ba0c / 0x81ba10), the RadarClass
+// members RadHeight / RadOffX of our radar.h (offsetof probe, fieldtwin1; m85 names of these radar fields provisional)
 extern bool MovieAudioSuspended; // RA2: set while the movie has the audio suspended
 
 void Audio_Pause_Channels(void); // RA2: 0x00406DE0
@@ -176,7 +176,7 @@ void __fastcall Play_Ingame_Movie(char const * name, bool loop)
 	if (Session.Type == GAME_NORMAL) {
 		MovieHandle * movie = OwnerDraw_InitMovieHandle(name, SidebarSurface, NULL);
 		if (movie != NULL) {
-			movie->SetPosition(SidebarMovieX - 3, SidebarMovieY - 1);
+			movie->SetPosition(Map.RadHeight - 3, Map.RadOffX - 1);
 			movie->InitSubtitles(Ingame_Movie_Subtitle);
 			movie->State = loop;
 			IngameVQ.Add(movie);
@@ -198,7 +198,7 @@ void __fastcall Play_Ingame_Movie(VQType vq, bool loop)
 		if (Session.Type == GAME_NORMAL) {
 			MovieHandle * movie = OwnerDraw_InitMovieHandle(name, SidebarSurface, NULL);
 			if (movie != NULL) {
-				movie->SetPosition(SidebarMovieX - 3, SidebarMovieY - 1);
+				movie->SetPosition(Map.RadHeight - 3, Map.RadOffX - 1);
 				movie->InitSubtitles(Ingame_Movie_Subtitle);
 				movie->State = loop;
 				IngameVQ.Add(movie);

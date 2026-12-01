@@ -114,7 +114,7 @@ extern char Squad2Names[]; // RA2: 0xB293D8, the second squad
 
 extern bool PortsRead; // RA2: 0xAB9178, set once the port numbers have been read from RA2.INI
 extern FirewallHelperClass FirewallHelper; // RA2: 0xA71B18, the firewall detection settings
-MultiplayerGameMode * First_Game_Mode(void); // RA2: 0x5B6EC0
+MultiplayerGameMode * Default_Game_Mode(void); // RA2: 0x5B6EC0
 
 namespace OwnerDraw { // RA2: RA2's form, as in ipxmgr.cpp
 void __fastcall WideToCharString(char * dest, wchar_t const * src, int count); // RA2: 0x6FA... narrows the player name
@@ -684,7 +684,7 @@ void SessionOptionsClass::Read(CCINIClass & ini, char const * section, int defau
 {
 	char entry[16]; // RA2: RA2's form of SessionOptionsClass::Read
 
-	int mode = First_Game_Mode()->MPModeIndex; // RA2: the executable fetches the default game mode into a local before the first Get_Int (0x0066F1F9)
+	int mode = Default_Game_Mode()->MPModeIndex; // RA2: the executable fetches the default game mode into a local before the first Get_Int (0x0066F1F9)
 	MPGameMode = ini.Get_Int(section, "GameMode", mode); // RA2: as above
 	ScenIndex = ini.Get_Int(section, "ScenIndex", 0); // RA2: as above
 	GameSpeed = ini.Get_Int(section, "GameSpeed", Rule->GameSpeed); // RA2: as above
@@ -768,7 +768,7 @@ void SessionClass::Read_MultiPlayer_Settings(void)
 
 	MPGameMode = MultiplayerGameMode::Get(ConfigINI.Get_Int("MultiPlayer", "GameMode", 1)); // RA2: as above
 	if (!MPGameMode) { // RA2: as above
-		MPGameMode = First_Game_Mode(); // RA2: as above
+		MPGameMode = Default_Game_Mode(); // RA2: as above
 	}
 	Skirmish.Read(ConfigINI, "Skirmish", 1, 6); // RA2: as above
 	LAN.Read(ConfigINI, "LAN", 2, 2); // RA2: as above

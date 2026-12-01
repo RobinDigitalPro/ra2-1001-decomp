@@ -62,7 +62,7 @@ void __fastcall Dialog_On_WM_DRAWITEM(long item); // RA2: as above
 void __fastcall Show_Dialog(HWND dialog, int kind); // RA2: as above
 namespace OwnerDraw { void __fastcall Move_Default_Button_Owner(HWND window); } // RA2: as above
 void __fastcall Slide_Pending_Dialog(HWND window); // RA2: 0x005E5F20, defined in ownrdraw.cpp
-MultiplayerGameMode * First_Game_Mode(void); // RA2: 0x005B6EC0, defined in the game mode list
+MultiplayerGameMode * Default_Game_Mode(void); // RA2: 0x005B6EC0, defined in the game mode list
 int Net2SetHouseAndColor(char const * who, int house, int color); // RA2: 0x005BCCF0, defined in netdlg2.cpp
 rc_ptr<WDTTerritory> Find_WDT_Territory(int index); // RA2: 0x00769690, the tour's territory with this index (defined in worlddom.cpp)
 char * __fastcall Wide_To_Narrow(wchar_t const * text); // RA2: 0x006FA120, static buffer
@@ -675,7 +675,7 @@ MultiplayerGameMode * Get_Current_Game_Mode(void) // RA2: 0x005C34D0, TibSun has
 {
 	MultiplayerGameMode * mode = MultiplayerGameMode::Get(Session.Options.MPModeIndex); // RA2: as above
 	if (mode == NULL) { // RA2: as above
-		mode = First_Game_Mode(); // RA2: as above
+		mode = Default_Game_Mode(); // RA2: as above
 	}
 	return(mode); // RA2: as above
 }
@@ -1581,7 +1581,7 @@ int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM l
 		case OD_SUBCLASSED: {
 			MapListBusy = true;
 			MultiplayerGameMode * mode = MultiplayerGameMode::Get(Session.Options.MPModeIndex);
-			if (!mode) mode = First_Game_Mode();
+			if (!mode) mode = Default_Game_Mode();
 			Populate_Mode_Control(window, mode);
 			if (mode) {
 				DynamicVectorClass<MultiMission const *> maps;
@@ -3795,20 +3795,20 @@ void __fastcall Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int kind
 
 void __fastcall Load_Lobby_Options(HWND dialog, SessionOptionsClass * options) // RA2: 0x005CCA30, not in TibSun; the saved game mode, map and settings are made current again (a restricted channel takes the first game mode if the saved one is not allowed) and every slot but the first is set to its saved type, side and color
 {
-	if (options->MPGameMode < 1 || options->MPGameMode > MultiplayerGameMode::GetModeCount()) { // RA2: as above
-		options->MPGameMode = First_Game_Mode()->MPModeIndex; // RA2: as above
+	if (options->MPGameMode < 1 || options->MPGameMode > MultiplayerGameMode::Game_Mode_Count()) { // RA2: as above
+		options->MPGameMode = Default_Game_Mode()->MPModeIndex; // RA2: as above
 	}
 	Session.Options.MPModeIndex = options->MPGameMode; // RA2: as above
 	MultiplayerGameMode * mode = MultiplayerGameMode::Get(Session.Options.MPModeIndex); // RA2: as above
 	if (mode == NULL) { // RA2: as above
-		mode = First_Game_Mode(); // RA2: as above
+		mode = Default_Game_Mode(); // RA2: as above
 	}
 	if ((Is_Current_Channel_Tournament() || Is_Current_Channel_Flag_8()) && mode != NULL && mode->vt_entry_04()) { // RA2: as above
-		options->MPGameMode = First_Game_Mode()->MPModeIndex; // RA2: as above
+		options->MPGameMode = Default_Game_Mode()->MPModeIndex; // RA2: as above
 		Session.Options.MPModeIndex = options->MPGameMode; // RA2: as above
 		MultiplayerGameMode * found = MultiplayerGameMode::Get(Session.Options.MPModeIndex); // RA2: as above
 		if (found == NULL) { // RA2: as above
-			found = First_Game_Mode(); // RA2: as above
+			found = Default_Game_Mode(); // RA2: as above
 		}
 		mode = found; // RA2: as above
 	}
@@ -3822,7 +3822,7 @@ void __fastcall Load_Lobby_Options(HWND dialog, SessionOptionsClass * options) /
 	if (!mode->IsMapAllowed(scenario)) { // RA2: as above
 		int index = mode->FirstValidMapIndex(); // RA2: as above
 		if (index == -1) { // RA2: as above
-			mode = First_Game_Mode(); // RA2: as above
+			mode = Default_Game_Mode(); // RA2: as above
 			options->MPGameMode = mode->MPModeIndex; // RA2: as above
 			Session.Options.MPModeIndex = mode->MPModeIndex; // RA2: as above
 			index = mode->FirstValidMapIndex(); // RA2: as above
@@ -4190,7 +4190,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 			}
 			char *first = strtok(NULL, ","); // RA2: as above
 			char *second = strtok(NULL, ","); // RA2: as above
-			for (int mode = 0; mode <= MultiplayerGameMode::GetModeCount(); mode++) { // RA2: as above
+			for (int mode = 0; mode <= MultiplayerGameMode::Game_Mode_Count(); mode++) { // RA2: as above
 				if (MultiplayerGameMode::Get(mode) != NULL) { // RA2: as above
 					DebugString("Setting Campaign info for Mode %d: %s\n", mode, // RA2: as above
 						Wide_To_Narrow(MultiplayerGameMode::Get(mode)->UIName.text())); // RA2: as above
@@ -4201,7 +4201,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 			}
 		} else {
 			DebugString("@@@@ Decoding cooperative campaign game options %s\n", text); // RA2: as above
-			for (int mode = 0; mode <= MultiplayerGameMode::GetModeCount(); mode++) { // RA2: as above
+			for (int mode = 0; mode <= MultiplayerGameMode::Game_Mode_Count(); mode++) { // RA2: as above
 				if (MultiplayerGameMode::Get(mode) != NULL) { // RA2: as above
 					DebugString("Handling Campaign info for Mode %d: %s\n", mode, // RA2: as above
 						Wide_To_Narrow(MultiplayerGameMode::Get(mode)->UIName.text())); // RA2: as above

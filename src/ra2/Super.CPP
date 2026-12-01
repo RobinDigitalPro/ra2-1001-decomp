@@ -221,7 +221,6 @@ public:
 };
 extern RulesClass * Rule;                       // 0x821b88
 
-extern SuperWeaponType CurrentSuperWeaponType;                     // 0x81b9d4, set to 4 after a player chronosphere (warp target pending), -1 after other supers; meaning provisional
 
 class SuperClass;
 extern DynamicVectorClass<SuperClass *> Supers;             // 0xa1e058
@@ -730,8 +729,9 @@ public:
     CellClass &operator[](CoordStruct const &);
     CellStruct Nearby_Location(CellStruct const &, int, int, int, bool, Point2D, bool, bool, bool, bool, CellStruct const &, int);
     int Get_Height_GL(CoordStruct const &);
+    char Unknown0[0x11b4]; SuperWeaponType IsTargettingMode; // level-2 1.001: DisplayClass::IsTargettingMode, Map+0x11B4 = retail 0x81b9d4 (offsetof probe of m85 display.h, fieldtwin1); 4 = chrono warp target pending, -1 none
 };
-extern MapClass Map;
+class MouseClass : public MapClass { }; extern MouseClass Map; // level-2 1.001: derived stub type gives Map its real decoration ?Map@@3VMouseClass@@A (W37)
 extern CellClass BlubCell;
 class BulletTypeClass;
 class WeaponTypeClass {
@@ -1198,7 +1198,7 @@ void SuperClass::Set_Ready(bool ready)
 
 bool SuperClass::AI(bool player)
 {
-    if (CurrentSuperWeaponType != 4 && Animation) {
+    if (Map.IsTargettingMode != 4 && Animation) {
         Animation->Flag17D = true;
         Animation->Sound.End();
     }

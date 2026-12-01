@@ -1006,7 +1006,7 @@ void Draw_Cost(int cost, int maxcost, Surface & surface, Point2D const & drawpoi
 	static const int _height = 15;
 
 	static wchar_t cost_text[16]; // level-2 1.001: wide text
-	static wchar_t max_text[40];
+	static wchar_t max_text[16]; // level-2 1.001: 16 like cost_text: retail 0x83ade8, the next separate object (Dropship.cpp COORD_NONE, claim-bound) is at 0x83ae08 (fieldtwin1)
 
 	TextPrintType type = TextPrintType(TPF_6PT_GRAD|TPF_FULLSHADOW);
 	if (center) {

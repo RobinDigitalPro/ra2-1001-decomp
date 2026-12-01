@@ -125,7 +125,7 @@ public:
     virtual void Virtual_11();
     virtual bool Announce_Last_Player();        // slot 12 (meaning provisional)
     virtual int Default_Scenario();             // slot 13 (meaning provisional)
-    static MultiplayerGameMode * Default_Game_Mode();   static MultiplayerGameMode * Get(int id);   // 0x5b39d0, 0x5b3af0 (Multiplayer.cpp)
+    static MultiplayerGameMode * Get(int id);   // 0x5b3af0 (Multiplayer.cpp)
     bool Is_Scenario_Allowed(MultiMission * scenario);  // 0x5b3f30 (name provisional)
 
     char Unknown04[0x28 - 0x04];
@@ -133,9 +133,9 @@ public:
 };
 
 // 0x5b3a90: MultiplayerGameMode::Game_Mode_Count (above)
-// 0x5b39d0 MultiplayerGameMode::Default_Game_Mode and 0x5b3af0 MultiplayerGameMode::Get are static members (declared above).
+MultiplayerGameMode * Default_Game_Mode();     // 0x5b39d0 (Multiplayer.cpp; a free function, twins4)
 
-MultiplayerGameMode * Current_Game_Mode();      // 0x5be010, mode of Session.Options.GameMode or the default
+MultiplayerGameMode * Get_Current_Game_Mode();      // 0x5be010 (m85 netshare.cpp claim), mode of Session.Options.GameMode or the default
 void Show_Game_Mode_Name(HWND dialog, MultiplayerGameMode * mode);  // 0x5bdf90 (name provisional)
 void Show_Scenario_Name(HWND dialog);           // 0x5bdff0 (name provisional)
 void Update_Network_Dialog_Preview(HWND dialog);           // 0x5c15d0 (name provisional)
@@ -561,7 +561,7 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
                     EnableWindow(GetDlgItem(dialog, IDC_START_GAME), TRUE);
                     return;
                 }
-                MultiplayerGameMode::Default_Game_Mode();
+                Default_Game_Mode();
             }
 
             Session.Skirmish.GameMode = Session.Options.GameMode;
@@ -892,10 +892,10 @@ BOOL Skirmish_Init(HWND dialog, WPARAM, LPARAM)
     }
 
     if (Session.Skirmish.GameMode < 0 || Session.Skirmish.GameMode >= MultiplayerGameMode::Game_Mode_Count()) {
-        Session.Skirmish.GameMode = MultiplayerGameMode::Default_Game_Mode()->ID;
+        Session.Skirmish.GameMode = Default_Game_Mode()->ID;
     }
     Session.Options.GameMode = Session.Skirmish.GameMode;
-    MultiplayerGameMode * mode = Current_Game_Mode();
+    MultiplayerGameMode * mode = Get_Current_Game_Mode();
     Session.Skirmish.GameMode = mode->ID;
     Session.Options.GameMode = mode->ID;
 
@@ -907,7 +907,7 @@ BOOL Skirmish_Init(HWND dialog, WPARAM, LPARAM)
     if (!mode->Is_Scenario_Allowed(scenario)) {
         int index = mode->Default_Scenario();
         if (index == -1) {
-            mode = MultiplayerGameMode::Default_Game_Mode();
+            mode = Default_Game_Mode();
             Session.Skirmish.GameMode = mode->ID;
             Session.Options.GameMode = mode->ID;
             index = mode->Default_Scenario();

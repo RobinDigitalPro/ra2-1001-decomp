@@ -206,7 +206,7 @@ extern DynamicVectorClass<HouseClass *> Houses; // 0xa1a5c8
 // RTTI .?AVMultiplayerGameMode@@ (vtable 0x792188, 44 slots); only up to slot 31 here.
 class MultiMission;
 class MultiplayerGameMode {
-public: static MultiplayerGameMode * Default_Game_Mode(); static MultiplayerGameMode * Get(int id);   // 0x5b39d0, 0x5b3af0 (Multiplayer.cpp)
+public: static MultiplayerGameMode * Get(int id);   // 0x5b3af0 (Multiplayer.cpp)
     virtual ~MultiplayerGameMode();
     virtual void Slot_01(); virtual void Slot_02(); virtual bool Check_Start(WideWstring * error); virtual void Slot_04();
     virtual void Slot_05();
@@ -232,7 +232,7 @@ public: static MultiplayerGameMode * Default_Game_Mode(); static MultiplayerGame
     WideWstring Tooltip; // +0x24
     int ID;                                     // +0x28
 };
-// 0x5b39d0 MultiplayerGameMode::Default_Game_Mode and 0x5b3af0 MultiplayerGameMode::Get are static members (declared above).
+MultiplayerGameMode * Default_Game_Mode();     // 0x5b39d0 (Multiplayer.cpp; a free function, twins4)
 
 
 typedef unsigned char NetNumType[4];
@@ -333,7 +333,7 @@ void Send_Reject(NodeNameType * node);          // 0x5b75c0 (netdlg2.cpp, declar
 void Send_Chat_Announce();                      // 0x5b6f00 (netdlg2.cpp)
 void Refresh_Player_List();                             // 0x5b6fa0 (netdlg2.cpp, meaning unknown)
 void Send_Lobby_Options(bool force, bool flag);    // 0x5be350
-void Build_Options_String(char * buffer);       // 0x5b7b10 (netdlg2.cpp)
+void Net2EncodeGameopt(char * buffer);       // 0x5b7b10 (m85 netdlg2.cpp; was Build_Options_String, twins4)
 void Encode_Game_Options(char * buffer);   // 0x731d10 (name provisional)
 
 bool Is_Current_Channel_Tournament();                    // 0x730e40 (meaning provisional, see Multiplayer.cpp)
@@ -961,15 +961,8 @@ void Show_Scenario_Name(HWND dialog)
     SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)Session.Options.ScenarioName);
 }
 
-// 0x5be010
-MultiplayerGameMode * Current_Game_Mode()
-{
-    MultiplayerGameMode * mode = MultiplayerGameMode::Get(Session.Options.GameMode);
-    if (mode == NULL) {
-        return MultiplayerGameMode::Default_Game_Mode();
-    }
-    return mode;
-}
+// level-2 1.001: 0x5be010 is Get_Current_Game_Mode, defined and claimed in src/m85/src/netshare.cpp; this twin body
+// (Current_Game_Mode) was removed, its caller in src/ra2/Skirmish.cpp calls the claim (twins4).
 
 // 0x5be030
 // level-2 1.001: Update_Game_Mode_Dialog has the same body as ?Handle_Mode_Selection@@YIXXZ in src/m85/src/netshare.cpp (claimed 0x1be030); this unreferenced second copy is removed (dedupe twin1)

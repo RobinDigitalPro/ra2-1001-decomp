@@ -168,8 +168,8 @@ int SidebarClass::PowerBarLeft; // RA2: 0xABCD74
 int SidebarClass::SidebarBottomY; // RA2: 0xABCD78
 int SidebarClass::SidebarEdgeWidth; // RA2: 0xABCD7C
 int SidebarClass::SidebarEdgeStep; // RA2: 0xABCD80
-bool IsCameoTextShown; // RA2: 0x8373C0; set, the cameos carry their names and the help text shows the cost only
-bool SidebarClass::IsSidebarRedrawPending; // RA2: 0x8373C3
+// level-2 1.001: no separate flags: 1.006's IsCameoTextShown (0x8373C0) is Map.IsCameoText (Map+0x4EE0 = retail 0x81f700) and
+// SidebarClass::IsSidebarRedrawPending (0x8373C3) is Map.IsForceCompleteRedraw (Map+0x4EE3 = 0x81f703); offsetof probes, fieldtwin1
 wchar_t CameoHelpBuffer[66]; // RA2: 0xAB9484; the help text of a cameo
 wchar_t SidebarTipBuffer[256]; // level-2 1.001: 0xAA0D74; a tooltip with its "disabled" note (size provisional)
 
@@ -211,7 +211,7 @@ ShapeSet const * SidebarClass::StripClass::RechargeClockShapes;
 ShapeSet const * SidebarClass::StripClass::DarkenShapes; // RA2: 0xAB9480
 
 void Print_Cameo_Text(wchar_t const * string, Point2D const & point, Rect const & cliprect, int maxlinelen); // RA2: wide text; the flag is a global
-extern bool IsCameoTextShown; // RA2: 0x8373C0
+extern bool IsCameoTextShown; // level-2 1.001: COUNT ANCHOR (end phase): no definition and no user; the flag is Map.IsCameoText (Map+0x4EE0 = retail 0x81f700). Removing this declaration renumbers Reposition_Sidebar (fieldtwin1 gate s4/b1)
 /// <summary>
 /// Default constructor for the sidebar background gadget.
 /// This gadget exists to cover the sidebar so that the mouse reverts to its normal shape
@@ -959,7 +959,7 @@ bool SidebarClass::Page(bool up, int column)
  *=============================================================================================*/
 void SidebarClass::Draw_It(bool complete)
 {
-	DirtyRect = RECT_NONE; // RA2: as above
+	Map.LastDrawRect = RECT_NONE; // RA2: as above
 	Surface *old = LogicalSurface; // RA2: as above
 	LogicalSurface = SidebarSurface;
 	bool drawn = false; // RA2: as above
@@ -1059,7 +1059,7 @@ void SidebarClass::Blit_Sidebar(bool complete)
 
 		if (!IsToBlitSidebar && !complete) {
 			IsToBlitSidebar = false;
-			if (DirtyRect == RECT_NONE) { // RA2: as above
+			if (Map.LastDrawRect == RECT_NONE) { // RA2: as above
 				if (IsToRedrawCredits) {
 					MouseCursor->Draw_Mouse(SidebarSurface, true);
 					VisibleSurface->Blit_From(
@@ -1076,7 +1076,7 @@ void SidebarClass::Blit_Sidebar(bool complete)
 		}
 
 		MouseCursor->Draw_Mouse(SidebarSurface, true);
-		if (DirtyRect == RECT_NONE && !complete) { // RA2: as above
+		if (Map.LastDrawRect == RECT_NONE && !complete) { // RA2: as above
 			if (IsToRedrawCredits) {
 				VisibleSurface->Blit_From(
 					Rect(scrnpt.x + (Options.IsSidebarOnRight ? TacticalRect.Width : 0), scrnpt.y, SidebarRect.Width, 16), // RA2: as above
@@ -1094,9 +1094,9 @@ void SidebarClass::Blit_Sidebar(bool complete)
 				*SidebarSurface, Rect(0, 0, sb_rect.Width, sb_rect.Height), false, true);
 		} else {
 			VisibleSurface->Blit_From(
-				Rect(scrnpt.x + DirtyRect.X + (Options.IsSidebarOnRight ? TacticalRect.Width : 0), // RA2: as above
-					 scrnpt.y + DirtyRect.Y, DirtyRect.Width, DirtyRect.Height), // RA2: as above
-				*SidebarSurface, DirtyRect, false, true);
+				Rect(scrnpt.x + Map.LastDrawRect.X + (Options.IsSidebarOnRight ? TacticalRect.Width : 0), // RA2: as above
+					 scrnpt.y + Map.LastDrawRect.Y, Map.LastDrawRect.Width, Map.LastDrawRect.Height), // RA2: as above
+				*SidebarSurface, Map.LastDrawRect, false, true);
 		}
 		IsToEraseSidebarMouse = true;
 	}
@@ -1241,7 +1241,7 @@ void SidebarClass::AI(KeyNumType & input, Point2D const & xy)
 		if (flashed) { // RA2: as above
 			IsToRedraw = true;
 			IsToBlitSidebar = true;
-			IsSidebarRedrawPending = true; // RA2: as above
+			Map.IsForceCompleteRedraw = true; // RA2: as above
 			Flag_To_Redraw();
 		}
 	}
@@ -1586,7 +1586,7 @@ void SidebarClass::StripClass::Add_Buttons() // RA2: as above
 		SelectButton[ID * 60 + index].Zap(); // RA2: as above
 		Map.Add_A_Button(SelectButton[ID * 60 + index]); // RA2: as above
 	}
-	IsSidebarRedrawPending = true; // RA2: as above
+	Map.IsForceCompleteRedraw = true; // RA2: as above
 }
 
 
@@ -1753,7 +1753,7 @@ bool SidebarClass::StripClass::Add(RTTIType type, int id)
 		}
 		Insert_Buildable(type, id); // RA2: as above
 		IsToRedraw = true;
-		IsSidebarRedrawPending = true; // RA2: as above
+		Map.IsForceCompleteRedraw = true; // RA2: as above
 		return(true);
 	}
 	return(false);
@@ -2013,7 +2013,7 @@ bool SidebarClass::StripClass::AI(KeyNumType & input, Point2D const & xy) // RA2
 	if (redraw) {
 		Map.Flag_Tab_To_Redraw(Map.ActiveTabIndex); // RA2: as above
 		Flag_To_Redraw();
-		SidebarClass::IsSidebarRedrawPending = true; // RA2: as above
+		Map.IsForceCompleteRedraw = true; // RA2: as above
 		SidebarClass::IsToBlitSidebar = true; // RA2: as above
 	}
 
@@ -2053,7 +2053,7 @@ wchar_t const *SidebarClass::StripClass::Help_Text(int gadget_index) // RA2: as 
 		return SuperWeaponTypes[Buildables[index].BuildableID]->UIName; // RA2: as above
 	}
 	TechnoTypeClass const * type = Fetch_Techno_Type(Buildables[index].BuildableType, Buildables[index].BuildableID); // RA2: as above
-	if (IsCameoTextShown) { // RA2: as above
+	if (Map.IsCameoText) { // RA2: as above
 		swprintf(CameoHelpBuffer, // RA2: as above
 			StringTable::LoadString("TXT_MONEY_FORMAT_1", 0, "C:\\RA2\\Sidebar.CPP", 2555), // level-2 1.001: line 2555 (1.006: 2627)
 			type->Cost_Of(PlayerPtr)); // RA2: as above
@@ -2924,7 +2924,7 @@ void SidebarClass::StripClass::SelectClass::Mouse_Enter(void) // level-2 1.001: 
 	IsHovered = true;
 	Strip->IsToRedraw = true;
 	Map.Flag_To_Redraw();
-	SidebarClass::IsSidebarRedrawPending = true;
+	Map.IsForceCompleteRedraw = true;
 	SidebarClass::IsToBlitSidebar = true;
 }
 
@@ -2938,7 +2938,7 @@ void SidebarClass::StripClass::SelectClass::Mouse_Leave(void) // level-2 1.001: 
 	IsHovered = false;
 	Strip->IsToRedraw = true;
 	Map.Flag_To_Redraw();
-	SidebarClass::IsSidebarRedrawPending = true;
+	Map.IsForceCompleteRedraw = true;
 	SidebarClass::IsToBlitSidebar = true;
 }
 
@@ -3103,7 +3103,7 @@ bool SidebarClass::StripClass::Abandon_Production(FactoryClass const * factory)
 	if (abandon) {
 		TabButton[ID].Stop_Flashing(); // level-2 1.001: the tab stops flashing
 		Flag_To_Redraw();
-		IsSidebarRedrawPending = true; // level-2 1.001: as above
+		Map.IsForceCompleteRedraw = true; // level-2 1.001: as above
 	}
 
 	/*
@@ -3452,7 +3452,7 @@ int SidebarClass::Get_Doubled_Row_Count() // RA2: as above
 /// <remarks>Nothing at all is printed unless the player has cameo text turned on.</remarks>
 void Print_Cameo_Text(wchar_t const * string, Point2D const & point, Rect const & cliprect, int maxlinelen) // RA2: as above
 {
-	if (IsCameoTextShown && string != NULL) { // RA2: 0x682140
+	if (Map.IsCameoText && string != NULL) { // RA2: 0x682140
 		Point2D drawpoint = point;
 		BitFont * font = BitFont::Instance; // RA2: as above
 		ColorScheme * scheme = Fetch_Scheme_By_Name("DarkRed", 1); // RA2: as above

@@ -86,6 +86,7 @@ bool __fastcall Focus_Next_Tab_Item(HWND window, bool previous); // RA2: 0x005DE
 void __fastcall Dialog_On_OD_4EC(HWND dialog); // RA2: 0x005E8710, message 0x4EC
 extern int ObserverMode; // RA2: 0x00A72C68, [MultiPlayer] ObserverMode of RA2.INI
 extern bool AllowGameSelect; // RA2: 0x007E699C, the join dialog's game list accepts a selection, initially true
+extern wchar_t NullWString[]; // level-2 1.001: 0x82208c (.bss), shared empty wide string (name provisional; src/ra2/netdlg2.cpp)
 #include "progress.h" // RA2: the includes this file needs
 #include "preview.h" // RA2: the includes this file needs
 extern ProgressScreenClass Progress; // RA2: 0x00A769E8 (progress.h)
@@ -180,7 +181,7 @@ char SerialNumber[23]; // RA2: 0x00A71BC4
 */
 static int Request_To_Join(int join_index); // level-2 1.001: no observer flag; inlined into Net_Join_Dialog
 void Unjoin_Game(int game_index); // RA2: as above
-void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init = 0); // level-2 1.001: 0x1bae80, defined in src/ra2/netdlg2.cpp
+void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init = 0); // level-2 1.001: 0x1bae80, defined below (twins4)
 void Get_Join_Responses(void); // RA2: 0x005C08A0
 void Send_Chat_Message(HWND dialog, int color, int recipients); // RA2: as above
 
@@ -400,45 +401,43 @@ bool Net2Init_Network(void) // RA2: as above
 /// advertising has its game dropped from the list, and a silent chatter is prodded once
 /// before it too is forgotten.
 /// </summary>
-// level-2 1.001: twin of 0x1b76d0 (claimed in src/ra2/netdlg2.cpp as Net2ServiceGameList; twins1)
+// level-2 1.001: 0x1b76d0, the 1.001 body (was claimed in src/ra2/netdlg2.cpp; moved here with CurGame, its one retail object 0xa59a10, twins4)
+void Net2ServiceGameList(void)
+{
+	for (int i = 1; i < Session.Games.Count(); i++) {
+		if (wcscmp(Session.Games[i]->Name, Session.GameName) != 0) {
+			if (TickCount.Value() - Session.Games[i]->Game.LastTime > 300) {
+				DebugString("Game '%ls' has timed out\n", Session.Games[i]->Name);
+				delete Session.Games[i];
+				Session.Games.Delete(Session.Games[i]);
+				Net2DisplayGameList();
+				if (i <= CurGame) {
+					Net2DisplayUsersFull(false);
+					Send_Join_Queries(0, 1, 0, 0);
+				}
+			}
+		}
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	for (int j = 1; j < Session.Chat.Count(); j++) {
+		if (Session.Chat[j]->Chat.LastTime == 0) {
+			Session.Chat[j]->Chat.LastTime = TickCount.Value();
+		}
+		if (TickCount.Value() - Session.Chat[j]->Chat.LastTime > 360) {
+			delete Session.Chat[j];
+			Session.Chat.Delete(Session.Chat[j]);
+			Net2DisplayUsersFull(false);
+		} else if (TickCount.Value() - Session.Chat[j]->Chat.LastTime > 300 && !Session.Chat[j]->Chat.LastChance) {
+			GlobalPacketType packet;
+			memset(&packet, 0, sizeof(packet));
+			strcpy(packet.Name, Session.Handle);
+			packet.Command = NET_CHAT_REQUEST;
+			Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.Chat[j]->Address);
+			Call_Back();
+			Session.Chat[j]->Chat.LastChance = true;
+		}
+	}
+}
 
 
 /// <summary>
@@ -447,40 +446,48 @@ bool Net2Init_Network(void) // RA2: as above
 /// current selection is clamped and re-applied, since a game can vanish out from under
 /// the player at any moment.
 /// </summary>
-// level-2 1.001: twin of 0x1b7960 (claimed in src/ra2/netdlg2.cpp as Net2DisplayGameList; twins1)
+// level-2 1.001: 0x1b7960, the 1.001 body (was claimed in src/ra2/netdlg2.cpp; moved here with CurGame, twins4)
+void Net2DisplayGameList(void)
+{
+	wchar_t buffer[80];
 
+	if (WS_Top_Window_ID() != 0xBB) {
+		return;
+	}
 
+	HWND dialog = WS_Top_Window();
+	HWND list = GetDlgItem(dialog, 0x549);
 
+	if (CurGame >= Session.Games.Count()) {
+		CurGame = Session.Games.Count() - 1;
+		Send_Join_Queries(0, 1, 0, 0);
+	}
+	if (CurGame < 0) {
+		CurGame = 0;
+	}
 
+	int top = SendDlgItemMessageA(dialog, 0x549, LB_GETTOPINDEX, 0, 0);
+	SendDlgItemMessageA(dialog, 0x549, 0x49D, 0, 1);
+	SendMessageA(list, LB_RESETCONTENT, 0, 0);
+	SendMessageA(list, 0x4CD, 0, (LPARAM)StringTable::LoadString("TXT_LOBBY", NULL, "C:\\RA2\\netdlg2.cpp", 488));
 
+	for (int i = 1; i < Session.Games.Count(); i++) {
+		NodeNameType * game = Session.Games[i];
+		if (game->Game.IsOpen) {
+			swprintf(buffer, StringTable::LoadString("TXT_THATGUYS_GAME", NULL, "C:\\RA2\\netdlg2.cpp", 494), game->Name);
+		} else {
+			swprintf(buffer, StringTable::LoadString("TXT_THATGUYS_GAME_BRACKET", NULL, "C:\\RA2\\netdlg2.cpp", 496), game->Name);
+		}
+		SendMessageA(list, 0x4CD, 0, (LPARAM)buffer);
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	SendDlgItemMessageA(dialog, 0x549, LB_SETCURSEL, CurGame, 0);
+	SendDlgItemMessageA(dialog, 0x549, LB_SETTOPINDEX, top, 0);
+	SendDlgItemMessageA(dialog, 0x549, 0x49D, 0, 0);
+	HWND item = GetDlgItem(dialog, 0x549);
+	InvalidateRect(item, NULL, FALSE);
+	UpdateWindow(item);
+}
 
 
 /// <summary>
@@ -1279,7 +1286,174 @@ bool Net2ReadyToGo(int load_game)
 }
 
 
-// level-2 1.001: MPlayer_Game_List_Dialog_Proc is defined and claimed in src/ra2/netdlg2.cpp; this 1.006 twin body was removed (one definition).
+// level-2 1.001: 0x1b9a30, dialog 0xBB, the 1.001 body (was claimed in src/ra2/netdlg2.cpp; moved here with CurGame, twins4)
+LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
+{
+	switch (message) {
+		case WM_ERASEBKGND:
+			return TRUE;
+
+		case WM_PAINT:
+			Dialog_On_WM_PAINT(dialog);
+			Slide_Pending_Dialog(dialog);
+			ValidateRect(dialog, NULL);
+			return FALSE;
+
+		case WM_DRAWITEM:
+			Dialog_On_WM_DRAWITEM(lparam);
+			return TRUE;
+
+		case WM_COMMAND:
+		{
+			int id = LOWORD(wparam);
+			switch (id) {
+				case 0x541:
+					if (IsWindowEnabled(dialog) && _netresponse == 0) {
+						wchar_t name[0x14];
+						name[0] = 0;
+						HWND item = GetDlgItem(dialog, 0x541);
+						SendMessageA(item, 0x4B3, 0x14, (LPARAM)name);
+						wchar_t * ptr = name;
+						while (*ptr != 0 && *ptr == L' ') {
+							ptr++;
+						}
+						if (*ptr == 0 && name[0] != 0) {
+							name[0] = 0;
+							item = GetDlgItem(dialog, 0x541);
+							SendMessageA(item, 0x4B2, 0, (LPARAM)name);
+						}
+						if (strcmp(Wide_To_Narrow(name), Session.Handle) != 0) {
+							strcpy(Session.Handle, Wide_To_Narrow(name));
+							Send_Join_Queries(0, 0, 1, 0);
+							Net2DisplayUsersFull(false);
+							return FALSE;
+						}
+					}
+					break;
+
+				case 0x540:
+					Limit_Name_Text((HWND)lparam);
+					if (HIWORD(wparam) == 0x501) {
+						Send_Chat_Message(dialog, ColorMe, ColorUser);
+						return FALSE;
+					}
+					break;
+
+				case 0x549:
+					if (JoinState <= JOIN_NOTHING) {
+						int oldgame = CurGame;
+						int sel = SendDlgItemMessageA(dialog, 0x549, LB_GETCURSEL, 0, 0);
+						if (sel >= 0 && AllowGameSelect) {
+							CurGame = sel;
+							wcscpy(Session.GameName, Session.Games[sel]->Name);
+						}
+						if (HIWORD(wparam) == LBN_SELCHANGE) {
+							Clear_Vector(&Session.Players);
+							if (oldgame != CurGame) {
+								Send_Join_Queries(1, 1, 1, 0);
+							}
+							Net2DisplayUsersFull(false);
+							return FALSE;
+						}
+						if (HIWORD(wparam) == LBN_DBLCLK) {
+							_netresponse = 0x6CD;
+							return FALSE;
+						}
+					}
+					break;
+
+				case 0x5C0:
+					_netresponse = 0x5C0;
+					return FALSE;
+
+				case 0x6CC:
+				case 0x6CD:
+				{
+					EnableWindow(dialog, FALSE);
+					HWND item = GetDlgItem(dialog, 0x541);
+					if (item != NULL) {
+						EnableWindow(item, FALSE);
+					}
+					_netresponse = id;
+					return FALSE;
+				}
+			}
+			break;
+		}
+
+		case WM_MOUSEMOVE:
+		{
+			HWND help = GetDlgItem(dialog, 0x695);
+			if (help != NULL) {
+				RECT rect;
+				POINT point;
+				point.x = LOWORD(lparam);
+				point.y = HIWORD(lparam);
+				GetWindowRect(dialog, &rect);
+				point.x -= rect.left;
+				point.y -= rect.top;
+				wchar_t const * text = NullWString;
+				HWND child = ChildWindowFromPointEx(dialog, point, CWP_SKIPINVISIBLE);
+				if (child != NULL) {
+					char const * label = OwnerDraw::Control_Tooltip_Label((unsigned)dialog, child);
+					if (label != NULL) {
+						text = StringTable::LoadString(label, NULL, "C:\\RA2\\netdlg2.cpp", 2081);
+					}
+				}
+				SendMessageA(help, 0x4B2, 0, (LPARAM)text);
+				return FALSE;
+			}
+			break;
+		}
+
+		case 0x4EC:
+			Dialog_On_OD_4EC(dialog);
+			return FALSE;
+
+		case 0x4DB:
+			Focus_Next_Tab_Item((HWND)lparam, wparam != 0);
+			return FALSE;
+
+		case 0x497:
+		{
+			AllowGameSelect = true;
+			CurGame = 0;
+			SendDlgItemMessageA(dialog, 0x541, EM_LIMITTEXT, 0x10, 0);
+			SendDlgItemMessageA(dialog, 0x541, 0x4EB, 0, (LPARAM)L","); // level-2 1.001: the wide L"," (0x7d06dc, 4 bytes; the old narrow "," matched only its first 2 bytes)
+			SendDlgItemMessageA(dialog, 0x541, 0x4D1, 1, 0);
+			wchar_t * handle = Narrow_To_Wide(Session.Handle);
+			HWND item = GetDlgItem(dialog, 0x541);
+			SendMessageA(item, 0x4B2, 0, (LPARAM)handle);
+			Session.Options.ScenarioDescription[0] = 0;
+			Session.PrefColor = Session.Color;
+			Session.ColorIdx = Session.Color2;
+			Clear_Vector(&Session.Games);
+			Clear_Vector(&Session.Players);
+			Clear_Vector(&Session.Chat);
+
+			NodeNameType * node = new NodeNameType;
+			wcscpy(node->Name, Narrow_To_Wide(Session.Handle));
+			node->Chat.LastTime = 0;
+			node->Chat.LastChance = false;
+			node->Chat.Color = Session.GPacket.Chat.Color;
+			Session.Chat.Add(node);
+
+			NodeNameType * game = new NodeNameType;
+			wcscpy(game->Name, NullWString);
+			game->Game.IsOpen = false;
+			game->Game.LastTime = 0;
+			Session.Games.Add(game);
+
+			Send_Join_Queries(1, 0, 1, 1);
+			Net2DisplayGameList();
+			Net2DisplayUsersFull(false);
+			Dialog_On_WM_PAINT(dialog);
+			SetFocus(GetDlgItem(dialog, 0x540));
+			break;
+		}
+	}
+	return FALSE;
+}
 
 
 // level-2 1.001: defined in src/ra2/netdlg2.cpp (one definition per function)
@@ -1442,59 +1616,60 @@ static int Request_To_Join(int join_index) // level-2 1.001: no observer flag
 
 
 
-// level-2 1.001: Send_Join_Queries (0x1bae80) is defined and claimed in src/ra2/netdlg2.cpp; this 1.006 twin body (NET_CHAT_ANNOUNCE form) was removed (one definition, twins3).
+// level-2 1.001: 0x1bae80, the 1.001 body with its three timers and their atexit destructors (was claimed in src/ra2/netdlg2.cpp;
+// moved here with CurGame, twins4)
+void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init)
+{
+	static CDTimerClass<SystemTimerClass> game_timer;
+	static CDTimerClass<SystemTimerClass> player_timer;
+	static CDTimerClass<SystemTimerClass> chat_timer;
 
+	if (init) {
+		game_timer = 120;
+		player_timer = 35;
+		chat_timer = 83;
+	}
 
+	if (game_timer == 0 || gamenow) {
+		game_timer = 120;
+		if (WS_Top_Window_ID() != 0xBC || gamenow) {
+			GlobalPacketType packet;
+			memset(&packet, 0, sizeof(packet));
+			packet.Command = NET_QUERY_GAME;
+			strcpy(packet.Name, Session.Handle);
+			Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL);
+			if (Session.IsBridge) {
+				Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.BridgeNet);
+			}
+		}
+	}
 
+	if ((CurGame > 0 && CurGame < Session.Games.Count() && player_timer == 0) || playernow) {
+		player_timer = 35;
+		GlobalPacketType packet;
+		memset(&packet, 0, sizeof(packet));
+		packet.Command = NET_QUERY_PLAYER;
+		strcpy(packet.Name, Wide_To_Narrow(Session.Games[CurGame]->Name));
+		Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL);
+		if (Session.IsBridge) {
+			Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.BridgeNet);
+		}
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	if ((chat_timer == 0 && JoinState < JOIN_CONFIRMED) || chatnow) {
+		chat_timer = 83;
+		GlobalPacketType packet;
+		memset(&packet, 0, sizeof(packet));
+		packet.Command = NET_CHAT_ANNOUNCE;
+		strcpy(packet.Name, Session.Handle);
+		packet.Chat.ID = Session.UniqueID;
+		packet.Chat.Color = Session.PrefColor;
+		Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL);
+		if (Session.IsBridge) {
+			Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.BridgeNet);
+		}
+	}
+}
 
 
 // level-2 1.001: defined in src/ra2/netdlg2.cpp (one definition per function)

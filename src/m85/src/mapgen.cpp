@@ -4018,11 +4018,11 @@ static int _rugged_min[5] = {20, 20, 20, 20, 20}; // RA2
 static int _rugged_max[5] = {100, 100, 100, 100, 100}; // RA2
 
 /*
-** RA2: the vegetation ranges are read through pointers that nothing ever sets, so RA2 reads
-** through a null pointer here (RA2 bug, kept).
+** level-2 1.001: the vegetation ranges are RandomMapGen's RMGVegetationMinimums / RMGVegetationMaximums
+** lists (their Vector pointers at RandomMapGen+0x288 / +0x2A4 = retail 0xa57c08 / 0xa57c24; offsetof
+** probe of mapgen.h, fieldtwin1), filled from RMG.INI by Read_RMG_INI. The old separate static
+** pointers _vegetation_min / _vegetation_max were never written, so the claimed code read zeros.
 */
-static int * _vegetation_min; // RA2
-static int * _vegetation_max; // RA2
 
 
 /// <summary>
@@ -4050,8 +4050,8 @@ void MapSeedClass::Randomize_For_Map_Type(int map_type) // RA2: not in TibSun, a
 	Cliffs = Random_Setting(_region_size_min[map_type], _region_size_max[map_type]); // RA2
 	Tiberium = Resources * 20; // RA2
 	TiberiumLayout = Random_Setting(0, 100); // RA2
-	int minimum = _vegetation_min[map_type]; // RA2
-	int maximum = _vegetation_max[map_type]; // RA2
+	int minimum = RandomMapGen.RMGVegetationMinimums[map_type]; // RA2
+	int maximum = RandomMapGen.RMGVegetationMaximums[map_type]; // RA2
 	if (minimum < 0) { // RA2
 		minimum = 0; // RA2
 	} else if (minimum > 100) { // RA2

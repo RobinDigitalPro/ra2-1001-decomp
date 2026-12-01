@@ -630,14 +630,13 @@ void Send_Lobby_Options(bool a, bool b);           // 0x5be350
 
 void Enable_Host_Controls(HWND dialog, bool flag);  // 0x5c5930
 
-extern int SelectedGame;                        // 0xa59a10 (this file's .bss, name provisional)
 
 void Net2DisplayUsersFull(bool flag);             // 0x5b6fb0, defined below
-void Net2DisplayGameList();                        // 0x5b7960, defined below
+void Net2DisplayGameList();                        // 0x5b7960, src/m85/src/netdlg2.cpp (twins4)
 void Send_Chat_Message(HWND dialog, int color, int id);   // 0x5ba060, defined below
 void Get_Join_Responses();                             // 0x5bb510, defined below
 int Net2GetAccept(char const * name);     // 0x5b7e20, defined below
-void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init);   // 0x5bae80, defined below
+void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init);   // 0x5bae80, src/m85/src/netdlg2.cpp (twins4)
 
 // ---- end of local declarations ----
 
@@ -705,119 +704,11 @@ void Shutdown_Network_5B76A0()   // provisional name; Shutdown_Network is 0x5b67
     PacketTransport = NULL;
 }
 
-// 0x5b76d0
-void Net2ServiceGameList()
-{
-    for (int i = 1; i < Session.Games.ActiveCount; i++) {
-        if (wcscmp(Session.Games[i]->Name, Session.GameName) != 0) {
-            if (TickCount.Value() - Session.Games[i]->Game.LastTime > 300) {
-                DebugString("Game '%ls' has timed out\n", Session.Games[i]->Name);
-                delete Session.Games[i];
-                Session.Games.Delete(Session.Games[i]);
-                Net2DisplayGameList();
-                if (i <= SelectedGame) {
-                    Net2DisplayUsersFull(false);
-                    Send_Join_Queries(0, 1, 0, 0);
-                }
-            }
-        }
-    }
+// level-2 1.001: Net2ServiceGameList (0x5b76d0) and Net2DisplayGameList (0x5b7960) are defined in src/m85/src/netdlg2.cpp with
+// CurGame, the one retail object 0xa59a10 (twins4).
 
-    for (int j = 1; j < Session.Chat.ActiveCount; j++) {
-        if (Session.Chat[j]->Chat.LastTime == 0) {
-            Session.Chat[j]->Chat.LastTime = TickCount.Value();
-        }
-        if (TickCount.Value() - Session.Chat[j]->Chat.LastTime > 360) {
-            delete Session.Chat[j];
-            Session.Chat.Delete(Session.Chat[j]);
-            Net2DisplayUsersFull(false);
-        } else if (TickCount.Value() - Session.Chat[j]->Chat.LastTime > 300 && !Session.Chat[j]->Chat.LastChance) {
-            GlobalPacketType packet;
-            memset(&packet, 0, sizeof(packet));
-            strcpy(packet.Name, Session.Handle);
-            packet.Command = NET_PING;
-            Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.Chat[j]->Address);
-            Call_Back();
-            Session.Chat[j]->Chat.LastChance = true;
-        }
-    }
-}
-
-// 0x5b7960
-void Net2DisplayGameList()
-{
-    wchar_t buffer[80];
-
-    if (WS_Top_Window_ID() != DLG_LAN_LOBBY) {
-        return;
-    }
-
-    HWND dialog = WS_Top_Window();
-    HWND list = GetDlgItem(dialog, 0x549);
-
-    if (SelectedGame >= Session.Games.ActiveCount) {
-        SelectedGame = Session.Games.ActiveCount - 1;
-        Send_Join_Queries(0, 1, 0, 0);
-    }
-    if (SelectedGame < 0) {
-        SelectedGame = 0;
-    }
-
-    int top = SendDlgItemMessageA(dialog, 0x549, LB_GETTOPINDEX, 0, 0);
-    SendDlgItemMessageA(dialog, 0x549, 0x49d, 0, 1);
-    SendMessageA(list, LB_RESETCONTENT, 0, 0);
-#line 488 "C:\\RA2\\netdlg2.cpp"
-    SendMessageA(list, 0x4cd, 0, (LPARAM)StringTable::LoadString("TXT_LOBBY", NULL, __FILE__, __LINE__));
-
-    for (int i = 1; i < Session.Games.ActiveCount; i++) {
-        NodeNameType * game = Session.Games[i];
-        if (game->Game.IsOpen) {
-#line 494
-            swprintf(buffer, StringTable::LoadString("TXT_THATGUYS_GAME", NULL, __FILE__, __LINE__), game->Name);
-        } else {
-#line 496
-            swprintf(buffer, StringTable::LoadString("TXT_THATGUYS_GAME_BRACKET", NULL, __FILE__, __LINE__), game->Name);
-        }
-        SendMessageA(list, 0x4cd, 0, (LPARAM)buffer);
-    }
-
-    SendDlgItemMessageA(dialog, 0x549, LB_SETCURSEL, SelectedGame, 0);
-    SendDlgItemMessageA(dialog, 0x549, LB_SETTOPINDEX, top, 0);
-    SendDlgItemMessageA(dialog, 0x549, 0x49d, 0, 0);
-    HWND item = GetDlgItem(dialog, 0x549);
-    InvalidateRect(item, NULL, FALSE);
-    UpdateWindow(item);
-}
-
-// 0x5b7b10
-void Build_Options_String(char * buffer)
-{
-    Wstring name(Session.ScenarioName ? Wstring_FromWide(Session.ScenarioName) : Wstring(NullString));
-
-    sprintf(buffer, "%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%s,%d,%d,%d,%s,%s:",
-        Seed, Options.GameSpeed, Session.GameSpeed, Session.Credits, Session.UnitCount,
-        Session.ShortGame, Session.SuperWeapons, Session.BuildOffAlly, Session.MCVRedeploy, Session.Crates,
-        Session.Field018, name.get(), Session.Field884, Session.Flag880, Session.Field87C,
-        Session.ScenarioFile, Session.Field85A);
-
-    int count = Session.Players.ActiveCount;
-    memset(OptionsString, 0, sizeof(OptionsString));
-    for (int i = 0; i < count; i++) {
-        NodeNameType * node = Session.Players[i];
-        int side = node->Get_Country();
-        int color = node->Get_Color();
-        sprintf(OptionsString + strlen(OptionsString), "%s,%d,%d,", Wide_To_Narrow(Session.Players[i]->Name), side, color);
-    }
-    OptionsString[strlen(OptionsString) - 1] = ':';
-    strcat(OptionsString, "@:");
-
-    for (int j = 0; j < 8; j++) {
-        sprintf(OptionsString + strlen(OptionsString), "%d,%d,%d,", Session.SlotA[j], Session.SlotB[j], Session.SlotC[j]);
-    }
-
-    DebugString("Size of options string is %d bytes\n", strlen(OptionsString));
-    strcat(buffer, OptionsString);
-}
+// level-2 1.001: 0x5b7b10 is Net2EncodeGameopt, defined and claimed in src/m85/src/netdlg2.cpp; this unreferenced twin body
+// (Build_Options_String) was removed (twins4).
 
 // 0x5b7d80
 void Net2SetAccept(char const * name, int state)
@@ -972,7 +863,8 @@ bool Guest_Start_Game()
         DebugString("Failed to find local scenario, file name is %d\n", Session.ScenarioFile);
         if ((Session.Flag880 && !Session.Is_Random_Map()) || !Get_File_From_Host(Session.ScenarioFile, 3, 1)) {
             Session.ScenarioIdx = -1;
-#line 676
+// level-2 1.001: the file name of the removed #line 488 (Net2DisplayGameList moved to m85, twins4)
+#line 676 "C:\\RA2\\netdlg2.cpp"
             WWMessageBox().Process(StringTable::LoadString("TXT_UNABLE_PLAY_WAAUGH", NULL, __FILE__, __LINE__), StringTable::LoadString("TXT_OK", NULL, __FILE__, __LINE__));
 
             GlobalPacketType packet;
@@ -1006,175 +898,7 @@ bool Guest_Start_Game()
     return true;
 }
 
-// 0x5b9a30
-LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)   // dialog 0xBB; m85 netdlg2.cpp name
-{
-    switch (message) {
-        case WM_ERASEBKGND:
-            return TRUE;
-
-        case WM_PAINT:
-            Dialog_On_WM_PAINT(dialog);
-            Slide_Pending_Dialog(dialog);
-            ValidateRect(dialog, NULL);
-            return FALSE;
-
-        case WM_DRAWITEM:
-            Dialog_On_WM_DRAWITEM(lparam);
-            return TRUE;
-
-        case WM_COMMAND:
-        {
-            int id = LOWORD(wparam);
-            switch (id) {
-                case 0x541:
-                    if (IsWindowEnabled(dialog) && _netresponse == 0) {
-                        wchar_t name[0x14];
-                        name[0] = 0;
-                        HWND item = GetDlgItem(dialog, 0x541);
-                        SendMessageA(item, 0x4b3, 0x14, (LPARAM)name);
-                        wchar_t * ptr = name;
-                        while (*ptr != 0 && *ptr == L' ') {
-                            ptr++;
-                        }
-                        if (*ptr == 0 && name[0] != 0) {
-                            name[0] = 0;
-                            item = GetDlgItem(dialog, 0x541);
-                            SendMessageA(item, 0x4b2, 0, (LPARAM)name);
-                        }
-                        if (strcmp(Wide_To_Narrow(name), Session.Handle) != 0) {
-                            strcpy(Session.Handle, Wide_To_Narrow(name));
-                            Send_Join_Queries(0, 0, 1, 0);
-                            Net2DisplayUsersFull(false);
-                            return FALSE;
-                        }
-                    }
-                    break;
-
-                case 0x540:
-                    Limit_Name_Text((HWND)lparam);
-                    if (HIWORD(wparam) == 0x501) {
-                        Send_Chat_Message(dialog, ColorMe, ColorUser);
-                        return FALSE;
-                    }
-                    break;
-
-                case 0x549:
-                    if (JoinState <= 0) {
-                        int oldgame = SelectedGame;
-                        int sel = SendDlgItemMessageA(dialog, 0x549, LB_GETCURSEL, 0, 0);
-                        if (sel >= 0 && AllowGameSelect) {
-                            SelectedGame = sel;
-                            wcscpy(Session.GameName, Session.Games[sel]->Name);
-                        }
-                        if (HIWORD(wparam) == LBN_SELCHANGE) {
-                            Clear_Vector(&Session.Players);
-                            if (oldgame != SelectedGame) {
-                                Send_Join_Queries(1, 1, 1, 0);
-                            }
-                            Net2DisplayUsersFull(false);
-                            return FALSE;
-                        }
-                        if (HIWORD(wparam) == LBN_DBLCLK) {
-                            _netresponse = 0x6cd;
-                            return FALSE;
-                        }
-                    }
-                    break;
-
-                case 0x5c0:
-                    _netresponse = 0x5c0;
-                    return FALSE;
-
-                case 0x6cc:
-                case 0x6cd:
-                {
-                    EnableWindow(dialog, FALSE);
-                    HWND item = GetDlgItem(dialog, 0x541);
-                    if (item != NULL) {
-                        EnableWindow(item, FALSE);
-                    }
-                    _netresponse = id;
-                    return FALSE;
-                }
-            }
-            break;
-        }
-
-        case WM_MOUSEMOVE:
-        {
-            HWND help = GetDlgItem(dialog, 0x695);
-            if (help != NULL) {
-                RECT rect;
-                POINT point;
-                point.x = LOWORD(lparam);
-                point.y = HIWORD(lparam);
-                GetWindowRect(dialog, &rect);
-                point.x -= rect.left;
-                point.y -= rect.top;
-                wchar_t const * text = NullWString;
-                HWND child = ChildWindowFromPointEx(dialog, point, CWP_SKIPINVISIBLE);
-                if (child != NULL) {
-                    char const * label = OwnerDraw::Control_Tooltip_Label((unsigned)dialog, child);
-                    if (label != NULL) {
-#line 2081
-                        text = StringTable::LoadString(label, NULL, __FILE__, __LINE__);
-                    }
-                }
-                SendMessageA(help, 0x4b2, 0, (LPARAM)text);
-                return FALSE;
-            }
-            break;
-        }
-
-        case 0x4ec:
-            Dialog_On_OD_4EC(dialog);
-            return FALSE;
-
-        case 0x4db:
-            Focus_Next_Tab_Item((HWND)lparam, wparam != 0);
-            return FALSE;
-
-        case 0x497:
-        {
-            AllowGameSelect = true;
-            SelectedGame = 0;
-            SendDlgItemMessageA(dialog, 0x541, EM_LIMITTEXT, 0x10, 0);
-            SendDlgItemMessageA(dialog, 0x541, 0x4eb, 0, (LPARAM)",");
-            SendDlgItemMessageA(dialog, 0x541, 0x4d1, 1, 0);
-            wchar_t * handle = Narrow_To_Wide(Session.Handle);
-            HWND item = GetDlgItem(dialog, 0x541);
-            SendMessageA(item, 0x4b2, 0, (LPARAM)handle);
-            Session.ScenarioName[0] = 0;
-            Session.UniqueID = Session.Color;
-            Session.Field120 = Session.ColorPref;
-            Clear_Vector(&Session.Games);
-            Clear_Vector(&Session.Players);
-            Clear_Vector(&Session.Chat);
-
-            NodeNameType * node = new NodeNameType;
-            wcscpy(node->Name, Narrow_To_Wide(Session.Handle));
-            node->Chat.LastTime = 0;
-            node->Chat.LastChance = false;
-            node->Chat.Value = Session.GPacket.PlayerInfo.Value2;
-            Session.Chat.Add(node);
-
-            NodeNameType * game = new NodeNameType;
-            wcscpy(game->Name, NullWString);
-            game->Game.IsOpen = false;
-            game->Game.LastTime = 0;
-            Session.Games.Add(game);
-
-            Send_Join_Queries(1, 0, 1, 1);
-            Net2DisplayGameList();
-            Net2DisplayUsersFull(false);
-            Dialog_On_WM_PAINT(dialog);
-            SetFocus(GetDlgItem(dialog, 0x540));
-            break;
-        }
-    }
-    return FALSE;
-}
+// level-2 1.001: MPlayer_Game_List_Dialog_Proc (0x5b9a30, dialog 0xBB) is defined in src/m85/src/netdlg2.cpp (twins4).
 
 // 0x5ba060
 void Send_Chat_Message(HWND dialog, int color, int id)
@@ -1565,59 +1289,7 @@ void Unjoin_Game(int game)
     Session.GameName[0] = 0;
 }
 
-// 0x5bae80
-void Send_Join_Queries(int gamenow, int playernow, int chatnow, int init)
-{
-    static CDTimerClass<SystemTimerClass> game_timer;
-    static CDTimerClass<SystemTimerClass> player_timer;
-    static CDTimerClass<SystemTimerClass> chat_timer;
-
-    if (init) {
-        game_timer = 120;
-        player_timer = 35;
-        chat_timer = 83;
-    }
-
-    if (game_timer == 0 || gamenow) {
-        game_timer = 120;
-        if (WS_Top_Window_ID() != DLG_LAN_HOST || gamenow) {
-            GlobalPacketType packet;
-            memset(&packet, 0, sizeof(packet));
-            packet.Command = NET_QUERY_GAME;
-            strcpy(packet.Name, Session.Handle);
-            Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL);
-            if (Session.IsBridge) {
-                Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.BridgeNet);
-            }
-        }
-    }
-
-    if ((SelectedGame > 0 && SelectedGame < Session.Games.ActiveCount && player_timer == 0) || playernow) {
-        player_timer = 35;
-        GlobalPacketType packet;
-        memset(&packet, 0, sizeof(packet));
-        packet.Command = NET_QUERY_PLAYER;
-        strcpy(packet.Name, Wide_To_Narrow(Session.Games[SelectedGame]->Name));
-        Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL);
-        if (Session.IsBridge) {
-            Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.BridgeNet);
-        }
-    }
-
-    if ((chat_timer == 0 && JoinState < 2) || chatnow) {
-        chat_timer = 83;
-        GlobalPacketType packet;
-        memset(&packet, 0, sizeof(packet));
-        packet.Command = NET_CHAT_QUERY;
-        strcpy(packet.Name, Session.Handle);
-        packet.PlayerInfo.Value1 = Session.Field104;
-        packet.PlayerInfo.Value2 = Session.UniqueID;
-        Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL);
-        if (Session.IsBridge) {
-            Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.BridgeNet);
-        }
-    }
-}
+// level-2 1.001: Send_Join_Queries (0x5bae80) and its three timers are defined in src/m85/src/netdlg2.cpp (twins4).
 
 // 0x5bb2a0
 bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address)

@@ -394,4 +394,35 @@ No STEERING line, no COUNT ANCHOR and no kind-2 / kind-3 construct was added. Fo
 - Unchanged: the RA2_VELOCITY_PLANAR per-TU switch (gp3 entry) stays; `position(previous, previous.Z)` is still used.
 - Community form, not steering: the second velocity site is written out (`new_velocity.X = velocity.X; new_velocity.Y = velocity.Y;`)
   as in meastes F78. With the wrapper at both sites, VC6 sums the slow-speed squares as X, Y, Z instead of 1.001's Y, X, Z.
+# fieldtwin1 REMATCH additions (2026-12-01)
+
+Leftover declarations after the field twin fixes: no definition and no user. The retail state is a Map member.
+
+| file | declaration | label | evidence |
+|---|---|---|---|
+| src/m85/include/super.h | `extern SuperWeaponType CurrentSuperWeaponType;` | COUNT ANCHOR (end phase) | Gate s1: removing it makes house.cpp AI_Build_Defense 0xf0690 and sidebar.cpp Reposition_Sidebar 0x2770d0 not_matched (4 symbol conflicts on TacticalRect). Restored: s1c 2037/2037. The state is Map.IsTargettingMode (Map+0x11B4) |
+| src/m85/src/sidebar.cpp | `extern bool IsCameoTextShown;` | COUNT ANCHOR (end phase) | Gate s4: Reposition_Sidebar not_matched. Restoring only this line: b1 107/107. The state is Map.IsCameoText (Map+0x4EE0) |
+| src/m85/include/sidebar.h | `static Rect DirtyRect;` | kept (W40), not a measured anchor | Removal not measured. W40: static data member declarations in a shared header are count-bearing (117 claimed includers). The state is Map.LastDrawRect (Map+0x1208) |
+| src/m85/include/sidebar.h | `static bool IsSidebarRedrawPending;` | kept (W40), not a measured anchor | As above. The state is Map.IsForceCompleteRedraw (Map+0x4EE3) |
+
+These declarations have no runtime effect, and a non-VC6 build can drop all four. Re-judge them when the final exe is built: try
+removing them, or replacing each one for one by a real declaration.
+
+Not steering:
+- ra2 Super.CPP `class MouseClass : public MapClass { }; extern MouseClass Map;` is a W37 stub decoration fix: Map's real
+  decoration.
+- The stub member `char Unknown0[0x11b4]; SuperWeaponType IsTargettingMode;` is a W35 member at its proven offset.
+# twins4 REMATCH additions (2026-12-01)
+
+No STEERING and no COUNT ANCHOR lines were added. No kind-3.
+
+Source corrections (not steering; real retail form):
+- src/m85/src/netdlg2.cpp MPlayer_Game_List_Dialog_Proc (0x1b9a30), message 0x497: `(LPARAM)L","` (wide, 0x7d06dc) replaces the
+  narrow "," of the former ra2 body, which matched only by its first 2 bytes.
+- src/ra2/netdlg2.cpp: `#line 676 "C:\\RA2\\netdlg2.cpp"` carries the retail file name that the removed `#line 488` set.
+
+Rework notes:
+- MultiplayerGameMode registry: Default_Game_Mode (0x1b39d0) and Fill_Game_Mode_List (0x1b3cf0) are free functions,
+  Game_Mode_Count (0x1b3a90) a static member; the names are provisional (community: First_Game_Mode / GetModeCount), no binary
+  evidence for either form (calling convention and member/free are byte-neutral here).
 

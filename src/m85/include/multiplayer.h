@@ -54,7 +54,7 @@ class MultiplayerGameMode
 		};
 
 		static MultiplayerGameMode * __fastcall Get(int index);
-		static int __cdecl GetModeCount(void); // RA2: the number of registered game modes, at 0x005B6F80
+		static int Game_Mode_Count(void); // level-2 1.001: 0x1b3a90, the claimed decoration (src/ra2/Multiplayer.cpp; was __cdecl GetModeCount, twins4)
 		CCINIClass * GetINI(void);
 		bool IsMapAllowed(MultiMission const * map);
 		MultiplayerTeam * GetTeam(int index);
