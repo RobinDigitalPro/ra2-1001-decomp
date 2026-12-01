@@ -59,55 +59,55 @@ void ToolTipManager::Activate(bool state)
 /// brings a tooltip up and later takes it away again.
 /// </summary>
 /// <param name="msg">The window message to examine.</param>
-void ToolTipManager::Message_Handler(MSG * msg)
-{
-	if (IsActive == true) {
+// level-2 1.001: REMOVED ToolTipManager::Message_Handler - twin of the claimed ra2 ToolTip.cpp body 0x6e07a0 (renamed Message_Handler there; cleanup1)
 
-		switch (msg->message) {
-			case WM_LBUTTONDOWN:
-			case WM_LBUTTONUP:
-			case WM_RBUTTONDOWN:
-			case WM_RBUTTONUP:
-			case WM_MBUTTONDOWN:
-			case WM_MBUTTONUP:
-				KillTimer(Window, TOOLTIP_EVENT);
-				Reset_Current();
-				break;
 
-			case WM_MOUSEMOVE:
-				if (ToolTipDelay != 0 && !CursorCheat) {
-				KillTimer(Window, TOOLTIP_EVENT);
-				SetTimer(Window, TOOLTIP_EVENT, ToolTipDelay, NULL);
-				Reset_Current();
-				} else {
-					GetCursorPos((LPPOINT)&LastMousePos);
-					ScreenToClient(Window, (LPPOINT)&LastMousePos);
-					CurrentToolTip = Find_From_Pos((Point2D &)LastMousePos);
-					if (Process()) {
-						SetTimer(Window, TOOLTIP_EVENT, ToolTipLifetime, NULL);
-					}
-				}
-				break;
 
-			case WM_TIMER:
-				if (msg->wParam == TOOLTIP_EVENT) {
-					KillTimer(Window, TOOLTIP_EVENT);
-					if (CurrentToolTip != NULL) {
-						Reset_Current();
-					} else {
-						GetCursorPos((LPPOINT)&LastMousePos);
-						ScreenToClient(Window, (LPPOINT)&LastMousePos);
-						CurrentToolTip = Find_From_Pos((Point2D &)LastMousePos);
-						if (Process()) {
-							SetTimer(Window, TOOLTIP_EVENT, ToolTipLifetime, NULL);
-						}
-					}
-				}
-				break;
 
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

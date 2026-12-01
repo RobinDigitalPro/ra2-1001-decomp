@@ -185,12 +185,12 @@ void Get_Join_Responses(void); // RA2: 0x005C08A0
 void Send_Chat_Message(HWND dialog, int color, int recipients); // RA2: as above
 
 
-bool Net2Callback(void)
-{
-	Call_Back();
-	Get_Join_Responses();
-	return(false);
-}
+// level-2 1.001: REMOVED Net2Callback - same-body twin of the claimed ra2 netdlg2.cpp Net_Service_Callback 0x5b6ef0 (cleanup1, port3 proposal 3)
+
+
+
+
+
 
 
 void Send_Slot_Names(void) // RA2: 0x005BBD20; sends the lobby's slot names to every other player
@@ -213,10 +213,10 @@ void Send_Slot_Names(void) // RA2: 0x005BBD20; sends the lobby's slot names to e
 /// This routine is the entry point the network code reaches for whenever a change to the
 /// user list has to find its way onto the screen.
 /// </summary>
-void Net2DisplayUsers(void)
-{
-	Net2DisplayUsersFull(false); // RA2: as above
-}
+// level-2 1.001: REMOVED Net2DisplayUsers - same-body twin of the claimed ra2 netdlg2.cpp Refresh_Player_List 0x5b6fa0 (cleanup1)
+
+
+
 
 
 /***********************************************************************************************
@@ -955,7 +955,7 @@ bool Net_Join_Dialog(void) // RA2: as above
 			// Force user to enter a name
 			//...............................................................
 			if (strlen(Session.Handle) < 1) {
-				ODMessageBox(StringTable::LoadString("TXT_NAME_BLANK", NULL, "C:\\RA2\\netdlg2.cpp", 1519), 0, Net2Callback, false); // RA2: as above
+				ODMessageBox(StringTable::LoadString("TXT_NAME_BLANK", NULL, "C:\\RA2\\netdlg2.cpp", 1519), 0, Net_Service_Callback, false); // RA2: as above
 				ok = false;
 			}
 
@@ -964,7 +964,7 @@ bool Net_Join_Dialog(void) // RA2: as above
 			//...............................................................
 			for (int i = 0; i < Session.Games.Count(); i++) {
 				if (ok && !_stricmp(Wide_To_Narrow(Session.Games[i]->Name), Session.Handle)) { // RA2: as above
-					ODMessageBox(StringTable::LoadString("TXT_GAMENAME_MUSTBE_UNIQUE", NULL, "C:\\RA2\\netdlg2.cpp", 1529), 0, Net2Callback, false); // RA2: as above
+					ODMessageBox(StringTable::LoadString("TXT_GAMENAME_MUSTBE_UNIQUE", NULL, "C:\\RA2\\netdlg2.cpp", 1529), 0, Net_Service_Callback, false); // RA2: as above
 					ok = false;
 					break;
 				}
@@ -1834,7 +1834,7 @@ void Get_Join_Responses(void) // RA2: as above
 					item = StringTable::LoadString("TXT_SERIAL_DUP", NULL, "C:\\RA2\\netdlg2.cpp", 3985); // RA2: as above
 				}
 				if (item) {
-					ODMessageBox(item, 0, Net2Callback, false); // RA2: as above
+					ODMessageBox(item, 0, Net_Service_Callback, false); // RA2: as above
 				}
 				if (WS_Top_Window_ID() == 0xBB) { // RA2: as above
 					HWND window = WS_Top_Window();
@@ -2183,9 +2183,9 @@ void Get_Join_Responses(void) // RA2: as above
 
 
 
-void __cdecl Join_Lobby_Reset_Ready(void) // RA2: 0x005C2940; sends message 0x4DC to the ready button of the joiner's lobby
-{
-	HWND dialog = WS_Top_Window(); // RA2: as above
-	HWND button = GetDlgItem(dialog, 0x59F); // RA2: as above
-	SendMessage(button, 0x4DC, 0, 0); // RA2: as above
-}
+// level-2 1.001: REMOVED Join_Lobby_Reset_Ready - same-body twin of the claimed ra2 netdlg2.cpp Host_Clear_Start_Button 0x5bd4d0 (cleanup1)
+
+
+
+
+

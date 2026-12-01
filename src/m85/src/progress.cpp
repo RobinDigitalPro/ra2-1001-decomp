@@ -179,26 +179,26 @@ inline ColorScheme * ProgressScreenClass::Player_Scheme(int index)
 /// RA2: loads the progress bar shape and, when given, the title page to show behind the bars; the drawer
 /// replaces the bars' colour scheme drawer when not NULL.
 /// </summary>
-void ProgressScreenClass::Set_Graphic_Data(char const * progbar, char const * background, ConvertClass * drawer)
-{
-	if (progbar != NULL) {
-		if (Shape != NULL) {
-			if (BufferOwned) {
-				delete [] (char *)Shape;
-				BufferOwned = false;
-			}
-			Shape = NULL;
-		}
-		Shape = (ShapeSet *)Load_Alloc_Data(progbar, BufferOwned);
-		if (Shape != NULL) {
-			if (background != NULL) {
-				Background = background;
-				Load_Title_Page(background, false);
-			}
-			Drawer = drawer;
-		}
-	}
-}
+// level-2 1.001: REMOVED ProgressScreenClass::Set_Graphic_Data - same-body twin of the claimed ra2 TU_6166B0.cpp body 0x216ae0 (renamed there to this typed form; cleanup1, port3 proposal 4)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

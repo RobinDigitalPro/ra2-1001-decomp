@@ -437,7 +437,7 @@ void PhoneBookDialogClass::Delete_Entry()
     if (list) {
         Session.CurPhoneIdx = SendMessageA(list, LB_GETCURSEL, 0, 0);
         if (Session.CurPhoneIdx > -1) {
-            Session.PhoneBook.Delete(Session.CurPhoneIdx);
+            Session.PhoneBook.Delete_Index(Session.CurPhoneIdx);
             Changed = true;
             Fill_List();
             if (Session.CurPhoneIdx == -1) {

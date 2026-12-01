@@ -106,7 +106,7 @@ extern VQHandle *CurrentVQ;
 class MovieHandle
 {
 	public:
-		virtual ~MovieHandle(void);
+		virtual ~MovieHandle(void) = 0; // level-2 1.001: pure virtual destructor (retail MovieHandle slot 0 = __purecall 0x4b85d0; cleanup1)
 		virtual bool AdvanceFrame(void) = 0;
 		// level-2 1.001: no Waiting() virtual (the RTTI vtables have 10 slots; slot 4 is FramesLeft)
 		virtual void Pause(bool pause) = 0;

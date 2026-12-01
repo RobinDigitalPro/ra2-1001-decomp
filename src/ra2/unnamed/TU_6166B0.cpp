@@ -19,7 +19,7 @@ ColorScheme * Fetch_Scheme_By_Name(char const * name, int shades);    // 0x65ace
 extern Surface * HiddenSurface;                         // 0x821c94
 void * Load_Alloc_Data(char const * name, bool & allocated);   // 0x495050
 Surface * Country_Flag(int side);                        // 0x4d0b50 (m85 name)
-void Load_Title_Page(char const * name, bool visible);  // 0x515020 (m85 init.cpp; Set_Shape passes its palette argument)
+class ConvertClass; void Load_Title_Page(char const * name, bool visible);  // 0x515020 (m85 init.cpp; Set_Graphic_Data passes its background argument)
 
 struct NodeNameType {
     int Get_Color();                                         // 0x664e90
@@ -72,7 +72,7 @@ public:
     ColorScheme * Text_Scheme(void) const;
     ColorScheme * Bar_Scheme(void) const;
     ColorScheme * Player_Scheme(int index);
-    void Set_Shape(char const * name, void * palette, int x74);
+    void Set_Graphic_Data(char const * progbar, char const * background, ConvertClass * drawer);   // level-2 1.001: the m85 typed form (cleanup1; was Set_Shape(name, palette, x74))
     void Set_Row_Width(int value);
     void Shape_Size(int & width, int & height);
     void Flag_Size(int & width, int & height);
@@ -89,7 +89,7 @@ public:
     int X50;                        // +0x50
     ShapeFileStruct * Shape;        // +0x54
     bool IsShapeAllocated;          // +0x58
-    void * Palette;                 // +0x5c
+    char const * Background;        // +0x5c (cleanup1: was void * Palette)
     bool IsActive;                  // +0x60
     char Count;                     // +0x61
     char X62;                       // +0x62
@@ -98,7 +98,7 @@ public:
     int X6C;                        // +0x6c
     bool X70;                       // +0x70
     bool X71;                       // +0x71
-    int X74;                        // +0x74
+    ConvertClass * Drawer;          // +0x74 (cleanup1: was int X74)
     int X78;                        // +0x78
     int X7C;                        // +0x7c
     int Side;                       // +0x80
@@ -184,19 +184,19 @@ ColorScheme * ProgressScreenClass::Player_Scheme(int index)
     return scheme;
 }
 
-void ProgressScreenClass::Set_Shape(char const * name, void * palette, int x74)
+void ProgressScreenClass::Set_Graphic_Data(char const * progbar, char const * background, ConvertClass * drawer)
 {
-    if (name != 0) {
+    if (progbar != 0) {
         if (Shape != 0) {
             Free_Shape();
         }
-        Shape = (ShapeFileStruct *)Load_Alloc_Data(name, IsShapeAllocated);
+        Shape = (ShapeFileStruct *)Load_Alloc_Data(progbar, IsShapeAllocated);
         if (Shape != 0) {
-            if (palette != 0) {
-                Palette = palette;
-                Load_Title_Page((char const *)palette, false);
+            if (background != 0) {
+                Background = background;
+                Load_Title_Page(background, false);
             }
-            X74 = x74;
+            Drawer = drawer;
         }
     }
 }

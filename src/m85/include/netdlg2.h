@@ -16,8 +16,8 @@
 struct GlobalPacketType;
 class IPXAddressClass;
 
-bool Net2Callback(void);
-void Net2DisplayUsers(void);
+bool Net_Service_Callback(void); // level-2 1.001: the claimed ra2 netdlg2.cpp body 0x5b6ef0 (cleanup1; was Net2Callback)
+void Refresh_Player_List(void); // level-2 1.001: the claimed ra2 netdlg2.cpp body 0x5b6fa0 (cleanup1; was Net2DisplayUsers)
 bool Net2Init_Network(void);
 void Net2Shutdown_Network(void);
 void Net2EncodeGameopt(char *out);

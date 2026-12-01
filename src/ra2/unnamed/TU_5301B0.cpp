@@ -68,7 +68,7 @@ public:
     unsigned short Check();
     unsigned short Get();
     bool Put(unsigned short key);
-    bool Put_Key_Message(unsigned short vk_key, bool release);
+private: bool Put_Key_Message(unsigned short vk_key, bool release); public: // level-2 1.001: private, one decoration (AAE) with the claimed m85 keyboard.cpp body 0x130730 (cleanup1)
     bool Put_Mouse_Message(unsigned short vk_key, int x, int y, bool release);
     bool Put_Char_Message(char character);
     char To_ASCII(unsigned short key);
@@ -141,45 +141,45 @@ inline bool WWKeyboardClass::Put(unsigned short key)
 }
 
 // level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
-bool WWKeyboardClass::Put_Key_Message(unsigned short vk_key, bool release)
-{
-    if (IgnoreInput && vk_key != VK_ESCAPE) {
-        return true;
-    }
-    Set_Key_State(vk_key, release);
-    if (!Is_Mouse_Key(vk_key) && (vk_key & 0xff) != KN_CHAR) {
-        if (Get_Key_State(VK_SHIFT) & 0x8000) vk_key |= KN_SHIFT_BIT;
-        if (Get_Key_State(VK_CONTROL) & 0x8000) vk_key |= KN_CTRL_BIT;
-        if (Get_Key_State(VK_MENU) & 0x8000) {
-            if (vk_key == VK_TAB) return true;
-            vk_key |= KN_ALT_BIT;
-        }
-    }
-    if (release) {
-        vk_key |= KN_RLSE_BIT;
-    }
-    return Put(vk_key);
-}
+// level-2 1.001: REMOVED WWKeyboardClass::Put_Key_Message - the claim 0x130730 moved to the byte-equal m85 keyboard.cpp body (cleanup1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
-bool WWKeyboardClass::Put_Mouse_Message(unsigned short vk_key, int x, int y, bool release)
-{
-    if (IgnoreInput) return true;
-    if (Available_Buffer_Room() >= 3 && Is_Mouse_Key(vk_key)) {
-        { bool (WWKeyboardClass::* put)(unsigned short, bool) = &WWKeyboardClass::Put_Key_Message; (this->*put)(vk_key, release); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
-        Put(x);
-        Put(y);
-        return true;
-    }
-    return false;
-}
+// level-2 1.001: REMOVED WWKeyboardClass::Put_Mouse_Message - the claim 0x130820 moved to the byte-equal m85 keyboard.cpp body (one decoration with its claimed caller Message_Handler; cleanup1)
+
+
+
+
+
+
+
+
+
+
 
 bool WWKeyboardClass::Put_Char_Message(char character)
 {
     if (IgnoreInput) return true;
     if (Available_Buffer_Room() >= 2) {
-        { bool (WWKeyboardClass::* put)(unsigned short, bool) = &WWKeyboardClass::Put_Key_Message; (this->*put)(KN_CHAR, false); } // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
+        Put_Key_Message(KN_CHAR, false); // level-2 1.001: out of line (the body is in m85 keyboard.cpp; cleanup1 removed the STEERING member-pointer local)
         Put(character & 0xff);
         return true;
     }

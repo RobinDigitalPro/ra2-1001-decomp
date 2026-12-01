@@ -56,7 +56,7 @@ class MultiplayerGameMode
 		static MultiplayerGameMode * __fastcall Get(int index);
 		static int Game_Mode_Count(void); // level-2 1.001: 0x1b3a90, the claimed decoration (src/ra2/Multiplayer.cpp; was __cdecl GetModeCount, twins4)
 		CCINIClass * GetINI(void);
-		bool IsMapAllowed(MultiMission const * map);
+		bool Is_Scenario_Allowed(MultiMission * scenario); // level-2 1.001: the claimed ra2 Multiplayer.cpp body 0x5b3f30 (cleanup1; was the 1.006 IsMapAllowed)
 		MultiplayerTeam * GetTeam(int index);
 		void DeleteTeams(void);
 		bool GenerateUnits(void); // RA2: 0x005B7CE0, gives every house its base unit and starting units

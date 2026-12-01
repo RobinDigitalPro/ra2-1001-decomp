@@ -3992,12 +3992,6 @@
   "note": "checked before a lightning storm; meaning unknown",
   "source": "Super.claims.json"
  },
- "?Delete@?$DynamicVectorClass@PAVAbstractClass@@@@QAEHH@Z": {
-  "address": "0x4547a0",
-  "evidence": "function_start",
-  "note": "out-of-line Delete(int) for AbstractClass*; returns bool in GAME.EXE",
-  "source": "Super.claims.json"
- },
  "?Value@?$CDTimerClass@VFrameTimerClass@@@@QBEJXZ": {
   "address": "0x453b30",
   "evidence": "function_start",
@@ -20621,11 +20615,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?IsMapAllowed@MultiplayerGameMode@@QAE_NPBVMultiMission@@@Z": {
-  "address": "0x5b3f30",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?Accept_Map_Selection@@YI_NPAUHWND__@@@Z": {
   "address": "0x5c1280",
   "evidence": "function_start",
@@ -22997,11 +22986,6 @@
   "evidence": "function_start",
   "note": "link5 struct type unification: same target as ?Copy_From@XSurface@@UAE_NAAURectangleStruct@@0AAVSurface@@00_N2@Z; XSurface vtable slot 3 (7 args, ret 0x1c)",
   "source": "TU_410A40.claims.json"
- },
- "?Lock_Surfaces@@YI_NAAVSurface@@ABV?$TRect@H@@AAV2@012AA_NAAPAX4@Z": {
-  "address": "0x760cf0",
-  "evidence": "aligned_start",
-  "note": "link5 struct type unification: same target as ?Lock_Surfaces@@YI_NAAVSurface@@ABURectangleStruct@@AAU2@012AA_NAAPAX4@Z; XSurface TU Lock_Surfaces 9-argument overload (bytes still open)"
  },
  "?Top_Left@?$TRect@H@@QBE?AV?$TPoint2D@H@@XZ": {
   "address": "0x435420",

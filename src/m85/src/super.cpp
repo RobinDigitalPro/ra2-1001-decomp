@@ -417,30 +417,30 @@ void SuperClass::Impatient_Click(void) const
 /// </summary>
 /// <returns>Returns with a pointer to the text to display, or NULL if the weapon has
 /// nothing worth saying.</returns>
-wchar_t const *SuperClass::State_String() const // RA2: returns wide texts from the string table (0x0069D770)
-{
-	if (!IsSuspended) {
-		if (Class->UseChargeDrain) {
-			switch (ChargeDrainState) {
-			case CHARGING:
-				return StringTable::LoadString("TXT_CHARGING", NULL, "C:\\RA2\\Super.CPP", 0x32B); // RA2: as above
-			case READY:
-				return StringTable::LoadString("TXT_READY", NULL, "C:\\RA2\\Super.CPP", 0x32E); // RA2: as above
-			case FIRESTORM_ON:
-				return StringTable::LoadString("TXT_FIRESTORM_ON", NULL, "C:\\RA2\\Super.CPP", 0x331); // RA2: as above
-			default:
-				return(0);
-			}
-		}
-		if (IsReady) {
-			return StringTable::LoadString("TXT_READY", NULL, "C:\\RA2\\Super.CPP", 0x344); // RA2: as above
-		} else {
-			return(0);
-		}
-	} else {
-		return StringTable::LoadString("TXT_HOLD", NULL, "C:\\RA2\\Super.CPP", 0x34A); // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED SuperClass::State_String - twin of the claimed ra2 Super.CPP body 0x692e10 (renamed State_String there; cleanup1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

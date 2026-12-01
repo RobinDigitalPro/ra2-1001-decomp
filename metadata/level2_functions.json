@@ -43259,14 +43259,14 @@
  },
  {
   "rva": "0x130730",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Put_Key_Message@WWKeyboardClass@@QAE_NG_N@Z",
+  "tu": "src/m85/src/keyboard.cpp",
+  "symbol": "?Put_Key_Message@WWKeyboardClass@@AAE_NG_N@Z",
   "name": "WWKeyboardClass::Put_Key_Message"
  },
  {
   "rva": "0x130820",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Put_Mouse_Message@WWKeyboardClass@@QAE_NGHH_N@Z",
+  "tu": "src/m85/src/keyboard.cpp",
+  "symbol": "?Put_Mouse_Message@WWKeyboardClass@@AAE_NGHH_N@Z",
   "name": "WWKeyboardClass::Put_Mouse_Message"
  },
  {
@@ -50118,7 +50118,7 @@
  {
   "rva": "0x18c420",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "?Map_Selection@@YIPBDPAVScenarioClass@@PBD@Z",
+  "symbol": "?Map_Select_Advance@@YIPBDPAVScenarioClass@@PBD@Z",
   "name": "Map_Selection(ScenarioClass *, char const *)"
  },
  {
@@ -53471,31 +53471,31 @@
  },
  {
   "rva": "0x1a2ed0",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "??0?$DynamicVectorClass@PAUMPlayerScoreType@@@@QAE@ABV0@@Z",
   "name": "DynamicVectorClass<MPlayerScoreType *> copy constructor (implicit)"
  },
  {
   "rva": "0x1a2f60",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "??_G?$DynamicVectorClass@PAUMPlayerScoreType@@@@UAEPAXI@Z",
   "name": "DynamicVectorClass<MPlayerScoreType *> scalar deleting destructor"
  },
  {
   "rva": "0x1a2fb0",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "?Clear@?$DynamicVectorClass@PAUMPlayerScoreType@@@@UAEXXZ",
   "name": "DynamicVectorClass<MPlayerScoreType *> slot 3 (template instance)"
  },
  {
   "rva": "0x1a2fe0",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "?ID@?$DynamicVectorClass@PAUMPlayerScoreType@@@@UAEHPBQAUMPlayerScoreType@@@Z",
   "name": "DynamicVectorClass<MPlayerScoreType *> slot 5 (template instance)"
  },
  {
   "rva": "0x1a3000",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "?GetItem@?$VectorClass@PAUMPlayerScoreType@@@@UBEPAUMPlayerScoreType@@H@Z",
   "name": "VectorClass<MPlayerScoreType *> slot 6 (template instance)"
  },
@@ -53537,43 +53537,43 @@
  },
  {
   "rva": "0x1a30d0",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "??8?$VectorClass@PAUMPlayerScoreType@@@@UBE_NABV0@@Z",
   "name": "VectorClass<MPlayerScoreType *> slot 1 (template instance)"
  },
  {
   "rva": "0x1a3110",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "?Resize@?$VectorClass@PAUMPlayerScoreType@@@@UAE_NHPBQAUMPlayerScoreType@@@Z",
   "name": "VectorClass<MPlayerScoreType *> slot 2 (template instance)"
  },
  {
   "rva": "0x1a31c0",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "?Clear@?$VectorClass@PAUMPlayerScoreType@@@@UAEXXZ",
   "name": "VectorClass<MPlayerScoreType *> slot 3 (template instance)"
  },
  {
   "rva": "0x1a31f0",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "?ID@?$VectorClass@PAUMPlayerScoreType@@@@UAEHABQAUMPlayerScoreType@@@Z",
   "name": "VectorClass<MPlayerScoreType *> slot 4 (template instance)"
  },
  {
   "rva": "0x1a3230",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "?ID@?$VectorClass@PAUMPlayerScoreType@@@@UAEHPBQAUMPlayerScoreType@@@Z",
   "name": "VectorClass<MPlayerScoreType *> slot 5 (template instance)"
  },
  {
   "rva": "0x1a3250",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "?Resize@?$DynamicVectorClass@PAUMPlayerScoreType@@@@UAE_NHPBQAUMPlayerScoreType@@@Z",
   "name": "DynamicVectorClass<MPlayerScoreType *> slot 2 (template instance)"
  },
  {
   "rva": "0x1a3300",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "?ID@?$DynamicVectorClass@PAUMPlayerScoreType@@@@UAEHABQAUMPlayerScoreType@@@Z",
   "name": "DynamicVectorClass<MPlayerScoreType *> slot 4 (template instance)"
  },
@@ -53663,7 +53663,7 @@
  },
  {
   "rva": "0x1a37f0",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "??_G?$VectorClass@PAUMPlayerScoreType@@@@UAEPAXI@Z",
   "name": "VectorClass<MPlayerScoreType *> slot 0 (template instance)"
  },
@@ -53693,7 +53693,7 @@
  },
  {
   "rva": "0x1a3980",
-  "tu": "src/ra2/MPCoop.cpp",
+  "tu": "src/m85/src/mpcoop.cpp",
   "symbol": "??0?$VectorClass@PAUMPlayerScoreType@@@@QAE@HPBQAUMPlayerScoreType@@@Z",
   "name": "VectorClass<MPlayerScoreType *>::VectorClass(unsigned, T const *)"
  },
@@ -66816,7 +66816,7 @@
  {
   "rva": "0x216ae0",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "?Set_Shape@ProgressScreenClass@@QAEXPBDPAXH@Z",
+  "symbol": "?Set_Graphic_Data@ProgressScreenClass@@QAEXPBD0PAVConvertClass@@@Z",
   "name": "ProgressScreenClass::Set_Shape"
  },
  {
@@ -77538,9 +77538,9 @@
  },
  {
   "rva": "0x282670",
-  "tu": "src/m85/src/xsurface.cpp",
-  "symbol": "?Fill_Rect_Trans@XSurface@@UAE_NABV?$TRect@H@@ABVRGBClass@@I@Z",
-  "name": "?Fill_Rect_Trans@XSurface@@UAE_NABV?$TRect@H@@ABVRGBClass@@I@Z"
+  "tu": "src/m85/src/srfcache.cpp",
+  "symbol": "?SurfaceCache_Unreferenced_682670@@YG_NPBX0I@Z",
+  "name": "SurfaceCache_Unreferenced_682670 (ORDER_PLACED; was XSurface::Fill_Rect_Trans)"
  },
  {
   "rva": "0x282680",
@@ -81355,7 +81355,7 @@
  {
   "rva": "0x292e10",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "?Status_Text@SuperClass@@QBEPBGXZ",
+  "symbol": "?State_String@SuperClass@@QBEPBGXZ",
   "name": "SuperClass::Status_Text"
  },
  {
@@ -90181,7 +90181,7 @@
  {
   "rva": "0x2e07a0",
   "tu": "src/ra2/ToolTip.cpp",
-  "symbol": "?Message@ToolTipManager@@QAEXPBUtagMSG@@@Z",
+  "symbol": "?Message_Handler@ToolTipManager@@QAEXPAUtagMSG@@@Z",
   "name": "ToolTipManager::Message"
  },
  {

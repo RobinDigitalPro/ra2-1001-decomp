@@ -465,6 +465,9 @@ bool SurfaceCacheClass::DrawTrans(Rect const & rect, Surface & tosurface, Surfac
 }
 
 
+// level-2 1.001: ORDER_PLACED 0x282670 - an unreferenced `xor al, al; ret 0Ch` body between DrawTrans and DrawMasked (no call and no dword reference in GAME.EXE): owner, name and parameters unknown (cleanup1, exec2 proposal 3). It was claimed as XSurface::Fill_Rect_Trans, whose retail vtable slot body is 0x75fff0 (src/ra2/unnamed/TU_75F270.cpp).
+bool __stdcall SurfaceCache_Unreferenced_682670(void const *, void const *, unsigned int) { return(false); }
+
 /// <summary>
 /// Alpha-blends an image onto a destination surface using a mask surface as a
 /// per-pixel alpha. Supports optional centering and X/Y offset clipping. When a

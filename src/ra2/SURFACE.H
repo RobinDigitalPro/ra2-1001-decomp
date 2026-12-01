@@ -58,7 +58,7 @@ public:
 };
 
 class XSurface : public Surface {
-public:
+public: static bool Prep_For_Blit(Surface & dest, RectangleStruct const & dcliprect, RectangleStruct & drect, Surface const & source, RectangleStruct const & scliprect, RectangleStruct & srect, bool & overlapped, void * & dbuffer, void * & sbuffer); // level-2 1.001: 0x360cf0, defined and claimed in src/m85/src/xsurface.cpp (cleanup1; replaces the ra2 Lock_Surfaces twin)
     XSurface(int width, int height, int bpp = 0) : Surface(width, height), LockLevel(0) { BytesPerPixel = bpp; }
     virtual ~XSurface() {}
 

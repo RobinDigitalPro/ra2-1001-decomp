@@ -745,7 +745,7 @@ public:
     virtual bool vt_entry_0C(WideWstring * text);       // 0x59f170 (vslots1: was Slot03)
     virtual bool AssignTeams();                                // 0x5b3e40
     virtual bool CheckStartConditions(WideWstring * message);                     // 0x5b3e70
-    virtual bool Slot06();                              // 0x5b3ea0
+    virtual bool AssignTeamsAtStart();                  // 0x5b3ea0; level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
     virtual bool IsCountryAllowed(int house);             // 0x5b42d0
     virtual void vt_entry_20();                              // 0x59f180
     virtual void Request_Refresh();                     // 0x59f190
@@ -754,7 +754,7 @@ public:
     virtual bool IsSkirmishAllowed();                 // 0x5b3ec0 (vslots1: was Slot12)
     virtual int FirstValidMapIndex();                               // 0x5b3ed0
     virtual void Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected);   // 0x5b3f80 (vslots1: was Slot14)
-    virtual void Fill_Scenario_List(HWND list, DynamicVectorClass<MultiMission *> & scenarios, int unused);   // 0x5b3ff0
+    virtual void DrawTeamDropdown(HWND list, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map);   // 0x5b3ff0; level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
     virtual void PopulateTeamDropdownForPlayer(HWND a, int b);                  // 0x5b4070
     virtual bool Virtual_17(int a, DynamicVectorClass<int> b);  // 0x59f1c0 (vslots1: was Slot17)
     virtual bool vt_entry_48(int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1);   // 0x59f1a0
@@ -774,8 +774,8 @@ public:
     virtual int Slot32();                               // 0x59f230
     virtual void vt_entry_84();                              // 0x59f240
     virtual void vt_entry_88(bool won);                      // 0x59f250
-    virtual void Slot35(bool flag);                     // 0x59f260
-    virtual bool Slot36();                              // 0x59f270
+    virtual void vt_entry_8C(bool flag);                // 0x59f260; level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
+    virtual bool vt_entry_90();                         // 0x59f270; level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
     virtual void vt_entry_94();                         // 0x59f280; MPCooperative overrides it (0x5a23c0) (vslots1: was Slot37)
     virtual void vt_entry_98();                              // 0x59f290
     virtual bool Slot39(DynamicVectorClass<struct MPlayerScoreType *> scores, int * result);   // 0x59f2a0
@@ -806,7 +806,7 @@ public:
     virtual bool Slot02() { return true; }
     virtual bool AssignTeams();
     virtual bool CheckStartConditions(WideWstring * message);
-    virtual bool Slot06();
+    virtual bool AssignTeamsAtStart();   // 0x5a0070 (claimed in src/m85/src/mpcoop.cpp); level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
     virtual bool IsCountryAllowed(int house);
     virtual void vt_entry_20();
     virtual void Request_Refresh();
@@ -827,11 +827,11 @@ public:
     virtual int RandomAICountryIndex();
     virtual void vt_entry_84();
     virtual void vt_entry_88(bool won);
-    virtual void Fill_Scenario_List(HWND list, DynamicVectorClass<MultiMission *> & scenarios, int unused);
+    virtual void DrawTeamDropdown(HWND list, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map);   // 0x5a1810 (claimed in src/m85/src/mpcoop.cpp); level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
     virtual void vt_entry_78();
     virtual void vt_entry_7C();
-    virtual bool Slot36();
-    virtual void Slot35(bool flag);
+    virtual bool vt_entry_90();   // 0x5a1ff0 (claimed in src/m85/src/mpcoop.cpp); level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
+    virtual void vt_entry_8C(bool flag);   // 0x5a2210 (claimed in src/m85/src/mpcoop.cpp); level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
     virtual void vt_entry_98();
     virtual bool OnGameStart();
     virtual int Slot32();
@@ -1123,49 +1123,49 @@ bool MPCooperative::CheckStartConditions(WideWstring * message)
     return MultiplayerGameMode::CheckStartConditions(message);
 }
 
-bool MPCooperative::Slot06()
-{
-    if (CampaignList == NULL || Current == NULL) {
-        return false;
-    }
-    int count;
-    CampaignList->Get_Count(&count);
-    int index = Get_Selected_Scenario_Row();
-    if (index >= count) {
-        if (Session.Players.Count() == 2) {
-            Current->Set_Players(Session.Players[0]->Name, Session.Players[1]->Name);
-        }
-        if (!Current->Load()) {
-            return false;
-        }
-        Field4C = true;
-    } else if (WS_Top_Window_ID() == 0x6b) {
-        delete Current;
-        Current = Campaigns[index];
-        Campaigns[index] = new CoopCampaignClass;
-        Campaigns[index]->Start(index);
-        Field50 = index;
-        if (Session.Players.Count() == 2) {
-            Current->Set_Players(Session.Players[0]->Name, Session.Players[1]->Name);
-        }
-    }
-    CoopCampaignType * campaign;
-    CampaignList->Get_Campaign(CampaignIndex, &campaign);
-    if (campaign == NULL) {
-        return false;
-    }
-    int sides = campaign->Players.Count();
-    if (sides == 0) {
-        return false;
-    }
-    Refresh_Player_Sides(GameoptWindow());
-    for (int player = 0; player < Session.Players.Count(); player++) {
-        if (!IsCountryAllowed(Session.Players[player]->Get_Country())) {
-            Session.Players[player]->Set_Country(sides > 1 ? -2 : Coop_House_From_Name(campaign->Players[0]));
-        }
-    }
-    return true;
-}
+// level-2 1.001: REMOVED MPCooperative::Slot06 - unclaimed ra2 twin of the claimed m85 mpcoop.cpp slot AssignTeamsAtStart 0x5a0070 (cleanup1, W49)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 int MPCooperative::DefaultCountry()
 {
@@ -1709,85 +1709,85 @@ void MPCooperative::vt_entry_88(bool won)
 // 0x1a1bc0
 // 0x1a1810: fills the scenario list box with the first map of every campaign and a saved game.
 #line 1230
-void MPCooperative::Fill_Scenario_List(HWND list, DynamicVectorClass<MultiMission *> & scenarios, int unused)
-{
-    Field04 = true;
-    if (Score == NULL) {
-        Score = new CampaignScoreClass;
-    }
-    SendMessageA(list, LB_RESETCONTENT, 0, 0);
-    SaveListed = false;
-    if (Current == NULL) {
-        if (Session.Players.Count() == 2) {
-            Current = new CoopCampaignClass(Session.Players[0]->Name, Session.Players[1]->Name);
-        }
-    } else if (Session.Players.Count() != 2) {
-        Current->Set_Players(NullWString, NullWString);
-    }
-    if (Campaigns.Count() == 0) {
-        int count;
-        CampaignList->Get_Count(&count);
-        for (int index = 0; index < count; index++) {
-            CoopCampaignClass * campaign = new CoopCampaignClass;
-            campaign->Start(index);
-            Campaigns.Add(campaign);
-        }
-    }
-    DynamicVectorClass<wchar_t *> names;
-    CampaignList->Get_Names(names);
-    int count = names.Count();
-    for (int index = 0; index < count; index++) {
-        if (names[index]) {
-            char * mapname;
-            Campaigns[index]->Get_Map(&mapname, -1);
-            char filename[260];
-            int scenariocount = scenarios.Count();
-            MultiMission * found = NULL;
-            sprintf(filename, "%s.MAP", mapname);
-            for (int scenario = 0; scenario < scenariocount; scenario++) {
-                if (found) {
-                    break;
-                }
-                MultiMission * mission = scenarios[scenario];
-                if (_stricmp(mission->FileName, filename) == 0) {
-                    found = scenarios[scenario];
-                }
-            }
-            if (found) {
-                wchar_t text[252];
-                swprintf(text, L"%d. %s", index + 1, names[index]);
-                SendMessageA(list, 0x4cd, 0, (LPARAM)text);
-                SendMessageA(list, LB_SETITEMDATA, index, (LPARAM)found);
-            } else {
-                DebugString("@@@@ Could not find %s for %s\n", filename, names[index]);
-            }
-            delete names[index];
-        }
-    }
-    if (Current && Current->Is_Saved() && !SaveListed) {
-        char filename[260];
-        Current->Is_Finished(filename);
-        strcat(filename, ".MAP");
-        int scenariocount = scenarios.Count();
-        MultiMission * found = NULL;
-        for (int scenario = 0; scenario < scenariocount; scenario++) {
-            if (found) {
-                break;
-            }
-            MultiMission * mission = scenarios[scenario];
-            if (_stricmp(mission->FileName, filename) == 0) {
-                found = scenarios[scenario];
-            }
-        }
-        if (found) {
+// level-2 1.001: REMOVED MPCooperative::Fill_Scenario_List - unclaimed ra2 twin of the claimed m85 mpcoop.cpp slot DrawTeamDropdown 0x5a1810 (cleanup1, W49)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #line 1281
-            SendMessageA(list, 0x4cd, 0, (LPARAM)StringTable::LoadString("TXT_COOP_USE_SAVE", NULL, __FILE__, __LINE__));
-            SendMessageA(list, LB_SETITEMDATA, index, (LPARAM)found);
-            SaveListed = true;
-        }
-    }
-    SendMessageA(list, LB_SETCURSEL, 0, 0);
-}
+
+
+
+
+
+
+
 
 // Not inlined into vt_entry_48 in the original although VC6 would auto-inline it here; vt_entry_48's STEERING
 // member-pointer local reproduces that decision (cause unknown, see the claims file).
@@ -1935,100 +1935,100 @@ int MPCooperative::Slot32()
 }
 
 // 0x1a1ff0: shows the score screen after a campaign mission.
-bool MPCooperative::Slot36()
-{
-    if (Score == NULL) {
-        Score = new CampaignScoreClass;
-    }
-    if (Current == NULL) {
-        return false;
-    }
-    if (CampaignList == NULL) {
-        return false;
-    }
-    DynamicVectorClass<MPlayerScoreType *> scores;
-    int count;
-    Current->Get_Scores(scores, &count);
-    int index;
-    CoopCampaignType * campaign = NULL;
-    if (!Current->Get_Campaign_Type(&index)) {
-        index = -1;
-    } else {
-        CampaignList->Get_Campaign(index, &campaign);
-    }
-    int level = -1;
-    if (index == 0 || index == 1) {
-        level = 0;
-    } else if (index == 2 || index == 3) {
-        level = 1;
-    } else if (index == 4) {
-        level = 2;
-    }
-    int total;
-    Current->Get_Map_Count(&total);
-    int done;
-    Current->Get_Current_Map(&done);
-    if (campaign) {
-        Score->Presentation(scores, Scen->ElapsedTimer.Value(), done < total, level, campaign->Name);
-    } else {
-        Score->Presentation(scores, Scen->ElapsedTimer.Value(), done < total, level, NullWString);
-    }
-    while (scores.Count()) {
-        delete scores[0];
-        scores[0] = NULL;
-        scores.Delete(0);
-    }
-    bool result = CoopScoreFlag;
-    CoopScoreFlag = false;
-    return result;
-}
+// level-2 1.001: REMOVED MPCooperative::Slot36 - unclaimed ra2 twin of the claimed m85 mpcoop.cpp slot vt_entry_90 0x5a1ff0 (cleanup1, W49)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x1a2210: shows the final campaign screen.
-void MPCooperative::Slot35(bool flag)
-{
-    if (Current == NULL) {
-        return;
-    }
-    int total;
-    Current->Get_Map_Count(&total);
-    int done;
-    Current->Get_Current_Map(&done);
-    if (!flag) {
-        return;
-    }
-    if (done < total) {
-        return;
-    }
-    CampaignEndScoreClass * final = new CampaignEndScoreClass;
-    if (final == NULL) {
-        return;
-    }
-    DynamicVectorClass<MPlayerScoreType *> scores;
-    int index;
-    int count;
-    Current->Get_Scores(scores, &count);
-    CoopCampaignType * campaign = NULL;
-    if (!Current->Get_Campaign_Type(&index)) {
-        index = -1;
-    } else {
-        CampaignList->Get_Campaign(index, &campaign);
-    }
-    int level = -1;
-    if (index == 0 || index == 1) {
-        level = 0;
-    } else if (index == 2 || index == 3) {
-        level = 1;
-    } else if (index == 4) {
-        level = 2;
-    }
-    final->Presentation(scores, count, level, index + 1, campaign->Name);
-    delete final;
-    while (scores.Count()) {
-        delete scores[0];
-        scores[0] = NULL;
-        scores.Delete(0);
-    }
-}
+// level-2 1.001: REMOVED MPCooperative::Slot35 - unclaimed ra2 twin of the claimed m85 mpcoop.cpp slot vt_entry_8C 0x5a2210 (cleanup1, W49)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x1a2c50: rebuilds the session player list from the saved player names.
 void MPCooperative::vt_entry_98()

@@ -73,7 +73,7 @@ public:
     virtual ~ObjectTypeClass();                 // 0x5ce1f0
 
     virtual HRESULT __stdcall Load(IStream * pStm);                    // 0x5d02c0
-    virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);  // 0x5d04f0
+    virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);  virtual HRESULT __stdcall GetSizeMax(ULARGE_INTEGER * pcbSize);  // 0x5d04f0; GetSizeMax 0x5d0510 = the claimed m85 objtype.cpp override (level-2 1.001, cleanup1: retail slot of every ObjectTypeClass table)
     virtual bool Read_INI(CCINIClass const & ini);    // 0x5cfea0
 
     virtual CoordStruct Fixup_Coord(CoordStruct const & coord) const;   // slot 27 (+0x6c)

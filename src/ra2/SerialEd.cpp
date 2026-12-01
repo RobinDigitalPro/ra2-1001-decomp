@@ -832,7 +832,7 @@ void SerialSettingsDialogClass::Remove_Init_String()
             int index = SendMessageA(list, LB_GETCURSEL, 0, 0);
             if (index != LB_ERR) {
                 SendMessageA(list, LB_DELETESTRING, index, 0);
-                Session.InitStrings.Delete(index);
+                Session.InitStrings.Delete_Index(index);
                 if (index >= SendMessageA(list, LB_GETCOUNT, 0, 0)) {
                     index--;
                 }

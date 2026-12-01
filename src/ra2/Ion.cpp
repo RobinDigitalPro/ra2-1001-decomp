@@ -609,7 +609,7 @@ void IonStormClass::AI()
             AnimClass const * bolt = BoltsPresent[index];
             int stage = bolt->Stage;
             if (stage >= bolt->Class_Of()->Get_Image_Data()->Count / 2) {
-                BoltsPresent.Delete(index);
+                BoltsPresent.Delete_Index(index);
             }
         }
     }
@@ -619,7 +619,7 @@ void IonStormClass::AI()
         int stage = cloud->Stage;
         if (stage > cloud->Class_Of()->Get_Image_Data()->Count / 2) {
             IonStormClass::Lightning_Strike(cloud->Center_Coord());
-            CloudsManifesting.Delete(index);
+            CloudsManifesting.Delete_Index(index);
         }
     }
 
@@ -628,7 +628,7 @@ void IonStormClass::AI()
             AnimClass const * cloud = CloudsPresent[index];
             int stage = cloud->Stage;
             if (stage >= cloud->Class_Of()->Get_Image_Data()->Count - 1) {
-                CloudsPresent.Delete(index);
+                CloudsPresent.Delete_Index(index);
             }
         }
     } else if (IsEnding) {

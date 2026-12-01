@@ -225,16 +225,16 @@ DynamicVectorClass<MultiplayerGameMode *> & Game_Modes(void); // RA2: 0x005B6C30
 /// Whether a map suits this mode: a random map needs a mode that allows the computer; another
 /// map must not be unofficial in a tournament channel and must list the mode's map filter.
 /// </summary>
-bool MultiplayerGameMode::IsMapAllowed(MultiMission const * map) // RA2: 0x005B7470
-{
-	if (map->Is_Random_Map()) { // RA2: as above
-		return(IsAIAllowed()); // RA2: as above
-	}
-	if (!map->Get_Official() && Is_Current_Channel_Tournament()) { // RA2: as above
-		return(false); // RA2: as above
-	}
-	return(map->Supports_Game_Mode(MapFilter)); // RA2: as above
-}
+// level-2 1.001: REMOVED MultiplayerGameMode::IsMapAllowed - twin of the claimed ra2 Multiplayer.cpp Is_Scenario_Allowed 0x5b3f30 (the m85 declaration now carries that decoration; cleanup1)
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// The country of a human player who has none chosen: the session picks a random side.

@@ -246,7 +246,7 @@ char const * Map_Selection(ScenarioClass * scen)
 }
 
 // Selects the given follow-up scenario of the current stage. Returns the name or NULL.
-char const * Map_Selection(ScenarioClass * scen, char const * scenario)
+char const * Map_Select_Advance(ScenarioClass * scen, char const * scenario) // level-2 1.001: the m85 name of the claimed Do_Win caller (cleanup1; was the Map_Selection overload)
 {
     bool failed;
     {

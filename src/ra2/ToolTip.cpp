@@ -439,7 +439,7 @@ public:
     virtual wchar_t const * Get_Text(int id);           // slot 5, 0x2e1170
 
     void Set_Active(bool on);
-    void Message(MSG const * msg);
+    void Message_Handler(MSG * msg); // level-2 1.001: the m85 name of the claimed Windows_Message_Handler caller (cleanup1; was Message(MSG const *))
     void Set_Timer_Delay(int delay);
     void Save_Timer_Delay();
     void Restore_Timer_Delay();
@@ -514,7 +514,7 @@ void ToolTipManager::Set_Active(bool on)
     }
 }
 
-void ToolTipManager::Message(MSG const * msg)
+void ToolTipManager::Message_Handler(MSG * msg)
 {
     if (IsActive == true) {
         switch (msg->message) {

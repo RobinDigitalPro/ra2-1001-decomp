@@ -388,7 +388,7 @@ typedef struct Squad Squad;
     };
 
 // RA2: wonline.cpp interfaces (IChatEvent, IDownload, IDownloadEvent, INetUtil, INetUtilEvent), TibSun's wolapi.h in vtable order; VC6 has no MIDL_INTERFACE
-struct __declspec(uuid("4DD3BAF6-7579-11D1-B1C6-006097176556")) IChatEvent : public IUnknown
+namespace WOL { struct __declspec(uuid("4DD3BAF6-7579-11D1-B1C6-006097176556")) IChatEvent : public IUnknown
     {
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnServerList( 
@@ -547,7 +547,7 @@ struct __declspec(uuid("4DD3BAF6-7579-11D1-B1C6-006097176556")) IChatEvent : pub
             HRESULT res,
             int newteam) = 0;
         
-    };
+    }; } using WOL::IChatEvent; // level-2 1.001 (sizes1): retail RTTI .?AUIChatEvent@WOL@@ (base of the CChatEventSink sink)
 
 struct __declspec(uuid("0BF5FCEB-9F03-11D1-9DC7-006097C54321")) IDownload : public IUnknown
     {
@@ -566,7 +566,7 @@ struct __declspec(uuid("0BF5FCEB-9F03-11D1-9DC7-006097C54321")) IDownload : publ
         
     };
 
-struct __declspec(uuid("6869E99D-9FB4-11D1-9DC8-006097C54321")) IDownloadEvent : public IUnknown
+namespace WOL { struct __declspec(uuid("6869E99D-9FB4-11D1-9DC8-006097C54321")) IDownloadEvent : public IUnknown
     {
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE OnEnd( void) = 0;
@@ -585,7 +585,7 @@ struct __declspec(uuid("6869E99D-9FB4-11D1-9DC8-006097C54321")) IDownloadEvent :
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnStatusUpdate( 
             int status) = 0;
         
-    };
+    }; } using WOL::IDownloadEvent; // level-2 1.001 (sizes1): retail RTTI .?AUIDownloadEvent@WOL@@ (base of the CDownloadEventSink sink)
 
 struct __declspec(uuid("B832B0AA-A7D3-11D1-97C3-00609706FA0C")) INetUtil : public IUnknown
     {
@@ -670,7 +670,7 @@ struct __declspec(uuid("B832B0AA-A7D3-11D1-97C3-00609706FA0C")) INetUtil : publi
         
     };
 
-struct __declspec(uuid("B832B0AC-A7D3-11D1-97C3-00609706FA0C")) INetUtilEvent : public IUnknown
+namespace WOL { struct __declspec(uuid("B832B0AC-A7D3-11D1-97C3-00609706FA0C")) INetUtilEvent : public IUnknown
     {
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE OnPing( 
@@ -705,5 +705,5 @@ struct __declspec(uuid("B832B0AC-A7D3-11D1-97C3-00609706FA0C")) INetUtilEvent : 
             unsigned char *state,
             int length) = 0;
         
-    };
+    }; } using WOL::INetUtilEvent; // level-2 1.001 (sizes1): retail RTTI .?AUINetUtilEvent@WOL@@ (base of the CNetUtilEventSink sink)
 

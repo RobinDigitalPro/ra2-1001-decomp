@@ -92,15 +92,15 @@ class MapSelect : public MSEngine { // RA2: as above
 /// <param name="scenario">The scenario to advance. It is updated with the map named.</param>
 /// <param name="map_name">Name of the scenario to advance to.</param>
 /// <returns>Returns with the map name if the advance succeeded, otherwise NULL.</returns>
-const char * Map_Select_Advance(ScenarioClass * scenario, const char * map_name) // RA2: as above
-{
-	if (MapSelect().Advance_Progression(scenario, map_name) == false) { // RA2: as above
-		WWMessageBox(L" ").Process(StringTable::LoadString("MSG:UnableMapSelect", NULL, RA2_SOURCE, 152), StringTable::LoadString("TXT_OK", NULL, RA2_SOURCE, 152), NULL, NULL, false); // RA2: the same message box as Map_Selection, with the line number 152 of the source
-		return(NULL); // RA2: as above
-	}
+// level-2 1.001: REMOVED Map_Select_Advance - twin of the claimed ra2 MapSel.CPP body 0x58c420 (renamed Map_Select_Advance there; cleanup1)
 
-	return(map_name); // RA2: as above
-}
+
+
+
+
+
+
+
 
 
 /// <summary>

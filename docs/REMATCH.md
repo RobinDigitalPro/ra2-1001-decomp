@@ -742,4 +742,52 @@ No STEERING line, no kind-2 COUNT ANCHOR and no kind-3 construct was added. No c
   extern kept as `COUNT ANCHOR (end phase)`, wonline 364/366 (WOL_Wait_Callback 0x332a40, Pick_Lobby 0x3384e0 break: codegen, the
   Session base is reused). Not delivered; proposed link-step label at Session + 0x0C (PROPOSALS 2). Until then the image has two
   copies: LinkExtras (wonline, wolstart, ownrdraw, stats) and Session.TournamentState (mapgen, netshare: read only, always 0).
+# sizes1 REMATCH additions (2026-12-01)
+
+- src/ra2/LinkGlobals.cpp sin_tab[10244] / asin_tab[4100] / tan_tab[4100] / atan_tab[4098]: the extent is the retail spacing to
+  the next table. The init loops prove only N+1 entries (atan N+2); the 3 / 0 trailing entries are retail zeros. In the rework,
+  the readable fastmath source may declare them as SIN_TABLE_EXTENT + 4 etc. in fastmath.cpp (1.001 had them in an asm data file;
+  1.006 has the same spacing).
+- src/m85/include/wolapi.h: IChatEvent / IDownloadEvent / INetUtilEvent are declared in `namespace WOL` (retail RTTI), each
+  followed by `using WOL::<name>;` on the closing line. The using-declarations keep the TibSun-style unqualified uses in
+  wonline.cpp. In the rework, qualify the uses and drop the using-declarations if wanted (not count-tested).
+- Not changed, recorded: the 12 biased end-pointer extent rows and the TU_5A4120 negative-addend references are correct as written
+  (evidence/biased_end_pointer_rows.json, mpmath_negative_bias.json).
+# cleanup1 REMATCH / DEFERRED additions (2026-12-01)
+
+## Steering removed
+- **ra2 TU_5301B0.cpp Put_Char_Message.** The STEERING member-pointer local for the out-of-line Put_Key_Message call is
+  replaced by a plain call. The body now lives only in m85 keyboard.cpp, so VC6 cannot inline it, and the claim is exact.
+- **ra2 TU_5301B0.cpp Put_Mouse_Message.** The body was removed together with its STEERING member-pointer line, and the claim
+  moved to the byte-equal m85 keyboard.cpp body, which needs no steering.
+
+## End phase: count-type (candidates for COUNT ANCHOR, final-exe list)
+- **m85 foot.h `virtual bool On_Ground(void) const override;` (1.006 override; absent in 1.001).**
+  - Retail slot: ObjectClass::On_Ground 0x5cda70.
+  - Removing the declaration moves Print_CRCs 0x221b90 and AI_Build_Defense 0xf0690. A same-place non-virtual declaration
+    keeps both.
+  - Ready batch: result/batch_anchor_footunit.
+- **m85 unit.h `virtual int Get_Max_Speed(void) const override;` (1.006; absent in 1.001).**
+  - Retail slot: TechnoClass::Get_Max_Speed 0x6ce400.
+  - Same canaries and the same remedy as On_Ground, in the same batch.
+- **m85 _house.h ScoutStruct copy constructor.**
+  - Retail folds VectorClass<ScoutStruct>::GetItem with VectorClass<SubzoneConnectionStruct>::GetItem at 0x4f6220, so
+    1.001 copies ScoutStruct member-wise (dword + byte).
+  - Adding `ScoutStruct(ScoutStruct const & that) : House(that.House), IsScouted(that.IsScouted) {}` makes house.cpp's
+    GetItem identical but moves Reposition_Sidebar 0x2770d0.
+
+## ORDER_PLACED
+- **0x282670 SurfaceCache_Unreferenced_682670 (m85 srfcache.cpp).**
+  - The body is `xor al, al; ret 0Ch`, between DrawTrans and DrawMasked, with no reference in GAME.EXE.
+  - The name and `__stdcall (void const *, void const *, unsigned)` signature are placeholders that give the same bytes as a
+    3-argument thiscall.
+  - It was claimed as XSurface::Fill_Rect_Trans before (retail slot body 0x75fff0). Promote or rename it when a clue
+    appears.
+
+## Open high rows (not fixed here)
+- **0x533b70 / 0x534f10 / 0x5350b0 (ldprgmgr): waits for the LdPrgMgr.cpp unit.** The claimed m85 Draw inlines Draw_Area_Text
+  at some sites and calls it at others.
+- **0x5a0cc0 / 0x5b43c0 (slot 41):** see PROPOSALS 2.
+- **0x614da0 (Help_Text):** see PROPOSALS 3.
+- **0x486e60 (BlitForward):** see PROPOSALS 4.
 

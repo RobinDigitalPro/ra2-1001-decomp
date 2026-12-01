@@ -131,9 +131,9 @@ public:
     virtual int ID(T const & object);
 
     int Count() const { return ActiveCount; }
-    int Add(T const & object);
-    int Delete(T const & object);
-    int Delete(int index);
+    bool Add(T const & object);   // level-2 1.001: bool, as every claimed Add / Delete / Delete_Index instance (cleanup1)
+    bool Delete(T const & object);
+    bool Delete_Index(int index); // level-2 1.001: the 1.001 / m85 name (claims 0x4547a0 ...; cleanup1; was Delete(int))
 
     int ActiveCount;
     int GrowthStep;
@@ -166,7 +166,7 @@ template<class T> int DynamicVectorClass<T>::ID(T const & object)
     return -1;
 }
 
-template<class T> inline int DynamicVectorClass<T>::Add(T const & object)
+template<class T> inline bool DynamicVectorClass<T>::Add(T const & object)
 {
     if (ActiveCount >= Length()) {
         if ((IsAllocated || !VectorMax) && GrowthStep > 0) {
@@ -181,16 +181,16 @@ template<class T> inline int DynamicVectorClass<T>::Add(T const & object)
     return true;
 }
 
-template<class T> inline int DynamicVectorClass<T>::Delete(T const & object)
+template<class T> inline bool DynamicVectorClass<T>::Delete(T const & object)
 {
     int index = ID(object);
     if (index != -1) {
-        return Delete(index);
+        return Delete_Index(index);
     }
     return false;
 }
 
-template<class T> inline int DynamicVectorClass<T>::Delete(int index)
+template<class T> inline bool DynamicVectorClass<T>::Delete_Index(int index)
 {
     if (index < ActiveCount) {
         ActiveCount--;

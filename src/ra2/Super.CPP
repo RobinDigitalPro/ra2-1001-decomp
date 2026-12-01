@@ -261,7 +261,7 @@ public:
     void Impatient_Click();
     void Forced_Charge(bool announce);
     bool Is_Powered() const;
-    wchar_t const * Status_Text() const;
+    wchar_t const * State_String() const; // level-2 1.001: the m85 name of the claimed sidebar caller (cleanup1; was Status_Text)
     bool Can_Fire() const;
     void Place(CellStruct const & cell, bool player);
     void Deactivate_Firestorm(int, bool player) const;
@@ -1322,7 +1322,7 @@ bool SuperClass::Is_Powered() const
     return Class->FlagDE;
 }
 
-wchar_t const * SuperClass::Status_Text() const
+wchar_t const * SuperClass::State_String() const
 {
     if (!IsSuspended) {
         if (Class->IsToggle) {

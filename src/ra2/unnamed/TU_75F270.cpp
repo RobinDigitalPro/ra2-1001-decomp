@@ -776,51 +776,51 @@ bool Blit_Clip(RectangleStruct & torect, RectangleStruct const & tobounds, Recta
 bool Lock_Surfaces(Surface & dest, RectangleStruct & destrect, Surface & source, RectangleStruct & sourcerect,
                    bool & overlap, void * & destptr, void * & sourceptr)
 {
-    return Lock_Surfaces(dest, dest.Get_Rect(), destrect, source, source.Get_Rect(), sourcerect, overlap, destptr, sourceptr);
+    return XSurface::Prep_For_Blit(dest, dest.Get_Rect(), destrect, source, source.Get_Rect(), sourcerect, overlap, destptr, sourceptr); // level-2 1.001: the claimed m85 body 0x360cf0 (cleanup1)
 }
 
-bool Lock_Surfaces(Surface & dest, RectangleStruct const & destbounds, RectangleStruct & destrect,
-                   Surface & source, RectangleStruct const & sourcebounds, RectangleStruct & sourcerect,
-                   bool & overlap, void * & destptr, void * & sourceptr)
-{
-    overlap = false;
-    destptr = NULL;
-    sourceptr = NULL;
+// level-2 1.001: REMOVED Lock_Surfaces (9 arguments) - unclaimed twin of XSurface::Prep_For_Blit 0x360cf0 (claimed in src/m85/src/xsurface.cpp); the 7-argument Lock_Surfaces calls that body (cleanup1)
 
-    if (destrect.Width <= 0 || destrect.Height <= 0 ||
-        destbounds.Width <= 0 || destbounds.Height <= 0 ||
-        sourcerect.Width <= 0 || sourcerect.Height <= 0 ||
-        sourcebounds.Width <= 0 || sourcebounds.Height <= 0) {
-        return false;
-    }
 
-    if (!Blit_Clip(destrect, destbounds, sourcerect, sourcebounds)) {
-        return false;
-    }
 
-    overlap = false;
-    if (&source == &dest) {
-        if (sourcerect.X < destrect.X + destrect.Width &&
-            sourcerect.Y < destrect.Y + destrect.Height &&
-            sourcerect.X + sourcerect.Width > destrect.X &&
-            sourcerect.Y + sourcerect.Height > destrect.Y) {
-            if (sourcerect.Y < destrect.Y || (sourcerect.Y == destrect.Y && sourcerect.X < destrect.X)) {
-                overlap = true;
-            }
-        }
-    }
 
-    destptr = dest.Lock(destbounds.Top_Left() + destrect.Top_Left());
-    if (destptr == NULL) {
-        return false;
-    }
-    sourceptr = source.Lock(sourcebounds.Top_Left() + sourcerect.Top_Left());
-    if (sourceptr == NULL) {
-        dest.Unlock();
-        return false;
-    }
-    return true;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool Blit_Plain(Surface & dest, RectangleStruct const & destrect, Surface & source, RectangleStruct const & sourcerect)
 {

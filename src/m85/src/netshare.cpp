@@ -69,7 +69,7 @@ char * __fastcall Wide_To_Narrow(wchar_t const * text); // RA2: 0x006FA120, stat
 wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x006FA180, static buffer
 unsigned long __fastcall Compute_Name_CRC(wchar_t * name); // RA2: 0x005BBA50, the wide form of netdlg.h's
 void Host_Update_Start_Button(void); // level-2 1.001: 0x1bd470, claimed in ra2 netdlg2.cpp (port3, was Join_Lobby_Start_Reminder); RA2: 0x005C28E0, defined in netdlg2.cpp
-void __cdecl Join_Lobby_Reset_Ready(void); // RA2: 0x005C2940, defined in netdlg2.cpp
+void Host_Clear_Start_Button(void); // RA2: 0x005C2940, defined and claimed in src/ra2/netdlg2.cpp (level-2 1.001, cleanup1: was the m85 Join_Lobby_Reset_Ready twin)
 void Wol_Send_Start_Reminder(void); // RA2: 0x0075C960, sends the game option "G" through the chat service (the counterpart of Send_Start_Reminder)
 void Wol_Handle_Start_Reminder(void); // RA2: 0x0075C980, the joiner is told to accept: makes the ready button available and prints GUI:HostGameStartJoiner
 void Wol_Reset_Ready(void); // RA2: 0x0075CA00, sends message 0x4DC to the ready button (the counterpart of Join_Lobby_Reset_Ready)
@@ -942,7 +942,7 @@ void __fastcall Handle_Reset_Ready(void) // RA2: 0x005C3C40, TibSun has no such 
 	if (g_pChat != NULL) {
 		Wol_Reset_Ready(); // RA2: as above
 	} else {
-		Join_Lobby_Reset_Ready(); // RA2: as above
+		Host_Clear_Start_Button(); // RA2: as above
 	}
 }
 
@@ -1294,7 +1294,7 @@ bool Scenario_Select_Callback(void)
 		PickedScenarioDescription[0] = '\0'; // RA2: as above
 	}
 	if (Session.Type == GAME_IPX) { // RA2: IPX (3) takes the network callback, the Internet game its own
-		return(Net2Callback());
+		return(Net_Service_Callback());
 	}
 	if (Session.Type == GAME_INTERNET) { // RA2: as above
 		return(WOL_Wait_Callback());
@@ -1401,8 +1401,8 @@ static inline void Populate_Scenario_List(HWND window, MultiplayerGameMode * mod
 	DynamicVectorClass<MultiMission const *> maps;
 	int count = Session.Scenarios.Count();
 	for (int i = 0; i < count; i++) {
-		MultiMission const * map = Session.Scenarios[i];
-		if (mode->IsMapAllowed(map)) {
+		MultiMission * map = Session.Scenarios[i];
+		if (mode->Is_Scenario_Allowed(map)) {
 			maps.Add(map);
 		}
 	}
@@ -1416,8 +1416,8 @@ static inline void Init_Scenario_Maps(HWND window, MultiplayerGameMode * mode, D
 {
 	int count = Session.Scenarios.Count();
 	for (int i = 0; i < count; i++) {
-		MultiMission const * map = Session.Scenarios[i];
-		if (mode->IsMapAllowed(map)) {
+		MultiMission * map = Session.Scenarios[i];
+		if (mode->Is_Scenario_Allowed(map)) {
 			maps.Add(map);
 		}
 	}
@@ -2092,7 +2092,7 @@ int CreateRandomMap(void)
 {
 	bool (*callback)(void); // RA2: the dialog is given the callback of the session type
 	if (Session.Type == GAME_IPX) {
-		callback = Net2Callback; // RA2: as above
+		callback = Net_Service_Callback; // RA2: as above
 	} else if (Session.Type == GAME_INTERNET) {
 		callback = WOL_Wait_Callback; // RA2: as above
 	} else if (Session.Type == GAME_MODEM || Session.Type == GAME_NULL_MODEM) {
@@ -3801,7 +3801,7 @@ void __fastcall Load_Lobby_Options(HWND dialog, SessionOptionsClass * options) /
 	}
 	Session.Options.ScenarioIndex = Set_Scenario_Info_From_Index(options->ScenIndex) ? options->ScenIndex : 0; // RA2: as above
 	MultiMission * scenario = Session.Scenarios[Session.Options.ScenarioIndex]; // level-2 1.001: the scenario being checked, named as in meastes' exact 1.006 text (redalert2-decomp, tag historical-final)
-	if (!mode->IsMapAllowed(scenario)) { // RA2: as above
+	if (!mode->Is_Scenario_Allowed(scenario)) { // RA2: as above
 		int index = mode->FirstValidMapIndex(); // RA2: as above
 		if (index == -1) { // RA2: as above
 			mode = Default_Game_Mode(); // RA2: as above
@@ -4520,7 +4520,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 		if (g_pChat != NULL) { // RA2: as above
 			Wol_Reset_Ready(); // RA2: as above
 		} else {
-			Join_Lobby_Reset_Ready(); // RA2: as above
+			Host_Clear_Start_Button(); // RA2: as above
 		}
 		if (result == 1) { // RA2: as above
 			if (g_pChat != NULL) { // RA2: as above
@@ -4548,7 +4548,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 	if (g_pChat != NULL) { // RA2: as above
 		Redraw_Player_List(); // level-2 1.001: use the no-argument player-list redraw wrapper
 	} else {
-		Net2DisplayUsers(); // RA2: as above
+		Refresh_Player_List(); // RA2: as above
 	}
 	_last_game_speed = Session.Options.GameSpeed; // RA2: as above
 	_last_credits = Session.Options.Credits; // RA2: as above
