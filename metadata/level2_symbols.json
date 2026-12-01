@@ -7910,12 +7910,6 @@
   "note": "BitFont.cpp",
   "source": "BitText.claims.json"
  },
- "?Print_Fade@BitFont@@QAEHPBGHHHH@Z": {
-  "address": "0x431b80",
-  "evidence": "function_start",
-  "note": "BitFont.cpp",
-  "source": "BitText.claims.json"
- },
  "?Lock@BitFont@@QAEXPAVSurface@@@Z": {
   "address": "0x431f70",
   "evidence": "function_start",
@@ -7927,11 +7921,6 @@
   "evidence": "data",
   "note": "string GAME.FNT",
   "source": "BitText.claims.json"
- },
- "?Load_Font@BitFont@@SIPAUFontHeader@@PBD@Z": {
-  "address": "0x431010",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?String_Pixel_Rect@BitFont@@QAE_NPBGPAH1H@Z": {
   "address": "0x431370",
@@ -12186,11 +12175,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?Initialize@ProgressScreenClass@@QAEXNDPAUHWND__@@@Z": {
-  "address": "0x616960",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?Set_Graphic_Data@ProgressScreenClass@@QAEXPBD0PAVConvertClass@@@Z": {
   "address": "0x616ae0",
   "evidence": "function_start",
@@ -12393,41 +12377,6 @@
  },
  "??_GMapPreviewClass@@QAEPAXI@Z": {
   "address": "0x599970",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?ReadDialog@ModemHost@@AAE_NXZ": {
-  "address": "0x597110",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?SendAMessage@ModemHost@@AAEXPBG@Z": {
-  "address": "0x598d90",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?SetBuildLevel@ModemHost@@AAEXXZ": {
-  "address": "0x597ab0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?SetCredits@ModemHost@@AAEXXZ": {
-  "address": "0x597ae0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?SetAIPlayers@ModemHost@@AAEXXZ": {
-  "address": "0x597b10",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?SetAIDifficulty@ModemHost@@AAEXXZ": {
-  "address": "0x597b80",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?SetGameSpeed@ModemHost@@AAEXXZ": {
-  "address": "0x597b40",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -12744,11 +12693,6 @@
  "?WOL_Wait_Callback@@YI_NXZ": {
   "address": "0x732a40",
   "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?ModemHostCallback@@YI_NXZ": {
-  "address": "0x599670",
-  "evidence": "aligned_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?Scenario_DlgProc@@YGHPAUHWND__@@IIJ@Z": {
@@ -13223,21 +13167,6 @@
  },
  "??0?$VectorClass@PAVParticleClass@@@@QAE@HPBQAVParticleClass@@@Z": {
   "address": "0x604c80",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Build_Phone_Listbox@PhoneEdit@@AAEXXZ": {
-  "address": "0x605a20",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Edit@PhoneEdit@@AAEXXZ": {
-  "address": "0x605ec0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Dialog@PhoneEntryEdit@@QAE_NPAVPhoneEntryClass@@@Z": {
-  "address": "0x6060a0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -16843,18 +16772,6 @@
   "address": "0x7c6590",
   "evidence": "data",
   "note": "referenced by Select_Game (defined in this TU)",
-  "source": "m85fix_init.claims.json"
- },
- "?Dialog@ModemGuest@@QAE_NXZ": {
-  "address": "0x592e10",
-  "evidence": "function_start",
-  "note": "call target in Select_Game",
-  "source": "m85fix_init.claims.json"
- },
- "?Dialog@ModemHost@@QAE_NXZ": {
-  "address": "0x595c10",
-  "evidence": "function_start",
-  "note": "call target in Select_Game",
   "source": "m85fix_init.claims.json"
  },
  "?Wonline_Main@@YIH_N@Z": {
@@ -20892,16 +20809,6 @@
  },
  "?Get_Side@ProgressScreenClass@@QAEHXZ": {
   "address": "0x616a30",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Side_Scheme@ProgressScreenClass@@QAEPAVColorScheme@@XZ": {
-  "address": "0x616a40",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Text_Scheme@ProgressScreenClass@@QAEPAVColorScheme@@XZ": {
-  "address": "0x616a70",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },

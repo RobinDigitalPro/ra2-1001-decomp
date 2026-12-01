@@ -660,176 +660,176 @@ BOOL CALLBACK ModemGuestDialogClass::Dialog_Proc(HWND dialog, UINT message, WPAR
 
 
 #line 270
-void ModemGuestDialogClass::Init_Dialog()
-{
-    wchar_t buffer[1024];
-    int index;
+// level-2 1.001: unclaimed twin removed (port2): Init_Dialog 0x593340 is the claim in src/m85/src/modemgst.cpp (ModemGuestDialogClass, m85/include/modemgst.h)
 
-    DebugString("ModemGuest.InitDialog(enter)\n");
 
-    HWND item = GetDlgItem(Dialog, IDC_GUEST_NAME);
-    if (item) {
-        SendMessageA(item, EM_LIMITTEXT, 19, 0);
-        SendMessageA(item, WWM_SET_TEXT_WIDE, 0, (LPARAM)Narrow_To_Wide(Session.Handle));
-    }
-    DebugString("Name: %ls\n", Session.Handle);
 
-    item = GetDlgItem(Dialog, IDC_GUEST_COLOR);
-    if (item) {
-        SendMessageA(item, CB_RESETCONTENT, 0, 0);
-#line 280
-        SendMessageA(item, WWM_ADD_STRING, -1, (LPARAM)StringTable::LoadString("TXT_GOLD", NULL, __FILE__, __LINE__));
-        SendMessageA(item, WWM_ADD_STRING, -1, (LPARAM)StringTable::LoadString("TXT_RED", NULL, __FILE__, __LINE__));
-        SendMessageA(item, WWM_ADD_STRING, -1, (LPARAM)StringTable::LoadString("TXT_BLUE", NULL, __FILE__, __LINE__));
-        SendMessageA(item, WWM_ADD_STRING, -1, (LPARAM)StringTable::LoadString("TXT_GREEN", NULL, __FILE__, __LINE__));
-        SendMessageA(item, WWM_ADD_STRING, -1, (LPARAM)StringTable::LoadString("TXT_ORANGE", NULL, __FILE__, __LINE__));
-        SendMessageA(item, WWM_ADD_STRING, -1, (LPARAM)StringTable::LoadString("TXT_SKY_BLUE", NULL, __FILE__, __LINE__));
-        SendMessageA(item, WWM_ADD_STRING, -1, (LPARAM)StringTable::LoadString("TXT_PURPLE", NULL, __FILE__, __LINE__));
-        SendMessageA(item, WWM_ADD_STRING, -1, (LPARAM)StringTable::LoadString("TXT_PINK", NULL, __FILE__, __LINE__));
-        for (index = 0; index < 8; index++) {
-            SendMessageA(item, WWM_SET_ITEM_COLOR, index, PlayerColorTable[index]);
-        }
-        Session.ColorIdx = Session.PrefColor;
-        SendMessageA(item, CB_SETCURSEL, Session.ColorIdx, 0);
-    }
-    DebugString("Color: %d\n", Session.ColorIdx);
 
-    item = GetDlgItem(Dialog, IDC_GUEST_HOUSE);
-    if (item) {
-        SendMessageA(item, CB_RESETCONTENT, 0, 0);
-        for (index = 0; index < HouseTypes.ActiveCount; index++) {
-            if (HouseTypes[index]->IsMultiplay) {
-                int item_index = SendMessageA(item, WWM_ADD_STRING_WIDE, 0, (LPARAM)HouseTypes[index]->UIName);
-                SendMessageA(item, CB_SETITEMDATA, item_index, index);
-            }
-        }
-        index = ComboBox_Find_Item_Data(item, -1, Session.House);
-        SendMessageA(item, CB_SETCURSEL, index, 0);
-    }
 
-    item = GetDlgItem(Dialog, IDC_GUEST_UNITS);
-    if (item) {
-        SendMessageA(item, WWM_SET_RANGE, 1, ((unsigned short)Rule->MaxUnitCount << 16) | (unsigned short)Rule->MinUnitCount);
-        SendMessageA(item, WWM_SET_POS, 1, Session.UnitCount);
-    }
-    DebugString("UnitCount: %d\n", Session.UnitCount);
 
-    item = GetDlgItem(Dialog, IDC_GUEST_TECH);
-    if (item) {
-        SendMessageA(item, WWM_SET_RANGE, 1, MAKELONG(1, 10));
-        SendMessageA(item, WWM_SET_POS, 1, BuildLevel);
-    }
-    DebugString("TechLevel: %d\n", BuildLevel);
 
-    item = GetDlgItem(Dialog, IDC_GUEST_CREDITS);
-    if (item) {
-        SendMessageA(item, WWM_SET_RANGE, 1, ((unsigned short)Rule->MaxCredits << 16) | (unsigned short)Rule->MinCredits);
-        SendMessageA(item, WWM_SET_POS, 1, Session.Credits);
-    }
-    DebugString("Credits: %d\n", Session.Credits);
 
-    item = GetDlgItem(Dialog, IDC_GUEST_AIPLAYERS);
-    if (item) {
-        SendMessageA(item, WWM_SET_RANGE, 1, MAKELONG(0, 6));
-        SendMessageA(item, WWM_SET_POS, 1, Session.AIPlayers);
-    }
-    DebugString("AIPlayers: %d\n", Session.AIPlayers);
 
-    item = GetDlgItem(Dialog, IDC_GUEST_SPEED);
-    if (item) {
-        SendMessageA(item, WWM_SET_RANGE, 1, MAKELONG(0, 6));
-        SendMessageA(item, WWM_SET_POS, 1, 6 - Session.GameSpeed);
-    }
-    DebugString("Game Speed: %d\n", Session.GameSpeed);
 
-    item = GetDlgItem(Dialog, IDC_GUEST_AIDIFF);
-    if (item) {
-        SendMessageA(item, WWM_SET_RANGE, 1, MAKELONG(0, 2));
-        SendMessageA(item, WWM_SET_POS, 1, Session.AIDifficulty);
-    }
-    DebugString("AIDifficulty: %d\n", Session.AIDifficulty);
 
-    item = GetDlgItem(Dialog, IDC_GUEST_MCV);
-    if (item) {
-        SendMessageA(item, BM_SETCHECK, Session.IsMCVRedeploy == true, 0);
-    }
-    DebugString("MCVRedeploy: %s\n", (Session.IsMCVRedeploy == true) ? "ON" : "OFF");
 
-    item = GetDlgItem(Dialog, IDC_GUEST_BASES);
-    if (item) {
-        SendMessageA(item, BM_SETCHECK, Session.IsBases == true, 0);
-    }
-    DebugString("Bases: %s\n", (Session.IsBases == true) ? "ON" : "OFF");
 
-    item = GetDlgItem(Dialog, IDC_GUEST_SHORT);
-    if (item) {
-        SendMessageA(item, BM_SETCHECK, Session.IsShortGame == true, 0);
-    }
-    DebugString("Short Game: %s\n", (Session.IsShortGame == true) ? "ON" : "OFF");
 
-    item = GetDlgItem(Dialog, IDC_GUEST_SUPER);
-    if (item) {
-        SendMessageA(item, BM_SETCHECK, Session.IsSuperWeapons == true, 0);
-    }
-    DebugString("SuperWeapons: %s\n", (Session.IsSuperWeapons == true) ? "ON" : "OFF");
 
-    item = GetDlgItem(Dialog, IDC_GUEST_ALLY);
-    if (item) {
-        SendMessageA(item, BM_SETCHECK, Session.IsBuildOffAlly == true, 0);
-    }
-    DebugString("BuildOffAlly: %s\n", (Session.IsBuildOffAlly == true) ? "ON" : "OFF");
 
-    item = GetDlgItem(Dialog, IDC_GUEST_CRAPENG);
-    if (item) {
-        SendMessageA(item, BM_SETCHECK, Session.IsCrapEngineers == true, 0);
-    }
-    DebugString("Crap Engineers: %s\n", (Session.IsCrapEngineers == true) ? "ON" : "OFF");
+#line 280 // level-2 1.001: kept from the removed twin body (port2)
 
-    item = GetDlgItem(Dialog, IDC_GUEST_CRATES);
-    if (item) {
-        SendMessageA(item, BM_SETCHECK, Session.IsCrates == true, 0);
-    }
-    DebugString("Crates: %s\n", (Session.IsCrates == true) ? "ON" : "OFF");
 
-    item = GetDlgItem(Dialog, IDC_GUEST_FOG);
-    if (item) {
-        SendMessageA(item, BM_SETCHECK, Session.IsFogOfWar == true, 0);
-    }
-    DebugString("FogOfWar: %s\n", (Session.IsFogOfWar == true) ? "ON" : "OFF");
 
-    item = GetDlgItem(Dialog, IDC_GUEST_BRIDGES);
-    if (item) {
-        SendMessageA(item, BM_SETCHECK, Session.IsBridgeDestruction == true, 0);
-    }
-    DebugString("BridgeDestroy: %s\n", (Session.IsBridgeDestruction == true) ? "ON" : "OFF");
 
-    item = GetDlgItem(Dialog, IDC_GUEST_HARVTRUCE);
-    if (item) {
-        SendMessageA(item, BM_SETCHECK, Session.IsHarvesterTruce == true, 0);
-    }
-    DebugString("Harvester Truce: %s\n", (Session.IsHarvesterTruce == true) ? "ON" : "OFF");
 
-    VerNum.Init_Clipping();
 
-    if (MultiplayerMapPreview) {
-        delete MultiplayerMapPreview;
-        MultiplayerMapPreview = NULL;
-    }
 
-    if (strlen(ModemRXString) > 0x4E) {
-        ModemRXString[0x4F] = 0;
-    }
-    if (strlen(ModemRXString)) {
-        Char_To_Wide(buffer, ModemRXString, -1);
-        Display_Message(buffer, -1, NullWString);
-    }
-    ModemRXString[0] = 0;
-    NullModem.Reset_Response_Time(true);
-    Session.Flag2374 = true;
-    Clear_Vector(&Session.Players);
-    Session.ScenarioName[0] = 0;
-    DebugString("ModemGuest.InitDialog(exit)\n");
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void ModemGuestDialogClass::Read_Dialog()
 {

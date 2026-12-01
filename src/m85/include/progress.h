@@ -30,13 +30,13 @@ class ProgressScreenClass : public INoticeSource // RA2: INoticeSource
 
 		virtual void Unknown_Virtual_0(int callback) override; // RA2: sets Callback (0x6203E0); defined in progress.cpp, Read_Scenario calls it out of line
 
-		void Initialize(double progress, char count, HWND dialog = NULL); // RA2: 0x61ED80, a dialog window instead of a flag
+		void Initialize(double progress, int count, HWND dialog = NULL); // RA2: 0x61ED80, a dialog window instead of a flag; level-2 1.001: count is an int (claim 0x216960 in src/ra2/unnamed/TU_6166B0.cpp compares the full dword; port2)
 		void End(void);
 		void Free_Shape(void); // RA2: 0x61EE00
 		void Set_Side(int side); // RA2: 0x61EE30
 		int Get_Side(void); // RA2: 0x61EE40
-		ColorScheme * Side_Scheme(void); // RA2: 0x61EE50
-		ColorScheme * Text_Scheme(void); // RA2: 0x61EE80
+		ColorScheme * Text_Scheme(void) const; // RA2: 0x61EE50; level-2 1.001: claim 0x216a40 in src/ra2/unnamed/TU_6166B0.cpp (was Side_Scheme; port2)
+		ColorScheme * Bar_Scheme(void) const; // RA2: 0x61EE80; level-2 1.001: claim 0x216a70 in src/ra2/unnamed/TU_6166B0.cpp (was Text_Scheme; port2)
 		ColorScheme * Player_Scheme(int index); // RA2: 0x61EED0
 		void Set_Graphic_Data(char const * progbar, char const * background = NULL, ConvertClass * drawer = NULL); // RA2: 0x61EF40, a drawer instead of the caption and position
 		void Set_Layout(Point2D pt, wchar_t const * string, bool flags, bool outline); // RA2: 0x61EFA0

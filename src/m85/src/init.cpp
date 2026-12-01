@@ -1671,15 +1671,15 @@ restart:
 
 							if (NullModem.Num_Connections()) {
 								NullModem.Init_Send_Queue();
-								ModemGuest guest; // RA2: as above
+								ModemGuestDialogClass guest; // RA2: as above
 
 								if ((Session.Type == GAME_NULL_MODEM && Session.ModemType == MODEM_NULL_HOST) || (Session.Type == GAME_MODEM && Session.ModemType == MODEM_DIALER)) {
-									if (!ModemHost().Dialog()) {
+									if (!ModemHostDialogClass().Process()) {
 										Session.Type = GAME_NORMAL;
 										selection = MENU_NONE; // RA2: as above
 									}
 								} else {
-									if (!guest.Dialog()) { // RA2: as above
+									if (!guest.Process()) { // RA2: as above
 										Session.Type = GAME_NORMAL;
 										selection = MENU_NONE; // RA2: as above
 									}

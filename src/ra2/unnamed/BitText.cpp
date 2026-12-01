@@ -34,7 +34,7 @@ public:
     BitFont(char const * filename);                                         // 0x430f00
     virtual ~BitFont(); static BitFont * Instance;   // 0x836d30: the shared GAME.FNT font (m85 bittext.h BitFont::Instance)
     int Print_Char(wchar_t c, int x, int y, int color);                     // 0x4317a0
-    int Print_Fade(wchar_t const * text, int x, int y, int maxchars, int fade);   // 0x431b80
+    int Print_Typed(wchar_t const * text, int x, int y, int maxchars, int fade);  // 0x431b80 (src/m85/src/bitfont.cpp)
     unsigned char const * Get_Char_Data(wchar_t c) const;                   // 0x431d40
     unsigned short Set_Color(unsigned short color);                         // 0x4312f0
     void Set_Tab_Origin(int x);                                             // 0x431790
@@ -69,7 +69,7 @@ public:
     virtual ~BitText();
 
     int Print_Char(BitFont * font, Surface * surface, wchar_t c, int x, int y);
-    int Print_Fade(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int maxchars, int fade);
+    int Print(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int maxchars, int fade); // level-2 1.001: m85 name, the decoration of the claimed m85 callers (port2)
     int Print_Bold(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int maxchars);
     bool Print_Wrapped(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int width, int maxheight, int flags, int fadecount, int fadelen);
     bool Print_Shadow(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int width, int maxheight, int flags, int fadecount, int fadelen);
@@ -109,13 +109,13 @@ int BitText::Print_Char(BitFont * font, Surface * surface, wchar_t c, int x, int
 }
 
 // 0x432210
-int BitText::Print_Fade(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int maxchars, int fade)
+int BitText::Print(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int maxchars, int fade)
 {
     int result = x;
     if (font) {
         font->Lock(surface);
         font->Set_Tab_Origin(x);
-        result = font->Print_Fade(text, x, y, maxchars, fade);
+        result = font->Print_Typed(text, x, y, maxchars, fade);
         font->Unlock(surface);
     }
     return result;

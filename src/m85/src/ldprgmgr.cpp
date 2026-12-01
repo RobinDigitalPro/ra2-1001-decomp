@@ -471,7 +471,7 @@ void LoadProgressManager::Draw(void) // RA2: 0x00535BF0
 
 			point.X = TitleBarRect.X + 10; // RA2: the message sits in the title bar, ten pixels in
 			point.Y = TitleBarRect.Y + 10; // RA2: as above
-			ColorScheme * scheme = Progress.Side_Scheme(); // RA2: in the side's color
+			ColorScheme * scheme = Progress.Text_Scheme(); // RA2: in the side's color (level-2 1.001: 0x616a40, port2)
 			if (LoadMessage != NULL) { // RA2: as above
 				Fancy_Text_Print(LoadMessage, *ProgressSurface, screen, point, scheme, 0, TextPrintType(TPF_EFNT | TPF_NOSHADOW)); // RA2: as above
 			}
@@ -509,7 +509,7 @@ void LoadProgressManager::Draw(void) // RA2: 0x00535BF0
 		Point2D point = Copy_Point((Point2D const *)&PictureRect); // RA2: drawn at the picture's corner
 		Draw_Shape(*ProgressSurface, *drawer, (ShapeSet const *)PictureShape, 0, point, screen, SHAPE_WIN_REL, NULL, 0, ZGRAD_GROUND, 1000, NULL, 0, Point2D(0, 0)); // RA2: as above
 
-		ColorScheme * scheme = Progress.Text_Scheme(); // RA2: the texts are in the text color
+		ColorScheme * scheme = Progress.Bar_Scheme(); // RA2: the texts are in the text color (level-2 1.001: 0x616a70, port2)
 		RGBClass pixel_color = scheme->HSV; // RA2: as above
 		int pixel = DSurface::Build_Hicolor_Pixel(pixel_color); // RA2: as above
 

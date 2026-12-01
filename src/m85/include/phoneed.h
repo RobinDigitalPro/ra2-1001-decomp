@@ -6,22 +6,22 @@
 
 #include "phone.h"
 
-class PhoneEdit
+class PhoneBookDialogClass // level-2 1.001: the 1.001 class (GAME.EXE decorations; claims split between src/ra2/PhoneEd.cpp and src/m85/src/phoneed.cpp; port2)
 {
-		friend BOOL CALLBACK Phone_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 	public:
-		PhoneEdit(void) {}
-		bool Dialog(void);
+		static BOOL CALLBACK Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
+		PhoneBookDialogClass(void) {}
+		bool Process(void);
 
-	private:
-		bool Dial(void);
-		void Build_Phone_Listbox(void);
-		void Select(void);
-		void Add(void);
-		void Edit(void);
-		void Delete(void);
+	public:
+		bool Accept_Number(void);
+		void Fill_List(void);
+		void Selection_Changed(void);
+		void New_Entry(void);
+		void Edit_Entry(void);
+		void Delete_Entry(void);
 
-	private:
+	public:
 
 		HWND _Dialog;
 

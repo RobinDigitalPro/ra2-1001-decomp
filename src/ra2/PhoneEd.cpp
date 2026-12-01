@@ -181,104 +181,104 @@ bool PhoneBookDialogClass::Process()
     return (Result == 1) ? true : false;
 }
 
-BOOL CALLBACK PhoneBookDialogClass::Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
-{
-    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
-    if (result) {
-        return result;
-    }
+// level-2 1.001: unclaimed twin removed (port2): the claim is in src/m85/src/phoneed.cpp (PhoneBookDialogClass, m85/include/phoneed.h) (Dialog_Proc 0x6055d0)
 
-    PhoneBookDialogClass * self = (PhoneBookDialogClass *)GetWindowLongA(dialog, DWL_USER);
 
-    switch (message) {
-        case WM_COMMAND:
-            switch (LOWORD(wparam)) {
-                case IDOK:
-                    if (HIWORD(wparam) == 0 && self->Accept_Number() == true) {
-                        self->Result = 1;
-                        return FALSE;
-                    }
-                    break;
 
-                case IDCANCEL:
-                    if (HIWORD(wparam) == 0) {
-                        self->Result = 2;
-                        return FALSE;
-                    }
-                    break;
 
-                case IDC_PHONE_DELETE:
-                    if (HIWORD(wparam) == 0) {
-                        self->Delete_Entry();
-                    }
-                    break;
 
-                case IDC_PHONE_LIST:
-                    if (HIWORD(wparam) == 1) {
-                        self->Selection_Changed();
-                        return FALSE;
-                    }
-                    break;
 
-                case IDC_PHONE_EDIT:
-                    if (HIWORD(wparam) == 0) {
-                        self->Edit_Entry();
-                    }
-                    break;
 
-                case IDC_PHONE_ADD:
-                    if (HIWORD(wparam) == 0) {
-                        self->New_Entry();
-                        return FALSE;
-                    }
-                    break;
-            }
-            break;
 
-        case WM_DIALOG_INIT:
-            SendDlgItemMessageA(dialog, IDC_PHONE_NUMBER, EM_LIMITTEXT, 20, 0);
-            SendDlgItemMessageA(dialog, IDC_PHONE_LIST, WWM_SET_COLUMN, 0x90, 2);
-            SendDlgItemMessageA(dialog, IDC_PHONE_LIST, WWM_SET_COLUMN, 0x79, 0x96);
-            SendDlgItemMessageA(dialog, IDC_PHONE_LIST, WWM_SET_COLUMN, 0, 0x113);
-            return FALSE;
-    }
-    return FALSE;
-}
 
-bool PhoneBookDialogClass::Accept_Number()
-{
-    HWND edit = GetDlgItem(Dialog, IDC_PHONE_NUMBER);
-    SendMessageA(edit, WWM_GET_TEXT, PhoneEntryClass::PHONE_MAX_NUM, (LPARAM)Number);
-    HWND list = GetDlgItem(Dialog, IDC_PHONE_LIST);
-    Session.CurPhoneIdx = SendMessageA(list, LB_GETCURSEL, 0, 0);
-    if (Session.CurPhoneIdx == -1 || strcmp(Session.PhoneBook[Session.CurPhoneIdx]->Number, Number) != 0) {
-        if (strlen(Number) == 0) {
-            return false;
-        }
 
-        PhoneEntryClass * entry = new PhoneEntryClass;
-        if (!entry) {
-            return false;
-        }
 
-#line 231 "C:\\RA2\\PhoneEd.cpp"
-        wcscpy(entry->Name, StringTable::LoadString("TXT_NONAME", NULL, __FILE__, __LINE__));
-        strcpy(entry->Number, Number);
-        entry->Settings.Port = 0;
-        entry->Settings.IRQ = -1;
-        entry->Settings.Baud = -1;
-        entry->Settings.DialMethod = DIAL_TOUCH_TONE;
-        entry->Settings.InitStringIndex = -1;
-        entry->Settings.CallWaitStringIndex = CALL_WAIT_CUSTOM;
-        entry->Settings.CallWaitString[0] = 0;
 
-        Session.PhoneBook.Add(entry);
-        Fill_List();
-        Changed = true;
-        Session.CurPhoneIdx = Session.PhoneBook.ID(entry);
-    }
-    return true;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: unclaimed twin removed (port2): the claim is in src/m85/src/phoneed.cpp (PhoneBookDialogClass, m85/include/phoneed.h) (Accept_Number 0x605860)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#line 231 "C:\\RA2\\PhoneEd.cpp" // level-2 1.001: kept from the removed twin body (port2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void PhoneBookDialogClass::Fill_List()
 {
@@ -353,46 +353,46 @@ void PhoneBookDialogClass::Selection_Changed()
     }
 }
 
-void PhoneBookDialogClass::New_Entry()
-{
-    PhoneEntryDialogClass dialog;
+// level-2 1.001: unclaimed twin removed (port2): the claim is in src/m85/src/phoneed.cpp (PhoneBookDialogClass, m85/include/phoneed.h) (New_Entry 0x605d40)
 
-    PhoneEntryClass * entry = new PhoneEntryClass;
-    if (entry) {
-        entry->Name[0] = 0;
-        entry->Number[0] = 0;
-        entry->Settings.Port = 0;
-        entry->Settings.IRQ = -1;
-        entry->Settings.Baud = -1;
-        entry->Settings.DialMethod = DIAL_TOUCH_TONE;
-        entry->Settings.InitStringIndex = -1;
-        entry->Settings.CallWaitStringIndex = CALL_WAIT_CUSTOM;
-        entry->Settings.CallWaitString[0] = 0;
 
-        ShowWindow(Dialog, SW_HIDE);
-        UpdateWindow(MainWindow);
 
-        bool (PhoneEntryDialogClass::* process)(PhoneEntryClass *) = &PhoneEntryDialogClass::Process; if ((dialog.*process)(entry) == true) { // level-2 1.001: STEERING member-pointer local: the executable calls it out of line here (replaces a pragma auto_inline pair)
-            Session.PhoneBook.Add(entry);
-            Changed = true;
-            Fill_List();
-            Session.CurPhoneIdx = Session.PhoneBook.ID(entry);
-            if (Session.CurPhoneIdx > -1) {
-                HWND list = GetDlgItem(Dialog, IDC_PHONE_LIST);
-                if (list) {
-                    SendMessageA(list, LB_SETCURSEL, Session.CurPhoneIdx, 0);
-                }
-                HWND edit = GetDlgItem(Dialog, IDC_PHONE_NUMBER);
-                if (edit) {
-                    SendMessageA(edit, WWM_SET_TEXT, 0, (LPARAM)Session.PhoneBook[Session.CurPhoneIdx]->Number);
-                }
-            }
-        } else {
-            delete entry;
-        }
-        ShowWindow(Dialog, SW_SHOW);
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void PhoneBookDialogClass::Edit_Entry()
 {

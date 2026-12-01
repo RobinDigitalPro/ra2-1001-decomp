@@ -52,83 +52,83 @@ void __fastcall WideToCharString(char * dest, wchar_t const * src, int count); /
 }
 
 // Initialisers of geometry.h constants.
-ModemHost * _ModemHost;
+// level-2 1.001: 1.006 global _ModemHost removed (port2): the 1.001 state is the file static HostDialog 0xa589fc in src/ra2/ModemHst.cpp, written by Process, read by Message_Callback
 
 BOOL CALLBACK Modem_Host_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 
-bool ModemHost::Dialog(void)
-{
-	bool started = false;
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Process 0x595c10)
 
-	DebugString("ModemHost.Dialog(enter)\n");
 
-	RC = -1;
-	_Dialog = OwnerDraw::Begin_Dialog(IDD_MODEM_HOST, Modem_Host_Dialog_Proc, 0);
 
-	if (_Dialog != NULL) {
-		SetWindowLong(_Dialog, DWL_USER, (LONG)this);
 
-		InitDialog();
-		OwnerDraw::Display_Dialog(_Dialog);
 
-		Changed = false;
-		Transmit = true;
-		TransmitTime = TickCount;
-		TheirResponseTime = 10000;
-		LastMsgTime = TickCount;
-		MsgTimeout = 20 * TIMER_SECOND;
-		TimingTime = 0;
-		GameOptions = false;
-		TheirName[0] = '\0';
-		TheirColor = -1;
-		TheirHouse = HOUSE_NONE;
-		_ModemHost = this;
 
-		CheatCheck = RulesClass::Get_Rule_Unique_ID();
-		RulesClass::Load_Art_INI();
-		ArtCheatCheck = RulesClass::Get_Art_Unique_ID();
-		AICheatCheck = RulesClass::Get_AI_Unique_ID();
 
-		while (true) {
-			RC = -1;
-			while (RC < 0) {
-				if (OwnerDraw::Dialog_Message_Handler() == true) {
-					break;
-				}
-				Send(false);
-				if (Receive(false) == true) {
-					break;
-				}
-				Title_Screen_Restore();
-			}
 
-			if (RC != IDOK) {
-				break;
-			}
-			ShowWindow(_Dialog, SW_HIDE);
-			if (StartGame(false) == true) {
-				started = true;
-				break;
-			}
-			ShowWindow(_Dialog, SW_SHOW);
-		}
 
-		OwnerDraw::End_Dialog(_Dialog);
-		_ModemHost = NULL;
-		if (Changed == true) {
-			Session.Write_MultiPlayer_Settings();
-		}
-	}
 
-	if (RC == IDCANCEL) {
-		SignOff();
-	}
 
-	DebugString("ModemHost.Dialog(exit %s)\n", started == true ? "true" : "false");
-	return(started);
-}
 
-BOOL CALLBACK Modem_Host_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BOOL CALLBACK ModemHostDialogClass::Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
 	int rc = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 
@@ -136,7 +136,7 @@ BOOL CALLBACK Modem_Host_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 		return(rc);
 	}
 
-	ModemHost * _this = (ModemHost *)GetWindowLong(window, DWL_USER);
+	ModemHostDialogClass * _this = (ModemHostDialogClass *)GetWindowLong(window, DWL_USER);
 
 	switch (message) {
 		case WM_COMMAND: {
@@ -177,7 +177,7 @@ BOOL CALLBACK Modem_Host_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 
 				case IDC_MULTIMAP:
 					if (!HIWORD(wparam))
-						_this->SelectMultiMap();
+						_this->Select_Multi_Map();
 					break;
 
 				case IDC_MODEM_FOG:
@@ -207,15 +207,15 @@ BOOL CALLBACK Modem_Host_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 					break;
 
 				case IDOK:
-					if (!HIWORD(wparam) && _this->ReadDialog() == true) {
-						_this->SendGameOptions();
+					if (!HIWORD(wparam) && _this->Read_Dialog() == true) {
+						_this->Send_Game_Options();
 						_this->RC = IDOK;
 					}
 					break;
 
 				case IDCANCEL:
 					if (!HIWORD(wparam)) {
-						_this->ReadDialog();
+						_this->Read_Dialog();
 						_this->RC = IDCANCEL;
 					}
 					break;
@@ -228,15 +228,15 @@ BOOL CALLBACK Modem_Host_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 			if (GetDlgItem(window, IDC_MODEM_UNITCOUNT) == (HWND)lparam)
 				_this->SetUnitCount();
 			else if (GetDlgItem(window, IDC_TECHLEVEL) == (HWND)lparam)
-				_this->SetBuildLevel();
+				_this->Tech_Level_Changed();
 			else if (GetDlgItem(window, IDC_CREDITS) == (HWND)lparam)
-				_this->SetCredits();
+				_this->Credits_Changed();
 			else if (GetDlgItem(window, IDC_AIPLAYERS) == (HWND)lparam)
-				_this->SetAIPlayers();
+				_this->AI_Players_Changed();
 			else if (GetDlgItem(window, IDC_AILEVEL_SLIDER) == (HWND)lparam)
-				_this->SetAIDifficulty();
+				_this->AI_Difficulty_Changed();
 			else if (GetDlgItem(window, IDC_GAME_SPEED_SLIDER) == (HWND)lparam)
-				_this->SetGameSpeed();
+				_this->Game_Speed_Changed();
 			break;
 
 		case WM_DESTROY:
@@ -267,7 +267,7 @@ inline int Wide_AddString(HWND handle, wchar_t const * text)
 	return(SendMessage(handle, 0x4c2, 0, (LPARAM)text));
 }
 
-void ModemHost::InitDialog(void)
+void ModemHostDialogClass::Init_Dialog(void)
 {
 	static bool first_time = true;
 	wchar_t rxstring[1024];
@@ -477,146 +477,146 @@ void ModemHost::InitDialog(void)
 	DebugString("ModemHost.InitDialog(exit)\n");
 }
 
-bool ModemHost::ReadDialog(void)
-{
-	DebugString("ModemHost.ReadDialog(enter)\n");
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Read_Dialog 0x597110)
 
-	int waypoint_count = RandomMapWaypointCount(Session.Options.ScenarioIndex);
 
-	int player_count = 2;
-	HWND handle = GetDlgItem(_Dialog, IDC_AIPLAYERS);
-	if (handle) {
-		player_count += Slider_GetPos(handle);
-	}
 
-	if (waypoint_count < player_count) {
-		wchar_t buffer[256];
-		swprintf(buffer, StringTable::LoadString("TXT_SCENARIO_TOO_SMALL", NULL, "C:\\RA2\\ModemHst.cpp", 0x2f7), waypoint_count);
-		WWMessageBox().Process(buffer, StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\ModemHst.cpp", 0x2f8), NULL, NULL);
-		return(false);
-	}
 
-	wchar_t name[20];
-	handle = GetDlgItem(_Dialog, IDC_NAME);
-	if (handle) {
-		SendMessage(handle, 0x4b3, 0x14, (LPARAM)name);
-		OwnerDraw::WideToCharString(Session.Handle, name, -1);
-	}
-	DebugString("Name: %ls\n", Session.Handle);
 
-	handle = GetDlgItem(_Dialog, IDC_MODEM_YOURCOLOR);
-	if (handle) {
-		Session.PrefColor = ComboBox_GetCurSel(handle);
-	}
-	DebugString("Color: %d\n", Session.PrefColor);
 
-	handle = GetDlgItem(_Dialog, IDC_MODEM_YOURSIDE);
-	if (handle) {
-		int row = ComboBox_GetCurSel(handle);
-		Session.House = ComboBox_GetItemData(handle, row);
-	}
 
-	handle = GetDlgItem(_Dialog, IDC_MODEM_UNITCOUNT);
-	if (handle) {
-		Session.Options.UnitCount = Slider_GetPos(handle);
-	}
-	DebugString("UnitCount: %d\n", Session.Options.UnitCount);
 
-	handle = GetDlgItem(_Dialog, IDC_TECHLEVEL);
-	if (handle) {
-		BuildLevel = Slider_GetPos(handle);
-	}
-	DebugString("TechLevel: %d\n", BuildLevel);
 
-	handle = GetDlgItem(_Dialog, IDC_CREDITS);
-	if (handle) {
-		Session.Options.Credits = Slider_GetPos(handle);
-	}
-	DebugString("Credits: %d\n", Session.Options.Credits);
 
-	handle = GetDlgItem(_Dialog, IDC_AIPLAYERS);
-	if (handle) {
-		Session.Options.AIPlayers = Slider_GetPos(handle);
-	}
-	DebugString("AIPlayers: %d\n", Session.Options.AIPlayers);
 
-	handle = GetDlgItem(_Dialog, IDC_GAME_SPEED_SLIDER);
-	if (handle) {
-		Session.Options.GameSpeed = 6 - Slider_GetPos(handle);
-	}
-	DebugString("Game Speed: %d\n", Session.Options.GameSpeed);
 
-	handle = GetDlgItem(_Dialog, IDC_AILEVEL_SLIDER);
-	if (handle) {
-		Session.Options.AIDifficulty = (DiffType)Slider_GetPos(handle);
-	}
-	DebugString("AIDifficulty: %d\n", Session.Options.AIDifficulty);
 
-	handle = GetDlgItem(_Dialog, IDC_MODEM_REDEPLOY_MCV);
-	if (handle) {
-		Session.Options.MCVRedeploy = Button_GetCheck(handle) == BST_CHECKED;
-	}
-	DebugString("MCVRedeploy: %s\n", Session.Options.MCVRedeploy == true ? "ON" : "OFF");
 
-	handle = GetDlgItem(_Dialog, IDC_MODEM_BASES);
-	if (handle) {
-		Session.Options.Bases = Button_GetCheck(handle) == BST_CHECKED;
-	}
-	DebugString("Bases: %s\n", Session.Options.Bases == true ? "ON" : "OFF");
 
-	handle = GetDlgItem(_Dialog, IDC_GOODIES);
-	if (handle) {
-		Session.Options.Goodies = Button_GetCheck(handle) == BST_CHECKED;
-	}
-	DebugString("Crates: %s\n", Session.Options.Goodies == true ? "ON" : "OFF");
 
-	handle = GetDlgItem(_Dialog, IDC_MODEM_FOG);
-	if (handle) {
-		Session.Options.FogOfWar = Button_GetCheck(handle) == BST_CHECKED;
-	}
-	DebugString("FogOfWar: %s\n", Session.Options.FogOfWar == true ? "ON" : "OFF");
 
-	handle = GetDlgItem(_Dialog, IDC_BRIDGE_DESTROY);
-	if (handle) {
-		Session.Options.BridgeDestruction = Button_GetCheck(handle) == BST_CHECKED;
-	}
-	DebugString("BridgeDestroy: %s\n", Session.Options.BridgeDestruction == true ? "ON" : "OFF");
 
-	handle = GetDlgItem(_Dialog, IDC_HARVTRUCE);
-	if (handle) {
-		Session.Options.HarvTruce = Button_GetCheck(handle) == BST_CHECKED;
-	}
-	DebugString("Harvester Truce: %s\n", Session.Options.HarvTruce == true ? "ON" : "OFF");
 
-	handle = GetDlgItem(_Dialog, IDC_SHORT_GAME);
-	if (handle) {
-		Session.Options.ShortGame = Button_GetCheck(handle) == BST_CHECKED;
-	}
-	DebugString("Short Game: %s\n", Session.Options.ShortGame == true ? "ON" : "OFF");
 
-	handle = GetDlgItem(_Dialog, 0x69a);
-	if (handle) {
-		Session.Options.SWAllowed = Button_GetCheck(handle) == BST_CHECKED;
-	}
-	DebugString("Short Game: %s\n", Session.Options.ShortGame == true ? "ON" : "OFF");
 
-	handle = GetDlgItem(_Dialog, 0x69d);
-	if (handle) {
-		Session.Options.BuildOffAlly = Button_GetCheck(handle) == BST_CHECKED;
-	}
-	DebugString("Short Game: %s\n", Session.Options.ShortGame == true ? "ON" : "OFF");
 
-	handle = GetDlgItem(_Dialog, IDC_MULTI_ENGINEER);
-	if (handle) {
-		Session.Options.CrapEngineers = Button_GetCheck(handle) == BST_CHECKED;
-	}
-	DebugString("Crap Engineers: %s\n", Session.Options.CrapEngineers == true ? "ON" : "OFF");
 
-	DebugString("ModemHost.ReadDialog(exit)\n");
-	return(true);
-}
 
-inline void ModemHost::SendCurrentMessage(void)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+inline void ModemHostDialogClass::SendCurrentMessage(void)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
 {
 	wchar_t buf[256];
 
@@ -628,13 +628,13 @@ inline void ModemHost::SendCurrentMessage(void)   // level-2 1.001: INLINE-ONLY 
 		SendMessage(handle, 0x4b2, 0, (LPARAM)L"");
 		if (wcslen(buf) && buf[0] != '\r') {
 			wcstrim(buf);
-			SendAMessage(buf);
+			Send_Message(buf);
 		}
 	}
 }
 
 // level-2 1.001: LINK ModemHost::SetHouse is defined out of line once, as ?Side_Changed@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197820); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetHouse(void)
+inline void ModemHostDialogClass::SetHouse(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_YOURSIDE);
 	if (handle) {
@@ -651,7 +651,7 @@ inline void ModemHost::SetHouse(void)
 }
 
 // level-2 1.001: LINK ModemHost::SetColor is defined out of line once, as ?Color_Changed@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197880); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetColor(void)
+inline void ModemHostDialogClass::SetColor(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_YOURCOLOR);
 	if (handle) {
@@ -666,7 +666,7 @@ inline void ModemHost::SetColor(void)
 }
 
 // level-2 1.001: LINK ModemHost::SetName is defined out of line once, as ?Name_Changed@ModemHostDialogClass@@AAEX_N@Z in src/ra2/ModemHst.cpp (claimed 0x1978f0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetName(bool update)
+inline void ModemHostDialogClass::SetName(bool update)
 {
 	wchar_t namebuf[20];
 	HWND handle = GetDlgItem(_Dialog, IDC_NAME);
@@ -682,30 +682,30 @@ inline void ModemHost::SetName(bool update)
 	}
 }
 
-void ModemHost::SetOther(const wchar_t * name, int color, int house)
-{
-	if (wcsicmp(TheirName, name) != 0 || TheirColor != color || TheirHouse != house) {
-		wchar_t buf[80];
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Set_Guest 0x597980)
 
-		wcscpy(TheirName, name);
-		TheirColor = color;
-		TheirHouse = house;
 
-		HWND handle = GetDlgItem(_Dialog, IDC_MODEM_OPPONENT);
-		if (handle) {
-			swprintf(buf, L"%s [%s]", name, HouseTypes[house]->UIName);
-			SendMessage(handle, 0x4b2, 0, (LPARAM)buf);
-			SendMessage(handle, OD_SETCOLOR, 0, (color >= 0 && color < MAX_PLAYERS ? PlayerColorTable[color] : ColorMe));
-		}
 
-		VocClass::PlayGlobal(Rule->OptionsChanged, 1.0f, 0x2000);
-	}
 
-	Transmit = true;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: LINK ModemHost::SetUnitCount is defined out of line once, as ?Unit_Count_Changed@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197a80); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetUnitCount(void)
+inline void ModemHostDialogClass::SetUnitCount(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_UNITCOUNT);
 	if (handle) {
@@ -714,53 +714,53 @@ inline void ModemHost::SetUnitCount(void)
 	}
 }
 
-void ModemHost::SetBuildLevel(void)
-{
-	HWND handle = GetDlgItem(_Dialog, IDC_TECHLEVEL);
-	if (handle) {
-		BuildLevel = Slider_GetPos(handle);
-		Transmit = true;
-	}
-}
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Tech_Level_Changed 0x597ab0)
 
-void ModemHost::SetCredits(void)
-{
-	HWND handle = GetDlgItem(_Dialog, IDC_CREDITS);
-	if (handle) {
-		Session.Options.Credits = Slider_GetPos(handle);
-		Transmit = true;
-	}
-}
 
-void ModemHost::SetAIPlayers(void)
-{
-	HWND handle = GetDlgItem(_Dialog, IDC_AIPLAYERS);
-	if (handle) {
-		Session.Options.AIPlayers = Slider_GetPos(handle);
-		Transmit = true;
-	}
-}
 
-void ModemHost::SetGameSpeed(void)
-{
-	HWND handle = GetDlgItem(_Dialog, IDC_GAME_SPEED_SLIDER);
-	if (handle) {
-		Session.Options.GameSpeed = 6 - Slider_GetPos(handle);
-		Transmit = true;
-	}
-}
 
-void ModemHost::SetAIDifficulty(void)
-{
-	HWND handle = GetDlgItem(_Dialog, IDC_AILEVEL_SLIDER);
-	if (handle) {
-		Session.Options.AIDifficulty = (DiffType)Slider_GetPos(handle);
-		Transmit = true;
-	}
-}
+
+
+
+
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Credits_Changed 0x597ae0)
+
+
+
+
+
+
+
+
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (AI_Players_Changed 0x597b10)
+
+
+
+
+
+
+
+
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Game_Speed_Changed 0x597b40)
+
+
+
+
+
+
+
+
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (AI_Difficulty_Changed 0x597b80)
+
+
+
+
+
+
+
 
 // level-2 1.001: LINK ModemHost::SetMCVRedeploy is defined out of line once, as ?MCV_Redeploy_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197bb0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetMCVRedeploy(void)
+inline void ModemHostDialogClass::SetMCVRedeploy(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_REDEPLOY_MCV);
 	if (handle) {
@@ -770,7 +770,7 @@ inline void ModemHost::SetMCVRedeploy(void)
 }
 
 // level-2 1.001: LINK ModemHost::SetBases is defined out of line once, as ?Bases_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197bf0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetBases(void)
+inline void ModemHostDialogClass::SetBases(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_BASES);
 	if (handle) {
@@ -787,7 +787,7 @@ inline void ModemHost::SetBases(void)
 }
 
 // level-2 1.001: LINK ModemHost::SetGoodies is defined out of line once, as ?Crates_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197c60); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetGoodies(void)
+inline void ModemHostDialogClass::SetGoodies(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_GOODIES);
 	if (handle) {
@@ -797,7 +797,7 @@ inline void ModemHost::SetGoodies(void)
 }
 
 // level-2 1.001: LINK ModemHost::SetFogOfWar is defined out of line once, as ?Fog_Of_War_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197ca0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetFogOfWar(void)
+inline void ModemHostDialogClass::SetFogOfWar(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MODEM_FOG);
 	if (handle) {
@@ -807,7 +807,7 @@ inline void ModemHost::SetFogOfWar(void)
 }
 
 // level-2 1.001: LINK ModemHost::SetBridgeDestruction is defined out of line once, as ?Bridge_Destruction_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197ce0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetBridgeDestruction(void)
+inline void ModemHostDialogClass::SetBridgeDestruction(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_BRIDGE_DESTROY);
 	if (handle) {
@@ -817,7 +817,7 @@ inline void ModemHost::SetBridgeDestruction(void)
 }
 
 // level-2 1.001: LINK ModemHost::SetHarvTruce is defined out of line once, as ?Harvester_Truce_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197d20); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetHarvTruce(void)
+inline void ModemHostDialogClass::SetHarvTruce(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_HARVTRUCE);
 	if (handle) {
@@ -827,7 +827,7 @@ inline void ModemHost::SetHarvTruce(void)
 }
 
 // level-2 1.001: LINK ModemHost::SetShortGame is defined out of line once, as ?Short_Game_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197d60); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetShortGame(void)
+inline void ModemHostDialogClass::SetShortGame(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_SHORT_GAME);
 	if (handle) {
@@ -844,7 +844,7 @@ inline void ModemHost::SetShortGame(void)
 }
 
 // level-2 1.001: LINK ModemHost::SetSWAllowed is defined out of line once, as ?Super_Weapons_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197dd0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetSWAllowed(void)
+inline void ModemHostDialogClass::SetSWAllowed(void)
 {
 	HWND handle = GetDlgItem(_Dialog, 0x69a);
 	if (handle) {
@@ -854,7 +854,7 @@ inline void ModemHost::SetSWAllowed(void)
 }
 
 // level-2 1.001: LINK ModemHost::SetBuildOffAlly is defined out of line once, as ?Build_Off_Ally_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197e10); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetBuildOffAlly(void)
+inline void ModemHostDialogClass::SetBuildOffAlly(void)
 {
 	HWND handle = GetDlgItem(_Dialog, 0x69d);
 	if (handle) {
@@ -864,7 +864,7 @@ inline void ModemHost::SetBuildOffAlly(void)
 }
 
 // level-2 1.001: LINK ModemHost::SetCrapEngineers is defined out of line once, as ?Crap_Engineers_Clicked@ModemHostDialogClass@@AAEXXZ in src/ra2/ModemHst.cpp (claimed 0x197e50); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::SetCrapEngineers(void)
+inline void ModemHostDialogClass::SetCrapEngineers(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_MULTI_ENGINEER);
 	if (handle) {
@@ -879,7 +879,7 @@ static inline LRESULT _Send_Dlg_Item_Message(HWND dialog, int id, UINT msg, WPAR
 	return SendMessage(handle, msg, wparam, lparam);
 }
 
-void ModemHost::SelectMultiMap(void)
+void ModemHostDialogClass::Select_Multi_Map(void)
 {
 	DebugString("ModemHost.SelectMultiMap(enter)\n");
 
@@ -938,12 +938,12 @@ void ModemHost::SelectMultiMap(void)
 	DebugString("ModemHost.SelectMultiMap(exit)\n");
 }
 
-void ModemHost::SelectRandomMap(void)
+void ModemHostDialogClass::Select_Random_Map(void)
 {
 	DebugString("ModemHost.SelectRandomMap(enter)\n");
 	IsRandomMap = false;
 
-	if (Do_Random_Map_Dialog(ModemHostCallback) == IDOK) {
+	if (Do_Random_Map_Dialog(Message_Callback) == IDOK) {
 		IsRandomMap = true;
 		RandomMapGen.SeedData.Save("RandMap.Sed");
 
@@ -992,180 +992,180 @@ void ModemHost::SelectRandomMap(void)
 	DebugString("ModemHost.SelectMultiMap(exit)\n");
 }
 
-void ModemHost::Send(bool force)
-{
-	NullModem.Service();
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Send_Timing 0x598350)
 
-	if ((Transmit == 1 && (TickCount - TransmitTime) > PACKET_RETRANS_TIME) || force == true) {
-		SendGameOptions();
-		TransmitTime = TickCount;
-		Transmit = false;
-	}
 
-	if ((TickCount - TimingTime) > PACKET_TIMING_TIMEOUT) {
-		SerialPacketType packet;
-		memset(&packet, 0, 250);
-		packet.Command = SERIAL_TIMING;
-		packet.ScenarioInfo.ResponseTime = NullModem.Response_Time();
-		packet.ID = Session.ModemType;
 
-		NullModem.Send_Message(&packet, 250, 0);
-		TimingTime = TickCount;
-	}
-}
 
-bool ModemHost::Receive(bool silent)
-{
-	SerialPacketType receivepacket;
-	unsigned int version;
-	unsigned int starttime;
-	int packetlen;
-	wchar_t * name;
 
-	if (NullModem.Get_Message(&receivepacket, &packetlen) > 0) {
 
-		LastMsgTime = TickCount;
-		MsgTimeout = 20 * TIMER_SECOND;
 
-		if (receivepacket.Command >= SERIAL_CONNECT &&
-			receivepacket.Command < SERIAL_LAST_COMMAND &&
-			receivepacket.Command != SERIAL_MESSAGE &&
-			receivepacket.ID == Session.ModemType) {
 
-			DebugString("Received our own packet back\n");
 
-			if (!silent) {
-				WWMessageBox().Process(StringTable::LoadString("TXT_SYSTEM_NOT_RESPONDING", NULL, "C:\\RA2\\ModemHst.cpp", 0x7e2), StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\ModemHst.cpp", 0x7e2), NULL, NULL);
-			}
 
-			return(true);
-		}
 
-		switch (receivepacket.Command) {
-			case (SERIAL_SIGN_OFF):
-				DebugString("Received SignOff!\n");
-				starttime = TickCount;
-				while (TickCount - starttime < TIMER_SECOND) {
-					Call_Back();
-					NullModem.Service();
-				}
 
-				if (!silent) {
-					WWMessageBox().Process(StringTable::LoadString("TXT_USER_SIGNED_OFF", NULL, "C:\\RA2\\ModemHst.cpp", 0x7f6), StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\ModemHst.cpp", 0x7f6), NULL, NULL);
-				}
 
-				LastMsgTime = TickCount;
 
-				Shutdown_Modem();
-				return(true);
 
-			case (SERIAL_GAME_OPTIONS):
-				DebugString("Received game options\n");
 
-				version = VerNum.Clip_Version(receivepacket.ScenarioInfo.MinVersion,
-					receivepacket.ScenarioInfo.MaxVersion);
-				if (version == 0) {
-					if (!silent) {
-						WWMessageBox().Process(StringTable::LoadString("TXT_DESTGAME_OUTDATED", NULL, "C:\\RA2\\ModemHst.cpp", 0x80b), StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\ModemHst.cpp", 0x80b), NULL, NULL);
-					}
 
-					LastMsgTime = TickCount;
 
-					return(true);
-				} else if (version == 0xffffffff) {
-					if (!silent) {
-						WWMessageBox().Process(StringTable::LoadString("TXT_YOURGAME_OUTDATED", NULL, "C:\\RA2\\ModemHst.cpp", 0x814), StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\ModemHst.cpp", 0x814), NULL, NULL);
-					}
 
-					LastMsgTime = TickCount;
 
-					return(true);
-				} else {
 
-					bool ok = true;
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Get_Message 0x598480)
 
-					if (receivepacket.ScenarioInfo.CheatCheck != CheatCheck) {
-						ok = false;
-					}
-					if (receivepacket.ScenarioInfo.AICheatCheck != AICheatCheck) {
-						ok = false;
-					}
-					if (receivepacket.ScenarioInfo.ArtCheatCheck != ArtCheatCheck) {
-						ok = false;
-					}
 
-					if (!ok) {
 
-						if (!silent) {
-							WWMessageBox().Process(StringTable::LoadString("TXT_MISMATCH", NULL, "C:\\RA2\\ModemHst.cpp", 0x851), StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\ModemHst.cpp", 0x851), NULL, NULL);
-						}
 
-						LastMsgTime = TickCount;
 
-						return(true);
-					}
 
-					Session.CommProtocol = VerNum.Version_Protocol(version);
 
-					name = Narrow_To_Wide(receivepacket.Name);
-					SetOther(name, receivepacket.ScenarioInfo.Color, receivepacket.ScenarioInfo.House);
-					GameOptions = true;
-				}
-				break;
 
-			case (SERIAL_ACCEPT_OPTIONS):
-				DebugString("Received Accept Options\n");
-				EnableWindow(GetDlgItem(_Dialog, 1), TRUE);
-				break;
 
-			case (SERIAL_MESSAGE):
-				DebugString("Received serial message\n");
-				name = Narrow_To_Wide(receivepacket.Name);
-				DrawMessage(name, receivepacket.ID, receivepacket.Message.Message);
 
-				if (!silent) {
-					VocClass::PlayGlobal(Rule->IncomingMessage, 1.0f, 0x2000);
-				}
-				break;
 
-			case (SERIAL_TIMING):
-				DebugString("Received timing packet\n");
-				TheirResponseTime = receivepacket.ScenarioInfo.ResponseTime;
 
-				if (!GameOptions) {
-					Transmit = true;
-				}
-				break;
 
-			case (SERIAL_SCORE_SCREEN):
-				DebugString("Received score screen packet\n");
-				break;
 
-			case (SERIAL_REQ_PREVIEW):
-				SendPreview();
-				LastMsgTime = TickCount;
-				break;
 
-			default:
-				DebugString("Received packet\n");
-				break;
-		}
-	}
 
-	unsigned int time = (TickCount - LastMsgTime);
-	if (time > MsgTimeout) {
-		DebugString("Timeout! %d ticks since last incoming message\n", time);
 
-		if (!silent) {
-			WWMessageBox().Process(StringTable::LoadString("TXT_SYSTEM_NOT_RESPONDING", NULL, "C:\\RA2\\ModemHst.cpp", 0x895), StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\ModemHst.cpp", 0x895), NULL, NULL);
-		}
 
-		return(true);
-	}
-	return(false);
-}
 
-void ModemHost::SendGameOptions(void)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void ModemHostDialogClass::Send_Game_Options(void)
 {
 	SerialPacketType sendpacket;
 
@@ -1214,26 +1214,26 @@ void ModemHost::SendGameOptions(void)
 	NullModem.Send_Message(&sendpacket, sizeof(sendpacket), 1);
 }
 
-void ModemHost::SendAMessage(const wchar_t * message)
-{
-	if (message != NULL) {
-		SerialPacketType packet;
-		memset(&packet, 0, 250);
-		packet.Command = SERIAL_MESSAGE;
-		strcpy(packet.Name, Session.Handle);
-		packet.ID = Session.PrefColor;
-		wcscpy(packet.Message.Message, message);
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Send_Message 0x598d90)
 
-		NullModem.Send_Message(&packet, 250, 1);
-		NullModem.Service();
 
-		wchar_t * name = Narrow_To_Wide(Session.Handle);
-		DrawMessage(name, Session.PrefColor, message);
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: LINK ModemHost::DrawMessage is defined out of line once, as ?Display_Message@ModemGuestDialogClass@@QAEXPBGH0@Z in src/ra2/ModemGst.cpp (claimed 0x195310); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ModemHost::DrawMessage(const wchar_t * name, int color, const wchar_t * message)
+inline void ModemHostDialogClass::DrawMessage(const wchar_t * name, int color, const wchar_t * message)
 {
 	wchar_t buf[256];
 
@@ -1247,250 +1247,250 @@ inline void ModemHost::DrawMessage(const wchar_t * name, int color, const wchar_
 	}
 }
 
-void ModemHost::SignOff(void)
-{
-	unsigned int starttime;
-	int packetlen;
-	SerialPacketType sendpacket;
-	SerialPacketType receivepacket;
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Sign_Off 0x598f20)
 
-	memset(&sendpacket, 0, sizeof(SerialPacketType));
-	sendpacket.Command = SERIAL_SIGN_OFF;
-	sendpacket.ScenarioInfo.Color = Session.PrefColor;
-	sendpacket.ID = Session.ModemType;
-	NullModem.Send_Message(&sendpacket, sizeof(sendpacket), 1);
 
-	HWND dialog = OwnerDraw::Custom_Message_Box(StringTable::LoadString("TXT_SIGNING_OFF", NULL, "C:\\RA2\\ModemHst.cpp", 0x95e), NULL, NULL);
 
-	if (dialog) {
-		OwnerDraw::Display_Dialog(dialog);
-	}
 
-	starttime = TickCount;
-	while (NullModem.Num_Send() && ((TickCount - starttime) < SIGNOFF_PACKET_CANCEL_TIMEOUT)) {
-		if (NullModem.Get_Message(&receivepacket, &packetlen) > 0) {
-			if (receivepacket.Command == SERIAL_SIGN_OFF && receivepacket.ID == Session.ModemType) {
-				break;
-			}
-		}
 
-		Call_Back();
-		Windows_Message_Handler();
-		NullModem.Service();
-	}
-	Shutdown_Modem();
-	if (dialog) {
-		OwnerDraw::End_Dialog(dialog);
-	}
-}
 
-bool ModemHost::StartGame(bool load_game)
-{
-	SerialPacketType sendpacket;
-	SerialPacketType receivepacket;
-	unsigned int starttime;
-	int packetlen;
-	NodeNameType * who;
 
-	DebugString("ModemHost.StartGame(enter)\n");
-	DebugString("LoadGame = %s\n", load_game == true ? "true" : "false");
 
-	if (load_game == true) {
-		return(false);
-	}
 
-	Scen->Scenario = Session.Options.ScenarioIndex;
-	strcpy(Scen->ScenarioName, Session.Scenarios[Session.Options.ScenarioIndex]->Get_Filename());
 
-	Scen->CDifficulty = DIFF_NORMAL;
-	Scen->Difficulty = DIFF_NORMAL;
 
-	Session.NumPlayers = 0;
 
-	who = new NodeNameType;
-	if (who != NULL) {
-		wcscpy(who->Name, Narrow_To_Wide(Session.Handle));
-		who->Player.House = Session.House;
-		who->Player.Color = Session.PrefColor;
-		who->Player.ProcessTime = -1;
-		Session.Players.Add(who);
-	}
 
-	who = new NodeNameType;
-	if (who != NULL) {
-		wcscpy(who->Name, TheirName);
-		who->Player.House = TheirHouse;
-		who->Player.Color = TheirColor;
-		who->Player.ProcessTime = -1;
-		Session.Players.Add(who);
-	}
 
-	if (Session.Players.Count() != 2) {
-		return(false);
-	}
 
-	memset(&sendpacket, 0, sizeof(SerialPacketType));
-	sendpacket.Command = SERIAL_GO;
 
-	sendpacket.ScenarioInfo.ResponseTime = NullModem.Response_Time();
-	if (TheirResponseTime == 10000) {
-		;
-	} else if (sendpacket.ScenarioInfo.ResponseTime < TheirResponseTime) {
-		sendpacket.ScenarioInfo.ResponseTime = TheirResponseTime;
-	}
 
-	Options.GameSpeed = Session.Options.GameSpeed;
-	Session.FrameSendRate = 5;
-	Session.LatencyFudge = 0;
-	Session.PrecalcMaxAhead = 0;
-	Session.PrecalcDesiredFrameRate = 0;
 
-	if (Session.CommProtocol == COMM_PROTOCOL_MULTI_E_COMP) {
-		Session.MaxAhead = MAX(((sendpacket.ScenarioInfo.ResponseTime / 8 + 4) / 5) * 5, 10);
-	} else {
-		Session.MaxAhead = sendpacket.ScenarioInfo.ResponseTime / 8;
-		Session.MaxAhead = MAX((int)(Session.MaxAhead), MODEM_MIN_MAX_AHEAD);
-	}
-	sendpacket.ID = Session.ModemType;
 
-	NullModem.Send_Message(&sendpacket, sizeof(sendpacket), 1);
-	HWND msgbox = OwnerDraw::Custom_Message_Box(StringTable::LoadString("TXT_SENDING_GO", NULL, "C:\\RA2\\ModemHst.cpp", 0x9ec));
-	if (msgbox) {
-		OwnerDraw::Display_Dialog(msgbox);
-	}
-	starttime = TickCount;
-	while ((NullModem.Num_Send() && ((TickCount - starttime) < PACKET_SENDING_TIMEOUT)) || ((TickCount - starttime) < TIMER_SECOND)) {
-		Call_Back();
-		Windows_Message_Handler();
-		NullModem.Service();
-	}
-	if (msgbox) {
-		OwnerDraw::Set_Custom_Message_Box_Text(msgbox, StringTable::LoadString("TXT_WAITING_GO", NULL, "C:\\RA2\\ModemHst.cpp", 0x9fd));
-	}
 
-	DebugString("Waiting for 'GO' response.\n");
-	starttime = TickCount;
 
-	do {
-		Call_Back();
-		Windows_Message_Handler();
-		NullModem.Service();
 
-		if (NullModem.Get_Message(&receivepacket, &packetlen) > 0) {
-			DebugString("Received message\n");
 
-			if (receivepacket.Command == SERIAL_READY_TO_GO) {
-				DebugString("Received GO message\n");
-				break;
-			}
 
-			if (receivepacket.Command == SERIAL_NO_SCENARIO) {
-				WWMessageBox().Process(StringTable::LoadString("TXT_NO_EXPANSION_SCENARIO", NULL, "C:\\RA2\\ModemHst.cpp", 0xa16), StringTable::LoadString("TXT_CANCEL", NULL, "C:\\RA2\\ModemHst.cpp", 0xa16), NULL, NULL);
-				LastMsgTime = TickCount;
-				DebugString("***Guest doesn't have scenario!\n");
-				return(false);
-			}
 
-			if (receivepacket.Command == SERIAL_REQ_SCENARIO) {
-				DebugString("About to call 'Send_Remote_File'.\n");
-				Send_Remote_File(Scen->ScenarioName, GAME_MODEM, false, false);
-				break;
-			}
-		}
 
-	} while (TickCount - starttime < 20 * TIMER_SECOND);
 
-	if (msgbox) {
-		OwnerDraw::End_Dialog(msgbox);
-	}
 
-	NullModem.Init_Send_Queue();
 
-	Session.NetOpen = false;
-	Scen->Scenario = Session.Options.ScenarioIndex;
-	Session.NumPlayers = Session.Players.Count();
-	Special.IsHarvesterImmune = Session.Options.HarvTruce;
-	Special.IsDestroyBridges = Session.Options.BridgeDestruction;
-	Frame = 0;
-	Session.CommProtocol = (CommProtocolType)2;
-	Special.IsTGrowth = true;
-	Special.IsTSpread = true;
-	Scen->Special.IsAllianceFixed = false;
-	Session.Options.AlliesAllowed = true;
-	Special.Apply_To_Game();
-	DebugString("ModemHost.StartGame(exit)\n");
-	return(true);
-}
 
-bool ModemHostCallback(void)
-{
-	if (_ModemHost != NULL) {
-		_ModemHost->Send(false);
-		_ModemHost->Receive(true);
-	}
-	Call_Back();
-	return(false);
-}
 
-void ModemHost::SendPreview(void)
-{
-	CDTimerClass<SystemTimerClass> response_timer;
 
-	if (stricmp(Session.ScenarioFileName, RANDOM_MAP_FILE_NAME) == 0) {
-		DebugString("Starting map preview upload\n");
 
-		SerialPacketType sendpacket;
-		memset((void *)&sendpacket, 0, sizeof(sendpacket));
-		sendpacket.Command = SERIAL_PREVIEW_MODE;
 
-		NullModem.Send_Message(&sendpacket, sizeof(sendpacket), 1);
-		response_timer = 10 * TIMER_SECOND;
-		while (NullModem.Num_Send() > 0 && response_timer) {
-			Call_Back();
-		}
-		response_timer = PACKET_SENDING_TIMEOUT;
 
-		while (true) {
-			Call_Back();
 
-			SerialPacketType receivepacket;
-			int packetlen;
-			if (NullModem.Get_Message(&receivepacket, &packetlen) > 0 && receivepacket.Command == SERIAL_PREVIEW_ACK) {
-				break;
-			}
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Start_Game 0x599080)
 
-			if (response_timer == 0) {
-				DebugString("Failed to get SERIAL_PREVIEW_ACK\n");
-				return;
-			}
-		}
 
-		int size = 0;
-		unsigned * preview = MultiplayerMapPreview->Create_Paletted_Preview(64, size);
-		DebugString("Preview size is %d bytes\n", size);
 
-		unsigned * buffer = new unsigned[size];
-		BufferPipe bpipe(buffer, size * sizeof(unsigned));
 
-		LZOPipe lzopipe(LZOPipe::COMPRESS);
-		lzopipe.Put_To(&bpipe);
-		int comp_size = lzopipe.Put(preview, size);
-		comp_size += lzopipe.End();
 
-		DebugString("Compressed preview image is %d bytes\n", comp_size);
 
-		RawFileClass file("Preview.bin");
-		if (file.Is_Available()) {
-			file.Delete();
-		}
 
-		file.Open(RawFileClass::WRITE);
-		file.Write(&size, sizeof(size));
-		file.Write(buffer, comp_size);
-		file.Close();
-		delete [] buffer;
 
-		DebugString("Calling Send_Remote_File to send the preview\n");
-		Send_Remote_File("Preview.bin", GAME_MODEM, false, false);
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Message_Callback 0x599670)
+
+
+
+
+
+
+
+
+
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/ModemHst.cpp (Send_Preview 0x5996a0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

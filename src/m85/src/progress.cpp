@@ -88,22 +88,22 @@ inline ProgressScreenClass::~ProgressScreenClass(void)
 /// RA2: prepares the progress screen for a job of the given size for a number of players. Without a dialog
 /// the hidden surface is cleared for the full screen display.
 /// </summary>
-void ProgressScreenClass::Initialize(double progress, char count, HWND dialog)
-{
-	MainProgress = progress;
-	PlayerCount = count;
-	for (int i = 0; i < PlayerCount; i++) {
-		PlayerProgress[i] = 0;
-	}
-	IsActive = true;
-	if (dialog != NULL) {
-		Dialog = dialog;
-	} else {
-		HiddenSurface->Fill(0);
-	}
-	String = NULL;
-	Percentage = -1;
-}
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/unnamed/TU_6166B0.cpp (Initialize 0x216960)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -133,7 +133,7 @@ int ProgressScreenClass::Get_Side(void)
 /// <summary>
 /// RA2: the colour scheme of the side.
 /// </summary>
-ColorScheme * ProgressScreenClass::Side_Scheme(void)
+inline ColorScheme * ProgressScreenClass::Text_Scheme(void) const // level-2 1.001: INLINE COPY of Text_Scheme 0x216a40 (claimed in src/ra2/unnamed/TU_6166B0.cpp): Display_Progress inlines it in retail (port2)
 {
 	if (Side == 0) {
 		return(Fetch_Scheme_By_Name("AlliedLoad"));
@@ -145,16 +145,16 @@ ColorScheme * ProgressScreenClass::Side_Scheme(void)
 /// <summary>
 /// RA2: the colour scheme of the loading text: grey for an observer in a network game, else the side's.
 /// </summary>
-ColorScheme * ProgressScreenClass::Text_Scheme(void)
-{
-	if ((Session.Type == GAME_IPX || Session.Type == GAME_INTERNET) && Session.Players[0]->Slot.SpectatorFlag == -1) {
-		return(Fetch_Scheme_By_Name("LightGrey"));
-	}
-	if (Side == 0) {
-		return(Fetch_Scheme_By_Name("AlliedLoad"));
-	}
-	return(Fetch_Scheme_By_Name("SovietLoad"));
-}
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/unnamed/TU_6166B0.cpp (Bar_Scheme 0x216a70; the 1.006 observer check is not in 1.001)
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -530,7 +530,7 @@ void ProgressScreenClass::Display_Progress(Point2D xpt)
 				if (name == NULL) { // RA2: as above
 					name = L""; // RA2: as above
 				}
-				scheme = Side_Scheme(); // RA2: as above
+				scheme = Text_Scheme(); // RA2: as above (level-2 1.001: 0x616a40, port2)
 			} else {
 				if (name == NULL) { // RA2: as above
 					name = Session.Players[0]->Name; // RA2: as above

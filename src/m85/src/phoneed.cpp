@@ -38,18 +38,18 @@ wchar_t * __fastcall wcstrim(wchar_t * buffer); // RA2: 0x6EEF80, as in modemgst
 
 static int _cdecl Phone_Compare (const void *p1, const void *p2);
 
-class PhoneEntryEdit
+class PhoneEntryDialogClass // level-2 1.001: the 1.001 class; its claims are in src/ra2/PhoneEd.cpp (port2)
 {
-		friend BOOL CALLBACK Edit_Phone_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 	public:
-		PhoneEntryEdit(void) {};
-		bool Dialog(PhoneEntryClass *phone);
+		static BOOL CALLBACK Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
+		PhoneEntryDialogClass(void) {};
+		bool Process(PhoneEntryClass *phone);
 
-	private:
-		void Save(void);
-		void Init(void);
+	public:
+		void Save_Controls(void);
+		void Init_Controls(void);
 
-	private:
+	public:
 		HWND _Dialog;
 		int RC;
 		PhoneEntryClass * Phone;
@@ -69,43 +69,43 @@ BOOL CALLBACK Edit_Phone_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 /// </summary>
 /// <returns>bool; Was a phone book entry chosen to be dialed?</returns>
 // level-2 1.001: LINK PhoneEdit::Dialog is defined out of line once, as ?Process@PhoneBookDialogClass@@QAE_NXZ in src/ra2/PhoneEd.cpp (claimed 0x205550); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline bool PhoneEdit::Dialog(void)
-{
-	_Dialog = OwnerDraw::Begin_Dialog(IDD_SERIAL_PHONE_LIST, (DLGPROC)Phone_Dialog_Proc);
-	if (_Dialog) {
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/PhoneEd.cpp (PhoneBookDialogClass::Process 0x605550)
 
-		Changed = false;
-		RC = -1;
-		SetWindowLong(_Dialog, DWL_USER, (LONG)this);
 
-		/*........................................................................
-		Fill in the phone directory list box
-		........................................................................*/
-		Build_Phone_Listbox();
 
-		OwnerDraw::Display_Dialog(_Dialog);
 
-		while (RC < 0) {
-			if (OwnerDraw::Dialog_Message_Handler() == true) {
-				break;
-			}
-			Title_Screen_Restore();
-		}
 
-		OwnerDraw::End_Dialog(_Dialog);
 
-		/*------------------------------------------------------------------------
-		Save any changes we've made to the phone list or settings
-		------------------------------------------------------------------------*/
-		if (Changed == true) {
-			Session.Write_MultiPlayer_Settings();
-		}
-	}
-	if (RC != 1) {
-		return(false);
-	}
-	return(true);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -116,14 +116,14 @@ inline bool PhoneEdit::Dialog(void)
 /// </summary>
 /// <returns>Returns with the owner draw handler's result, or zero for a message this
 /// routine dealt with itself.</returns>
-BOOL CALLBACK Phone_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
+BOOL CALLBACK PhoneBookDialogClass::Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
 	HWND handle;
 
 	int rc = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 
 	if (rc == 0) {
-		PhoneEdit * _this = (PhoneEdit *)GetWindowLong(window, DWL_USER);
+		PhoneBookDialogClass * _this = (PhoneBookDialogClass *)GetWindowLong(window, DWL_USER);
 
 		switch (message) {
 		case OD_SUBCLASSED: // RA2: the executable has one case for the subclassed message and none for WM_INITDIALOG; the name limit is set here with the columns
@@ -137,13 +137,13 @@ BOOL CALLBACK Phone_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 			switch (LOWORD(wparam)) {
 			case IDC_PHONE_EDIT:
 				if (HIWORD(wparam) == 0) {
-					_this->Edit();
+					_this->Edit_Entry();
 				}
 				break;
 
 			case IDC_SERIAL_ADD:
 				if (HIWORD(wparam) == 0) {
-					_this->Add();
+					_this->New_Entry();
 				}
 				break;
 
@@ -165,7 +165,7 @@ BOOL CALLBACK Phone_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 
 			case IDOK:
 				if (HIWORD(wparam) == 0) {
-					if (_this->Dial() == true) {
+					if (_this->Accept_Number() == true) {
 						_this->RC = IDOK;
 					}
 				}
@@ -179,7 +179,7 @@ BOOL CALLBACK Phone_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 
 			case IDC_PHONE_DELETE:
 				if (HIWORD(wparam) == 0) {
-					_this->Delete(); // RA2: the executable calls the member here, where TibSun's procedure carried the code
+					_this->Delete_Entry(); // RA2: the executable calls the member here, where TibSun's procedure carried the code
 				}
 				break;
 			}
@@ -201,7 +201,7 @@ Dial the current number
 /// entry of its own, so that whatever gets dialed can be dialed again later.
 /// </summary>
 /// <returns>bool; Is there a number worth dialing?</returns>
-bool PhoneEdit::Dial(void)
+bool PhoneBookDialogClass::Accept_Number(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_PHONE_NAME);
 	Edit_GetText(handle, Number, sizeof(Number)); // RA2: the owner drawn edit box is read with its own message
@@ -238,7 +238,7 @@ bool PhoneEdit::Dial(void)
 		p_entry->Settings.CallWaitString[0] = 0;
 
 		Session.PhoneBook.Add (p_entry);
-		Build_Phone_Listbox();
+		Fill_List();
 		Changed = true;
 
 		/*............................................................
@@ -256,91 +256,91 @@ bool PhoneEdit::Dial(void)
 /// name, number and baud rate, and the phone number edit box is refilled from the current
 /// selection.
 /// </summary>
-void PhoneEdit::Build_Phone_Listbox(void)
-{
-	HWND handle;
-	int i;
-	wchar_t item[80]; // RA2: the cell texts are wide strings
-	char number[80]; // RA2: the number stays narrow until it is formatted into the cell text
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/PhoneEd.cpp (Fill_List 0x605a20)
 
-	OwnerDraw::CellData thecell;
 
-	handle = GetDlgItem(_Dialog, IDC_PHONE_LIST);
-	if (handle) {
 
-		/*........................................................................
-		Clear the list
-		........................................................................*/
-		ListBox_ResetContent(handle);
 
-		/*
-		**	Now sort the phone list by name then number
-		*/
-		if (Session.PhoneBook.Count() > 1) {
-			qsort ((void *)(&Session.PhoneBook[0]), Session.PhoneBook.Count(), sizeof(class PhoneEntryClass *), Phone_Compare);
-		}
 
-		/*........................................................................
-		Build the list
-		........................................................................*/
-		for (i = 0; i < Session.PhoneBook.Count(); i++) {
-			if ( !(wcslen( Session.PhoneBook[i]->Name )) ) { // RA2: the name is wide
-				wcscpy( item, L" " ); // RA2: the blank name is wide
-			} else {
-				wcsncpy( item, Session.PhoneBook[i]->Name, PhoneEntryClass::PHONE_MAX_NAME-1 ); // RA2: as above
-				item[PhoneEntryClass::PHONE_MAX_NAME-1] = '\0';
-			}
 
-			int row = SendMessage(handle, OD_ADDSTRINGW, 0, (LPARAM)item); // RA2: the wide form of adding a row
 
-			if ( !strlen( Session.PhoneBook[i]->Number ) ) {
-				wcscpy( item, L" " ); // RA2: as above
-			} else {
-				strncpy( number, Session.PhoneBook[i]->Number, PhoneEntryClass::PHONE_MAX_NAME-1 ); // RA2: the number is narrow and widened by the format below
-				number[PhoneEntryClass::PHONE_MAX_NAME-1] = '\0'; // RA2: as above
-				swprintf(item, L"%hs", number); // RA2: as above
-			}
 
-			thecell.type = OwnerDraw::CellData::DataType::TEXT;
-			thecell.string.set(item);
 
-			SendMessage(handle, OD_SETCELL, MAKEWPARAM(150, row), (LPARAM)&thecell);
 
-			if (Session.PhoneBook[i]->Settings.Baud != -1) {
-				swprintf(item, L"%d", Session.PhoneBook[i]->Settings.Baud); // RA2: wide format
-			} else {
-				swprintf(item, L"[%s]", LS("TXT_DEFAULT", 321)); // RA2: the label is looked up in the string table
-			}
 
-			thecell.type = OwnerDraw::CellData::DataType::TEXT;
-			thecell.string.set(item);
 
-			SendMessage(handle, OD_SETCELL, MAKEWPARAM(275, row), (LPARAM)&thecell);
-		}
 
-		/*........................................................................
-		Init the current phone book index
-		........................................................................*/
-		if (ListBox_GetCount(handle) == 0 || Session.CurPhoneIdx < -1) {
-			Session.CurPhoneIdx = -1;
-		} else {
-			if (Session.CurPhoneIdx >= ListBox_GetCount(handle) ) {
-				Session.CurPhoneIdx = 0;
-			}
-		}
 
-		/*........................................................................
-		Fill in phone number edit buffer
-		........................................................................*/
-		if (Session.CurPhoneIdx > -1) {
-			ListBox_SetCurSel(handle, Session.CurPhoneIdx);
-			handle = GetDlgItem(_Dialog, IDC_PHONE_NAME);
-			if (handle != 0) {
-				Edit_SetText(handle, Session.PhoneBook[Session.CurPhoneIdx]->Number);
-			}
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /*------------------------------------------------------------------
@@ -365,7 +365,7 @@ Add a new entry
 /// joins the phone book if the user accepts it, and it becomes the current selection so
 /// that it can be dialed straight away.
 /// </summary>
-void PhoneEdit::Add(void)
+void PhoneBookDialogClass::New_Entry(void)
 {
 	/*...............................................................
 	Allocate a new phone book entry
@@ -392,10 +392,10 @@ void PhoneEdit::Add(void)
 	Invoke the entry editor; if user clicks Save, add the new entry
 	to the list, and rebuild the list box.
 	...............................................................*/
-	if ( PhoneEntryEdit().Dialog( p_entry ) == true ) {
+	if ( PhoneEntryDialogClass().Process( p_entry ) == true ) {
 		Session.PhoneBook.Add (p_entry);
 		Changed = true;
-		Build_Phone_Listbox();
+		Fill_List();
 		/*............................................................
 		Set the current listbox index to the newly-added item.
 		............................................................*/
@@ -435,59 +435,59 @@ Edit the current entry
 /// The editor works on a copy, so the phone book only sees the changes if the user accepts
 /// them. The list box is rebuilt afterward so that the new name and number show up.
 /// </summary>
-void PhoneEdit::Edit(void)
-{
-	HWND handle = GetDlgItem(_Dialog, IDC_PHONE_LIST);
-	if (handle != 0) {
-		Session.CurPhoneIdx = ListBox_GetCurSel(handle);
-	}
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/PhoneEd.cpp (Edit_Entry 0x605ec0)
 
-	/*...............................................................
-	Do nothing if no entry is selected.
-	...............................................................*/
-	if (Session.CurPhoneIdx <= -1) {
-		return;
-	}
 
-	/*...............................................................
-	Allocate a new entry & copy the currently-selected entry into it
-	...............................................................*/
-	PhoneEntryClass *p_entry = new PhoneEntryClass();
-	if (p_entry == NULL) {
-		return;
-	}
 
-	PhoneEntryClass *p_oldentry = Session.PhoneBook[Session.CurPhoneIdx];
-	(*p_entry) = (*p_oldentry);
 
-	ShowWindow(_Dialog, SW_HIDE);
-	UpdateWindow(MainWindow);
 
-	/*...............................................................
-	Pass the new entry to the entry editor; if the user selects OK,
-	copy the data back into our phone book.  Rebuild the list so
-	the changes show up in the list box.
-	...............................................................*/
-	if ( PhoneEntryEdit().Dialog( p_entry ) == true ) {
-		Changed = true;
-		(*p_oldentry) = (*p_entry);
-		Build_Phone_Listbox();
-		/*............................................................
-		Set the current listbox index to the newly-added item.
-		............................................................*/
-		Session.CurPhoneIdx = Session.PhoneBook.ID(p_oldentry);
-		if (Session.CurPhoneIdx > -1) {
-			ListBox_SetCurSel(handle, Session.CurPhoneIdx);
-			handle = GetDlgItem(_Dialog, IDC_PHONE_NAME);
-			if (handle != 0) {
-				Edit_SetText(handle, p_oldentry->Number);
-			}
-		}
-	}
 
-	ShowWindow(_Dialog, SW_SHOW);
-	delete p_entry;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /*------------------------------------------------------------------
@@ -500,7 +500,7 @@ Delete the current entry
 /// is cleared if nothing is left to select.
 /// </summary>
 // level-2 1.001: LINK PhoneEdit::Delete is defined out of line once, as ?Delete_Entry@PhoneBookDialogClass@@QAEXXZ in src/ra2/PhoneEd.cpp (claimed 0x206000); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void PhoneEdit::Delete(void)
+inline void PhoneBookDialogClass::Delete_Entry(void)
 {
 	HWND handle = GetDlgItem(_Dialog, IDC_PHONE_LIST);
 	if (handle == 0) {
@@ -521,7 +521,7 @@ inline void PhoneEdit::Delete(void)
 	...............................................................*/
 	Session.PhoneBook.Delete_Index(Session.CurPhoneIdx);
 	Changed = true;
-	Build_Phone_Listbox();
+	Fill_List();
 
 	if (Session.CurPhoneIdx == -1) {
 		handle = GetDlgItem(_Dialog, IDC_PHONE_NAME);
@@ -536,37 +536,37 @@ inline void PhoneEdit::Delete(void)
 /// Lets the user edit a phone book entry.
 /// </summary>
 /// <returns>bool; true if the user accepted the changes, false if canceled.</returns>
-bool PhoneEntryEdit::Dialog(PhoneEntryClass *phone)
-{
-	if (phone == NULL) {
-		return(false);
-	}
-	_Dialog = OwnerDraw::Begin_Dialog(IDD_SERIAL_PHONE_ENTRY, (DLGPROC)Edit_Phone_Dialog_Proc);
-	if (_Dialog) {
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/PhoneEd.cpp (PhoneEntryDialogClass::Process 0x6060a0)
 
-		Phone = phone;
-		RC = -1;
-		SetWindowLong(_Dialog, DWL_USER, (LONG)this);
 
-		Init();
 
-		OwnerDraw::Display_Dialog(_Dialog);
 
-		while (RC < 0) {
-			if (OwnerDraw::Dialog_Message_Handler() == true) {
-				break;
-			}
-			Title_Screen_Restore();
-		}
 
-		OwnerDraw::End_Dialog(_Dialog);
-	}
 
-	if (RC != 1) { // RA2: the executable does not expand this function into Add and Edit (it calls it), which the single conditional return would allow
-		return(false); // RA2: as above
-	}
-	return(true); // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -577,80 +577,80 @@ bool PhoneEntryEdit::Dialog(PhoneEntryClass *phone)
 /// </summary>
 /// <returns>Returns with the owner draw handler's result, or zero for a message this
 /// routine dealt with itself.</returns>
-BOOL CALLBACK Edit_Phone_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
-{
-	wchar_t buffer[64]; // RA2: wide, so that the name can be trimmed as wide characters
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/PhoneEd.cpp (PhoneEntryDialogClass::Dialog_Proc 0x606120)
 
-	int rc;
 
-	rc = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 
-	if (rc == 0) {
-		PhoneEntryEdit * _this = (PhoneEntryEdit *)GetWindowLong(window, DWL_USER);
 
-		switch (message) {
-		case OD_SUBCLASSED: // RA2: the limits are set on the subclassed message, there is no WM_INITDIALOG case
-			SendDlgItemMessage(window, IDC_PHONE_NAME, EM_SETLIMITTEXT, 20, 0);
-			SendDlgItemMessage(window, IDC_PHONE_NUMBER, EM_SETLIMITTEXT, 20, 0);
-			break;
 
-		case WM_COMMAND:
-			switch (LOWORD(wparam)) {
-			case IDC_PHONE_DEFAULT:
-				if (HIWORD(wparam) != 0) {
-					Button_SetCheck((HWND)lparam, TRUE);
-					SendDlgItemMessage(window, IDC_PHONE_CUSTOM, BM_SETCHECK, 0, 0);
-				}
-				break;
 
-			case IDC_PHONE_CUSTOM:
-				if (HIWORD(wparam) != 0) {
-					Button_SetCheck((HWND)lparam, TRUE);
-					SendDlgItemMessage(window, IDC_PHONE_DEFAULT, BM_SETCHECK, 0, 0);
-					UpdateWindow(window);
-					ShowWindow(window, SW_HIDE);
-					UpdateWindow(MainWindow);
-					SerialEdit().Dialog(&_this->TempSettings);
-					ShowWindow(window, SW_SHOW);
-				}
-				break;
 
-			case IDC_PHONE_NAME:
-				if (HIWORD(wparam) == EN_MAXTEXT || HIWORD(wparam) == EN_KILLFOCUS) {
-					Edit_GetTextW((HWND)lparam, buffer, 64); // RA2: the name box is read and written as wide characters
-					wcstrim(buffer); // RA2: as above
-					Edit_SetTextW((HWND)lparam, buffer); // RA2: as above
-				}
-				break;
 
-			case IDOK:
-				if (HIWORD(wparam) == 0) {
-					_this->Save();
-					_this->RC = IDOK;
-				}
-				break;
 
-			case IDCANCEL:
-				if (HIWORD(wparam) == 0) {
-					_this->RC = IDCANCEL;
-				}
-				break;
 
-			case IDC_PHONE_NUMBER:
-				if (HIWORD(wparam) == EN_MAXTEXT || HIWORD(wparam) == EN_KILLFOCUS) {
-					Edit_GetText((HWND)lparam, buffer, 64); // RA2: the number box is narrow; the wide buffer is reused
-					strtrim((char *)buffer); // RA2: as above
-					Edit_SetText((HWND)lparam, buffer); // RA2: as above
-				}
-				break;
-			}
-			break;
-		}
-		rc = 0;
-	}
 
-	return(rc);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -659,52 +659,52 @@ BOOL CALLBACK Edit_Phone_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 /// settings the user built up in the settings editor or is reset to the defaults. An entry
 /// left without a name is given the placeholder name.
 /// </summary>
-void PhoneEntryEdit::Save(void)
-{
-	bool custom;
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/PhoneEd.cpp (Save_Controls 0x606380)
 
-	/*------------------------------------------------------------------------
-	If 'Save', save all current settings
-	------------------------------------------------------------------------*/
-	HWND handle = GetDlgItem(_Dialog, IDC_PHONE_NAME);
-	if (handle != 0) {
-		Edit_GetTextW(handle, Phone->Name, sizeof(Phone->Name) / sizeof(Phone->Name[0])); // RA2: the name is read as wide characters
-		if (wcslen( Phone->Name ) > 0) { // RA2: the length is tested as unsigned greater than zero
-			_wcsupr( Phone->Name ); // RA2: as above
-		} else {
-			// if nothing was entered then make if NONAME
-			wcscpy( Phone->Name, LS("TXT_NONAME", 757) ); // RA2: as above
-		}
-	}
-	DebugString("Name: %ls\n", Phone->Name); // RA2: the name is wide
 
-	handle = GetDlgItem(_Dialog, IDC_PHONE_NUMBER);
-	if (handle != 0) {
-		Edit_GetText(handle, Phone->Number, sizeof(Phone->Number));
-	}
-	DebugString("Number: %s\n", Phone->Number);
 
-	handle = GetDlgItem(_Dialog, IDC_PHONE_CUSTOM);
-	if (handle) {
-		custom = Button_GetCheck(handle) == 1;
-	} else {
-		custom = false;
-	}
 
-	if (custom == true) {
-		Phone->Settings = TempSettings;
-	} else {
-		Phone->Settings.Port = 0;
-		Phone->Settings.IRQ = -1;
-		Phone->Settings.Baud = -1;
-		Phone->Settings.DialMethod = DIAL_TOUCH_TONE;
-		Phone->Settings.InitStringIndex = -1;
-		Phone->Settings.CallWaitStringIndex = CALL_WAIT_CUSTOM;
-		Phone->Settings.CallWaitString[0] = 0;
-	}
 
-	DebugString("Settings: Port %d, Baud %d\n", Phone->Settings.Port, Phone->Settings.Baud);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /*
@@ -717,39 +717,39 @@ void PhoneEntryEdit::Save(void)
 /// a working copy, so that the settings editor has something sensible to start from even
 /// when the entry is set to use the defaults.
 /// </summary>
-void PhoneEntryEdit::Init(void)
-{
-	bool custom;
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/PhoneEd.cpp (Init_Controls 0x6064e0)
 
-	HWND handle = GetDlgItem(_Dialog, IDC_PHONE_NAME);
-	Edit_SetTextW(handle, Phone->Name); // RA2: the name is set as wide characters
-	handle = GetDlgItem(_Dialog, IDC_PHONE_NUMBER);
-	Edit_SetText(handle, Phone->Number);
 
-	/*........................................................................
-	Init the settings; if the phone entry is set to use defaults, init our
-	settings to sensible values (in case we invoke the setting editor);
-	otherwise, copy the entry's settings.
-	........................................................................*/
-	if (Phone->Settings.Port == 0 || Phone->Settings.IRQ == -1 ||
-		Phone->Settings.Baud == -1) {
-		TempSettings = Session.SerialDefaults;
-		custom = false;
-	} else {
-		TempSettings = Phone->Settings;
-		custom = true;
-	}
 
-	handle = GetDlgItem(_Dialog, IDC_PHONE_CUSTOM);
-	if (handle != 0) {
-		Button_SetCheck(handle, custom == true);
-	}
 
-	handle = GetDlgItem(_Dialog, IDC_PHONE_DEFAULT);
-	if (handle != 0) {
-		Button_SetCheck(handle, custom == false);
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -757,21 +757,21 @@ void PhoneEntryEdit::Init(void)
 /// Entries are ordered by name, and by number when the names are the same.
 /// </summary>
 /// <returns>int; 0 = same, negative = (*p1) goes before (*p2), positive = (*p1) goes after (*p2).</returns>
-static int _cdecl Phone_Compare (const void *p1, const void *p2)
-{
-	class PhoneEntryClass *pe1,*pe2;
-	int result;
+// level-2 1.001: unclaimed 1.006 twin removed (port2): the 1.001 body is the claim in src/ra2/PhoneEd.cpp (Phone_Compare 0x6065d0)
 
-	pe1 = *((class PhoneEntryClass **)p1);
-	pe2 = *((class PhoneEntryClass **)p2);
 
-	result = wcscmp( pe1->Name, pe2->Name ); // RA2: the names are wide
 
-	// if strings are equal then check the phone number
 
-	if ( !result ) {
-		result = strcmp( pe1->Number, pe2->Number );
-	}
 
-	return(result);
-}
+
+
+
+
+
+
+
+
+
+
+
+

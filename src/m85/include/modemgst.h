@@ -6,16 +6,16 @@
 
 #include "session.h"
 
-class ModemGuest
+class ModemGuestDialogClass // level-2 1.001: the 1.001 class (GAME.EXE decorations; module claims in src/ra2/ModemGst.cpp + Init_Dialog here; port2)
 {
 	friend BOOL CALLBACK Modem_Guest_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 
 	public:
-		ModemGuest(void){}
-		bool Dialog(void);
+		ModemGuestDialogClass(void){}
+		bool Process(void);
+		void Init_Dialog(void);
 
 	private:
-		void InitDialog(void);
 		void ReadDialog(void);
 		void SendCurrentMessage(void);
 		void SetHouse(void);

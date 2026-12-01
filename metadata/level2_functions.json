@@ -9567,8 +9567,8 @@
  {
   "rva": "0x32210",
   "tu": "src/ra2/unnamed/BitText.cpp",
-  "symbol": "?Print_Fade@BitText@@QAEHPAVBitFont@@PAVSurface@@PBGHHHH@Z",
-  "name": "BitText::Print_Fade"
+  "symbol": "?Print@BitText@@QAEHPAVBitFont@@PAVSurface@@PBGHHHH@Z",
+  "name": "BitText::Print"
  },
  {
   "rva": "0x32270",
@@ -51426,8 +51426,8 @@
  {
   "rva": "0x193340",
   "tu": "src/m85/src/modemgst.cpp",
-  "symbol": "?InitDialog@ModemGuest@@AAEXXZ",
-  "name": "?InitDialog@ModemGuest@@AAEXXZ"
+  "symbol": "?Init_Dialog@ModemGuestDialogClass@@QAEXXZ",
+  "name": "ModemGuestDialogClass::Init_Dialog"
  },
  {
   "rva": "0x193b50",
@@ -51618,14 +51618,14 @@
  {
   "rva": "0x195da0",
   "tu": "src/m85/src/modemhst.cpp",
-  "symbol": "?Modem_Host_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
-  "name": "?Modem_Host_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z"
+  "symbol": "?Dialog_Proc@ModemHostDialogClass@@CGHPAUHWND__@@IIJ@Z",
+  "name": "ModemHostDialogClass::Dialog_Proc"
  },
  {
   "rva": "0x196720",
   "tu": "src/m85/src/modemhst.cpp",
-  "symbol": "?InitDialog@ModemHost@@AAEXXZ",
-  "name": "?InitDialog@ModemHost@@AAEXXZ"
+  "symbol": "?Init_Dialog@ModemHostDialogClass@@AAEXXZ",
+  "name": "ModemHostDialogClass::Init_Dialog"
  },
  {
   "rva": "0x197110",
@@ -51762,14 +51762,14 @@
  {
   "rva": "0x197e90",
   "tu": "src/m85/src/modemhst.cpp",
-  "symbol": "?SelectMultiMap@ModemHost@@AAEXXZ",
-  "name": "?SelectMultiMap@ModemHost@@AAEXXZ"
+  "symbol": "?Select_Multi_Map@ModemHostDialogClass@@AAEXXZ",
+  "name": "ModemHostDialogClass::Select_Multi_Map"
  },
  {
   "rva": "0x1980c0",
   "tu": "src/m85/src/modemhst.cpp",
-  "symbol": "?SelectRandomMap@ModemHost@@AAEXXZ",
-  "name": "?SelectRandomMap@ModemHost@@AAEXXZ"
+  "symbol": "?Select_Random_Map@ModemHostDialogClass@@AAEXXZ",
+  "name": "ModemHostDialogClass::Select_Random_Map"
  },
  {
   "rva": "0x198350",
@@ -51786,8 +51786,8 @@
  {
   "rva": "0x198a80",
   "tu": "src/m85/src/modemhst.cpp",
-  "symbol": "?SendGameOptions@ModemHost@@AAEXXZ",
-  "name": "?SendGameOptions@ModemHost@@AAEXXZ"
+  "symbol": "?Send_Game_Options@ModemHostDialogClass@@AAEXXZ",
+  "name": "ModemHostDialogClass::Send_Game_Options"
  },
  {
   "rva": "0x198d90",
@@ -51827,7 +51827,7 @@
  },
  {
   "rva": "0x199970",
-  "tu": "src/ra2/ModemHst.cpp",
+  "tu": "src/m85/src/modemhst.cpp",
   "symbol": "??_GMapPreviewClass@@QAEPAXI@Z",
   "name": "PreviewClass scalar deleting destructor (COMDAT)"
  },
@@ -63984,14 +63984,14 @@
  {
   "rva": "0x2055d0",
   "tu": "src/m85/src/phoneed.cpp",
-  "symbol": "?Phone_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
-  "name": "?Phone_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z"
+  "symbol": "?Dialog_Proc@PhoneBookDialogClass@@SGHPAUHWND__@@IIJ@Z",
+  "name": "PhoneBookDialogClass::Dialog_Proc"
  },
  {
   "rva": "0x205860",
   "tu": "src/m85/src/phoneed.cpp",
-  "symbol": "?Dial@PhoneEdit@@AAE_NXZ",
-  "name": "?Dial@PhoneEdit@@AAE_NXZ"
+  "symbol": "?Accept_Number@PhoneBookDialogClass@@QAE_NXZ",
+  "name": "PhoneBookDialogClass::Accept_Number"
  },
  {
   "rva": "0x205a20",
@@ -64008,8 +64008,8 @@
  {
   "rva": "0x205d40",
   "tu": "src/m85/src/phoneed.cpp",
-  "symbol": "?Add@PhoneEdit@@AAEXXZ",
-  "name": "?Add@PhoneEdit@@AAEXXZ"
+  "symbol": "?New_Entry@PhoneBookDialogClass@@QAEXXZ",
+  "name": "PhoneBookDialogClass::New_Entry"
  },
  {
   "rva": "0x205ec0",
@@ -66768,8 +66768,8 @@
  {
   "rva": "0x216960",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "?Init@ProgressScreenClass@@QAEXHHHPAX@Z",
-  "name": "ProgressScreenClass::Init"
+  "symbol": "?Initialize@ProgressScreenClass@@QAEXNHPAUHWND__@@@Z",
+  "name": "ProgressScreenClass::Initialize"
  },
  {
   "rva": "0x2169e0",

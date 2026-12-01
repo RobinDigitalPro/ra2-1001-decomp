@@ -88,17 +88,17 @@ BitText::~BitText(void)
 
 
 
-int BitText::Print(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int maxchars, int shown)
-{
-	int result = x;
-	if (font) {
-		font->Lock(surface);
-		font->Set_Tab_Origin(x);
-		result = font->Print_Typed(text, x, y, maxchars, shown);
-		font->Unlock(surface);
-	}
-	return result;
-}
+// level-2 1.001: unclaimed 1.006 twin removed (port2): BitText::Print 0x432210 is the claim in src/ra2/unnamed/BitText.cpp
+
+
+
+
+
+
+
+
+
+
 
 int BitText::Print_Bold(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int maxchars)
 {

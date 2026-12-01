@@ -58,13 +58,13 @@ struct ShapeFileStruct {
 
 // INoticeSource's single slot here is a thiscall with one argument (0x217f90), unlike the
 // __stdcall no-argument declaration in COM.H.
-class ProgressScreenClass {
+class INoticeSource { public: virtual void Unknown_Virtual_0(int value) = 0; }; class ProgressScreenClass : public INoticeSource { // level-2 1.001: the vptr is the INoticeSource base (m85 progress.h), so the double at +0x48 needs no padding (port2)
 public:
     ProgressScreenClass();
     ~ProgressScreenClass();
     virtual void Unknown_Virtual_0(int value);
 
-    void Init(int x48, int x4c, int count, void * x64);
+    void Initialize(double progress, int count, struct HWND__ * dialog); // level-2 1.001: the m85 declaration (progress.h) of the claimed callers; count is an int (cmp eax,1; port2)
     void End(void);
     void Free_Shape(void);
     void Set_Side(int side);
@@ -84,8 +84,8 @@ public:
         int A;
         int B;
     } Bars[8];                      // +0x08
-    int X48;                        // +0x48
-    int X4C;                        // +0x4c
+    double Progress;                // +0x48 (m85 MainProgress)
+                                    // level-2 1.001: was int X48 / X4C (port2)
     int X50;                        // +0x50
     ShapeFileStruct * Shape;        // +0x54
     bool IsShapeAllocated;          // +0x58
@@ -115,10 +115,10 @@ ProgressScreenClass::~ProgressScreenClass()
     Free_Shape();
 }
 
-void ProgressScreenClass::Init(int x48, int x4c, int count, void * x64)
+void ProgressScreenClass::Initialize(double progress, int count, struct HWND__ * dialog)
 {
-    X48 = x48;
-    X4C = x4c;
+    Progress = progress;
+
     Count = (char)(count > 1 ? count : 1);
     for (int index = 0; index < Count; index++) {
         BarStruct & bar = Bars[index];
@@ -126,8 +126,8 @@ void ProgressScreenClass::Init(int x48, int x4c, int count, void * x64)
         bar.B = 0;
     }
     IsActive = true;
-    if (x64 != 0) {
-        X64 = x64;
+    if (dialog != 0) {
+        X64 = dialog;
     } else {
         HiddenSurface->Fill(0);
     }

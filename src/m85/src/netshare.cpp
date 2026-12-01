@@ -1300,7 +1300,7 @@ bool Scenario_Select_Callback(void)
 		return(WOL_Wait_Callback());
 	}
 	if (Session.Type == GAME_MODEM || Session.Type == GAME_NULL_MODEM) {
-		return(ModemHostCallback());
+		return(ModemHostDialogClass::Message_Callback());
 	}
 	Call_Back();
 	return(false);
@@ -2096,7 +2096,7 @@ int CreateRandomMap(void)
 	} else if (Session.Type == GAME_INTERNET) {
 		callback = WOL_Wait_Callback; // RA2: as above
 	} else if (Session.Type == GAME_MODEM || Session.Type == GAME_NULL_MODEM) {
-		callback = ModemHostCallback;
+		callback = ModemHostDialogClass::Message_Callback;
 	} else {
 		callback = MapGen_Call_Back;
 	}

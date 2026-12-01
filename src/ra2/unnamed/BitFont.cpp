@@ -108,7 +108,7 @@ public:
     BitFont(char const * filename);
     virtual ~BitFont();
 
-    static FontHeader * Load_Font(char const * filename);
+    struct InternalData; static InternalData * Load_Data(char const * filename); // level-2 1.001: the loader is the claim 0x431010 in src/m85/src/bitfont.cpp (BitFont::InternalData = FontHeader below; port2)
     static void Free_Font(FontHeader * font);
     bool Load(char const * filename);
     unsigned short Set_Color(unsigned short color);
@@ -124,7 +124,7 @@ public:
     int Set_Tab_Width(int width);
     void Set_Tab_Origin(int x);
     int Print_Char(wchar_t c, int x, int y, int color);
-    int Print_Fade(wchar_t const * text, int x, int y, int maxchars, int fade);
+    int Print_Typed(wchar_t const * text, int x, int y, int maxchars, int fade); // level-2 1.001: the claim 0x431b80 in src/m85/src/bitfont.cpp (port2)
     unsigned char const * Get_Char_Data(wchar_t c) const;
     void Build_Missing_Glyph();
     unsigned char const * Get_Missing_Data(unsigned short * color);
@@ -184,7 +184,7 @@ inline unsigned short RGB_To_Pixel16(RGBClass const & rgb)
 BitFont::BitFont(char const * filename)
 {
     Init();
-    Header = Load_Font(filename);
+    Header = (FontHeader *)Load_Data(filename);
     if (Header) {
         BytesPerRow = Header->BytesPerRow;
         LineHeight = Header->LineHeight;
@@ -206,91 +206,91 @@ BitFont::~BitFont()
 }
 
 // 0x431010
-FontHeader * BitFont::Load_Font(char const * filename)
-{
-    FontFileHeader1 header1;
-    FontFileHeader2 header2;
-    FontHeader * font = NULL;
-    FontRange * ranges;
-    unsigned int range;
+// level-2 1.001: unclaimed twin removed (port2): Load_Data 0x431010 is the claim in src/m85/src/bitfont.cpp
 
-    CCFileClass * file = new CCFileClass(filename);
-    if (file) {
-        if (file->Is_Available() && file->Open()) {
-            font = new FontHeader;
-            if (font) {
-                memset(font, 0, sizeof(FontHeader));
-                font->Index = (unsigned short *)new char[0x20000];
-                if (font->Index) {
-                    memset(font->Index, 0, 0x20000);
-                    if (file->Read(&header1, sizeof(header1)) == sizeof(header1)) {
-                        if (header1.ID == 0x546e6f66) {
-                            font->Height = header1.Height;
-                            font->LineHeight = header1.LineHeight;
-                            font->BytesPerRow = header1.BytesPerRow;
-                            font->Field00 = header1.Field00;
-                            font->GlyphSize = header1.GlyphSize;
-                            font->GlyphCount = header1.GlyphCount;
-                            if (file->Read(font->Index, 0x20000) == 0x20000) {
-                                goto data;
-                            }
-                        } else if (header1.ID == 0x744e6f46) {
-                            file->Seek(0, SEEK_SET);
-                            if (file->Read(&header2, sizeof(header2)) == sizeof(header2)) {
-                                font->LineHeight = header2.LineHeight;
-                                font->BytesPerRow = header2.BytesPerRow;
-                                font->GlyphSize = header2.GlyphSize;
-                                font->Height = header2.Height;
-                                font->Field00 = header2.Field00;
-                                ranges = (FontRange *)malloc(header2.RangeCount * sizeof(FontRange));
-                                if (ranges) {
-                                    file->Seek(header2.RangeOffset, SEEK_SET);
-                                    if (file->Read(ranges, header2.RangeCount * sizeof(FontRange)) == (long)(header2.RangeCount * sizeof(FontRange))) {
-                                        font->GlyphCount = 0;
-                                        for (range = 0; range < header2.RangeCount; range++) {
-                                            unsigned short glyph = ranges[range].First;
-                                            for (int c = ranges[range].Start; c <= (int)ranges[range].End; c++) {
-                                                font->Index[c] = ++glyph;
-                                                font->GlyphCount++;
-                                            }
-                                        }
-                                        free(ranges);
-                                        file->Seek(header2.DataOffset, SEEK_SET);
-data:
-                                        {
-                                            int size = font->GlyphCount * font->GlyphSize;
-                                            font->Used = 0;
-                                            for (int index = 0; index < 0x10000; index++) {
-                                                if (font->Index[index]) {
-                                                    font->Used++;
-                                                }
-                                            }
-                                            font->Data = new unsigned char[size];
-                                            if (font->Data && file->Read(font->Data, size) == size) {
-                                                delete file;
-                                                return font;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                if (font->Index) {
-                    delete [] font->Index;
-                }
-                if (font->Data) {
-                    delete [] font->Data;
-                }
-                delete font;
-                font = NULL;
-            }
-        }
-        delete file;
-    }
-    return font;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x431280
 void BitFont::Free_Font(FontHeader * font)
@@ -307,7 +307,7 @@ void BitFont::Free_Font(FontHeader * font)
 // 0x4312b0
 bool BitFont::Load(char const * filename)
 {
-    Header = Load_Font(filename);
+    Header = (FontHeader *)Load_Data(filename);
     if (Header) {
         BytesPerRow = Header->BytesPerRow;
         LineHeight = Header->LineHeight;
@@ -573,43 +573,43 @@ void BitFont::Set_Tab_Origin(int x)
 
 // 0x431b80: prints text; with fade, the first characters are drawn in the colour faded toward
 // WhiteColor (stronger toward the end) and the rest is only measured.
-int BitFont::Print_Fade(wchar_t const * text, int x, int y, int maxchars, int fade)
-{
-    unsigned short oldcolor = Color;
-    int index = 0;
-    wchar_t c = *text++;
-    if (c) {
-        int left = fade - 1;
-        int ratio = (9 - fade) * 31;
-        do {
-            if (fade) {
-                if (index >= fade) {
-                    Color = oldcolor;
-                    int width;
-                    Text_Dimensions(text, &width, NULL, 0);
-                    return x + width;
-                }
-                if (left < 8) {
-                    RGBClass rgb = Pixel_To_RGB(oldcolor);
-                    rgb.Adjust(ratio, WhiteColor);
-                    Color = RGB_To_Pixel16(rgb);
-                }
-                index++;
-                ratio += 31;
-                left--;
-            }
-            if (c != '\r' && c != '\n') {
-                x = Print_Char(c, x, y, -1);
-            }
-            if (maxchars && --maxchars == 0) {
-                break;
-            }
-            c = *text++;
-        } while (c);
-    }
-    Color = oldcolor;
-    return x;
-}
+// level-2 1.001: unclaimed twin removed (port2): Print_Typed 0x431b80 is the claim in src/m85/src/bitfont.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x431d40
 unsigned char const * BitFont::Get_Char_Data(wchar_t c) const

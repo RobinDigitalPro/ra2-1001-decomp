@@ -6,29 +6,29 @@
 
 #include "session.h"
 
-class ModemHost
+class ModemHostDialogClass // level-2 1.001: the 1.001 class (GAME.EXE decorations; claims split between src/ra2/ModemHst.cpp and src/m85/src/modemhst.cpp; port2)
 {
-		friend BOOL CALLBACK Modem_Host_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
-		friend bool ModemHostCallback(void);
+		static BOOL CALLBACK Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
+		static bool Message_Callback(void); friend bool Scenario_Select_Callback(void); friend int CreateRandomMap(void);
 
 	public:
-		ModemHost(void){}
-		bool Dialog(void);
+		ModemHostDialogClass(void){}
+		bool Process(void);
 
 	private:
-		void InitDialog(void);
-		bool ReadDialog(void);
+		void Init_Dialog(void);
+		bool Read_Dialog(void);
 		void SendCurrentMessage(void);
 		void SetHouse(void);
 		void SetColor(void);
 		void SetName(bool update);
 		void SetOther(const wchar_t * name, int color, int house);
 		void SetUnitCount(void);
-		void SetBuildLevel(void);
-		void SetCredits(void);
-		void SetAIPlayers(void);
-		void SetGameSpeed(void);
-		void SetAIDifficulty(void);
+		void Tech_Level_Changed(void);
+		void Credits_Changed(void);
+		void AI_Players_Changed(void);
+		void Game_Speed_Changed(void);
+		void AI_Difficulty_Changed(void);
 		void SetMCVRedeploy(void);
 		void SetBases(void);
 		void SetGoodies(void);
@@ -39,12 +39,12 @@ class ModemHost
 		void SetSWAllowed(void);
 		void SetBuildOffAlly(void);
 		void SetCrapEngineers(void);
-		void SelectMultiMap(void);
-		void SelectRandomMap(void);
+		void Select_Multi_Map(void);
+		void Select_Random_Map(void);
 		void Send(bool force);
 		bool Receive(bool silent);
-		void SendGameOptions(void);
-		void SendAMessage(const wchar_t * message);
+		void Send_Game_Options(void);
+		void Send_Message(const wchar_t * message);
 		void DrawMessage(const wchar_t * name, int color, const wchar_t * message);
 		void SignOff(void);
 		bool StartGame(bool load_game);
@@ -81,4 +81,4 @@ class ModemHost
 		int AICheatCheck;
 };
 
-bool ModemHostCallback(void);
+// level-2 1.001: ModemHostCallback is ModemHostDialogClass::Message_Callback 0x599670 (private static, src/ra2/ModemHst.cpp; port2)

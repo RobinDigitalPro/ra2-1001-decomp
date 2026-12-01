@@ -634,4 +634,26 @@ Declaration choices recorded for the rework (decoration unification, no runtime 
   - Rework: use the wide type together with the wide `MultiMission` / `Set_Description` signatures.
 - **src/ra2/LinkGlobals.cpp** `ATL::CComModule` is a storage-only stub of 0x84 bytes (the VC6 ATL `sizeof`).
   - The retail spacing to the next keyed object is 0x88, so 4 bytes at 0xb0e86c stay unexplained (no key).
+# port2 additions for docs/level2/REMATCH.md (rework phase)
+
+None of these is a STEERING, COUNT ANCHOR or kind-3 construct. They are listed for the later physical merge of the split modules.
+
+- **INLINE COPY bodies.** These are second source copies of a claimed out-of-line function, kept because a claimed caller in this TU
+  inlines them in retail; they emit no symbol.
+  - src/m85/src/modemgst.cpp: `inline ModemGuestDialogClass::DrawMessage` = Display_Message 0x195310 (claimed in src/ra2/ModemGst.cpp),
+    inlined into Init_Dialog 0x193340.
+  - src/m85/src/progress.cpp: `inline ProgressScreenClass::Text_Scheme() const` = Text_Scheme 0x216a40 (claimed in
+    src/ra2/unnamed/TU_6166B0.cpp), inlined into Display_Progress 0x217be0.
+  - The existing m85 modemhst.cpp / phoneed.cpp inline helpers (SetHouse, SetColor, Delete_Entry, ...) stay as before.
+
+  In the rework, merge each module into one TU and drop the copies.
+- **src/ra2/unnamed/BitFont.cpp.** `Header = (FontHeader *)Load_Data(filename);` (ctor 0x430f00, Load 0x4312b0). The loader's result
+  type is BitFont::InternalData (m85 bitfont.h). FontHeader is the ra2 view of the same 0x24-byte struct and stays global because the
+  claim Free_Font 0x431280 carries it in its decoration. The cast emits no code. In the rework, use one type
+  (BitFont::InternalData) and rename the Free_Font claim with it.
+- **src/ra2/unnamed/TU_6166B0.cpp.** `class ProgressScreenClass : public INoticeSource` with `double Progress` at +0x48, which was int
+  X48 / X4C. This matches the m85 progress.h shape and is a layout fact, not steering.
+- **Split classes.** ModemGuestDialogClass, ModemHostDialogClass, PhoneBookDialogClass / PhoneEntryDialogClass and ProgressScreenClass
+  are each declared in an m85 header (m85 field names) and locally in the ra2 .cpp (ra2 field names), with identical layouts
+  (offsetof probes, port2/work/probe). In the rework, keep one declaration.
 
