@@ -75,7 +75,7 @@ class MPCooperative : public MultiplayerGameMode // RA2: vtable 0x007A678C, 0x34
 		bool Recreate_Campaign(void); // RA2: 0x005A4F20, makes the campaign object again
 		int Find_Campaign_Index(void); // RA2: 0x005A2E50, the campaign whose map is the selected scenario, -1 when none is
 
-		CoopCampListClass * Campaigns; // RA2: +0x40, the campaigns of CoopCamp.ini
+		CoopCampaignListClass * Campaigns; // RA2: +0x40, the campaigns of CoopCamp.ini
 		CoopCampaignClass * Campaign; // RA2: +0x44, the campaign that is being played
 		int Field48; // RA2: +0x48, zero from the constructor, not used elsewhere
 		bool SavedCampaignChosen; // RA2: +0x4C, set when the saved campaign is the one picked

@@ -679,7 +679,7 @@ public:
 };
 
 // Score line of one player (RTTI .?AV?$DynamicVectorClass@PAUMPlayerScoreType@@@@); 0x70 bytes,
-// passed by value to Set_Progress. coopcamp.cpp calls it MPScoreRecord (MPScore.cpp layout).
+// passed by value to Set_Progress. coopcamp.cpp uses the same name since coop2 (MPScore.cpp layout; was MPScoreRecord).
 // The deletes here test the pointer before operator delete, as for a type with a destructor.
 struct MPlayerScoreType {
     ~MPlayerScoreType() {}

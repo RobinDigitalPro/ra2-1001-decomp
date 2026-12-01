@@ -241,10 +241,10 @@ public:
     virtual int Global_Num_Receive() = 0;
     virtual int Private_Num_Send(int id) = 0;
     virtual int Private_Num_Receive(int id) = 0;
-    virtual void Reset_Response_Time(int unused) = 0;
-    virtual unsigned long Response_Time() = 0;
-    virtual void Set_Timing(unsigned long retrydelta, unsigned long maxretries, unsigned long timeout, int unused) = 0;
-    virtual void Set_Default_Timing(unsigned long retrydelta, unsigned long maxretries, unsigned long timeout) = 0;
+    virtual void Reset_Response_Time(bool zero) = 0;   // vtpick2: m85 connmgr.h types, as the claimed IPXManagerClass overrides
+    virtual unsigned int Response_Time() = 0;
+    virtual void Set_Timing(unsigned int retrydelta, unsigned int maxretries, unsigned int timeout, bool unused) = 0;
+    virtual void Set_External_Timing(unsigned int retrydelta, unsigned int maxretries, unsigned int timeout) = 0;
     virtual void Configure_Debug(int index, int type_offset, int type_size, char ** names, int namestart, int namecount) = 0;
 };
 
@@ -260,14 +260,14 @@ public:
     int Init_Send_Queue();
     int Detect_Port(SerialSettingsType * settings);
     void Shutdown();
-    virtual void Set_Timing(unsigned long retrydelta, unsigned long maxretries, unsigned long timeout, int unused);
+    virtual void Set_Timing(unsigned int retrydelta, unsigned int maxretries, unsigned int timeout, bool unused);
     int Send_Message(void * buf, int buflen, int ack_req);
     int Get_Message(void * buf, int * buflen);
     virtual int Service();
     int Num_Send();
     int Num_Receive();
-    virtual unsigned long Response_Time();
-    virtual void Reset_Response_Time(int unused);
+    virtual unsigned int Response_Time();
+    virtual void Reset_Response_Time(bool zero);
     void * Oldest_Send();
     virtual void Configure_Debug(int index, int type_offset, int type_size, char ** names, int namestart, int namecount);
 
@@ -289,9 +289,9 @@ public:
 
     virtual int Connection_ID(int index) { return 0; }
     virtual int Connection_Index(int id) { return 0; }
-    virtual void Set_Default_Timing(unsigned long retrydelta, unsigned long maxretries, unsigned long timeout)
+    virtual void Set_External_Timing(unsigned int retrydelta, unsigned int maxretries, unsigned int timeout)
     {
-        Set_Timing(retrydelta, maxretries, timeout, 1);
+        Set_Timing(retrydelta, maxretries, timeout, true);
     }
     virtual int Send_Private_Message(void * buf, int buflen, int ack_req, int conn_id)
     {
@@ -562,7 +562,7 @@ void NullModemClass::Shutdown()
     }
 }
 
-void NullModemClass::Set_Timing(unsigned long retrydelta, unsigned long maxretries, unsigned long timeout, int)
+void NullModemClass::Set_Timing(unsigned int retrydelta, unsigned int maxretries, unsigned int timeout, bool)
 {
     RetryDelta = retrydelta;
     MaxRetries = maxretries;
@@ -694,7 +694,7 @@ int NullModemClass::Num_Receive()
     return 0;
 }
 
-unsigned long NullModemClass::Response_Time()
+unsigned int NullModemClass::Response_Time()
 {
     if (Connection) {
         return Connection->Queue->Avg_Response_Time();
@@ -702,7 +702,7 @@ unsigned long NullModemClass::Response_Time()
     return 0;
 }
 
-void NullModemClass::Reset_Response_Time(int)
+void NullModemClass::Reset_Response_Time(bool)
 {
     if (Connection) {
         Connection->Queue->Reset_Response_Time(true);

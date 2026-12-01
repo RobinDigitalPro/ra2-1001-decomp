@@ -15,15 +15,15 @@ public:
     virtual bool Copy_From(RectangleStruct & toclip, RectangleStruct & toarea, Surface & from, RectangleStruct & fromclip, RectangleStruct & fromarea, bool trans, bool unknown) = 0;
     virtual bool Copy_From(RectangleStruct & toarea, Surface & from, RectangleStruct & fromarea, bool trans, bool unknown) = 0;
     virtual bool Copy_From(Surface & from, bool trans, bool unknown) = 0;
-    virtual bool Fill_Rect(RectangleStruct & area, unsigned color) = 0;
-    virtual bool Fill_Rect(RectangleStruct & cliprect, RectangleStruct & area, unsigned color) = 0;
+    virtual bool Fill_Rect(RectangleStruct const & area, int color) = 0;
+    virtual bool Fill_Rect(RectangleStruct const & cliprect, RectangleStruct const & area, int color) = 0;
     virtual bool Fill(unsigned color) = 0;
     virtual bool Fill_Rect_Trans(RectangleStruct & area, unsigned color, unsigned opacity) = 0;
     virtual void Draw_Ellipse(int x, int y, int rx, int ry, RectangleStruct clip, unsigned color) = 0;
     virtual bool Put_Pixel(Point2D & point, unsigned color) = 0;
     virtual unsigned Get_Pixel(Point2D & point) = 0;
-    virtual bool Draw_Line(Point2D & start, Point2D & end, unsigned color) = 0;
-    virtual bool Draw_Line(RectangleStruct & cliprect, Point2D & start, Point2D & end, unsigned color) = 0;
+    virtual bool Draw_Line(Point2D const & start, Point2D const & end, int color) = 0;
+    virtual bool Draw_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, int color) = 0;
     virtual bool Slot13(int, int, int, int, int, int, int) = 0;
     virtual bool Slot14(int, int, int, int, int, int, int) = 0;
     virtual bool Slot15(int, int, int, int, int, int, int, int, int, int, int) = 0;
@@ -32,8 +32,8 @@ public:
     virtual int Draw_Dashed_Line(Point2D & start, Point2D & end, unsigned color, bool * pattern, int offset) = 0;
     virtual int Slot19(int, int, int, int, int, int) = 0;
     virtual bool Slot20(int, int, int, int) = 0;
-    virtual bool Draw_Rect(RectangleStruct & rect, unsigned color) = 0;
-    virtual bool Draw_Rect(RectangleStruct & cliprect, RectangleStruct & rect, unsigned color) = 0;
+    virtual bool Draw_Rect(RectangleStruct const & rect, int color) = 0;
+    virtual bool Draw_Rect(RectangleStruct const & cliprect, RectangleStruct const & rect, int color) = 0;
     virtual void * Lock(Point2D point = Point2D(0, 0)) = 0;
     virtual bool Unlock(void) = 0;
     virtual bool Can_Lock(int x = 0, int y = 0) { return true; }
@@ -66,15 +66,15 @@ public:
     virtual bool Copy_From(RectangleStruct & toclip, RectangleStruct & toarea, Surface & from, RectangleStruct & fromclip, RectangleStruct & fromarea, bool trans, bool unknown);
     virtual bool Copy_From(RectangleStruct & toarea, Surface & from, RectangleStruct & fromarea, bool trans, bool unknown);
     virtual bool Copy_From(Surface & from, bool trans, bool unknown);
-    virtual bool Fill_Rect(RectangleStruct & area, unsigned color);
-    virtual bool Fill_Rect(RectangleStruct & cliprect, RectangleStruct & area, unsigned color);
+    virtual bool Fill_Rect(RectangleStruct const & area, int color);
+    virtual bool Fill_Rect(RectangleStruct const & cliprect, RectangleStruct const & area, int color);
     virtual bool Fill(unsigned color);
     virtual bool Fill_Rect_Trans(RectangleStruct & area, unsigned color, unsigned opacity);
     virtual void Draw_Ellipse(int x, int y, int rx, int ry, RectangleStruct clip, unsigned color);
     virtual bool Put_Pixel(Point2D & point, unsigned color);
     virtual unsigned Get_Pixel(Point2D & point);
-    virtual bool Draw_Line(Point2D & start, Point2D & end, unsigned color);
-    virtual bool Draw_Line(RectangleStruct & cliprect, Point2D & start, Point2D & end, unsigned color);
+    virtual bool Draw_Line(Point2D const & start, Point2D const & end, int color);
+    virtual bool Draw_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, int color);
     virtual bool Slot13(int, int, int, int, int, int, int);
     virtual bool Slot14(int, int, int, int, int, int, int);
     virtual bool Slot15(int, int, int, int, int, int, int, int, int, int, int);
@@ -83,8 +83,8 @@ public:
     virtual int Draw_Dashed_Line(Point2D & start, Point2D & end, unsigned color, bool * pattern, int offset);
     virtual int Slot19(int, int, int, int, int, int);
     virtual bool Slot20(int, int, int, int);
-    virtual bool Draw_Rect(RectangleStruct & rect, unsigned color);
-    virtual bool Draw_Rect(RectangleStruct & cliprect, RectangleStruct & rect, unsigned color);
+    virtual bool Draw_Rect(RectangleStruct const & rect, int color);
+    virtual bool Draw_Rect(RectangleStruct const & cliprect, RectangleStruct const & rect, int color);
     virtual void * Lock(Point2D point = Point2D(0, 0)) { LockLevel++; return NULL; }
     virtual bool Unlock(void) { LockLevel--; return true; }
     virtual bool Is_Locked(void) const { return LockLevel != 0; }

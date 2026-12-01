@@ -70,9 +70,9 @@ class ControlClass : public GadgetClass
 		**	a special pseudo-key when the gadget detects valid input.
 		*/
 		unsigned ID;
-
-	protected:
+	public: // level-2 1.001: vtpick2: Get_ID public, as the claimed CONTROL.CPP 0x483300; Action stays protected like claim 0x483290
 		virtual unsigned Get_ID(void) const override;
+	protected:
 		virtual int Action(unsigned flags, KeyNumType & key) override;
 
 		/*

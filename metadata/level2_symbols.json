@@ -10250,16 +10250,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "??0CoopCampListClass@@QAE@XZ": {
-  "address": "0x4902f0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "??1CoopCampListClass@@QAE@XZ": {
-  "address": "0x490a80",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?Get_Country@NodeNameType@@QAEHXZ": {
   "address": "0x664e80",
   "evidence": "function_start",
@@ -12628,16 +12618,6 @@
  },
  "??0?$VectorClass@PAUMPlayerScoreType@@@@QAE@HPBQAUMPlayerScoreType@@@Z": {
   "address": "0x5a3980",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Get_Player_Scores@CoopCampaignClass@@QAE_NAAV?$DynamicVectorClass@PAUMPlayerScoreType@@@@PAH@Z": {
-  "address": "0x48e4f0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Get_Record@CoopCampListClass@@QAE_NHPAPAUCoopCampEntry@@@Z": {
-  "address": "0x490a30",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -18053,64 +18033,10 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?Copy_Names@CoopCampListClass@@QAE_NAAV?$DynamicVectorClass@PAG@@@Z": {
-  "address": "0x490be0",
-  "evidence": "function_start",
-  "note": "indexed start; claimed by src/ra2/coopcamp.cpp as ?Get_Names@CoopCampaignListClass@@QAE_NAAV?$VectorClass@PAG@@@Z (name alias)",
-  "source": "m85fix_hdr3_mpcoop.claims.json"
- },
- "?Find_Country_Index@@YIHPBD@Z": {
-  "address": "0x490280",
-  "evidence": "function_start",
-  "note": "indexed start; claimed by src/ra2/coopcamp.cpp as ?Coop_House_From_Name@@YIHPBD@Z (name alias)",
-  "source": "m85fix_hdr3_mpcoop.claims.json"
- },
- "?Get_Count@CoopCampListClass@@QBE_NPAH@Z": {
-  "address": "0x490a70",
-  "evidence": "function_start",
-  "note": "indexed start; claimed by src/ra2/coopcamp.cpp as ?Get_Count@CoopCampaignListClass@@QAE_NPAH@Z (name alias)",
-  "source": "m85fix_hdr3_mpcoop.claims.json"
- },
- "?Get_Map_Name@CoopCampaignClass@@QAE_NPAPADH@Z": {
-  "address": "0x48f920",
-  "evidence": "function_start",
-  "note": "indexed start; claimed by src/ra2/coopcamp.cpp as ?Get_Map@CoopCampaignClass@@QAE_NPAPADH@Z (name alias)",
-  "source": "m85fix_hdr3_mpcoop.claims.json"
- },
- "?Has_Saved_Campaign@CoopCampaignClass@@QAE_NXZ": {
-  "address": "0x48f9d0",
-  "evidence": "function_start",
-  "note": "indexed start; claimed by src/ra2/coopcamp.cpp as ?Is_Saved@CoopCampaignClass@@QAE_NXZ (name alias)",
-  "source": "m85fix_hdr3_mpcoop.claims.json"
- },
- "?Load_Campaign@CoopCampaignClass@@QAE_NH@Z": {
-  "address": "0x48f370",
-  "evidence": "function_start",
-  "note": "indexed start; claimed by src/ra2/coopcamp.cpp as ?Start@CoopCampaignClass@@QAE_NH@Z (name alias)",
-  "source": "m85fix_hdr3_mpcoop.claims.json"
- },
- "?Load_Saved_Campaign@CoopCampaignClass@@QAE_NXZ": {
-  "address": "0x48e910",
-  "evidence": "function_start",
-  "note": "indexed start; claimed by src/ra2/coopcamp.cpp as ?Load@CoopCampaignClass@@QAE_NXZ (name alias)",
-  "source": "m85fix_hdr3_mpcoop.claims.json"
- },
  "?Refresh_Player_Sides@MPCooperative@@QAEXPAUHWND__@@@Z": {
   "address": "0x5a0490",
   "evidence": "function_start",
   "note": "indexed start; claimed by src/ra2/MPCoop.cpp as ?Update_Dialog@MPCooperative@@QAEXPAUHWND__@@@Z (name alias)",
-  "source": "m85fix_hdr3_mpcoop.claims.json"
- },
- "?Saved_Map_Is_Undefined@CoopCampaignClass@@QAE_NPAD@Z": {
-  "address": "0x48fc50",
-  "evidence": "function_start",
-  "note": "indexed start; claimed by src/ra2/coopcamp.cpp as ?Is_Finished@CoopCampaignClass@@QAE_NPAD@Z (name alias)",
-  "source": "m85fix_hdr3_mpcoop.claims.json"
- },
- "?Set_Names@CoopCampaignClass@@QAEXPBG0@Z": {
-  "address": "0x48df70",
-  "evidence": "function_start",
-  "note": "indexed start; claimed by src/ra2/coopcamp.cpp as ?Set_Players@CoopCampaignClass@@QAEXPBG0@Z (name alias)",
   "source": "m85fix_hdr3_mpcoop.claims.json"
  },
  "??0MultiplayerGameMode@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z": {
@@ -21172,30 +21098,6 @@
   "note": "merge1 2026-11-29: Westwood INT.H name of the Int<64> quotient scratch (same address as ?Scratch@?$Int@$0EA@@@2V1@A)",
   "source": "symbols_merge1_pk.claims.json"
  },
- "?Save_Campaign@CoopCampaignClass@@QAE_NXZ": {
-  "address": "0x48ee20",
-  "evidence": "function_start",
-  "note": "merge2 2026-11-29: m85 name of the function claimed as ?Save@CoopCampaignClass@@QAE_NXZ in src/ra2/coopcamp.cpp (claim moved; the m85 same-body copy keeps this name for src/m85/src/mpcoop.cpp)",
-  "source": "symbols_merge2_coopcamp.claims.json"
- },
- "?Add_Score@CoopCampaignClass@@QAE_NHHUMPlayerScoreType@@0@Z": {
-  "address": "0x48f510",
-  "evidence": "function_start",
-  "note": "merge2 2026-11-29: m85 name of the function claimed as ?Set_Progress@CoopCampaignClass@@QAE_NHHUMPScoreRecord@@0@Z in src/ra2/coopcamp.cpp (claim moved; the m85 same-body copy keeps this name for src/m85/src/mpcoop.cpp)",
-  "source": "symbols_merge2_coopcamp.claims.json"
- },
- "?Set_Campaign_Info@CoopCampaignClass@@QAE_NABVCoopCampListClass@@HV?$DynamicVectorClass@H@@PBD2@Z": {
-  "address": "0x48f5b0",
-  "evidence": "function_start",
-  "note": "merge2 2026-11-29: m85 name of the function claimed as ?Setup@CoopCampaignClass@@QAE_NPAVCoopCampaignListClass@@HV?$DynamicVectorClass@H@@PBD2@Z in src/ra2/coopcamp.cpp (claim moved; the m85 same-body copy keeps this name for src/m85/src/mpcoop.cpp)",
-  "source": "symbols_merge2_coopcamp.claims.json"
- },
- "?Send_Campaign_Options@CoopCampaignClass@@QAE_NAAVCoopCampListClass@@@Z": {
-  "address": "0x48ff30",
-  "evidence": "function_start",
-  "note": "merge2 2026-11-29: m85 name of the function claimed as ?Send@CoopCampaignClass@@QAE_NPAVCoopCampaignListClass@@@Z in src/ra2/coopcamp.cpp (claim moved; the m85 same-body copy keeps this name for src/m85/src/mpcoop.cpp)",
-  "source": "symbols_merge2_coopcamp.claims.json"
- },
  "?Dialog_Proc@ModemGuestDialogClass@@SGHPAUHWND__@@IIJ@Z": {
   "address": "0x592f70",
   "evidence": "aligned_start",
@@ -21833,12 +21735,6 @@
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ?Find_Item_Data@@YIHPAUHWND__@@HH@Z; fastcall(HWND combo, int start, int data): CB_GETCOUNT/CB_GETITEMDATA search, returns index or -1; name provisional",
   "source": "SerialEd.claims.json"
- },
- "?Reset_Response_Time@NullModemClass@@UAEXH@Z": {
-  "address": "0x5c8f90",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Func_5C8F90@NullModemClass@@QAEXH@Z; meaning unknown; only Init_Dialog",
-  "source": "ModemGst.claims.json"
  },
  "?Do_Random_Map_Dialog@@YIHP6I_NXZ@Z": {
   "address": "0x574280",
@@ -22593,12 +22489,6 @@
   "evidence": "function_start",
   "note": "data3 type/name unification: same target as ?WOL_Func_73CE40@@YIXXZ; ",
   "source": "netshare.claims.json"
- },
- "?Response_Time@NullModemClass@@UAEKXZ": {
-  "address": "0x5c8f70",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Response_Time@NullModemClass@@QAEIXZ; ",
-  "source": "ModemGst.claims.json"
  },
  "?Clip_Version@VersionClass@@QAEIII@Z": {
   "address": "0x707d30",
@@ -23378,18 +23268,6 @@
   "note": "link5 struct type unification: same target as ?Draw_Score_Screen@@YIXPAVSurface@@ABURectangleStruct@@@Z; same function as m85 txtlabel2.cpp ?Draw_Score_Screen@@YIXPAVSurface@@ABV?$TRect@H@@@Z (src/ra2 rectangle type)",
   "source": "w53_TU_68FB10.claims.json"
  },
- "?Draw_Line@XSurface@@UAE_NAAVPoint2D@@0I@Z": {
-  "address": "0x75f290",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Draw_Line@XSurface@@UAE_NAAUPoint2D@@0I@Z; XSurface vtable slot 12 (3 args, ret 0xc)",
-  "source": "TU_410A40.claims.json"
- },
- "?Draw_Line@XSurface@@UAE_NAAV?$TRect@H@@AAVPoint2D@@1I@Z": {
-  "address": "0x75f2c0",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Draw_Line@XSurface@@UAE_NAAURectangleStruct@@AAUPoint2D@@1I@Z; XSurface vtable slot 11 (4 args)",
-  "source": "TU_410A40.claims.json"
- },
  "?Get_Pixel@XSurface@@UAEIAAVPoint2D@@@Z": {
   "address": "0x75fb10",
   "evidence": "function_start",
@@ -23400,18 +23278,6 @@
   "address": "0x75fb60",
   "evidence": "function_start",
   "note": "link5 struct type unification: same target as ?Put_Pixel@XSurface@@UAE_NAAUPoint2D@@I@Z; XSurface vtable slot 9",
-  "source": "TU_410A40.claims.json"
- },
- "?Fill_Rect@XSurface@@UAE_NAAV?$TRect@H@@I@Z": {
-  "address": "0x75fcd0",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Fill_Rect@XSurface@@UAE_NAAURectangleStruct@@I@Z; XSurface vtable slot 5 (area, color; ret 8; calls Get_Rect then slot 4)",
-  "source": "TU_410A40.claims.json"
- },
- "?Fill_Rect@XSurface@@UAE_NAAV?$TRect@H@@0I@Z": {
-  "address": "0x75fd00",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Fill_Rect@XSurface@@UAE_NAAURectangleStruct@@0I@Z; XSurface vtable slot 4 (area, cliprect, color; ret 0xc)",
   "source": "TU_410A40.claims.json"
  },
  "?Fill_Rect_Trans@XSurface@@UAE_NAAV?$TRect@H@@II@Z": {

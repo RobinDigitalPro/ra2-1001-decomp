@@ -19666,7 +19666,7 @@
  {
   "rva": "0x8dff0",
   "tu": "src/ra2/coopcamp.cpp",
-  "symbol": "?Fill_Coop_Score@@YIXPAUMPScoreRecord@@_N@Z",
+  "symbol": "?Fill_Coop_Score@@YIXPAUMPlayerScoreType@@_N@Z",
   "name": "Fill_Coop_Score"
  },
  {
@@ -19696,7 +19696,7 @@
  {
   "rva": "0x8e4f0",
   "tu": "src/ra2/coopcamp.cpp",
-  "symbol": "?Get_Scores@CoopCampaignClass@@QAE_NAAV?$DynamicVectorClass@PAUMPScoreRecord@@@@PAH@Z",
+  "symbol": "?Get_Scores@CoopCampaignClass@@QAE_NAAV?$DynamicVectorClass@PAUMPlayerScoreType@@@@PAH@Z",
   "name": "CoopCampaignClass::Get_Scores"
  },
  {
@@ -19726,8 +19726,8 @@
  {
   "rva": "0x8f510",
   "tu": "src/ra2/coopcamp.cpp",
-  "symbol": "?Set_Progress@CoopCampaignClass@@QAE_NHHUMPScoreRecord@@0@Z",
-  "name": "?Set_Progress@CoopCampaignClass@@QAE_NHHUMPScoreRecord@@0@Z"
+  "symbol": "?Set_Progress@CoopCampaignClass@@QAE_NHHUMPlayerScoreType@@0@Z",
+  "name": "CoopCampaignClass::Set_Progress"
  },
  {
   "rva": "0x8f5b0",
@@ -58980,7 +58980,7 @@
  {
   "rva": "0x1c8c50",
   "tu": "src/ra2/NullMgr.CPP",
-  "symbol": "?Set_Timing@NullModemClass@@UAEXKKKH@Z",
+  "symbol": "?Set_Timing@NullModemClass@@UAEXIII_N@Z",
   "name": "NullModemClass::Set_Timing"
  },
  {
@@ -59016,13 +59016,13 @@
  {
   "rva": "0x1c8f70",
   "tu": "src/ra2/NullMgr.CPP",
-  "symbol": "?Response_Time@NullModemClass@@UAEKXZ",
+  "symbol": "?Response_Time@NullModemClass@@UAEIXZ",
   "name": "NullModemClass::Response_Time"
  },
  {
   "rva": "0x1c8f90",
   "tu": "src/ra2/NullMgr.CPP",
-  "symbol": "?Reset_Response_Time@NullModemClass@@UAEXH@Z",
+  "symbol": "?Reset_Response_Time@NullModemClass@@UAEX_N@Z",
   "name": "NullModemClass::Reset_Response_Time"
  },
  {
@@ -59142,8 +59142,8 @@
  {
   "rva": "0x1ca5d0",
   "tu": "src/ra2/NullMgr.CPP",
-  "symbol": "?Set_Default_Timing@NullModemClass@@UAEXKKK@Z",
-  "name": "NullModemClass::Set_Default_Timing (inline, slot 14)"
+  "symbol": "?Set_External_Timing@NullModemClass@@UAEXIII@Z",
+  "name": "NullModemClass::Set_External_Timing (header inline, slot)"
  },
  {
   "rva": "0x1ca5f0",
@@ -98557,7 +98557,7 @@
  },
  {
   "rva": "0x31cf60",
-  "tu": "src/m85/src/wdtgameoptions.cpp",
+  "tu": "src/m85/src/wdtconflict.cpp",
   "symbol": "??_E?$rc_ptr@VGameOption@WorldDominationTour@@@@UAEPAXI@Z",
   "name": "??_E?$rc_ptr@VGameOption@WorldDominationTour@@@@UAEPAXI@Z"
  },
@@ -98660,8 +98660,8 @@
  {
   "rva": "0x31d240",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "?Is_Fixed@GameOption@WorldDominationTour@@QBE_NABV?$rc_ptr@VWDTTerritory@@@@@Z",
-  "name": "WorldDominationTour::GameOption::Is_Fixed"
+  "symbol": "?Is_User_Modifiable@GameOption@WorldDominationTour@@QBE_NABV?$rc_ptr@VWDTTerritory@@@@@Z",
+  "name": "WorldDominationTour::GameOption::Is_User_Modifiable"
  },
  {
   "rva": "0x31d250",
@@ -98684,7 +98684,7 @@
  {
   "rva": "0x31d390",
   "tu": "src/ra2/WDTGameOptions.cpp",
-  "symbol": "?Create@FlagGameOption@WorldDominationTour@@SI?AV?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@HVWstring@@H0H@Z",
+  "symbol": "?Create@FlagGameOption@WorldDominationTour@@SI?AV?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@IVWstring@@H0H@Z",
   "name": "WorldDominationTour::FlagGameOption::Create"
  },
  {
@@ -106106,8 +106106,8 @@
  {
   "rva": "0x35f290",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Draw_Line@XSurface@@UAE_NAAVPoint2D@@0I@Z",
-  "name": "XSurface::Draw_Line(start, end, color) [slot 12]"
+  "symbol": "?Draw_Line@XSurface@@UAE_NABVPoint2D@@0H@Z",
+  "name": "XSurface::Draw_Line(start, end, color)"
  },
  {
   "rva": "0x35f2c0",
@@ -106166,14 +106166,14 @@
  {
   "rva": "0x35fa40",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Draw_Rect@XSurface@@UAE_NAAV?$TRect@H@@I@Z",
-  "name": "XSurface::Draw_Rect(rect, color) [slot 22]"
+  "symbol": "?Draw_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z",
+  "name": "XSurface::Draw_Rect(rect, color)"
  },
  {
   "rva": "0x35fa70",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Draw_Rect@XSurface@@UAE_NAAV?$TRect@H@@0I@Z",
-  "name": "XSurface::Draw_Rect(cliprect, rect, color) [slot 21]"
+  "symbol": "?Draw_Rect@XSurface@@UAE_NABV?$TRect@H@@0H@Z",
+  "name": "XSurface::Draw_Rect(cliprect, rect, color)"
  },
  {
   "rva": "0x35fb10",
@@ -106202,8 +106202,8 @@
  {
   "rva": "0x35fcd0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Fill_Rect@XSurface@@UAE_NAAV?$TRect@H@@I@Z",
-  "name": "XSurface::Fill_Rect(area, color) [slot 5]"
+  "symbol": "?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z",
+  "name": "XSurface::Fill_Rect(rect, color)"
  },
  {
   "rva": "0x35fd00",

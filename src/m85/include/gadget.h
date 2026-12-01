@@ -178,7 +178,7 @@ class GadgetClass : public LinkClass
 		int Width;
 		int Height;
 
-	protected:
+	public: // level-2 1.001: vtpick2: Sticky_Process / Action public, as the claimed GADGET.CPP 0x4cf190 / 0x4cee00 (one gadget vtable)
 
 		/*
 		**	Processes the event flags so that if this gadget needs to "stick" or
@@ -195,7 +195,7 @@ class GadgetClass : public LinkClass
 		**	function.
 		*/
 		virtual int Action(unsigned flags, KeyNumType & key);
-
+	protected:
 		/*
 		**	This is a record of the last list passed to the Input() function. If a list
 		**	different than the last recorded one is detected, then the draw function is
@@ -256,6 +256,6 @@ class GadgetClass : public LinkClass
 		*/
 		static const char *CurrentColorScheme;
 
-	private:
+	public: // level-2 1.001: vtpick2: Clicked_On public, as the claimed GADGET.CPP 0x4cecc0
 		virtual int Clicked_On(KeyNumType & key, unsigned flags, int x, int y);
 };

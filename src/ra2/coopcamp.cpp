@@ -437,8 +437,8 @@ public:
 };
 extern DynamicVectorClass<HouseClass *> Houses;   // 0xa1a5c8
 
-// One score line, 0x70 bytes (same record as MPScore.cpp).
-struct MPScoreRecord {
+// One score line, 0x70 bytes (same record as MPScore.cpp). level-2 1.001: coop2: RTTI name MPlayerScoreType (.?AV?$DynamicVectorClass@PAUMPlayerScoreType@@@@, was MPScoreRecord)
+struct MPlayerScoreType {
     wchar_t Name[20];                   // +0x00
     int Scheme;                         // +0x28
     int Wins;                           // +0x2c
@@ -546,12 +546,12 @@ public:
     bool Get_Campaign_Type(int * type);
     bool Get_Map_Count(int * count);
     bool Get_Current_Map(int * map);
-    bool Get_Scores(DynamicVectorClass<MPScoreRecord *> & list, int * time);
-    bool Clear_Saved();
+    bool Get_Scores(DynamicVectorClass<MPlayerScoreType *> & list, int * time);
+    bool Clear_Saved_Campaign(); // level-2 1.001: coop2: the claimed name (src/m85/src/coopcamp.cpp 0x8e650; was Clear_Saved)
     bool Load();
     bool Save();
     bool Start(int campaign);
-    bool Set_Progress(int map, int time, MPScoreRecord score1, MPScoreRecord score2);
+    bool Set_Progress(int map, int time, MPlayerScoreType score1, MPlayerScoreType score2);
     bool Setup(CoopCampaignListClass * list, int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1);
     bool Get_Map(char ** map, int index);
     bool Get_Player1(int * house, int * color);
@@ -577,7 +577,7 @@ char Hex_Digit(int value);
 int Hex_Value(char digit);
 char * Encode_Name(char const * string);
 char * Decode_Name(char const * string);
-void Fill_Coop_Score(MPScoreRecord * record, bool second);
+void Fill_Coop_Score(MPlayerScoreType * record, bool second);
 int Coop_House_From_Name(char const * name);
 
 // ---- end of local declarations ----
@@ -751,7 +751,7 @@ void CoopCampaignClass::Set_Players(wchar_t const * name1, wchar_t const * name2
 }
 
 // 0x48dff0: the score line of the first (second == false) or second human house.
-void Fill_Coop_Score(MPScoreRecord * record, bool second)
+void Fill_Coop_Score(MPlayerScoreType * record, bool second)
 {
     int count = Houses.ActiveCount;
     for (int index = 0; index < count; index++) {
@@ -819,8 +819,8 @@ bool CoopCampaignClass::Next_Map()
     if (!IsActive) return false;
 
     DebugString("@@@@ NextMap\n");
-    MPScoreRecord score1;
-    MPScoreRecord score2;
+    MPlayerScoreType score1;
+    MPlayerScoreType score2;
     Fill_Coop_Score(&score1, false);
     Fill_Coop_Score(&score2, true);
 
@@ -881,7 +881,7 @@ bool CoopCampaignClass::Get_Current_Map(int * map)
 }
 
 // 0x48e4f0: two new score lines with the campaign totals (local player first).
-bool CoopCampaignClass::Get_Scores(DynamicVectorClass<MPScoreRecord *> & list, int * time)
+bool CoopCampaignClass::Get_Scores(DynamicVectorClass<MPlayerScoreType *> & list, int * time)
 {
     if (!IsActive) return false;
 
@@ -890,19 +890,19 @@ bool CoopCampaignClass::Get_Scores(DynamicVectorClass<MPScoreRecord *> & list, i
         list.Delete(0);
     }
 
-    MPScoreRecord * score1 = new MPScoreRecord;
+    MPlayerScoreType * score1 = new MPlayerScoreType;
     Fill_Coop_Score(score1, false);
-    MPScoreRecord * score2 = new MPScoreRecord;
+    MPlayerScoreType * score2 = new MPlayerScoreType;
     Fill_Coop_Score(score2, true);
 
     if (strcmp(Players[0].Name, Wide_To_Narrow(score1->Name)) != 0) {
-        MPScoreRecord * temp = score1;
+        MPlayerScoreType * temp = score1;
         score1 = score2;
         score2 = temp;
     }
 
     for (int index = 0; index < 2; index++) {
-        MPScoreRecord * score = (index == 0) ? score1 : score2;
+        MPlayerScoreType * score = (index == 0) ? score1 : score2;
         score->Kills = Kills[index];
         score->Built = Built[index];
         score->Lost = Lost[index];
@@ -1085,7 +1085,7 @@ bool CoopCampaignClass::Start(int campaign)
 // 0x48f510
 // level-2 1.001: statement form of CoopCampaignClass::Add_Score in src/m85/src/coopcamp.cpp (merge2 2026-11-29: byte-exact
 // here; the claim moved to this TU, the m85 copy stays a same-body twin for the m85 names until the end-phase name unification)
-bool CoopCampaignClass::Set_Progress(int map, int time, MPScoreRecord score1, MPScoreRecord score2)
+bool CoopCampaignClass::Set_Progress(int map, int time, MPlayerScoreType score1, MPlayerScoreType score2)
 {
     if (map >= 0 && map < MapCount) {
         Kills[0] += score1.Kills;

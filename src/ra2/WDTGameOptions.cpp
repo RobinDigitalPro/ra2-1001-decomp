@@ -98,7 +98,7 @@ public:
     virtual int Get_Status(rc_ptr<WDTTerritory> const & territory) const = 0;
     virtual WideWstring Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const = 0;
 
-    bool Is_Fixed(rc_ptr<WDTTerritory> const & territory) const;              // 0x31d240
+    bool Is_User_Modifiable(rc_ptr<WDTTerritory> const & territory) const;    // 0x31d240 (m85 wdtnet.h name, claimed caller wdtconflict.cpp; vtpick2)
 
     int Mask;      // +08
 };
@@ -135,7 +135,7 @@ public:
     virtual int Get_Status(rc_ptr<WDTTerritory> const & territory) const;    // 0x31d410
     virtual WideWstring Describe(rc_ptr<WDTTerritory> const & territory, WideWstring const & text) const;  // 0x31d430
 
-    static rc_ptr<FlagGameOption> Create(int mask, Wstring clear_label, int clear_status, Wstring set_label, int set_status);  // 0x31d390
+    static rc_ptr<FlagGameOption> Create(unsigned int mask, Wstring clear_label, int clear_status, Wstring set_label, int set_status);  // 0x31d390 (unsigned: m85 wdtnet.h, caller wdtconflict.cpp; vtpick2)
 
     int ClearStatus;             // +0C
     int SetStatus;               // +10
@@ -188,7 +188,7 @@ GameOption::~GameOption()
 }
 
 // 0x31d240
-bool GameOption::Is_Fixed(rc_ptr<WDTTerritory> const &) const
+bool GameOption::Is_User_Modifiable(rc_ptr<WDTTerritory> const &) const
 {
     return false;
 }
@@ -224,7 +224,7 @@ int ThresholdGameOption::Get_Status(rc_ptr<WDTTerritory> const & territory) cons
 }
 
 // 0x31d390
-rc_ptr<FlagGameOption> FlagGameOption::Create(int mask, Wstring clear_label, int clear_status, Wstring set_label, int set_status)
+rc_ptr<FlagGameOption> FlagGameOption::Create(unsigned int mask, Wstring clear_label, int clear_status, Wstring set_label, int set_status)
 {
     return rc_ptr<FlagGameOption>(new FlagGameOption(mask, clear_label, clear_status, set_label, set_status));
 }

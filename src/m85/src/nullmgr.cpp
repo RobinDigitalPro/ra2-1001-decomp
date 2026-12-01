@@ -425,18 +425,18 @@ DetectPortType NullModemClass::Detect_Port( SerialSettingsType *settings )
  * HISTORY:                                                                *
  *   08/07/1995 DRD : Created.                                             *
  *=========================================================================*/
-void NullModemClass::Set_Timing (unsigned int retrydelta,
-	unsigned int maxretries, unsigned int timeout, bool)
-{
-	RetryDelta = retrydelta;
-	MaxRetries = maxretries;
-	Timeout = timeout;
+// level-2 1.001: vtpick2: removed NullModemClass::Set_Timing - unclaimed twin of claim 0x1c8c50 (ra2 NullMgr.CPP)
 
-	Connection->Set_Retry_Delta (RetryDelta);
-	Connection->Set_Max_Retries (MaxRetries);
-	Connection->Set_TimeOut (Timeout);
 
-}	/* end of Set_Timing */
+
+
+
+
+
+
+
+
+
 
 
 /***************************************************************************
@@ -554,14 +554,14 @@ void NullModemClass::Set_Timing (unsigned int retrydelta,
  * HISTORY:                                                                *
  *   05/01/1995 BRR : Created.                                             *
  *=========================================================================*/
-unsigned int NullModemClass::Response_Time(void)
-{
-	if (Connection)
-		return( Connection->Queue->Avg_Response_Time() );
-	else
-		return(0);
+// level-2 1.001: vtpick2: removed NullModemClass::Response_Time - unclaimed twin of claim 0x1c8f70 (ra2 NullMgr.CPP)
 
-}	/* end of Response_Time */
+
+
+
+
+
+
 
 
 /***************************************************************************
@@ -576,12 +576,12 @@ unsigned int NullModemClass::Response_Time(void)
  * HISTORY:                                                                *
  *   05/01/1995 BRR : Created.                                             *
  *=========================================================================*/
-void NullModemClass::Reset_Response_Time(bool zero)
-{
-	if (Connection)
-		Connection->Queue->Reset_Response_Time(true);
+// level-2 1.001: vtpick2: removed NullModemClass::Reset_Response_Time - unclaimed twin of claim 0x1c8f90 (ra2 NullMgr.CPP)
 
-}	/* end of Reset_Response_Time */
+
+
+
+
 
 
 /***************************************************************************

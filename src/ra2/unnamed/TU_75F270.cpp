@@ -60,108 +60,108 @@ done:
 
 static RectangleStruct ZeroRect(0, 0, 0, 0);   // 0xb10408 (initializer 0x35f270, already matched)
 
-bool XSurface::Draw_Line(Point2D & start, Point2D & end, unsigned color)
+bool XSurface::Draw_Line(Point2D const & start, Point2D const & end, int color)
 {
     return XSurface::Draw_Line(Get_Rect(), start, end, color);
 }
 
-bool XSurface::Draw_Line(RectangleStruct & cliprect, Point2D & start, Point2D & end, unsigned color)
-{
-    RectangleStruct rect = Intersect(cliprect, Get_Rect());
-    Point2D pt1(start.X + rect.X, start.Y + rect.Y);
-    Point2D pt2(end.X + rect.X, end.Y + rect.Y);
+// level-2 1.001: vtpick2: removed XSurface::Draw_Line(cliprect, start, end, color) - unclaimed twin of claim 0x35f2c0 (m85 xsurface.cpp)
 
-    if (Clip_Line(pt1, pt2, rect)) {
-        if (pt1.X > pt2.X) {
-            Point2D temp = pt1;
-            pt1 = pt2;
-            pt2 = temp;
-        }
 
-        int bpp = Get_Bytes_Per_Pixel();
-        void * ptr = Lock(pt1);
-        if (ptr != NULL) {
-            if (pt1.Y == pt2.Y) {
-                if (bpp == 1) {
-                    memset(ptr, color, pt2.X - pt1.X + 1);
-                    Unlock();
-                    return true;
-                }
-                unsigned short * wptr = (unsigned short *)ptr;
-                for (int x = 0; x <= pt2.X - pt1.X; x++) {
-                    *wptr++ = color;
-                }
-                Unlock();
-                return true;
-            }
 
-            if (pt1.X == pt2.X) {
-                int pitch;
-                if (pt1.Y > pt2.Y) {
-                    pitch = -Get_Pitch();
-                } else {
-                    pitch = Get_Pitch();
-                }
-                int length = abs(pt2.Y - pt1.Y);
-                for (int y = 0; y <= length; y++) {
-                    if (bpp == 1) {
-                        *(unsigned char *)ptr = color;
-                    } else {
-                        *(unsigned short *)ptr = color;
-                    }
-                    ptr = (char *)ptr + pitch;
-                }
-                Unlock();
-                return true;
-            }
 
-            int dy = pt2.Y - pt1.Y;
-            int dx = pt2.X - pt1.X;
-            int pitch = Get_Pitch();
-            if (dy < 0) {
-                pitch = -pitch;
-            }
-            int ady = abs(dy);
-            int dx2 = dx * 2;
-            int ady2 = ady * 2;
 
-            if (dx > ady) {
-                int error = ady2 - dx;
-                for (int x = 0; x < dx; x++) {
-                    if (bpp == 1) {
-                        ((unsigned char *)ptr)[x] = color;
-                    } else {
-                        ((unsigned short *)ptr)[x] = color;
-                    }
-                    if (error > 0) {
-                        ptr = (char *)ptr + pitch;
-                        error -= dx2;
-                    }
-                    error += ady2;
-                }
-            } else {
-                int error = dx2 - ady;
-                int x = 0;
-                for (int count = ady; count > 0; count--) {
-                    if (bpp == 1) {
-                        ((unsigned char *)ptr)[x] = color;
-                    } else {
-                        ((unsigned short *)ptr)[x] = color;
-                    }
-                    if (error > 0) {
-                        x++;
-                        error -= ady2;
-                    }
-                    error += dx2;
-                    ptr = (char *)ptr + pitch;
-                }
-            }
-            Unlock();
-            return true;
-        }
-    }
-    return false;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 int XSurface::Draw_Dashed_Line(Point2D & start, Point2D & end, unsigned color, bool * pattern, int offset)
 {
@@ -391,12 +391,12 @@ bool XSurface::Plot_Line(RectangleStruct & cliprect, Point2D & start, Point2D & 
     return true;
 }
 
-bool XSurface::Draw_Rect(RectangleStruct & rect, unsigned color)
+bool XSurface::Draw_Rect(RectangleStruct const & rect, int color)
 {
     return XSurface::Draw_Rect(Get_Rect(), rect, color);
 }
 
-bool XSurface::Draw_Rect(RectangleStruct & cliprect, RectangleStruct & rect, unsigned color)
+bool XSurface::Draw_Rect(RectangleStruct const & cliprect, RectangleStruct const & rect, int color)
 {
     Point2D topleft(rect.X, rect.Y);
     Point2D topright(rect.X + rect.Width - 1, rect.Y);
@@ -476,91 +476,91 @@ bool XSurface::Put_Pixel_Clip(Point2D & point, unsigned color, RectangleStruct &
     return false;
 }
 
-bool XSurface::Fill_Rect(RectangleStruct & area, unsigned color)
+bool XSurface::Fill_Rect(RectangleStruct const & area, int color)
 {
     return XSurface::Fill_Rect(area, Get_Rect(), color);
 }
 
-bool XSurface::Fill_Rect(RectangleStruct & cliprect, RectangleStruct & area, unsigned color)
-{
-    if (area.Width <= 0 || area.Height <= 0) {
-        return false;
-    }
+// level-2 1.001: vtpick2: removed XSurface::Fill_Rect(cliprect, area, color) - unclaimed twin of claim 0x35fd00 (m85 xsurface.cpp)
 
-    RectangleStruct crect = Intersect(cliprect, Get_Rect());
-    TPoint2D<int> origin(cliprect.X + area.X, cliprect.Y + area.Y);
-    RectangleStruct arect = RectangleStruct(origin, area.Width, area.Height);
-    RectangleStruct rect = Intersect(crect, arect);
-    if (rect.Width <= 0 || rect.Height <= 0) {
-        return false;
-    }
 
-    int width = rect.Width;
-    int height = rect.Height;
-    int pitch = Get_Pitch();
-    void * ptr = Lock(rect.Top_Left());
-    if (ptr == NULL) {
-        return false;
-    }
 
-    if (Get_Bytes_Per_Pixel() == 1) {
-        for (int y = 0; y < rect.Height; y++) {
-            memset(ptr, color, rect.Width);
-            ptr = (char *)ptr + pitch;
-        }
-    } else switch ((int)ptr & 3) {
-        case 0:
-        {
-            int dwords = width >> 1;
-            int odd = width & 1;
-            unsigned long pattern = (color << 16) | color;
-            for (int y = height; y > 0; y--) {
-                unsigned short * end = (unsigned short *)Fill_Dwords(ptr, pattern, dwords);
-                if (odd) {
-                    *end = color;
-                }
-                ptr = (char *)ptr + pitch;
-            }
-            break;
-        }
 
-        case 2:
-            if (width <= 1) {
-                if (width == 1) {
-                    for (int y = height; y > 0; y--) {
-                        *(unsigned short *)ptr = color;
-                        ptr = (char *)ptr + pitch;
-                    }
-                }
-            } else {
-                width--;
-                int dwords = width >> 1;
-                int odd = width & 1;
-                unsigned long pattern = (color << 16) | color;
-                for (int y = height; y > 0; y--) {
-                    *(unsigned short *)ptr = color;
-                    unsigned short * end = (unsigned short *)Fill_Dwords((unsigned short *)ptr + 1, pattern, dwords);
-                    if (odd) {
-                        *end = color;
-                    }
-                    ptr = (char *)ptr + pitch;
-                }
-            }
-            break;
 
-        default:
-            for (int y = height; y > 0; y--) {
-                unsigned short * wptr = (unsigned short *)ptr;
-                for (int i = 0; i < width; i++) {
-                    *wptr++ = color;
-                }
-                ptr = (char *)ptr + pitch;
-            }
-            break;
-    }
-    Unlock();
-    return true;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool XSurface::Fill_Rect_Trans(RectangleStruct &, unsigned, unsigned)
 {

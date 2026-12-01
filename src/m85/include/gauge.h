@@ -79,7 +79,7 @@ class GaugeClass : public ControlClass
 		*/
 		int ClickDiff;
 
-	protected:
+	public: // level-2 1.001: vtpick2: public, as the claimed GAUGE.CPP Draw_Thumb 0x4d0120 / Action 0x4cffc0 / Pixel_To_Value 0x4cfd60 / Value_To_Pixel 0x4cfde0
 		virtual void Draw_Thumb(void);
 		virtual int  Action(unsigned flags, KeyNumType &key) override;
 		virtual int  Pixel_To_Value(int pixel);

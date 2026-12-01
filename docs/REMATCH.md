@@ -566,4 +566,33 @@ stayed exact and whole-object SAME.
   CD request. The names follow the m85 / TibSun source. The callers push the official byte and the check-CD flag.
 - ra2 WOLPersonaInformation.cpp: the former `namespace WOL {` / `}` lines are comment lines, so that `__LINE__` (line 665)
   stays unchanged.
+# vtpick2 REMATCH additions (2026-12-01)
+
+No STEERING, COUNT ANCHOR, KIND-3 or ORIGINAL BUG line was added. Entries for the rework list:
+
+- **ra2 SURFACE.H / TU_75F270.cpp (XSurface):** Draw_Line / Draw_Rect / Fill_Rect now use the m85 decorations (`const &`, `int color`)
+  as the vtable owner does; 4 claim renames, same bytes. The 1.001 parameter types are not proven by the binary either way (int vs
+  unsigned color and const vs non-const references emit the same code here). Rework: one Surface declaration for both trees.
+- **ra2 NullMgr.CPP / ModemGst.cpp / ModemHst.cpp:** ConnManClass / NullModemClass Response_Time `unsigned int`, Reset_Response_Time(bool),
+  Set_Timing(unsigned int x3, bool), Set_External_Timing (was Set_Default_Timing); from m85 connmgr.h, proven by the claimed
+  IPXManagerClass overrides. Rework: drop the ra2 stub copies of ConnManClass in favour of connmgr.h.
+- **ra2 WDTGameOptions.cpp:** FlagGameOption::Create takes `unsigned int mask` (like MapSizeGameOption::Create) and GameOption::Is_Fixed is
+  now Is_User_Modifiable (m85 wdtnet.h name; the claimed caller wdtconflict.cpp decides). The ctor stays `int mask` (claim 0x31d750).
+- **m85 gadget.h / control.h / gauge.h:** access labels moved so the claimed public virtuals are public; decoration only. A labelled
+  `public:` comment line replaces a blank line, line counts kept.
+- **Removed twin bodies (labelled `// level-2 1.001: vtpick2: removed ...`, line count kept):** m85 xsurface.cpp x4, ra2 TU_75F270.cpp x2,
+  m85 gadget.cpp x3, m85 nullmgr.cpp x3. The TU_75F270.cpp header comment still lists Draw_Line(cliprect) / Fill_Rect(cliprect) as open
+  ra2 attempts; those attempts are now removed in favour of the matching m85 claims.
+- **Link exclusions:** m85 control.cpp, gauge.cpp, wdtgameoptions.cpp (claimless 1.006 copies, reasons in link_exclude.json).
+# coop2 REMATCH additions (2026-12-01)
+
+None. coop2 added no STEERING, COUNT ANCHOR, KIND-3 or ORIGINAL BUG line.
+
+All edits are byte-neutral:
+- one struct tag renamed to its RTTI name;
+- a header that declares the claimed classes;
+- call-name ports;
+- twin and dead-code removals marked `// level-2 1.001: coop2: ...` (line count kept).
+
+All 167 claims of the 5 gated TUs stay exact.
 

@@ -75,10 +75,10 @@
  * HISTORY:                                                                                    *
  *   02/07/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XSurface::Draw_Line(Point2D const & startpoint, Point2D const & endpoint, int color)
-{
-	return(XSurface::Draw_Line(Get_Rect(), startpoint, endpoint, color));
-}
+// level-2 1.001: vtpick2: removed XSurface::Draw_Line(start, end, color) - unclaimed twin of claim 0x35f290 (ra2 TU_75F270.cpp)
+
+
+
 
 
 /***********************************************************************************************
@@ -613,10 +613,10 @@ bool XSurface::Plot_Line(Rect const & xcliprect, Point2D & startpoint, Point2D &
  * HISTORY:                                                                                    *
  *   02/07/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XSurface::Draw_Rect(Rect const & crect, int color)
-{
-	return(XSurface::Draw_Rect(Get_Rect(), crect, color));
-}
+// level-2 1.001: vtpick2: removed XSurface::Draw_Rect(rect, color) - unclaimed twin of claim 0x35fa40 (ra2 TU_75F270.cpp)
+
+
+
 
 
 /***********************************************************************************************
@@ -639,19 +639,19 @@ bool XSurface::Draw_Rect(Rect const & crect, int color)
  * HISTORY:                                                                                    *
  *   05/27/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XSurface::Draw_Rect(Rect const & cliprect, Rect const & crect, int color)
-{
-	Point2D ul(crect.X, crect.Y);
-	Point2D ur(crect.X+crect.Width-1, crect.Y);
-	Point2D ll(crect.X, crect.Y+crect.Height-1);
-	Point2D lr(crect.X+crect.Width-1, crect.Y+crect.Height-1);
+// level-2 1.001: vtpick2: removed XSurface::Draw_Rect(cliprect, rect, color) - unclaimed twin of claim 0x35fa70 (ra2 TU_75F270.cpp)
 
-	Draw_Line(cliprect, ul, ur, color);
-	Draw_Line(cliprect, ul, ll, color);
-	Draw_Line(cliprect, ur, lr, color);
-	Draw_Line(cliprect, ll, lr, color);
-	return(true);
-}
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -785,10 +785,10 @@ bool XSurface::Put_Pixel_Clip(Point2D const & point, int color, Rect const & rec
  * HISTORY:                                                                                    *
  *   02/07/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool XSurface::Fill_Rect(Rect const & fillrect, int color)
-{
-	return(XSurface::Fill_Rect(fillrect, Get_Rect(), color));
-}
+// level-2 1.001: vtpick2: removed XSurface::Fill_Rect(rect, color) - unclaimed twin of claim 0x35fcd0 (ra2 TU_75F270.cpp)
+
+
+
 
 
 /// inline asm functions don't have a return statement

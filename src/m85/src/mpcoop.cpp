@@ -90,7 +90,7 @@ const int IDC_CAMPAIGN_DESCRIPTION = 0x72F; // RA2: the lobby's control that sho
 MPCooperative::MPCooperative(WideWstring const & title, WideWstring const & tooltip, Wstring const & inifile, Wstring const & mapfilter, bool aiallowed, int modeindex) : // RA2: 0x005A2960
 	MultiplayerGameMode(title, tooltip, inifile, mapfilter, false, modeindex) // RA2: the computer players are never allowed
 {
-	Campaigns = new CoopCampListClass; // RA2: 0x00490510
+	Campaigns = new CoopCampaignListClass; // RA2: 0x00490510
 	Campaign = NULL; // RA2: as above
 	Field48 = 0; // RA2: as above
 	CampaignIndex = 0; // RA2: as above
@@ -114,7 +114,7 @@ MPCooperative::MPCooperative(WideWstring const & title, WideWstring const & tool
 	Campaigns->Get_Count(&count); // RA2: as above
 	for (int i = 0; i < count; i++) { // RA2: as above
 		CoopCampaignClass * state = new CoopCampaignClass; // RA2: as above
-		state->Load_Campaign(i); // RA2: as above
+		state->Start(i); // RA2: as above
 		states->Add(state); // RA2: as above
 	}
 }
@@ -186,8 +186,8 @@ int MPCooperative::Find_Campaign_Index(void) // RA2: 0x005A2E50
 	}
 	int found = -1; // RA2: as above
 	for (int i = 0; i < Campaigns->Count; i++) { // RA2: as above
-		CoopCampEntry * record; // RA2: as above
-		Campaigns->Get_Record(i, &record); // RA2: as above
+		CoopCampaignType * record; // RA2: as above
+		Campaigns->Get_Campaign(i, &record); // RA2: as above
 		for (int map = 0; map < 3; map++) { // RA2: as above
 			if (Session.Options.ScenarioIndex != 0) { // RA2: as above
 				if (strnicmp(Session.Scenarios[Session.Options.ScenarioIndex]->Get_Filename(), &record->Maps[map * _MAX_PATH], strlen(&record->Maps[map * _MAX_PATH])) == 0) { // RA2: as above
@@ -341,9 +341,9 @@ bool MPCooperative::AssignTeamsAtStart(void) // RA2: 0x005A3320
 	int selected = Get_Selected_Scenario_Row(); // RA2: as above
 	if (selected >= count) { // RA2: as above
 		if (Session.Players.Count() == 2) { // RA2: as above
-			Campaign->Set_Names(Session.Players[0]->Name, Session.Players[1]->Name); // RA2: as above
+			Campaign->Set_Players(Session.Players[0]->Name, Session.Players[1]->Name); // RA2: as above
 		}
-		if (!Campaign->Load_Saved_Campaign()) { // RA2: as above
+		if (!Campaign->Load()) { // RA2: as above
 			return(false); // RA2: as above
 		}
 		SavedCampaignChosen = true; // RA2: as above
@@ -351,14 +351,14 @@ bool MPCooperative::AssignTeamsAtStart(void) // RA2: 0x005A3320
 		delete Campaign; // RA2: as above
 		Campaign = CampaignStates[selected]; // RA2: as above
 		CampaignStates[selected] = new CoopCampaignClass; // RA2: as above
-		CampaignStates[selected]->Load_Campaign(selected); // RA2: as above
+		CampaignStates[selected]->Start(selected); // RA2: as above
 		LoadedRecord = selected; // RA2: as above
 		if (Session.Players.Count() == 2) { // RA2: as above
-			Campaign->Set_Names(Session.Players[0]->Name, Session.Players[1]->Name); // RA2: as above
+			Campaign->Set_Players(Session.Players[0]->Name, Session.Players[1]->Name); // RA2: as above
 		}
 	}
-	CoopCampEntry * record; // RA2: as above
-	Campaigns->Get_Record(CampaignIndex, &record); // RA2: as above
+	CoopCampaignType * record; // RA2: as above
+	Campaigns->Get_Campaign(CampaignIndex, &record); // RA2: as above
 	if (record == NULL) { // RA2: as above
 		return(false); // RA2: as above
 	}
@@ -372,7 +372,7 @@ bool MPCooperative::AssignTeamsAtStart(void) // RA2: 0x005A3320
 			if (players > 1) { // RA2: as above
 				Session.Players[i]->Set_Country(-2); // RA2: as above
 			} else { // RA2: as above
-				int house = Find_Country_Index(record->Players[0]); // RA2: as above
+				int house = Coop_House_From_Name(record->Players[0]); // RA2: as above
 				Session.Players[i]->Set_Country(house); // RA2: as above
 			}
 		}
@@ -447,8 +447,8 @@ void MPCooperative::Fill_House_Combo(HWND dialog, int id) // RA2: 0x005A3650
 		HWND combo = GetDlgItem(dialog, id); // RA2: as above
 		ShowWindow(combo, SW_HIDE); // RA2: as above
 		SendMessageA(combo, CB_RESETCONTENT, 0, 0); // RA2: as above
-		CoopCampEntry * record; // RA2: as above
-		Campaigns->Get_Record(CampaignIndex, &record); // RA2: as above
+		CoopCampaignType * record; // RA2: as above
+		Campaigns->Get_Campaign(CampaignIndex, &record); // RA2: as above
 		if (record != NULL) { // RA2: as above
 			int players = record->Players.Count(); // RA2: as above
 			if (players != 0) { // RA2: as above
@@ -458,7 +458,7 @@ void MPCooperative::Fill_House_Combo(HWND dialog, int id) // RA2: 0x005A3650
 					SendMessageA(combo, CB_SETITEMDATA, index, -2); // RA2: as above
 				}
 				for (int i = 0; i < players; i++) { // RA2: as above
-					int house = Find_Country_Index(record->Players[i]); // RA2: as above
+					int house = Coop_House_From_Name(record->Players[i]); // RA2: as above
 					if (house >= 0 && house < count) { // RA2: as above
 						wchar_t const * name = HouseTypes[house]->UIName; // RA2: as above
 						LRESULT index = SendMessageA(combo, CB_ADDITEM, 0, (LPARAM)name); // RA2: as above
@@ -993,25 +993,25 @@ void MPCooperative::DrawTeamDropdown(HWND list, DynamicVectorClass<MultiMission 
 			Campaign = new CoopCampaignClass(Session.Players[0]->Name, Session.Players[1]->Name); // RA2: as above
 		}
 	} else if (Session.Players.Count() != 2) { // RA2: as above
-		Campaign->Set_Names(L"", L""); // RA2: as above
+		Campaign->Set_Players(L"", L""); // RA2: as above
 	}
 	if (CampaignStates.Count() == 0) { // RA2: as above
 		int records; // RA2: as above
 		Campaigns->Get_Count(&records); // RA2: as above
 		for (int r = 0; r < records; r++) { // RA2: as above
 			CoopCampaignClass * state = new CoopCampaignClass; // RA2: as above
-			state->Load_Campaign(r); // RA2: as above
+			state->Start(r); // RA2: as above
 			CampaignStates.Add(state); // RA2: as above
 		}
 	}
 	DynamicVectorClass<wchar_t *> names; // RA2: as above
-	Campaigns->Copy_Names(names); // RA2: as above
+	Campaigns->Get_Names(names); // RA2: as above
 	int count = names.Length(); // RA2: as above
 	int i; // RA2: as above
 	for (i = 0; i < count; i++) { // RA2: as above
 		if (names[i] != NULL) { // RA2: as above
 			char * mapname; // RA2: as above
-			CampaignStates[i]->Get_Map_Name(&mapname, -1); // RA2: as above
+			CampaignStates[i]->Get_Map(&mapname, -1); // RA2: as above
 			int map_count = maps->Count(); // RA2: as above
 			char name[260]; // RA2: as above
 			MultiMission const * found = NULL; // RA2: as above
@@ -1036,9 +1036,9 @@ void MPCooperative::DrawTeamDropdown(HWND list, DynamicVectorClass<MultiMission 
 			delete names[i]; // RA2: as above
 		}
 	}
-	if (Campaign != NULL && Campaign->Has_Saved_Campaign() && !SaveListed) { // RA2: as above
+	if (Campaign != NULL && Campaign->Is_Saved() && !SaveListed) { // RA2: as above
 		char name[260]; // RA2: as above
-		Campaign->Saved_Map_Is_Undefined(name); // RA2: as above
+		Campaign->Is_Finished(name); // RA2: as above
 		strcat(name, ".MAP"); // RA2: as above
 		int map_count = maps->Count(); // RA2: as above
 		MultiMission const * found = NULL; // RA2: as above
@@ -1070,9 +1070,9 @@ bool MPCooperative::Recreate_Campaign(void) // RA2: 0x005A4F20
 	}
 	Campaign = NULL; // RA2: as above
 	Campaign = new CoopCampaignClass; // RA2: as above
-	Campaign->Load_Campaign(0); // RA2: as above
+	Campaign->Start(0); // RA2: as above
 	if (Session.Players.Count() == 2) { // RA2: as above
-		Campaign->Set_Names(Session.Players[0]->Name, Session.Players[1]->Name); // RA2: as above
+		Campaign->Set_Players(Session.Players[0]->Name, Session.Players[1]->Name); // RA2: as above
 	}
 	return((Campaign != NULL) ? true : false); // RA2: as above
 }
@@ -1227,13 +1227,13 @@ bool MPCooperative::vt_entry_90(void) // RA2: 0x005A5350
 	}
 	DynamicVectorClass<MPlayerScoreType *> scores; // RA2: as above
 	int time; // RA2: as above
-	Campaign->Get_Player_Scores(scores, &time); // RA2: as above
-	CoopCampEntry * record = NULL; // RA2: as above
+	Campaign->Get_Scores(scores, &time); // RA2: as above
+	CoopCampaignType * record = NULL; // RA2: as above
 	int type; // RA2: as above
 	if (!Campaign->Get_Campaign_Type(&type)) { // RA2: as above
 		type = -1; // RA2: as above
 	} else { // RA2: as above
-		Campaigns->Get_Record(type, &record); // RA2: as above
+		Campaigns->Get_Campaign(type, &record); // RA2: as above
 	}
 	int difficulty = -1; // RA2: as above
 	if (type == 0 || type == 1) { // RA2: as above
@@ -1280,13 +1280,13 @@ void MPCooperative::vt_entry_8C(bool show) // RA2: 0x005A5570
 			if (score != NULL) { // RA2: as above
 				DynamicVectorClass<MPlayerScoreType *> scores; // RA2: as above
 				int time; // RA2: as above
-				Campaign->Get_Player_Scores(scores, &time); // RA2: as above
-				CoopCampEntry * record = NULL; // RA2: as above
+				Campaign->Get_Scores(scores, &time); // RA2: as above
+				CoopCampaignType * record = NULL; // RA2: as above
 				int type; // RA2: as above
 				if (!Campaign->Get_Campaign_Type(&type)) { // RA2: as above
 					type = -1; // RA2: as above
 				} else { // RA2: as above
-					Campaigns->Get_Record(type, &record); // RA2: as above
+					Campaigns->Get_Campaign(type, &record); // RA2: as above
 				}
 				int difficulty = -1; // RA2: as above
 				if (type == 0 || type == 1) { // RA2: as above
@@ -1318,7 +1318,7 @@ void MPCooperative::vt_entry_94(void) // RA2: 0x005A5720
 	NetNumType net; // RA2: as above
 	NetNodeType node; // RA2: as above
 	char * map; // RA2: as above
-	Campaign->Get_Map_Name(&map, -1); // RA2: as above
+	Campaign->Get_Map(&map, -1); // RA2: as above
 	char name[260]; // RA2: as above
 	sprintf(name, "%s.MAP", map); // RA2: as above
 	strcpy(Scen->NextScenarioName, name); // RA2: as above
@@ -1361,15 +1361,15 @@ void MPCooperative::vt_entry_94(void) // RA2: 0x005A5720
 	if (computers > 0) { // RA2: as above
 		Session.Options.AIPlayers = computers; // RA2: as above
 		int used = 0; // RA2: as above
-		CoopCampEntry * record; // RA2: as above
-		Campaigns->Get_Record(CampaignIndex, &record); // RA2: as above
+		CoopCampaignType * record; // RA2: as above
+		Campaigns->Get_Campaign(CampaignIndex, &record); // RA2: as above
 		int current; // RA2: as above
 		Campaign->Get_Current_Map(&current); // RA2: as above
 		for (int slot = 2; slot < 8; slot++) { // RA2: as above
 			if (used < computers) { // RA2: as above
-				if (strcmp(record->AIName, "Normal") == 0) { // RA2: as above
+				if (strcmp(record->AI, "Normal") == 0) { // RA2: as above
 					Session.Options.AISlots.Difficulties[slot] = 1; // RA2: as above
-				} else if (strcmp(record->AIName, "Hard") == 0) { // RA2: as above
+				} else if (strcmp(record->AI, "Hard") == 0) { // RA2: as above
 					Session.Options.AISlots.Difficulties[slot] = 0; // RA2: as above
 				} else { // RA2: as above
 					Session.Options.AISlots.Difficulties[slot] = 2; // RA2: as above

@@ -363,8 +363,8 @@ public:
     int Get_Message(void * buf, int * buflen);  // 0x5c8cc0
     virtual int Service();                              // 0x5c8cf0 (virtual: claim in NullMgr.CPP)
     int Num_Send();                             // 0x5c8f30 (name provisional)
-    virtual unsigned long Response_Time();      // 0x5c8f70 (virtual: m85 nullmgr.h)
-    virtual void Reset_Response_Time(int flag); // 0x5c8f90 (virtual: m85 nullmgr.h)
+    virtual unsigned int Response_Time();       // 0x5c8f70 (virtual: m85 nullmgr.h)
+    virtual void Reset_Response_Time(bool zero); // 0x5c8f90 (virtual: m85 nullmgr.h)
 };
 extern NullModemClass NullModem;                // 0xa28668
 
@@ -824,7 +824,7 @@ void ModemGuestDialogClass::Init_Dialog()
         Display_Message(buffer, -1, NullWString);
     }
     ModemRXString[0] = 0;
-    NullModem.Reset_Response_Time(1);
+    NullModem.Reset_Response_Time(true);
     Session.Flag2374 = true;
     Clear_Vector(&Session.Players);
     Session.ScenarioName[0] = 0;

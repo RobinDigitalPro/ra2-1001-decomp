@@ -170,31 +170,31 @@ const char *GadgetClass::CurrentColorScheme = DEFAULT_GADGET_SCHEME;
  *                                                                         *
  * HISTORY:    01/03/1995 MML : Created.                                   *
  *=========================================================================*/
-int GadgetClass::Clicked_On(KeyNumType & key, unsigned flags, int mousex, int mousey)
-{
-	/*
-	**	Set flags to match only those events that occur AND are being looked for. If
-	**	the result is NULL, then we know that this button should be ignored.
-	*/
-	flags &= Flags;
+// level-2 1.001: vtpick2: removed GadgetClass::Clicked_On - unclaimed twin of claim 0x4cecc0 (ra2 GADGET.CPP)
 
-	/*
-	**	If keyboard input should be processed by this "gadget" and keyboard input is
-	**	detected, then always call the action function. It is up to the action function
-	**	in this case to either ignore the keyboard input or not.
-	**
-	**	For mouse actions, check to see if the mouse is in the region of the button
-	**	before calling the associated action function. This is the typical action for
-	**	buttons.
-	*/
-	if (this == StuckOn ||
-		(flags & KEYBOARD) ||
-		(flags && (unsigned)(mousex - X) < (unsigned)Width  && (unsigned)(mousey - Y) < (unsigned)Height)) {
 
-		return(Action(flags, key));
-	}
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -336,20 +336,20 @@ bool GadgetClass::Is_Enabled(void) const // RA2: true unless disabled
  * HISTORY:                                                                                    *
  *   01/15/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-int GadgetClass::Action(unsigned flags, KeyNumType &)
-{
-	/*
-	**	If any of the event flags are active, then this indicates that something probably
-	**	has changed the gadget. Flag the gadget to be redrawn. Also, make sure that
-	**	any sticky flags are cleared up.
-	*/
-	if (flags) {
-		IsToRepaint = true;
-		Sticky_Process(flags);
-		return(true);
-	}
-	return(false);
-}
+// level-2 1.001: vtpick2: removed GadgetClass::Action - unclaimed twin of claim 0x4cee00 (ra2 GADGET.CPP)
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -465,15 +465,15 @@ int GadgetClass::Action(unsigned flags, KeyNumType &)
  * HISTORY:                                                                                    *
  *   01/16/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-void GadgetClass::Sticky_Process(unsigned flags)
-{
-	if (IsSticky && (flags & (LEFTPRESS|RIGHTPRESS))) {
-		StuckOn = this;
-	}
-	if (StuckOn == this && (flags & (LEFTRELEASE|RIGHTRELEASE))) {
-		StuckOn = 0;
-	}
-}
+// level-2 1.001: vtpick2: removed GadgetClass::Sticky_Process - unclaimed twin of claim 0x4cf190 (ra2 GADGET.CPP)
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
