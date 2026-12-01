@@ -705,7 +705,7 @@ void _DrawMessage(int color, wchar_t const * text, HWND list);   // 0x5bd930, sr
 void Add_Chat_Line(HWND list, wchar_t const * text, int length, int color);
 void Lobby_Chat_Printf(int color, wchar_t const * format, ...);   // 0x5bd810, src/m85/src/netshare.cpp (was the twin Lobby_Add_Message, twins5)
 void Send_Public_Game_Options(char const * options);
-int Scenario_Max_Players(int scenario);
+int Scenario_Max_Players(int scenario); int RandomMapWaypointCount(int scenario);   // 0x1c0690, src/m85/src/netshare.cpp (twins6: Max_Players calls the claim)
 
 // 0x5bd730
 unsigned long Compute_CRC(Wstring & string)
@@ -1208,7 +1208,7 @@ inline int Max_Players(int scenario)
     if (scenario == -1) {
         return 8;
     }
-    int max = Scenario_Max_Players(scenario);
+    int max = RandomMapWaypointCount(scenario);
     if (Session.GameMode != NULL) {
         int mode_max = Session.GameMode->Max_Players();
         if (mode_max != -1 && mode_max < max) {
@@ -1477,17 +1477,17 @@ static inline unsigned long Calculate_CRC(void const * buffer, int length)
 // Not expanded inline in Select_Random_Map in the original.
 // level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 // 0x5c22e0
-char * Random_Map_Digest()
-{
-    char filename[0x100];
-    memcpy(filename, RandomMapGen.SeedData.Params.FileName, sizeof(filename));
-    memset(RandomMapGen.SeedData.Params.FileName, 0, sizeof(RandomMapGen.SeedData.Params.FileName));
-    unsigned long crc = Calculate_CRC(&RandomMapGen.SeedData.Params, sizeof(RandomMapGen.SeedData.Params));
-    char * digest = new char[12];
-    sprintf(digest, "%08X", crc);
-    memcpy(RandomMapGen.SeedData.Params.FileName, filename, sizeof(filename));
-    return digest;
-}
+char * CalcRandomMapDigest();   // level-2 1.001: 0x1c22e0, defined and claimed in src/m85/src/netshare.cpp; Random_Map_Digest was its twin (twins6)
+
+
+
+
+
+
+
+
+
+
 // level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
 
 // level-2 1.001: REMOVED Is_Game_Name - twin of the claim ?Is_Host_Name@@YI_NPBG@Z at 0x1c2520 (src/m85/src/netshare.cpp); no caller
@@ -1807,13 +1807,13 @@ NodeNameType * Slot_Tag_Node(WideWstring const & tag)
 }
 
 // 0x5c5ba0
-int Is_Slot_Tag(Wstring const & name)
+bool Is_Slot_Tag(Wstring const & name)   // level-2 1.001: bool, as the claimed m85 Net_Join_Dialog tests al (twins6)
 {
-    if (name == SlotTags[0] || name == SlotTags[1] || name == SlotTags[2]
-        || name == SlotTags[3] || name == SlotTags[4] || name == SlotTags[5]) {
-        return 1;
-    }
-    return 0;
+    return name == SlotTags[0] || name == SlotTags[1] || name == SlotTags[2]
+        || name == SlotTags[3] || name == SlotTags[4] || name == SlotTags[5];
+
+
+
 }
 
 // 0x5c2e70
@@ -2474,7 +2474,7 @@ int Select_Random_Map()
             return index;
         }
     }
-    char * (* make_digest)() = Random_Map_Digest; char * digest = make_digest(); // level-2 1.001: STEERING function-pointer local: the executable calls Random_Map_Digest (0x5c22e0) out of line here (replaces a pragma auto_inline pair)
+    char * digest = CalcRandomMapDigest(); // level-2 1.001: 0x1c22e0 out of line (defined in src/m85/src/netshare.cpp; the STEERING pointer local is no longer needed, twins6)
     MultiMission * mission = new MultiMission("RandMap.Sed", RandomMapGen.SeedData.Params.FileName, digest, true);
     Session.Scenarios.Add(mission);
     delete digest;

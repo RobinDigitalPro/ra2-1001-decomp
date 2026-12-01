@@ -53,11 +53,11 @@ namespace OwnerDraw { void Set_Custom_Message_Box_Text(HWND dialog, wchar_t cons
 int ComboBox_Find_Item_Data(HWND combo, unsigned start, long data);    // 0x72b9d0
 
 // Multiplayer dialog helpers of other files (names provisional).
-int Scenario_Max_Players(int index);    // 0x5c0690
+int RandomMapWaypointCount(int index);    // 0x5c0690, src/m85/src/netshare.cpp (was the twin Scenario_Max_Players, twins6)
 int Scenario_Dialog(HWND parent);     // 0x5c09f0, 2 = cancelled (provisional)
-bool Set_Scenario(int index);           // 0x5c1bd0
+bool Set_Scenario_Info_From_Index(int index);           // 0x5c1bd0, src/m85/src/netshare.cpp (was the twin Set_Scenario, twins6)
 void Update_Network_Dialog_Preview(HWND dialog);       // 0x5c15d0
-char * Random_Map_Digest();             // 0x5c22e0, allocated with new
+char * CalcRandomMapDigest();             // 0x5c22e0, allocated with new; src/m85/src/netshare.cpp (was the twin Random_Map_Digest, twins6)
 void _DrawMessage(int color, wchar_t const * text, HWND list);     // 0x5bd930, src/m85/src/netshare.cpp (was Add_Chat_Text, twins5)
 typedef bool (*DialogCallbackType)();
 int Do_Random_Map_Dialog(DialogCallbackType callback);     // 0x574280, 1 = accepted
@@ -1057,7 +1057,7 @@ void ModemHostDialogClass::Init_Dialog()
     }
 
     Clear_Vector(&Session.Players);
-    Set_Scenario(0);
+    Set_Scenario_Info_From_Index(0);
     Session.ScenarioIdx = 0;
     HWND name = GetDlgItem(Dialog, IDC_SCENARIO_NAME);
     SendMessageA(name, WM_SET_TEXT_WIDE, 0, (LPARAM)Session.ScenarioName);
@@ -1092,7 +1092,7 @@ bool ModemHostDialogClass::Read_Dialog()
 
     DebugString("ModemHost.ReadDialog(enter)\n");
 
-    int maxplayers = Scenario_Max_Players(Session.ScenarioIdx);
+    int maxplayers = RandomMapWaypointCount(Session.ScenarioIdx);
     int players = 2;
     HWND item = GetDlgItem(Dialog, IDC_AI_PLAYERS);
     if (item) {
@@ -1472,7 +1472,7 @@ void ModemHostDialogClass::Select_Multi_Map()
 
     if (Scenario_Dialog(MainWindow) == 2) {
         Session.ScenarioIdx = oldindex;
-        Set_Scenario(oldindex);
+        Set_Scenario_Info_From_Index(oldindex);
         Update_Network_Dialog_Preview(Dialog);
         ShowWindow(Dialog, SW_SHOW);
         if (!stricmp(Session.Scenarios[Session.ScenarioIdx]->FileName, "RandMap.Sed")) {
@@ -1489,7 +1489,7 @@ void ModemHostDialogClass::Select_Multi_Map()
         InvalidateRect(Dialog, NULL, FALSE);
     } else {
         ShowWindow(Dialog, SW_SHOW);
-        if (Set_Scenario(Session.ScenarioIdx) == true) {
+        if (Set_Scenario_Info_From_Index(Session.ScenarioIdx) == true) {
             HWND item = GetDlgItem(Dialog, IDC_SCENARIO_NAME);
             SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)Session.ScenarioName);
             if (!stricmp(Session.Scenarios[Session.ScenarioIdx]->FileName, "RandMap.Sed")) {
@@ -1538,7 +1538,7 @@ void ModemHostDialogClass::Select_Random_Map()
             }
         }
 
-        char * digest = Random_Map_Digest();
+        char * digest = CalcRandomMapDigest();
         if (!found) {
             Session.Scenarios.Add(new MultiMission("RandMap.Sed", RandomMapName, digest, true));
         } else {
@@ -1547,7 +1547,7 @@ void ModemHostDialogClass::Select_Random_Map()
         }
         delete digest;
 
-        if (Set_Scenario(index) == true) {
+        if (Set_Scenario_Info_From_Index(index) == true) {
             Session.ScenarioIdx = index;
             strcpy(Session.ScenarioFile, "RandMap.Sed");
             strcpy(Scen->ScenarioName, Session.ScenarioFile);

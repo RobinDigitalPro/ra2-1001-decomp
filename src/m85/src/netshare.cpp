@@ -905,18 +905,18 @@ inline void Send_Start_Reminder(void) // RA2: 0x005C3AE0, TibSun has no such rou
 /// <summary>
 /// Sends the start reminder through whichever layer the game is played over.
 /// </summary>
-void __fastcall Dispatch_Game_Mode(void) // RA2: 0x005C3B70, TibSun has no such routine
-{
-	switch (Session.Type) {
-		case GAME_IPX:
-			Send_Start_Reminder(); // RA2: as above
-			break;
+// level-2 1.001: Dispatch_Game_Mode was a twin of ?Leave_Lobby@@YIXXZ (0x1be6b0), defined and claimed in src/ra2/netshare.cpp (twins6)
 
-		case GAME_INTERNET:
-			Wol_Send_Start_Reminder(); // RA2: as above
-			break;
-	}
-}
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Handles the host's start reminder in the guest's lobby.
@@ -4019,10 +4019,10 @@ NodeNameType * __fastcall Find_Lobby_Entry_By_Name(WideWstring const & name) // 
 	return(NULL); // RA2: as above
 }
 
-bool __fastcall Is_Lobby_Name(Wstring const & name) // RA2: 0x005CD2F0, not in TibSun; the name is one of the seven names of the fixed entries
-{
-	return(name == LobbyEntryCodes[0] || name == LobbyEntryCodes[1] || name == LobbyEntryCodes[2] || name == LobbyEntryCodes[3] || name == LobbyEntryCodes[4] || name == LobbyEntryCodes[5] || name == LobbyEntryCodes[6]); // RA2: as above
-}
+// level-2 1.001: Is_Lobby_Name (seven 1.006 names) was a twin of ?Is_Slot_Tag@@YI_NABVWstring@@@Z (0x1c5ba0), defined and claimed in src/ra2/netshare.cpp (twins6)
+
+
+
 
 void Load_Observer_Mode(void) // RA2: 0x005CD380, not in TibSun; reads the observer mode from RA2.INI
 {

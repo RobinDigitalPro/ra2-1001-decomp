@@ -846,7 +846,7 @@ bool Decrypt_Serial(char * buffer)
 // reconstructed yet.
 
 // 0x5b9740
-bool Guest_Start_Game()
+bool Guest_Start_Game(int load_game)   // level-2 1.001: the claimed caller (m85 Net_Join_Dialog) passes 0 / 1 in ecx; the body does not read it (twins6)
 {
     Ipx.Set_Timing(Ipx.Global_Response_Time() + 2 > 30 ? Ipx.Global_Response_Time() + 2 : 30, -1, 1000, true);
 

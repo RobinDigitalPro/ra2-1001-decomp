@@ -24,7 +24,7 @@ void Net2EncodeGameopt(char *out);
 void Net2SetAccept(char const *who, int status); // RA2: the name is const
 int Net2GetAccept(char const *who); // RA2: the name is const
 bool Decrypt_Serial(char *buffer); // RA2: 0x005BCE90, reads the registry itself
-bool Net2ReadyToGo(int load_game);
+bool Guest_Start_Game(int load_game); // level-2 1.001: 0x1b9740, defined and claimed in src/ra2/netdlg2.cpp (was the 1.006 twin Net2ReadyToGo, twins6)
 bool Process_Global_Packet(GlobalPacketType *packet, IPXAddressClass *address);
 void Net2DisplayGameList(void);
 void Net2ServiceGameList(void);

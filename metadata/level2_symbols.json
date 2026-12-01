@@ -5911,12 +5911,6 @@
   "note": "name provisional",
   "source": "ModemHst.claims.json"
  },
- "?Random_Map_Digest@@YIPADXZ": {
-  "address": "0x5c22e0",
-  "evidence": "function_start",
-  "note": "name provisional",
-  "source": "ModemHst.claims.json"
- },
  "?Is_Available@RawFileClass@@UAE_NH@Z": {
   "address": "0x630240",
   "evidence": "function_start",
@@ -19260,12 +19254,6 @@
   "note": "src/ra2/netdlg2.cpp claims it as Get_Serial_Number",
   "source": "w29_netdlg2.claims.json"
  },
- "?Net2ReadyToGo@@YI_NH@Z": {
-  "address": "0x5b9740",
-  "evidence": "function_start",
-  "note": "src/ra2/netdlg2.cpp claims it as Guest_Start_Game",
-  "source": "w29_netdlg2.claims.json"
- },
  "?MPlayer_Game_List_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z": {
   "address": "0x5b9a30",
   "evidence": "aligned_start",
@@ -19290,12 +19278,6 @@
   "note": "DLGPROC pushed for dialog 0xBD; src/ra2/netdlg2.cpp claims it as Join_Dialog_Proc",
   "source": "w29_netdlg2.claims.json"
  },
- "?Dispatch_Game_Mode@@YIXXZ": {
-  "address": "0x5be6b0",
-  "evidence": "function_start",
-  "note": "switch on Session.Type (3: inline start-reminder packet, 4: WOL call), as m85 netshare.cpp Dispatch_Game_Mode; src/ra2/netshare.cpp claims it as Leave_Lobby",
-  "source": "w29_netdlg2.claims.json"
- },
  "?Net2DecodeGameopt@@YI_NPBD0@Z": {
   "address": "0x5beaf0",
   "evidence": "function_start",
@@ -19318,12 +19300,6 @@
   "address": "0x5c3020",
   "evidence": "function_start",
   "note": "src/ra2/netshare.cpp claims it as Clear_Accept_States",
-  "source": "w29_netdlg2.claims.json"
- },
- "?Is_Lobby_Name@@YI_NABVWstring@@@Z": {
-  "address": "0x5c5ba0",
-  "evidence": "function_start",
-  "note": "src/ra2/netshare.cpp claims it as Is_Slot_Tag",
   "source": "w29_netdlg2.claims.json"
  },
  "?Send_Remote_File@@YI_NPBDH_N1@Z": {

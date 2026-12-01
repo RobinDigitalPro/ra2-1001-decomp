@@ -57726,7 +57726,7 @@
  {
   "rva": "0x1b9740",
   "tu": "src/ra2/netdlg2.cpp",
-  "symbol": "?Guest_Start_Game@@YI_NXZ",
+  "symbol": "?Guest_Start_Game@@YI_NH@Z",
   "name": "Guest_Start_Game"
  },
  {
@@ -58542,7 +58542,7 @@
  {
   "rva": "0x1c5ba0",
   "tu": "src/ra2/netshare.cpp",
-  "symbol": "?Is_Slot_Tag@@YIHABVWstring@@@Z",
+  "symbol": "?Is_Slot_Tag@@YI_NABVWstring@@@Z",
   "name": "Is_Slot_Tag"
  },
  {

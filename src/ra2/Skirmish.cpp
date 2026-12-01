@@ -105,7 +105,7 @@ public:
     bool Is_Random_Map() const;                 // 0x668370 (name provisional)
 };
 
-int Scenario_Max_Players(int scenario);         // 0x5c0690 (name provisional)
+int RandomMapWaypointCount(int scenario);         // 0x5c0690, src/m85/src/netshare.cpp (was the twin Scenario_Max_Players, twins6)
 bool Set_Scenario_Info_From_Index(int scenario);           // 0x5c1bd0 (name provisional)
 
 // RTTI .?AVMultiplayerGameMode@@ (vtable 0x792188, 44 slots); only up to slot 13 here.
@@ -403,8 +403,8 @@ void Hide_Player_Slots(HWND dialog, int first);
 // Shows or hides player slots when the maximum player count changes with the scenario.
 inline void Update_Player_Slots(HWND dialog, int old_scenario, int new_scenario)
 {
-    int old_max = (old_scenario == -1) ? MAX_SLOTS : Scenario_Max_Players(old_scenario);
-    int new_max = Scenario_Max_Players(new_scenario);
+    int old_max = (old_scenario == -1) ? MAX_SLOTS : RandomMapWaypointCount(old_scenario);
+    int new_max = RandomMapWaypointCount(new_scenario);
     int change = new_max - old_max;
     if (old_scenario == new_scenario) {
         Hide_Player_Slots(dialog, 1);
@@ -523,7 +523,7 @@ void Skirmish_Command(HWND dialog, int id, HWND control, UINT code)
                 EnableWindow(GetDlgItem(dialog, IDC_START_GAME), FALSE);
             }
 
-            int max_players = Scenario_Max_Players(Session.Options.Scenario);
+            int max_players = RandomMapWaypointCount(Session.Options.Scenario);
             int ai_players = 0;
             for (int index = 0; index < MAX_AI; index++) {
                 if (Is_AI_Selected(dialog, AI_Combo_ID(index))) {

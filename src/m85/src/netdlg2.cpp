@@ -120,7 +120,7 @@ extern bool LobbyDialogFlag; // RA2: 0x00A72D52, cleared when the joiner's lobby
 void __fastcall Send_Lobby_Options(bool force, bool now); // RA2: 0x005C3810, sends the game options when one changed
 void __fastcall Enable_Player_Combos(HWND dialog, bool value); // RA2: 0x005CD030, enables the first player's side and color boxes unless the player is the observer
 void __fastcall Fill_Options_Dialog(HWND dialog, int initial); // RA2: 0x005C3550
-bool __fastcall Is_Lobby_Name(Wstring const & name); // RA2: 0x005CD2F0, one of the seven fixed lobby entry names
+bool __fastcall Is_Slot_Tag(Wstring const & name); // RA2: 0x005CD2F0, one of the fixed lobby entry names; level-2 1.001: 0x1c5ba0, defined and claimed in src/ra2/netshare.cpp (six names; was the 1.006 twin Is_Lobby_Name, twins6)
 extern wchar_t const * OpenText, * ClosedText, * EasyAIText, * MediumAIText, * HardAIText, * WaitingText; // level-2 1.001: 0xa5a884..0xa5a898, defined in src/ra2/netshare.cpp (twins3)
 extern int LobbyObserverSlot; // RA2: 0x007E6D90, the slot of the observer, -1 at first
 Wstring __fastcall Wstring_FromWide(WideWstring const & text); // RA2: 0x00771450, keeps the 7 bit characters
@@ -149,14 +149,14 @@ void __fastcall Seat_First_Player(int slot); // RA2: 0x005C8CD0
 void __fastcall Set_Slot(int slot, NodeNameType * node); // RA2: 0x005C8CC0; level-2 1.001: 0x1c2af0, src/ra2/netshare.cpp (was the twin Set_Player_Slot, twins5)
 void __fastcall Set_Slot_Names(wchar_t const * list); // RA2: 0x005C8DD0
 bool __fastcall Is_Host(void); // RA2: 0x005C86A0
-void __fastcall Enable_Start_Button(void); // RA2: 0x005C9700
+void __fastcall Clear_Accept_States(void); // RA2: 0x005C9700; level-2 1.001: 0x1c3020, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Enable_Start_Button, twins6)
 bool __fastcall Is_Color_Used(int color); // RA2: 0x005C95D0; level-2 1.001: 0x5C2F10, claimed as Is_Color_Used (src/ra2/netshare.cpp); Is_Color_Taken is the different GDlgSupp function 0x4D18A0
 void __fastcall Release_Slot_By_Address(IPXAddressClass & address); // RA2: 0x005C91C0, the address is compared with IPXAddressClass::operator== (0x005235D0), which takes a non-const reference
 int __fastcall Add_To_Open_Slot(NodeNameType * node); // RA2: 0x005C9170; level-2 1.001: 0x1c2cf0, src/ra2/netshare.cpp (was the twin Assign_Slot, twins5)
 bool __fastcall Net2DecodeGameopt(char const * options, char const * name); // RA2: 0x005C3FF0, returns true when the scenario changed (the executable ends with sete al on its same flag), TibSun's DecodePubGameopt returns bool too
 void __fastcall Handle_Start_Reminder(void); // RA2: 0x005C3C20, the host's start message reached the joiner
 void __fastcall Handle_Mode_Selection(void); // RA2: 0x005C34F0
-void __fastcall Dispatch_Game_Mode(void); // RA2: 0x005C3B70
+void __fastcall Leave_Lobby(void); // RA2: 0x005C3B70; level-2 1.001: 0x1be6b0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Dispatch_Game_Mode, twins6)
 void __fastcall Show_Dialog(HWND dialog, int id); // RA2: 0x005FF7E0
 void __fastcall Send_Map_Preview(MapPreviewClass * preview); // RA2: 0x005C7EF0, answers a preview request
 void __fastcall Receive_Random_Map_Preview(void); // RA2: 0x005C7970
@@ -1041,14 +1041,14 @@ bool Net_Join_Dialog(void) // RA2: as above
 			while (WS_Destroy_Dialog(0, 0) == true) { // RA2: as above
 			}
 			if (JoinState == JOIN_GAME_START) { // RA2: as above
-				if (!Net2ReadyToGo(0)) {
+				if (!Guest_Start_Game(0)) {
 					_netresponse = 2;
 					Net2OptionsLocked = false; // RA2: as above
 					continue;
 				}
 				Net2OptionsLocked = true; // RA2: as above
 			} else if (JoinState == JOIN_GAME_START_LOAD) { // RA2: as above
-				Net2ReadyToGo(1);
+				Guest_Start_Game(1);
 			}
 			_netresponse = 0;
 
@@ -1110,7 +1110,7 @@ bool Net_Join_Dialog(void) // RA2: as above
 			if (_netresponse == 0x588) { // RA2: as above
 				for (int i = 0; i < count; i++) { // RA2: as above
 					if (Session.Players[i]->Player.Status == 0) {
-						Dispatch_Game_Mode(); // RA2: as above
+						Leave_Lobby(); // RA2: as above
 						Lobby_Chat_Printf(-1, StringTable::LoadString("GUI:HostGameStartHost", NULL, "C:\\RA2\\netdlg2.cpp", 1727)); // RA2: as above
 						_netresponse = 0;
 						EnableWindow(GetDlgItem(WS_Top_Window(), 0x588), TRUE); // RA2: as above
@@ -1228,61 +1228,7 @@ bool Net_Join_Dialog(void) // RA2: as above
 }
 
 
-bool Net2ReadyToGo(int load_game)
-{
-	Ipx.Set_Timing(Ipx.Global_Response_Time() + 2 > 30 ? Ipx.Global_Response_Time() + 2 : 30, -1, 1000, true); // RA2: as above
-	if (Find_Local_Scenario(Session.ScenarioFileName, Session.ScenarioFileLength, Session.ScenarioDigest, Session.ScenarioIsOfficial, true) == true) { // RA2: as above
-		DebugString("Found local scenario, file name is %d\n", Session.ScenarioFileName);
-		GlobalPacketType packet;
-		memset(&packet, 0, sizeof(packet)); // RA2: as above
-		packet.Command = NET_READY_TO_GO;
-		Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.HostAddress); // RA2: as above
-		while (Ipx.Global_Num_Send() > 0 && Ipx.Service() != 0) {
-			Call_Back();
-		}
-
-	} else {
-		//.....................................................................
-		// If the other guys are playing a scenario I don't have (sniff), I can't
-		// play.  Try to bail gracefully.
-		//.....................................................................
-		DebugString("Failed to find local scenario, file name is %d\n", Session.ScenarioFileName);
-		if ((Session.ScenarioIsOfficial && !Session.Is_Random_Map()) || !Get_File_From_Host(Session.ScenarioFileName, 3, true)) { // RA2: as above
-			Session.Options.ScenarioIndex = -1;
-			WWMessageBox(L" ").Process(StringTable::LoadString("TXT_UNABLE_PLAY_WAAUGH", NULL, "C:\\RA2\\netdlg2.cpp", 678), // RA2: as above
-				StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\netdlg2.cpp", 678), NULL, NULL, false); // RA2: as above
-			GlobalPacketType packet;
-			memset(&packet, 0, sizeof(packet)); // RA2: as above
-			packet.Command = NET_SIGN_OFF;
-			strcpy(packet.Name, Session.Handle);
-			for (int i = 1; i < Session.Chat.Count(); i++) {
-				Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Chat[i]->Address); // RA2: as above
-				Call_Back();
-			}
-			Ipx.Send_Global_Message(&packet, sizeof(packet), 0, NULL); // RA2: as above
-			if (Session.IsBridge) {
-				Ipx.Send_Global_Message(&packet, sizeof(packet), 0, &Session.BridgeNet);
-			}
-			while (Ipx.Global_Num_Send() > 0 && Ipx.Service() != 0) {
-				Call_Back();
-			}
-			return(false);
-		}
-	}
-
-	//---------------------------------------------------------------------
-	// Prepare to load the scenario.
-	//---------------------------------------------------------------------
-	strcpy(Scen->ScenarioName, Session.ScenarioFileName);
-	int response = Ipx.Global_Response_Time(); // RA2: as above
-	if (response < 20) { // RA2: as above
-		DebugString("IPX.Global_Response_Time() == %d. Adjusting to 20\n", response); // RA2: as above
-		response = 20; // RA2: as above
-	}
-	Ipx.Set_Timing(response, -1, response * 8 < 120 ? 120 : response * 8, true); // RA2: as above
-	Ipx.Set_External_Timing(60, -1, 600); // RA2: as above
-	return(true);
-}
+// level-2 1.001: Net2ReadyToGo was a twin of ?Guest_Start_Game@@YI_NH@Z (0x1b9740), defined and claimed in src/ra2/netdlg2.cpp (twins6)
 
 
 // level-2 1.001: 0x1b9a30, dialog 0xBB, the 1.001 body (was claimed in src/ra2/netdlg2.cpp; moved here with CurGame, twins4)
@@ -1561,7 +1507,7 @@ static int Request_To_Join(int join_index) // level-2 1.001: no observer flag
 		|| strcmp(Session.Handle, Wide_To_Narrow(MediumAIText)) == 0 // RA2: as above
 		|| strcmp(Session.Handle, Wide_To_Narrow(HardAIText)) == 0 // RA2: as above
 		|| strcmp(Session.Handle, Wide_To_Narrow(WaitingText)) == 0 // level-2 1.001: six fixed entries
-		|| Is_Lobby_Name(Session.Handle)) { // RA2: as above
+		|| Is_Slot_Tag(Session.Handle)) { // RA2: as above
 		Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("ERROR:NameIsReservedWord", NULL, "C:\\RA2\\netdlg2.cpp", 3206)); // RA2: as above
 		VocClass::PlayGlobal(Rule->SystemError, 1.0f, 0x2000, NULL); // level-2 1.001: VocClass::VocClass:: compiled to no call
 		return(0);
@@ -1705,7 +1651,7 @@ void Get_Join_Responses(void) // RA2: as above
 			}
 		} else if (Session.GPacket.Command == NET_REQ_PREVIEW) { // RA2: as above
 			if (WS_Top_Window_ID() == 0xBC) { // RA2: as above
-				Enable_Start_Button(); // RA2: as above
+				Clear_Accept_States(); // RA2: as above
 				display_users = true;
 				Send_Map_Preview(MultiplayerMapPreview); // RA2: as above
 			}
@@ -1790,7 +1736,7 @@ void Get_Join_Responses(void) // RA2: as above
 						break;
 					}
 				}
-				Enable_Start_Button(); // RA2: as above
+				Clear_Accept_States(); // RA2: as above
 				HWND dialog = WS_Find_Dialog(0xBD); // RA2: as above
 				Enable_Player_Combos(dialog, true); // RA2: as above
 				DebugString("New Player");
@@ -1997,7 +1943,7 @@ void Get_Join_Responses(void) // RA2: as above
 				}
 			}
 			if (player_removed) {
-				Enable_Start_Button(); // RA2: as above
+				Clear_Accept_States(); // RA2: as above
 				HWND dialog = WS_Find_Dialog(0xBD); // RA2: as above
 				Enable_Player_Combos(dialog, true); // RA2: as above
 				if (WS_Top_Window_ID() == 0x6B) { // RA2: as above
@@ -2181,7 +2127,7 @@ void Get_Join_Responses(void) // RA2: as above
 				who->Set_Color(color); // level-2 1.001: no observer seat
 				Session.Players.Add(who);
 				int slot = Add_To_Open_Slot(who); // RA2: as above
-				Enable_Start_Button(); // RA2: as above
+				Clear_Accept_States(); // RA2: as above
 				memset(&packet, 0, sizeof(packet)); // RA2: as above
 				packet.Command = NET_CONFIRM_JOIN;
 				strcpy(packet.Name, Session.Handle);

@@ -464,4 +464,22 @@ and OnGameStart (8 x do-while(0)). No new STEERING line. No kind-3 construct.
 - **Not adopted: `#include "session.h"` in super.cpp** (for Session.MultiplayerObserver).
   - It renumbers _$E/_$S and breaks 0x291c40.
   - super.cpp keeps `extern int MuteSWLaunches;`, which is still an LNK2001.
+# twins6 REMATCH additions (2026-12-01)
 
+No new STEERING line, no COUNT ANCHOR and no kind-3 construct. Every changed claimed function stays byte-identical
+(relocation-masked, operand targets verified). Only relocation targets moved to the one retail owner.
+
+## Removed STEERING (REMATCH entry to close)
+- ra2 netshare.cpp Select_Random_Map: the STEERING function-pointer local `char * (* make_digest)() = Random_Map_Digest;`
+  is gone. It forced the out-of-line call to the ra2 twin Random_Map_Digest. The call now goes directly to the extern m85
+  claim CalcRandomMapDigest (0x1c22e0), and an extern cannot be inlined. Select_Random_Map is unclaimed; the whole-object
+  gate of ra2 netshare.obj showed only the removed twin and its "%08X" string.
+  Please close the matching REMATCH.md entry (Random_Map_Digest STEERING pointer local).
+
+## Signature corrections from claimed-caller evidence (not steering)
+- 0x1b9740 `Guest_Start_Game(int load_game)` (was `()`). The claimed m85 Net_Join_Dialog passes 0 / 1 in ecx; the body does
+  not read the parameter. The claim body is unchanged.
+- 0x1c5ba0 `bool Is_Slot_Tag(Wstring const &)` (was int). The claimed caller tests al. The body is one `return a || ... || f;`
+  expression; this is the natural bool form, not a steering form, and it gives the same bytes as the old int body.
+
+- 2026-12-01 Claude: the Random_Map_Digest STEERING pointer local entry above (ra2 netshare Select_Random_Map) is CLOSED by twins6.

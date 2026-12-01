@@ -1,0 +1,389 @@
+"""level2_codetwin_audit.py - executed code-twin audit of the level-2 tree (end phase, AGENTS rule 22; GUIDE W39-W47).
+
+Claude agent twins6, 2026-12-01 (twins5 proposal 4).  The code counterpart of W/tools/level2_datatwin_audit.py.
+
+Question answered: when the tree is linked, does every CLAIMED caller reach the CLAIMED body at the retail address it is
+bound to?  The claim check masks relocations and verifies that each operand symbol is bound to the retail address, but it
+does not know which linked object DEFINES that symbol.  When a claimed caller calls / takes the address of a decoration
+whose only linked definition is an UNCLAIMED body (a 1.006 / ra2-side twin) while that decoration is bound to a CLAIMED
+RVA (whose claim has another decoration or lives in another TU), the claim is byte-exact yet the linked exe executes the
+unclaimed body.  That is an "executed twin", the same execution risk as a data twin.
+
+Usage (always `python -I`; compiles are sequential; nothing is linked or run):
+  python -I W/tools/level2_codetwin_audit.py [--report CHECK_JSON] [--root TREE] [--symbols JSON] [--build DIR]
+                                             [--out JSON] [--exclude JSON] [--aliases JSON] [--twins JSON]
+                                             [--no-mtime-trust] [--recompile] [--unclaimed] [-v]
+  --report   full check report (default: newest W/analysis/level2/reports/check_*.json).  Its claims (tu, symbol, rva) and
+             their verified bindings (symbol -> retail address) are the input.
+  --root     tree holding src/ (default P).  A scratch copy works the same way.
+  --symbols  level2_symbols.json (default <root>/metadata/level2_symbols.json); fallback binding for a relocation target
+             that the report did not bind (address of a data slot, ...).
+  --build    object cache (default W/build/level2_codetwin_audit).  Object selection = level2_datatwin_audit.py
+             (cache by include-closure key, else the check object when provably current, else a compile).
+  --out      result JSON (default W/analysis/level2/codetwin_audit/audit_<report utc>.json).
+  --exclude  link_exclude.json (default W/tools/level2_link/link_exclude.json): TUs that leave the link (GUIDE W33).
+  --aliases  link_aliases.json (default W/tools/level2_link/link_aliases.json): undefined name -> defined name.
+  --twins    optional remaining_twins.json (rows with 'twin' / 'claim' / 'rva'); rows are cross-referenced (in_list).
+  --unclaimed  also list unclaimed callers that reach a twin (info only; class VIA_UNCLAIMED, not counted as risk).
+
+Method (relocation scan over the link manifest = every tree TU minus link_exclude.json, link order = manifest order):
+  * every external code definition (COFF storage 2 in a code section) is indexed; the linker's pick is the first object in
+    manifest order (COMDAT pick-any); a static (storage 3) resolves inside its own object; an undefined name goes through
+    the alias table.
+  * caller = the function symbol owning the relocation (code sections, /Gy COMDATs).  A caller is claimed when (tu, symbol)
+    is a claim of the report.  Data references: a data symbol bound by a claim (vtables ??_7, dispatch / dialog-proc
+    tables) is a caller too; the retail slot target is read from GAME.EXE at its bound address + relocation offset.
+  * bound address of a code target: the caller claim's report binding, else level2_symbols.json (data slots: GAME.EXE).
+  * the target is OK when the linked definition (tu, symbol) is a claim at that retail rva.  Otherwise:
+      EXEC_TWIN       linked definition is an UNCLAIMED body (another decoration) at a claimed rva            -> fix
+      EXEC_XTU        same decoration as the claim, but the linker takes another TU's (unclaimed) copy          -> fix
+                      unless sub 'same' (bytes + relocation targets identical: a COMDAT copy, benign)
+      EXEC_ALIAS      undefined name resolved by the alias table to something other than the claim             -> fix
+      UNRESOLVED      no linked definition and no alias (LNK2001; counted, not an execution twin)
+    each EXEC row carries 'same' (twin bytes == claim bytes after relocation masking, and the same targets) or 'differs';
+    'differs' is risk high, 'same' risk low (identical code executed, only the owner differs).
+  * VIA_UNCLAIMED rows (with --unclaimed): an unclaimed caller reaching a twin at a claimed rva (info).
+  * caller kinds: 'call' (REL32), 'addr' (DIR32 in code: function pointers, dialog procs), 'data' (a slot of a claim-bound table).
+    A 'data' row means: the linker's pick of that table (first object in manifest order, e.g. the m85 copy of ??_7MPCooperative)
+    holds an unclaimed method at a slot whose retail entry is a claimed rva.  It assumes the compiled table has the retail slot
+    layout; a table with a different layout gives false rows (e.g. __purecall pairs) - confirm with link8's whole-vtable check.
+  * COFF weak externals (storage 105: ??_E -> ??_G alternate names in vtables) are resolved through their default symbol.
+Output: one summary line and the JSON file (rows grouped by twin decoration with every caller).  Writes only --build, --out.
+Runtime (2026-12-01, 560 TUs): 22-25 s with a warm cache; a fresh copy of the tree compiles every TU once (~3 min).
+Baseline on P (report check_2026-12-01T113854Z): EXEC_TWIN 434, EXEC_XTU 349, EXEC_ALIAS 1, UNRESOLVED 4, high 122.
+"""
+import argparse, collections, datetime, json, os, struct, sys, time
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+P = r'D:\OneDrive - RDI\Coding\RedAlert2'
+W = r'D:\CodexTemp\RedAlert2Temp'
+for _p in (HERE, os.path.join(W, 'tools'), os.path.join(W, 'analysis', 'level2')):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import level2_datatwin_audit as D   # noqa: E402  (object selection, GAME.EXE sections, tree TU order)
+from coffmatch import Obj           # noqa: E402,F401
+
+REL_DIR32, REL_DIR32NB, REL_REL32 = 0x06, 0x07, 0x14
+TOOL_VERSION = 'twins6-1'
+IMAGE = 0x400000
+
+
+def is_code(ob, s):
+    return s['section'] > 0 and bool(ob.sections[s['section'] - 1]['chars'] & 0x20)
+
+
+def body(ob, s):
+    """bytes of the function symbol s (its COMDAT section, or up to the next symbol), relocation-masked, + reloc targets."""
+    sec = ob.sections[s['section'] - 1]
+    later = sorted(x['value'] for x in ob.by_index.values() if x['section'] == s['section'] and x['value'] > s['value']
+                   and x['storage'] in (2, 3) and not x['name'].startswith(('$', '.')))
+    end = later[0] if later else sec['size']
+    raw = bytearray(sec['raw'][s['value']:end])
+    tg = []
+    for off, idx, typ in sec['relocs']:
+        if s['value'] <= off < end:
+            for k in range(4):
+                if off - s['value'] + k < len(raw):
+                    raw[off - s['value'] + k] = 0
+            tg.append((off - s['value'], ob.by_index[idx]['name']))
+    return bytes(raw), tg
+
+
+class Image:
+    def __init__(self):
+        self.raw = open(D.EXE, 'rb').read()
+        self.secs = D.exe_sections()
+
+    def sec(self, va):
+        for nm, sva, vsz, rsz, rp in self.secs:
+            if sva <= va < sva + max(vsz, rsz):
+                return nm, sva, rsz, rp
+        return None
+
+    def dword(self, va):
+        s = self.sec(va)
+        if not s or va + 4 > s[1] + s[2]:
+            return None
+        return struct.unpack_from('<I', self.raw, s[3] + va - s[1])[0]
+
+    def is_text(self, va):
+        s = self.sec(va)
+        return bool(s) and s[0].startswith('.text')
+
+
+def audit(a, rep, objs, syms, aliases, twins):
+    img = Image()
+    order = [tu for tu in D.tree_tus(os.path.abspath(a.root)) if tu in objs]
+    claims = {(f['tu'], f['symbol']): int(f['rva'], 16) for f in rep['functions']}
+    at_rva = collections.defaultdict(set)
+    for (tu, s), r in claims.items():
+        at_rva[r].add((tu, s))
+    claim_names = collections.defaultdict(set)
+    for (tu, s), r in claims.items():
+        claim_names[s].add(r)
+    bind = {}
+    for f in rep['functions']:
+        bind[(f['tu'], f['symbol'])] = {b['symbol']: int(b['address'], 16) for b in f.get('bindings', [])}
+    data_bound = collections.defaultdict(set)       # data name -> {(retail va, claim tu, claim symbol)}
+    for f in rep['functions']:
+        for b in f.get('bindings', []):
+            ad = int(b['address'], 16)
+            if not img.is_text(ad):
+                data_bound[b['symbol']].add((ad, f['tu'], f['symbol']))
+
+    # linked definitions (manifest order, first wins)
+    codedef, anydef = {}, {}
+    for tu in order:
+        ob = objs[tu]
+        for s in ob.by_index.values():
+            if s['storage'] == 2 and s['section'] > 0 and not s['name'].startswith(('.', '$')):
+                anydef.setdefault(s['name'], (tu, s))
+                if is_code(ob, s):
+                    codedef.setdefault(s['name'], (tu, s))
+
+    def alias_of(n):
+        v = aliases.get(n)
+        return (v.get('target') if isinstance(v, dict) else v) if v else None
+
+    weak = {}
+
+    def weak_default(ob, s):
+        """default symbol of a COFF weak external (storage 105, e.g. ??_E -> ??_G alternate names) or None"""
+        k = id(ob)
+        if k not in weak:
+            symptr, nsym = struct.unpack_from('<II', ob.data, 8)
+            m = {}
+            for i, x in ob.by_index.items():
+                if x['storage'] == 105:
+                    tag = struct.unpack_from('<I', ob.data, symptr + 18 * (i + 1))[0]
+                    m[i] = ob.by_index.get(tag)
+            weak[k] = {id(x): m[i] for i, x in ob.by_index.items() if i in m}
+        return weak[k].get(id(s))
+
+    def resolve(tu, ob, s, depth=0):
+        """-> (def tu, def name, def symbol, via) or None"""
+        if s['storage'] == 3 and s['section'] > 0:
+            return tu, s['name'], s, 'static'
+        n = s['name']
+        if n in anydef:
+            dt, ds = anydef[n]
+            return dt, n, ds, 'extern'
+        t = alias_of(n)
+        if t and t in anydef:
+            dt, ds = anydef[t]
+            return dt, t, ds, 'alias'
+        if s['storage'] == 105 and depth < 4:
+            dflt = weak_default(ob, s)
+            if dflt is not None:
+                r = resolve(tu, ob, dflt, depth + 1)
+                if r:
+                    return r[0], r[1], r[2], 'weak' if r[3] != 'alias' else 'alias'
+        return None
+
+    twin_rows = {}
+    if twins:
+        for r in twins:
+            twin_rows.setdefault(r.get('twin'), r)
+
+    cache_body = {}
+
+    def bod(tu, s):
+        k = (tu, s['name'], s['section'], s['value'])
+        if k not in cache_body:
+            cache_body[k] = body(objs[tu], s)
+        return cache_body[k]
+
+    def claim_sym(tu, name):
+        ob = objs.get(tu)
+        if not ob:
+            return None
+        for s in ob.by_index.values():
+            if s['name'] == name and s['section'] > 0 and s['storage'] in (2, 3) and is_code(ob, s):
+                return s
+        return None
+
+    rows = []
+    stats = collections.Counter()
+    for tu in order:
+        ob = objs[tu]
+        for si, sec in enumerate(ob.sections):
+            if not sec['relocs']:
+                continue
+            code = bool(sec['chars'] & 0x20)
+            owners = sorted([s for s in ob.by_index.values() if s['section'] == si + 1 and s['storage'] in (2, 3)
+                             and not s['name'].startswith(('$', '.'))], key=lambda s: s['value'])
+            if not owners:
+                continue
+            for off, idx, typ in sec['relocs']:
+                ow = None
+                for s in owners:
+                    if s['value'] <= off:
+                        ow = s
+                    else:
+                        break
+                if ow is None:
+                    continue
+                tgt = ob.by_index[idx]
+                tn = tgt['name']
+                if tn.startswith(('.', '$', '??_C@', '__real@', '__imp_')):
+                    continue
+                kind, callers = None, []
+                if code:
+                    if (tu, ow['name']) in claims:
+                        ad = bind[(tu, ow['name'])].get(tn)
+                        if ad is None:
+                            v = syms.get(tn)
+                            try:
+                                ad = int(v.get('address', ''), 16) if v else None
+                            except ValueError:
+                                ad = None
+                        kind = 'call' if typ == REL_REL32 else 'addr'
+                        callers = [('claim', tu, ow['name'], ad)]
+                    elif a.unclaimed:
+                        v = syms.get(tn)
+                        try:
+                            ad = int(v.get('address', ''), 16) if v else None
+                        except ValueError:
+                            ad = None
+                        kind = 'call' if typ == REL_REL32 else 'addr'
+                        callers = [('unclaimed', tu, ow['name'], ad)]
+                else:
+                    if ow['name'] in data_bound and typ in (REL_DIR32, REL_DIR32NB):
+                        kind = 'data'
+                        if ow['storage'] == 2 and anydef.get(ow['name'], (None,))[0] != tu:
+                            continue           # the linker takes another object's copy of this data name
+                        for (dva, ctu, cs) in sorted(data_bound[ow['name']]):
+                            if ow['storage'] == 3 and ctu != tu:
+                                continue       # a static of another object with the same name
+                            rv = img.dword(dva + off - ow['value'])
+                            callers.append(('data', ctu, '%s via %s' % (cs, ow['name']), rv))
+                            break
+                if not callers:
+                    continue
+                for (ck, ctu, cname, ad) in callers:
+                    if ad is None or not img.is_text(ad):
+                        continue
+                    stats['refs_checked'] += 1
+                    rva = ad - IMAGE
+                    if rva not in at_rva:
+                        stats['to_unclaimed_rva'] += 1
+                        continue
+                    here = at_rva[rva]
+                    res = resolve(tu, ob, tgt)
+                    if res and (res[0], res[1]) in here:
+                        stats['ok' if res[3] != 'alias' else 'ok_alias'] += 1
+                        continue
+                    row = dict(caller_kind=ck, caller_tu=ctu, caller=cname, kind=kind, target=tn, retail=hex(ad),
+                               claims=sorted('%s|%s' % c for c in here))
+                    if not res:
+                        row['cls'] = 'UNRESOLVED'
+                    else:
+                        dtu, dname, ds, via = res
+                        row.update(def_tu=dtu, def_name=dname, via=via)
+                        if via == 'alias':
+                            row['cls'] = 'EXEC_ALIAS'
+                        elif any(dname == c[1] for c in here):
+                            row['cls'] = 'EXEC_XTU'
+                        else:
+                            row['cls'] = 'EXEC_TWIN'
+                        if dname in claim_names and rva not in claim_names[dname]:
+                            row['def_claimed_at'] = sorted(hex(r) for r in claim_names[dname])
+                        # compare the executed body with the claimed body
+                        same = None
+                        if is_code(objs[dtu], ds):
+                            for (cct, ccs) in sorted(here):
+                                cs_ = claim_sym(cct, ccs)
+                                if cs_ is not None:
+                                    same = bod(dtu, ds) == bod(cct, cs_)
+                                    if not same:
+                                        b1, b2 = bod(dtu, ds), bod(cct, cs_)
+                                        row['bytes_equal'] = b1[0] == b2[0]
+                                    break
+                        row['same'] = same
+                    if ck == 'unclaimed':
+                        row['cls'] = 'VIA_UNCLAIMED.' + row['cls']
+                        row['risk'] = 'info'
+                    elif row['cls'] == 'UNRESOLVED':
+                        row['risk'] = 'link'
+                    else:
+                        row['risk'] = 'low' if row.get('same') else 'high'
+                    tw = twin_rows.get(row.get('def_name')) or twin_rows.get(tn)
+                    row['in_list'] = bool(tw)
+                    rows.append(row)
+    # group by executed definition
+    groups = collections.OrderedDict()
+    for r in sorted(rows, key=lambda r: (r['risk'] != 'high', r['cls'], r['retail'], r.get('def_name', r['target']))):
+        k = (r['cls'], r.get('def_tu'), r.get('def_name', r['target']), r['retail'])
+        g = groups.get(k)
+        if not g:
+            g = groups[k] = dict(cls=r['cls'], risk=r['risk'], retail=r['retail'], twin=r.get('def_name', r['target']),
+                                 twin_tu=r.get('def_tu'), via=r.get('via'), claims=r['claims'], same=r.get('same'),
+                                 in_list=r['in_list'], callers=[])
+        c = '%s %s:%s' % (r['kind'], r['caller_tu'], r['caller'])
+        if c not in g['callers']:
+            g['callers'].append(c)
+        if r['risk'] == 'high' and g['risk'] != 'high':
+            g['risk'] = 'high'
+    return list(groups.values()), rows, stats
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--report')
+    ap.add_argument('--root', default=P)
+    ap.add_argument('--symbols')
+    ap.add_argument('--build', default=os.path.join(W, 'build', 'level2_codetwin_audit'))
+    ap.add_argument('--out')
+    ap.add_argument('--exclude', default=os.path.join(W, 'tools', 'level2_link', 'link_exclude.json'))
+    ap.add_argument('--aliases', default=os.path.join(W, 'tools', 'level2_link', 'link_aliases.json'))
+    ap.add_argument('--twins')
+    ap.add_argument('--unclaimed', action='store_true')
+    ap.add_argument('--no-mtime-trust', action='store_true')
+    ap.add_argument('--recompile', action='store_true')
+    ap.add_argument('-v', action='store_true')
+    a = ap.parse_args()
+    t0 = time.time()
+    if not a.report:
+        a.report = os.path.join(D.REPORTS, sorted(f for f in os.listdir(D.REPORTS) if f.startswith('check_') and f.endswith('.json'))[-1])
+    rep = json.load(open(a.report, encoding='utf-8'))
+    syms = json.load(open(a.symbols or os.path.join(a.root, 'metadata', 'level2_symbols.json'), encoding='utf-8'))
+    aliases = json.load(open(a.aliases, encoding='utf-8')) if a.aliases and os.path.exists(a.aliases) else {}
+    twins = json.load(open(a.twins, encoding='utf-8')) if a.twins else None
+    log = (lambda m: print(m, flush=True)) if a.v else (lambda m: None)
+    objs, origin, problems = D.gather_objects(a, rep, log)
+    t1 = time.time()
+    groups, rows, stats = audit(a, rep, objs, syms, aliases, twins)
+    t2 = time.time()
+    cnt = collections.Counter(g['cls'] for g in groups)
+    risk = collections.Counter('%s.%s' % (g['cls'], g['risk']) for g in groups)
+    oc = collections.Counter(origin.values())
+    res = dict(schema='level2_codetwin_audit_v1', tool=TOOL_VERSION, utc=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+               report=os.path.basename(a.report), root=os.path.abspath(a.root), counts=dict(cnt), risk=dict(risk),
+               refs=dict(stats), objects=dict(oc), problems=problems,
+               seconds=dict(objects=round(t1 - t0, 1), audit=round(t2 - t1, 1)), twins=groups, rows=rows)
+    outp = a.out or os.path.join(W, 'analysis', 'level2', 'codetwin_audit',
+                                 'audit_%s.json' % rep['utc'].replace(':', '').replace('-', '')[:15])
+    os.makedirs(os.path.dirname(os.path.abspath(outp)), exist_ok=True)
+    json.dump(res, open(outp, 'w', encoding='utf-8'), indent=1, default=list)
+    hi = sum(1 for g in groups if g['risk'] == 'high')
+    claimed_callers = len({c for g in groups if not g['cls'].startswith('VIA_') for c in g['callers']})
+    print('codetwin audit: ' + ' '.join('%s %d' % (c, cnt.get(c, 0)) for c in ('EXEC_TWIN', 'EXEC_XTU', 'EXEC_ALIAS', 'UNRESOLVED'))
+          + (' VIA_UNCLAIMED %d' % sum(v for k, v in cnt.items() if k.startswith('VIA_')) if a.unclaimed else '')
+          + ' | high %d (bodies differ), low %d (same bytes) | claimed callers %d' % (
+              hi, sum(1 for g in groups if g['risk'] == 'low'), claimed_callers)
+          + ' | refs checked %d ok %d ok_alias %d to unclaimed rva %d' % (
+              stats['refs_checked'], stats['ok'], stats['ok_alias'], stats['to_unclaimed_rva'])
+          + ' | objects ' + ', '.join('%s %d' % kv for kv in sorted(oc.items()))
+          + (' | PROBLEMS %d' % len(problems) if problems else '')
+          + ' | %.0f s | %s' % (t2 - t0, outp))
+    if a.v:
+        for g in groups:
+            if g['risk'] in ('high', 'low'):
+                print('  %-10s %-4s %s %s [%s] <- %d: %s' % (g['cls'], g['risk'], g['retail'], g['twin'][:70], g['twin_tu'],
+                                                          len(g['callers']), '; '.join(g['callers'][:3])[:200]))
+    return 1 if problems else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
