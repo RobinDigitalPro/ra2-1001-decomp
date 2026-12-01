@@ -474,23 +474,23 @@ void TabClass::AI(KeyNumType &input, Point2D const & xy)	// RA2: a pressed comma
 		} else if (id == DeployCommand) {	// RA2: as above
 			Command_Deploy();	// RA2: as above
 		} else if (id == GuardCommand) {	// RA2: as above
-			Command_Guard();	// RA2: as above
+			Guard_Command();	// RA2: as above
 		} else if (id == PlanningModeCommand) {	// RA2: as above
 			if (Get_Button(PlanningModeCommand)->IsOn) {	// RA2: as above
-				Command_Planning_Mode_On(true);	// RA2: as above
+				Planning_Mode_Begin(true);	// RA2: as above
 			} else {	// RA2: as above
-				Command_Planning_Mode_Off(true);	// RA2: as above
+				Planning_Mode_End(true);	// RA2: as above
 			}
 		} else if (id == StopCommand) {	// RA2: as above
 			Command_Stop();	// RA2: as above
 		} else if (Is_Team_Command(id)) {	// RA2: as above
 			int group = Team_Number(id);	// RA2: as above
 			if (Group_Count(group) == 0) {	// RA2: as above
-				Group_Assign(group);	// RA2: as above
+				Create_Team_Command(group);	// RA2: as above
 			} else if (Group_Is_All_Selected(group)) {	// RA2: as above
-				Group_Reselect(group);	// RA2: as above
+				Center_Team_Command(group);	// RA2: as above
 			} else {	// RA2: as above
-				Group_Select(group);	// RA2: as above
+				Select_Team_Command(group);	// RA2: as above
 			}
 		} else if (id == TypeSelectCommand) {	// RA2: as above
 			Type_Select_Command();	// RA2: as above

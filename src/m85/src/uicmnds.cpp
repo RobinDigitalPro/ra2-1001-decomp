@@ -200,29 +200,29 @@ void __cdecl Command_Deploy(void) // RA2: 0x006F5940
 /// <summary>
 /// Orders the selected objects to guard the area they stand in.
 /// </summary>
-void __fastcall Command_Guard(void) // RA2: 0x006F5B10
-{
-	if (Planning_Is_Active()) { // RA2: as above
-		Planning_Refuse_Area_Guard(); // RA2: planning mode refuses the order and says so (0x00616E70)
-		return; // RA2: as above
-	}
-	if (CurrentObject.Count() > 0) { // RA2: as above
-		bool agreed = true; // RA2: as above
-		int count = CurrentObject.Count(); // RA2: as above
-		for (int index = 0; index < count; index++) { // RA2: as above
-			ObjectClass * object = CurrentObject[index]; // RA2: as above
-			if (object != NULL && (object->AbstractFlags & 1) && object->Can_Player_Move() && object->Can_Player_Fire()) { // RA2: as above
-				agreed = ((TechnoClass *)object)->Player_Assign_Mission(MISSION_GUARD_AREA, (AbstractClass *)object->Get_Target_Cell_Ptr(), NULL, NULL); // RA2: as above
-				if (!agreed) { // RA2: as above
-					return; // RA2: as above
-				}
-			}
-		}
-		if (agreed) { // RA2: as above
-			VocClass::PlayGlobal(Rule->GuardSound, 1.0f, 0x2000); // RA2: as above
-		}
-	}
-}
+// level-2 1.001: twin of the claimed src/ra2/UICmnds.cpp body (one definition; tab.cpp calls the ra2 name, twins2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Orders the selected objects to stop.
@@ -268,21 +268,21 @@ void __cdecl Command_Cheer(void) // RA2: 0x006F5C50
 /// <summary>
 /// Makes the selected objects the control group, taking them out of any other group first.
 /// </summary>
-void __fastcall Group_Assign(int group) // RA2: 0x006F5D90
-{
-	int count = Technos.Count(); // RA2: the group number is stored minus 1; objects already in the group leave it first, the selected ones enter it
-	for (int index = 0; index < count; index++) { // RA2: as above
-		TechnoClass * techno = Technos[index]; // RA2: as above
-		if (techno != NULL && !techno->IsInLimbo && Is_Player_Side(techno)) { // RA2: as above
-			if (techno->Group == group - 1) { // RA2: as above
-				techno->Group = -1; // RA2: as above
-			}
-			if (techno->IsSelected) { // RA2: as above
-				techno->Group = group - 1; // RA2: as above
-			}
-		}
-	}
-}
+// level-2 1.001: twin of the claimed src/ra2/UICmnds.cpp body (one definition; tab.cpp calls the ra2 name, twins2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Takes every object of the player out of a control group.
@@ -337,52 +337,52 @@ static inline void Cancel_Click_Modes(void) // RA2: no function of its own
 /// <summary>
 /// Selects the control group; a second press within 25 frames centers the view on it.
 /// </summary>
-void __fastcall Group_Select(int group) // RA2: 0x006F5F00
-{
-	Cancel_Click_Modes(); // RA2: a second press of the same group within 25 frames, while the selection is exactly that group, centers the view instead
-	if (Frame - GroupSelectFrame < 25 && group == GroupSelectGroup && Group_Is_Selection(group)) { // RA2: as above
-		Group_Reselect(group); // RA2: as above
-		return; // RA2: as above
-	}
-	GroupSelectFrame = Frame; // RA2: as above
-	GroupSelectGroup = group; // RA2: as above
-	TacticalMap->Unselect_All(); // RA2: as above
-	AllowVoice = true; // RA2: as above
-	for (int index = 0; index < Technos.Count(); index++) { // RA2: as above
-		TechnoClass * techno = Technos[index]; // RA2: as above
-		if (techno != NULL && !techno->IsInLimbo && techno->Group == group - 1 && Is_Player_Side(techno) && !techno->IsSelected) { // RA2: as above
-			techno->Select(); // RA2: as above
-			techno->RadarFlashTimer = Rule->RadarCombatFlashTime; // RA2: as above
-			AllowVoice = false; // RA2: as above
-		}
-	}
-	AllowVoice = true; // RA2: as above
-	TechnoClass::Reset_Action_Line_Timer(); // RA2: as above
-}
+// level-2 1.001: twin of the claimed src/ra2/UICmnds.cpp body (one definition; tab.cpp calls the ra2 name, twins2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Selects the control group on top of the selection and centers the view on it.
 /// </summary>
-void __fastcall Group_Reselect(int group) // RA2: 0x006F60D0
-{
-	Cancel_Click_Modes(); // RA2: the first selected object keeps the selection only when it is a foot object of this group
-	if (CurrentObject.Count() != 0) { // RA2: as above
-		ObjectClass * object = CurrentObject[0]; // RA2: as above
-		if (!object->Is_Foot() || ((FootClass *)CurrentObject[0])->Group != group - 1) { // RA2: as above
-			TacticalMap->Unselect_All(); // RA2: as above
-		}
-	}
-	for (int index = 0; index < Technos.Count(); index++) { // RA2: as above
-		TechnoClass * techno = Technos[index]; // RA2: as above
-		if (techno != NULL && !techno->IsInLimbo && techno->Group == group - 1 && Is_Player_Side(techno) && !techno->IsSelected) { // RA2: as above
-			techno->Select(); // RA2: as above
-			AllowVoice = false; // RA2: as above
-		}
-	}
-	Map.Center_Map(); // RA2: as above
-	Map.Flag_To_Redraw((GScreenRedrawFlags)1); // RA2: as above
-	AllowVoice = true; // RA2: as above
-}
+// level-2 1.001: twin of the claimed src/ra2/UICmnds.cpp body (one definition; tab.cpp calls the ra2 name, twins2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Adds the control group to the selection.
@@ -431,24 +431,24 @@ void __cdecl Command_Beacon(void) // RA2: 0x006F64B0
 /// <summary>
 /// Turns planning mode on.
 /// </summary>
-void __fastcall Command_Planning_Mode_On(bool sound) // RA2: 0x006F64D0
-{
-	if (MuteSWLaunches == 0) { // RA2: as above
-		Planning_Begin(); // RA2: 0x00614760 starts planning mode; 0x00616EC0 shows the help for it
-		Planning_Show_Help(sound, true); // RA2: as above
-	}
-}
+// level-2 1.001: twin of the claimed src/ra2/UICmnds.cpp body (one definition; tab.cpp calls the ra2 name, twins2)
+
+
+
+
+
+
 
 /// <summary>
 /// Turns planning mode off.
 /// </summary>
-void __fastcall Command_Planning_Mode_Off(bool sound) // RA2: 0x006F64F0
-{
-	Planning_End(); // RA2: 0x006147B0 ends planning mode; the help is shown only when the launch announcements are not muted
-	if (MuteSWLaunches == 0) { // RA2: as above
-		Planning_Show_Help(sound, false); // RA2: as above
-	}
-}
+// level-2 1.001: twin of the claimed src/ra2/UICmnds.cpp body (one definition; tab.cpp calls the ra2 name, twins2)
+
+
+
+
+
+
 
 /// <summary>
 /// Whether planning mode is on.

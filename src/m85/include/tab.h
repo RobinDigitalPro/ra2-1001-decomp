@@ -170,14 +170,14 @@ void __cdecl Command_Attack_Move(void); // RA2: 0x6F6570; refused with nothing s
 void __cdecl Command_Beacon(void); // RA2: 0x6F64B0
 void __cdecl Command_Cheer(void); // RA2: 0x6F5C50; queues a cheer event once MaximumCheerRate frames have passed
 void __cdecl Command_Deploy(void); // RA2: 0x6F5940
-void Command_Guard(void); // RA2: 0x6F5B10
-void Command_Planning_Mode_On(bool sound); // RA2: 0x6F64D0
-void Command_Planning_Mode_Off(bool sound); // RA2: 0x6F64F0
+void Guard_Command(void); // RA2: 0x6F5B10
+void Planning_Mode_Begin(bool sound); // RA2: 0x6F64D0
+void Planning_Mode_End(bool sound); // RA2: 0x6F64F0
 void __cdecl Command_Stop(void); // RA2: 0x6F5BC0
 void Type_Select_Command(void); // RA2: 0x6F7360; 1.001 0x6EC1B0, fastcall (claimed in src/ra2/UICmnds.cpp, meastes Command_Type_Select)
 int Group_Count(int group); // RA2: 0x6F5870; the player's technos in a team
-void Group_Assign(int group); // RA2: 0x6F5D90; the selection becomes the team
+void Create_Team_Command(int group); // RA2: 0x6F5D90; the selection becomes the team
 bool Group_Is_All_Selected(int group); // RA2: 0x6F5800
-void Group_Reselect(int group); // RA2: 0x6F60D0
-void Group_Select(int group); // RA2: 0x6F5F00
+void Center_Team_Command(int group); // RA2: 0x6F60D0
+void Select_Team_Command(int group); // RA2: 0x6F5F00
 void Group_Clear(int group); // RA2: 0x6F5E10
