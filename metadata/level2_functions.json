@@ -43150,85 +43150,85 @@
  },
  {
   "rva": "0x130190",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E2",
-  "name": "dynamic initializer (ZeroRect)"
+  "name": "dynamic initializer (RECT_NONE)"
  },
  {
   "rva": "0x1301b0",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1301e0",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x130200",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x130220",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x130240",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x130260",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x130280",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1302c0",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x1302f0",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x130320",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x130350",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x130360",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "_$E38",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x130380",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "?Stop_Execution@@YIXXZ",
   "name": "Stop_Execution",
   "evidence": "identical body, placed by source order (GUIDE D7); name not independently proven"
@@ -43247,19 +43247,19 @@
  },
  {
   "rva": "0x1304f0",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Is_Mouse_Key@WWKeyboardClass@@SI_NG@Z",
+  "tu": "src/m85/src/keyboard.cpp",
+  "symbol": "?Is_Mouse_Key@WWKeyboardClass@@CI_NG@Z",
   "name": "WWKeyboardClass::Is_Mouse_Key"
  },
  {
   "rva": "0x130520",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Is_Char_Key@WWKeyboardClass@@SI_NE@Z",
-  "name": "WWKeyboardClass::Is_Char_Key"
+  "tu": "src/m85/src/keyboard.cpp",
+  "symbol": "?Is_Wheel_Key@WWKeyboardClass@@CI_NG@Z",
+  "name": "WWKeyboardClass::Is_Wheel_Key"
  },
  {
   "rva": "0x130530",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "?Check@WWKeyboardClass@@QBEGXZ",
   "name": "WWKeyboardClass::Check"
  },
@@ -43289,13 +43289,13 @@
  },
  {
   "rva": "0x130900",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Put_Char_Message@WWKeyboardClass@@QAE_ND@Z",
-  "name": "WWKeyboardClass::Put_Char_Message"
+  "tu": "src/m85/src/keyboard.cpp",
+  "symbol": "?Put_Char@WWKeyboardClass@@AAE_ND@Z",
+  "name": "WWKeyboardClass::Put_Char"
  },
  {
   "rva": "0x130980",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "?To_ASCII@WWKeyboardClass@@QAEDG@Z",
   "name": "WWKeyboardClass::To_ASCII"
  },
@@ -43307,14 +43307,14 @@
  },
  {
   "rva": "0x130af0",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "?Down@WWKeyboardClass@@QAE_NG@Z",
   "name": "WWKeyboardClass::Down"
  },
  {
   "rva": "0x130b40",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Fetch_Element@WWKeyboardClass@@QAEGXZ",
+  "tu": "src/m85/src/keyboard.cpp",
+  "symbol": "?Fetch_Element@WWKeyboardClass@@AAEGXZ",
   "name": "WWKeyboardClass::Fetch_Element"
  },
  {
@@ -43343,13 +43343,13 @@
  },
  {
   "rva": "0x130c20",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Fill_Buffer_From_System@WWKeyboardClass@@QAEXXZ",
+  "tu": "src/m85/src/keyboard.cpp",
+  "symbol": "?Fill_Buffer_From_System@WWKeyboardClass@@AAEXXZ",
   "name": "WWKeyboardClass::Fill_Buffer_From_System"
  },
  {
   "rva": "0x130c50",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
+  "tu": "src/m85/src/keyboard.cpp",
   "symbol": "?Clear@WWKeyboardClass@@QAEXXZ",
   "name": "WWKeyboardClass::Clear"
  },
@@ -43361,8 +43361,8 @@
  },
  {
   "rva": "0x1310c0",
-  "tu": "src/ra2/unnamed/TU_5301B0.cpp",
-  "symbol": "?Available_Buffer_Room@WWKeyboardClass@@QAEHXZ",
+  "tu": "src/m85/src/keyboard.cpp",
+  "symbol": "?Available_Buffer_Room@WWKeyboardClass@@ABEHXZ",
   "name": "WWKeyboardClass::Available_Buffer_Room"
  },
  {

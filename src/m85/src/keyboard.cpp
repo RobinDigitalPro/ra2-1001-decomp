@@ -49,8 +49,10 @@
  *   WWKeyboardClass::Available_Buffer_Room -- Fetch the quantity of free elements in the keybo*
  *   WWKeyboardClass::Put_Mouse_Message -- Stores a mouse type message into the keyboard buffer*
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_5301B0.cpp are this module's own (kb2)
 #include "always.h"
+#include "rect.h" // level-2 1.001: MERGED module start: RECT_NONE is this module's first initializer (was TU_5301B0.cpp; kb2)
+#include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_5301B0.cpp; kb2)
 
 #include "keyboard.h"
 #include "session.h" // RA2: the message list
@@ -62,6 +64,18 @@
 
 
 #define	ARRAY_SIZE(x)		int(sizeof(x)/sizeof(x[0]))
+
+
+/// <summary>
+/// Halts the game for a waiting programmer.
+/// This routine is what the Scroll Lock key calls. It does nothing on its own -- the
+/// point of it is to be somewhere convenient to hang a breakpoint, so that the game can
+/// be stopped from the keyboard at an interesting moment.
+/// </summary>
+void Stop_Execution(void) // level-2 1.001: MERGED (kb2): the claim 0x130380 (was TU_5301B0.cpp); identical body placed by source order (ORDER_PLACED)
+{
+	//	__asm nop			// Is this line needed?
+}
 
 
 /// Appeared in TS 2.00
@@ -134,8 +148,7 @@ unsigned short WWKeyboardClass::Buff_Get(void)
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-// level-2 1.001: LINK WWKeyboardClass::Is_Mouse_Key is defined out of line once, as ?Is_Mouse_Key@WWKeyboardClass@@SI_NG@Z in src/ra2/unnamed/TU_5301B0.cpp (claimed 0x1304f0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline bool WWKeyboardClass::Is_Mouse_Key(unsigned short key)
+bool WWKeyboardClass::Is_Mouse_Key(unsigned short key) // level-2 1.001: MERGED (kb2): the claim 0x1304f0 (was TU_5301B0.cpp)
 {
 	key &= 0xFF;
 	return(key == VK_LBUTTON || key == VK_MBUTTON || key == VK_RBUTTON);
@@ -145,7 +158,7 @@ inline bool WWKeyboardClass::Is_Mouse_Key(unsigned short key)
 /// <summary>
 /// RA2: does the key refer to the mouse wheel?
 /// </summary>
-inline bool WWKeyboardClass::Is_Wheel_Key(unsigned short key) // RA2: at 0x5322C0 (YR's body)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
+bool WWKeyboardClass::Is_Wheel_Key(unsigned short key) // RA2: at 0x5322C0 (YR's body)   // level-2 1.001: MERGED (kb2): the claim 0x130520 (was TU_5301B0.cpp Is_Char_Key)
 {
 	key &= 0xFF;
 	return(key == 0xA);
@@ -168,7 +181,7 @@ inline bool WWKeyboardClass::Is_Wheel_Key(unsigned short key) // RA2: at 0x5322C
  *   10/16/1995 PWG : Created.                                                                 *
  *   09/24/1996 JLB : Converted to new style keyboard system.                                  *
  *=============================================================================================*/
-inline unsigned short WWKeyboardClass::Check(void) const // level-2 1.001: LINK names4: defined out of line once, as the claim ?Check@WWKeyboardClass@@QBEGXZ in src/ra2/unnamed/TU_5301B0.cpp; this same-body copy is inline (no second definition)
+unsigned short WWKeyboardClass::Check(void) const // level-2 1.001: MERGED (kb2): the claim 0x130530 (was TU_5301B0.cpp)
 {
 	((WWKeyboardClass *)this)->Fill_Buffer_From_System();
 	if (Is_Buffer_Empty()) return(false);
@@ -312,8 +325,7 @@ bool WWKeyboardClass::Put_Mouse_Message(unsigned short vk_key, int x, int y, boo
 /// RA2: queues a typed character: a wheel key (VK 0x0A) followed by the character's code, which Buff_Get stores in
 /// MouseWheel for To_Char.
 /// </summary>
-// level-2 1.001: LINK WWKeyboardClass::Put_Char is defined out of line once, as ?Put_Char_Message@WWKeyboardClass@@QAE_ND@Z in src/ra2/unnamed/TU_5301B0.cpp (claimed 0x130900); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline bool WWKeyboardClass::Put_Char(char character) // RA2: not in TibSun, at 0x5326A0
+bool WWKeyboardClass::Put_Char(char character) // RA2: not in TibSun, at 0x5326A0 // level-2 1.001: MERGED (kb2): the claim 0x130900 (was TU_5301B0.cpp Put_Char_Message)
 {
 	if (IgnoreInput) {
 		return(true);
@@ -346,6 +358,29 @@ inline bool WWKeyboardClass::Put_Char(char character) // RA2: not in TibSun, at 
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
+char WWKeyboardClass::To_ASCII(unsigned short key) // level-2 1.001: MERGED (kb2): the claim 0x130980 (was TU_5301B0.cpp)
+{
+	if (key & WWKEY_RLS_BIT) return('\0');
+	if ((key & 0xFF) == VK_HOME) return('\b');
+	if ((key & 0xFF) == VK_END) return('\\');
+
+	char buffer[10];
+	unsigned short shift = (unsigned short)(key & WWKEY_SHIFT_BIT);
+	if (shift) KeyState[VK_SHIFT] = 0x80;
+	unsigned short ctrl = (unsigned short)(key & WWKEY_CTRL_BIT);
+	if (ctrl) KeyState[VK_CONTROL] = 0x80;
+	unsigned short alt = (unsigned short)(key & WWKEY_ALT_BIT);
+	if (alt) KeyState[VK_MENU] = 0x80;
+
+	unsigned scancode = MapVirtualKey(key, 0);
+	int result = ToAscii(key, scancode, KeyState, (LPWORD)buffer, 0);
+
+	if (shift) KeyState[VK_SHIFT] = 0;
+	if (ctrl) KeyState[VK_CONTROL] = 0;
+	if (alt) KeyState[VK_MENU] = 0;
+
+	return((result == 1) ? buffer[0] : '\0');
+}
 
 
 
@@ -402,6 +437,16 @@ char WWKeyboardClass::To_Char(unsigned short key) // RA2: not in TibSun, at 0x53
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
+bool WWKeyboardClass::Down(unsigned short key) // level-2 1.001: MERGED (kb2): the claim 0x130af0 (was TU_5301B0.cpp)
+{
+	key &= 0xFF;
+	if (key == VK_LBUTTON || key == VK_RBUTTON) {
+		if (GetSystemMetrics(SM_SWAPBUTTON) == TRUE) {
+			key = (key == VK_LBUTTON) ? VK_RBUTTON : VK_LBUTTON;
+		}
+	}
+	return(Get_Async_Key_State(key) != 0); // RA2: Get_Async_Key_State
+}
 
 
 
@@ -421,8 +466,7 @@ char WWKeyboardClass::To_Char(unsigned short key) // RA2: not in TibSun, at 0x53
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-// level-2 1.001: LINK WWKeyboardClass::Fetch_Element is defined out of line once, as ?Fetch_Element@WWKeyboardClass@@QAEGXZ in src/ra2/unnamed/TU_5301B0.cpp (claimed 0x130b40); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline unsigned short WWKeyboardClass::Fetch_Element(void)
+unsigned short WWKeyboardClass::Fetch_Element(void) // level-2 1.001: MERGED (kb2): the claim 0x130b40 (was TU_5301B0.cpp)
 {
 	unsigned short val = 0;
 	if (Head != Tail) {
@@ -450,7 +494,7 @@ inline unsigned short WWKeyboardClass::Fetch_Element(void)
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-unsigned short WWKeyboardClass::Peek_Element(void) const // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130b80 (one keyboard module in retail); src/ra2/unnamed/TU_5301B0.cpp keeps an inline-only copy for its inlined callers
+unsigned short WWKeyboardClass::Peek_Element(void) const // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130b80 (one keyboard module in retail); kb2 merged the rest of the module (TU_5301B0.cpp) into this file
 {
 	if (!Is_Buffer_Empty()) {
 		return(Buffer[Head]);
@@ -475,7 +519,7 @@ unsigned short WWKeyboardClass::Peek_Element(void) const // level-2 1.001: kbfix
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool WWKeyboardClass::Put_Element(unsigned short val) // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130ba0 (one keyboard module in retail); src/ra2/unnamed/TU_5301B0.cpp keeps an inline-only copy for its inlined callers
+bool WWKeyboardClass::Put_Element(unsigned short val) // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130ba0 (one keyboard module in retail); kb2 merged the rest of the module (TU_5301B0.cpp) into this file
 {
 	if (!Is_Buffer_Full()) {
 		int temp = (Tail+1) % ARRAY_SIZE(Buffer);
@@ -502,7 +546,7 @@ bool WWKeyboardClass::Put_Element(unsigned short val) // level-2 1.001: kbfix1: 
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool WWKeyboardClass::Is_Buffer_Full(void) const // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130be0 (one keyboard module in retail); src/ra2/unnamed/TU_5301B0.cpp keeps an inline-only copy for its inlined callers
+bool WWKeyboardClass::Is_Buffer_Full(void) const // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130be0 (one keyboard module in retail); kb2 merged the rest of the module (TU_5301B0.cpp) into this file
 {
 	if ((Tail + 1) % ARRAY_SIZE(Buffer) == Head) {
 		return(true);
@@ -525,7 +569,7 @@ bool WWKeyboardClass::Is_Buffer_Full(void) const // level-2 1.001: kbfix1: the c
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool WWKeyboardClass::Is_Buffer_Empty(void) const // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130c00 (one keyboard module in retail); src/ra2/unnamed/TU_5301B0.cpp keeps an inline-only copy for its inlined callers
+bool WWKeyboardClass::Is_Buffer_Empty(void) const // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130c00 (one keyboard module in retail); kb2 merged the rest of the module (TU_5301B0.cpp) into this file
 {
 	if (Head == Tail) {
 		return(true);
@@ -550,8 +594,7 @@ bool WWKeyboardClass::Is_Buffer_Empty(void) const // level-2 1.001: kbfix1: the 
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-// level-2 1.001: LINK WWKeyboardClass::Fill_Buffer_From_System is defined out of line once, as ?Fill_Buffer_From_System@WWKeyboardClass@@QAEXXZ in src/ra2/unnamed/TU_5301B0.cpp (claimed 0x130c20); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void WWKeyboardClass::Fill_Buffer_From_System(void)
+void WWKeyboardClass::Fill_Buffer_From_System(void) // level-2 1.001: MERGED (kb2): the claim 0x130c20 (was TU_5301B0.cpp)
 {
 	if (!Is_Buffer_Full()) {
 		Windows_Message_Handler();
@@ -573,6 +616,13 @@ inline void WWKeyboardClass::Fill_Buffer_From_System(void)
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
+void WWKeyboardClass::Clear(void) // level-2 1.001: MERGED (kb2): the claim 0x130c50 (was TU_5301B0.cpp)
+{
+	Fill_Buffer_From_System();
+	Head = Tail;
+	Fill_Buffer_From_System();
+	Head = Tail;
+}
 
 
 
@@ -785,21 +835,9 @@ int WWKeyboardClass::Message_Handler(HWND window, UINT message, UINT wParam, LON
  * HISTORY:                                                                                    *
  *   11/02/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-inline int WWKeyboardClass::Available_Buffer_Room(void) const   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
+int WWKeyboardClass::Available_Buffer_Room(void) const // level-2 1.001: MERGED (kb2): the claim 0x1310c0 (was TU_5301B0.cpp)
 {
 	return(ARRAY_SIZE(Buffer) - abs(Tail - Head));
 }
 
-
-/// <summary>
-/// Halts the game for a waiting programmer.
-/// This routine is what the Scroll Lock key calls. It does nothing on its own -- the
-/// point of it is to be somewhere convenient to hang a breakpoint, so that the game can
-/// be stopped from the keyboard at an interesting moment.
-/// </summary>
-// level-2 1.001: LINK ?Stop_Execution@@YIXXZ is defined out of line once, in src/ra2/unnamed/TU_5301B0.cpp (claimed 0x130380); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
-inline void Stop_Execution (void)
-{
-	//	__asm nop			// Is this line needed?
-}
 

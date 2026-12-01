@@ -1078,4 +1078,28 @@ the m85 / ra2 module split is merged):
   see PROPOSALS 2), blight TPoint3D<int>, missile TVelocity3D<double>, movies VectorClass / DynamicVectorClass <char const*> and
   <MovieHandle*>, wdtconflict VectorCursor<rc_ptr<GameOption>>, WDTSel rc_ptr / VectorCursor / VectorClass<MSSfxEntry*>,
   xsurface BlitPlain / BlitTrans, BLIT_INSTANCES (all 81 class lines hold claims).
+# kb2 REMATCH additions (2026-12-02)
+
+## Keyboard module merged into one TU (no steering, no count anchor, no kind-2 / kind-3)
+- **ra2 src/ra2/unnamed/TU_5301B0.cpp deleted.** All 24 claims (13 initializers 0x130190-0x130360, Stop_Execution 0x130380 and
+  10 WWKeyboardClass members) now live in **m85 src/m85/src/keyboard.cpp**, in retail order (0x130190 .. 0x1310c0, one module).
+- **Labels removed** (the twin construct is gone): the `// level-2 1.001: LINK ... dedupe twin1 / dup1 / names4` inline copies of
+  Is_Mouse_Key, Check, Put_Char, Fetch_Element, Fill_Buffer_From_System and Stop_Execution, the `INLINE-ONLY (end phase)` labels of
+  Is_Wheel_Key and Available_Buffer_Room, and kbfix1's four INLINE-ONLY copies in TU_5301B0.cpp (deleted with the file).
+- **New labels** `// level-2 1.001: MERGED (kb2): the claim <rva> (was TU_5301B0.cpp ...)` on each moved definition, and
+  `MERGED module start` on the RA2_GEO_DROP line and the two new includes (rect.h: RECT_NONE = first initializer 0x130190;
+  geometry.h: the twelve geometry constants 0x1301b0-0x130360). RA2_GEO_DROP is now only GEO_NONE_REDECL (W31).
+- **Name changes of claims** (decorations follow m85 keyboard.h; no other object referenced the old names):
+  - 0x130520 `WWKeyboardClass::Is_Char_Key(unsigned char)` -> `WWKeyboardClass::Is_Wheel_Key(unsigned short)` (private static).
+    The m85 body `key &= 0xFF; return key == 0xA;` compiles to the retail `xor eax,eax; cmp cl,0xa; sete al; ret`; its inlined
+    expansions in Buff_Get / Put_Key_Message keep the 16-bit `cmp cx/ax,0xa`. Rework: the 0x0A key is the typed-character key
+    (Put_Char / To_Char), so "Is_Char_Key" may be the better name; neither name is binary-proven.
+  - 0x130900 `Put_Char_Message` -> `Put_Char` (private, m85 / meastes name).
+  - 0x130190 zero rectangle `ZeroRectA` -> the module's `RECT_NONE` (W31).
+  - Access / const only: Is_Mouse_Key (public -> private static), Fetch_Element, Fill_Buffer_From_System (public -> private),
+    Available_Buffer_Room (public -> private const).
+- **New bodies in keyboard.cpp** (were only in TU_5301B0): To_ASCII 0x130980 (the claimed ra2 body with m85 names), Down 0x130af0,
+  Clear 0x130c50. ORDER_PLACED Stop_Execution 0x130380 keeps its evidence label (metadata/level2_order_placed.json tu updated).
+- Header constants without retail claims of their own changed name with the module: TU_5301B0 `DEG_TO_RAD` / `FRAMES` are now
+  geometry.h `ONE_RAD` / `ISO_TILE_SIZE` (same values; the whole-object gate maps them and finds no other difference).
 
