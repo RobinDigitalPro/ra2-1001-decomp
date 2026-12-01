@@ -125,7 +125,7 @@ public:
     virtual int Clicked_On(KeyNumType & key, unsigned flags, int x, int y);  // slot 32 (+0x80, 0x4cecc0)
 
     static int Get_Color_Scheme();              // 0x4ceba0 (index into ColorSchemes; name provisional)
-    int Is_Enabled() const;                     // 0x4ced40 (name provisional)
+    bool Is_Enabled() const;                    // 0x4ced40 (bool: every claimed caller tests al; exec2)
     GadgetClass * Extract_Gadget_At(int x, int y);    // 0x4cee70 (name provisional)
 
     int X;                                      // +0x0c
@@ -297,7 +297,7 @@ void GadgetClass::Disable()
 
 
 // 0x4ced40
-int GadgetClass::Is_Enabled() const
+bool GadgetClass::Is_Enabled() const
 {
     return !IsDisabled;
 }

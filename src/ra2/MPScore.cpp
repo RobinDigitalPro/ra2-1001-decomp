@@ -152,7 +152,7 @@ public:
 extern DynamicVectorClass<HouseClass *> Houses;   // 0xa1a5c8
 
 // One score line, 0x70 bytes.
-struct MPScoreRecord {
+struct MPlayerScoreType {   // RTTI name (GAME.EXE .?AV?$DynamicVectorClass@PAUMPlayerScoreType@@@@); exec2: was MPScoreRecord
     wchar_t Name[20];                       // +0x00
     int Scheme;                             // +0x28
     int Wins;                               // +0x2c
@@ -195,13 +195,13 @@ BOOL CALLBACK MPScore_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPAR
 // One object: Compute_Scores only keeps its Wins/WinnerIndex store order when both are in the same
 // aggregate (separate globals let the compiler reorder them). Owner TU and real name not proven.
 struct MPScoreData {
-    MPScoreRecord Records[MAX_SCORE_PLAYERS];       // 0xa27534
+    MPlayerScoreType Records[MAX_SCORE_PLAYERS];       // 0xa27534
     int GameNumber;                                 // 0xa278b4
     int PlayerCount;                                // 0xa278b8
     int WinnerIndex;                                // 0xa278bc
 };
 class SessionClass { public: int Type; char Unknown_0004[0x1f6c - 4]; MPScoreData Score; }; extern SessionClass Session; // 0xa255c8; +0 Type: 4 = internet game, 5 = skirmish (provisional); +0x1F6C Score (see above)
-MPScoreRecord * SortedScores[MAX_SCORE_PLAYERS];    // 0xa59208
+MPlayerScoreType * SortedScores[MAX_SCORE_PLAYERS];    // 0xa59208
 int ScoreUnknownA5929C;                             // 0xa5929c, only cleared here
 int ScoreUnknownA592A0;                             // 0xa592a0, only cleared here
 
@@ -329,8 +329,8 @@ void Sort_Scores()
 // 0x5a79f0: highest score first.
 int __cdecl Score_Compare(void const * a, void const * b)
 {
-    MPScoreRecord * record1 = *(MPScoreRecord **)a;
-    MPScoreRecord * record2 = *(MPScoreRecord **)b;
+    MPlayerScoreType * record1 = *(MPlayerScoreType **)a;
+    MPlayerScoreType * record2 = *(MPlayerScoreType **)b;
     if (record1->Score == record2->Score) return 0;
     return (record1->Score > record2->Score) ? -1 : 1;
 }

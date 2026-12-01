@@ -48,6 +48,23 @@ Method (relocation scan over the link manifest = every tree TU minus link_exclud
     holds an unclaimed method at a slot whose retail entry is a claimed rva.  It assumes the compiled table has the retail slot
     layout; a table with a different layout gives false rows (e.g. __purecall pairs) - confirm with link8's whole-vtable check.
   * COFF weak externals (storage 105: ??_E -> ??_G alternate names in vtables) are resolved through their default symbol.
+  * PICKFIX (exec2, decision 2026-12-01): the final link runs `finallink.py --pickfix`, which retires every pick-any copy of a
+    claimed public code COMDAT (selection 2 in the claim TU's object) whose SIZE differs from the claimed copy, so LINK keeps
+    the claimed copy (split-TU `??_G` / header-inline picks that differ only by inlining).  The audit models that rule (off
+    with --no-pickfix): resolution skips retired copies.  A row that is an execution twin without the rule and OK with it is
+    class PICKFIX, risk 'resolved' (base_cls = the class without the rule); it is reported separately and never counted as
+    high.  A row whose pick the rule changes but does not resolve is classified on the fixed pick ('pickfix_changed').
+  * --compare PREV.json (exec2; vtpick2 proposal 6, coop2 proposal 5): groups only in this run are split into
+      RECLASS     same retail address, another class (EXEC_TWIN -> EXEC_XTU, EXEC_XTU -> PICKFIX, ...), callers a subset
+                  of PREV's callers at that address;
+      MOVED_PICK  same class, twin decoration and retail, another defining object (a template COMDAT whose picked copy moved
+                  to another object), callers a subset of PREV's;
+      NEW         everything else (a real new group: a batch may add none).
+    plus NEW_CALLER (a claimed caller at a retail address that PREV did not list there) and GONE groups.
+  * stale aliases (exec2; twins7 proposal 4): every alias entry is checked against the linked objects:
+      stale_target  the target decoration is defined by no linked object (a stale default after a rename: adds LNK2001);
+      redundant     the alias name itself is now defined by a linked object (the entry is never used);
+      unreferenced  no linked object references the alias name any more (the entry can be pruned).
 Output: one summary line and the JSON file (rows grouped by twin decoration with every caller).  Writes only --build, --out.
 Runtime (2026-12-01, 560 TUs): 22-25 s with a warm cache; a fresh copy of the tree compiles every TU once (~3 min).
 Baseline on P (report check_2026-12-01T113854Z): EXEC_TWIN 434, EXEC_XTU 349, EXEC_ALIAS 1, UNRESOLVED 4, high 122.
@@ -65,7 +82,8 @@ import level2_datatwin_audit as D   # noqa: E402  (object selection, GAME.EXE se
 from coffmatch import Obj           # noqa: E402,F401
 
 REL_DIR32, REL_DIR32NB, REL_REL32 = 0x06, 0x07, 0x14
-TOOL_VERSION = 'twins6-1'
+SCN_COMDAT = 0x1000
+TOOL_VERSION = 'exec2-1'
 IMAGE = 0x400000
 
 
@@ -88,6 +106,21 @@ def body(ob, s):
                     raw[off - s['value'] + k] = 0
             tg.append((off - s['value'], ob.by_index[idx]['name']))
     return bytes(raw), tg
+
+
+def code_comdats(ob):
+    """{public name: (section, size, selection)} of the code COMDAT keys of one object (finallink.code_comdats on Obj)."""
+    symptr = struct.unpack_from('<I', ob.data, 8)[0]
+    sel, out = {}, {}
+    for i, s in ob.by_index.items():
+        if s['storage'] == 3 and s['value'] == 0 and s['section'] > 0 and ob.data[symptr + 18 * i + 17]:
+            sel.setdefault(s['section'], ob.data[symptr + 18 * (i + 1) + 14])
+    for i, s in ob.by_index.items():
+        if s['storage'] == 2 and s['section'] > 0 and s['value'] == 0:
+            sec = ob.sections[s['section'] - 1]
+            if sec['chars'] & 0x20 and sec['chars'] & SCN_COMDAT:
+                out.setdefault(s['name'], (s['section'], sec['size'], sel.get(s['section'])))
+    return out
 
 
 class Image:
@@ -114,6 +147,7 @@ class Image:
 
 def audit(a, rep, objs, syms, aliases, twins):
     img = Image()
+    stats = collections.Counter()
     order = [tu for tu in D.tree_tus(os.path.abspath(a.root)) if tu in objs]
     claims = {(f['tu'], f['symbol']): int(f['rva'], 16) for f in rep['functions']}
     at_rva = collections.defaultdict(set)
@@ -142,6 +176,30 @@ def audit(a, rep, objs, syms, aliases, twins):
                 if is_code(ob, s):
                     codedef.setdefault(s['name'], (tu, s))
 
+    # PICKFIX model (finallink.pick_any_fix): claimed pick-any code COMDATs keep the claimed copy; other copies of another
+    # size are retired.  anydef_fix = the linker's pick under that rule.
+    comdats = {tu: code_comdats(objs[tu]) for tu in order}
+    want = {}
+    if a.pickfix:
+        for f in rep['functions']:
+            t = comdats.get(f['tu'], {}).get(f['symbol'])
+            if t and t[2] == 2:
+                want.setdefault(f['symbol'], (f['tu'], t[1]))
+    anydef_fix, retired = {}, collections.defaultdict(list)
+    for tu in order:
+        ob = objs[tu]
+        for s in ob.by_index.values():
+            if s['storage'] == 2 and s['section'] > 0 and not s['name'].startswith(('.', '$')):
+                n = s['name']
+                w = want.get(n)
+                if w and w[0] != tu and n in comdats[tu] and comdats[tu][n][1] != w[1]:
+                    if tu not in retired[n]:
+                        retired[n].append(tu)
+                    continue
+                anydef_fix.setdefault(n, (tu, s))
+    stats['pickfix_want'] = len(want)
+    stats['pickfix_retired_names'] = len(retired)
+
     def alias_of(n):
         v = aliases.get(n)
         return (v.get('target') if isinstance(v, dict) else v) if v else None
@@ -161,22 +219,23 @@ def audit(a, rep, objs, syms, aliases, twins):
             weak[k] = {id(x): m[i] for i, x in ob.by_index.items() if i in m}
         return weak[k].get(id(s))
 
-    def resolve(tu, ob, s, depth=0):
-        """-> (def tu, def name, def symbol, via) or None"""
+    def resolve(tu, ob, s, depth=0, fix=False):
+        """-> (def tu, def name, def symbol, via) or None; fix = with the PICKFIX rule"""
+        defs = anydef_fix if fix else anydef
         if s['storage'] == 3 and s['section'] > 0:
             return tu, s['name'], s, 'static'
         n = s['name']
-        if n in anydef:
-            dt, ds = anydef[n]
+        if n in defs:
+            dt, ds = defs[n]
             return dt, n, ds, 'extern'
         t = alias_of(n)
-        if t and t in anydef:
-            dt, ds = anydef[t]
+        if t and t in defs:
+            dt, ds = defs[t]
             return dt, t, ds, 'alias'
         if s['storage'] == 105 and depth < 4:
             dflt = weak_default(ob, s)
             if dflt is not None:
-                r = resolve(tu, ob, dflt, depth + 1)
+                r = resolve(tu, ob, dflt, depth + 1, fix)
                 if r:
                     return r[0], r[1], r[2], 'weak' if r[3] != 'alias' else 'alias'
         return None
@@ -204,7 +263,6 @@ def audit(a, rep, objs, syms, aliases, twins):
         return None
 
     rows = []
-    stats = collections.Counter()
     for tu in order:
         ob = objs[tu]
         for si, sec in enumerate(ob.sections):
@@ -270,12 +328,31 @@ def audit(a, rep, objs, syms, aliases, twins):
                         stats['to_unclaimed_rva'] += 1
                         continue
                     here = at_rva[rva]
-                    res = resolve(tu, ob, tgt)
+                    res0 = resolve(tu, ob, tgt)
+                    res = resolve(tu, ob, tgt, fix=True) if a.pickfix else res0
                     if res and (res[0], res[1]) in here:
-                        stats['ok' if res[3] != 'alias' else 'ok_alias'] += 1
+                        if res0 and (res0[0], res0[1]) in here:
+                            stats['ok' if res[3] != 'alias' else 'ok_alias'] += 1
+                            continue
+                        # executed twin without the rule, the claimed copy with it: PICKFIX (resolved by the link step)
+                        stats['pickfix_resolved_refs'] += 1
+                        row = dict(caller_kind=ck, caller_tu=ctu, caller=cname, kind=kind, target=tn, retail=hex(ad),
+                                   claims=sorted('%s|%s' % c for c in here), cls='PICKFIX', risk='resolved',
+                                   def_tu=res[0], def_name=res[1], via=res[3], same=True,
+                                   base_cls=('EXEC_XTU' if any(res0[1] == c[1] for c in here) else 'EXEC_TWIN')
+                                   if res0 else 'UNRESOLVED',
+                                   picked_without_rule=res0[0] if res0 else None,
+                                   retired=list(retired.get(res[1], [])))
+                        if ck == 'unclaimed':
+                            row['cls'] = 'VIA_UNCLAIMED.PICKFIX'
+                            row['risk'] = 'info'
+                        row['in_list'] = bool(twin_rows.get(res[1]) or twin_rows.get(tn))
+                        rows.append(row)
                         continue
                     row = dict(caller_kind=ck, caller_tu=ctu, caller=cname, kind=kind, target=tn, retail=hex(ad),
                                claims=sorted('%s|%s' % c for c in here))
+                    if a.pickfix and res != res0:
+                        row['pickfix_changed'] = dict(without_rule=res0[0] if res0 else None, with_rule=res[0] if res else None)
                     if not res:
                         row['cls'] = 'UNRESOLVED'
                     else:
@@ -320,12 +397,72 @@ def audit(a, rep, objs, syms, aliases, twins):
             g = groups[k] = dict(cls=r['cls'], risk=r['risk'], retail=r['retail'], twin=r.get('def_name', r['target']),
                                  twin_tu=r.get('def_tu'), via=r.get('via'), claims=r['claims'], same=r.get('same'),
                                  in_list=r['in_list'], callers=[])
+            for x in ('base_cls', 'picked_without_rule', 'retired', 'pickfix_changed'):
+                if x in r:
+                    g[x] = r[x]
         c = '%s %s:%s' % (r['kind'], r['caller_tu'], r['caller'])
         if c not in g['callers']:
             g['callers'].append(c)
         if r['risk'] == 'high' and g['risk'] != 'high':
             g['risk'] = 'high'
-    return list(groups.values()), rows, stats
+    # stale aliases (twins7 proposal 4)
+    undef = set()
+    for tu in order:
+        for s in objs[tu].by_index.values():
+            if s['storage'] in (2, 105) and s['section'] == 0:
+                undef.add(s['name'])
+    defs = anydef_fix if a.pickfix else anydef
+    al = []
+    for k in sorted(aliases):
+        t = alias_of(k)
+        flags = []
+        if not t or t not in defs:
+            flags.append('stale_target')
+        if k in defs:
+            flags.append('redundant')
+        if k not in undef:
+            flags.append('unreferenced')
+        if flags:
+            al.append(dict(alias=k, target=t, flags=flags))
+    return list(groups.values()), rows, stats, al
+
+
+def compare(groups, prev):
+    """--compare: split the groups only in this run into RECLASS / MOVED_PICK / NEW; NEW_CALLER and GONE (exec2)."""
+    key = lambda g: (g['cls'], g['twin_tu'], g['twin'], g['retail'])
+    pk = {key(g): g for g in prev['twins']}
+    by_rva = collections.defaultdict(list)
+    for g in prev['twins']:
+        by_rva[g['retail']].append(g)
+    nk = {key(g): g for g in groups}
+    out = dict(prev_utc=prev.get('utc'), prev_report=prev.get('report'), new=[], reclass=[], moved_pick=[], gone=[],
+               new_caller=[], risk_change=[])
+    for k, g in nk.items():
+        pcall = {c for p in by_rva.get(g['retail'], []) for c in p['callers']}
+        newc = sorted(set(g['callers']) - pcall)
+        if newc and not g['cls'].startswith('VIA_'):
+            out['new_caller'].append(dict(cls=g['cls'], twin=g['twin'], retail=g['retail'], callers=newc))
+        if k in pk:
+            if pk[k]['risk'] != g['risk']:
+                out['risk_change'].append(dict(key=list(k), old=pk[k]['risk'], new=g['risk']))
+            continue
+        e = dict(cls=g['cls'], risk=g['risk'], twin=g['twin'], twin_tu=g['twin_tu'], retail=g['retail'])
+        sub = not newc
+        moved = [p for p in by_rva.get(g['retail'], []) if p['cls'] == g['cls'] and p['twin'] == g['twin']
+                 and p['twin_tu'] != g['twin_tu'] and key(p) not in nk]
+        other = [p for p in by_rva.get(g['retail'], []) if p['cls'] != g['cls'] and key(p) not in nk]
+        if moved and sub:
+            e['from_tu'] = moved[0]['twin_tu']
+            out['moved_pick'].append(e)
+        elif other and sub:
+            e['from_cls'] = sorted({p['cls'] for p in other})
+            out['reclass'].append(e)
+        else:
+            out['new'].append(e)
+    for k, g in pk.items():
+        if k not in nk:
+            out['gone'].append(dict(cls=g['cls'], risk=g['risk'], twin=g['twin'], twin_tu=g['twin_tu'], retail=g['retail']))
+    return out
 
 
 def main():
@@ -339,6 +476,9 @@ def main():
     ap.add_argument('--aliases', default=os.path.join(W, 'tools', 'level2_link', 'link_aliases.json'))
     ap.add_argument('--twins')
     ap.add_argument('--unclaimed', action='store_true')
+    ap.add_argument('--no-pickfix', dest='pickfix', action='store_false',
+                    help='do not model finallink --pickfix (pre-2026-12-01 classification)')
+    ap.add_argument('--compare', help='previous audit JSON: report RECLASS / MOVED_PICK / NEW groups and NEW_CALLER')
     ap.add_argument('--no-mtime-trust', action='store_true')
     ap.add_argument('--recompile', action='store_true')
     ap.add_argument('-v', action='store_true')
@@ -353,7 +493,7 @@ def main():
     log = (lambda m: print(m, flush=True)) if a.v else (lambda m: None)
     objs, origin, problems = D.gather_objects(a, rep, log)
     t1 = time.time()
-    groups, rows, stats = audit(a, rep, objs, syms, aliases, twins)
+    groups, rows, stats, stale = audit(a, rep, objs, syms, aliases, twins)
     t2 = time.time()
     cnt = collections.Counter(g['cls'] for g in groups)
     risk = collections.Counter('%s.%s' % (g['cls'], g['risk']) for g in groups)
@@ -361,27 +501,44 @@ def main():
     res = dict(schema='level2_codetwin_audit_v1', tool=TOOL_VERSION, utc=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
                report=os.path.basename(a.report), root=os.path.abspath(a.root), counts=dict(cnt), risk=dict(risk),
                refs=dict(stats), objects=dict(oc), problems=problems,
-               seconds=dict(objects=round(t1 - t0, 1), audit=round(t2 - t1, 1)), twins=groups, rows=rows)
+               seconds=dict(objects=round(t1 - t0, 1), audit=round(t2 - t1, 1)), pickfix=bool(a.pickfix),
+               aliases=dict(entries=len(aliases), flagged=stale), twins=groups, rows=rows)
+    cmp_ = None
+    if a.compare:
+        cmp_ = res['compare'] = compare(groups, json.load(open(a.compare, encoding='utf-8')))
     outp = a.out or os.path.join(W, 'analysis', 'level2', 'codetwin_audit',
                                  'audit_%s.json' % rep['utc'].replace(':', '').replace('-', '')[:15])
     os.makedirs(os.path.dirname(os.path.abspath(outp)), exist_ok=True)
     json.dump(res, open(outp, 'w', encoding='utf-8'), indent=1, default=list)
     hi = sum(1 for g in groups if g['risk'] == 'high')
-    claimed_callers = len({c for g in groups if not g['cls'].startswith('VIA_') for c in g['callers']})
+    claimed_callers = len({c for g in groups if not g['cls'].startswith('VIA_') and g['cls'] != 'PICKFIX' for c in g['callers']})
+    sa = collections.Counter(f for x in stale for f in x['flags'])
     print('codetwin audit: ' + ' '.join('%s %d' % (c, cnt.get(c, 0)) for c in ('EXEC_TWIN', 'EXEC_XTU', 'EXEC_ALIAS', 'UNRESOLVED'))
+          + (' PICKFIX %d (resolved by finallink --pickfix)' % cnt.get('PICKFIX', 0) if a.pickfix else ' (pickfix not modelled)')
           + (' VIA_UNCLAIMED %d' % sum(v for k, v in cnt.items() if k.startswith('VIA_')) if a.unclaimed else '')
           + ' | high %d (bodies differ), low %d (same bytes) | claimed callers %d' % (
               hi, sum(1 for g in groups if g['risk'] == 'low'), claimed_callers)
           + ' | refs checked %d ok %d ok_alias %d to unclaimed rva %d' % (
               stats['refs_checked'], stats['ok'], stats['ok_alias'], stats['to_unclaimed_rva'])
           + ' | objects ' + ', '.join('%s %d' % kv for kv in sorted(oc.items()))
+          + ' | aliases %d: stale_target %d redundant %d unreferenced %d' % (
+              len(aliases), sa['stale_target'], sa['redundant'], sa['unreferenced'])
+          + (' | vs %s: NEW %d RECLASS %d MOVED_PICK %d NEW_CALLER %d GONE %d' % (
+              os.path.basename(a.compare), len(cmp_['new']), len(cmp_['reclass']), len(cmp_['moved_pick']),
+              len(cmp_['new_caller']), len(cmp_['gone'])) if cmp_ else '')
           + (' | PROBLEMS %d' % len(problems) if problems else '')
           + ' | %.0f s | %s' % (t2 - t0, outp))
     if a.v:
         for g in groups:
-            if g['risk'] in ('high', 'low'):
+            if g['risk'] in ('high', 'low', 'resolved'):
                 print('  %-10s %-4s %s %s [%s] <- %d: %s' % (g['cls'], g['risk'], g['retail'], g['twin'][:70], g['twin_tu'],
                                                           len(g['callers']), '; '.join(g['callers'][:3])[:200]))
+        for x in stale:
+            print('  ALIAS %-30s %s -> %s' % (','.join(x['flags']), x['alias'][:70], (x['target'] or '')[:70]))
+        if cmp_:
+            for kind in ('new', 'reclass', 'moved_pick', 'new_caller'):
+                for e in cmp_[kind]:
+                    print('  %-10s %s %s %s' % (kind.upper(), e.get('cls'), e['retail'], e['twin'][:80]))
     return 1 if problems else 0
 
 

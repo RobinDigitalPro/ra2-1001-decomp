@@ -233,10 +233,10 @@ const char *GadgetClass::CurrentColorScheme = DEFAULT_GADGET_SCHEME;
 
 
 
-bool GadgetClass::Is_Enabled(void) const // RA2: true unless disabled
-{
-	return(!IsDisabled);
-}
+// level-2 1.001: exec2: 1.006 twin of the claimed ra2 GADGET.CPP GadgetClass::Is_Enabled 0x4ced40 removed
+
+
+
 
 
 /***********************************************************************************************

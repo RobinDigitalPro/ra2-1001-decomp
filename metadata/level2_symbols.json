@@ -989,12 +989,6 @@
   "note": "thiscall, ret 4; name provisional",
   "source": "MPScore.claims.json"
  },
- "?SortedScores@@3PAPAUMPScoreRecord@@A": {
-  "address": "0xa59208",
-  "evidence": "data",
-  "note": "defined in this TU (BSS)",
-  "source": "MPScore.claims.json"
- },
  "?ScoreUnknownA5929C@@3HA": {
   "address": "0xa5929c",
   "evidence": "data",
@@ -1492,12 +1486,6 @@
   "note": "defined here",
   "source": "CampScor.claims.json"
  },
- "?CampaignSortedScores@@3PAPAUMPScoreRecord@@A": {
-  "address": "0x838790",
-  "evidence": "data",
-  "note": "defined here",
-  "source": "CampScor.claims.json"
- },
  "?CampaignTime@@3HA": {
   "address": "0x838850",
   "evidence": "data",
@@ -1524,12 +1512,6 @@
  },
  "?EndScoreCount@@3HA": {
   "address": "0x838830",
-  "evidence": "data",
-  "note": "defined here",
-  "source": "CampScor.claims.json"
- },
- "?EndSortedScores@@3PAPAUMPScoreRecord@@A": {
-  "address": "0x8387f0",
   "evidence": "data",
   "note": "defined here",
   "source": "CampScor.claims.json"
@@ -24448,5 +24430,23 @@
   "evidence": "data",
   "note": "the EVA voice list (m85 vox.cpp, object-defined 24 bytes); read by mono.cpp Debug_Window_Proc as Voxs.Count() (+0x10 = 0xab83c0, was the field twin AudioEventTypeCount; twins5)",
   "source": "twins5"
+ },
+ "?SortedScores@@3PAPAUMPlayerScoreType@@A": {
+  "address": "0xa59208",
+  "evidence": "data",
+  "note": "defined in this TU (BSS); exec2: RTTI struct name MPlayerScoreType (was ?SortedScores@@3PAPAUMPScoreRecord@@A)",
+  "source": "MPScore.claims.json"
+ },
+ "?CampaignSortedScores@@3PAPAUMPlayerScoreType@@A": {
+  "address": "0x838790",
+  "evidence": "data",
+  "note": "defined here; exec2: RTTI struct name MPlayerScoreType (was ?CampaignSortedScores@@3PAPAUMPScoreRecord@@A)",
+  "source": "CampScor.claims.json"
+ },
+ "?EndSortedScores@@3PAPAUMPlayerScoreType@@A": {
+  "address": "0x8387f0",
+  "evidence": "data",
+  "note": "defined here; exec2: RTTI struct name MPlayerScoreType (was ?EndSortedScores@@3PAPAUMPScoreRecord@@A)",
+  "source": "CampScor.claims.json"
  }
 }

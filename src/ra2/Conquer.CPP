@@ -1016,7 +1016,7 @@ void Unselect_All()                 // 0x482960 (Westwood RA1 conquer.cpp / m85 
     BeaconManager.Unselect_All();
 }
 
-TechnoTypeClass * Fetch_Techno_Type(RTTIType type, int id)
+TechnoTypeClass const * Fetch_Techno_Type(RTTIType type, int id)   // const result: the m85 / claimed callers' decoration (exec2)
 {
     switch (type) {
         case RTTI_UNIT:

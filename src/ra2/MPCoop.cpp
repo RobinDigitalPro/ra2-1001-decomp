@@ -556,7 +556,7 @@ int Player_Side_Combo_ID(int slot);                           // 0x4d0d70
 void Select_Side_Combo(HWND dialog, int id, int side);        // 0x4d1310
 void Fill_All_Side_Lists(HWND dialog);                  // 0x4d1030
 void Hide_Slot_Controls(HWND dialog, int count);       // 0x5c44c0 (provisional)
-int Coop_Selected_Campaign();                           // 0x5c0830 (provisional)
+int Get_Selected_Scenario_Row();                        // 0x5c0830 (m85 netshare.cpp claim; exec2: was Coop_Selected_Campaign)
 
 // Timers (as in MPScore.cpp).
 class SystemTimerClass {
@@ -686,20 +686,20 @@ struct MPlayerScoreType {
     char Data[0x70];
 };
 
-// Cooperative score screen (provisional name; 8 bytes, constructor 0x465820).
-class CoopScoreClass {
+// Cooperative score screen (RTTI CampaignScoreClass, CampScor.cpp; 8 bytes, constructor 0x465820).
+class CampaignScoreClass {
 public:
-    CoopScoreClass();                           // 0x465820
-    virtual ~CoopScoreClass();
-    virtual void Presentation(DynamicVectorClass<MPlayerScoreType *> scores, long time, bool unfinished, int level, wchar_t const * name);
+    CampaignScoreClass();                       // 0x465820
+    virtual ~CampaignScoreClass();
+    virtual void Presentation(DynamicVectorClass<MPlayerScoreType *> scores, int time, bool unfinished, int level, wchar_t const * name);
     int Field04;
 };
 
-// Final campaign screen (provisional name; 4 bytes, constructor 0x466e30).
-class CoopFinalClass {
+// Final campaign screen (RTTI CampaignEndScoreClass, CampScor.cpp; 4 bytes, constructor 0x466e30).
+class CampaignEndScoreClass {
 public:
-    CoopFinalClass();                           // 0x466e30
-    virtual ~CoopFinalClass();
+    CampaignEndScoreClass();                    // 0x466e30
+    virtual ~CampaignEndScoreClass();
     virtual void Presentation(DynamicVectorClass<MPlayerScoreType *> scores, int count, int level, int campaign, wchar_t const * name);
 };
 
@@ -850,7 +850,7 @@ public:
     bool Field4C;                                       // +0x4c
     bool SaveListed;                                    // +0x4d, saved game entry added to list 0x553
     int Field50;                                        // +0x50
-    CoopScoreClass * Score;                             // +0x54
+    CampaignScoreClass * Score;                             // +0x54
     int LocalPlayer;                                    // +0x58, index of the local player in Names
     DynamicVectorClass<NodeNameType *> Names;           // +0x5c, players of the last mission
     // Game settings remembered at the end of a mission (+0x74..+0xc8).
@@ -1130,7 +1130,7 @@ bool MPCooperative::Slot06()
     }
     int count;
     CampaignList->Get_Count(&count);
-    int index = Coop_Selected_Campaign();
+    int index = Get_Selected_Scenario_Row();
     if (index >= count) {
         if (Session.Players.Count() == 2) {
             Current->Set_Players(Session.Players[0]->Name, Session.Players[1]->Name);
@@ -1713,7 +1713,7 @@ void MPCooperative::Fill_Scenario_List(HWND list, DynamicVectorClass<MultiMissio
 {
     Field04 = true;
     if (Score == NULL) {
-        Score = new CoopScoreClass;
+        Score = new CampaignScoreClass;
     }
     SendMessageA(list, LB_RESETCONTENT, 0, 0);
     SaveListed = false;
@@ -1938,7 +1938,7 @@ int MPCooperative::Slot32()
 bool MPCooperative::Slot36()
 {
     if (Score == NULL) {
-        Score = new CoopScoreClass;
+        Score = new CampaignScoreClass;
     }
     if (Current == NULL) {
         return false;
@@ -1999,7 +1999,7 @@ void MPCooperative::Slot35(bool flag)
     if (done < total) {
         return;
     }
-    CoopFinalClass * final = new CoopFinalClass;
+    CampaignEndScoreClass * final = new CampaignEndScoreClass;
     if (final == NULL) {
         return;
     }

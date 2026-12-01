@@ -54,7 +54,7 @@ public:
 extern DynamicVectorClass<HouseClass *> Houses;   // 0xa1a5c8
 
 // One score line, 0x70 bytes (same record as MPScore.cpp).
-struct MPScoreRecord {
+struct MPlayerScoreType {   // RTTI name (GAME.EXE .?AV?$DynamicVectorClass@PAUMPlayerScoreType@@@@); exec2: was MPScoreRecord
     wchar_t Name[20];                       // +0x00
     int Scheme;                             // +0x28
     int Wins;                               // +0x2c
@@ -70,7 +70,7 @@ struct MPScoreRecord {
 
 // Defined in MPScore.cpp (0xa27534..0xa278bc); this TU fills the same records.
 struct MPScoreData {
-    MPScoreRecord Records[8];               // 0xa27534
+    MPlayerScoreType Records[8];               // 0xa27534
     int GameNumber;                         // 0xa278b4
     int PlayerCount;                        // 0xa278b8
     int WinnerIndex;                        // 0xa278bc
@@ -172,7 +172,7 @@ class CampaignScoreClass {
 public:
     CampaignScoreClass();
     virtual ~CampaignScoreClass();
-    virtual void Presentation(DynamicVectorClass<MPScoreRecord *> records, int time, bool ishost, int difficulty, wchar_t const * name);
+    virtual void Presentation(DynamicVectorClass<MPlayerScoreType *> records, int time, bool ishost, int difficulty, wchar_t const * name);
 
     static void Format_Time(wchar_t * buffer, int seconds);
     static void Set_Dialog_Number(HWND dialog, int id, int value);
@@ -193,7 +193,7 @@ class CampaignEndScoreClass {
 public:
     CampaignEndScoreClass();
     virtual ~CampaignEndScoreClass();
-    virtual void Presentation(DynamicVectorClass<MPScoreRecord *> records, int time, int difficulty, int campaign, wchar_t const * name);
+    virtual void Presentation(DynamicVectorClass<MPlayerScoreType *> records, int time, int difficulty, int campaign, wchar_t const * name);
 
     static void Set_Dialog_Number(HWND dialog, int id, int value);
     static void Format_Time(wchar_t * buffer, int seconds);
@@ -238,7 +238,7 @@ enum {
 
 static RectangleStruct ScoreRect(0, 0, 0, 0);       // 0x838780
 
-MPScoreRecord * CampaignSortedScores[MAX_SCORE_PLAYERS];   // 0x838790
+MPlayerScoreType * CampaignSortedScores[MAX_SCORE_PLAYERS];   // 0x838790
 int CampaignTime;                                   // 0x838850, game time in frames
 int CampaignDifficulty = -1;                        // 0x7bc418
 
@@ -260,7 +260,7 @@ int CampaignRecordCount;                            // 0x838854
 bool CampaignIsReady;                               // 0x838858
 wchar_t CampaignName[64];                           // 0x83885c (size unknown)
 
-MPScoreRecord * EndSortedScores[MAX_SCORE_PLAYERS]; // 0x8387f0
+MPlayerScoreType * EndSortedScores[MAX_SCORE_PLAYERS]; // 0x8387f0
 int EndScoreCount;                                  // 0x838830
 int EndDifficulty;                                  // 0x838818
 int EndTime;                                        // 0x8387e4, game time in frames
@@ -367,8 +367,8 @@ void CampaignScoreClass::Sort_Scores()
 // 0x465b50: highest score first.
 int __cdecl CampaignScoreClass::Score_Compare(void const * a, void const * b)
 {
-    MPScoreRecord * record1 = *(MPScoreRecord **)a;
-    MPScoreRecord * record2 = *(MPScoreRecord **)b;
+    MPlayerScoreType * record1 = *(MPlayerScoreType **)a;
+    MPlayerScoreType * record2 = *(MPlayerScoreType **)b;
     if (record1->Score == record2->Score) return 0;
     return (record1->Score > record2->Score) ? -1 : 1;
 }
@@ -614,7 +614,7 @@ static inline void Set_Text(HWND dialog, int id, wchar_t const * text)
 }
 
 // 0x4666a0
-void CampaignScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> records, int time, bool ishost, int difficulty, wchar_t const * name)
+void CampaignScoreClass::Presentation(DynamicVectorClass<MPlayerScoreType *> records, int time, bool ishost, int difficulty, wchar_t const * name)
 {
     CampaignRecordCount = records.ActiveCount;
     CampaignTime = time;
@@ -908,7 +908,7 @@ void CampaignEndScoreClass::Sort_Scores()
 }
 
 // 0x467650
-void CampaignEndScoreClass::Presentation(DynamicVectorClass<MPScoreRecord *> records, int time, int difficulty, int campaign, wchar_t const * name)
+void CampaignEndScoreClass::Presentation(DynamicVectorClass<MPlayerScoreType *> records, int time, int difficulty, int campaign, wchar_t const * name)
 {
     EndScoreCount = records.ActiveCount;
     wcscpy(EndName, name);

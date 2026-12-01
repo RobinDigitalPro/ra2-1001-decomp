@@ -1230,30 +1230,30 @@ void Go_Editor(bool flag)
  * HISTORY:                                                                                    *
  *   05/08/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-TechnoTypeClass const * Fetch_Techno_Type(RTTIType type, int id)
-{
-	switch (type) {
-		case RTTI_UNITTYPE:
-		case RTTI_UNIT:
-			return(TechnoTypeClass *)(UnitTypes[id]);
+// level-2 1.001: exec2: 1.006 twin of the claimed ra2 Conquer.CPP Fetch_Techno_Type 0x4829a0 removed (same decoration there now)
 
-		case RTTI_BUILDINGTYPE:
-		case RTTI_BUILDING:
-			return(TechnoTypeClass *)(BuildingTypes[id]);
 
-		case RTTI_INFANTRYTYPE:
-		case RTTI_INFANTRY:
-			return(TechnoTypeClass *)(InfantryTypes[id]);
 
-		case RTTI_AIRCRAFTTYPE:
-		case RTTI_AIRCRAFT:
-			return(TechnoTypeClass *)(AircraftTypes[id]);
 
-		default:
-			break;
-	}
-	return(NULL);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***************************************************************************

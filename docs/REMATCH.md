@@ -595,4 +595,15 @@ All edits are byte-neutral:
 - twin and dead-code removals marked `// level-2 1.001: coop2: ...` (line count kept).
 
 All 167 claims of the 5 gated TUs stay exact.
+# exec2 REMATCH additions (2026-12-01)
+
+No STEERING line, kind-2 COUNT ANCHOR or kind-3 construct was added. Labelled removals (line count kept):
+- src/m85/src/conquer.cpp: `// level-2 1.001: exec2: 1.006 twin of the claimed ra2 Conquer.CPP Fetch_Techno_Type 0x4829a0 removed`.
+- src/m85/src/gadget.cpp: `// level-2 1.001: exec2: 1.006 twin of the claimed ra2 GADGET.CPP GadgetClass::Is_Enabled 0x4ced40 removed`.
+- (follow-up batch) src/m85/src/smudtype.cpp: `// level-2 1.001: exec2: 1.006 twin of the claimed ra2 TU_67D300.cpp SmudgeTypeClass::Init 0x67d6e0 removed`.
+Declaration choices recorded for the rework (decoration unification, no runtime effect):
+- ra2 Conquer.CPP Fetch_Techno_Type returns `TechnoTypeClass const *`; ra2 GADGET.CPP Is_Enabled returns bool (callers test al);
+  ra2 TU_67D300 SmudgeTypeClass::Init(TheaterType).
+- ra2 MPScore.cpp / CampScor.cpp struct MPScoreRecord -> MPlayerScoreType (RTTI name); MPCoop.cpp stubs CampaignScoreClass /
+  CampaignEndScoreClass (RTTI names) and Get_Selected_Scenario_Row (m85 netshare.cpp claim 0x1c0830).
 

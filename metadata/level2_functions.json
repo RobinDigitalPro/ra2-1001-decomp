@@ -13774,7 +13774,7 @@
  {
   "rva": "0x666a0",
   "tu": "src/ra2/CampScor.cpp",
-  "symbol": "?Presentation@CampaignScoreClass@@UAEXV?$DynamicVectorClass@PAUMPScoreRecord@@@@H_NHPBG@Z",
+  "symbol": "?Presentation@CampaignScoreClass@@UAEXV?$DynamicVectorClass@PAUMPlayerScoreType@@@@H_NHPBG@Z",
   "name": "CampaignScoreClass::Presentation"
  },
  {
@@ -13816,7 +13816,7 @@
  {
   "rva": "0x67650",
   "tu": "src/ra2/CampScor.cpp",
-  "symbol": "?Presentation@CampaignEndScoreClass@@UAEXV?$DynamicVectorClass@PAUMPScoreRecord@@@@HHHPBG@Z",
+  "symbol": "?Presentation@CampaignEndScoreClass@@UAEXV?$DynamicVectorClass@PAUMPlayerScoreType@@@@HHHPBG@Z",
   "name": "CampaignEndScoreClass::Presentation"
  },
  {
@@ -17602,7 +17602,7 @@
  {
   "rva": "0x829a0",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "?Fetch_Techno_Type@@YIPAVTechnoTypeClass@@W4RTTIType@@H@Z",
+  "symbol": "?Fetch_Techno_Type@@YIPBVTechnoTypeClass@@W4RTTIType@@H@Z",
   "name": "Fetch_Techno_Type"
  },
  {
@@ -27875,7 +27875,7 @@
  {
   "rva": "0xced40",
   "tu": "src/ra2/GADGET.CPP",
-  "symbol": "?Is_Enabled@GadgetClass@@QBEHXZ",
+  "symbol": "?Is_Enabled@GadgetClass@@QBE_NXZ",
   "name": "GadgetClass::Is_Enabled"
  },
  {
