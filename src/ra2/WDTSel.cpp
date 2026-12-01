@@ -544,7 +544,7 @@ public:
     void Set_State(int state, MSEngine & engine, int unused);   // 0x325b70
     void Show_Highlight(bool show, MSEngine & engine);          // 0x325ce0
     void Set_Pending(int value);            // 0x325d50
-    int Take_Pending();                     // 0x325d60
+    MSAnim * Remove_Target_Anim();          // 0x325d60 (level-2 1.001: names5 2026-12-01: the m85 wdtterr.cpp claim; was int Take_Pending)
 
     int ID;                          // +08
     WideWstring Name;            // +0C
@@ -931,7 +931,7 @@ void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, boo
         for (TerritoryCursor & cursor = territories; cursor.Is_Valid(); ++cursor) {
             // level-2 1.001: STEERING retain the pending-territory accessor call.
             Territory * (rc_ptr<Territory>::* get_territory)() = &rc_ptr<Territory>::operator ->;
-            MSAnim * anim = (MSAnim *)((*cursor).*get_territory)()->Take_Pending();
+            MSAnim * anim = (MSAnim *)((*cursor).*get_territory)()->Remove_Target_Anim();
             if (anim != NULL) {
                 Remove_Anim(anim);
             }
@@ -1094,7 +1094,7 @@ void Selection::Clear_Pending()
 {
     TerritoryCursor territories(Map.Get()->Territories);
     for (TerritoryCursor & cursor = territories; cursor.Is_Valid(); ++cursor) {
-        MSAnim * anim = (MSAnim *)(*cursor)->Take_Pending();
+        MSAnim * anim = (MSAnim *)(*cursor)->Remove_Target_Anim();
         if (anim != NULL) {
             Remove_Anim(anim);
         }
@@ -1106,7 +1106,7 @@ void Selection::Clear_Pending2()
 {
     TerritoryCursor territories(Map.Get()->Territories);
     for (TerritoryCursor & cursor = territories; cursor.Is_Valid(); ++cursor) {
-        MSAnim * anim = (MSAnim *)(*cursor)->Take_Pending();
+        MSAnim * anim = (MSAnim *)(*cursor)->Remove_Target_Anim();
         if (anim != NULL) {
             Remove_Anim(anim);
         }
@@ -1396,7 +1396,7 @@ void Selection::Start()
     MouseCursor->Hide_Mouse();
     AlternateSurface->Fill(0);
     HiddenSurface->Fill(0);
-    VisibleSurface->Copy_From(*HiddenSurface, false, true);
+    VisibleSurface->Blit_From(*HiddenSurface, false, true);
     Keyboard->Clear();
     Map.Get()->Start_Intro(this, &Voice);
     while (MouseCursor->Get_Mouse_State() < 0) {

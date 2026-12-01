@@ -3632,7 +3632,7 @@ void Tactical::Select_These(Rect const & rect, void (*select_callback)(ObjectCla
 
 
 
-void Set_Type_Select_Mode(unsigned mode); // RA2: 0x6F6780 in the user interface commands (not in main yet)
+void Set_Last_Command(int command); // RA2: 0x6F6780 in the user interface commands; level-2 1.001: LINK names5 2026-12-01: the claim 0x2eb5e0 in src/ra2/UICmnds.cpp (was Set_Type_Select_Mode(unsigned))
 
 /// <summary>
 /// Unselects every currently selected object and resets the type selection command, so the
@@ -3643,7 +3643,7 @@ void Tactical::Unselect_All(void) // RA2: not in TibSun, at 0x6AAD40
 	while (CurrentObject.Count()) {
 		CurrentObject[0]->Unselect();
 	}
-	Set_Type_Select_Mode(0);
+	Set_Last_Command(0);
 }
 
 

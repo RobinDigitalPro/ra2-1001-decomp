@@ -9477,7 +9477,7 @@
  {
   "rva": "0x31d40",
   "tu": "src/ra2/unnamed/BitFont.cpp",
-  "symbol": "?Get_Char_Data@BitFont@@QBEPBEG@Z",
+  "symbol": "?Char_Data@BitFont@@QAEPAEG@Z",
   "name": "BitFont::Get_Char_Data"
  },
  {
@@ -17638,7 +17638,7 @@
  {
   "rva": "0x82c00",
   "tu": "src/ra2/Conquer.CPP",
-  "symbol": "?Name_Index_482C00@@YIHPBD@Z",
+  "symbol": "?VQ_From_Name@@YI?AW4VQType@@PBD@Z",
   "name": "Name_Index_482C00"
  },
  {
@@ -89011,7 +89011,7 @@
  {
   "rva": "0x2da7d0",
   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
-  "symbol": "?Find_Index@TerrainTypeClass@@SIHPBD@Z",
+  "symbol": "?From_Name@TerrainTypeClass@@SI?AW4TerrainType@@PBD@Z",
   "name": "TerrainTypeClass::Find_Index"
  },
  {
@@ -90271,7 +90271,7 @@
  {
   "rva": "0x2e1050",
   "tu": "src/ra2/ToolTip.cpp",
-  "symbol": "?Erase@ToolTipManager@@UAEXAAUToolTipText@@@Z",
+  "symbol": "?Reset@ToolTipManager@@UAEXPBUToolTipText@@@Z",
   "name": "ToolTipManager::Erase (vtable slot 2)"
  },
  {
@@ -106190,13 +106190,13 @@
  {
   "rva": "0x35fb10",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Get_Pixel@XSurface@@UAEIAAVPoint2D@@@Z",
+  "symbol": "?Get_Pixel@XSurface@@UBEHABVPoint2D@@@Z",
   "name": "XSurface::Get_Pixel [slot 10]"
  },
  {
   "rva": "0x35fb60",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Put_Pixel@XSurface@@UAE_NAAVPoint2D@@I@Z",
+  "symbol": "?Put_Pixel@XSurface@@UAE_NABVPoint2D@@H@Z",
   "name": "XSurface::Put_Pixel [slot 9]"
  },
  {
@@ -106244,25 +106244,25 @@
  {
   "rva": "0x360760",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Fill@XSurface@@UAE_NI@Z",
+  "symbol": "?Fill@XSurface@@UAE_NH@Z",
   "name": "XSurface::Fill [slot 6]"
  },
  {
   "rva": "0x3607a0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Copy_From@XSurface@@UAE_NAAVSurface@@_N1@Z",
+  "symbol": "?Blit_From@XSurface@@UAE_NABVSurface@@_N1@Z",
   "name": "XSurface::Copy_From(from, trans, unknown) [slot 1]"
  },
  {
   "rva": "0x360840",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Copy_From@XSurface@@UAE_NAAV?$TRect@H@@AAVSurface@@0_N2@Z",
+  "symbol": "?Blit_From@XSurface@@UAE_NABV?$TRect@H@@ABVSurface@@0_N2@Z",
   "name": "XSurface::Copy_From(toarea, from, fromarea, trans, unknown) [slot 2]"
  },
  {
   "rva": "0x3609a0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Copy_From@XSurface@@UAE_NAAV?$TRect@H@@0AAVSurface@@00_N2@Z",
+  "symbol": "?Blit_From@XSurface@@UAE_NABV?$TRect@H@@0ABVSurface@@00_N2@Z",
   "name": "XSurface::Copy_From(toclip, toarea, from, fromclip, fromarea, trans, unknown) [slot 3]"
  },
  {

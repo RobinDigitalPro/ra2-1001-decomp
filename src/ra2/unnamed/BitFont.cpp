@@ -103,7 +103,7 @@ public:
     void Set_Tab_Origin(int x);
     int Print_Char(wchar_t c, int x, int y, int color);
     int Print_Typed(wchar_t const * text, int x, int y, int maxchars, int fade); // level-2 1.001: the claim 0x431b80 in src/m85/src/bitfont.cpp (port2)
-    unsigned char const * Get_Char_Data(wchar_t c) const;
+    unsigned char * Char_Data(wchar_t c);   // 0x431d40 (level-2 1.001: names5 2026-12-01: the m85 bitfont.h decoration that bittext.cpp calls; was Get_Char_Data const)
     void Build_Missing_Glyph();
     unsigned char const * Get_Missing_Data(unsigned short * color);
     void Widen_Space();
@@ -114,7 +114,7 @@ public:
     int Char_Width(wchar_t c);
     void Init();
 
-    unsigned char const * Char_Data(wchar_t c) const
+    unsigned char const * Char_Bitmap(wchar_t c) const   // level-2 1.001: names5 2026-12-01: inline-only helper, was named Char_Data (the name now belongs to the out-of-line 0x431d40)
     {
         unsigned char const * data = NULL;
         if (Header) {
@@ -468,7 +468,7 @@ int BitFont::Chars_That_Fit(wchar_t const * text, int maxwidth, int maxchars, in
 
                 default:
                 {
-                    unsigned char const * data = Char_Data(c);
+                    unsigned char const * data = Char_Bitmap(c);
                     if (data == NULL && (data = Missing) == NULL) {
                         break;
                     }
@@ -590,9 +590,9 @@ void BitFont::Set_Tab_Origin(int x)
 
 
 // 0x431d40
-unsigned char const * BitFont::Get_Char_Data(wchar_t c) const
+unsigned char * BitFont::Char_Data(wchar_t c)
 {
-    return Char_Data(c);
+    return (unsigned char *)Char_Bitmap(c);
 }
 
 // 0x431d80: builds the inverted 'X' glyph used for characters without a glyph.
@@ -600,7 +600,7 @@ void BitFont::Build_Missing_Glyph()
 {
     Missing = (unsigned char *)malloc(Header->Height * Header->BytesPerRow + 2);
     if (Header) {
-        unsigned char const * data = Char_Data('X');
+        unsigned char const * data = Char_Bitmap('X');
         if (data) {
             unsigned char const * src = data + 1;
             *Missing = *data;
@@ -628,7 +628,7 @@ void BitFont::Widen_Space()
 {
     if (Header) {
         LineHeight++;
-        (*(unsigned char *)Char_Data(' '))++;
+        (*(unsigned char *)Char_Bitmap(' '))++;
     }
 }
 
@@ -637,8 +637,8 @@ void BitFont::Widen_Spaces()
 {
     if (Header) {
         LineHeight++;
-        unsigned char * space = (unsigned char *)Char_Data(' ');
-        unsigned char * wide = (unsigned char *)Char_Data(0x3000);
+        unsigned char * space = (unsigned char *)Char_Bitmap(' ');
+        unsigned char * wide = (unsigned char *)Char_Bitmap(0x3000);
         if (wide) {
             if (space) {
                 *wide = (unsigned char)(*space << 1);
@@ -691,7 +691,7 @@ void BitFont::Unlock(Surface * surface)
 // 0x432030
 int BitFont::Char_Width(wchar_t c)
 {
-    unsigned char const * data = Char_Data(c);
+    unsigned char const * data = Char_Bitmap(c);
     if (data) {
         return *data;
     }

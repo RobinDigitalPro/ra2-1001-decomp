@@ -132,9 +132,9 @@ public:
 extern char NullString[];                   // 0x8248a4 (.bss), shared empty string
 extern bool ScenarioSaveNameSet;                  // 0xa567f8 (.bss), cleared by MapSelect::Run; meaning unknown
 
-// Fastcall helper that prepares a stage text for the given font and width (0x5ab580; provisional).
+// Fastcall helper that prepares a stage text for the given font and width (0x5ab580).
 class MSFont;
-void Format_Stage_Text(WideWstring & text, MSFont * font, int width);
+class MSPrintAnim { public: static int Word_Wrap(WideWstring & text, MSFont * font, int width); };   // level-2 1.001: names5 2026-12-01: the claim 0x1ab580 in m85 msanim.cpp (was Format_Stage_Text, void)
 
 // RTTI .?AVMSFont@@, vtable 0x79208c (5 slots), size 0x20.
 class MSFont {
@@ -184,7 +184,7 @@ public:
     MapStage * Find_Stage_By_Name(Wstring const & name);        // 0x5ad3d0, by MapStage::Name
     MapStage * Find_Stage_By_Scenario(Wstring const & scenario); // 0x5ad480, by MapStage::Scenario
     MapStage * Find_Stage_By_ID(unsigned short index);          // 0x5ad530
-    int Stage_Index(MapStage * stage);                          // 0x5ad550
+    short Get_Stage_ID(MapStage * stage);                       // 0x5ad550 (level-2 1.001: names5 2026-12-01: the m85 mschoice.cpp claim; was int Stage_Index)
     MSSfxEntry * Find_Sound(Wstring const & name);      // 0x5ad560
     TRect<int> Get_Rect() const { return Rect; }
 
@@ -298,7 +298,7 @@ bool MapSelect::Select_Scenario(ScenarioClass * scen, Wstring const & scenario)
             wanted.toLower();
             if (next != NULL && name == wanted) {
                 scen->Set_Scenario_Name(next->Scenario.text());
-                scen->Stage = Choices.Stage_Index(next);
+                scen->Stage = Choices.Get_Stage_ID(next);
                 break;
             }
         }
@@ -325,7 +325,7 @@ bool MapSelect::Run(ScenarioClass * scen)
             Wstring name = next->Scenario;
             if (name.length()) {
                 scen->Set_Scenario_Name(name.get());
-                scen->Stage = Choices.Stage_Index(next);
+                scen->Stage = Choices.Get_Stage_ID(next);
             }
         }
     }
@@ -380,7 +380,7 @@ bool MapSelect::Init(ScenarioClass * scen)
     int index = 0;
     do {
         WideWstring text = stage->Description;
-        Format_Stage_Text(text, Font, Rect.Width);
+        MSPrintAnim::Word_Wrap(text, Font, Rect.Width);
         stage = Choices.Find_Stage_By_ID(++index);
     } while (stage != NULL);
 

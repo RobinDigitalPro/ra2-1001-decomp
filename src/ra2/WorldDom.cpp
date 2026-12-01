@@ -375,7 +375,7 @@ void FactionSelectDialogControl::Draw(HWND)
     if (AlternateSurface != NULL && CurrentImage != NULL) {
         RectangleStruct rect = CurrentImage->Get_Rect();
         AlternateSurface->Fill_Rect(rect, 0);
-        AlternateSurface->Copy_From(rect, *CurrentImage, rect, false, true);
+        AlternateSurface->Blit_From(rect, *CurrentImage, rect, false, true);
     }
 }
 

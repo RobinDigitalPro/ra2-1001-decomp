@@ -638,7 +638,7 @@ void LoadProgressMgr::Load_Mixes()
 void LoadProgressMgr::Blit_To(::Surface & dest)
 {
     if (Surface != NULL) {
-        dest.Copy_From(*Surface, false, true);
+        dest.Blit_From(*Surface, false, true);
     }
 }
 

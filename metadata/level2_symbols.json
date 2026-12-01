@@ -1067,18 +1067,6 @@
   "note": "pure virtual slots of the Surface vtable",
   "source": "TU_410A40.claims.json"
  },
- "?Copy_From@XSurface@@UAE_NAAVSurface@@_N1@Z": {
-  "address": "0x7607a0",
-  "evidence": "function_start",
-  "note": "XSurface vtable slot 1 (3 args, ret 0xc)",
-  "source": "TU_410A40.claims.json"
- },
- "?Fill@XSurface@@UAE_NI@Z": {
-  "address": "0x760760",
-  "evidence": "function_start",
-  "note": "XSurface vtable slot 6",
-  "source": "TU_410A40.claims.json"
- },
  "?Draw_Ellipse@XSurface@@UAE_NHHHHURectangleStruct@@I@Z": {
   "address": "0x760000",
   "evidence": "function_start",
@@ -5185,12 +5173,6 @@
   "note": "fastcall(file): Is_Available, Size, new, Read; name provisional",
   "source": "Beacon.claims.json"
  },
- "?MFCD_Retrieve@@YIPAXPBD@Z": {
-  "address": "0x5924c0",
-  "evidence": "function_start",
-  "note": "fastcall(name); name provisional",
-  "source": "Beacon.claims.json"
- },
  "?Coord_To_Pixel@TacticalClass@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z": {
   "address": "0x698010",
   "evidence": "function_start",
@@ -7299,12 +7281,6 @@
   "note": "",
   "source": "COMMANDS.claims.json"
  },
- "?Is_Tab_Enabled@StripClass@@QBE_NXZ": {
-  "address": "0x676e90",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
  "?Object_A28E20_Instance@@3VObject_A28E20@@A": {
   "address": "0xa28e20",
   "evidence": "data",
@@ -7337,12 +7313,6 @@
  },
  "?Veterancy_Nav_Command@@YIX_N@Z": {
   "address": "0x6eccf0",
-  "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
- "?Write_PCX_File@@YIHAAVCCFileClass@@AAVSurface@@PAVPaletteClass@@@Z": {
-  "address": "0x755a60",
   "evidence": "function_start",
   "note": "",
   "source": "COMMANDS.claims.json"
@@ -12563,11 +12533,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Set_Type_Select_Mode@@YIXI@Z": {
-  "address": "0x6eb5e0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?Has_Turret_Weapons@TechnoTypeClass@@QBE_NXZ": {
   "address": "0x6d4bf0",
   "evidence": "function_start",
@@ -14645,11 +14610,6 @@
  },
  "?Free_Interface_Palettes@@YAXXZ": {
   "address": "0x6e92c0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Is_Player_Alive_Unit_Of@@YIHPAVTechnoClass@@PBD@Z": {
-  "address": "0x6ebfe0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -20776,12 +20736,6 @@
   "note": "lower-cases A..Z in place; provisional (link2 2026-11-30: name of ?To_Lower@CharStringClass@@QAEXXZ)",
   "source": "MapSel.claims.json"
  },
- "?Format_Stage_Text@@YIXAAVWideWstring@@PAVMSFont@@H@Z": {
-  "address": "0x5ab580",
-  "evidence": "function_start",
-  "note": "__fastcall (text, font, width), ret 4; meaning provisional (link2 2026-11-30: name of ?Format_Stage_Text@@YIXAAVWideStringClass@@PAVMSFont@@H@Z)",
-  "source": "MapSel.claims.json"
- },
  "??4WideWstring@@QAEAAV0@ABV0@@Z": {
   "address": "0x75b510",
   "evidence": "function_start",
@@ -22128,12 +22082,6 @@
   "note": "data3 type/name unification: same target as ?Find_Stage@MapChoiceClass@@QAEPAVMapStage@@ABVWstring@@@Z; case-insensitive compare with MapStage+0 (link2 2026-11-30: name of ?Find_Stage@MapChoiceClass@@QAEPAVMapStage@@ABVCharStringClass@@@Z)",
   "source": "MapSel.claims.json"
  },
- "?Stage_Index@MapChoice@@QAEHPAVMapStage@@@Z": {
-  "address": "0x5ad550",
-  "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Stage_Index@MapChoiceClass@@QAEHPAVMapStage@@@Z; Stages.ID (vtable slot 4)",
-  "source": "MapSel.claims.json"
- },
  "?Find_Stage_By_Scenario@MapChoice@@QAEPAVMapStage@@ABVWstring@@@Z": {
   "address": "0x5ad480",
   "evidence": "function_start",
@@ -22744,34 +22692,10 @@
   "note": "link5 struct type unification: same target as ?Draw_Score_Screen@@YIXPAVSurface@@ABURectangleStruct@@@Z; same function as m85 txtlabel2.cpp ?Draw_Score_Screen@@YIXPAVSurface@@ABV?$TRect@H@@@Z (src/ra2 rectangle type)",
   "source": "w53_TU_68FB10.claims.json"
  },
- "?Get_Pixel@XSurface@@UAEIAAVPoint2D@@@Z": {
-  "address": "0x75fb10",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Get_Pixel@XSurface@@UAEIAAUPoint2D@@@Z; XSurface vtable slot 10",
-  "source": "TU_410A40.claims.json"
- },
- "?Put_Pixel@XSurface@@UAE_NAAVPoint2D@@I@Z": {
-  "address": "0x75fb60",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Put_Pixel@XSurface@@UAE_NAAUPoint2D@@I@Z; XSurface vtable slot 9",
-  "source": "TU_410A40.claims.json"
- },
  "?Fill_Rect_Trans@XSurface@@UAE_NAAV?$TRect@H@@II@Z": {
   "address": "0x75fff0",
   "evidence": "function_start",
   "note": "link5 struct type unification: same target as ?Fill_Rect_Trans@XSurface@@UAE_NAAURectangleStruct@@II@Z; XSurface vtable slot 7",
-  "source": "TU_410A40.claims.json"
- },
- "?Copy_From@XSurface@@UAE_NAAV?$TRect@H@@AAVSurface@@0_N2@Z": {
-  "address": "0x760840",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Copy_From@XSurface@@UAE_NAAURectangleStruct@@AAVSurface@@0_N2@Z; XSurface vtable slot 2 (5 args, ret 0x14)",
-  "source": "TU_410A40.claims.json"
- },
- "?Copy_From@XSurface@@UAE_NAAV?$TRect@H@@0AAVSurface@@00_N2@Z": {
-  "address": "0x7609a0",
-  "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Copy_From@XSurface@@UAE_NAAURectangleStruct@@0AAVSurface@@00_N2@Z; XSurface vtable slot 3 (7 args, ret 0x1c)",
   "source": "TU_410A40.claims.json"
  },
  "?Top_Left@?$TRect@H@@QBE?AV?$TPoint2D@H@@XZ": {

@@ -366,13 +366,13 @@ public:
 extern DynamicVectorClass<BuildingClass *> Buildings;  // 0xa28738 (name provisional)
 extern DynamicVectorClass<UnitClass *> Units;          // 0x84e4c8 (name provisional)
 
-struct TypeListStruct {
+template <class T> class TypeList {            // level-2 1.001: names5 2026-12-01: m85 typelist.h TypeList<T> (the decoration of the claim Get_First_Ownable 0x4eebf0)
     int Unknown0;                               // layout unknown
 };
 class RulesClass {
 public:
     char Unknown0[0x9D0];
-    TypeListStruct BaseUnit;                    // +0x9d0 (name provisional)
+    TypeList<UnitTypeClass const *> BaseUnit;   // +0x9d0 (name provisional)
 };
 extern RulesClass * Rule;                       // 0x821b88
 
@@ -393,12 +393,8 @@ public:
 };
 // level-2 1.001 (link9): SessionMessages (0xa25fa0) is Session.Messages (Session + 0x9d8, m85 session.h)
 
-// Sidebar strip (column) of 0xe64 bytes; four of them at Map + 0x1540.
-class StripClass {
-public:
-    bool Is_Tab_Enabled() const;                // 0x676e90 (name provisional)
-    char Data[0xE64];
-};
+// Sidebar strip (column) of 0xe64 bytes; four of them at Map + 0x1540: SidebarClass::StripClass, declared inside SidebarClass below
+// level-2 1.001: names5 2026-12-01: nested as in m85 sidebar.h (one decoration with the claim Has_Buildables 0x676e90 in m85 sidebar.cpp; was Is_Tab_Enabled)
 
 class Object_A28E20;
 extern Object_A28E20 Object_A28E20_Instance;    // 0xa28e20 (meaning unknown)
@@ -416,7 +412,7 @@ class MapClass : public GScreenClass { public: CellClass & operator [] (CoordStr
     void Center_Map();                          // 0x49e0e0
     void Set_To_Follow(ObjectClass * object);   // 0x49e990
     Cell Set_Cursor_Pos(Cell const & pos);      // 0x4992b0 (m85 display.h; Init passes the object at 0xa28e20 as the cell)
-}; class SidebarClass : public DisplayClass { public: void Select_Tab(int tab); bool Scroll(bool up, int column); bool Page(bool up, int column); }; class MouseClass : public SidebarClass { public:   // Select_Tab 0x673150 (m85 sidebar.h)
+}; class SidebarClass : public DisplayClass { public: class StripClass { public: bool Has_Buildables() const; /* 0x676e90 */ char Data[0xE64]; }; void Select_Tab(int tab); bool Scroll(bool up, int column); bool Page(bool up, int column); }; class MouseClass : public SidebarClass { public:   // Select_Tab 0x673150 (m85 sidebar.h)
     // 0x49a3b0 / 0x49a450: DisplayClass::Next_Object / Prev_Object (above)
 
     // 0x49e970 / 0x49e990 / 0x673150: DisplayClass::Object_To_Follow, Set_To_Follow and SidebarClass::Select_Tab (above)
@@ -473,7 +469,7 @@ public:
 class HouseClass : public AbstractClass {
 public:
     bool Is_Player_Control() const;             // 0x4f47b0 (name provisional)
-    UnitTypeClass * Func_4EEBF0(TypeListStruct & list) const;   // 0x4eebf0 (meaning unknown)
+    UnitTypeClass const * Get_First_Ownable(TypeList<UnitTypeClass const *> const & list) const;   // 0x4eebf0 (m85 house.cpp claim; level-2 1.001: names5 2026-12-01: was Func_4EEBF0)
 
     char Unknown24[0x34 - 0x24];
     HouseTypeClass * Class;                     // +0x34
@@ -524,7 +520,7 @@ struct TauntPacketType {
 
 class PaletteClass;
 extern PaletteClass GamePalette;                // 0x820150 (name provisional)
-int Write_PCX_File(CCFileClass & file, Surface & pic, PaletteClass * palette);   // 0x755a60 (name provisional)
+bool Write_PCX_File(FileClass & file, Surface & pic, PaletteClass * palette);   // 0x755a60 (m85 writepcx.cpp claim; level-2 1.001: names5 2026-12-01: was int / CCFileClass &)
 
 class Mouse {
 public:
@@ -648,7 +644,7 @@ public:
     virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5714
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_STRUCTURE_TAB_DESC", NULL, __FILE__, __LINE__); }
-    virtual void Execute(int) const { if (Map.Column[0].Is_Tab_Enabled()) Map.Select_Tab(0); }
+    virtual void Execute(int) const { if (Map.Column[0].Has_Buildables()) Map.Select_Tab(0); }
 };
 
 // RTTI .?AVSetDefenseTabCommandClass@@, vtable 0x78ece4
@@ -661,7 +657,7 @@ public:
     virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5735
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_DEFENSE_TAB_DESC", NULL, __FILE__, __LINE__); }
-    virtual void Execute(int) const { if (Map.Column[1].Is_Tab_Enabled()) Map.Select_Tab(1); }
+    virtual void Execute(int) const { if (Map.Column[1].Has_Buildables()) Map.Select_Tab(1); }
 };
 
 // RTTI .?AVSetInfantryTabCommandClass@@, vtable 0x78ec94
@@ -674,7 +670,7 @@ public:
     virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5756
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_INFANTRY_TAB_DESC", NULL, __FILE__, __LINE__); }
-    virtual void Execute(int) const { if (Map.Column[2].Is_Tab_Enabled()) Map.Select_Tab(2); }
+    virtual void Execute(int) const { if (Map.Column[2].Has_Buildables()) Map.Select_Tab(2); }
 };
 
 // RTTI .?AVSetUnitTabCommandClass@@, vtable 0x78ecbc
@@ -687,7 +683,7 @@ public:
     virtual wchar_t const * Get_Category() const { return StringTable::LoadString("TXT_INTERFACE", NULL, __FILE__, __LINE__); }
 #line 5777
     virtual wchar_t const * Get_Description() const { return StringTable::LoadString("TXT_UNIT_TAB_DESC", NULL, __FILE__, __LINE__); }
-    virtual void Execute(int) const { if (Map.Column[3].Is_Tab_Enabled()) Map.Select_Tab(3); }
+    virtual void Execute(int) const { if (Map.Column[3].Has_Buildables()) Map.Select_Tab(3); }
 };
 
 // RTTI .?AVSelectTeamCommandClass@@, vtable 0x78f414
@@ -1527,7 +1523,7 @@ void CenterBaseCommandClass::Execute(int) const
     if (other == COORD_NONE && center == COORD_NONE && PlayerPtr->CurUnits) {
         for (int index = 0; index < Units.Count(); index++) {
             UnitClass * unit = Units[index];
-            if (unit && !unit->IsInLimbo && unit->House->Is_Player_Control() && unit->Class == PlayerPtr->Func_4EEBF0(Rule->BaseUnit)) {
+            if (unit && !unit->IsInLimbo && unit->House->Is_Player_Control() && unit->Class == PlayerPtr->Get_First_Ownable(Rule->BaseUnit)) {
                 center = unit->Center_Coord();
                 break;
             }
@@ -1569,7 +1565,7 @@ void ScreenCaptureCommandClass::Execute(int) const
                 int width = HiddenSurface->Get_Width();
                 int height = HiddenSurface->Get_Height();
                 RectangleStruct full(0, 0, width, height);
-                HiddenSurface->Copy_From(full, *VisibleSurface, area, false, true);
+                HiddenSurface->Blit_From(full, *VisibleSurface, area, false, true);
                 MouseCursor->Show_Mouse();
 
                 char filename[0x80];

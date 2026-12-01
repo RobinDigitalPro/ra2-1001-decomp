@@ -1371,6 +1371,7 @@ void Go_Editor(bool flag)
 /// <param name="name">Pointer to the ASCII movie name to convert.</param>
 /// <returns>Returns with the movie that matches the name. VQ_NONE is returned if there is
 /// no match.</returns>
+#if 0 // level-2 1.001: LINK names5 2026-12-01: defined out of line once, as the claim 0x82c00 in src/ra2/Conquer.CPP; this twin body is compiled out (no second definition)
 VQType VQ_From_Name(char const * name)
 {
 	if (name != NULL && strcmpi("<none>", name)) {
@@ -1380,6 +1381,7 @@ VQType VQ_From_Name(char const * name)
 	}
 	return(VQ_NONE);
 }
+#endif
 
 
 

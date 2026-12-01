@@ -138,7 +138,7 @@
 
 namespace Unsorted { extern bool ArmageddonMode; }
 
-void Set_Type_Select_Mode(unsigned mode); // RA2: 0x006F6780 (uicmnds.cpp, not in main yet), the select-by-type mode; 0 leaves it
+void Set_Last_Command(int command); // RA2: 0x006F6780 (uicmnds.cpp), the select-by-type mode; 0 leaves it; level-2 1.001: LINK names5 2026-12-01: the claim 0x2eb5e0 in src/ra2/UICmnds.cpp (was Set_Type_Select_Mode(unsigned))
 
 
 
@@ -1122,10 +1122,10 @@ bool ObjectClass::Select(void)
 	} // RA2: as above
 	if (this != NULL && is_techno && ((TechnoTypeClass *)Class_Of())->IsLeader) { // RA2: as above
 		CurrentObject.Add_Head(this);
-		Set_Type_Select_Mode(0); // RA2: selecting also leaves the select-by-type mode (0x006F6780); the executable repeats the call on both paths
+		Set_Last_Command(0); // RA2: selecting also leaves the select-by-type mode (0x006F6780); the executable repeats the call on both paths
 	} else { // RA2: as above
 		CurrentObject.Add(this);
-		Set_Type_Select_Mode(0); // RA2: as above
+		Set_Last_Command(0); // RA2: as above
 	} // RA2: as above
 
 	IsSelected = true;

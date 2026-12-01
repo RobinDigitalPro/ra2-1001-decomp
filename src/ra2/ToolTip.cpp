@@ -433,7 +433,7 @@ public:
     ToolTipManager(HWND window);
     virtual ~ToolTipManager();
     virtual bool Set_Position(ToolTipText & info);      // slot 1, 0x2e1040
-    virtual void Erase(ToolTipText & info);             // slot 2, 0x2e1050
+    virtual void Reset(ToolTipText const * info);       // slot 2, 0x2e1050 (level-2 1.001: names5 2026-12-01: m85 tooltip.h name / pointer; CCToolTip::Reset calls it directly; was Erase(ToolTipText &))
     virtual void Draw_Current(bool update);                     // slot 3, 0x2e1120
     virtual void Draw_Tip(ToolTipText & info);          // slot 4, 0x2e1150
     virtual wchar_t const * Get_Text(int id);           // slot 5, 0x2e1170
@@ -547,7 +547,7 @@ void ToolTipManager::Message_Handler(MSG * msg)
                 if (msg->wParam == TOOLTIP_TIMER) {
                     KillTimer(Window, TOOLTIP_TIMER);
                     if (Current != NULL) {
-                        Erase(Info);
+                        Reset(&Info);
                     } else {
                         GetCursorPos(&CursorPos);
                         ScreenToClient(Window, &CursorPos);
@@ -651,7 +651,7 @@ bool ToolTipManager::Set_Position(ToolTipText &)
     return true;
 }
 
-void ToolTipManager::Erase(ToolTipText &)
+void ToolTipManager::Reset(ToolTipText const *)
 {
     Info.Region.X = 0;
     Info.Region.Y = 0;
@@ -707,7 +707,7 @@ wchar_t const * ToolTipManager::Get_Text(int)
 void ToolTipManager::Hide()
 {
     if (Current != NULL) {
-        Erase(Info);
+        Reset(&Info);
     }
 }
 

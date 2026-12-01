@@ -142,7 +142,7 @@ public:
     char Unknown206[0x264 - 0x206];
 };
 enum TheaterType {}; extern TheaterType LastTheater;   // m85 / Westwood defines.h (values passed as numbers); LastTheater 0x7c397c
-class TerrainTypeClass;
+class TerrainTypeClass; enum TerrainType { TERRAIN_NONE = -1 };   // TerrainType: m85 defines.h (level-2 1.001: names5 2026-12-01: From_Name)
 
 class TerrainClass {
 public:
@@ -171,7 +171,7 @@ public:
     virtual CellStruct const * Occupy_List(bool placement = false) const;
 
     static void Init(TheaterType theater);
-    static int Find_Index(char const * name);
+    static TerrainType From_Name(char const * name);   // level-2 1.001: names5 2026-12-01: one decoration with the m85 mapgen.cpp callers (TerrainType: m85 defines.h; was Find_Index)
     static TerrainTypeClass * Find_Or_Make(char const * name);
 
     int ArrayIndex;                             // +0x264
@@ -274,16 +274,16 @@ void TerrainTypeClass::Init(TheaterType theater)
     }
 }
 
-int TerrainTypeClass::Find_Index(char const * name)
+TerrainType TerrainTypeClass::From_Name(char const * name)
 {
     if (name != NULL) {
         for (int index = 0; index < TerrainTypes.Count(); index++) {
             if (stricmp(name, TerrainTypes[index]->ID) == 0) {
-                return index;
+                return TerrainType(index);
             }
         }
     }
-    return -1;
+    return TERRAIN_NONE;
 }
 
 bool TerrainTypeClass::Create_And_Place(CellStruct const & cell, HouseClass *) const

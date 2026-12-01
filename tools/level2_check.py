@@ -25,6 +25,10 @@ Failures read 'library name without retail row' (no row names it) or 'library fu
 listed both as a row's own (first) symbol and as an extra symbol of another row counts only at its own row.
 The report also lists 'name_conflicts' (diagnostic, status unchanged): a game-name binding verified by an autobind
 function_start / aligned_start entry at an address that is the claim RVA of a DIFFERENT symbol (same retail body, two names).
+names5 (2026-12-01): each entry carries 'class' = icf_fold (two different functions - other class / template arguments, or
+another member of one template instance - whose own compiled body equals the retail body: identical COMDAT folding, not an
+error), executed_twin (defined by a game object, not a fold) or second_declaration (only referenced); plus 'defined_in' and
+'folded_body'.  The summary prints the open count without icf_fold.
 """
 import hashlib, json, os, re, struct, subprocess, sys, time
 P = r'D:\OneDrive - RDI\Coding\RedAlert2'
@@ -493,6 +497,75 @@ def comdat_any_sections(obj):
     return out
 
 
+
+# names5 (2026-12-01): name_conflict classes (diagnostic only; match status unchanged)
+def undecorate(symbol):
+    """Qualified name of a decorated C++ symbol (dbghelp UnDecorateSymbolName, UNDNAME_NAME_ONLY); None when unavailable."""
+    try:
+        import ctypes
+        f = ctypes.windll.dbghelp.UnDecorateSymbolName
+        f.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint, ctypes.c_uint]
+        buf = ctypes.create_string_buffer(4096)
+        n = f(symbol.encode('latin1'), buf, 4096, 0x1000)
+        out = buf.value.decode('latin1')
+        return out if n and out != symbol else None
+    except Exception:
+        return None
+
+
+def split_qualified(q):
+    """('scope', 'name') of a qualified name; the split is the last '::' outside template brackets."""
+    depth, cut = 0, -1
+    for i, ch in enumerate(q):
+        if ch == '<':
+            depth += 1
+        elif ch == '>':
+            depth -= 1
+        elif ch == ':' and depth == 0 and q[i:i + 2] == '::':
+            cut = i
+    return (q[:cut], q[cut + 2:]) if cut >= 0 else ('', q)
+
+
+def icf_pair(symbol, other):
+    """True when symbol and other are DIFFERENT functions that the retail linker can have folded (identical COMDAT
+    folding): members of different classes (template instances with other arguments, Point2D vs TPoint3D<int>), or
+    different members of one template instance (operator-> vs operator IStream &).  Free functions with other names,
+    and the same member under another signature / const, are second declarations of ONE function, never folds."""
+    a, b = undecorate(symbol), undecorate(other)
+    if not a or not b:
+        return False
+    (sa, na), (sb, nb) = split_qualified(a), split_qualified(b)
+    if sa and sb and sa != sb:
+        return True
+    return bool(sa) and sa == sb and '<' in sa and na != nb
+
+
+def classify_name_conflicts(conflicts, objs, read_at):
+    """Add 'class' to each name_conflicts entry:
+      icf_fold            the conflicting name is DEFINED by a compiled game object, its own body equals the retail body at the
+                          address (relocations masked) and icf_pair() holds for every claimed name there: two functions, one
+                          folded retail body - not a decoration error;
+      executed_twin       defined by a game object, but not a fold (another body, or a second copy of the same function);
+      second_declaration  only referenced (a stub / header declaration or an alias): fix the declaration.
+    'defined_in' lists the defining objects, 'folded_body' the ones whose body equals the retail bytes."""
+    for v in conflicts:
+        address = int(v['address'], 16)
+        defined, folded = [], []
+        for tu, o in objs.items():
+            x = o.symbols.get(v['symbol'])
+            if x is None or x['section'] <= 0 or x['storage'] != 2 or not (o.sections[x['section'] - 1]['chars'] & 0x20):
+                continue
+            defined.append(tu)
+            raw = o.function(v['symbol'])['raw']
+            hr = match_function(o, v['symbol'], read_at(address, len(raw)), address, lambda s: None)
+            if hr.get('byte_differences') == 0 and not hr.get('relocation_problems') and hr.get('status') != 'size_mismatch':
+                folded.append(tu)
+        pair = all(icf_pair(v['symbol'], c) for c in v['claimed_there'])
+        v['class'] = ('icf_fold' if folded and pair else 'executed_twin' if defined else 'second_declaration')
+        v['defined_in'] = sorted(defined)
+        v['folded_body'] = sorted(folded)
+    return conflicts
+
 def main():
     B, secs = image()
     only = sys.argv[1:]
@@ -885,7 +958,8 @@ def main():
     report['data_twin_warnings'] = [dict(address=hex(a), const=all(v or nstat.get(e[-1], 0) >= 5 for e, v in es.items()),
                                          entities=sorted('%s:%s' % (e[1], e[2]) if e[0] == 'S' else e[1] for e in es))
                                     for a, es in sorted(data_ents.items()) if len(es) > 1]
-    report['name_conflicts'] = [dict(v, by=sorted(v['by'], key=str)) for _, v in sorted(name_conflicts.items())]
+    report['name_conflicts'] = classify_name_conflicts([dict(v, by=sorted(v['by'], key=str)) for _, v in sorted(name_conflicts.items())],
+                                                       objs, lambda a, n: read(B, secs, a, n))   # names5: icf_fold / executed_twin / second_declaration
     lib_fail = [dict(rva=f['rva'], tu=f['tu'], symbol=f['symbol'], binding=c) for f in report['functions'] for c in f.get('bindings', [])
                 if not c['verified'] and c['evidence'].startswith(('library name without retail row', 'library function '))]
     report['library_name_failures'] = lib_fail
@@ -897,6 +971,11 @@ def main():
     print('matched %d/%d; conflicts %d; report %s' % (m, len(report['functions']), len(report['symbol_conflicts']), out))
     print('library-name bindings unverified %d (claims %d); ambiguous library row listings %d; name_conflicts (diagnostic) %d' % (
         len(lib_fail), len({x['rva'] for x in lib_fail}), len(report['library_rows_ambiguous']), len(report['name_conflicts'])))
+    ncc = {}
+    for v in report['name_conflicts']:
+        ncc[v['class']] = ncc.get(v['class'], 0) + 1
+    print('name_conflicts by class: %s; open (excluding icf_fold) %d' % (', '.join('%s %d' % kv for kv in sorted(ncc.items())),
+          len(report['name_conflicts']) - ncc.get('icf_fold', 0)))   # names5
     rp = [f for f in report['functions'] if f['status'] == 'matched' and f.get('repack_patch')]
     rd_ = [f for f in report['functions'] if f['status'] == 'matched' and f.get('repack_patched_data') and not f.get('repack_patch')]
     print('image: %s; matched with repack patch %d%s; matched claims reading repack-patched data %d' % (

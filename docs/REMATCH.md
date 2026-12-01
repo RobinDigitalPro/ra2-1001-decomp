@@ -985,4 +985,37 @@ No new STEERING (kind 1), COUNT ANCHOR (kind 2) or kind-3 construct. All changes
 - **ra2 TU_5301B0.cpp, the same four**: `inline` INLINE-ONLY copies, labelled `// level-2 1.001: LINK kbfix1`. They exist only
   because the split-TU layout separates them from TU_5301B0's inlining callers (Check, Put_Char_Message, Fill_Buffer_From_System,
   Clear). Rework / module merge (PROPOSALS 1): removed when the keyboard module becomes one TU.
+# names5 REMATCH additions (2026-12-01)
+
+No STEERING, COUNT ANCHOR, kind-2 or kind-3 construct was added. New LINK labels (rework phase: remove the twin text entirely when
+the m85 / ra2 module split is merged):
+
+- src/m85/src/uicmnds.cpp: `Set_Type_Select_Mode(unsigned)` is now `inline void Set_Last_Command(int)` (same body; the claim is
+  0x2eb5e0 in src/ra2/UICmnds.cpp; Select_By_Cost expands it, no copy is emitted); `Is_Player_Alive_Unit_Of` body `#if 0`,
+  declared as `bool Is_Type_Match(TechnoClass *, void const *)` (claim 0x2ebfe0; only its address is used here).
+- src/m85/src/object.cpp, tactical.cpp: declaration `void Set_Last_Command(int)` (was Set_Type_Select_Mode(unsigned)).
+  src/m85/src/conquer.cpp still declares the old name but never uses it (left untouched: an unused declaration).
+- src/m85/src/terrtype.cpp: `TerrainTypeClass::From_Name` `#if 0` (claim 0x2da7d0 in src/ra2/unnamed/TU_6D9E50.cpp, renamed from
+  Find_Index; `enum TerrainType { TERRAIN_NONE = -1 }` added on an existing line there).
+- src/m85/src/conquer.cpp: `VQ_From_Name` `#if 0` (claim 0x82c00 in src/ra2/Conquer.CPP, renamed from Name_Index_482C00;
+  `enum VQType { VQ_NONE = -1 }` added on an existing line there).
+- src/m85/src/tooltip.cpp: `ToolTipManager::Reset` `#if 0` (claim 0x2e1050 in src/ra2/ToolTip.cpp, slot 2, renamed from
+  Erase(ToolTipText &) to Reset(ToolTipText const *); the two internal calls pass `&Info`).
+- src/m85/src/bitfont.cpp: `BitFont::Char_Data` made `inline` (the claims of this TU expand it; it is not emitted). The out-of-line
+  body is the claim 0x31d40 in src/ra2/unnamed/BitFont.cpp, renamed from `Get_Char_Data() const` to `unsigned char * Char_Data()`;
+  the ra2 inline-only helper formerly named Char_Data is now `Char_Bitmap` (no symbol; one-for-one identifier rename).
+- src/m85/src/xsurface.cpp: XSurface::Get_Pixel, Put_Pixel, Fill and the three Blit_From bodies `#if 0` (claims 0x35fb10,
+  0x35fb60, 0x360760, 0x3607a0, 0x360840, 0x3609a0 in src/ra2/unnamed/TU_75F270.cpp, renamed to the m85 decorations in
+  src/ra2/SURFACE.H). Four explicit instantiations (`template class BlitPlain<unsigned char>;` ... `BlitTrans<unsigned short>`)
+  keep the blitter templates that the compiled-out Blit_From body instantiated (the claim BlitTrans<unsigned char>::BlitForward
+  0x3612c0 lives there); they add the eight unclaimed template ctor / dtor COMDATs (pick-any). Rework: when xsurface.cpp and
+  TU_75F270.cpp are merged, the real Blit_From body instantiates them again and the explicit instantiations go.
+- src/ra2/unnamed/TU_75F270.cpp: `XSurface::Get_Pixel` is const and locks through `((Surface *)this)->Lock / Unlock` (the m85
+  xsurface.cpp / Westwood form); the 7-argument Blit_From passes `(Surface &)from` to the claimed Blit_Trans / Blit_Plain,
+  whose decorations keep a non-const source.
+- Caller stubs (no twin): src/ra2/Init.CPP (TypeList<T>, Get_First_Ownable, SidebarClass::StripClass::Has_Buildables,
+  bool Write_PCX_File(FileClass &, ...)), Multiplayer.cpp (TypeList<T> : DynamicVectorClass<T>, Get_First_Ownable with a
+  `(UnitTypeClass *)` cast of the const result), MapSel.CPP (MSPrintAnim::Word_Wrap, short MapChoice::Get_Stage_ID),
+  WDTSel.cpp (MSAnim * Territory::Remove_Target_Anim), Beacon.CPP (MixFileClass::Retrieve), BitText.cpp (unused Char_Data
+  declaration).
 

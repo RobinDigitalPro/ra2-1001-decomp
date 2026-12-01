@@ -561,7 +561,8 @@ extern int TypeSelectMode; // level-2 1.001: defined in ra2 UICmnds.cpp, 0xaa8db
 /// <summary>
 /// Sets how the next selection by type works and ends the attack move mode.
 /// </summary>
-void __fastcall Set_Type_Select_Mode(unsigned mode) // RA2: 0x006F6780
+// level-2 1.001: LINK names5 2026-12-01: Set_Last_Command is defined out of line once, as the claim 0x2eb5e0 in src/ra2/UICmnds.cpp (was Set_Type_Select_Mode(unsigned)); this same-body copy is inline
+inline void __fastcall Set_Last_Command(int mode) // RA2: 0x006F6780
 {
 	TypeSelectMode = mode; // RA2: stores the mode (0xAC132C) and clears the attack move flag (0xAC1330)
 	AttackMoveMode = false; // RA2: as above
@@ -803,14 +804,14 @@ int __fastcall Is_Owned_Active(TechnoClass * techno, int argument) // RA2: 0x006
 	return 0; // RA2: as above
 }
 
-int __fastcall Is_Player_Alive_Unit_Of(TechnoClass * techno, char const * name); // RA2: 0x006F7190; defined below
+bool __fastcall Is_Type_Match(TechnoClass * techno, void const * name); // RA2: 0x006F7190; level-2 1.001: LINK names5 2026-12-01: defined once, as the claim 0x2ebfe0 in src/ra2/UICmnds.cpp (was Is_Player_Alive_Unit_Of, int / char const *)
 
 /// <summary>
 /// Takes every object of a kind out of the selection: those on the screen, or on the whole map after a selection by type reached over it.
 /// </summary>
 void __fastcall Unselect_Type(char const * name) // RA2: 0x006F7020
 {
-	TechnoTest test = (TechnoTest)Is_Player_Alive_Unit_Of; // RA2: the test pointer Is_Player_Alive_Unit_Of gets the name as its second argument
+	TechnoTest test = (TechnoTest)Is_Type_Match; // RA2: the test pointer Is_Player_Alive_Unit_Of gets the name as its second argument
 	TechnoList * list; // RA2: as above
 	if (SelectAcrossMap) { // RA2: as above
 		list = Collect_Technos(test, (int)name); // RA2: as above
@@ -827,6 +828,7 @@ void __fastcall Unselect_Type(char const * name) // RA2: 0x006F7020
 /// <summary>
 /// Whether the object is active, the player's, and of the kind of the name.
 /// </summary>
+#if 0 // level-2 1.001: LINK names5 2026-12-01: Is_Type_Match is defined once, as the claim 0x2ebfe0 in src/ra2/UICmnds.cpp (bool); this int twin body is compiled out
 int __fastcall Is_Player_Alive_Unit_Of(TechnoClass * techno, char const * name) // RA2: 0x006F7190
 {
 	if (techno != NULL && techno->IsActive && Is_Player_Side(techno) && techno->Is_Type_Named(name)) { // RA2: as above
@@ -834,6 +836,7 @@ int __fastcall Is_Player_Alive_Unit_Of(TechnoClass * techno, char const * name) 
 	}
 	return 0; // RA2: as above
 }
+#endif
 
 /// <summary>
 /// Selects every object of a kind: those on the screen, or on the whole map after a selection by type reached over it.
@@ -842,7 +845,7 @@ void __fastcall Select_Type(char const * name) // RA2: 0x006F71E0
 {
 	bool voice = AllowVoice; // RA2: the voice flag is saved, switched off while the objects are selected and put back at the end
 	AllowVoice = false; // RA2: as above
-	TechnoTest test = (TechnoTest)Is_Player_Alive_Unit_Of; // RA2: as above
+	TechnoTest test = (TechnoTest)Is_Type_Match; // RA2: as above
 	TechnoList * list = SelectAcrossMap ? Collect_Technos(test, (int)name) : Collect_Visible_Technos(test, (int)name); // RA2: as above
 	int count = list->Count(); // RA2: as above
 	for (int index = 0; index < count; index++) { // RA2: as above
@@ -892,7 +895,7 @@ inline DynamicVectorClass<char const *> * Collect_Selected_Type_Names(void) // R
 /// </summary>
 void __fastcall For_Each_Of_Type(char const * name, TechnoAction action, int argument) // RA2: 0x006F7800
 {
-	TechnoTest test = (TechnoTest)Is_Player_Alive_Unit_Of; // RA2: the same two walks as Unselect_Type, then the action for each object (a call through the pointer, the argument on the stack)
+	TechnoTest test = (TechnoTest)Is_Type_Match; // RA2: the same two walks as Unselect_Type, then the action for each object (a call through the pointer, the argument on the stack)
 	TechnoList * list; // RA2: as above
 	if (SelectAcrossMap) { // RA2: as above
 		list = Collect_Technos(test, (int)name); // RA2: as above
@@ -1070,9 +1073,9 @@ void __fastcall Select_By_Cost(bool clear)
 		delete [] name;
 	}
 	if (selected->Count() == 0) {
-		Set_Type_Select_Mode(0);
+		Set_Last_Command(0);
 	} else {
-		Set_Type_Select_Mode(5);
+		Set_Last_Command(5);
 	}
 	delete selected;
 }

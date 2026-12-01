@@ -494,7 +494,8 @@ int BitFont::Print_Typed(wchar_t const * text, int x, int y, int maxchars, int s
 }
 
 
-unsigned char * BitFont::Char_Data(wchar_t ch)
+// level-2 1.001: LINK names5 2026-12-01: Char_Data is defined out of line once, as the claim 0x31d40 in src/ra2/unnamed/BitFont.cpp; this same-body copy is inline (the claims of this TU expand it; it is not emitted)
+inline unsigned char * BitFont::Char_Data(wchar_t ch)
 {
 	unsigned char * result = 0;
 	InternalData * data = Data;

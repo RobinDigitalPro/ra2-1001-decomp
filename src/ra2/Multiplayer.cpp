@@ -590,10 +590,11 @@ extern DynamicVectorClass<UnitTypeClass *> UnitTypes;          // 0xa1e078
 extern DynamicVectorClass<InfantryTypeClass *> InfantryTypes;  // 0xa27fa0
 extern int BuildLevel;                           // 0x7c3978 (as in ModemHst.cpp)
 
+template <class T> class TypeList : public DynamicVectorClass<T> {};   // level-2 1.001: names5 2026-12-01: m85 typelist.h (the decoration of the claim Get_First_Ownable 0x4eebf0)
 class RulesClass {
 public:
     char Unknown0000[0x9D0];
-    DynamicVectorClass<UnitTypeClass *> BaseUnit;   // +0x9d0 (name provisional)
+    TypeList<UnitTypeClass const *> BaseUnit;   // +0x9d0 (name provisional)
 };
 extern RulesClass * Rule;                       // 0x821b88
 
@@ -612,7 +613,7 @@ public:
 class HouseClass {
 public:
     void Refund_Money(int amount);                // 0x4e4ae0 (name provisional)
-    UnitTypeClass * Pick_Unit(DynamicVectorClass<UnitTypeClass *> const & list) const;   // 0x4eebf0 (name provisional)
+    UnitTypeClass const * Get_First_Ownable(TypeList<UnitTypeClass const *> const & list) const;   // 0x4eebf0 (level-2 1.001: names5 2026-12-01: the m85 house.cpp claim; was Pick_Unit)
     bool Is_Human_Player() const;               // 0x4f47f0 (m85 house.h)
 
     char Unknown0000[0x34];
@@ -1170,7 +1171,7 @@ bool MultiplayerGameMode::SpawnBaseUnits(HouseClass * house, unsigned)
     if (!Session.Options.Bases) {
         return true;
     }
-    UnitTypeClass * type = house->Pick_Unit(Rule->BaseUnit);
+    UnitTypeClass * type = (UnitTypeClass *)house->Get_First_Ownable(Rule->BaseUnit);
     if (type) {
         UnitClass * unit = new UnitClass(type, house);
         if (unit) {

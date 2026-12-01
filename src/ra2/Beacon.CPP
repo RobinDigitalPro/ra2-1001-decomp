@@ -59,7 +59,7 @@ inline bool operator != (CoordStruct const & left, CoordStruct const & right)
 #include "CCFILE.H"
 
 void * Load_Alloc_Data(FileClass & file);       // 0x495010: Is_Available, Size, new, Read (name provisional)
-void * MFCD_Retrieve(char const * filename);    // 0x5924c0: data of a file inside a loaded mix file (name provisional)
+class MixFileClass { public: static void const * Retrieve(char const * filename); };   // 0x5924c0: data of a file inside a loaded mix file (level-2 1.001: names5 2026-12-01: the m85 mixfile.cpp claim; was MFCD_Retrieve)
 
 // Shape file header (only the fields read here).
 struct ShapeFileStruct {
@@ -479,7 +479,7 @@ void BeaconManagerClass::Load_Art()
     RawFileClass file("PBEACON.SHP");
     BeaconArt = (ShapeSet const *)Load_Alloc_Data(file);
     if (BeaconArt == NULL) {
-        BeaconArt = (ShapeSet const *)MFCD_Retrieve("PBEACON.SHP");
+        BeaconArt = (ShapeSet const *)MixFileClass::Retrieve("PBEACON.SHP");
     }
     if (BeaconArt != NULL) {
         BeaconWidth = ((ShapeFileStruct const *)BeaconArt)->Width;
@@ -492,7 +492,7 @@ void BeaconManagerClass::Load_Art()
     RawFileClass radarfile("RDRBEACN.SHP");
     RadarBeaconArt = (ShapeSet const *)Load_Alloc_Data(radarfile);
     if (RadarBeaconArt == NULL) {
-        RadarBeaconArt = (ShapeSet const *)MFCD_Retrieve("RDRBEACN.SHP");
+        RadarBeaconArt = (ShapeSet const *)MixFileClass::Retrieve("RDRBEACN.SHP");
     }
     if (RadarBeaconArt != NULL) {
         RadarWidth = ((ShapeFileStruct const *)RadarBeaconArt)->Width;

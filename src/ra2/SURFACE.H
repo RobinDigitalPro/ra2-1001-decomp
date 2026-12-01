@@ -12,16 +12,16 @@ public:
     virtual ~Surface() {}
 
     // overloaded virtuals: VC6 places them in reverse declaration order
-    virtual bool Copy_From(RectangleStruct & toclip, RectangleStruct & toarea, Surface & from, RectangleStruct & fromclip, RectangleStruct & fromarea, bool trans, bool unknown) = 0;
-    virtual bool Copy_From(RectangleStruct & toarea, Surface & from, RectangleStruct & fromarea, bool trans, bool unknown) = 0;
-    virtual bool Copy_From(Surface & from, bool trans, bool unknown) = 0;
+    virtual bool Blit_From(RectangleStruct const & toclip, RectangleStruct const & toarea, Surface const & from, RectangleStruct const & fromclip, RectangleStruct const & fromarea, bool trans, bool unknown) = 0; // level-2 1.001: names5 2026-12-01: m85 surface.h decoration (Blit_From / const references / int colour)
+    virtual bool Blit_From(RectangleStruct const & toarea, Surface const & from, RectangleStruct const & fromarea, bool trans, bool unknown) = 0;
+    virtual bool Blit_From(Surface const & from, bool trans, bool unknown) = 0;
     virtual bool Fill_Rect(RectangleStruct const & area, int color) = 0;
     virtual bool Fill_Rect(RectangleStruct const & cliprect, RectangleStruct const & area, int color) = 0;
-    virtual bool Fill(unsigned color) = 0;
+    virtual bool Fill(int color) = 0;
     virtual bool Fill_Rect_Trans(RectangleStruct & area, unsigned color, unsigned opacity) = 0;
     virtual void Draw_Ellipse(int x, int y, int rx, int ry, RectangleStruct clip, unsigned color) = 0;
-    virtual bool Put_Pixel(Point2D & point, unsigned color) = 0;
-    virtual unsigned Get_Pixel(Point2D & point) = 0;
+    virtual bool Put_Pixel(Point2D const & point, int color) = 0;
+    virtual int Get_Pixel(Point2D const & point) const = 0;
     virtual bool Draw_Line(Point2D const & start, Point2D const & end, int color) = 0;
     virtual bool Draw_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, int color) = 0;
     virtual bool Slot13(int, int, int, int, int, int, int) = 0;
@@ -63,16 +63,16 @@ public: static bool Prep_For_Blit(Surface & dest, RectangleStruct const & dclipr
     virtual ~XSurface() {}
 
     // overloaded virtuals: VC6 places them in reverse declaration order
-    virtual bool Copy_From(RectangleStruct & toclip, RectangleStruct & toarea, Surface & from, RectangleStruct & fromclip, RectangleStruct & fromarea, bool trans, bool unknown);
-    virtual bool Copy_From(RectangleStruct & toarea, Surface & from, RectangleStruct & fromarea, bool trans, bool unknown);
-    virtual bool Copy_From(Surface & from, bool trans, bool unknown);
+    virtual bool Blit_From(RectangleStruct const & toclip, RectangleStruct const & toarea, Surface const & from, RectangleStruct const & fromclip, RectangleStruct const & fromarea, bool trans, bool unknown); // level-2 1.001: names5 2026-12-01: m85 surface.h decoration (Blit_From / const references / int colour)
+    virtual bool Blit_From(RectangleStruct const & toarea, Surface const & from, RectangleStruct const & fromarea, bool trans, bool unknown);
+    virtual bool Blit_From(Surface const & from, bool trans, bool unknown);
     virtual bool Fill_Rect(RectangleStruct const & area, int color);
     virtual bool Fill_Rect(RectangleStruct const & cliprect, RectangleStruct const & area, int color);
-    virtual bool Fill(unsigned color);
+    virtual bool Fill(int color);
     virtual bool Fill_Rect_Trans(RectangleStruct & area, unsigned color, unsigned opacity);
     virtual void Draw_Ellipse(int x, int y, int rx, int ry, RectangleStruct clip, unsigned color);
-    virtual bool Put_Pixel(Point2D & point, unsigned color);
-    virtual unsigned Get_Pixel(Point2D & point);
+    virtual bool Put_Pixel(Point2D const & point, int color);
+    virtual int Get_Pixel(Point2D const & point) const;
     virtual bool Draw_Line(Point2D const & start, Point2D const & end, int color);
     virtual bool Draw_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, int color);
     virtual bool Slot13(int, int, int, int, int, int, int);

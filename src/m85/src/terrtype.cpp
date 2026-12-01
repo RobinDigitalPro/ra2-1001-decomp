@@ -179,6 +179,7 @@
  * HISTORY:                                                                                    *
  *   05/16/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
+#if 0 // level-2 1.001: LINK names5 2026-12-01: defined out of line once, as the claim 0x2da7d0 in src/ra2/unnamed/TU_6D9E50.cpp; this twin body is compiled out (no second definition)
 TerrainType TerrainTypeClass::From_Name(char const * name)
 {
 	TerrainType index;
@@ -192,6 +193,7 @@ TerrainType TerrainTypeClass::From_Name(char const * name)
 	}
 	return(TERRAIN_NONE);
 }
+#endif
 
 
 /***********************************************************************************************

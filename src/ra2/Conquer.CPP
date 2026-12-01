@@ -23,7 +23,7 @@ enum CrateType { CRATE_MONEY = 0, CRATE_COUNT = 19 };
 enum HousesType { HOUSE_NONE = -1 };
 enum LandType { LAND_NONE = -1, LAND_FIRST = 0, LAND_COUNT = 12 };
 enum SpeedType { SPEED_NONE = -1, SPEED_FIRST = 0, SPEED_COUNT = 8 };
-enum LayerType { LAYER_NONE = -1, LAYER_FIRST = 0, LAYER_COUNT = 5 };
+enum LayerType { LAYER_NONE = -1, LAYER_FIRST = 0, LAYER_COUNT = 5 }; enum VQType { VQ_NONE = -1 };   // VQType: m85 defines.h (level-2 1.001: names5 2026-12-01: VQ_From_Name)
 
 // Key number modifier bits (masked off by KN_To_Facing).
 enum {
@@ -1121,16 +1121,16 @@ void List_Copy(CellStruct const * source, int len, CellStruct * dest)
     *(dest - 1) = CellStruct(0x7FFF, 0x7FFF);
 }
 
-int Name_Index_482C00(char const * name)
+VQType VQ_From_Name(char const * name)   // level-2 1.001: names5 2026-12-01: one decoration with the m85 conquer.h callers (ccini, intro, rules; was Name_Index_482C00)
 {
     if (name != NULL && stricmp("<none>", name) != 0) {
         for (int index = 0; index < Movies.ActiveCount; index++) {
             if (stricmp(name, Movies[index]) == 0) {
-                return index;
+                return VQType(index);
             }
         }
     }
-    return -1;
+    return VQ_NONE;
 }
 
 LandType Land_From_Name(char const * name)

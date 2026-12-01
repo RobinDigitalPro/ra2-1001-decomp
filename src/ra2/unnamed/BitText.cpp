@@ -35,7 +35,7 @@ public:
     virtual ~BitFont(); static BitFont * Instance;   // 0x836d30: the shared GAME.FNT font (m85 bittext.h BitFont::Instance)
     int Print_Char(wchar_t c, int x, int y, int color);                     // 0x4317a0
     int Print_Typed(wchar_t const * text, int x, int y, int maxchars, int fade);  // 0x431b80 (src/m85/src/bitfont.cpp)
-    unsigned char const * Get_Char_Data(wchar_t c) const;                   // 0x431d40
+    unsigned char * Char_Data(wchar_t c);                                   // 0x431d40 (level-2 1.001: names5 2026-12-01: the claim name; was Get_Char_Data const, unused here)
     unsigned short Set_Color(unsigned short color);                         // 0x4312f0
     void Set_Tab_Origin(int x);                                             // 0x431790
     void Lock(Surface * surface);                                           // 0x431f70

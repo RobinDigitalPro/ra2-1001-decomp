@@ -669,6 +669,7 @@ bool XSurface::Plot_Line(Rect const & xcliprect, Point2D & startpoint, Point2D &
  * HISTORY:                                                                                    *
  *   02/07/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
+#if 0 // level-2 1.001: LINK names5 2026-12-01: XSurface::Get_Pixel is defined once, as the claim in src/ra2/unnamed/TU_75F270.cpp (one decoration, SURFACE.H); this twin body is compiled out
 int XSurface::Get_Pixel(Point2D const & point) const
 {
 	int color = 0;
@@ -683,6 +684,7 @@ int XSurface::Get_Pixel(Point2D const & point) const
 	}
 	return(color);
 }
+#endif
 
 
 /***********************************************************************************************
@@ -702,6 +704,7 @@ int XSurface::Get_Pixel(Point2D const & point) const
  * HISTORY:                                                                                    *
  *   02/07/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
+#if 0 // level-2 1.001: LINK names5 2026-12-01: XSurface::Put_Pixel is defined once, as the claim in src/ra2/unnamed/TU_75F270.cpp (one decoration, SURFACE.H); this twin body is compiled out
 bool XSurface::Put_Pixel(Point2D const & point, int color)
 {
 	void * pointer = Lock(point);
@@ -716,6 +719,7 @@ bool XSurface::Put_Pixel(Point2D const & point, int color)
 	}
 	return(false);
 }
+#endif
 
 
 /// <summary>
@@ -1173,10 +1177,12 @@ void XSurface::Draw_Circle(Point2D center, int radius, Rect rect, int color)
  * HISTORY:                                                                                    *
  *   02/07/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
+#if 0 // level-2 1.001: LINK names5 2026-12-01: XSurface::Fill is defined once, as the claim in src/ra2/unnamed/TU_75F270.cpp (one decoration, SURFACE.H); this twin body is compiled out
 bool XSurface::Fill(int color)
 {
 	return(Fill_Rect(Get_Rect(), Get_Rect(), color));
 }
+#endif
 
 
 /***********************************************************************************************
@@ -1195,6 +1201,7 @@ bool XSurface::Fill(int color)
  * HISTORY:                                                                                    *
  *   02/07/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
+#if 0 // level-2 1.001: LINK names5 2026-12-01: XSurface::Blit_From (3) is defined once, as the claim in src/ra2/unnamed/TU_75F270.cpp (one decoration, SURFACE.H); this twin body is compiled out
 bool XSurface::Blit_From(Surface const & source, bool trans, bool unknown)
 {
 	Rect drect = Get_Rect();
@@ -1208,6 +1215,7 @@ bool XSurface::Blit_From(Surface const & source, bool trans, bool unknown)
 
 	return(result);
 }
+#endif
 
 
 /***********************************************************************************************
@@ -1231,10 +1239,12 @@ bool XSurface::Blit_From(Surface const & source, bool trans, bool unknown)
  * HISTORY:                                                                                    *
  *   02/07/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
+#if 0 // level-2 1.001: LINK names5 2026-12-01: XSurface::Blit_From (5) is defined once, as the claim in src/ra2/unnamed/TU_75F270.cpp (one decoration, SURFACE.H); this twin body is compiled out
 bool XSurface::Blit_From(Rect const & destrect, Surface const & source, Rect const & sourcerect, bool trans, bool unknown)
 {
 	return(XSurface::Blit_From(Get_Rect(), destrect, source, source.Get_Rect(), sourcerect, trans, unknown));
 }
+#endif
 
 
 /***********************************************************************************************
@@ -1264,6 +1274,7 @@ bool XSurface::Blit_From(Rect const & destrect, Surface const & source, Rect con
  * HISTORY:                                                                                    *
  *   05/27/1997 JLB : Created.                                                                 *
  *=============================================================================================*/
+#if 0 // level-2 1.001: LINK names5 2026-12-01: XSurface::Blit_From (7) is defined once, as the claim in src/ra2/unnamed/TU_75F270.cpp (one decoration, SURFACE.H); this twin body is compiled out
 bool XSurface::Blit_From(Rect const & dcliprect, Rect const & destrect, Surface const & source, Rect const & scliprect, Rect const & sourcerect, bool trans, bool)
 {
 	Rect drect = destrect;
@@ -1282,6 +1293,13 @@ bool XSurface::Blit_From(Rect const & dcliprect, Rect const & destrect, Surface 
 	}
 	return(false);
 }
+#endif
+// level-2 1.001: LINK names5 2026-12-01: the blitter template instances that the compiled-out Blit_From body above instantiated
+// (BlitTrans<unsigned char>::BlitForward is the claim 0x3612c0 of this TU); explicit instantiation keeps them in this module
+template class BlitPlain<unsigned char>;
+template class BlitPlain<unsigned short>;
+template class BlitTrans<unsigned char>;
+template class BlitTrans<unsigned short>;
 
 
 /***********************************************************************************************

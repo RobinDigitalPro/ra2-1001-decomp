@@ -268,6 +268,7 @@ inline bool ToolTipManager::Update(ToolTipText *text)   // level-2 1.001: INLINE
 /// give back as the tooltip is retired.
 /// </summary>
 /// <param name="text">The tooltip display record being retired.</param>
+#if 0 // level-2 1.001: LINK names5 2026-12-01: defined once, as the claim 0x2e1050 in src/ra2/ToolTip.cpp (slot 2); this twin body is compiled out
 void ToolTipManager::Reset(const ToolTipText *text)
 {
 	CurrentToolTipInfo.Pos.x = 0;
@@ -276,6 +277,7 @@ void ToolTipManager::Reset(const ToolTipText *text)
 	CurrentToolTipInfo.TextHeight = 0;
 	CurrentToolTip = NULL;
 }
+#endif
 
 
 /// <summary>

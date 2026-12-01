@@ -410,22 +410,22 @@ bool XSurface::Draw_Rect(RectangleStruct const & cliprect, RectangleStruct const
     return true;
 }
 
-unsigned XSurface::Get_Pixel(Point2D & point)
+int XSurface::Get_Pixel(Point2D const & point) const   // level-2 1.001: names5 2026-12-01: const as in m85 xsurface.cpp (Westwood's ((Surface *)this) lock)
 {
     unsigned color = 0;
-    void * ptr = Lock(point);
+    void * ptr = ((Surface *)this)->Lock(point);
     if (ptr != NULL) {
         if (Get_Bytes_Per_Pixel() == 2) {
             color = *(unsigned short *)ptr;
         } else {
             color = *(unsigned char *)ptr;
         }
-        Unlock();
+        ((Surface *)this)->Unlock();
     }
     return color;
 }
 
-bool XSurface::Put_Pixel(Point2D & point, unsigned color)
+bool XSurface::Put_Pixel(Point2D const & point, int color)
 {
     void * ptr = Lock(point);
     if (ptr != NULL) {
@@ -685,12 +685,12 @@ void XSurface::Fill_Circle(int x, int y, int radius, RectangleStruct clip, unsig
     } while (xx <= yy);
 }
 
-bool XSurface::Fill(unsigned color)
+bool XSurface::Fill(int color)
 {
     return Fill_Rect(Get_Rect(), Get_Rect(), color);
 }
 
-bool XSurface::Copy_From(Surface & from, bool trans, bool unknown)
+bool XSurface::Blit_From(Surface const & from, bool trans, bool unknown)
 {
     RectangleStruct torect = Get_Rect();
     torect.X = 0;
@@ -698,23 +698,23 @@ bool XSurface::Copy_From(Surface & from, bool trans, bool unknown)
     RectangleStruct fromrect = from.Get_Rect();
     fromrect.X = 0;
     fromrect.Y = 0;
-    return Copy_From(torect, from, fromrect, trans, unknown);
+    return Blit_From(torect, from, fromrect, trans, unknown);
 }
 
-bool XSurface::Copy_From(RectangleStruct & toarea, Surface & from, RectangleStruct & fromarea, bool trans, bool unknown)
+bool XSurface::Blit_From(RectangleStruct const & toarea, Surface const & from, RectangleStruct const & fromarea, bool trans, bool unknown)
 {
-    return XSurface::Copy_From(Get_Rect(), toarea, from, from.Get_Rect(), fromarea, trans, unknown);
+    return XSurface::Blit_From(Get_Rect(), toarea, from, from.Get_Rect(), fromarea, trans, unknown);
 }
 
-bool XSurface::Copy_From(RectangleStruct & toclip, RectangleStruct & toarea, Surface & from, RectangleStruct & fromclip, RectangleStruct & fromarea, bool trans, bool)
+bool XSurface::Blit_From(RectangleStruct const & toclip, RectangleStruct const & toarea, Surface const & from, RectangleStruct const & fromclip, RectangleStruct const & fromarea, bool trans, bool)
 {
     RectangleStruct torect = toarea;
     RectangleStruct fromrect = fromarea;
     if (Blit_Clip(torect, toclip, fromrect, fromclip)) {
         if (trans) {
-            return Blit_Trans(*this, torect, from, fromrect);
+            return Blit_Trans(*this, torect, (Surface &)from, fromrect);   // level-2 1.001: names5 2026-12-01: Blit_Trans / Blit_Plain keep their claimed (Surface &) source
         }
-        return Blit_Plain(*this, torect, from, fromrect);
+        return Blit_Plain(*this, torect, (Surface &)from, fromrect);
     }
     return false;
 }
