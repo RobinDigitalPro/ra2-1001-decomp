@@ -141,7 +141,7 @@ static AudioSystemMaster _AUD_system_master = {
 	0,
 	0,
 	0,
-	'AUDm',
+	mmioFOURCC('A', 'U', 'D', 'm'), // level-2 1.001: the bytes "AUDm" at 0x007B7DC0 (a multi-character 'AUDm' stores them reversed)
 	audioLoad,
 	audioUnload,
 	audioOpen,

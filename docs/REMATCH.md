@@ -876,4 +876,42 @@ No STEERING, COUNT ANCHOR, kind-2 or kind-3 construct was added. The form notes 
 - Labels added in source (all `// level-2 1.001: ...`): INLINE COPY (ldprg1) on five m85 ldprgmgr.cpp bodies (Create,
   Get_Row_Width, Load_Mixes, Release, Unknown_Virtual_0: no emitted symbol; the ra2 definitions are the claims). Remove these copies
   when the module is merged into one TU (rework phase, next to the other INLINE COPY entries).
+# REMATCH.md addition (repack2, 2026-12-01): repack patches as original source + table
+
+Proposed section for P/docs/level2/REMATCH.md (append; rows only, no change to other rows).
+
+## Repack patches (AGENTS rule 15): original 1.001 source, patched after linking
+
+These functions and the one literal are written as the ORIGINAL 1.001 source, labelled `// level-2 1.001: REPACK PATCH <rva> <what>`.
+Every in-place edit of the repack is an entry of `metadata/level2_repack_patches.json`. level2_check checks the claims against
+GAME.EXE with the table reverted (unpatched-image mode). In the rework phase, decide per row whether the repack behaviour (no CD)
+is wanted. It is not 1.001 behaviour, so a modern build should provide the same result through a clean option, not through these
+patches.
+
+| rva | function / data | TU | table entries | bytes | status |
+|---|---|---|---|---:|---|
+| 0x917f0 | CopyProtection::CheckProtectedData | copyprotection.cpp | 0x917f0 | 3 | table function; matches in unpatched mode (optional claim delivered) |
+| 0xd2010 | GetCDClass::GetCDClass | getcd.cpp | 0xd2058 0xd2084 0xd208b | 11 | table function; matches in unpatched mode (optional claim delivered) |
+| 0x981c0 | DiskSwap::Get_Disk_ID | diskswap.cpp | 0x981c0 | 14 | MATCHED_WITH_REPACK_PATCH (was asm of the shipped bytes) |
+| 0x983a0 | DiskSwap::Force_Available | diskswap.cpp | 0x983d4 (+ operand fixups to RepackNoCD_LastDisk) | 31 of 32 | MATCHED_WITH_REPACK_PATCH (was asm) |
+| 0x309c50 | VolumeCheck | volinfo.cpp | 0x309ca8 0x309ce1 0x309d06 0x309d40 0x309d88 | 17 | MATCHED_WITH_REPACK_PATCH (was asm) |
+| 0x3bd334 | literal `"%c:\\"` (??_C@_04POLC@) used by Get_Disk_ID and 5 CDControlClass functions | cdcntrl.cpp | 0x3bd334 (data) | 4 | original literal; content checked in unpatched mode |
+
+Non-game, not a row of this table:
+- `_RepackNoCD_LastDisk` (VA 0xB11EE0, .data page slack) is defined in `src/m85/src/asm/repack_nocd.asm`, labelled LINK STEP. It is
+  used only by the patched bytes of entry 0x983d4. Link it only in a placement-free build that applies the table.
+- Westwood's post-link build stamp (BuildNumber 0x3c39a0, BuildDate 0x3c39e0): this is genuine 1.001, not a repack change. It goes into a separate stamp list
+  (proposal `level2_link_stamp_PROPOSED.json`).
+
+Removed by repack2: the wrong comment in cdcntrl.cpp that called `".\\"` the original format string, and the asm of the shipped bytes
+of the three functions (repack_nocd.asm, 2026-11-21 .. 2026-12-01).
+# data5 REMATCH additions (2026-12-01) - rework notes, no steering
+
+- `src/m85/src/event.cpp` EventClass::EventLength: PACKET_TIMING is the literal `48` (1.001 value at 0x7c16f2; 1.006 uses 64).
+  No union member of 48 bytes is declared; replace the literal by `size_of(EventClass, Data.PacketTiming)` once that event's
+  payload struct is recovered.
+- `src/m85/src/netshare.cpp` PlayerColorTable: 1.001 colours (differ from 1.006). A modernised build that back-ports 1.006
+  must choose deliberately.
+- `src/m85/src/drv_dsnd.cpp` _AUD_system_master: `mmioFOURCC('A','U','D','m')` (needs <mmsystem.h> through windows.h; a
+  non-Windows build needs an equivalent byte-order macro).
 

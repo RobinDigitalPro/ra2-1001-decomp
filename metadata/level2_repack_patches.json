@@ -1,5 +1,5 @@
 {
- "about": "In-place binary patches of the repack baseline (AGENTS rule 15). Each entry: rva, length, original_hex (our compile of the original 1.001 source), patched_hex (GAME.EXE), function, what, evidence. Applied after linking in the final build.",
+ "about": "In-place binary patches of the repack baseline (AGENTS rule 15). Each entry: rva, length, original_hex (our compile of the original 1.001 source), patched_hex (GAME.EXE), function, what, evidence; kind \"data\" marks a data entry (default code). Applied after linking in the final build. level2_check.py verifies every patched_hex against GAME.EXE and checks all claims against GAME.EXE with the table reverted (unpatched-image mode, repack2 2026-12-01). With every entry reverted (and Westwood's own post-link build stamp, a separate non-game list) the file reproduces the PE header CheckSum 0x435fbb (repack1, docs/level2/compare/repack_diff_20261201.md).",
  "entries": [
   {
    "rva": "0x917f0",
@@ -36,6 +36,98 @@
    "function": "GetCDClass::GetCDClass",
    "what": "The archive changes the post-loop conditional branch to an unconditional branch with its original destination.",
    "evidence": "Displacement remains identical; the count test and entire fallback body are still present. Only the opcode differs. Claude integration check 2026-11-25 (level2_check after batch 69, job 1f0418a1): the function differs from GAME.EXE in exactly these bytes and nowhere else; every relocation bound."
+  },
+  {
+   "rva": "0x981c0",
+   "length": 14,
+   "original_hex": "81ec48010000535556578bf98bf2",
+   "patched_hex": "83ff01740333c0c3b801000000c3",
+   "function": "DiskSwap::Get_Disk_ID",
+   "what": "The repack replaces the 14-byte prologue (sub esp,148h; push ebx/ebp/esi/edi; mov edi,ecx; mov esi,edx) with 'return caller EDI == 1 ? 1 : 0'; the rest of the function stays as dead code.",
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/diskswap.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x981c0 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+  },
+  {
+   "rva": "0x983d4",
+   "length": 32,
+   "original_hex": "83f8ff7e153bf8740583ffff750c85f6897424100f85bc0000008b0de88b8300",
+   "patched_hex": "3bc70f85ff000000393de01eb1000f84f3000000a3e01eb100e9aa0000009090",
+   "function": "DiskSwap::Force_Available",
+   "what": "A 32-byte window after the first Get_Disk_ID call (cd_current test, new_cd_drive = current_drive, last-drive fetch) becomes: if result != disk return true; if [0xB11EE0] == disk return true; [0xB11EE0] = disk; jmp to Set_CD_Drive; 2 NOPs. 31 of the 32 bytes differ. 0xB11EE0 is a dword the patch keeps in the zero-filled slack of the last .data page (beyond VirtualSize 0xB11E44).",
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/diskswap.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x983a0 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb.",
+   "operand_fixups": [
+    {
+     "offset": 10,
+     "rva": "0x983de",
+     "value": "0x00b11ee0",
+     "target": "_RepackNoCD_LastDisk",
+     "kind": "DIR32"
+    },
+    {
+     "offset": 21,
+     "rva": "0x983e9",
+     "value": "0x00b11ee0",
+     "target": "_RepackNoCD_LastDisk",
+     "kind": "DIR32"
+    }
+   ],
+   "note": "patched_hex holds two absolute operands 0x00B11EE0 (offsets +10 and +21): the repack variable RepackNoCD_LastDisk in the zero-filled .data page slack (see link_step_data). The jne/je/jmp displacements of the window stay inside Force_Available."
+  },
+  {
+   "rva": "0x309ca8",
+   "length": 12,
+   "original_hex": "56ffd383f8050f85dd000000",
+   "patched_hex": "c7062e5c0000909090909090",
+   "function": "VolumeCheck",
+   "what": "Loop head 'push esi; call ebx (GetDriveTypeA); cmp eax,5; jne +141' becomes 'mov dword [esi],5C2Eh' (drive root '.\\') and 6 NOPs.",
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+  },
+  {
+   "rva": "0x309ce1",
+   "length": 1,
+   "original_hex": "75",
+   "patched_hex": "eb",
+   "function": "VolumeCheck",
+   "what": "jne +09B becomes jmp +09B (failure report skipped).",
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+  },
+  {
+   "rva": "0x309d06",
+   "length": 2,
+   "original_hex": "7548",
+   "patched_hex": "9090",
+   "function": "VolumeCheck",
+   "what": "jne +100 becomes two NOPs (a drive with free space is no longer rejected).",
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+  },
+  {
+   "rva": "0x309d40",
+   "length": 1,
+   "original_hex": "75",
+   "patched_hex": "eb",
+   "function": "VolumeCheck",
+   "what": "jne +10F becomes jmp +10F (failure path skipped).",
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+  },
+  {
+   "rva": "0x309d88",
+   "length": 1,
+   "original_hex": "74",
+   "patched_hex": "eb",
+   "function": "VolumeCheck",
+   "what": "je +18A becomes jmp +18A (return true after the first comparison).",
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+  },
+  {
+   "rva": "0x3bd334",
+   "length": 4,
+   "original_hex": "25633a5c",
+   "patched_hex": "2e5c0000",
+   "function": "data: format literal of DiskSwap::Get_Disk_ID and CDControlClass::Open_Removable_Volume",
+   "what": "DATA patch: the pooled /GF literal \"%c:\\\\\" (??_C@_04POLC@?$CFc?3?2?$AA@, 5 bytes) at VA 0x7BD334 is overwritten with \".\\\\\" (3 bytes + zero). Used by Get_Disk_ID (2 refs) and CDControlClass::Open_Removable_Volume (5 inlined refs), so every drive root they build is the current directory.",
+   "evidence": "repack2 2026-12-01: original_hex is the start of our compiled /GF literal ??_C@_04POLC@?$CFc?3?2?$AA@ \"%c:\\\\\" (5 bytes; cdcntrl.cpp Open_Removable_Volume and diskswap.cpp Get_Disk_ID, labelled REPACK PATCH 0x3bd334). In unpatched-image mode the 7 claims that bind it (0x6e6a0, 0x6e860, 0x6eb00, 0x6ecc0, 0x6ee50 in cdcntrl.cpp; 0x981c0 twice) verify its content; the 5th byte (NUL) and the 3 pad bytes are unchanged. The repack bytes \".\\\\\" + NUL + NUL are only in GAME.EXE. repack1: the slot size, the %c argument still pushed and the header CheckSum show 1.001 had \"%c:\\\\\".",
+   "section": ".data",
+   "kind": "data",
+   "symbol": "??_C@_04POLC@?$CFc?3?2?$AA@"
   }
  ],
  "functions": [
@@ -52,6 +144,47 @@
    "tu": "src/m85/src/getcd.cpp",
    "status": "MATCHED_WITH_REPACK_PATCH",
    "differing_bytes": 11
+  },
+  {
+   "rva": "0x981c0",
+   "symbol": "?Get_Disk_ID@DiskSwap@@SI?AW4DiskID@@HH@Z",
+   "tu": "src/m85/src/diskswap.cpp",
+   "size": 480,
+   "status": "MATCHED_WITH_REPACK_PATCH",
+   "differing_bytes": 14,
+   "note": "claimed in level2_functions.json (moved from src/m85/src/asm/repack_nocd.asm by repack2 2026-12-01); checked in unpatched-image mode"
+  },
+  {
+   "rva": "0x983a0",
+   "symbol": "?Force_Available@DiskSwap@@UAE_NW4DiskID@@@Z",
+   "tu": "src/m85/src/diskswap.cpp",
+   "size": 336,
+   "status": "MATCHED_WITH_REPACK_PATCH",
+   "differing_bytes": 31,
+   "note": "claimed in level2_functions.json (moved from src/m85/src/asm/repack_nocd.asm by repack2 2026-12-01); checked in unpatched-image mode"
+  },
+  {
+   "rva": "0x309c50",
+   "symbol": "?VolumeCheck@@YI_NXZ",
+   "tu": "src/m85/src/volinfo.cpp",
+   "size": 416,
+   "status": "MATCHED_WITH_REPACK_PATCH",
+   "differing_bytes": 17,
+   "note": "claimed in level2_functions.json (moved from src/m85/src/asm/repack_nocd.asm by repack2 2026-12-01); checked in unpatched-image mode"
+  }
+ ],
+ "link_step_data": [
+  {
+   "symbol": "_RepackNoCD_LastDisk",
+   "va_in_game_exe": "0xb11ee0",
+   "size": 4,
+   "initial": "zero (page slack, no file bytes)",
+   "defined_in": "src/m85/src/asm/repack_nocd.asm (label \"level-2 1.001: LINK STEP (non-game, repack)\")",
+   "used_by": [
+    "0x983d4"
+   ],
+   "what": "A dword the repack added in the zero-filled page slack after the .data VirtualSize 0xB11E44; the patched Force_Available window remembers the last accepted disk there. Not 1.001 code or data.",
+   "final_build": "Layout-exact build: do not link the definition; the slack address 0xB11EE0 is used as in GAME.EXE. Placement-free build: link repack_nocd.asm and fix the operand_fixups of entry 0x983d4 to the linked address. Retail-style build without the table: neither."
   }
  ]
 }

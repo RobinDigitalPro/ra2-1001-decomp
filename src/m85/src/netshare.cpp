@@ -161,15 +161,15 @@ const COLORREF ColorNoJoin     = RGB(128, 128, 128);            /// 0x00808080
  */
 int IsColorChangePending;
 
-COLORREF PlayerColorTable[MAX_PLAYERS] = {
-	RGB(255, 223, 94),	/// 0x005EDFFF
-	RGB(255, 26, 20),	/// 0x00141AFF
-	RGB(39, 60, 179),	/// 0x00B33C27
-	RGB(11, 148, 11),	/// 0x000B940B
-	RGB(218, 137, 26),	/// 0x001A89DA
-	RGB(20, 177, 255),	/// 0x00FFB114
-	RGB(185, 20, 255),	/// 0x00FF14B9
-	RGB(255, 70, 173)	/// 0x00AD46FF
+COLORREF PlayerColorTable[MAX_PLAYERS] = { // level-2 1.001: the eight values at 0x007D1178 (1.006 differs)
+	RGB(221, 226, 13),	/// 0x000DE2DD
+	RGB(255, 25, 25),	/// 0x001919FF
+	RGB(42, 116, 226),	/// 0x00E2742A
+	RGB(62, 209, 46),	/// 0x002ED13E
+	RGB(255, 160, 25),	/// 0x0019A0FF
+	RGB(50, 215, 230),	/// 0x00E6D732
+	RGB(149, 40, 189),	/// 0x00BD2895
+	RGB(255, 154, 235)	/// 0x00EB9AFF
 };
 
 

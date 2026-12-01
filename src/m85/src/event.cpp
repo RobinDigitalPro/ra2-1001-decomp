@@ -110,6 +110,7 @@ unsigned char EventClass::EventLength[EventClass::LAST_EVENT] = {
 	size_of(EventClass, Data.Target ),				// SCATTER
 	0,												// DESTRUCT
 	size_of(EventClass, Data.Target ),				// DEPLOY
+	size_of(EventClass, Data.Target ),				// DETONATE (RA2) // level-2 1.001: the table at 0x007C16CC has one length per event (46), like EventNames
 	size_of(EventClass, Data.Place ),				// PLACE
 	0,												// OPTIONS
 	size_of(EventClass, Data.General ),				// GAMESPEED
@@ -136,6 +137,15 @@ unsigned char EventClass::EventLength[EventClass::LAST_EVENT] = {
 	0,												/// PAGEUSER
 	size_of(EventClass, Data.General ),				/// REMOVEPLAYER
 	size_of(EventClass, Data.General ),				/// LATENCYFUDGE
+	size_of(EventClass, Data.DataBuffer),			// MEGAFRAMEINFO (RA2): the whole 104-byte buffer
+	48,												// PACKET_TIMING (RA2) // level-2 1.001: 48 at 0x007C16F2 (1.006 has 64)
+	0,												// ABOUT_TO_EXIT (RA2)
+	size_of(EventClass, Data.General),				// FALLBACK_HOST (RA2)
+	size_of(EventClass, Data.Address),				// ADDRESS_CHANGE (RA2)
+	size_of(EventClass, Data.NavCom),				// PLAN_CONNECT (RA2)
+	0,												// PLAN_COMMIT (RA2)
+	size_of(EventClass, Data.Target),				// PLAN_NODE_DELETE (RA2)
+	size_of(EventClass, Data.General),				// ALL_CHEER (RA2)
 };
 
 char const * EventClass::EventNames[EventClass::LAST_EVENT] = {

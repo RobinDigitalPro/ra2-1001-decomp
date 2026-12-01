@@ -24108,5 +24108,11 @@
   "address": "0x7c9ff0",
   "evidence": "data",
   "note": "ldprg1: picture-name string pointer read by the claimed m85 LoadProgressMgr::Draw 0x133e50 (replaces the ra2 LoadScreen* key at this address; the ra2 copy is removed)"
+ },
+ "?LastCDDrive@CDFileClass@@0HA": {
+  "address": "0x838be8",
+  "evidence": "data",
+  "note": "repack2 2026-12-01: CDFileClass::LastCDDrive, read by the original DiskSwap::Force_Available (Get_Last_CD_Drive, inlined mov ecx,[LastCDDrive] at VA 0x4983ee in the unpatched 1.001 image; the repack overwrote that read). Same address as cdfile.cpp's own definition bound by the claim 0x6fce0 (Set_CD_Drive, object-defined data content); consistency by conflict detection.",
+  "source": "repack2"
  }
 }

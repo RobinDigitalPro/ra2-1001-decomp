@@ -4,6 +4,12 @@ Inputs (canonical):  P/metadata/level2_functions.json, P/metadata/level2_symbols
 Outputs (generated): W/build/level2/*.obj and W/analysis/level2/reports/check_<utc>.json.
 Read-only on GAME.EXE.  A function is 'matched' only when every byte outside relocations is equal
 and every relocation is bound to an address with verified evidence.  This never edits metadata.
+
+Unpatched-image mode (default since repack2, 2026-12-01): GAME.EXE is loaded, every entry of
+P/metadata/level2_repack_patches.json is verified (patched_hex == GAME.EXE bytes) and reverted to original_hex in memory, and
+all claims are checked against that 1.001 image.  Claims containing table entries are reported as "matched with repack
+patch" (rule 15).  usage: python -I level2_check.py [<tu substring> ...] [--shipped-image]   (--shipped-image: diagnostic,
+check against the shipped bytes without reverting the table).
 """
 import hashlib, json, os, re, struct, subprocess, sys, time
 P = r'D:\OneDrive - RDI\Coding\RedAlert2'
@@ -32,6 +38,39 @@ def image():
         vs, va, rs, ra = struct.unpack_from('<IIII', B, o + 8)
         secs.append((name, va, vs, rs, ra))
     return B, secs
+
+
+REPACK = os.path.join(P, 'metadata', 'level2_repack_patches.json')   # AGENTS rule 15 patch table
+
+
+def unpatch(B, secs):
+    """Unpatched-image mode (repack2, 2026-12-01; AGENTS rules 15 and 22).  Returns (image bytes with every repack table entry
+    reverted to original_hex, list of entry records).  Before reverting, each entry is verified: original_hex and patched_hex
+    have the entry's length, the range lies inside one section's raw data, no two entries overlap, and patched_hex equals the
+    GAME.EXE bytes there.  Any failure stops the check (a wrong table must never silently change claim results).  The claims
+    are then checked against the 1.001 image as Westwood linked it, so the original C++ of a patched function or literal is
+    checked like any other claim; the shipped GAME.EXE is that image plus the table.  A missing table file gives the image
+    unchanged."""
+    if not os.path.exists(REPACK):
+        return B, []
+    tab = json.load(open(REPACK, encoding='utf-8'))
+    out, done = bytearray(B), []
+    for e in tab.get('entries', []):
+        rva, n = int(e['rva'], 16), int(e['length'])
+        orig, pat = bytes.fromhex(e['original_hex']), bytes.fromhex(e['patched_hex'])
+        if len(orig) != n or len(pat) != n or n <= 0:
+            raise SystemExit('repack table entry %s: length %d, original %d, patched %d bytes' % (e['rva'], n, len(orig), len(pat)))
+        sec = next(((name, sva, ra) for name, sva, vs, rs, ra in secs if sva <= rva and rva + n <= sva + rs), None)
+        if sec is None:
+            raise SystemExit('repack table entry %s (+%d): not inside the raw data of one section' % (e['rva'], n))
+        off = sec[2] + rva - sec[1]
+        if any(off < d['off'] + d['length'] and d['off'] < off + n for d in done):
+            raise SystemExit('repack table entry %s overlaps another entry' % e['rva'])
+        if bytes(out[off:off + n]) != pat:
+            raise SystemExit('repack table entry %s: patched_hex %s differs from GAME.EXE %s' % (e['rva'], pat.hex(), bytes(out[off:off + n]).hex()))
+        out[off:off + n] = orig
+        done.append(dict(rva=e['rva'], length=n, section=sec[0], off=off, function=e.get('function', ''), kind=e.get('kind', 'code')))
+    return bytes(out), done
 
 
 def _mapped(vs, rs):
@@ -82,6 +121,7 @@ def import_map(B, secs):
     return out
 
 
+TWIN_SKIP = ('??_C@', '__real@', '??_R', '??_7', '__imp_', '$L', '_$E', '??_G', '??_E', '__except_list')   # linkdefs1: not data objects of the game
 UASM = os.path.join(W, 'tools', 'portable', 'uasm-2.57r', 'uasm64.exe')   # MASM-compatible (user-approved 2026-11-19)
 UASM_FLAGS = ['-q', '-coff', '-Zg', '-X']
 
@@ -235,6 +275,31 @@ def compile_tu(tu, outdir):
     return obj, dict(command=' '.join(cmd[1:]), returncode=r.returncode, output=(r.stdout + r.stderr)[-4000:])
 
 
+THUNKS = os.path.join(P, 'metadata', 'level2_import_thunks.json')   # linker import thunks (lib1 proposal 2026-11-29)
+
+
+def import_thunks(B, secs, imports=None):
+    """Entries of P/metadata/level2_import_thunks.json, each re-verified against GAME.EXE: 6 bytes `FF 25 <IAT>` in
+    .text, the IAT slot equal to the entry's iat, and the import directory importing import_name from the entry's DLL
+    (member).  Returns (verified, rejected); rejected entries carry a 'why'.  A missing file gives ([], [])."""
+    if not os.path.exists(THUNKS):
+        return [], []
+    if imports is None:
+        imports = import_map(B, secs)
+    good, bad = [], []
+    for f in json.load(open(THUNKS, encoding='utf-8'))['functions']:
+        va = int(f['rva'], 16) + 0x400000
+        raw = read(B, secs, va, 6)
+        iat = int.from_bytes(raw[2:6], 'little') if raw else None
+        got = imports.get(iat)
+        why = ('not 6 bytes' if f.get('size') != 6 else 'not in .text' if section_of(secs, va) != '.text' else
+               'no jmp [IAT]' if raw is None or raw[:2] != b'\xff\x25' else 'IAT slot differs' if iat != int(f['iat'], 16) else
+               'IAT slot imports %s' % (got,) if not got or got[1] != f['import_name'] or got[0].upper() != f['member'].upper() else
+               'no symbol' if not f.get('symbols') else None)
+        (bad.append(dict(f, why=why)) if why else good.append(f))
+    return good, bad
+
+
 _LIBORD = {}
 
 
@@ -332,9 +397,12 @@ def comdat_any_sections(obj):
 
 def main():
     B, secs = image()
+    only = sys.argv[1:]
+    shipped = '--shipped-image' in only   # diagnostic only: check against the shipped bytes (repack table not reverted)
+    only = [o for o in only if o != '--shipped-image']
+    B, repack = (B, []) if shipped else unpatch(B, secs)
     funcs = json.load(open(os.path.join(P, 'metadata', 'level2_functions.json'), encoding='utf-8'))
     allfuncs = funcs
-    only = sys.argv[1:]
     if only:
         funcs = [f for f in funcs if any(o in f['tu'] for o in only)]
     symmap = json.load(open(os.path.join(P, 'metadata', 'level2_symbols.json'), encoding='utf-8'))
@@ -345,7 +413,9 @@ def main():
     imports = import_map(B, secs)
     outdir = os.path.join(W, 'build', 'level2'); os.makedirs(outdir, exist_ok=True)
     report = dict(schema='level2_check_v1', utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), binary_sha256=SHA,
-                  compiler=dict(flags=' '.join(FLAGS)), units={}, functions=[], symbol_conflicts=[])
+                  compiler=dict(flags=' '.join(FLAGS)), units={}, functions=[], symbol_conflicts=[],
+                  image='shipped GAME.EXE (diagnostic --shipped-image)' if shipped else 'unpatched: GAME.EXE with %d repack table entries verified and reverted' % len(repack),
+                  repack_entries_verified=[{k: v for k, v in d.items() if k != 'off'} for d in repack])
     objs = {}
     for tu in sorted({f['tu'] for f in funcs}):
         obj, info = compile_tu(tu, outdir)
@@ -354,6 +424,7 @@ def main():
             data = open(obj, 'rb').read(); info['object_sha256'] = hashlib.sha256(data).hexdigest(); objs[tu] = Obj(data)
         report['units'][tu] = info
     bound = {}
+    data_ents = {}   # linkdefs1: retail data address -> {linked entity: const}
     claimed, claimed_global = {}, {}   # (tu, symbol) -> addresses; symbol -> addresses (all TUs)
     for f in allfuncs:
         claimed.setdefault((f['tu'], f['symbol']), set()).add(int(f['rva'], 16) + 0x400000)
@@ -363,6 +434,10 @@ def main():
     for x in json.load(open(os.path.join(P, 'metadata', 'level2_library.json')))['functions']:
         for s in x.get('symbols', []):
             libsyms[(s, int(x['rva'], 16) + 0x400000)] = '%s %s' % (x.get('library', ''), os.path.basename(x.get('member', '').replace('\\', '/')))
+    thunk_syms = {}   # (symbol, VA) -> import name, for the verified linker import thunks (level2_import_thunks.json)
+    for x in import_thunks(B, secs, imports)[0]:
+        for s in x['symbols']:
+            thunk_syms[(s, int(x['rva'], 16) + 0x400000)] = '%s!%s' % (x['member'], x['import_name'])
     vt_owner = {}   # catalogued vtable address -> {(class type, subobject offset)}
     for c in catalog['classes']:
         for x in c['vtables']:
@@ -420,6 +495,8 @@ def main():
         # 2026-11-22 (SEH in WinMain): three evidence kinds the __try/__except code needs
         if (symbol, address) in libsyms:
             return True, 'VC6 library function %s (%s)' % (symbol, libsyms[(symbol, address)])
+        if (symbol, address) in thunk_syms:   # re-verified FF 25 + IAT import by import_thunks()
+            return True, 'linker import thunk %s (jmp [IAT] -> %s)' % (symbol, thunk_syms[(symbol, address)])
         if symbol == '__except_list':   # LIBCMT defines it as the absolute 0: fs:[0], the SEH registration list head
             return address == 0, 'LIBCMT absolute __except_list = 0 (fs:[0])'
         aidx = next((x for x in obj.by_index.values() if x['name'] == symbol and x['section'] == -1), None)   # IMAGE_SYM_ABSOLUTE
@@ -602,6 +679,16 @@ def main():
             prev = bound.setdefault(key, a)
             if prev != a:
                 report['symbol_conflicts'].append(dict(symbol=str(key), addresses=[hex(prev), hex(a)]))
+            # linkdefs1 (2026-12-01, W43): the LINKED entity behind a data binding: a static (storage 3) is one copy per object,
+            # anything else one external object for the whole link.  Two entities at one retail data address = a data twin
+            # warning (report key data_twin_warnings); match status is not affected.
+            if not b['symbol'].startswith(TWIN_SKIP) and section_of(secs, a) not in (None, '.text', '.rsrc'):
+                static = sidx is not None and obj.by_index[sidx]['storage'] == 3
+                ent = ('S', f['tu'], b['symbol']) if static else ('G', b['symbol'])
+                cst = (bool(re.search(r'@@[0-9][^@]*B$', b['symbol'])) or b['symbol'].startswith(('_CLSID_', '_IID_', '__GUID_'))
+                       or section_of(secs, a) == '.rdata' or (dsec > 0 and obj.sections[dsec - 1]['name'].startswith('.rdata')))
+                data_ents.setdefault(a, {})
+                data_ents[a][ent] = data_ents[a].get(ent, True) and cst
         allok = r['byte_differences'] == 0 and not r['relocation_problems'] and all(c['verified'] for c in checks)
         dup = None
         if not f['symbol'].startswith('_$E') and len(claimed_global.get(f['symbol'], ())) > 1 and not local_copy(obj, f['symbol']):
@@ -611,15 +698,45 @@ def main():
         report['functions'].append(dict(rva=f['rva'], tu=f['tu'], symbol=f['symbol'], size=size,
                                         byte_differences=r['byte_differences'], first_differences=r['first_differences'],
                                         bindings=checks, status='duplicate_claim' if (dup and allok) else 'matched' if allok else 'not_matched'))
+        # repack2: a claim whose own bytes contain table entries is "matched with repack patch" (rule 15, reported separately);
+        # one that references a patched data entry (e.g. the "%c:\\" literal) is listed as using repack-patched data.
+        fr = int(f['rva'], 16)
+        inside = [d['rva'] for d in repack if fr <= int(d['rva'], 16) < fr + size]
+        used = sorted({d['rva'] for d in repack if d['section'] != '.text' for c in checks
+                       if int(d['rva'], 16) + 0x400000 <= int(c['address'], 16) < int(d['rva'], 16) + 0x400000 + d['length']})
+        if inside:
+            report['functions'][-1]['repack_patch'] = inside
+        if used:
+            report['functions'][-1]['repack_patched_data'] = used
     rev = {}
     for s, a in bound.items():
         rev.setdefault(a, set()).add(str(s))
     report['shared_addresses'] = {hex(a): sorted(s) for a, s in rev.items() if len(s) > 1}
+    nstat = {}   # linkdefs1: a static C name defined in >= 5 objects is a header constant (CELL_NONE, BRIDGE_LEPTON_HEIGHT ...)
+    for o in objs.values():
+        for x in {s['name'] for s in o.by_index.values() if s['storage'] == 3 and s['section'] > 0 and s['name'].startswith('_')}:
+            nstat[x] = nstat.get(x, 0) + 1
+    report['data_twin_warnings'] = [dict(address=hex(a), const=all(v or nstat.get(e[-1], 0) >= 5 for e, v in es.items()),
+                                         entities=sorted('%s:%s' % (e[1], e[2]) if e[0] == 'S' else e[1] for e in es))
+                                    for a, es in sorted(data_ents.items()) if len(es) > 1]
     os.makedirs(os.path.join(W, 'analysis', 'level2', 'reports'), exist_ok=True)
     out = os.path.join(W, 'analysis', 'level2', 'reports', 'check_%s.json' % report['utc'].replace(':', ''))
     json.dump(report, open(out, 'w'), indent=1)
     m = sum(1 for f in report['functions'] if f['status'] == 'matched')
     print('matched %d/%d; conflicts %d; report %s' % (m, len(report['functions']), len(report['symbol_conflicts']), out))
+    rp = [f for f in report['functions'] if f['status'] == 'matched' and f.get('repack_patch')]
+    rd_ = [f for f in report['functions'] if f['status'] == 'matched' and f.get('repack_patched_data') and not f.get('repack_patch')]
+    print('image: %s; matched with repack patch %d%s; matched claims reading repack-patched data %d' % (
+        report['image'], len(rp), (' (' + ', '.join('%s %s' % (f['rva'], ','.join(f['repack_patch'])) for f in rp) + ')') if rp else '', len(rd_)))
+    tw = report['data_twin_warnings']
+    for w in tw:
+        if not w['const']:
+            print('WARNING data twin %s: %s (two linked entities bound at one retail data address; match status unchanged)'
+                  % (w['address'], ' | '.join(w['entities'])))
+    if tw:
+        print('WARNING data twins: %d addresses with two linked entities (%d mutable, %d const-only); details in report '
+              'data_twin_warnings and W/tools/level2_datatwin_audit.py' % (len(tw), sum(1 for w in tw if not w['const']),
+                                                                        sum(1 for w in tw if w['const'])))
     for f in report['functions']:
         if f['status'] != 'matched':
             print(' ', f['rva'], f['status'], [c for c in f.get('bindings', []) if not c['verified']][:4], f.get('first_differences'))

@@ -21526,15 +21526,15 @@
  },
  {
   "rva": "0x981c0",
-  "tu": "src/m85/src/asm/repack_nocd.asm",
+  "tu": "src/m85/src/diskswap.cpp",
   "symbol": "?Get_Disk_ID@DiskSwap@@SI?AW4DiskID@@HH@Z",
-  "name": "DiskSwap::Get_Disk_ID (shipped bytes, repack no-CD delta: 14-byte prologue patch)"
+  "name": "DiskSwap::Get_Disk_ID (original 1.001 source; matched with repack patch 0x981c0, see level2_repack_patches.json)"
  },
  {
   "rva": "0x983a0",
-  "tu": "src/m85/src/asm/repack_nocd.asm",
+  "tu": "src/m85/src/diskswap.cpp",
   "symbol": "?Force_Available@DiskSwap@@UAE_NW4DiskID@@@Z",
-  "name": "DiskSwap::Force_Available (shipped bytes, repack no-CD delta: 32-byte window at +0x34)"
+  "name": "DiskSwap::Force_Available (original 1.001 source; matched with repack patch 0x983d4, see level2_repack_patches.json)"
  },
  {
   "rva": "0x984f0",
@@ -95346,9 +95346,9 @@
  },
  {
   "rva": "0x309c50",
-  "tu": "src/m85/src/asm/repack_nocd.asm",
+  "tu": "src/m85/src/volinfo.cpp",
   "symbol": "?VolumeCheck@@YI_NXZ",
-  "name": "VolumeCheck (shipped bytes, repack no-CD delta: 17 bytes in five places)"
+  "name": "VolumeCheck (original 1.001 source; matched with repack patch 0x309ca8 0x309ce1 0x309d06 0x309d40 0x309d88, see level2_repack_patches.json)"
  },
  {
   "rva": "0x309df0",

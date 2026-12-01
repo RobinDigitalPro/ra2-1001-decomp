@@ -25,9 +25,63 @@
 /// is mounted before it goes looking for data on it.
 /// </summary>
 /// <returns>bool; Was a game CD found?</returns>
-/// <remarks>The volume scan is disabled at present, so this check always succeeds.</remarks>
-// level-2 1.001: the shipped (repacked) bytes of this function are reconstructed in asm/repack_nocd.asm (repack no-CD delta); this is the original unpatched logic
+/// <remarks>In 1.001 the volume scan is compiled in; only the repack patches make it always succeed.</remarks>
+// level-2 1.001: REPACK PATCH 0x309ca8 0x309ce1 0x309d06 0x309d40 0x309d88 the repack writes ".\\" over the drive string instead of
+//   testing GetDriveType() == DRIVE_CDROM, skips both failure branches and the free-space reject, and returns true after the first
+//   label comparison (5 places, 17 bytes, metadata/level2_repack_patches.json); this is the original 1.001 source.
+//   (source: mischa85/RedAlert2 src/volinfo.cpp @8f715e2, GPL-3.0-or-later)
+bool VolumeCheck(void)
+{
+#ifdef _DEMO
+	return(true);
+#endif
 
+// RA2: the volume scan from TS 1.13 is compiled, not skipped by an early return
+	char buffer[260];
+	VolInfo info;
+
+	if (!GetLogicalDriveStrings(sizeof(buffer), buffer)) {
+		return (false);
+	}
+
+	//
+	//	Loop over all the drives
+	//
+	const char * drive_root_name = buffer;
+	while (strlen(drive_root_name) != 0) {
+
+		//
+		//	Only check CD drives
+		//
+		if (GetDriveType(drive_root_name) == DRIVE_CDROM) {
+
+			if (!GetVolInfo(drive_root_name, &info)) {
+				DebugString("VolumeCheck() - GetVolInfo failed\n");
+				drive_root_name += strlen(drive_root_name) + 1;
+				continue;
+			} else {
+				/// Is this the game CD?
+				char name[32];
+				for (int i = 0; i < 8; i++) {
+					sprintf(name, "RA%d", i + 1); // RA2: looks for volumes RA1 to RA8
+					if (!stricmp(name, info.VolumeName)) {
+						return (true);
+					}
+				}
+			}
+		}
+
+		//
+		//	Advance to the next drive
+		//
+		drive_root_name += strlen(drive_root_name) + 1;
+	}
+
+	if (CD().Force_Available()) {
+		return (true);
+	}
+	return (false);
+}
 
 
 /// <summary>

@@ -151,7 +151,7 @@ HANDLE CDControlClass::Open_Removable_Volume( char drive )
 	/*----------------------------------------------------------------------------------------
 	**	Get the drive type to ensure that this is a removable volume.
 	*/
-	_stprintf (rootname, _TEXT( ".\\" ), drive + 'A');	// level-2 1.001: the original format string is ".\\"
+	_stprintf (rootname, _TEXT( "%c:\\" ), drive + 'A');	// level-2 1.001: REPACK PATCH 0x3bd334 the repack overwrites this pooled literal (shared with DiskSwap::Get_Disk_ID) with ".\\" (metadata/level2_repack_patches.json); "%c:\\" is the 1.001 source
 	drivetype = GetDriveType( rootname );
 
 	switch ( drivetype ) {

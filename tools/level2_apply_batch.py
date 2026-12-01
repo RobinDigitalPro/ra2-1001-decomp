@@ -3,11 +3,11 @@
 usage: python -I level2_apply_batch.py apply <agent>     e.g. apply names2 (reads W/analysis/level2/claude_agents/<agent>/result/batch_all)
        python -I level2_apply_batch.py restore <agent>   restore P from W/analysis/level2/backups/<agent>_batch_all
 
-batch_all format: per changed file a folder <flattened P path>/ with edits.json ([[old, new], ...]) + the agent's full file;
+batch_all format: per changed file (src/... or, since repack2 2026-12-01, metadata/... other than level2_functions/symbols) a folder <flattened P path>/ with edits.json ([[old, new], ...]) + the agent's full file;
 files.txt (P-relative or absolute paths); optional new_files/ + new_files.txt; deleted_files.txt; claim_moves.json
 ({rva: {old_tu, old_symbol, new_tu, new_symbol}}); symbol_additions.json; symbol_removals_proposed.json.
 Computes everything first, writes at the end. CRLF-aware; each old text must occur exactly once; the result must equal the agent's
-full file. Full backup; refuses to run twice for one agent. Symbol removals only where another key stays at the address.
+full file. Full backup; refuses to run twice for one agent. Symbol removals only where another key stays at the address, or when the entry has "force_unused": true and "gate_report": <the agent gate report run with the key removed> (the full check afterwards is the proof).
 ALWAYS run the full check afterwards (python -I W/tools/level2_check.py); a not_matched claim after a removal means a removed
 symbol key is still used: restore that key from the backup (names1: ?SourceName@@3QBQBDB).
 Derived from the per-agent scratch scripts apply_link6 / link7 / names1.
@@ -51,8 +51,10 @@ files = [norm(f) for f in files]
 by_folder = {f.replace('/', '_'): f for f in files}
 plan = []
 for d in sorted(os.listdir(R)):
-    if not d.startswith('src_') or not os.path.isdir(os.path.join(R, d)): continue
-    rel = by_folder[d]; fp = os.path.join(P, rel); assert os.path.isfile(fp), rel
+    if not d.startswith(('src_', 'metadata_')) or not os.path.isdir(os.path.join(R, d)): continue
+    rel = by_folder[d]
+    assert rel not in (FUN, SYM), 'level2_functions/symbols change only through claim_moves / symbol_additions: ' + rel   # repack2 2026-12-01
+    fp = os.path.join(P, rel); assert os.path.isfile(fp), rel
     full = [f for f in os.listdir(os.path.join(R, d)) if f not in ('edits.json', 'claims_renamed.json')][0]
     plan.append((rel, fp, apply_edits(rd(fp), json.load(open(os.path.join(R, d, 'edits.json'), encoding='utf-8')), rd(os.path.join(R, d, full)), rel)))
 assert len(plan) == len(files), (len(plan), len(files))
@@ -86,7 +88,7 @@ byaddr = {}
 for k, v in S.items(): byaddr.setdefault(v.get('address'), set()).add(k)
 prop = json.load(open(os.path.join(R, 'symbol_removals_proposed.json'), encoding='utf-8'))
 for k, v in prop.items():
-    if k in S and S[k]['address'] == v['address'] and (byaddr.get(v['address'], set()) - set(prop)): del S[k]; rm += 1
+    if k in S and S[k]['address'] == v['address'] and ((byaddr.get(v['address'], set()) - set(prop)) or (v.get('force_unused') and v.get('gate_report'))): del S[k]; rm += 1   # 2026-12-01 wonline1 P2: force_unused needs the agent's gate report run with the key removed
 print('symbol removals', rm, 'of', len(prop))
 NEW = [norm(l.strip()) for l in open(os.path.join(R, 'new_files.txt'), encoding='utf-8') if l.strip()] if os.path.exists(os.path.join(R, 'new_files.txt')) else []
 for rel in NEW:
