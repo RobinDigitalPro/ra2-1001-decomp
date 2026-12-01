@@ -233,7 +233,8 @@ unsigned short WWKeyboardClass::Fetch_Element()
     return val;
 }
 
-unsigned short WWKeyboardClass::Peek_Element() const
+// level-2 1.001: LINK kbfix1: the claim 0x130b80 is defined out of line once, in src/m85/src/keyboard.cpp (retail has one keyboard module); this same-body copy is inline so that it only feeds the inline expansions of this TU (every call here is inlined, as in retail) and emits no second definition
+inline unsigned short WWKeyboardClass::Peek_Element() const
 {
     if (!Is_Buffer_Empty()) {
         return Buffer[Head];
@@ -241,7 +242,8 @@ unsigned short WWKeyboardClass::Peek_Element() const
     return 0;
 }
 
-bool WWKeyboardClass::Put_Element(unsigned short val)
+// level-2 1.001: LINK kbfix1: the claim 0x130ba0 is defined out of line once, in src/m85/src/keyboard.cpp (retail has one keyboard module); this same-body copy is inline so that it only feeds the inline expansions of this TU (every call here is inlined, as in retail) and emits no second definition
+inline bool WWKeyboardClass::Put_Element(unsigned short val)
 {
     int next = (Tail + 1) % 256;
     if (next != Head) {
@@ -252,13 +254,15 @@ bool WWKeyboardClass::Put_Element(unsigned short val)
     return false;
 }
 
-bool WWKeyboardClass::Is_Buffer_Full() const
+// level-2 1.001: LINK kbfix1: the claim 0x130be0 is defined out of line once, in src/m85/src/keyboard.cpp (retail has one keyboard module); this same-body copy is inline so that it only feeds the inline expansions of this TU (every call here is inlined, as in retail) and emits no second definition
+inline bool WWKeyboardClass::Is_Buffer_Full() const
 {
     if ((Tail + 1) % 256 == Head) return true;
     return false;
 }
 
-bool WWKeyboardClass::Is_Buffer_Empty() const
+// level-2 1.001: LINK kbfix1: the claim 0x130c00 is defined out of line once, in src/m85/src/keyboard.cpp (retail has one keyboard module); this same-body copy is inline so that it only feeds the inline expansions of this TU (every call here is inlined, as in retail) and emits no second definition
+inline bool WWKeyboardClass::Is_Buffer_Empty() const
 {
     if (Head == Tail) return true;
     return false;

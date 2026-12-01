@@ -450,7 +450,7 @@ inline unsigned short WWKeyboardClass::Fetch_Element(void)
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-inline unsigned short WWKeyboardClass::Peek_Element(void) const // level-2 1.001: LINK names4: defined out of line once, as the claim 0x130b80 in src/ra2/unnamed/TU_5301B0.cpp; this same-body copy is inline (no second definition)
+unsigned short WWKeyboardClass::Peek_Element(void) const // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130b80 (one keyboard module in retail); src/ra2/unnamed/TU_5301B0.cpp keeps an inline-only copy for its inlined callers
 {
 	if (!Is_Buffer_Empty()) {
 		return(Buffer[Head]);
@@ -475,7 +475,7 @@ inline unsigned short WWKeyboardClass::Peek_Element(void) const // level-2 1.001
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-inline bool WWKeyboardClass::Put_Element(unsigned short val) // level-2 1.001: LINK names4: defined out of line once, as the claim 0x130ba0 in src/ra2/unnamed/TU_5301B0.cpp; this same-body copy is inline (no second definition)
+bool WWKeyboardClass::Put_Element(unsigned short val) // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130ba0 (one keyboard module in retail); src/ra2/unnamed/TU_5301B0.cpp keeps an inline-only copy for its inlined callers
 {
 	if (!Is_Buffer_Full()) {
 		int temp = (Tail+1) % ARRAY_SIZE(Buffer);
@@ -502,7 +502,7 @@ inline bool WWKeyboardClass::Put_Element(unsigned short val) // level-2 1.001: L
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-inline bool WWKeyboardClass::Is_Buffer_Full(void) const // level-2 1.001: LINK names4: defined out of line once, as the claim 0x130be0 in src/ra2/unnamed/TU_5301B0.cpp; this same-body copy is inline (no second definition)
+bool WWKeyboardClass::Is_Buffer_Full(void) const // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130be0 (one keyboard module in retail); src/ra2/unnamed/TU_5301B0.cpp keeps an inline-only copy for its inlined callers
 {
 	if ((Tail + 1) % ARRAY_SIZE(Buffer) == Head) {
 		return(true);
@@ -525,7 +525,7 @@ inline bool WWKeyboardClass::Is_Buffer_Full(void) const // level-2 1.001: LINK n
  * HISTORY:                                                                                    *
  *   09/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-inline bool WWKeyboardClass::Is_Buffer_Empty(void) const // level-2 1.001: LINK names4: defined out of line once, as the claim 0x130c00 in src/ra2/unnamed/TU_5301B0.cpp; this same-body copy is inline (no second definition)
+bool WWKeyboardClass::Is_Buffer_Empty(void) const // level-2 1.001: kbfix1: the claimed out-of-line definition 0x130c00 (one keyboard module in retail); src/ra2/unnamed/TU_5301B0.cpp keeps an inline-only copy for its inlined callers
 {
 	if (Head == Tail) {
 		return(true);

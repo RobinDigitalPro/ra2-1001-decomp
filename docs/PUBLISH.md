@@ -21,3 +21,6 @@ request.
 - tools.
 
 Never GAME.EXE, original bytes or assets. STATE.md, WORK_QUEUE.md and JOURNAL.md stay private.
+
+## Deleted files
+`python -I W/tools/level2_publish.py remove <batch deleted_files.txt>` removes files that a batch deleted in P (it refuses when the file still exists in P). Order: copy, remove, commit, push.

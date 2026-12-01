@@ -977,4 +977,12 @@ No new STEERING (kind 1), COUNT ANCHOR (kind 2) or kind-3 construct. All changes
 - wonline `_$E2`, mapgen `_$E7`: LEVEL_LEPTON_H copies without a 1.001 initializer; dropping them is count-type (shared 0.5
   literal). sidebar `_$E23`: second zero rectangle; dropping GeoZero is count-type. Final-exe list candidates after a stage trace.
 - beacon / super / progress: one object read by claims of two TUs (needs a function move).
+# kbfix1 REMATCH additions (2026-12-01)
+
+## LINK labels changed (no steering, no count anchor)
+- **m85 keyboard.cpp WWKeyboardClass::Peek_Element / Put_Element / Is_Buffer_Full / Is_Buffer_Empty** (0x130b80 / 0x130ba0 /
+  0x130be0 / 0x130c00): now the claimed real out-of-line definitions (the `inline` keyword and the names4 LINK twin labels removed).
+- **ra2 TU_5301B0.cpp, the same four**: `inline` INLINE-ONLY copies, labelled `// level-2 1.001: LINK kbfix1`. They exist only
+  because the split-TU layout separates them from TU_5301B0's inlining callers (Check, Put_Char_Message, Fill_Buffer_From_System,
+  Clear). Rework / module merge (PROPOSALS 1): removed when the keyboard module becomes one TU.
 
