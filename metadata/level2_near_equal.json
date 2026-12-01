@@ -25,19 +25,6 @@
    "note_20261129": "9 = reload-order tie of this/bpp at the bpp==2 join (C2 rule R2); 16 variants flat; count-type, end phase (agent small2)"
   },
   {
-   "rva": "0x360000",
-   "symbol": "?Draw_Ellipse@XSurface@@UAE_NVPoint2D@@HHV?$TRect@H@@H@Z",
-   "tu": "xsurface.cpp",
-   "diff_bytes": 2,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch72_*.md and classification.json (batch 72, job 7c09a082): every differing region aligned and labelled CODEGEN_ONLY (register, scheduling, stack slot or frame, block layout with identical targets and conditions); 2026-11-28 Claude agent mst4: symbol corrected from the placeholder; meastes port 1254 bytes, isd 601 -> 375 (witness); register-allocation tie, as meastes also found",
-   "meaning": "functionally equivalent per region classification; byte match still open (normal near-miss work continues)",
-   "note_20261129b": "new body (agent web3, meastes 9976891, frame 0x38 as 1.001, isd 365) re-verified by agent eq1: NEAR_EQUAL CODEGEN_ONLY (257 hunks classified; Unicorn 1536/1536 identical vs 1.001, 6 meaning mutants detected); docs/level2/compare/draw_ellipse_verdict_20261129.json. 1.001 never terminates for radx = rady = 0 (reproduced)",
-   "note_20261130": "agent mst10: meastes 4ced910 O158 body: 1253 -> 970 by position, isd 365 -> 356, size 1478 = 1.001, frame 0x38, 7/7 calls; behaviour re-verified with eq1 emu.py 1024/1024 identical (new body sha 716f4729b4410c02); rest slot/priority count-type (pitch 7 references vs at most 5)",
-   "note_20261130_ell2": "meastes 9e9e9f5 lane O170 body adopted (TRect TopLeft accessor in every clip test; agent ell2): 970 -> 2 bytes by position, isd 356 -> 12 (10 trailing nops), size 1478 and frame 0x38 as 1.001; remaining: loop-1 plot-4 load order of pt.Y / point.Y; emu.py 512 mixed + 512 boundary cases identical to 1.001; body sha 94f6553c; not a symbol-count tie (trace + 1..32 initialised-local probe)"
-  },
-  {
    "rva": "0x402b0",
    "symbol": "BuildingClass::Exit_Object",
    "tu": "building.cpp",
@@ -58,20 +45,6 @@
    "meaning": "functionally equivalent per region classification; byte match still open",
    "note_20261129": "6 after agent bullet2 (Magnitude stand-in): Z stored before X/Y; every form that holds Z in a register flips bridge_height edi->ebx (not count-type, K 0-40 flat)",
    "note_20261129b": "6 = R6 register-priority tie (bridge_height edi/ebx), end phase; note: the coord = Coord(x,y,z) witness binds old_coord to Coord(int,int,int) instead of TPoint3D 0x1b630 (check bindings by address); agent gp9"
-  },
-  {
-   "rva": "0x12a490",
-   "symbol": "?Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z",
-   "tu": "isotype.cpp",
-   "diff_bytes": 129,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch75_* (batch 75, job f9598cbd): Draw_Tile: persistent scanline write restored (batch 74) and tile checkerboard fixed; 4220->3483; 98 paired fixtures pass; 2026-11-28 Claude agent own8: unchanged 3483; call lists identical (register/slot allocation over the whole function); meastes-body witness 612-633 differing instructions vs 1057 for P (claude_agents/own8/result/isotype_witness); frame-slot map, `x` in ebx, clip_top in edx, K steps of 4 from K=5; 2026-11-28 Claude agent tile2: semantic audit (99 hunks, all same meaning; same 283 stores, 16 calls as 1.001; batch-79 fix in both texts) and a whole-loop recombination of P and meastes: 3483 -> 3422 bytes, 0xbf8-0x11c2 (316 instructions) exact at shift 0; statement-multiset check clean; three adjacent store pairs to different fields swapped (as in P), no meaning change (docs/level2/batch_reports/claude_tile2_*). Residue ~1850 bytes in 0x0-0xbf8: register priority (1.001 keeps x in ebx and record in [esp+0x30])",
-   "meaning": "functionally equivalent per region classification; byte match still open",
-   "note_20261129": "agent mst8: IsoBlitState without pack(1), IsoDrawData static, meastes 9976891 body verbatim, Z fog loop order as its twin: 3422 -> 2580 bytes, isd 1043 -> 237, mnemonic hunks 97 -> 23, frame and 16 calls equal; rest = register/slot contests (clip_top ecx/edx, table builder registers, ImageBase in fog loops, this-store slot, one imul order): close with level2_webprio/level2_rank (AGENTS rule 21)",
-   "note_20261129b": "agent web2: 2580 -> 1459, isd 204, 14 hunks: work point split into work_x/work_y (non-adjacent 1.001 slots), image after the FillDepth choice, builder column loop while. Left: clip_top ecx vs edx (prio 134), right_clip vs work_y, builder cell_offset/loop-entry jmp, this slot order, image spill store, Lock push order",
-   "note_20261130": "agent mst10: meastes 4ced910 O160 body + signed ClipTop: 1459 -> 136 by position, isd 204 -> 36, size/frame/16 calls equal; rest count-type (next copy before the je, right_clip mov after the y clip, image slot store, three operand orders): final exe",
-   "note_20261130_ell2": "meastes 9e9e9f5 lanes O171/O183 body + its for loop in Next_Tile_From_Set (agent ell2): 136 -> 129 bytes by position, isd 36 -> 31; remaining register / frame-slot placement only; 76/76 TU claims exact; STEERING labels re-applied"
   },
   {
    "rva": "0x1e04d0",

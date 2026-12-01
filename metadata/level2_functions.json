@@ -42357,6 +42357,12 @@
   "name": "Shadow_Caster_List function-local static atexit helper"
  },
  {
+  "rva": "0x12a490",
+  "tu": "src/m85/src/isotype.cpp",
+  "symbol": "?Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z",
+  "name": "IsometricTileTypeClass::Draw_Tile"
+ },
+ {
   "rva": "0x12bfd0",
   "tu": "src/m85/src/isotype.cpp",
   "symbol": "?Get_Tile_Image@IsometricTileTypeClass@@QAE_NHPAPAEHH@Z",
@@ -106204,6 +106210,12 @@
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
   "symbol": "?Fill_Rect_Trans@XSurface@@UAE_NAAV?$TRect@H@@II@Z",
   "name": "XSurface::Fill_Rect_Trans (stub) [slot 7]"
+ },
+ {
+  "rva": "0x360000",
+  "tu": "src/m85/src/xsurface.cpp",
+  "symbol": "?Draw_Ellipse@XSurface@@UAE_NVPoint2D@@HHV?$TRect@H@@H@Z",
+  "name": "XSurface::Draw_Ellipse"
  },
  {
   "rva": "0x3605d0",

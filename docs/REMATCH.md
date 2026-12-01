@@ -348,4 +348,21 @@ Notes for the rework list (not steering):
   shifts the TU's `_$E` / `_$S` numbering by one (W40), absorbed by the claim rename `_$E2 -> _$E3` (0x32130).
 - src/m85/src/ownrdraw.cpp: `shape = (ShapeSet *)ArtMainButton;` - txtlabel2 defines the main button art as `void *`; the cast is
   byte-neutral (claims exact).
+# REMATCH additions (port1, 2026-12-01)
+
+## XSurface::Draw_Ellipse 0x360000: MATCHED with the meastes bab7c11 O206 body (supersedes the 2026-11-30 ell2 O170 entry)
+- The O170 STEERING (TRect TopLeft in every clip test, Point2D operator+ at plots 1 and 4) is gone with the old body.
+- New STEERING (kind 1, all real code, labelled in the body), chosen by meastes' searches:
+  - both arcs are do/while loops entered at their step by goto;
+  - the two cross-mirror plots are written field-wise (`Point2D(point.X + pt.X, point.Y - pt.Y)`);
+  - part 2's statement order (product, pt, xterm, yterm, decision) is the result of an exhaustive pass (2 of 40 orders exact).
+- Structural, from the TibSun archive (not steering): the top and bottom points go through temporaries, so pt is never passed to a call.
+
+## IsometricTileTypeClass::Draw_Tile 0x12a490: MATCHED with the meastes bab7c11 F147 body (supersedes the mst8, web2, mst10 and ell2 entries)
+- Old STEERING lines removed with the old body: `Point2D work = Point2D(x, y)`, the lut/shortp builder with MAX, `right_clip` after
+  the init stores, the cell_variation read-back of the pixel start, and the SrcPixel/DestPtr/DepthPtr order note.
+- New STEERING (kind 1, labelled):
+  - lock_x/lock_y are copied from the constructed `Point2D work(x, y)` at the head (meastes [compiler-local], a user ruling in their DECISIONS);
+  - the MAX macro (not the max template) is used in the builder's row-offset clamp (meastes [spelling]).
+- The IsoBlitState field types follow meastes: SrcPixel, SrcDepth, ImageBase and DepthBase are `unsigned char const *`, and ClipLeft is signed.
 

@@ -1536,10 +1536,11 @@ Cell const * IsometricTileTypeClass::Shadow_Caster_List(void) const
 /// Clip/span: ClipLeft, ClipTop, SpanWidth, SpanHeight
 /// Fill constants: FillDepth (depth-only / fill passes), FogColor (shroud fog), HalfbrightMask
 // level-2: adopted from meastes src/isotype.cpp @9976891 (no #pragma pack(1): every field is 4-byte aligned, and the
-// 1.001 reload order of the cached fields after a pixel store is the unpacked one)
+// 1.001 reload order of the cached fields after a pixel store is the unpacked one); field types (SrcPixel, SrcDepth, ImageBase,
+// DepthBase as unsigned char const *, ClipLeft signed) adopted from meastes src/isotype.cpp @bab7c11 (agent port1, 2026-12-01)
 struct IsoBlitState {
-	int SrcPixel;
-	int SrcDepth;
+	unsigned char const * SrcPixel;
+	unsigned char const * SrcDepth;
 	unsigned short *PixelTranslate;
 	unsigned short *DepthPtr;
 	unsigned short *AlphaPtr;
@@ -1548,14 +1549,14 @@ struct IsoBlitState {
 	unsigned short *RowSrcOffset;
 	unsigned char *RowStartCol;
 	unsigned char *RowRunLength;
-	unsigned char *ImageBase;
-	unsigned char *DepthBase;
+	unsigned char const * ImageBase;
+	unsigned char const * DepthBase;
 	unsigned short *RowDest;
 	unsigned short *RowDepth;
 	unsigned short *RowAlpha;
 	signed int SpanWidth;
 	signed int SpanHeight;
-	unsigned int ClipLeft;
+	signed int ClipLeft;
 	signed int ClipTop; // level-2: adopted from meastes src/isotype.cpp @4ced910 (signed: 1.001 clamps it with jle)
 	unsigned int BaseDepth;
 	unsigned int DepthWidth;
@@ -1617,6 +1618,11 @@ void __cdecl Iso_Blit_Asm2(IsoBlitState *state);
 // marked below; agent ell2, 2026-11-30: 129 bytes by position from 1.001, was 136 with the lane O160 body)
 void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, Surface & surface, int x, int y, Rect cliprect, int height, int brightness, bool use_z, int cell_variation, bool fill, bool depth_only, bool fog, signed int fog_color) const
 {
+	// level-2: adopted from meastes_redalert2-decomp src/isotype.cpp @bab7c11 (lane F147 body, verbatim; their notes: the banked
+	// text of gibbo101/ra2-decomp's YR twin 0x547CF0 with the TibSun archive's `Point2D work(x, y);` at the head; "Calibration used: no"),
+	// with meastes' IsoBlitState field types: byte-identical to 1.001 0x12a490 (6967 bytes; agent port1, 2026-12-01).
+	// level-2 1.001: STEERING (kind 1, all real code, meastes' [compiler-local]/[spelling] marks): lock_x/lock_y copied from the
+	// constructed point `work` at the head, and the MAX macro (not the max template) in the builder's row-offset clamp.
 	static int const _iso_row_bases[ISO_HEIGHT] = {
 		0, 4, 12, 24, 40, 60, 84, 112, 144, 180, 220, 264, 312, 364, 420, 480, 536, 588, 636, 680, 720, 756, 788, 816, 840, 860, 876, 888, 896, 900
 	};
@@ -1669,13 +1675,15 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 				return;
 			}
 		}
-		Point2D work = Point2D(x, y); // level-2 1.001: STEERING lock_x/lock_y taken from a copy-initialized point (meastes O147); `Point2D work(x, y)` costs 129 -> 1674 bytes by position
+
+		Point2D work(x, y); // level-2 1.001: STEERING; RA2: [compiler-local] the TibSun archive's point (isotype.cpp 1736), copied into lock_x and lock_y here; with plain copies of x and y the no-Z alpha buffer-end multiply takes the other operand order
 		int lock_x = work.X;
 		int lock_y = work.Y;
 		bool clipped_out = false;
 		AlphaLightingRemapClass * aremap = AlphaLightingRemapInit.Init(drawer->IntensityLevels);
 		IsoDrawData.LightRemap = aremap->Get_Table(brightness);
 		IsoDrawData.PixelTranslate = (unsigned short *)drawer->IntensityTranslator;
+
 		/*
 		 * One-time build of the iso-diamond span tables. For each of the ISO_DRAW_HEIGHT
 		 * scanlines of the ISO_DRAW_WIDTH-wide tile diamond record the left column of the
@@ -1684,47 +1692,37 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 		 * Driven by the diamond bitmap in _tilemask.
 		 */
 		if (!IsoSpanTablesBuilt) {
-			const int * lut = _iso_row_bases;
-			for (int row = 0; row < ISO_DRAW_HEIGHT; ++row, ++lut) {
+			for (int row = 0; row < ISO_DRAW_HEIGHT; ++row) {
 				int cell_offset = row * ISO_DRAW_WIDTH;
 				int span_count;
-				int first_col = 0;
-				while (first_col < ISO_DRAW_WIDTH) {
+				int first_col;
+				for (first_col = 0; first_col < ISO_DRAW_WIDTH; ++first_col) {
 					if (_tilemask[cell_offset + first_col] != 32) {
-						span_count = 1;
-						while (first_col + span_count < ISO_DRAW_WIDTH) {
+						for (span_count = 1; first_col + span_count < ISO_DRAW_WIDTH; ++span_count) {
 							if (_tilemask[cell_offset + first_col + span_count] == 32) {
 								break;
 							}
-							++span_count;
 						}
 						break;
 					}
-					++first_col;
 				}
 				if (first_col >= ISO_DRAW_WIDTH) {
 					first_col = 0;
 					span_count = 0;
 				}
-				{
-					int col = 0;
-					unsigned short * shortp = &_iso_row_offsets[cell_offset];
-					int base = *lut;
-					int startcol = first_col;
-					do {
-						_iso_start_cols[cell_offset + col] = max(0, startcol);
-						*shortp++ = (unsigned short)(base + MAX(0, col - first_col)); // level-2 1.001: STEERING the MAX macro here and in the run clamp below (meastes O157): the max template keeps cell_offset in edx
-						++col;
-						--startcol;
-					} while (col < ISO_DRAW_WIDTH);
+				int base = _iso_row_bases[row];
+				for (int i = 0; i < ISO_DRAW_WIDTH; ++i) {
+					int startcol = first_col - i;
+					_iso_start_cols[cell_offset + i] = max(0, startcol);
+					_iso_row_offsets[cell_offset + i] = (unsigned short)(base + MAX(0, i - first_col)); // level-2 1.001: STEERING; RA2: [spelling] the MAX macro here, the max template in the other clamps of the builder (TibSun: max; with the template the builder's registers differ)
 				}
-				for (int right = ISO_DRAW_WIDTH - 1; right >= 0; --right) {
-					unsigned char * runp = &_iso_run_lengths[right][cell_offset];
-					int left_clip = span_count + first_col - right - 1;
-					for (int i = 0; i < ISO_DRAW_WIDTH; ++i) {
-						int run = span_count - MAX(0, i - first_col) - max(0, left_clip);
+				unsigned char * runp = &_iso_run_lengths[ISO_DRAW_WIDTH - 1][cell_offset];
+				for (int width = ISO_DRAW_WIDTH; width > 0; --width) {
+					for (i = 0; i < ISO_DRAW_WIDTH; ++i) {
+						int run = span_count - max(0, i - first_col) - max(0, span_count + first_col - width);
 						runp[i] = max(0, run);
 					}
+					runp -= (ISO_DRAW_WIDTH * ISO_DRAW_HEIGHT);
 				}
 			}
 			IsoSpanTablesBuilt = 1;
@@ -1742,43 +1740,41 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 				if (record == NULL) {
 					return;
 				}
-				int spanw = ISO_DRAW_WIDTH;
 
-				IsoDrawData.SpanWidth = spanw;
-				IsoDrawData.SpanHeight = ISO_DRAW_HEIGHT;
+				int spanh = ISO_DRAW_HEIGHT;
+				IsoDrawData.SpanWidth = ISO_DRAW_WIDTH;
+				IsoDrawData.SpanHeight = spanh;
 				IsoDrawData.ClipLeft = 0;
 				IsoDrawData.ClipTop = 0;
 				IsoDrawData.RowSrcOffset = _iso_row_offsets;
-				IsoDrawData.RowStartCol = _iso_start_cols;
-				IsoDrawData.RowRunLength = _iso_run_lengths[0];
-				int right_clip = ISO_DRAW_WIDTH - 1; // level-2 1.001: STEERING declared after the init stores (meastes O157/O160 [compiler-local]); 1.001 sets edi = 59 after the y clip, but there the web is lost
+				IsoDrawData.RowStartCol = (unsigned char *)_iso_start_cols;
+				IsoDrawData.RowRunLength = (unsigned char *)_iso_run_lengths;
 
 				if (x < cliprect.X) {
-					spanw = x - cliprect.X + spanw;
+					IsoDrawData.SpanWidth = x - cliprect.X + IsoDrawData.SpanWidth;
 					IsoDrawData.ClipLeft = cliprect.X - x;
-					IsoDrawData.SpanWidth = spanw;
 					lock_x = cliprect.X;
-					if (spanw <= 0) {
+					if (IsoDrawData.SpanWidth <= 0) {
 						clipped_out = true;
 					}
 				}
 				if (y < cliprect.Y) {
-					lock_y = cliprect.Y;
-					int spanh = y - lock_y + ISO_DRAW_HEIGHT;
+					spanh = y - cliprect.Y + IsoDrawData.SpanHeight;
 					IsoDrawData.SpanHeight = spanh;
-					IsoDrawData.ClipTop = lock_y - y;
-					if (spanh <= 0) {
+					IsoDrawData.ClipTop = cliprect.Y - y;
+					lock_y = cliprect.Y;
+
+					if (IsoDrawData.SpanHeight <= 0) {
 						clipped_out = true;
 					}
 				}
 
-				int clip_right = cliprect.Width + cliprect.X;
-				if (lock_x + spanw > clip_right) {
-					int overhang = spanw - cliprect.Width - cliprect.X + lock_x;
-					spanw -= overhang;
+				int right_clip = ISO_DRAW_WIDTH-1;
+				if (lock_x + IsoDrawData.SpanWidth > (cliprect.Width + cliprect.X)) {
+					int overhang = IsoDrawData.SpanWidth - cliprect.Width - cliprect.X + lock_x;
+					IsoDrawData.SpanWidth -= overhang;
 					right_clip -= overhang;
-					IsoDrawData.SpanWidth = spanw;
-					if (spanw <= 0) {
+					if (IsoDrawData.SpanWidth <= 0) {
 						clipped_out = true;
 					}
 				}
@@ -1792,26 +1788,22 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 
 				bool skip_extra = false;
 				if (!clipped_out) {
-					{
-						int clip_x = IsoDrawData.ClipLeft;
-						if (clip_x > ISO_DRAW_WIDTH-1) {
-							clip_x = ISO_DRAW_WIDTH-1;
-							IsoDrawData.ClipLeft = clip_x;
-						}
-						if (IsoDrawData.ClipTop > ISO_DRAW_HEIGHT - 1) {
-							IsoDrawData.ClipTop = ISO_DRAW_HEIGHT - 1;
-						}
-						IsoDrawData.RowSrcOffset = &_iso_row_offsets[clip_x + ISO_DRAW_WIDTH * IsoDrawData.ClipTop];
-						int table_off = clip_x + ISO_DRAW_WIDTH * IsoDrawData.ClipTop;
-						IsoDrawData.RowStartCol = &_iso_start_cols[table_off];
-						IsoDrawData.RowRunLength = &_iso_run_lengths[MAX(0, right_clip)][table_off];
+					if (IsoDrawData.ClipLeft > ISO_DRAW_WIDTH - 1) {
+						IsoDrawData.ClipLeft = ISO_DRAW_WIDTH - 1;
 					}
+					if (IsoDrawData.ClipTop > ISO_DRAW_HEIGHT - 1) {
+						IsoDrawData.ClipTop = ISO_DRAW_HEIGHT - 1;
+					}
+
+					int table_off = IsoDrawData.ClipLeft + ISO_DRAW_WIDTH * IsoDrawData.ClipTop;
+					IsoDrawData.RowSrcOffset = &_iso_row_offsets[table_off];
+					IsoDrawData.RowStartCol = (unsigned char *)&_iso_start_cols[table_off];
+					IsoDrawData.RowRunLength = (unsigned char *)&_iso_run_lengths[MAX(0, right_clip)][table_off];
 					IsoDrawData.SurfacePitch = surface.Stride();
 					IsoDrawData.DestPtr = (unsigned short *)surface.Lock(Point2D(lock_x, lock_y));
 					if (IsoDrawData.DestPtr == NULL) {
 						skip_extra = true;
 					} else {
-
 						if (!record->IsHasZData) {
 							use_z = 0;
 						} else if (use_z) {
@@ -1819,62 +1811,63 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 							IsoDrawData.DepthWidth = DepthBuffer->BufferWidth;
 						}
 						IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(lock_x, lock_y - TacticalRect.Y));
+
 						IsoDrawData.AlphaWidth = AlphaBuffer->Get_Buffer_Width();
-						IsoDrawData.SrcPixel = (int)(record + 1);
+						IsoDrawData.SrcPixel = (unsigned char const *)(record + 1);
+						unsigned char const * image_start = IsoDrawData.SrcPixel;
 						if (fill || fog) {
 							IsoDrawData.FillDepth = 0;
 						} else {
 							IsoDrawData.FillDepth = 0xFFFF;
 						}
-						// cell_variation is spent here: it keeps the start of the pixels for the checker parity (TibSun keeps it in drawer).
-						// level-2 1.001: STEERING (meastes O171 [compiler-local]): 1.001 keeps this pointer in cell_variation's argument slot
-						// (0x60), which VC6 may also fill with a spilled local (meastes O165), so the reuse is not proven; an `image` local here
-						// costs 129 -> 1257 bytes by position. 1.001 stores the slot at the SrcPixel store; written there the web is lost.
-						cell_variation = IsoDrawData.SrcPixel;
 						IsoDrawData.FogColor = IsoDrawData.HalfbrightMask & (fog_color >> 1);
 						if (use_z && record->IsHasZData) {
-							IsoDrawData.SrcDepth = (int)record + record->ZDataOffset;
+							IsoDrawData.SrcDepth = (unsigned char const *)record + record->ZDataOffset;
 						}
-						IsoDrawData.ImageBase = (unsigned char *)cell_variation;
-						IsoDrawData.DepthBase = (unsigned char *)IsoDrawData.SrcDepth;
+						IsoDrawData.ImageBase = (unsigned char const *)(record + 1);
+						IsoDrawData.DepthBase = IsoDrawData.SrcDepth;
 
 						if (use_z) {
-							if ((unsigned int)&IsoDrawData.DepthPtr[IsoDrawData.SpanWidth + 2 + IsoDrawData.SpanHeight * DepthBuffer->BufferWidth] >= DepthBuffer->Get_Buffer_End()) {
-								int row;
+							if ((unsigned int)IsoDrawData.DepthPtr + (IsoDrawData.SpanWidth + 2 + IsoDrawData.SpanHeight * DepthBuffer->BufferWidth) * sizeof(*IsoDrawData.DepthPtr) >= DepthBuffer->Get_Buffer_End()) {
 								if (fill) {
-									for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
+									for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
 										int start = *IsoDrawData.RowStartCol;
 										IsoDrawData.RowDest = IsoDrawData.DestPtr;
 										IsoDrawData.RowDepth = IsoDrawData.DepthPtr;
-										IsoDrawData.DestPtr = &IsoDrawData.DestPtr[start];
-										IsoDrawData.DepthPtr += start;
+										IsoDrawData.DestPtr = IsoDrawData.DestPtr + start;
+										IsoDrawData.DepthPtr = IsoDrawData.DepthPtr + start;
 										IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)IsoDrawData.DepthPtr);
 										int run = *IsoDrawData.RowRunLength;
-										while (run > 0) {
-											*IsoDrawData.DepthPtr = IsoDrawData.FillDepth;
-											*IsoDrawData.DestPtr = (unsigned short)IsoDrawData.FogColor;
-											++IsoDrawData.DestPtr;
-											++IsoDrawData.DepthPtr;
-											IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)IsoDrawData.DepthPtr);
-											--run;
+										if (run > 0) {
+											do {
+												*IsoDrawData.DepthPtr = IsoDrawData.FillDepth;
+												*IsoDrawData.DestPtr = (unsigned short)IsoDrawData.FogColor;
+												++IsoDrawData.DestPtr;
+												++IsoDrawData.DepthPtr;
+												IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)IsoDrawData.DepthPtr);
+												--run;
+											} while (run != 0);
 										}
 										IsoDrawData.DestPtr = (unsigned short *)((char *)IsoDrawData.RowDest + IsoDrawData.SurfacePitch);
 										IsoDrawData.DepthPtr = &IsoDrawData.RowDepth[IsoDrawData.DepthWidth];
+
 										IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
 										IsoDrawData.RowRunLength += ISO_DRAW_WIDTH;
 									}
 								} else if (depth_only) {
-									for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
+									for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
 										int start = *IsoDrawData.RowStartCol;
 										IsoDrawData.RowDepth = IsoDrawData.DepthPtr;
 										IsoDrawData.DepthPtr += start;
 										IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)IsoDrawData.DepthPtr);
 										int run = *IsoDrawData.RowRunLength;
-										while (run > 0) {
-											*IsoDrawData.DepthPtr = IsoDrawData.FillDepth;
-											++IsoDrawData.DepthPtr;
-											IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)IsoDrawData.DepthPtr);
-											--run;
+										if (run > 0) {
+											do {
+												*IsoDrawData.DepthPtr = IsoDrawData.FillDepth;
+												++IsoDrawData.DepthPtr;
+												IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)IsoDrawData.DepthPtr);
+												--run;
+											} while (run != 0);
 										}
 										IsoDrawData.DepthPtr = &IsoDrawData.RowDepth[IsoDrawData.DepthWidth];
 										IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
@@ -1882,16 +1875,17 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 									}
 								} else if (fog) {
 									if (!Rule->IsBlendedFog) {
-										for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
-											IsoDrawData.SrcPixel = (int)IsoDrawData.ImageBase + *IsoDrawData.RowSrcOffset;
+										for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
+											int rowoff = *IsoDrawData.RowSrcOffset;
+											IsoDrawData.SrcPixel = IsoDrawData.ImageBase + rowoff;
 											int start = *IsoDrawData.RowStartCol;
 											IsoDrawData.RowDest = IsoDrawData.DestPtr;
 											IsoDrawData.RowDepth = IsoDrawData.DepthPtr;
-											IsoDrawData.DestPtr = &IsoDrawData.DestPtr[start];
-											IsoDrawData.DepthPtr += start;
+											IsoDrawData.DestPtr = IsoDrawData.DestPtr + start;
+											IsoDrawData.DepthPtr = IsoDrawData.DepthPtr + start;
 											IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)IsoDrawData.DepthPtr);
 											int run = *IsoDrawData.RowRunLength;
-											int checker = ((unsigned char *)IsoDrawData.SrcPixel - (unsigned char *)cell_variation + row + IsoDrawData.ClipTop) & 1;
+											int checker = (IsoDrawData.SrcPixel - image_start + row + IsoDrawData.ClipTop) & 1;
 											while (run > 0) {
 												if (checker) {
 													*IsoDrawData.DestPtr = (unsigned short)IsoDrawData.FogColor;
@@ -1906,55 +1900,59 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 											}
 											IsoDrawData.DestPtr = (unsigned short *)((char *)IsoDrawData.RowDest + IsoDrawData.SurfacePitch);
 											IsoDrawData.DepthPtr = &IsoDrawData.RowDepth[IsoDrawData.DepthWidth];
+
 											IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
 											IsoDrawData.RowRunLength += ISO_DRAW_WIDTH;
 										}
 									} else {
-										for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
-											IsoDrawData.SrcPixel = (int)IsoDrawData.ImageBase + *IsoDrawData.RowSrcOffset;
+										for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
+											IsoDrawData.SrcPixel = IsoDrawData.ImageBase + *IsoDrawData.RowSrcOffset;
 											int start = *IsoDrawData.RowStartCol;
 											IsoDrawData.RowDest = IsoDrawData.DestPtr;
 											IsoDrawData.RowDepth = IsoDrawData.DepthPtr;
-											IsoDrawData.DestPtr = &IsoDrawData.DestPtr[start];
-											IsoDrawData.DepthPtr += start;
+											IsoDrawData.DestPtr = IsoDrawData.DestPtr + start;
+											IsoDrawData.DepthPtr = IsoDrawData.DepthPtr + start;
 											IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)IsoDrawData.DepthPtr);
 											int run = *IsoDrawData.RowRunLength;
-											while (run > 0) {
-												if (*IsoDrawData.DepthPtr > (int)IsoDrawData.FillDepth) {
-													*IsoDrawData.DestPtr = (unsigned short)IsoDrawData.FogColor + (IsoDrawData.HalfbrightMask & (*IsoDrawData.DestPtr >> 1));
-												}
-												*IsoDrawData.DepthPtr = 0;
-												++IsoDrawData.SrcPixel;
-												++IsoDrawData.DestPtr; // level-2 1.001: SrcPixel, DestPtr, DepthPtr order (1.001 loads DestPtr after the SrcPixel store at 0x52adfb)
-												++IsoDrawData.DepthPtr;
-												IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)IsoDrawData.DepthPtr);
-												--run;
+											if (run > 0) {
+												do {
+													if (*IsoDrawData.DepthPtr > (int)IsoDrawData.FillDepth) {
+														*IsoDrawData.DestPtr = (unsigned short)IsoDrawData.FogColor + (IsoDrawData.HalfbrightMask & (*IsoDrawData.DestPtr >> 1));
+													}
+													*IsoDrawData.DepthPtr = 0;
+													++IsoDrawData.SrcPixel;
+													++IsoDrawData.DestPtr;
+													++IsoDrawData.DepthPtr;
+													IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)IsoDrawData.DepthPtr);
+													--run;
+												} while (run != 0);
 											}
 											IsoDrawData.DestPtr = (unsigned short *)((char *)IsoDrawData.RowDest + IsoDrawData.SurfacePitch);
 											IsoDrawData.DepthPtr = &IsoDrawData.RowDepth[IsoDrawData.DepthWidth];
+
 											IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
 											IsoDrawData.RowRunLength += ISO_DRAW_WIDTH;
 										}
 									}
 								} else {
-									for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
+									for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
 										int rowoff = *IsoDrawData.RowSrcOffset;
-										IsoDrawData.SrcPixel = (int)IsoDrawData.ImageBase + rowoff;
-										IsoDrawData.SrcDepth = (int)IsoDrawData.DepthBase + rowoff;
-										int start = *IsoDrawData.RowStartCol;
+										IsoDrawData.SrcPixel = IsoDrawData.ImageBase + rowoff;
+										IsoDrawData.SrcDepth = IsoDrawData.DepthBase + rowoff;
+										int startcol = *IsoDrawData.RowStartCol;
 										IsoDrawData.RowDest = IsoDrawData.DestPtr;
 										IsoDrawData.RowDepth = IsoDrawData.DepthPtr;
-										IsoDrawData.DestPtr = &IsoDrawData.DestPtr[start];
-										IsoDrawData.DepthPtr += start;
+										IsoDrawData.DestPtr = IsoDrawData.DestPtr + startcol;
+										IsoDrawData.DepthPtr = IsoDrawData.DepthPtr + startcol;
 										IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)IsoDrawData.DepthPtr);
 										IsoDrawData.RowAlpha = IsoDrawData.AlphaPtr;
-										IsoDrawData.AlphaPtr += start;
+										IsoDrawData.AlphaPtr = IsoDrawData.AlphaPtr + startcol;
 										IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)IsoDrawData.AlphaPtr);
 										int run = *IsoDrawData.RowRunLength;
 										while (run > 0) {
-											if (*IsoDrawData.DepthPtr >= (unsigned short)((unsigned short)IsoDrawData.BaseDepth + *(unsigned char *)IsoDrawData.SrcDepth)) {
-												*IsoDrawData.DepthPtr = (unsigned short)IsoDrawData.BaseDepth + *(unsigned char *)IsoDrawData.SrcDepth;
-												*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*(unsigned char *)IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
+											if (*IsoDrawData.DepthPtr >= (unsigned short)(IsoDrawData.BaseDepth + *IsoDrawData.SrcDepth)) {
+												*IsoDrawData.DepthPtr = IsoDrawData.BaseDepth + *IsoDrawData.SrcDepth;
+												*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
 											}
 											++IsoDrawData.SrcDepth;
 											++IsoDrawData.SrcPixel;
@@ -1967,119 +1965,132 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 										}
 										IsoDrawData.DestPtr = (unsigned short *)((char *)IsoDrawData.RowDest + IsoDrawData.SurfacePitch);
 										IsoDrawData.DepthPtr = &IsoDrawData.RowDepth[IsoDrawData.DepthWidth];
+
 										IsoDrawData.AlphaPtr = &IsoDrawData.RowAlpha[IsoDrawData.AlphaWidth];
+
 										IsoDrawData.RowSrcOffset += ISO_DRAW_WIDTH;
 										IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
 										IsoDrawData.RowRunLength += ISO_DRAW_WIDTH;
 									}
 								}
 							} else if (!IsoTileUseAsmDrawFunc || depth_only || fill || fog) {
-								int row;
 								if (fill) {
-									for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
+									for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
 										int start = *IsoDrawData.RowStartCol;
 										IsoDrawData.RowDest = IsoDrawData.DestPtr;
 										IsoDrawData.RowDepth = IsoDrawData.DepthPtr;
-										IsoDrawData.DestPtr = &IsoDrawData.DestPtr[start];
-										IsoDrawData.DepthPtr += start;
+										IsoDrawData.DepthPtr = IsoDrawData.DepthPtr + start;
+										IsoDrawData.DestPtr = IsoDrawData.DestPtr + start;
 										int run = *IsoDrawData.RowRunLength;
-										while (run > 0) {
-											*IsoDrawData.DepthPtr = IsoDrawData.FillDepth;
-											*IsoDrawData.DestPtr = (unsigned short)IsoDrawData.FogColor;
-											++IsoDrawData.DestPtr;
-											++IsoDrawData.DepthPtr;
-											--run;
+										if (run > 0) {
+											do {
+												*IsoDrawData.DepthPtr = IsoDrawData.FillDepth;
+												*IsoDrawData.DestPtr = (unsigned short)IsoDrawData.FogColor;
+												++IsoDrawData.DestPtr;
+												++IsoDrawData.DepthPtr;
+												--run;
+											} while (run != 0);
 										}
 										IsoDrawData.DestPtr = (unsigned short *)((char *)IsoDrawData.RowDest + IsoDrawData.SurfacePitch);
 										IsoDrawData.DepthPtr = &IsoDrawData.RowDepth[IsoDrawData.DepthWidth];
+
 										IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
 										IsoDrawData.RowRunLength += ISO_DRAW_WIDTH;
 									}
 								} else if (depth_only) {
-									for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
+									for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
 										int start = *IsoDrawData.RowStartCol;
 										IsoDrawData.RowDepth = IsoDrawData.DepthPtr;
 										IsoDrawData.DepthPtr += start;
 										int run = *IsoDrawData.RowRunLength;
-										while (run > 0) {
-											*IsoDrawData.DepthPtr = IsoDrawData.FillDepth;
-											++IsoDrawData.DepthPtr;
-											--run;
+										if (run > 0) {
+											do {
+												*IsoDrawData.DepthPtr = IsoDrawData.FillDepth;
+												++IsoDrawData.DepthPtr;
+												--run;
+											} while (run != 0);
 										}
 										IsoDrawData.DepthPtr = &IsoDrawData.RowDepth[IsoDrawData.DepthWidth];
 										IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
 										IsoDrawData.RowRunLength += ISO_DRAW_WIDTH;
 									}
 								} else if (fog && !Rule->IsBlendedFog) {
-									for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
-										IsoDrawData.SrcPixel = (int)IsoDrawData.ImageBase + *IsoDrawData.RowSrcOffset;
+									for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
+										int rowoff = *IsoDrawData.RowSrcOffset;
+										IsoDrawData.SrcPixel = IsoDrawData.ImageBase + rowoff;
 										int start = *IsoDrawData.RowStartCol;
 										IsoDrawData.RowDest = IsoDrawData.DestPtr;
 										IsoDrawData.RowDepth = IsoDrawData.DepthPtr;
-										IsoDrawData.DestPtr = &IsoDrawData.DestPtr[start];
-										IsoDrawData.DepthPtr += start;
+										IsoDrawData.DestPtr = IsoDrawData.DestPtr + start;
+										IsoDrawData.DepthPtr = &IsoDrawData.DepthPtr[start];
 										int run = *IsoDrawData.RowRunLength;
-										int checker = (unsigned char *)IsoDrawData.SrcPixel - (unsigned char *)cell_variation;
+										int checker = IsoDrawData.SrcPixel - image_start;
 										checker += row;
 										checker += IsoDrawData.ClipTop;
 										checker &= 1;
-										while (run > 0) {
-											if (checker) {
-												*IsoDrawData.DestPtr = (unsigned short)IsoDrawData.FogColor;
-											}
-											*IsoDrawData.DepthPtr = 0;
-											checker = checker == 0;
-											++IsoDrawData.SrcPixel;
-											++IsoDrawData.DestPtr;
-											++IsoDrawData.DepthPtr;
-											--run;
+										if (run > 0) {
+											do {
+												if (checker) {
+													*IsoDrawData.DestPtr = (unsigned short)IsoDrawData.FogColor;
+												}
+												*IsoDrawData.DepthPtr = 0;
+												checker = checker == 0;
+												++IsoDrawData.SrcPixel;
+												++IsoDrawData.DestPtr;
+												++IsoDrawData.DepthPtr;
+												--run;
+											} while (run != 0);
 										}
 										IsoDrawData.DestPtr = (unsigned short *)((char *)IsoDrawData.RowDest + IsoDrawData.SurfacePitch);
 										IsoDrawData.DepthPtr = &IsoDrawData.RowDepth[IsoDrawData.DepthWidth];
+
 										IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
 										IsoDrawData.RowRunLength += ISO_DRAW_WIDTH;
 									}
 								} else if (fog) {
-									for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
-										IsoDrawData.SrcPixel = (int)IsoDrawData.ImageBase + *IsoDrawData.RowSrcOffset;
+									for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
+										IsoDrawData.SrcPixel = IsoDrawData.ImageBase + *IsoDrawData.RowSrcOffset;
 										int start = *IsoDrawData.RowStartCol;
 										IsoDrawData.RowDest = IsoDrawData.DestPtr;
 										IsoDrawData.RowDepth = IsoDrawData.DepthPtr;
-										IsoDrawData.DestPtr = &IsoDrawData.DestPtr[start];
-										IsoDrawData.DepthPtr += start;
+										IsoDrawData.DestPtr = IsoDrawData.DestPtr + start;
+										IsoDrawData.DepthPtr = &IsoDrawData.DepthPtr[start];
 										int run = *IsoDrawData.RowRunLength;
-										while (run > 0) {
-											if (*IsoDrawData.DepthPtr > (int)IsoDrawData.FillDepth) {
-												*IsoDrawData.DestPtr = (unsigned short)IsoDrawData.FogColor + (IsoDrawData.HalfbrightMask & (*IsoDrawData.DestPtr >> 1));
-											}
-											*IsoDrawData.DepthPtr = 0;
-											++IsoDrawData.SrcPixel;
-											++IsoDrawData.DestPtr;
-											++IsoDrawData.DepthPtr;
-											--run;
+										if (run > 0) {
+											do {
+												if (*IsoDrawData.DepthPtr > (int)IsoDrawData.FillDepth) {
+													*IsoDrawData.DestPtr = (unsigned short)IsoDrawData.FogColor + (IsoDrawData.HalfbrightMask & (*IsoDrawData.DestPtr >> 1));
+												}
+												*IsoDrawData.DepthPtr = 0;
+												++IsoDrawData.SrcPixel;
+												++IsoDrawData.DestPtr;
+												++IsoDrawData.DepthPtr;
+												--run;
+											} while (run != 0);
 										}
 										IsoDrawData.DestPtr = (unsigned short *)((char *)IsoDrawData.RowDest + IsoDrawData.SurfacePitch);
 										IsoDrawData.DepthPtr = &IsoDrawData.RowDepth[IsoDrawData.DepthWidth];
+
 										IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
 										IsoDrawData.RowRunLength += ISO_DRAW_WIDTH;
 									}
 								} else {
-									for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
+									for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
 										int rowoff = *IsoDrawData.RowSrcOffset;
-										IsoDrawData.SrcPixel = (int)IsoDrawData.ImageBase + rowoff;
-										IsoDrawData.SrcDepth = (int)IsoDrawData.DepthBase + rowoff;
+										IsoDrawData.SrcPixel = IsoDrawData.ImageBase + rowoff;
+										IsoDrawData.SrcDepth = IsoDrawData.DepthBase + rowoff;
 										int start = *IsoDrawData.RowStartCol;
 										IsoDrawData.RowDest = IsoDrawData.DestPtr;
 										IsoDrawData.RowDepth = IsoDrawData.DepthPtr;
 										IsoDrawData.RowAlpha = IsoDrawData.AlphaPtr;
-										IsoDrawData.DestPtr = &IsoDrawData.DestPtr[start];
-										IsoDrawData.DepthPtr += start;
-										IsoDrawData.AlphaPtr += start;
+										IsoDrawData.DestPtr = IsoDrawData.DestPtr + start;
+										IsoDrawData.DepthPtr = IsoDrawData.DepthPtr + start;
+										IsoDrawData.AlphaPtr = IsoDrawData.AlphaPtr + start;
 										int run = *IsoDrawData.RowRunLength;
 										while (run > 0) {
-											if (*IsoDrawData.DepthPtr >= (unsigned short)((unsigned short)IsoDrawData.BaseDepth + *(unsigned char *)IsoDrawData.SrcDepth)) {
-												*IsoDrawData.DepthPtr = (unsigned short)IsoDrawData.BaseDepth + *(unsigned char *)IsoDrawData.SrcDepth;
-												*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*(unsigned char *)IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
+											if (*IsoDrawData.DepthPtr >= (unsigned short)(IsoDrawData.BaseDepth + *IsoDrawData.SrcDepth)) {
+												*IsoDrawData.DepthPtr = IsoDrawData.BaseDepth + *IsoDrawData.SrcDepth;
+												*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
 											}
 											++IsoDrawData.SrcDepth;
 											++IsoDrawData.SrcPixel;
@@ -2090,7 +2101,9 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 										}
 										IsoDrawData.DestPtr = (unsigned short *)((char *)IsoDrawData.RowDest + IsoDrawData.SurfacePitch);
 										IsoDrawData.DepthPtr = &IsoDrawData.RowDepth[IsoDrawData.DepthWidth];
+
 										IsoDrawData.AlphaPtr = &IsoDrawData.RowAlpha[IsoDrawData.AlphaWidth];
+
 										IsoDrawData.RowSrcOffset += ISO_DRAW_WIDTH;
 										IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
 										IsoDrawData.RowRunLength += ISO_DRAW_WIDTH;
@@ -2098,50 +2111,55 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 								}
 							}
 						} else {
-							int row;
-							if ((unsigned int)&IsoDrawData.AlphaPtr[IsoDrawData.SpanWidth + 2 + IsoDrawData.SpanHeight * AlphaBuffer->Get_Buffer_Width()] >= AlphaBuffer->Get_Buffer_End()) {
-								for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
-									IsoDrawData.SrcPixel = (int)IsoDrawData.ImageBase + *IsoDrawData.RowSrcOffset;
-									int start = *IsoDrawData.RowStartCol;
+							if ((unsigned int)IsoDrawData.AlphaPtr + (IsoDrawData.SpanWidth + 2 + IsoDrawData.SpanHeight * AlphaBuffer->Get_Buffer_Width()) * sizeof(*IsoDrawData.AlphaPtr) >= AlphaBuffer->Get_Buffer_End()) {
+								for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
+									IsoDrawData.SrcPixel = IsoDrawData.ImageBase + *IsoDrawData.RowSrcOffset;
+									int startcol = *IsoDrawData.RowStartCol;
 									IsoDrawData.RowDest = IsoDrawData.DestPtr;
 									IsoDrawData.RowAlpha = IsoDrawData.AlphaPtr;
-									IsoDrawData.DestPtr = &IsoDrawData.DestPtr[start];
-									IsoDrawData.AlphaPtr += start;
+									IsoDrawData.DestPtr = IsoDrawData.DestPtr + startcol;
+									IsoDrawData.AlphaPtr = IsoDrawData.AlphaPtr + startcol;
 									IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)IsoDrawData.AlphaPtr);
 									int run = *IsoDrawData.RowRunLength;
-									while (run > 0) {
-										*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*(unsigned char *)IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
-										++IsoDrawData.DestPtr;
-										++IsoDrawData.SrcPixel;
-										++IsoDrawData.AlphaPtr;
-										IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)IsoDrawData.AlphaPtr);
-										--run;
+									if (run > 0) {
+										do {
+											*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
+											++IsoDrawData.DestPtr;
+											++IsoDrawData.SrcPixel;
+											++IsoDrawData.AlphaPtr;
+											IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)IsoDrawData.AlphaPtr);
+											--run;
+										} while (run != 0);
 									}
 									IsoDrawData.DestPtr = (unsigned short *)((char *)IsoDrawData.RowDest + IsoDrawData.SurfacePitch);
 									IsoDrawData.AlphaPtr = &IsoDrawData.RowAlpha[IsoDrawData.AlphaWidth];
+
 									IsoDrawData.RowSrcOffset += ISO_DRAW_WIDTH;
 									IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
 									IsoDrawData.RowRunLength += ISO_DRAW_WIDTH;
 								}
 							} else {
-								for (row = 0; row < IsoDrawData.SpanHeight; ++row) {
-									IsoDrawData.SrcPixel = (int)IsoDrawData.ImageBase + *IsoDrawData.RowSrcOffset;
-									int start = *IsoDrawData.RowStartCol;
+								for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
+									IsoDrawData.SrcPixel = IsoDrawData.ImageBase + *IsoDrawData.RowSrcOffset;
+									int startcol = *IsoDrawData.RowStartCol;
 									IsoDrawData.RowDest = IsoDrawData.DestPtr;
 									IsoDrawData.RowAlpha = IsoDrawData.AlphaPtr;
-									IsoDrawData.DestPtr = &IsoDrawData.DestPtr[start];
-									IsoDrawData.AlphaPtr += start;
+									IsoDrawData.DestPtr = IsoDrawData.DestPtr + startcol;
+									IsoDrawData.AlphaPtr = IsoDrawData.AlphaPtr + startcol;
 									int run = *IsoDrawData.RowRunLength;
-									while (run > 0) {
-										*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*(unsigned char *)IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
-										++IsoDrawData.DestPtr;
-										++IsoDrawData.SrcPixel;
-										++IsoDrawData.AlphaPtr;
-										--run;
+									if (run > 0) {
+										do {
+											*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
+											++IsoDrawData.DestPtr;
+											++IsoDrawData.SrcPixel;
+											++IsoDrawData.AlphaPtr;
+											--run;
+										} while (run != 0);
 									}
-									IsoDrawData.RowSrcOffset += ISO_DRAW_WIDTH;
 									IsoDrawData.DestPtr = (unsigned short *)((char *)IsoDrawData.RowDest + IsoDrawData.SurfacePitch);
+									IsoDrawData.RowSrcOffset += ISO_DRAW_WIDTH;
 									IsoDrawData.AlphaPtr = &IsoDrawData.RowAlpha[IsoDrawData.AlphaWidth];
+
 									IsoDrawData.RowStartCol += ISO_DRAW_WIDTH;
 									IsoDrawData.RowRunLength += ISO_DRAW_WIDTH;
 								}
@@ -2153,38 +2171,38 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 
 				if (!skip_extra) {
 					if (record->IsHasExtraData && !fill && !depth_only && !fog) {
-						int ex = record->ExtraX - record->X + x;
-						int ey = record->ExtraY - record->Y + y;
+						lock_x = record->ExtraX - record->X + x;
+						lock_y = record->ExtraY - record->Y + y;
 						IsoDrawData.SpanWidth = record->ExtraWidth;
 						IsoDrawData.SpanHeight = record->ExtraHeight;
 						IsoDrawData.ClipLeft = 0;
 						IsoDrawData.ClipTop = 0;
 						bool extra_ok = true;
 
-						if (ex < cliprect.X) {
-							IsoDrawData.SpanWidth = ex - cliprect.X + IsoDrawData.SpanWidth;
-							IsoDrawData.ClipLeft = cliprect.X - ex;
-							ex = cliprect.X;
+						if (lock_x < cliprect.X) {
+							IsoDrawData.SpanWidth = lock_x - cliprect.X + IsoDrawData.SpanWidth;
+							IsoDrawData.ClipLeft = cliprect.X - lock_x;
+							lock_x = cliprect.X;
 							if (IsoDrawData.SpanWidth <= 0) {
 								extra_ok = false;
 							}
 						}
-						if (extra_ok && ey < cliprect.Y) {
-							IsoDrawData.SpanHeight = ey - cliprect.Y + IsoDrawData.SpanHeight;
-							IsoDrawData.ClipTop = cliprect.Y - ey;
-							ey = cliprect.Y;
+						if (extra_ok && lock_y < cliprect.Y) {
+							IsoDrawData.SpanHeight = lock_y - cliprect.Y + IsoDrawData.SpanHeight;
+							IsoDrawData.ClipTop = cliprect.Y - lock_y;
+							lock_y = cliprect.Y;
 							if (IsoDrawData.SpanHeight <= 0) {
 								extra_ok = false;
 							}
 						}
-						if (extra_ok && IsoDrawData.SpanWidth + ex > clip_right) {
-							IsoDrawData.SpanWidth = cliprect.Width - ex + cliprect.X;
+						if (extra_ok && (int)IsoDrawData.SpanWidth + lock_x > (cliprect.Width + cliprect.X)) {
+							IsoDrawData.SpanWidth = cliprect.Width - lock_x + cliprect.X;
 							if (IsoDrawData.SpanWidth <= 0) {
 								extra_ok = false;
 							}
 						}
-						if (extra_ok && IsoDrawData.SpanHeight + ey > clip_bottom) {
-							IsoDrawData.SpanHeight = cliprect.Height - ey + cliprect.Y;
+						if (extra_ok && IsoDrawData.SpanHeight + lock_y > clip_bottom) {
+							IsoDrawData.SpanHeight = cliprect.Height - lock_y + cliprect.Y;
 							if (IsoDrawData.SpanHeight <= 0) {
 								extra_ok = false;
 							}
@@ -2193,25 +2211,26 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 							IsoDrawData.ImageRowStep = record->ExtraWidth - IsoDrawData.SpanWidth;
 							IsoDrawData.SurfacePitch = surface.Stride() - IsoDrawData.SpanWidth * surface.Bytes_Per_Pixel();
 							if (use_z) {
-								IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Get_Buffer_Offset(Point2D(ex, ey - TacticalRect.Y));
+								IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Get_Buffer_Offset(Point2D(lock_x, lock_y - TacticalRect.Y));
 								IsoDrawData.DepthWidth = DepthBuffer->BufferWidth - IsoDrawData.SpanWidth;
 							}
-							IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(ex, ey - TacticalRect.Y));
+							IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(lock_x, lock_y - TacticalRect.Y));
 							IsoDrawData.AlphaWidth = AlphaBuffer->Get_Buffer_Width() - IsoDrawData.SpanWidth;
-							IsoDrawData.DestPtr = (unsigned short *)surface.Lock(Point2D(ex, ey));
+
+							IsoDrawData.DestPtr = (unsigned short *)surface.Lock(Point2D(lock_x, lock_y));
 							if (IsoDrawData.DestPtr != NULL) {
-								IsoDrawData.SrcPixel = (int)record + record->ExtraOffset + IsoDrawData.ClipLeft;
+								IsoDrawData.SrcPixel = (unsigned char const *)record + record->ExtraOffset + IsoDrawData.ClipLeft;
 								IsoDrawData.SrcPixel = IsoDrawData.ClipTop * record->ExtraWidth + IsoDrawData.SrcPixel;
 								if (use_z) {
-									IsoDrawData.SrcDepth = (int)record + record->ExtraZOffset + IsoDrawData.ClipLeft;
+									IsoDrawData.SrcDepth = (unsigned char const *)record + record->ExtraZOffset + IsoDrawData.ClipLeft;
 									IsoDrawData.SrcDepth = IsoDrawData.ClipTop * record->ExtraWidth + IsoDrawData.SrcDepth;
-									if ((unsigned int)&IsoDrawData.DepthPtr[IsoDrawData.SpanWidth + 2 + IsoDrawData.SpanHeight * DepthBuffer->BufferWidth] >= DepthBuffer->Get_Buffer_End()) {
+									if ((unsigned int)IsoDrawData.DepthPtr + (IsoDrawData.SpanWidth + 2 + IsoDrawData.SpanHeight * DepthBuffer->BufferWidth) * sizeof(*IsoDrawData.DepthPtr) >= DepthBuffer->Get_Buffer_End()) {
 										for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
 											for (int col = 0; col < (int)IsoDrawData.SpanWidth; ++col) {
-												if (*(unsigned char *)IsoDrawData.SrcPixel) {
-													if (*IsoDrawData.DepthPtr >= (unsigned short)((unsigned short)IsoDrawData.BaseDepth + *(unsigned char *)IsoDrawData.SrcDepth)) {
-														*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*(unsigned char *)IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
-														*IsoDrawData.DepthPtr = (unsigned short)IsoDrawData.BaseDepth + *(unsigned char *)IsoDrawData.SrcDepth;
+												if (*IsoDrawData.SrcPixel) {
+													if (*IsoDrawData.DepthPtr >= (unsigned short)(IsoDrawData.BaseDepth + *IsoDrawData.SrcDepth)) {
+														*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
+														*IsoDrawData.DepthPtr = IsoDrawData.BaseDepth + *IsoDrawData.SrcDepth;
 													}
 												}
 												++IsoDrawData.DestPtr;
@@ -2235,10 +2254,10 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 									} else {
 										for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
 											for (int col = 0; col < (int)IsoDrawData.SpanWidth; ++col) {
-												if (*(unsigned char *)IsoDrawData.SrcPixel) {
-													if (*IsoDrawData.DepthPtr >= (unsigned short)((unsigned short)IsoDrawData.BaseDepth + *(unsigned char *)IsoDrawData.SrcDepth)) {
-														*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*(unsigned char *)IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
-														*IsoDrawData.DepthPtr = (unsigned short)IsoDrawData.BaseDepth + *(unsigned char *)IsoDrawData.SrcDepth;
+												if (*IsoDrawData.SrcPixel) {
+													if (*IsoDrawData.DepthPtr >= (unsigned short)(IsoDrawData.BaseDepth + *IsoDrawData.SrcDepth)) {
+														*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
+														*IsoDrawData.DepthPtr = IsoDrawData.BaseDepth + *IsoDrawData.SrcDepth;
 													}
 												}
 												++IsoDrawData.DestPtr;
@@ -2254,11 +2273,11 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 											IsoDrawData.AlphaPtr = &IsoDrawData.AlphaPtr[IsoDrawData.AlphaWidth];
 										}
 									}
-								} else if ((unsigned int)&IsoDrawData.AlphaPtr[IsoDrawData.SpanWidth + 2 + IsoDrawData.SpanHeight * AlphaBuffer->Get_Buffer_Width()] >= AlphaBuffer->Get_Buffer_End()) {
+								} else if ((unsigned int)IsoDrawData.AlphaPtr + (IsoDrawData.SpanWidth + 2 + IsoDrawData.SpanHeight * AlphaBuffer->Get_Buffer_Width()) * sizeof(*IsoDrawData.AlphaPtr) >= AlphaBuffer->Get_Buffer_End()) {
 									for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
 										for (int col = 0; col < (int)IsoDrawData.SpanWidth; ++col) {
-											if (*(unsigned char *)IsoDrawData.SrcPixel) {
-												*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*(unsigned char *)IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
+											if (*IsoDrawData.SrcPixel) {
+												*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
 											}
 											++IsoDrawData.DestPtr;
 											++IsoDrawData.AlphaPtr;
@@ -2273,8 +2292,8 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 								} else {
 									for (int row = 0; row < IsoDrawData.SpanHeight; ++row) {
 										for (int col = 0; col < (int)IsoDrawData.SpanWidth; ++col) {
-											if (*(unsigned char *)IsoDrawData.SrcPixel) {
-												*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*(unsigned char *)IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
+											if (*IsoDrawData.SrcPixel) {
+												*IsoDrawData.DestPtr = IsoDrawData.PixelTranslate[*IsoDrawData.SrcPixel | IsoDrawData.LightRemap[*IsoDrawData.AlphaPtr]];
 											}
 											++IsoDrawData.DestPtr;
 											++IsoDrawData.SrcPixel;

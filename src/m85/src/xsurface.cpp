@@ -957,30 +957,25 @@ bool XSurface::Fill_Rect_Trans(Rect const & rect, RGBClass const & color, unsign
 /// <returns>bool; Was the ellipse drawn?</returns>
 bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, int color)
 {
-	// level-2: adopted from meastes_redalert2-decomp src/xsurface.cpp @9e9e9f5 (lane O170 body, verbatim): 1.001 size 1478,
-	// frame 0x38, 7 of 7 calls, 2 bytes by position from 1.001 (loop 1's plot-4 load order; agent ell2, 2026-11-30).
-	// level-2 1.001: STEERING (kind 1, all real code) chosen by meastes' searches, not by binary evidence: every clip test reads
-	// the corner through TRect's TopLeft property (so Height is named before Y and each Y + Height sum takes 1.001's order);
-	// both arcs are loops entered at their step (goto), plots 1 and 4 of loop 1 use Point2D's operator+, and part 2's
-	// statement order (product, pt.Y, xterm, pt.X, yterm, steep_decision) is a permutation-search result.
+	// level-2: adopted from meastes_redalert2-decomp src/xsurface.cpp @bab7c11 (lane O206 body, verbatim; "Calibration used: no"):
+	// byte-identical to 1.001 0x360000 (1478 bytes, frame 0x38; agent port1, 2026-12-01). The top and bottom points go through
+	// temporaries as in the TibSun archive, so pt is never passed to a call (address-exposure rule, meastes VC6 notes O206).
+	// level-2 1.001: STEERING (kind 1, all real code) chosen by meastes' searches, not by binary evidence: the arcs are loops
+	// entered at their step (goto), the two cross-mirror plots are written field-wise (random draws) and part 2's statement
+	// order is an exhaustive-pass result (2 of 40 orders exact).
 	int pitch = Stride() >> 1;
-	Point2D pt;
 
 	/*
 	 * Plot the bottom and top points of the ellipse if they are visible.
 	 */
 	int bottom = point.Y + rady;
-	if (point.X >= cliprect.TopLeft.X && point.X < cliprect.TopLeft.X + cliprect.Width && bottom >= cliprect.TopLeft.Y && bottom < cliprect.TopLeft.Y + cliprect.Height) {
-		pt.X = point.X;
-		pt.Y = bottom;
-		Put_Pixel(pt, color);
+	if (cliprect.Is_Point_Within(Point2D(point.X, bottom))) {
+		Put_Pixel(Point2D(point.X, bottom), color);
 	}
 
 	int top = point.Y - rady;
-	if (point.X >= cliprect.TopLeft.X && point.X < cliprect.TopLeft.X + cliprect.Width && top >= cliprect.TopLeft.Y && top < cliprect.TopLeft.Y + cliprect.Height) {
-		pt.X = point.X;
-		pt.Y = top;
-		Put_Pixel(pt, color);
+	if (cliprect.Is_Point_Within(Point2D(point.X, top))) {
+		Put_Pixel(Point2D(point.X, top), color);
 	}
 
 	/*
@@ -990,42 +985,34 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	int radx_squared = radx * radx;
 	int rady_squared = rady * rady;
 	int product = rady * radx_squared;
-	pt.Y = rady;
+	Point2D pt(0, rady);
 	int xterm = 0;
 	int yterm = 2 * product;
 	int decision = radx_squared / 4 - product;
 
 	short * buffer = (short *)Lock();
 
-	int x = 0;
-	short * bottom_right = &buffer[pitch * bottom + point.X + x];
-	short * top_left = &buffer[pitch * top - x + point.X];
-	short * top_right = &buffer[pitch * top + point.X + x];
-	short * bottom_left = &buffer[pitch * bottom - x + point.X];
+	short * bottom_right = &buffer[pitch * bottom + point.X + pt.X];
+	short * top_left = &buffer[pitch * top + point.X - pt.X];
+	short * top_right = &buffer[pitch * top + point.X + pt.X];
+	short * bottom_left = &buffer[pitch * bottom + point.X - pt.X];
 
 	/*
 	 * Step to the next point before plotting it: the extreme points are
 	 * already drawn, so the loop is entered at the step.
 	 */
-	Point2D pixel;
 	goto flat_step;
 	do {
-		pixel = point + Point2D(x, pt.Y);
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(point + pt)) {
 			*bottom_right = color;
 		}
-		pixel.X = point.X - x;
-		pixel.Y = point.Y - pt.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(point - pt)) {
 			*top_left = color;
 		}
-		pixel.X = point.X + x;
-		pixel.Y = point.Y - pt.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(Point2D(point.X + pt.X, point.Y - pt.Y))) {
 			*top_right = color;
 		}
-		pixel = point + Point2D(-x, pt.Y);
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(Point2D(point.X - pt.X, point.Y + pt.Y))) {
 			*bottom_left = color;
 		}
 	flat_step:
@@ -1042,7 +1029,7 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 		}
 		xterm += 2 * rady_squared;
 
-		x++;
+		pt.X++;
 
 		bottom_right++;
 		top_left--;
@@ -1054,12 +1041,12 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	 * Plot the right and left points of the ellipse if they are visible.
 	 */
 	int xright = point.X + radx;
-	if (xright >= cliprect.TopLeft.X && xright < cliprect.TopLeft.X + cliprect.Width && point.Y >= cliprect.TopLeft.Y && point.Y < cliprect.TopLeft.Y + cliprect.Height) {
+	if (cliprect.Is_Point_Within(Point2D(xright, point.Y))) {
 		Put_Pixel(Point2D(xright, point.Y), color);
 	}
 
 	int xleft = point.X - radx;
-	if (xleft >= cliprect.TopLeft.X && xleft < cliprect.TopLeft.X + cliprect.Width && point.Y >= cliprect.TopLeft.Y && point.Y < cliprect.TopLeft.Y + cliprect.Height) {
+	if (cliprect.Is_Point_Within(Point2D(xleft, point.Y))) {
 		Put_Pixel(Point2D(xleft, point.Y), color);
 	}
 
@@ -1068,49 +1055,39 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	 * ellipse that extend away from the horizontal extreme points.
 	 */
 	product = radx * rady_squared;
-	pt.Y = 0;
+	pt = Point2D(radx, 0);
 	xterm = 2 * product;
-	pt.X = radx;
 	yterm = 0;
-	int steep_decision = rady_squared / 4 - product;
+	decision = rady_squared / 4 - product;
 
 	int bottom_offset = pitch * (point.Y + pt.Y);
 	bottom_right = &buffer[bottom_offset + point.X + pt.X];
 	int top_offset = pitch * (point.Y - pt.Y);
-	top_left = &buffer[top_offset - pt.X + point.X];
+	top_left = &buffer[top_offset + point.X - pt.X];
 	top_right = &buffer[top_offset + point.X + pt.X];
-	bottom_left = &buffer[bottom_offset - pt.X + point.X];
+	bottom_left = &buffer[bottom_offset + point.X - pt.X];
 
-	x = radx;
 	goto steep_step;
 	do {
-		pixel.X = point.X + x;
-		pixel.Y = pt.Y + point.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(point + pt)) {
 			*bottom_right = color;
 		}
-		pixel.X = point.X - x;
-		pixel.Y = point.Y - pt.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(point - pt)) {
 			*top_left = color;
 		}
-		pixel.X = point.X + x;
-		pixel.Y = point.Y - pt.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(Point2D(point.X + pt.X, point.Y - pt.Y))) {
 			*top_right = color;
 		}
-		pixel.X = point.X - x;
-		pixel.Y = point.Y + pt.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(Point2D(point.X - pt.X, point.Y + pt.Y))) {
 			*bottom_left = color;
 		}
 	steep_step:
-		steep_decision += radx_squared + yterm;
-		if (steep_decision >= 0) {
+		decision += radx_squared + yterm;
+		if (decision >= 0) {
 			xterm -= 2 * rady_squared;
-			steep_decision -= xterm;
+			decision -= xterm;
 			bottom_right--;
-			x--;
+			pt.X--;
 			top_left++;
 			top_right--;
 			bottom_left++;
