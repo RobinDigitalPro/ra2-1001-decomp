@@ -39,11 +39,11 @@ public:
 };
 extern ScenarioClass * Scen;                    // 0xa255c0
 
-// Theater table (0x785bac is the address of the first entry's file suffix, stride 0x68).
-struct TheaterSuffixStruct {
-    char Suffix[0x68];
+// Theater table (0x785b68, stride 0x68): the game TheaterDataType (m85 theater.h); its file suffix is the member at +0x44
+struct TheaterDataType {
+    char Unknown_00[0x44]; char Suffix[4]; char Unknown_48[0x20];   // level-2 1.001 (link9): was TheaterSuffixes at 0x785bac = &Theaters[0].Suffix
 };
-extern TheaterSuffixStruct TheaterSuffixes[];   // 0x785bac (names provisional)
+extern TheaterDataType const Theaters[];       // 0x785b68
 enum TheaterType {}; extern TheaterType LastTheater;   // 0x7c397c
 extern bool Debug_Map;                 // 0xa28953 (name provisional)
 
@@ -160,7 +160,7 @@ public:
     virtual bool Create_And_Place(CellStruct const & cell, HouseClass * house) const;
     virtual ObjectClass * Create_One_Of(HouseClass * house) const;
 
-    static void Init(int theater);
+    static void Init(TheaterType theater);   // TheaterType: the m85 callers' decoration (exec2)
     static int Find_Index(char const * name);
     static SmudgeTypeClass * Find_Or_Make(char const * name);
 
@@ -216,7 +216,7 @@ int SmudgeTypeClass::Find_Index(char const * name)
     return -1;
 }
 
-void SmudgeTypeClass::Init(int theater)
+void SmudgeTypeClass::Init(TheaterType theater)
 {
     if (!Debug_Map && theater == LastTheater) {
         return;
@@ -225,7 +225,7 @@ void SmudgeTypeClass::Init(int theater)
         SmudgeTypeClass * smudge = SmudgeTypes[index];
         if (smudge->IsTheater) {
             char fullname[512];
-            _makepath(fullname, NULL, NULL, smudge->ID, TheaterSuffixes[theater].Suffix);
+            _makepath(fullname, NULL, NULL, smudge->ID, Theaters[theater].Suffix);
             smudge->Image = (void *)MixFileClass::Retrieve(fullname);
         }
     }
@@ -255,7 +255,7 @@ bool SmudgeTypeClass::Read_INI(CCINIClass const & ini)
         if (!IsTheater) {
             _makepath(fullname, NULL, NULL, GraphicName, ".SHP");
         } else {
-            _makepath(fullname, NULL, NULL, GraphicName, TheaterSuffixes[Scen->Theater].Suffix);
+            _makepath(fullname, NULL, NULL, GraphicName, Theaters[Scen->Theater].Suffix);
         }
         Image = (void *)MixFileClass::Retrieve(fullname);
         return true;

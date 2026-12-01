@@ -268,15 +268,15 @@ typename IndexClass<INDEX, T>::NodeElement const * IndexClass<INDEX, T>::Search_
 class TechnoTypeClass;
 class ObjectTypeClass;
 
-// Session object at 0xa255c8 (see Event.CPP and UICmnds.cpp).
-class SessionClass {
-public:
-    int Type;                                   // +0x000, 0 = single player, 3/4 = network games
-    char Unknown4[0x62C - 0x4];
-    bool IsDebugAllowed;                        // +0x62c (name provisional)
-    bool IsDebugInfo;                           // +0x62d, multiplayer debug display (name provisional)
-};
-extern SessionClass Session;                    // 0xa255c8
+// level-2 1.001 (link9): the Session stub (0xa255c8) is declared below NodeNameType: its members Messages / Players need
+// MessageListClass and DynamicVectorClass<NodeNameType *> (the old separate globals SessionMessages, Players, Session_A256E4,
+// TauntFlags and Session_A2793E were Session members, GUIDE W35 / W46; offsets probed in m85 session.h).
+
+
+
+
+
+
 
 inline CoordStruct & operator -= (CoordStruct & a, CoordStruct const & b)
 {
@@ -391,7 +391,7 @@ public:
     TextLabelClass * Add_Message(wchar_t const * name, int id, wchar_t const * text, int color,
         TextPrintType style, int timeout, bool flag);     // 0x5b1980
 };
-extern MessageListClass SessionMessages;        // 0xa25fa0  (Session + 0x9d8)
+// level-2 1.001 (link9): SessionMessages (0xa25fa0) is Session.Messages (Session + 0x9d8, m85 session.h)
 
 // Sidebar strip (column) of 0xe64 bytes; four of them at Map + 0x1540.
 class StripClass {
@@ -450,16 +450,16 @@ bool Queue_Options();                           // 0x61b0e0 (m85 name)
 bool Queue_PageUser();                          // 0x61b190 (m85 name)
 bool Init_Hotkeys();                            // 0x5187b0, reads KEYBOARD.INI (src/m85/src/init.cpp)
 
-// Network game data used by the Taunt command (names provisional; probably members of Session).
+// Network game data used by the Taunt command: the session player list entry and the Session object.
 struct NodeNameType {
     wchar_t Name[0x24];                         // +0x00
     unsigned char Color;                        // +0x48 (name provisional)
     unsigned char Field_49;                     // +0x49, house colour index (name provisional)
 };
-extern DynamicVectorClass<NodeNameType *> Players;   // 0xa27da8 (Session + 0x27e0)
-extern int Session_A256E4;                      // 0xa256e4 (Session + 0x11c, meaning unknown)
-extern bool TauntFlags[10];                     // 0xa27446 (Session + 0x1e7e): per house, then LAN/Internet
-extern wchar_t Session_A2793E[];                // 0xa2793e (Session + 0x2376, meaning unknown)
+class SessionClass { public: int Type; /* +0x000, 0 = single player, 3/4 = network games */ char Unknown4[0x11C - 0x4]; int PrefColor; /* +0x11c, was Session_A256E4 */ char Unknown120[0x62C - 0x120]; bool IsDebugAllowed; /* +0x62c (name provisional) */ bool IsDebugInfo; /* +0x62d, multiplayer debug display (name provisional) */
+    char Unknown62E[0x9D8 - 0x62E]; MessageListClass Messages; /* +0x9d8, was SessionMessages */ char Unknown9D9[0x1E7E - 0x9D9]; bool PlayerChatEnabled[8]; bool LANTaunts; bool WOLTaunts; /* +0x1e7e..0x1e87, was TauntFlags[10] */
+    char Unknown1E88[0x2376 - 0x1E88]; wchar_t GameName[20]; /* +0x2376, was Session_A2793E */ char Unknown239E[0x27E0 - 0x239E]; DynamicVectorClass<NodeNameType *> Players; /* +0x27e0 */
+};  extern SessionClass Session;                // 0xa255c8 (see Event.CPP and UICmnds.cpp)
 unsigned long Compute_Name_CRC(wchar_t * name);  // 0x5b6c30 (NetDlg.CPP)
 char * Wide_To_Narrow(wchar_t const * text);    // 0x6eedc0 (name provisional)
 int Play_Taunt(char taunt);                     // 0x70ab70 (m85 vox.cpp)
@@ -1475,9 +1475,9 @@ public:
     {
         ExtraSyncInfo = !ExtraSyncInfo;
         if (ExtraSyncInfo) {
-            SessionMessages.Add_Message(NULL, 0, Narrow_To_Wide("Extra sync info ON"), 3, TextPrintType(0x4046), 150, false);
+            Session.Messages.Add_Message(NULL, 0, Narrow_To_Wide("Extra sync info ON"), 3, TextPrintType(0x4046), 150, false);
         } else {
-            SessionMessages.Add_Message(NULL, 0, Narrow_To_Wide("Extra sync info OFF"), 3, TextPrintType(0x4046), 150, false);
+            Session.Messages.Add_Message(NULL, 0, Narrow_To_Wide("Extra sync info OFF"), 3, TextPrintType(0x4046), 150, false);
         }
     }
 };
@@ -1614,20 +1614,20 @@ void TauntCommandClass::Execute(int) const
     if (Session.Type == 3 || Session.Type == 4) {
         int time = timeGetTime();
         if (LastTauntTime == -1 || time - LastTauntTime > 5000) {
-            if ((TauntFlags[8] && Session.Type == 3) || (TauntFlags[9] && Session.Type == 4)) {
+            if ((Session.LANTaunts && Session.Type == 3) || (Session.WOLTaunts && Session.Type == 4)) {
                 LastTauntTime = time;
                 TauntPacketType packet;
                 packet.Command = 0x1d;
-                strcpy(packet.Name, Wide_To_Narrow(Players[0]->Name));
-                packet.Field_31 = Session_A256E4;
-                packet.Field_35 = Compute_Name_CRC(Session_A2793E);
-                unsigned char house = Players[0]->Field_49 << 4;
+                strcpy(packet.Name, Wide_To_Narrow(Session.Players[0]->Name));
+                packet.Field_31 = Session.PrefColor;
+                packet.Field_35 = Compute_Name_CRC(Session.GameName);
+                unsigned char house = Session.Players[0]->Field_49 << 4;
                 packet.Taunt.Value = house ^ ((house ^ Number) & 0x0f);
                 Play_Taunt(packet.Taunt.Value);
                 int count = Houses.Count();
                 for (int i = 0; i < count; i++) {
                     HouseClass * house = Houses[i];
-                    if (house && house->Class->Field_1A5 && TauntFlags[i]) {
+                    if (house && house->Class->Field_1A5 && Session.PlayerChatEnabled[i]) {
                         int connections = Ipx.Num_Connections();
                         for (int j = 0; j < connections; j++) {
                             int id = Ipx.Connection_ID(j);

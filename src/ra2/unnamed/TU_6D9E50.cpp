@@ -52,11 +52,11 @@ class MouseClass : public MapClass {
 };
 extern MouseClass Map;                          // 0x81a820
 
-// Theater table (0x785bac is the address of the first entry's file suffix, stride 0x68).
-struct TheaterSuffixStruct {
-    char Suffix[0x68];
+// Theater table (0x785b68, stride 0x68): the game TheaterDataType (m85 theater.h); its file suffix is the member at +0x44
+struct TheaterDataType {
+    char Unknown_00[0x44]; char Suffix[4]; char Unknown_48[0x20];   // level-2 1.001 (link9): was TheaterSuffixes at 0x785bac = &Theaters[0].Suffix
 };
-extern TheaterSuffixStruct TheaterSuffixes[];   // 0x785bac (names provisional)
+extern TheaterDataType const Theaters[];       // 0x785b68
 // level-2 1.001: LastTheater (0x7c397c, TheaterType) is declared with enum TheaterType below
 extern bool Debug_Map;                 // 0xa28953 (name provisional)
 
@@ -263,7 +263,7 @@ void TerrainTypeClass::Init(TheaterType theater)
         TerrainTypeClass * terrain = TerrainTypes[index];
         if (terrain->IsTheater) {
             char fullname[512];
-            _makepath(fullname, NULL, NULL, terrain->ID, TheaterSuffixes[theater].Suffix);
+            _makepath(fullname, NULL, NULL, terrain->ID, Theaters[theater].Suffix);
             if (terrain->IsImageAllocated && terrain->Image != NULL) {
                 delete terrain->Image;
             }

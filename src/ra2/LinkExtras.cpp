@@ -64,3 +64,26 @@ int ManglerPorts[64]; // level-2 1.001: no retail address; referenced only by un
 int ManglerIndex; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
 bool GameControlsShown; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
 HouseClass * ObserverHouse; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
+
+// level-2 1.001 (link9): the GenericNode / GenericList destructors (game list templates, m85 listnode.h bodies). The src/ra2 stubs of
+// MPCoop, coopcamp, WDTSel, Multiplayer, Options, Restate, SendFile and WOLPersonaInformation declare them out of line; their unclaimed
+// ??_G copies call them. GAME.EXE has them only inlined into ??_G, so these are link-closure bodies with no retail address.
+class GenericNode {
+public:
+    virtual ~GenericNode();
+    void Unlink() { if (Is_Valid()) { PrevNode->NextNode = NextNode; NextNode->PrevNode = PrevNode; PrevNode = 0; NextNode = 0; } }
+    GenericNode * Next() const { return NextNode; }
+    bool Is_Valid() const { return this != 0 && NextNode != 0 && PrevNode != 0; }
+protected:
+    GenericNode * NextNode;
+    GenericNode * PrevNode;
+};
+GenericNode::~GenericNode() { Unlink(); }
+class GenericList {
+public:
+    virtual ~GenericList();
+protected:
+    GenericNode FirstNode;
+    GenericNode LastNode;
+};
+GenericList::~GenericList() { while (FirstNode.Next()->Is_Valid()) { FirstNode.Next()->Unlink(); } }

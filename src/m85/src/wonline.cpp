@@ -3250,20 +3250,20 @@ void Update_Channel_Player_Limit(void) // RA2: 0x00749F20, not in TibSun: tells 
 extern wchar_t g_PingTooltip[]; // RA2: 0x00B28DE4, the text Player_Ping_Tooltip returns
 int __fastcall Find_Slot(wchar_t const * name); // RA2: 0x005C8C30; level-2 1.001: 0x1c2a60, defined and claimed in src/m85/src/netshare.cpp (was the 1.006 name Find_Slot_By_Name, wonline2)
 
-wchar_t * __fastcall Player_Ping_Tooltip(wchar_t const * name) // RA2: 0x0074A4E0, not in TibSun: the tooltip of the ping icon of the player of this slot name: "unknown" when no ping is known, else good (below 300), fair (below 500) or poor with the number
-{
-	int ping = g_PlayerPings[Find_Slot(name)]; // RA2: as above
-	if (ping < 0) { // RA2: no ping known
-		swprintf(g_PingTooltip, StringTable::LoadString("TXT_LATENCY_ICON_TOOLTIP_NOPING", NULL, "C:\\RA2\\wonline.cpp", 14063), name, StringTable::LoadString("TXT_UNKNOWN", NULL, "C:\\RA2\\wonline.cpp", 14063), StringTable::LoadString("TXT_UNKNOWN_PING", NULL, "C:\\RA2\\wonline.cpp", 14063)); // RA2: as above
-	} else if (ping < 300) { // RA2: as above
-		swprintf(g_PingTooltip, StringTable::LoadString("TXT_LATENCY_ICON_TOOLTIP_PING", NULL, "C:\\RA2\\wonline.cpp", 14065), name, StringTable::LoadString("TXT_GOOD", NULL, "C:\\RA2\\wonline.cpp", 14065), ping); // RA2: as above
-	} else if (ping < 500) { // RA2: as above
-		swprintf(g_PingTooltip, StringTable::LoadString("TXT_LATENCY_ICON_TOOLTIP_PING", NULL, "C:\\RA2\\wonline.cpp", 14067), name, StringTable::LoadString("TXT_FAIR", NULL, "C:\\RA2\\wonline.cpp", 14067), ping); // RA2: as above
-	} else {
-		swprintf(g_PingTooltip, StringTable::LoadString("TXT_LATENCY_ICON_TOOLTIP_PING", NULL, "C:\\RA2\\wonline.cpp", 14069), name, StringTable::LoadString("TXT_POOR", NULL, "C:\\RA2\\wonline.cpp", 14069), ping); // RA2: as above
-	}
-	return(g_PingTooltip); // RA2: as above
-}
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Player_Ping_Tooltip)
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 int __fastcall Slot_From_Control_Id(int id) // RA2: 0x0074A5D0, not in TibSun: the player slot (0 to 7) of the control ids 0x754 to 0x75B of the game lobby, -1 for any other; no caller (expanded where it is used)
 {
@@ -5106,7 +5106,7 @@ LRESULT CALLBACK Wonline_Autologin_Dialog_Proc(HWND window, UINT message, WPARAM
 	return(0);
 }
 
-extern int Online_Session_Return; // RA2: 1.001 0x00A255D8, the state the online menu (4) returns to (as in wolstart.cpp)
+extern int Online_Session_Return; // level-2 1.001: COUNT ANCHOR (end phase, link9): unused since its uses became Session.unknown_10 (1.001 0x00A255D8 = Session + 0x10, GUIDE W46); removing the declaration renumbers claims 0x34cb20 / 0x34e810
 
 BOOL CALLBACK Wonline_Select_Limited_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 1.001 0x00741080, the game selection dialog (0x11C): each button sets the next state of the online session
 {
@@ -5141,7 +5141,7 @@ BOOL CALLBACK Wonline_Select_Limited_Dialog_Proc(HWND window, UINT message, WPAR
 			break;
 		case 0x6E2:
 			Online_Session_State = 4;
-			Online_Session_Return = 0;
+			Session.unknown_10 = 0;
 			control->Set_Window((unsigned int)window, (HWND)0x6E2);
 			break;
 		case 0x6E3:
@@ -5199,7 +5199,7 @@ BOOL CALLBACK Wonline_Select_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 			break;
 		case 0x6E2:
 			Online_Session_State = 4;
-			Online_Session_Return = 0;
+			Session.unknown_10 = 0;
 			control->Set_Window((unsigned int)window, (HWND)0x6E2);
 			break;
 		case 0x6E3:
@@ -6703,7 +6703,7 @@ BOOL CALLBACK Wonline_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 		switch (LOWORD(wparam)) {
 		case 0x687:
 			Online_Session_State = 4;
-			Online_Session_Return = 5;
+			Session.unknown_10 = 5;
 			control->Set_Window((unsigned int)window, (HWND)0x687);
 			return(FALSE);
 		case 0x688:
@@ -8821,7 +8821,7 @@ done:
 void Request_Match_Pings(void); // RA2: 1.001 0x00748EB0, defined below
 int Get_Performance_Profile(void); // RA2: 1.001 0x00519DF0, the rating of this machine (init.cpp)
 rc_ptr<WorldDominationTour::Campaign> & Current_Campaign(void); // RA2: 1.001 0x00755810, the campaign of the tour (WorldDom.cpp)
-extern int WDTScenarioID; // RA2: 1.001 0x00A255D0, the territory of the tour that is played
+extern int WDTScenarioID; // level-2 1.001: COUNT ANCHOR (end phase, link9): unused since its use became Session.TournamentTerritory (1.001 0x00A255D0 = Session + 0x08, GUIDE W46); removing the declaration renumbers claim 0x34e810
 
 bool Send_Match_Request(void) // RA2: 1.001 0x00748910, asks the matching server (the channel host) for a quick match: "Match " or "MatchWDT " with the country, color, locale, rating and screen width; then the pings of the channel users are asked for
 {
@@ -8899,7 +8899,7 @@ bool Send_Match_Request(void) // RA2: 1.001 0x00748910, asks the matching server
 			}
 		}
 		wdt += ", WDT=";
-		wdt += Wstring_FromInt(WDTScenarioID);
+		wdt += Wstring_FromInt(Session.TournamentTerritory);
 	}
 
 	Lobby_Chat_Printf(ColorPriv, StringTable::LoadString("WOL:RequestingMatch", NULL, "C:\\RA2\\wonline.cpp", 19398));
@@ -10456,7 +10456,7 @@ BOOL CALLBACK Wonline_Chat_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM w
 
 		case 0x689:
 			Online_Session_State = 4;
-			Online_Session_Return = 3;
+			Session.unknown_10 = 3;
 			OwnerDraw::Set_Dialog_Waiting(window);
 			SetEvent(g_WaitEventHandles[EV_EXIT]);
 			return(0);
@@ -11406,7 +11406,7 @@ int __fastcall Run_Online_Menu(bool first_time) // level-2 1.001: 0x007474E0, th
 	g_PlayingNetGame = false;
 	WolOptionsLocked = 0;
 	if (!Get_Channel_List(0, false)) {
-		Online_Session_Return = 0;
+		Session.unknown_10 = 0;
 		return 0;
 	}
 	// level-2 1.001: STEERING expand the leave operation here to retain the original inline depth.
@@ -11438,14 +11438,14 @@ int __fastcall Run_Online_Menu(bool first_time) // level-2 1.001: 0x007474E0, th
 			if (event == EV_ABORT) {
 				Close_Wait_Window(0xFFFFFFFF);
 				OwnerDraw::End_Dialog(dialog);
-				Online_Session_Return = 0;
+				Session.unknown_10 = 0;
 				ODMessageBox(StringTable::LoadString("TXT_YOURE_DISCON", NULL, "C:\\RA2\\wonline.cpp", 0x498D), 0, Wait_Callback_Thunk, false);
 				return 0;
 			}
 			if (event == EV_ERROR) {
 				Close_Wait_Window(0xFFFFFFFF);
 				OwnerDraw::End_Dialog(dialog);
-				Online_Session_Return = 0;
+				Session.unknown_10 = 0;
 				ODMessageBox(StringTable::LoadString("TXT_YOURE_DISCON", NULL, "C:\\RA2\\wonline.cpp", 0x4995), 0, Wait_Callback_Thunk, false);
 				return 0;
 			}
@@ -11511,7 +11511,7 @@ int __fastcall Run_Online_Menu(bool first_time) // level-2 1.001: 0x007474E0, th
 			switch (status) {
 			case 4: {
 				memset(&game, 0, sizeof(game));
-				Online_Session_Return = 3;
+				Session.unknown_10 = 3;
 				for (int i = 0; i < g_UserChannels.length(); ++i) {
 					g_UserChannels.get(game, i);
 					if (!stricmp((char *)game.name, (char *)buddy.name)) {

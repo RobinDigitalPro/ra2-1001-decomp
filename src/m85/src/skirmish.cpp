@@ -176,279 +176,279 @@ bool __fastcall Skirmish_Has_Computer_After(int player) // RA2: 0x00682930; the 
 /// <summary>
 /// The commands of the skirmish dialog.
 /// </summary>
-void __fastcall Skirmish_On_WM_COMMAND(HWND dialog, int id, HWND control, int code) // RA2: 0x006829F0; TibSun's Skirmish_On_WM_COMMAND (the same arguments: the id of the control and the notification code)
-{
-	int * result = (int *)GetWindowLong(dialog, DWL_USER); // RA2: the dialog keeps the address of its result at offset 8 (Skirmish_Mode_Dialog stores it with SetWindowLong), not DWL_USER (4)
-	switch (id) { // RA2: as above
-	case 0x50B: // RA2: the player type combo boxes of the seven computer players (Skirmish_Player_Combo_ID)
-	case 0x50E: // RA2: as above
-	case 0x516: // RA2: as above
-	case 0x51A: // RA2: as above
-	case 0x51B: // RA2: as above
-	case 0x51C: // RA2: as above
-	case 0x51D: // RA2: as above
-		{
-			int row = Skirmish_Player_Index(id) + 1; // RA2: a type was picked: the side and color boxes of the row are cleared and disabled unless a computer player is chosen
-			int row_color = Player_Color_Combo_ID(row); // RA2: as above
-			int row_side = Player_Side_Combo_ID(row); // RA2: as above
-			bool enable = Skirmish_Is_Computer(dialog, id); // RA2: as above
-			if (!enable) { // RA2: as above
-				Select_Color_Combo(dialog, row_color, -2); // RA2: as above
-				Select_Side_Combo(dialog, row_side, -2); // RA2: as above
-			}
-			HWND color_box = GetDlgItem(dialog, row_color); // RA2: as above
-			HWND side_box = GetDlgItem(dialog, row_side); // RA2: as above
-			EnableWindow(color_box, enable); // RA2: as above
-			EnableWindow(side_box, enable); // RA2: as above
-		}
-		return;
-	case 0x5AA: { // RA2: the button that opens the map list (Scenario_Dialog)
-		int old_mode = Session.Options.MPModeIndex; // RA2: the game mode and map are kept to be put back when the list is cancelled
-		int old_scenario = Session.Options.ScenarioIndex; // RA2: as above
-		char old_file[0x200]; // RA2: the file name and the description are copied too, and not read again
-		strcpy(old_file, Session.ScenarioFileName); // RA2: as above
-		wchar_t old_name[0x100]; // RA2: as above
-		wcscpy(old_name, Session.Options.ScenarioDescription); // RA2: as above
-		OwnerDraw::WS_Save_Dialog_Values(dialog); // RA2: saves the values of the dialog before it is hidden (0x005E5FC0)
-		ShowWindow(dialog, SW_HIDE); // RA2: as above
-		if (Scenario_Dialog(MainWindow) == IDCANCEL) {
-			Session.Options.MPModeIndex = old_mode; // RA2: as above
-			Session.Options.ScenarioIndex = old_scenario; // RA2: as above
-			Set_Scenario_Info_From_Index(old_scenario); // RA2: as above
-			Update_Network_Dialog_Preview(dialog); // RA2: as above
-			ShowWindow(dialog, SW_SHOW); // RA2: as above
-			if (Session.Scenarios[Session.Options.ScenarioIndex]->Is_Random_Map()) { // RA2: as above
-				if (MultiplayerMapPreview != NULL) {
-					delete MultiplayerMapPreview;
-				}
-				MultiplayerMapPreview = new MapPreviewClass;
-				MultiplayerMapPreview->Read_PCX_Preview("RandMap.img");
-				if (MultiplayerMapPreview->Get_Preview_Surface() == NULL) {
-					Update_Network_Dialog_Preview(dialog); // RA2: as above
-				}
-				InvalidateRect(dialog, NULL, FALSE); // RA2: as above
-			} else {
-				Update_Network_Dialog_Preview(dialog); // RA2: as above
-			}
-			InvalidateRect(dialog, NULL, FALSE); // RA2: as above
-			return;
-		}
-		int scenario = Session.Options.ScenarioIndex; // RA2: as above
-		int old_players; // RA2: the number of rows the old map showed: 8 for the random map (-1)
-		if (old_scenario == -1) { // RA2: as above
-			old_players = 8; // RA2: as above
-		} else {
-			old_players = RandomMapWaypointCount(old_scenario); // RA2: as above
-		}
-		int players = RandomMapWaypointCount(scenario); // RA2: the rows a map shows depend on its starting positions
-		int extra = players - old_players; // RA2: as above
-		if (old_scenario == scenario) { // RA2: the same map again (the list was left with a different game mode): all rows are redone
-			Skirmish_Hide_Players(dialog, 1); // RA2: as above
-			Skirmish_Show_Players(dialog, 1, players - 1); // RA2: as above
-		}
-		if (extra > 0) { // RA2: as above
-			Skirmish_Show_Players(dialog, old_players, extra); // RA2: as above
-		} else if (extra < 0) { // RA2: as above
-			Skirmish_Hide_Players(dialog, players); // RA2: as above
-		}
-		ShowWindow(dialog, SW_SHOW); // RA2: as above
-		if (Set_Scenario_Info_From_Index(Session.Options.ScenarioIndex)) { // RA2: as above
-			Set_Item_Text(dialog, MultiplayerGameMode::Get(Session.Options.MPModeIndex)); // RA2: as above
-			Set_Skirmish_Dialog_Text(dialog); // RA2: as above
-			if (Session.Scenarios[Session.Options.ScenarioIndex]->Is_Random_Map()) { // RA2: as above
-				if (MultiplayerMapPreview != NULL) {
-					delete MultiplayerMapPreview;
-					MultiplayerMapPreview = new MapPreviewClass;
-					MultiplayerMapPreview->Read_PCX_Preview("RandMap.img");
-				}
-				if (MultiplayerMapPreview->Get_Preview_Surface() == NULL) {
-					Update_Network_Dialog_Preview(dialog); // RA2: as above
-				}
-				InvalidateRect(dialog, NULL, FALSE); // RA2: as above
-			} else {
-				Update_Network_Dialog_Preview(dialog); // RA2: as above
-			}
-		} else {
-			Session.Options.ScenarioIndex = old_scenario; // RA2: as above
-			Session.Options.MPModeIndex = old_mode; // RA2: as above
-		}
-		return;
-	}
-	case 0x5C0: // RA2: 0x5C0 ends the dialog as Back (Skirmish_Mode_Dialog darkens the screen for it) and 0x617 as Start (it returns true for it); both store the settings, only Start checks them
-	case 0x617: { // RA2: as above
-		if (code != 0) { // RA2: as above
-			break;
-		}
-		if (id == 0x617) { // RA2: as above
-			EnableWindow(GetDlgItem(dialog, 0x617), FALSE); // RA2: as above
-		}
-		int players = RandomMapWaypointCount(Session.Options.ScenarioIndex); // RA2: as above
-		int computers = 0; // RA2: as above
-		int index; // RA2: as above
-		for (index = 0; index < 7; index++) { // RA2: as above
-			if (Skirmish_Is_Computer(dialog, Skirmish_Player_Combo_ID(index))) { // RA2: as above
-				computers++; // RA2: as above
-			}
-		}
-		int total = computers + 1; // RA2: the human player counts too
-		Session.Options.AIPlayers = computers; // RA2: the number of computer players the rows ask for
-		if (id == 0x617) { // RA2: as above
-			wchar_t text[0x100]; // RA2: as above
-			if (players < total) { // RA2: as above
-				swprintf(text, StringTable::LoadString("TXT_SCENARIO_TOO_SMALL", NULL, "C:\\RA2\\Skirmish.cpp", 0x334), players); // RA2: the map has fewer starting positions than players
-				WWMessageBox(L" ").Process(text, StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\Skirmish.cpp", 0x335), NULL, NULL, false); // RA2: as above
-				EnableWindow(GetDlgItem(dialog, 0x617), TRUE); // RA2: as above
-				return;
-			}
-			if (total <= 1) { // RA2: as above
-				swprintf(text, StringTable::LoadString("TXT_NEED_AT_LEAST_TWO_PLAYERS", NULL, "C:\\RA2\\Skirmish.cpp", 0x33C), players); // RA2: as above
-				WWMessageBox(L" ").Process(text, StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\Skirmish.cpp", 0x33D), NULL, NULL, false); // RA2: as above
-				EnableWindow(GetDlgItem(dialog, 0x617), TRUE); // RA2: as above
-				return;
-			}
-		}
-		MultiplayerGameMode * mode = Session.MPGameMode; // RA2: as above
-		WideWstring message; // RA2: the game mode may refuse the setup with a message (CheckStartConditions, slot 5 of its vtable)
-		if (!mode->CheckStartConditions(&message)) { // RA2: as above
-			if (id == 0x617) { // RA2: as above
-				WWMessageBox(L" ").Process(message.get(), StringTable::LoadString("TXT_OK", NULL, "C:\\RA2\\Skirmish.cpp", 0x34B), NULL, NULL, false); // RA2: as above
-				EnableWindow(GetDlgItem(dialog, 0x617), TRUE); // RA2: as above
-				return;
-			}
-			Default_Game_Mode(); // RA2: as above
-		}
-		Session.Skirmish.MPGameMode = Session.Options.MPModeIndex; // RA2: as above
-		Session.Skirmish.ScenIndex = Session.Options.ScenarioIndex; // RA2: as above
-		if (Session.Options.ScenarioIndex >= Session.Scenarios.Count()) { // RA2: as above
-			Session.Skirmish.ScenIndex = 0; // RA2: as above
-		}
-		wchar_t name[20]; // RA2: the name edit box takes 19 characters (Skirmish_On_WM_INITDIALOG limits it so)
-		HWND edit = GetDlgItem(dialog, 0x6A0); // RA2: as above
-		SendMessage(edit, 0x4B3, 20, (LPARAM)name); // RA2: as above
-		OwnerDraw::WideToCharString(Session.Handle, name, -1); // RA2: as above
-		int local_side = Side_Combo_Data(dialog, 0x6A1, -1); // RA2: as above
-		Session.Set_Side(local_side, true); // RA2: the side of the local player (random is allowed: Assign_Random_Choices resolves it below)
-		for (index = 0; index < 7; index++) { // RA2: as above
-			int player = index + 1; // RA2: as above
-			int combo = Skirmish_Player_Combo_ID(index); // RA2: as above
-			int side_id = Player_Side_Combo_ID(player); // RA2: as above
-			int color_id = Player_Color_Combo_ID(player); // RA2: as above
-			if (Skirmish_Is_Computer(dialog, combo)) { // RA2: as above
-				int difficulty = SendDlgItemMessage(dialog, combo, CB_GETCURSEL, 0, 0); // RA2: as above
-				Session.Options.AISlots.Difficulties[player] = SendDlgItemMessage(dialog, combo, CB_GETITEMDATA, difficulty, 0); // RA2: the item data of a type box is the computer player's difficulty: 0 hard, 1 normal, 2 easy
-				Session.Options.AISlots.Countries[player] = Side_Combo_Data(dialog, side_id, -1); // RA2: as above
-				Session.Options.AISlots.Colors[player] = Color_Combo_Data(dialog, color_id, -1); // RA2: as above
-			}
-		}
-		for (int player = 1; player < 8; player++) { // RA2: as above
-			int combo = Skirmish_Player_Combo_ID(player - 1); // RA2: as above
-			int side_id = Player_Side_Combo_ID(player); // RA2: as above
-			int color_id = Player_Color_Combo_ID(player); // RA2: as above
-			int selected = SendDlgItemMessage(dialog, combo, CB_GETCURSEL, 0, 0); // RA2: as above
-			int type = SendDlgItemMessage(dialog, combo, CB_GETITEMDATA, selected, 0); // RA2: as above
-			int side = Side_Combo_Data(dialog, side_id, -1); // RA2: as above
-			int color = Color_Combo_Data(dialog, color_id, -1); // RA2: as above
-			int value; // RA2: as above
-			if (type == -1) { // RA2: as above
-				value = 1; // RA2: as above
-			} else if (type == 0) { // RA2: as above
-				value = 4; // RA2: as above
-			} else if (type == 1) { // RA2: as above
-				value = 5; // RA2: as above
-			} else {
-				value = type == 2 ? 6 : 0; // RA2: as above
-			}
-			Session.Skirmish.SlotData[player][0] = value; // RA2: the saved slot: the type (1 none, 4 hard, 5 normal, 6 easy computer), the side and the color
-			Session.Skirmish.SlotData[player][1] = side; // RA2: as above
-			Session.Skirmish.SlotData[player][2] = color; // RA2: as above
-		}
-		int local_color = Color_Combo_Data(dialog, 0x6A2, -1); // RA2: as above
-		Session.Set_Color(local_color, true); // RA2: as above
-		NodeNameType * node = new NodeNameType; // RA2: as above
-		if (node != NULL) { // RA2: as above
-			wcscpy(node->Name, Narrow_To_Wide(Session.Handle)); // RA2: as above
-			node->Slot.Country = Session.House; // RA2: the local player's entry in the player list (TibSun keeps house and color in Player instead)
-			node->Slot.ColorIdx = Session.PrefColor; // RA2: as above
-			node->Slot.Time = -1; // RA2: as above
-			Session.Players.Add(node); // RA2: as above
-		}
-		Session.Assign_Random_Choices(); // RA2: turns the random sides and colors into real ones (0x00672BB0)
-		HWND item = GetDlgItem(dialog, 0x529); // RA2: as above
-		if (item != NULL) { // RA2: as above
-			Session.Options.GameSpeed = 6 - SendMessage(item, TBM_GETPOS, 0, 0); // RA2: the speed slider counts the other way round
-			Options.GameSpeed = Session.Options.GameSpeed;
-		}
-		item = GetDlgItem(dialog, 0x511); // RA2: as above
-		if (item != NULL) { // RA2: as above
-			Session.Options.Credits = SendMessage(item, TBM_GETPOS, 0, 0); // RA2: as above
-		}
-		item = GetDlgItem(dialog, 0x50C); // RA2: as above
-		if (item != NULL) { // RA2: as above
-			Session.Options.UnitCount = SendMessage(item, TBM_GETPOS, 0, 0); // RA2: as above
-		}
-		Session.Skirmish.GameSpeed = Session.Options.GameSpeed; // RA2: as above
-		Session.Skirmish.Credits = Session.Options.Credits; // RA2: as above
-		Session.Skirmish.UnitCount = Session.Options.UnitCount; // RA2: as above
-		item = GetDlgItem(dialog, 0x54E); // RA2: as above
-		if (item != NULL) { // RA2: as above
-			Session.Options.ShortGame = SendMessage(item, BM_GETCHECK, 0, 0) == 1; // RA2: as above
-		}
-		item = GetDlgItem(dialog, 0x69A); // RA2: as above
-		if (item != NULL) { // RA2: as above
-			Session.Options.SWAllowed = SendMessage(item, BM_GETCHECK, 0, 0) == 1; // RA2: as above
-		}
-		item = GetDlgItem(dialog, 0x69D); // RA2: as above
-		if (item != NULL) { // RA2: as above
-			Session.Options.BuildOffAlly = SendMessage(item, BM_GETCHECK, 0, 0) == 1; // RA2: as above
-		}
-		item = GetDlgItem(dialog, 0x693); // RA2: as above
-		if (item != NULL) { // RA2: as above
-			Session.Options.MCVRedeploy = SendMessage(item, BM_GETCHECK, 0, 0) == 1; // RA2: as above
-		}
-		item = GetDlgItem(dialog, 0x696); // RA2: as above
-		if (item != NULL) { // RA2: as above
-			Session.Options.Goodies = SendMessage(item, BM_GETCHECK, 0, 0) == 1; // RA2: as above
-		}
-		Session.Skirmish.ShortGame = Session.Options.ShortGame; // RA2: as above
-		Session.Skirmish.SuperWeaponsAllowed = Session.Options.SWAllowed; // RA2: as above
-		Session.Skirmish.BuildOffAlly = Session.Options.BuildOffAlly; // RA2: as above
-		Session.Skirmish.MCVRepacks = Session.Options.MCVRedeploy; // RA2: as above
-		Session.Skirmish.CratesAppear = Session.Options.Goodies; // RA2: as above
-		Session.Options.FogOfWar = false; // RA2: the options a skirmish does not offer
-		Session.Options.BridgeDestruction = true; // RA2: as above
-		Session.Options.HarvTruce = false;
-		Session.Options.CrapEngineers = false; // RA2: as above
-		if (MultiplayerMapPreview != NULL) {
-			delete MultiplayerMapPreview;
-			MultiplayerMapPreview = NULL;
-		}
-		*result = id;
-		return;
-	}
-	case 0x510: // RA2: the side combo boxes (of the local player and of the computer players): the flag of the side is shown
-	case 0x513: // RA2: as above
-	case 0x514: // RA2: as above
-	case 0x51E: // RA2: as above
-	case 0x51F: // RA2: as above
-	case 0x520: // RA2: as above
-	case 0x521: // RA2: as above
-	case 0x6A1: // RA2: as above
-		Show_Player_Flag(dialog, Side_Combo_Player(id)); // RA2: as above
-		break;
-	case 0x522: // RA2: the color combo boxes: a change is passed on when it was a selection (code 1, CBN_SELCHANGE)
-	case 0x523: // RA2: as above
-	case 0x524: // RA2: as above
-	case 0x525: // RA2: as above
-	case 0x526: // RA2: as above
-	case 0x527: // RA2: as above
-	case 0x528: // RA2: as above
-	case 0x6A2: // RA2: as above
-		if (code == 1) { // RA2: as above
-			Color_Combo_Changed(dialog, id); // RA2: as above
-		}
-		break;
-	}
-}
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Skirmish_On_WM_COMMAND)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Whether the player type combo box selects a computer player.
@@ -583,220 +583,220 @@ void __fastcall Skirmish_Hide_Players(HWND dialog, int first) // RA2: as above
 /// <summary>
 /// The dialog procedure of the skirmish dialog.
 /// </summary>
-int __stdcall Skirmish_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00683D10
-{
-	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: the owner draw handler (0x005FFB00) has the first say
-	if (result != 0) { // RA2: as above
-		return(result); // RA2: as above
-	}
-	switch (message) {
-	case WM_PAINT:
-		if (MultiplayerMapPreview != NULL && !OwnerDraw::Is_Control_Disabled(GetDlgItem(window, 0x468))) { // RA2: the preview is drawn only while its control is enabled
-			MultiplayerMapPreview->Blit_Preview(window);
-		}
-		ValidateRect(window, NULL);
-		return(0); // RA2: as above
-	case WM_COMMAND:
-		Skirmish_On_WM_COMMAND(window, wparam & 0xFFFF, (HWND)lparam, wparam >> 16); // RA2: as above
-		return(1); // RA2: as above
-	case 0x497: // RA2: RA2's owner draw dialogs send 0x497 to set themselves up (the counterpart of WM_INITDIALOG)
-		return(Skirmish_On_WM_INITDIALOG(window, wparam, lparam));
-	case 0x4E9: { // RA2: the tool tip text of a combo box item: a player type, a side or a color
-		ToolTipTextRequest * request = (ToolTipTextRequest *)lparam; // RA2: as above
-		request->Text = NULL; // RA2: as above
-		if (request->Window == NULL || request->Item == -1) { // RA2: as above
-			return(1); // RA2: as above
-		}
-		int id = GetDlgCtrlID(request->Window); // RA2: as above
-		if (Skirmish_Player_Index(id) == -1) { // RA2: as above
-			if (Side_Combo_Player(id) == -1) { // RA2: as above
-				if (Color_Combo_Player(id) == -1) { // RA2: as above
-					return(1); // RA2: as above
-				}
-				request->Text = Color_Name(Color_Combo_Data(window, id, request->Item)); // RA2: as above
-				return(1); // RA2: as above
-			}
-			int side = Side_Combo_Data(window, id, request->Item); // RA2: as above
-			if (side == -1) { // RA2: as above
-				return(1); // RA2: as above
-			}
-			request->Text = Side_Name(side); // RA2: as above
-			return(1); // RA2: as above
-		}
-		int item = request->Item; // RA2: as above
-		if (item == -1) { // RA2: as above
-			item = SendDlgItemMessage(window, id, CB_GETCURSEL, 0, 0); // RA2: as above
-		}
-		request->Text = Skirmish_Player_Type_Name(SendDlgItemMessage(window, id, CB_GETITEMDATA, item, 0)); // RA2: as above
-		return(1); // RA2: as above
-	}
-	}
-	return(0); // RA2: as above
-}
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Skirmish_Dialog_Proc)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Fills the skirmish dialog from the saved settings.
 /// </summary>
-int __fastcall Skirmish_On_WM_INITDIALOG(HWND dialog, WPARAM wparam, LPARAM lparam) // RA2: 0x00683FC0; TibSun's Skirmish_On_WM_INITDIALOG
-{
-	Session.Options.Reset_AI(); // RA2: no computer players and no countries or colors chosen yet (0x00672810)
-	HWND item = GetDlgItem(dialog, 0x6A0); // RA2: as above
-	if (item != NULL) { // RA2: as above
-		SendMessage(item, 0xC5, 19, 0); // RA2: EM_SETLIMITTEXT: the name has 19 characters at most
-		SendMessage(item, 0x4B2, 0, (LPARAM)Narrow_To_Wide(Session.Handle)); // RA2: sets the text of the owner draw edit control (0x4B2) to the saved name
-		SendMessage(item, 0x4D1, 1, 0); // RA2: as above
-	}
-	for (int i = 0; i < 7; i++) { // RA2: as above
-		item = GetDlgItem(dialog, Skirmish_Player_Combo_ID(i)); // RA2: as above
-		SendMessage(item, CB_RESETCONTENT, 0, 0); // RA2: as above
-		int index = SendMessage(item, 0x4C2, 0, (LPARAM)StringTable::LoadString("GUI:None", NULL, "C:\\RA2\\Skirmish.cpp", 0x9C)); // RA2: adds an item to the owner draw combo box (0x4C2) and gives it the player type as its data: -1 none, 2 easy, 1 normal, 0 hard computer
-		SendMessage(item, CB_SETITEMDATA, index, -1); // RA2: as above
-		index = SendMessage(item, 0x4C2, 0, (LPARAM)StringTable::LoadString("GUI:AIEasy", NULL, "C:\\RA2\\Skirmish.cpp", 0x9F)); // RA2: as above
-		SendMessage(item, CB_SETITEMDATA, index, 2); // RA2: as above
-		index = SendMessage(item, 0x4C2, 0, (LPARAM)StringTable::LoadString("GUI:AINormal", NULL, "C:\\RA2\\Skirmish.cpp", 0xA2)); // RA2: as above
-		SendMessage(item, CB_SETITEMDATA, index, 1); // RA2: as above
-		index = SendMessage(item, 0x4C2, 0, (LPARAM)StringTable::LoadString("GUI:AIHard", NULL, "C:\\RA2\\Skirmish.cpp", 0xA5)); // RA2: as above
-		SendMessage(item, CB_SETITEMDATA, index, 0); // RA2: as above
-		SendMessage(item, CB_SETCURSEL, 0, 0); // RA2: as above
-	}
-	Fill_Side_Combos(dialog); // RA2: as above
-	Init_Color_Entries(); // RA2: as above
-	Fill_Color_Combos(dialog); // RA2: as above
-	Select_Player_Side(dialog, 0); // RA2: as above
-	Select_Player_Color(dialog, 0); // RA2: as above
-	for (int player = 1; player < 8; player++) { // RA2: as above
-		int combo = Skirmish_Player_Combo_ID(player - 1); // RA2: as above
-		int type = Session.Skirmish.SlotData[player][0]; // RA2: the saved type of the slot, turned into the item data the boxes use
-		int selected; // RA2: as above
-		if (type == 1) { // RA2: as above
-			selected = -1; // RA2: as above
-		} else if (type == 4) { // RA2: as above
-			selected = 0; // RA2: as above
-		} else if (type == 5) { // RA2: as above
-			selected = 1; // RA2: as above
-		} else if (type == 6) { // RA2: as above
-			selected = 2; // RA2: as above
-		} else {
-			selected = -1; // RA2: as above
-		}
-		int count = SendDlgItemMessage(dialog, combo, CB_GETCOUNT, 0, 0); // RA2: as above
-		for (int row = 0; row < count; row++) { // RA2: as above
-			if (SendDlgItemMessage(dialog, combo, CB_GETITEMDATA, row, 0) == selected) { // RA2: as above
-				SendDlgItemMessage(dialog, combo, CB_SETCURSEL, row, 0); // RA2: as above
-				break;
-			}
-		}
-		int side = Player_Side_Combo_ID(player); // RA2: as above
-		int color = Player_Color_Combo_ID(player); // RA2: as above
-		if (selected == -1) { // RA2: as above
-			Select_Side_Combo(dialog, side, -2); // RA2: as above
-			Select_Color_Combo(dialog, color, -2); // RA2: as above
-			HWND side_window = GetDlgItem(dialog, side); // RA2: as above
-			HWND color_window = GetDlgItem(dialog, color); // RA2: as above
-			EnableWindow(side_window, FALSE); // RA2: as above
-			EnableWindow(color_window, FALSE); // RA2: as above
-		} else {
-			Select_Side_Combo(dialog, side, Session.Skirmish.SlotData[player][1]); // RA2: as above
-			Select_Color_Combo(dialog, color, Session.Skirmish.SlotData[player][2]); // RA2: as above
-		}
-	}
-	if (Session.Skirmish.MPGameMode < 0 || Session.Skirmish.MPGameMode >= MultiplayerGameMode::Game_Mode_Count()) { // RA2: as above
-		Session.Skirmish.MPGameMode = Default_Game_Mode()->MPModeIndex; // RA2: a saved game mode that does not exist: the first one
-	}
-	Session.Options.MPModeIndex = Session.Skirmish.MPGameMode; // RA2: as above
-	MultiplayerGameMode * mode = Get_Current_Game_Mode(); // RA2: as above
-	Session.Skirmish.MPGameMode = mode->MPModeIndex; // RA2: as above
-	Session.Options.MPModeIndex = mode->MPModeIndex; // RA2: as above
-	if (Session.Skirmish.ScenIndex < 0 || Session.Skirmish.ScenIndex >= Session.Scenarios.Count()) { // RA2: as above
-		Session.Skirmish.ScenIndex = 0; // RA2: as above
-	}
-	Session.Options.ScenarioIndex = Set_Scenario_Info_From_Index(Session.Skirmish.ScenIndex) ? Session.Skirmish.ScenIndex : 0; // RA2: the saved map, or the first one when it cannot be used
-	MultiMission * map = Session.Scenarios[Session.Options.ScenarioIndex]; // RA2: as above
-	if (!mode->IsMapAllowed(map)) { // RA2: the saved map does not suit the game mode: its first valid map is taken
-		int selection = mode->FirstValidMapIndex(); // RA2: as above
-		if (selection == -1) { // RA2: as above
-			mode = Default_Game_Mode(); // RA2: as above
-			Session.Skirmish.MPGameMode = mode->MPModeIndex; // RA2: as above
-			Session.Options.MPModeIndex = mode->MPModeIndex; // RA2: as above
-			selection = mode->FirstValidMapIndex(); // RA2: as above
-		}
-		map = Session.Scenarios[selection]; // RA2: as above
-		Session.Skirmish.ScenIndex = selection; // RA2: as above
-		Session.Options.ScenarioIndex = selection; // RA2: as above
-	}
-	int scenario = Session.Options.ScenarioIndex; // RA2: as above
-	int players = RandomMapWaypointCount(scenario); // RA2: as above
-	if (scenario == -1) { // RA2: as above
-		Skirmish_Hide_Players(dialog, 1); // RA2: as above
-		Skirmish_Show_Players(dialog, 1, players - 1); // RA2: as above
-	}
-	int extra = players - 8; // RA2: as above
-	if (extra > 0) { // RA2: as above
-		Skirmish_Show_Players(dialog, 8, extra); // RA2: as above
-	} else if (extra < 0) { // RA2: as above
-		Skirmish_Hide_Players(dialog, players); // RA2: as above
-	}
-	Session.MPGameMode = mode; // RA2: as above
-	mode->vt_entry_20(); // RA2: tells the game mode that it is the chosen one (slot 8 of its vtable)
-	Set_Item_Text(dialog, mode); // RA2: as above
-	Set_Skirmish_Dialog_Text(dialog); // RA2: as above
-	Clear_Vector(&Session.Players);
-	Session.Options.GameSpeed = Session.Skirmish.GameSpeed; // RA2: as above
-	Session.Options.Credits = Session.Skirmish.Credits; // RA2: as above
-	Session.Options.UnitCount = Session.Skirmish.UnitCount; // RA2: as above
-	item = GetDlgItem(dialog, 0x529); // RA2: as above
-	if (item != NULL) { // RA2: as above
-		int speed = 6 - Session.Options.GameSpeed; // RA2: as above
-		SendMessage(item, TBM_SETRANGE, 1, 0x60000); // RA2: the speed slider runs from 0 to 6
-		SendMessage(item, TBM_SETPOS, 1, speed); // RA2: as above
-	}
-	item = GetDlgItem(dialog, 0x511); // RA2: as above
-	if (item != NULL) { // RA2: as above
-		SendMessage(item, TBM_SETRANGE, 1, ((unsigned int)(unsigned short)Rule->MPMaxMoney << 16) | (unsigned short)Rule->MinMoney); // RA2: as above
-		SendMessage(item, TBM_SETPOS, 1, Session.Options.Credits); // RA2: as above
-		SendMessage(item, 0x4AB, 0, Rule->MoneyIncrement); // RA2: sets the step of the owner draw credits slider (0x4AB)
-	}
-	item = GetDlgItem(dialog, 0x50C); // RA2: as above
-	if (item != NULL) { // RA2: as above
-		SendMessage(item, TBM_SETRANGE, 1, ((unsigned int)(unsigned short)Rule->MaxUnitCount << 16) | (unsigned short)Rule->MinUnitCount); // RA2: as above
-		SendMessage(item, TBM_SETPOS, 1, Session.Options.UnitCount); // RA2: as above
-	}
-	Session.Options.ShortGame = Session.Skirmish.ShortGame; // RA2: as above
-	Session.Options.SWAllowed = Session.Skirmish.SuperWeaponsAllowed; // RA2: as above
-	Session.Options.BuildOffAlly = Session.Skirmish.BuildOffAlly; // RA2: as above
-	Session.Options.MCVRedeploy = Session.Skirmish.MCVRepacks; // RA2: as above
-	Session.Options.Goodies = Session.Skirmish.CratesAppear; // RA2: as above
-	item = GetDlgItem(dialog, 0x54E); // RA2: as above
-	if (item != NULL) { // RA2: as above
-		SendMessage(item, BM_SETCHECK, Session.Options.ShortGame != false, 0); // RA2: as above
-	}
-	item = GetDlgItem(dialog, 0x69A); // RA2: as above
-	if (item != NULL) { // RA2: as above
-		SendMessage(item, BM_SETCHECK, Session.Options.SWAllowed != false, 0); // RA2: as above
-	}
-	item = GetDlgItem(dialog, 0x69D); // RA2: as above
-	if (item != NULL) { // RA2: as above
-		SendMessage(item, BM_SETCHECK, Session.Options.BuildOffAlly != false, 0); // RA2: as above
-	}
-	item = GetDlgItem(dialog, 0x693); // RA2: as above
-	if (item != NULL) { // RA2: as above
-		SendMessage(item, BM_SETCHECK, Session.Options.MCVRedeploy != false, 0); // RA2: as above
-	}
-	item = GetDlgItem(dialog, 0x696); // RA2: as above
-	if (item != NULL) { // RA2: as above
-		SendMessage(item, BM_SETCHECK, Session.Options.Goodies != false, 0); // RA2: as above
-	}
-	if (map->Is_Random_Map()) { // RA2: as above
-		if (MultiplayerMapPreview != NULL) {
-			delete MultiplayerMapPreview;
-		}
-		MultiplayerMapPreview = new MapPreviewClass;
-		MultiplayerMapPreview->Read_PCX_Preview("RandMap.img");
-		if (MultiplayerMapPreview->Get_Preview_Surface() == NULL) {
-			Update_Network_Dialog_Preview(dialog); // RA2: as above
-		}
-	} else {
-		Update_Network_Dialog_Preview(dialog); // RA2: as above
-	}
-	return(0); // RA2: as above
-}
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Skirmish_On_WM_INITDIALOG)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -142,19 +142,19 @@ SmudgeType SmudgeTypeClass::From_Name(char const * name)
  * HISTORY:                                                                                    *
  *   08/12/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-void SmudgeTypeClass::Init(TheaterType theater)
-{
-	if (Debug_Map || theater != LastTheater) {
-		for (int index = SMUDGE_FIRST; index < SmudgeTypes.Count(); index++) {
-			SmudgeTypeClass * smudge = SmudgeTypes[index];
-			char fullname[_MAX_FNAME+_MAX_EXT];	// Fully constructed smudge data set name.
-			if (smudge->IsTheater) {
-				_makepath(fullname, NULL, NULL, smudge->Name(), Theaters[theater].Suffix);
-				smudge->ImageData = (ShapeSet const *)MFCD::Retrieve(fullname);
-			}
-		}
-	}
-}
+// level-2 1.001: exec2: 1.006 twin of the claimed ra2 TU_67D300.cpp SmudgeTypeClass::Init 0x67d6e0 removed (TheaterType parameter there now)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

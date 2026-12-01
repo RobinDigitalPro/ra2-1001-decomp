@@ -606,4 +606,32 @@ Declaration choices recorded for the rework (decoration unification, no runtime 
   ra2 TU_67D300 SmudgeTypeClass::Init(TheaterType).
 - ra2 MPScore.cpp / CampScor.cpp struct MPScoreRecord -> MPlayerScoreType (RTTI name); MPCoop.cpp stubs CampaignScoreClass /
   CampaignEndScoreClass (RTTI names) and Get_Selected_Scenario_Row (m85 netshare.cpp claim 0x1c0830).
+# link9 additions for REMATCH.md (2026-12-01)
+
+## End-phase COUNT ANCHORs (kind 2, traced; AGENTS rule 22)
+- **src/m85/src/wonline.cpp** `extern int Online_Session_Return;`
+  - Its uses (wonline, wolstart) became `Session.unknown_10` (1.001 0x00A255D8 = Session + 0x10, m85 session.h; GUIDE W46).
+  - The declaration is now unused. Removing it breaks claim 0x34cb20 (CChatEventSink::OnChannelJoin, offsets 0xd4d..0xd5b).
+  - Kept, labelled `COUNT ANCHOR (end phase, link9)`.
+- **src/m85/src/wonline.cpp** `extern int WDTScenarioID;`
+  - Its use became `Session.TournamentTerritory` (1.001 0x00A255D0 = Session + 0x08).
+  - Removing the declaration breaks claim 0x34e810 (CChatEventSink::OnGameStart, offsets 0x82..0x88).
+  - Kept, labelled.
+- Trace: removing either declaration was tested alone. Each breaks exactly the claim named above, and keeping both gives 366/366.
+- Same family as link8's MuteSWLaunches / Session_Busy anchors.
+
+## Link-closure bodies without a retail address (not 1.001 code)
+- **src/ra2/LinkExtras.cpp**: `GenericNode::~GenericNode` and `GenericList::~GenericList`, with the m85 listnode.h bodies.
+  - GAME.EXE has them only inlined into `??_G`.
+  - The out-of-line copies exist only because eight src/ra2 stubs declare the destructors out of line, and their unclaimed `??_G`
+    copies call them.
+  - Rework: give the stubs the inline bodies (one shared header), then delete these two definitions.
+
+## Typed storage choices in stubs
+- **src/ra2/ModemHst.cpp** `MapSeedClass::MapDescription` is typed `char[0x100]`.
+  - m85 has `wchar_t MapDescription[128]`. The char type matches this file's `MultiMission` description stubs.
+  - The only user is the unclaimed near miss `Select_Random_Map`.
+  - Rework: use the wide type together with the wide `MultiMission` / `Set_Description` signatures.
+- **src/ra2/LinkGlobals.cpp** `ATL::CComModule` is a storage-only stub of 0x84 bytes (the VC6 ATL `sizeof`).
+  - The retail spacing to the next keyed object is 0x88, so 4 bytes at 0xb0e86c stay unexplained (no key).
 

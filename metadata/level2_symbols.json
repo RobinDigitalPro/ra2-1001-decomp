@@ -5449,30 +5449,6 @@
   "note": "",
   "source": "UICmnds.claims.json"
  },
- "?KeyForceAttack1@@3HA": {
-  "address": "0xa287f4",
-  "evidence": "data",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?KeyForceAttack2@@3HA": {
-  "address": "0xa287f8",
-  "evidence": "data",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?KeyForceMove1@@3HA": {
-  "address": "0xa287ec",
-  "evidence": "data",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
- "?KeyForceMove2@@3HA": {
-  "address": "0xa287f0",
-  "evidence": "data",
-  "note": "",
-  "source": "UICmnds.claims.json"
- },
  "?Technos@@3V?$DynamicVectorClass@PAVTechnoClass@@@@A": {
   "address": "0xa28860",
   "evidence": "data",
@@ -5971,12 +5947,6 @@
   "note": "",
   "source": "ModemHst.claims.json"
  },
- "?RandomMapName@@3PADA": {
-  "address": "0xa579f8",
-  "evidence": "data",
-  "note": "",
-  "source": "ModemHst.claims.json"
- },
  "_FirstTime": {
   "address": "0x7ccee8",
   "evidence": "data",
@@ -6050,12 +6020,6 @@
   "evidence": "function_start",
   "note": "thiscall() int, queued global sends; name provisional",
   "source": "SendFile.claims.json"
- },
- "?WDTScenarioID@@3HA": {
-  "address": "0xa255d0",
-  "evidence": "data",
-  "note": "Session+0x08; name provisional",
-  "source": "WDTSel.claims.json"
  },
  "?WDTSetting_A25600@@3HA": {
   "address": "0xa25600",
@@ -8277,12 +8241,6 @@
   "evidence": "data",
   "note": "enables WM_CHAR text input; meaning provisional",
   "source": "TU_5301B0.claims.json"
- },
- "?TheaterSuffixes@@3PAUTheaterSuffixStruct@@A": {
-  "address": "0x785bac",
-  "evidence": "data",
-  "note": "stride 0x68",
-  "source": "TU_67D300.claims.json"
  },
  "?LastTheater@@3HA": {
   "address": "0x7c397c",
@@ -19429,12 +19387,6 @@
   "note": "defined in wolstart.cpp; .bss right after wolstart's geometry constants (0xB0DF10..0xB0DF30)",
   "source": "wol_d_wolstart.claims.json"
  },
- "?Online_Session_Return@@3HA": {
-  "address": "0xa255d8",
-  "evidence": "data",
-  "note": "next to Online_Session_State 0xA255D4; restored into it after the online menu",
-  "source": "wol_d_wolstart.claims.json"
- },
  "?g_ChanListQueue@@3V?$ArrayList@I@@A": {
   "address": "0xb0e880",
   "evidence": "data",
@@ -20788,30 +20740,10 @@
   "note": "call target in SidebarClass::AI; claimed by src/ra2/Power.CPP as ?AI@PowerClass@@UAEXAAHABUPoint2D@@@Z (parameter-type alias, m85 tree types)",
   "source": "w309_x.claims.json"
  },
- "?TauntFlags@@3PA_NA": {
-  "address": "0xa27446",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Players@@3V?$DynamicVectorClass@PAUNodeNameType@@@@A": {
-  "address": "0xa27da8",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?Wide_To_Text@@YIPBDPBG@Z": {
   "address": "0x6eedc0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Session_A256E4@@3HA": {
-  "address": "0xa256e4",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?Session_A2793E@@3PAGA": {
-  "address": "0xa2793e",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
  "?Num_Connections@ConnectionManagerClass@@QAEHXZ": {
   "address": "0x524450",

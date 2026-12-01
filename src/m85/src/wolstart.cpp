@@ -30,7 +30,7 @@
 #include "geometry.h" // RA2: this module holds its own copy of the geometry constants (initialized after the rectangle, from 0x0073A110)
 
 extern int Online_Session_State; // RA2: 0x00A3D2A4, 0 in the Internet menu, 1 in a quick match, 2 in a tournament, 3 in the lobby session, 4 in the online menu, 5 in the lobby (as in ownrdraw.cpp)
-extern int Online_Session_Return; // RA2: 0x00A3D2A8, the state the online menu (4) returns to; cleared whenever the session ends
+// level-2 1.001 (link9): Online_Session_Return (0x00A3D2A8 in 1.006, 1.001 0x00A255D8) is Session.unknown_10 (Session + 0x10, m85 session.h; GUIDE W46)
 int Online_Login_Kind = 0; // RA2: 0x00B264F0, the session kind (1 normal, 2 tournament) the player is logged in for; 0 when not logged in
 
 void __fastcall Reset_Channel_State(void); // RA2: 0x00753F10, clears the channel lists and the current channel
@@ -101,7 +101,7 @@ int __fastcall Wonline_Main(bool returning) // RA2: 0x0073A300
 					return(result); // RA2: as above
 				}
 				Online_Session_State = 0; // RA2: back to the Internet menu
-				Online_Session_Return = 0; // RA2: as above
+				Session.unknown_10 = 0; // RA2: as above
 				break;
 
 			case 1: // RA2: logged in
@@ -111,7 +111,7 @@ int __fastcall Wonline_Main(bool returning) // RA2: 0x0073A300
 			default: // RA2: a quit or a patch download
 				Session.Type = GAME_NORMAL; // RA2: as above
 				Online_Session_State = 0; // RA2: as above
-				Online_Session_Return = 0; // RA2: as above
+				Session.unknown_10 = 0; // RA2: as above
 				Shutdown_Chat(); // RA2: as above
 				Theme.Set_Shuffle(shuffle); // RA2: as above
 				Close_All_Dialogs(); // RA2: as above
@@ -172,8 +172,8 @@ int __fastcall Wonline_Main(bool returning) // RA2: 0x0073A300
 			returning = false; // RA2: as above
 			if (result == 0) { // RA2: as above
 				if (Online_Session_State == 4) { // RA2: back to where the menu was entered from
-					Online_Session_State = Online_Session_Return; // RA2: as above
-					Online_Session_Return = 0; // RA2: as above
+					Online_Session_State = Session.unknown_10; // RA2: as above
+					Session.unknown_10 = 0; // RA2: as above
 				}
 			} else {
 				done = true; // RA2: as above
@@ -186,7 +186,7 @@ int __fastcall Wonline_Main(bool returning) // RA2: 0x0073A300
 			if (result == -2 || result == -1) { // RA2: leave Westwood Online
 				Session.Type = GAME_NORMAL; // RA2: as above
 				Online_Session_State = 0; // RA2: as above
-				Online_Session_Return = 0; // RA2: as above
+				Session.unknown_10 = 0; // RA2: as above
 				Shutdown_Chat(); // RA2: as above
 				Theme.Set_Shuffle(shuffle); // RA2: as above
 				Close_All_Dialogs(); // RA2: as above
@@ -218,7 +218,7 @@ int __fastcall Wonline_Main(bool returning) // RA2: 0x0073A300
 			Session.Type = GAME_NORMAL; // RA2: as above
 			Theme.Set_Shuffle(shuffle); // RA2: as above
 			Online_Session_State = 0; // RA2: as above
-			Online_Session_Return = 0; // RA2: as above
+			Session.unknown_10 = 0; // RA2: as above
 			Close_All_Dialogs(); // RA2: as above
 			return(0); // RA2: as above
 		}

@@ -13385,67 +13385,67 @@ int MapClass::Validate(void)
 /// which keeps the sheet looking whole however it was cut about.
 /// </summary>
 /// <param name="smooth_shore">Should the shoreline around the cell be redressed too?</param>
-void MapClass::Smoothen_Ice(Cell const & cell, bool smooth_shore)
-{
-	if (Scen->Theater == THEATER_SNOW) {
-		IsometricTileType ice1 = IsometricTileTypeClass::Ice1Set;
-		IsometricTileType ice1_cracked = IsometricTileType(IsometricTileTypeClass::Ice1Set + ICE_CRACKED);
-		IsometricTileType ice1_edge = IsometricTileType(IsometricTileTypeClass::Ice1Set + ICE_EDGE);
-		IsometricTileType ice1_end = IsometricTileType(IsometricTileTypeClass::Ice1Set + ICE_COUNT);
-		IsometricTileType ice2 = IsometricTileTypeClass::Ice2Set;
-		IsometricTileType ice2_cracked = IsometricTileType(IsometricTileTypeClass::Ice2Set + ICE_CRACKED);
-		IsometricTileType ice2_edge = IsometricTileType(IsometricTileTypeClass::Ice2Set + ICE_EDGE);
-		IsometricTileType ice2_end = IsometricTileType(IsometricTileTypeClass::Ice2Set + ICE_COUNT);
-		IsometricTileType ice3 = IsometricTileTypeClass::Ice3Set;
-		IsometricTileType ice3_cracked = IsometricTileType(IsometricTileTypeClass::Ice3Set + ICE_CRACKED);
-		IsometricTileType ice3_edge = IsometricTileType(IsometricTileTypeClass::Ice3Set + ICE_EDGE);
-		IsometricTileType ice3_end = IsometricTileType(IsometricTileTypeClass::Ice3Set + ICE_COUNT);
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Smoothen_Ice)
 
-		IsometricTileType tile = Map[cell].ITType;
 
-		if (tile == ice1 || tile == ice2 || tile == ice3) {
-			for (FacingType dir = FACING_FIRST; dir < FACING_COUNT; dir = FacingType(dir + FACING_90)) {
-				if (Map[Adjacent_Cell(cell, dir)].Is_Tile_Shore()) {
-					Map[cell].ITType = ice1_edge;
-					tile = ice1_edge;
-					break;
-				}
-			}
-		}
 
-		if (tile == ice1 || tile == ice2 || tile == ice3) {
-			Smoothen_Full_Ice(cell + Cell(0, -1), false);
-			Smoothen_Full_Ice(cell + Cell(0, 1), false);
-			Smoothen_Full_Ice(cell + Cell(1, 0), false);
-			Smoothen_Full_Ice(cell + Cell(-1, 0), false);
-		}
 
-		if (tile >= ice1 && tile <= ice1_cracked || tile >= ice2 && tile <= ice2_cracked || tile >= ice3 && tile <= ice3_cracked) {
-			Smoothen_Full_Ice(cell, false);
-		} else if (tile >= ice1_edge && tile < ice1_end || tile >= ice2_edge && tile < ice2_end || tile >= ice3_edge && tile < ice3_end) {
-			Smoothen_Ice_Edge(cell);
-		}
 
-		if (tile != ice1 && tile != ice2 && tile != ice3) {
-			Smoothen_Full_Ice(cell + Cell(0, -1), false);
-			Smoothen_Full_Ice(cell + Cell(0, 1), false);
-			Smoothen_Full_Ice(cell + Cell(1, 0), false);
-			Smoothen_Full_Ice(cell + Cell(-1, 0), false);
-		}
 
-		{ /// scope to hide variable declaration
-			for (FacingType dir = FACING_FIRST; dir < FACING_COUNT; dir++) {
-				Smoothen_Ice_Edge(Map[cell].Adjacent_Cell(dir).Fetch_CellID());
-			}
-		}
 
-		if (smooth_shore) {
-			for (FacingType dir = FACING_FIRST; dir < FACING_COUNT; dir++) {
-				Smoothen_Ice_Shore(Map[cell].Adjacent_Cell(dir).Fetch_CellID());
-			}
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -13454,81 +13454,81 @@ void MapClass::Smoothen_Ice(Cell const & cell, bool smooth_shore)
 /// well, so that a sheet reads as one surface rather than a patchwork of squares.
 /// </summary>
 /// <param name="not_cracked">Should a cell of cracked ice be left as it is?</param>
-void MapClass::Smoothen_Full_Ice(Cell const & cell, bool not_cracked)
-{
-	if (Scen->Theater == THEATER_SNOW) {
-		int index = 0;
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Smoothen_Full_Ice)
 
-		IsometricTileType ice1_cracked = IsometricTileType(IsometricTileTypeClass::Ice1Set + ICE_CRACKED);
-		IsometricTileType ice2_cracked = IsometricTileType(IsometricTileTypeClass::Ice2Set + ICE_CRACKED);
-		IsometricTileType ice3_cracked = IsometricTileType(IsometricTileTypeClass::Ice3Set + ICE_CRACKED);
 
-		IsometricTileType oldtile = Map[cell].ITType;
-		if (oldtile < IsometricTileTypeClass::Ice1Set ||
-			!not_cracked && oldtile == ice1_cracked ||
-			oldtile > ice1_cracked && oldtile < IsometricTileTypeClass::Ice2Set ||
-			!not_cracked && oldtile == ice2_cracked ||
-			oldtile > ice2_cracked && oldtile < IsometricTileTypeClass::Ice3Set ||
-			!not_cracked && oldtile == ice3_cracked ||
-			oldtile > ice3_cracked) {
 
-			return;
-		}
 
-		IsometricTileType tile_n = Map[cell + Cell(0, -1)].ITType;
-		IsometricTileType tile_s = Map[cell + Cell(0, 1)].ITType;
-		IsometricTileType tile_w = Map[cell + Cell(1, 0)].ITType;
-		IsometricTileType tile_e = Map[cell + Cell(-1, 0)].ITType;
 
-		/// North neighbor
-		if (tile_n < IsometricTileTypeClass::Ice1Set ||
-			(tile_n >= IsometricTileTypeClass::Ice1Set + ICE_CRACKED && tile_n < IsometricTileTypeClass::Ice2Set) ||
-			(tile_n >= IsometricTileTypeClass::Ice2Set + ICE_CRACKED && tile_n < IsometricTileTypeClass::Ice3Set) ||
-			tile_n >= IsometricTileTypeClass::Ice3Set + ICE_CRACKED) {
-			index |= 1; /// bit 0 for North
-		}
 
-		/// South neighbor
-		if (tile_s < IsometricTileTypeClass::Ice1Set ||
-			(tile_s >= IsometricTileTypeClass::Ice1Set + ICE_CRACKED && tile_s < IsometricTileTypeClass::Ice2Set) ||
-			(tile_s >= IsometricTileTypeClass::Ice2Set + ICE_CRACKED && tile_s < IsometricTileTypeClass::Ice3Set) ||
-			tile_s >= IsometricTileTypeClass::Ice3Set + ICE_CRACKED) {
-			index |= 4; /// bit 2 for South
-		}
 
-		/// West neighbor
-		if (tile_w < IsometricTileTypeClass::Ice1Set ||
-			(tile_w >= IsometricTileTypeClass::Ice1Set + ICE_CRACKED && tile_w < IsometricTileTypeClass::Ice2Set) ||
-			(tile_w >= IsometricTileTypeClass::Ice2Set + ICE_CRACKED && tile_w < IsometricTileTypeClass::Ice3Set) ||
-			tile_w >= IsometricTileTypeClass::Ice3Set + ICE_CRACKED) {
-			index |= 2; /// bit 1 for West
-		}
 
-		/// East neighbor
-		if (tile_e < IsometricTileTypeClass::Ice1Set ||
-			(tile_e >= IsometricTileTypeClass::Ice1Set + ICE_CRACKED && tile_e < IsometricTileTypeClass::Ice2Set) ||
-			(tile_e >= IsometricTileTypeClass::Ice2Set + ICE_CRACKED && tile_e < IsometricTileTypeClass::Ice3Set) ||
-			tile_e >= IsometricTileTypeClass::Ice3Set + ICE_CRACKED) {
-			index |= 8; /// bit 3 for East
-		}
 
-		if (index > 0 && IsometricTileTypeClass::Ice1Set + index + 1 != oldtile && IsometricTileTypeClass::Ice2Set + index + 1 != oldtile && IsometricTileTypeClass::Ice3Set + index + 1 != oldtile ||
-			index == 0 && oldtile != IsometricTileTypeClass::Ice1Set && oldtile != IsometricTileTypeClass::Ice1Set + 1 && oldtile != IsometricTileTypeClass::Ice2Set && oldtile != IsometricTileTypeClass::Ice2Set + 1 && oldtile != IsometricTileTypeClass::Ice3Set && oldtile != IsometricTileTypeClass::Ice3Set + 1) {
 
-			Rect dirty = Map[cell].Cell_Render_Rect();
 
-			IsometricTileType set = Pick_Ice_Tile_Set();
-			Map[cell].ITType = IsometricTileType(index + set + (index != 0 ? 1 : 0));
-			Map[cell].SubTile = 0;
-			Map[cell].Recalc_Attributes();
 
-			dirty = Union(dirty, Map[cell].Cell_Render_Rect());
-			dirty.Y -= TacticalRect.Y;
-			TacticalMap->Register_Dirty_Area(dirty);
 
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -13536,91 +13536,91 @@ void MapClass::Smoothen_Full_Ice(Cell const & cell, bool not_cracked)
 /// This routine dresses the land where it runs up against an ice sheet. A cell that ends
 /// up hemmed in by ice on every side stops being a shore at all and becomes plain ice.
 /// </summary>
-void MapClass::Smoothen_Ice_Shore(Cell const & cell)
-{
-	if (Scen->Theater == THEATER_SNOW) {
-		int index = 0;
-
-		CellClass *cptr = &Map[cell];
-
-		IsometricTileType ice3 = IsometricTileTypeClass::Ice3Set;
-		IsometricTileType iceshore = IsometricTileTypeClass::IceShoreSet;
-		IsometricTileType oldtile = cptr->ITType;
-		IsometricTileType ice3_count = IsometricTileType(ice3 + ICE3_COUNT);
-		if (oldtile != ISOTILE_NONE && oldtile != ISOTILE_CLEAR && (oldtile < iceshore || oldtile >= iceshore + ICE_SHORE_COUNT)) {
-			return;
-		}
-
-		IsometricTileType tile_n = Map[cell + Cell(0, -1)].ITType;
-		IsometricTileType tile_s = Map[cell + Cell(0, 1)].ITType;
-		IsometricTileType tile_w = Map[cell + Cell(1, 0)].ITType;
-		IsometricTileType tile_e = Map[cell + Cell(-1, 0)].ITType;
-		IsometricTileType tile_ne = Map[cell + Cell(1, -1)].ITType;
-		IsometricTileType tile_nw = Map[cell + Cell(-1, -1)].ITType;
-		IsometricTileType tile_se = Map[cell + Cell(1, 1)].ITType;
-		IsometricTileType tile_sw = Map[cell + Cell(-1, 1)].ITType;
-
-		if (tile_ne >= IsometricTileTypeClass::Ice1Set && tile_ne < ice3_count) {
-			index |= MASK_FACINGF_NE;
-		}
-		if (tile_w >= IsometricTileTypeClass::Ice1Set && tile_w < ice3_count) {
-			index |= MASK_FACINGF_W;
-		}
-		if (tile_se >= IsometricTileTypeClass::Ice1Set && tile_se < ice3_count) {
-			index |= MASK_FACINGF_SE;
-		}
-		if (tile_s >= IsometricTileTypeClass::Ice1Set && tile_s < ice3_count) {
-			index |= MASK_FACINGF_S;
-		}
-		if (tile_sw >= IsometricTileTypeClass::Ice1Set && tile_sw < ice3_count) {
-			index |= MASK_FACINGF_SW;
-		}
-		if (tile_e >= IsometricTileTypeClass::Ice1Set && tile_e < ice3_count) {
-			index |= MASK_FACINGF_E;
-		}
-		if (tile_nw >= IsometricTileTypeClass::Ice1Set && tile_nw < ice3_count) {
-			index |= MASK_FACINGF_NW;
-		}
-		if (tile_n >= IsometricTileTypeClass::Ice1Set && tile_n < ice3_count) {
-			index |= MASK_FACINGF_N;
-		}
-
-		IsometricTileType newtile = (IsometricTileType)IceSetLut[index];
-		if (newtile < ISOTILE_FIRST) {
-			if (newtile != ISOTILE_INVALID_CLIFF) {
-				return;
-			}
-
-			Rect dirty = Map[cell].Cell_Render_Rect();
-
-			Map[cell].ITType = Pick_Ice_Tile_Set();
-			Map[cell].SubTile = 0;
-			Map[cell].Recalc_Attributes();
-
-			Smoothen_Ice(cell, true);
-			dirty = Union(dirty, Map[cell].Cell_Render_Rect());
-			dirty.Y -= TacticalRect.Y;
-			TacticalMap->Register_Dirty_Area(dirty);
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Smoothen_Ice_Shore)
 
 
-		} else {
-			if (oldtile == newtile + IsometricTileTypeClass::IceShoreSet) {
-				return;
-			}
 
-			Rect dirty = Map[cell].Cell_Render_Rect();
 
-			Map[cell].ITType = IsometricTileType(newtile + IsometricTileTypeClass::IceShoreSet);
-			Map[cell].SubTile = 0;
-			Map[cell].Recalc_Attributes();
 
-			dirty = Union(dirty, Map[cell].Cell_Render_Rect());
-			dirty.Y -= TacticalRect.Y;
-			TacticalMap->Register_Dirty_Area(dirty);
 
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -13628,149 +13628,149 @@ void MapClass::Smoothen_Ice_Shore(Cell const & cell)
 /// This routine dresses the boundary where an ice sheet meets the water it floats in, so
 /// that the two read as one continuous surface after the ice has grown or been broken.
 /// </summary>
-void MapClass::Smoothen_Ice_Edge(Cell const & cell)
-{
-	if (Scen->Theater == THEATER_SNOW) {
-		int index = 0;
-
-		IsometricTileType oldtile = Map[cell].ITType;
-
-		IsometricTileType ice1_edge = IsometricTileType(IsometricTileTypeClass::Ice1Set + ICE_EDGE);
-		IsometricTileType ice1_end = IsometricTileType(IsometricTileTypeClass::Ice1Set + ICE_COUNT);
-		IsometricTileType ice2_edge = IsometricTileType(IsometricTileTypeClass::Ice2Set + ICE_EDGE);
-		IsometricTileType ice2_end = IsometricTileType(IsometricTileTypeClass::Ice2Set + ICE_COUNT);
-		IsometricTileType ice3_edge = IsometricTileType(IsometricTileTypeClass::Ice3Set + ICE_EDGE);
-		IsometricTileType ice3_end = IsometricTileType(IsometricTileTypeClass::Ice3Set + ICE_COUNT);
-		IsometricTileType water_end = IsometricTileType(IsometricTileTypeClass::WaterSet + WATER_COUNT);
-		IsometricTileType shore_end = IsometricTileType(IsometricTileTypeClass::ShorePieces + SHORE_PIECES_COUNT);
-
-		if ((oldtile < IsometricTileTypeClass::WaterSet || oldtile >= IsometricTileTypeClass::WaterSet + WATER_COUNT) &&
-			(oldtile < (IsometricTileTypeClass::Ice1Set + ICE_EDGE) || oldtile >= (IsometricTileTypeClass::Ice1Set + ICE_COUNT)) &&
-			(oldtile < ice2_edge || oldtile >= ice2_end) &&
-			(oldtile < ice3_edge || oldtile >= ice3_end)) {
-			return;
-		}
-
-		IsometricTileType tile_n = Map[cell + Cell(0, -1)].ITType;
-		IsometricTileType tile_s = Map[cell + Cell(0, 1)].ITType;
-		IsometricTileType tile_w = Map[cell + Cell(1, 0)].ITType;
-		IsometricTileType tile_e = Map[cell + Cell(-1, 0)].ITType;
-		IsometricTileType tile_ne = Map[cell + Cell(1, -1)].ITType;
-		IsometricTileType tile_nw = Map[cell + Cell(-1, -1)].ITType;
-		IsometricTileType tile_se = Map[cell + Cell(1, 1)].ITType;
-		IsometricTileType tile_sw = Map[cell + Cell(-1, 1)].ITType;
-
-		if ((tile_ne < IsometricTileTypeClass::WaterSet || tile_ne >= water_end) &&
-			(tile_ne < ice1_edge || tile_ne >= ice1_end) &&
-			(tile_ne < ice2_edge || tile_ne >= ice2_end) &&
-			(tile_ne < ice3_edge || tile_ne >= ice3_end) &&
-			(tile_ne < IsometricTileTypeClass::ShorePieces || tile_ne >= shore_end)) {
-
-			index |= MASK_FACINGF_NE;
-		}
-
-		if ((tile_w < IsometricTileTypeClass::WaterSet || tile_w >= water_end) &&
-			(tile_w < ice1_edge || tile_w >= ice1_end) &&
-			(tile_w < ice2_edge || tile_w >= ice2_end) &&
-			(tile_w < ice3_edge || tile_w >= ice3_end) &&
-			(tile_w < IsometricTileTypeClass::ShorePieces || tile_w >= shore_end)) {
-
-			index |= MASK_FACINGF_W;
-		}
-
-		if ((tile_se < IsometricTileTypeClass::WaterSet || tile_se >= water_end) &&
-			(tile_se < ice1_edge || tile_se >= ice1_end) &&
-			(tile_se < ice2_edge || tile_se >= ice2_end) &&
-			(tile_se < ice3_edge || tile_se >= ice3_end) &&
-			(tile_se < IsometricTileTypeClass::ShorePieces || tile_se >= shore_end)) {
-
-			index |= MASK_FACINGF_SE;
-		}
-
-		if ((tile_s < IsometricTileTypeClass::WaterSet || tile_s >= water_end) &&
-			(tile_s < ice1_edge || tile_s >= ice1_end) &&
-			(tile_s < ice2_edge || tile_s >= ice2_end) &&
-			(tile_s < ice3_edge || tile_s >= ice3_end) &&
-			(tile_s < IsometricTileTypeClass::ShorePieces || tile_s >= shore_end)) {
-
-			index |= MASK_FACINGF_S;
-		}
-
-		if ((tile_sw < IsometricTileTypeClass::WaterSet || tile_sw >= water_end) &&
-			(tile_sw < ice1_edge || tile_sw >= ice1_end) &&
-			(tile_sw < ice2_edge || tile_sw >= ice2_end) &&
-			(tile_sw < ice3_edge || tile_sw >= ice3_end) &&
-			(tile_sw < IsometricTileTypeClass::ShorePieces || tile_sw >= shore_end)) {
-
-			index |= MASK_FACINGF_SW;
-		}
-
-		if ((tile_e < IsometricTileTypeClass::WaterSet || tile_e >= water_end) &&
-			(tile_e < ice1_edge || tile_e >= ice1_end) &&
-			(tile_e < ice2_edge || tile_e >= ice2_end) &&
-			(tile_e < ice3_edge || tile_e >= ice3_end) &&
-			(tile_e < IsometricTileTypeClass::ShorePieces || tile_e >= shore_end)) {
-
-			index |= MASK_FACINGF_E;
-		}
-
-		if ((tile_nw < IsometricTileTypeClass::WaterSet || tile_nw >= water_end) &&
-			(tile_nw < ice1_edge || tile_nw >= ice1_end) &&
-			(tile_nw < ice2_edge || tile_nw >= ice2_end) &&
-			(tile_nw < ice3_edge || tile_nw >= ice3_end) &&
-			(tile_nw < IsometricTileTypeClass::ShorePieces || tile_nw >= shore_end)) {
-
-			index |= MASK_FACINGF_NW;
-		}
-
-		if ((tile_n < IsometricTileTypeClass::WaterSet || tile_n >= water_end) &&
-			(tile_n < ice1_edge || tile_n >= ice1_end) &&
-			(tile_n < ice2_edge || tile_n >= ice2_end) &&
-			(tile_n < ice3_edge || tile_n >= ice3_end) &&
-			(tile_n < IsometricTileTypeClass::ShorePieces || tile_n >= shore_end)) {
-
-			index |= MASK_FACINGF_N;
-		}
-
-		IsometricTileType newtile = (IsometricTileType)IceSetLut[index];
-		if (newtile == ISOTILE_INVALID_CLIFF) {
-			newtile = (IsometricTileType)(ICE_CRACKED-1);
-		}
-
-		if (newtile < ISOTILE_FIRST) {
-			Rect dirty = Map[cell].Cell_Render_Rect();
-
-			Map[cell].ITType = IsometricTileType(Pick_Ice_Tile_Set() + ICE_COUNT - 1);
-			Map[cell].SubTile = 0;
-			Map[cell].Recalc_Attributes();
-
-			dirty = Union(dirty, Map[cell].Cell_Render_Rect());
-			dirty.Y -= TacticalRect.Y;
-			TacticalMap->Register_Dirty_Area(dirty);
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Smoothen_Ice_Edge)
 
 
-		} else {
-			if (oldtile != newtile + ice1_edge - 1 && oldtile != newtile + ice2_edge - 1) {
-				Rect dirty = Map[cell].Cell_Render_Rect();
-
-				IsometricTileType set = Pick_Ice_Tile_Set();
-				Map[cell].ITType = IsometricTileType(set + newtile + ICE_CRACKED);
-				Map[cell].SubTile = 0;
-				Map[cell].Recalc_Attributes();
-
-				dirty = Union(dirty, Map[cell].Cell_Render_Rect());
-				dirty.Y -= TacticalRect.Y;
-				TacticalMap->Register_Dirty_Area(dirty);
 
 
-				Smoothen_Full_Ice(cell + Cell(0, -1), false);
-				Smoothen_Full_Ice(cell + Cell(0, 1), false);
-				Smoothen_Full_Ice(cell + Cell(1, 0), false);
-				Smoothen_Full_Ice(cell + Cell(-1, 0), false);
-			}
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // level-2 1.001: REMOVED MapClass::Crack_Ice - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller

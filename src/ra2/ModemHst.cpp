@@ -392,13 +392,13 @@ public:
     void * Data;
 };
 extern MapPreviewClass * MultiplayerMapPreview;                  // 0xa5a860
-class MapSeedClass { public: bool Save(char const * name); };   // 0x575cc0 (m85 mapgen.h)
+class MapSeedClass { public: bool Save(char const * name); unsigned char Unknown_00[0x78]; char MapDescription[0x100]; };   // 0x575cc0 (m85 mapgen.h); MapDescription +0x78: the m85 wchar_t MapDescription[128], typed char like this file's MultiMission description stubs (link9)
 class MapGeneratorClass {
 public:
     MapSeedClass SeedData;                      // +0x00 (m85 mapgen.h)
 };
 extern MapGeneratorClass RandomMapGen;                // 0xa57980 (see WorldDom.cpp)
-extern char RandomMapName[];                    // 0xa579f8
+// level-2 1.001 (link9): RandomMapName (0xa579f8) is RandomMapGen.SeedData.MapDescription (RandomMapGen + 0x78, m85 mapgen.h; GUIDE W46)
 
 #pragma pack(push, 1)
 class IPXAddressClass {
@@ -1527,7 +1527,7 @@ void ModemHostDialogClass::Select_Random_Map()
             MultiplayerMapPreview = NULL;
         }
         HWND item = GetDlgItem(Dialog, IDC_SCENARIO_NAME);
-        SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)RandomMapName);
+        SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)RandomMapGen.SeedData.MapDescription);
 
         bool found = false;
         int index;
@@ -1540,10 +1540,10 @@ void ModemHostDialogClass::Select_Random_Map()
 
         char * digest = CalcRandomMapDigest();
         if (!found) {
-            Session.Scenarios.Add(new MultiMission("RandMap.Sed", RandomMapName, digest, true));
+            Session.Scenarios.Add(new MultiMission("RandMap.Sed", RandomMapGen.SeedData.MapDescription, digest, true));
         } else {
             Session.Scenarios[index]->Set_Digest(digest);
-            Session.Scenarios[index]->Set_Description(RandomMapName);
+            Session.Scenarios[index]->Set_Description(RandomMapGen.SeedData.MapDescription);
         }
         delete digest;
 

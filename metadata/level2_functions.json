@@ -76849,7 +76849,7 @@
  {
   "rva": "0x27d6e0",
   "tu": "src/ra2/unnamed/TU_67D300.cpp",
-  "symbol": "?Init@SmudgeTypeClass@@SIXH@Z",
+  "symbol": "?Init@SmudgeTypeClass@@SIXW4TheaterType@@@Z",
   "name": "SmudgeTypeClass::Init"
  },
  {

@@ -520,10 +520,10 @@ public:
 };
 struct KeyboardClass : public WWKeyboardClass {}; extern KeyboardClass * Keyboard;              // 0x81a7a8
 inline bool Key_Down(int key) { return Keyboard->Down(key); }
-extern int KeyForceMove1;                       // 0xa287ec (name provisional)
-extern int KeyForceMove2;                       // 0xa287f0 (name provisional)
-extern int KeyForceAttack1;                     // 0xa287f4 (name provisional)
-extern int KeyForceAttack2;                     // 0xa287f8 (name provisional)
+class OptionsClass { public: char Unknown00[0x94]; int KeyForceMove1; int KeyForceMove2; int KeyForceAttack1; int KeyForceAttack2; };   // +0x94..+0xa0
+extern OptionsClass Options;                    // 0xa28758
+// level-2 1.001 (link9): KeyForceMove1/2 and KeyForceAttack1/2 (0xa287ec..0xa287f8) were separate provisional globals; they are
+// Options members (TS / m85 options.h names) at the 1.001 retail offsets +0x94..+0xa0 (GUIDE W20 / W35).
 
 extern bool AllowVoice;                         // 0x7c3976 (name provisional)
 // 0x6ccf00: TechnoClass::Reset_Action_Line_Timer (above)
@@ -939,8 +939,8 @@ bool Can_Force_Order()
     if (AttackMoveMode) {
         return true;
     }
-    bool move = Key_Down(KeyForceMove1) || Key_Down(KeyForceMove2);
-    bool attack = Key_Down(KeyForceAttack1) || Key_Down(KeyForceAttack2);
+    bool move = Key_Down(Options.KeyForceMove1) || Key_Down(Options.KeyForceMove2);
+    bool attack = Key_Down(Options.KeyForceAttack1) || Key_Down(Options.KeyForceAttack2);
     if (move && attack && All_Can_Attack_Move()) {
         return true;
     }

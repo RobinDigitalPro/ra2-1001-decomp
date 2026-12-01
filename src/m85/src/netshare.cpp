@@ -3286,157 +3286,157 @@ void __fastcall Change_Slot_Type(HWND dialog, int id, int data, int mode); // RA
 void Redraw_Player_List(void); // RA2: 0x007412F0, defined in wonline.cpp
 Wstring Wstring_Narrow(WideWstring const & text); // RA2: 0x00771280, as wonline.cpp
 
-void __fastcall Change_Slot_Range(HWND dialog, int first, int count) // RA2: 0x005CB3F0, not in TibSun; the entries chosen in the combo boxes of count slots from the first one on are seated, empty ones become open or closed, then the controls are shown
-{
-	int end = first + count; // RA2: as above
-	int limit = Get_Lobby_Slot_Limit(); // RA2: as above
-	for (int i = first; i < end; i++) { // RA2: as above
-		int id = Get_Slot_Control_Id(i); // RA2: as above
-		int index = SendDlgItemMessageA(dialog, id, CB_GETCURSEL, 0, 0); // RA2: as above
-		NodeNameType * entry = (NodeNameType *)SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, index, 0); // RA2: as above
-		NodeNameType * open = OpenNode; // RA2: the open and closed entries are read once, before the test: the executable loads both into registers there
-		NodeNameType * closed = ClosedNode; // RA2: as above
-		if (entry != (NodeNameType *)-1 && entry != NULL && entry != open && entry != closed && entry != ObserverNode && entry != WaitingNode) { // RA2: as above
-			Change_Slot_Type(dialog, id, (int)entry, 0); // RA2: as above
-		} else if (i != LobbyObserverSlot) { // RA2: as above
-			if (i < limit) { // RA2: as above
-				Change_Slot_Type(dialog, id, (int)open, 0); // RA2: as above
-			} else {
-				Change_Slot_Type(dialog, id, (int)closed, 0); // RA2: as above
-			}
-		}
-	}
-	void (__fastcall * show)(HWND, int, int) = Show_Slot_Controls; show(dialog, first, count); // level-2 1.001: STEERING function-pointer local: the executable calls Show_Slot_Controls out of line here (replaces a pragma auto_inline pair)
-	Net2DisplayUsers(); // RA2: as above
-	Send_Lobby_Options(true, false); // RA2: as above
-}
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Change_Slot_Range)
 
-void __fastcall Clear_Observer_Slots(HWND dialog) // RA2: 0x005CB560, not in TibSun; observers are removed from the slots: the open ones become open or closed, the observer's own slot keeps its entry unless the scenario has no room for it
-{
-	bool changed = false; // RA2: as above
-	if (LobbyObserverSlot < 1) { // RA2: as above
-		int limit = Get_Lobby_Slot_Limit(); // RA2: as above
-		for (int slot = 1; slot < 8; slot++) { // RA2: as above
-			int id = Get_Slot_Control_Id(slot); // RA2: as above
-			NodeNameType * entry = Session.Slots[slot]; // RA2: as above
-			if (slot < limit) { // RA2: as above
-				if (entry == ObserverNode || entry->Slot.SpectatorFlag == -1) { // RA2: as above
-					Change_Slot_Type(dialog, id, (int)OpenNode, 1); // RA2: as above
-					changed = true; // RA2: as above
-				}
-			} else if (entry == ObserverNode || entry->Slot.SpectatorFlag == -1) { // RA2: as above
-				Change_Slot_Type(dialog, id, (int)ClosedNode, 1); // RA2: as above
-				changed = true; // RA2: as above
-			}
-		}
-	} else {
-		NodeNameType * entry = Session.Slots[LobbyObserverSlot]; // RA2: as above
-		if (LobbyObserverSlot > Get_Scenario_Slot_Limit(Session.Options.ScenarioIndex)) { // RA2: as above
-			NodeNameType * open = OpenNode; // RA2: read once at the head of the test, as in Change_Slot_Range
-			NodeNameType * closed = ClosedNode; // RA2: as above
-			if ((Is_Seated_Entry(entry) && entry->Slot.SpectatorFlag != -1) // RA2: as above
-				|| (entry != NULL && (entry == EasyAINode || entry == MediumAINode || entry == HardAINode)) // RA2: as above
-				|| entry == open) { // RA2: as above
-				entry = closed; // RA2: as above
-				changed = true; // RA2: as above
-			}
-		}
-		Show_Observer_Slot_Controls(dialog); // RA2: as above
-		Change_Slot_Type(dialog, Get_Slot_Control_Id(LobbyObserverSlot), (int)entry, 1); // RA2: as above
-	}
-	if (changed) { // RA2: as above
-		Set_Slot_Country(dialog, Player_Side_Combo_ID(LobbyObserverSlot)); // RA2: as above
-	}
-	Net2DisplayUsers(); // RA2: as above
-	Send_Lobby_Options(true, false); // RA2: as above
-}
 
-void __fastcall Close_Slots_From(HWND dialog, int first) // RA2: 0x005CB7C0, not in TibSun; the slots from the first one on become open or closed, their controls are hidden and the lobby is redrawn and sent
-{
-	int limit = Get_Lobby_Slot_Limit(); // RA2: as above
-	for (int slot = first; slot < 8; slot++) { // RA2: as above
-		int id = Get_Slot_Control_Id(slot); // RA2: as above
-		if (slot < limit) { // RA2: as above
-			if (slot != LobbyObserverSlot) { // RA2: as above
-				Change_Slot_Type(dialog, id, (int)OpenNode, 1); // RA2: as above
-			}
-		} else if (slot != LobbyObserverSlot) { // RA2: as above
-			Change_Slot_Type(dialog, id, (int)ClosedNode, 1); // RA2: as above
-		}
-	}
-	Hide_Slot_Controls(dialog, first); // RA2: as above
-	if (g_pChat != NULL) { // RA2: as above
-		Redraw_Player_List(); // RA2: as above
-	} else {
-		Net2DisplayUsers(); // RA2: as above
-	}
-	Send_Lobby_Options(true, false); // RA2: as above
-}
 
-void __fastcall Change_Scenario_Slots(HWND dialog, int previous, int scenario) // RA2: 0x005CB8D0, not in TibSun; the lobby takes the number of slots of the scenario: new slots are shown and filled, removed ones are closed, and the observer's slot is moved to the last slot when the game mode asks for one
-{
-	int players = Get_Scenario_Slot_Limit(scenario); // RA2: as above
-	bool ai_allowed = (Session.MPGameMode == NULL || Session.MPGameMode->IsSkirmishAllowed()) && !Is_Current_Channel_Tournament(); // RA2: as above
-	if (!ai_allowed) { // RA2: as above
-		int limit = Get_Lobby_Slot_Limit(); // RA2: as above
-		if (players > limit) { // RA2: as above
-			players = limit; // RA2: as above
-		}
-	}
-	if (previous == -1) { // RA2: as above
-		LobbySlotCount = 8; // RA2: as above
-		LobbyExtraSlot = 0; // RA2: as above
-	}
-	int added = players - LobbySlotCount; // RA2: as above
-	int extra = 0; // RA2: as above
-	if (LobbyObserverSlot == 0) { // RA2: as above
-		if (ai_allowed || players < Get_Lobby_Slot_Limit_Plus_One()) { // RA2: as above
-			extra = 1; // RA2: as above
-			if (LobbyExtraSlot == 0 && added + players < 7) { // RA2: as above
-				added++; // RA2: as above
-			}
-		}
-	}
-	if (previous == -1 && LobbyObserverSlot == 0) { // RA2: as above
-		int side = Player_Side_Combo_ID(0); // RA2: as above
-		Fill_Observer_Combo(dialog, side); // RA2: as above
-		Select_Side_Combo(dialog, side, -3); // RA2: as above
-		SendMessageA(GetDlgItem(dialog, 1041), 0x4F1, 0, 1); // RA2: as above
-		int color = Player_Color_Combo_ID(0); // RA2: as above
-		Fill_Random_Color_Combo(dialog, color); // RA2: as above
-		Select_Color_Combo(dialog, color, 8); // RA2: as above
-	}
-	if (added > 0) { // RA2: as above
-		Change_Slot_Range(dialog, LobbyExtraSlot + LobbySlotCount, added); // RA2: as above
-	} else if (added < 0) { // RA2: as above
-		Close_Slots_From(dialog, extra + players); // RA2: as above
-	} else if (extra + players >= 7) { // RA2: as above
-		Change_Slot_Range(dialog, 7, 1); // RA2: as above
-	}
-	Clear_Observer_Slots(dialog); // RA2: as above
-	if (LobbyObserverSlot == -1 && Session.MPGameMode != NULL) { // level-2 1.001: no per-mode observer test (1.006 vt_entry_A0)
-		LobbyObserverSlot = 7; // RA2: as above
-		Clear_Observer_Slots(dialog); // RA2: as above
-		DebugString("Sending observer slot of 7\n"); // RA2: as above
-		char text[256]; // RA2: as above
-		NodeNameType * entry = Session.Slots[LobbyObserverSlot]; // RA2: as above
-		WideWstring name; // RA2: as above
-		if (entry == NULL || entry == OpenNode || entry == ClosedNode || entry == WaitingNode || entry == ObserverNode // RA2: as above
-			|| entry == EasyAINode || entry == MediumAINode || entry == HardAINode) { // RA2: as above
-			Wstring narrow = Slot_Tag(entry); // RA2: as above
-			name = Wstring_ToWide(narrow); // RA2: as above
-		} else {
-			name = entry->Name; // RA2: as above
-		}
-		{
-			WideWstring wide(name.get()); // RA2: as above
-			sprintf(text, "O%d%s", LobbyObserverSlot, Wstring_Narrow(wide).get()); // RA2: as above
-		}
-		Send_Public_Game_Options(text); // RA2: as above
-	}
-	LobbySlotCount = players; // RA2: as above
-	LobbyExtraSlot = extra; // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Clear_Observer_Slots)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Close_Slots_From)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Change_Scenario_Slots)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 bool __fastcall Lobby_Update_Dialog(HWND dialog, int count, bool flag1, bool flag2) // RA2: 0x005CBDB0, not in TibSun; tells whether the combo boxes hold a computer player where the game mode takes none, or a player beyond the count: an observer beyond it counts only when the game mode takes observers
@@ -3477,214 +3477,214 @@ void __fastcall Kick_Channel_User(wchar_t const * name); // RA2: 0x0075CAE0, loo
 void Update_Channel_Player_Limit(void); // RA2: 0x00749F20, tells the chat service the channel's new player limit (WOL)
 extern int ObserverMode; // RA2: 0x00A72C68, nonzero for an observer
 
-void __fastcall Change_Slot_Type(HWND dialog, int id, int data, int mode) // RA2: 0x005CBF20, not in TibSun; seats an entry in the slot of a combo box: a computer player is refused beside an observer, a player who is replaced is turned away, and the boxes follow the new entry; mode 1 and 2 tell the other players, mode 2 sends the lobby options as well
-{
-	NodeNameType * entry = (NodeNameType *)data; // RA2: as above
-	NodeNameType * choice = entry; // RA2: as above
-	int slot; // RA2: as above
-	if (id == 1041) { // RA2: as above
-		slot = 0; // RA2: as above
-	} else if (id == 1042) { // RA2: as above
-		slot = 1; // RA2: as above
-	} else if (id == 1043) { // RA2: as above
-		slot = 2; // RA2: as above
-	} else if (id == 1044) { // RA2: as above
-		slot = 3; // RA2: as above
-	} else if (id == 1045) { // RA2: as above
-		slot = 4; // RA2: as above
-	} else if (id == 1046) { // RA2: as above
-		slot = 5; // RA2: as above
-	} else if (id == 1047) { // RA2: as above
-		slot = 6; // RA2: as above
-	} else {
-		slot = id == 1048 ? 7 : -1; // RA2: as above
-	}
-	NodeNameType * seated = Session.Slots[slot]; // RA2: as above
-	NodeNameType * previous = seated; // RA2: as above
-	if (!(Is_AI_Entry(choice) && slot != LobbyObserverSlot)) { // RA2: as above
-		if (choice == ObserverNode) { // RA2: as above
-			bool booted = false; // RA2: as above
-			for (int i = 0; i < 8; i++) { // RA2: as above
-				NodeNameType * closed = ClosedNode; // RA2: as above
-				if (i != slot && Is_AI_Entry(Session.Slots[i])) { // RA2: as above
-					int other; // RA2: as above
-					if (i == 0) { // RA2: as above
-						other = 1041; // RA2: as above
-					} else if (i == 1) { // RA2: as above
-						other = 1042; // RA2: as above
-					} else if (i == 2) { // RA2: as above
-						other = 1043; // RA2: as above
-					} else if (i == 3) { // RA2: as above
-						other = 1044; // RA2: as above
-					} else if (i == 4) { // RA2: as above
-						other = 1045; // RA2: as above
-					} else if (i == 5) { // RA2: as above
-						other = 1046; // RA2: as above
-					} else if (i == 6) { // RA2: as above
-						other = 1047; // RA2: as above
-					} else {
-						other = i == 7 ? 1048 : -1; // RA2: as above
-					}
-					HWND combo = GetDlgItem(dialog, other); // RA2: as above
-					ShowWindow(combo, SW_HIDE); // RA2: as above
-					int count = SendDlgItemMessageA(dialog, other, CB_GETCOUNT, 0, 0); // RA2: as above
-					for (int index = 0; index < count; index++) { // RA2: as above
-						if (SendDlgItemMessageA(dialog, other, CB_GETITEMDATA, index, 0) == (int)closed) { // RA2: as above
-							SendDlgItemMessageA(dialog, other, CB_SETCURSEL, index, 0); // RA2: as above
-							break; // RA2: as above
-						}
-					}
-					ShowWindow(combo, SW_SHOW); // RA2: as above
-					Change_Slot_Type(dialog, other, (int)ClosedNode, 0); // RA2: as above
-					booted = true; // RA2: as above
-				}
-			}
-			if (booted) { // RA2: as above
-				Lobby_Chat_Printf(-1, StringTable::LoadString("TXT_OBSERVER_BOOTED_AI", NULL, "C:\\RA2\\netshare.cpp", 5567)); // RA2: as above
-			}
-		}
-	} else if (ObserverMode != 0 || (LobbyObserverSlot > 0 && (Session.Slots[LobbyObserverSlot]->Slot.SpectatorFlag == -1 || Session.Slots[LobbyObserverSlot] == ObserverNode))) { // RA2: as above
-		Lobby_Chat_Printf(-1, StringTable::LoadString("TXT_NO_AI_WITH_OBSERVER", NULL, "C:\\RA2\\netshare.cpp", 5538)); // RA2: as above
-		previous = choice; // RA2: as above
-		choice = seated; // RA2: as above
-		if (Is_AI_Entry(choice)) { // RA2: as above
-			choice = ClosedNode; // RA2: as above
-		}
-		HWND combo = GetDlgItem(dialog, id); // RA2: as above
-		ShowWindow(combo, SW_HIDE); // RA2: as above
-		int count = SendDlgItemMessageA(dialog, id, CB_GETCOUNT, 0, 0); // RA2: as above
-		for (int index = 0; index < count; index++) { // RA2: as above
-			if (SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, index, 0) == (int)choice) { // RA2: as above
-				SendDlgItemMessageA(dialog, id, CB_SETCURSEL, index, 0); // RA2: as above
-				break; // RA2: as above
-			}
-		}
-		ShowWindow(combo, SW_SHOW); // RA2: as above
-	}
-	if (entry == previous) { // RA2: as above
-		return; // RA2: as above
-	}
-	Session.Slots[slot] = entry; // RA2: as above
-	if (mode == 1 || mode == 2) { // RA2: as above
-		if (!Is_Real_Player(entry) && Is_Real_Player(previous)) { // RA2: as above
-			if (g_pChat == NULL) { // RA2: as above
-				Reject_Join(previous); // RA2: as above
-			} else {
-				Kick_Channel_User(previous->Name); // RA2: as above
-			}
-		}
-		if (g_pChat == NULL) { // RA2: as above
-			Send_Slot_Names(); // RA2: as above
-		} else {
-			Send_Player_List(); // RA2: as above
-		}
-	}
-	bool ai_now; // RA2: as above
-	if (Is_AI_Entry(entry)) { // RA2: as above
-		ai_now = true; // RA2: as above
-	} else {
-		ai_now = false; // RA2: as above
-	}
-	bool ai_before; // RA2: as above
-	if (Is_AI_Entry(previous)) { // RA2: as above
-		ai_before = true; // RA2: as above
-	} else {
-		ai_before = false; // RA2: as above
-	}
-	bool observer_now; // RA2: as above
-	if (entry == ObserverNode) { // RA2: as above
-		observer_now = true; // RA2: as above
-	} else if (!Is_Real_Player(entry)) { // RA2: as above
-		observer_now = false; // RA2: as above
-	} else if (entry->Slot.SpectatorFlag == -1) { // RA2: as above
-		observer_now = true; // RA2: as above
-	} else {
-		observer_now = false; // RA2: as above
-	}
-	bool observer_before = previous == ObserverNode || (Is_Real_Player(previous) && previous->Slot.SpectatorFlag == -1); // RA2: as above
-	if (observer_now || observer_before) { // RA2: as above
-		if (observer_now) { // RA2: as above
-			int side = Player_Side_Combo_ID(slot); // RA2: as above
-			Fill_Observer_Combo(dialog, side); // RA2: as above
-			int control; // RA2: as above
-			if (slot == 0) { // RA2: as above
-				control = 1041; // RA2: as above
-			} else if (slot == 1) { // RA2: as above
-				control = 1042; // RA2: as above
-			} else if (slot == 2) { // RA2: as above
-				control = 1043; // RA2: as above
-			} else if (slot == 3) { // RA2: as above
-				control = 1044; // RA2: as above
-			} else if (slot == 4) { // RA2: as above
-				control = 1045; // RA2: as above
-			} else if (slot == 5) { // RA2: as above
-				control = 1046; // RA2: as above
-			} else if (slot == 6) { // RA2: as above
-				control = 1047; // RA2: as above
-			} else {
-				control = slot == 7 ? 1048 : -1; // RA2: as above
-			}
-			SendMessageA(GetDlgItem(dialog, control), 0x4F1, 0, 1); // RA2: as above
-			int color = Player_Color_Combo_ID(slot); // RA2: as above
-			Fill_Random_Color_Combo(dialog, color); // RA2: as above
-			Select_Color_Combo(dialog, color, 8); // RA2: as above
-		} else {
-			int side = Player_Side_Combo_ID(slot); // RA2: as above
-			Fill_Side_Combo(dialog, side); // RA2: as above
-			int control; // RA2: as above
-			if (slot == 0) { // RA2: as above
-				control = 1041; // RA2: as above
-			} else if (slot == 1) { // RA2: as above
-				control = 1042; // RA2: as above
-			} else if (slot == 2) { // RA2: as above
-				control = 1043; // RA2: as above
-			} else if (slot == 3) { // RA2: as above
-				control = 1044; // RA2: as above
-			} else if (slot == 4) { // RA2: as above
-				control = 1045; // RA2: as above
-			} else if (slot == 5) { // RA2: as above
-				control = 1046; // RA2: as above
-			} else if (slot == 6) { // RA2: as above
-				control = 1047; // RA2: as above
-			} else {
-				control = slot == 7 ? 1048 : -1; // RA2: as above
-			}
-			SendMessageA(GetDlgItem(dialog, control), 0x4F1, 0, 0); // RA2: as above
-			int color = Player_Color_Combo_ID(slot); // RA2: as above
-			Fill_Random_Color_Combo(dialog, color); // RA2: as above
-			Select_Color_Combo(dialog, color, -2); // RA2: as above
-		}
-		Update_Slot_Controls(dialog, slot, false); // RA2: as above
-		Session.Options.AISlots.Difficulties[slot] = -1; // RA2: as above
-		Session.Options.AISlots.Countries[slot] = -1; // RA2: as above
-		Session.Options.AISlots.Colors[slot] = -1; // RA2: as above
-	}
-	if (ai_now) { // RA2: as above
-		Update_Slot_Controls(dialog, slot, true); // RA2: as above
-		Session.Options.AISlots.Difficulties[slot] = Get_AI_Difficulty(entry); // RA2: as above
-		Session.Options.AISlots.Countries[slot] = -2; // RA2: as above
-		Session.Options.AISlots.Colors[slot] = -2; // RA2: as above
-	} else if (ai_before) { // RA2: as above
-		Update_Slot_Controls(dialog, slot, false); // RA2: as above
-		Session.Options.AISlots.Difficulties[slot] = -1; // RA2: as above
-		Session.Options.AISlots.Countries[slot] = -1; // RA2: as above
-		Session.Options.AISlots.Colors[slot] = -1; // RA2: as above
-	}
-	if (g_pChat != NULL) { // RA2: as above
-		Update_Channel_Player_Limit(); // RA2: as above
-	}
-	if (ai_now || ai_before || observer_now || observer_before) { // RA2: as above
-		Session.Options.AIPlayers = Count_AI_Slots(); // RA2: as above
-		if (mode == 2) { // RA2: as above
-			if (g_pChat != NULL) { // RA2: as above
-				Redraw_Player_List(); // RA2: as above
-			} else {
-				Net2DisplayUsers(); // RA2: as above
-			}
-			Send_Lobby_Options(true, false); // RA2: as above
-		}
-	}
-}
+// level-2 1.001: W26 extra removed (link9): unclaimed 1.006 body, no retail address, only unclaimed callers (Change_Slot_Type)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x005C00D0. Adapted from meastes/redalert2-decomp @613e28e4e0,
 // Save_List_Selection_005c5ff0 (GPL-3.0-or-later).

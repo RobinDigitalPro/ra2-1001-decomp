@@ -4,7 +4,7 @@
 // decorated name by claude_agents/link7/scripts/gendefs.py); .data/.rdata values are the GAME.EXE bytes at the retail address.
 
 struct _GUID { unsigned long Data1; unsigned short Data2; unsigned short Data3; unsigned char Data4[8]; };
-namespace ATL { template <class T> class CComObject; }
+namespace ATL { template <class T> class CComObject; class CComModule { public: unsigned char Storage[0x84]; }; } // CComModule: storage-only stub, sizeof(ATL::CComModule) = 0x84 in the VC6 ATL (link9 probe)
 class CCINIClass;
 class CChatEventSink;
 class CDownloadEventSink;
@@ -17,16 +17,16 @@ class ShapeSet;
 enum AnimType {};
 enum SuperWeaponType {};
 struct AudioStreamer;
-struct ChannelUserInfo;
+struct ChannelUserInfo { char name[20]; int color; int house; int Unknown_1C; int accepted; char pad[0x70]; }; // the m85 wonline.cpp record (0x94 bytes)
 struct DebugPage;
 struct HINSTANCE__;
 struct HWND__;
-struct PixelFXTypeStruct;
+struct PixelFXTypeStruct { int Red1; int Green1; int Blue1; int Red2; int Green2; int Blue2; int RandomBits; int LifeMask; unsigned MaxRate; unsigned MinRate; }; // ra2 PIXELFX.CPP layout (0x28 bytes)
 struct SerialSettingsType;
-struct TheaterDataType;
+struct TheaterDataType { char Name[16]; char UIName[32]; char Root[10]; char IsoRoot[10]; char Suffix[4]; char MMExtension[4]; char Letter[2]; float RadarTerrainBrightness; float Unknown_54; double Unknown_58; int Unknown_60; int Unknown_64; }; // the game TheaterDataType (m85 theater.h, 0x68 bytes; Suffix at +0x44)
 struct TheaterSuffixStruct;
 struct VQHandle;
-struct ZGradStruct;
+struct ZGradStruct { int BaseIncrement; int LineIncrement; int StepDenominator; int StepNumerator; int WrapIncrement; bool IsTopDown; }; // m85 _zbuffer.h layout (0x18 bytes)
 template <class T> class TRect { public: T X; T Y; T Width; T Height; }; // storage-only stub of the game TRect<int>
 class Cell { public: unsigned char Storage[4]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
 class Object_A28E20 { public: unsigned char Storage[8]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
@@ -45,6 +45,7 @@ class UDPInterfaceClass { public: static int UDPListenPort; }; // class statics 
 
 extern char const Keys[] = "[PublicKey]\n1=AihRvNoIbTn85FZRYNZRcT+i6KpU+maCsEqr3Q5q+LDB5tH7Tz2qQ38V\n\n"; // level-2 1.001: retail 0x785a70 (.rdata), referenced 1; string only (Init_Keys uses strlen(Keys)); the bytes after its terminator belong to other objects
 extern char const * const SourceName[6] = {"North", "East", "South", "West", "Air", 0}; // level-2 1.001: retail 0x785b50 (.rdata), referenced 2
+extern TheaterDataType const Theaters[3] = {{"TEMPERATE", "Name:Temperate", "TEMPERAT", "ISOTEMP", "TEM", "MMT", "T", 1.0f, 1.6f, 1.0, -1, 0}, {"SNOW", "Name:Snow", "SNOW", "ISOSNOW", "SNO", "MMS", "A", 0.8f, 1.1f, 0.75, -1, 0}, {"URBAN", "Name:Urban", "URBAN", "ISOURB", "URB", "MMU", "U", 1.0f, 1.6f, 1.0, 0, 0}}; // level-2 1.001 (link9): retail 0x785b68 (.rdata), referenced 32 claims; THEATER_COUNT 3 x 0x68 = 0x138 bytes up to the next retail object 0x785ca0 (GUIDE W34/W45); values = the GAME.EXE bytes; TheaterSuffixes (0x785bac) is its Suffix member
 extern char const * const ArmorName[11] = {"none", "flak", "plate", "light", "medium", "heavy", "wood", "steel", "concrete", "special_1", "special_2"}; // level-2 1.001: retail 0x788e28 (.rdata), referenced 3
 extern char const * const CrateNames[19] = {"Money", "Unit", "HealBase", "Cloak", "Explosion", "Napalm", "Squad", "Darkness", "Reveal", "Armor", "Speed", "Firepower", "ICBM", "Invulnerability", "Veteran", "IonStorm", "Gas", "Tiberium", "Pod"}; // level-2 1.001: retail 0x788e54 (.rdata), referenced 3
 extern int const LoadScreenWidths[3] = {640, 800, 1024}; // level-2 1.001: retail 0x798bfc (.rdata), referenced 4
@@ -344,3 +345,8 @@ int PacketLossPercent; // level-2 1.001: retail 0xb10338 (.data), referenced 1
 bool IsMalformedPacketReported; // level-2 1.001: retail 0xb103b4 (.data), referenced 1
 char _kickmessage[64]; // level-2 1.001: retail 0xb10840 (.data), referenced 1
 extern "C" const _GUID IID_IDirectDraw4 = {0x9c59509a, 0x39bd, 0x11d1, {0x8c, 0x4a, 0x00, 0xc0, 0x4f, 0xd9, 0x30, 0xc5}}; // level-2 1.001: retail 0x79c568 (.rdata); DirectX 6 SDK GUID, not in the VC6 DXGUID.LIB
+ATL::CComModule _Module; // level-2 1.001 (link9): retail 0xb0e7e8 (.data, zero), referenced 12 claims (wonline); size = sizeof(ATL::CComModule) 0x84 (retail spacing 0x88 to g_WDT_GDILoseEmphasisSounds)
+ChannelUserInfo g_UserInfo[16]; // level-2 1.001 (link9): retail 0xb0f1c8 (.data, zero), referenced 38 claims (wonline); 16 x 0x94 = 0x940 = the retail spacing to g_PingsSent (0xb0fb08)
+char const * Missions[30] = {"Sleep", "Attack", "Move", "QMove", "Retreat", "Guard", "Sticky", "Enter", "Capture", "Eaten", "Harvest", "Area Guard", "Return", "Stop", "Ambush", "Hunt", "Unload", "Sabotage", "Construction", "Selling", "Repair", "Rescue", "Missile", "Harmless", "Open", "Patrol", "Paradrop Approach", "Paradrop Overfly", "Wait", "Attack Move"}; // level-2 1.001 (link9): retail 0x7b8704 (.data), referenced 13 claims (m85 mission.cpp); MISSION_COUNT 30 pointers = 0x78 bytes, up to the first of its own strings (0x7b877c); the strings are the GAME.EXE strings the retail pointers address
+ZGradStruct ZGradients[4] = {{1, 1, 1, 1, -1, true}, {2, 3, 2, 3, -1, true}, {1, 3, 1, 3, 1, false}, {1, 1, -1, -1, -1, true}}; // level-2 1.001 (link9): retail 0x7b90f8 (.data), referenced 2 claims (m85 blit.cpp); ZGRAD_COUNT 4 x 0x18 = 0x60 bytes, up to the RTTI descriptor at 0x7b9158; values = the GAME.EXE bytes
+PixelFXTypeStruct PixelFXTypes[2] = {{158, 158, 224, 40, 40, 80, 5, 4095, 12, 3}, {255, 255, 240, 176, 144, 0, 0, 4095, 30, 15}}; // level-2 1.001 (link9): retail 0x7d5958 (.data), referenced 1 claim (ra2 PIXELFX.CPP); 2 x 0x28 = 0x50 bytes, up to the RTTI descriptor at 0x7d59a8; values = the GAME.EXE bytes
