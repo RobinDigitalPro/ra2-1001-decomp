@@ -276,7 +276,7 @@ public:
 
     static rc_ptr<Territory> Create(int id, INIClass & ini, Wstring const & section,
         Wstring const & shape_prefix, Wstring const & name_prefix);
-    static rc_ptr<Territory> Find(DynamicVectorClass<rc_ptr<Territory> > & list, int id);
+    // level-2 1.001: Find is the free function Find_Territory 0x325d70 (claimed in m85 wdtterr.cpp; port3, was static Territory::Find)
 
     void Create_Overlay(MSEngine & engine, void * palette, Point2D const & offset);
     void Create_Highlight(MSEngine & engine, void * palette, Point2D const & offset);
@@ -408,8 +408,8 @@ inline rc_ptr<T> Find_ID(VectorCursor<rc_ptr<T>, V> & cursor, int id)
 }
 
 // 0x325d70
-rc_ptr<Territory> Territory::Find(DynamicVectorClass<rc_ptr<Territory> > & list, int id)
-{
-    VectorCursor<rc_ptr<Territory>, DynamicVectorClass<rc_ptr<Territory> > > cursor(list);
-    return Find_ID(cursor, id);
-}
+// level-2 1.001: twin of the claimed m85 WorldDominationTour::Find_Territory 0x325d70 removed (port3, W51)
+
+
+
+

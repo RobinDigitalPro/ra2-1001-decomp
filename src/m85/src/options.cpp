@@ -670,28 +670,28 @@ BOOL CALLBACK Hotkey_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 /// dismisses it. The title screen is kept refreshed while the dialog is up outside of a
 /// game.
 /// </summary>
-bool OptionsClass::Hotkey_Dialog(void)
-{
-	int res = -1; // RA2: Hotkey_Dialog at 0x5DA360 has no HWND
+// level-2 1.001: twin of the claimed ra2 OptionsClass::Keyboard_Options 0x5d29e0 removed (port3, W51)
 
-	HWND handle = OwnerDraw::Begin_Dialog(163, Hotkey_Dialog_Proc, 0); // RA2: Hotkey_Dialog at 0x5DA360 matches only so
-	if (handle != NULL) {
-		SetWindowLong(handle, DWL_USER, (LONG)&res);
-		OwnerDraw::Display_Dialog(handle);
 
-		while (res < 0) {
-			if (OwnerDraw::Dialog_Message_Handler() == true) {
-				res = 2;
-			}
-			if (!GameActive) {
-				Title_Screen_Restore();
-			}
-		}
-		OwnerDraw::End_Dialog(handle);
-	}
 
-	return(true);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -764,17 +764,17 @@ inline int Movie_Index(MovieEntry const * movies, char const * name) // RA2: not
 /// <summary>
 /// Notes that a campaign movie has been seen, so that the movies dialog lists it from now on.
 /// </summary>
-void OptionsClass::Unlock_Movie(char const * name) // RA2: 0x005DA3F0, not in TibSun
-{
-	int index = Movie_Index(SovietMovieList, name); // RA2: the Soviet list is searched first
-	if (index > LastUnlockedSovMovie) { // RA2: as above
-		LastUnlockedSovMovie = index; // RA2: as above
-	}
-	index = Movie_Index(AlliedMovieList, name); // RA2: then the Allied one
-	if (index > LastUnlockedAllMovie) { // RA2: as above
-		LastUnlockedAllMovie = index; // RA2: as above
-	}
-}
+// level-2 1.001: twin of the claimed ra2 OptionsClass::Movie_Seen 0x5d2a70 removed (port3, W51)
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -794,19 +794,19 @@ inline void Add_Movie(HWND list, MovieEntry const * movie) // RA2: not in TibSun
 /// <summary>
 /// Fills the movies dialog's list box with the intro and each campaign's movies that have been unlocked.
 /// </summary>
-void OptionsClass::Fill_Movie_List(HWND list) // RA2: 0x005DA470, not in TibSun
-{
-	Add_Movie(list, &IntroMovieEntry); // RA2: the intro is always listed
-	if (LastUnlockedSovMovie >= 0) { // RA2: as above
-		int count = LastUnlockedSovMovie + 1; // RA2: as above
-		for (MovieEntry * movie = SovietMovieList; movie->Name != NULL && count > 0; movie++, count--) { // RA2: as above
-			Add_Movie(list, movie); // RA2: as above
-		}
-	}
-	if (LastUnlockedAllMovie >= 0) { // RA2: as above
-		int count = LastUnlockedAllMovie + 1; // RA2: as above
-		for (MovieEntry * movie = AlliedMovieList; movie->Name != NULL && count > 0; movie++, count--) { // RA2: as above
-			Add_Movie(list, movie); // RA2: as above
-		}
-	}
-}
+// level-2 1.001: twin of the claimed ra2 OptionsClass::Fill_Movie_List 0x5d2af0 removed (port3, W51)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

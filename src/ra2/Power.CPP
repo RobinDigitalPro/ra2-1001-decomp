@@ -255,9 +255,9 @@ public:
     bool IsAnimating;                           // +0x1534
     int RecordedDrain;                          // +0x1538
     int RecordedOutput;                         // +0x153c
-
-    static void const * PowerShape;             // 0xa5e474
-    static bool PowerShapeAllocated;            // 0xa5e478
+private: // split1: m85 power.h decoration (@@0), one object with the claimed m85 Draw_It
+    static void const * PowerPipShape;             // 0xa5e474
+    static bool PowerPipShapeAllocated;        // 0xa5e478
 };
 
 // RTTI .?AVSidebarClass@@ : PowerClass. TabClass and ScrollClass (between SidebarClass and
@@ -284,8 +284,8 @@ extern MouseClass Map;                          // 0x81a820
 
 #define POWER_GADGET_ID     999
 
-void const * PowerClass::PowerShape;
-bool PowerClass::PowerShapeAllocated;
+void const * PowerClass::PowerPipShape;
+bool PowerClass::PowerPipShapeAllocated;
 
 static wchar_t HelpBuffer[128];                 // 0xa5e338
 
@@ -323,15 +323,15 @@ void PowerClass::One_Time()
 void PowerClass::Init_For_House()
 {
     RadarClass::Init_For_House();
-    PowerShape = Load_Alloc_Data("POWERP.SHP", PowerShapeAllocated);
+    PowerPipShape = Load_Alloc_Data("POWERP.SHP", PowerPipShapeAllocated);
 }
 
 void PowerClass::DisposeOfArt()
 {
     RadarClass::DisposeOfArt();
-    if (PowerShapeAllocated) {
-        operator delete((void *)PowerShape);
-        PowerShapeAllocated = false;
+    if (PowerPipShapeAllocated) {
+        operator delete((void *)PowerPipShape);
+        PowerPipShapeAllocated = false;
     }
 }
 

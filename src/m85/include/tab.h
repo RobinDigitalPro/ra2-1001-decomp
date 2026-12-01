@@ -167,8 +167,8 @@ void Planning_Set_Sink(INoticeSink * sink); // RA2: 0x613E00 (the planning mode'
 **	RA2: the commands of the bar's buttons (the module of the user interface commands, D:\Ra2\UICmnds.cpp).
 */
 void Attack_Move_Command(void); // RA2: 0x6F6570; 1.001 0x6EB3D0, fastcall (claimed in src/ra2/UICmnds.cpp; twins3, was __cdecl Command_Attack_Move); refused with nothing selected or a selected object that cannot
-void __cdecl Command_Beacon(void); // RA2: 0x6F64B0
-void __cdecl Command_Cheer(void); // RA2: 0x6F5C50; queues a cheer event once MaximumCheerRate frames have passed
+void Place_Beacon_Command(void); // RA2: 0x6F64B0; 1.001 0x6EB320, fastcall (claimed in src/ra2/UICmnds.cpp; port3, was __cdecl Command_Beacon)
+void All_To_Cheer_Command(void); // RA2: 0x6F5C50; 1.001 0x6EAC40, fastcall (claimed in src/ra2/UICmnds.cpp; port3, was __cdecl Command_Cheer); queues a cheer event once MaximumCheerRate frames have passed
 void Deploy_Command(void); // RA2: 0x6F5940; 1.001 0x6EA930, fastcall (claimed in src/ra2/UICmnds.cpp; twins3, was __cdecl Command_Deploy)
 void Guard_Command(void); // RA2: 0x6F5B10
 void Planning_Mode_Begin(bool sound); // RA2: 0x6F64D0

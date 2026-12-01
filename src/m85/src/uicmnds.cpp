@@ -117,7 +117,7 @@ int __fastcall Group_Count(int group); // level-2 1.001: twin of 0x2ea860 (claim
 /// <summary>
 /// Puts a text on the player's message list in the player's color.
 /// </summary>
-void __fastcall Show_Player_Message(wchar_t const * text, int delay) // RA2: 0x006F58E0
+inline void __fastcall Show_Player_Message(wchar_t const * text, int delay) // level-2 1.001: INLINE COPY of the claimed ra2 Show_Command_Message 0x2ea8d0; the claimed Select_By_Cost inlines it (port3); RA2: 0x006F58E0
 {
 	if (delay == -1) { // RA2: as above
 		delay = 240; // RA2: -1 stands for the default time, 240 frames
@@ -252,13 +252,13 @@ int CheerFrame; // RA2: 0x00AC134C; the frame the last cheer was queued, plus th
 /// <summary>
 /// Queues a cheer event once the cheer rate allows another one.
 /// </summary>
-void __cdecl Command_Cheer(void) // RA2: 0x006F5C50
-{
-	if (Frame >= CheerFrame && Session.MultiplayerObserver == 0) { // RA2: as above
-		OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::ALL_CHEER)); // RA2: a cheer event goes out at most once per MaximumCheerRate frames, never while launch announcements are muted
-		CheerFrame = Rule->MaximumCheerRate + Frame; // RA2: as above
-	}
-}
+// level-2 1.001: twin of the claimed ra2 All_To_Cheer_Command 0x2eac40 removed (port3, W51)
+void __fastcall Show_Command_Message(wchar_t const * text, int delay); // level-2 1.001: 0x2ea8d0, defined in src/ra2/UICmnds.cpp (port3)
+
+
+
+
+
 
 /// <summary>
 /// Orders the selected objects that can move to scatter.
@@ -421,12 +421,12 @@ void __cdecl Command_Delete_Plan_Or_Beacon(void) // RA2: 0x006F6490
 /// <summary>
 /// Starts placing a beacon.
 /// </summary>
-void __cdecl Command_Beacon(void) // RA2: 0x006F64B0
-{
-	if (Session.MultiplayerObserver == 0) { // RA2: as above
-		Map.Place_Beacon_Mode_Control(-1); // RA2: -1 asks for the beacon placement mode (DisplayClass::Place_Beacon_Mode_Control, 0x0049CAC0)
-	}
-}
+// level-2 1.001: twin of the claimed ra2 Place_Beacon_Command 0x2eb320 removed (port3, W51)
+
+
+
+
+
 
 /// <summary>
 /// Turns planning mode on.
@@ -786,7 +786,7 @@ void __fastcall Select_All_Combatants(bool clear) // RA2: 0x006F6D00
 	}
 	wchar_t buffer[256]; // RA2: as above
 	Get_Selection_Scope_Text(buffer); // RA2: as above
-	Show_Player_Message(buffer, -1); // RA2: as above
+	Show_Command_Message(buffer, -1); // RA2: as above (level-2 1.001: the claimed ra2 body, port3)
 	delete list; // RA2: as above
 	TypeSelectMode = 1; // RA2: as above
 	AttackMoveMode = false; // RA2: as above

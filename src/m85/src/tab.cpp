@@ -468,9 +468,9 @@ void TabClass::AI(KeyNumType &input, Point2D const & xy)	// RA2: a pressed comma
 		if (id == AttackMoveCommand) {	// RA2: as above
 			Attack_Move_Command();	// RA2: as above
 		} else if (id == BeaconCommand) {	// RA2: as above
-			Command_Beacon();	// RA2: as above
+			Place_Beacon_Command();	// RA2: as above
 		} else if (id == CheerCommand) {	// RA2: as above
-			Command_Cheer();	// RA2: as above
+			All_To_Cheer_Command();	// RA2: as above
 		} else if (id == DeployCommand) {	// RA2: as above
 			Deploy_Command();	// RA2: as above
 		} else if (id == GuardCommand) {	// RA2: as above

@@ -1475,7 +1475,7 @@ void __stdcall Planning_Send_Event(EventClass event) // RA2: 0x00614B70; sends a
 	}
 }
 
-extern void __fastcall Show_Player_Message(wchar_t const * text, int delay); // RA2: 0x006F58E0 (uicmnds); puts a text on the message list in the player's color, -1 for the default delay
+extern void __fastcall Show_Command_Message(wchar_t const * text, int delay); // RA2: 0x006F58E0 (uicmnds); 1.001 0x6EA8D0, claimed in src/ra2/UICmnds.cpp (port3, was Show_Player_Message); puts a text on the message list in the player's color, -1 for the default delay
 
 inline bool __fastcall Planning_Target_Fits(int mission, TargetClass target) // RA2: no function of its own; whether an attack or an area guard order aims at a cell or (for the area guard) at nothing
 {
@@ -2280,7 +2280,7 @@ void __fastcall Planning_Help(int kind) // RA2: 0x00616F50; shows the help text 
 void __fastcall Planning_Message(char const * label) // RA2: 0x00616FB0 (expanded in Planning_Refuse); shows a text of the string table
 {
 	wchar_t const * text = StringTable::LoadString(label, NULL, "C:\\RA2\\PlanMgr.cpp", 3231); // RA2: as above
-	Show_Player_Message(text, 0x1E0); // RA2: as above
+	Show_Command_Message(text, 0x1E0); // RA2: as above
 }
 
 void __fastcall Planning_Refuse(char const * label) // RA2: 0x00616FD0; shows a refusal once per frame and scolds

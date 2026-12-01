@@ -933,7 +933,7 @@ void Message_Input(KeyNumType &input)
 				} // RA2: as above
 				Session.Messages.EnableOverflow = false; // RA2: as above
 				wcscpy(name, Narrow_To_Wide("_")); // RA2: as above
-				BeaconManager.EditBeaconMessage(name, -1, -1, false); // RA2: as above
+				BeaconManager.Set_Text(name, -1, -1, false); // RA2: as above
 			} else { // RA2: as above
 				Session.Messages.EnableOverflow = true; // RA2: as above
 			} // RA2: as above
@@ -967,7 +967,7 @@ void Message_Input(KeyNumType &input)
 	*/
 	if ((BeaconManager.FindSelected(PlayerPtr->HeapID) && copy_input && rc == 1) || rc == 2 || rc == 4 || IMEComposing) { // RA2 0x00540C20: wide text, IME input and beacon messages
 		if (copy_input == KN_ESC) { // RA2: as above
-			BeaconManager.EditBeaconMessage(0, -1, -1, true); // RA2: as above
+			BeaconManager.Set_Text(0, -1, -1, true); // RA2: as above
 		} else { // RA2: as above
 			wcsncpy(edit, Session.Messages.Get_Edit_Buf(), 162); // RA2: as above
 			edit[161] = 0; // RA2: as above
@@ -975,7 +975,7 @@ void Message_Input(KeyNumType &input)
 			edit[161] = 0; // RA2: as above
 			wcsncat(edit, Narrow_To_Wide("_"), 162); // RA2: as above
 			edit[161] = 0; // RA2: as above
-			BeaconManager.EditBeaconMessage(edit, -1, -1, false); // RA2: as above
+			BeaconManager.Set_Text(edit, -1, -1, false); // RA2: as above
 		} // RA2: as above
 	} // RA2: as above
 
@@ -999,7 +999,7 @@ void Message_Input(KeyNumType &input)
 			} // RA2: as above
 		} else if (Session.Type == GAME_IPX || Session.Type == GAME_INTERNET) { // RA2: as above
 			if (BeaconManager.FindSelected(PlayerPtr->HeapID)) { // RA2: as above
-				BeaconManager.EditBeaconMessage(Session.Messages.Get_Edit_Buf(), -1, -1, true); // RA2: as above
+				BeaconManager.Set_Text(Session.Messages.Get_Edit_Buf(), -1, -1, true); // RA2: as above
 			} else {
 				// level-2 1.001: no online page / reply commands (the 1.006 GAME_INTERNET block is absent)
 

@@ -24,10 +24,10 @@ using namespace WorldDominationTour;
 /// <param name="tour">The tour state to take the snapshot from.</param>
 /// <param name="tick">The point in the cycle's ownership history to look at.</param>
 /// <returns>Returns with the new snapshot.</returns>
-rc_ptr<State> __fastcall State::Create(rc_ptr<WDTState> const & tour, int tick) // RA2: a counted snapshot of the tour state at the tick, made by a static Create (0x00730700)
-{
-	return(rc_ptr<State>(new State(tour, tick))); // RA2: as above
-}
+// level-2 1.001: twin of the claimed ra2 State::Create(rc_ptr<WDTState> const &, unsigned) 0x3252c0 removed (port3, W51)
+
+
+
 
 
 

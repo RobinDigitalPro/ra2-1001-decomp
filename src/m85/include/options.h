@@ -52,7 +52,7 @@ class OptionsClass {
 
 		void Fixup_Palette(void) const;
 		void Set_Shuffle(bool on);
-		void Unlock_Movie(char const * name); // RA2: raises LastUnlockedSovMovie/LastUnlockedAllMovie to the movie's index
+		void Movie_Seen(char const * name); // level-2 1.001: GAME.EXE decoration of the claim 0x5d2a70 (m85 name Unlock_Movie, port3); RA2: raises LastUnlockedSovMovie/LastUnlockedAllMovie to the movie's index
 		void Set_Repeat(bool on);
 		void Set_Score_Volume(float volume, bool feedback);
 		void Set_Sound_Volume(float volume, bool feedback);
@@ -61,7 +61,7 @@ class OptionsClass {
 		int Normalize_Volume(int volume) const;
 		int Get_Scroll_Method(void) const;
 
-		bool Hotkey_Dialog(void);
+		bool Keyboard_Options(void); // level-2 1.001: GAME.EXE decoration of the claim 0x5d29e0 (m85 name Hotkey_Dialog, port3)
 
 		/*
 		**	File I/O routines
@@ -71,7 +71,7 @@ class OptionsClass {
 
 		void Setup_Dest_Net(void);
 		void Set(void);
-		void Fill_Movie_List(HWND list); // RA2: 0x005DA470, puts the intro and every unlocked campaign movie into a list box with the entries as item data
+		void Fill_Movie_List(HWND list) const; // level-2 1.001: const as the claim 0x5d2af0 (port3); RA2: 0x005DA470, puts the intro and every unlocked campaign movie into a list box with the entries as item data
 
 		/*
 		**	This is actually the delay between game frames expressed as 1/60 of

@@ -2463,7 +2463,7 @@ void RadarClass::Render_Radar(void)
 		PixelStack.Clear();
 
 		RadarEventClass::Draw_Events();
-		BeaconManager.Draw_On_Radar(RadarSurface, RadarSurface->Get_Rect()); // RA2
+		BeaconManager.Draw_Radar(RadarSurface, RadarSurface->Get_Rect()); // RA2
 
 		if (is_tactical) {
 			if (FullRedraw) {

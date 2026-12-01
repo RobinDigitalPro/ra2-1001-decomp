@@ -15,29 +15,29 @@
 
 #include "session.h"
 
-class SerialEdit
+class SerialSettingsDialogClass // level-2 1.001: the GAME.EXE class and member names of the ra2 SerialEd.cpp claims (port3, was SerialEdit; W51)
 {
-		friend BOOL CALLBACK Com_Settings_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
+		// level-2 1.001: the dialog procedure is the static member Dialog_Proc (claimed in ra2 SerialEd.cpp; was the friend Com_Settings_Dialog_Proc)
 	public:
-		SerialEdit(void) {};
-		SerialEdit(SerialSettingsType *settings);
-		bool Dialog(SerialSettingsType *settings);
+		// level-2 1.001: no user-declared constructors in 1.001 (the ra2 claims construct the dialog object on the stack)
+		// level-2 1.001: (was SerialEdit(SerialSettingsType *))
+		bool Process(SerialSettingsType *settings); // was Dialog
 
 	private:
-		static __forceinline BOOL Handle_Message(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
-		bool Save(void);
+		static BOOL CALLBACK Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // was Handle_Message / Com_Settings_Dialog_Proc
+		bool Read_Settings(void); // was Save
 		void Init(SerialSettingsType *settings);
-		void Build_Port_Listbox(void);
-		void Build_Baud_Rate_Listbox(void);
-		void Build_Call_Wait_Listbox(void);
-		void Build_Init_String_Listbox(void);
-		void Set_Dial_Method(void);
-		void Set_String(int id);
-		void Set_Port(void);
-		void Set_Init_String(void);
-		void Set_Custom_Port(int id, int port, char *str);
+		void Build_Port_List(void); // was Build_Port_Listbox; claim 0x264190 (this TU)
+		void Build_Baud_List(void); // was Build_Baud_Rate_Listbox
+		void Build_Call_Wait_List(void); // was Build_Call_Wait_Listbox
+		void Build_Init_String_List(void); // was Build_Init_String_Listbox
+		void Update_Dial_Method(void); // was Set_Dial_Method
+		void Show_Custom_Edit(int id); // was Set_String
+		void Port_Edit_Done(void); // was Set_Port
+		void Call_Wait_Edit_Done(void); // was Set_Init_String
+		void Set_Custom_Item(int id, int port, char *str); // was Set_Custom_Port
 		void Add_Init_String(void);
-		void Delete_Init_String(void);
+		void Remove_Init_String(void); // was Delete_Init_String
 
 	private:
 		/*

@@ -124,10 +124,10 @@ inline ProgressScreenClass::~ProgressScreenClass(void)
 /// <summary>
 /// RA2: the side set with Set_Side.
 /// </summary>
-int ProgressScreenClass::Get_Side(void)
-{
-	return(Side);
-}
+// level-2 1.001: twin of the claimed ra2 ProgressScreenClass::Get_Side const 0x216a30 removed (port3, W51)
+
+
+
 
 
 /// <summary>

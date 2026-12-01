@@ -262,7 +262,7 @@ void Ingame_Menu_Dialog(void)
 					break;
 
 				case SDLG_KEYBOARD:
-					Options.Hotkey_Dialog();
+					Options.Keyboard_Options();
 					SpecialDialog = SDLG_SETTINGS;
 					break;
 

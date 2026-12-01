@@ -2172,15 +2172,15 @@ void Get_Join_Responses(void) // RA2: as above
 
 
 
-void Join_Lobby_Start_Reminder(void) // RA2: 0x005C28E0; reminds the joiner that the host starts the game
-{
-	HWND dialog = WS_Top_Window(); // RA2: as above
-	HWND item = GetDlgItem(dialog, 0x59F); // RA2: as above
-	if (Net2GetAccept(NULL) != 1) { // RA2: as above
-		SendMessage(item, 0x4DC, 0, 1); // RA2: as above
-		Lobby_Chat_Printf(-1, StringTable::LoadString("GUI:HostGameStartJoiner", NULL, "C:\\RA2\\netdlg2.cpp", 4958)); // RA2: as above
-	}
-}
+// level-2 1.001: twin of the claimed ra2 Host_Update_Start_Button 0x1bd470 removed (port3, W51)
+
+
+
+
+
+
+
+
 
 
 void __cdecl Join_Lobby_Reset_Ready(void) // RA2: 0x005C2940; sends message 0x4DC to the ready button of the joiner's lobby

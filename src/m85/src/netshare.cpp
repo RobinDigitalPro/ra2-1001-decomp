@@ -68,7 +68,7 @@ rc_ptr<WDTTerritory> Find_WDT_Territory(int index); // RA2: 0x00769690, the tour
 char * __fastcall Wide_To_Narrow(wchar_t const * text); // RA2: 0x006FA120, static buffer
 wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x006FA180, static buffer
 unsigned long __fastcall Compute_Name_CRC(wchar_t * name); // RA2: 0x005BBA50, the wide form of netdlg.h's
-void Join_Lobby_Start_Reminder(void); // RA2: 0x005C28E0, defined in netdlg2.cpp
+void Host_Update_Start_Button(void); // level-2 1.001: 0x1bd470, claimed in ra2 netdlg2.cpp (port3, was Join_Lobby_Start_Reminder); RA2: 0x005C28E0, defined in netdlg2.cpp
 void __cdecl Join_Lobby_Reset_Ready(void); // RA2: 0x005C2940, defined in netdlg2.cpp
 void Wol_Send_Start_Reminder(void); // RA2: 0x0075C960, sends the game option "G" through the chat service (the counterpart of Send_Start_Reminder)
 void Wol_Handle_Start_Reminder(void); // RA2: 0x0075C980, the joiner is told to accept: makes the ready button available and prints GUI:HostGameStartJoiner
@@ -125,7 +125,7 @@ extern char const * LobbyAcceptImage; // RA2: 0x007E6DBC, the picture of a playe
 int __fastcall Player_Control_ID(int player); // RA2: 0x004D0EE0, the id of the flag control of a player
 void __fastcall Set_Player_Map_State(char const * name, int state); // RA2: 0x005C3F00, defined above
 Wstring __fastcall Wstring_FromWide(WideWstring const & text); // RA2: 0x00771450, as netdlg2.cpp
-void Join_Lobby_Start_Reminder(void); // RA2: 0x005C28E0
+void Host_Update_Start_Button(void); // RA2: 0x005C28E0 (level-2 1.001: ra2 netdlg2.cpp claim name, port3)
 extern bool Flag_A5A8BE; // level-2 1.001: joined lobby map-availability flag shared with wonline
 extern int LobbyObserverSlot; // RA2: 0x007E6D90, as netdlg2.cpp
 extern bool g_PlayingNetGame; // RA2: 0x00B2ABD9, as windlg.cpp
@@ -928,7 +928,7 @@ void __fastcall Handle_Start_Reminder(void) // RA2: 0x005C3C20, TibSun has no su
 	if (g_pChat != NULL) {
 		Wol_Handle_Start_Reminder(); // RA2: as above
 	} else {
-		Join_Lobby_Start_Reminder(); // RA2: as above
+		Host_Update_Start_Button(); // RA2: as above
 	}
 }
 
@@ -4226,7 +4226,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 				free(copy); // RA2: as above
 				return(false); // RA2: as above
 			}
-			Join_Lobby_Start_Reminder(); // RA2: as above
+			Host_Update_Start_Button(); // RA2: as above
 		}
 		free(copy); // RA2: as above
 		return(false); // RA2: as above

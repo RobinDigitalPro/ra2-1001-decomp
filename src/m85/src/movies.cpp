@@ -491,7 +491,7 @@ bool __fastcall Find_Movie_File(char const * name, char * out, bool unused)
 		ext++;
 	}
 	*ext = '\0';
-	Options.Unlock_Movie(buffer);
+	Options.Movie_Seen(buffer);
 	strcpy(ext, ".BIK");
 	if (CCFileClass(buffer).Is_Available()) {
 		if (out != NULL) {

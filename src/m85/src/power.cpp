@@ -84,8 +84,8 @@ static inline int Power_X(void)
 }
 
 
-void const * PowerClass::PowerPipShape;
-bool PowerClass::PowerPipShapeAllocated; // RA2
+// split1: PowerClass::PowerPipShape (0xa5e474) is defined once, in ra2 Power.CPP (the claimed Init_For_House writes it)
+// split1: PowerClass::PowerPipShapeAllocated (0xa5e478) likewise
 
 
 /***********************************************************************************************

@@ -454,7 +454,7 @@ namespace WorldDominationTour
 			State(void); // RA2: 0x007307F0
 			State(rc_ptr<WDTState> const & tour, unsigned int tick); // RA2: 0x00730830
 			virtual ~State(void); // RA2: 0x007308E0
-			static rc_ptr<State> __fastcall Create(rc_ptr<WDTState> const & tour, int tick); // RA2: 0x00730700
+			static rc_ptr<State> __fastcall Create(rc_ptr<WDTState> const & tour, unsigned tick); // level-2 1.001: unsigned as the claim 0x3252c0 (ra2 TU_7250F0.cpp; port3); RA2: 0x00730700
 			static rc_ptr<State> __fastcall Create(void); // RA2: 0x00730790; the empty state
 			int Owner_Of(unsigned int terr) const; // RA2: 0x00730890
 			int Count_Owned(int owner) const; // RA2: 0x00730900; counts the territories of owner 2 and 3 only
@@ -631,7 +631,7 @@ namespace WorldDominationTour
 			void Set_Back_Hot(MSEngine * engine, bool hot); // RA2: 0x0072A6D0
 			void Set_Back_Down(MSEngine * engine, bool down); // RA2: 0x0072A720
 			int Is_Over_Back(Point2D const & point) const; // RA2: 0x0072A770; inside the back button's rectangle (+0x54)
-			rc_ptr<Territory> Get_Territory(int index) { return(Find_Territory(Territories, index)); } // RA2: the territory with this number; inline (an out-of-line copy is 0x007302B0 in WDTSel.cpp)
+			rc_ptr<Territory> Find_Territory(int index) { return(WorldDominationTour::Find_Territory(Territories, index)); } // level-2 1.001: GAME.EXE decoration of the claim 0x324e70 (ra2 WDTSel.cpp Map::Find_Territory; m85 name Get_Territory, port3); RA2: the territory with this number; inline (an out-of-line copy is 0x007302B0 in WDTSel.cpp)
 
 		public:
 			int MapNumber; // RA2: +0x08; the entry of [MAPS]

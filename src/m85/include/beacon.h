@@ -45,15 +45,15 @@ class BeaconManagerClass
 		void Clear_Slots(void); // RA2: 0x0042E150; deletes every beacon
 		void Load_Art(void); // RA2: 0x0042E1A0; loads PBEACON.SHP and RDRBEACN.SHP and takes their sizes and frame counts
 		void Draw(Surface * surface, Rect bounds); // RA2: 0x0042E290; the beacons the player may see
-		void Place_Beacon(int house, Coord coord, int id); // RA2: 0x0042E370; adds a beacon in a free slot of the house (id -1) or replaces the one in slot id, and tells the other players
+		void Place(int house, Coord coord, int id); // level-2 1.001: GAME.EXE decoration of the claim 0x42e340 (m85 name Place_Beacon, port3); RA2: 0x0042E370; adds a beacon in a free slot of the house (id -1) or replaces the one in slot id, and tells the other players
 		bool Select_Beacon(Coord coord); // RA2: 0x0042E740; starts editing the beacon near the position
 		void Clear_Selection(void); // RA2: 0x0042E830; stops editing every beacon
 		void Remove_All_Beacons(int house); // RA2: 0x0042EBE0; removes every beacon of the house
 		BeaconClass * FindBeaconAt(Coord coord);
 		bool CanPlaceBeacon(int owner); // RA2: 0x0042E700; the house may place another beacon (YR: CanPlaceBeacon)
 		BeaconClass * FindSelected(int owner); // RA2: 0x0042E940; the house's beacon that is being edited, if any
-		void EditBeaconMessage(wchar_t const * text, int house, int slot, bool done); // RA2: 0x0042EC20; text being typed for the beacon, or none to stop editing
-		void Draw_On_Radar(Surface * surface, Rect bounds); // RA2: 0x0042EED0; marks the beacons of allies on the radar
+		void Set_Text(wchar_t const * text, int house, int slot, bool done); // level-2 1.001: GAME.EXE decoration of the claim 0x42eb70 (m85 name EditBeaconMessage, port3); RA2: 0x0042EC20; text being typed for the beacon, or none to stop editing
+		void Draw_Radar(Surface * surface, Rect bounds); // level-2 1.001: GAME.EXE decoration of the claim 0x42ee00 (m85 name Draw_On_Radar, port3); RA2: 0x0042EED0; marks the beacons of allies on the radar
 		void Remove_Beacon(int x, int y); // RA2: 0x0042E990; removes a beacon; Command_Delete_Plan_Or_Beacon calls it with -1 and -1 when no planned node is selected
 		bool Is_Flashing(void); // RA2: 0x0042EFD0; a visible beacon of an ally is in its lit phase
 

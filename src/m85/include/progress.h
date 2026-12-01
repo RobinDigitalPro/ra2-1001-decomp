@@ -34,7 +34,7 @@ class ProgressScreenClass : public INoticeSource // RA2: INoticeSource
 		void End(void);
 		void Free_Shape(void); // RA2: 0x61EE00
 		void Set_Side(int side); // RA2: 0x61EE30
-		int Get_Side(void); // RA2: 0x61EE40
+		int Get_Side(void) const; // level-2 1.001: const as the claim 0x216a30 (ra2 TU_6166B0.cpp; port3); RA2: 0x61EE40
 		ColorScheme * Text_Scheme(void) const; // RA2: 0x61EE50; level-2 1.001: claim 0x216a40 in src/ra2/unnamed/TU_6166B0.cpp (was Side_Scheme; port2)
 		ColorScheme * Bar_Scheme(void) const; // RA2: 0x61EE80; level-2 1.001: claim 0x216a70 in src/ra2/unnamed/TU_6166B0.cpp (was Text_Scheme; port2)
 		ColorScheme * Player_Scheme(int index); // RA2: 0x61EED0

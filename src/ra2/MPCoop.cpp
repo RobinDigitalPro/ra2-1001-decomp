@@ -495,10 +495,10 @@ public:
     DynamicVectorClass<NodeNameType *> Players; // +0x27e0 (0xa27da8)
     char Unknown27F8[0x27FC - 0x27F8];
     NodeNameType * Slots[8];                    // +0x27fc (0xa27dc4, meaning provisional)
-    char Unknown281C[0x33B4 - 0x281C];
-    int Field33B4;                              // +0x33b4 (0xa2897c)
+    // split1: SessionClass ends at +0x29a0 (link10); the old stub member Field33B4 at +0x33b4 (0xa2897c)
+    // lay past that end: it is the global Seed (declared below)
 };
-extern SessionClass Session;                    // 0xa255c8
+extern SessionClass Session; extern int Seed;   // 0xa255c8; Seed 0xa2897c (split1)
 
 bool Set_Scenario_Info_From_Index(int index);   // 0x5c1bd0, src/m85/src/netshare.cpp (was the twin Set_Scenario, wonline2)
 extern wchar_t NullWString[];                   // 0x82208c
@@ -1677,7 +1677,7 @@ void MPCooperative::vt_entry_88(bool won)
         }
     }
     SavedHouse = Session.House;
-    SavedField33B4 = Session.Field33B4;
+    SavedField33B4 = Seed;
     SavedTechLevel = BuildLevel;
     SavedUnitCount = Session.UnitCount;
     SavedCredits = Session.Credits;

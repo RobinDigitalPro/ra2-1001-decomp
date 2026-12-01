@@ -699,4 +699,47 @@ In the strict link (finallink object order = first claimed RVA per TU), the link
   the removal was rejected.
 - Fix (end phase): one slot name for the whole hierarchy (ra2 Multiplayer.cpp `Pick_Start_Cell` vs m85 `AssignStartingPositionsToHouse`,
   W49), or make the claimed-constructor TU the first definer in the link order.
+# port3 REMATCH additions (2026-12-01)
+
+No STEERING line, no kind-2 COUNT ANCHOR and no kind-3 construct was added. No claim's bytes changed.
+
+## INLINE COPY (rework phase: physical module merge)
+- `src/m85/src/uicmnds.cpp` `inline void __fastcall Show_Player_Message(wchar_t const *, int)`: an INLINE COPY of the
+  claimed ra2 `Show_Command_Message` 0x2ea8d0. The claimed m85 `Select_By_Cost` 0x2ecfe0 inlines it (its relocations name
+  `Session.Messages.Add_Message`, not a call). No symbol is emitted. The only out-of-line m85 use (unclaimed
+  `Select_All_Combatants`) now calls `Show_Command_Message`. Remove the copy when uicmnds is merged into one TU.
+
+## Deferred low rows (bytes identical; no execution difference)
+- ProgressScreen `Flag_Size` 0x216d70: m85 `(int *, int *)` vs the ra2 claim `(int &, int &)`. The claimed m85 Box_Size,
+  Flag_Offset and Draw_Flag inline the m85 body, while Draw_Player calls it out of line. An INLINE COPY under the claim
+  decoration would still emit a pick-any COMDAT next to the ra2 claim, so this one is left for the physical merge.
+- ProgressScreen `Set_Graphic_Data(char const *, char const *, ConvertClass *)` 0x216ae0 vs the ra2 claim
+  `Set_Shape(char const *, void *, int)`. The m85 types are the meaningful ones: the second argument is a title-page name,
+  and the third is the bar drawer. Proposal: give the ra2 claim the m85 typed name (a claim rename in TU_6166B0) instead of
+  copying the provisional `void *` / `int` into m85.
+
+## Observation for the final-exe RTTI check (non-game data)
+- `??_R3` (class hierarchy descriptor) attribute bit 0x4 is not a function of the source alone. It changes with the compile
+  path and with unrelated header text:
+  - `??_R3TechnoClass@@8`: 5 in P's full-check object, 1 when the same source is compiled at a scratch path;
+  - `??_R3MechLocomotionClass@@8` and `??_R3RocketLocomotionClass@@8`: 1 in orig, 5 after port3's two-line tab.h rename,
+    and 1 again with the old tab.h.
+
+  Retail GAME.EXE has 1 for Mech, Rocket, Tunnel and Techno (read from the COLs). Such flags belong in a link-step check or
+  patch of the RTTI data against GAME.EXE (rule 22: non-game part). They are not a reason to steer source text.
+# split1 REMATCH / DEFERRED additions (2026-12-01)
+
+## REMATCH.md rows
+- **PowerClass pip shape (split1):** ra2 Power.CPP's static members are named `PowerPipShape` / `PowerPipShapeAllocated` (private),
+  the m85 power.h decoration, so that the claimed m85 Draw_It and the claimed ra2 Init_For_House / DisposeOfArt use one object
+  (0xa5e474 / 0xa5e478). The 1.001 name is unknown (TS: PowerShape; 1.006: PowerPipShape). m85 power.cpp no longer defines them.
+  Rework: one PowerClass declaration when the power module is merged.
+- **MPCoop.cpp Seed (split1):** vt_entry_88 reads the global `Seed` (0xa2897c) instead of the stub member Session.Field33B4, which
+  lay past the end of SessionClass. Plain readable code; no steering.
+
+## DEFERRED_TO_END.md rows
+- **Online_Session_State (split1 trial):** Session.TournamentState conversion tested: wolstart 15/15, ownrdraw 243/243 with the
+  extern kept as `COUNT ANCHOR (end phase)`, wonline 364/366 (WOL_Wait_Callback 0x332a40, Pick_Lobby 0x3384e0 break: codegen, the
+  Session base is reused). Not delivered; proposed link-step label at Session + 0x0C (PROPOSALS 2). Until then the image has two
+  copies: LinkExtras (wonline, wolstart, ownrdraw, stats) and Session.TournamentState (mapgen, netshare: read only, always 0).
 

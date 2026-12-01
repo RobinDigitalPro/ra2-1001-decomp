@@ -2460,7 +2460,7 @@ void DisplayClass::Mouse_Left_Release(Coord const & coord, Cell const & cell, Ob
 				} else if (action == ACTION_PLACE_BEACON) { // RA2: as above
 					{ // level-2 1.001: no MuteSWLaunches check (a 1.006 addition)
 						Coord point = cell.As_Coord(Map[cell].Height * LEVEL_LEPTON_H); // RA2: as above
-						BeaconManager.Place_Beacon(PlayerPtr->HeapID, point, -1); // RA2: as above
+						BeaconManager.Place(PlayerPtr->HeapID, point, -1); // RA2: as above
 					}
 					Map.Place_Beacon_Mode_Control(0); // RA2: as above
 					Set_Default_Mouse(MOUSE_NORMAL, wsmall); // RA2: as above

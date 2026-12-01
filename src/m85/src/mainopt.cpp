@@ -285,7 +285,7 @@ void Main_Options_Dialog(void) // RA2: 0x00542460, the executable has the main d
 			break;
 
 			case IDC_OPTMAIN_KEYBOARD:
-				Options.Hotkey_Dialog();
+				Options.Keyboard_Options();
 				break;
 
 			default:

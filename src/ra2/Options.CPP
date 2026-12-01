@@ -407,7 +407,7 @@ extern bool GameActive;             // 0xa285a8, true while a game is in progres
 
 // ---- end of local declarations ----
 
-static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);
+BOOL CALLBACK Hotkey_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam); // level-2 1.001: the claimed m85 options.cpp body 0x5d1e20 (port3)
 
 /*
 **  Hot key modifier conversion between the game key number (WWKEY bits) and the Windows hot key
@@ -834,213 +834,213 @@ int OptionsClass::Normalize_Sound(int volume) const
 #define CB_ADDSTRING_WIDE           (WM_USER + 0xC2)
 #define LB_ADDSTRING_WIDE           (WM_USER + 0xCD)
 
-static int LastCategory = -1;                   // 0x7d257c
+// level-2 1.001: LastCategory 0x7d257c belongs to the claimed m85 Hotkey_Dialog_Proc (port3)
 
-static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
-{
-    BOOL result = OwnerDraw::Default_Dialog_Proc(dialog, message, wparam, lparam);
-    if (result) return result;
+// level-2 1.001: twin of the claimed m85 Hotkey_Dialog_Proc 0x5d1e20 removed (port3, W51)
 
-    int * retval = (int *)GetWindowLongA(dialog, DWL_USER);
-    wchar_t buffer[64];
 
-    switch (message) {
-        case WM_KEY_COMMAND_CHANGED:
-        {
-            HWND list = GetDlgItem(dialog, IDC_KEY_COMMANDS);
-            int index = SendMessageA(list, LB_GETCURSEL, 0, 0);
-            if (index == LB_ERR) break;
-            CommandClass const * command = (CommandClass const *)SendMessageA(list, LB_GETITEMDATA, index, 0);
-            HWND description = GetDlgItem(dialog, IDC_KEY_DESCRIPTION);
-            SendMessageA(description, WM_SET_TEXT_WIDE, 0, (LPARAM)command->Get_Description());
 
-            int key = 0;
-            for (int i = 0; i < HotkeyCommands.Count(); i++) {
-                if (HotkeyCommands.Fetch_By_Position(i) == command) {
-                    key = HotkeyCommands.Fetch_ID_By_Position(i);
-                    break;
-                }
-            }
 
-            HWND current = GetDlgItem(dialog, IDC_KEY_CURRENT);
-            OwnerDraw::Hotkey_Text(Key_To_Hotkey(key), buffer);
-            SendMessageA(current, WM_SET_TEXT_WIDE, 0, (LPARAM)buffer);
-            HWND hotkey = GetDlgItem(dialog, IDC_KEY_HOTKEY);
-            SendMessageA(hotkey, HKM_SETHOTKEY, 0, 0);
-            HWND assigned = GetDlgItem(dialog, IDC_KEY_ASSIGNED_TO);
-            SendMessageA(assigned, WM_SET_TEXT_WIDE, 0, (LPARAM)NullWString);
-            return TRUE;
-        }
 
-        case WM_KEY_CATEGORY_CHANGED:
-        {
-            HWND combo = GetDlgItem(dialog, IDC_KEY_CATEGORY);
-            if (SendMessageA(combo, CB_GETCURSEL, 0, 0) == LastCategory) break;
-            LastCategory = SendMessageA(combo, CB_GETCURSEL, 0, 0);
 
-            SendMessageA(combo, WM_GET_TEXT_WIDE, 64, (LPARAM)buffer);
 
-            HWND list = GetDlgItem(dialog, IDC_KEY_COMMANDS);
-            SendMessageA(list, LB_RESETCONTENT, 0, 0);
-            for (int i = 0; i < AllCommands.ActiveCount; i++) {
-                CommandClass const * command = AllCommands[i];
-                if (_wcsicmp(command->Get_Category(), buffer) == 0) {
-                    int index = SendMessageA(list, LB_ADDSTRING_WIDE, 0, (LPARAM)command->Get_UI_Name());
-                    if (index != LB_ERR) {
-                        SendMessageA(list, LB_SETITEMDATA, index, (LPARAM)command);
-                    }
-                }
-            }
 
-            HWND description = GetDlgItem(dialog, IDC_KEY_DESCRIPTION);
-            SendMessageA(description, WM_SET_TEXT_WIDE, 0, (LPARAM)NullWString);
-            HWND current = GetDlgItem(dialog, IDC_KEY_CURRENT);
-            SendMessageA(current, WM_SET_TEXT_WIDE, 0, (LPARAM)NullWString);
-            HWND assigned = GetDlgItem(dialog, IDC_KEY_ASSIGNED_TO);
-            SendMessageA(assigned, WM_SET_TEXT_WIDE, 0, (LPARAM)NullWString);
-            SendMessageA(assigned, LB_SETCURSEL, 0, 0);
-            SendMessageA(dialog, WM_KEY_COMMAND_CHANGED, 0, 0);
-            return TRUE;
-        }
 
-        case WM_KEY_ASSIGN:
-        {
-            HWND list = GetDlgItem(dialog, IDC_KEY_COMMANDS);
-            int index = SendMessageA(list, LB_GETCURSEL, 0, 0);
-            if (index == LB_ERR) break;
-            CommandClass const * command = (CommandClass const *)SendMessageA(list, LB_GETITEMDATA, index, 0);
-            HWND hotkey = GetDlgItem(dialog, IDC_KEY_HOTKEY);
-            int key = Hotkey_To_Key(SendMessageA(hotkey, HKM_GETHOTKEY, 0, 0));
 
-            if (!Can_Assign_Hotkey(command, key)) {
-                HWND error = GetDlgItem(dialog, IDC_KEY_ERROR);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #line 990 "C:\\RA2\\Options.CPP"
-                SendMessageA(error, WM_SET_TEXT_WIDE, 0, (LPARAM)StringTable::LoadString("Error:CannotMap", NULL, __FILE__, __LINE__));
-                return TRUE;
-            }
-            if (!Can_Remap_Key(key)) {
-                HWND error = GetDlgItem(dialog, IDC_KEY_ERROR);
+
+
+
+
+
 #line 998
-                SendMessageA(error, WM_SET_TEXT_WIDE, 0, (LPARAM)StringTable::LoadString("Error:CannotRemap", NULL, __FILE__, __LINE__));
-                return TRUE;
-            }
 
-            for (int i = 0; i < HotkeyCommands.Count(); i++) {
-                if (HotkeyCommands.Fetch_By_Position(i) == command) {
-                    HotkeyCommands.Remove_Index(HotkeyCommands.Fetch_ID_By_Position(i));
-                    break;
-                }
-            }
-            if (key == 0) break;
-            HotkeyCommands.Remove_Index(key);
-            if (!HotkeyCommands.Add_Index(key, command)) break;
-            return TRUE;
-        }
 
-        case WM_COMMAND:
-            switch (LOWORD(wparam)) {
-                case IDC_KEY_COMMANDS:
-                    if (HIWORD(wparam) == LBN_SELCHANGE) {
-                        SendMessageA(dialog, WM_KEY_COMMAND_CHANGED, 0, 0);
-                        HWND hotkey = GetDlgItem(dialog, IDC_KEY_HOTKEY);
-                        if (hotkey != NULL) {
-                            SetFocus(hotkey);
-                            return TRUE;
-                        }
-                    }
-                    break;
 
-                case IDC_KEY_CATEGORY:
-                    if (HIWORD(wparam) == CBN_SELCHANGE) {
-                        SendMessageA(dialog, WM_KEY_CATEGORY_CHANGED, 0, 0);
-                        return TRUE;
-                    }
-                    break;
 
-                case IDCANCEL:
-                    if (HIWORD(wparam) == BN_CLICKED) {
-                        Init_Hotkeys();
-                        *retval = 2;
-                        return TRUE;
-                    }
-                    break;
 
-                case IDC_KEY_OK:
-                    if (HIWORD(wparam) == BN_CLICKED) {
-                        CCINIClass ini;
-                        ini.Clear();
-                        for (int i = 0; i < HotkeyCommands.Count(); i++) {
-                            CommandClass const * command = HotkeyCommands.Fetch_By_Position(i);
-                            ini.Put_Int("Hotkey", command->Get_Name(), HotkeyCommands.Fetch_ID_By_Position(i));
-                        }
-                        RawFileClass file("Keyboard.ini");
-                        ini.Save(file, false);
-                        *retval = 1;
-                        return TRUE;
-                    }
-                    break;
 
-                case IDC_KEY_HOTKEY:
-                    if (HIWORD(wparam) == EN_CHANGE) {
-                        HWND error = GetDlgItem(dialog, IDC_KEY_ERROR);
-                        SendMessageA(error, WM_SET_TEXT_WIDE, 0, (LPARAM)NullWString);
-                        int key = Hotkey_To_Key(SendMessageA((HWND)lparam, HKM_GETHOTKEY, 0, 0));
-                        wchar_t const * name = NULL;
-                        if (HotkeyCommands.Is_Present(key)) {
-                            name = HotkeyCommands[key]->Get_UI_Name();
-                        }
-                        if (name == NULL) {
-                            name = NullWString;
-                        }
-                        HWND assigned = GetDlgItem(dialog, IDC_KEY_ASSIGNED_TO);
-                        SendMessageA(assigned, WM_SET_TEXT_WIDE, 0, (LPARAM)name);
-                        return TRUE;
-                    }
-                    break;
 
-                case IDC_KEY_DEFAULTS:
-                    if (HIWORD(wparam) == BN_CLICKED) {
-                        DebugString("Deleting users KEYBOARD.INI\n");
-                        CCFileClass file("KEYBOARD.INI");
-                        file.Delete();
-                        Init_Hotkeys();
-                        SendMessageA(dialog, WM_KEY_FILL_CATEGORIES, 0, 0);
-                        return TRUE;
-                    }
-                    break;
 
-                case IDC_KEY_ASSIGN:
-                    SendMessageA(dialog, WM_KEY_ASSIGN, 0, 0);
-                    SendMessageA(dialog, WM_KEY_COMMAND_CHANGED, 0, 0);
-                    return TRUE;
-            }
-            break;
 
-        case WM_DIALOG_INIT:
-            SendMessageA(dialog, WM_KEY_FILL_CATEGORIES, 0, 0);
-            return FALSE;
 
-        case WM_KEY_FILL_CATEGORIES:
-        {
-            HWND combo = GetDlgItem(dialog, IDC_KEY_CATEGORY);
-            SendMessageA(combo, CB_RESETCONTENT, 0, 0);
-            for (int i = 0; i < AllCommands.ActiveCount; i++) {
-                CommandClass const * command = AllCommands[i];
-                if (SendMessageA(combo, CB_FINDSTRINGEXACT_WIDE, 0, (LPARAM)command->Get_Category()) == CB_ERR) {
-                    SendMessageA(combo, CB_ADDSTRING_WIDE, 0, (LPARAM)command->Get_Category());
-                }
-            }
-            SendMessageA(combo, CB_SETCURSEL, 0, 0);
-            LastCategory = -1;
-            SendMessageA(dialog, WM_KEY_CATEGORY_CHANGED, 0, 0);
-            break;
-        }
 
-        default:
-            return FALSE;
-    }
-    return TRUE;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #define IDD_KEYBOARD                0xA3
 
@@ -1050,7 +1050,7 @@ static BOOL CALLBACK Keyboard_Dialog_Proc(HWND dialog, UINT message, WPARAM wpar
 bool OptionsClass::Keyboard_Options()
 {
     int result = -1;
-    HWND dialog = OwnerDraw::Begin_Dialog(IDD_KEYBOARD, Keyboard_Dialog_Proc, 0);
+    HWND dialog = OwnerDraw::Begin_Dialog(IDD_KEYBOARD, Hotkey_Dialog_Proc, 0);
     if (dialog != NULL) {
         SetWindowLongA(dialog, DWL_USER, (LONG)&result);
         OwnerDraw::Display_Dialog(dialog);

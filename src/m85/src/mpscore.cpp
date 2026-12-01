@@ -78,11 +78,11 @@ static MPlayerScoreType * SortedScores[MAX_MULTI_NAMES]; // RA2: 0x00A715F0, the
 static int ReservedA; // RA2: 0x00A71684, cleared by the screen's constructor and read by nothing else (YR: the same pair beside its sorted table)
 static int ReservedB; // RA2: 0x00A71688, as above
 
-class MPScoreScreen // RA2: the screen (YR: MPScoreScreen, ctor 0x5AAA20); scenario.cpp declares it the same way
+class MPScoreClass // level-2 1.001: the ra2 MPScore.cpp claim names (port3, was MPScoreScreen); RA2: the screen (YR: MPScoreScreen, ctor 0x5AAA20); scenario.cpp declares it the same way
 {
 	public:
-		MPScoreScreen(void);
-		void Presentation_005AAA40(void); // RA2: 0x5AAA40, shows the screen (placeholder name; scenario.cpp declares it the same way)
+		MPScoreClass(void);
+		void Presentation(void); // RA2: 0x5AAA40, shows the screen (placeholder name; scenario.cpp declares it the same way)
 };
 
 void __fastcall MP_Score_Format_Time(wchar_t * buffer, int time);
@@ -97,13 +97,13 @@ int __cdecl MP_Score_Compare(void const * left, void const * right);
 /// The screen holds no data of its own: it clears the file's static sort table (and the
 /// two spare values beside it), and everything it shows comes from the session's score table.
 /// </summary>
-MPScoreScreen::MPScoreScreen(void) // RA2: 0x005AAA20
-{
-	ReservedB = ReservedA = 0; // RA2: as above
-	for (int index = 0; index < MAX_MULTI_NAMES; index++) { // RA2: the executable clears the table with one rep stosd
-		SortedScores[index] = NULL; // RA2: as above
-	}
-}
+// level-2 1.001: twin of the claimed ra2 MPScoreClass::MPScoreClass 0x1a7610 removed (port3, W51)
+
+
+
+
+
+
 
 
 /// <summary>
@@ -112,17 +112,17 @@ MPScoreScreen::MPScoreScreen(void) // RA2: 0x005AAA20
 /// before and after the dialog, so the dialog's background is right whichever way the
 /// surfaces are flipped.
 /// </summary>
-void MPScoreScreen::Presentation_005AAA40(void) // RA2: 0x005AAA40
-{
-	Load_MP_Score_Art(Scen->IsGDI == false); // RA2: the side of the art is 1 unless the scenario is GDI's
-	Rect rect(0, 0, VideoModeWidth, VideoModeHeight); // RA2: the whole screen
-	Draw_MP_Score_Screen(HiddenSurface, rect); // RA2: as above
-	Update_Visible_Surface(true, HiddenSurface, NULL); // RA2: as above
-	Dialog_Box(MPSCORE_DIALOG, MP_Score_Dialog_Proc, false); // RA2: the dialog is shown without its own fade
-	Draw_MP_Score_Screen(HiddenSurface, rect); // RA2: as above
-	Update_Visible_Surface(true, HiddenSurface, NULL); // RA2: as above
-	Free_MP_Score_Art(); // RA2: as above
-}
+// level-2 1.001: twin of the claimed ra2 MPScoreClass::Presentation 0x1a7630 removed (port3, W51)
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

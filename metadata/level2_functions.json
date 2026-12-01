@@ -60401,7 +60401,7 @@
  },
  {
   "rva": "0x1d2c10",
-  "tu": "src/ra2/Options.CPP",
+  "tu": "src/m85/src/options.cpp",
   "symbol": "?Binary_Search@@YIPAUNodeElement@?$IndexClass@HPBVCommandClass@@@@PAU12@HABU12@@Z",
   "name": "Binary_Search<IndexClass<int,CommandClass const *>::NodeElement>"
  },
@@ -73939,8 +73939,8 @@
  {
   "rva": "0x264190",
   "tu": "src/m85/src/serialed.cpp",
-  "symbol": "?Build_Port_Listbox@SerialEdit@@AAEXXZ",
-  "name": "?Build_Port_Listbox@SerialEdit@@AAEXXZ"
+  "symbol": "?Build_Port_List@SerialSettingsDialogClass@@AAEXXZ",
+  "name": "SerialSettingsDialogClass::Build_Port_List"
  },
  {
   "rva": "0x264450",

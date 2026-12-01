@@ -502,89 +502,89 @@ void SerialSettingsDialogClass::Init(SerialSettingsType * settings)
     }
 }
 
-void SerialSettingsDialogClass::Build_Port_List()
-{
-    wchar_t buffer[128];
+// level-2 1.001: twin of the claimed m85 SerialSettingsDialogClass::Build_Port_List 0x264190 removed (port3, W51)
 
-    HWND item = GetDlgItem(Dialog, IDC_PORT);
-    if (item) {
-        SendMessageA(item, CB_RESETCONTENT, 0, 0);
-        for (int i = 0; i < 4; i++) {
+
+
+
+
+
+
 #line 647
-            int index = SendMessageA(item, CB_ADDSTRING_WIDE, 0, (LPARAM)StringTable::LoadString(PortNames[i], NULL, __FILE__, __LINE__));
-            SendMessageA(item, CB_SETITEMDATA, index, i);
-        }
 
-        ModemCount = 0;
-        for (int modem = 0; modem < MAX_MODEMS; modem++) {
-            ModemRegistryEntryClass * entry = new ModemRegistryEntryClass(modem);
-            if (entry) {
-                if (entry->Get_Modem_Name()) {
-                    strncpy(ModemNames[ModemCount], entry->Get_Modem_Name(), MAX_MODEM_NAME);
-                    int index = SendMessageA(item, CB_ADDSTRING_NARROW, 0, (LPARAM)ModemNames[ModemCount]);
-                    SendMessageA(item, CB_SETITEMDATA, index, ModemCount + PORT_MODEM_FIRST);
-                    ModemCount++;
-                }
-                delete entry;
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #line 674
-        wcscpy(buffer, StringTable::LoadString("TXT_CUSTOM", NULL, __FILE__, __LINE__));
-        int index = SendMessageA(item, CB_ADDSTRING_WIDE, 0, (LPARAM)buffer);
-        SendMessageA(item, CB_SETITEMDATA, index, PORT_CUSTOM);
-        SendMessageA(item, CB_SETCURSEL, 0, 0);
 
-        if (strlen(Settings.ModemName)) {
-            index = SendMessageA(item, CB_FINDSTRING_NARROW, -1, (LPARAM)Settings.ModemName);
-            if (index == CB_ERR) {
-                index = ComboBox_Find_Item_Data(item, -1, PORT_CUSTOM);
-                if (index != -1) {
+
+
+
+
+
+
+
+
+
 #line 692
-                    swprintf(buffer, L"%s %hs", StringTable::LoadString("TXT_CUSTOM", NULL, __FILE__, __LINE__), Settings.ModemName);
-                    SendMessageA(item, CB_DELETESTRING, index, 0);
-                    index = SendMessageA(item, CB_ADDSTRING_WIDE, 0, (LPARAM)buffer);
-                    SendMessageA(item, CB_SETITEMDATA, index, PORT_CUSTOM);
-                }
-            }
-            SendMessageA(item, CB_SETCURSEL, index, 0);
-            return;
-        } else {
-            switch (Settings.Port) {
-                case 0x3F8:
-                    index = ComboBox_Find_Item_Data(item, -1, 0);
-                    break;
 
-                case 0x2F8:
-                    index = ComboBox_Find_Item_Data(item, -1, 1);
-                    break;
 
-                case 0x3E8:
-                    index = ComboBox_Find_Item_Data(item, -1, 2);
-                    break;
 
-                case 0x2E8:
-                    index = ComboBox_Find_Item_Data(item, -1, 3);
-                    break;
 
-                default:
-                {
-                    wchar_t custom[128];
-                    index = ComboBox_Find_Item_Data(item, -1, PORT_CUSTOM);
-                    if (index != -1) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #line 730
-                        swprintf(custom, L"%s %x", StringTable::LoadString("TXT_CUSTOM", NULL, __FILE__, __LINE__), Settings.Port);
-                        SendMessageA(item, CB_DELETESTRING, index, 0);
-                        index = SendMessageA(item, CB_ADDSTRING_WIDE, 0, (LPARAM)custom);
-                        SendMessageA(item, CB_SETITEMDATA, index, PORT_CUSTOM);
-                    }
-                    break;
-                }
-            }
-        }
-        SendMessageA(item, CB_SETCURSEL, index, 0);
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 void SerialSettingsDialogClass::Build_Baud_List()
 {

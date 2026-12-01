@@ -242,62 +242,62 @@ inline bool BeaconClass::Is_Visible_To_Player(void) const // RA2: 0x0042E080   /
 /// <summary>
 /// Adds a beacon of the house, in its first free slot when id is -1 or else in the given slot (replacing the one there). In a network game it announces the beacon.
 /// </summary>
-void BeaconManagerClass::Place_Beacon(int house, Coord coord, int id) // RA2: 0x0042E370
-{
-	if (!CanPlaceBeacon(house) && id == -1) { // RA2: as above
-		return; // RA2: as above
-	}
-	bool full = false; // RA2: as above
-	BeaconClass * beacon = new BeaconClass; // RA2: as above
-	if (id == -1) { // RA2: as above
-		full = true; // RA2: as above
-		int slot; // RA2: as above
-		for (slot = 0; slot < 3; slot++) { // RA2: as above
-			if (Beacons[house][slot] == NULL) { // RA2: as above
-				full = false; // RA2: as above
-				break; // RA2: as above
-			}
-		}
-		if (!full) { // RA2: as above
-			id = slot; // RA2: as above
-			Beacons[house][id] = beacon; // RA2: as above
-		}
-	} else {
-		if (Beacons[house][id]) { // RA2: as above
-			delete Beacons[house][id]; // RA2: as above
-			AllocatedCount--; // RA2: as above
-		}
-		Beacons[house][id] = beacon; // RA2: as above
-	}
-	if (full) { // RA2: as above
-		delete beacon; // RA2: as above
-		return; // RA2: as above
-	}
-	beacon->Set_Coord_And_House(coord, house); // RA2: as above
-	AllocatedCount++; // RA2: as above
-	if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH) { // RA2: the network games
-		if (house == PlayerPtr->HeapID) { // RA2: the player's own beacon: help text, the EVA line and the packet
-			Session.Messages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP1", NULL, "C:\\RA2\\Beacon.CPP", 811), PlayerPtr->Scheme, TextPrintType(0x4046), 225, false); // RA2: as above
-			Session.Messages.Add_Message(NULL, 0, StringTable::LoadString("TXT_BEACON_HELP2", NULL, "C:\\RA2\\Beacon.CPP", 812), PlayerPtr->Scheme, TextPrintType(0x4046), 225, false); // RA2: as above
-			Queue_Speech("EVA_BeaconPlaced", -1, -1); // RA2: as above
-			VocClass::PlayGlobal(Rule->PlaceBeaconSound, 1.0f, 0x2000); // RA2: as above
-			BeaconPacket packet; // RA2: as above
-			packet.Command = 0x20; // RA2: as above
-			strcpy(packet.Name, Wide_To_Narrow(Session.Players[0]->Name)); // RA2: as above
-			packet.Position = coord; // RA2: as above
-			packet.ID = (unsigned char)id; // RA2: as above
-			packet.House = (unsigned char)house; // RA2: as above
-			for (int player = 1; player < Session.Players.Count(); player++) { // RA2: as above
-				DebugString("Sending beacon placement to %s\n", Session.Players[player]); // RA2: as above
-				Ipx.Send_Global_Message(&packet, 0x3D, 1, &Session.Players[player]->Address); // level-2 1.001: no port/packet ID (was RA2: as above)
-			}
-		} else if (beacon->Is_Visible_To_Player()) { // RA2: an ally's beacon: radar event and EVA line
-			if (Submit_Radar_Event((RadarEventType)11, Cell(coord.X / 256, coord.Y / 256))) { // RA2: as above
-				Queue_Speech("EVA_BeaconDetected", -1, -1); // RA2: as above
-			}
-		}
-	}
-}
+// level-2 1.001: twin of the claimed ra2 BeaconManagerClass::Place 0x42e340 removed (port3, W51)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Whether the house has a free beacon slot.
@@ -443,65 +443,65 @@ void BeaconManagerClass::Remove_Beacon(int house, int id) // RA2: 0x0042E990
 /// <summary>
 /// Sets the text of a beacon: the one being edited when house and slot are both -1, else the one in the slot. A text the player typed is sent to the other players when it is done.
 /// </summary>
-void BeaconManagerClass::EditBeaconMessage(wchar_t const * text, int house, int slot, bool done) // RA2: 0x0042EC20
-{
-	bool edited; // RA2: as above
-	BeaconClass * beacon; // RA2: as above
-	edited = house == -1 && slot == -1; // RA2: as above
-	if (edited) { // RA2: as above
-		beacon = FindSelected(-1); // RA2: as above
-	} else {
-		beacon = Beacons[house][slot]; // RA2: as above
-	}
-	if (beacon) { // RA2: as above
-		beacon->Set_Text(text); // RA2: as above
-		if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH) { // RA2: the network games
-			if (edited && beacon->HouseID == PlayerPtr->HeapID && done) { // RA2: the player's own beacon is announced
-				BeaconTextPacket packet; // RA2: as above
-				packet.Command = 0x22; // RA2: as above
-				strcpy(packet.Name, Wide_To_Narrow(Session.Players[0]->Name)); // RA2: as above
-				if (text) { // RA2: as above
-					wcsncpy(packet.Text, text, 128); // RA2: as above
-				} else {
-					wcscpy(packet.Text, Narrow_To_Wide("")); // RA2: as above
-				}
-				packet.House = (char)PlayerPtr->HeapID; // RA2: as above
-				packet.Slot = -1; // RA2: as above
-				for (int index = 0; index < 3; index++) { // RA2: as above
-					if (Beacons[packet.House][index] == beacon) { // RA2: as above
-						packet.Slot = (char)index; // RA2: as above
-					}
-				}
-				if (packet.Slot != -1) { // RA2: as above
-					for (int player = 1; player < Session.Players.Count(); player++) { // RA2: as above
-						DebugString("Sending beacon text to %s\n", Session.Players[player]); // RA2: as above
-						Ipx.Send_Global_Message(&packet, 0x1C7, 1, &Session.Players[player]->Address); // level-2 1.001: no port/packet ID (was RA2: as above)
-					}
-				}
-			} else if (beacon->HouseID != PlayerPtr->HeapID && beacon->Is_Visible_To_Player()) { // RA2: an ally's beacon: radar event
-				Coord coord = beacon->BeaconCoord; // RA2: as above
-				Submit_Radar_Event((RadarEventType)11, Cell(coord.X / 256, coord.Y / 256)); // RA2: as above
-			}
-		}
-	}
-}
+// level-2 1.001: twin of the claimed ra2 BeaconManagerClass::Set_Text 0x42eb70 removed (port3, W51)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Marks the beacons of allies on the radar, during the lit phase of the animation.
 /// </summary>
-void BeaconManagerClass::Draw_On_Radar(Surface * surface, Rect bounds) // RA2: 0x0042EED0
-{
-	if (AllocatedCount && Frame % RadarBeaconAnimPeriod < BeaconManager.RadarBeaconFrameCount + 1) { // RA2: the frame count is read from the global manager directly, as BeaconClass::Draw_On_Radar does
-		for (int house = 0; house < 8; house++) { // RA2: as above
-			for (int slot = 0; slot < 3; slot++) { // RA2: as above
-				BeaconClass * beacon = Beacons[house][slot]; // RA2: as above
-				if (beacon && (beacon->IsActive) && PlayerPtr->Is_Ally((HousesType)beacon->HouseID) && Houses[beacon->HouseID]->Is_Ally(PlayerPtr) && !Houses[beacon->HouseID]->IsDefeated) { // RA2: the visibility test of Is_Visible_To_Player, open-coded
-					beacon->Draw_On_Radar(surface, bounds, false); // RA2: as above
-				}
-			}
-		}
-	}
-}
+// level-2 1.001: twin of the claimed ra2 BeaconManagerClass::Draw_Radar 0x42ee00 removed (port3, W51)
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Whether a visible beacon of an ally exists and the radar animation is in its lit phase.

@@ -251,7 +251,7 @@ void Selection::Handle_Click(Point2D const & point, bool & selected) // RA2: a p
 bool Selection::Select_Territory_At(Point2D const & point) // RA2: refreshes the hovered territory, then selects it
 {
 	Update_Hovered_Territory(point);
-	rc_ptr<Territory> territory = HoveredTerritoryID >= 0 ? WorldMap->Get_Territory(HoveredTerritoryID) : rc_ptr<Territory>(); // level-2: the id is unsigned, so the range test is always true and folds; what stays is the conditional temporary's zeroed flag and the copy through the default constructor and Set, as in the executable. Form adopted from gibbo101/ra2-decomp src/wdtsel.cpp @184ff3d2d6 (YR 0x0076D3A0)
+	rc_ptr<Territory> territory = HoveredTerritoryID >= 0 ? WorldMap->Find_Territory(HoveredTerritoryID) : rc_ptr<Territory>(); // level-2: the id is unsigned, so the range test is always true and folds; what stays is the conditional temporary's zeroed flag and the copy through the default constructor and Set, as in the executable. Form adopted from gibbo101/ra2-decomp src/wdtsel.cpp @184ff3d2d6 (YR 0x0076D3A0)
 	return(Select_Territory(territory));
 }
 
@@ -262,7 +262,7 @@ inline void Selection::Update_Hovered_Territory(Point2D const & point) // RA2: t
 	int id = WorldMap->Territory_At(point); // RA2: the map keeps its territories as counted pointers
 	if (id != HoveredTerritoryID) { // RA2: as above
 		HoveredTerritoryID = id; // RA2: as above
-		Select_Territory(WorldMap->Get_Territory(id)); // RA2: as above
+		Select_Territory(WorldMap->Find_Territory(id)); // RA2: as above
 	}
 }
 

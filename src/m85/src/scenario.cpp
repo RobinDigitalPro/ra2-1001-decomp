@@ -198,7 +198,7 @@ ConvertClass * __cdecl Get_Splash_Bar_Drawer(void); // RA2: 0x6F2490
 int Player_Side(void); // RA2: defined at the end of the file (level-2 1.001: an ordinary function, out-of-line copy 0x65a440)
 void Team_Types_Recalc_Task_Forces(void); // RA2: 0x6C0220, calls TeamTypeClass::Process_Task_Force (0x6C0180, YR name) for every team type
 extern CCINIClass UIINI; // RA2: 0x00839860, UI.INI (init.cpp declares it the same way)
-class MPScoreScreen { public: MPScoreScreen(void); void Presentation_005AAA40(void); }; // RA2: the multiplayer score screen (YR: MPScoreScreen, ctor 0x5AAA20); 0x5AAA40 shows it (placeholder name)
+class MPScoreClass { public: MPScoreClass(void); void Presentation(void); }; // level-2 1.001: GAME.EXE decorations of the claims 0x1a7610 / 0x1a7630 in ra2 MPScore.cpp (port3, was MPScoreScreen / Presentation_005AAA40); RA2: the multiplayer score screen (YR: MPScoreScreen, ctor 0x5AAA20); 0x5AAA40 shows it (placeholder name)
 void Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0 (init.cpp declares it the same way)
 class STLScoreScreen { public: STLScoreScreen(void); void Present(void); }; // RA2: the single player score screen (ctor 0x69A640, Presentation 0x69A650; names_proposed: UnknownScore_0069A640::Presentation_0069A650)
 void Clear_Radar_Events(void); // RA2: 0x0063C640, clears the radar events (revent.cpp)
@@ -1521,10 +1521,10 @@ void Do_Win(void)
 				if ((Session.Type == GAME_IPX || Session.Type == GAME_INTERNET) && Session.MPGameMode->vt_entry_08()) { // RA2: as above
 					Darken_Surface(NULL, true); // RA2: as above
 				} else {
-					MPScoreScreen().Presentation_005AAA40(); // RA2: 0x5AAA20, 0x5AAA40 (in place of Multi_Score_Presentation)
+					MPScoreClass().Presentation(); // RA2: 0x5AAA20, 0x5AAA40 (in place of Multi_Score_Presentation)
 				}
 			} else {
-				MPScoreScreen().Presentation_005AAA40(); // RA2: as above
+				MPScoreClass().Presentation(); // RA2: as above
 			}
 			if (Session.MPGameMode != NULL) { // RA2: as above
 				next = Session.MPGameMode->vt_entry_90(); // RA2: slot 0x90, whether another round is played
@@ -1750,10 +1750,10 @@ void Do_Lose(void)
 				if ((Session.Type == GAME_IPX || Session.Type == GAME_INTERNET) && Session.MPGameMode->vt_entry_08()) { // RA2: as above
 					Darken_Surface(NULL, true); // RA2: as above
 				} else {
-					MPScoreScreen().Presentation_005AAA40(); // RA2: 0x5AAA20, 0x5AAA40 (in place of Multi_Score_Presentation)
+					MPScoreClass().Presentation(); // RA2: 0x5AAA20, 0x5AAA40 (in place of Multi_Score_Presentation)
 				}
 			} else {
-				MPScoreScreen().Presentation_005AAA40(); // RA2: as above
+				MPScoreClass().Presentation(); // RA2: as above
 			}
 			if (Session.MPGameMode != NULL) { // RA2: as above
 				replay = Session.MPGameMode->vt_entry_90(); // RA2: slot 0x90, whether another round is played

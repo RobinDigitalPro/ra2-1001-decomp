@@ -607,7 +607,7 @@ public:
 // RTTI .?AVTerritory@WorldDominationTour@@ (see WDTTerr.cpp).
 class Territory : public ReferenceCounted {
 public:
-    static rc_ptr<Territory> Find(DynamicVectorClass<rc_ptr<Territory> > & list, int id);   // 0x325d70
+    // level-2 1.001: Find is the free function Find_Territory 0x325d70, declared below (claimed in m85 wdtterr.cpp; port3, was static Territory::Find)
     void Set_State(int state, MSEngine & engine, int unused);   // 0x325b70
     void Show_Highlight(bool show, MSEngine & engine);          // 0x325ce0
     void Set_Pending(int value);            // 0x325d50
@@ -622,7 +622,7 @@ public:
     MSAnim * HighlightAnim;          // +28
     int Pending;                     // +2C (an MSShapeAnim set by Set_Pending)
 };
-
+rc_ptr<Territory> Find_Territory(DynamicVectorClass<rc_ptr<Territory> > & list, int id);   // 0x325d70 (m85 wdtterr.cpp claim; port3)
 // Voice-over player embedded in the selection screen (0x326080..; class name provisional,
 // RTTI only has .?AVAnim@Voices@WorldDominationTour@@), size 0x3dc.
 class Voices {
@@ -664,7 +664,7 @@ public:
 
 inline rc_ptr<Territory> Map::Find_Territory(int id)
 {
-    return Territory::Find(Territories, id);
+    return WorldDominationTour::Find_Territory(Territories, id);
 }
 
 typedef VectorCursor<rc_ptr<Territory>, DynamicVectorClass<rc_ptr<Territory> > > TerritoryCursor;

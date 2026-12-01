@@ -1647,18 +1647,6 @@
   "note": "bool set by PowerClass::Draw_It; meaning unknown",
   "source": "Power.claims.json"
  },
- "?PowerShape@PowerClass@@2PBXB": {
-  "address": "0xa5e474",
-  "evidence": "data",
-  "note": "defined in this TU (BSS)",
-  "source": "Power.claims.json"
- },
- "?PowerShapeAllocated@PowerClass@@2_NA": {
-  "address": "0xa5e478",
-  "evidence": "data",
-  "note": "defined in this TU (BSS)",
-  "source": "Power.claims.json"
- },
  "_HelpBuffer": {
   "address": "0xa5e338",
   "evidence": "data",
@@ -3005,11 +2993,6 @@
   "evidence": "data",
   "note": "int[4][8]",
   "source": "Options.claims.json"
- },
- "?Keyboard_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z": {
-  "address": "0x5d1e20",
-  "evidence": "aligned_start",
-  "note": "Options.CPP hot key dialog procedure (bytes still open)"
  },
  "?Func_669010@SessionClass@@QAEXXZ": {
   "address": "0x669010",
@@ -6133,12 +6116,6 @@
   "address": "0x71af60",
   "evidence": "function_start",
   "note": "returns +0x34[theater]",
-  "source": "WDTSel.claims.json"
- },
- "?Find@Territory@WorldDominationTour@@SI?AV?$rc_ptr@VTerritory@WorldDominationTour@@@@AAV?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@H@Z": {
-  "address": "0x725d70",
-  "evidence": "function_start",
-  "note": "WDTTerr.cpp",
   "source": "WDTSel.claims.json"
  },
  "?Set_State@Territory@WorldDominationTour@@QAEXHAAVMSEngine@@H@Z": {
@@ -11393,11 +11370,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Fill_Movie_List@OptionsClass@@QAEXPAUHWND__@@@Z": {
-  "address": "0x5d2af0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?Get_Input_Record_Mode@@YIHXZ": {
   "address": "0x5223c0",
   "evidence": "function_start",
@@ -12489,11 +12461,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?Unlock_Movie@OptionsClass@@QAEXPBD@Z": {
-  "address": "0x5d2a70",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "??0BinkHandle@@QAE@PBDPAVSurface@@@Z": {
   "address": "0x42fda0",
   "evidence": "function_start",
@@ -12646,11 +12613,6 @@
  },
  "?Wol_Handle_Start_Reminder@@YIXXZ": {
   "address": "0x74a170",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Join_Lobby_Start_Reminder@@YIXXZ": {
-  "address": "0x5bd470",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -13256,11 +13218,6 @@
  },
  "?Add@?$DynamicVectorClass@PAVEventClass@@@@QAE_NABQAVEventClass@@@Z": {
   "address": "0x613220",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Show_Player_Message@@YIXPBGH@Z": {
-  "address": "0x6ea8d0",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -15119,11 +15076,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Create@State@WorldDominationTour@@SI?AV?$rc_ptr@VState@WorldDominationTour@@@@ABV?$rc_ptr@VWDTState@@@@H@Z": {
-  "address": "0x7252c0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "??0?$VectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@QAE@HPBV?$rc_ptr@VTerritory@WorldDominationTour@@@@@Z": {
   "address": "0x7206d0",
   "evidence": "function_start",
@@ -15156,11 +15108,6 @@
  },
  "??C?$rc_ptr@VMap@WorldDominationTour@@@@QBEPAVMap@WorldDominationTour@@XZ": {
   "address": "0x724ef0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Get_Territory@Map@WorldDominationTour@@QAE?AV?$rc_ptr@VTerritory@WorldDominationTour@@@@H@Z": {
-  "address": "0x724e70",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -16450,12 +16397,6 @@
   "note": "claimed in src/ra2/Beacon.CPP as ?Is_Blinking@BeaconManagerClass@@QAE_NXZ",
   "source": "m85fix_radar.claims.json"
  },
- "?Draw_On_Radar@BeaconManagerClass@@QAEXPAVSurface@@V?$TRect@H@@@Z": {
-  "address": "0x42ee00",
-  "evidence": "function_start",
-  "note": "claimed in src/ra2/Beacon.CPP as ?Draw_Radar@BeaconManagerClass@@QAEXPAVSurface@@URectangleStruct@@@Z",
-  "source": "m85fix_radar.claims.json"
- },
  "?Player_Control_ID@@YIHH@Z": {
   "address": "0x4d0a80",
   "evidence": "function_start",
@@ -16623,12 +16564,6 @@
   "address": "0x42e6f0",
   "evidence": "function_start",
   "note": "ACTION_SELECT_BEACON; the same address is claimed as ?Select_Near@BeaconManagerClass@@QAE_NUCoordStruct@@@Z (src/ra2/Beacon.CPP)",
-  "source": "m85fix_display.claims.json"
- },
- "?Place_Beacon@BeaconManagerClass@@QAEXHVCoord@@H@Z": {
-  "address": "0x42e340",
-  "evidence": "function_start",
-  "note": "ACTION_PLACE_BEACON in Mouse_Left_Release",
   "source": "m85fix_display.claims.json"
  },
  "??0EventClass@@QAE@HEW4RTTIType@@HHABVCell@@@Z": {
@@ -18264,16 +18199,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "??0MPScoreScreen@@QAE@XZ": {
-  "address": "0x5a7610",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Presentation_005AAA40@MPScoreScreen@@QAEXXZ": {
-  "address": "0x5a7630",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "??0UnknownScore_0069A640@@QAE@XZ": {
   "address": "0x68fce0",
   "evidence": "function_start",
@@ -18901,12 +18826,6 @@
   "note": "2026-11-21: 16-aligned, preceded by ret 0x10 + nop padding (verified from the image); called by Main_Options_Dialog 0x53fb50",
   "source": "w28_mainopt"
  },
- "?Hotkey_Dialog@OptionsClass@@QAE_NXZ": {
-  "address": "0x5d29e0",
-  "evidence": "function_start",
-  "note": "called by Main_Options_Dialog at 0x53fbee. ALIAS CONFLICT for the integrator: 0x1d29e0 is already claimed by src/ra2/Options.CPP as ?Keyboard_Options@OptionsClass@@QAE_NXZ; one name per address is needed (m85 optionsclass header calls it Hotkey_Dialog).",
-  "source": "w28_mainopt.claims.json"
- },
  "?TempOptions@@3VOptionsClass@@A": {
   "address": "0xa56858",
   "evidence": "data",
@@ -19060,12 +18979,6 @@
   "note": "call target in Message_Input 0x53ea70; claimed in src/ra2/Beacon.CPP as ?Find_Selected@BeaconManagerClass@@QAEPAVBeaconClass@@H@Z",
   "source": "w44_mainloop.claims.json"
  },
- "?EditBeaconMessage@BeaconManagerClass@@QAEXPBGHH_N@Z": {
-  "address": "0x42eb70",
-  "evidence": "function_start",
-  "note": "call target in Message_Input 0x53ea70; claimed in src/ra2/Beacon.CPP as ?Set_Text@BeaconManagerClass@@QAEXPBGHH_N@Z",
-  "source": "w44_mainloop.claims.json"
- },
  "?Input@MessageListClass@@QAEHAAW4KeyNumType@@G@Z": {
   "address": "0x5b2280",
   "evidence": "function_start",
@@ -19095,18 +19008,6 @@
   "evidence": "function_start",
   "note": "callee of Display_Progress (0x617cef, 0x617d3f); the function itself is still a near miss in this TU (inline cut decisions, see open)",
   "source": "w46_progress.claims.json"
- },
- "?Command_Beacon@@YAXXZ": {
-  "address": "0x6eb320",
-  "evidence": "function_start",
-  "note": "same function as UICmnds.cpp ?Place_Beacon_Command@@YIXXZ",
-  "source": "w51_tab.claims.json"
- },
- "?Command_Cheer@@YAXXZ": {
-  "address": "0x6eac40",
-  "evidence": "function_start",
-  "note": "same function as UICmnds.cpp ?All_To_Cheer_Command@@YIXXZ",
-  "source": "w51_tab.claims.json"
  },
  "?Command_Guard@@YIXXZ": {
   "address": "0x6eab00",
@@ -20787,11 +20688,6 @@
  },
  "?Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z": {
   "address": "0x4a92d0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Get_Side@ProgressScreenClass@@QAEHXZ": {
-  "address": "0x616a30",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -24270,5 +24166,17 @@
   "evidence": "data",
   "note": "defined here; exec2: RTTI struct name MPlayerScoreType (was ?EndSortedScores@@3PAPAUMPScoreRecord@@A)",
   "source": "CampScor.claims.json"
+ },
+ "?PowerPipShape@PowerClass@@0PBXB": {
+  "address": "0xa5e474",
+  "evidence": "data",
+  "note": "split1: one PowerClass pip-shape object; defined in ra2 Power.CPP (the claimed Init_For_House writes it, the claimed m85 Draw_It reads it); was ?PowerShape@PowerClass@@2PBXB",
+  "source": "Power.claims.json"
+ },
+ "?PowerPipShapeAllocated@PowerClass@@0_NA": {
+  "address": "0xa5e478",
+  "evidence": "data",
+  "note": "split1: defined in ra2 Power.CPP; was ?PowerShapeAllocated@PowerClass@@2_NA",
+  "source": "Power.claims.json"
  }
 }
