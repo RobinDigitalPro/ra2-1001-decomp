@@ -49,12 +49,12 @@
  *   Anim_From_Name -- Given a name, this finds the corresponding anim type.                   *
  *   Shorten_Attached_Anims -- Reduces attached animation durations.                           *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_41FF40.cpp are this module's own
+#define RA2_GEO_DROP (GEO_ZERO) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_41FF40.cpp are this module's own // level-2 1.001: merge5 drops GEO_ZERO: the module's first initializer is its RECT_NONE (claims read RECT_NONE at that address)
 #define INCLUDE_COM
-#define RA2_GEO_LATE (GEO_RECT_NONE) // level-2 1.001: RECT_NONE follows COORD_NONE in this module (retail order of its first initializers)
+// level-2 1.001: merge5: no RA2_GEO_LATE here: the module's RECT_NONE is its FIRST initializer (0x1ff20, read by Draw_It / Middle)
 #include "always.h"
+#include "rect.h" // level-2 1.001: merge5: RECT_NONE is this module's first initializer (one zero rectangle, read by the claims)
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
-
 #include "anim.h"
 
 #include "_bench.h"

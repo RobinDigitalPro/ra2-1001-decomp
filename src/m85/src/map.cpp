@@ -56,10 +56,10 @@
  *   MapClass::Zone_Span -- Flood fills the specified zone from the cell origin.               *
  *   MapClass::Pick_Random_Location -- Picks a random location on the map.                     *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_541490.cpp are this module's own
+#define RA2_GEO_DROP (GEO_ZERO) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_541490.cpp are this module's own // level-2 1.001: merge5 drops GEO_ZERO: the module's first initializer is its RECT_NONE (claims read RECT_NONE at that address)
 #include "always.h"
+#include "rect.h" // level-2 1.001: merge5: RECT_NONE is this module's first initializer (one zero rectangle, read by the claims)
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
-
 #include "map.h"
 
 #include "_alpha.h"

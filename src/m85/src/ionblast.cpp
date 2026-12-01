@@ -101,8 +101,8 @@ IonBlastClass::~IonBlastClass(void)
 // level-2: body forms adopted from meastes/redalert2-decomp src/recovered/ionblast.cpp @613e28e4e0 (GPL-3.0-or-later).
 inline float Length_Of(Vector3 const & v) { return fastmath::sqrt((double)v.X * v.X + (double)v.Y * v.Y + (double)v.Z * v.Z); }
 
-// level-2 1.001: per-module geometry constant, initialized at RVA 0x120650.
-static const int IonBridgeLeptonHeight = (int)(LEVEL_LEPTON_H * BRIDGE_CELL_HEIGHT + 0.5);
+// level-2 1.001: (merge5) the bridge height AI reads (0xa39be0, initialized at RVA 0x120650) is this module's BRIDGE_LEPTON_HEIGHT
+// copy (geometry.h); 1.006's separate IonBridgeLeptonHeight had a second, 1.001-foreign initializer.
 
 // level-2 1.001: ported from meastes/redalert2-decomp src/recovered/ionblast.cpp @613e28e4e0 (GPL-3.0-or-later).
 void IonBlastClass::AI(void)
@@ -125,7 +125,7 @@ void IonBlastClass::AI(void)
 			new AnimClass(Rule->IonBeam, Position + Coord(0,0,5), 0, 1, (ShapeFlags_Type)(SHAPE_CENTER|SHAPE_WIN_REL), 0); // RA2: as above
 
 			if (Map[Position].IsUnderBridge) { // RA2: as above
-				Coord coord = Coord(Position.X, Position.Y, IonBridgeLeptonHeight + Position.Z); // level-2 1.001: the constructor form (meastes)
+				Coord coord = Coord(Position.X, Position.Y, BRIDGE_LEPTON_HEIGHT + Position.Z); // level-2 1.001: the constructor form (meastes)
 				Explosion_Damage(coord, Rule->IonCannonDamage, NULL, Rule->IonCannonWarhead, true); // RA2: as above
 			}
 

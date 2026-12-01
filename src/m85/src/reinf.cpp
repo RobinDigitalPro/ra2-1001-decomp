@@ -37,7 +37,7 @@
  *   _Who_Can_Pop_Out_Of -- Find a suitable host for these reinforcements.                     *
  *   _Need_To_Take -- Examines unit to determine if it should be confiscated.                  *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_ZERO | GEO_SIZE_CELL_DIAGONAL | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_ANGLE_90 | GEO_LEVEL_LEPTON_H | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_BRIDGE_LEPTON_HEIGHT | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_630D30.cpp are this module's own
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
 
@@ -71,8 +71,8 @@
 static FootClass * _Create_Group(TeamTypeClass const * teamtype); // RA2: defined after its first caller
 static bool _Pop_Group_Out_Of_Object(FootClass * group, TechnoClass * object); // RA2: defined after its first caller
 inline void Record_Radar_Event_Cell(Cell const & cell) { LastRadarEventCell = cell; } // level-2 1.001: no ring of recent event cells (1.006 Record_Event_Cell 0x63C6C0); the inline store costs the callers' inline budget (belongs in revent.h)
-
-
+// level-2 1.001: MERGED (merge5) from TU_630D30.cpp, this module's first function (0x230f00, before Do_Reinforcements); INFERRED name kept (1.006 reinforcement rebuild: _Need_To_Take)
+bool __fastcall TU_630D30_routine_230F00(AircraftClass const * aircraft) { return false; }
 
 
 

@@ -6,12 +6,12 @@
 // TU boundary: 0xb59a0 (first GAMECONST.H initializer) .. 0xb7664 (end of the Execute jump
 // table). The zeroing initializer 0xb7670 (.bss 0x84ded8) belongs to the next TU, whose
 // GAMECONST block starts at 0xb7690.
+#define RA2_GAMECONST_NONE // level-2 1.001: MERGED (merge5): the module-start GAMECONST.H initializers 0xb59a0..0xb5b50 are m85 event.cpp's copies (its Execute reads them)
 #include "GAMECONST.H"
 #include "RECT.H"
 
-// Zero rectangle with its own dynamic initializer (0x4b5b70, .bss 0x83de60 directly before
-// EmptyCell 0x83de70). Name provisional.
-static RectangleStruct const ZeroRect(0, 0, 0, 0);
+// level-2 1.001: MERGED (merge5): the zero rectangle with its own dynamic initializer (0x4b5b70, .bss 0x83de60 directly
+// before CELL_NONE 0x83de70) is m85 event.cpp's copy too (same module start).
 
 #include <string.h>
 #include <wchar.h>

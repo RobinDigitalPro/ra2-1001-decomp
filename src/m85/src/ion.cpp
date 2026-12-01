@@ -6,7 +6,7 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
-#define RA2_GEO_DROP (GEO_ZERO | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_ZERO | GEO_CELL_NONE | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED (merge5): this module-start block 0x11e450..0x11e600 is this file's except CELL_NONE (ra2 Ion.cpp's copy, read by its code)
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
 

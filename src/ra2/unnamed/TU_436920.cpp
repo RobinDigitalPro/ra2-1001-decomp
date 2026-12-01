@@ -2,7 +2,7 @@
 // Bouncing debris physics (provisional class name BounceClass; no RTTI/vtable). Code range
 // 0x436af0..0x4375bc. The Vector3 helpers at the end are out-of-line copies of inline methods.
 #include "../RECT.H"
-static RectangleStruct const ZeroRectA(0, 0, 0, 0);
+#define RA2_GAMECONST_NONE // level-2 1.001: MERGED (merge5): the module-start initializers 0x36900..0x36ad0 (zero rectangle + GAMECONST.H) are m85 bounce.cpp's copies
 #include "../GAMECONST.H"
 #include "../COORD.H"
 #include "../FASTMATH.H"

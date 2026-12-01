@@ -127,10 +127,10 @@
  *   TechnoTypeClass::TechnoTypeClass -- Constructor for techno type objects.                  *
  *   TechnoTypeClass::Time_To_Build -- Fetches the time to build this object.                  *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (0) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_6B60C0.cpp are this module's own
+#define RA2_GEO_DROP (GEO_ZERO) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_6B60C0.cpp are this module's own // level-2 1.001: merge5 drops GEO_ZERO: the module's first initializer is its RECT_NONE (claims read RECT_NONE at that address)
 #include "always.h"
+#include "rect.h" // level-2 1.001: merge5: RECT_NONE is this module's first initializer (one zero rectangle, read by the claims)
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
-
 #include "techno.h"
 #include "bomb.h" // RA2: Draw_Post_Render reads the attached bomb
 #include "capmgr.h" // RA2: Init makes the managers

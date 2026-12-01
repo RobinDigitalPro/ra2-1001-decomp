@@ -957,4 +957,24 @@ when the m85 / ra2 module split is merged):
 - src/m85/src/tooltip.cpp: Activate, IsToolTipShowing `inline`; claims 0x2e0740 / 0x2e11a0 in src/ra2/ToolTip.cpp.
 - src/ra2/unnamed/BitFont.cpp: `struct LTRBStruct : public tagRECT {}` (the m85 type name of the RECT edges, for the decoration);
   Clip_Rect binds its pointer parameters to the former RECT references (`RECT & result = *out; ...`), same body otherwise.
+# merge5 REMATCH.md additions (2026-12-01)
+
+No new STEERING (kind 1), COUNT ANCHOR (kind 2) or kind-3 construct. All changes use real names and remove duplicates.
+
+## Header mechanism (rework phase)
+- `src/ra2/GAMECONST.H`: preprocessor guards for a TU whose module-start constants another TU of the same module emits:
+  `RA2_GAMECONST_NONE` (Event.CPP, TU_436920.cpp, Ion.cpp), `RA2_GAMECONST_KEEP_CELL_NONE` (Ion.cpp keeps CELL_NONE),
+  `RA2_GAMECONST_NO_CELL_NONE` (TU_67D300.cpp). Under RA2_GAMECONST_NONE the header declares LEVEL_LEPTON_H and
+  BRIDGE_LEPTON_HEIGHT (declarations only, for Ion.cpp's never-emitted CellClass::Height). Same role as the m85 RA2_GEO_DROP
+  bits; the rework replaces both with one module-local constants header per module.
+
+## Removed 1.006 / inferred constructs (no REMATCH action; listed for the rework)
+- queue.cpp `QueueCellNone` (INFERRED anonymous-namespace zero cell): it is the module's CELL_NONE.
+- ionblast.cpp `IonBridgeLeptonHeight`: it is the module's BRIDGE_LEPTON_HEIGHT (same retail address 0xa39be0).
+- anim.cpp `RA2_GEO_LATE (GEO_RECT_NONE)`: anim's RECT_NONE is its first initializer.
+
+## Open (not changed; RESULT_SUMMARY "Still extra")
+- wonline `_$E2`, mapgen `_$E7`: LEVEL_LEPTON_H copies without a 1.001 initializer; dropping them is count-type (shared 0.5
+  literal). sidebar `_$E23`: second zero rectangle; dropping GeoZero is count-type. Final-exe list candidates after a stage trace.
+- beacon / super / progress: one object read by claims of two TUs (needs a function move).
 

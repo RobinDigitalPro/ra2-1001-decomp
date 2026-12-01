@@ -12,9 +12,9 @@
 // and the DynamicVectorClass<AnimClass const *> instances 0x120180..0x1204d7 (claimed by
 // templates/VECTOR_INSTANCES.cpp). All .bss it writes (0xa394a8..0xa39587) lies between its own
 // GAMECONST constants, and the anchor functions read the same EmptyCell/EmptyCoord/I7/I10 copies.
-// The next TU (IonBlast, DynamicVectorClass<IonBlastClass *>) starts with the GAMECONST block
-// 0x1204e0. src/ra2/unnamed/TU_51E450.cpp reconstructs the same GAMECONST block and is therefore
-// a duplicate of this file's initializers (left untouched here; for the integrator).
+// The next TU (IonBlast, DynamicVectorClass<IonBlastClass *>) starts with the GAMECONST block 0x1204e0.
+#define RA2_GAMECONST_NONE // level-2 1.001: MERGED (merge5): the module-start block 0x11e450..0x11e600 is m85 ion.cpp's (its claimed initializers and code)
+#define RA2_GAMECONST_KEEP_CELL_NONE // level-2 1.001: except CELL_NONE (0x11e5f0, .bss 0xa394e8), which this file's code and Coords read
 #include "GAMECONST.H"
 #include "ABSTRACT.H"
 #include "RECT.H"

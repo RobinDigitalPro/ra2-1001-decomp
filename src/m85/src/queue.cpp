@@ -72,11 +72,11 @@
  *   Print_Framesync_Values -- displays frame-sync variables               *
  *   Check_Mirror -- Checks mirror memory                                  *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_NONE_REDECL) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of TU_61AB40.cpp are this module's own (merge5)
 #include "always.h"
-
+#include "geometry.h" // level-2 1.001: MERGED module start: this module's own geometry constants (were TU_61AB40.cpp; merge5)
 #include "queue.h"
-namespace { extern const Cell QueueCellNone; } // level-2 1.001: INFERRED queue-owned zero cell read by Spread_Units_Around_Cell.
+// level-2 1.001: (merge5) the zero cell Spread_Units_Around_Cell reads at 0xA5FC10 is this module's CELL_NONE (written by the module-start initializer 0x61ACE0).
 #include "_keyboar.h"
 #include "_logic.h"
 #include "_map.h"
@@ -3650,7 +3650,7 @@ void __fastcall Spread_Units_Around_Cell(int start, int count) // RA2: 0x0062929
 		return;
 	}
 	Cell dest = cptr->CellID;
-	if (dest == QueueCellNone) {
+	if (dest == CELL_NONE) {
 		return;
 	}
 	DynamicVectorClass<ObjectClass *> list;
@@ -7042,5 +7042,5 @@ void __fastcall Mark_Player_Heard(int index)
 	TheirFrameSync[index].heard = timeGetTime();
 }
 
-// level-2 1.001: INFERRED initializer at 0x61ACE0 stores the two words at 0xA5FC10.
-namespace { const Cell QueueCellNone(0, 0); }
+// level-2 1.001: the initializer at 0x61ACE0 that stores the two words at 0xA5FC10 is CELL_NONE's (geometry.h, module start; merge5).
+

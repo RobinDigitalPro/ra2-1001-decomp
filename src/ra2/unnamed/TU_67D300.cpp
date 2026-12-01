@@ -2,7 +2,7 @@
 // Smudge types (craters and scorch marks). The class name comes from RTTI; all member, method and
 // variable names are provisional (Westwood style).
 #include "../RECT.H"
-static RectangleStruct const ZeroRectA(0, 0, 0, 0);
+#define RA2_GAMECONST_NO_CELL_NONE // level-2 1.001: MERGED (merge5): the module's zero rectangle 0x27d2e0 and CELL_NONE 0x27d4a0 are m85 smudtype.cpp's copies (its code reads CELL_NONE)
 #include "../GAMECONST.H"
 #include <new.h>
 #include <stdlib.h>
