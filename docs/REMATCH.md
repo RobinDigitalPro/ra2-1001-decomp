@@ -526,4 +526,18 @@ step and on the rebased final tree (result/evidence/gauges.txt).
 - The accepted form renames BOTH overloads to Compute_CRC, one identifier for one identifier. It is neutral for Print_CRCs and
   for all 366 wonline claims, so no anchor was re-tuned. Its OnChannelJoin window is still 2, 10 and 11, and its OnGameStart
   window is 1 and 5-9 (gauge/work_s2bsweep.txt).
+# vtpick1 REMATCH additions (2026-12-01)
+
+No STEERING line, COUNT ANCHOR, kind-2 or kind-3 construct was added. These entries record the labelled source decisions for
+the rework phase.
+
+| file | change | evidence | rework note |
+|---|---|---|---|
+| src/m85/include/slider.h | SliderClass::Action / Draw_Thumb moved from protected to public (labelled `level-2 1.001`) | the claimed SLIDER.CPP bodies 0x27a240 / 0x27a350 are decorated public (`UAE`); one SliderClass vtable name per slot | the 1.001 access is unknown: RTTI does not record it. The WW original style is protected. Revisit together with the GadgetClass / GaugeClass access twins (PROPOSALS 5). |
+| src/m85/include/connect.h | ConnectionClass constructor takes `unsigned long` retry_delta / max_retries / timeout (labelled) | the claimed constructor 0x810c0 is `...HHHGKKKH` | none |
+| src/ra2/Connect.CPP | Send_Packet's last argument `int flags` (was unsigned char); slot 6 renamed Virtual_06 -> Discard_Undeliverable_Packets (claim renames, same bytes) | the claimed m85 overrides IPXGlobalConnClass::Send_Packet 0x123b60 (`...HHH`) and ::Discard_Undeliverable_Packets 0x1239f0 | none |
+| src/ra2/NullMgr.CPP | the ConnectionClass stub's Send_Packet takes `int flags` | the same as Connect.CPP | none |
+
+Link-only change: m85 slider.cpp and connect.cpp leave the link (link_exclude.json, with reasons). They are claimless 1.006
+copies whose pick-any vtable / `??_G` were executed instead of the claims.
 

@@ -95,7 +95,7 @@ class SliderClass : public GaugeClass
 		*/
 		int ThumbSize;
 		int ThumbStart;			// x or y position for the thumb
-
+	public: // level-2 1.001: public, as the claimed SLIDER.CPP Action 0x27a240 / Draw_Thumb 0x27a350 (vtpick1: one SliderClass vtable)
 		virtual int  Action(unsigned flags, KeyNumType &key) override;
 		virtual void Draw_Thumb(void) override;
 

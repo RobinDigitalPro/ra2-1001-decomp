@@ -118,11 +118,11 @@ public:
         unsigned long retry_delta, unsigned long max_retries, unsigned long timeout, int extralen);
     virtual ~ConnectionClass();
     virtual void Init();
-    virtual int Send_Packet(void * buf, int buflen, int ack_req, unsigned char flags);
+    virtual int Send_Packet(void * buf, int buflen, int ack_req, int flags);   // int: the claimed IPXGlobalConnClass override 0x123b60 takes int (vtpick1)
     virtual int Receive_Packet(void * buf, int buflen);
     virtual int Get_Packet(void * buf, int * buflen);
     virtual int Service();
-    virtual int Virtual_06();                   // returns 0 (meaning unknown)
+    virtual int Discard_Undeliverable_Packets();    // slot 6, returns 0; named by the claimed IPXGlobalConnClass override 0x1239f0 (vtpick1)
 protected:
     virtual int Service_Send_Queue();
     virtual int Service_Receive_Queue();
@@ -190,7 +190,7 @@ void ConnectionClass::Init()
     Queue->Init();
 }
 
-int ConnectionClass::Send_Packet(void * buf, int buflen, int ack_req, unsigned char flags)
+int ConnectionClass::Send_Packet(void * buf, int buflen, int ack_req, int flags)
 {
     ((CommHeaderType *)PacketBuf)->MagicNumber = MagicNum;
     if (ack_req) {
@@ -362,7 +362,7 @@ int ConnectionClass::Service()
     return 0;
 }
 
-int ConnectionClass::Virtual_06()
+int ConnectionClass::Discard_Undeliverable_Packets()
 {
     return 0;
 }

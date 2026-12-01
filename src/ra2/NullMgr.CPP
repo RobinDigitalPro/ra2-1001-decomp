@@ -201,7 +201,7 @@ public:
 
     virtual ~ConnectionClass();
     virtual void Init();
-    virtual int Send_Packet(void * buf, int buflen, int ack_req, unsigned char flags);
+    virtual int Send_Packet(void * buf, int buflen, int ack_req, int flags);
     virtual int Receive_Packet(void * buf, int buflen);
     virtual int Get_Packet(void * buf, int * buflen);
     virtual int Service();

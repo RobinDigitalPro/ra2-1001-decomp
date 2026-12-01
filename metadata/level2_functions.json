@@ -17392,7 +17392,7 @@
  {
   "rva": "0x811a0",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "?Send_Packet@ConnectionClass@@UAEHPAXHHE@Z",
+  "symbol": "?Send_Packet@ConnectionClass@@UAEHPAXHHH@Z",
   "name": "ConnectionClass::Send_Packet"
  },
  {
@@ -17422,8 +17422,8 @@
  {
   "rva": "0x81790",
   "tu": "src/ra2/Connect.CPP",
-  "symbol": "?Virtual_06@ConnectionClass@@UAEHXZ",
-  "name": "ConnectionClass::Virtual_06"
+  "symbol": "?Discard_Undeliverable_Packets@ConnectionClass@@UAEHXZ",
+  "name": "ConnectionClass::Discard_Undeliverable_Packets"
  },
  {
   "rva": "0x817a0",

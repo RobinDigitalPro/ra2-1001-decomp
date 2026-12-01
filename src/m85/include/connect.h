@@ -146,8 +146,8 @@ class ConnectionClass
 		Constructor/destructor.
 		.....................................................................*/
 		ConnectionClass (int numsend, int numrecieve, int maxlen,
-			unsigned short magicnum, unsigned int retry_delta,
-			unsigned int max_retries, unsigned int timeout, int extralen = 0);
+			unsigned short magicnum, unsigned long retry_delta,
+			unsigned long max_retries, unsigned long timeout, int extralen = 0); // level-2 1.001: unsigned long, as the claimed Connect.CPP constructor 0x810c0 (vtpick1)
 		virtual ~ConnectionClass (void);
 
 		/*.....................................................................

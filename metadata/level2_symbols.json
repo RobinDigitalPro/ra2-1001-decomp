@@ -12874,11 +12874,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "??0ConnectionClass@@QAE@HHHGIIIH@Z": {
-  "address": "0x4810c0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?ModemDialogIsOpen@@3_NA": {
   "address": "0xa5aa2c",
   "evidence": "data",
