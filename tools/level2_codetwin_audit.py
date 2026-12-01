@@ -65,6 +65,12 @@ Method (relocation scan over the link manifest = every tree TU minus link_exclud
       stale_target  the target decoration is defined by no linked object (a stale default after a rename: adds LNK2001);
       redundant     the alias name itself is now defined by a linked object (the entry is never used);
       unreferenced  no linked object references the alias name any more (the entry can be pruned).
+  * tools2 (2026-12-01, link10 proposal 1 / port3 proposal 2): LINK ORDER.  The pick model (first definition wins, vtable
+    picks) now follows the real strict link: --order finallink (default) sorts the TUs by finallink.py's key (min claimed rva
+    of the TU incl. near-equal rows, tu; claimless TUs last at 1 << 40); --plan PLAN.json takes the exact object_order of a
+    finallink link; --order manifest is the old tree order.  PICKFIX follows the tools2 finallink rule: a pick-any copy is
+    retired when its size differs OR (same size) its relocation-masked bytes / relocation targets differ
+    (comdat_signature); --pickfix-size-only models the old rule.  Side-by-side test: tools2 result/tools/test_codetwin_order.txt.
 Output: one summary line and the JSON file (rows grouped by twin decoration with every caller).  Writes only --build, --out.
 Runtime (2026-12-01, 560 TUs): 22-25 s with a warm cache; a fresh copy of the tree compiles every TU once (~3 min).
 Baseline on P (report check_2026-12-01T113854Z): EXEC_TWIN 434, EXEC_XTU 349, EXEC_ALIAS 1, UNRESOLVED 4, high 122.
@@ -145,10 +151,53 @@ class Image:
         return bool(s) and s[0].startswith('.text')
 
 
+def comdat_signature(ob, sec_index):
+    """tools2: (relocation-masked bytes, relocation targets) of one code COMDAT section; mirrors finallink.comdat_signature
+    (externals by name; a static / section-symbol target is ('local', off, type, name), never equal across objects)."""
+    sec = ob.sections[sec_index - 1]
+    body = bytearray(sec['raw'][:sec['size']]) if sec['raw'] else bytearray(sec['size'])
+    tg = []
+    for off, idx, typ in sec['relocs']:
+        body[off:off + 4] = b'\0\0\0\0'
+        t = ob.by_index[idx]
+        tg.append((off, typ, t['name']) if t['storage'] in (2, 105) else ('local', off, typ, t['name']))
+    return bytes(body), tuple(tg)
+
+
+def link_order(a, rep, objs):
+    """tools2 (link10 proposal 1, port3 proposal 2): the object order of the real strict link.
+      plan     : object_order of a finallink plan.json (--plan; exact);
+      finallink: finallink.py's units.sort key (min claimed rva of the TU, tu), claimless TUs last (1 << 40); the claimed rvas
+                 are the report's functions plus the near-equal rows (<root>/metadata/level2_near_equal.json, TU resolved by
+                 basename as finallink.near_equal_rows does);
+      manifest : the old order (tree order, D.tree_tus)."""
+    tree = [tu for tu in D.tree_tus(os.path.abspath(a.root)) if tu in objs]
+    if a.plan:
+        plan = json.load(open(a.plan, encoding='utf-8'))
+        order = [o['tu'] for o in plan['object_order'] if o['tu'] in objs]
+        return order + [tu for tu in tree if tu not in set(order)]
+    if a.order == 'manifest':
+        return tree
+    first = collections.defaultdict(lambda: 1 << 40)
+    for f in rep['functions']:
+        first[f['tu']] = min(first[f['tu']], int(f['rva'], 16))
+    ne = os.path.join(a.root, 'metadata', 'level2_near_equal.json')
+    if os.path.exists(ne):
+        by_base = collections.defaultdict(list)
+        for tu in tree:
+            by_base[os.path.basename(tu).lower()].append(tu)
+        for f in json.load(open(ne, encoding='utf-8'))['functions']:
+            c = by_base.get(os.path.basename(f['tu']).lower(), [])
+            if len(c) == 1:
+                first[c[0]] = min(first[c[0]], int(f['rva'], 16))
+    return sorted(tree, key=lambda tu: (first[tu], tu))
+
+
 def audit(a, rep, objs, syms, aliases, twins):
     img = Image()
     stats = collections.Counter()
-    order = [tu for tu in D.tree_tus(os.path.abspath(a.root)) if tu in objs]
+    order = link_order(a, rep, objs)
+    stats['order_' + ('plan' if a.plan else a.order)] = 1
     claims = {(f['tu'], f['symbol']): int(f['rva'], 16) for f in rep['functions']}
     at_rva = collections.defaultdict(set)
     for (tu, s), r in claims.items():
@@ -184,15 +233,30 @@ def audit(a, rep, objs, syms, aliases, twins):
         for f in rep['functions']:
             t = comdats.get(f['tu'], {}).get(f['symbol'])
             if t and t[2] == 2:
-                want.setdefault(f['symbol'], (f['tu'], t[1]))
+                want.setdefault(f['symbol'], (f['tu'], t[1], t[0]))
+    sigs = {}
+
+    def sig(tu, sec):
+        if (tu, sec) not in sigs:
+            sigs[(tu, sec)] = comdat_signature(objs[tu], sec)
+        return sigs[(tu, sec)]
+
+    def retire(tu, n):
+        """tools2: finallink.pick_any_fix rule - another size, or (unless --pickfix-size-only) the same size with other
+        relocation-masked bytes or relocation targets."""
+        w = want.get(n)
+        if not w or w[0] == tu or n not in comdats[tu]:
+            return False
+        if comdats[tu][n][1] != w[1]:
+            return True
+        return not a.pickfix_size_only and sig(tu, comdats[tu][n][0]) != sig(w[0], w[2])
     anydef_fix, retired = {}, collections.defaultdict(list)
     for tu in order:
         ob = objs[tu]
         for s in ob.by_index.values():
             if s['storage'] == 2 and s['section'] > 0 and not s['name'].startswith(('.', '$')):
                 n = s['name']
-                w = want.get(n)
-                if w and w[0] != tu and n in comdats[tu] and comdats[tu][n][1] != w[1]:
+                if retire(tu, n):
                     if tu not in retired[n]:
                         retired[n].append(tu)
                     continue
@@ -479,6 +543,11 @@ def main():
     ap.add_argument('--no-pickfix', dest='pickfix', action='store_false',
                     help='do not model finallink --pickfix (pre-2026-12-01 classification)')
     ap.add_argument('--compare', help='previous audit JSON: report RECLASS / MOVED_PICK / NEW groups and NEW_CALLER')
+    ap.add_argument('--order', choices=('finallink', 'manifest'), default='finallink',
+                    help='tools2: object order of the pick model (default finallink = the real strict link; manifest = old)')
+    ap.add_argument('--plan', help='tools2: finallink plan.json whose object_order is used (exact link order)')
+    ap.add_argument('--pickfix-size-only', action='store_true',
+                    help='tools2: model the old --pickfix rule (retire only copies of another size)')
     ap.add_argument('--no-mtime-trust', action='store_true')
     ap.add_argument('--recompile', action='store_true')
     ap.add_argument('-v', action='store_true')

@@ -91,7 +91,7 @@ GenericList::~GenericList() { while (FirstNode.Next()->Is_Valid()) { FirstNode.N
 // level-2 1.001 (link10): link-step definitions for names that only NOT-yet-matched code still uses (end phase, AGENTS rule 22). Each
 // one is a separate object in the image and a known behaviour difference (DEFERRED_TO_END.md); it leaves this file when its user is
 // matched or converted to the retail owner.
-int Online_Session_State; // retail owner: Session.TournamentState (Session + 0x0C = 0xa255d4). Separate here only until the near-equal stats.cpp Send_Statistics_Packet is matched; the claimed wonline / wolstart / ownrdraw users write and read THIS copy, while the claimed mapgen / netshare code reads Session.TournamentState (split state in the image).
+// level-2 1.001 (tools2, 2026-12-01): Online_Session_State is no longer defined here. finallink.py --labels (link_labels.json) defines ?Online_Session_State@@3HA as a link-step public label at Session + 0x0C (= Session.TournamentState, retail 0xa255d4), so the claimed wonline / wolstart / ownrdraw users, the near-equal stats.cpp and the mapgen / netshare readers all reach the one retail field (AGENTS rule 22 link step; no code bytes change).
 char GameHostName[64]; // no proven 1.001 owner (1.006 0xb2a808); read only by the near-equal Send_Statistics_Packet, written by nothing in the tree (always empty). Size provisional.
 char g_WDTServerHost[128]; // no proven 1.001 owner (1.006 0xb2ab00); read only by the near-equal Send_Statistics_Packet, written by nothing in the tree (always empty). Size provisional.
 struct NodeNameType;
