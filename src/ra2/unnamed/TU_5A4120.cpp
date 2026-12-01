@@ -11,17 +11,31 @@
 // multiplication state lives in .bss 0xa58e54..0xa5918f.
 // Inline-only helpers (no out-of-line copy): XMP_Is_Negative, XMP_Bits_To_Digits, XMP_Bits_To_Mask,
 // XMP_Set_Bit, XMP_Test_Bit, Bytes_Needed, Binary_Search.
+// Licence: this module contains material derived from Electronic Arts source code, adopted from mischa85/RedAlert2 (RA2 1.006,
+// src/mpmath.cpp, commits 0132d21 / 8f715e2; file header "O P E N  T S", SPDX-License-Identifier: GPL-3.0-or-later,
+// Copyright 2025 Electronic Arts Inc., Copyright 2026 OpenTS contributors; EA's GPLv3 Section 7 additional terms and
+// supplemental warranty disclaimers apply, see LICENSE.md). Westwood original: /VSS_Sync/wwlib/mpmath.cpp.
+// level-2 1.001: MPMATH merge (agent mpmath1, 2026-12-01). 1.001 has ONE MPMATH module (0x1a4120..0x1a711a, 54 functions, modulus
+// state 0xa58e54..0xa5918f); it is compiled from this TU only. The seven bodies first matched in src/m85/src/mpmath.cpp
+// (DER_Encode, Encode with tobytes, Shift_Right_Bits, Signed_Mult, Double_Mul, Mod_Mult, mp_quo_digit) and the helper bodies of
+// XMP_Inc / XMP_Not / XMP_Neg use the mischa85 text, NDEBUG asserts included: those asserts are part of the original source form
+// and count in VC6's inline budget (C2 R10: XMP_Inc 57 and XMP_Not 56 front-end units instead of <= 40), which gives 1.001's
+// XMP_Signed_Mult its single out-of-line XMP_Inc call at the first XMP_Neg site (0x1a4f96) and frame 0x204.
 #include <string.h>
 #include <ctype.h>
+#include <assert.h>
 
 // ---- local declarations (to be moved to headers by the integrator) ----
 
-typedef unsigned long digit;
+typedef unsigned int digit;   // level-2 1.001: m85 mpmath.h spelling (one MPMATH module; byte-neutral)
 typedef unsigned short half_digit;
 
 #define UNITSIZE        32
 #define UPPER_MOST_BIT  0x80000000UL
 #define MAX_UNIT_PRECISION  (2048 / UNITSIZE)
+#define SEMI_UPPER_MOST_BIT  0x8000
+#define SEMI_MASK  ((unsigned short)~0)
+#define MIN(a, b)  (((a) < (b)) ? (a) : (b))
 
 
 inline int XMP_Bits_To_Digits(int bits)
@@ -278,7 +292,7 @@ unsigned short primeTable[3511] = {
 
 // ---- functions ----
 
-unsigned short * XMP_Fetch_Prime_Table(void)
+unsigned short const * XMP_Fetch_Prime_Table(void)
 {
     return primeTable;
 }
@@ -290,7 +304,7 @@ int XMP_Fetch_Prime_Size(void)
 
 inline bool XMP_Is_Negative(digit const * r, int precision)
 {
-    return (signed long)r[precision - 1] < 0;
+    return((signed int) *(r + (precision-1)) < 0);   // level-2 1.001: m85 mpmath.h form
 }
 
 int XMP_Significance(digit const * r, int precision);
@@ -325,15 +339,20 @@ int XMP_DER_Length_Encode(unsigned long length, unsigned char * output)
 
 unsigned XMP_Encode(unsigned char * to, digit const * from, int precision);
 
+// level-2 1.001: MPMATH merge (twins2/mpmath1): claimed m85 mpmath.cpp body (mischa85 1.006 text, byte-exact on 1.001 0x1a4200)
 int XMP_DER_Encode(digit const * from, unsigned char * output, int precision)
 {
-    unsigned char buffer[MAX_UNIT_PRECISION * sizeof(digit) + 1];
-    int number_size = XMP_Encode(buffer, from, precision);
 
-    output[0] = 2;
-    int header_size = XMP_DER_Length_Encode(number_size, &output[1]);
-    memcpy(&output[header_size + 1], buffer, number_size);
-    return header_size + number_size + 1;
+    unsigned char buffer[MAX_UNIT_PRECISION*sizeof(digit)+1];
+    int header_count = 0;
+
+    unsigned number_count = XMP_Encode(buffer, from, precision);
+
+    output[header_count++] = 0x02;
+    header_count += XMP_DER_Length_Encode(number_count, &output[header_count]);
+    memcpy(&output[header_count], buffer, number_count);
+
+    return(header_count+number_count);
 }
 
 void XMP_Signed_Decode(digit * result, unsigned char const * from, int frombytes, int precision);
@@ -359,22 +378,24 @@ void XMP_DER_Decode(digit * result, unsigned char const * input, int precision)
     }
 }
 
+// level-2 1.001: MPMATH merge (twins2/mpmath1): claimed m85 mpmath.cpp body (mischa85 1.006 text, byte-exact on 1.001 0x1a4340)
 unsigned XMP_Encode(unsigned char * to, unsigned tobytes, digit const * from, int precision)
 {
+
     unsigned frombytes = precision * sizeof(digit);
-    unsigned char const * number_ptr = (unsigned char const *)from + frombytes;
-    int filler = (*((signed long const *)number_ptr - 1) < 0) ? 0xff : 0;
+    unsigned char filler = (unsigned char)(XMP_Is_Negative(from, precision) ? 0xff : 0);
 
-    if (tobytes - frombytes) {
-        memset(to, filler, tobytes - frombytes);
-        to += tobytes - frombytes;
+    unsigned index;
+    for (index = 0; index < (tobytes-frombytes); index++) {
+        *to++ = filler;
     }
 
-    number_ptr = (unsigned char const *)from + (tobytes < frombytes ? tobytes : frombytes);
-    for (unsigned index = 0; index < (tobytes < frombytes ? tobytes : frombytes); index++) {
-        *to++ = *--number_ptr;
+    const unsigned char * fptr = ((const unsigned char *)from) + MIN(tobytes, frombytes);
+    for (index = 0; index < MIN(tobytes, frombytes); index++) {
+        *to++ = *--fptr;
     }
-    return tobytes;
+
+    return(tobytes);
 }
 
 unsigned XMP_Encode(unsigned char * to, digit const * from, int precision)
@@ -440,12 +461,17 @@ int XMP_Significance(digit const * r, int precision)
     return precision;
 }
 
-void XMP_Inc(digit * r, int precision)
+void XMP_Inc(digit * number, int precision)
 {
+    assert(number != NULL);
+    assert(precision > 0);
+
     do {
-        if (++(*r)) break;
-        r++;
-    } while (--precision);
+        *number = (*number) + 1;
+        if (*number != 0) break;
+        number++;
+        precision --;
+    } while (precision);
 }
 
 void XMP_Dec(digit * r, int precision)
@@ -456,18 +482,24 @@ void XMP_Dec(digit * r, int precision)
     } while (--precision);
 }
 
-void XMP_Not(digit * r, int precision)
+void XMP_Not(digit * number, int precision)
 {
+    assert(number != NULL);
+    assert(precision > 0);
+
     for (int index = 0; index < precision; index++) {
-        *r = ~(*r);
-        r++;
+        *number = ~(*number);
+        number++;
     }
 }
 
-void XMP_Neg(digit * r, int precision)
+void XMP_Neg(digit * number, int precision)
 {
-    XMP_Not(r, precision);
-    XMP_Inc(r, precision);
+    assert(number != NULL);
+    assert(precision > 0);
+
+    XMP_Not(number, precision);
+    XMP_Inc(number, precision);
 }
 
 void XMP_Abs(digit * r, int precision)
@@ -477,48 +509,67 @@ void XMP_Abs(digit * r, int precision)
     }
 }
 
+// level-2 1.001: MPMATH merge (twins2/mpmath1): claimed m85 mpmath.cpp body (mischa85 1.006 text, byte-exact on 1.001 0x1a45b0)
 void XMP_Shift_Right_Bits(digit * number, int bits, int precision)
 {
-    if (bits == 0) return;
 
+    if (bits == 0) return;            /* shift zero bits is a no-op */
+
+    /*
+    **    If the shift is by whole bytes, then the shift operation can
+    **    be performed very quickly.
+    */
     if (bits == UNITSIZE) {
         number += precision;
         digit carry = 0;
         while (precision--) {
             number--;
             digit temp = *number;
-            *number = carry;
+              *number = carry;
             carry = temp;
         }
         return;
     }
 
+    /*
+    **    If the number of bits to shift is less than one byte, then the
+    **    shift operation is a relatively simple "ripple" effect through
+    **    the MP number buffer.
+    */
     if (bits < UNITSIZE) {
-        digit carry = 0;
-        digit mask = (1UL << bits) - 1;
-        int nbits = UNITSIZE - bits;
         number += precision;
+        digit carry = 0;
+        digit bitmask = (1L << bits) - 1;
+        int unbits = UNITSIZE - bits;
+
         while (precision--) {
             number--;
-            digit temp = *number & mask;
-            *number = (*number >> bits) | (carry << nbits);
+            digit temp = *number & bitmask;
+            *number >>= bits;
+            *number |= carry << unbits;
             carry = temp;
         }
         return;
     }
 
+    /*
+    **    General purpose slow right.
+    */
     int digits_to_shift = bits / UNITSIZE;
     int bits_to_shift = bits % UNITSIZE;
+
     int index;
-    for (index = digits_to_shift; index < precision - 1; index++) {
-        *number = (number[digits_to_shift] >> bits_to_shift) | (number[digits_to_shift + 1] << (UNITSIZE - bits_to_shift));
+    for (index = digits_to_shift; index < (precision-1); index++) {
+        *number = (*(number + digits_to_shift) >> bits_to_shift) | (*(number + (digits_to_shift + 1)) << (UNITSIZE - bits_to_shift));
         number++;
     }
+
     if (digits_to_shift < precision) {
-        *number = number[digits_to_shift] >> bits_to_shift;
+        *number = (*(number + digits_to_shift) >> bits_to_shift);
         number++;
     }
-    for (index = 0; index < (digits_to_shift < precision ? digits_to_shift : precision); index++) {
+
+    for (index= 0; index < MIN(digits_to_shift, precision); index++) {
         *number++ = 0;
     }
 }
@@ -760,7 +811,8 @@ int XMP_Signed_Mult_Int(digit * prod, digit const * multiplicand, signed short m
     return 0;
 }
 
-int XMP_Signed_Mult(digit * prod, digit const * multiplicand, digit const * multiplier, int precision)
+// level-2 1.001: MPMATH merge (twins2/mpmath1): claimed m85 mpmath.cpp body (mischa85 1.006 text, byte-exact on 1.001 0x1a4f30)
+int XMP_Signed_Mult(digit * prod, const digit * multiplicand, const digit * multiplier, int precision)
 {
     if (XMP_Is_Negative(multiplicand, precision)) {
         digit abs_multiplicand[MAX_UNIT_PRECISION];
@@ -771,6 +823,7 @@ int XMP_Signed_Mult(digit * prod, digit const * multiplicand, digit const * mult
             digit abs_multiplier[MAX_UNIT_PRECISION];
             XMP_Move(abs_multiplier, multiplier, precision);
             XMP_Neg(abs_multiplier, precision);
+
             XMP_Unsigned_Mult(prod, abs_multiplicand, abs_multiplier, precision);
         } else {
             XMP_Unsigned_Mult(prod, abs_multiplicand, multiplier, precision);
@@ -781,13 +834,14 @@ int XMP_Signed_Mult(digit * prod, digit const * multiplicand, digit const * mult
             digit abs_multiplier[MAX_UNIT_PRECISION];
             XMP_Move(abs_multiplier, multiplier, precision);
             XMP_Neg(abs_multiplier, precision);
+
             XMP_Unsigned_Mult(prod, multiplicand, abs_multiplier, precision);
             XMP_Neg(prod, precision);
         } else {
             XMP_Unsigned_Mult(prod, multiplicand, multiplier, precision);
         }
     }
-    return 0;
+    return(0);
 }
 
 unsigned short XMP_Unsigned_Div_Int(digit * quotient, digit const * dividend, unsigned short divisor, int precision)
@@ -998,7 +1052,7 @@ void XMP_Decode_ASCII(char const * str, digit * mpn, int precision)
     }
 }
 
-void XMP_Hybrid_Mul(half_digit * prod, half_digit const * mcand, half_digit mult, int precision)
+void XMP_Hybrid_Mul(half_digit * prod, half_digit * mcand, half_digit mult, int precision)
 {
     unsigned long carry = 0;
     for (int i = 0; i < precision; i++) {
@@ -1010,14 +1064,20 @@ void XMP_Hybrid_Mul(half_digit * prod, half_digit const * mcand, half_digit mult
     *prod += (half_digit)carry;
 }
 
-void XMP_Double_Mul(digit * prod, digit const * mcand, digit const * mult, int precision)
+// level-2 1.001: MPMATH merge (twins2/mpmath1): claimed m85 mpmath.cpp body (mischa85 1.006 text, byte-exact on 1.001 0x1a5d50)
+void XMP_Double_Mul(digit * prod, const digit * multiplicand, const digit * multiplier, int precision)
 {
-    half_digit const * mult16 = (half_digit const *)mult;
+    /*
+    **    Clear out the double precision product buffer.
+    */
+    XMP_Init(prod, 0, precision*2);
 
-    XMP_Init(prod, 0, precision * 2);
-    int words = precision * 2;
-    for (int i = 0; i < words; i++) {
-        XMP_Hybrid_Mul(((half_digit *)prod) + i, (half_digit const *)mcand, *mult16++, words);
+    const unsigned short * multiplier_ptr = (const unsigned short *) multiplier;
+    unsigned short * product_ptr = (unsigned short *) prod;
+
+    // Multiply multiplicand by each word in multiplier, accumulating prod.
+    for (int i = 0; i < precision*2; ++i) {
+        XMP_Hybrid_Mul(product_ptr++, (unsigned short *)multiplicand, *multiplier_ptr++, precision*2);
     }
 }
 
@@ -1059,45 +1119,80 @@ int XMP_Prepare_Modulus(digit const * n_modulus, int precision)
     return 0;
 }
 
-half_digit XMP_Quotient_Digit(half_digit const * dividend);
+half_digit mp_quo_digit(half_digit * dividend);
 
-int XMP_Mod_Mult(digit * prod, digit const * multiplicand, digit const * multiplier, int precision)
+// level-2 1.001: MPMATH merge (twins2/mpmath1): claimed m85 mpmath.cpp body (mischa85 1.006 text, byte-exact on 1.001 0x1a5ff0)
+int XMP_Mod_Mult(digit * prod, const digit * multiplicand, const digit * multiplier, int precision)
 {
     XMP_Double_Mul(scratch, multiplicand, multiplier, precision);
 
-    int dlen = precision * 2 + 1;
-    scratch[dlen - 1] = 0;
-    int dmi = XMP_Significance(scratch, dlen) * 2;
+    int double_precision = precision * 2 + 1;
+
+    scratch[double_precision - 1] = 0;    /* leading 0 digit */
+
+    /*
+    **    We now start working with MULTUNITs.
+    **    Determine the most significant MULTUNIT of the product so we don't
+    **    have to process leading zeros in our divide loop.
+    */
+    int dmi = XMP_Significance(scratch, double_precision) * 2;    // number of significant MULTUNITs in product
 
     if (dmi >= modulus_units) {
-        XMP_Inc(scratch, dlen);
-        XMP_Neg(scratch, dlen);
 
-        int nqd = dmi + 1 - modulus_units;
-        half_digit * dmph = ((half_digit *)scratch) + dmi + 1;
-        half_digit * dmp = dmph - modulus_units;
+        /* Make dividend negative.  This allows the use of mp_single_mul to
+        ** "subtract" the product of the modulus and the trial divisor
+        **    by actually adding to a negative dividend.
+        **    The one's complement of the dividend is used, since it causes
+        **    a zero value to be represented as all ones.  This facilitates
+        **    testing the result for possible overflow, since a sign bit
+        **    indicates that no adjustment is necessary, and we should not
+        **    attempt to adjust if the result of the addition is zero.
+        */
+        XMP_Inc(scratch, double_precision);
+        XMP_Neg(scratch, double_precision);
 
+        int nqd = dmi + 1 - modulus_units;     // number of quotient digits remaining to be generated
+
+        /* Set msb, lsb, and normal ptrs of dividend */
+        unsigned short * dmph = ((unsigned short *)scratch) + dmi + 1;    // points to one higher than precision would indicate
+        unsigned short * dmpl = dmph - modulus_units;
+
+        /*
+        **    Divide loop.
+        **    Each iteration computes the next quotient MULTUNIT digit, then
+        **    multiplies the divisor (modulus) by the quotient digit and adds
+        **    it to the one's complement of the dividend (equivalent to
+        **    subtracting).  If the product was greater than the remaining dividend,
+        **    we get a non-negative result, in which case we subtract off the
+        **    modulus to get the proper negative remainder.
+        */
         for (; nqd; nqd--) {
-            dmph--;
-            dmp--;
+            --dmph;
+            --dmpl;
 
-            half_digit q = XMP_Quotient_Digit(dmph);
+            unsigned short q = mp_quo_digit(dmph);    // trial quotient digit
             if (q > 0) {
-                XMP_Hybrid_Mul(dmp, (half_digit const *)modulus, q, precision * 2);
-                if (!(*dmph & 0x8000)) {
-                    if (XMP_Sub((digit *)dmp, (digit const *)dmp, modulus, 0, precision)) {
+                XMP_Hybrid_Mul(dmpl, (unsigned short *)modulus, q, precision*2);
+
+                /* Perform correction if q too large.
+                **    This rarely occurs.
+                */
+                if (!(*dmph & SEMI_UPPER_MOST_BIT)) {
+                    unsigned short * dmp = dmpl;
+                    if (XMP_Sub((unsigned int *)dmp, (unsigned int *)dmp, modulus, false, precision)) {
                         (*dmph)--;
                     }
                 }
             }
         }
 
+        /* d contains the one's complement of the remainder. */
         XMP_Neg(scratch, precision);
         XMP_Dec(scratch, precision);
     }
 
     XMP_Move(prod, scratch, precision);
-    return 0;
+    return(0);
 }
 
 void XMP_Mod_Mult_Clear(int precision)
@@ -1113,25 +1208,34 @@ void XMP_Mod_Mult_Clear(int precision)
     modulus_units = 0;
 }
 
-half_digit XMP_Quotient_Digit(half_digit const * dividend)
+// level-2 1.001: MPMATH merge (twins2/mpmath1): claimed m85 mpmath.cpp body (mischa85 1.006 text, byte-exact on 1.001 0x1a63c0)
+unsigned short mp_quo_digit(unsigned short * dividend)
 {
-    unsigned long q, q0, q1, q2;
+    unsigned int q, q0, q1, q2;
 
-    q1 = (half_digit)~dividend[-1] * (unsigned long)reciprocal_low + 0x10000;
-    q2 = ((half_digit)~dividend[-2] + 1) * (unsigned long)reciprocal_high;
-    q = (q1 >> 1) + (q2 >> 1) + 1;
-    q >>= 16;
+    /*
+    ** Compute the least significant product group.
+    ** The last terms of q1 and q2 perform upward rounding, which is
+    ** needed to guarantee that the result not be too small.
+    */
+    q1 = (dividend[-2] ^ SEMI_MASK) * (unsigned int) reciprocal_high + reciprocal_high;
+    q2 = (dividend[-1] ^ SEMI_MASK) * (unsigned int) reciprocal_low + (1L << 16);
+    q0 = (q1 >> 1) + (q2 >> 1) + 1;
 
-    q0 = (half_digit)~dividend[0] * (unsigned long)reciprocal_low;
-    q1 = (half_digit)~dividend[0] * (unsigned long)reciprocal_high;
-    q2 = (half_digit)~dividend[-1] * (unsigned long)reciprocal_high;
-    q += (q0 >> 1) + (q2 >> 1) + 1;
-    q = q1 * 2 + (q >> 14);
+    /*      Compute the middle significant product group.   */
+    q1 = (dividend[-1] ^ SEMI_MASK) * (unsigned int) reciprocal_high;
+    q2 = (dividend[0] ^ SEMI_MASK) * (unsigned int) reciprocal_low;
+    q = (q0 >> 16) + (q1 >> 1) + (q2 >> 1) + 1;
+
+    /*      Compute the most significant term and add in the others */
+    q = (q >> (16 - 2)) + (((dividend[0] ^ SEMI_MASK) * (unsigned int) reciprocal_high) << 1);
     q >>= modulus_shift;
-    return (half_digit)((q < 0xffff) ? q : 0xffff);
+
+    /*      Prevent overflow and then wipe out the intermediate results. */
+    return((unsigned short) MIN(q, (unsigned int)(1L << 16) - 1));
 }
 
-int XMP_Exponent_Mod(digit * expout, digit const * expin, digit const * exponent_ptr, digit const * modulus, int precision)
+int xmp_exponent_mod(digit * expout, digit const * expin, digit const * exponent_ptr, digit const * modulus, int precision)
 {
     digit product[MAX_UNIT_PRECISION];
 
@@ -1247,7 +1351,7 @@ bool XMP_Fermat_Test(digit const * candidate_prime, unsigned rounds, int precisi
         digit result[MAX_UNIT_PRECISION];
         digit base[MAX_UNIT_PRECISION];
         XMP_Init(base, primeTable[index], precision);
-        XMP_Exponent_Mod(result, base, term, candidate_prime, precision);
+        xmp_exponent_mod(result, base, term, candidate_prime, precision);
         if (!XMP_Test_Eq_Int(result, 1, precision)) return false;
     }
     return true;
@@ -1283,7 +1387,7 @@ bool XMP_Rabin_Miller_Test(Straw & rng, digit const * w, int rounds, int precisi
         XMP_Randomize(b, rng, two, wminus1, precision);
 
         digit z[MAX_UNIT_PRECISION];
-        XMP_Exponent_Mod(z, b, m, w, precision);
+        xmp_exponent_mod(z, b, m, w, precision);
 
         if (XMP_Test_Eq_Int(z, 1, precision) || XMP_Compare(z, wminus1, precision) == 0) {
             continue;
@@ -1292,7 +1396,7 @@ bool XMP_Rabin_Miller_Test(Straw & rng, digit const * w, int rounds, int precisi
         unsigned j;
         for (j = 1; j < a; j++) {
             digit t2[MAX_UNIT_PRECISION];
-            XMP_Exponent_Mod(t2, z, two, w, precision);
+            xmp_exponent_mod(t2, z, two, w, precision);
             if (XMP_Compare(t2, wminus1, precision) == 0) break;
             if (XMP_Test_Eq_Int(z, 1, precision)) return false;
         }

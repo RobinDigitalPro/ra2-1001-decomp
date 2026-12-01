@@ -53934,7 +53934,7 @@
  {
   "rva": "0x1a4120",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Fetch_Prime_Table@@YIPAGXZ",
+  "symbol": "?XMP_Fetch_Prime_Table@@YIPBGXZ",
   "name": "XMP_Fetch_Prime_Table"
  },
  {
@@ -53946,7 +53946,7 @@
  {
   "rva": "0x1a4140",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Test_Eq_Int@@YI_NPBKHH@Z",
+  "symbol": "?XMP_Test_Eq_Int@@YI_NPBIHH@Z",
   "name": "XMP_Test_Eq_Int"
  },
  {
@@ -53957,231 +53957,231 @@
  },
  {
   "rva": "0x1a4200",
-  "tu": "src/m85/src/mpmath.cpp",
+  "tu": "src/ra2/unnamed/TU_5A4120.cpp",
   "symbol": "?XMP_DER_Encode@@YIHPBIPAEH@Z",
-  "name": "?XMP_DER_Encode@@YIHPBIPAEH@Z"
+  "name": "XMP_DER_Encode"
  },
  {
   "rva": "0x1a42c0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_DER_Decode@@YIXPAKPBEH@Z",
+  "symbol": "?XMP_DER_Decode@@YIXPAIPBEH@Z",
   "name": "XMP_DER_Decode"
  },
  {
   "rva": "0x1a4340",
-  "tu": "src/m85/src/mpmath.cpp",
+  "tu": "src/ra2/unnamed/TU_5A4120.cpp",
   "symbol": "?XMP_Encode@@YIIPAEIPBIH@Z",
-  "name": "?XMP_Encode@@YIIPAEIPBIH@Z"
+  "name": "XMP_Encode"
  },
  {
   "rva": "0x1a43e0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Encode@@YIIPAEPBKH@Z",
+  "symbol": "?XMP_Encode@@YIIPAEPBIH@Z",
   "name": "XMP_Encode"
  },
  {
   "rva": "0x1a4450",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Signed_Decode@@YIXPAKPBEHH@Z",
+  "symbol": "?XMP_Signed_Decode@@YIXPAIPBEHH@Z",
   "name": "XMP_Signed_Decode"
  },
  {
   "rva": "0x1a44a0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Unsigned_Decode@@YIXPAKPBEHH@Z",
+  "symbol": "?XMP_Unsigned_Decode@@YIXPAIPBEHH@Z",
   "name": "XMP_Unsigned_Decode"
  },
  {
   "rva": "0x1a44e0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Significance@@YIHPBKH@Z",
+  "symbol": "?XMP_Significance@@YIHPBIH@Z",
   "name": "XMP_Significance"
  },
  {
   "rva": "0x1a4500",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Inc@@YIXPAKH@Z",
+  "symbol": "?XMP_Inc@@YIXPAIH@Z",
   "name": "XMP_Inc"
  },
  {
   "rva": "0x1a4520",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Dec@@YIXPAKH@Z",
+  "symbol": "?XMP_Dec@@YIXPAIH@Z",
   "name": "XMP_Dec"
  },
  {
   "rva": "0x1a4540",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Neg@@YIXPAKH@Z",
+  "symbol": "?XMP_Neg@@YIXPAIH@Z",
   "name": "XMP_Neg"
  },
  {
   "rva": "0x1a4570",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Abs@@YIXPAKH@Z",
+  "symbol": "?XMP_Abs@@YIXPAIH@Z",
   "name": "XMP_Abs"
  },
  {
   "rva": "0x1a45b0",
-  "tu": "src/m85/src/mpmath.cpp",
+  "tu": "src/ra2/unnamed/TU_5A4120.cpp",
   "symbol": "?XMP_Shift_Right_Bits@@YIXPAIHH@Z",
-  "name": "?XMP_Shift_Right_Bits@@YIXPAIHH@Z"
+  "name": "XMP_Shift_Right_Bits"
  },
  {
   "rva": "0x1a46f0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Shift_Left_Bits@@YIXPAKHH@Z",
+  "symbol": "?XMP_Shift_Left_Bits@@YIXPAIHH@Z",
   "name": "XMP_Shift_Left_Bits"
  },
  {
   "rva": "0x1a4830",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Rotate_Left@@YI_NPAK_NH@Z",
+  "symbol": "?XMP_Rotate_Left@@YI_NPAI_NH@Z",
   "name": "XMP_Rotate_Left"
  },
  {
   "rva": "0x1a4870",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Not@@YIXPAKH@Z",
+  "symbol": "?XMP_Not@@YIXPAIH@Z",
   "name": "XMP_Not"
  },
  {
   "rva": "0x1a4890",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Init@@YIXPAKKH@Z",
+  "symbol": "?XMP_Init@@YIXPAIIH@Z",
   "name": "XMP_Init"
  },
  {
   "rva": "0x1a48b0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Count_Bits@@YIIPBKH@Z",
+  "symbol": "?XMP_Count_Bits@@YIIPBIH@Z",
   "name": "XMP_Count_Bits"
  },
  {
   "rva": "0x1a48f0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Count_Bytes@@YIIPBKH@Z",
+  "symbol": "?XMP_Count_Bytes@@YIIPBIH@Z",
   "name": "XMP_Count_Bytes"
  },
  {
   "rva": "0x1a4910",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Move@@YIXPAKPBKH@Z",
+  "symbol": "?XMP_Move@@YIXPAIPBIH@Z",
   "name": "XMP_Move"
  },
  {
   "rva": "0x1a4930",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Compare@@YIHPBK0H@Z",
+  "symbol": "?XMP_Compare@@YIHPBI0H@Z",
   "name": "XMP_Compare"
  },
  {
   "rva": "0x1a4980",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Add@@YI_NPAKPBK1_NH@Z",
+  "symbol": "?XMP_Add@@YI_NPAIPBI1_NH@Z",
   "name": "XMP_Add"
  },
  {
   "rva": "0x1a49f0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Add_Int@@YI_NPAKPBKK_NH@Z",
+  "symbol": "?XMP_Add_Int@@YI_NPAIPBII_NH@Z",
   "name": "XMP_Add_Int"
  },
  {
   "rva": "0x1a4a50",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Sub@@YI_NPAKPBK1_NH@Z",
+  "symbol": "?XMP_Sub@@YI_NPAIPBI1_NH@Z",
   "name": "XMP_Sub"
  },
  {
   "rva": "0x1a4ab0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Sub_Int@@YI_NPAKPBKG_NH@Z",
+  "symbol": "?XMP_Sub_Int@@YI_NPAIPBIG_NH@Z",
   "name": "XMP_Sub_Int"
  },
  {
   "rva": "0x1a4b10",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Unsigned_Mult@@YIHPAKPBK1H@Z",
+  "symbol": "?XMP_Unsigned_Mult@@YIHPAIPBI1H@Z",
   "name": "XMP_Unsigned_Mult"
  },
  {
   "rva": "0x1a4ce0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Unsigned_Mult_Int@@YIHPAKPBKFH@Z",
+  "symbol": "?XMP_Unsigned_Mult_Int@@YIHPAIPBIFH@Z",
   "name": "XMP_Unsigned_Mult_Int"
  },
  {
   "rva": "0x1a4d20",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Signed_Mult_Int@@YIHPAKPBKFH@Z",
+  "symbol": "?XMP_Signed_Mult_Int@@YIHPAIPBIFH@Z",
   "name": "XMP_Signed_Mult_Int"
  },
  {
   "rva": "0x1a4f30",
-  "tu": "src/m85/src/mpmath.cpp",
+  "tu": "src/ra2/unnamed/TU_5A4120.cpp",
   "symbol": "?XMP_Signed_Mult@@YIHPAIPBI1H@Z",
-  "name": "?XMP_Signed_Mult@@YIHPAIPBI1H@Z"
+  "name": "XMP_Signed_Mult"
  },
  {
   "rva": "0x1a5130",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Unsigned_Div_Int@@YIGPAKPBKGH@Z",
+  "symbol": "?XMP_Unsigned_Div_Int@@YIGPAIPBIGH@Z",
   "name": "XMP_Unsigned_Div_Int"
  },
  {
   "rva": "0x1a5260",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Unsigned_Div@@YIHPAK0PBK1H@Z",
+  "symbol": "?XMP_Unsigned_Div@@YIHPAI0PBI1H@Z",
   "name": "XMP_Unsigned_Div"
  },
  {
   "rva": "0x1a5470",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Signed_Div@@YIXPAK0PBK1H@Z",
+  "symbol": "?XMP_Signed_Div@@YIXPAI0PBI1H@Z",
   "name": "XMP_Signed_Div"
  },
  {
   "rva": "0x1a5690",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Inverse_A_Mod_B@@YIXPAKPBK1H@Z",
+  "symbol": "?XMP_Inverse_A_Mod_B@@YIXPAIPBI1H@Z",
   "name": "XMP_Inverse_A_Mod_B"
  },
  {
   "rva": "0x1a58e0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Reciprocal@@YIHPAKPBKH@Z",
+  "symbol": "?XMP_Reciprocal@@YIHPAIPBIH@Z",
   "name": "XMP_Reciprocal"
  },
  {
   "rva": "0x1a5af0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Decode_ASCII@@YIXPBDPAKH@Z",
+  "symbol": "?XMP_Decode_ASCII@@YIXPBDPAIH@Z",
   "name": "XMP_Decode_ASCII"
  },
  {
   "rva": "0x1a5d00",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Hybrid_Mul@@YIXPAGPBGGH@Z",
+  "symbol": "?XMP_Hybrid_Mul@@YIXPAG0GH@Z",
   "name": "XMP_Hybrid_Mul"
  },
  {
   "rva": "0x1a5d50",
-  "tu": "src/m85/src/mpmath.cpp",
+  "tu": "src/ra2/unnamed/TU_5A4120.cpp",
   "symbol": "?XMP_Double_Mul@@YIXPAIPBI1H@Z",
-  "name": "?XMP_Double_Mul@@YIXPAIPBI1H@Z"
+  "name": "XMP_Double_Mul"
  },
  {
   "rva": "0x1a5e10",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Prepare_Modulus@@YIHPBKH@Z",
+  "symbol": "?XMP_Prepare_Modulus@@YIHPBIH@Z",
   "name": "XMP_Prepare_Modulus"
  },
  {
   "rva": "0x1a5ff0",
-  "tu": "src/m85/src/mpmath.cpp",
+  "tu": "src/ra2/unnamed/TU_5A4120.cpp",
   "symbol": "?XMP_Mod_Mult@@YIHPAIPBI1H@Z",
-  "name": "?XMP_Mod_Mult@@YIHPAIPBI1H@Z"
+  "name": "XMP_Mod_Mult"
  },
  {
   "rva": "0x1a6310",
@@ -54191,15 +54191,15 @@
  },
  {
   "rva": "0x1a63c0",
-  "tu": "src/m85/src/mpmath.cpp",
+  "tu": "src/ra2/unnamed/TU_5A4120.cpp",
   "symbol": "?mp_quo_digit@@YIGPAG@Z",
-  "name": "?mp_quo_digit@@YIGPAG@Z"
+  "name": "mp_quo_digit"
  },
  {
   "rva": "0x1a6450",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Exponent_Mod@@YIHPAKPBK11H@Z",
-  "name": "XMP_Exponent_Mod"
+  "symbol": "?xmp_exponent_mod@@YIHPAIPBI11H@Z",
+  "name": "xmp_exponent_mod"
  },
  {
   "rva": "0x1a67c0",
@@ -54216,43 +54216,43 @@
  {
   "rva": "0x1a6800",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Is_Small_Prime@@YI_NPBKH@Z",
+  "symbol": "?XMP_Is_Small_Prime@@YI_NPBIH@Z",
   "name": "XMP_Is_Small_Prime"
  },
  {
   "rva": "0x1a6880",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Small_Divisors_Test@@YI_NPBKH@Z",
+  "symbol": "?XMP_Small_Divisors_Test@@YI_NPBIH@Z",
   "name": "XMP_Small_Divisors_Test"
  },
  {
   "rva": "0x1a68d0",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Fermat_Test@@YI_NPBKIH@Z",
+  "symbol": "?XMP_Fermat_Test@@YI_NPBIIH@Z",
   "name": "XMP_Fermat_Test"
  },
  {
   "rva": "0x1a6a00",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Rabin_Miller_Test@@YI_NAAVStraw@@PBKHH@Z",
+  "symbol": "?XMP_Rabin_Miller_Test@@YI_NAAVStraw@@PBIHH@Z",
   "name": "XMP_Rabin_Miller_Test"
  },
  {
   "rva": "0x1a6d20",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Randomize@@YIXPAKAAVStraw@@HH@Z",
+  "symbol": "?XMP_Randomize@@YIXPAIAAVStraw@@HH@Z",
   "name": "XMP_Randomize"
  },
  {
   "rva": "0x1a6d90",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Randomize@@YIXPAKAAVStraw@@PBK2H@Z",
+  "symbol": "?XMP_Randomize@@YIXPAIAAVStraw@@PBI2H@Z",
   "name": "XMP_Randomize"
  },
  {
   "rva": "0x1a6f70",
   "tu": "src/ra2/unnamed/TU_5A4120.cpp",
-  "symbol": "?XMP_Is_Prime@@YI_NPBKH@Z",
+  "symbol": "?XMP_Is_Prime@@YI_NPBIH@Z",
   "name": "XMP_Is_Prime"
  },
  {

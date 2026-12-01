@@ -4021,16 +4021,6 @@
   "note": "CRT toupper (LIBCMT)",
   "source": "MPMATH.claims.json"
  },
- "?XMP_Shift_Right_Bits@@YIXPAKHH@Z": {
-  "address": "0x5a45b0",
-  "evidence": "aligned_start",
-  "note": "MPMATH Shift_Right_Bits (bytes still open)"
- },
- "?XMP_Mod_Mult@@YIHPAKPBK1H@Z": {
-  "address": "0x5a5ff0",
-  "evidence": "aligned_start",
-  "note": "MPMATH Mod_Mult (bytes still open)"
- },
  "?Frame@@3HA": {
   "address": "0xa2896c",
   "evidence": "data",
@@ -4091,18 +4081,6 @@
   "note": "CRT rand",
   "source": "PIXELFX.claims.json"
  },
- "?XMP_Count_Bits@@YIHPBKH@Z": {
-  "address": "0x5a48b0",
-  "evidence": "function_start",
-  "note": "multi-precision bit count; name provisional",
-  "source": "PK.claims.json"
- },
- "?XMP_DER_Encode@@YIHPBKPAEH@Z": {
-  "address": "0x5a4200",
-  "evidence": "function_start",
-  "note": "DER integer encode; name provisional",
-  "source": "PK.claims.json"
- },
  "?Error@?$Int@$0EA@@@2HA": {
   "address": "0xa29400",
   "evidence": "data",
@@ -4131,12 +4109,6 @@
   "address": "0xa29300",
   "evidence": "data",
   "note": ".bss 0x100-byte quotient scratch used by Int % unsigned short; name provisional",
-  "source": "PK.claims.json"
- },
- "?XMP_Signed_Mult@@YIHPAKPBK1H@Z": {
-  "address": "0x5a4f30",
-  "evidence": "function_start",
-  "note": "multi-precision multiply; name provisional (referenced only by unmatched functions; address from the original disassembly)",
   "source": "PK.claims.json"
  },
  "??O?$Int@$0EA@@@QBE_NABV0@@Z": {
@@ -24920,5 +24892,45 @@
   "address": "0x8394a0",
   "evidence": "data",
   "note": "datatwin1 2026-12-01: one buffer, defined in m85 coopcamp.cpp; ra2 coopcamp.cpp uses it (was the file static EncodeBuffer)"
+ },
+ "?XMP_Mod_Mult@@YIHPAIPBI1H@Z": {
+  "address": "0x5a5ff0",
+  "evidence": "function_start",
+  "note": "mpmath1 2026-12-01: MPMATH merge, mpmath.h decoration (digit = unsigned int) of the claimed TU_5A4120 function at this address"
+ },
+ "?XMP_Prepare_Modulus@@YIHPBIH@Z": {
+  "address": "0x5a5e10",
+  "evidence": "function_start",
+  "note": "mpmath1 2026-12-01: MPMATH merge, mpmath.h decoration (digit = unsigned int) of the claimed TU_5A4120 function at this address"
+ },
+ "?XMP_Randomize@@YIXPAIAAVStraw@@HH@Z": {
+  "address": "0x5a6d20",
+  "evidence": "aligned_start",
+  "note": "mpmath1 2026-12-01: MPMATH merge, mpmath.h decoration (digit = unsigned int) of the claimed TU_5A4120 function at this address"
+ },
+ "?XMP_Reciprocal@@YIHPAIPBIH@Z": {
+  "address": "0x5a58e0",
+  "evidence": "function_start",
+  "note": "mpmath1 2026-12-01: MPMATH merge, mpmath.h decoration (digit = unsigned int) of the claimed TU_5A4120 function at this address"
+ },
+ "?XMP_Shift_Right_Bits@@YIXPAIHH@Z": {
+  "address": "0x5a45b0",
+  "evidence": "function_start",
+  "note": "mpmath1 2026-12-01: MPMATH merge, mpmath.h decoration (digit = unsigned int) of the claimed TU_5A4120 function at this address"
+ },
+ "?XMP_Unsigned_Div@@YIHPAI0PBI1H@Z": {
+  "address": "0x5a5260",
+  "evidence": "function_start",
+  "note": "mpmath1 2026-12-01: MPMATH merge, mpmath.h decoration (digit = unsigned int) of the claimed TU_5A4120 function at this address"
+ },
+ "?XMP_DER_Encode@@YIHPBIPAEH@Z": {
+  "address": "0x5a4200",
+  "evidence": "function_start",
+  "note": "mpmath1 2026-12-01: MPMATH merge, mpmath.h decoration (digit = unsigned int) of the claimed TU_5A4120 function at this address; replaces ?XMP_DER_Encode@@YIHPBKPAEH@Z"
+ },
+ "?XMP_Signed_Mult@@YIHPAIPBI1H@Z": {
+  "address": "0x5a4f30",
+  "evidence": "aligned_start",
+  "note": "mpmath1 2026-12-01: MPMATH merge, mpmath.h decoration (digit = unsigned int) of the claimed TU_5A4120 function at this address; replaces ?XMP_Signed_Mult@@YIHPAKPBK1H@Z; evidence aligned_start (Claude 2026-12-01: not in either function map, so function_start left pk.cpp Generate 0x206a10 unverified)"
  }
 }
