@@ -9189,20 +9189,20 @@
  {
   "rva": "0x2fd70",
   "tu": "src/ra2/unnamed/TU_42FD50.cpp",
-  "symbol": "??0BinkMovieClass@@QAE@PBD@Z",
-  "name": "BinkMovieClass::BinkMovieClass(char const *)"
+  "symbol": "??0BinkHandle@@QAE@PBD@Z",
+  "name": "BinkHandle::BinkHandle(char const *)"
  },
  {
   "rva": "0x2fda0",
   "tu": "src/ra2/unnamed/TU_42FD50.cpp",
-  "symbol": "??0BinkMovieClass@@QAE@PBDPAVSurface@@@Z",
-  "name": "BinkMovieClass::BinkMovieClass(char const *, Surface *)"
+  "symbol": "??0BinkHandle@@QAE@PBDPAVSurface@@@Z",
+  "name": "BinkHandle::BinkHandle(char const *, Surface *)"
  },
  {
   "rva": "0x2fde0",
   "tu": "src/ra2/unnamed/TU_42FD50.cpp",
-  "symbol": "??1BinkMovieClass@@QAE@XZ",
-  "name": "BinkMovieClass::~BinkMovieClass"
+  "symbol": "??1BinkHandle@@QAE@XZ",
+  "name": "BinkHandle::~BinkHandle"
  },
  {
   "rva": "0x2fe30",
@@ -9213,8 +9213,8 @@
  {
   "rva": "0x30130",
   "tu": "src/ra2/unnamed/TU_42FD50.cpp",
-  "symbol": "?Close@BinkMovieClass@@QAEXXZ",
-  "name": "BinkMovieClass::Close"
+  "symbol": "?Close@BinkHandle@@QAEXXZ",
+  "name": "BinkHandle::Close"
  },
  {
   "rva": "0x30180",
@@ -9279,8 +9279,8 @@
  {
   "rva": "0x30800",
   "tu": "src/ra2/unnamed/TU_42FD50.cpp",
-  "symbol": "?Draw_To@BinkMovieClass@@QAEXPAVSurface@@HH@Z",
-  "name": "BinkMovieClass::Draw_To(Surface *, int, int)"
+  "symbol": "?Redraw_Frame@BinkHandle@@QAEXPAVSurface@@HH@Z",
+  "name": "BinkHandle::Redraw_Frame(Surface *, int, int)"
  },
  {
   "rva": "0x30870",

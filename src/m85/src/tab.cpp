@@ -493,7 +493,7 @@ void TabClass::AI(KeyNumType &input, Point2D const & xy)	// RA2: a pressed comma
 				Group_Select(group);	// RA2: as above
 			}
 		} else if (id == TypeSelectCommand) {	// RA2: as above
-			Command_Type_Select();	// RA2: as above
+			Type_Select_Command();	// RA2: as above
 		}
 	} else if (key == (KN_BUTTON | BUTTON_THUMB_OPEN)) {	// RA2: as above
 		VocClass::PlayGlobal(Rule->GUICloseSound, 1.0f, 0x2000, NULL);	// RA2: as above

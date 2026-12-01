@@ -1629,12 +1629,6 @@
   "note": "memmove (VC6 memcpy/memmove share code; memcpy itself is intrinsic here)",
   "source": "BLIT_INSTANCES.claims.json"
  },
- "?AlphaTables@@3VBlitAlphaTableCache@@A": {
-  "address": "0x8198f8",
-  "evidence": "data",
-  "note": "global used by blitters",
-  "source": "BLIT_INSTANCES.claims.json"
- },
  "?Release@BlitAlphaTableCache@@QAEXPBG@Z": {
   "address": "0x41e510",
   "evidence": "function_start",
@@ -2351,18 +2345,6 @@
   "evidence": "data",
   "note": "DynamicVectorClass; Vector at +4 (0x84e4e4) referenced; element +0x24 printed as side ID; identified by layout, name provisional",
   "source": "MapSel.claims.json"
- },
- "?ABuffer@@3PAVBlitSurfaceBuffer@@A": {
-  "address": "0x8198f4",
-  "evidence": "data",
-  "note": "global used by blitters",
-  "source": "BLIT_INSTANCES.claims.json"
- },
- "?ZBuffer@@3PAVBlitSurfaceBuffer@@A": {
-  "address": "0x821fac",
-  "evidence": "data",
-  "note": "global used by blitters",
-  "source": "BLIT_INSTANCES.claims.json"
  },
  "??0WinModemClass@@QAE@XZ": {
   "address": "0x728ce0",
@@ -20145,12 +20127,6 @@
   "address": "0x6eadf0",
   "evidence": "function_start",
   "note": "same function as UICmnds.cpp ?Clear_Team@@YIXH@Z",
-  "source": "w51_tab.claims.json"
- },
- "?Command_Type_Select@@YAXXZ": {
-  "address": "0x6ec1b0",
-  "evidence": "function_start",
-  "note": "type-select command called by TabClass::AI; unclaimed function_map start",
   "source": "w51_tab.claims.json"
  },
  "?AI@SidebarClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z": {

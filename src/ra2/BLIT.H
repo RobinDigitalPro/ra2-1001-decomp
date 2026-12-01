@@ -27,8 +27,10 @@ public:
         return ptr;
     }
 };
-extern BlitSurfaceBuffer * ZBuffer; // 0x821fac data
-extern BlitSurfaceBuffer * ABuffer; // 0x8198f4 data
+class ZBuffer : public BlitSurfaceBuffer {};   // m85 zbuffer.h (claimed ZBuffer members in src/m85/src/zbuffer.cpp)
+class ABuffer : public BlitSurfaceBuffer {};   // m85 abuffer.h (claimed ABuffer members in src/m85/src/abuffer.cpp)
+extern ZBuffer * DepthBuffer; // 0x821fac data (m85 name)
+extern ABuffer * AlphaBuffer; // 0x8198f4 data (m85 name)
 
 // 16 bit pixel format (right shift to 8 bit, left shift into the pixel) used by BlitTranslucentWriteAlpha.
 struct BlitPixelFormat {
@@ -42,11 +44,12 @@ struct BlitPixelFormat {
 extern BlitPixelFormat BlitFormat; // 0x83b2e8 data
 
 // Shared, reference counted alpha lookup tables (object 0x8198f8, Release 0x41e510).
-class BlitAlphaTableCache {
+class AlphaLightingRemapClass;
+class AlphaLightingRemapInitClass {   // m85 alphalighting.h (claimed in src/m85/src/alphalighting.cpp)
 public:
-    void Release(unsigned short const * table);
+    void Deinit(AlphaLightingRemapClass * remap);   // 0x41e510
 };
-extern BlitAlphaTableCache AlphaTables; // 0x8198f8 data
+extern AlphaLightingRemapInitClass AlphaLightingRemapInit; // 0x8198f8 data (m85 name)
 
 #define BLIT_WRAP(buf, ptr) (ptr) = (buf)->Wrap(ptr)
 #define BLIT_WRAP_IF(buf, ptr) if ((ptr) >= (buf)->BufferEnd) (ptr) = (unsigned short *)((char *)(ptr) - (buf)->BufferSize)
@@ -161,7 +164,7 @@ public:
     BlitPlainXlatAlpha(T const * translateTable, unsigned short const * alphaTable) : TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~BlitPlainXlatAlpha()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -185,7 +188,7 @@ BLIT_FORWARD(BlitPlainXlatAlpha)
         *dst = TranslateTable[alpha[*ap] | c];
         dst++;
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -212,7 +215,7 @@ BLIT_FORWARD(BlitPlainXlatZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -241,7 +244,7 @@ BLIT_FORWARD(BlitPlainXlatZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -294,7 +297,7 @@ BLIT_FORWARD(BlitTransDarkenZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -325,7 +328,7 @@ BLIT_FORWARD(BlitTransDarkenZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -361,7 +364,7 @@ public:
     BlitTransLucent25Alpha(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent25Alpha()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -388,7 +391,7 @@ BLIT_FORWARD(BlitTransLucent25Alpha)
         }
         dst++;
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -399,7 +402,7 @@ public:
     BlitTransLucent25AlphaZRead(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent25AlphaZRead()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -429,9 +432,9 @@ BLIT_FORWARD(BlitTransLucent25AlphaZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -442,7 +445,7 @@ public:
     BlitTransLucent25AlphaZReadWarp(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent25AlphaZReadWarp()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -472,9 +475,9 @@ BLIT_FORWARD(BlitTransLucent25AlphaZReadWarp)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -485,7 +488,7 @@ public:
     BlitTransLucent25AlphaZReadWrite(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent25AlphaZReadWrite()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -517,9 +520,9 @@ BLIT_FORWARD(BlitTransLucent25AlphaZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -549,7 +552,7 @@ BLIT_FORWARD(BlitTransLucent25ZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -579,7 +582,7 @@ BLIT_FORWARD(BlitTransLucent25ZReadWarp)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -611,7 +614,7 @@ BLIT_FORWARD(BlitTransLucent25ZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -647,7 +650,7 @@ public:
     BlitTransLucent50Alpha(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent50Alpha()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -674,7 +677,7 @@ BLIT_FORWARD(BlitTransLucent50Alpha)
         }
         dst++;
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -685,7 +688,7 @@ public:
     BlitTransLucent50AlphaZRead(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent50AlphaZRead()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -715,9 +718,9 @@ BLIT_FORWARD(BlitTransLucent50AlphaZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -728,7 +731,7 @@ public:
     BlitTransLucent50AlphaZReadWarp(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent50AlphaZReadWarp()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -758,9 +761,9 @@ BLIT_FORWARD(BlitTransLucent50AlphaZReadWarp)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -771,7 +774,7 @@ public:
     BlitTransLucent50AlphaZReadWrite(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent50AlphaZReadWrite()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -803,9 +806,9 @@ BLIT_FORWARD(BlitTransLucent50AlphaZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -835,7 +838,7 @@ BLIT_FORWARD(BlitTransLucent50ZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -865,7 +868,7 @@ BLIT_FORWARD(BlitTransLucent50ZReadWarp)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -897,7 +900,7 @@ BLIT_FORWARD(BlitTransLucent50ZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -933,7 +936,7 @@ public:
     BlitTransLucent75Alpha(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent75Alpha()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -960,7 +963,7 @@ BLIT_FORWARD(BlitTransLucent75Alpha)
         }
         dst++;
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -971,7 +974,7 @@ public:
     BlitTransLucent75AlphaZRead(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent75AlphaZRead()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -1001,9 +1004,9 @@ BLIT_FORWARD(BlitTransLucent75AlphaZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1014,7 +1017,7 @@ public:
     BlitTransLucent75AlphaZReadWarp(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent75AlphaZReadWarp()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -1044,9 +1047,9 @@ BLIT_FORWARD(BlitTransLucent75AlphaZReadWarp)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1057,7 +1060,7 @@ public:
     BlitTransLucent75AlphaZReadWrite(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~BlitTransLucent75AlphaZReadWrite()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -1089,9 +1092,9 @@ BLIT_FORWARD(BlitTransLucent75AlphaZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1121,7 +1124,7 @@ BLIT_FORWARD(BlitTransLucent75ZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -1151,7 +1154,7 @@ BLIT_FORWARD(BlitTransLucent75ZReadWarp)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -1183,7 +1186,7 @@ BLIT_FORWARD(BlitTransLucent75ZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -1267,7 +1270,7 @@ public:
     BlitTransXlatAlpha(T const * translateTable, unsigned short const * alphaTable) : TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~BlitTransXlatAlpha()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -1293,7 +1296,7 @@ BLIT_FORWARD(BlitTransXlatAlpha)
         }
         dst++;
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1304,7 +1307,7 @@ public:
     BlitTransXlatAlphaZRead(T const * translateTable, unsigned short const * alphaTable) : TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~BlitTransXlatAlphaZRead()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -1333,9 +1336,9 @@ BLIT_FORWARD(BlitTransXlatAlphaZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1346,7 +1349,7 @@ public:
     BlitTransXlatAlphaZReadWrite(T const * translateTable, unsigned short const * alphaTable) : TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~BlitTransXlatAlphaZReadWrite()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -1377,9 +1380,9 @@ BLIT_FORWARD(BlitTransXlatAlphaZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1405,7 +1408,7 @@ BLIT_FORWARD(BlitTransXlatMultWriteAlpha)
             *ap = (unsigned short)(a < 255 ? a : 255);
         }
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1431,7 +1434,7 @@ BLIT_FORWARD(BlitTransXlatWriteAlpha)
             *ap = (unsigned short)(a < 255 ? a : 255);
         }
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1460,7 +1463,7 @@ BLIT_FORWARD(BlitTransXlatZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -1491,7 +1494,7 @@ BLIT_FORWARD(BlitTransXlatZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -1528,7 +1531,7 @@ public:
     BlitTransZRemapXlatAlpha(unsigned char const * const * remapTable, T const * translateTable, unsigned short const * alphaTable) : RemapTable(remapTable), TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~BlitTransZRemapXlatAlpha()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -1556,7 +1559,7 @@ BLIT_FORWARD(BlitTransZRemapXlatAlpha)
         }
         dst++;
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1567,7 +1570,7 @@ public:
     BlitTransZRemapXlatAlphaZRead(unsigned char const * const * remapTable, T const * translateTable, unsigned short const * alphaTable) : RemapTable(remapTable), TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~BlitTransZRemapXlatAlphaZRead()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -1598,9 +1601,9 @@ BLIT_FORWARD(BlitTransZRemapXlatAlphaZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1611,7 +1614,7 @@ public:
     BlitTransZRemapXlatAlphaZReadWrite(unsigned char const * const * remapTable, T const * translateTable, unsigned short const * alphaTable) : RemapTable(remapTable), TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~BlitTransZRemapXlatAlphaZReadWrite()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     BLIT_FORWARD_DECL
@@ -1644,9 +1647,9 @@ BLIT_FORWARD(BlitTransZRemapXlatAlphaZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
         ap++;
-        BLIT_WRAP_IF(ABuffer, ap);
+        BLIT_WRAP_IF(AlphaBuffer, ap);
     }
 }
 
@@ -1677,7 +1680,7 @@ BLIT_FORWARD(BlitTransZRemapXlatZRead)
         }
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -1710,7 +1713,7 @@ BLIT_FORWARD(BlitTransZRemapXlatZReadWrite)
         zp++;
         src++;
         dst++;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -1738,7 +1741,7 @@ BLIT_FORWARD(BlitTranslucent50NonzeroAlpha)
         }
         dst++;
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1766,7 +1769,7 @@ BLIT_FORWARD(BlitTranslucent50ZeroAlpha)
         }
         dst++;
         ap++;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -1809,7 +1812,7 @@ BLIT_FORWARD(BlitTranslucentWriteAlpha)
         }
         dst++;
         abuf++;
-        BLIT_WRAP_IF(ABuffer, abuf);
+        BLIT_WRAP_IF(AlphaBuffer, abuf);
     }
 }
 
@@ -1878,7 +1881,7 @@ RLE_BLIT(RLEBlitTransDarkenZRead)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -1896,7 +1899,7 @@ RLE_BLIT(RLEBlitTransDarkenZRead)
             dst++;
             length--;
         }
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
     }
 }
 
@@ -1927,7 +1930,7 @@ RLE_BLIT(RLEBlitTransDarkenZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -1947,7 +1950,7 @@ RLE_BLIT(RLEBlitTransDarkenZReadWrite)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -1998,7 +2001,7 @@ public:
     RLEBlitTransLucent25Alpha(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent25Alpha()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -2028,7 +2031,7 @@ RLE_BLIT(RLEBlitTransLucent25Alpha)
         dst += leadskip;
         length -= leadskip;
         ap += leadskip;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2043,7 +2046,7 @@ RLE_BLIT(RLEBlitTransLucent25Alpha)
             length--;
             ap++;
         }
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -2054,7 +2057,7 @@ public:
     RLEBlitTransLucent25AlphaZRead(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent25AlphaZRead()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -2085,9 +2088,9 @@ RLE_BLIT(RLEBlitTransLucent25AlphaZRead)
         dst += leadskip;
         length -= leadskip;
         zbuf += leadskip;
-        BLIT_WRAP(ZBuffer, zbuf);
+        BLIT_WRAP(DepthBuffer, zbuf);
         ap += leadskip;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2107,8 +2110,8 @@ RLE_BLIT(RLEBlitTransLucent25AlphaZRead)
             length--;
             ap++;
         }
-        BLIT_WRAP(ZBuffer, zbuf);
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(DepthBuffer, zbuf);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -2119,7 +2122,7 @@ public:
     RLEBlitTransLucent25AlphaZReadWarp(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent25AlphaZReadWarp()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -2149,9 +2152,9 @@ RLE_BLIT(RLEBlitTransLucent25AlphaZReadWarp)
         dst += leadskip;
         length -= leadskip;
         zbuf += leadskip;
-        BLIT_WRAP(ZBuffer, zbuf);
+        BLIT_WRAP(DepthBuffer, zbuf);
         abuf += leadskip;
-        BLIT_WRAP_IF(ABuffer, abuf);
+        BLIT_WRAP_IF(AlphaBuffer, abuf);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2171,8 +2174,8 @@ RLE_BLIT(RLEBlitTransLucent25AlphaZReadWarp)
             length--;
             abuf++;
         }
-        BLIT_WRAP(ZBuffer, zbuf);
-        BLIT_WRAP_IF(ABuffer, abuf);
+        BLIT_WRAP(DepthBuffer, zbuf);
+        BLIT_WRAP_IF(AlphaBuffer, abuf);
     }
 }
 
@@ -2183,7 +2186,7 @@ public:
     RLEBlitTransLucent25AlphaZReadWrite(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent25AlphaZReadWrite()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -2214,9 +2217,9 @@ RLE_BLIT(RLEBlitTransLucent25AlphaZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap += leadskip;
-        BLIT_WRAP_IF(ABuffer, ap);
+        BLIT_WRAP_IF(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2238,8 +2241,8 @@ RLE_BLIT(RLEBlitTransLucent25AlphaZReadWrite)
             length--;
             ap++;
         }
-        BLIT_WRAP(ZBuffer, zp);
-        BLIT_WRAP_IF(ABuffer, ap);
+        BLIT_WRAP(DepthBuffer, zp);
+        BLIT_WRAP_IF(AlphaBuffer, ap);
     }
 }
 
@@ -2270,7 +2273,7 @@ RLE_BLIT(RLEBlitTransLucent25ZRead)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2288,7 +2291,7 @@ RLE_BLIT(RLEBlitTransLucent25ZRead)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -2320,7 +2323,7 @@ RLE_BLIT(RLEBlitTransLucent25ZReadWarp)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2338,7 +2341,7 @@ RLE_BLIT(RLEBlitTransLucent25ZReadWarp)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -2369,7 +2372,7 @@ RLE_BLIT(RLEBlitTransLucent25ZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2389,7 +2392,7 @@ RLE_BLIT(RLEBlitTransLucent25ZReadWrite)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -2440,7 +2443,7 @@ public:
     RLEBlitTransLucent50Alpha(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent50Alpha()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -2470,7 +2473,7 @@ RLE_BLIT(RLEBlitTransLucent50Alpha)
         dst += leadskip;
         length -= leadskip;
         ap += leadskip;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2485,7 +2488,7 @@ RLE_BLIT(RLEBlitTransLucent50Alpha)
             length--;
             ap++;
         }
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -2496,7 +2499,7 @@ public:
     RLEBlitTransLucent50AlphaZRead(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent50AlphaZRead()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -2528,9 +2531,9 @@ RLE_BLIT(RLEBlitTransLucent50AlphaZRead)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap += leadskip;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2550,8 +2553,8 @@ RLE_BLIT(RLEBlitTransLucent50AlphaZRead)
             length--;
             ap++;
         }
-        BLIT_WRAP(ZBuffer, zp);
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(DepthBuffer, zp);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -2562,7 +2565,7 @@ public:
     RLEBlitTransLucent50AlphaZReadWarp(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent50AlphaZReadWarp()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -2594,9 +2597,9 @@ RLE_BLIT(RLEBlitTransLucent50AlphaZReadWarp)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap += leadskip;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2616,8 +2619,8 @@ RLE_BLIT(RLEBlitTransLucent50AlphaZReadWarp)
             length--;
             ap++;
         }
-        BLIT_WRAP(ZBuffer, zp);
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(DepthBuffer, zp);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -2628,7 +2631,7 @@ public:
     RLEBlitTransLucent50AlphaZReadWrite(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent50AlphaZReadWrite()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -2659,9 +2662,9 @@ RLE_BLIT(RLEBlitTransLucent50AlphaZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
         ap += leadskip;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2683,8 +2686,8 @@ RLE_BLIT(RLEBlitTransLucent50AlphaZReadWrite)
             length--;
             ap++;
         }
-        BLIT_WRAP_IF(ZBuffer, zp);
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP_IF(DepthBuffer, zp);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -2715,7 +2718,7 @@ RLE_BLIT(RLEBlitTransLucent50ZRead)
         dst += leadskip;
         length -= leadskip;
         zbuf += leadskip;
-        BLIT_WRAP(ZBuffer, zbuf);
+        BLIT_WRAP(DepthBuffer, zbuf);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2733,7 +2736,7 @@ RLE_BLIT(RLEBlitTransLucent50ZRead)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zbuf);
+        BLIT_WRAP(DepthBuffer, zbuf);
     }
 }
 
@@ -2764,7 +2767,7 @@ RLE_BLIT(RLEBlitTransLucent50ZReadWarp)
         dst += leadskip;
         length -= leadskip;
         zbuf += leadskip;
-        BLIT_WRAP(ZBuffer, zbuf);
+        BLIT_WRAP(DepthBuffer, zbuf);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2782,7 +2785,7 @@ RLE_BLIT(RLEBlitTransLucent50ZReadWarp)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zbuf);
+        BLIT_WRAP(DepthBuffer, zbuf);
     }
 }
 
@@ -2814,7 +2817,7 @@ RLE_BLIT(RLEBlitTransLucent50ZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2834,7 +2837,7 @@ RLE_BLIT(RLEBlitTransLucent50ZReadWrite)
             dst++;
             length--;
         }
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
     }
 }
 
@@ -2885,7 +2888,7 @@ public:
     RLEBlitTransLucent75Alpha(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent75Alpha()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -2915,7 +2918,7 @@ RLE_BLIT(RLEBlitTransLucent75Alpha)
         dst += leadskip;
         length -= leadskip;
         ap += leadskip;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2930,7 +2933,7 @@ RLE_BLIT(RLEBlitTransLucent75Alpha)
             length--;
             ap++;
         }
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -2941,7 +2944,7 @@ public:
     RLEBlitTransLucent75AlphaZRead(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent75AlphaZRead()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -2972,9 +2975,9 @@ RLE_BLIT(RLEBlitTransLucent75AlphaZRead)
         dst += leadskip;
         length -= leadskip;
         zbuf += leadskip;
-        BLIT_WRAP(ZBuffer, zbuf);
+        BLIT_WRAP(DepthBuffer, zbuf);
         ap += leadskip;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -2994,8 +2997,8 @@ RLE_BLIT(RLEBlitTransLucent75AlphaZRead)
             length--;
             ap++;
         }
-        BLIT_WRAP(ZBuffer, zbuf);
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(DepthBuffer, zbuf);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -3006,7 +3009,7 @@ public:
     RLEBlitTransLucent75AlphaZReadWarp(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent75AlphaZReadWarp()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -3036,9 +3039,9 @@ RLE_BLIT(RLEBlitTransLucent75AlphaZReadWarp)
         dst += leadskip;
         length -= leadskip;
         zbuf += leadskip;
-        BLIT_WRAP(ZBuffer, zbuf);
+        BLIT_WRAP(DepthBuffer, zbuf);
         abuf += leadskip;
-        BLIT_WRAP_IF(ABuffer, abuf);
+        BLIT_WRAP_IF(AlphaBuffer, abuf);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3058,8 +3061,8 @@ RLE_BLIT(RLEBlitTransLucent75AlphaZReadWarp)
             length--;
             abuf++;
         }
-        BLIT_WRAP(ZBuffer, zbuf);
-        BLIT_WRAP_IF(ABuffer, abuf);
+        BLIT_WRAP(DepthBuffer, zbuf);
+        BLIT_WRAP_IF(AlphaBuffer, abuf);
     }
 }
 
@@ -3070,7 +3073,7 @@ public:
     RLEBlitTransLucent75AlphaZReadWrite(T const * translateTable, unsigned short const * alphaTable, T mask) : TranslateTable(translateTable), AlphaTable(alphaTable), Mask(mask) {}
     ~RLEBlitTransLucent75AlphaZReadWrite()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -3101,9 +3104,9 @@ RLE_BLIT(RLEBlitTransLucent75AlphaZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap += leadskip;
-        BLIT_WRAP_IF(ABuffer, ap);
+        BLIT_WRAP_IF(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3125,8 +3128,8 @@ RLE_BLIT(RLEBlitTransLucent75AlphaZReadWrite)
             length--;
             ap++;
         }
-        BLIT_WRAP(ZBuffer, zp);
-        BLIT_WRAP_IF(ABuffer, ap);
+        BLIT_WRAP(DepthBuffer, zp);
+        BLIT_WRAP_IF(AlphaBuffer, ap);
     }
 }
 
@@ -3157,7 +3160,7 @@ RLE_BLIT(RLEBlitTransLucent75ZRead)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3175,7 +3178,7 @@ RLE_BLIT(RLEBlitTransLucent75ZRead)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -3207,7 +3210,7 @@ RLE_BLIT(RLEBlitTransLucent75ZReadWarp)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3225,7 +3228,7 @@ RLE_BLIT(RLEBlitTransLucent75ZReadWarp)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -3256,7 +3259,7 @@ RLE_BLIT(RLEBlitTransLucent75ZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3276,7 +3279,7 @@ RLE_BLIT(RLEBlitTransLucent75ZReadWrite)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -3346,7 +3349,7 @@ RLE_BLIT(RLEBlitTransRemapDestZRead)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3364,7 +3367,7 @@ RLE_BLIT(RLEBlitTransRemapDestZRead)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -3394,7 +3397,7 @@ RLE_BLIT(RLEBlitTransRemapDestZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3414,7 +3417,7 @@ RLE_BLIT(RLEBlitTransRemapDestZReadWrite)
             dst++;
             length--;
         }
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
     }
 }
 
@@ -3486,7 +3489,7 @@ RLE_BLIT(RLEBlitTransRemapXlatZRead)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3504,7 +3507,7 @@ RLE_BLIT(RLEBlitTransRemapXlatZRead)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -3536,7 +3539,7 @@ RLE_BLIT(RLEBlitTransRemapXlatZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3556,7 +3559,7 @@ RLE_BLIT(RLEBlitTransRemapXlatZReadWrite)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -3606,7 +3609,7 @@ public:
     RLEBlitTransXlatAlpha(T const * translateTable, unsigned short const * alphaTable) : TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~RLEBlitTransXlatAlpha()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -3635,7 +3638,7 @@ RLE_BLIT(RLEBlitTransXlatAlpha)
         dst += leadskip;
         length -= leadskip;
         ap += leadskip;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3650,7 +3653,7 @@ RLE_BLIT(RLEBlitTransXlatAlpha)
             length--;
             ap++;
         }
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -3661,7 +3664,7 @@ public:
     RLEBlitTransXlatAlphaZRead(T const * translateTable, unsigned short const * alphaTable) : TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~RLEBlitTransXlatAlphaZRead()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -3691,9 +3694,9 @@ RLE_BLIT(RLEBlitTransXlatAlphaZRead)
         dst += leadskip;
         length -= leadskip;
         zbuf += leadskip;
-        BLIT_WRAP_IF(ZBuffer, zbuf);
+        BLIT_WRAP_IF(DepthBuffer, zbuf);
         ap += leadskip;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3713,8 +3716,8 @@ RLE_BLIT(RLEBlitTransXlatAlphaZRead)
             length--;
             ap++;
         }
-        BLIT_WRAP_IF(ZBuffer, zbuf);
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP_IF(DepthBuffer, zbuf);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -3725,7 +3728,7 @@ public:
     RLEBlitTransXlatAlphaZReadWrite(T const * translateTable, unsigned short const * alphaTable) : TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~RLEBlitTransXlatAlphaZReadWrite()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -3756,9 +3759,9 @@ RLE_BLIT(RLEBlitTransXlatAlphaZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
         ap += leadskip;
-        BLIT_WRAP_IF(ABuffer, ap);
+        BLIT_WRAP_IF(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3780,8 +3783,8 @@ RLE_BLIT(RLEBlitTransXlatAlphaZReadWrite)
             length--;
             ap++;
         }
-        BLIT_WRAP_IF(ZBuffer, zp);
-        BLIT_WRAP_IF(ABuffer, ap);
+        BLIT_WRAP_IF(DepthBuffer, zp);
+        BLIT_WRAP_IF(AlphaBuffer, ap);
     }
 }
 
@@ -3811,7 +3814,7 @@ RLE_BLIT(RLEBlitTransXlatZRead)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3829,7 +3832,7 @@ RLE_BLIT(RLEBlitTransXlatZRead)
             dst++;
             length--;
         }
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
     }
 }
 
@@ -3860,7 +3863,7 @@ RLE_BLIT(RLEBlitTransXlatZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3880,7 +3883,7 @@ RLE_BLIT(RLEBlitTransXlatZReadWrite)
             dst++;
             length--;
         }
-        BLIT_WRAP_IF(ZBuffer, zp);
+        BLIT_WRAP_IF(DepthBuffer, zp);
     }
 }
 
@@ -3932,7 +3935,7 @@ public:
     RLEBlitTransZRemapXlatAlpha(unsigned char const * const * remapTable, T const * translateTable, unsigned short const * alphaTable) : RemapTable(remapTable), TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~RLEBlitTransZRemapXlatAlpha()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -3963,7 +3966,7 @@ RLE_BLIT(RLEBlitTransZRemapXlatAlpha)
         dst += leadskip;
         length -= leadskip;
         ap += leadskip;
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -3978,7 +3981,7 @@ RLE_BLIT(RLEBlitTransZRemapXlatAlpha)
             length--;
             ap++;
         }
-        BLIT_WRAP(ABuffer, ap);
+        BLIT_WRAP(AlphaBuffer, ap);
     }
 }
 
@@ -3989,7 +3992,7 @@ public:
     RLEBlitTransZRemapXlatAlphaZRead(unsigned char const * const * remapTable, T const * translateTable, unsigned short const * alphaTable) : RemapTable(remapTable), TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~RLEBlitTransZRemapXlatAlphaZRead()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -4021,9 +4024,9 @@ RLE_BLIT(RLEBlitTransZRemapXlatAlphaZRead)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         abuf += leadskip;
-        BLIT_WRAP(ABuffer, abuf);
+        BLIT_WRAP(AlphaBuffer, abuf);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -4043,8 +4046,8 @@ RLE_BLIT(RLEBlitTransZRemapXlatAlphaZRead)
             length--;
             abuf++;
         }
-        BLIT_WRAP(ZBuffer, zp);
-        BLIT_WRAP(ABuffer, abuf);
+        BLIT_WRAP(DepthBuffer, zp);
+        BLIT_WRAP(AlphaBuffer, abuf);
     }
 }
 
@@ -4055,7 +4058,7 @@ public:
     RLEBlitTransZRemapXlatAlphaZReadWrite(unsigned char const * const * remapTable, T const * translateTable, unsigned short const * alphaTable) : RemapTable(remapTable), TranslateTable(translateTable), AlphaTable(alphaTable) {}
     ~RLEBlitTransZRemapXlatAlphaZReadWrite()
     {
-        AlphaTables.Release(AlphaTable);
+        AlphaLightingRemapInit.Deinit((AlphaLightingRemapClass *)AlphaTable);
         AlphaTable = 0;
     }
     RLE_BLIT_DECL
@@ -4087,9 +4090,9 @@ RLE_BLIT(RLEBlitTransZRemapXlatAlphaZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
         ap += leadskip;
-        BLIT_WRAP_IF(ABuffer, ap);
+        BLIT_WRAP_IF(AlphaBuffer, ap);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -4111,8 +4114,8 @@ RLE_BLIT(RLEBlitTransZRemapXlatAlphaZReadWrite)
             length--;
             ap++;
         }
-        BLIT_WRAP(ZBuffer, zp);
-        BLIT_WRAP_IF(ABuffer, ap);
+        BLIT_WRAP(DepthBuffer, zp);
+        BLIT_WRAP_IF(AlphaBuffer, ap);
     }
 }
 
@@ -4145,7 +4148,7 @@ RLE_BLIT(RLEBlitTransZRemapXlatZRead)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -4163,7 +4166,7 @@ RLE_BLIT(RLEBlitTransZRemapXlatZRead)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 
@@ -4196,7 +4199,7 @@ RLE_BLIT(RLEBlitTransZRemapXlatZReadWrite)
         dst += leadskip;
         length -= leadskip;
         zp += leadskip;
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
     while (length > 0) {
         unsigned char c = *src++;
@@ -4216,7 +4219,7 @@ RLE_BLIT(RLEBlitTransZRemapXlatZReadWrite)
             dst++;
             length--;
         }
-        BLIT_WRAP(ZBuffer, zp);
+        BLIT_WRAP(DepthBuffer, zp);
     }
 }
 

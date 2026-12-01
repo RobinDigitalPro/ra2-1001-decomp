@@ -1,7 +1,7 @@
 // unidentified translation unit 0x42fd50.. (level-2 reconstruction of GAME.EXE 1.001)
 // Contents: the Bink movie player (debug strings "Bink Error: %s", "Pause bink movie",
-// "Resume bink movie"). No RTTI exists for this class; the class name BinkMovieClass and all
-// method, member and variable names are provisional. The file name is unknown.
+// "Resume bink movie"). No RTTI exists for this class; the class name BinkHandle and the method names
+// are the community names (mischa85 / meastes / gibbo101, m85 movies.h; was BinkMovieClass, names3); member and variable names are provisional. The file name is unknown.
 //
 // TU span: 0x2fd50 (16-byte zeroing header initializer, .bss 0x836cf8) .. at least 0x30a6a. The
 // bit-stream helpers 0x30a70..0x30ed8 that follow have no initializer and use no Bink call; they
@@ -33,9 +33,9 @@ extern "C" __declspec(dllimport) int __stdcall BinkPause(HBINK bink, int pause);
 extern "C" __declspec(dllimport) int __stdcall BinkCopyToBuffer(HBINK bink, void * dest, int destpitch, unsigned destheight, unsigned destx, unsigned desty, unsigned flags);
 
 // Movie subtitles (0x690830 creates them from the movie name; names provisional).
-class MovieSubtitlesClass {
+class MovieSubtitles {
 public:
-    ~MovieSubtitlesClass();                         // 0x690940
+    ~MovieSubtitles();                         // 0x690940
     void Set_Time(int time);                        // 0x690b90
 };
 
@@ -43,11 +43,11 @@ public:
 
 static RectangleStruct const ZeroRect(0, 0, 0, 0);
 
-class BinkMovieClass {
+class BinkHandle {
 public:
-    BinkMovieClass(char const * filename);
-    BinkMovieClass(char const * filename, Surface * surface);
-    ~BinkMovieClass();
+    BinkHandle(char const * filename);
+    BinkHandle(char const * filename, Surface * surface);
+    ~BinkHandle();
 
     bool Open(char const * filename);                           // 0x42fe30 (not reconstructed)
     void Close();
@@ -60,10 +60,10 @@ public:
     void Play();                                                // 0x430330 (not reconstructed)
     bool Draw_Frame(Surface * surface, int x, int y);           // 0x430500 (not reconstructed)
     bool Draw_Frame();
-    void Draw_To(::Surface * surface, int x, int y);
+    void Redraw_Frame(::Surface * surface, int x, int y);       // 0x430800 (m85 movies.h name)
     void Draw_To(::Surface * surface, int x, int y, bool all);
-    void Draw_Subtitles(::Surface * surface);                   // 0x4308f0 (not reconstructed)
-    void Erase_Subtitles(::Surface * surface);                  // 0x4309b0 (not reconstructed)
+    void Draw_Subtitle(::Surface * surface);                   // 0x4308f0 (not reconstructed)
+    void Erase_Subtitle(::Surface * surface);                  // 0x4309b0 (not reconstructed)
     int Elapsed() const;
 
     bool CanInterrupt;                      // +0x00 (meaning provisional)
@@ -71,14 +71,14 @@ public:
     unsigned SurfaceType;                   // +0x08, BinkDDSurfaceType of the hidden surface
     Surface * Surface;                      // +0x0c
     RectangleStruct Rect;                   // +0x10
-    MovieSubtitlesClass * Subtitles;        // +0x20
+    MovieSubtitles * Subtitles;        // +0x20
     int FrameDelay;                         // +0x24, game frames per movie frame
     HANDLE File;                            // +0x28
     bool Flag2C;                            // +0x2c (meaning unknown)
 };
 
 // 0x42fd70
-BinkMovieClass::BinkMovieClass(char const * filename) :
+BinkHandle::BinkHandle(char const * filename) :
     CanInterrupt(false),
     Bink(NULL),
     Surface(NULL),
@@ -90,7 +90,7 @@ BinkMovieClass::BinkMovieClass(char const * filename) :
 }
 
 // 0x42fda0
-BinkMovieClass::BinkMovieClass(char const * filename, ::Surface * surface) :
+BinkHandle::BinkHandle(char const * filename, ::Surface * surface) :
     CanInterrupt(false),
     Bink(NULL),
     Surface(surface),
@@ -102,13 +102,13 @@ BinkMovieClass::BinkMovieClass(char const * filename, ::Surface * surface) :
 }
 
 // 0x42fde0
-BinkMovieClass::~BinkMovieClass()
+BinkHandle::~BinkHandle()
 {
     Close();
 }
 
 // 0x430130
-void BinkMovieClass::Close()
+void BinkHandle::Close()
 {
     if (Subtitles) {
         delete Subtitles;
@@ -137,9 +137,9 @@ void BinkMovieClass::Close()
 // 0x4306c0
 // level-2 1.001: REMOVED BinkMovieClass::Draw_Frame - unclaimed same-body copy; claim 0x4306c0 is BinkHandle::Render_Frame in m85 bfiofile2.cpp; no caller (merge2)
 // 0x430800: copies the current frame into a surface at x, y (whole frame).
-void BinkMovieClass::Draw_To(::Surface * surface, int x, int y)
+void BinkHandle::Redraw_Frame(::Surface * surface, int x, int y)
 {
-    Erase_Subtitles(surface);
+    Erase_Subtitle(surface);
     void * buffer = surface->Lock();
     if (buffer) {
         int pitch = surface->Get_Pitch();
@@ -147,7 +147,7 @@ void BinkMovieClass::Draw_To(::Surface * surface, int x, int y)
         BinkCopyToBuffer(Bink, buffer, pitch, height, x, y, SurfaceType | 0x80000000);
         surface->Unlock();
     }
-    Draw_Subtitles(surface);
+    Draw_Subtitle(surface);
 }
 
 // 0x430870

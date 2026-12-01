@@ -13,7 +13,9 @@ public:
     bool operator != (Cell const & cell) const { return X != cell.X || Y != cell.Y; }
     Cell operator - (Cell const & cell) const { return Cell((short)(X - cell.X), (short)(Y - cell.Y)); }
 };
+#ifndef RA2_CELLSTRUCT_STRUCT   // level-2 1.001: Power.CPP declares the struct CellStruct of m85 comtypes.h instead
 typedef Cell CellStruct;
+#endif
 
 // class Coord: the Westwood lepton coordinate (TS coord.h, m85 include/coord.h derive it from TPoint3D<int>; the
 // fields and the inline constructor here are those evidenced by GAME.EXE initializers).

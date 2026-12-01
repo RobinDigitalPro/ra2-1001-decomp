@@ -18,5 +18,5 @@ static int const LEVEL_LEPTON_H = (int)(fastmath::tan(ANGLE_90 - RADIANS_60) * S
 static double const CellSlopeAngle = fastmath::atan(LEVEL_LEPTON_H / 256.0);   // level-2 1.001: COUNT ANCHOR hash-slot name 436 (end phase)
 static double const CELL_DIAG_TILT = fastmath::atan((LEVEL_LEPTON_H * 2) / SIZE_CELL_DIAGONAL);   // level-2 1.001: COUNT ANCHOR hash-slot name 674 (end phase)
 static int const BRIDGE_LEPTON_HEIGHT = (int)(LEVEL_LEPTON_H * 4 + 0.5);   // 1.001 name (TS / OpenTS globals.cpp), bucket 957 fits the retail .bss order
-static CellStruct const CELL_NONE(0, 0);   // 1.001 name (TS / OpenTS globals.cpp), bucket 263 fits the retail .bss order
+static Cell const CELL_NONE(0, 0);   // 1.001 name (TS / OpenTS globals.cpp), bucket 263 fits the retail .bss order
 static CoordStruct const COORD_NONE(0, 0, 0);   // 1.001 name (TS / OpenTS globals.cpp), bucket 600 fits the retail .bss order

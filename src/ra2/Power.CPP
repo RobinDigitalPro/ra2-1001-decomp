@@ -2,15 +2,15 @@
 // Contents: the sidebar power bar (PowerClass). Class names come from RTTI (.?AVPowerClass@@ vtable 0x7932ec and its bases RadarClass, DisplayClass, MapClass, GScreenClass, IGameMap); all method, member and variable names are provisional unless a debug string names them.
 #include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
 static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x213e40; merge3)
+#define RA2_CELLSTRUCT_STRUCT   // level-2 1.001: this TU declares the TS / m85 struct CellStruct itself (IGameMap::Is_Visible), not COORD.H's typedef
 #include "GAMECONST.H"
 #include <wchar.h>
 #include "ABSTRACT.H"
 #include "RECT.H"
 #include "SURFACE.H"
 #include "VECTOR.H"
-
 // ---- local declarations (to be moved to headers by the integrator) ----
-
+struct CellStruct { short X; short Y; };   // m85 comtypes.h / TS: the cell argument of IGameMap::Is_Visible (decoration UCellStruct@@)
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 
 #include "POINT.H"
@@ -128,7 +128,7 @@ extern bool Flag_AA488C;                    // 0xaa488c, set when the power bar 
 
 // RTTI .?AUIGameMap@@ (COM interface, slot 3 implemented by MapClass 0x545430).
 struct __declspec(novtable) IGameMap : IUnknown {
-    virtual HRESULT __stdcall Virtual_03(int arg) = 0;
+    virtual HRESULT __stdcall Is_Visible(CellStruct cell) = 0;   // m85 map.h
 };
 enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL }; enum TheaterType {}; enum KeyNumType {}; enum FacingType {}; enum ActionType {}; class ObjectClass;    // m85 gscreen.h, display.h
 // RTTI .?AVGScreenClass@@, vtable 0x78dc3c (22 slots). Names follow the Westwood screen classes
@@ -161,7 +161,7 @@ public:
 // RTTI .?AVMapClass@@, vtable 0x79091c (30 slots).
 class MapClass : public GScreenClass {
 public:
-    virtual HRESULT __stdcall Virtual_03(int arg);                          // 0x545430
+    virtual HRESULT __stdcall Is_Visible(CellStruct cell);                  // 0x545430 (claimed in m85 map.cpp)
     virtual void Alloc_Cells();                                              // 0x545800
     virtual void Free_Cells();                                              // 0x545860
     virtual void Init_Cells();                                              // 0x545920
