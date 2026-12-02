@@ -105,35 +105,43 @@ char const * StringTable::GetLanguageName(CSFLanguages language) // RA2: 0x006F8
 /// <summary>
 /// Drops the spaces that start a line, repeat, or end a line from a wide string, in place.
 /// </summary>
-static inline void Collapse_White_Space(wchar_t * string) // RA2: as above
+static inline void Collapse_White_Space(wchar_t * string) // level-2: adopted from meastes_redalert2-decomp @2280483 src/strtable.cpp (EA Generals GameTextManager::stripSpaces form); expanded in LoadFile and Read_Text_File (inl1)
 {
-	wchar_t * in = string; // RA2: the code of this helper is expanded in Read_Text_File (0x006F9790) and ReadFile (0x006F9400)
-	wchar_t previous = 0; // RA2: as above
-	int line_start = 1; // RA2: as above
-	wchar_t * out = string; // RA2: as above
-	for (wchar_t c = *in++; c != 0; c = *in++) { // RA2: as above
-		if (c == ' ') { // RA2: as above
-			if (previous == c || line_start) { // RA2: a space after a space or at the start of a line is dropped
-				continue; // RA2: as above
+	wchar_t * str;
+	wchar_t * ptr;
+	wchar_t ch;
+	wchar_t last = 0;
+	int skipall = TRUE;
+
+	str = ptr = string;
+
+	while ((ch = *ptr++) != 0) {
+		if (ch == ' ') {
+			if (last == ' ' || skipall) {
+				continue;
 			}
-		} else if (c == '\n' || c == '\t') { // RA2: a line break or tab ends the line
-			if (previous == ' ') { // RA2: the space before it is dropped
-				out--; // RA2: as above
-			}
-			*out = c; // RA2: as above
-			line_start = 1; // RA2: as above
-			previous = c; // RA2: as above
-			out++; // RA2: as above
-			continue; // RA2: as above
 		}
-		*out++ = c; // RA2: as above
-		previous = c; // RA2: as above
-		line_start = 0; // RA2: as above
+
+		if (ch == '\n' || ch == '\t') {
+			// remove last space
+			if (last == ' ') {
+				str--;
+			}
+
+			skipall = TRUE;		// skip all spaces
+			last = *str++ = ch;
+			continue;
+		}
+
+		last = *str++ = ch;
+		skipall = FALSE;
 	}
-	if (previous == ' ') { // RA2: a space at the very end is dropped as well
-		out--; // RA2: as above
+
+	if (last == ' ') {
+		str--;
 	}
-	*out = 0; // RA2: as above
+
+	*str = 0;
 }
 
 /// <summary>
@@ -441,37 +449,6 @@ int StringTable::ReadFile(char const * name) // RA2: 0x006F9400
 	return 1; // RA2: as above
 }
 
-// level-2 1.001: STEERING expand white-space collapse at this reader without changing its other caller.
-static __forceinline void Collapse_Text_Line(wchar_t * string)
-{
-	wchar_t * in = string;
-	wchar_t previous = 0;
-	int line_start = 1;
-	wchar_t * out = string;
-	for (wchar_t c = *in++; c != 0; c = *in++) {
-		if (c == ' ') {
-			if (previous == c || line_start) {
-				continue;
-			}
-		} else if (c == '\n' || c == '\t') {
-			if (previous == ' ') {
-				out--;
-			}
-			*out = c;
-			line_start = 1;
-			previous = c;
-			out++;
-			continue;
-		}
-		*out++ = c;
-		previous = c;
-		line_start = 0;
-	}
-	if (previous == ' ') {
-		out--;
-	}
-	*out = 0;
-}
 
 // level-2 1.001: Convert_String adapted from meastes/redalert2-decomp, src/recovered/uicmnds2.cpp (1.006).
 // level-2: jabber loop adopted from meastes_redalert2-decomp src/strtable.cpp @885dbc0 (Translate_Copy, GPL-3.0-or-later):
@@ -559,60 +536,76 @@ static void Convert_String(wchar_t *wide, char *text)
 /// quoted strings, then END. Lines that are empty or start with // are skipped. 1 at the end of the file,
 /// 0 when the file ends inside a label.
 /// </summary>
-int __fastcall Read_Text_File(void) // RA2: 0x006F9790
+int __fastcall Read_Text_File(void) // RA2: 0x006F9790; level-2: body adopted verbatim from meastes_redalert2-decomp @2280483 src/strtable.cpp (external linkage kept; Convert_String is their Translate_Copy); the plain Collapse_White_Space call replaces the __forceinline STEERING copy (inl1)
 {
-	int label = 0; // RA2: the index of the next label
-	int string_index = 0; // RA2: the index of the next string in the tables
-	while (true) { // RA2: as above
-		do { // RA2: as above
-			if (fgets(TextLine, 0x1000, TextFile) == 0) { // RA2: the end of the file between two labels is the normal end
-				goto normal_eof;
-			}
-			Strip_Line(TextLine); // RA2: as above
-		} while (*(unsigned short *)TextLine == '//' || TextLine[0] == 0); // RA2: both bytes are compared at once (0x2F2F)
-		for (int index = 0; index < label; index++) { // RA2: the executable compares the new label with every earlier one and ignores the answer
-			_stricmp(StringLabels[index].Name, TextLine); // RA2: as above
+	int listCount = 0;
+	int string_index = 0;
+	int ok = TRUE;
+
+	while (ok) {
+		int len;
+		if (!fgets(TextLine, 0x1000, TextFile)) {
+			break;
 		}
-		strcpy(StringLabels[label].Name, TextLine); // RA2: as above
-		int length = strlen(TextLine); // RA2: as above
-		if (length > MaxLabelLen) { // RA2: as above
-			MaxLabelLen = length; // RA2: as above
+
+		Strip_Line(TextLine);
+
+		if ((*(unsigned short *)TextLine == 0x2F2F) || !TextLine[0]) {
+			continue;
 		}
-		int count = 0; // RA2: how many strings the label has
-		StringLabels[label].FirstString = string_index; // RA2: as above
-		while (true) { // RA2: the lines of the label
-			if (fgets(TextLine, 0xFFF, TextFile) == 0) { // RA2: the file ends before END
-				return 0; // RA2: as above
+
+		for (int i = 0; i < listCount; i++) {
+			if (!_stricmp(StringLabels[i].Name, TextLine)) {
+				// RA2: Generals asserts here that the label is new (DEBUG_ASSERTCRASH, nothing in a release build)
 			}
-			Strip_Line(TextLine); // RA2: as above
-			if (TextLine[0] == '"') { // RA2: a string
-				int line_length = strlen(TextLine); // RA2: as above
-				TextLine[line_length] = '\n'; // RA2: the line end is put back, as LoadFile did when counting
-				TextLine[line_length + 1] = 0; // RA2: as above
-				Read_Text_Entry(TextFile, &TextLine[1], TextBuffer, LabelBuffer, 0x1000); // RA2: as above
+		}
+
+		strcpy(StringLabels[listCount].Name, TextLine);
+		len = strlen(TextLine);
+
+		if (len > MaxLabelLen) {
+			MaxLabelLen = len;
+		}
+
+		int count = 0;
+		StringLabels[listCount].FirstString = string_index;
+		while (ok) {
+			if (!fgets(TextLine, 0xFFF, TextFile)) {
+				ok = FALSE;
+				goto quit;
+			}
+
+			Strip_Line(TextLine);
+
+			if (TextLine[0] == '"') {
+				len = strlen(TextLine);
+				TextLine[len] = '\n';
+				TextLine[len + 1] = 0;
+				Read_Text_Entry(TextFile, &TextLine[1], TextBuffer, LabelBuffer, 0x1000);
+
 				Convert_String(CSFWideText, TextBuffer);
-				Collapse_Text_Line(CSFWideText); // RA2: as above
-				int wide_length = wcslen(CSFWideText) + 1;
-				StringValues[string_index + count] = (wchar_t *)::operator new(wide_length * sizeof(wchar_t)); // RA2: as above
-				wcscpy(StringValues[string_index + count], CSFWideText); // RA2: as above
+				Collapse_White_Space(CSFWideText);
+				len = wcslen(CSFWideText) + 1;
+				StringValues[string_index + count] = new wchar_t[len];
+				wcscpy(StringValues[string_index + count], CSFWideText);
 				int speech_length = strlen(LabelBuffer) + 1; // RA2: the speech name read behind the quote
 				if (speech_length > 1) { // RA2: only a name that is not empty is kept
-					StringExtraValues[string_index + count] = (char *)::operator new(speech_length); // RA2: as above
-					strcpy(StringExtraValues[string_index + count], LabelBuffer); // RA2: as above
+					StringExtraValues[string_index + count] = (char *)::operator new(speech_length);
+					strcpy(StringExtraValues[string_index + count], LabelBuffer);
 				}
-				count++; // RA2: as above
-				continue; // RA2: as above
-			}
-			if (_stricmp(TextLine, "END") == 0) { // RA2: END closes the label
-				break; // RA2: as above
+				count++;
+			} else if (!_stricmp(TextLine, "END")) {
+				break;
 			}
 		}
-		StringLabels[label].StringCount = count; // RA2: as above
-		label++; // RA2: as above
-		string_index += count; // RA2: as above
+		StringLabels[listCount].StringCount = count;
+		listCount++;
+		string_index += count;
 	}
-normal_eof:
-	return 1;
+
+quit:
+
+	return(ok);
 }
 
 /// <summary>

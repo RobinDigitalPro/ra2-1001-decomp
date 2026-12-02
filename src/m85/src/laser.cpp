@@ -153,12 +153,12 @@ void LaserDrawClass::Draw_All(void)
 /// RA2: this routine does not look at the fog of war, a beam with no duration left draws
 /// nothing, and a beam with IsHouseColor set is drawn by Draw_House_Color instead.
 /// </summary>
-void LaserDrawClass::Draw_It(void)
+void LaserDrawClass::Draw_It(void) // level-2: body adopted verbatim from meastes_redalert2-decomp @2280483 src/laser.cpp; exact with the explicit-DirType ::Direction of inline.h (inl1)
 {
-	if (Duration > 0) { // RA2: a beam without a duration is not drawn
-		if (IsHouseColor) { // RA2: the house colored beam has its own drawing routine
-			Draw_House_Color(); // RA2: as above
-			return; // RA2: as above
+	if (Duration > 0) {
+		if (IsHouseColor) {
+			Draw_House_Color();
+			return;
 		}
 
 		static Point2D _glow_offsets[16] = {
@@ -197,8 +197,7 @@ void LaserDrawClass::Draw_It(void)
 			/// (both on one side), biasing the glow off the core axis -- this is the
 			/// "thick and thin face different ways" artifact. Do NOT "fix" the table or
 			/// switch to screen-space facing without opting into a deliberate deviation.
-			DirType dir = Direction(Start, End);
-			FacingType facing = dir.As_Facing();
+			FacingType facing = Direction(Start, End).As_Facing();
 
 			Point2D start_pixel;
 			TacticalMap->Coord_To_Pixel(Start, start_pixel);
@@ -212,7 +211,7 @@ void LaserDrawClass::Draw_It(void)
 			int outer_hicolor = 0;
 			bool has_outer_glow = true;
 
-			if (OuterColor == RGBClass(0, 0, 0)) {
+			if (OuterColor.Get_Red() == 0 && OuterColor.Get_Green() == 0 && OuterColor.Get_Blue() == 0) {
 				has_outer_glow = false;
 			} else {
 				int red = Sim_Random_Pick(-OuterSpread.Get_Red(), OuterSpread.Get_Red());
@@ -251,63 +250,24 @@ void LaserDrawClass::Draw_It(void)
 				if (Blinks) {
 					LogicalSurface->Draw_Depth_Antialiased_Line(TacticalRect, start_pixel, end_pixel, InnerColor, start_z, end_z, false, true, true, true, current_intensity);
 					if (has_outer_glow) {
-						LogicalSurface->Draw_Depth_Antialiased_Line(
-							TacticalRect,
-							start_pixel + _glow_offsets[2 * facing],
-							_glow_offsets[2 * facing] + end_pixel, // RA2: the offset is the left operand of the sum here; the executable's register order shows it
-							outer_color,
-							start_z, end_z, false, true, true, true, 1.0
-						);
-
-						LogicalSurface->Draw_Depth_Antialiased_Line(
-							TacticalRect,
-							_glow_offsets[2 * facing + 1] + Point2D(start_pixel), // level-2 1.001: the offset is the left operand and the pixel an explicit copy (register order of 1.001)
-							_glow_offsets[2 * facing + 1] + end_pixel, // RA2: as above
-							outer_color,
-							start_z, end_z, false, true, true, true, 1.0
-						);
+						LogicalSurface->Draw_Depth_Antialiased_Line(TacticalRect, _glow_offsets[2 * facing] + start_pixel, _glow_offsets[2 * facing] + end_pixel, outer_color, start_z, end_z, false, true, true, true, 1.0f);
+						LogicalSurface->Draw_Depth_Antialiased_Line(TacticalRect, start_pixel + _glow_offsets[2 * facing + 1], _glow_offsets[2 * facing + 1] + end_pixel, outer_color, start_z, end_z, false, true, true, true, 1.0f);
 					}
-				} else if (has_outer_glow) { // RA2: a steady beam with a glow draws the glow first and the core over it, with the RGB multiplying line
-					LogicalSurface->Draw_RGB_Multiplying_Line( // RA2: as above
-						TacticalRect, // RA2: as above
-						_glow_offsets[2 * facing] + Point2D(start_pixel), // level-2 1.001: the pixels are explicit copies here (register order of 1.001)
-						_glow_offsets[2 * facing] + Point2D(end_pixel), // level-2 1.001: as above
-						outer_color, current_intensity, start_z, end_z // RA2: as above
-					); // RA2: as above
-
-					LogicalSurface->Draw_RGB_Multiplying_Line( // RA2: as above
-						TacticalRect, // RA2: as above
-						start_pixel + _glow_offsets[2 * facing + 1], // RA2: as above
-						end_pixel + _glow_offsets[2 * facing + 1], // RA2: as above
-						outer_color, current_intensity, start_z, end_z // RA2: as above
-					); // RA2: as above
-
-					LogicalSurface->Draw_RGB_Multiplying_Line(TacticalRect, start_pixel, end_pixel, InnerColor, current_intensity, start_z, end_z); // RA2: as above
+				} else if (has_outer_glow) {
+					LogicalSurface->Draw_RGB_Multiplying_Line(TacticalRect, _glow_offsets[2 * facing] + start_pixel, _glow_offsets[2 * facing] + end_pixel, outer_color, current_intensity, start_z, end_z);
+					LogicalSurface->Draw_RGB_Multiplying_Line(TacticalRect, _glow_offsets[2 * facing + 1] + start_pixel, _glow_offsets[2 * facing + 1] + end_pixel, outer_color, current_intensity, start_z, end_z);
+					LogicalSurface->Draw_RGB_Multiplying_Line(TacticalRect, start_pixel, end_pixel, InnerColor, current_intensity, start_z, end_z);
 				} else {
 					LogicalSurface->Draw_Depth_Antialiased_Line(TacticalRect, start_pixel, end_pixel, InnerColor, start_z, end_z, false, has_r, has_g, has_b, current_intensity);
 				}
 			} else {
 				LogicalSurface->Draw_Depth_Shaded_Line(TacticalRect, start_pixel, end_pixel,
 					DSurface::Build_Hicolor_Pixel(InnerColor.Get_Red(), InnerColor.Get_Green(), InnerColor.Get_Blue()),
-					start_z, end_z, false
-				);
+					start_z, end_z, false);
 
 				if (has_outer_glow) {
-					LogicalSurface->Draw_Depth_Shaded_Line(
-						TacticalRect,
-						start_pixel + _glow_offsets[2 * facing],
-						end_pixel + _glow_offsets[2 * facing],
-						outer_hicolor,
-						start_z, end_z
-					);
-
-					LogicalSurface->Draw_Depth_Shaded_Line(
-						TacticalRect,
-						start_pixel + _glow_offsets[2 * facing + 1],
-						_glow_offsets[2 * facing + 1] + end_pixel, // level-2 1.001: the offset is the left operand of the end sum
-						outer_hicolor,
-						start_z, end_z
-					);
+					LogicalSurface->Draw_Depth_Shaded_Line(TacticalRect, _glow_offsets[2 * facing] + start_pixel, _glow_offsets[2 * facing] + end_pixel, outer_hicolor, start_z, end_z);
+					LogicalSurface->Draw_Depth_Shaded_Line(TacticalRect, start_pixel + _glow_offsets[2 * facing + 1], _glow_offsets[2 * facing + 1] + end_pixel, outer_hicolor, start_z, end_z);
 				}
 			}
 		}

@@ -260,7 +260,7 @@ inline wchar_t * Credits_Wide_Text (const char *strstart) // RA2: lines are wide
 static inline bool Scroll_Credits_Line(EgoClass *line, int distance) // level-2 1.001: INFERRED from inlined EgoClass::Scroll
 {
 	line->YPos -= distance;
-	if (line->YPos < -20) { // level-2 1.001: STEERING retain the two return paths of EgoClass::Scroll
+	if (line->YPos < -20) { // level-2 1.001: the two return paths are Westwood's EgoClass::Scroll text (EA Red Alert CODE/EGOS.CPP, EgoClass::Scroll); real source form, not steering (inl1)
 		return true;
 	} else {
 		return false;

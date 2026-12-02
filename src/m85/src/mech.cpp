@@ -258,17 +258,18 @@ void MechLocomotionClass::Movement_AI(bool continue_moving)
 
 					TubeClass * tubeptr = Tubes[tube];
 
-					HeadToCoord = Coord(Cell(tubeptr->Exit), 0); // level-2 1.001: STEERING keep a separate exit cell for the coordinate conversion
+					Cell exit = tubeptr->Exit; // level-2 1.001: the tube block in the community form (meastes_redalert2-decomp @2280483 src/mech.cpp; their Get_Exit() is the plain member read here, inl1)
+					HeadToCoord = exit.As_Coord();
 
 					memcpy(&LinkedTo->Path[0], &LinkedTo->Path[1], sizeof(LinkedTo->Path[0]) * (CONQUER_PATH_MAX - 1));
 					LinkedTo->Path[CONQUER_PATH_MAX - 1] = FACING_NONE;
 
 					LinkedTo->CurrentTube = tube;
-					TPoint2D<short> const & enter = tubeptr->Enter; // level-2 1.001: STEERING use the entrance point to construct the two cell operands (structural: count-neutral pair gauge negative, label1)
 					LinkedTo->CurrentTubeDir = FACING_FIRST;
 
-					Coord offset = Map[Adjacent_Cell(Cell(enter), tubeptr->Dirs[0])].Cell_Coord() - Coord(Cell(enter)); // level-2 1.001: STEERING form the entrance offset before adding the unit position
-					LinkedTo->LastTubeCoord = offset + LinkedTo->Get_Coord();
+					Coord enter = (Cell)tubeptr->Enter; // level-2 1.001: community form, as above (replaces three STEERING lines, inl1)
+					Coord offset = Map[Adjacent_Cell((Cell)tubeptr->Enter, tubeptr->Dirs[0])].Cell_Coord() - enter;
+					LinkedTo->LastTubeCoord = LinkedTo->PositionCoord + offset;
 
 					int start_h = Map.Get_Height_GL(LinkedTo->Get_Coord());
 					LinkedTo->LastTubeCoord.Z = start_h + Tube_Height_Step(Cell(tubeptr->Exit), tubeptr->Count, start_h); // level-2 1.001: plain implicit conversion at the height call, not steering (explicit Coord(Cell(...)) gives the same bytes; audit steer1)
@@ -412,8 +413,7 @@ void MechLocomotionClass::Movement_AI(bool continue_moving)
 					if (Mark_Head_To(head_coord)) {
 
 						if (LinkedTo->Path[0] != FACING_NONE && LinkedTo->Path[0] != FACING_COUNT) {
-							Cell cell = Adjacent_Cell(LinkedTo->Get_Cell(), LinkedTo->Path[0]);
-							CellClass * cellptr = &Map[cell];
+							CellClass * cellptr = &Map[Adjacent_Cell(LinkedTo->Get_Cell(), LinkedTo->Path[0])]; // level-2 1.001: community form (no named cell), with the explicit-DirType ::Direction of inline.h (inl1)
 							if (cellptr->Overlay != OVERLAY_NONE) {
 								OverlayTypeClass * otype = OverlayTypes[cellptr->Overlay];
 								if ((LinkedTo->TClass->IsCrusher || LinkedTo->Has_Ability(ABILITY_CRUSHER)) && otype->HeapID == OVERLAY_SANDBAG_WALL) {
@@ -488,9 +488,7 @@ void MechLocomotionClass::Movement_AI(bool continue_moving)
 			if (LinkedTo->IsInLimbo || LinkedTo->IsFalling) return;
 
 			if (LinkedTo->Path[0] != FACING_NONE && LinkedTo->Path[0] != FACING_COUNT) {
-				Cell check_coord = Adjacent_Cell(LinkedTo->Get_Cell(), LinkedTo->Path[0]);
-
-				CellClass * cellptr = &Map[check_coord];
+				CellClass * cellptr = &Map[Adjacent_Cell(LinkedTo->Get_Cell(), LinkedTo->Path[0])]; // level-2 1.001: as above
 				if (cellptr->Overlay != OVERLAY_NONE) {
 					OverlayTypeClass * otype = OverlayTypes[cellptr->Overlay];
 					if ((LinkedTo->TClass->IsCrusher || LinkedTo->Has_Ability(ABILITY_CRUSHER)) && otype->HeapID == OVERLAY_SANDBAG_WALL) {

@@ -225,7 +225,7 @@ void Map::Load(INIClass & ini, MSEngine * engine, bool differs) // RA2: reads th
 	{
 		ConvertClass * drawer = NULL; // RA2: as above
 		if (ini.Get_String(art, "DefaultPalette", NULL, value) > 0) { // RA2: as above
-			ConvertClass * (Map::* get_drawer)(Wstring const &) = &Map::Get_Drawer; drawer = (this->*get_drawer)(value); // level-2 1.001: STEERING member-pointer local: Get_Drawer out of line at both call sites (replaces a pragma auto_inline pair) // RA2: as above
+			drawer = Get_Drawer(value); // RA2: as above
 		}
 		MSAnim * animation = Load_Anim(ini, art, "Logo", drawer); // RA2: as above
 		if (animation) { // RA2: as above
@@ -282,7 +282,7 @@ MSAnim * Map::Load_Anim(INIClass & ini, Wstring const & section, Wstring const &
 			}
 			ConvertClass * anim_drawer = NULL; // RA2: as above
 			if (palette != 0 && palette.length() > 0) { // RA2: as above
-				ConvertClass * (Map::* get_drawer)(Wstring const &) = &Map::Get_Drawer; anim_drawer = (this->*get_drawer)(palette); // level-2 1.001: STEERING as above // RA2: as above
+				anim_drawer = Get_Drawer(palette); // RA2: as above
 			}
 			if (anim_drawer == NULL) { // RA2: as above
 				anim_drawer = drawer; // RA2: as above
@@ -300,7 +300,7 @@ MSAnim * Map::Load_Anim(INIClass & ini, Wstring const & section, Wstring const &
 /// <summary>
 /// RA2: the drawer of a palette file, loaded and kept on first use. Out of line at both call sites.
 /// </summary>
-// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line calls follow from Get_Drawer's own size (inl1, see the != NULL below)
 ConvertClass * Map::Get_Drawer(Wstring const & name) // RA2: the drawer of a palette file, loaded and kept on first use. Out of line at both call sites
 {
 	for (int i = 0; i < Palettes.Count(); i++) { // RA2: as above
@@ -309,12 +309,12 @@ ConvertClass * Map::Get_Drawer(Wstring const & name) // RA2: the drawer of a pal
 		}
 	}
 	ConvertClass * drawer = Create_Drawer(name); // RA2: as above
-	if (drawer) { // RA2: as above
+	if (drawer != NULL) { // RA2: as above; level-2 1.001: written with != NULL, Get_Drawer is over VC6's automatic inline limit (174 front-end units with `if (drawer)`), so both callers call it out of line as 1.001 does without pointer locals (inl1)
 		Palettes.Add(new AnimationPalette(name, drawer)); // RA2: as above
 	}
 	return drawer; // RA2: as above
 }
-// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20)
 
 
 /// <summary>

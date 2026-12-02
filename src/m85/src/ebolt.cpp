@@ -99,7 +99,7 @@ void EBolt::Draw_Line(Coord start, Coord end, int color, int start_depth, int en
 */
 static inline int Bolt_Length0(Coord const & a, Coord const & b) // RA2: placeholder layer, see above
 { // RA2: as above
-	return(a.Distance_YZX(b)); // RA2: as above
+	return(a.Distance_To(b)); // RA2: as above; level-2 1.001: the plain Distance_To (no Distance_YZX needed, inl1)
 } // RA2: as above
 
 static inline int Bolt_Length1(Coord const & a, Coord const & b) // RA2: placeholder layer, see above

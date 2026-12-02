@@ -223,93 +223,7 @@ ParticleClass::~ParticleClass(void)
 /// warhead also poisons whatever it settles over, and when the scenario allows it,
 /// anything killed that way rises again as a visceroid.
 /// </summary>
-/// <summary>
-/// Advances a falling object by one step of ballistic motion and settles it on what it hits.
-/// Gravity is taken off the vertical velocity (and the speed optionally clamped), the object
-/// is moved along its velocity and classified against bridges, buildings and walls. On an
-/// impact it is snapped onto the bridge deck, below the deck or onto the ground, and the
-/// velocity is reflected off the slope of the cell, scaled by the elasticity.
-/// </summary>
-/// <returns>Returns true when the object struck a surface this step.</returns>
-// level-2 1.001: one shared inline step; 1.001 inlines the same sequence (gravity, Vector3 +=,
-// the two Coord(int,int,int) calls, the slope reflection) into Gas_Behavior_AI 0x200790,
-// Spark_Behavior_AI 0x201120 and BounceClass::AI 0x436f60.
-inline bool Ballistic_Step(Vector3 & position, Vector3 & velocity, double gravity, double max_velocity, double elasticity)
-{
-	velocity.Z -= gravity;
-	if (max_velocity > 0.0) {
-		double speed = velocity.Length();
-		if (speed > max_velocity) {
-			velocity *= (float)(speed / speed); // level-2 1.001: the original divides the speed by itself (fld st(0); fdivrp), so the clamp never shortens the vector
-		}
-	}
-
-	Coord old_coord(position.X, position.Y, position.Z);
-	position += velocity;
-	Coord coord2(position.X, position.Y, position.Z);
-
-	int height_gl = Map.Get_Height_GL(coord2);
-	int height_bridge = height_gl + BRIDGE_LEPTON_HEIGHT;
-
-	CellClass * cellptr = &Map[coord2];
-	bool start_under_bridge = false;
-	bool end_under_bridge = false;
-	if (cellptr->IsUnderBridge || Map[old_coord].IsUnderBridge) {
-		if (coord2.Z >= height_bridge) {
-			if (old_coord.Z < height_bridge) {
-				end_under_bridge = true;
-			}
-		} else {
-			if (old_coord.Z >= height_bridge) {
-				start_under_bridge = true;
-			}
-		}
-	}
-
-	bool blocked = false;
-	if (!start_under_bridge && !end_under_bridge) {
-		if (position.Z >= (double)height_gl && position.Z - 150.0f < (double)height_gl) {
-			BuildingClass * building = cellptr->Cell_Building();
-			if (building || cellptr->Has_Wall_Or_Gate()) {
-				blocked = true;
-				if (building) {
-					if (building->Class->IsLaserFence && building->LaserFenceFrame >= 8) {
-						blocked = false;
-					}
-					if (building->Considered_Vehicle()) {
-						blocked = false;
-					}
-				}
-			} else {
-				blocked = false;
-			}
-		}
-	}
-
-	if (position.Z < (float)height_gl || start_under_bridge || end_under_bridge || blocked) {
-		if (start_under_bridge) {
-			position.Z = height_bridge;
-		} else if (end_under_bridge) {
-			position.Z = height_bridge - 20;
-		} else if ((float)(height_gl - 100) < position.Z) {
-			position.Z = (float)height_gl;
-		}
-		Matrix3D slope_matrix; // level-2 1.001: two statements, so the two Matrix3D return temporaries share one slot
-		slope_matrix = Get_Slope_Matrix(TacticalMap->Get_Cell_Ramp(coord2));
-		Matrix3D slope_matrix_inv;
-		slope_matrix_inv = Matrix3D::Orthogonal_Inverse(slope_matrix);
-		Vector3 vec(velocity.X, -velocity.Y, velocity.Z);
-		vec = slope_matrix_inv.Rotate_Vector(vec);
-		vec *= elasticity;
-		vec.Z = -vec.Z;
-		vec = slope_matrix.Rotate_Vector(vec);
-		velocity.X = vec.X;
-		velocity.Y = -vec.Y;
-		velocity.Z = vec.Z;
-		return(true);
-	}
-	return(false);
-}
+#include "ballistic.h" // level-2 1.001: the shared ballistic move (meastes include/ballistic.h)
 
 void ParticleClass::Gas_Behavior_AI(void)
 {
@@ -339,8 +253,7 @@ void ParticleClass::Gas_Behavior_AI(void)
 		Vector3 position(coord.X, coord.Y, coord.Z);
 		Vector3 & velocity = GasVelocity;
 		velocity = Vector3(0, 0, -2);
-		double gravity = Rule->Gravity; // RA2: the gravity is read into a local first
-		Ballistic_Step(position, velocity, gravity, 0, 1); // level-2 1.001: the shared step, result unused
+		Ballistic_Move(position, velocity, Rule->Gravity, 1.0, 0.0); // RA2: the move shared with BounceClass::AI (ra2-decomp)
 
 		if (HeightAGL > 5 && (Frame % 2) == 0) {
 			GasDrift.Z = MAX(-5, GasDrift.Z - 1);
@@ -456,75 +369,6 @@ void ParticleClass::Smoke_Behavior_AI(void)
 
 
 
-// level-2 1.001: INFERRED spark-only specialization of the shared ballistic step.
-// level-2 1.001: STEERING isolate spark stack allocation while retaining the shared gas implementation.
-static inline bool Spark_Ballistic_Step(Vector3 & position, Vector3 & velocity, double gravity, double elasticity, bool & blocked)
-{
-	velocity.Z -= gravity;
-	Coord old_coord(position.X, position.Y, position.Z);
-	position += velocity;
-	Coord coord2(position.X, position.Y, position.Z);
-
-	int height_gl = Map.Get_Height_GL(coord2);
-	int height_bridge = height_gl + BRIDGE_LEPTON_HEIGHT;
-
-	CellClass * cellptr = &Map[coord2];
-	bool start_under_bridge = false;
-	bool end_under_bridge = false;
-	if (cellptr->IsUnderBridge || Map[old_coord].IsUnderBridge) {
-		if (coord2.Z >= height_bridge) {
-			if (old_coord.Z < height_bridge) {
-				end_under_bridge = true;
-			}
-		} else {
-			if (old_coord.Z >= height_bridge) {
-				start_under_bridge = true;
-			}
-		}
-	}
-
-	blocked = false;
-	// level-2 1.001: the descending crossing is tested before the ascending one, as in the shared step (plain code, not steering).
-	if (!start_under_bridge && !end_under_bridge) {
-		if (position.Z >= (double)height_gl && position.Z - 150.0f < (double)height_gl) {
-			BuildingClass * building = cellptr->Cell_Building();
-			// level-2 1.001: STEERING preserve the obstruction result through both building checks.
-			blocked = building || cellptr->Has_Wall_Or_Gate();
-			if (blocked) {
-				if (building) {
-					if (building->Class->IsLaserFence && building->LaserFenceFrame >= 8) {
-						blocked = false;
-					}
-					blocked = building->Considered_Vehicle() ? false : blocked;
-				}
-			}
-		}
-	}
-
-	if (position.Z < (float)height_gl || start_under_bridge || end_under_bridge || blocked) {
-		if (start_under_bridge) {
-			position.Z = height_bridge;
-		} else if (end_under_bridge) {
-			position.Z = height_bridge - 20;
-		} else if ((float)(height_gl - 100) < position.Z) {
-			position.Z = (float)height_gl;
-		}
-		Matrix3D slope_matrix; // level-2 1.001: two statements, so the two Matrix3D return temporaries share one slot
-		slope_matrix = Get_Slope_Matrix(TacticalMap->Get_Cell_Ramp(coord2));
-		Matrix3D slope_matrix_inv;
-		slope_matrix_inv = Matrix3D::Orthogonal_Inverse(slope_matrix);
-		Vector3 vec(velocity.X, -velocity.Y, velocity.Z);
-		vec = slope_matrix_inv.Rotate_Vector(vec);
-		vec *= elasticity; // level-2 1.001: STEERING preserve the original vector scale call for unit elasticity.
-		vec.Z = -vec.Z;
-		vec = slope_matrix.Rotate_Vector(vec);
-		velocity.X = vec.X;
-		velocity.Y = -vec.Y;
-		velocity.Z = vec.Z;
-		return(true);
-	}
-	return(false);
-}
 
 /// <summary>
 /// Handles the per frame logic for a spark particle.
@@ -535,13 +379,10 @@ static inline bool Spark_Ballistic_Step(Vector3 & position, Vector3 & velocity, 
 void ParticleClass::Spark_Behavior_AI(void)
 {
 	Coord coord = PositionCoord;
-	coord = Coord(coord.X, coord.Y, coord.Z); // level-2 1.001: STEERING reconstruct the current position before the ballistic step to retain both Coord calls.
 	MovementDirection.Z -= Rule->Gravity;
 	Vector3 velocity(MovementDirection.X, MovementDirection.Y, MovementDirection.Z);
 	Vector3 position(coord.X, coord.Y, coord.Z);
-	// level-2 1.001: STEERING keep the obstruction result in caller-owned storage.
-	bool blocked;
-	if (Spark_Ballistic_Step(position, velocity, Rule->Gravity, 1.0, blocked)) { // level-2 1.001: spark specialization
+	if (Ballistic_Move(position, velocity, Rule->Gravity, 1.0, 0.0)) { // level-2 1.001: the shared step, as in Gas_Behavior_AI (meastes form)
 		IsToDie = true;
 	}
 

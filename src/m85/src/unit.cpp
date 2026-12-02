@@ -5645,7 +5645,7 @@ bool UnitClass::Should_Crush_It(TechnoClass const * it) const
 	/*
 	**	Objects that are far away should really be fired upon rather than crushed.
 	*/
-	int distance = Center_Coord().Distance_YZX(it->Center_Coord()); // RA2: the distance sums y, z, x
+	int distance = Center_Coord().Distance_To(it->Center_Coord()); // RA2: the 3-D distance; level-2 1.001: the plain Distance_To gives 1.001's y, z, x sum order here (no Distance_YZX needed, inl1)
 	if (distance > Rule->CrushDistance) return(false); // RA2: as above
 
 	/*

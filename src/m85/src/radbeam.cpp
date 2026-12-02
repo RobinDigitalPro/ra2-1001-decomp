@@ -302,42 +302,40 @@ void RadBeam::Start_Pass(void) // RA2: 0x00635BA0
 	CurrentColor = Color; // RA2: as above
 }
 
-// level-2 1.001: INFERRED displace each pulse endpoint vertically before truncation.
-static inline int Pulse_Elevation(double base, double offset) // level-2 1.001: STEERING Stage the sum before truncation to reproduce the pulse instruction schedule.
-{
-	base += offset;
-	return (int)base;
-}
 
 /// <summary>
 /// Works out the ends of step StepIndex of a type 1 beam, the source moved along the line by whole steps and raised
 /// by a sine over twice the beam's length (at least 360 degrees), and the step's color, the beam's color scaled by
 /// half plus half the height of the wave against the amplitude.
 /// </summary>
-void RadBeam::Compute_Pulse_Step(void) // RA2: 0x00635C30; level-2 1.001 RVA 0x22D1D0
+void RadBeam::Compute_Pulse_Step(void) // RA2: 0x00635C30; level-2 1.001 RVA 0x22D1D0; level-2: body adopted verbatim from meastes_redalert2-decomp @2280483 src/radbeam.cpp (their DegreesToRadians is this file's DEGREES_TO_RADIANS; replaces Pulse_Elevation and a STEERING reference, inl1)
 {
-	double span = (Length < CIRCLE_DEGREES ? CIRCLE_DEGREES : Length) * 2.0; // RA2: as above
-	double index = StepIndex; // RA2: as above
-	double fraction = index / Steps;
-	double degrees = fraction * span; // RA2: as above
-	double wave = fastmath::sin(DEGREES_TO_RADIANS * degrees) * Wave; // RA2: as above
-	Point3D offset = StepDelta * (int)index;
-	Current = offset + Source; // RA2: as above
-	Current.Z = Pulse_Elevation(Current.Z, wave); // RA2: as above
-
-	double index2 = StepIndex + 1; // RA2: as above
-	double fraction2 = index2 / Steps;
-	double degrees2 = fraction2 * span; // RA2: as above
-	double wave2 = fastmath::sin(DEGREES_TO_RADIANS * degrees2) * Wave; // RA2: as above
-	Coord const &origin = Source; // level-2 1.001: STEERING Keep the source operand in the reference's register when forming Next (structural: count-neutral pair gauge negative, label1; one more reference alone costs 15 bytes).
-	Next = origin + StepDelta * (int)index2; // RA2: as above
-	Next.Z = Pulse_Elevation(Next.Z, wave2); // RA2: as above
-
-	Scale = abs((int)wave2) * 0.5 / Amplitude + 0.5; // RA2: as above
-	double red = Color.Get_Red() * Scale; // RA2: as above
-	double green = Color.Get_Green() * Scale; // RA2: as above
-	double blue = Color.Get_Blue() * Scale; // RA2: as above
-	CurrentColor.Set((unsigned char)red, (unsigned char)green, (unsigned char)blue); // RA2: as above
+	double span = (Length < 360.0 ? 360.0 : Length) * 2.0;
+	double i = StepIndex;
+	double fraction = i / Steps;
+	double angle = fraction * span;
+	double wave = fastmath::sin(angle * DEGREES_TO_RADIANS) * Wave;
+	Point3D offset = StepDelta * (int)i;
+	Current = Source + offset;
+	double first_z = Current.Z;
+	first_z += wave;
+	Current.Z = first_z;
+	double j = StepIndex + 1;
+	fraction = j / Steps;
+	angle = fraction * span;
+	wave = fastmath::sin(angle * DEGREES_TO_RADIANS) * Wave;
+	Next = Source + StepDelta * (int)j; // RA2: the swing step's statement (the twin's pulse step keeps the offset in its local here)
+	double next_z = Next.Z;
+	next_z += wave;
+	Next.Z = next_z;
+	int height = (int)wave;
+	Scale = abs(height) * 0.5 / Amplitude + 0.5;
+	double red = Color.Get_Red() * Scale;
+	double green = Color.Get_Green() * Scale;
+	double blue = Color.Get_Blue() * Scale;
+	CurrentColor.Set_Red(red);
+	CurrentColor.Set_Green(green);
+	CurrentColor.Set_Blue(blue);
 }
 
 /// <summary>

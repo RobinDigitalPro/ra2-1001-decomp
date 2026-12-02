@@ -99,57 +99,58 @@ extern "C" { // RA2: as above
 /***********************************************************************************************
  * Get_CPU_Type -- the CPU class as a CPUType value                                            *
  *=============================================================================================*/
-// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site; was: RA2: Get_CPU_Type_Name (0x004D2B80) calls this one out of line
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); inl1 2026-12-02: written with one result and a single exit (Westwood style), the classifier is over VC6's automatic inline limit (166 front-end units with early returns), so Get_CPU_Type_Name calls it out of line without a pointer local; was: RA2: Get_CPU_Type_Name (0x004D2B80) calls this one out of line
 int Get_CPU_Type(void) // RA2: not in TibSun (0x004D2A60); classifies the result of the detection code above
 {
-	int family; // RA2: as above
-	bool mmx; // RA2: as above
-	char vendor[64]; // RA2: as above
+	int family;
+	bool mmx;
+	char vendor[64];
+	int type = CPU_UNKNOWN;
 
-	Get_CPU_Type(family, mmx, vendor, sizeof(vendor)); // RA2: as above
+	Get_CPU_Type(family, mmx, vendor, sizeof(vendor));
 
-	if (family == 0 || CPUModel == 0) { // RA2: as above
-		return CPU_UNKNOWN; // RA2: as above
+	if (family == 0 || CPUModel == 0) {
+		type = CPU_UNKNOWN;
+	} else if (stricmp(vendor, "AuthenticAMD") == 0) {
+		type = CPU_AMD;
+	} else if (stricmp(vendor, "CyrixInstead") == 0) {
+		type = CPU_CYRIX;
+	} else {
+		switch (family) {
+			case 4:
+				type = CPU_486;
+				break;
+			case 5:
+				type = CPU_PENTIUM;
+				break;
+			case 6:
+				switch (CPUModel) {
+					case 3:
+					case 5:
+						type = CPU_PII;
+						break;
+					case 6:
+						type = CPU_CELERON;
+						break;
+					case 7:
+					case 8:
+					case 10:
+						type = CPU_PIII;
+						break;
+					default:
+						type = CPU_PPRO;
+						break;
+				}
+				break;
+			default:
+				type = CPU_PIV;
+				break;
+		}
 	}
-
-	if (stricmp(vendor, "AuthenticAMD") == 0) { // RA2: as above
-		return CPU_AMD; // RA2: as above
-	}
-	if (stricmp(vendor, "CyrixInstead") == 0) { // RA2: as above
-		return CPU_CYRIX; // RA2: as above
-	}
-
-	switch (family) { // RA2: as above
-		case 4: // RA2: as above
-			return CPU_486; // RA2: as above
-
-		case 5: // RA2: as above
-			return CPU_PENTIUM; // RA2: as above
-
-		case 6: // RA2: as above
-			switch (CPUModel) { // RA2: as above
-				case 3: // RA2: as above
-				case 5: // RA2: as above
-					return CPU_PII; // RA2: as above
-
-				case 6: // RA2: as above
-					return CPU_CELERON; // RA2: as above
-
-				case 7: // RA2: as above
-				case 8: // RA2: as above
-				case 10: // RA2: as above
-					return CPU_PIII; // RA2: as above
-
-				default: // RA2: as above
-					return CPU_PPRO; // RA2: as above
-			}
-
-		default: // RA2: as above
-			return CPU_PIV; // RA2: as above
-	}
+	return(type);
 }
 
-// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20)
 
 char const * Get_CPU_Type_Name(void) // RA2: not in TibSun (0x004D2B80)
 {
@@ -165,7 +166,7 @@ char const * Get_CPU_Type_Name(void) // RA2: not in TibSun (0x004D2B80)
 		"Cyrix" // RA2: as above
 	};
 
-	int (* classify)(void) = Get_CPU_Type; int type = classify(); // level-2 1.001: STEERING function-pointer local: the executable calls Get_CPU_Type (0x4D2130) out of line here (replaces a pragma auto_inline pair)
+	int type = Get_CPU_Type();
 	if (type > CPU_UNKNOWN && type < CPU_COUNT) { // RA2: as above
 		return names[type]; // RA2: as above
 	}

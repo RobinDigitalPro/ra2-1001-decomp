@@ -3339,7 +3339,8 @@ int BuildingClass::Exit_Object(TechnoClass * base)
 						Cell cell = Center_Cell(); // level-2 1.001: the shipyard's own cell (1.001 slot 0x14), through Center_Cell
 						if (ArchiveTarget != NULL) {
 							Cell target = ArchiveTarget->Center_Cell();
-							FacingType facing = DirType().Direction(Get_Cell(), target).As_Facing(); // level-2 1.001: STEERING keep the shipyard heading in the member result until conversion
+							DirType dir; // level-2 1.001: a named DirType for the member Direction (meastes_redalert2-decomp @2280483 src/building.cpp form; inl1)
+							FacingType facing = dir.Direction(Get_Cell(), target).As_Facing();
 							while (Map[cell].Cell_Building() == this) {
 								cell = Adjacent_Cell(cell, facing);
 							}
@@ -3492,7 +3493,7 @@ int BuildingClass::Exit_Object(TechnoClass * base)
 						return(0);
 					}
 
-					Coord const & exitcellcoord = Coord(exitcell, 0); // level-2 1.001: STEERING bind the direction coordinate for its full local lifetime to preserve other function relocations.
+					Coord exitcellcoord(exitcell); // level-2 1.001: community form; exact with the explicit-DirType ::Direction of inline.h (inl1; the initialiser is _$E308 since the reference binding left)
 					Dir256 dir = ::Direction(Center_Coord(), exitcellcoord).As_Dir256();
 
 					Cell to = exitcell;
@@ -6549,10 +6550,6 @@ struct NorthLaunchVelocity : TVelocity3D<double> {
 };
 }
 
-// level-2 1.001: STEERING (kind 1) file-local copy of ::Direction(Coord,Coord) for Mission_Missile's yaw: one copy tuple fewer keeps
-// the WarheadPtr load inside the scheduler region (81-tuple cap, C2 rule R15; agent c2study5). Rework: use ::Direction.
-static inline DirType Yaw_Direction(Coord const & coord1, Coord const & coord2)
-{ int x1 = coord1.X; int x2 = coord2.X; return DirType(fastmath::atan2((double)coord1.Y - (double)coord2.Y, (double)x2 - (double)x1)); }
 
 /***********************************************************************************************
  * BuildingClass::Mission_Missile -- State machine for nuclear missile launch.                 *
@@ -6712,7 +6709,7 @@ int BuildingClass::Do_MISSION_MISSILE(void)
 
 						Coord fire = Fire_Coord(0);
 						Map.Get_Height_GL(House->EMPDest); /// result discarded
-						DirType yaw = Yaw_Direction(fire, House->EMPDest.As_Coord());
+						DirType yaw = ::Direction(fire, House->EMPDest.As_Coord()); // level-2 1.001: the shared ::Direction (inline.h explicit DirType form; the file-local copy is gone, inl1)
 						MPHType speed = Calculate_Projectile_Speed(Distance(targ), Rule->Gravity);
 
 						BulletClass * bullet = weap->Bullet->Create_Bullet(targ, this, weap->Attack, weap->WarheadPtr, 3 * speed / 4, weap->IsBright); // RA2: a BulletTypeClass member, no range
