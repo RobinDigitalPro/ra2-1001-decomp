@@ -73,13 +73,13 @@ class MultiplayerGameMode
 		virtual bool AssignTeamsAtStart(void);
 		virtual bool IsCountryAllowed(int country);
 		virtual void vt_entry_20(void) {}
-		virtual void vt_entry_24(void) {}
+		virtual void Request_Refresh(void) {} // level-2 1.001: invented name 0x19f190 (mp1, rule 22: slot 9; MPCooperative's override 0x19ff40 marks the lobby's player section as changed; was vt_entry_24, the ra2 provisional name)
 		virtual int DefaultCountry(void);
 		virtual bool IsAIAllowed(void);
 		virtual bool IsSkirmishAllowed(void); // RA2: Fill_Game_Mode_List lists only the modes returning true in a skirmish; FreeForAll does
 		virtual int FirstValidMapIndex(void);
 		virtual void Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected); // level-2 1.001: virt1 slot 14: the owner's (ra2 Multiplayer.cpp, claim 0x1b3f80) name / decoration, was PopulateTeamDropdown(HWND, DynamicVectorClass<MultiplayerTeam *> *, MultiplayerTeam *)
-		virtual void DrawTeamDropdown(HWND hwnd, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map);
+		virtual void Fill_List_Box(HWND hwnd, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map); // level-2 1.001: mp1 slot 15: the owner's (ra2 Multiplayer.cpp, claim 0x1b3ff0) name, was DrawTeamDropdown
 		virtual void PopulateTeamDropdownForPlayer(HWND hwnd, int index);
 		virtual bool Virtual_17(int a, DynamicVectorClass<int> picks) { return(false); } // level-2 1.001: two arguments (base inline 0x59F1C0 ends in ret 0x1C); virt1: the owner's (ra2 MPBattle / Multiplayer) slot 17 name, was vt_entry_44
 		virtual bool vt_entry_48(int a, DynamicVectorClass<int> picks, char const * map, char const * name) { return(false); } // RA2: four arguments (Net2DecodeGameopt pushes the index, the list by value and two names)
@@ -89,14 +89,14 @@ class MultiplayerGameMode
 		virtual bool vt_entry_58(void) { return(true); }
 		virtual int RandomHumanCountryIndex(void);
 		virtual int RandomAICountryIndex(void);
-		virtual void vt_entry_64(unsigned a, char * text) {} // RA2: Net2DecodeGameopt passes the digit after C and the rest of the text; MPCooperative splits it with strtok, so it is not const
+		virtual void Decode_Campaign_Option(unsigned a, char * text) {} // level-2 1.001: invented name 0x19f200 (mp1, rule 22: slot 25, was vt_entry_64); RA2: Net2DecodeGameopt passes the digit after C and the rest of the text; MPCooperative splits it with strtok, so it is not const
 		virtual bool UnfixAlliances(void);
 		virtual bool Assign_Start_Positions(bool flag); // level-2 1.001: virt1 slot 27: the owner's (ra2 Multiplayer.cpp, claim 0x1b44f0) name / decoration, was StartingPositionsToHouseBaseCells(char)
 		virtual bool vt_entry_70(void);
 		virtual bool OnGameStart(void);
 		virtual void vt_entry_78(void) {}
 		virtual void vt_entry_7C(void) {}
-		virtual int vt_entry_80(void) { return(-1); }
+		virtual int Player_Limit(void) { return(-1); } // level-2 1.001: invented name 0x19f230 (mp1, rule 22: slot 32, was vt_entry_80): the most players the mode takes, -1 for no limit (Get_Scenario_Slot_Limit, the lobby's ScenarioMaxPlayers)
 		virtual void vt_entry_84(void) {}
 		virtual void vt_entry_88(bool won) {} // RA2: slot 34; takes whether the player won (Process_Game_End pushes the flag as it is)
 		virtual void vt_entry_8C(bool a) {} // RA2: a bool (MPCooperative::vt_entry_8C tests a byte)

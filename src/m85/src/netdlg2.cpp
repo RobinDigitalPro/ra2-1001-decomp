@@ -942,7 +942,7 @@ bool Net_Join_Dialog(void) // RA2: as above
 				}
 			}
 			if (Session.MPGameMode) { // RA2: as above
-				Session.MPGameMode->vt_entry_24(); // RA2: as above
+				Session.MPGameMode->Request_Refresh(); // RA2: as above
 			}
 		}
 
@@ -1001,7 +1001,7 @@ bool Net_Join_Dialog(void) // RA2: as above
 				// level-2 1.001: no observer seat
 				Session.Players.Add(who);
 				if (Session.MPGameMode) { // RA2: as above
-					Session.MPGameMode->vt_entry_24(); // RA2: as above
+					Session.MPGameMode->Request_Refresh(); // RA2: as above
 				}
 				Clear_Slot_Lists(); // RA2: as above
 				Reset_Slots(); // RA2: as above
@@ -2138,7 +2138,7 @@ void Get_Join_Responses(void) // RA2: as above
 				Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.GAddress); // RA2: as above
 				VocClass::PlayGlobal(Rule->PlayerJoined, 1.0f, 0x2000, 0); // RA2: as above
 				if (Session.MPGameMode) { // RA2: as above
-					int rows = Session.MPGameMode->vt_entry_80(); // RA2: as above
+					int rows = Session.MPGameMode->Player_Limit(); // RA2: as above
 					if (rows != -1) { // RA2: as above
 						Session.ScenarioMaxPlayers = rows; // RA2: as above
 					}

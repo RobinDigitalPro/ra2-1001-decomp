@@ -269,21 +269,21 @@ DynamicVectorClass<MultiplayerGameMode *> & Game_Modes(void); // RA2: 0x005B6C30
 
 
 
-/// <summary>
-/// Fills a list box with the maps of a list (each map is its own item data) and selects the given one.
-/// </summary>
-void MultiplayerGameMode::DrawTeamDropdown(HWND hwnd, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map) // RA2: 0x005B7550
-{
-	SendMessage(hwnd, LB_RESETCONTENT, 0, 0); // RA2: as above
-	for (int i = 0; i < maps->Count(); i++) { // RA2: as above
-		MultiMission const * entry = (*maps)[i]; // RA2: as above
-		int item = SendMessage(hwnd, LB_ADDITEM, 0, (LPARAM)entry); // RA2: as above
-		if (entry == map) { // RA2: as above
-			SendMessage(hwnd, LB_SETCURSEL, item, 0); // RA2: as above
-		}
-		SendMessage(hwnd, LB_SETITEMDATA, item, (LPARAM)entry); // RA2: as above
-	}
-}
+// level-2 1.001: mp1: 1.006 twin MultiplayerGameMode::DrawTeamDropdown removed; the claimed 1.001 body is Fill_List_Box 0x1b3ff0 in src/ra2/Multiplayer.cpp (one slot-15 name for base, override and callers)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Makes the teams again and fills a combo box with their titles (each team is the item's

@@ -666,8 +666,8 @@ public:
     MultiplayerGameMode(WideWstring const & name, WideWstring const & description,
         Wstring const & ini_name, Wstring const & ini_file, bool flag, int value);  // 0x5b37e0
     virtual ~MultiplayerGameMode();                     // 0x5b3930
-    virtual bool Slot01();                              // 0x59f150
-    virtual bool Slot02();                              // 0x59f160
+    virtual bool vt_entry_04();                              // 0x59f150; level-2 1.001: mp1: the owner's slot 1 name (was Slot01)
+    virtual bool vt_entry_08();                              // 0x59f160; level-2 1.001: mp1: the owner's slot 2 name (was Slot02)
     virtual bool vt_entry_0C(WideWstring * text);       // 0x59f170 (vslots1: was Slot03)
     virtual bool AssignTeams();                                // 0x5b3e40
     virtual bool CheckStartConditions(WideWstring * message);                     // 0x5b3e70
@@ -676,11 +676,11 @@ public:
     virtual void vt_entry_20();                              // 0x59f180
     virtual void Request_Refresh();                     // 0x59f190
     virtual int DefaultCountry();                               // 0x5b39c0
-    virtual bool Slot11();                              // 0x5b3eb0
+    virtual bool IsAIAllowed();                              // 0x5b3eb0; level-2 1.001: mp1: the owner's slot 11 name (was Slot11)
     virtual bool IsSkirmishAllowed();                 // 0x5b3ec0 (vslots1: was Slot12)
     virtual int FirstValidMapIndex();                               // 0x5b3ed0
     virtual void Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected);   // 0x5b3f80 (vslots1: was Slot14)
-    virtual void DrawTeamDropdown(HWND list, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map);   // 0x5b3ff0; level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
+    virtual void Fill_List_Box(HWND list, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map);   // 0x5b3ff0; level-2 1.001: mp1: the owner's (Multiplayer.cpp) slot 15 name with the callers' parameter list
     virtual void PopulateTeamDropdownForPlayer(HWND a, int b);                  // 0x5b4070
     virtual bool Virtual_17(int a, DynamicVectorClass<int> b);  // 0x59f1c0 (vslots1: was Slot17)
     virtual bool vt_entry_48(int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1);   // 0x59f1a0
@@ -690,21 +690,21 @@ public:
     virtual bool vt_entry_58();                              // 0x59f1f0
     virtual int RandomHumanCountryIndex();                               // 0x5b3f60
     virtual int RandomAICountryIndex();                               // 0x5b3f70
-    virtual void Slot25(int type, char * text);         // 0x59f200
+    virtual void Decode_Campaign_Option(unsigned type, char * text);         // 0x59f200; level-2 1.001: mp1: slot 25 invented name (was Slot25(int, char *))
     virtual bool UnfixAlliances();                              // 0x5b42c0
-    virtual bool Slot27(bool flag);                     // 0x5b44f0
+    virtual bool Assign_Start_Positions(bool flag);                     // 0x5b44f0; level-2 1.001: mp1: the owner's slot 27 name (was Slot27)
     virtual bool vt_entry_70();                              // 0x5b4cb0
     virtual bool OnGameStart();                          // 0x5b4d00 returns true
     virtual void vt_entry_78();                              // 0x59f210
     virtual void vt_entry_7C();                              // 0x59f220
-    virtual int Slot32();                               // 0x59f230
+    virtual int Player_Limit();                               // 0x59f230; level-2 1.001: mp1: slot 32 invented name (was Slot32)
     virtual void vt_entry_84();                              // 0x59f240
     virtual void vt_entry_88(bool won);                      // 0x59f250
     virtual void vt_entry_8C(bool flag);                // 0x59f260; level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
     virtual bool vt_entry_90();                         // 0x59f270; level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
     virtual void vt_entry_94();                         // 0x59f280; MPCooperative overrides it (0x5a23c0) (vslots1: was Slot37)
     virtual void vt_entry_98();                              // 0x59f290
-    virtual bool Slot39(DynamicVectorClass<struct MPlayerScoreType *> scores, int * result);   // 0x59f2a0
+    virtual bool vt_entry_9C(DynamicVectorClass<int> list, int * result);   // 0x59f2a0; level-2 1.001: mp1: the owner's slot 39 name and form (was Slot39(DynamicVectorClass<MPlayerScoreType *>, int *); the list is not read)
     virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams);   // 0x5b41c0 (vslots1: was Slot40)
     virtual Cell * AssignStartingPositionsToHouse(Cell * result, int house, DynamicVectorClass<Cell> * coords, unsigned char * satisfied);   // 0x5b43c0; level-2 1.001: high2: the m85 name and form of slot 41 (one decoration for the hierarchy)
     virtual bool SpawnBaseUnits(HouseClass * house, unsigned cost);     // 0x5b4820 (vslots1: was Slot42)
@@ -728,8 +728,8 @@ public:
     MPCooperative(WideWstring const & name, WideWstring const & description,
         Wstring const & ini_name, Wstring const & ini_file, bool flag, int value);
     virtual ~MPCooperative();
-    virtual bool Slot01() { return true; }
-    virtual bool Slot02() { return true; }
+    virtual bool vt_entry_04() { return true; }
+    virtual bool vt_entry_08() { return true; }
     virtual bool AssignTeams();
     virtual bool CheckStartConditions(WideWstring * message);
     virtual bool AssignTeamsAtStart();   // 0x5a0070 (claimed in src/m85/src/mpcoop.cpp); level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
@@ -737,7 +737,7 @@ public:
     virtual void vt_entry_20();
     virtual void Request_Refresh();
     virtual int DefaultCountry();
-    virtual bool Slot11();
+    virtual bool IsAIAllowed();
     virtual int FirstValidMapIndex();
     virtual void PopulateTeamDropdownForPlayer(HWND a, int b);
     virtual bool vt_entry_48(int campaign, DynamicVectorClass<int> picks, char const * name2, char const * name1);
@@ -745,23 +745,23 @@ public:
     virtual bool vt_entry_50();
     virtual bool vt_entry_54();
     virtual bool vt_entry_58();
-    virtual void Slot25(int type, char * text);
+    virtual void Decode_Campaign_Option(unsigned type, char * text);
     virtual bool UnfixAlliances();
-    virtual bool Slot27(bool flag);
+    virtual bool Assign_Start_Positions(bool flag);
     virtual bool vt_entry_70();
     virtual int RandomHumanCountryIndex();
     virtual int RandomAICountryIndex();
     virtual void vt_entry_84();
     virtual void vt_entry_88(bool won);
-    virtual void DrawTeamDropdown(HWND list, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map);   // 0x5a1810 (claimed in src/m85/src/mpcoop.cpp); level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
+    virtual void Fill_List_Box(HWND list, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map);   // 0x5a1810 (claimed in src/m85/src/mpcoop.cpp); level-2 1.001: mp1: slot 15 name of the base owner (was the m85 DrawTeamDropdown)
     virtual void vt_entry_78();
     virtual void vt_entry_7C();
     virtual bool vt_entry_90();   // 0x5a1ff0 (claimed in src/m85/src/mpcoop.cpp); level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
     virtual void vt_entry_8C(bool flag);   // 0x5a2210 (claimed in src/m85/src/mpcoop.cpp); level-2 1.001: the m85 name of the claimed MPCooperative slot (cleanup1, W49)
     virtual void vt_entry_98();
     virtual bool OnGameStart();
-    virtual int Slot32();
-    virtual bool Slot39(DynamicVectorClass<struct MPlayerScoreType *> scores, int * result);
+    virtual int Player_Limit();
+    virtual bool vt_entry_9C(DynamicVectorClass<int> list, int * result);
     virtual Cell * AssignStartingPositionsToHouse(Cell * result, int house, DynamicVectorClass<Cell> * coords, unsigned char * satisfied);   // level-2 1.001: high2: the m85 name and form of slot 41 (one decoration for the hierarchy)
     virtual void vt_entry_94();                         // slot 37: 0x5a23c0, claimed in m85 mpcoop.cpp (vslots1)
 
@@ -1299,7 +1299,7 @@ bool MPCooperative::vt_entry_54()
 }
 
 // 0x1a09d0: receives the AI houses and colours sent by vt_entry_54.
-void MPCooperative::Slot25(int type, char * text)
+void MPCooperative::Decode_Campaign_Option(unsigned type, char * text)
 {
     if (type == 1) {
         int count = (int)atol(strtok(text, ","));
@@ -1417,7 +1417,7 @@ inline double Distance(double x, double y)
 
 
 
-bool MPCooperative::Slot27(bool flag)
+bool MPCooperative::Assign_Start_Positions(bool flag)
 {
     DynamicVectorClass<Cell> cells = Build_Start_Waypoint_List(flag);
     unsigned char used[16];
@@ -1546,7 +1546,7 @@ bool MPCooperative::OnGameStart()
     return MultiplayerGameMode::OnGameStart();
 }
 
-bool MPCooperative::Slot11()
+bool MPCooperative::IsAIAllowed()
 {
     return false;
 }
@@ -1855,7 +1855,7 @@ void MPCooperative::vt_entry_7C()
     }
 }
 
-int MPCooperative::Slot32()
+int MPCooperative::Player_Limit()
 {
     return 2;
 }
@@ -1991,7 +1991,7 @@ void MPCooperative::vt_entry_98()
     }
 }
 
-bool MPCooperative::Slot39(DynamicVectorClass<struct MPlayerScoreType *> scores, int * result)
+bool MPCooperative::vt_entry_9C(DynamicVectorClass<int> list, int * result)
 {
     *result = 0;
     if (Current) {

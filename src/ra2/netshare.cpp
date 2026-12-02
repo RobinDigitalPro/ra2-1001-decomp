@@ -894,11 +894,11 @@ inline void Show_Scenario_Description(HWND dialog, int scenario)
 // level-2 1.001: Update_Option_Controls has the same body as ?Fill_Options_Dialog@@YIXPAUHWND__@@H@Z in src/m85/src/netshare.cpp (claimed 0x1be090); this unreferenced second copy is removed (dedupe twin1)
 
 // Last game options sent (initialised to "unknown").
-static int SentGameSpeed = -1;                  // 0x7d11a4
-static int SentCredits = -1;                    // 0x7d11a8
-static int SentUnitCount = -1;                  // 0x7d11ac
-static bool SentFlag880 = true;                 // 0x7d11b0
-static int SentField87C = -1;                   // 0x7d11b4
+// level-2 1.001: mp1 (W26): the five "last options sent" .data statics 0x7d11a4..0x7d11b4 are the function-local statics
+// of Send_Lobby_Options in src/m85/src/netshare.cpp (_last_game_speed, _last_credits, _last_unit_count,
+// _last_scenario_is_official, _last_scenario_file_length); the unreferenced file-static copies of this module
+// (SentGameSpeed, SentCredits, SentUnitCount, SentFlag880, SentField87C) are removed: one entity per retail object
+// level-2 1.001: (end of the mp1 note)
 static char SentScenarioFile[14];               // 0xa5a410
 static char SentField85A[0x21];                 // 0xa5a420
 static wchar_t SentScenarioName[44];            // 0xa5a808

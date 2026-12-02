@@ -686,13 +686,13 @@ public:
     virtual bool AssignTeamsAtStart();
     virtual bool IsCountryAllowed(int house);
     virtual void vt_entry_20();   // slot 8 (claimed at the vtable 0x792188 target; was Activate)
-    virtual void vt_entry_24();   // slot 9 (claimed at the vtable 0x792188 target; was Request_Refresh)
+    virtual void Request_Refresh();   // slot 9 (claimed at the vtable 0x792188 target; was Request_Refresh)
     virtual int DefaultCountry();
     virtual bool IsAIAllowed();
     virtual bool IsSkirmishAllowed();
     virtual int FirstValidMapIndex();
     virtual void Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected);
-    virtual void Fill_List_Box(HWND list, DynamicVectorClass<int> const & items, int selected);
+    virtual void Fill_List_Box(HWND list, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map);   // level-2 1.001: mp1: slot 15 parameter list of base, override and callers
     virtual void PopulateTeamDropdownForPlayer(HWND combo, int player);
     virtual bool Virtual_17(int, DynamicVectorClass<int>);          // 0x59f1c0 (signature as in MPCoop.cpp)
     virtual bool vt_entry_48(int value, DynamicVectorClass<int> list, char const * a, char const * b);   // slot 18 (claimed at the vtable 0x792188 target; was Virtual_18)
@@ -702,14 +702,14 @@ public:
     virtual bool vt_entry_58();   // slot 22 (claimed at the vtable 0x792188 target; was Virtual_22)
     virtual int RandomHumanCountryIndex();
     virtual int RandomAICountryIndex();
-    virtual void vt_entry_64(unsigned a, char * b);   // slot 25 (claimed at the vtable 0x792188 target; was Virtual_25)
+    virtual void Decode_Campaign_Option(unsigned a, char * b);   // slot 25 (claimed at the vtable 0x792188 target; was Virtual_25)
     virtual bool UnfixAlliances();
     virtual bool Assign_Start_Positions(bool flag);
     virtual bool vt_entry_70();
     virtual bool OnGameStart();
     virtual void vt_entry_78();   // slot 30 (claimed at the vtable 0x792188 target; was Virtual_30)
     virtual void vt_entry_7C();   // slot 31 (claimed at the vtable 0x792188 target; was Virtual_31)
-    virtual int vt_entry_80();   // slot 32 (claimed at the vtable 0x792188 target; was Virtual_32)
+    virtual int Player_Limit();   // slot 32 (claimed at the vtable 0x792188 target; was Virtual_32)
     virtual void vt_entry_84();   // slot 33 (claimed at the vtable 0x792188 target; was Virtual_33)
     virtual void vt_entry_88(bool flag);   // slot 34 (claimed at the vtable 0x792188 target; was Virtual_34)
     virtual void vt_entry_8C(bool flag);   // slot 35 (claimed at the vtable 0x792188 target; was Virtual_35)

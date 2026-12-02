@@ -279,7 +279,7 @@ int g_Col_Accept; // level-2 1.001: retail 0xb0ec98 (.data), referenced 1
 int g_Col_Points; // level-2 1.001: retail 0xb0eca0 (.data), referenced 1
 int g_LobbyMusic; // level-2 1.001: retail 0xb0eca8 (.data), referenced 1
 int g_NewLobbyMusic; // level-2 1.001: retail 0xb0ecac (.data), referenced 1
-int g_NewLangFilter; // level-2 1.001: retail 0xb0ecf0 (.data), referenced 1
+// level-2 1.001: mp1: g_NewLangFilter (retail 0xb0ecf0) is defined in src/m85/src/wonline.cpp, the module that uses it
 Server g_WDTServer; // level-2 1.001: retail 0xb0ed60 (.data), referenced 1
 int g_Col_Disconnects; // level-2 1.001: retail 0xb0ee7c (.data), referenced 1
 int g_Col_GameObserver; // level-2 1.001: retail 0xb0ee80 (.data), referenced 1

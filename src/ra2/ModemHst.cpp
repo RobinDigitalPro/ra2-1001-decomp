@@ -582,7 +582,7 @@ private:
 
 // ---- end of local declarations ----
 
-static bool FirstTime = true;                   // 0x7ccee8
+// level-2 1.001: mp1 (W26): FirstTime 0x7ccee8 is the function-local static first_time of ModemHostDialogClass::Init_Dialog in src/m85/src/modemhst.cpp; this unreferenced file-static copy is removed
 static ModemHostDialogClass * HostDialog;       // 0xa589fc
 
 static inline int Chat_Color(int color)

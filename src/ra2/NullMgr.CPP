@@ -350,12 +350,12 @@ bool ModemDialogIsOpen;                         // 0xa5aa2c (set by the cancel d
 
 // ---- end of local declarations ----
 
-static char ModemResponseNames[4][20] = {       // 0x7d1a54
-    "MODEM_CMD_TIMEOUT",
-    "MODEM_CMD_ERROR",
-    "MODEM_CMD_OK",
-    "MODEM_CMD_0",
-};
+// level-2 1.001: mp1 (W26): the modem response names 0x7d1a54 (char[4][20]) are _send_resp of src/m85/src/nullmgr.cpp;
+// this unreferenced file-static copy (ModemResponseNames) is removed: one entity per retail object
+// level-2 1.001: (end of the mp1 note)
+//
+//
+//
 
 char ModemRXString[80];                         // 0xa5a978, the modem's connect message; level-2 1.001: m85 name, one definition (datatwin1)
 

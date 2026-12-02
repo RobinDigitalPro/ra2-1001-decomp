@@ -45,7 +45,7 @@ private:
 };
 
 // RTTI .?AVMultiplayerGameMode@@, vtable 0x792188 (44 slots); same declaration as MPObserver.cpp.
-struct MPlayerScoreType; class MultiplayerTeam; class HouseClass; class MultiplayerGameMode {
+struct MPlayerScoreType; class MultiplayerTeam; class HouseClass; class MultiMission; class MultiplayerGameMode {
 public:
     MultiplayerGameMode(WideWstring const & name, WideWstring const & description,
         Wstring const & ini_name, Wstring const & ini_file, bool flag, int value);  // 0x5b37e0
@@ -58,13 +58,13 @@ public:
     virtual bool AssignTeamsAtStart();   // slot 6 (claimed at the vtable 0x792188 target)
     virtual bool IsCountryAllowed(int house);   // slot 7 (claimed at the vtable 0x792188 target)
     virtual void vt_entry_20();   // slot 8 (claimed at the vtable 0x792188 target)
-    virtual void vt_entry_24();   // slot 9 (claimed at the vtable 0x792188 target)
+    virtual void Request_Refresh();   // slot 9 (claimed at the vtable 0x792188 target)
     virtual int DefaultCountry();   // slot 10 (claimed at the vtable 0x792188 target)
     virtual bool IsAIAllowed();   // slot 11 (claimed at the vtable 0x792188 target)
     virtual bool IsSkirmishAllowed();   // slot 12 (claimed at the vtable 0x792188 target)
     virtual int FirstValidMapIndex();   // slot 13 (claimed at the vtable 0x792188 target)
     virtual void Fill_Combo(HWND window, DynamicVectorClass<int> const & list, int value);   // slot 14 (claimed at the vtable 0x792188 target)
-    virtual void Fill_List_Box(HWND window, DynamicVectorClass<int> const & list, int value);   // slot 15 (claimed at the vtable 0x792188 target)
+    virtual void Fill_List_Box(HWND window, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map);   // slot 15 (claimed at the vtable 0x792188 target); level-2 1.001: mp1: one parameter list for base, override and callers
     virtual void PopulateTeamDropdownForPlayer(HWND window, int value);   // slot 16 (claimed at the vtable 0x792188 target)
     virtual bool Virtual_17(int value, DynamicVectorClass<int> list);   // slot 17 (claimed at the vtable 0x792188 target)
     virtual bool vt_entry_48(int value, DynamicVectorClass<int> list, char const * a, char const * b);   // slot 18 (claimed at the vtable 0x792188 target)
@@ -74,14 +74,14 @@ public:
     virtual bool vt_entry_58();   // slot 22 (claimed at the vtable 0x792188 target)
     virtual int RandomHumanCountryIndex();   // slot 23 (claimed at the vtable 0x792188 target)
     virtual int RandomAICountryIndex();   // slot 24 (claimed at the vtable 0x792188 target)
-    virtual void vt_entry_64(unsigned a, char * b);   // slot 25 (claimed at the vtable 0x792188 target)
+    virtual void Decode_Campaign_Option(unsigned a, char * b);   // slot 25 (claimed at the vtable 0x792188 target)
     virtual bool UnfixAlliances();   // slot 26 (claimed at the vtable 0x792188 target)
     virtual bool Assign_Start_Positions(bool flag);   // slot 27 (claimed at the vtable 0x792188 target)
     virtual bool vt_entry_70();   // slot 28 (claimed at the vtable 0x792188 target)
     virtual bool OnGameStart();           // slot 29: base 0x5b4d00 returns true
     virtual void vt_entry_78();   // slot 30 (claimed at the vtable 0x792188 target)
     virtual void vt_entry_7C();   // slot 31 (claimed at the vtable 0x792188 target)
-    virtual int vt_entry_80();   // slot 32 (claimed at the vtable 0x792188 target)
+    virtual int Player_Limit();   // slot 32 (claimed at the vtable 0x792188 target)
     virtual void vt_entry_84();   // slot 33 (claimed at the vtable 0x792188 target)
     virtual void vt_entry_88(bool flag);   // slot 34 (claimed at the vtable 0x792188 target)
     virtual void vt_entry_8C(bool flag);   // slot 35 (claimed at the vtable 0x792188 target)

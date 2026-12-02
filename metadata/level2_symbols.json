@@ -3352,12 +3352,6 @@
   "note": "static wchar_t const * [6] of this file (.data); L\"14400\".. L\"115200\"",
   "source": "SerialEd.claims.json"
  },
- "_PortNames": {
-  "address": "0x7dcb40",
-  "evidence": "data",
-  "note": "static char const * [5] of this file (.data); TXT_COM1..4, TXT_CUSTOM",
-  "source": "SerialEd.claims.json"
- },
  "_strchr": {
   "address": "0x76fa70",
   "evidence": "function_start",
@@ -4165,12 +4159,6 @@
   "address": "0x7923c0",
   "evidence": "data",
   "note": "",
-  "source": "NullMgr.claims.json"
- },
- "_ModemResponseNames": {
-  "address": "0x7d1a54",
-  "evidence": "data",
-  "note": "static char[4][20] {\"MODEM_CMD_TIMEOUT\", ...} of this TU (.data), used by Detect_Modem",
   "source": "NullMgr.claims.json"
  },
  "_NullMgrUnknown": {
@@ -5245,12 +5233,6 @@
   "address": "0xa28570",
   "evidence": "data",
   "note": "",
-  "source": "ModemHst.claims.json"
- },
- "_FirstTime": {
-  "address": "0x7ccee8",
-  "evidence": "data",
-  "note": "file static bool, initial true",
   "source": "ModemHst.claims.json"
  },
  "_HostDialog": {
@@ -7553,36 +7535,6 @@
  "?Host_Func_5B7610@@YI_NH@Z": {
   "address": "0x5b7610",
   "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentGameSpeed": {
-  "address": "0x7d11a4",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentCredits": {
-  "address": "0x7d11a8",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentUnitCount": {
-  "address": "0x7d11ac",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentField87C": {
-  "address": "0x7d11b4",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentFlag880": {
-  "address": "0x7d11b0",
-  "evidence": "data",
   "note": "",
   "source": "netshare.claims.json"
  },

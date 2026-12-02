@@ -34,18 +34,18 @@ class MPCooperative : public MultiplayerGameMode // RA2: vtable 0x007A678C, 0x34
 		virtual bool AssignTeams(void) override; // RA2: 0x005A2D70, the base's slot 4 is used here to read the campaigns again
 		virtual bool IsCountryAllowed(int country) override; // RA2: 0x005A2CD0, whether the campaign lets a player pick the house (the base returns true)
 		virtual void vt_entry_20(void) override; // RA2: 0x005A2EF0, called when the lobby opens: selects the campaign and its first map and tells the host (O8)
-		virtual void vt_entry_24(void) override; // RA2: 0x005A31F0, marks the lobby's player section as changed (+0x344)
+		virtual void Request_Refresh(void) override; // RA2: 0x005A31F0, marks the lobby's player section as changed (+0x344)
 		virtual int FirstValidMapIndex(void) override; // RA2: 0x005A3200
 		virtual int DefaultCountry(void) override; // RA2: 0x005A34B0
 		virtual bool vt_entry_48(int index, DynamicVectorClass<int> picks, char const * map, char const * name) override; // RA2: 0x005A3500
 		virtual bool vt_entry_4C(unsigned index, unsigned time, struct MPlayerScoreType * scores) override; // RA2: 0x005A35D0
 		virtual bool vt_entry_50(void) override; // RA2: 0x005A38D0
 		virtual bool vt_entry_54(void) override; // RA2: 0x005A3960
-		virtual void vt_entry_64(unsigned kind, char * text) override; // RA2: 0x005A3CA0
+		virtual void Decode_Campaign_Option(unsigned kind, char * text) override; // RA2: 0x005A3CA0
 		virtual bool UnfixAlliances(void) override; // RA2: 0x005A3EE0
 		virtual void PopulateTeamDropdownForPlayer(HWND hwnd, int index) override; // RA2: 0x005A3F70
 		virtual Cell * AssignStartingPositionsToHouse(Cell * result, int house, DynamicVectorClass<Cell> * coords, unsigned char * satisfied) override; // RA2: 0x005A3F90
-		virtual bool Assign_Start_Positions(bool unused) override; // RA2: 0x005A4170 // level-2 1.001: virt1 slot 27 name of the base (was StartingPositionsToHouseBaseCells(char)); the kept vtable is ra2 MPCoop.cpp's (claim Slot27 0x1a0ea0)
+		virtual bool Assign_Start_Positions(bool unused) override; // RA2: 0x005A4170 // level-2 1.001: virt1 slot 27 name of the base (was StartingPositionsToHouseBaseCells(char)); claimed in src/ra2/MPCoop.cpp 0x1a0ea0 (mp1)
 		virtual bool vt_entry_58(void) override; // RA2: 0x005A4250
 		virtual int RandomHumanCountryIndex(void) override; // RA2: 0x005A4540
 		virtual int RandomAICountryIndex(void) override; // RA2: 0x005A45F0
@@ -53,10 +53,10 @@ class MPCooperative : public MultiplayerGameMode // RA2: vtable 0x007A678C, 0x34
 		virtual bool OnGameStart(void) override; // RA2: 0x005A46A0
 		virtual bool IsAIAllowed(void) override; // RA2: 0x005A46B0
 		virtual void vt_entry_88(bool player_wins) override; // RA2: 0x005A46C0
-		virtual void DrawTeamDropdown(HWND list, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map) override; // RA2: 0x005A4B70
+		virtual void Fill_List_Box(HWND list, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map) override; // RA2: 0x005A4B70 // level-2 1.001: mp1 slot 15 name of the base owner (was DrawTeamDropdown)
 		virtual void vt_entry_78(void) override; // RA2: 0x005A5000
 		virtual void vt_entry_7C(void) override; // RA2: 0x005A5190
-		virtual int vt_entry_80(void) override; // RA2: 0x005A5340
+		virtual int Player_Limit(void) override; // RA2: 0x005A5340
 		virtual void vt_entry_84(void) override; // RA2: 0x005A4F90
 		virtual bool vt_entry_90(void) override; // RA2: 0x005A5350
 		virtual void vt_entry_94(void) override; // RA2: 0x005A5720

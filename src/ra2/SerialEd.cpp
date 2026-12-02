@@ -164,9 +164,9 @@ private:
 
 // Port names (.data 0x7dcb40); only the first four are added in the loop, "TXT_CUSTOM" is the
 // shared literal also used directly.
-static char const * PortNames[5] = {
-    "TXT_COM1", "TXT_COM2", "TXT_COM3", "TXT_COM4", "TXT_CUSTOM"
-};
+// level-2 1.001: mp1 (W26): the table is the function-local static portname of SerialSettingsDialogClass::Build_Port_List in
+// src/m85/src/serialed.cpp; this unreferenced file-static copy (PortNames) is removed: one entity per retail object
+//
 
 // Baud rate names (.data 0x7dcb54); the combo box item data is the table index.
 static wchar_t const * BaudNames[6] = {

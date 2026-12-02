@@ -1177,7 +1177,7 @@ int __fastcall Get_Scenario_Slot_Limit(int index) // RA2: 0x005C65A0, not in Tib
 	}
 	int limit = RandomMapWaypointCount(index); // RA2: as above
 	if (Session.MPGameMode != NULL) { // RA2: as above
-		int mode_limit = Session.MPGameMode->vt_entry_80(); // RA2: as above
+		int mode_limit = Session.MPGameMode->Player_Limit(); // RA2: as above
 		if (mode_limit != -1 && mode_limit < limit) { // RA2: as above
 			limit = mode_limit; // RA2: as above
 		}
@@ -1407,7 +1407,7 @@ static inline void Populate_Scenario_List(HWND window, MultiplayerGameMode * mod
 		}
 	}
 	HWND list = GetDlgItem(window, IDC_AILEVEL_SLIDER);
-	mode->DrawTeamDropdown(list, &maps, NULL);
+	mode->Fill_List_Box(list, &maps, NULL);
 }
 
 
@@ -1422,7 +1422,7 @@ static inline void Init_Scenario_Maps(HWND window, MultiplayerGameMode * mode, D
 		}
 	}
 	HWND list = GetDlgItem(window, IDC_AILEVEL_SLIDER);
-	mode->DrawTeamDropdown(list, &maps, NULL);
+	mode->Fill_List_Box(list, &maps, NULL);
 }
 
 // level-2 1.001: INFERRED the initialization path scans the list inline after checking data.
@@ -1686,7 +1686,7 @@ changed:
 	}
 	Session.Options.ScenarioIndex = scenario;
 	if (mode != NULL) {
-		mode->vt_entry_24();
+		mode->Request_Refresh();
 	}
 	mode->AssignTeamsAtStart();
 	mode->UnfixAlliances();
@@ -3816,7 +3816,7 @@ void __fastcall Load_Lobby_Options(HWND dialog, SessionOptionsClass * options) /
 	Session.MPGameMode = mode; // RA2: as above
 	Set_Scenario_Info_From_Index(Session.Options.ScenarioIndex); // RA2: as above
 	Session.MPGameMode->vt_entry_20(); // RA2: as above
-	Session.MPGameMode->vt_entry_24(); // RA2: as above
+	Session.MPGameMode->Request_Refresh(); // RA2: as above
 	mode->AssignTeamsAtStart(); // RA2: as above
 	mode->UnfixAlliances(); // RA2: as above
 	int limit = 8; // RA2: as above
@@ -4187,7 +4187,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 				if (MultiplayerGameMode::Get(mode) != NULL) { // RA2: as above
 					DebugString("Handling Campaign info for Mode %d: %s\n", mode, // RA2: as above
 						Wide_To_Narrow(MultiplayerGameMode::Get(mode)->UIName.text())); // RA2: as above
-					MultiplayerGameMode::Get(mode)->vt_entry_64(copy[1] - '0', copy + 2); // RA2: as above
+					MultiplayerGameMode::Get(mode)->Decode_Campaign_Option(copy[1] - '0', copy + 2); // RA2: as above
 				}
 			}
 		}
@@ -4351,7 +4351,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 			wcscpy(Session.Options.ScenarioDescription, scenario_name.get()); // RA2: as above
 		}
 		if (Session.MPGameMode != NULL) { // RA2: as above
-			Session.MPGameMode->vt_entry_24(); // RA2: as above
+			Session.MPGameMode->Request_Refresh(); // RA2: as above
 		}
 	}
 	mode = MultiplayerGameMode::Get(Session.Options.MPModeIndex); // RA2: as above

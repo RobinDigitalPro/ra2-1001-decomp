@@ -282,13 +282,13 @@ MPCooperative::MPCooperative(WideWstring const & title, WideWstring const & tool
 
 
 
-/// <summary>
-/// Marks the lobby's player section as changed.
-/// </summary>
-void MPCooperative::vt_entry_24(void) // RA2: 0x005A31F0
-{
-	PlayersChanged = true; // RA2: as above
-}
+// level-2 1.001: mp1: 1.006 twin MPCooperative::vt_entry_24 removed; the claimed 1.001 body is Request_Refresh 0x19ff40 in src/ra2/MPCoop.cpp (one name per slot)
+
+
+
+
+
+
 
 /// <summary>
 /// Makes the campaign object for the first campaign and returns the index of the scenario that is its first map.
@@ -601,42 +601,42 @@ inline void MPCooperative::Fill_Player_Colors(void) // RA2: 0x005A3920; the exec
 
 
 
-/// <summary>
-/// Takes the game option C1 the host sent: the number of maps and the house and color of every slot for each of them.
-/// </summary>
-/// <param name="kind">The digit after the C of the option.</param>
-/// <param name="text">The rest of the option, split at the commas.</param>
-void MPCooperative::vt_entry_64(unsigned kind, char * text) // RA2: 0x005A3CA0
-{
-	if (kind == 1) { // RA2: as above
-		int rounds = atol(strtok(text, ",")); // RA2: as above
-		int i; // RA2: as above
-		for (i = 0; i < 8; i++) { // RA2: as above
-			int capacity = HouseChoices[i].Length(); // RA2: as above
-			HouseChoices[i].Clear(); // RA2: as above
-			HouseChoices[i].Resize(capacity); // RA2: as above
-			capacity = ColorChoices[i].Length(); // RA2: as above
-			ColorChoices[i].Clear(); // RA2: as above
-			ColorChoices[i].Resize(capacity); // RA2: as above
-		}
-		for (int round = 0; round < rounds; round++) { // RA2: as above
-			for (i = 0; i < 8; i++) { // RA2: as above
-				char * token = strtok(NULL, ","); // RA2: as above
-				if (token != NULL) { // RA2: as above
-					HouseChoices[i].Add(atol(token)); // RA2: as above
-				} else { // RA2: as above
-					HouseChoices[i].Add(-1); // RA2: as above
-				}
-				token = strtok(NULL, ","); // RA2: as above
-				if (token != NULL) { // RA2: as above
-					ColorChoices[i].Add(atol(token)); // RA2: as above
-				} else { // RA2: as above
-					ColorChoices[i].Add(-1); // RA2: as above
-				}
-			}
-		}
-	}
-}
+// level-2 1.001: mp1: 1.006 twin MPCooperative::vt_entry_64 removed; the claimed 1.001 body is Decode_Campaign_Option 0x1a09d0 in src/ra2/MPCoop.cpp (one name per slot)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Shows the description of the selected campaign in the lobby.
@@ -735,25 +735,25 @@ Cell * MPCooperative::AssignStartingPositionsToHouse(Cell * result, int house, D
 	return(result); // RA2: as above
 }
 
-/// <summary>
-/// Gives every house that takes part a starting cell, which becomes the center of its base.
-/// </summary>
-bool MPCooperative::Assign_Start_Positions(bool unused) // RA2: 0x005A4170 // level-2 1.001: virt1 base slot 27 name (unclaimed twin of the ra2 MPCoop.cpp claim Slot27 0x1a0ea0, not in the kept vtable)
-{
-	DynamicVectorClass<Cell> cells = Build_Start_Waypoint_List(unused); // RA2: as above
-	unsigned char taken[16]; // RA2: as above
-	memset(taken, 0, sizeof(taken)); // RA2: as above
-	for (int i = 0; i < Houses.Count(); i++) { // RA2: as above
-		HouseClass * house = Houses[i]; // RA2: as above
-		if (!house->Class->IsMultiplayPassive) { // RA2: as above
-			DebugString("Assigning Starting Points for house %d (%s)\n", i, house->Class->Name()); // RA2: as above
-			Cell cell; // RA2: as above
-			Cell chosen = *AssignStartingPositionsToHouse(&cell, i, &cells, taken); // RA2: as above
-			house->Center = Coord(chosen); // RA2: as above
-		}
-	}
-	return(true); // RA2: as above
-}
+// level-2 1.001: mp1: 1.006 twin MPCooperative::Assign_Start_Positions removed; the claimed 1.001 body (0x1a0ea0) is in src/ra2/MPCoop.cpp (one name per slot)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Sets up the computer players of the selected map: all the slots from the third on that the map has players for, with the difficulty the campaign names.
@@ -883,13 +883,13 @@ bool MPCooperative::Assign_Start_Positions(bool unused) // RA2: 0x005A4170 // le
 
 
 
-/// <summary>
-/// The mode never allows computer players (it sets up its own).
-/// </summary>
-bool MPCooperative::IsAIAllowed(void) // RA2: 0x005A46B0
-{
-	return(false); // RA2: as above
-}
+// level-2 1.001: mp1: 1.006 twin MPCooperative::IsAIAllowed removed; the claimed 1.001 body (0x1a13d0) is in src/ra2/MPCoop.cpp (one name per slot)
+
+
+
+
+
+
 
 /// <summary>
 /// Called when a map is over: when a human player is still alive the campaign goes on to its next map and is saved; the players and the settings of the lobby are kept so that the lobby can be made again.
@@ -980,7 +980,7 @@ bool MPCooperative::IsAIAllowed(void) // RA2: 0x005A46B0
 /// <param name="list">The map list box.</param>
 /// <param name="maps">The scenarios the list is made of.</param>
 /// <param name="map">The selected scenario.</param>
-void MPCooperative::DrawTeamDropdown(HWND list, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map) // RA2: 0x005A4B70
+void MPCooperative::Fill_List_Box(HWND list, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map) // RA2: 0x005A4B70
 {
 	unknown_4 = true; // RA2: as above
 	if (ScoreScreen == NULL) { // RA2: as above
@@ -1203,13 +1203,13 @@ void MPCooperative::DrawTeamDropdown(HWND list, DynamicVectorClass<MultiMission 
 
 
 
-/// <summary>
-/// Returns 2 (the base class returns -1).
-/// </summary>
-int MPCooperative::vt_entry_80(void) // RA2: 0x005A5340
-{
-	return(2); // RA2: as above
-}
+// level-2 1.001: mp1: 1.006 twin MPCooperative::vt_entry_80 removed; the claimed 1.001 body is Player_Limit 0x1a1fe0 in src/ra2/MPCoop.cpp (one name per slot)
+
+
+
+
+
+
 
 /// <summary>
 /// Shows the score screen of the map that was played and returns whether the players are done with it.
@@ -1549,33 +1549,33 @@ void MPCooperative::vt_entry_94(void) // RA2: 0x005A5720
 
 
 
-/// <summary>
-/// Sets the result to zero and tells whether there is a campaign.
-/// </summary>
-bool MPCooperative::vt_entry_9C(DynamicVectorClass<int> list, int * result) // RA2: 0x005A6230
-{
-	*result = 0;
-	if (Campaign != NULL) { // RA2: as above
-		return(true); // RA2: as above
-	}
-	return(false); // RA2: as above
-}
+// level-2 1.001: mp1: 1.006 twin MPCooperative::vt_entry_9C removed; the claimed 1.001 body (0x1a2e40) is in src/ra2/MPCoop.cpp (one name per slot)
 
-/// <summary>
-/// Always true.
-/// </summary>
-bool MPCooperative::vt_entry_04(void) // RA2: 0x005A6280
-{
-	return(true); // RA2: as above
-}
 
-/// <summary>
-/// Always true.
-/// </summary>
-bool MPCooperative::vt_entry_08(void) // RA2: 0x005A6290
-{
-	return(true); // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+// level-2 1.001: mp1: 1.006 twin MPCooperative::vt_entry_04 removed; the claimed 1.001 body (0x1a2e90, inline) is in src/ra2/MPCoop.cpp (one name per slot)
+
+
+
+
+
+
+
+// level-2 1.001: mp1: 1.006 twin MPCooperative::vt_entry_08 removed; the claimed 1.001 body (0x1a2ea0, inline) is in src/ra2/MPCoop.cpp (one name per slot)
+
+
+
+
+
+
 
 // level-2 1.001: no vt_entry_A0 (the 1.006 observer slot 40; the 1.001 vtable 0x791764 has 44 slots and slot 40 is CreateMPTeams)
 // 1.006: bool MPCooperative::vt_entry_A0(void) { return(false); } // RA2: 0x005A62A0

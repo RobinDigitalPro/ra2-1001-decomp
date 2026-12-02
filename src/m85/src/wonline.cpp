@@ -6053,7 +6053,7 @@ namespace OwnerDraw { void __fastcall Slide_Dialog(HWND dialog, bool reverse); }
 extern void * g_OptionsData; // RA2: 1.001 0x00B10134, freed when the options dialog closes (no allocation of it remains in 1.001)
 extern int g_NewAllowPage; // RA2: 1.001 0x00B0E7E4, the check boxes of the options dialog; the lobby copies them into g_AllowPage ... when it returns IDOK
 extern int g_NewAllowFind; // RA2: 1.001 0x00B0E9D8
-extern int g_NewLangFilter; // RA2: 1.001 0x00B0ECF0
+int g_NewLangFilter; // RA2: 1.001 0x00B0ECF0; level-2 1.001: mp1: defined in the module that uses it (was src/ra2/LinkGlobals.cpp); retail places it right after Init_WDT_Sounds' _sound_names, whose atexit destructor _$E352 starts at that end address
 extern int g_NewLobbyMusic; // RA2: 1.001 0x00B0ECAC
 extern int g_NewShowAllChannels; // RA2: 1.001 0x00B0FB1C
 
@@ -9672,7 +9672,7 @@ BOOL CALLBACK WOL_Game_Setup_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 				Send_Player_List();
 				Send_Lobby_Options(true, true);
 				mode->vt_entry_54();
-				mode->vt_entry_24();
+				mode->Request_Refresh();
 				User * node;
 				User * head = NULL;
 				User copy;
@@ -11201,7 +11201,7 @@ STDMETHODIMP CChatEventSink::OnChannelJoin(HRESULT res, Channel *channel, User *
 			Session.MPGameMode = Default_Game_Mode();
 			Session.ScenarioMaxPlayers = 8;
 			if (Session.MPGameMode) {
-				Session.MPGameMode->vt_entry_24();
+				Session.MPGameMode->Request_Refresh();
 			}
 			Clear_Vector(&Session.Players);
 			Clear_Slot_Lists();

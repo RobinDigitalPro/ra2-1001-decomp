@@ -53016,8 +53016,8 @@
  {
   "rva": "0x19f190",
   "tu": "src/m85/src/mpfreeforall.cpp",
-  "symbol": "?vt_entry_24@MultiplayerGameMode@@UAEXXZ",
-  "name": "?vt_entry_24@MultiplayerGameMode@@UAEXXZ"
+  "symbol": "?Request_Refresh@MultiplayerGameMode@@UAEXXZ",
+  "name": "?Request_Refresh@MultiplayerGameMode@@UAEXXZ"
  },
  {
   "rva": "0x19f1a0",
@@ -53046,8 +53046,8 @@
  {
   "rva": "0x19f200",
   "tu": "src/m85/src/mpfreeforall.cpp",
-  "symbol": "?vt_entry_64@MultiplayerGameMode@@UAEXIPAD@Z",
-  "name": "?vt_entry_64@MultiplayerGameMode@@UAEXIPAD@Z"
+  "symbol": "?Decode_Campaign_Option@MultiplayerGameMode@@UAEXIPAD@Z",
+  "name": "?Decode_Campaign_Option@MultiplayerGameMode@@UAEXIPAD@Z"
  },
  {
   "rva": "0x19f210",
@@ -53064,8 +53064,8 @@
  {
   "rva": "0x19f230",
   "tu": "src/m85/src/mpfreeforall.cpp",
-  "symbol": "?vt_entry_80@MultiplayerGameMode@@UAEHXZ",
-  "name": "?vt_entry_80@MultiplayerGameMode@@UAEHXZ"
+  "symbol": "?Player_Limit@MultiplayerGameMode@@UAEHXZ",
+  "name": "?Player_Limit@MultiplayerGameMode@@UAEHXZ"
  },
  {
   "rva": "0x19f240",
@@ -53340,7 +53340,7 @@
  {
   "rva": "0x1a09d0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot25@MPCooperative@@UAEXHPAD@Z",
+  "symbol": "?Decode_Campaign_Option@MPCooperative@@UAEXIPAD@Z",
   "name": "MPCooperative::Slot25 (slot 25, receives AI settings)"
  },
  {
@@ -53364,7 +53364,7 @@
  {
   "rva": "0x1a0ea0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot27@MPCooperative@@UAE_N_N@Z",
+  "symbol": "?Assign_Start_Positions@MPCooperative@@UAE_N_N@Z",
   "name": "MPCooperative::Slot27 (slot 27, assigns start points)"
  },
  {
@@ -53400,7 +53400,7 @@
  {
   "rva": "0x1a13d0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot11@MPCooperative@@UAE_NXZ",
+  "symbol": "?IsAIAllowed@MPCooperative@@UAE_NXZ",
   "name": "MPCooperative::Slot11 (slot 11)"
  },
  {
@@ -53412,7 +53412,7 @@
  {
   "rva": "0x1a1810",
   "tu": "src/m85/src/mpcoop.cpp",
-  "symbol": "?DrawTeamDropdown@MPCooperative@@UAEXPAUHWND__@@PAV?$DynamicVectorClass@PBVMultiMission@@@@PBVMultiMission@@@Z",
+  "symbol": "?Fill_List_Box@MPCooperative@@UAEXPAUHWND__@@PAV?$DynamicVectorClass@PBVMultiMission@@@@PBVMultiMission@@@Z",
   "name": "MPCooperative::DrawTeamDropdown"
  },
  {
@@ -53442,7 +53442,7 @@
  {
   "rva": "0x1a1fe0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot32@MPCooperative@@UAEHXZ",
+  "symbol": "?Player_Limit@MPCooperative@@UAEHXZ",
   "name": "MPCooperative::Slot32 (slot 32)"
  },
  {
@@ -53472,19 +53472,19 @@
  {
   "rva": "0x1a2e40",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot39@MPCooperative@@UAE_NV?$DynamicVectorClass@PAUMPlayerScoreType@@@@PAH@Z",
+  "symbol": "?vt_entry_9C@MPCooperative@@UAE_NV?$DynamicVectorClass@H@@PAH@Z",
   "name": "MPCooperative::Slot39 (slot 39)"
  },
  {
   "rva": "0x1a2e90",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot01@MPCooperative@@UAE_NXZ",
+  "symbol": "?vt_entry_04@MPCooperative@@UAE_NXZ",
   "name": "MPCooperative::Slot01 (slot 1, inline)"
  },
  {
   "rva": "0x1a2ea0",
   "tu": "src/ra2/MPCoop.cpp",
-  "symbol": "?Slot02@MPCooperative@@UAE_NXZ",
+  "symbol": "?vt_entry_08@MPCooperative@@UAE_NXZ",
   "name": "MPCooperative::Slot02 (slot 2, inline)"
  },
  {
@@ -56964,7 +56964,7 @@
  {
   "rva": "0x1b3ff0",
   "tu": "src/ra2/Multiplayer.cpp",
-  "symbol": "?Fill_List_Box@MultiplayerGameMode@@UAEXPAUHWND__@@ABV?$DynamicVectorClass@H@@H@Z",
+  "symbol": "?Fill_List_Box@MultiplayerGameMode@@UAEXPAUHWND__@@PAV?$DynamicVectorClass@PBVMultiMission@@@@PBVMultiMission@@@Z",
   "name": "MultiplayerGameMode::Fill_List_Box (slot 15)"
  },
  {
