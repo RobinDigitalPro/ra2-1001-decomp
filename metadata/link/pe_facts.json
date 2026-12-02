@@ -1,0 +1,22 @@
+{
+ "schema": "level2_pe_facts_v1",
+ "source": "derived from GAME.EXE 1.001 repack (sha256 7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e): numbers and names only",
+ "timedatestamp": "0x39f7c4fc",
+ "checksum_retail": "0x435fbb",
+ "checksum_note": "0x435fbb is Westwood's /RELEASE checksum of the pre-repack file; the build computes the checksum of its own final file (--checksum compute)",
+ "debug_misc": {
+  "directory_type": 4,
+  "record_size": 272,
+  "misc_data_type": 1,
+  "unicode": 0,
+  "name": "tsun.dbg",
+  "residual_after_name": [
+   {
+    "offset": 21,
+    "ascii": "SUN.exe"
+   }
+  ],
+  "note": "IMAGE_DEBUG_MISC record (split symbols, tsun.dbg) appended as overlay; residual_after_name are the non-zero bytes the original linker left after the name (a file-name remnant)"
+ },
+ "characteristics_debug_stripped": true
+}

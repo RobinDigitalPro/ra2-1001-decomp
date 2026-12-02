@@ -8,18 +8,18 @@ This project reconstructs the source code of **Command & Conquer: Red Alert 2, G
 
 Our target binary is the GAME.EXE of an **old repack of Red Alert 2 1.001**, not a clean retail install. That repack contains no-CD patches. We reconstruct the whole executable as it is, so those patches are reconstructed as well, clearly labelled as repack deltas (for example the disk checks `Get_Disk_ID`/`Force_Available` and `VolumeCheck`). The rest of the code is the 1.001 game code. A retail 1.001 GAME.EXE differs from ours only in those patched places.
 
-## Status (2026-11-25)
+## Status (2026-12-02)
 
 | Measure | Value |
 |---|---|
-| Byte-identical functions (claims) | 17,797 |
-| Share of `.text` reproduced (including identified library code) | 95.46 % |
-| Share of `.text` from our own source | 93.00 % |
-| Functionally equivalent near misses (codegen-only residue, `metadata/level2_near_equal.json`) | 59 |
-| Matched with a documented repack patch (`metadata/level2_repack_patches.json`) | 2 |
-| Identical empty bodies placed by source order (`metadata/level2_order_placed.json`) | 6 |
-| Share of `.text` including the near-equal functions | 99.15 % |
-| Strict whole-executable link check | every claimed function placed at its original address |
+| Byte-identical functions (claims) | 17,888 |
+| Share of `.text` compiled from our own source | 97.56 % |
+| The rest of `.text` | identified VC6 library code and import thunks, plus 3 near-equal functions (7.1 KB, 0.20 %) |
+| Game logic not yet byte-identical | none |
+| Functionally equivalent near misses (`metadata/level2_near_equal.json`) | 3 (UI, render, statistics) |
+| Matched with a documented repack patch (`metadata/level2_repack_patches.json`) | 5 |
+| Identical empty bodies placed by source order (`metadata/level2_order_placed.json`) | 28 |
+| Complete GAME.EXE built from this repository | 17,735 functions byte-identical in the linked image, every other one proven equivalent; startup table and imports equal to the original |
 
 - A function counts as **matched** only when every byte outside relocations equals the original and every relocation is bound to the right target.
 - **NEAR_EQUAL** functions differ only in register choice, instruction order or encoding. They are listed separately and do not count as matched.
@@ -61,8 +61,31 @@ This work stands on the shoulders of the community. Thank you to:
 
 Reference-only projects (logic, never code): OpenRA, VERA20K and omarelarab/ra2-engine. Details are in `docs/SOURCES_CREDITS.md`.
 
-## Not yet included
+## Building from source
 
-- Build files for a complete executable.
+You can build the complete GAME.EXE from this repository with your own licensed Visual C++ 6.0 (code generator `c2.dll`
+12.00.8168), UASM 2.57r and Python 3.9 or later. A copy of the game is not needed to build.
+
+    copy tools/game_build/build_config.example.json to tools/game_build/build_config.json and set your toolchain paths
+    python -I tools/game_build/build_game.py build
+
+The result is `out/GAME.EXE` with a receipt (`out/receipt.json`). Never commit or share `out/`. The build never runs the image.
+
+**Resources.** The build chooses its resources with `--res` (or `resources` in the config file):
+
+- `auto` (default): if you configure your own GAME.EXE 1.001 and its sha256 matches, the build takes the original resources
+  from it (dialogs, icons, cursor, menu and version information). Otherwise it uses ours.
+- `own`: our own resource script `src/res/ra2_1001.rc`, with the same layout and function as the original. The icons and cursor
+  are our own drawings. The texts are our own playful versions of the original labels, for example "OK-ish" and "Nah, Nope.".
+- `original`: always the resources of your GAME.EXE; the build stops with a clear message when none is configured.
+
+The build prints which resources it used. Resources taken from your GAME.EXE stay inside `out/`.
+
+**Verify.** With your GAME.EXE, `python -I tools/game_build/build_game.py build --verify --game-exe <path>` compares the result
+with it. On 2026-12-02, 17,735 of 17,888 claimed functions were byte-identical in the linked image with either resource mode.
+152 more were proven equivalent, and one differs only in an explained repack operand address. With the original resources, the resource section and the debug record are identical
+as well. The remaining differences are layout only: section sizes, addresses, the import order and the checksum.
+
+Details, options and measured times: `docs/BUILD.md`.
 
 Red Alert 2 is a trademark of Electronic Arts. This is an unofficial, non-commercial preservation and research project.

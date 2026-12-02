@@ -1,0 +1,1030 @@
+"""build_game.py - build the complete GAME.EXE 1.001 from a clone of this repository (level-2 end phase).
+
+Everything the build reads is in the repository, except the licensed toolchain (Visual C++ 6.0, UASM) named in a local config
+file.  The user's own GAME.EXE is NOT needed to build.  When one is configured and its sha256 is the 1.001 repack baseline,
+the build uses its resources by default (--res auto); the optional verification (--verify) compares the result with it.
+
+Usage (from the clone root, Python 3.9+, standard library only; always `python -I`):
+  python -I tools/game_build/build_game.py build  [--config FILE] [--out DIR] [--jobs N] [--clean]
+                                                  [--repack apply|omit] [--res auto|own|original|none]
+                                                  [--dbg-misc table|synth|omit]
+                                                  [--timestamp retail|link|0xHEX] [--checksum compute|retail|zero]
+                                                  [--no-fold] [--file-paths relative|absolute] [--verify] [--game-exe PATH]
+                                                  [--no-toolchain-check]
+  python -I tools/game_build/build_game.py verify [--config FILE] [--out DIR] [--game-exe PATH]   (verify an earlier build)
+  python -I tools/game_build/build_game.py tables --game-exe PATH --out DIR     (re-derive the committed fact tables)
+  python -I tools/game_build/build_game.py toolchain [--config FILE]            (check the toolchain against toolchain.json)
+
+Config (tools/game_build/build_config.json, not committed; copy build_config.example.json).  Environment variables override it:
+  vc6        RA2_VC6        folder holding VC98/ and COMMON/ of the user's licensed Visual C++ 6.0 (c2.dll 12.00.8168, RTM)
+  uasm       RA2_UASM       uasm64.exe 2.57r (only for the 13 assembly modules and the repack link-step data)
+  capstone   RA2_CAPSTONE   optional, folder holding the capstone 5.0.6 Python package (verification: three imgcheck rules)
+  game_exe   RA2_GAME_EXE   optional, the user's own GAME.EXE (sha256 checked): resources for --res auto|original, and
+                            the verification
+  resources  RA2_RESOURCES  auto (default) | own | original | none; --res on the command line overrides both
+
+Steps of `build` (output below --out, default <clone>/out; never commit it):
+  1. toolchain check: sha256 of the compiler, linker and libraries against tools/game_build/toolchain.json.
+  2. compile every translation unit of src/m85/src, src/ra2, src/ra2/unnamed, src/ra2/templates with CL (-O2 -Ob2 -Gr -GR
+     -DNDEBUG -Gy; src/m85 adds -DWIN32 -W0 and its include folders), and src/m85/src/asm/*.asm with UASM (then one section
+     per PROC, as the level-2 checker splits them).  TUs listed in metadata/link/link_exclude.json are left out (each with its
+     reason); src/m85/src/asm/repack_nocd.asm is the repack link-step input (step 4).  Objects are cached per TU under a key of
+     the flags, the toolchain and the sha256 of every project file in the TU's include closure.
+     --file-paths relative (default) compiles from the clone root with relative source and include paths; absolute passes
+     the full paths (as the private checker does).  __FILE__ never shows either: the sources set #line "C:\\RA2\\<file>".
+     Not bit-reproducible across folders: VC6 orders some RTTI COMDAT sections (.rdata$r) differently when the working
+     directory path changes, and objects carry their compile time.  The claim results are the same; compare builds by
+     imgcheck counts, not by sha256.
+  3. resources (--res, or `resources` in the config): the mode is decided before compiling and printed.
+       own      our resource script src/res/ra2_1001.rc: the text header is generated from src/res/ra2_1001_text.json
+                (res_text.py: our own playful texts, each fitted to its slot length), the icons and the cursor are drawn by
+                res_make_art.py, our own version strings; compiled with RC.EXE into <out>/build/rsrc.  Every one of the
+                109 leaves must match src/res/manifest.json (type, id, language, size, functional skeleton).
+       original all 109 leaves (version information included) taken from the configured GAME.EXE after its sha256 check,
+                written only to <out>/build/rsrc/resources.res (local, never commit) and linked.
+       auto     original when a GAME.EXE is configured and its sha256 is the 1.001 repack baseline, else own.
+       none     no .rsrc section (diagnostic).
+     Nothing derived from GAME.EXE is written outside --out.
+  4. strict link with VC6 LINK through the vendored finallink.py (vendor/): CRT and import libraries, generated binkw32.lib
+     (hints from metadata/link/binkw32_import_hints.json), /ORDER from the claims, CELL_NONE / COORD_NONE owner fix, pick-any
+     COMDAT fix (+ dead copies dropped), link label table, alias table, twin-fold table (re-proved at every link; --no-fold
+     leaves it out), RTTI ??_R3 attribute dwords from metadata/link/rtti_chd_retail.json.
+  5. link steps (labelled, never game code except the repack table): Westwood build stamp check (metadata/level2_link_stamp.json),
+     repack patch table (metadata/level2_repack_patches.json; --repack omit gives the clean 1.001), split-symbols debug record
+     (--dbg-misc table, the default: the 272-byte IMAGE_DEBUG_MISC record rebuilt from metadata/link/pe_facts.json, which
+     holds file-name facts only: data type 1, the name tsun.dbg and the 7-byte remnant SUN.exe the original linker left at
+     offset 21; synth = the name only; omit = no record), header TimeDateStamp, CheckSum.
+  6. out/GAME.EXE, out/game.map, out/receipt.json (every input hash, step, timing and link-step row).
+`--verify` (or `verify` later): GAME.EXE identity, the committed fact tables re-derived from it and compared, PE structural
+comparison (out/pe_compare.json), the resources (original: every leaf and the rebased .rsrc section identical; own: every
+leaf with the same type / id / language / size and skeleton, every byte outside the text and pixel payloads identical, every
+payload different and no text equal to an original text) and imgcheck of every claim in the final image (out/imgcheck.json);
+the receipt gets 'verify'.  The built image is never run by this tool.
+
+Exit codes: 0 pass, 2 build or verification failure, 3 configuration / toolchain problem.
+Vendored code (vendor/, list in vendor/VENDORED.json): finallink.py, twinfold.py, rtti_check.py, exelink_v2/ (adapted from
+gibbo101/ra2-decomp tools/exelink @308c005, MIT, see vendor/finallink/exelink_v2/LICENSE), imgcheck.py, level2_build_exe.py,
+coffmatch.py.  They are used unchanged; this script sets their path constants and replaces their GAME.EXE reads with the
+committed tables.  Our resource tools sit next to this script: res_lib.py (parsers, skeleton), res_text.py (text header),
+res_make_art.py (icons, cursor), res_verify.py (manual check of a .res).
+"""
+import argparse
+import collections
+import concurrent.futures
+import datetime
+import hashlib
+import json
+import os
+import platform
+import re
+import runpy
+import shutil
+import struct
+import subprocess
+import sys
+import time
+from pathlib import Path
+from types import SimpleNamespace
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+VENDOR = HERE / 'vendor'
+LINKMETA = REPO / 'metadata' / 'link'
+META = REPO / 'metadata'
+RESDIR = REPO / 'src' / 'res'
+RES_MODES = ('auto', 'own', 'original', 'none')
+GAME_SHA = '7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e'   # docs/BINARY_ANALYSIS.md (repack 1.001)
+FLAGS = ['-nologo', '-c', '-O2', '-Ob2', '-Gr', '-GR', '-DNDEBUG', '-Gy']
+UASM_FLAGS = ['-q', '-coff', '-Zg', '-X']
+DIRS = [('src/m85/src', ('.cpp', '.c')), ('src/ra2', ('.cpp', '.c')), ('src/ra2/unnamed', ('.cpp', '.c')),
+        ('src/ra2/templates', ('.cpp', '.c')), ('src/m85/src/asm', ('.asm',))]
+LINK_STEP_TU = 'src/m85/src/asm/repack_nocd.asm'
+INCLUDE_RE = re.compile(r'^\s*#\s*include\s*[<"]([^">]+)[">]', re.M)
+
+sys.path.insert(0, str(VENDOR / 'finallink'))
+sys.path.insert(0, str(VENDOR))
+sys.path.insert(0, str(HERE))
+import res_lib as RL             # noqa: E402  (our resource tools, next to this script)
+import res_make_art              # noqa: E402
+import res_text                  # noqa: E402
+import finallink as F            # noqa: E402  (vendored, unchanged)
+import rtti_check as R3          # noqa: E402
+import level2_build_exe as B     # noqa: E402
+import coffmatch                 # noqa: E402,F401  (imgcheck imports it by name; this copy wins)
+from asm_procs import split_asm_procs   # noqa: E402
+
+_ORIG = dict(import_hints=F.import_hints, text_of=F.text_of, original=F.original, r3check=R3.check)
+GAME_DATA = None                  # set only by the verification
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def rj(p):
+    return json.loads(Path(p).read_text(encoding='utf-8-sig'))
+
+
+def wj(p, v):
+    Path(p).write_text(json.dumps(v, indent=1) + '\n', encoding='utf-8')
+
+
+def utc():
+    return datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+# ------------------------------------------------------------------------------------------------------------- configuration
+def load_config(a):
+    cfg = {}
+    path = Path(a.config) if getattr(a, 'config', None) else HERE / 'build_config.json'
+    if path.is_file():
+        cfg = rj(path)
+    for k, env in (('vc6', 'RA2_VC6'), ('uasm', 'RA2_UASM'), ('capstone', 'RA2_CAPSTONE'), ('game_exe', 'RA2_GAME_EXE'),
+                   ('resources', 'RA2_RESOURCES')):
+        if os.environ.get(env):
+            cfg[k] = os.environ[env]
+    if getattr(a, 'game_exe', None):
+        cfg['game_exe'] = a.game_exe
+    cfg['_file'] = str(path) if path.is_file() else None
+    return cfg
+
+
+def need(cfg, key):
+    v = cfg.get(key)
+    if not v or not Path(v).exists():
+        log('config: %s is not set or does not exist (%r); see tools/game_build/build_config.example.json' % (key, v))
+        sys.exit(3)
+    return Path(v)
+
+
+def toolchain_check(cfg, strict=True):
+    """sha256 of every required toolchain file against toolchain.json; advisory digests (headers) reported only."""
+    tc = rj(HERE / 'toolchain.json')
+    vc6 = need(cfg, 'vc6')
+    rows, bad = [], []
+    for f in tc['vc6_required']:
+        p = vc6 / f['path']
+        got = sha(p.read_bytes()) if p.is_file() else None
+        ok = got == f['sha256']
+        rows.append(dict(path=f['path'], ok=ok, sha256=got))
+        if not ok:
+            bad.append(f['path'])
+    adv = []
+    for d in tc.get('vc6_advisory_digests', []):
+        got = tree_digest(vc6 / d['path'])
+        adv.append(dict(path=d['path'], ok=got == d['digest'], digest=got))
+    up = cfg.get('uasm')
+    uasm = dict(path=up, ok=bool(up) and Path(up).is_file() and sha(Path(up).read_bytes()) == tc['uasm']['sha256'])
+    if not uasm['ok']:
+        bad.append('uasm')
+    res = dict(required_ok=not bad, failed=bad, required=rows, advisory=adv, uasm=uasm)
+    if bad and strict:
+        log('toolchain check failed: %s (toolchain.json; --no-toolchain-check to build anyway, recorded in the receipt)' % bad)
+        sys.exit(3)
+    return res
+
+
+def tree_digest(root):
+    """sha256 over (relative path lower-case, sha256) of every file below root."""
+    h = hashlib.sha256()
+    root = Path(root)
+    if not root.is_dir():
+        return None
+    rows = []
+    for d, ds, fs in os.walk(root):
+        for f in fs:
+            p = Path(d) / f
+            rows.append((p.relative_to(root).as_posix().lower(), sha(p.read_bytes())))
+    for r in sorted(rows):
+        h.update(('%s %s\n' % r).encode())
+    return h.hexdigest()
+
+
+def vc_env(vc6, tmp):
+    env = dict(os.environ)
+    env.pop('CL', None)
+    env.pop('LINK', None)
+    env['PATH'] = os.pathsep.join([str(vc6 / 'VC98' / 'BIN'), str(vc6 / 'COMMON' / 'MSDEV98' / 'BIN'), env.get('PATH', '')])
+    env['INCLUDE'] = str(vc6 / 'VC98' / 'INCLUDE') + os.pathsep + str(vc6 / 'VC98' / 'ATL' / 'INCLUDE')
+    env['LIB'] = str(vc6 / 'VC98' / 'LIB')
+    Path(tmp).mkdir(parents=True, exist_ok=True)
+    env.update(TMP=str(tmp), TEMP=str(tmp))
+    return env
+
+
+# ------------------------------------------------------------------------------------------------------------- sources
+def tree_tus():
+    out = []
+    for d, ext in DIRS:
+        p = REPO / d
+        if p.is_dir():
+            out += [d + '/' + f for f in sorted(os.listdir(p)) if f.lower().endswith(ext) and (p / f).is_file()]
+    return out
+
+
+def inc_dirs(tu):
+    if tu.endswith('.asm'):
+        return [os.path.dirname(tu)]
+    if tu.startswith('src/m85/'):
+        return ['src/m85/src', 'src/m85/include']
+    return ['src/ra2']
+
+
+class Closure:
+    """Project files of a TU's #include closure (over-approximation: every #include line, conditional or not)."""
+
+    def __init__(self):
+        self.memo, self.exists, self.hashes = {}, {}, {}
+
+    def is_file(self, rel):
+        if rel not in self.exists:
+            self.exists[rel] = (REPO / rel).is_file()
+        return self.exists[rel]
+
+    def sha(self, rel):
+        if rel not in self.hashes:
+            self.hashes[rel] = sha((REPO / rel).read_bytes())
+        return self.hashes[rel]
+
+    def includes(self, path):
+        if path not in self.memo:
+            try:
+                text = (REPO / path).read_text(encoding='latin1')
+            except OSError:
+                text = ''
+            self.memo[path] = INCLUDE_RE.findall(text)
+        return self.memo[path]
+
+    def files(self, tu):
+        dirs = inc_dirs(tu)
+        seen, todo = set(), [tu]
+        while todo:
+            p = todo.pop()
+            if p in seen:
+                continue
+            seen.add(p)
+            for name in self.includes(p):
+                name = name.replace('\\', '/')
+                for base in [os.path.dirname(p)] + dirs:
+                    q = os.path.normpath(os.path.join(base, name)).replace('\\', '/')
+                    if self.is_file(q):
+                        todo.append(q)
+                        break
+        return sorted(seen)
+
+
+def obj_name(tu):
+    return F.obj_name(tu)
+
+
+def compile_one(tu, objdir, vc6, uasm, env, file_paths):
+    """(object path, returncode, output tail).  C++/C with CL; asm with UASM + the checker's PROC split."""
+    obj = objdir / obj_name(tu)
+    src = tu.replace('/', '\\') if file_paths == 'relative' else str(REPO / tu)
+    incs = [(d.replace('/', '\\') if file_paths == 'relative' else str(REPO / d)) for d in inc_dirs(tu)]
+    for x in (obj, obj.with_suffix('.uasm.obj')):
+        if x.exists():
+            x.unlink()
+    if tu.endswith('.asm'):
+        raw = obj.with_suffix('.uasm.obj')
+        cmd = [str(uasm)] + UASM_FLAGS + ['-I' + incs[0], '-Fo' + str(raw), src]
+        r = subprocess.run(cmd, cwd=str(REPO), env=env, capture_output=True, text=True, timeout=600)
+        if r.returncode or not raw.is_file():
+            return obj, r.returncode or 1, (r.stdout + r.stderr)[-1500:]
+        data = raw.read_bytes()
+        obj.write_bytes(F.asm_first_fragment_alignment(data, split_asm_procs(data, tu)))
+        return obj, 0, ''
+    if tu.startswith('src/m85/'):
+        opts = ['-DWIN32', '-W0'] + ['-I' + d for d in incs]
+    else:
+        opts = ['-I' + d for d in incs]
+    cmd = [str(vc6 / 'VC98' / 'BIN' / 'CL.EXE')] + FLAGS + opts + ['-Fo' + str(obj), src]
+    r = subprocess.run(cmd, cwd=str(REPO), env=env, capture_output=True, text=True, timeout=900)
+    return obj, r.returncode, (r.stdout + r.stderr)[-1500:]
+
+
+def compile_all(a, cfg, tc_rows, build, receipt):
+    vc6, uasm = need(cfg, 'vc6'), need(cfg, 'uasm')
+    objdir = build / 'obj'
+    objdir.mkdir(parents=True, exist_ok=True)
+    exclude = rj(LINKMETA / 'link_exclude.json')
+    tus = tree_tus()
+    todo = [t for t in tus if t not in exclude and t != LINK_STEP_TU]
+    clo = Closure()
+    cpath = objdir / 'cache.json'
+    cache = {} if a.clean or not cpath.is_file() else rj(cpath)
+    tool_key = sha(json.dumps([r['sha256'] for r in tc_rows['required']] + [tc_rows['uasm'].get('ok')]).encode())
+    env = vc_env(vc6, build / 'temp')
+    units, jobs, keys = [], [], {}
+    for tu in todo:
+        files = clo.files(tu)
+        k = hashlib.sha256()
+        k.update(json.dumps([FLAGS, UASM_FLAGS, inc_dirs(tu), a.file_paths, tool_key, tu]).encode())
+        for f in files:
+            k.update(('%s %s\n' % (f, clo.sha(f))).encode())
+        key = k.hexdigest()
+        keys[tu] = (key, len(files))
+        e = cache.get(tu)
+        o = objdir / obj_name(tu)
+        if e and e.get('key') == key and o.is_file() and sha(o.read_bytes()) == e.get('object_sha256'):
+            continue
+        jobs.append(tu)
+    t0 = time.time()
+    failed = []
+    log('compile: %d TUs, %d cached, %d to build, jobs %d' % (len(todo), len(todo) - len(jobs), len(jobs), a.jobs))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
+        futs = {ex.submit(compile_one, tu, objdir, vc6, uasm, env, a.file_paths): tu for tu in jobs}
+        done = 0
+        for fu in concurrent.futures.as_completed(futs):
+            tu = futs[fu]
+            obj, rc, out = fu.result()
+            done += 1
+            if rc:
+                failed.append(dict(tu=tu, returncode=rc, output=out))
+                cache.pop(tu, None)
+                log('  FAILED %s' % tu)
+            else:
+                cache[tu] = dict(key=keys[tu][0], object=obj.name, object_sha256=sha(obj.read_bytes()))
+            if done % 50 == 0:
+                log('  %d / %d  %.0fs' % (done, len(jobs), time.time() - t0))
+                wj(cpath, cache)
+    wj(cpath, cache)
+    for tu in todo:
+        if tu in cache:
+            units.append(dict(tu=tu, object='obj/' + cache[tu]['object'], returncode=0, diagnostic='', origin='compile',
+                              object_sha256=cache[tu]['object_sha256'], closure_files=keys[tu][1]))
+    receipt['compile'] = dict(tus_in_tree=len(tus), excluded=sorted(exclude), link_step=LINK_STEP_TU, units=len(units),
+                              compiled=len(jobs), cached=len(todo) - len(jobs), failed=failed, seconds=round(time.time() - t0, 1),
+                              jobs=a.jobs, file_paths=a.file_paths, flags=FLAGS, uasm_flags=UASM_FLAGS)
+    if failed:
+        raise SystemExit('compile: %d TU(s) failed, first %s' % (len(failed), failed[0]['tu']))
+    wj(build / 'objects_game.json', dict(schema='level2_compile_v1', report='none (clone build)', convention='clone build: every tree TU',
+                                         units=units, problems=[]))
+    receipt['objects_manifest_sha256'] = sha((build / 'objects_game.json').read_bytes())
+    return env
+
+
+# ------------------------------------------------------------------------------------------------------------- tables
+def fact_tables():
+    return dict(pe=rj(LINKMETA / 'pe_facts.json'), rtti=rj(LINKMETA / 'rtti_chd_retail.json'),
+                bink=rj(LINKMETA / 'binkw32_import_hints.json'))
+
+
+def derive_tables(game):
+    """The committed fact tables, re-derived from a GAME.EXE (bytes).  Returns {file name: value}."""
+    global GAME_DATA
+    org = B.PE(game)
+    ent = [r for r in org.debug_entries() if r['type'] == 4]
+    rec = bytes(org.d[ent[0]['raw']:ent[0]['raw'] + ent[0]['size']])
+    dtype, length, uni = struct.unpack_from('<IIB', rec)
+    name = rec[12:].split(b'\0')[0]
+    tail = [dict(offset=i, value=b) for i, b in enumerate(rec) if i >= 12 + len(name) and b]
+    runs, cur = [], None
+    for t in tail:
+        if cur and t['offset'] == cur['offset'] + len(cur['bytes']):
+            cur['bytes'].append(t['value'])
+        else:
+            cur = dict(offset=t['offset'], bytes=[t['value']])
+            runs.append(cur)
+    pe = dict(schema='level2_pe_facts_v1',
+              source='derived from GAME.EXE 1.001 repack (sha256 %s): numbers and names only' % GAME_SHA,
+              timedatestamp=hex(org.get('timedatestamp')),
+              checksum_retail=hex(org.get('checksum')),
+              checksum_note='0x435fbb is Westwood\'s /RELEASE checksum of the pre-repack file; the build computes the checksum of '
+                            'its own final file (--checksum compute)',
+              debug_misc=dict(directory_type=4, record_size=length, misc_data_type=dtype, unicode=uni, name=name.decode('latin1'),
+                              residual_after_name=[dict(offset=r['offset'], ascii=bytes(r['bytes']).decode('latin1')) for r in runs],
+                              note='IMAGE_DEBUG_MISC record (split symbols, tsun.dbg) appended as overlay; residual_after_name are '
+                                   'the non-zero bytes the original linker left after the name (a file-name remnant)'),
+              characteristics_debug_stripped=bool(org.get('characteristics') & 0x200))
+    rt = R3.retail_chds(R3.PE(game))
+    rtti = dict(schema='level2_rtti_chd_v1', source=pe['source'],
+                note='every retail RTTI class hierarchy descriptor (??_R3): type name -> attributes, base count, base type names '
+                     '(VA informational).  finallink --r3fix writes the attribute dword of a linked ??_R3 that differs.',
+                types={k: dict(va=hex(v['va']), attributes=hex(v['attributes']), bases=v['bases'], names=v['names'])
+                       for k, v in sorted(rt.items())})
+    saved = F.original
+    F.original = lambda: game                    # finallink.import_hints reads the retail import name table
+    try:
+        hints = _ORIG['import_hints']('binkw32.dll')
+    finally:
+        F.original = saved
+    bink = dict(schema='level2_import_hints_v1', source=pe['source'], dll='binkw32.dll',
+                note='hint of every binkw32.dll import in the retail import name table; the build writes them into its '
+                     'generated binkw32.lib (binkw32 ships no import library for VC6)', hints=dict(sorted(hints.items())))
+    return {'pe_facts.json': pe, 'rtti_chd_retail.json': rtti, 'binkw32_import_hints.json': bink}
+
+
+def tables_cmd(a):
+    game = read_game(Path(a.game_exe))
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for n, v in derive_tables(game).items():
+        wj(out / n, v)
+        log('wrote', out / n)
+
+
+def tables_check(game):
+    got = derive_tables(game)
+    res = {}
+    for n, v in got.items():
+        com = rj(LINKMETA / n)
+        keys = [k for k in v if k not in ('source', 'note', 'checksum_note')]
+        diff = [k for k in keys if v[k] != com.get(k)]
+        res[n] = dict(equal=not diff, differing_keys=diff)
+    return res
+
+
+def read_game(path):
+    if not path or not Path(path).is_file():
+        raise SystemExit('GAME.EXE not found: %s' % path)
+    d = Path(path).read_bytes()
+    if sha(d) != GAME_SHA:
+        raise SystemExit('GAME.EXE sha256 differs from the 1.001 repack baseline: refusing to verify against it')
+    return d
+
+
+# ------------------------------------------------------------------------------------------------------------- vendored modules
+def configure_vendor(build, vc6, tables):
+    """Point the vendored modules at this clone and replace their GAME.EXE reads by the committed tables."""
+    F.P = REPO
+    F.W = build
+    F.BUILD = build
+    F.META = META
+    F.VC6 = vc6
+    F.LINK = vc6 / 'VC98' / 'BIN' / 'LINK.EXE'
+    F.LIBEXE = vc6 / 'VC98' / 'BIN' / 'LIB.EXE'
+    F.REPORTS = build
+    F.CHECKOBJ = build / 'obj'
+    F.ORIGINAL = build / 'GAME.EXE.not-used'
+    F.claim_sizes = lambda report: {}           # the check report's sizes only label the /ORDER slots
+
+    def original():
+        if GAME_DATA is None:
+            return None                          # strict link: nothing reads it (text_of below)
+        return GAME_DATA
+    F.original = original
+    F.text_of = lambda data: (0x1000, b'') if data is None else _ORIG['text_of'](data)
+    hints = tables['bink']['hints']
+
+    def import_hints(dll):
+        if GAME_DATA is not None:
+            return _ORIG['import_hints'](dll)
+        if dll.lower() != tables['bink']['dll']:
+            raise SystemExit('import hints for %s are not in metadata/link' % dll)
+        return dict(hints)
+    F.import_hints = import_hints
+    rt = {k: dict(va=int(v['va'], 16), attributes=int(v['attributes'], 16), bases=v['bases'], names=v['names'])
+          for k, v in tables['rtti']['types'].items()}
+
+    def r3check(img_data, pubs, orig_data=None):
+        """rtti_check.check with the retail CHDs from metadata/link/rtti_chd_retail.json (same rows and statuses)."""
+        img = R3.PE(img_data)
+        rows, st = [], collections.Counter()
+        for sym, va, prov, got in sorted(R3.image_chds(img, pubs)):
+            if not got:
+                st['unreadable'] += 1
+                rows.append(dict(symbol=sym, va=hex(va), provider=prov, status='unreadable'))
+                continue
+            attr, nb, names = got
+            r = rt.get(names[0])
+            row = dict(symbol=sym, type=names[0], va=hex(va), provider=prov, attributes=hex(attr), bases=nb)
+            if not r:
+                row['status'] = 'no_retail'
+            else:
+                row.update(retail_va=hex(r['va']), retail_attributes=hex(r['attributes']), retail_bases=r['bases'])
+                if r['bases'] != nb or r['names'] != names:
+                    row['status'] = 'bases_differ'
+                    row['retail_names'], row['names'] = r['names'], names
+                elif r['attributes'] != attr:
+                    row['status'] = 'attr_differs'
+                else:
+                    row['status'] = 'same'
+            st[row['status']] += 1
+            rows.append(row)
+        return dict(retail_chds=len(rt), image_chds=len(rows), status=dict(st), rows=rows, source='metadata/link/rtti_chd_retail.json')
+    R3.check = r3check
+    B.META = META
+    B.P = REPO
+    B.W = build
+
+
+def vendored_rows():
+    rows = []
+    for p in sorted(VENDOR.rglob('*')):
+        if p.is_file() and '__pycache__' not in p.parts:
+            rows.append(dict(path=p.relative_to(REPO).as_posix(), sha256=sha(p.read_bytes())))
+    return rows
+
+
+# ------------------------------------------------------------------------------------------------------------- resources / link step
+def game_exe_status(cfg):
+    """('ok' | 'not configured' | 'not found' | 'sha256 differs', path).  Reads the file only to hash it."""
+    p = cfg.get('game_exe')
+    if not p:
+        return 'not configured', None
+    if not Path(p).is_file():
+        return 'not found', p
+    return ('ok' if sha(Path(p).read_bytes()) == GAME_SHA else 'sha256 differs'), p
+
+
+def resolve_resources(a, cfg):
+    """The resource mode of this build, decided before compiling: (requested, mode, reason, GAME.EXE status)."""
+    req = a.res or cfg.get('resources') or 'auto'
+    src = 'command line' if a.res else ('config file or RA2_RESOURCES' if cfg.get('resources') else 'default')
+    if req not in RES_MODES:
+        log('config: resources = %r; expected one of %s' % (req, ', '.join(RES_MODES)))
+        sys.exit(3)
+    st, path = game_exe_status(cfg) if req in ('auto', 'original') else ('not checked', cfg.get('game_exe') or None)
+    if req == 'original' and st != 'ok':
+        log('resources = original needs your GAME.EXE 1.001 (sha256 %s...): game_exe %s (%s). Set game_exe in the config, '
+            'RA2_GAME_EXE or --game-exe, or build with --res own.' % (GAME_SHA[:16], st, path))
+        sys.exit(3)
+    if req == 'auto':
+        mode = 'original' if st == 'ok' else 'own'
+        reason = 'auto: GAME.EXE configured and sha256 is the 1.001 baseline' if st == 'ok' else 'auto: GAME.EXE %s' % st
+    else:
+        mode, reason = req, 'set on the %s' % src if a.res else 'set in the %s' % src
+    return dict(requested=req, requested_by=src, mode=mode, reason=reason, game_exe=st)
+
+
+def manifest_check(data):
+    """Every leaf of a .res against src/res/manifest.json: type / id / language present, size and skeleton sha256 equal."""
+    man = rj(RESDIR / 'manifest.json')
+    mm = {(r['type'], r['id'], r['lang']): r for r in man['rows']}
+    lv = {RL.leaf_key(x): x for x in RL.parse_res(data)}
+    bad = []
+    for k in sorted(set(mm) | set(lv), key=str):
+        if k not in mm or k not in lv:
+            bad.append(dict(leaf=str(k), problem='missing' if k in mm else 'extra'))
+            continue
+        sk, _ = RL.structure(lv[k])
+        if len(lv[k]['data']) != mm[k]['size']:
+            bad.append(dict(leaf=str(k), problem='size %d != %d' % (len(lv[k]['data']), mm[k]['size'])))
+        elif RL.skeleton_hash(sk) != mm[k]['structure_sha256']:
+            bad.append(dict(leaf=str(k), problem='skeleton differs'))
+    return dict(manifest_leaves=len(mm), res_leaves=len(lv), passed=len(mm) - len([b for b in bad if b['problem'] != 'extra']),
+                failed=bad, ok=not bad, total_bytes=sum(len(x['data']) for x in lv.values()))
+
+
+def own_resources(vc6, rdir, res, row):
+    """Our resource script: header from the text table, art by formula, RC.EXE; everything below rdir/own_src."""
+    rc = RESDIR / 'ra2_1001.rc'
+    table = RESDIR / 'ra2_1001_text.json'
+    for p in (rc, table, RESDIR / 'manifest.json'):
+        if not p.is_file():
+            raise SystemExit('--res own: %s is missing' % p.relative_to(REPO).as_posix())
+    work = rdir / 'own_src'
+    work.mkdir(parents=True)
+    shutil.copyfile(rc, work / rc.name)
+    hdr = res_text.write(table, work / 'ra2_1001_text.h')
+    art = {}
+    (work / 'art').mkdir()
+    for name, data in res_make_art.build().items():
+        (work / 'art' / name).write_bytes(data)
+        art[name] = sha(data)
+    rcexe = vc6 / 'COMMON' / 'MSDEV98' / 'BIN' / 'RC.EXE'
+    env = dict(os.environ)
+    env['PATH'] = str(rcexe.parent) + os.pathsep + env.get('PATH', '')
+    env.pop('INCLUDE', None)                     # the script includes no system header
+    cmd = [str(rcexe), '/l', '0x409', '/fo', str(res), rc.name]
+    r = subprocess.run(cmd, cwd=str(work), env=env, capture_output=True, text=True, timeout=300)
+    row.update(source='src/res/ra2_1001.rc', source_sha256=sha(rc.read_bytes()), text_table='src/res/ra2_1001_text.json',
+               text_table_sha256=hdr['table_sha256'], text_header_sha256=hdr['header_sha256'], text_slots=hdr['slots'],
+               text_trimmed=hdr['trimmed'], art=art, rc_returncode=r.returncode, rc_output=(r.stdout + r.stderr)[-1500:],
+               version_info='our own (src/res/ra2_1001_text.json, kind version)')
+    if r.returncode or not res.is_file():
+        raise SystemExit('RC.EXE failed: %s' % row['rc_output'])
+
+
+def resources(a, cfg, vc6, build, receipt, plan):
+    rdir = build / 'rsrc'
+    if rdir.exists():
+        shutil.rmtree(rdir)                      # nothing of an earlier mode stays behind
+    rdir.mkdir(parents=True)
+    res = rdir / 'resources.res'
+    row = dict(plan)
+    if plan['mode'] == 'own':
+        own_resources(vc6, rdir, res, row)
+    elif plan['mode'] == 'original':
+        game = read_game(Path(cfg['game_exe']))
+        data, rows = B.res_from_pe(B.PE(game))
+        res.write_bytes(data)
+        row.update(leaves=len(rows), version_info='original (from GAME.EXE)',
+                   note='derived from your GAME.EXE at build time into this build folder only; never commit it')
+    if res.is_file():
+        data = res.read_bytes()
+        row.update(bytes=len(data), sha256=sha(data), file=str(res), link_input='../rsrc/resources.res',
+                   manifest=manifest_check(data))
+        if not row['manifest']['ok']:
+            raise SystemExit('resources (%s) do not match src/res/manifest.json: %s' % (plan['mode'], row['manifest']['failed'][:5]))
+    receipt['resources'] = row
+    m = row.get('manifest') or {}
+    if plan['mode'] == 'own':
+        log('resources: OWN - src/res/ra2_1001.rc with our texts (src/res/ra2_1001_text.json), our art and our version '
+            'information; %d/%d leaves match src/res/manifest.json, %d bytes [%s]' % (m['passed'], m['manifest_leaves'],
+                                                                                    m['total_bytes'], plan['reason']))
+    elif plan['mode'] == 'original':
+        log('resources: ORIGINAL - all %d leaves (version information included) from your GAME.EXE, written only to %s '
+            '(local, never commit); %d/%d match src/res/manifest.json [%s]' % (row['leaves'], res, m['passed'],
+                                                                            m['manifest_leaves'], plan['reason']))
+    else:
+        log('resources: NONE - no .rsrc section [%s]' % plan['reason'])
+    return row.get('link_input')
+
+
+def repack_step_object(a, cfg, build, env, receipt):
+    # assembled in both modes: level2_build_exe.apply_repack resolves the operand fixup target (_RepackNoCD_LastDisk) even when
+    # it only verifies (--repack omit); there the dword is linked but unreferenced
+    ldir = build / 'linkstep'
+    ldir.mkdir(parents=True, exist_ok=True)
+    obj = ldir / 'repack_nocd.obj'
+    if obj.exists():
+        obj.unlink()
+    src = LINK_STEP_TU.replace('/', '\\') if a.file_paths == 'relative' else str(REPO / LINK_STEP_TU)
+    cmd = [str(need(cfg, 'uasm'))] + UASM_FLAGS + ['-Fo' + str(obj), src]
+    r = subprocess.run(cmd, cwd=str(REPO), env=env, capture_output=True, text=True, timeout=300)
+    if r.returncode or not obj.is_file():
+        raise SystemExit('UASM failed on %s: %s' % (LINK_STEP_TU, (r.stdout + r.stderr)[-1500:]))
+    receipt['repack_link_step'] = dict(source=LINK_STEP_TU, source_sha256=sha((REPO / LINK_STEP_TU).read_bytes()),
+                                       object_sha256=sha(obj.read_bytes()))
+    return '../linkstep/repack_nocd.obj'
+
+
+class TableRecord:
+    """A stand-in for GAME.EXE in level2_build_exe.apply_dbg_misc: one debug entry whose record comes from pe_facts.json."""
+
+    def __init__(self, pe_facts, mode):
+        dm = pe_facts['debug_misc']
+        n = int(dm['record_size'])
+        rec = bytearray(struct.pack('<IIB3x', int(dm['misc_data_type']), n, int(dm['unicode'])) + dm['name'].encode('latin1'))
+        rec += b'\0' * (n - len(rec))
+        if mode == 'table':
+            for r in dm.get('residual_after_name', []):
+                b = r['ascii'].encode('latin1')
+                rec[r['offset']:r['offset'] + len(b)] = b
+        self.d = bytes(rec)
+
+    def debug_entries(self):
+        return [dict(type=4, size=len(self.d), raw=0)]
+
+
+# ------------------------------------------------------------------------------------------------------------- build
+def build(a):
+    t_all = time.time()
+    cfg = load_config(a)
+    out = Path(a.out).resolve() if a.out else REPO / 'out'
+    bdir = out / 'build'
+    vc6 = need(cfg, 'vc6')
+    tc = toolchain_check(cfg, strict=not a.no_toolchain_check)
+    tables = fact_tables()
+    plan = resolve_resources(a, cfg)            # configuration problems stop here, before an earlier output is touched
+    log('resources: %s (%s)' % (plan['mode'], plan['reason']))
+    bdir.mkdir(parents=True, exist_ok=True)
+    for p in out.glob('*.exe'):
+        p.unlink()
+    for p in (out / 'receipt.json', out / 'imgcheck.json', out / 'pe_compare.json'):
+        if p.exists():
+            p.unlink()
+    receipt = dict(schema='level2_clone_build_v1', utc=utc(), repo=str(REPO), out=str(out), git_head=git_head(),
+                   python=platform.python_version(), config=dict(file=cfg.get('_file'), vc6=str(vc6), uasm=cfg.get('uasm'),
+                                                                 capstone=cfg.get('capstone'),
+                                                                 game_exe_configured=bool(cfg.get('game_exe'))),
+                   options=dict(repack=a.repack, res=plan['requested'], res_mode=plan['mode'], dbg_misc=a.dbg_misc,
+                                timestamp=a.timestamp, checksum=a.checksum, fold=not a.no_fold, file_paths=a.file_paths,
+                                jobs=a.jobs, verify=a.verify),
+                   toolchain=tc, vendored=vendored_rows(),
+                   inputs=dict(metadata={p.name: sha(p.read_bytes()) for p in sorted(META.glob('level2_*.json'))},
+                               link_tables={p.name: sha(p.read_bytes()) for p in sorted(LINKMETA.glob('*.json'))},
+                               resources={p.name: sha(p.read_bytes()) for p in sorted(RESDIR.glob('*')) if p.is_file()}),
+                   steps=[], game_exe_read_by_build=plan['game_exe'] not in ('not configured', 'not checked', 'not found'))
+    try:
+        t0 = time.time()
+        env = compile_all(a, cfg, tc, bdir, receipt)
+        receipt['steps'].append(dict(step='compile', seconds=round(time.time() - t0, 1)))
+        configure_vendor(bdir, vc6, tables)
+        t0 = time.time()
+        extra = [x for x in (resources(a, cfg, vc6, bdir, receipt, plan), repack_step_object(a, cfg, bdir, env, receipt)) if x]
+        receipt['steps'].append(dict(step='resources+linkstep', seconds=round(time.time() - t0, 1)))
+        t0 = time.time()
+        lb = link(a, bdir, extra, receipt)
+        receipt['steps'].append(dict(step='link', seconds=round(time.time() - t0, 1)))
+        t0 = time.time()
+        final = link_steps(a, lb, tables, receipt)
+        receipt['steps'].append(dict(step='link_steps', seconds=round(time.time() - t0, 1)))
+        (out / 'GAME.EXE').write_bytes(final)
+        shutil.copy2(lb / 'game.map', out / 'game.map')
+        for p in lb.glob('*.exe'):
+            p.unlink()                       # the only image left is out/GAME.EXE
+        receipt.update(output=str(out / 'GAME.EXE'), final_sha256=sha(final), final_size=len(final))
+        receipt['result'] = 'built'
+    except SystemExit as e:
+        receipt['result'] = 'failed'
+        receipt['error'] = str(e)
+        receipt['seconds'] = round(time.time() - t_all, 1)
+        wj(out / 'receipt.json', receipt)
+        log('build FAILED: %s' % e)
+        sys.exit(2)
+    receipt['seconds'] = round(time.time() - t_all, 1)
+    wj(out / 'receipt.json', receipt)
+    log('built %s (%d bytes, sha256 %s) in %.0fs; resources %s; debug record %s' % (
+        out / 'GAME.EXE', len(final), sha(final)[:16], receipt['seconds'], plan['mode'], a.dbg_misc))
+    if a.verify:
+        verify(a, cfg=cfg, out=out)
+
+
+def link(a, bdir, extra, receipt):
+    folds = LINKMETA / 'link_folds.json'
+    ns = SimpleNamespace(mode='strict', tag='game', cellfix=True, pickfix=True, optref=False, objects='objects_game.json',
+                         lib=['UUID.LIB', 'DXGUID.LIB'] + extra, force=False, aliases=str(LINKMETA / 'link_aliases.json'),
+                         keep=True, labels=str(LINKMETA / 'link_labels.json'), pickfix_size_only=False, r3fix=True,
+                         fold=None if a.no_fold else str(folds), pickfix_drop=not a.no_fold)
+    F.link(ns)
+    lb = bdir / 'game'
+    lres = rj(lb / 'link_result.json')
+    receipt['link'] = lres
+    plan = rj(lb / 'plan.json')
+    receipt['link_plan'] = dict(objects=plan['objects'], libs=plan['libs'], options=plan['options'], cellfix=len(plan['cellfix']),
+                                pickfix=len(plan['pickfix']), labels=plan['labels'], r3fix=dict(
+                                    status=(plan.get('r3fix') or {}).get('status'), patched=(plan.get('r3fix') or {}).get('patched')),
+                                fold=dict((k, v) for k, v in (plan.get('fold') or {}).items() if k in ('table', 'folded', 'definitions_retired'))
+                                | dict(refused=(plan.get('fold') or {}).get('refused', [])) if plan.get('fold') else None,
+                                bink_lib=plan['bink_lib'])
+    d = lres.get('diagnostics', {})
+    if lres.get('returncode') or not lres.get('image') or d.get('LNK2001') or d.get('LNK2005'):
+        raise SystemExit('strict link did not resolve: %s (log %s)' % (json.dumps(lres), lb / 'link.log'))
+    return lb
+
+
+def link_steps(a, lb, tables, receipt):
+    linked = (lb / 'game.exe').read_bytes()
+    receipt['linked_sha256'] = sha(linked)
+    pe = B.PE(linked)
+    pubs, _ = B.map_publics(lb / 'game.map')
+    ls = receipt['link_steps'] = {}
+    ls['stamp'] = B.apply_stamps(pe, pubs)
+    ls['repack'] = dict(mode=a.repack, entries=B.apply_repack(pe, pubs, a.repack))
+    ts = {'retail': int(tables['pe']['timedatestamp'], 16), 'link': pe.get('timedatestamp')}.get(a.timestamp)
+    ts = int(a.timestamp, 16) if ts is None else ts
+    if a.dbg_misc == 'omit':
+        ls['dbg_misc'] = dict(mode='omit')
+    else:
+        ls['dbg_misc'] = B.apply_dbg_misc(pe, TableRecord(tables['pe'], a.dbg_misc), 'copy', ts)
+        dm = tables['pe']['debug_misc']
+        ls['dbg_misc'].update(mode=a.dbg_misc, source='metadata/link/pe_facts.json',
+                              holds='file-name facts only: data type %s, name %s%s' % (
+                                  dm['misc_data_type'], dm['name'], ''.join(', remnant %s at offset %d' % (r['ascii'], r['offset'])
+                                                                            for r in dm.get('residual_after_name', []))
+                                  if a.dbg_misc == 'table' else ''))
+        ls['dbg_misc'].pop('equals_retail_record', None)
+    ls['timestamp'] = dict(linked=hex(pe.get('timedatestamp')), final=hex(ts))
+    pe.put('timedatestamp', ts)
+    cs = {'compute': None, 'retail': int(tables['pe']['checksum_retail'], 16), 'zero': 0}[a.checksum]
+    if cs is None:
+        pe.put('checksum', 0)
+        cs = pe.checksum()
+    pe.put('checksum', cs)
+    ls['checksum'] = dict(mode=a.checksum, value=hex(cs))
+    return bytes(pe.d)
+
+
+# ------------------------------------------------------------------------------------------------------------- verify
+def rsrc_section(d):
+    """(section rva, bytearray) of the section that starts at the resource directory."""
+    e = struct.unpack_from('<I', d, 0x3c)[0]
+    n = struct.unpack_from('<H', d, e + 6)[0]
+    osz = struct.unpack_from('<H', d, e + 20)[0]
+    rva = struct.unpack_from('<I', d, e + 24 + 96 + 16)[0]
+    for i in range(n):
+        s = e + 24 + osz + 40 * i
+        vs, va, _rs, raw = struct.unpack_from('<IIII', d, s + 8)
+        if rva and va == rva:
+            return rva, bytearray(d[raw:raw + vs])
+    return None, None
+
+
+def rsrc_data_entries(buf):
+    out = []
+
+    def walk(o, path):
+        nn, ni = struct.unpack_from('<HH', buf, o + 12)
+        for k in range(nn + ni):
+            n, t = struct.unpack_from('<II', buf, o + 16 + 8 * k)
+            if t & 0x80000000:
+                walk(t & 0x7fffffff, path + [n])
+            else:
+                out.append((tuple(path + [n]), t))
+    walk(0, [])
+    return out
+
+
+def verify_resources(mode, final, game):
+    """Resources of the built image against GAME.EXE, leaf by leaf and as the rebased .rsrc section."""
+    if mode == 'none':
+        return dict(mode=mode, ok=None, note='no .rsrc section was built')
+    own = {RL.leaf_key(x): x for x in RL.pe_resources(final)}
+    ret = {RL.leaf_key(x): x for x in RL.pe_resources(game)}
+    retail_texts = set()
+    for x in ret.values():
+        retail_texts |= {p for p in RL.structure(x)[1] if isinstance(p, str) and p}
+    c, bad = collections.Counter(), []
+    for k in sorted(set(own) | set(ret), key=str):
+        if k not in own or k not in ret:
+            bad.append(dict(leaf=str(k), problem='missing' if k in ret else 'extra'))
+            continue
+        o, r = own[k], ret[k]
+        c['leaves'] += 1
+        c['identical'] += o['data'] == r['data']
+        c['size_equal'] += len(o['data']) == len(r['data'])
+        sko, payo = RL.structure(o)
+        skr, payr = RL.structure(r)
+        spans = RL.payload_spans(r)
+        st = sko == skr and RL.payload_spans(o) == spans and RL.outside_spans_equal(o['data'], r['data'], spans)
+        c['structure_equal'] += st
+        if not st:
+            bad.append(dict(leaf=str(k), problem='structure differs'))
+        if k[0] in (12, 14):
+            c['directories'] += 1                # group directories: ids and sizes only, no content
+            continue
+        same = sum(1 for p, q in zip(payo, payr) if p == q)
+        copied = sum(1 for p in payo if isinstance(p, str) and p in retail_texts)
+        c['content_leaves'] += 1
+        c['content_differs'] += not same and not copied and len(payo) == len(payr)
+        c['same_slot_payloads'] += same
+        c['copied_texts'] += copied
+    # rebased section: shift our data-entry RVAs onto the original section RVA, then compare byte by byte
+    ra, rs = rsrc_section(game)
+    la, ls = rsrc_section(final)
+    where = collections.Counter()
+    if ls is not None and rs is not None:
+        spans = []
+        for (ty, nm, lg), t in rsrc_data_entries(ls):
+            r0, s0 = struct.unpack_from('<II', ls, t)
+            leaf = dict(type=ty, name=nm, lang=lg, data=bytes(ls[r0 - la:r0 - la + s0]))
+            spans += [(r0 - la + x, r0 - la + y, ty) for x, y in RL.payload_spans(leaf)]
+            struct.pack_into('<I', ls, t, r0 - la + ra)
+        for i in range(min(len(ls), len(rs))):
+            if ls[i] != rs[i]:
+                hit = [ty for x, y, ty in spans if x <= i < y]
+                where[RL.TYPE_NAMES.get(hit[0], hit[0]) if hit else 'OUTSIDE_PAYLOAD'] += 1
+    sec = dict(size_image=len(ls) if ls is not None else None, size_original=len(rs) if rs is not None else None,
+               differing_bytes=sum(where.values()), by_location=dict(where))
+    sec['identical'] = sec['size_image'] == sec['size_original'] and not where
+    res = dict(mode=mode, leaves_original=len(ret), leaves_image=len(own), counts=dict(c), problems=bad[:20], rebased_section=sec)
+    if mode == 'original':
+        res['ok'] = not bad and c['identical'] == len(ret) and sec['identical']
+    else:
+        res['ok'] = (not bad and c['size_equal'] == c['structure_equal'] == len(ret) and c['content_differs'] == c['content_leaves']
+                     and not c['copied_texts'] and sec['size_image'] == sec['size_original'] and not where.get('OUTSIDE_PAYLOAD'))
+    return res
+
+
+def verify(a, cfg=None, out=None):
+    global GAME_DATA
+    cfg = cfg or load_config(a)
+    out = out or (Path(a.out).resolve() if a.out else REPO / 'out')
+    rpath = out / 'receipt.json'
+    receipt = rj(rpath)
+    if receipt.get('result') != 'built' or not (out / 'GAME.EXE').is_file():
+        raise SystemExit('verify: no finished build in %s' % out)
+    vc6 = need(cfg, 'vc6')
+    bdir = out / 'build'
+    lb = bdir / 'game'
+    t0 = time.time()
+    game = read_game(Path(cfg.get('game_exe') or ''))
+    v = receipt['verify'] = dict(utc=utc(), game_exe_sha256=GAME_SHA, identity='ok')
+    configure_vendor(bdir, vc6, fact_tables())
+    v['tables'] = tables_check(game)
+    final = (out / 'GAME.EXE').read_bytes()
+    if sha(final) != receipt['final_sha256']:
+        raise SystemExit('verify: out/GAME.EXE differs from the receipt')
+    cmp = B.compare(B.PE(final), B.PE(game), lb / 'game.map')
+    wj(out / 'pe_compare.json', cmp)
+    ovl_img, ovl_ret = final[B.PE(final).end_of_sections():], game[B.PE(game).end_of_sections():]
+    v['pe'] = dict(file_size=cmp['file_size'], field_differences=cmp['field_differences'],
+                   fields={k: cmp['fields'][k] for k in cmp['field_differences']},
+                   sections_image=[(s['name'], s['vsize']) for s in cmp['sections']['image']],
+                   sections_retail=[(s['name'], s['vsize']) for s in cmp['sections']['retail']],
+                   section_names_equal=cmp['sections']['names_equal'], imports_equal_sets=cmp['imports']['equal_sets'],
+                   import_order_equal={k: x['order_equal'] for k, x in cmp['imports']['per_dll'].items()},
+                   import_dlls_order_equal=[d.lower() for d in cmp['imports']['dlls_image']] == [d.lower() for d in cmp['imports']['dlls_retail']],
+                   resources=dict((k, x) for k, x in cmp['resources'].items() if k not in ('missing', 'extra', 'data_differs')) |
+                   dict(missing=len(cmp['resources']['missing']), extra=len(cmp['resources']['extra']),
+                        data_differs=len(cmp['resources']['data_differs'])),
+                   entry=cmp['entry'], tls=cmp['tls'], relocations=cmp['relocations'], overlay=cmp['overlay'],
+                   overlay_equal=ovl_img == ovl_ret, checksum=cmp['checksum'], directories=cmp['directories'])
+    v['resources'] = verify_resources(receipt['resources']['mode'], final, game)
+    log('verify resources (%s): %s' % (v['resources']['mode'], json.dumps(dict(
+        ok=v['resources']['ok'], counts=v['resources'].get('counts'), rebased_section=v['resources'].get('rebased_section')))))
+    # imgcheck of every claim in the final image (vendored imgcheck.py; it deletes its copy of the image)
+    GAME_DATA = game
+    shutil.copy2(out / 'GAME.EXE', lb / 'game.exe')
+    if cfg.get('capstone') and Path(cfg['capstone']).is_dir():
+        sys.path.insert(0, str(cfg['capstone']))
+        try:
+            import capstone      # noqa: F401
+        except Exception as e:   # imgcheck then skips its three capstone rules (recorded as tools7.capstone false)
+            v['capstone_error'] = str(e)
+    argv = sys.argv
+    sys.argv = ['imgcheck.py', str(lb)]
+    try:
+        runpy.run_path(str(VENDOR / 'imgcheck.py'), run_name='__main__')
+    finally:
+        sys.argv = argv
+        GAME_DATA = None
+        if (lb / 'game.exe').exists():
+            (lb / 'game.exe').unlink()
+    ic = rj(lb / 'imgcheck.json')
+    shutil.copy2(lb / 'imgcheck.json', out / 'imgcheck.json')
+    v['modules'] = dict(capstone=getattr(sys.modules.get('capstone'), '__file__', None), coffmatch=sys.modules['coffmatch'].__file__,
+                        finallink=F.__file__, imgcheck=str(VENDOR / 'imgcheck.py'))
+    v['imgcheck'] = dict(claims=ic['claims'], status=ic['status'], name_check=ic.get('name_check'),
+                         library_status=ic.get('library_status'), tools7=ic.get('tools7'),
+                         labels=[dict(label=l['label'], references=l['references'], all_at_label=l['all_at_label']) for l in ic.get('labels', [])])
+    expected = collections.Counter()
+    for e in receipt['link_steps']['repack']['entries']:
+        for fx in e.get('operand_fixups', []):
+            x, y = struct.pack('<I', int(fx['linked_va'], 16)), struct.pack('<I', int(fx['retail_va'], 16))
+            expected[e['symbol']] += sum(1 for p, q in zip(x, y) if p != q)
+    repack_syms = {e['symbol'] for e in receipt['link_steps']['repack']['entries']}
+    explained, unexplained = [], []
+    for r in ic['non_exact']:
+        if r['status'] in ('byte_mismatch', 'reloc_mismatch', 'reloc_name_mismatch', 'reloc_name_unverified', 'reloc_unmapped',
+                           'reloc_extent', 'reloc_extent_bound', 'absent'):
+            if receipt['options']['repack'] == 'apply':
+                ok = r['status'] == 'byte_mismatch' and expected.get(r['symbol']) == r.get('bytes_differing')
+                why = 'repack operand fixup to the linked _RepackNoCD_LastDisk'
+            else:
+                ok = r['status'] == 'byte_mismatch' and r['symbol'] in repack_syms
+                why = '--repack omit: clean 1.001 bytes where GAME.EXE has the repack patch'
+            (explained if ok else unexplained).append(dict(rva=r['rva'], symbol=r['symbol'], status=r['status'],
+                                                           bytes=r.get('bytes_differing'), reason=why if ok else None))
+    v['imgcheck'].update(mismatch_explained=explained, mismatch_unexplained=unexplained)
+    v['images_left'] = [str(p) for p in lb.glob('*.exe')]
+    v['seconds'] = round(time.time() - t0, 1)
+    v['pass'] = (not unexplained and not v['images_left'] and all(x['equal'] for x in v['tables'].values())
+                 and v['resources']['ok'] is not False)
+    wj(rpath, receipt)
+    log(json.dumps(dict(imgcheck=v['imgcheck']['status'], unexplained=len(unexplained), explained=len(explained),
+                        tables={k: x['equal'] for k, x in v['tables'].items()}, pe_field_differences=v['pe']['field_differences'],
+                        file_size=v['pe']['file_size'], resources_mode=v['resources']['mode'], resources_ok=v['resources']['ok'],
+                        resources_equal=cmp['resources']['equal'], overlay_equal=v['pe']['overlay_equal'],
+                        imports_equal_sets=v['pe']['imports_equal_sets'], entry_equal=cmp['entry']['equal'], pass_=v['pass']), indent=1))
+    if not v['pass']:
+        sys.exit(2)
+
+
+def git_head():
+    try:
+        r = subprocess.run(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], capture_output=True, text=True, timeout=30)
+        return r.stdout.strip() or None
+    except Exception:
+        return None
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    b = sub.add_parser('build')
+    b.add_argument('--config')
+    b.add_argument('--out')
+    b.add_argument('--jobs', type=int, default=max(1, min(4, (os.cpu_count() or 2) // 2)))
+    b.add_argument('--clean', action='store_true', help='ignore the object cache')
+    b.add_argument('--repack', choices=('apply', 'omit'), default='apply')
+    b.add_argument('--res', choices=RES_MODES, default=None,
+                   help='resources: auto (default; original when a 1.001 GAME.EXE is configured, else own) | own | original | none')
+    b.add_argument('--dbg-misc', choices=('table', 'synth', 'omit'), default='table')
+    b.add_argument('--timestamp', default='retail')
+    b.add_argument('--checksum', choices=('compute', 'retail', 'zero'), default='compute')
+    b.add_argument('--no-fold', action='store_true', help='leave out the twin-fold table (and the dead pick-any drop)')
+    b.add_argument('--file-paths', choices=('relative', 'absolute'), default='relative')
+    b.add_argument('--verify', action='store_true')
+    b.add_argument('--game-exe')
+    b.add_argument('--no-toolchain-check', action='store_true')
+    v = sub.add_parser('verify')
+    v.add_argument('--config')
+    v.add_argument('--out')
+    v.add_argument('--game-exe')
+    t = sub.add_parser('tables')
+    t.add_argument('--game-exe', required=True)
+    t.add_argument('--out', required=True)
+    c = sub.add_parser('toolchain')
+    c.add_argument('--config')
+    a = ap.parse_args()
+    if a.cmd == 'build':
+        build(a)
+    elif a.cmd == 'verify':
+        verify(a)
+    elif a.cmd == 'tables':
+        tables_cmd(a)
+    else:
+        log(json.dumps(toolchain_check(load_config(a), strict=False), indent=1))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,183 @@
+{
+ "schema": "level2_toolchain_v1",
+ "note": "Not redistributable / not included: the user's own licensed Visual C++ 6.0 Professional (code generator c2.dll 12.00.8168 = RTM; the SP3 front ends are compatible, the c2.dll of SP4 or later is not).  The build refuses a required file with another sha256 (--no-toolchain-check overrides, recorded in the receipt).  Header folders are advisory digests: our VC6 copy also holds the six standard headers under their install-time names (ALGRITHM -> algorithm, FCTIONAL -> functional, STDXCEPT -> stdexcept, STREAMBF -> streambuf, STRSTREM -> strstream, XCEPTION -> exception), as a normal VC6 setup installs them.",
+ "vc6_source": "Visual C++ 6.0 Professional DVD image en_visual_cpp_6.0_professional_x86_dvd_a4af86e6.iso (sha256 61993e844fd8adcc01efa7c71a979a743e275a9c19d14e23191e274ee36fc94d), files extracted read-only, no setup run",
+ "vc6_required": [
+  {
+   "path": "VC98/BIN/CL.EXE",
+   "size": 65536,
+   "sha256": "d9220fdfaf355c81f26e7b03c5dc628ec72ff81c99dc38ed98b1ad4bdbbb309c"
+  },
+  {
+   "path": "VC98/BIN/C1.DLL",
+   "size": 667697,
+   "sha256": "ee14a2603a1339f95db2e396751f7e51b50e421731229fb2416a01f974689d80"
+  },
+  {
+   "path": "VC98/BIN/C1XX.DLL",
+   "size": 1183795,
+   "sha256": "4095e9e8de5ac4b13dbfe310abb8de711475b1a92c5f94375919947937f3237e"
+  },
+  {
+   "path": "VC98/BIN/C2.DLL",
+   "size": 737329,
+   "sha256": "45187b0b6288240f73272a7c61e6329c50048a76e57db3bb87b6f0229e09e27d"
+  },
+  {
+   "path": "VC98/BIN/LINK.EXE",
+   "size": 462901,
+   "sha256": "08d3a4c9701c8f6c871b2c48bd74d07422aa1f86e5d9a4ddb2c9bd6a88b857e7"
+  },
+  {
+   "path": "VC98/BIN/LIB.EXE",
+   "size": 16436,
+   "sha256": "35aa049482a40f3ce04028200151cd6f1d417dc50de6bc7951e310654f167df9"
+  },
+  {
+   "path": "VC98/BIN/CVTRES.EXE",
+   "size": 15632,
+   "sha256": "5e8377423582f57a94432209405fc3a96615e1799cbfab62787bed6ff40f8fe5"
+  },
+  {
+   "path": "COMMON/MSDEV98/BIN/MSPDB60.DLL",
+   "size": 180276,
+   "sha256": "7c90b80d42914562332e28c253415e72a80c6651003d08a9ffdc4ba6e27fc37c"
+  },
+  {
+   "path": "COMMON/MSDEV98/BIN/RC.EXE",
+   "size": 7440,
+   "sha256": "582d0e68739b1128199d0ffc12eb62f48a17a3216a791fd6be948ff9e2eb2ffa"
+  },
+  {
+   "path": "COMMON/MSDEV98/BIN/RCDLL.DLL",
+   "size": 107792,
+   "sha256": "5932342fc326b056988cebc710b414592b81c9ba18b9ae247b838a6021f2e434"
+  },
+  {
+   "path": "VC98/LIB/LIBCMT.LIB",
+   "size": 874382,
+   "sha256": "1ef9c27b4f76031e40fcbdf7d518adc4969f90d6a00dd1ea88697907268c1b2b"
+  },
+  {
+   "path": "VC98/LIB/LIBCPMT.LIB",
+   "size": 735302,
+   "sha256": "919e3d9c8610a29f7a4a513df25ea2be6500cea742ddd613f5652f24fa4df98c"
+  },
+  {
+   "path": "VC98/LIB/COMSUPP.LIB",
+   "size": 188858,
+   "sha256": "8fa400883dcada21b59d9768d7b2d66426a2e646c95097f540ffe6724511ee95"
+  },
+  {
+   "path": "VC98/LIB/OLDNAMES.LIB",
+   "size": 65372,
+   "sha256": "348a220e94f90bd9f530514ae59ff9b044b76e2056f52b45df406c12d2156afb"
+  },
+  {
+   "path": "VC98/LIB/KERNEL32.LIB",
+   "size": 175226,
+   "sha256": "cd4a546f71481319aeee455aa0fb51698a094f9d3e6d8339acf445489a263c68"
+  },
+  {
+   "path": "VC98/LIB/USER32.LIB",
+   "size": 135444,
+   "sha256": "0a3c34c4daec09c1b9fd163d5d0b2ee9a6cbe0b3e863ae81a1fae3b9f936fd19"
+  },
+  {
+   "path": "VC98/LIB/GDI32.LIB",
+   "size": 81080,
+   "sha256": "dc99cf3da3e3e6b2efeee7724a6cb400a615f8e2dde9ebf6df6b3bf3eb3d7c1b"
+  },
+  {
+   "path": "VC98/LIB/ADVAPI32.LIB",
+   "size": 117982,
+   "sha256": "88e77c6590be2a9139c0015c1f07965d7c261cc552de4209d6e8e8d86c4c11c4"
+  },
+  {
+   "path": "VC98/LIB/SHELL32.LIB",
+   "size": 97768,
+   "sha256": "53150052405bbce4f264226a7bd86d3496bafe8c4bc2252835415826d996bd53"
+  },
+  {
+   "path": "VC98/LIB/OLE32.LIB",
+   "size": 68152,
+   "sha256": "f31f06ecaf4d8c5e9990cd65f752e9cc7466bf3694555c3914219cbfaf2026a9"
+  },
+  {
+   "path": "VC98/LIB/OLEAUT32.LIB",
+   "size": 292862,
+   "sha256": "1941aff8f6281c696ed637269b0dd9fa253fb1eb46d525e32619c3023ff52f26"
+  },
+  {
+   "path": "VC98/LIB/WINMM.LIB",
+   "size": 43982,
+   "sha256": "bb098679a802afdbc6fdaac03dfe1ea81453a36f6d4768b1c1cd092b1dbe9342"
+  },
+  {
+   "path": "VC98/LIB/WSOCK32.LIB",
+   "size": 16820,
+   "sha256": "3ac0ae32d0c9ea77813db7f4d2ea8eba23ae420b40a24845cbe36f6702fca4ba"
+  },
+  {
+   "path": "VC98/LIB/DDRAW.LIB",
+   "size": 5438,
+   "sha256": "329c7de4664532620fba0e1734e48069a9e8483032efb860db1329d78d91d457"
+  },
+  {
+   "path": "VC98/LIB/DSOUND.LIB",
+   "size": 3040,
+   "sha256": "37679dff670270005be960defafa10fab2ba4eda6706ffed7cbb5818007a6105"
+  },
+  {
+   "path": "VC98/LIB/VERSION.LIB",
+   "size": 4716,
+   "sha256": "2a9530e6034db7e803a607da7d83d8d9325a369b9abd27846cb5d3af01786e95"
+  },
+  {
+   "path": "VC98/LIB/COMCTL32.LIB",
+   "size": 72746,
+   "sha256": "dc4ced17b4735f570361f44b1739ee91f90f69a3705143f10154a3590891213e"
+  },
+  {
+   "path": "VC98/LIB/IMM32.LIB",
+   "size": 19684,
+   "sha256": "eb5e8621914af650a8717b2d1789084cdc8d795b8c9a1a811969476c5436f161"
+  },
+  {
+   "path": "VC98/LIB/UUID.LIB",
+   "size": 1103672,
+   "sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656"
+  },
+  {
+   "path": "VC98/LIB/DXGUID.LIB",
+   "size": 56332,
+   "sha256": "1f41db9101614d4ac19a681d399c074e6166b566315ac62c4d913556582aef85"
+  }
+ ],
+ "vc6_advisory_digests": [
+  {
+   "path": "VC98/INCLUDE",
+   "digest": "0219d9f7901ca91c990e939de7e322d7add6f863b407eb7742ae97d40921784d"
+  },
+  {
+   "path": "VC98/ATL/INCLUDE",
+   "digest": "b5cd42d6f8793539066c8b35a24dc90a3b545c970b5165b286cb5212245c2d96"
+  }
+ ],
+ "uasm": {
+  "version": "2.57r",
+  "file": "uasm64.exe",
+  "sha256": "eea725407610dd690fd91e64227c5eb1ca66f34d32d86b6cb3c8f5ff22b3f55b",
+  "origin": "https://github.com/Terraspace/UASM/releases/download/v2.57r/uasm257_x64.zip",
+  "zip_sha256": "a083bf0f7bd45dead8a90f1fe1a25a83d6942d50c6d3def6e442188f15fce991"
+ },
+ "capstone": {
+  "version": "5.0.6",
+  "optional": true,
+  "use": "verification only (three imgcheck rules decode instructions)",
+  "origin": "PyPI capstone 5.0.6 wheel (win_amd64), the folder holding the capstone package",
+  "package_digest": "9fea500922f76b116833866f887a440d7045a92cba9a38ccb5621582866e460b",
+  "files": 58
+ },
+ "python": "3.9 or later, standard library only (capstone optional for --verify)"
+}

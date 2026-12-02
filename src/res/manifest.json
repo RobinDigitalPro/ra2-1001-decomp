@@ -1,0 +1,880 @@
+{
+ "schema": "ra2_1001_res_manifest_v1",
+ "note": "Neutral manifest of the retail GAME.EXE 1.001 resource leaves: type, id, language, byte size and the sha256 of the functional skeleton (res_lib.structure).  Contains no retail text, pixel or resource bytes.",
+ "leaves": 109,
+ "total_bytes": 80390,
+ "rows": [
+  {
+   "type": 1,
+   "type_name": "CURSOR",
+   "id": 6,
+   "lang": 1033,
+   "size": 308,
+   "structure_sha256": "2b39821b3f23a1e35ff9820431889817b71e41b387dfe17ee8fcda2025d9655c"
+  },
+  {
+   "type": 12,
+   "type_name": "GROUP_CURSOR",
+   "id": 104,
+   "lang": 1033,
+   "size": 20,
+   "structure_sha256": "3e24566ed3e849c0bfb53e1f3e27b2ae75edaa3e0a74e510fc4b7f18a0ecd0ed"
+  },
+  {
+   "type": 14,
+   "type_name": "GROUP_ICON",
+   "id": 160,
+   "lang": 1033,
+   "size": 20,
+   "structure_sha256": "af3ab648133cf1dec64055f56b1013adcb9507cf87c36fb44178469986a6db19"
+  },
+  {
+   "type": 14,
+   "type_name": "GROUP_ICON",
+   "id": 161,
+   "lang": 1033,
+   "size": 20,
+   "structure_sha256": "6faef253e7fcc5617ae34a5e82dc13b86d599cd48fd3b07a3fafb0af1c1f0406"
+  },
+  {
+   "type": 14,
+   "type_name": "GROUP_ICON",
+   "id": 162,
+   "lang": 1033,
+   "size": 20,
+   "structure_sha256": "4768edd4e220dc05bfff6c286254124a540030084ecf6be057e3c4201fab1a19"
+  },
+  {
+   "type": 14,
+   "type_name": "GROUP_ICON",
+   "id": 93,
+   "lang": 1033,
+   "size": 34,
+   "structure_sha256": "ce25746766579edc8e740a9f60f2c9f99d6b78d2429d815d0b2f929e844434f2"
+  },
+  {
+   "type": 16,
+   "type_name": "VERSION",
+   "id": 1,
+   "lang": 1033,
+   "size": 1016,
+   "structure_sha256": "108ec88bd8f0ffe72af4056dc0c83c0528f58d6d2ce0d232d73d3ccff6f29c6d"
+  },
+  {
+   "type": 3,
+   "type_name": "ICON",
+   "id": 1,
+   "lang": 1033,
+   "size": 1384,
+   "structure_sha256": "62bac408527085ba2ea17b1be0a93dd6040e4c26ba1d4bbd93f1c681cb139f3e"
+  },
+  {
+   "type": 3,
+   "type_name": "ICON",
+   "id": 2,
+   "lang": 1033,
+   "size": 2216,
+   "structure_sha256": "8b149f90144334077eddf2af198e61e267048919d09bb3310108eaca9decd458"
+  },
+  {
+   "type": 3,
+   "type_name": "ICON",
+   "id": 3,
+   "lang": 1033,
+   "size": 296,
+   "structure_sha256": "38148e8dfc4159c8456f8559d666b82cd6deebf2aab6ffe4f190b41146e4919a"
+  },
+  {
+   "type": 3,
+   "type_name": "ICON",
+   "id": 4,
+   "lang": 1033,
+   "size": 296,
+   "structure_sha256": "38148e8dfc4159c8456f8559d666b82cd6deebf2aab6ffe4f190b41146e4919a"
+  },
+  {
+   "type": 3,
+   "type_name": "ICON",
+   "id": 5,
+   "lang": 1033,
+   "size": 296,
+   "structure_sha256": "38148e8dfc4159c8456f8559d666b82cd6deebf2aab6ffe4f190b41146e4919a"
+  },
+  {
+   "type": 4,
+   "type_name": "MENU",
+   "id": 160,
+   "lang": 1033,
+   "size": 150,
+   "structure_sha256": "c3f1780e44fff3d01bc361b3b2f22cf6e870989029498d9e7195c32e6b1ac2dc"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 107,
+   "lang": 1033,
+   "size": 636,
+   "structure_sha256": "87fdfae85e23fa74eb2ee2477ee84f72c8b520dc407c751022954a9209d80650"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 115,
+   "lang": 1033,
+   "size": 2420,
+   "structure_sha256": "cfdfcc2806544fd56f34d8cbf2aa30cecf569faeaa084e70669b198691b1b1ea"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 148,
+   "lang": 1033,
+   "size": 632,
+   "structure_sha256": "8c9828984f920de55f34fd8a1ef0338443e22d402b66757b584600f3020cdbda"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 163,
+   "lang": 1033,
+   "size": 1134,
+   "structure_sha256": "420b82ab2a684677980b0f78379f6cebe5ed88d135a11ec62505e6de16f7a182"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 181,
+   "lang": 1033,
+   "size": 494,
+   "structure_sha256": "b4c93bd8721dcd0ce7d95e39bd69eddf7d84ce7c034bb743ff472e71adf8c5a0"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 182,
+   "lang": 1033,
+   "size": 312,
+   "structure_sha256": "65358903e5357bdc79c7f2743fff605577b597c17c869ba51c8f274d856de231"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 183,
+   "lang": 1033,
+   "size": 340,
+   "structure_sha256": "8a69396e22be810044947313591e5e33ff0228bdd744524e419704d5c3712f22"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 184,
+   "lang": 1033,
+   "size": 800,
+   "structure_sha256": "dbbf93b9cd77d698497458e91cca094d94a6fb1a209ce3ecf6b5fe2fa440987c"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 186,
+   "lang": 1033,
+   "size": 208,
+   "structure_sha256": "01f05f854384e7abab82699271e38b024290b4cdff083491851c99c4d454c350"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 187,
+   "lang": 1033,
+   "size": 680,
+   "structure_sha256": "840e971df606dbf788cbaff68ff704402bce23047023100477b951174bd8f8eb"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 188,
+   "lang": 1033,
+   "size": 2614,
+   "structure_sha256": "4b0955eea8320477169ddfb643ed8af98f95a3e4abe0125f8730d6409aa4f9a2"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 189,
+   "lang": 1033,
+   "size": 2546,
+   "structure_sha256": "620efa244680608e8721acb70c1a1bd980e4ffcfff7fb0a0a523a5a3a8687d9a"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 190,
+   "lang": 1033,
+   "size": 1242,
+   "structure_sha256": "f81af3bcc57f1a01815ff15b60923ea175d1fe414afcac522a8abb8d1ca08afe"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 191,
+   "lang": 1033,
+   "size": 646,
+   "structure_sha256": "354345efda7267737167546d55e36a5d68dbc2019e8415c7bb2209502499e755"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 192,
+   "lang": 1033,
+   "size": 1998,
+   "structure_sha256": "205200de6a82f1611a8e500e646e03586b342ee80a842a5527053e38fcab5539"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 193,
+   "lang": 1033,
+   "size": 878,
+   "structure_sha256": "8407072162dddfeb04e472219899296dad81f38aae9d0069429dfb39ddf22a61"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 194,
+   "lang": 1033,
+   "size": 2682,
+   "structure_sha256": "c371bc8227f664fdd2b2d5051210503d17d80b971b00f603900b8276df3007d8"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 195,
+   "lang": 1033,
+   "size": 476,
+   "structure_sha256": "1890db287f9619b0223070e0a4ed1331dc6f4ac030d6d02336bc3f33079310ef"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 196,
+   "lang": 1033,
+   "size": 168,
+   "structure_sha256": "9041215b2231e5886f580a1c0d0d3217af1a038d3f2805a68d3096222c5f8833"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 197,
+   "lang": 1033,
+   "size": 276,
+   "structure_sha256": "b6137812174bca47fbd72dbfc14fee84642b8298ddd401cafc6ec18c05b3dcbd"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 198,
+   "lang": 1033,
+   "size": 408,
+   "structure_sha256": "ecca8da29bb733263a2d5312e7c787bb9258955482bbc3212424694cda8d1de7"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 201,
+   "lang": 1033,
+   "size": 2670,
+   "structure_sha256": "522043687b7662f1eeb55cc6da27bc7b3f7f6f769091ea6da6f34c21cc1635e6"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 205,
+   "lang": 1033,
+   "size": 344,
+   "structure_sha256": "682cc6d31f8c4a7c06680dd407e7782e516b8a04dfacce369ed5ea32cd8244a2"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 206,
+   "lang": 1033,
+   "size": 138,
+   "structure_sha256": "ca9857ba648caa941e80f93361163bd2e861ac347db3950a1f0c642e500f8800"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 207,
+   "lang": 1033,
+   "size": 338,
+   "structure_sha256": "8843cd6c7398c67fcb1644c82a339012fd5c8d0d2eacbc1f3e91958ecde8f7d5"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 208,
+   "lang": 1033,
+   "size": 128,
+   "structure_sha256": "6c7f8a3ceacc99d07ba9bbd93ea796755582d6df12fde712055e1f1cb81a9ee9"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 209,
+   "lang": 1033,
+   "size": 274,
+   "structure_sha256": "9816a56de043c56a2cfc62eb9a79cfa1a5d31557a65865f78ed1a144ea059176"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 210,
+   "lang": 1033,
+   "size": 340,
+   "structure_sha256": "1ab3bb5556cc3d9477bbdad4201fe466d89a312d7345647fa3048b54feb84cea"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 211,
+   "lang": 1033,
+   "size": 276,
+   "structure_sha256": "fd5b9729d699f11b378f011500f61843a49a73b56a3c810cccae9a6f2364ed41"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 212,
+   "lang": 1033,
+   "size": 122,
+   "structure_sha256": "48aa4afa8d670eba3044ae9b713ec60f6b500a8051e181d0fbf1241db7b39aa0"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 213,
+   "lang": 1033,
+   "size": 1948,
+   "structure_sha256": "be8e86ec08ea7d5576c7751c2a50cfd430df6e48c9c18c6486194fcb0d644b84"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 214,
+   "lang": 1033,
+   "size": 696,
+   "structure_sha256": "c4805b37aa6bd3aba5ab797d87a7a062808963d1531f397d3b37b940365e4d84"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 215,
+   "lang": 1033,
+   "size": 608,
+   "structure_sha256": "ea0690f1401c2a68a01ea1e388a2205f85b7a04ff68d611c1d674e1d4b86396f"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 216,
+   "lang": 1033,
+   "size": 488,
+   "structure_sha256": "80a4b15309ffda35f20b3fa65d78f7b8aef0b0512e4387e5c78239ef8ed729cc"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 217,
+   "lang": 1033,
+   "size": 212,
+   "structure_sha256": "48debbedacdb143a64fcade1484cb01d18cb118fffca213550b2f0d27158fecb"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 222,
+   "lang": 1033,
+   "size": 494,
+   "structure_sha256": "2b33e3c4830f5e652233fcfffc24b8794f24c0f9528227cb2e81b37fab76b397"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 225,
+   "lang": 1033,
+   "size": 234,
+   "structure_sha256": "0740fd1f89eac33051feefc18be99faddc356b91d513938edea318f2a9fec23e"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 226,
+   "lang": 1033,
+   "size": 650,
+   "structure_sha256": "2f9ba5b1caf2351174bfc0d53d8b65ac4d5cbf3b6b5c988ac5d7032c19c21f09"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 230,
+   "lang": 1033,
+   "size": 728,
+   "structure_sha256": "f7ab9e862c728f80a0de535a000a84b9fa3b24744eee4fd22d7b186406a17fc8"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 231,
+   "lang": 1033,
+   "size": 804,
+   "structure_sha256": "cde3be9d30fa63ec801a9bc5f29e78f22fdfeebb8480e2de372575798e678092"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 232,
+   "lang": 1033,
+   "size": 174,
+   "structure_sha256": "9d77a0e2d9456d06ed1f600405bfd1436a60018955859ca19c186b1381c56946"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 234,
+   "lang": 1033,
+   "size": 848,
+   "structure_sha256": "51d17d48beb8aad26918b25b10703b94caedf98ccbde2aafd87d0c20064df71d"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 236,
+   "lang": 1033,
+   "size": 356,
+   "structure_sha256": "396d58877603661d1ec3be1eb74921381c243156a41fad2e6aeb219581b830bc"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 237,
+   "lang": 1033,
+   "size": 926,
+   "structure_sha256": "1b3e0b166aeadf57c0b0522f679fddc22527416aca4e81f75b8230fff79deb92"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 238,
+   "lang": 1033,
+   "size": 444,
+   "structure_sha256": "bd9f6de38d65756607eb3ecce6639f8d27c5b200d7d8d5379d457190bcbaac8c"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 239,
+   "lang": 1033,
+   "size": 506,
+   "structure_sha256": "d72d8ba35b7d3b1584a1ac3005da2847a954bdcf18434148b5f22cfdc46a2a51"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 240,
+   "lang": 1033,
+   "size": 148,
+   "structure_sha256": "30baf20a617005565b43fede8cd209ab5772a7899141b37a5418c4e6c6f28d58"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 241,
+   "lang": 1033,
+   "size": 1860,
+   "structure_sha256": "515e9e6a81a27758a455769dc14e520ff90299efbc69a8b9e1b1d121e5f99942"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 242,
+   "lang": 1033,
+   "size": 1804,
+   "structure_sha256": "201c2670a0b478b63de3f27f1e2736cb82bffafad1a020bf1a3c4d5cc4513756"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 243,
+   "lang": 1033,
+   "size": 824,
+   "structure_sha256": "37a248c2a53120b55c37ca6f667338a4ad432a699416fb3ba03d9af18306dc4d"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 244,
+   "lang": 1033,
+   "size": 820,
+   "structure_sha256": "b56000934c7881d0d06fa1cd2eab54d1cb650835e077546e584e3b7887a0d630"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 245,
+   "lang": 1033,
+   "size": 1300,
+   "structure_sha256": "2137b9c7997db54cf4e1b1193f57f72ceb3d93a18882cfe5a8c26e96732287fb"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 247,
+   "lang": 1033,
+   "size": 564,
+   "structure_sha256": "c6651e263e00ba00b4d77cdb08ba32d3ac26d5ec59bf042306fae12f33e1ef12"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 248,
+   "lang": 1033,
+   "size": 78,
+   "structure_sha256": "f95a1b3cbb302d31370f90baa44becc63d6439176a86fa71f38374e75290065b"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 251,
+   "lang": 1033,
+   "size": 208,
+   "structure_sha256": "9370387c2642e7f4b6f5facac0227a49981e2fcf9c8cb9ecebd1bab63c73747e"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 252,
+   "lang": 1033,
+   "size": 174,
+   "structure_sha256": "9184bf7517556ec2ca9747f7c3cacd61bdd9e61fb9f6e5a66b50dbcdb3f1dd00"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 253,
+   "lang": 1033,
+   "size": 238,
+   "structure_sha256": "60695b8cfd852b06fb4e81199252a26f5c8db22feb4bbabee88a3a90c3669b51"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 254,
+   "lang": 1033,
+   "size": 400,
+   "structure_sha256": "2f276aba6335acdf9b2f292ae9fcfebf3122b0e752e6d7a134247b61d6db9d53"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 255,
+   "lang": 1033,
+   "size": 768,
+   "structure_sha256": "1193d1a1d8c29ae72469181aaad4962d21b48215c0489c1c9a7170ad5c93f87e"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 256,
+   "lang": 1033,
+   "size": 500,
+   "structure_sha256": "abef764ee1b1d82ffa04148670e827be2174d7186e4c95a80e0d5d3654f0e404"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 257,
+   "lang": 1033,
+   "size": 496,
+   "structure_sha256": "c0dd0402aaaae6297a6c2e5cb8f9475018280694e35a64410bd5b6fabe229894"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 258,
+   "lang": 1033,
+   "size": 2248,
+   "structure_sha256": "54eab467b2b38d3edb80c4d35763b049bacc64bd33d087ddcdf1f884c9e77d35"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 259,
+   "lang": 1033,
+   "size": 620,
+   "structure_sha256": "00e22ca1a457354083f8f49055fba336b41a608ce9933c549dfdfb5e80cb3d43"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 261,
+   "lang": 1033,
+   "size": 1344,
+   "structure_sha256": "fd2cc036319c63533bfefbdfc25274e50cdff02bf33a99d93577ab77eb5a5a2b"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 264,
+   "lang": 1033,
+   "size": 2294,
+   "structure_sha256": "b07e1571e373df6a534ceca3fd36a0122753c8483e546803eea850685ffa03a4"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 265,
+   "lang": 1033,
+   "size": 808,
+   "structure_sha256": "64e3dfc01d3a34f465dd5f1e4d676aa73486622a463391e73f306eeb75e24e1d"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 266,
+   "lang": 1033,
+   "size": 330,
+   "structure_sha256": "0f2d69ab70762f7ccba2f5df662d79c77a274544ff4a014cf332db5a5f6b256b"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 268,
+   "lang": 1033,
+   "size": 278,
+   "structure_sha256": "eb5937a1c3dc3823a589632431386c5fe9391247c7dae65e70d7222e0e1c4a5b"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 269,
+   "lang": 1033,
+   "size": 188,
+   "structure_sha256": "5b5aa04c61c38c950e66f64fa7bc04ca88be0fa83cdf31e8012485dff1e2a1a1"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 270,
+   "lang": 1033,
+   "size": 1344,
+   "structure_sha256": "a90774defa6fb58d98c493a2531957424c2d6ff3ca9f425b6a4c9b2dfc961baf"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 271,
+   "lang": 1033,
+   "size": 764,
+   "structure_sha256": "07e0555b5d6edf2f0df7907e4b70c0913b5e52c5ea80318f7cf2e8b95c0a7459"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 274,
+   "lang": 1033,
+   "size": 368,
+   "structure_sha256": "4de5530e0cb2419aeee9f67db94fd0c752869a897abf7403d0d1293ff3cc606a"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 275,
+   "lang": 1033,
+   "size": 840,
+   "structure_sha256": "9a373070808c77ebefc6ab9b572723493c2fdb5ae72cde4590fe4946bedc6e88"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 276,
+   "lang": 1033,
+   "size": 1832,
+   "structure_sha256": "7fbc13b6495a9b546ffdc1b934f631113570998e0497f75872f59cf5d3637417"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 277,
+   "lang": 1033,
+   "size": 284,
+   "structure_sha256": "6c6c5280e00d8a1a58c4233e0e915161eb9915739072f002ec4f0b489ef0109e"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 278,
+   "lang": 1033,
+   "size": 1408,
+   "structure_sha256": "7702689626db22336c11ff884425d8c97cad674264b7e1dc9d838415a8fed70d"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 279,
+   "lang": 1033,
+   "size": 356,
+   "structure_sha256": "150bacc0f5ef5e9d982e3414c64992ac2f963b0a541cf75106415a0642f00ec8"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 283,
+   "lang": 1033,
+   "size": 294,
+   "structure_sha256": "cd22a5a5320a0da726fc4d5a2c1d9254d3158606022f968b39c6fd3ce0950ed8"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 284,
+   "lang": 1033,
+   "size": 572,
+   "structure_sha256": "00116c850922528609672045193e810ca636a3f7a0645c978ef7513bc1dfb926"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 285,
+   "lang": 1033,
+   "size": 1016,
+   "structure_sha256": "63cb0be3a73a22a90337bfbe85ae0126321be47cc1ebfa66386cae5154830f19"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 286,
+   "lang": 1033,
+   "size": 342,
+   "structure_sha256": "eca4182feea4c186d2ba80dfa00fe329d97768d584826e455c9605d031ce0e1c"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 287,
+   "lang": 1033,
+   "size": 376,
+   "structure_sha256": "f301317d186fe21bf5fc86b1ab460e64c6cb8124ad0a7840cfee0680c1d11aa0"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 288,
+   "lang": 1033,
+   "size": 186,
+   "structure_sha256": "472110fe0e258cf39ac5a93ef35220317322c1af313947192a13076b4f313438"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 289,
+   "lang": 1033,
+   "size": 232,
+   "structure_sha256": "4020c5514897a12f1500877ab5e779813ad5d3d409c3eff5a7535daa71399173"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 290,
+   "lang": 1033,
+   "size": 368,
+   "structure_sha256": "aebfde1dc55f6b103ba216c93d3deaf465405bfbeb449b7e0dc35745795dc71f"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 293,
+   "lang": 1033,
+   "size": 256,
+   "structure_sha256": "3d2555b4c6cea1f392921eb270802e31ab8a5b721dc96b8f3a8f768db167c633"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 294,
+   "lang": 1033,
+   "size": 168,
+   "structure_sha256": "cbdbc1e6f0a913d5c662be6f86d03268530ffe16ca73c36aaca9b306d6addaea"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 297,
+   "lang": 1033,
+   "size": 406,
+   "structure_sha256": "df4ca8c6aaddb305c5a0165ddb4ffbfa3f4194672c465e66383d936fc0a778b6"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 3002,
+   "lang": 1033,
+   "size": 336,
+   "structure_sha256": "5e5ca9d77be412688ddeb444d9f724b8bd7042184000574363674479dac5e50e"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 3003,
+   "lang": 1033,
+   "size": 1000,
+   "structure_sha256": "136253f78cb5ed038fe841136e2f92628a3b773d5b7af011863a5d9bae826b8f"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 3012,
+   "lang": 1033,
+   "size": 564,
+   "structure_sha256": "c6651e263e00ba00b4d77cdb08ba32d3ac26d5ec59bf042306fae12f33e1ef12"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 3014,
+   "lang": 1033,
+   "size": 3342,
+   "structure_sha256": "3d577e913bf2422253d5fed907174810142e57a62b2ef6cc390ba8cb46a57383"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 3015,
+   "lang": 1033,
+   "size": 1632,
+   "structure_sha256": "7007abd023ac0e95347204858530ae3a9156b0c94660eaf37186ce7e8e839471"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 692,
+   "lang": 1033,
+   "size": 364,
+   "structure_sha256": "c589a3009a35d3e0977b7357558ed81eb00f42771ba9db703a84b55c3af43ba0"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 693,
+   "lang": 1033,
+   "size": 348,
+   "structure_sha256": "cd8839f2854729678d524665cd0dd011e4924ddd1ac530196a0baab409acb325"
+  },
+  {
+   "type": 5,
+   "type_name": "DIALOG",
+   "id": 700,
+   "lang": 1033,
+   "size": 688,
+   "structure_sha256": "f7bdb55be5c46f45bb7f5f18308420a2d5bee4aa6b8ccbf049c31a327f4c258b"
+  }
+ ]
+}

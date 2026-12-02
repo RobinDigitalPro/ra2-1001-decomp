@@ -1,0 +1,133 @@
+{
+ "schema": "level2_vendored_v1",
+ "copied": "2026-12-02",
+ "note": "Verbatim copies of the private link pipeline (RA2_WORK = our work folder). build_game.py imports them unchanged and sets their path constants; their GAME.EXE reads are replaced by metadata/link tables. Refresh all files together from the same origin state; the publish step may neutralise wording in comments, so sha256 here is the origin copy.",
+ "files": [
+  {
+   "file": "coffmatch.py",
+   "origin": "<RA2_WORK>/analysis/level2/coffmatch.py",
+   "sha256": "c680f09160a0837bda7833b34bca5c7d3e23a022dc3ebc5e78cfe542c0444930",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/analyze_layout.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/analyze_layout.py",
+   "sha256": "e8d09b9b4b0cdd9e318c0ad31b8fe10a21e9cfe3a6a35bfae6597df33d0a8255",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/asm_procs.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/asm_procs.py",
+   "sha256": "9a07a125d59b7745a6d65632ffbe5ccd9924d98da6615c1c38ddcfefeee084a3",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/coffgen.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/coffgen.py",
+   "sha256": "7d98ac70f052da6bcfd2f009a1bd7f85a965350a2ce7dd1e3849b49d2d076704",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/compile.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/compile.py",
+   "sha256": "d799db2ade870f28367195b5c68ddd39fdad2a6994646724b7f2bd0cf5055a64",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/LICENSE",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/LICENSE",
+   "sha256": "aecb93eea09f7de59669d7df0e087162067b74b49addb818510b186bd16f4504",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/link.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/link.py",
+   "sha256": "25a7b3748e3874ee832fd87c5b775328a002e4770b7e5e8d65d860584d98071d",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/mapcheck.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/mapcheck.py",
+   "sha256": "97e592e30f6588b9a4a0d7b37c565f0cbe33ffeda82aff7f85dba2d27c24b9f0",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/prepare_inputs.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/prepare_inputs.py",
+   "sha256": "8dd6da54672645ea815e3a24a3e3a90877ab49fe69a118b88df0f3c179b8ea91",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/PROVENANCE.txt",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/PROVENANCE.txt",
+   "sha256": "3abf6e009b0f5f8d0b912b8f2a8322f3c7981c31f140c25a0b8597265b859161",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/providers.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/providers.py",
+   "sha256": "6d6b3ddbb616920eda2be8dce3036a11686e6257b0ef687bc308b12342bdbb16",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/README.md",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/README.md",
+   "sha256": "5d13ebf0f17df4377466b8d7e10100666e25e752d1705f667ac3f0be20f5599a",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/repeated_claims.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/repeated_claims.py",
+   "sha256": "de25f3c6c12ae60dae84fda223ab2cd9d89cda167919e5922a8c2b9c7426ccb2",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/run.ps1",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/run.ps1",
+   "sha256": "35b5842be36841a29ecde0ed676765213e9ac21e61d3e8b8cb994efdd3767178",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/SHA256SUMS",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/SHA256SUMS",
+   "sha256": "2d8e38a9c469ff556612c44e23d4d1fbcf156e1716ed3da9b259176220d6a1bb",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/exelink_v2/verify_map.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/exelink_v2/verify_map.py",
+   "sha256": "f96778d094628a62636b173a6126066d3f786b7ad179abd2539d9281516ba7bc",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/finallink.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/finallink.py",
+   "sha256": "426ad87ae40bef2ab9da13233cbb1850108f69c51064b06649b97204713b5770",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/rtti_check.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/rtti_check.py",
+   "sha256": "61831b5d019f8ddabaa3acfe30073eac5eba71823de4aa4437afea26813b6ec0",
+   "identical_to_origin": true
+  },
+  {
+   "file": "finallink/twinfold.py",
+   "origin": "<RA2_WORK>/tools/level2_link/finallink/twinfold.py",
+   "sha256": "7b129c97fb1f408fd27e3f053e71ab723686de734a44cad41e8703a0b7138926",
+   "identical_to_origin": true
+  },
+  {
+   "file": "imgcheck.py",
+   "origin": "<RA2_WORK>/tools/level2_link/imgcheck.py",
+   "sha256": "648c8cbb6a9bc950c6376120b7cd81d709202652fa1b7cfceefc93aa65a67e55",
+   "identical_to_origin": true
+  },
+  {
+   "file": "level2_build_exe.py",
+   "origin": "<RA2_WORK>/tools/level2_build_exe.py",
+   "sha256": "9fb783bba78938b188c3db75530d1e383d287baf1df2120536c3601ad30cd5b4",
+   "identical_to_origin": true
+  }
+ ]
+}

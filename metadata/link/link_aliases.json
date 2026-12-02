@@ -1,0 +1,210 @@
+{
+ "?BlitFormat@@3UBlitPixelFormat@@A": {
+  "target": "?RedRight@DSurface@@2HA",
+  "retail": "0x83b2e8",
+  "kind": "data_pair",
+  "target_tu": "src/m85/src/dsurface.cpp",
+  "reason": "names3: BLIT.H via blit_gen3.py now uses the m85 names for ZBuffer/ABuffer/AlphaLightingRemapInit; declaring class DSurface with the six static shifts in BLIT.H is count-type in Beacon.CPP (_$E/_$S renumbered by 6, claims 0x2d960 / 0x2d990), LdPrgMgr.cpp no longer reads it (ldprg1: its readers were the removed Draw_It / Draw_Text / Pixel_To_RGB copies). Resolve with the Beacon _$E count anchors (end phase).",
+  "tried": true
+ },
+ "?Get_String@CCINIClass@@QAEHPBD00PADH@Z": {
+  "target": "?Get_String@INIClass@@QBEHPBD00PADH@Z",
+  "retail": "0x50ddf0",
+  "kind": "code_pair",
+  "target_tu": "src/m85/src/ini.cpp",
+  "reason": "coopcamp.cpp: moving the INI members from the CCINIClass stub to INIClass const is count-type in this TU (coopcamp ctor 0x902f0, GUIDE W18).",
+  "tried": true
+ },
+ "?Get_Int@CCINIClass@@QAEHPBD0H@Z": {
+  "target": "?Get_Int@INIClass@@QBEHPBD0H@Z",
+  "retail": "0x50cc40",
+  "kind": "code_pair",
+  "target_tu": "src/m85/src/ini.cpp",
+  "reason": "see CCINIClass::Get_String (coopcamp).",
+  "tried": true
+ },
+ "?Find_Section@CCINIClass@@QAEPAUINISection@INIClass@@PBD@Z": {
+  "target": "?Find_Section@INIClass@@QBEPAUINISection@1@PBD@Z",
+  "retail": "0x50be00",
+  "kind": "code_pair",
+  "target_tu": "src/m85/src/ini.cpp",
+  "reason": "see CCINIClass::Get_String (coopcamp).",
+  "tried": true
+ },
+ "?Get_Entry@CCINIClass@@QAEPBDPBDH@Z": {
+  "target": "?Get_Entry@INIClass@@QBEPBDPBDH@Z",
+  "retail": "0x50c250",
+  "kind": "code_pair",
+  "target_tu": "src/m85/src/ini.cpp",
+  "reason": "see CCINIClass::Get_String (coopcamp).",
+  "tried": true
+ },
+ "?Entry_Count@CCINIClass@@QAEHPBD@Z": {
+  "target": "?Entry_Count@INIClass@@QBEHPBD@Z",
+  "retail": "0x50bf50",
+  "kind": "code_pair",
+  "target_tu": "src/m85/src/ini.cpp",
+  "reason": "see CCINIClass::Get_String (coopcamp).",
+  "tried": true
+ },
+ "?Converts@@3V?$DynamicVectorClass@PAVConvertClass@@@@A": {
+  "target": "?TileDrawers@@3V?$DynamicVectorClass@PAVLightConvertClass@@@@A",
+  "retail": "0x81a6d8",
+  "kind": "data_pair",
+  "target_tu": "src/m85/src/_convert.cpp",
+  "reason": "not attempted in names1 or names2 (time boxes); see result/RESULT_SUMMARY.md \"Left\" for the fix it needs",
+  "tried": false
+ },
+ "?RequiredCD@@3HA": {
+  "target": "?RequiredCD@CD@@0W4DiskID@@A",
+  "retail": "0x7bd078",
+  "kind": "data_pair",
+  "target_tu": "src/m85/src/cd.cpp",
+  "reason": "the definition is the PRIVATE static CD::RequiredCD (decoration 0): a ra2 user would need friendship or a public declaration (another decoration).",
+  "tried": true
+ },
+ "?Hash_Window@@YIIAAPAUHWND__@@@Z": {
+  "target": "?Hash_Key@@YIIAAI@Z",
+  "retail": "0x5d6fc0",
+  "kind": "code_pair",
+  "target_tu": "src/m85/src/ownrdraw.cpp",
+  "reason": "ownrdraw.cpp: Dictionary<HWND, WNDPROC> takes the hash function by type; the claimed Hash_Key(unsigned &) needs Dictionary<unsigned, ...> (template instance names of claims).",
+  "tried": true
+ },
+ "?g_BirthYearText@@3VWstring@@A": {
+  "target": "?g_GameString_B0ECA4@@3VWstring@@A",
+  "retail": "0xb0eca4",
+  "kind": "data_pair",
+  "target_tu": "src/m85/src/wonline.cpp",
+  "reason": "count-type (wonline): renaming the eight definitions g_GameString_B0xxxx to the descriptive names reorders _$E/_$S (51 symbols, claims 0x340e40, 0x351e90); renaming the users costs claims (link7). End-phase count anchor candidate.",
+  "tried": true
+ },
+ "?g_BirthDayText@@3VWstring@@A": {
+  "target": "?g_GameString_B0E7BC@@3VWstring@@A",
+  "retail": "0xb0e7bc",
+  "kind": "data_pair",
+  "target_tu": "src/m85/src/wonline.cpp",
+  "reason": "count-type (wonline): renaming the eight definitions g_GameString_B0xxxx to the descriptive names reorders _$E/_$S (51 symbols, claims 0x340e40, 0x351e90); renaming the users costs claims (link7). End-phase count anchor candidate.",
+  "tried": true
+ },
+ "?g_BirthMonthText@@3VWstring@@A": {
+  "target": "?g_GameString_B0E408@@3VWstring@@A",
+  "retail": "0xb0e408",
+  "kind": "data_pair",
+  "target_tu": "src/m85/src/wonline.cpp",
+  "reason": "count-type (wonline): renaming the eight definitions g_GameString_B0xxxx to the descriptive names reorders _$E/_$S (51 symbols, claims 0x340e40, 0x351e90); renaming the users costs claims (link7). End-phase count anchor candidate.",
+  "tried": true
+ },
+ "?g_BirthName@@3VWstring@@A": {
+  "target": "?g_GameString_B0F1BC@@3VWstring@@A",
+  "retail": "0xb0f1bc",
+  "kind": "data_pair",
+  "target_tu": "src/m85/src/wonline.cpp",
+  "reason": "count-type (wonline): renaming the eight definitions g_GameString_B0xxxx to the descriptive names reorders _$E/_$S (51 symbols, claims 0x340e40, 0x351e90); renaming the users costs claims (link7). End-phase count anchor candidate.",
+  "tried": true
+ },
+ "?g_NewNickEmail@@3VWstring@@A": {
+  "target": "?g_GameString_B0E94C@@3VWstring@@A",
+  "retail": "0xb0e94c",
+  "kind": "data_pair",
+  "target_tu": "src/m85/src/wonline.cpp",
+  "reason": "count-type (wonline): see g_BirthName (same eight Wstring definitions).",
+  "tried": true
+ },
+ "?g_NewNickPasswordVerify@@3VWstring@@A": {
+  "target": "?g_GameString_B0FBF8@@3VWstring@@A",
+  "retail": "0xb0fbf8",
+  "kind": "data_pair",
+  "target_tu": "src/m85/src/wonline.cpp",
+  "reason": "count-type (wonline): see g_BirthName (same eight Wstring definitions).",
+  "tried": true
+ },
+ "?g_NewNickPassword@@3VWstring@@A": {
+  "target": "?g_GameString_B0FBF0@@3VWstring@@A",
+  "retail": "0xb0fbf0",
+  "kind": "data_pair",
+  "target_tu": "src/m85/src/wonline.cpp",
+  "reason": "count-type (wonline): see g_BirthName (same eight Wstring definitions).",
+  "tried": true
+ },
+ "?g_NewNickName@@3VWstring@@A": {
+  "target": "?g_GameString_B0FB18@@3VWstring@@A",
+  "retail": "0xb0fb18",
+  "kind": "data_pair",
+  "target_tu": "src/m85/src/wonline.cpp",
+  "reason": "count-type (wonline): see g_BirthName (same eight Wstring definitions).",
+  "tried": true
+ },
+ "?EmptyString@@3PADA": {
+  "target": "?NullString@@3PADA",
+  "retail": "0x8248a4",
+  "kind": "same_address_definition",
+  "target_tu": "src/ra2/LinkGlobals.cpp",
+  "reason": "count-type (wonline): rewriting the extern line and the users to NullString changes OnGameStart 0x34e810 (names1 and link7).",
+  "tried": true
+ },
+ "?TextFont@@3PAVBitFont@@A": {
+  "target": "?Instance@BitFont@@2PAV1@A",
+  "retail": "0x836d30",
+  "kind": "same_address_definition",
+  "target_tu": "src/ra2/LinkGlobals.cpp",
+  "reason": "Beacon.CPP only: adding static BitFont::Instance to the stub renumbers _$E/_$S (count-type, claims 0x2d960, 0x2d990); LdPrgMgr, netshare, WDTSel done.",
+  "tried": true
+ },
+ "?g_PlayerPings@@3PAHA": {
+  "target": "?PlayerPings@@3PAHA",
+  "retail": "0xb0fc0c",
+  "kind": "same_address_definition",
+  "target_tu": "src/ra2/LinkGlobals.cpp",
+  "reason": "count-type (wonline): rewriting the extern line and the users to PlayerPings changes OnGameStart 0x34e810 (names1 and link7).",
+  "tried": true
+ },
+ "?Unknown_Virtual_3DC@TechnoClass@@UAEXII@Z": {
+  "target": "?Draw_Health_Bar_Old@TechnoClass@@QBEXABVPoint2D@@ABV?$TRect@H@@@Z",
+  "retail": "0x2b9190",
+  "kind": "vtable_slot",
+  "target_tu": "src/m85/src/techno.cpp",
+  "reason": "link8: vtable slot binding (W33). The compiled vtable(s) ??_7AircraftClass@@6BIPersistStream@@@ slot 247 (retail 0x78612c); ??_7BuildingClass@@6BIPersistStream@@@ slot 247 (retail 0x787bbc); ??_7FootClass@@6BIPersistStream@@@ slot 247 (retail 0x78c2a0); ??_7InfantryClass@@6BIPersistStream@@@ slot 247 (retail 0x78e540); ??_7TechnoClass@@6BIPersistStream@@@ slot 247 (retail 0x797a28); ??_7UnitClass@@6BIPersistStream@@@ slot 247 (retail 0x798c88) hold this placeholder virtual at the slot whose retail entry is 0x2b9190, claimed as ?Draw_Health_Bar_Old@TechnoClass@@QBEXABVPoint2D@@ABV?$TRect@H@@@Z. Whole-vtable check (scripts/vtcheck.py): every other slot of these vtables resolves to the retail entry (0 disagree). Readable follow-up: rename the declaration (and its overrides) to the claimed name/signature (PROPOSALS).",
+  "tried": false
+ },
+ "?Fixup_Coord@ObjectTypeClass@@UBE?AVCoord@@ABV2@@Z": {
+  "target": "?Coord_Fixup@ObjectTypeClass@@UBE?BVCoord@@ABV2@@Z",
+  "retail": "0x1c2e0",
+  "kind": "vtable_slot",
+  "target_tu": "src/m85/src/airctype.cpp",
+  "reason": "link8: vtable slot binding (W33). The compiled vtable(s) ??_7SmudgeTypeClass@@6BIPersistStream@@@ slot 27 (retail 0x796648) hold this placeholder virtual at the slot whose retail entry is 0x1c2e0, claimed as ?Coord_Fixup@ObjectTypeClass@@UBE?BVCoord@@ABV2@@Z. Whole-vtable check (scripts/vtcheck.py): every other slot of these vtables resolves to the retail entry (0 disagree). Readable follow-up: rename the declaration (and its overrides) to the claimed name/signature (PROPOSALS).",
+  "tried": false
+ },
+ "?Get_Image@ObjectTypeClass@@UBEPBUShapeFileStruct@@XZ": {
+  "target": "?Get_Image_Data@ObjectTypeClass@@UBEPBXXZ",
+  "retail": "0x1c300",
+  "kind": "vtable_slot",
+  "target_tu": "src/m85/src/airctype.cpp",
+  "reason": "link8: vtable slot binding (W33). The compiled vtable(s) ??_7SmudgeTypeClass@@6BIPersistStream@@@ slot 39 (retail 0x796648); ??_7TerrainTypeClass@@6BIPersistStream@@@ slot 39 (retail 0x798488) hold this placeholder virtual at the slot whose retail entry is 0x1c300, claimed as ?Get_Image_Data@ObjectTypeClass@@UBEPBXXZ. Whole-vtable check (scripts/vtcheck.py): every other slot of these vtables resolves to the retail entry (0 disagree). Readable follow-up: rename the declaration (and its overrides) to the claimed name/signature (PROPOSALS).",
+  "tried": false
+ },
+ "?Unknown_Virtual_4D0@FootClass@@UAEXXZ": {
+  "target": "?Reacquire_Target@TechnoClass@@UAEXXZ",
+  "retail": "0xc9f40",
+  "kind": "vtable_slot",
+  "target_tu": "src/m85/src/foot.cpp",
+  "reason": "link8: vtable slot binding (W33). The compiled vtable(s) ??_7AircraftClass@@6BIPersistStream@@@ slot 308 (retail 0x78612c); ??_7FootClass@@6BIPersistStream@@@ slot 308 (retail 0x78c2a0); ??_7UnitClass@@6BIPersistStream@@@ slot 308 (retail 0x798c88) hold this placeholder virtual at the slot whose retail entry is 0xc9f40, claimed as ?Reacquire_Target@TechnoClass@@UAEXXZ. Whole-vtable check (scripts/vtcheck.py): every other slot of these vtables resolves to the retail entry (0 disagree). Readable follow-up: rename the declaration (and its overrides) to the claimed name/signature (PROPOSALS).",
+  "tried": false
+ },
+ "?GotHijacked@TechnoClass@@UAEXXZ": {
+  "target": "?Scatter_Incoming_Infantry@TechnoClass@@QBEXXZ",
+  "retail": "0x2cd680",
+  "kind": "vtable_slot",
+  "target_tu": "src/m85/src/techno.cpp",
+  "reason": "vslots1: vtable slot binding (W33) of the base virtual; consistent since BuildingClass/UnitClass override the slot in source. The retail TechnoClass, FootClass, AircraftClass, InfantryClass, UnitClass vtables hold 0x2cd680 at slot 173, claimed as ?Scatter_Incoming_Infantry@TechnoClass@@QBEXXZ; the overriding class's vtable holds its own claimed body ?GotHijacked@BuildingClass@@UAEXXZ (0x52530). Renaming the base virtual to the claim name (and dropping the non-virtual declaration it duplicates) is count-type: Print_CRCs 0x221b90, AI_Build_Defense 0xf0690, Reposition_Sidebar 0x2770d0, SelectClass::Action 0x2761a0 changed (vslots1 gate t1a), so the base keeps its name and this alias stays until the end-phase COUNT ANCHOR step (vslots1 PROPOSALS).",
+  "tried": false
+ },
+ "?IsUnderEMP@TechnoClass@@UBE_NXZ": {
+  "target": "?Is_Immobilized@TechnoClass@@QBE_NXZ",
+  "retail": "0x2ce3f0",
+  "kind": "vtable_slot",
+  "target_tu": "src/m85/src/techno.cpp",
+  "reason": "vslots1: vtable slot binding (W33) of the base virtual; consistent since BuildingClass/UnitClass override the slot in source. The retail TechnoClass, FootClass, AircraftClass, InfantryClass, BuildingClass vtables hold 0x2ce3f0 at slot 201, claimed as ?Is_Immobilized@TechnoClass@@QBE_NXZ; the overriding class's vtable holds its own claimed body ?IsUnderEMP@UnitClass@@UBE_NXZ (0x2fee00). Renaming the base virtual to the claim name (and dropping the non-virtual declaration it duplicates) is count-type: Print_CRCs 0x221b90, AI_Build_Defense 0xf0690, Reposition_Sidebar 0x2770d0, SelectClass::Action 0x2761a0 changed (vslots1 gate t1a), so the base keeps its name and this alias stays until the end-phase COUNT ANCHOR step (vslots1 PROPOSALS).",
+  "tried": false
+ }
+}

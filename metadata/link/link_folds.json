@@ -1,0 +1,2319 @@
+{
+ "schema": "level2_twinfold_v1",
+ "build": "D:\\CodexTemp\\RedAlert2Temp\\build\\level2_linkcheck\\build\\linkcheck",
+ "meta": "D:\\OneDrive - RDI\\Coding\\RedAlert2\\metadata",
+ "aliases": "D:\\CodexTemp\\RedAlert2Temp\\build\\level2_linkcheck\\work\\tools\\link_aliases.json",
+ "rows": {
+  "??0ABufferClass@@QAE@V?$TRect@H@@@Z": {
+   "target": "??0ABuffer@@QAE@V?$TRect@H@@@Z",
+   "claim_rva": "0x10a60",
+   "claim_object": "o00053.obj",
+   "claim_tu": "src/m85/src/abuffer.cpp",
+   "size": 224,
+   "twin_objects": [
+    "o00052.obj"
+   ],
+   "twin_tus": [
+    "src/ra2/unnamed/TU_410A40.cpp"
+   ],
+   "retail": "0x410a60",
+   "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
+   "chosen_by": "level2_symbols address = claimed RVA",
+   "kind": "twin_fold",
+   "reach": {
+    "proof": "retail_named_unclaimed",
+    "reach": "UNREACHED",
+    "size": 224,
+    "how": [],
+    "referrers_by_kind": {}
+   }
+  },
+  "??0TargetSoundRange@@QAE@AAV?$DynamicVectorClass@PAVMSSfxEntry@@@@H@Z": {
+   "target": "??0?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@QAE@AAV?$DynamicVectorClass@PAVMSSfxEntry@@@@H@Z",
+   "claim_rva": "0x324f00",
+   "claim_object": "o00447.obj",
+   "claim_tu": "src/m85/src/wdtsel.cpp",
+   "size": 32,
+   "twin_objects": [
+    "o00443.obj"
+   ],
+   "twin_tus": [
+    "src/ra2/WDTSel.cpp"
+   ],
+   "retail": null,
+   "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
+   "chosen_by": "the only identical claimed body with the same targets",
+   "kind": "twin_fold",
+   "reach": {
+    "proof": "no_retail_address",
+    "reach": "UNREACHED",
+    "size": 32,
+    "how": [],
+    "referrers_by_kind": {}
+   }
+  },
+  "??0TargetTerritoryRange@@QAE@AAV?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@H@Z": {
+   "target": "??0?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@QAE@AAV?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@H@Z",
+   "claim_rva": "0x324f30",
+   "claim_object": "o00447.obj",
+   "claim_tu": "src/m85/src/wdtsel.cpp",
+   "size": 32,
+   "twin_objects": [
+    "o00443.obj"
+   ],
+   "twin_tus": [
+    "src/ra2/WDTSel.cpp"
+   ],
+   "retail": null,
+   "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
+   "chosen_by": "the only identical claimed body with the same targets",
+   "kind": "twin_fold",
+   "reach": {
+    "proof": "no_retail_address",
+    "reach": "UNREACHED",
+    "size": 32,
+    "how": [],
+    "referrers_by_kind": {}
+   }
+  },
+  "??B?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@UBE_NXZ": {
+   "target": "?Is_Valid@?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@UBE_NXZ",
+   "claim_rva": "0x324f20",
+   "claim_object": "o00443.obj",
+   "claim_tu": "src/ra2/WDTSel.cpp",
+   "size": 16,
+   "twin_objects": [
+    "o00447.obj"
+   ],
+   "twin_tus": [
+    "src/m85/src/wdtsel.cpp"
+   ],
+   "retail": null,
+   "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
+   "chosen_by": "vtgap: retail vtable slot",
+   "kind": "twin_fold",
+   "reach": {
+    "proof": "no_retail_address",
+    "reach": "REACHED_FROM_CLAIM",
+    "size": 16,
+    "how": [
+     "vtable"
+    ],
+    "referrers_by_kind": {
+     "vtable": 1
+    }
+   }
+  },
+  "??B?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UBE_NXZ": {
+   "target": "?Is_Valid@?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UBE_NXZ",
+   "claim_rva": "0x324f50",
+   "claim_object": "o00443.obj",
+   "claim_tu": "src/ra2/WDTSel.cpp",
+   "size": 16,
+   "twin_objects": [
+    "o00447.obj",
+    "o00451.obj"
+   ],
+   "twin_tus": [
+    "src/m85/src/wdtsel.cpp",
+    "src/m85/src/wdtterr.cpp"
+   ],
+   "retail": null,
+   "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
+   "chosen_by": "vtgap: retail vtable slot",
+   "kind": "twin_fold",
+   "reach": {
+    "proof": "no_retail_address",
+    "reach": "REACHED_FROM_CLAIM",
+    "size": 16,
+    "how": [
+     "vtable"
+    ],
+    "referrers_by_kind": {
+     "vtable": 1
+    }
+   }
+  },
+  "?Missing_Char@BitFont@@QAEPAXPAG@Z": {
+   "target": "?Get_Missing_Data@BitFont@@QAEPBEPAG@Z",
+   "claim_rva": "0x31e10",
+   "claim_object": "o00076.obj",
+   "claim_tu": "src/ra2/unnamed/BitFont.cpp",
+   "size": 32,
+   "twin_objects": [
+    "o00077.obj"
+   ],
+   "twin_tus": [
+    "src/m85/src/bitfont.cpp"
+   ],
+   "retail": null,
+   "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
+   "chosen_by": "the only claimed body with these bytes",
+   "kind": "twin_fold",
+   "reach": {
+    "proof": "no_retail_address",
+    "reach": "UNREACHED",
+    "size": 32,
+    "how": [],
+    "referrers_by_kind": {}
+   }
+  },
+  "?Options_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z": {
+   "target": "?Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+   "claim_rva": "0x1baae0",
+   "claim_object": "o00286.obj",
+   "claim_tu": "src/ra2/netdlg2.cpp",
+   "size": 656,
+   "twin_objects": [
+    "o00287.obj"
+   ],
+   "twin_tus": [
+    "src/m85/src/netdlg2.cpp"
+   ],
+   "retail": null,
+   "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
+   "chosen_by": "the only claimed body with these bytes",
+   "kind": "twin_fold",
+   "reach": {
+    "proof": "no_retail_address",
+    "reach": "UNREACHED",
+    "size": 656,
+    "how": [],
+    "referrers_by_kind": {}
+   }
+  },
+  "?Play_Sound@Selection@WorldDominationTour@@QAEXABVWstring@@@Z": {
+   "target": "?Play_SFX@Selection@WorldDominationTour@@QAEXABVWstring@@@Z",
+   "claim_rva": "0x324a50",
+   "claim_object": "o00447.obj",
+   "claim_tu": "src/m85/src/wdtsel.cpp",
+   "size": 160,
+   "twin_objects": [
+    "o00443.obj"
+   ],
+   "twin_tus": [
+    "src/ra2/WDTSel.cpp"
+   ],
+   "retail": "0x724a50",
+   "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
+   "chosen_by": "level2_symbols address = claimed RVA",
+   "kind": "twin_fold",
+   "reach": {
+    "proof": "retail_named_unclaimed",
+    "reach": "UNREACHED",
+    "size": 160,
+    "how": [],
+    "referrers_by_kind": {}
+   }
+  },
+  "?Set_Slot_Country@@YIXPAUHWND__@@H@Z": {
+   "target": "?Slot_Side_Changed@@YIXPAUHWND__@@H@Z",
+   "claim_rva": "0x1c3310",
+   "claim_object": "o00288.obj",
+   "claim_tu": "src/ra2/netshare.cpp",
+   "size": 80,
+   "twin_objects": [
+    "o00289.obj"
+   ],
+   "twin_tus": [
+    "src/m85/src/netshare.cpp"
+   ],
+   "retail": null,
+   "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
+   "chosen_by": "the only claimed body with these bytes",
+   "kind": "twin_fold",
+   "reach": {
+    "proof": "no_retail_address",
+    "reach": "UNREACHED",
+    "size": 80,
+    "how": [],
+    "referrers_by_kind": {}
+   }
+  }
+ },
+ "refused": [
+  {
+   "twin": "??_G?$rc_ptr@VTerritory@WorldDominationTour@@@@UAEPAXI@Z",
+   "reason": "28 identical claimed bodies match and nothing names one",
+   "claims": [
+    "??_GCDFileClass@@UAEPAXI@Z",
+    "??_GIPXConnClass@@UAEPAXI@Z",
+    "??_GLightConvertClass@@UAEPAXI@Z",
+    "??_GMultiplayerBattle@@UAEPAXI@Z",
+    "??_GFreeForAll@@UAEPAXI@Z",
+    "??_GMultiplayerManBattle@@UAEPAXI@Z",
+    "??_GMegawealth@@UAEPAXI@Z",
+    "??_GMultiplayerSiege@@UAEPAXI@Z",
+    "??_GMultiplayerSiegeDefenderTeam@@UAEPAXI@Z",
+    "??_GMultiplayerSiegeAttackerTeam@@UAEPAXI@Z",
+    "??_GUnholyAlliance@@UAEPAXI@Z",
+    "??_G?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@UAEPAXI@Z",
+    "??_G?$rc_ptr@VHistory@WorldDominationTour@@@@UAEPAXI@Z",
+    "??_G?$rc_ptr@VCampaign@WorldDominationTour@@@@UAEPAXI@Z",
+    "??_G?$rc_ptr@VState@WorldDominationTour@@@@UAEPAXI@Z",
+    "??_G?$rc_ptr@VConflict@WorldDominationTour@@@@UAEPAXI@Z",
+    "??_G?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@UAEPAXI@Z",
+    "??_G?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@UAEPAXI@Z",
+    "??_G?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@UAEPAXI@Z",
+    "??_GMapSizeGameOption@WorldDominationTour@@UAEPAXI@Z",
+    "??_G?$rc_ptr@VWDTState@@@@UAEPAXI@Z",
+    "??_GMSFrameAnim@@UAEPAXI@Z",
+    "??_G?$rc_ptr@VMap@WorldDominationTour@@@@UAEPAXI@Z",
+    "??_GWDTTerritory@@UAEPAXI@Z",
+    "??_GAnim@Voices@WorldDominationTour@@UAEPAXI@Z",
+    "??_GCCToolTip@@UAEPAXI@Z",
+    "??_G?$rc_ptr@VPlayerProfile@@@@UAEPAXI@Z",
+    "??_GSimpleWonlineDialogControl@@UAEPAXI@Z"
+   ]
+  }
+ ],
+ "statics": [
+  {
+   "name": "?audioQueueIt@@YIHPAUAudioChannel@@@Z",
+   "object": "o00016.obj",
+   "tu": "src/m85/src/drv_dsnd.cpp",
+   "size": 16,
+   "claims": [
+    "?AudioDeviceSetFormat@@YIHPAUAudioDevice@@PAUAudioFormat@@@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E3",
+   "object": "o00017.obj",
+   "tu": "src/m85/src/_alpha.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E2",
+   "object": "o00019.obj",
+   "tu": "src/m85/src/_astar.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E276",
+   "object": "o00023.obj",
+   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "size": 16,
+   "claims": [
+    "?AudioEventTurnOff@@YIXXZ",
+    "?Flag_List_To_Redraw@GadgetClass@@UAEXXZ",
+    "?One_Time@GScreenClass@@UAEXXZ",
+    "?Init_IO@GScreenClass@@UAEXXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E282",
+   "object": "o00023.obj",
+   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E292",
+   "object": "o00023.obj",
+   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "size": 16,
+   "claims": [
+    "?AudioEventTurnOff@@YIXXZ",
+    "?Flag_List_To_Redraw@GadgetClass@@UAEXXZ",
+    "?One_Time@GScreenClass@@UAEXXZ",
+    "?Init_IO@GScreenClass@@UAEXXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E297",
+   "object": "o00023.obj",
+   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E302",
+   "object": "o00023.obj",
+   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E310",
+   "object": "o00023.obj",
+   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E329",
+   "object": "o00023.obj",
+   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E334",
+   "object": "o00023.obj",
+   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E339",
+   "object": "o00023.obj",
+   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E344",
+   "object": "o00023.obj",
+   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E277",
+   "object": "o00029.obj",
+   "tu": "src/m85/src/display.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E279",
+   "object": "o00029.obj",
+   "tu": "src/m85/src/display.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E2",
+   "object": "o00033.obj",
+   "tu": "src/m85/src/_milsectmr.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E10",
+   "object": "o00040.obj",
+   "tu": "src/m85/src/_rules.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E15",
+   "object": "o00040.obj",
+   "tu": "src/m85/src/_rules.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E20",
+   "object": "o00040.obj",
+   "tu": "src/m85/src/_rules.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E25",
+   "object": "o00040.obj",
+   "tu": "src/m85/src/_rules.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E30",
+   "object": "o00040.obj",
+   "tu": "src/m85/src/_rules.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E43",
+   "object": "o00043.obj",
+   "tu": "src/m85/src/_script.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E48",
+   "object": "o00043.obj",
+   "tu": "src/m85/src/_script.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E53",
+   "object": "o00043.obj",
+   "tu": "src/m85/src/_script.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E5",
+   "object": "o00045.obj",
+   "tu": "src/m85/src/_voxel.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E8",
+   "object": "o00045.obj",
+   "tu": "src/m85/src/_voxel.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E11",
+   "object": "o00045.obj",
+   "tu": "src/m85/src/_voxel.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E14",
+   "object": "o00045.obj",
+   "tu": "src/m85/src/_voxel.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E2",
+   "object": "o00048.obj",
+   "tu": "src/ra2/unnamed/TU_40FCD0.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E165",
+   "object": "o00056.obj",
+   "tu": "src/m85/src/anim.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E309",
+   "object": "o00057.obj",
+   "tu": "src/m85/src/building.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E71",
+   "object": "o00058.obj",
+   "tu": "src/m85/src/airctype.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E301",
+   "object": "o00061.obj",
+   "tu": "src/m85/src/unit.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E120",
+   "object": "o00063.obj",
+   "tu": "src/m85/src/app.cpp",
+   "size": 16,
+   "claims": [
+    "?AudioEventTurnOff@@YIXXZ",
+    "?Flag_List_To_Redraw@GadgetClass@@UAEXXZ",
+    "?One_Time@GScreenClass@@UAEXXZ",
+    "?Init_IO@GScreenClass@@UAEXXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E153",
+   "object": "o00064.obj",
+   "tu": "src/m85/src/astar.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GBitText@@UAEPAXI@Z",
+   "object": "o00078.obj",
+   "tu": "src/ra2/unnamed/BitText.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E253",
+   "object": "o00091.obj",
+   "tu": "src/m85/src/builtype.cpp",
+   "size": 16,
+   "claims": [
+    "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
+    "?Init_IO@ScrollClass@@UAEXXZ",
+    "?Simple_Timer_Callback_Audio_Handler@@YAKPAU_VQAHandle@@@Z",
+    "?Do_MISSION_CAPTURE@BuildingClass@@UAEHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E278",
+   "object": "o00091.obj",
+   "tu": "src/m85/src/builtype.cpp",
+   "size": 16,
+   "claims": [
+    "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
+    "?Init_IO@ScrollClass@@UAEXXZ",
+    "?Simple_Timer_Callback_Audio_Handler@@YAKPAU_VQAHandle@@@Z",
+    "?Do_MISSION_CAPTURE@BuildingClass@@UAEHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E281",
+   "object": "o00091.obj",
+   "tu": "src/m85/src/builtype.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E175",
+   "object": "o00092.obj",
+   "tu": "src/m85/src/bullet.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GGenericList@@UAEPAXI@Z",
+   "object": "o00102.obj",
+   "tu": "src/ra2/MPCoop.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
+   "object": "o00102.obj",
+   "tu": "src/ra2/MPCoop.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E2",
+   "object": "o00105.obj",
+   "tu": "src/m85/src/cdcntrl.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GGenericNode@@UAEPAXI@Z",
+   "object": "o00120.obj",
+   "tu": "src/ra2/coopcamp.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GGenericList@@UAEPAXI@Z",
+   "object": "o00120.obj",
+   "tu": "src/ra2/coopcamp.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
+   "object": "o00120.obj",
+   "tu": "src/ra2/coopcamp.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E51",
+   "object": "o00157.obj",
+   "tu": "src/m85/src/enviro.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E233",
+   "object": "o00181.obj",
+   "tu": "src/m85/src/queue.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E249",
+   "object": "o00181.obj",
+   "tu": "src/m85/src/queue.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E144",
+   "object": "o00182.obj",
+   "tu": "src/m85/src/goptions.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E143",
+   "object": "o00182.obj",
+   "tu": "src/m85/src/goptions.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E91",
+   "object": "o00183.obj",
+   "tu": "src/m85/src/score.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E225",
+   "object": "o00190.obj",
+   "tu": "src/m85/src/house.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E224",
+   "object": "o00190.obj",
+   "tu": "src/m85/src/house.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E147",
+   "object": "o00195.obj",
+   "tu": "src/m85/src/infatype.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E222",
+   "object": "o00200.obj",
+   "tu": "src/m85/src/mapgen.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E242",
+   "object": "o00213.obj",
+   "tu": "src/m85/src/isotype.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E244",
+   "object": "o00213.obj",
+   "tu": "src/m85/src/isotype.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E146",
+   "object": "o00218.obj",
+   "tu": "src/m85/src/laser.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E148",
+   "object": "o00218.obj",
+   "tu": "src/m85/src/laser.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E177",
+   "object": "o00240.obj",
+   "tu": "src/m85/src/mainloop.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E176",
+   "object": "o00241.obj",
+   "tu": "src/m85/src/mainopt.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E249",
+   "object": "o00242.obj",
+   "tu": "src/m85/src/map.cpp",
+   "size": 16,
+   "claims": [
+    "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
+    "?Init_IO@ScrollClass@@UAEXXZ",
+    "?Simple_Timer_Callback_Audio_Handler@@YAKPAU_VQAHandle@@@Z",
+    "?Do_MISSION_CAPTURE@BuildingClass@@UAEHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E252",
+   "object": "o00242.obj",
+   "tu": "src/m85/src/map.cpp",
+   "size": 16,
+   "claims": [
+    "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
+    "?Init_IO@ScrollClass@@UAEXXZ",
+    "?Simple_Timer_Callback_Audio_Handler@@YAKPAU_VQAHandle@@@Z",
+    "?Do_MISSION_CAPTURE@BuildingClass@@UAEHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E255",
+   "object": "o00242.obj",
+   "tu": "src/m85/src/map.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E270",
+   "object": "o00242.obj",
+   "tu": "src/m85/src/map.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E19",
+   "object": "o00272.obj",
+   "tu": "src/m85/src/msanim.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E198",
+   "object": "o00274.obj",
+   "tu": "src/m85/src/radar.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E206",
+   "object": "o00274.obj",
+   "tu": "src/m85/src/radar.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GGenericList@@UAEPAXI@Z",
+   "object": "o00282.obj",
+   "tu": "src/ra2/Multiplayer.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
+   "object": "o00282.obj",
+   "tu": "src/ra2/Multiplayer.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E48",
+   "object": "o00287.obj",
+   "tu": "src/m85/src/netdlg2.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E47",
+   "object": "o00287.obj",
+   "tu": "src/m85/src/netdlg2.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E46",
+   "object": "o00287.obj",
+   "tu": "src/m85/src/netdlg2.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "?Global_Num_Send@NullModemClass@@UAEHXZ",
+   "object": "o00293.obj",
+   "tu": "src/m85/src/nullmgr.cpp",
+   "size": 16,
+   "claims": [
+    "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
+    "?Init_IO@ScrollClass@@UAEXXZ",
+    "?Simple_Timer_Callback_Audio_Handler@@YAKPAU_VQAHandle@@@Z",
+    "?Do_MISSION_CAPTURE@BuildingClass@@UAEHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "?Global_Num_Receive@NullModemClass@@UAEHXZ",
+   "object": "o00293.obj",
+   "tu": "src/m85/src/nullmgr.cpp",
+   "size": 16,
+   "claims": [
+    "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
+    "?Init_IO@ScrollClass@@UAEXXZ",
+    "?Simple_Timer_Callback_Audio_Handler@@YAKPAU_VQAHandle@@@Z",
+    "?Do_MISSION_CAPTURE@BuildingClass@@UAEHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "?Private_Num_Send@NullModemClass@@UAEHH@Z",
+   "object": "o00293.obj",
+   "tu": "src/m85/src/nullmgr.cpp",
+   "size": 16,
+   "claims": [
+    "?Execute@StopCommandClass@@UBEXH@Z",
+    "?Execute@AllToCheerCommandClass@@UBEXH@Z",
+    "?Execute@DeployCommandClass@@UBEXH@Z",
+    "?Execute@GuardCommandClass@@UBEXH@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "?Private_Num_Receive@NullModemClass@@UAEHH@Z",
+   "object": "o00293.obj",
+   "tu": "src/m85/src/nullmgr.cpp",
+   "size": 16,
+   "claims": [
+    "?Execute@StopCommandClass@@UBEXH@Z",
+    "?Execute@AllToCheerCommandClass@@UBEXH@Z",
+    "?Execute@DeployCommandClass@@UBEXH@Z",
+    "?Execute@GuardCommandClass@@UBEXH@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GNullModemClass@@UAEPAXI@Z",
+   "object": "o00293.obj",
+   "tu": "src/m85/src/nullmgr.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E176",
+   "object": "o00294.obj",
+   "tu": "src/m85/src/object.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E91",
+   "object": "o00295.obj",
+   "tu": "src/m85/src/objtype.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E178",
+   "object": "o00298.obj",
+   "tu": "src/m85/src/overlay.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E177",
+   "object": "o00298.obj",
+   "tu": "src/m85/src/overlay.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E176",
+   "object": "o00298.obj",
+   "tu": "src/m85/src/overlay.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E175",
+   "object": "o00298.obj",
+   "tu": "src/m85/src/overlay.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E142",
+   "object": "o00299.obj",
+   "tu": "src/m85/src/overtype.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E53",
+   "object": "o00301.obj",
+   "tu": "src/m85/src/ownrdraw.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E180",
+   "object": "o00306.obj",
+   "tu": "src/m85/src/particle.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E206",
+   "object": "o00316.obj",
+   "tu": "src/m85/src/planmgr.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
+   "object": "o00336.obj",
+   "tu": "src/ra2/Restate.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E306",
+   "object": "o00345.obj",
+   "tu": "src/m85/src/scenario.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E162",
+   "object": "o00348.obj",
+   "tu": "src/m85/src/scroll.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
+   "object": "o00350.obj",
+   "tu": "src/ra2/SendFile.CPP",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GRadarClass@@UAEPAXI@Z",
+   "object": "o00360.obj",
+   "tu": "src/m85/src/sidebar.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "?SurfaceCache_Wstring_Hash@@YIIAAVWstring@@@Z",
+   "object": "o00371.obj",
+   "tu": "src/m85/src/srfcache.cpp",
+   "size": 80,
+   "claims": [
+    "?Compute_CRC@@YIIAAVWstring@@@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E24",
+   "object": "o00371.obj",
+   "tu": "src/m85/src/srfcache.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E106",
+   "object": "o00374.obj",
+   "tu": "src/m85/src/stats.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GRawFileClass@@UAEPAXI@Z",
+   "object": "o00374.obj",
+   "tu": "src/m85/src/stats.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E144",
+   "object": "o00386.obj",
+   "tu": "src/m85/src/tab.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E271",
+   "object": "o00387.obj",
+   "tu": "src/m85/src/tactical.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E292",
+   "object": "o00387.obj",
+   "tu": "src/m85/src/tactical.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E294",
+   "object": "o00387.obj",
+   "tu": "src/m85/src/tactical.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E296",
+   "object": "o00387.obj",
+   "tu": "src/m85/src/tactical.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GAbstractClass@@UAEPAXI@Z",
+   "object": "o00391.obj",
+   "tu": "src/m85/src/taskforc.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E51",
+   "object": "o00399.obj",
+   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "?Collect_Visible@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@PBX@Z1@Z",
+   "object": "o00417.obj",
+   "tu": "src/m85/src/uicmnds.cpp",
+   "size": 224,
+   "claims": [
+    "?Collect_Visible@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@PBX@Z1@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "?Collect_Selected@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@XZ",
+   "object": "o00417.obj",
+   "tu": "src/m85/src/uicmnds.cpp",
+   "size": 192,
+   "claims": [
+    "?Collect_Selected@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "?Find_Name@@YIHAAV?$DynamicVectorClass@PBD@@PBD@Z",
+   "object": "o00417.obj",
+   "tu": "src/m85/src/uicmnds.cpp",
+   "size": 112,
+   "claims": [
+    "?Find_Name@@YIHAAV?$DynamicVectorClass@PBD@@PBD@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E15",
+   "object": "o00431.obj",
+   "tu": "src/m85/src/voxdrsys.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E18",
+   "object": "o00431.obj",
+   "tu": "src/m85/src/voxdrsys.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E52",
+   "object": "o00432.obj",
+   "tu": "src/m85/src/voxel.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E55",
+   "object": "o00432.obj",
+   "tu": "src/m85/src/voxel.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E64",
+   "object": "o00432.obj",
+   "tu": "src/m85/src/voxel.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E67",
+   "object": "o00432.obj",
+   "tu": "src/m85/src/voxel.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E70",
+   "object": "o00432.obj",
+   "tu": "src/m85/src/voxel.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E73",
+   "object": "o00432.obj",
+   "tu": "src/m85/src/voxel.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E163",
+   "object": "o00439.obj",
+   "tu": "src/m85/src/wave.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_EWaypointClass@@QAEPAXI@Z",
+   "object": "o00440.obj",
+   "tu": "src/m85/src/waypoint.cpp",
+   "size": 64,
+   "claims": [
+    "??_E?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@QAEPAXI@Z",
+    "??_E?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@QAEPAXI@Z",
+    "??_EBuildType@StripClass@SidebarClass@@QAEPAXI@Z",
+    "??_E?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@QAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GReferenceCounted@@UAEPAXI@Z",
+   "object": "o00441.obj",
+   "tu": "src/m85/src/wdtcampaign.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GReferenceCounted@@UAEPAXI@Z",
+   "object": "o00442.obj",
+   "tu": "src/m85/src/wdtconflict.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
+   "object": "o00443.obj",
+   "tu": "src/ra2/WDTSel.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "?ID@?$DynamicVectorClass@PAVMSSfxEntry@@@@UAEHPBQAVMSSfxEntry@@@Z",
+   "object": "o00443.obj",
+   "tu": "src/ra2/WDTSel.cpp",
+   "size": 16,
+   "claims": [
+    "?AddRef@AircraftClass@@UAGKXZ",
+    "?Release@AircraftClass@@UAGKXZ",
+    "?Open@CDFileClass@@UAEHH@Z",
+    "?Remove_Item@CheckListClass@@UAEXH@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GGameOption@WorldDominationTour@@UAEPAXI@Z",
+   "object": "o00444.obj",
+   "tu": "src/ra2/WDTGameOptions.cpp",
+   "size": 48,
+   "claims": [
+    "??_GCDFileClass@@UAEPAXI@Z",
+    "??_GIPXConnClass@@UAEPAXI@Z",
+    "??_GLightConvertClass@@UAEPAXI@Z",
+    "??_GMultiplayerBattle@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GReferenceCounted@@UAEPAXI@Z",
+   "object": "o00445.obj",
+   "tu": "src/m85/src/wdthistory.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GReferenceCounted@@UAEPAXI@Z",
+   "object": "o00446.obj",
+   "tu": "src/m85/src/wdtmap.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GReferenceCounted@@UAEPAXI@Z",
+   "object": "o00449.obj",
+   "tu": "src/ra2/WDTProps.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GReferenceCounted@@UAEPAXI@Z",
+   "object": "o00450.obj",
+   "tu": "src/ra2/unnamed/TU_7250F0.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GReferenceCounted@@UAEPAXI@Z",
+   "object": "o00451.obj",
+   "tu": "src/m85/src/wdtterr.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GTerritory@WorldDominationTour@@UAEPAXI@Z",
+   "object": "o00451.obj",
+   "tu": "src/m85/src/wdtterr.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E41",
+   "object": "o00459.obj",
+   "tu": "src/ra2/WOLPersonaInformation.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GGenericNode@@UAEPAXI@Z",
+   "object": "o00459.obj",
+   "tu": "src/ra2/WOLPersonaInformation.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GGenericList@@UAEPAXI@Z",
+   "object": "o00459.obj",
+   "tu": "src/ra2/WOLPersonaInformation.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
+   "object": "o00459.obj",
+   "tu": "src/ra2/WOLPersonaInformation.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "??_GReferenceCounted@@UAEPAXI@Z",
+   "object": "o00459.obj",
+   "tu": "src/ra2/WOLPersonaInformation.cpp",
+   "size": 32,
+   "claims": [
+    "??_GCCINIClass@@UAEPAXI@Z",
+    "??_GAircraftClass@@UAEPAXI@Z",
+    "??_GAnimClass@@UAEPAXI@Z",
+    "??_GBuildingClass@@UAEPAXI@Z"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E120",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "??RMillisecondSystemTimerClass@@QBEHXZ",
+    "??BMillisecondSystemTimerClass@@QBEHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E125",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E245",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E250",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E281",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E286",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E291",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E296",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E301",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E306",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E311",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E316",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E321",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E326",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E336",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E341",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E354",
+   "object": "o00462.obj",
+   "tu": "src/m85/src/wonline.cpp",
+   "size": 16,
+   "claims": [
+    "?DebugString@@YAXPBDZZ",
+    "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "?One_Time@LayerClass@@UAEXXZ",
+    "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E44",
+   "object": "o00464.obj",
+   "tu": "src/ra2/WorldDom.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E43",
+   "object": "o00464.obj",
+   "tu": "src/ra2/WorldDom.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E42",
+   "object": "o00464.obj",
+   "tu": "src/ra2/WorldDom.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E41",
+   "object": "o00464.obj",
+   "tu": "src/ra2/WorldDom.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E49",
+   "object": "o00464.obj",
+   "tu": "src/ra2/WorldDom.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E48",
+   "object": "o00464.obj",
+   "tu": "src/ra2/WorldDom.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E47",
+   "object": "o00464.obj",
+   "tu": "src/ra2/WorldDom.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E46",
+   "object": "o00464.obj",
+   "tu": "src/ra2/WorldDom.cpp",
+   "size": 16,
+   "claims": [
+    "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
+    "?Get_Art_Unique_ID@RulesClass@@SIHXZ",
+    "?Get_AI_Unique_ID@RulesClass@@SIHXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E51",
+   "object": "o00464.obj",
+   "tu": "src/ra2/WorldDom.cpp",
+   "size": 32,
+   "claims": [
+    "?Hicolor_Clear_Table@@YIXXZ",
+    "?Clear_Global_Data@VeinholeMonsterClass@@SIXXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  },
+  {
+   "name": "_$E56",
+   "object": "o00464.obj",
+   "tu": "src/ra2/WorldDom.cpp",
+   "size": 32,
+   "claims": [
+    "?Hicolor_Clear_Table@@YIXXZ",
+    "?Clear_Global_Data@VeinholeMonsterClass@@SIXXZ"
+   ],
+   "note": "static: references bind inside its object; not foldable by alias"
+  }
+ ],
+ "counts": {
+  "candidates": 10,
+  "folded": 9,
+  "refused": 1,
+  "statics": 161,
+  "bytes": 1264
+ },
+ "coverage": {
+  "imgcheck_folded_claims_all_targets_folded": [],
+  "imgcheck_folded_claims_with_unfolded_targets": [],
+  "imgcheck_folded_targets_not_folded": [],
+  "rows_by_reach": {
+   "UNREACHED": 7,
+   "REACHED_FROM_CLAIM": 2
+  },
+  "rows_by_proof": {
+   "retail_named_unclaimed": 2,
+   "no_retail_address": 7
+  }
+ },
+ "claim_moves": {}
+}

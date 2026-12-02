@@ -1,0 +1,21 @@
+{
+ "schema": "level2_import_hints_v1",
+ "source": "derived from GAME.EXE 1.001 repack (sha256 7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e): numbers and names only",
+ "dll": "binkw32.dll",
+ "note": "hint of every binkw32.dll import in the retail import name table; the build writes them into its generated binkw32.lib (binkw32 ships no import library for VC6)",
+ "hints": {
+  "_BinkClose@4": 15,
+  "_BinkCopyToBuffer@28": 17,
+  "_BinkDDSurfaceType@4": 18,
+  "_BinkDoFrame@4": 19,
+  "_BinkGetError@0": 20,
+  "_BinkGoto@12": 29,
+  "_BinkNextFrame@4": 32,
+  "_BinkOpen@8": 33,
+  "_BinkOpenDirectSound@4": 34,
+  "_BinkPause@8": 38,
+  "_BinkSetSoundSystem@8": 48,
+  "_BinkSetVolume@8": 51,
+  "_BinkWait@4": 52
+ }
+}

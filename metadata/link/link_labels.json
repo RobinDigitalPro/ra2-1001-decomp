@@ -1,0 +1,7 @@
+{
+ "?Online_Session_State@@3HA": {
+  "base": "?Session@@3VSessionClass@@A",
+  "offset": "0x0C",
+  "reason": "tools2 2026-12-01 (split1 proposal 2, AGENTS rule 22 link step): Online_Session_State is Session.TournamentState (retail 0xa255d4 = Session 0xa255c8 + 0x0C). The claimed wonline WOL_Wait_Callback 0x332a40 / Pick_Lobby 0x3384e0 cannot take the member form (codegen-type, split1), so the name stays in source and resolves here to the one retail field. Requires the LinkExtras.cpp definition to be removed (tools2 batch_all)."
+ }
+}
