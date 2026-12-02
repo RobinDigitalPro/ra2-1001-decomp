@@ -1,0 +1,20 @@
+lp14: all 8 subsets of the three Codex valid13362 code units on P (sha 50a2974d), lp14 m.py (= lp11 m.py copy), claims checked.
+Units: A = g34+g35 (LB_ADDSTRING `if (!node) {LB_ERRSPACE} else {...}` arm order), B = g39+g40 (LB_GETITEMRECT unsigned casts +
+Codex STEERING comment), E = g41+g42 (0x4cf: `message != 0x4cf` text case first + `wchar_t *const &text`).
+u_none            isd2=74  (1/49/24)  code=0x3738 linked=10503 exact=11035 size=14544 calldiff=1   = P
+u_A               isd2=120 (1/95/24)  code=0x3730 linked=11157 exact=11621 size=14528 calldiff=22
+u_B               isd2=74  (1/49/24)  code=0x3738 linked=10503 exact=11035 size=14544 calldiff=1   object-identical to P
+u_E               isd2=84  (1/56/27)  code=0x3738 linked=10478 exact=11014 size=14544 calldiff=1
+u_A_B             isd2=120            identical to u_A
+u_A_E             isd2=130 (1/102/27) code=0x3730 linked=13368 exact=13444 size=14528 calldiff=22  = Codex valid13362 (List_Proc object)
+u_B_E             isd2=84             identical to u_E
+u_A_B_E           isd2=130            = Codex valid13362 (bytes identical; one user-label number differs)
+Finer E splits (var14.py):
+v_P_neq_copy      isd2=81  code=0x3738 linked=10503
+v_P_ref_eqorder   isd2=79  code=0x373c linked=10461
+v_P_neq_ref       isd2=84  code=0x3738 linked=10478   (= u_E)
+v_A_neq_copy      isd2=127 code=0x3730 linked=11146
+v_A_ref_eqorder   isd2=125 code=0x3734 linked=10922
+v_A_neq_ref       isd2=130 code=0x3730 linked=13368   (= u_A_E)
+Comment/blank groups g26-g33, g36-g38 on P: object-identical to P (same.py, $L-normalised).
+Every build: badclaims=11, the same stale m.py `_$E` list as for P and Codex (brief); the canonical check is in chk/.
