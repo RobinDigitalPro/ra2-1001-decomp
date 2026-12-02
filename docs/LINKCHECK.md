@@ -11,6 +11,15 @@ Pass: exit 0 (the tool already stops on LINK rc != 0, LNK2001, LNK2005 or a mani
 
 ## Link check for agents (paragraph for the briefs)
 
+> **Full check of your scratch tree (tools5, 2026-12-02; chk.py copies are retired).**
+>
+>     python -I D:\CodexTemp\RedAlert2Temp\tools\level2_check.py --tree <your scratch tree> --meta <your scratch metadata> --out <your agent dir>\chk
+>
+> Objects go to `<out>\obj`; W/build/level2 is never touched. Count EVERY verdict row (symbol_missing / compile_failed carry no
+> "tu"). A run refused with "live lock" means another check uses that objects folder: wait. "stale lock" means a crashed run:
+> make sure nothing runs, then rerun with `--clear-stale-lock`. Compare scratch links with the canonical one by imgcheck counts
+> and claim results, never by final sha256 (a tree in another folder reorders VC6's template RTTI COMDATs).
+>
 > **Link check of your batch.** After your full check of your own scratch tree (a full check, not a TU subset: the snapshot
 > takes the objects of the report, every other TU is recompiled), run once, sequentially, with your own root (no spaces):
 >
@@ -23,7 +32,7 @@ Pass: exit 0 (the tool already stops on LINK rc != 0, LNK2001, LNK2005 or a mani
 > `--check-objects DIR` names another folder. Do not patch a copy of the tool for this any more.
 > Pass: exit 0, receipt (`<root>\out\receipt.json`) `check.scratch == true`, `imgcheck.mismatch_unexplained == []`,
 > `images_left == []`, `manifest_cache_guard.after_manifest == []`; report LINK rc, LNK2001 / LNK2005 counts, imgcheck exact and
-> the receipt path. `--no-keep` is mandatory for agents: no image stays on disk, and no image is ever run. Keep `--root` your own:
+> the receipt path and the receipt's `crt` line (startup table vs retail: present / missing / extra). `--no-keep` is mandatory for agents: no image stays on disk, and no image is ever run. Keep `--root` your own:
 > a warm root reuses its tree_cc cache (about 1 min), a cold root recompiles every TU your report does not cover.
 > Do not start it while a full check is writing W/build/level2 (or your own check folder): the tool now stops early when an asm
 > object no longer matches the report. Run your check at least one second after your last source edit (the manifest trusts a

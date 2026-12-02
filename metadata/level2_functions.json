@@ -29344,9 +29344,9 @@
  },
  {
   "rva": "0xd4040",
-  "tu": "src/m85/src/isotile.cpp",
-  "symbol": "?Visual_Character@ObjectClass@@UBE?AW4VisualType@@_NPBVHouseClass@@@Z",
-  "name": "?Visual_Character@ObjectClass@@UBE?AW4VisualType@@_NPBVHouseClass@@@Z"
+  "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+  "symbol": "?LockServer@TiberianSunClassFactory@@UAGJH@Z",
+  "name": "TiberianSunClassFactory::LockServer"
  },
  {
   "rva": "0xd4050",

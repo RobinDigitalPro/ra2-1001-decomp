@@ -162,6 +162,13 @@
    "tu": "src/m85/src/srfcache.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-12-01 Claude agent cleanup1 (exec2 proposal 3): unreferenced `xor al, al; ret 0Ch` body between SurfaceCacheClass::DrawTrans and DrawMasked; GAME.EXE has no call and no dword reference to 0x682670; owner, name and parameters unknown. Previously claimed as XSurface::Fill_Rect_Trans, whose retail vtable slot body is 0x75fff0 (ra2 TU_75F270). Promote or rename when a reference or neighbour clue appears."
+  },
+  {
+   "rva": "0x27cf10",
+   "symbol": "?Draw_Radial_Indicator@ObjectClass@@UAEXK@Z",
+   "tu": "src/m85/src/smudge.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-12-02 Claude (tools5 tiny-claim scan): `ret 4` body with no retail reference (no call, vtable slot, startup slot or pointer); the ObjectClass-derived vtables use the claimed ObjectClass::Draw_Radial_Indicator copy at 0x1b2f0. Identical body, placed by source order; name not proven by a reference. Promote or rename when a reference or neighbour clue appears."
   }
  ]
 }
