@@ -1283,3 +1283,16 @@ declaration is the only form that restores a uniform -1 over all locals. They st
   AbsType.cpp `inline AbstractTypeClass::Init_Theater` - the claimed bodies are pick-any COMDATs like the m85 header copies
   (codetwin EXEC_XTU low = same bytes). One definition per function is restored when the m85 header inlines become declarations
   (count-type in m85, W50) or the ra2 stubs are merged.
+- 2026-12-02 (agent img1, integrated):
+
+No STEERING, COUNT ANCHOR, kind-2 or kind-3 construct was added. Three labelled LINK forms (one entity per retail object):
+
+- src/ra2/coopcamp.cpp `#define SaveFileName "coopsave.ini"` (was `static char const SaveFileName[]`): 1.001's one
+  "coopsave.ini" is the pooled .data literal 0x7c007c used by both halves of the split coopcamp module. Rework: a named
+  `static char const *` would again be a second object; keep the literal (or one shared definition once the module is one TU).
+- src/ra2/coopcamp.cpp `inline char Hex_Digit(int)` and src/m85/src/coopcamp.cpp `inline char __fastcall Hex_Digit(int)`
+  (was `static inline` in m85): one pick-any COMDAT for the split module (claimed 0x8dc40). Rework: when the two coopcamp
+  halves become one TU, Hex_Digit returns to a plain function (1.001 auto-inlines it) and Clear_Saved_Campaign 0x8e650 moves to
+  that TU; evidence for the inline-budget window that blocked the move now: evidence/variant_trials.md.
+- src/m85/src/goptions.cpp `!LatencyTimer.Value()` / `!SpeedTimer.Value()` (was the implicit operator int): same bytes, the
+  one retail body CDTimerClass<SystemTimerClass>::Value 0xdd890.

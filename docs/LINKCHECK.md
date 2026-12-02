@@ -2,6 +2,21 @@
 
 ## Standard link check (P, after an integration's full check)
 
+Since tools6 (2026-12-02) the standard is a plain link, then the fold table regenerated from it, then the link with the three
+link steps (twin folding, dead pickfix copies dropped, reach through the linker's kept COMDAT) compared with the plain receipt:
+
+    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_build_exe.py build --root D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck --tag linkcheck --no-keep --compare-receipt <previous canonical receipt copy>
+    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_link\scripts\vtgap.py "D:\OneDrive - RDI\Coding\RedAlert2\metadata" D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck\build\linkcheck\objects <tmp>\vtgap.json --alias D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck\work\tools\link_aliases.json
+    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_twinfold.py D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck\build\linkcheck --vtgap <tmp>\vtgap.json --out D:\CodexTemp\RedAlert2Temp\tools\level2_link\link_folds.json --md <tmp>\folds.md
+    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_build_exe.py build --root D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck --tag linkcheck --no-keep --fold D:\CodexTemp\RedAlert2Temp\tools\level2_link\link_folds.json --pickfix-drop --reach-comdat kept --compare-receipt <plain receipt copy>
+
+Review folds.md (rows and refusals) before the second link; finallink re-proves every fold row at every link (bytes, addends,
+targets, one-body guard) and refuses a stale row (receipt `fold.refused`). `--expect-exact N` exits 5 when imgcheck exact != N.
+First measured 2026-12-02 (report check_2026-12-02T112114Z): plain 17,702 exact; with the steps 17,708 exact, 43 folds,
+68 pickfix copies dropped, no_retail_address 374, image 4,407,568 bytes, crt unchanged.
+
+The plain link alone (old standard):
+
     python -I D:\CodexTemp\RedAlert2Temp\tools\level2_build_exe.py build --root D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck --tag linkcheck --no-keep
 
 Unchanged by tools4: tree P, metadata P/metadata, newest full report in W/analysis/level2/reports, objects of W/build/level2.

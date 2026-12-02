@@ -511,13 +511,17 @@ extern char EncodedBuffer[1024];                // 0x8394a0; level-2 1.001: defi
 static char DecodeBuffer[1024];                 // 0x8398a0
 static char CampaignBuffer[128];                // 0x839cf8
 
-static char const SaveFileName[] = "coopsave.ini";
+// level-2 1.001: LINK (img1 2026-12-02) one entity: 1.001 has ONE "coopsave.ini" at 0x7c007c (.data, the pooled string literal that
+// Clear_Saved_Campaign in src/m85/src/coopcamp.cpp also pushes); a file-static const array was a second (.rdata) object.
+#define SaveFileName "coopsave.ini"
 
 // 0x48dc40
 // level-2 1.001: LINK (merge2 2026-11-29) the one strong definition of ?Hex_Digit@@YIDH@Z. The twin half
 // src/m85/src/coopcamp.cpp keeps a file-local (static) copy for its own expansions and calls, so it emits no
 // external Hex_Digit (merge1's interim: inline in both TUs). The code is unchanged.
-char Hex_Digit(int value)
+// level-2 1.001: LINK (img1 2026-12-02) inline in both halves again: the twin static copy was a second linked body that the m85
+// Clear_Saved_Campaign 0x48e650 called; with one pick-any COMDAT both halves call the one Hex_Digit 0x48dc40.
+inline char Hex_Digit(int value)
 {
     if (value >= 0 && value <= 15) {
         if (value < 10) {

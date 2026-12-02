@@ -50,7 +50,7 @@ char * Wide_To_Narrow(wchar_t const * text); // RA2: 0x006FA120, static buffer
 // level-2 1.001: LINK ?Hex_Digit@@YIDH@Z is claimed in src/ra2/coopcamp.cpp (0x8dc40), the one strong definition. This twin
 // half still expands it and calls it out of line (its same-body copies of the ra2 functions need it), so this copy is
 // file-local (static): it emits no external Hex_Digit; the code is unchanged (merge2 2026-11-29; merge1's interim was inline)
-static inline char __fastcall Hex_Digit(int value) // RA2: 0x0048DE60
+inline char __fastcall Hex_Digit(int value) // RA2: 0x0048DE60; // level-2 1.001: LINK (img1) not static: one pick-any COMDAT with the src/ra2/coopcamp.cpp copy (claimed 0x8dc40), so Clear_Saved_Campaign calls the module's one Hex_Digit
 {
 	if (value < 0 || value > 15) return(0); // RA2: a value outside 0 to 15 has no digit and gives 0
 	if (value < 10) return(value + '0'); // RA2: 0 to 9 are '0' to '9'

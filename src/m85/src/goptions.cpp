@@ -205,7 +205,7 @@ static BOOL Game_Options_On_COMMAND(HWND window, WPARAM wparam)
 						if (handle) {
 							int fudge = 3 - SendMessage(handle, TBM_GETPOS, 0, 0);
 							if (fudge != Session.LatencyFudge) {
-								if (!LatencyTimer) {
+								if (!LatencyTimer.Value()) { // level-2 1.001: LINK (img1) 1.001 calls the one CDTimerClass::Value body 0x4dd890; the implicit operator int was a second identical body
 									CDTimerClass<SystemTimerClass> fresh(900);
 									LatencyTimer = fresh;
 									OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::LATENCYFUDGE, fudge));
@@ -219,7 +219,7 @@ static BOOL Game_Options_On_COMMAND(HWND window, WPARAM wparam)
 						if (handle) {
 							int speed = 6 - SendMessage(handle, TBM_GETPOS, 0, 0);
 							if (Options.GameSpeed != speed) {
-								if (!SpeedTimer) {
+								if (!SpeedTimer.Value()) { // level-2 1.001: LINK (img1) as above
 									CDTimerClass<SystemTimerClass> fresh(900);
 									SpeedTimer = fresh;
 									OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::GAMESPEED, speed));
