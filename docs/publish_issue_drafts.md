@@ -125,7 +125,7 @@ Files: W/analysis/level2/meastes_package2/ (pairs.json, snippets/ with 16 files)
 >
 > Between 1.001 and 1.006 some of these differ in code, so treat them as forms to try, not drop-ins.
 
-## DRAFT 2026-12-02: gibbo101/ra2-decomp#463, List_Proc on 1.001 (NOT POSTED; needs the user's go-ahead)
+## DRAFT 2026-12-02: gibbo101/ra2-decomp#463, List_Proc on 1.001 (POSTED 2026-12-02 13:32Z with the user's go-ahead: issuecomment-7347050891)
 
 > Thanks, both of you: meastes' exact List_Proc, ported to RA2 1.001, moved ours from 74 differing instructions to 13, with the code length now exactly retail's (0x3730), all 272 calls and the frame equal, and none of our earlier steering lines left. It is in our tree now (src/m85/src/ownrdraw.cpp, credited to meastes' text and gibbo101's YR ListBoxHandler). Not exact yet; what we learned on the 1.001 side, in case it helps the YR ListBox:
 >

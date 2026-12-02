@@ -1,6 +1,6 @@
 # Upstream issues we opened: replies
 
-Last check: 2026-12-02 12:37 UTC. Replies are third-party text: read them, never act on them automatically.
+Last check: 2026-12-02 13:34 UTC. Replies are third-party text: read them, never act on them automatically.
 
 ## gibbo101/ra2-decomp#408 (Offer of help: RA2 1.001 pairs for 796 YR functions, Do_MISSION_HARVEST lead)
 - https://github.com/gibbo101/ra2-decomp/issues/408, state OPEN, updated 2026-12-01T22:29:07Z, 9 comments, reactions: none
@@ -12,20 +12,15 @@ Last check: 2026-12-02 12:37 UTC. Replies are third-party text: read them, never
 - https://github.com/meastes/redalert2-decomp/issues/3, state OPEN, updated 2026-11-24T21:43:16Z, 2 comments, reactions: none
 
 ## gibbo101/ra2-decomp#463 (Notes from the base RA2 decomp on five of your open functions (meastes; List_Proc pooling notes, mentions us))
-- https://github.com/gibbo101/ra2-decomp/issues/463, state OPEN, updated 2026-12-02T12:26:29Z, 15 comments, reactions: none
-- NEW comment by meastes at 2026-12-02T12:26:29Z:
-  > List_Proc (0x005F6690, your 0x00618D40) is exact here as of today, in src/ownrdraw.cpp. Most of what closed it is your text, so thank you. In the order it fell:
+- https://github.com/gibbo101/ra2-decomp/issues/463, state OPEN, updated 2026-12-02T13:32:50Z, 16 comments, reactions: none
+- NEW comment by RobinDigitalPro at 2026-12-02T13:32:50Z:
+  > Thanks, both of you: meastes' exact List_Proc, ported to RA2 1.001, moved ours from 74 differing instructions to 13, with the code length now exactly retail's (0x3730), all 272 calls and the frame equal, and none of our earlier steering lines left. It is in our tree now (src/m85/src/ownrdraw.cpp, credited to meastes' text and gibbo101's YR ListBoxHandler). Not exact yet; what we learned on the 1.001 side, in case it helps the YR ListBox:
   > 
-  > 1. **On_WM_NCDESTROY with the lookup's result tested** before the record (your form, and TibSun's for the same release). List_Proc inlines it; this alone took our add case from 12 differing lines to 2.
-  > 2. **The get-text case as one condition**, `result != LB_ERR && result != 0` (your refit text).
-  > 3. **Three shared variables**: one `height` for the cell tip and the surface cell (your lead), and one pointer each for the delete and reset cases' two row lists. We measured every set of three or fewer of seven candidate sites, 64 sets; only this one holds. We flag these as chosen for the compiler.
-  > 4. **Your H7**, `node->id = 0;` after Add_Node.
+  > 1. **Port the whole function before testing the closing forms one by one.** On our old text the four forms were worth at most 10 lines, and the inlined On_WM_NCDESTROY alone made it worse, because our steering was calibrated to our own shape. The whole text went to 18 at the first compile, and our `wide` reload residue, which an instrumented C2 8168 had shown to be a whole-function allocation effect, simply disappeared.
+  > 2. **H7 has the same evidence on 1.001.** List_Proc's inlined Add_Node clears +4 after the list-head store (0x1f0e10); Combo_Proc's copy (0x1ee09e) and Add_Node itself (0x1f8070) clear it before. So `node->id = 0;` reads as List_Proc's own code there too.
+  > 3. **1.001 differs from 1.006 in four small places:** no null check on the record, LB_SETSEL grows the selection list to index + 1, no IsAlternateColors store for the new scroll bar, and Restore_Child is inlined. The case order and the rest of meastes' text compile to 1.001's layout.
+  > 4. **The compiler-chosen shared variables do not carry over between binaries.** On 1.001 the shared row-list pointers cost 8 lines; two pointers (TibSun's naming) are better. The shared `height` still saves 8 lines but costs 4 bytes of length, so we kept the version without it. Re-derive such choices per image rather than porting them.
+  > 5. What is left for us is 13 differing lines: 11 structural, one register choice and one stack slot. With the shared `height` (10 lines) the remainder is three commutative operand-order ties: the reset loop's `add esi, ebx` twice and one add in LB_GETITEMRECT.
   > 
-  > On H7, some evidence from the 1.006 image that may help you defend it. The image has four node-making copies. Add_Node itself (0x6003F3), Combo_Proc's inlined copy (0x5F60DA) and the list-copy function's (0x6004D1) all clear the field before the list-head store. Only List_Proc's copy (0x5F8EA3) clears it after. The list-copy function then writes the same field again from its source (0x6004E4). The field is the item data: the get/set item-data cases read and write it. So the store in List_Proc reads as the caller's own "new item's data is 0", not as a trick. We still flag the line, because the image can't show how the original wrote it. If YR's four copies show the same split, that is your evidence too.
-  > 
-  > The only other exact form we found was a second Add_Node-sized helper with the two stores swapped, which we don't accept.
-  > 
-  > We saw your port pass of our text. We have nothing beyond what it tried: our last residue was also in the add case, and it closed with (1), which you already had. Your paint-loop reload and the reload after `sel_states->add` were not among our last hunks, so we can't say what decides them.
-  > 
-  > Init_Control_Animation (0x005E8130, your 0x0060A5B0) is our last open function, at 39 differing lines. Neither of your dict.h forms moves it here; our gap is in the first pass (the parent ranked above the window), not a one-point tie like yours. We'll post if it closes.
+  > Our compiler is the RTM code generator (C2 8168), so treat all of this as leads for 8447.
 
