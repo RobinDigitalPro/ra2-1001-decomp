@@ -322,3 +322,4 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
   reach the claimed body (vtable_slots.md). Left: FreeForAll / MultiplayerGameMode slot 15 (byte-identical m85 twin; the ra2
   views and the claimed MPCooperative override / netshare callers disagree on its parameters - PROPOSALS 1), the unexecuted m85
   mpcoop.cpp twins (PROPOSALS 2) and 16 template icf slots (link-step folding, dead2 PROPOSALS 2).
+- 2026-12-02 (agents lp15 + c2study11): OwnerDraw::List_Proc `wide` web (8 bytes, 0x26b7-0x27df, code 0x3738 vs 0x3730) is split-type with a global cause (R36-R38: lparam#80's ebx/ebp pick at pop 398 and pop order empty `wide`; its own growth reaches the insert case with only edi free). 33 local natural shapes fail (lp15 TRIED.md, c2study11 TESTS.md). Candidate for end-phase whole-function count work together with List_Proc's other count-type ties, not for kind-1 shape searches.
