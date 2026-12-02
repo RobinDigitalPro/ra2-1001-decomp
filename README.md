@@ -12,14 +12,14 @@ Our target binary is the GAME.EXE of an **old repack of Red Alert 2 1.001**, not
 
 | Measure | Value |
 |---|---|
-| Byte-identical functions (claims) | 17,888 |
+| Byte-identical functions (claims) | 17,889 |
 | Share of `.text` compiled from our own source | 97.56 % |
-| The rest of `.text` | identified VC6 library code and import thunks, plus 3 near-equal functions (7.1 KB, 0.20 %) |
+| The rest of `.text` | identified VC6 library code and import thunks, plus 2 near-equal functions (6.1 KB, 0.17 %) |
 | Game logic not yet byte-identical | none |
-| Functionally equivalent near misses (`metadata/level2_near_equal.json`) | 3 (UI, render, statistics) |
+| Functionally equivalent near misses (`metadata/level2_near_equal.json`) | 2 (UI, statistics) |
 | Matched with a documented repack patch (`metadata/level2_repack_patches.json`) | 5 |
 | Identical empty bodies placed by source order (`metadata/level2_order_placed.json`) | 28 |
-| Complete GAME.EXE built from this repository | 17,735 functions byte-identical in the linked image, every other one proven equivalent; startup table and imports equal to the original |
+| Complete GAME.EXE built from this repository | 17,736 functions byte-identical in the linked image, every other one proven equivalent; startup table and imports equal to the original |
 
 - A function counts as **matched** only when every byte outside relocations equals the original and every relocation is bound to the right target.
 - **NEAR_EQUAL** functions differ only in register choice, instruction order or encoding. They are listed separately and do not count as matched.

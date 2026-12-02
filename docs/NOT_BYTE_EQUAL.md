@@ -25,3 +25,5 @@ Update 2026-12-02 (lp16): OwnerDraw::List_Proc 0x1ee640 is now isd2 13 (code 0x3
 Update 2026-12-02 (job lead + lp17): OwnerDraw::List_Proc 0x1ee640 is 14,490 / 14,526 bytes exact (36 bytes in two operand-order ties, isd2 14, no block move).
 
 Update 2026-12-02: OwnerDraw::List_Proc 0x1ee640 is BYTE-EXACT and claimed. Near-equal left: Init_Control_Animation 0x1e04d0 (96 B, R22 priority / pop order), SurfaceCacheClass::CachePCX 0x281d00 (9 B, split piece ids R27/R28), Send_Statistics_Packet 0x28e3f0 (2 B, bitfield load narrowed in IL simplification). None is game logic.
+
+Update 2026-12-02: SurfaceCacheClass::CachePCX 0x281d00 is BYTE-EXACT and claimed (traced COUNT ANCHOR in srfcache.cpp, cport1). Near-equal left: Init_Control_Animation 0x1e04d0 (96 B, external job round 5), Send_Statistics_Packet 0x28e3f0 (2 B).

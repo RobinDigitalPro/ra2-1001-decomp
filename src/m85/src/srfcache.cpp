@@ -18,6 +18,7 @@
 #include "ccfile.h"
 #include "dsurface.h"
 #include "ownrdraw.h"
+enum CountAnchorSrfcachePcx { CountAnchorSrfcachePcx_1, CountAnchorSrfcachePcx_2, CountAnchorSrfcachePcx_3, CountAnchorSrfcachePcx_4, CountAnchorSrfcachePcx_5, CountAnchorSrfcachePcx_6, CountAnchorSrfcachePcx_7, CountAnchorSrfcachePcx_8, CountAnchorSrfcachePcx_9, CountAnchorSrfcachePcx_10, CountAnchorSrfcachePcx_11, CountAnchorSrfcachePcx_12, CountAnchorSrfcachePcx_13, CountAnchorSrfcachePcx_14, CountAnchorSrfcachePcx_15, CountAnchorSrfcachePcx_16, CountAnchorSrfcachePcx_17, CountAnchorSrfcachePcx_18, CountAnchorSrfcachePcx_19, CountAnchorSrfcachePcx_20, CountAnchorSrfcachePcx_21, CountAnchorSrfcachePcx_22, CountAnchorSrfcachePcx_23, CountAnchorSrfcachePcx_24, CountAnchorSrfcachePcx_25, CountAnchorSrfcachePcx_26, CountAnchorSrfcachePcx_27, CountAnchorSrfcachePcx_28, CountAnchorSrfcachePcx_29, CountAnchorSrfcachePcx_30, CountAnchorSrfcachePcx_31, CountAnchorSrfcachePcx_32, CountAnchorSrfcachePcx_33, CountAnchorSrfcachePcx_34, CountAnchorSrfcachePcx_35, CountAnchorSrfcachePcx_36 }; // level-2 1.001: COUNT ANCHOR (end phase, cport1 2026-12-02) 36 enumerators before pcx.h (centre of the window): CachePCX 0x281d00 is exact for 20..52 enumerators here (also before ownrdraw.h; before dsurface.h only 44..52; after pcx.h never), 9 bytes outside. Traced (level2_ilsplit): the count permutes C2's initial web ids of the parameters (bpp #7 / this #9 -> this #7 / bpp #8), so split 0 creates this's piece before bpp's and the two RELOADs at the bpp == 2 join come out in 1.001's order (R27/R28). gibbo101 and meastes bodies verbatim, getValue forms: no change (cport1 TRACE)
 #include "pcx.h"
 #include "wstring.h" // RA2: the cache is keyed by Wstring
 
@@ -243,8 +244,8 @@ bool SurfaceCacheClass::CachePCX(char const *name, int bpp, int red_channel)
 {
 	// level-2 1.001: body adopted from gibbo101/ra2-decomp src/srfcache.cpp @94adbad (GPL-3.0-or-later; YR CachePCX
 	// 0x6B9D00, 1046 bytes = the 1.001 size): pal16 inside the bpp == 2 block, a real old_entry, getPointer +
-	// remove(key). 1.001 then calls Dictionary::remove(key, value) out of line (0x682c30). Not yet byte-identical:
-	// one swapped reload pair at +0x1da (this/bpp after delete pcx; level2_symgauge: insensitive).
+	// remove(key). 1.001 then calls Dictionary::remove(key, value) out of line (0x682c30). Byte-identical with the
+	// COUNT ANCHOR before pcx.h (the this/bpp reload order at +0x1da follows the parameters' initial web ids).
 	int i;
 	RGBClass pal[256];
 	SurfaceCacheEntry new_entry;

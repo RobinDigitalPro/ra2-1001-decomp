@@ -77531,6 +77531,12 @@
   "name": "SurfaceCacheClass::CacheBMP"
  },
  {
+  "rva": "0x281d00",
+  "tu": "src/m85/src/srfcache.cpp",
+  "symbol": "?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z",
+  "name": "SurfaceCacheClass::CachePCX"
+ },
+ {
   "rva": "0x282120",
   "tu": "src/m85/src/srfcache.cpp",
   "symbol": "?CachePalettedPCX@SurfaceCacheClass@@QAE_NPBD@Z",
