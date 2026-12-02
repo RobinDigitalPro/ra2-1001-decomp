@@ -331,51 +331,52 @@ extern int SidebarWidth; // RA2: 0x7ADD80
 extern int Alternate_Frame_Color; // RA2: as above
 extern int Base_Screen_Height; // RA2: as above
 extern int Base_Screen_Width; // RA2: as above
-int Border_Width; // RA2: as above
-int Brown_Color; // RA2: as above
+extern int Border_Width; // RA2: as above
+extern int Brown_Color; // RA2: as above
 extern ShapeSet *Button_Strip_Shape; // RA2: as above
 extern Rect *Button_Strip_Top; // RA2: as above
 extern Dictionary<unsigned int, OwnerDraw::WinData> Control_Table; // RA2: as above
-int Dark_Brown_Color; // RA2: as above
+extern int Dark_Brown_Color; // RA2: as above
 extern int Dark_Grey_Color; // RA2: as above
 extern Rect *Default_Button_Y; // RA2: as above
-int Default_Frame_Color; // RA2: as above
-int Dim_Alpha; // RA2: as above
-int Disabled_Text_Color; // RA2: as above
-int Fill_Color; // RA2: as above
-int Frame_Color; // RA2: as above
+extern int Default_Frame_Color; // RA2: as above
+extern int Dim_Alpha; // RA2: as above
+extern int Disabled_Text_Color; // RA2: as above
+extern int Fill_Color; // RA2: as above
+extern int Frame_Color; // RA2: as above
 extern Rect *Free_Button_Strip; // RA2: as above
-int Glow_Color; // RA2: as above
-int Grey_Color; // RA2: as above
+extern int Glow_Color; // RA2: as above
+extern int Grey_Color; // RA2: as above
 extern int Highlight_Text_Color; // RA2: as above
 extern int Light_Grey_Color; // RA2: as above
-int Olive_Color; // RA2: as above
+extern int Olive_Color; // RA2: as above
 extern int Online_Session_State; // RA2: as above
 extern int Pressed_Fill_Color; // RA2: as above
 extern int const LoadScreenWidths[]; // RA2: {640, 800, 1024} at 0x007ADD68
 extern int ObserverMode; // RA2: as above
-int Tab_Text_Color; // RA2: as above
-int Text_Color; // RA2: as above
-int Visible_Default_Buttons; // RA2: as above
-int Visible_Free_Buttons; // RA2: as above
-int White_Color; // RA2: as above
-int Classes_Registered; // RA2: as above
-HWND Current_Dialog; // RA2: as above
+extern int Tab_Text_Color; // RA2: as above
+extern int Text_Color; // RA2: as above
+extern int Visible_Default_Buttons; // RA2: as above
+extern int Visible_Free_Buttons; // RA2: as above
+extern int White_Color; // RA2: as above
+extern int Classes_Registered; // RA2: as above
+extern HWND Current_Dialog; // RA2: as above
 extern Rect *Default_Button_Strip; // RA2: as above
-int Surface_Count; // RA2: as above
+extern int Surface_Count; // RA2: as above
 namespace OwnerDraw { extern unsigned short Blue_Mask; } // RA2: as above
-unsigned short Edit_Buffer[0x1400]; // RA2: as above
+extern unsigned short Edit_Buffer[0x1400]; // RA2: as above
 namespace OwnerDraw { extern unsigned short Red_Mask, Green_Mask; } // RA2: as above
 extern OwnerDraw::Tooltip ODTooltip; // RA2: as above
 extern int BlueLeft; // RA2: as above
 extern int BlueRight; // RA2: as above
 extern int GreenLeft; // RA2: as above
 extern int GreenRight; // RA2: as above
-int Mouse_Release_Depth; // RA2: as above
+extern int Mouse_Release_Depth; // RA2: as above
 extern int RedLeft; // RA2: as above
 extern int RedRight; // RA2: as above
 extern int const LoadScreenHeights[]; // RA2: {480, 600, 768} at 0x007ADD74
 extern int Counter; // RA2: as above
+extern bool Session_Busy; // level-2 1.001: COUNT ANCHOR (end phase, link8): no use left (Session_Busy is Session.NetOpen, Session+0x2374); removing the declaration changes Control_Proc 0x1e6550. Traced (endB 2026-12-02, W54): 1 C1 symbol sequence number (FE +0x28); without it every named local of Control_Proc is -1 (fetrace/numdelta: cls4 -1 x187), C2 renumbers the named webs (3,396 bytes differ). // RA2: as above
 extern int IMEComposing; // RA2: as above
 extern int IMECompositionCursorPos; // RA2: as above
 extern unsigned short IMECompositionString[256]; // RA2: as above
@@ -383,7 +384,7 @@ extern int IMECompositionStringLength; // RA2: as above
 bool Is_In_Main_Loop(); // RA2: as above
 bool __fastcall Main_Loop(); // RA2: as above
 extern void* DialogControl_Vtable; // RA2: as above
-char const *Dialog_Back_Name = "dbak6440.pcx"; // RA2: as above
+extern char const *Dialog_Back_Name; // RA2: as above
 
 
 void __fastcall Inflate_Rect(Rect & rect, int amount); // RA2: 0x6F1B00 (progress.cpp)
@@ -1373,7 +1374,7 @@ int __fastcall Control_Image(unsigned int key, HWND window) // RA2: as above
 }
 
 
-char const *Listed_Kind_Art_Name = "SDWRNANM.SHP"; // RA2: as above
+extern char const *Listed_Kind_Art_Name; // RA2: as above
 extern void *Art_Side_Animation; // RA2: as above
 extern void *Art_Button_Corner; // RA2: as above
 extern void *Art_Side_Strip; // RA2: as above
@@ -2920,7 +2921,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse) // RA2: as above
     bool has_d5 = record->IsLobbyArt; // RA2: as above; level-2 1.001: no null check on the record
 
     ConvertClass *drawer = (ConvertClass *)Get_Drawer(); // RA2: as above
-    ConvertClass *drawer_b = Get_Button_Anim_Drawer(); // RA2: as above
+    ConvertClass *drawer_b = (ConvertClass *)Get_Button_Anim_Drawer(); // RA2: as above; level-2 1.001: STEERING redundant cast (the callee returns ConvertClass *; removing the casts changes Control_Proc 0x1e6550, names1)
     ShapeSet *shape_e8 = ArtSlideTop; // RA2: as above
     ShapeSet *shape_b8 = Slide_Button_Shape; // RA2: as above
     ShapeSet *shape_ec = ArtSlideMPButton; // RA2: as above
@@ -3901,7 +3902,9 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM) // RA2: as above
     unsigned int key = (unsigned int)parent; // STEERING: dictionary key for control lookups.
     WinData *record = Get_Record(window); // RA2: as above; level-2 1.001: the record is held in a register
     // level-2 1.001: no null check on the record
-    // level-2 1.001: STEERING retained image and shape temporaries for the VC6 inline budget.
+    // level-2 1.001: STEERING (own16) explicit temporaries for the image, the shape and the typing sound: together 15 front-end
+    // units (5 each, C2_RULES_3 R9), so C2's inline budget B = 2 x size(ICA) (R10) also expands Is_Image_Mode3_Control's
+    // getPointer as in 1.001 (GG|KKGGG, level2_inltrace). The code is unchanged by the temporaries themselves. For REMATCH.
     if (Is_Tested_Control((unsigned int)parent, window)) { // RA2: as above
         record->PictureMode = 1; // RA2: as above
         ((ControlAnimationState *)record->Animation)->IsPlaying = false; // RA2: as above
@@ -3909,7 +3912,8 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM) // RA2: as above
         ((ControlAnimationState *)record->Animation)->ControlHeight = OwnerDraw_Control_Height((unsigned int)parent, window); // RA2: as above
         ((ControlAnimationState *)record->Animation)->ControlKind = OwnerDraw_Control_Kind((unsigned int)parent, window); // RA2: as above
         ((ControlAnimationState *)record->Animation)->ControlFlags = OwnerDraw_Control_Flags((unsigned int)parent, window); // RA2: as above
-        record->TypingSound = Control_Typing_Sound((unsigned int)parent, window);
+        int sound = Control_Typing_Sound((unsigned int)parent, window); // RA2: as above; level-2 1.001: STEERING temporary (see above)
+        record->TypingSound = sound; // RA2: as above
         return TRUE; // RA2: as above
     }
     bool animated = false; // RA2: as above
@@ -5367,7 +5371,7 @@ BOOL __stdcall Set_Paint_Disabled(HWND window, LPARAM lparam) // RA2: as above
 
 namespace OwnerDraw { // RA2: as above
 
-int Masks_Ready; // RA2: as above
+extern int Masks_Ready; // RA2: as above
 LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: as above
 LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: as above
 LRESULT __stdcall New_Edit_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: as above
@@ -5546,7 +5550,7 @@ OwnerDraw::Tooltip::Tooltip() // RA2: as above
 
 
 namespace OwnerDraw { // RA2: as above
-long ODLastTooltipTime; // RA2: as above
+extern long ODLastTooltipTime; // RA2: as above
 bool __fastcall Start_Tooltip(Rect const &area, unsigned short const *text, HWND window) // RA2: as above
 {
     End_Tooltip(); // RA2: as above
@@ -5880,7 +5884,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 			target = (HWND)wparam;
 		}
 
-		for (int index = 0, scan = 0; index < hwndarray.length(); index++) {
+		for (int index = 0, scan = 0; index < hwndarray.length(); ++index) { // level-2 1.001: STEERING declare the traversal index first to match the modal-list register allocation.
 			hwndarray.get(topwindow, scan);
 			if (topwindow == target) {
 				hwndarray.remove(scan);
@@ -6027,13 +6031,14 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
         *(int *)((char *)data + 0x30) = wparam;
         allow_proc = false; // RA2: as above
     } else if (message == 0x4B2) { // RA2: as above
-        wchar_t const *old_text = data->Text;
-        wchar_t const *new_text = (wchar_t const *)lparam;
-        bool either = old_text || new_text;
-        bool added = !old_text && new_text;
-        bool removed = old_text && !new_text;
-        bool changed = added || removed || (either && wcscmp(old_text, new_text) != 0);
-        data->Set_Wide_Text(new_text);
+        wchar_t const *text = data->Text; // RA2: as above
+        // level-2 1.001: STEERING the new text is read from lparam directly (no named copy): keeps the TU label count that
+        // fixes the count-type frame-slot ties of Owner_Button_Proc and Trackbar_Proc (GUIDE C6). For REMATCH.
+        bool either = text != 0 || lparam != 0; // RA2: as above
+        bool added = text == 0 && lparam != 0; // RA2: as above
+        bool removed = text != 0 && lparam == 0; // RA2: as above
+        bool changed = added || removed || (either && wcscmp(text, (wchar_t const *)lparam) != 0); // RA2: as above
+        data->Set_Wide_Text((wchar_t const *)lparam); // RA2: as above
         data->Reserved_2C = 0; // RA2: as above
         if (changed && data->PictureMode == 1 && data->Reserved_94[0xA8 - 0x94]) { // RA2: as above
             KillTimer(window, 0);
@@ -6358,7 +6363,10 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 	WinData * data = Get_Record(window); // RA2: as above
 	// level-2 1.001: no null check on the record
 	int state = data->ItemState; // RA2: as above
+	// level-2 1.001: STEERING style is declared before color: TU count-type frame-slot tie (GUIDE L103, AGENTS rule 6;
+	// rematched again after the List_Proc edits, agent lp1). For REMATCH.
 	LONG style = GetWindowLongA(window, GWL_STYLE); // RA2: as above
+	unsigned long color = Text_Color; // RA2: as above
 
 	switch (message) {
 		case WM_TIMER: // RA2: as above
@@ -6385,7 +6393,7 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 				return(0);
 			}
 			Rect rect = origin;
-			unsigned color = Text_Color;
+			color = Text_Color; // RA2: as above
 			if (!data->Back) { // RA2: as above
 				BSurface * captured = new BSurface(client.right + 1, client.bottom + 1, 2); // RA2: as above
 				data->Back = captured; // RA2: as above
@@ -6406,7 +6414,7 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 				ShapeSet * shape = 0; // RA2: as above
 				int frame = 0;
 				if (data->ButtonKind == 1) { // RA2: as above
-					drawer = Get_Button_Anim_Drawer();
+					drawer = (ConvertClass *)Get_Button_Anim_Drawer(); // RA2: as above; level-2 1.001: STEERING redundant cast (the callee returns ConvertClass *; removing the casts changes Control_Proc 0x1e6550, names1)
 					shape = Slide_Button_Shape; // RA2: as above
 					int selected_frame = 2; // RA2: as above
 					if (state & 1) {
@@ -6986,7 +6994,7 @@ struct EditRecord { // RA2: the control record's fields 0x5F22A0 uses
 
 namespace OwnerDraw { // RA2: as above
 
-int Caret_Hidden; // RA2: 0xA763EC, the caret blink state Draw_Edit_Text reads
+extern int Caret_Hidden; // RA2: 0xA763EC, the caret blink state Draw_Edit_Text reads
 
 /*
 **	RA2: the window procedure of the "NewEdit" control, an edit control that keeps its text in the record as wide
@@ -7545,7 +7553,7 @@ LRESULT __stdcall Static_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 		}
 	}
 	default:
-		goto call_original; // WM_DESTROY also forwards to the original window procedure.
+		goto call_original; // level-2 1.001: STEERING preserve the original default dispatch block.
 	case OD_SUBCLASSED: {
 		WNDPROC proc = NULL;
 		Window_Proc_Table.getValue(window, proc);
@@ -9456,7 +9464,7 @@ template<> inline char ArrayList<OwnerDraw::CellData>::replace(OwnerDraw::CellDa
 		bounded = Entries_ - 1;
 
 
-	(Vector_ + bounded)->~CellData();
+	(Vector_ + bounded)->~CellData(); // level-2 1.001: STEERING-COUNT plain element pointer (build12964 form, lp12): P's byte-distance form costs OD_SETCELL 6 lines (0x251d) under this List_Proc
 	Copy_List_Cell_0(Vector_ + bounded, node);
 
 	return(TRUE);

@@ -75,8 +75,8 @@ bool HicolorFlag = true; // level-2 1.001: retail 0x7b8f98 (.data), referenced 4
 // level-2 1.001: Difficulty_Labels (retail 0x7c34f4) is defined in GameDlg.CPP, its module (endF)
 // level-2 1.001: MinFrameRate (retail 0x7ca76c) is defined in src/m85/src/logic.cpp, its module (dat1)
 // level-2 1.001: BufferZoneWidth (retail 0x7ca770) is defined in src/m85/src/logic.cpp, its module (dat1)
-// level-2 1.001: Dialog_Back_Name (retail 0x7d2e84) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Listed_Kind_Art_Name (retail 0x7d2ea4) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
+char const * Dialog_Back_Name = "dbak6440.pcx"; // level-2 1.001: retail 0x7d2e84 (.data), referenced 2
+char const * Listed_Kind_Art_Name = "SDWRNANM.SHP"; // level-2 1.001: retail 0x7d2ea4 (.data), referenced 1
 // level-2 1.001: PaletteExtension (retail 0x7d55ec) is defined in src/m85/src/palette.cpp, its module (dat1)
 unsigned int DebugTime = -1; // level-2 1.001: retail 0x7d64a0 (.data), referenced 2
 // level-2 1.001: BriefingButtonShapeName (retail 0x7d7de8) is defined in src/m85/src/radar.cpp, its module (dat1)
@@ -186,30 +186,30 @@ int MessageLoopCount; // level-2 1.001: retail 0xa39ed8 (.data), referenced 7
 bool Flag_A5A8BE; // level-2 1.001: retail 0xa5a8be (.data), referenced 3
 // level-2 1.001: DialString (retail 0xa5a8e0) is defined in src/ra2/NullDlg.CPP, its module (dat1)
 // level-2 1.001: DialSettings (retail 0xa5a92c) is defined in src/ra2/NullDlg.CPP, its module (dat1)
-// level-2 1.001: White_Color (retail 0xa5aeec) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Glow_Color (retail 0xa5af30) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Text_Color (retail 0xa5af44) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Brown_Color (retail 0xa5b230) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Frame_Color (retail 0xa5b340) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Visible_Free_Buttons (retail 0xa5b344) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Disabled_Text_Color (retail 0xa5b348) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Edit_Buffer (retail 0xa5b470) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Border_Width (retail 0xa5dc80) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Fill_Color (retail 0xa5dc98) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Olive_Color (retail 0xa5dc9c) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Tab_Text_Color (retail 0xa5dca8) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Default_Frame_Color (retail 0xa5dcac) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Grey_Color (retail 0xa5dcb0) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Visible_Default_Buttons (retail 0xa5df08) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Dim_Alpha (retail 0xa5df0c) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Current_Dialog (retail 0xa5df20) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Dark_Brown_Color (retail 0xa5df28) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Surface_Count (retail 0xa5df2c) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: OwnerDraw::Caret_Hidden (retail 0xa5df40) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Classes_Registered (retail 0xa5df44) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: OwnerDraw::Masks_Ready (retail 0xa5df4c) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: OwnerDraw::ODLastTooltipTime (retail 0xa5df50) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
-// level-2 1.001: Mouse_Release_Depth (retail 0xa5df64) is defined in src/m85/src/ownrdraw.cpp, its module (dat1)
+int White_Color; // level-2 1.001: retail 0xa5aeec (.data), referenced 1
+int Glow_Color; // level-2 1.001: retail 0xa5af30 (.data), referenced 1
+int Text_Color; // level-2 1.001: retail 0xa5af44 (.data), referenced 2
+int Brown_Color; // level-2 1.001: retail 0xa5b230 (.data), referenced 1
+int Frame_Color; // level-2 1.001: retail 0xa5b340 (.data), referenced 1
+int Visible_Free_Buttons; // level-2 1.001: retail 0xa5b344 (.data), referenced 1
+int Disabled_Text_Color; // level-2 1.001: retail 0xa5b348 (.data), referenced 1
+unsigned short Edit_Buffer[5120]; // level-2 1.001: retail 0xa5b470 (.data), referenced 1
+int Border_Width; // level-2 1.001: retail 0xa5dc80 (.data), referenced 1
+int Fill_Color; // level-2 1.001: retail 0xa5dc98 (.data), referenced 1
+int Olive_Color; // level-2 1.001: retail 0xa5dc9c (.data), referenced 1
+int Tab_Text_Color; // level-2 1.001: retail 0xa5dca8 (.data), referenced 1
+int Default_Frame_Color; // level-2 1.001: retail 0xa5dcac (.data), referenced 1
+int Grey_Color; // level-2 1.001: retail 0xa5dcb0 (.data), referenced 1
+int Visible_Default_Buttons; // level-2 1.001: retail 0xa5df08 (.data), referenced 1
+int Dim_Alpha; // level-2 1.001: retail 0xa5df0c (.data), referenced 1
+HWND__ * Current_Dialog; // level-2 1.001: retail 0xa5df20 (.data), referenced 1
+int Dark_Brown_Color; // level-2 1.001: retail 0xa5df28 (.data), referenced 1
+int Surface_Count; // level-2 1.001: retail 0xa5df2c (.data), referenced 1
+namespace OwnerDraw { int Caret_Hidden; } // level-2 1.001: retail 0xa5df40 (.data), referenced 1
+int Classes_Registered; // level-2 1.001: retail 0xa5df44 (.data), referenced 1
+namespace OwnerDraw { int Masks_Ready; } // level-2 1.001: retail 0xa5df4c (.data), referenced 1
+namespace OwnerDraw { long ODLastTooltipTime; } // level-2 1.001: retail 0xa5df50 (.data), referenced 1
+int Mouse_Release_Depth; // level-2 1.001: retail 0xa5df64 (.data), referenced 1
 SchemeLibrary * TheSchemeLibrary; // level-2 1.001: retail 0xa5df68 (.data), referenced 1
 // level-2 1.001: OptionsButtonShape (retail 0xa9de60) is defined in src/m85/src/radar.cpp, its module (dat1)
 // level-2 1.001: BriefingButtonShape (retail 0xa9de98) is defined in src/m85/src/radar.cpp, its module (dat1)
