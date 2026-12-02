@@ -550,11 +550,11 @@ void __fastcall Game::BlitMovie(void)
 }
 
 
-template class DynamicVectorClass<MovieHandle *>;
+// level-2 1.001: REMOVED `template class DynamicVectorClass<MovieHandle *>;` - tmpl1: explicit instantiation emits non-virtual members 1.001 does not have; the global's vtable instantiates the claimed virtuals implicitly
 
-template class VectorClass<MovieHandle *>;
+// level-2 1.001: REMOVED `template class VectorClass<MovieHandle *>;` - tmpl1: explicit instantiation emits non-virtual members 1.001 does not have; the global's vtable instantiates the claimed virtuals implicitly
 
-template class VectorClass<char const *>;
+// level-2 1.001: REMOVED `template class VectorClass<char const *>;` - tmpl1: explicit instantiation emits non-virtual members 1.001 does not have; the global's vtable instantiates the claimed virtuals implicitly
 
-template class DynamicVectorClass<char const *>;
+// level-2 1.001: REMOVED `template class DynamicVectorClass<char const *>;` - tmpl1: explicit instantiation emits non-virtual members 1.001 does not have; the global's vtable instantiates the claimed virtuals implicitly
 

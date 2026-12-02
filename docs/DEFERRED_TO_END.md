@@ -333,3 +333,4 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
     const), the named locals and the TU total stay at 0. Extra inline temporaries and a VectorClass<char *> vtable reference
     cause the 1,448-byte register-web difference. Next step: a C2 inline trace.
   - **Super 3 extra initialisers:** resolved earlier (endD).
+- 2026-12-02 (agent lp16): List_Proc residue 13 isd2 lines (commutative operand / base-index orders, L76; one register, one stack slot): count-type, end phase. The `wide` web residue of lp15 / c2study11 is GONE in the ported text (W71's "global" verdict held for the old text only). tmpl1: VectorClass<ScoutStruct>::GetItem stays an extra until ScoutStruct gets its memberwise copy ctor (final-exe anchor); then claim 0xf6220 moves to house GetItem<ScoutStruct>.

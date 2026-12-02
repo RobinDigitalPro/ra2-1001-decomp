@@ -678,12 +678,12 @@ Wstring const & Side_Code(int side);       // 0x354740 (WorldDom.cpp)
 // Out-of-line template members that GAME.EXE keeps in this file (0x324e90..0x325080) because VC6
 // declined to inline them at some call sites of the large functions below. The explicit
 // instantiations emit the same COMDATs while those call sites are not yet reproduced.
-template class rc_ptr<WorldDominationTour::CampaignProperties>;
-template class rc_ptr<WorldDominationTour::Territory>;
-template class rc_ptr<WorldDominationTour::Map>;
-template class VectorCursor<rc_ptr<WorldDominationTour::Territory>, DynamicVectorClass<rc_ptr<WorldDominationTour::Territory> > >;
-template class VectorCursor<MSSfxEntry *, DynamicVectorClass<MSSfxEntry *> >;
-template class VectorClass<MSSfxEntry *>;
+// level-2 1.001: REMOVED `template class rc_ptr<WorldDominationTour::CampaignProperties>;` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances
+// level-2 1.001: REMOVED `template class rc_ptr<WorldDominationTour::Territory>;` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances
+// level-2 1.001: REMOVED `template class rc_ptr<WorldDominationTour::Map>;` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances
+// level-2 1.001: REMOVED `template class VectorCursor<rc_ptr<WorldDominationTour::Territory>, DynamicVectorClass<rc_ptr<WorldDominationTour::Territory> > >;` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances
+// level-2 1.001: REMOVED `template class VectorCursor<MSSfxEntry *, DynamicVectorClass<MSSfxEntry *> >;` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances
+// level-2 1.001: REMOVED `template class VectorClass<MSSfxEntry *>;` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances
 
 using namespace WorldDominationTour;
 

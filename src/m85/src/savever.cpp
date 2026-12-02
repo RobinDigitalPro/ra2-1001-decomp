@@ -908,4 +908,4 @@ const WCHAR *Stream_Name_From_ID(int id)
 	return(NULL);
 }
 
-template class _com_ptr_t<_com_IIID<IStream, &__uuidof(IStream)> >;
+// level-2 1.001: REMOVED `template class _com_ptr_t<_com_IIID<IStream, &__uuidof(IStream)> >;` - tmpl1: explicit instantiation emits 40 members (and the CLSIDFromProgID / GetActiveObject imports) 1.001 does not have; its claimed bodies are implicit instances (operator-> / _Release in Load, _AddRef<IPiggyback> in reinf.cpp, VocClass::Has_Event in voc.cpp)

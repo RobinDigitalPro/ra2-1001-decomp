@@ -1296,10 +1296,10 @@ bool XSurface::Blit_From(Rect const & dcliprect, Rect const & destrect, Surface 
 #endif
 // level-2 1.001: LINK names5 2026-12-01: the blitter template instances that the compiled-out Blit_From body above instantiated
 // (BlitTrans<unsigned char>::BlitForward is the claim 0x3612c0 of this TU); explicit instantiation keeps them in this module
-template class BlitPlain<unsigned char>;
-template class BlitPlain<unsigned short>;
-template class BlitTrans<unsigned char>;
-template class BlitTrans<unsigned short>;
+// level-2 1.001: REMOVED `template class BlitPlain<unsigned char>;` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances
+// level-2 1.001: REMOVED `template class BlitPlain<unsigned short>;` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances
+template class BlitTrans<unsigned char>; // level-2 1.001: kept by tmpl1 - TU_75F270 (ra2 BLIT.H class specialization) only declares BlitForward; this m85 blitblit.h instance supplies the claimed 0x3612c0 body (its ctor / dtor stay as the price, 32 B)
+// level-2 1.001: REMOVED `template class BlitTrans<unsigned short>;` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances
 
 
 /***********************************************************************************************

@@ -19,3 +19,5 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 Plus, parked for the end phase (code ready or count effect): InfantryClass 0x1089d0, UnitClass::Deploy/Undeploy 0x2f3270/0x2f3280, (SyncState ctor/dtor 0x21ad30/0x21ad80 and SuperClass::Place 0x292ef0 are matched since 2026-11-28) (0 bytes, claim waits for per-TU constant bindings).
 
 Update 2026-12-02: InfantryClass 0x1089d0 and UnitClass::Deploy / Undeploy 0x2f3270 / 0x2f3280 are claimed (agent stub1); the parked list above is now SyncState / SuperClass::Place only where still listed in DEFERRED_TO_END.
+
+Update 2026-12-02 (lp16): OwnerDraw::List_Proc 0x1ee640 is now isd2 13 (code 0x3730 = retail, frame and 272 calls equal, no STEERING), meastes' exact 1.006 text ported; residue count-type (end phase).

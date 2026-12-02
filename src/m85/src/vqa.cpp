@@ -883,4 +883,4 @@ void vqanoop3(void)
 }
 
 
-template class DynamicVectorClass<MovieHandle *>;
+// level-2 1.001: REMOVED `template class DynamicVectorClass<MovieHandle *>;` - tmpl1: explicit instantiation emits non-virtual members 1.001 does not have; the global's vtable instantiates the claimed virtuals implicitly

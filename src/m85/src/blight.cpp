@@ -517,4 +517,4 @@ bool BuildingLightClass::Unlimbo(Coord const & coord, Dir256 dir)
 }
 
 
-template class TPoint3D<int>; // RA2: TPoint3D<int> instantiated here (0x00437160)
+// level-2 1.001: REMOVED `template class TPoint3D<int>; // RA2: TPoint3D<int> instantiated here (0x00437160)` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances

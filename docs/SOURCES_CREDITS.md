@@ -116,3 +116,15 @@ Every external source used. Credit them in the final release, and notify their a
 - 2026-12-01: DiskSwap::Get_Disk_ID, DiskSwap::Force_Available (src/m85/src/diskswap.cpp) and VolumeCheck (src/m85/src/volinfo.cpp) restored as original 1.001 source from mischa85/RedAlert2 @8f715e2 src/diskswap.cpp / src/volinfo.cpp (GPL-3.0-or-later, EA section 7 terms); byte-identical on 1.001 with the repack table reverted (Claude agent repack2). EventLength layout and the _AUD_system_master mmioFOURCC form follow meastes/redalert2-decomp (Claude agent data5).
 - 2026-12-01: BuildingClass::Exit_Object refinery arm order, Adjacent_Cell(Center_Coord().As_Cell(), FACING_SW) and the direct NavCom read follow meastes/redalert2-decomp @5c9abd3 src/building.cpp (GPL-3.0-or-later, EA section 7); byte-identical on 1.001 (Claude agent ne2).
 - 2026-12-02: SuperClass::SuperClass() 0x291d00 and SuperClass(SuperWeaponTypeClass *, HouseClass *) 0x291dd0 text from meastes/redalert2-decomp @5c9abd3 src/super.cpp (= mischa85/RedAlert2 @8f715e2 src/super.cpp; GPL-3.0-or-later, EA section 7 terms), with this tree's super.h member names, adopted into m85 super.cpp; byte-identical on 1.001 (Claude agent endD). The member Coord::operator == form follows mischa85 / TS TPoint3D (point.h).
+
+- 2026-12-02 (agent lp16, integrated):
+- meastes/redalert2-decomp @90107a38 (GPL-3.0-or-later), src/ownrdraw.cpp: OwnerDraw::List_Proc 0x5F6690 (exact in RA2 1.006 on
+  2026-12-02) and its inline On_WM_NCDESTROY (0x5FF380 form, TibSun's WM_NCDESTROY surface release with the lookup's result tested
+  first) adopted as the text of OUR List_Proc 0x1ee640 (lp16 alt_nosteer.cpp, integrated 2026-12-02), adapted for 1.001 (no record null check, 1.001 LB_SETSEL
+  growth, no IsAlternateColors store, Restore_Child inlined, two row-list pointers, LB_GETITEMRECT top local). Their four closing
+  forms (gibbo101/ra2-decomp#463 comment of 2026-12-02) were tested one by one on our previous text (TRIED.md).
+- gibbo101/ra2-decomp @22815c9 (GPL-3.0-or-later): the Yuri's Revenge ListBoxHandler text that most of meastes' List_Proc comes from
+  (their statement), the one-condition get-text test and H7 (`node->id = 0;` after Add_Node); evidence for H7 in 1.001 recorded by lp16
+  (inlined copy at 0x1f0e10 clears +4 after the head store; Combo_Proc's copy 0x1ee09e and Add_Node 0x1f8070 clear it before).
+- Thank-you note for later (only with the user's go-ahead): the full port of meastes' List_Proc moved our 1.001 List_Proc from isd2 74
+  to 10 (code size from 0x3738 to 0x3734; tables 29/36 -> 36/36) without any of our earlier STEERING / STEERING-COUNT lines.

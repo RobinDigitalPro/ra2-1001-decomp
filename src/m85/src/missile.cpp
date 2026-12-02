@@ -163,4 +163,4 @@ int Projectile_Motion(Coord & coord, TVelocity3D<double> & velocity, Coord const
 
 
 // level-2: adopted from gibbo101 missile.cpp (explicit instantiation of TVelocity3D<double>; 1.001 keeps the out-of-line operator+= at 0x63ED0)
-template class TVelocity3D<double>;
+// level-2 1.001: REMOVED `template class TVelocity3D<double>;` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances

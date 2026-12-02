@@ -201,4 +201,4 @@ WDT_GAME_OPTION_ITER & WDT_GAME_OPTION_ITER::operator = (const WDT_GAME_OPTION_I
 }
 
 // level-2: adopted from gibbo101 wdtconflict.cpp (explicit instantiation; 1.001 keeps VectorCursor::operator = out of line at 0x31FB10)
-template class VectorCursor<rc_ptr<GameOption>, WDT_GAME_OPTION_LIST>;
+// level-2 1.001: REMOVED `template class VectorCursor<rc_ptr<GameOption>, WDT_GAME_OPTION_LIST>;` - tmpl1: explicit instantiation emits members 1.001 does not have; the used members are implicit instances

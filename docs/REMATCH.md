@@ -1316,3 +1316,24 @@ src/m85/include/multiplayer.h as `// level-2 1.001: invented name <rva>`); repla
 
 Neutral offset names kept (purpose unclear): slots 1 / 2 / 39 `vt_entry_04 / vt_entry_08 / vt_entry_9C` (MPCooperative claims
 0x1a2e90 / 0x1a2ea0 / 0x1a2e40, formerly Slot01 / Slot02 / Slot39).
+- 2026-12-02 (agent lp16, integrated): OwnerDraw::List_Proc 0x1ee640 replaced by the port of meastes' exact 1.006 List_Proc (@90107a38, mostly gibbo101's YR ListBoxHandler text) in its steering-free form (lp16 alt_nosteer.cpp): isd2 74 -> 13 (11 struct, 1 reg, 1 slot), code 0x3738 -> 0x3730 (= retail), tables 36/36, frame 0x2d2c, calls 272/272, calldiff 0, moves 0. ALL earlier List_Proc STEERING / STEERING-COUNT entries (case-order note, shared goto exits, paint row reference, expanded Get_Item_Text, LB_GETITEMRECT juggling, get-text `text` copy, bottom-after-top note, named `cells` reference, function-level parent reuses) are CLOSED: their lines are gone. 1.001 adaptations: no record null check, LB_SETSEL grows to index+1, no IsAlternateColors store, Restore_Child inlined, two row-list pointers (TibSun naming). `node->Reserved_04 = 0;` after Add_Node is real code (1.001 evidence 0x1f0e10). Option kept in batch_reports/claude_lp16_*: final.cpp with the shared `height` + LB_GETITEMRECT `top` STEERING gives isd2 10 but code 0x3734.
+- 2026-12-02 (agent tmpl1, integrated):
+
+- REMOVED explicit instantiations (no rematch; every claim of the 11 touched TUs stays exact, every symbol both objects
+  share is byte/relocation identical, objgate changed 0): movies.cpp 4 lines, vqa.cpp 1, savever.cpp `_com_ptr_t<IStream>`,
+  ra2 WDTSel.cpp 6, blight.cpp TPoint3D<int>, missile.cpp TVelocity3D<double>, wdtconflict.cpp VectorCursor<rc_ptr<GameOption>>,
+  xsurface.cpp BlitPlain<uchar/ushort> + BlitTrans<ushort>, templates/BLIT_INSTANCES.cpp 70 of 81 lines. Markers
+  `// level-2 1.001: REMOVED `<line>` - tmpl1: ...`, line counts kept.
+- KEPT explicit instantiations (each with its reason in the source): xsurface.cpp `template class BlitTrans<unsigned char>;`
+  (claimed 0x3612c0 BlitForward; TU_75F270's BLIT.H specialization only declares it; ctor / dtor 32 B extra);
+  BLIT_INSTANCES.cpp 11 lines (BLIT.H-signature RLE Blit claims, BlitTransLucent50<ushort>::BlitForward; 22 ctor / dtor rows,
+  528 B extra). See PROPOSALS 1-2.
+- RESTORED `VocClass::Has_Event` (voc.cpp, removed by dead1) as the claim 0x309620 (label `level-2 1.001: RESTORED by tmpl1`).
+- `inline` added to the out-of-line definition of `ProgressScreenClass::Get_Current_Progress(int) const` (progress.cpp):
+  1.001 has no out-of-line copy; claims unchanged. Rework note: a non-VC6 build may drop the keyword freely.
+- Claim renames (identical bodies, the name the callers use): 0x232430 IPiggyback _AddRef (reinf), 0x252310 IStream
+  operator-> (savever), 0x2a1ea0 Point2D::operator-= (tactical), 0x31fb10 VectorCursor<TRect<int>>::operator= (wdtmap),
+  0x309620 VocClass::Has_Event (voc). Six twinfold rows become unnecessary (fold table 43 -> 37 at regeneration).
+- DEFERRED_TO_END (count-type, end phase): house.cpp `VectorClass<ScoutStruct>::GetItem` stays an extra until ScoutStruct
+  gets its memberwise copy ctor (W61 addition; needs the final-exe anchor); then claim 0xf6220 moves from blight
+  GetItem<SubzoneConnectionStruct> to house GetItem<ScoutStruct>.

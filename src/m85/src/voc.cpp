@@ -798,16 +798,16 @@ VocType VocClass::Voc_Type(void)
 }
 
 
-// level-2 1.001: REMOVED VocClass::Has_Event - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
-
-
-
-
-
-
-
-
-
+/// <summary>
+/// Can this sound effect be played?
+/// A sound whose sample could not be found in the mixfiles is silent, as is every sound
+/// while the game is running in quiet mode.
+/// </summary>
+/// <returns>bool; Is this sound effect available to be played?</returns>
+bool VocClass::Has_Event(void) const // RA2: a test of the event type; level-2 1.001: RESTORED by tmpl1 - retail 0x309620 (VA 0x709620, between Voc_Type and Voc_Event_Name; 1.006 0x00714A60 = Voc_Event_Name - 0x10) is this body, earlier claimed under the identical _com_ptr_t<IStream>::operator bool
+{
+	return(Event != NULL); // RA2: as above
+}
 
 
 /// <summary>

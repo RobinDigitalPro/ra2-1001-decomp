@@ -636,7 +636,7 @@ void ProgressScreenClass::Clear_Dialog(void)
 /// <summary>
 /// RA2: past the last player, the job itself; else that player's share of the job (0x6203F0).
 /// </summary>
-double ProgressScreenClass::Get_Current_Progress(int index) const
+inline double ProgressScreenClass::Get_Current_Progress(int index) const // level-2 1.001: inline (tmpl1) - 1.001 has no out-of-line copy; every call is expanded (1.006 0x6203F0 is out of line)
 {
 	return(PlayerProgress[index] / MainProgress); // level-2 1.001: no past-the-last-player test (inlined copies load the slot directly)
 }
