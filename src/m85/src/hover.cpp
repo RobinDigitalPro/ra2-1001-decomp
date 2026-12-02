@@ -504,7 +504,7 @@ MoveType HoverLocomotionClass::While_Moving(bool first_pass)
 			LinkedTo->Mark(MARK_UP);
 			LinkedTo->Clear_Occupy_Bit(LinkedTo->PositionCoord);
 			TubeClass * tube = Tubes[tubenum];
-			Cell exit = tube->Exit;
+			Cell exit = tube->Get_Exit(); // level-2 1.001: TubeClass::Get_Exit of tube.h (meastes_redalert2-decomp @2280483 src/hover.cpp form; pcr1)
 			HeadToCoord = exit.As_Coord();
 			memcpy((char*)&LinkedTo->Path, (char*)&LinkedTo->Path[1], sizeof(LinkedTo->Path[0]) * (CONQUER_PATH_MAX-1));
 			LinkedTo->LastPathingCell = HeadToCoord.As_Cell();

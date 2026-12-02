@@ -276,7 +276,7 @@ int MegamissionCounts[8]; // RA2: 0x00AABDB0; unit counts of the cached repeated
 char MegamissionLists[8][0x280]; // RA2: 0x00A76CA8; the cached repeated-megamission lists (the first unit and the event fields, then the other units, 5 bytes each)
 int MegamissionFrames[8]; // RA2: 0x00AABE94; frame each cached list was last used (0 = free)
 xTargetClass MegamissionUnitLists[64][128]; // RA2: 0x00AABED0; the units of the runs of the last megamission lists, 8 slots per player
-int SavedUnitCounts[8 * 8]; // RA2: 0x00A76B74; unit counts of the saved lists (64 ints, index slot + 8 * house; cleared column by column)
+int SavedUnitCounts[MAX_PLAYERS * ARRAY_SIZE(MegamissionCounts)]; // RA2: 0x00A76B74 (meastes_redalert2-decomp @2280483 spelling); unit counts of the saved lists (64 ints, index slot + 8 * house; cleared column by column)
 int SentFrameSyncCount = 0;
 
 //---------------------------------------------------------------------------
@@ -430,15 +430,15 @@ struct SyncState { // RA2: the game state of one frame, kept for the sync log (2
 	char *Buffer; // RA2: +0x334, the records, allocated on first use
 	unsigned int BufferSize; // RA2: +0x338, grown in 64K steps
 
-	SyncState(); // RA2: 0x0061AD30; level-2 1.001: STEERING-COUNT empty parameter lists on all four SyncState ctor/dtor spellings (TU-wide count: each "(void)" adds one unit and moves Print_CRCs 0x221b90 off its window)
-	~SyncState(); // RA2: 0x0061AD80
+	SyncState(void); // RA2: 0x0061AD30
+	~SyncState(void); // RA2: 0x0061AD80
 };
 
 /// <summary>
 /// Clears the record pointers and counts of an empty sync state. The record buffer is allocated on first use with this
 /// initial size. 1.001 emits this constructor out of line and also expands it in the SyncStates array initializer.
 /// </summary>
-SyncState::SyncState() // RA2: 0x0061AD30
+SyncState::SyncState(void) // RA2: 0x0061AD30
 {
 	Objects = NULL;
 	ObjectCount = 0;
@@ -455,7 +455,7 @@ SyncState::SyncState() // RA2: 0x0061AD30
 /// <summary>
 /// Frees the record buffer of a sync state.
 /// </summary>
-SyncState::~SyncState() // RA2: 0x0061AD80
+SyncState::~SyncState(void) // RA2: 0x0061AD80
 {
 	if (Buffer != NULL) {
 		delete [] Buffer;
@@ -507,7 +507,7 @@ static void Queue_Playback(void);
 static void Compute_Game_CRC(void);
 void Add_CRC(unsigned int *crc, unsigned int val);
 static void Print_CRCs(EventClass *ev);
-DebugPage * __fastcall Debug_Window_Get_Page(int index); // level-2 1.001: RVA 0x19a840, returns DebugPages[index] (1.006 Get_Mono). STEERING-COUNT redundant local redeclaration (mono.h declares it): without it Print_CRCs 0x221b90 swaps two loads (mono1)
+enum CountAnchorPrintCRCs { CountAnchorPrintCRCs_1, CountAnchorPrintCRCs_2, CountAnchorPrintCRCs_3, CountAnchorPrintCRCs_4, CountAnchorPrintCRCs_5, CountAnchorPrintCRCs_6, CountAnchorPrintCRCs_7, CountAnchorPrintCRCs_8, CountAnchorPrintCRCs_9, CountAnchorPrintCRCs_10, CountAnchorPrintCRCs_11, CountAnchorPrintCRCs_12, CountAnchorPrintCRCs_13, CountAnchorPrintCRCs_14, CountAnchorPrintCRCs_15, CountAnchorPrintCRCs_16, CountAnchorPrintCRCs_17, CountAnchorPrintCRCs_18, CountAnchorPrintCRCs_19, CountAnchorPrintCRCs_20, CountAnchorPrintCRCs_21, CountAnchorPrintCRCs_22, CountAnchorPrintCRCs_23, CountAnchorPrintCRCs_24, CountAnchorPrintCRCs_25, CountAnchorPrintCRCs_26, CountAnchorPrintCRCs_27, CountAnchorPrintCRCs_28, CountAnchorPrintCRCs_29, CountAnchorPrintCRCs_30, CountAnchorPrintCRCs_31, CountAnchorPrintCRCs_32, CountAnchorPrintCRCs_33, CountAnchorPrintCRCs_34, CountAnchorPrintCRCs_35, CountAnchorPrintCRCs_36, CountAnchorPrintCRCs_37, CountAnchorPrintCRCs_38, CountAnchorPrintCRCs_39, CountAnchorPrintCRCs_40, CountAnchorPrintCRCs_41, CountAnchorPrintCRCs_42, CountAnchorPrintCRCs_43, CountAnchorPrintCRCs_44, CountAnchorPrintCRCs_45 }; // level-2 1.001: COUNT ANCHOR (end phase, pcr1 2026-12-02) 46 C1 symbol numbers: the one count window of this TU. Print_CRCs 0x221b90 and Spread_Units_Around_Cell 0x220ac0 order their latch reloads by the TU-wide C1 symbol sequence number of their named locals (W54), period 64 (pcr1 gauge 0..70: exact at 0-2, 48, 51, 64-66 before the batch). It replaces the STEERING-COUNT SyncState `()` lists, the redundant Debug_Window_Get_Page redeclaration, the named packet view and the MaxMaxAhead snapshot, and absorbs the tube.h Get_Exit / Get_Count / Shift members, velocity.h TVelocity3D::Magnitude and the removed foot.h / unit.h anchor declarations. Re-gauge its size (pcr1 tools/agauge.py or var.py ANCHOR_<n>, all queue.cpp claims) after any declaration change before Print_CRCs.
 static void Init_Queue_Mono(ConnManClass *net);
 static void Update_Queue_Mono(ConnManClass *net, int flow_index);
 static void Print_Framesync_Values(int curframe, unsigned int max_ahead,
@@ -993,7 +993,7 @@ static void Queue_AI_Multiplayer(void)
 			MegamissionCounts[i] = 0; // RA2: as above
 		for (i = 0; i < 32; i += 4) // RA2: as above
 			for (int j = 0; j < 8; j++) // RA2: as above
-				*(int *)((char *)&SavedUnitCounts[j * 8] + i) = 0; // RA2: as above
+				*(int *)((char *)&SavedUnitCounts[j * ARRAY_SIZE(MegamissionCounts)] + i) = 0; // RA2: as above
 
 		//.....................................................................
 		// If we've loaded a saved game:
@@ -3027,7 +3027,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 	// level-2 1.001: body ported from meastes/redalert2-decomp (RA2 1.006, src/queue.cpp, commit 8ec3839c, GPL-3.0-or-later):
 	// while (numunits) loops with stepped src/dest/from cursors, one saved-list index (slot + 8 * house) and a flat
 	// SavedUnitCounts; the new-run loop's split target copy is gibbo101's (src/queue.cpp @ef1ae67, GPL-3.0-or-later).
-	char *packet = (char *)buf; // level-2 1.001: STEERING-COUNT one named packet view (TU-wide count: keeps Print_CRCs 0x221b90 exact)
+	// pcr1: the buffer is addressed as ((char *)buf) + pos at every read, as in the meastes text (no named packet view).
 	int pos = 0;                // current buffer parsing position
 	int leftover = bufsize;     // # bytes left to process
 	EventClass *event;          // event ptr for parsing buffer
@@ -3057,7 +3057,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 	datasize = (offsetof(EventClass, Data) +
 		size_of(EventClass, Data.FrameInfo)) - size_of(EventClass, Type);
 
-	event = (EventClass *)(packet + pos);
+	event = (EventClass *)(((char *)buf) + pos);
 	house = event->ID;
 
 	while ((unsigned)leftover >= (datasize + size_of(EventClass, Type)) ) {
@@ -3087,7 +3087,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 			// if MEGAMISSION event get the number of units (events to generate)
 			//..................................................................
 			else if (event->Type == EventClass::MEGAMISSION) {
-				numunits = *(((unsigned char *)packet) + pos + sizeof(eventdata.Type));
+				numunits = *(((unsigned char *)buf) + pos + sizeof(eventdata.Type));
 				pos += sizeof(numunits);
 				leftover -= sizeof(numunits);
 			}
@@ -3102,20 +3102,20 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 			switch (eventdata.Type) {
 				case (EventClass::RESPONSE_TIME):
 					memcpy ( &eventdata.Data.FrameInfo.Delay,
-						packet + pos + size_of(EventClass, Type),
+						((char *)buf) + pos + size_of(EventClass, Type),
 						datasize );
 					break;
 
 				case (EventClass::ADDPLAYER):
 
 					memcpy ( &eventdata.Data.Variable.Size,
-						packet + pos + size_of(EventClass, Type),
+						((char *)buf) + pos + size_of(EventClass, Type),
 						datasize );
 
 					eventdata.Data.Variable.Pointer =
 						new char[eventdata.Data.Variable.Size];
 					memcpy (eventdata.Data.Variable.Pointer,
-						packet + pos + size_of(EventClass, Type) + datasize,
+						((char *)buf) + pos + size_of(EventClass, Type) + datasize,
 						eventdata.Data.Variable.Size);
 
 					pos += eventdata.Data.Variable.Size;
@@ -3125,7 +3125,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 
 				case (EventClass::MEGAMISSION):
 					memcpy ( &eventdata.Data.MegaMission,
-						packet + pos + size_of(EventClass, Type),
+						((char *)buf) + pos + size_of(EventClass, Type),
 						datasize );
 
 					if (numunits > 1) {
@@ -3136,7 +3136,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 						leftover -= (datasize + sizeof(eventdata.Type));
 						datasize = sizeof(eventdata.Data.MegaMission.Whom);
 						DebugString("Decoding new MEGAMISSION\n");
-						index = (char)eventdata.Data.MegaMission.Unused_6 + house * ARRAY_SIZE(MegamissionCounts);
+						index = eventdata.Data.MegaMission.Slot + house * ARRAY_SIZE(MegamissionCounts);
 						MegamissionUnitLists[index][0] = eventdata.Data.MegaMission.Whom;
 						units = 1;
 						SavedUnitCounts[index] = units;
@@ -3144,15 +3144,15 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 							DebugString("Frame %d:Empty megamission decoded\n", Frame);
 						}
 						if (numunits) {
-							src = (xTargetClass *)(packet + pos);
+							src = (xTargetClass *)(((char *)buf) + pos);
 							dest = &MegamissionUnitLists[index][units];
 							while (numunits) {
 								if (!DoList.Add(eventdata)) {
 									return(-1);
 								}
 								// level-2: adopted from gibbo101 src/queue.cpp @ef1ae67 (YR 0x0064BDD0): the packed target is read once and its two
-								// fields are stored apart. level-2 1.001: STEERING split field copy (RTTI before count++, ID after numunits--) gives
-								// 1.001's store order; same values under any compiler.
+								// fields are stored apart (RTTI before count++, ID after numunits--). Community form, not steering: the meastes
+								// text (meastes_redalert2-decomp @2280483 src/queue.cpp) has the same split copy (pcr1 relabel).
 								xTargetClass const next = *src;
 								eventdata.Data.MegaMission.Whom.RTTI = next.RTTI;
 								count++;
@@ -3163,7 +3163,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 								SavedUnitCounts[index] = units;
 								if (numunits == 1) {
 									datasize -= sizeof(eventdata.Type);
-									DebugString("Got new unit list for player %d with %d units in slot %d\n", house, units, (char)eventdata.Data.MegaMission.Unused_6);
+									DebugString("Got new unit list for player %d with %d units in slot %d\n", house, units, eventdata.Data.MegaMission.Slot);
 									break;
 								} else {
 									pos += datasize;
@@ -3177,14 +3177,14 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 						// RA2: a run with the units of an earlier list
 						//.........................................................
 						pos += (datasize + sizeof(eventdata.Type));
-						index = (char)eventdata.Data.MegaMission.Unused_6 + house * ARRAY_SIZE(MegamissionCounts);
+						index = eventdata.Data.MegaMission.Slot + house * ARRAY_SIZE(MegamissionCounts);
 						numunits = SavedUnitCounts[index];
 						leftover -= (datasize + sizeof(eventdata.Type));
 						datasize = sizeof(eventdata.Data.MegaMission.Whom);
 						reused = 1;
 						eventdata.Data.MegaMission.Whom = MegamissionUnitLists[index][0];
 						if (!eventdata.Frame || !eventdata.Type) {
-							DebugString("Frame %d:Empty megamission decoded from slot %d. Player %d\n", Frame, (char)eventdata.Data.MegaMission.Unused_6, house);
+							DebugString("Frame %d:Empty megamission decoded from slot %d. Player %d\n", Frame, eventdata.Data.MegaMission.Slot, house);
 						}
 						if (numunits) {
 							from = &MegamissionUnitLists[index][reused];
@@ -3198,7 +3198,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 								memcpy(&eventdata.Data.MegaMission.Whom, from++, sizeof(xTargetClass));
 								if (numunits == 1) {
 									datasize = -1;
-									DebugString("Used old unit list in slot %d - %d bytes saved\n", (char)eventdata.Data.MegaMission.Unused_6, reused * sizeof(xTargetClass));
+									DebugString("Used old unit list in slot %d - %d bytes saved\n", eventdata.Data.MegaMission.Slot, reused * sizeof(xTargetClass));
 									break;
 								}
 							}
@@ -3208,7 +3208,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 
 				default:
 					memcpy ( &eventdata.Data,
-						packet + pos + size_of(EventClass, Type),
+						((char *)buf) + pos + size_of(EventClass, Type),
 						datasize );
 					break;
 			}
@@ -3232,7 +3232,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 			leftover -= (datasize + size_of(EventClass, Type));
 
 			if (leftover) {
-				event = (EventClass *)(packet + pos);
+				event = (EventClass *)(((char *)buf) + pos);
 				datasize = EventClass::EventLength[event->Type];
 				if (event->Type == EventClass::MEGAMISSION) {
 					datasize += sizeof(numunits);
@@ -3248,7 +3248,7 @@ int Extract_Compressed_Events(void *buf, int bufsize) // level-2: external, as i
 		else {
 			pos += (datasize + size_of(EventClass, Type));
 			leftover -= (datasize + size_of(EventClass, Type));
-			event = (EventClass *)(packet + pos);
+			event = (EventClass *)(((char *)buf) + pos);
 
 			//..................................................................
 			// size of FRAMESYNC event - EventType size
@@ -3801,6 +3801,7 @@ static void Print_CRCs(EventClass *ev)
 
 	int i,j;
 	FILE *fp;
+	HousesType house; // level-2 1.001: declared with the other locals, as in the TibSun text (opents_TibSun code/queue.cpp; pcr1)
 
 	char filename[512];
 	sprintf(filename, "SYNC%01d.TXT", PlayerPtr->HeapID);
@@ -3838,8 +3839,7 @@ static void Print_CRCs(EventClass *ev)
 	fprintf(fp, "Frames: %d\n", Frame);
 
 	fprintf(fp, "Average FPS: %d\n", SecondsPassed != 0 ? TotalFrames / SecondsPassed : 0);
-	int const ahead = Session.MaxMaxAhead; // level-2 1.001: STEERING-COUNT snapshot MaxMaxAhead to restore the loop reload order (Print_CRCs count window)
-	fprintf(fp, "Max MaxAhead: %d\n", ahead);
+	fprintf(fp, "Max MaxAhead: %d\n", Session.MaxMaxAhead);
 	fprintf(fp, "Latency setting: %d\n", Session.LatencyFudge);
 	fprintf(fp, "Game speed setting: %d\n", Options.GameSpeed);
 	fprintf(fp, "FrameSendRate: %d\n", Session.FrameSendRate);
@@ -3879,7 +3879,6 @@ static void Print_CRCs(EventClass *ev)
 	//
 	// Houses
 	//
-	HousesType house; // level-2 1.001: STEERING-COUNT declare the iterator at its first traversal (Print_CRCs count window).
 	for (house = HOUSE_FIRST; house < Houses.Count(); house++) {
 		GameCRC = 0;
 		HouseClass *housep = Houses[house];

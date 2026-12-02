@@ -1148,17 +1148,6 @@ void MapClass::Init_Cells(void)
  * HISTORY:                                                                                    *
  *   05/14/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-/*
-**	level-2 1.001: INFERRED helper. 1.001 loads Tubes[i] once and calls TPoint2D<short>::operator+= (0x167810) out of
-**	line for both ends; only a nested inline reproduces both (the flat statements inline the two additions).
-*/
-static inline void Shift_Tube(TubeClass * tube, Cell const & offset)
-{
-	tube->Enter += offset;
-	tube->Exit += offset;
-}
-
-
 void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_height, bool refresh_map)
 {
 	// level-2 1.001: the saved cells are indexed (cells[cellcount], cells_base[j]) instead of walked, the shift is a
@@ -1297,7 +1286,8 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 		}
 
 		for (int tube_index = 0; tube_index < Tubes.Count(); tube_index++) { // level-2 1.001: STEERING-COUNT own loop counter (meastes lane O149; count-sensitive, GUIDE L130); on the shared i any one of these four loops costs 1498 bytes
-			Shift_Tube(Tubes[tube_index], offset);
+			TubeClass * tube = Tubes[tube_index];
+			tube->Shift(offset);
 		}
 
 		Coord coord = Coord(offset, 0) - Coord(CELL_LEPTON_W / 2, CELL_LEPTON_H / 2, 0);

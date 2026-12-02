@@ -25,28 +25,6 @@
 
 
 namespace {
-	// level-2 1.001: STEERING initialize the homing velocity snapshot from its planar base and height.
-	struct MotionVector : public TVelocity2D<double>
-	{
-		MotionVector(const TVelocity2D<double> & planar, double z)
-			: TVelocity2D<double>(planar), Z(z) {}
-
-		double Z;
-	};
-
-	// level-2 1.001: STEERING give the speed return its own magnitude expansion.
-	struct MotionMagnitude
-	{
-		explicit MotionMagnitude(const TVelocity3D<double> & velocity) : Velocity(velocity) {}
-
-		double Magnitude() const
-		{
-			return fastmath::sqrt((Velocity.X * Velocity.X) + (Velocity.Y * Velocity.Y) + (Velocity.Z * Velocity.Z));
-		}
-
-		const TVelocity3D<double> & Velocity;
-	};
-
 	// level-2 1.001: STEERING name the turn difference at the yaw and low-altitude pitch sites.
 	inline bool Motion_Turn(DirType & current, const DirType & towards, const DirType & by)
 	{
@@ -94,9 +72,9 @@ int Projectile_Motion(Coord & coord, TVelocity3D<double> & velocity, Coord const
 		velocity.Set_Pitch(desired_pitch);
 		TVelocity3D<double> frame_velocity(velocity);
 		coord = coord + Point3D(frame_velocity.X, frame_velocity.Y, frame_velocity.Z);
-		return MotionMagnitude(velocity).Magnitude();
+		return(velocity.Magnitude()); // level-2 1.001: the community text (meastes / gibbo101 Projectile_Motion) with TVelocity3D::Magnitude of velocity.h (pcr1)
 	} else {
-		MotionVector frame_velocity(velocity, velocity.Z);
+		TVelocity3D<double> frame_velocity(velocity, velocity.Z); // level-2 1.001: the (planar, z) constructor of velocity.h, as the community text (meastes_redalert2-decomp @2280483 / gibbo101 Projectile_Motion; replaces the MotionVector STEERING struct, pcr1)
 		coord = coord + Point3D(frame_velocity.X, frame_velocity.Y, frame_velocity.Z);
 		int target_distance = coord.Distance_To(target_coord);
 		int horizontal_distance = Point2D(coord).Distance_To(Point2D(target_coord));

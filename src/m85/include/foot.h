@@ -451,7 +451,6 @@ class FootClass : public TechnoClass
 		**	Coordinate inquiry functions. These are used for both display and
 		**	combat purposes.
 		*/
-		bool On_Ground_Anchor(void) const; // level-2 1.001: COUNT ANCHOR for the removed 1.006 On_Ground override (retail FootClass slot = ObjectClass::On_Ground 0x5cda70); removing the declaration alone moves Print_CRCs 0x221b90 and AI_Build_Defense 0xf0690 (cleanup1 canary bisection). Deciding stage (trace1): a member declaration takes two C1 symbol sequence numbers (FE record +0x28); C2 numbers the named register webs from them, so the reload order at the loop latches (ascending piece id, C2 R27/R28) flips; symbol IDs, sorts and the free list are unchanged. Never defined or called (end phase)
 		virtual bool In_Air(void) const override;
 		virtual Coord Likely_Coord(void) const;
 		virtual bool Is_In_Same_Zone_As(ObjectClass const * object) const override;

@@ -221,13 +221,8 @@ void STDMETHODCALLTYPE WalkLocomotionClass::Force_Immediate_Destination(CoordStr
  * HISTORY:                                                                                    *
  *   07/29/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-// level-2 1.001: STEERING one-line file-local reads of TubeClass::Exit and Count, the TU-local form of the
-// Get_Exit()/Get_Count() members in meastes' include/tube.h (kept out of the shared header, GUIDE V10). Same
-// result as reading the members directly, which costs 4118 bytes here (the inline sites count, VC6_MATCHING_NOTES F113).
-static inline Cell Tube_Exit(TubeClass const * tube) { return(tube->Exit); }
-static inline int Tube_Count(TubeClass const * tube) { return(tube->Count); }
 
-// level-2: adopted from meastes src/walk.cpp @8ec3839 (Movement_AI, their lane F113 exact row; tube accessors as above)
+// level-2: adopted from meastes src/walk.cpp @8ec3839 (Movement_AI, their lane F113 exact row; tube accessors: TubeClass::Get_Exit / Get_Count of tube.h, pcr1)
 void WalkLocomotionClass::Movement_AI(bool first_pass)
 {
 	if (HeadToCoord == COORD_NONE) {
@@ -303,7 +298,7 @@ void WalkLocomotionClass::Movement_AI(bool first_pass)
 					LinkedTo->Clear_Occupy_Bit(LinkedTo->Get_Coord());
 
 					TubeClass * tube_ptr = Tubes[tube];
-					HeadToCoord = Coord(Tube_Exit(tube_ptr), 0);
+					HeadToCoord = Coord(tube_ptr->Get_Exit(), 0);
 
 					memcpy(&LinkedTo->Path[0], &LinkedTo->Path[1], sizeof(LinkedTo->Path[0]) * (ARRAY_SIZE(LinkedTo->Path) - 1));
 					LinkedTo->Path[ARRAY_SIZE(LinkedTo->Path) - 1] = FACING_NONE;
@@ -315,7 +310,7 @@ void WalkLocomotionClass::Movement_AI(bool first_pass)
 					LinkedTo->LastTubeCoord = LinkedTo->Get_Coord() + (Map[Adjacent_Cell(Cell(tube_ptr->Enter), tube_ptr->Dirs[0])].Cell_Coord() - enter_coord);
 
 					int start_h = Map.Get_Height_GL(LinkedTo->Get_Coord());
-					LinkedTo->LastTubeCoord.Z = start_h + (Map.Get_Height_GL(Coord(Tube_Exit(tube_ptr), 0)) - start_h) / Tube_Count(tube_ptr);
+					LinkedTo->LastTubeCoord.Z = start_h + (Map.Get_Height_GL(Coord(tube_ptr->Get_Exit(), 0)) - start_h) / tube_ptr->Get_Count();
 					return;
 				}
 

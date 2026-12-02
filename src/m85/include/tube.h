@@ -43,6 +43,10 @@ class TubeClass : public AbstractClass
 
 		bool Not_In_Tube(Cell const & cell) const;
 		void Add_Direction(FacingType dir);
+		Cell Get_Exit(void) const; // level-2 1.001: Get_Exit / Get_Count / Shift as in the community tube.h (meastes and gibbo101 include/tube.h);
+		int Get_Count(void) const; // no out-of-line copy in 1.001: every site expands them (walk / mech Movement_AI, MapClass::Set_Map_Dimensions)
+
+		void Shift(Cell const & offset);
 
 	public:
 		/*
@@ -82,3 +86,22 @@ class TubeClass : public AbstractClass
 		 */
 		static char const * INI_NAME;
 };
+
+
+inline Cell TubeClass::Get_Exit(void) const
+{
+	return(Exit);
+}
+
+
+inline int TubeClass::Get_Count(void) const
+{
+	return(Count);
+}
+
+
+inline void TubeClass::Shift(Cell const & offset)
+{
+	Enter += offset;
+	Exit += offset;
+}

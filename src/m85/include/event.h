@@ -169,7 +169,7 @@ class EventClass
 			struct {
 				xTargetClass	Whom;			// Whom to apply mission to.
 				char			Mission;			// What mission to apply. RA2: a byte
-				unsigned char	Unused_6;			// RA2
+				char			Slot;			// RA2: the sender's saved megamission list slot (meastes_redalert2-decomp @2280483 include/event.h; read by Extract_Compressed_Events)
 				xTargetClass	Target;			// Target to assign.
 				xTargetClass	Destination;	// Destination to assign.
 				xTargetClass	Follow;			// RA2

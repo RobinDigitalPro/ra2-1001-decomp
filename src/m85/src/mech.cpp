@@ -164,10 +164,6 @@ void STDMETHODCALLTYPE MechLocomotionClass::Force_Immediate_Destination(CoordStr
 
 
 
-static inline int Tube_Height_Step(Coord const & exit, int count, int from) // level-2 1.001: INFERRED from the hover tube path
-{
-	return((Map.Get_Height_GL(exit) - from) / count);
-}
 
 /// <summary>
 /// Handles the movement logic for a walking unit.
@@ -272,7 +268,7 @@ void MechLocomotionClass::Movement_AI(bool continue_moving)
 					LinkedTo->LastTubeCoord = LinkedTo->PositionCoord + offset;
 
 					int start_h = Map.Get_Height_GL(LinkedTo->Get_Coord());
-					LinkedTo->LastTubeCoord.Z = start_h + Tube_Height_Step(Cell(tubeptr->Exit), tubeptr->Count, start_h); // level-2 1.001: plain implicit conversion at the height call, not steering (explicit Coord(Cell(...)) gives the same bytes; audit steer1)
+					LinkedTo->LastTubeCoord.Z = start_h + (Map.Get_Height_GL(tubeptr->Get_Exit()) - start_h) / tubeptr->Get_Count();
 					return;
 				}
 

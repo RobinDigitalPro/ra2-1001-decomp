@@ -94,12 +94,9 @@ class TVelocity3D : public TVelocity2D<T>
 		TVelocity3D(const TVelocity3D & velocity) { BASECLASS::operator = (velocity); Z = velocity.Z; }
 		TVelocity3D(Dir256 pitch, Dir256 yaw, T magnitude);
 		TVelocity3D(DirType const & yaw, DirType const & pitch, T magnitude);
-		TVelocity3D(double angle, T magnitude);
 		TVelocity3D(T x, T y, T z) : BASECLASS(TVelocity2D<T>(x, y)), Z(z) {}
 		TVelocity3D(TPoint3D<int> const & pt) { T x = pt.X; T y = pt.Y; TVelocity2D<T> flat(x, y); BASECLASS::operator = (flat); Z = pt.Z; }
-#ifdef RA2_VELOCITY_PLANAR
-		TVelocity3D(BASECLASS const & planar, T z); // level-2 1.001: the planar part and Z apart (gibbo101/ra2-decomp include/velocity.h)
-#endif
+		TVelocity3D(BASECLASS const & planar, T z); // level-2 1.001: the planar part and Z apart (gibbo101/ra2-decomp and meastes_redalert2-decomp @2280483 include/velocity.h, in place of the unused TVelocity3D(double angle, T magnitude); pcr1)
 
 		void Set(T x, T y, T z)
 		{
@@ -111,6 +108,8 @@ class TVelocity3D : public TVelocity2D<T>
 		T Horizontal_Speed(void) const { return(fastmath::sqrt(X * X + Y * Y)); }
 
 		T Speed(void) const { return(fastmath::sqrt(X * X + Y * Y + Z * Z)); }
+
+		T Magnitude(void) const { return(fastmath::sqrt((X * X) + (Y * Y) + (Z * Z))); } // level-2 1.001: meastes / gibbo101 include/velocity.h (Projectile_Motion)
 
 		/*
 		 * Repoints the velocity to the given pitch, preserving the total speed
@@ -190,18 +189,17 @@ class TVelocity3D : public TVelocity2D<T>
 };
 
 
-#ifdef RA2_VELOCITY_PLANAR
 /*
  * level-2 1.001: builds a velocity from a planar velocity and a separate vertical
  * speed (gibbo101/ra2-decomp include/velocity.h). Z is passed by value, so a caller
- * that reads it from the source velocity does so before the planar copy. Per-TU
- * switch (GUIDE L62): the bare declaration shifts queue.cpp's Print_CRCs by 4 bytes.
+ * that reads it from the source velocity does so before the planar copy. For every
+ * TU since pcr1 (2026-12-02): it replaces the unused angle constructor one for one
+ * (count-neutral, all 18 velocity.h includers exact), so no per-TU switch is needed.
  */
 template <typename T>
 TVelocity3D<T>::TVelocity3D(BASECLASS const & planar, T z) : BASECLASS(planar), Z(z)
 {
 }
-#endif
 
 
 template <typename T>
@@ -230,15 +228,3 @@ TVelocity3D<T>::TVelocity3D(DirType const & yaw, DirType const & pitch, T magnit
 }
 
 
-/*
- * Builds a level velocity from a math angle in radians. Note that this form
- * negates the sine, matching the Get_Yaw/Set_Yaw convention (unlike the
- * direction constructors above).
- */
-template <typename T>
-TVelocity3D<T>::TVelocity3D(double angle, T magnitude)
-{
-	X = magnitude * fastmath::cos(angle);
-	Y = -(magnitude * fastmath::sin(angle));
-	Z = 0;
-}
