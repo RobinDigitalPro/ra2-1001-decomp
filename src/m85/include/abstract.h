@@ -74,8 +74,9 @@ class INoticeSource
 {
 	public:
 		// RA2: returns nothing and takes 4 bytes of arguments (AbstractClass's version: ret 4).
-		virtual void Unknown_Virtual_0(int) = 0;
+		virtual void Set_Notice(int) = 0;
 };
+enum CountAnchorSetNotice { }; // level-2 1.001: COUNT ANCHOR (end phase, endC) 1 C1 symbol number: renaming INoticeSource's virtual Unknown_Virtual_0 -> Set_Notice (claim 0x217f90 ?Set_Notice@ProgressScreenClass@@UAEXH@Z) ends the overload pair with INoticeSink's Unknown_Virtual_0(int, int) and takes one number less from here on (trace endC fe N_ren: -1 for every Print_CRCs local); without it queue.cpp Print_CRCs 0x221b90 moves (W54, twins2)
 
 class AbstractClass : public IPersistStream, public IRTTITypeInfo, public INoticeSink, public INoticeSource // RA2: INoticeSink and INoticeSource added
 {
@@ -128,7 +129,7 @@ class AbstractClass : public IPersistStream, public IRTTITypeInfo, public INotic
 
 		// RA2: AbstractClass's versions of the INoticeSink and INoticeSource virtuals.
 		virtual bool Unknown_Virtual_0(int, int) override;
-		virtual void Unknown_Virtual_0(int) override;
+		virtual void Set_Notice(int) override;
 
 		virtual HRESULT STDMETHODCALLTYPE QueryInterface(REFIID riid, LPVOID * ppvObject) override;
 		virtual ULONG STDMETHODCALLTYPE AddRef(void) override;

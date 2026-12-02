@@ -74,8 +74,11 @@
 
 #define RA2_SIDEBAR_INLINE_COLUMN_AVAILABILITY // level-2 1.001: STEERING per-TU header form (kind 1): sidebar.h declares the inline twin Column_Availability; StripClass::Recalc 0x275a60 3 -> 0
 #define RA2_HICOLOR_RGB_VIA_INTS // level-2 1.001: per-TU switch (dsurface.h): Build_Hicolor_Pixel(RGBClass) expands through the (red, green, blue) form, as in gibbo101/meastes; StripClass::Draw_It 0x274f90
+#define RA2_GEO_DROP (GEO_ZERO) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, geozero.h); endC: 1.001 sidebar has one zero rectangle, RECT_NONE at 0xaa1188 (read by the StripClass ctor, Blit_Sidebar, Draw_It), initialised first (0x270c40); the GeoZero copy was a second initialiser (merge5)
 #include "always.h"
+#include "rect.h" // level-2 1.001: endC: RECT_NONE (rect.h) is the module's first initialiser in 1.001 (0x270c40), before the geometry constants
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants (sidebar's own CELL_NONE copy at 0xaa1198)
+enum CountAnchorGeoZero { CountAnchorGeoZero_1, CountAnchorGeoZero_2, CountAnchorGeoZero_3, CountAnchorGeoZero_4, CountAnchorGeoZero_5 }; // level-2 1.001: COUNT ANCHOR (end phase, endC) 6 C1 symbol numbers: the count of the GeoZero static that RA2_GEO_DROP removes in geozero.h (trace endC fe S_drop: -6 for every global from geoconst1.h on); without it SelectClass::Action 0x2761a0 and Reposition_Sidebar 0x2770d0 move (W54)
 
 #include "sidebar.h"
 #include "bitfont.h" // RA2: the includes this file needs

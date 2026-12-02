@@ -234,8 +234,8 @@ void ProgressScreenClass::Set_Layout(Point2D pt, wchar_t const * string, bool fl
 /// <summary>
 /// RA2: the size of the bar: the shape's first frame and a 3-pixel border.
 /// </summary>
-// level-2 1.001: LINK ProgressScreenClass::Bar_Size is defined out of line once, as ?Shape_Size@ProgressScreenClass@@QAEXAAH0@Z in src/ra2/unnamed/TU_6166B0.cpp (claimed 0x216d00); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void ProgressScreenClass::Bar_Size(int * width, int * height)
+// level-2 1.001: endC: the claim 0x216d00 moved here from its twin Shape_Size in src/ra2/unnamed/TU_6166B0.cpp (as Flag_Size, ldprg1): this module's RECT_NONE (0xa5e500) has one owner (W29 / W58)
+void ProgressScreenClass::Bar_Size(int * width, int * height)
 {
 	Rect rect = Shape->Get_Rect(0);
 	*width = rect.Width + 6;
@@ -627,7 +627,7 @@ void ProgressScreenClass::Clear_Dialog(void)
 /// <summary>
 /// RA2: sets the notice sink that is told of the progress (0x6203E0).
 /// </summary>
-// level-2 1.001: twin of 0x217f90 (claimed in src/ra2/unnamed/TU_6166B0.cpp as Unknown_Virtual_0; twins1)
+// level-2 1.001: twin of 0x217f90 (claimed in src/ra2/unnamed/TU_6166B0.cpp as Set_Notice; twins1, endC)
 
 
 

@@ -241,6 +241,6 @@ bool AbstractClass::Unknown_Virtual_0(int, int) // RA2: see INoticeSink (abstrac
 }
 
 
-void AbstractClass::Unknown_Virtual_0(int) // RA2: see INoticeSource (abstract.h); AbstractClass's version is ret 4
+void AbstractClass::Set_Notice(int) // RA2: see INoticeSource (abstract.h); AbstractClass's version is ret 4
 {
 }

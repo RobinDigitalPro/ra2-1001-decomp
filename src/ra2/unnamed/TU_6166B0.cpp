@@ -2,7 +2,7 @@
 // Loading-screen progress display: ProgressScreenClass (RTTI name, one virtual slot inherited from
 // INoticeSource) and its global instance. All other names are provisional.
 #include "../RECT.H"
-static RectangleStruct const ZeroRectA(0, 0, 0, 0);
+// level-2 1.001: REMOVED ZeroRectA - endC: the module's zero rectangle at 0xa5e500 is m85 progress.cpp's RECT_NONE (claim 0x216690 moved to its initialiser)
 #include "../GAMECONST.H"
 #include "../VECTOR.H"
 #include "../SURFACE.H"
@@ -58,11 +58,11 @@ struct ShapeFileStruct {
 
 // INoticeSource's single slot here is a thiscall with one argument (0x217f90), unlike the
 // __stdcall no-argument declaration in COM.H.
-class INoticeSource { public: virtual void Unknown_Virtual_0(int value) = 0; }; class ProgressScreenClass : public INoticeSource { // level-2 1.001: the vptr is the INoticeSource base (m85 progress.h), so the double at +0x48 needs no padding (port2)
+class INoticeSource { public: virtual void Set_Notice(int value) = 0; }; class ProgressScreenClass : public INoticeSource { // level-2 1.001: the vptr is the INoticeSource base (m85 progress.h), so the double at +0x48 needs no padding (port2)
 public:
     ProgressScreenClass();
     ~ProgressScreenClass();
-    virtual void Unknown_Virtual_0(int value);
+    virtual void Set_Notice(int value);
 
     void Initialize(double progress, int count, struct HWND__ * dialog); // level-2 1.001: the m85 declaration (progress.h) of the claimed callers; count is an int (cmp eax,1; port2)
     void End(void);
@@ -206,18 +206,18 @@ void ProgressScreenClass::Set_Row_Width(int value)
     X78 = value;
 }
 
-void ProgressScreenClass::Shape_Size(int & width, int & height)
-{
-    RectangleStruct rect;
-    ShapeFrameStruct * frame = Shape->Get_Frame_Data(0);
-    if (frame != 0) {
-        rect = RectangleStruct(frame->X, frame->Y, frame->Width, frame->Height);
-    } else {
-        rect = ZeroRectA;
-    }
-    width = rect.Width + 6;
-    height = rect.Height + 6;
-}
+// level-2 1.001: REMOVED ProgressScreenClass::Shape_Size - endC: its claim 0x216d00 moved to the byte-identical m85 Bar_Size (src/m85/src/progress.cpp), which owns RECT_NONE (0xa5e500) with the claimed m85 readers
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED (ldprg1) ProgressScreenClass::Flag_Size: its claim 0x216d70 moved to the byte-identical m85 body (src/m85/src/progress.cpp, (int *, int *)), which the claimed m85 Box_Size, Flag_Offset and Draw_Flag inline and the claimed Draw_Player calls
 
@@ -241,7 +241,7 @@ void ProgressScreenClass::Shape_Size(int & width, int & height)
 
 
 
-void ProgressScreenClass::Unknown_Virtual_0(int value)
+void ProgressScreenClass::Set_Notice(int value)
 {
     Notice = value;
 }

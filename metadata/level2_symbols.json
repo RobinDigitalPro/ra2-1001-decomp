@@ -17830,11 +17830,6 @@
   "evidence": "function_start",
   "note": "hand-written voxel ASM routine; address read from its slot in VoxelDrawFunctions (0x7e3648), which the checker verifies slot by slot; start in function_map; bindfix 2026-11-18"
  },
- "?Unknown_Virtual_0@ProgressScreenClass@@UAEXH@Z": {
-  "address": "0x617f90",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
  "?Get_Splash_Bar_Drawer@@YIPAVConvertClass@@XZ": {
   "address": "0x6e7570",
   "evidence": "function_start",

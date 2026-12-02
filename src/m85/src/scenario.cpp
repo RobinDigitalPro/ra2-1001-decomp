@@ -973,7 +973,7 @@ bool Read_Scenario(char const * fname)
 
 		loader = LoadProgressMgr::Create(); // RA2: the load screen is set up here (0x65C903)
 		loader->Compute_Rects(); // RA2: as above
-		Progress.Unknown_Virtual_0((int)loader); // RA2: the manager is told of the progress (0x6203E0)
+		Progress.Set_Notice((int)loader); // RA2: the manager is told of the progress (0x6203E0)
 
 		int side = Player_Side(); // RA2: as above
 		Scen->IsGDI = (side == 0); // RA2: as above
@@ -1031,7 +1031,7 @@ bool Read_Scenario(char const * fname)
 		ScenarioInit--;
 		Scen->IsReadingScenario = false;
 		if (loader != NULL) { // RA2: the manager is given up
-			Progress.Unknown_Virtual_0(0); // RA2: as above
+			Progress.Set_Notice(0); // RA2: as above
 			delete loader; // RA2: as above
 		}
 		return(false);
@@ -1095,7 +1095,7 @@ bool Read_Scenario(char const * fname)
 	Progress.End();
 
 	if (loader != NULL) { // RA2: the manager is released
-		Progress.Unknown_Virtual_0(0); // RA2: as above
+		Progress.Set_Notice(0); // RA2: as above
 		loader->Release(); // RA2: as above
 	}
 

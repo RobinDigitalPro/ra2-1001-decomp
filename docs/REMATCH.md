@@ -1182,3 +1182,25 @@ declaration is the only form that restores a uniform -1 over all locals. They st
 - Integration order note: endB's firewall.h edit is comment-only (no count change, verified: wonline object identical on the
   re-based tree). A future firewall.h declaration change must be re-gauged against THIS wonline.cpp.
 
+
+## endC (2026-12-02): count anchors and cross-tree move
+
+## REMATCH.md (kind-2 COUNT ANCHORs, end phase, W54-traced; see result/trace/TRACE.md)
+- **sidebar.cpp, after `#include "geoconst1.h"`**: `enum CountAnchorGeoZero` (6 C1 numbers). Natural change: `RA2_GEO_DROP (GEO_ZERO)` and
+  `#include "rect.h"` first, so RECT_NONE (0xaa1188, read by the claimed StripClass ctor, Blit_Sidebar, Draw_It) is the module's one
+  zero-rectangle initialiser (0x270c40); the GeoZero copy is gone. Trace fe S_drop: -6 for every global from geoconst1.h on; without the
+  anchor SelectClass::Action 0x2761a0 and Reposition_Sidebar 0x2770d0 move. 20 sidebar `_$E` claims renamed (-3 from `_$E23`).
+- **mapgen.cpp, before the includes**: `enum CountAnchorLevelLeptonH` (6). `RA2_GEO_DROP (GEO_LEVEL_LEPTON_H)` removes `_$E7` (no mapgen
+  claim reads LEVEL_LEPTON_H). Trace fe M_drop: -6 from globals.h on (as endA wonline); without it Split_Region 0x16bd10 and
+  Create_Urban_Area 0x183940 move. 10 mapgen `_$E` claims renamed (-3).
+- **abstract.h, after class INoticeSource**: `enum CountAnchorSetNotice { };` (1). INoticeSource::Unknown_Virtual_0(int) -> Set_Notice
+  (claim 0x217f90 -> ?Set_Notice@ProgressScreenClass@@UAEXH@Z). Trace fe N_ren: the rename takes one number LESS (the overload pair with
+  INoticeSink's Unknown_Virtual_0(int, int) ends): -1 for every Print_CRCs record; without the anchor queue.cpp Print_CRCs 0x221b90 moves.
+  Includes every abstract.h includer: full check 17,884 exact. Any later rename of INoticeSink's virtual must re-trace (it does not
+  restore the number, the anchor does).
+
+## Cross-tree move (no anchor)
+- progress: claim 0x216690 (ra2 TU_6166B0 `_$E2` ZeroRectA) -> m85 progress.cpp `_$E4` (RECT_NONE 0xa5e500, read by 7 claimed m85
+  functions); claim 0x216d00 (ra2 Shape_Size) -> m85 `?Bar_Size@ProgressScreenClass@@QAEXPAH0@Z` (now out of line, byte-identical, as
+  ldprg1's Flag_Size); ra2 Shape_Size and ZeroRectA removed (labelled, line count kept); TU_6166B0 `_$E` -3 (12 renames).
+

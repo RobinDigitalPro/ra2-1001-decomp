@@ -48336,43 +48336,43 @@
  {
   "rva": "0x16a290",
   "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "_$E12",
+  "symbol": "_$E9",
   "name": "static initializer/destructor _$E2"
  },
  {
   "rva": "0x16a2b0",
   "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "_$E227",
+  "symbol": "_$E224",
   "name": "static initializer/destructor _$E227"
  },
  {
   "rva": "0x16a2d0",
   "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "_$E225",
+  "symbol": "_$E222",
   "name": "static initializer/destructor _$E225"
  },
  {
   "rva": "0x16a2e0",
   "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "_$E230",
+  "symbol": "_$E227",
   "name": "static initializer/destructor _$E230"
  },
  {
   "rva": "0x16a2f0",
   "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "_$E233",
+  "symbol": "_$E230",
   "name": "static initializer/destructor _$E233"
  },
  {
   "rva": "0x16a320",
   "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "_$E239",
+  "symbol": "_$E236",
   "name": "static initializer/destructor _$E239"
  },
  {
   "rva": "0x16a360",
   "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "_$E236",
+  "symbol": "_$E233",
   "name": "static initializer/destructor _$E236"
  },
  {
@@ -49572,19 +49572,19 @@
  {
   "rva": "0x188200",
   "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "_$E256",
+  "symbol": "_$E253",
   "name": "static initializer/destructor _$E256"
  },
  {
   "rva": "0x188220",
   "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "_$E253",
+  "symbol": "_$E250",
   "name": "static initializer/destructor _$E253"
  },
  {
   "rva": "0x18a770",
   "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "_$E254",
+  "symbol": "_$E251",
   "name": "static initializer/destructor _$E254"
  },
  {
@@ -66683,80 +66683,80 @@
  },
  {
   "rva": "0x216690",
-  "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E2",
+  "tu": "src/m85/src/progress.cpp",
+  "symbol": "_$E4",
   "name": "dynamic initializer (ZeroRect)"
  },
  {
   "rva": "0x2166b0",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2166e0",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E5",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x216700",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E8",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x216720",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E11",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x216740",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E14",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x216760",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E17",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x216780",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E20",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2167c0",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E26",
+  "symbol": "_$E23",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x2167f0",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E29",
+  "symbol": "_$E26",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x216820",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E32",
+  "symbol": "_$E29",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x216850",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E35",
+  "symbol": "_$E32",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
   "rva": "0x216860",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "_$E38",
+  "symbol": "_$E35",
   "name": "dynamic initializer (GAMECONST.H static)"
  },
  {
@@ -66851,8 +66851,8 @@
  },
  {
   "rva": "0x216d00",
-  "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "?Shape_Size@ProgressScreenClass@@QAEXAAH0@Z",
+  "tu": "src/m85/src/progress.cpp",
+  "symbol": "?Bar_Size@ProgressScreenClass@@QAEXPAH0@Z",
   "name": "ProgressScreenClass::Shape_Size (aligned_start, not in function_map)"
  },
  {
@@ -66960,7 +66960,7 @@
  {
   "rva": "0x217f90",
   "tu": "src/ra2/unnamed/TU_6166B0.cpp",
-  "symbol": "?Unknown_Virtual_0@ProgressScreenClass@@UAEXH@Z",
+  "symbol": "?Set_Notice@ProgressScreenClass@@UAEXH@Z",
   "name": "ProgressScreenClass vtable slot 0 (INoticeSource slot)"
  },
  {
@@ -75511,121 +75511,121 @@
  {
   "rva": "0x270d30",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E31",
+  "symbol": "_$E28",
   "name": "static initializer/destructor _$E31"
  },
  {
   "rva": "0x270d70",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E174",
+  "symbol": "_$E171",
   "name": "static initializer/destructor _$E174"
  },
  {
   "rva": "0x270da0",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E177",
+  "symbol": "_$E174",
   "name": "static initializer/destructor _$E177"
  },
  {
   "rva": "0x270dd0",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E180",
+  "symbol": "_$E177",
   "name": "static initializer/destructor _$E180"
  },
  {
   "rva": "0x270e00",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E183",
+  "symbol": "_$E180",
   "name": "static initializer/destructor _$E183"
  },
  {
   "rva": "0x270e10",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E186",
+  "symbol": "_$E183",
   "name": "static initializer/destructor _$E186"
  },
  {
   "rva": "0x270e30",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E192",
+  "symbol": "_$E189",
   "name": "static initializer/destructor _$E156"
  },
  {
   "rva": "0x270e60",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E189",
+  "symbol": "_$E186",
   "name": "atexit destructor of ?Background@SidebarClass@@2VSBGadgetClass@1@A"
  },
  {
   "rva": "0x270e80",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E198",
+  "symbol": "_$E195",
   "name": "dynamic initializer of ?Repair@SidebarClass@@2VShapeButtonClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x270ea0",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E195",
+  "symbol": "_$E192",
   "name": "atexit destructor of ?Repair@SidebarClass@@2VShapeButtonClass@@A"
  },
  {
   "rva": "0x270ec0",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E203",
+  "symbol": "_$E200",
   "name": "dynamic initializer of ?Upgrade@SidebarClass@@2VShapeButtonClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x270ee0",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E201",
+  "symbol": "_$E198",
   "name": "static initializer/destructor _$E165"
  },
  {
   "rva": "0x270f00",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E208",
+  "symbol": "_$E205",
   "name": "static initializer/destructor _$E172"
  },
  {
   "rva": "0x270f30",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E206",
+  "symbol": "_$E203",
   "name": "static initializer/destructor _$E170"
  },
  {
   "rva": "0x270f60",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E213",
+  "symbol": "_$E210",
   "name": "dynamic initializer of ?ScrollDownButton@SidebarClass@@2VShapeButtonClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x270f80",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E211",
+  "symbol": "_$E208",
   "name": "static initializer/destructor _$E175"
  },
  {
   "rva": "0x270fa0",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E218",
+  "symbol": "_$E215",
   "name": "dynamic initializer of ?ScrollUpButton@SidebarClass@@2VShapeButtonClass@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x270fc0",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E216",
+  "symbol": "_$E213",
   "name": "static initializer/destructor _$E180"
  },
  {
   "rva": "0x270fe0",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E223",
+  "symbol": "_$E220",
   "name": "static initializer/destructor _$E187"
  },
  {
   "rva": "0x271030",
   "tu": "src/m85/src/sidebar.cpp",
-  "symbol": "_$E221",
+  "symbol": "_$E218",
   "name": "static initializer/destructor _$E185"
  },
  {

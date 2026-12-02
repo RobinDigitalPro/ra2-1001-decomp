@@ -12,6 +12,8 @@
  ******************************************************************************/
 
 #define RA2_DYNVEC_USER_ASSIGN // level-2 1.001: per-TU vector.h form (user DynamicVectorClass::operator=, no BASECLASS typedef); Read_RMG_INI 0x176750 needs it
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h); endC: 1.001 mapgen has no LEVEL_LEPTON_H initialiser (was _$E7, merge5); no mapgen claim reads LEVEL_LEPTON_H
+enum CountAnchorLevelLeptonH { CountAnchorLevelLeptonH_1, CountAnchorLevelLeptonH_2, CountAnchorLevelLeptonH_3, CountAnchorLevelLeptonH_4, CountAnchorLevelLeptonH_5 }; // level-2 1.001: COUNT ANCHOR (end phase, endC) 6 C1 symbol numbers: before the includes: the count of the LEVEL_LEPTON_H initialiser that RA2_GEO_DROP removes in globals.h (trace endC fe M_drop: -6 for every global from globals.h on, as endA wonline); without it Split_Region 0x16bd10 and Create_Urban_Area 0x183940 move (W54)
 #include "always.h"
 
 #include "mapgen.h"
