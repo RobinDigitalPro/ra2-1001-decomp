@@ -3221,7 +3221,7 @@ void SidebarClass::Reposition_Sidebar() // RA2: as above
 	/*
 	 * Position the sidebar.
 	 */
-	// level-2 1.001: COUNT ANCHOR 30 dead initialised locals (no code): they move the symbol IDs of the later locals, temporaries and promoted TacticalRect/RadarButton fields by one ID chunk, which gives 1.001's operand sorts and loads at +0x12/+0x18, +0xd8..+0xe2 (lea base) and +0xf1..+0xfc (C2 R12/R13; exact at 30-31 and 72-73 anchors here, together with Y + Height below; Claude anchor1) (end phase)
+	// level-2 1.001: COUNT ANCHOR 30 dead initialised locals (no code): they move the symbol IDs of the later locals, temporaries and promoted TacticalRect/RadarButton fields by one ID chunk, which gives 1.001's operand sorts and loads at +0x12/+0x18, +0xd8..+0xe2 (lea base) and +0xf1..+0xfc (C2 R12/R13; exact at 30-31 and 72-73 anchors here, together with Y + Height below; anchor1) (end phase)
 	int count_anchor_0 = 0, count_anchor_1 = 0, count_anchor_2 = 0, count_anchor_3 = 0, count_anchor_4 = 0, count_anchor_5 = 0, count_anchor_6 = 0, count_anchor_7 = 0, count_anchor_8 = 0, count_anchor_9 = 0, count_anchor_10 = 0, count_anchor_11 = 0, count_anchor_12 = 0, count_anchor_13 = 0, count_anchor_14 = 0, count_anchor_15 = 0, count_anchor_16 = 0, count_anchor_17 = 0, count_anchor_18 = 0, count_anchor_19 = 0, count_anchor_20 = 0, count_anchor_21 = 0, count_anchor_22 = 0, count_anchor_23 = 0, count_anchor_24 = 0, count_anchor_25 = 0, count_anchor_26 = 0, count_anchor_27 = 0, count_anchor_28 = 0, count_anchor_29 = 0;
 	if (Options.IsSidebarOnRight) {
 		SidebarRect.X = TacticalRect.X + TacticalRect.Width;

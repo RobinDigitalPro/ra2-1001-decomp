@@ -1,5 +1,5 @@
 // String table lookup of RA2 1.001 (claimed in src/m85/src/strtable.cpp; class as src/m85/include/stringtable.h).
-// Included where a module used to declare Fetch_String, on that one line (keeps __LINE__).  Claude agent link2, 2026-11-30.
+// Included where a module used to declare Fetch_String, on that one line (keeps __LINE__).  agent link2, 2026-11-30.
 #ifndef RA2_STRTABLE_H
 #define RA2_STRTABLE_H
 #ifdef LoadString

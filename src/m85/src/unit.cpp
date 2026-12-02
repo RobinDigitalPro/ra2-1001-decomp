@@ -7050,7 +7050,7 @@ plain:
 		}
 
 		if (IsInTransport) {
-			shadow_drawpoint.Y -= Point2D(0, 14).Y; // level-2 1.001: INFERRED (Codex batch 5): this spelling keeps 1.001's inline decisions; the natural -= Point2D(0,14) is 2330 bytes off
+			shadow_drawpoint.Y -= Point2D(0, 14).Y; // level-2 1.001: INFERRED (batch 5): this spelling keeps 1.001's inline decisions; the natural -= Point2D(0,14) is 2330 bytes off
 		}
 
 		int height = HeightAGL;

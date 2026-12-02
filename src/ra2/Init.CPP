@@ -10,7 +10,7 @@
 // the helpers of UICmnds.cpp.
 //
 // Generated file: edit W/analysis/level2/commands/Init.tmpl.cpp or members.cpp and run gen.py there.
-// (level-2 1.001, merge1 2026-11-29: P is ahead of the template; apply claude_agents/merge1/result/commands/Init.tmpl.cpp
+// (level-2 1.001, merge1 2026-11-29: P is ahead of the template; apply agents/merge1/result/commands/Init.tmpl.cpp
 // and the 2026-11-18 #line note before regenerating.)
 // Class names come from RTTI; all other names (slots 5..7, globals, helpers) are provisional.
 #include "GAMECONST.H"

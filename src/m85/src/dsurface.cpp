@@ -1496,7 +1496,7 @@ bool DSurface::Draw_Depth_Glow_Line(Rect const & cliprect, Point2D const & start
 // commit 8ec3839; their 1.006 twin at 0x4AC650). The first loop (depth-major, x-major) is meastes' exact form of
 // commit 91d10e4: no separate otherweight/neighoff counters; the neighbour weight is 256 - weight, the row step tests
 // weight < 0 and the neighbour pixel is indexed as buffer[xoff + half_pitch]. That closed the last 6 bytes (the
-// z/abuffer/zbuffer reload order on the row-step edge); see claude_agents/mst5/REPORT.md.
+// z/abuffer/zbuffer reload order on the row-step edge); see agents/mst5/REPORT.md.
 bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const & startpoint, Point2D const & endpoint, RGBClass & color, int start_depth, int end_depth, bool write_depth, bool blend_red, bool blend_green, bool blend_blue, float intensity)
 {
 	static int GradientTable[257];

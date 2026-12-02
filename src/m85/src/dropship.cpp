@@ -189,7 +189,7 @@ struct CrossDissolveEffect
 /// held in them beforehand is lost.</remarks>
 // level-2 1.001: ported from meastes/redalert2-decomp src/recovered/dropship.cpp @613e28e4e0 (GPL-3.0-or-later).
 // level-2: adopted from meastes src/dropship.cpp @91d10e4: own counters (i1, i2, i3, i5, i6, j1) in the six setup loops
-// before the input loop; the remaining loops share i/j as before. 0xa68a0 2 -> 0 (claude_agents/mst5/REPORT.md).
+// before the input loop; the remaining loops share i/j as before. 0xa68a0 2 -> 0 (agents/mst5/REPORT.md).
 void Dropship_Screen(void)
 {
 	int i;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// level-2 1.001 end phase (Claude agent link7, 2026-11-30): globals that no translation unit defined
+// level-2 1.001 end phase (agent link7, 2026-11-30): globals that no translation unit defined
 // Placement is free (user 2026-11-30); every definition decorates exactly as its references (generated from the
-// decorated name by claude_agents/link7/scripts/gendefs.py); .data/.rdata values are the GAME.EXE bytes at the retail address.
+// decorated name by agents/link7/scripts/gendefs.py); .data/.rdata values are the GAME.EXE bytes at the retail address.
 
 struct _GUID { unsigned long Data1; unsigned short Data2; unsigned short Data3; unsigned char Data4[8]; };
 namespace ATL { template <class T> class CComObject; class CComModule { public: unsigned char Storage[0x84]; }; } // CComModule: storage-only stub, sizeof(ATL::CComModule) = 0x84 in the VC6 ATL (link9 probe)

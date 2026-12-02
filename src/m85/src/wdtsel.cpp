@@ -272,7 +272,7 @@ inline void Selection::Update_Hovered_Territory(Point2D const & point) // RA2: t
 /// </summary>
 /// <param name="point">The point to look up, relative to the campaign map.</param>
 /// <returns>bool; Is there a conflict waiting on the territory selected?</returns>
-// level-2: Do_Target_Anim body adopted verbatim from meastes_redalert2-decomp src/wdtsel.cpp @326ef7b (L97: newest community body; 0x323340 byte-exact, no pragma, no steering; Claude nat1 2026-11-30)
+// level-2: Do_Target_Anim body adopted verbatim from meastes_redalert2-decomp src/wdtsel.cpp @326ef7b (L97: newest community body; 0x323340 byte-exact, no pragma, no steering; nat1 2026-11-30)
 void Selection::Do_Target_Anim(rc_ptr<State> const & state, bool show_targets, bool silent) // RA2: counted state; no sound effects, the owner changes are shown unless Escape was pressed (and the player has not asked for silence)
 {
 	Remove_Target_Anims();

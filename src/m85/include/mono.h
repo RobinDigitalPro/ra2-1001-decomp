@@ -34,7 +34,7 @@
 #include "win.h"
 
 /*
-**	level-2 1.001: ONE class (Claude agent mono1, 2026-12-01). The 1.006 / TibSun MonoClass and the 1.001 DebugPage of the
+**	level-2 1.001: ONE class (agent mono1, 2026-12-01). The 1.006 / TibSun MonoClass and the 1.001 DebugPage of the
 **	Debug_Window_* code are the same 0x2738-byte page (constructor 0x19AF80, Clear 0x19B080, Refresh 0x19B880 are called by both
 **	sides). 1.001 keeps one set of window state: Enabled 0xA58B22 and Current 0xA58B24 below, and the Debug* globals of mono.cpp
 **	(DebugWindow, DebugFont, DebugTextMetric, DebugTextColor, DebugBackColor), which Debug_Window_* writes; the 1.006 statics Enable,

@@ -3733,7 +3733,7 @@ BOOL CALLBACK Map_Seed_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPA
 				 */
 				case 0x6C2: { // RA2: the load button
 					RandomMapGen.SeedData.Get_Settings(window); // RA2: as above
-					const bool & loaded = RandomMapGen.SeedData.LoadOptionsClass::Load() != false; // level-2 1.001: INFERRED (Codex batch 6): a reference to the compared result gives 1.001's setne
+					const bool & loaded = RandomMapGen.SeedData.LoadOptionsClass::Load() != false; // level-2 1.001: INFERRED (batch 6): a reference to the compared result gives 1.001's setne
 					if (loaded) { // RA2: as above
 						MapSeedPreviewFlag = false; // RA2: the next preview starts fresh
 						PostMessageA(window, WM_COMMAND, MAKEWPARAM(IDC_MAPGEN_PREVIEW, BN_CLICKED), (LPARAM)GetDlgItem(window, IDC_MAPGEN_PREVIEW)); // RA2: as above

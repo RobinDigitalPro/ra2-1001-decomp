@@ -9451,7 +9451,7 @@ template<> inline char ArrayList<OwnerDraw::CellData>::replace(OwnerDraw::CellDa
 		pos = Entries_ - 1;
 
 
-	(Vector_ + pos)->~CellData(); // level-2 1.001: STEERING-COUNT plain element pointer (Codex build12964 form, lp12): P's byte-distance form costs OD_SETCELL 6 lines (0x251d) under this List_Proc
+	(Vector_ + pos)->~CellData(); // level-2 1.001: STEERING-COUNT plain element pointer (build12964 form, lp12): P's byte-distance form costs OD_SETCELL 6 lines (0x251d) under this List_Proc
 	Copy_List_Cell_0(Vector_ + pos, node);
 
 	return(TRUE);
@@ -9838,7 +9838,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 		}
 
 		case LB_SETSEL: {
-			index = (int)lparam; // level-2 1.001: the function-level index (Codex, 2026-12-02): 14,490 / 14,526 bytes exact, no block move
+			index = (int)lparam; // level-2 1.001: the function-level index: 14,490 / 14,526 bytes exact, no block move
 			if (index < -1) {
 				return(-1);
 			}

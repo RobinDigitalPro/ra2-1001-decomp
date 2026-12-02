@@ -442,7 +442,7 @@ void ProgressScreenClass::Draw_Name(Point2D pt, wchar_t const * name, ColorSchem
 // level-2 1.001: the name column's width: from the name to the right edge of the row, less a 3-pixel margin.
 // level-2 1.001: STEERING (kind 1) a one-line helper for Draw_Player's last argument; with the point temporary
 // below it gives the two inline expansions after the flag that make VC6 inline Draw_Flag with 1.001's nested
-// decisions (Flag_Size and the TRect constructor out of line, the magenta pixel inline; Claude gp9).
+// decisions (Flag_Size and the TRect constructor out of line, the magenta pixel inline; gp9).
 static inline int Name_Width(Point2D const & pt, Point2D const & namept, int width)
 {
 	return(pt.X - namept.X + width - 3);

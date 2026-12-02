@@ -8277,7 +8277,7 @@ bool Create_Game_Channel(void) // RA2: 1.001 0x00739DF0, not in TibSun: the new 
 	if (options.Is_Bit1_Clear()) {
 		profile = PlayerProfile::Load(g_NickName);
 	} else {
-		profile = g_PlayerProfile; // level-2 1.001: STEERING rc_ptr assignment instead of g_PlayerProfile.Get(): one inline return local fewer before Session.Players.Add, so Add's inlined Length() local keeps ID 223 in the first full locals chunk instead of opening chunk 512, and Length()+GrowthStep sorts as 1.001 (add ecx,eax at +0x4a2; C2 rules R12/R13, Claude tie1)
+		profile = g_PlayerProfile; // level-2 1.001: STEERING rc_ptr assignment instead of g_PlayerProfile.Get(): one inline return local fewer before Session.Players.Add, so Add's inlined Length() local keeps ID 223 in the first full locals chunk instead of opening chunk 512, and Length()+GrowthStep sorts as 1.001 (add ecx,eax at +0x4a2; C2 rules R12/R13, tie1)
 	}
 	if (profile.Get()) {
 		Session.Set_Side(profile->Country, false);

@@ -4,7 +4,7 @@
 // Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
 #pragma once
 #ifndef RA2_GEO_BITS // level-2 1.001: per-module header statics; a module without a retail copy defines RA2_GEO_DROP
-#define RA2_GEO_BITS // (an OR of these bits) before its first #include (evidence: claude_agents/extra3 geoclass.json)
+#define RA2_GEO_BITS // (an OR of these bits) before its first #include (evidence: agents/extra3 geoclass.json)
 #define GEO_ZERO 0x1
 #define GEO_SIZE_CELL_DIAGONAL 0x2
 #define GEO_LEPTONS_PER_PIXELS 0x4
