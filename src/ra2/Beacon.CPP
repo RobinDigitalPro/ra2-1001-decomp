@@ -11,7 +11,7 @@
 // then the BeaconClass and BeaconManagerClass methods in source order up to 0x2ef95. The 16-byte
 // zeroing initializer 0x2efa0 (.bss 0x836ce0) starts the next TU.
 // BeaconManagerClass::Place / Delete / Set_Text use the nested mischa85 form (stored bool, `if (Count) { ... }`, return inside the slot loop); this gives the 1.001 block layout (w45).
-#define RA2_COORD_MEMBER_COMPARE // level-2 1.001: endD: per-TU header form (kind 1): Coord::operator == as a member (COORD.H), the 1.001 form of Set_Coord_And_House 0x2dd60
+// level-2 1.001: endE: Coord::operator == / != are COORD.H members in every TU (endD opt-in RA2_COORD_MEMBER_COMPARE retired)
 #include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
 static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x2d770; merge3)
 #include "GAMECONST.H"
@@ -46,8 +46,8 @@ inline int Coord_Length(CoordStruct coord)
     double x = coord.X;
     return (int)fastmath::sqrt(y * y + (x * x + z * z));
 }
-// level-2 1.001: endD: the free operator == / != (left, right) are replaced by the member Coord::operator == (RA2_COORD_MEMBER_COMPARE,
-// COORD.H): Set_Coord_And_House 0x2dd60 is the inlined member form `!(coord == COORD_NONE)` (m85 / TS TPoint3D<int>).
+// level-2 1.001: endD: the free operator == / != (left, right) are replaced by the member Coord::operator == (COORD.H; unconditional
+// since endE): Set_Coord_And_House 0x2dd60 is the inlined member form `!(coord == COORD_NONE)` (m85 / TS TPoint3D<int>).
 
 
 

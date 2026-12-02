@@ -64506,8 +64506,8 @@
  {
   "rva": "0x208340",
   "tu": "src/m85/src/planmgr.cpp",
-  "symbol": "?Planning_Empty@@YIXXZ",
-  "name": "Planning_Empty"
+  "symbol": "_$E206",
+  "name": "dynamic initializer of ?PlanningMouseDown@@3VPoint2D@@A (Point2D's empty default constructor: return-only stub)"
  },
  {
   "rva": "0x208350",

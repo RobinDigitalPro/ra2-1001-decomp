@@ -33,10 +33,10 @@ extern int Frame;                               // 0xa2896c, game frame counter
 
 
 
-inline bool operator == (CoordStruct const & left, CoordStruct const & right)
-{
-    return left.X == right.X && left.Y == right.Y && left.Z == right.Z;
-}
+// level-2 1.001: endE: Coord == is the COORD.H member (TS / m85 TPoint3D<int>); the free operator is gone
+
+
+
 
 // Frame-based count-down timer (as in Super.CPP).
 class FrameTimerClass {

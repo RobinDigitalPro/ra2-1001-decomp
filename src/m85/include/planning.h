@@ -196,11 +196,6 @@ void __fastcall Planning_Execute(EventClass * event); // RA2: 0x614BA0; carries 
 
 class RGBClass; // RA2: the helpers below and the globals of the planning module
 
-struct PlanningPoint {
-	int X;
-	int Y;
-	PlanningPoint & operator=(Point2D const & point) { *(Point2D *)this = point; return *this; }
-}; // RA2: a pair of plain ints (the planning module runs no initializer for the mouse position at 0xA76728)
 class INoticeSink;
 
 void Planning_Set_Sink(INoticeSink * sink); // RA2: 0x613E00
@@ -234,7 +229,7 @@ extern INoticeSink * PlanningSink; // RA2: 0xA76680; told when planning mode sta
 extern int PlanningHelpCounts[5]; // RA2: 0xA766B4; how often each help message was shown
 extern bool PlanningRefusalShown; // RA2: 0xA766C8; a refusal was already shown this frame
 extern int PlanningBlockedNode; // RA2: 0xA766FC; the node (as a number) the mouse is over but may not use
-extern PlanningPoint PlanningMouseDown; // RA2: 0xA76728; the screen point the mouse button went down at, (-1, -1) for none
+extern Point2D PlanningMouseDown; // RA2: 0xA76728; the screen point the mouse button went down at, (-1, -1) for none; level-2 1.001: endE: a Point2D, whose empty default constructor gives the return-only initializer 0x608340 (the module's last startup-table entry, retail slot 0x7b613c; formerly claimed as a function Planning_Empty)
 extern int PlanningPendingRefusal; // RA2: 0xA76750; the refusal to show at the end of the frame, -1 for none
 extern bool PlanningDragging; // RA2: 0xA76770
 extern bool PlanningLoopClosed; // RA2: 0xA76788; a loop was closed this frame
@@ -248,7 +243,6 @@ extern PlanningNodeClass * PlanningSelectedNode; // RA2: 0xA766B0; the node whos
 **	RA2: the helpers planmgr.cpp defines beside the classes (free fastcall functions here; YR has some of
 **	them as static members).
 */
-void __fastcall Planning_Empty(void); // RA2: 0x610760; does nothing, first of the planning module
 int __fastcall Planning_House(TechnoClass * techno); // RA2: 0x610770; the house a techno plans for (the player's when its house is human controlled)
 Point2D __fastcall Planning_Coord_Pixel(Coord const & coord); // RA2: 0x6107A0
 Coord __fastcall Planning_Event_Coord(EventClass const & event); // RA2: 0x610980; where the order of an event points, or (-1, -1, -1)

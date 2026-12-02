@@ -376,15 +376,15 @@ public:
 };
 extern RulesClass * Rule;                       // 0x821b88
 
-inline bool operator == (CoordStruct const & a, CoordStruct const & b)
-{
-    return a.X == b.X && a.Y == b.Y && a.Z == b.Z;
-}
+// level-2 1.001: endE: Coord == / != are the COORD.H members (TS / m85 TPoint3D<int>); the free operators are gone
 
-inline bool operator != (CoordStruct const & a, CoordStruct const & b)
-{
-    return a.X != b.X || a.Y != b.Y || a.Z != b.Z;
-}
+
+
+
+
+
+
+
 class TextLabelClass; enum TextPrintType {};    // m85 txtlabel.h, dialog.hh (flag values passed as numbers)
 class MessageListClass {
 public:

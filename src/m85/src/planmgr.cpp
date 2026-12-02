@@ -69,7 +69,7 @@ int PlanningHelpCounts[5]; // RA2: 0x00A766B4
 bool PlanningRefusalShown; // RA2: 0x00A766C8
 PlanningNodeClass * PlanningPickedNode; // RA2: 0x00A766F8
 int PlanningBlockedNode; // RA2: 0x00A766FC
-PlanningPoint PlanningMouseDown; // RA2: 0x00A76728
+Point2D PlanningMouseDown; // RA2: 0x00A76728; level-2 1.001: endE: a Point2D, whose empty default constructor gives the return-only initializer 0x608340 (the module's last startup-table entry, retail slot 0x7b613c; formerly claimed as a function Planning_Empty)
 int PlanningPendingRefusal; // RA2: 0x00A76750
 bool PlanningDragging; // RA2: 0x00A76770
 bool PlanningLoopClosed; // RA2: 0x00A76788
@@ -78,10 +78,6 @@ bool PlanningCommandFlag; // RA2: 0x00A76790
 bool PlanningTearDown; // RA2: 0x00A767A5
 bool PlanningBusy; // RA2: 0x00A767A6
 bool PlanningNodeClass::PlanningModeActive; // RA2: 0x00A767A4
-
-void __fastcall Planning_Empty(void) // RA2: 0x00610760
-{
-}
 
 int __fastcall Planning_House(TechnoClass * techno) // RA2: 0x00610770; the house a techno plans for: its own, the player's when its house is human controlled
 {
