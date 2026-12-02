@@ -47,6 +47,6 @@ level2_near_equal.json is unchanged. dryrun.py: BAD 0 against current P.
   and the priorities equal P's. C2 sees no extra parent reference (TRIED row 15).
 - Full check of the unchanged scratch tree (`--tree ica1/base --meta ica1/base/metadata --out ica1/chk`): `matched 17887/17887;
   conflicts 0`, vtable_class_conflicts 0, library-name bindings unverified 0. Report:
-  D:/CodexTemp/RedAlert2Temp/analysis/level2/claude_agents/ica1/chk/check_2026-12-02T142120Z.json (log chk/run.log).
-- Drift: P's ownrdraw.cpp changed after the copy by one List_Proc line (Codex `index`). Compiled from current P, ICA is still
+  W/analysis/level2/agents/ica1/chk/check_2026-12-02T142120Z.json (log chk/run.log).
+- Drift: P's ownrdraw.cpp changed after the copy by one List_Proc line (job `index`). Compiled from current P, ICA is still
   mismatch 96 / isd 99 and every ownrdraw claim is exact (only List_Proc's object differs). dryrun.py: BAD 0.

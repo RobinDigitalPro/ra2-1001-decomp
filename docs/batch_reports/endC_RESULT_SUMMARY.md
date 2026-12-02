@@ -1,4 +1,4 @@
-# endC result summary (Claude agent, 2026-12-02): end-phase count items and the level2_check `_$E` crash
+# endC result summary (agent, 2026-12-02): end-phase count items and the level2_check `_$E` crash
 
 Scratch only: base = copy of P src + the 8 level2 metadata files at 2026-12-02T00:25:21Z; tree = base + this batch; meta (and
 tree/metadata) = base metadata + claim moves + 1 symbol removal; work/t = gauge tree. Nothing written to P or W/tools. Compiles were

@@ -1,4 +1,4 @@
-# tools5 result summary (Claude agent, 2026-12-02): pipeline tool upgrades + tiny-claim scan
+# tools5 result summary (agent, 2026-12-02): pipeline tool upgrades + tiny-claim scan
 
 Base (unchanged during the work, re-verified at the end): W/tools/level2_check.py dbbef2d6..., level2_build_exe.py bc626d13...,
 commands/sync_tmpl.py 76f1bc7a..., tests/test_level2_build_exe.py 47e0dbb2... (evidence/base_sha256.txt).  Nothing was written to P

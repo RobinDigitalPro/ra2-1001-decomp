@@ -17,7 +17,7 @@ Our level-2 matching and checking tools (Python 3, standard library; `capstone` 
 - `level2_integrate_agent.py`: applies a set of edits to one TU behind a final gate (all claims of the TU must keep matching).
 - `level2_apply_patch.py`: header and TU patches with backups and `revert`.
 - `level2_forcing_audit.py`, `level2_label_audit.py`, `level2_gap_domains.py`, `level2_compare_versions.py`: quality and planning audits.
-- `codex_t1/`: the extra techniques of `docs/GUIDE.md` L1-L7 (`level2_ablate.py`, `level2_callee_first.py`, `level2_evidence.py`, `level2_generators.py`, and an opt-in generator version of `level2_varsearch.py`).
-- `codex_b28/`, `codex_b32/`: compiler-model studies (the /Ob2 inline model, register-web weights, C2.DLL rules).
+- `t1/`: the extra techniques of `docs/GUIDE.md` L1-L7 (`level2_ablate.py`, `level2_callee_first.py`, `level2_evidence.py`, `level2_generators.py`, and an opt-in generator version of `level2_varsearch.py`).
+- `b28/`, `b32/`: compiler-model studies (the /Ob2 inline model, register-web weights, C2.DLL rules).
 
 Several tools started as private working scripts. Paths inside their docstrings are placeholders (`<RA2_PROJECT>`, `<RA2_WORK>`).

@@ -33,6 +33,6 @@ NOT byte-exact. Final m.py line (result/final.cpp, sha 0a835d32):
 - Whole object: every function in final's object except List_Proc is byte-identical to P's (278 functions).
 - Full check of a scratch tree (lp16/tree = current P src + metadata, ownrdraw.cpp = final.cpp): `matched 17887/17887; conflicts 0`,
   library-name bindings unverified 0, vtable_class_conflicts 0. Report:
-  D:\CodexTemp\RedAlert2Temp\analysis\level2\claude_agents\lp16\chk\check_2026-12-02T130241Z.json (log chk\run.log).
+  W\analysis\level2\agents\lp16\chk\check_2026-12-02T130241Z.json (log chk\run.log).
 - HELD endE_own batch: its 4 edits apply unchanged on top of final.cpp; List_Proc is then object-identical (bytes and relocations) to
   final without endE, and every other function is identical to endE applied to P. No interaction: either can land first.

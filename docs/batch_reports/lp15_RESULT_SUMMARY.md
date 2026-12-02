@@ -36,4 +36,4 @@ index's pop, both outside the insert case's local control flow. No natural kind-
 
 Full check of the scratch tree (lp15/tree = current P src + level2 metadata, final.cpp = P ownrdraw.cpp): `matched 17884/17884;
 conflicts 0`, library-name bindings unverified 0, report
-D:\CodexTemp\RedAlert2Temp\analysis\level2\claude_agents\lp15\chk\check_2026-12-02T094959Z.json (log chk\run.log).
+W\analysis\level2\agents\lp15\chk\check_2026-12-02T094959Z.json (log chk\run.log).

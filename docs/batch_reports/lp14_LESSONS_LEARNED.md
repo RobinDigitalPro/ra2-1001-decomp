@@ -1,6 +1,6 @@
-# lp14 lessons (List_Proc 0x1ee640, Codex valid13362 x P)
+# lp14 lessons (List_Proc 0x1ee640, job valid13362 x P)
 
-1. A candidate that reaches the retail code size is not automatically structurally closer. Codex's 0x3730 comes from moving the
+1. A candidate that reaches the retail code size is not automatically structurally closer. The job's 0x3730 comes from moving the
    LB_ERRSPACE/rollback block next to the success path (arm order `if (!node)` first), which shortens branches by exactly the
    8 bytes the unchanged `wide` web costs. Check WHERE the size is saved (per-handler isd2 + move hunks) before preferring the
    retail size: equal size can be a compensation just like the counted strlen loop (L104, lp12/lp13).

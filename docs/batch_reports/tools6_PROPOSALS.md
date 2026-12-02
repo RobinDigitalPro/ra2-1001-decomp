@@ -31,7 +31,7 @@
 8. **GetItem<ScoutStruct> (vtgap GAP, refused fold)**: retail's DynamicVectorClass<ScoutStruct> slot 6 is 0x4f6220
    (VectorClass<SubzoneConnectionStruct>::GetItem); our ScoutStruct GetItem has different bytes, so it is a source-side layout / size
    question (endC GetItem fold), not a link step.
-9. **level2_isd2 `--moves` in every List_Proc report** (Codex follow-ups included): print isd2, isd2_net, moves and calldiff together,
+9. **level2_isd2 `--moves` in every List_Proc report** (job follow-ups included): print isd2, isd2_net, moves and calldiff together,
    so a size gain bought by a block move (GUIDE W69) is flagged automatically.
 10. **GUIDE line** (one rule): "Fold only with one linked body per retail body: a claimed name with two retail RVAs keeps its
     unclaimed twin (claim it at the second RVA instead); bytes alone never choose among identical claimed bodies - use the twin's

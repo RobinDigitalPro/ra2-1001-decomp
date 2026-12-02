@@ -2,7 +2,7 @@
 
 This is step 2 of the stocktake plan ("Yes do 1, 2, 3 in order").
 
-- **Codex job:** 85e0d2d0. It reviewed gibbo101's exelink @308c005 (MIT) and built an adapted stub link with LINK 6 `/ORDER` plus a mapcheck.
+- **Job:** 85e0d2d0. It reviewed gibbo101's exelink @308c005 (MIT) and built an adapted stub link with LINK 6 `/ORDER` plus a mapcheck.
 - **Results:** in <work>/jobs/exelink_out/result: REPORT.md, REVIEW.md, mapcheck.json (one row per claim) and level2_exelink/ (the adapted tool, 1,232 lines).
 - **Image:** the stub image and objects stay in the station kit's build folder, because they contain original bytes.
 
@@ -42,7 +42,7 @@ This is step 2 of the stocktake plan ("Yes do 1, 2, 3 in order").
 2. **Per-object pinning** for the template and inline copies that the retail exe keeps per module (upstream pindata idea).
 3. **UASM for the 13 assembly TUs** (ship our portable UASM to the station kit).
 4. **Rerun mapcheck.** Real drift points then show missing functions and wrong order, so cheap gap wins become visible.
-5. **Local use of level2_exelink** only after Claude has read it completely (community-tools rule). Codex's REVIEW.md covers the upstream files only.
+5. **Local use of level2_exelink** only after we have read it completely (community-tools rule). The job's REVIEW.md covers the upstream files only.
 
 ## Follow-up of the label corrections (applied the same day)
 
@@ -80,5 +80,5 @@ This is step 2 of the stocktake plan ("Yes do 1, 2, 3 in order").
   | Send_Statistics_Packet | 0x28e3f0 | 1 |
 
 - **Gaps:** 106 unclaimed slots lie between two claims of the same TU, which says where missing functions sit.
-- **Tool:** level2_exelink v2 is in jobs/exelink2_out/result/level2_exelink (local use only after Claude's full read).
+- **Tool:** level2_exelink v2 is in jobs/exelink2_out/result/level2_exelink (local use only after our full read).
 - **Next level (not started):** the hybrid image (retail bytes for gaps, data and resources) plus the section compare. That is the step towards baseline testing.

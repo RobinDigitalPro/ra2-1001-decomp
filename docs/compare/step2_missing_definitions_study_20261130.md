@@ -1,4 +1,4 @@
-# End-phase step 2 study: missing definitions (Claude agent link3, 2026-11-30)
+# End-phase step 2 study: missing definitions (agent link3, 2026-11-30)
 
 Study only. No source was edited for this. Data: `result/step2_globals.json` (one row per symbol). Tools: `study/step2.py` (read-only), `study/mkglobals.py`.
 

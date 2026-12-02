@@ -1,6 +1,6 @@
 # final2: ordered plan for the remaining end-phase work (AGENTS rule 22), 2026-11-30
 
-Costs are in Claude agent runs of about 2-3 hours each, at the pace of link1-5, data2-4 and merge1-4. Gains are measured with the
+Costs are in agent runs of about 2-3 hours each, at the pace of link1-5, data2-4 and merge1-4. Gains are measured with the
 final2 tools against the current tree, check_2026-11-30T202050Z: strict LNK2001 2,137 / 992 distinct; reserved diagnostic link
 10,010 claims exact, 3,063 claims byte-identical.
 
@@ -34,7 +34,7 @@ Blocker: wonline and ownrdraw definitions cost count-sensitive claims (data3, da
   - It also removes many of the 133 extra `_$E` initializers (step 6a).
 - **Blocks:** step 5 and the library / thunk part of the whole-file compare.
 
-## 3. List_Proc (Codex, step 8a; separate track, top single gain)
+## 3. List_Proc (job, step 8a; separate track, top single gain)
 - **What remains:** the near-equal body is 14,544 B against the 14,528 B retail interval. That +16 shifts **7,483 claims** in the diagnostic link.
 - **Gain:** a retail-sized body gives about 17,525 claims exact, up from 10,010.
 - **Blocks:** whole-exe agreement after 0x1f1f00, and the ownrdraw data (Z run).
@@ -109,7 +109,7 @@ Blocker: wonline and ownrdraw definitions cost count-sensitive claims (data3, da
 | 0 manifest convention | 0.25 | honest numbers | - |
 | 1 strict link | 4-6 | 992 -> ~0 distinct | count-type wonline/ownrdraw (step 8) |
 | 2 .text size | 2-3 | -236 KB; CRT and asm tail in place | - |
-| 3 List_Proc (Codex) | Codex | +7,483 claims exact | Codex |
+| 3 List_Proc (job) | job | +7,483 claims exact | job |
 | 4 asm alignment | 0.5 | 2 transitions, ~27 claims | - |
 | 5 CRT/thunk order | 1 | ~100 KB library/thunk/IAT | step 2 |
 | 6 data layout | 3-6 | 4,999 operand-only claims; .data/.rdata bytes | steps 1b, 2 |

@@ -1,6 +1,6 @@
 """level2_codetwin_audit.py - executed code-twin audit of the level-2 tree (end phase, AGENTS rule 22; GUIDE W39-W47).
 
-Claude agent twins6, 2026-12-01 (twins5 proposal 4).  The code counterpart of W/tools/level2_datatwin_audit.py.
+Agent twins6, 2026-12-01 (twins5 proposal 4).  The code counterpart of W/tools/level2_datatwin_audit.py.
 
 Question answered: when the tree is linked, does every CLAIMED caller reach the CLAIMED body at the retail address it is
 bound to?  The claim check masks relocations and verifies that each operand symbol is bound to the retail address, but it

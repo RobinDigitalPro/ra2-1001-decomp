@@ -1,7 +1,7 @@
-# tmpl1 result summary (Claude agent, 2026-12-02): linked template bodies that retail does not have
+# tmpl1 result summary (agent, 2026-12-02): linked template bodies that retail does not have
 
 Scratch only: tmpl1/orig = pristine copy of P src + P/metadata level2_*.json at 2026-12-02T12:44:52Z, tmpl1/base = working
-tree + metadata. Nothing written to P, W/tools, W/build/level2 or anything Codex / AIStation. ownrdraw.cpp and the multiplayer
+tree + metadata. Nothing written to P, W/tools, W/build/level2 or the job station. ownrdraw.cpp and the multiplayer
 family untouched. No header changed (no canaries / wonline re-gauge needed). Compiles sequential; no image kept or run.
 Time: about 95 minutes.
 

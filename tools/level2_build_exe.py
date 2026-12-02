@@ -1,6 +1,6 @@
 """level2_build_exe.py - build a complete GAME.EXE 1.001 from the level-2 source with documented link steps (end phase, AGENTS rule 22).
 
-Claude agent final3, 2026-12-01.  One repeatable pipeline:
+Agent final3, 2026-12-01.  One repeatable pipeline:
 
     GAME.EXE identity -> stage the W link tools into <root> -> finallink snapshot (check objects) -> tree manifest
     -> resources (.res extracted at BUILD TIME from the user's own GAME.EXE into <root>/build) -> standard strict link (GUIDE W53:
@@ -74,7 +74,7 @@ Routes per item (inventory: final3 result/INVENTORY.md):
   TLS / relocs none in retail (/FIXED, no static TLS); verified absent.
   debug / overlay  --dbg-misc.   build stamp  compiled in source (TU_4D2270 BuildNumber / BuildDate); verified, applied only if the
                placeholder is found.   repack  --repack.   header  --timestamp / --checksum; other fields come from LINK and are compared.
-Credits: finallink.py / imgcheck.py / manifest.py (Claude agents final1, link6-10, tools2, sizes1; exelink v2 from gibbo101/ra2-decomp
+Credits: finallink.py / imgcheck.py / manifest.py (agents final1, link6-10, tools2, sizes1; exelink v2 from gibbo101/ra2-decomp
 tools/exelink @308c005, MIT).
 """
 import argparse

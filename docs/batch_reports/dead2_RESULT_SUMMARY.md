@@ -1,4 +1,4 @@
-# dead2 result summary (Claude agent, 2026-12-02): linked code that retail does not have
+# dead2 result summary (agent, 2026-12-02): linked code that retail does not have
 
 Scratch only: dead2/base = fresh copy of P src + P/metadata level2_*.json (all 500 check units equal the source hashes of
 check_2026-12-02T040038Z; base full check chk_base: 17,884 matched). dead2/tree = working tree, tree/meta = unchanged metadata

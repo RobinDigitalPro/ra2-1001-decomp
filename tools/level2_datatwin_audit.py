@@ -1,6 +1,6 @@
 """level2_datatwin_audit.py - standalone data-twin audit of the level-2 tree (end phase, AGENTS rule 22).
 
-Claude agent linkdefs1, 2026-12-01.  Adapted from datatwin1's scripts/audit.py (which needed an agent build tree); the
+Agent linkdefs1, 2026-12-01.  Adapted from datatwin1's scripts/audit.py (which needed an agent build tree); the
 classification rules are datatwin1's, extended by type-sized extents and overlap sub-kinds (see OVERLAP_CHECK below).
 
 Question answered: does every claim relocation to a .data / .rdata / .bss address of GAME.EXE reach ONE linked object, as

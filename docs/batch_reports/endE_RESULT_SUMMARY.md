@@ -1,4 +1,4 @@
-# endE result summary (Claude agent, 2026-12-02): the startup table equals retail; Coord member comparison for all ra2 TUs
+# endE result summary (agent, 2026-12-02): the startup table equals retail; Coord member comparison for all ra2 TUs
 
 Scratch only: base = copy of P src + the 8 level2 metadata files at 2026-12-02T02:17:49Z (start_hashes.txt; base == endD tree,
 i.e. P after the endD integration, report check_2026-12-02T020817Z). tree = base + this batch (tree/metadata = base + 12 claim
@@ -53,6 +53,6 @@ apply to current P and equal the agent files, 12/12 claim moves resolve).
    imgcheck exact 17,676), audits.
 4. REMATCH_ADD.md into REMATCH.md / DEFERRED_TO_END.md (the endD RA2_COORD_MEMBER_COMPARE entry is superseded); GUIDE line
    for the lesson "count the startup table by `.CRT$XCU` only; an empty initializer can hide as a named empty function".
-5. Codex List_Proc: compile Codex's text once in the endE ownrdraw.cpp before integrating it (C1 numbering of the TU moved;
+5. Job List_Proc: compile the job's text once in the endE ownrdraw.cpp before integrating it (C1 numbering of the TU moved;
    the current List_Proc text gives the same bytes). If that is a concern, hold the ownrdraw.cpp folder of this batch until
    List_Proc is delivered; the other six files are independent of it.

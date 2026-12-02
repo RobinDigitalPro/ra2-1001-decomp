@@ -1,7 +1,7 @@
-# dd1 result summary (Claude agent, 2026-12-02): natural replacements for the COUNT ANCHORs; count-type items of DEFERRED_TO_END
+# dd1 result summary (agent, 2026-12-02): natural replacements for the COUNT ANCHORs; count-type items of DEFERRED_TO_END
 
 Scratch only: dd1/base = copy of P src + P/metadata level2_*.json (2026-12-02, base/COPIED_UTC.txt); dd1/tree = base plus one
-trial variant at a time (restored to base afterwards). Nothing was written to P, W/tools, W/build/level2 or Codex/AIStation;
+trial variant at a time (restored to base afterwards). Nothing was written to P, W/tools, W/build/level2 or the job station;
 m85/src/ownrdraw.cpp and the multiplayer family were not touched. Compiles and checks ran one at a time; no image was kept or run.
 
 ## Outcome
@@ -28,7 +28,7 @@ m85/src/ownrdraw.cpp and the multiplayer family were not touched. Compiles and c
   chk_base/check_2026-12-02T121010Z.json. 17,887 of 17,887 matched, symbol_conflicts 0, vtable_class_conflicts 0,
   name_conflicts 8.
 - **Link check:** `level2_build_exe build --root dd1\linkcheck --tag dd1 --tree base --meta base\metadata --report <full check>
-  --no-keep`; receipt D:\CodexTemp\RedAlert2Temp\analysis\level2\claude_agents\dd1\linkcheck\out\receipt.json.
+  --no-keep`; receipt W\analysis\level2\agents\dd1\linkcheck\out\receipt.json.
   - exit 0, LINK rc 0, LNK2001 0, LNK2005 0, check.scratch true.
   - imgcheck exact 17,712, mismatch_unexplained 0, name_check_failures 0.
   - images_left [], after_manifest [].

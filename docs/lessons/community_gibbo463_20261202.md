@@ -9,14 +9,14 @@ unless the user decides otherwise.
 
 | Function (our RVA) | Ours | meastes (RA2 1.006) | gibbo101 (YR) |
 |---|---|---|---|
-| OwnerDraw::List_Proc 0x1ee640 | near-equal, 14,526 B (Codex + lp12) | 75 differing lines (from 157) | 81.4 %, 9 hunks, last open function |
+| OwnerDraw::List_Proc 0x1ee640 | near-equal, 14,526 B (job + lp12) | 75 differing lines (from 157) | 81.4 %, 9 hunks, last open function |
 | OwnerDraw::Init_Control_Animation 0x1e04d0 | near-equal, 96 B | open | data/type tie at 91, type wins |
 | OwnerDraw::Combo_Proc | matched | matched | matched 2026-12-01 with our form (GUIDE W68) |
 | OwnerDraw::Control_Proc 0x1e6550 | matched | matched (from gibbo's DefaultHandler) | matched |
 | IsometricTileTypeClass::Draw_Tile 0x12a490 | matched | matched | matched |
 | XSurface::Draw_Ellipse 0x360000 | matched | matched (goto-entered loops) | held (no goto in the image) |
 
-## Leads for List_Proc (owned by Codex; a Claude agent may work on a W copy, rule 21)
+## Leads for List_Proc (owned by a job; an agent may work on a W copy, rule 21)
 
 - gibbo's instrumented 8447 shows the remaining gap is ONE register-allocator split event, not many small ones: two
   diagnostic probes (hiding free-list ids at the split round of the `sel_states->add` grow block, or lowering the two

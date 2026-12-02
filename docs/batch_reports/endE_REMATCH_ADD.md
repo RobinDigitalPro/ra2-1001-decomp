@@ -25,5 +25,5 @@
   globals.h (traced), 11 `_$E` renames (-36), List_Proc bytes unchanged. Our `.CRT$XCU` table is now the retail 3,582 slot for
   slot (reach crt_table 3,598 = 3,582 + 16 library). COORD.H member == / != for all ra2 TUs (opt-in retired).
   Re-gauge notes: any later ownrdraw edit before List_Proc changes its C1 numbering (compare List_Proc with tools/fncmp.py);
-  the Codex List_Proc text should be compiled once in the endE ownrdraw.cpp before it is integrated (its C1 numbering moves:
+  the job List_Proc text should be compiled once in the endE ownrdraw.cpp before it is integrated (its C1 numbering moves:
   -76 for the module's own globals, -46..-91 for header globals; the current List_Proc text compiles to the same bytes).

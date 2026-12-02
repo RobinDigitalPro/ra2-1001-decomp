@@ -16,17 +16,17 @@ Section titles and line numbers refer to the supplied OPEN_PATTERNS.md snapshot.
 
 ## Compiler rules
 
-- **C1** OPEN_PATTERNS.md L121, “The "inline budget" is a COUNT rule (Fable, 2026-11-19, measured on wave Load and strtable LoadFile)” · OPEN_PATTERNS.md L1209, “Synthesis of the P5 ports (2026-11-23, coordinator)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (Codex batch 32, 2026-11-23): evaluation”.
+- **C1** OPEN_PATTERNS.md L121, “The "inline budget" is a COUNT rule (Fable, 2026-11-19, measured on wave Load and strtable LoadFile)” · OPEN_PATTERNS.md L1209, “Synthesis of the P5 ports (2026-11-23, coordinator)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (batch 32, 2026-11-23): evaluation”.
 
-- **C2** OPEN_PATTERNS.md L786, “F6: a function-wide address web is cut by ONE block that needs all callee-saved registers; an operand loaded before a call is the lever (2026-11-22, foot FootClass::AI matched; team AI not matched)” · OPEN_PATTERNS.md L1201, “P5: gibbo 721d81e44f port; three stubborn near misses closed by upstream FORMS, none by a gauge (2026-11-23, port agent P5; infantry Per_Cell_Process 0xfffa0, team AI 0x2ad120, map Repair_Bridge 0x152ef0 all byte-identical)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (Codex batch 32, 2026-11-23): evaluation”.
+- **C2** OPEN_PATTERNS.md L786, “F6: a function-wide address web is cut by ONE block that needs all callee-saved registers; an operand loaded before a call is the lever (2026-11-22, foot FootClass::AI matched; team AI not matched)” · OPEN_PATTERNS.md L1201, “P5: gibbo 721d81e44f port; three stubborn near misses closed by upstream FORMS, none by a gauge (2026-11-23, port agent P5; infantry Per_Cell_Process 0xfffa0, team AI 0x2ad120, map Repair_Bridge 0x152ef0 all byte-identical)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (batch 32, 2026-11-23): evaluation”.
 
-- **C3** OPEN_PATTERNS.md L845, “F14 notes (2026-11-22, queue Print_CRCs 0x221b90 hash order: mechanism and the package that keeps it)” · OPEN_PATTERNS.md L1140, “H5: queue Print_CRCs has a two-wide declaration window, and today's P sits on its lower edge (2026-11-23, header agent H5, snapshot snapH5)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (Codex batch 32, 2026-11-23): evaluation”.
+- **C3** OPEN_PATTERNS.md L845, “F14 notes (2026-11-22, queue Print_CRCs 0x221b90 hash order: mechanism and the package that keeps it)” · OPEN_PATTERNS.md L1140, “H5: queue Print_CRCs has a two-wide declaration window, and today's P sits on its lower edge (2026-11-23, header agent H5, snapshot snapH5)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (batch 32, 2026-11-23): evaluation”.
 
-- **C4** OPEN_PATTERNS.md L1253, “P6: gibbo f522351dd2 / meastes 7c68e23b61 port; the out-of-line DirType::operator>= is cut by its ASSIGNMENT COUNT, with no gauge, but the same header form cuts it in hover Process too (2026-11-23, port agent P6, snapshot snapP6; fly Nearing_Target 0xbe390 byte-identical and bound, parked)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (Codex batch 32, 2026-11-23): evaluation”.
+- **C4** OPEN_PATTERNS.md L1253, “P6: gibbo f522351dd2 / meastes 7c68e23b61 port; the out-of-line DirType::operator>= is cut by its ASSIGNMENT COUNT, with no gauge, but the same header form cuts it in hover Process too (2026-11-23, port agent P6, snapshot snapP6; fly Nearing_Target 0xbe390 byte-identical and bound, parked)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (batch 32, 2026-11-23): evaluation”.
 
-- **C5** OPEN_PATTERNS.md L374, “Checker: SEH evidence (2026-11-22, WinMain)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (Codex batch 32, 2026-11-23): evaluation”.
+- **C5** OPEN_PATTERNS.md L374, “Checker: SEH evidence (2026-11-22, WinMain)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (batch 32, 2026-11-23): evaluation”.
 
-- **C6** OPEN_PATTERNS.md L894, “gibbo 94fbaceabc port (2026-11-22)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (Codex batch 32, 2026-11-23): evaluation”.
+- **C6** OPEN_PATTERNS.md L894, “gibbo 94fbaceabc port (2026-11-22)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (batch 32, 2026-11-23): evaluation”.
 
 - **C7** OPEN_PATTERNS.md L142, “KEY: VC6 stack-slot assignment (2026-11-21)” · OPEN_PATTERNS.md L176, “KEY: TU symbol-history dependence (2026-11-21, queue Print_CRCs)”.
 
@@ -54,11 +54,11 @@ Section titles and line numbers refer to the supplied OPEN_PATTERNS.md snapshot.
 
 ## Victims
 
-- **V1** OPEN_PATTERNS.md L1260, “Victim rule (coordinator, 2026-11-23)” · OPEN_PATTERNS.md L1263, “Victim rule confirmed (Codex batch 27, 2026-11-23)”.
+- **V1** OPEN_PATTERNS.md L1260, “Victim rule (coordinator, 2026-11-23)” · OPEN_PATTERNS.md L1263, “Victim rule confirmed (batch 27, 2026-11-23)”.
 
-- **V2** OPEN_PATTERNS.md L229, “KEY: VC6 symbol numbering and allocation order (2026-11-21)” · OPEN_PATTERNS.md L1263, “Victim rule confirmed (Codex batch 27, 2026-11-23)”.
+- **V2** OPEN_PATTERNS.md L229, “KEY: VC6 symbol numbering and allocation order (2026-11-21)” · OPEN_PATTERNS.md L1263, “Victim rule confirmed (batch 27, 2026-11-23)”.
 
-- **V3** OPEN_PATTERNS.md L374, “Checker: SEH evidence (2026-11-22, WinMain)” · OPEN_PATTERNS.md L1263, “Victim rule confirmed (Codex batch 27, 2026-11-23)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (Codex batch 32, 2026-11-23): evaluation”.
+- **V3** OPEN_PATTERNS.md L374, “Checker: SEH evidence (2026-11-22, WinMain)” · OPEN_PATTERNS.md L1263, “Victim rule confirmed (batch 27, 2026-11-23)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (batch 32, 2026-11-23): evaluation”.
 
 - **V4** OPEN_PATTERNS.md L845, “F14 notes (2026-11-22, queue Print_CRCs 0x221b90 hash order: mechanism and the package that keeps it)” · OPEN_PATTERNS.md L1140, “H5: queue Print_CRCs has a two-wide declaration window, and today's P sits on its lower edge (2026-11-23, header agent H5, snapshot snapH5)” · OPEN_PATTERNS.md L1260, “Victim rule (coordinator, 2026-11-23)”.
 
@@ -68,7 +68,7 @@ Section titles and line numbers refer to the supplied OPEN_PATTERNS.md snapshot.
 
 - **S2** OPEN_PATTERNS.md L793, “S1 notes (2026-11-22, tool: W/tools/level2_mutate.py, automatic statement mutator + probe minimizer)” · TASK.md § Steering policy (primary) ·  REMATCH.md § Accepted kind-1 matches (comparison only).
 
-- **S3** OPEN_PATTERNS.md L1060, “F30: which sibling return tail survives a cross-jump follows the SOURCE ORDER of the returns; a short tail merges only when it is source-first (2026-11-22, building Fire_Coord 0x4e720 / Do_MISSION_MISSILE, not matched)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (Codex batch 32, 2026-11-23): evaluation” · TASK.md § Steering policy (primary).
+- **S3** OPEN_PATTERNS.md L1060, “F30: which sibling return tail survives a cross-jump follows the SOURCE ORDER of the returns; a short tail merges only when it is source-first (2026-11-22, building Fire_Coord 0x4e720 / Do_MISSION_MISSILE, not matched)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (batch 32, 2026-11-23): evaluation” · TASK.md § Steering policy (primary).
 
 ## Dead ends
 
@@ -84,9 +84,9 @@ Section titles and line numbers refer to the supplied OPEN_PATTERNS.md snapshot.
 
 - **R1** OPEN_PATTERNS.md L1209, “Synthesis of the P5 ports (2026-11-23, coordinator)” · OPEN_PATTERNS.md L1216, “M1: meastes/redalert2-decomp (RA2 1.006, VC6) as a port source; pairing by order anchors; one inline level less sets a sum's operand order (2026-11-23, port agent M1; ionblast AI 0x120880 byte-identical, one binding open)”.
 
-- **R2** OPEN_PATTERNS.md L142, “KEY: VC6 stack-slot assignment (2026-11-21)” · OPEN_PATTERNS.md L946, “F20: the named-local count lever is a symbol-index THRESHOLD per inlined copy, not a hash (2026-11-22, sidebar Activate 0x2739b0 byte-identical; Reposition_Sidebar 0x2770d0 at 1 byte, not matched)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (Codex batch 32, 2026-11-23): evaluation”.
+- **R2** OPEN_PATTERNS.md L142, “KEY: VC6 stack-slot assignment (2026-11-21)” · OPEN_PATTERNS.md L946, “F20: the named-local count lever is a symbol-index THRESHOLD per inlined copy, not a hash (2026-11-22, sidebar Activate 0x2739b0 byte-identical; Reposition_Sidebar 0x2770d0 at 1 byte, not matched)” · OPEN_PATTERNS.md L1266, “C2.DLL 8168 rules (batch 32, 2026-11-23): evaluation”.
 
-- **R3** OPEN_PATTERNS.md L1263, “Victim rule confirmed (Codex batch 27, 2026-11-23)” · OPEN_PATTERNS.md L1276, “Wrong symbol-map entries can hide wrong source (P9 link check, 2026-11-23)” · REMATCH.md § Label audit.
+- **R3** OPEN_PATTERNS.md L1263, “Victim rule confirmed (batch 27, 2026-11-23)” · OPEN_PATTERNS.md L1276, “Wrong symbol-map entries can hide wrong source (P9 link check, 2026-11-23)” · REMATCH.md § Label audit.
 
 ## Later findings retained
 

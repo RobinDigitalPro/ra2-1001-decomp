@@ -1,6 +1,6 @@
 # img1 result summary (2026-12-02): link-level references that differ from retail
 
-Scratch: claude_agents/img1/base (pristine copy of P src + metadata at 10:4x UTC) and img1/tree (edited). P untouched.
+Scratch: agents/img1/base (pristine copy of P src + metadata at 10:4x UTC) and img1/tree (edited). P untouched.
 
 ## Outcome
 - imgcheck (link of the scratch tree) before -> after: exact 17,696 -> **17,702**; reloc_unmapped 15 -> **9**; reloc_extent_bound
@@ -32,7 +32,7 @@ Scratch: claude_agents/img1/base (pristine copy of P src + metadata at 10:4x UTC
   no fe.py measurement needed); canaries are inside the full check.
 - Link check: `level2_build_exe.py build --root img1\linkcheck --tag img1 ... --no-keep`: exit 0, LINK rc 0, LNK2001 0,
   LNK2005 0, check.scratch true, imgcheck mismatch_unexplained [], images_left [], manifest_cache_guard.after_manifest [],
-  crt retail_present 3582 / missing 0 / extra 12. Receipt: D:\CodexTemp\RedAlert2Temp\analysis\level2\claude_agents\img1\linkcheck\out\receipt.json
+  crt retail_present 3582 / missing 0 / extra 12. Receipt: W\analysis\level2\agents\img1\linkcheck\out\receipt.json
 - Audits (result/audits, base vs img1): codetwin high 1 -> 1 (the pre-existing house.cpp VectorClass<ScoutStruct>::GetItem row),
   EXEC_TWIN 42 -> 41, --compare NEW 0, RECLASS 0, GONE 1 (the goptions ??B twin), NEW_CALLER 1 (Hex_Digit is now one pick-any body
   EXEC_XTU low/same bytes for the ra2 callers Save / Is_Saved / Is_Finished); datatwin high 0 -> 0 (DATA_TWIN 2 medium unchanged,

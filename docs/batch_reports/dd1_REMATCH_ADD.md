@@ -1,6 +1,6 @@
 # dd1 REMATCH_ADD (2026-12-02): COUNT ANCHOR review, no replacement (AGENTS rules 9 / 21 / 22, GUIDE W54 / W61 / W73)
 
-No new anchor, no removed anchor, no source change. Evidence: claude_agents/dd1/result/ANCHORS.md and trace/.
+No new anchor, no removed anchor, no source change. Evidence: agents/dd1/result/ANCHORS.md and trace/.
 
 ## REMATCH.md (append under the COUNT ANCHOR entries)
 - **dd1 review of the 13 kind-2 anchors** in abstract.h, building.h, connect.h, firewall.h, foot.h, super.h, unit.h, house.cpp,

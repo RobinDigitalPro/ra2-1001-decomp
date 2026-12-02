@@ -1,7 +1,7 @@
 # tools7 result summary (2026-12-02, 13:05-13:45 UTC)
 
-Six tool items from the img1 / rva2 / mp1 / tools6 proposals. Everything is in `W\analysis\level2\claude_agents\tools7`; nothing was
-written to P, W/tools, W/build/level2 or anything Codex / AIStation. The tools are delivered as full files in `result\tools\` with
+Six tool items from the img1 / rva2 / mp1 / tools6 proposals. Everything is in `W\analysis\level2\agents\tools7`; nothing was
+written to P, W/tools, W/build/level2 or the job station. The tools are delivered as full files in `result\tools\` with
 an LF-normalised `.diff` each (level2_linkstd.py is new), tests in `result\tests\` (`run_all.py`: 6 files, 90 checks, all pass,
 `receipts\tests_run_all.txt`), install steps in `INSTALL.md`.
 

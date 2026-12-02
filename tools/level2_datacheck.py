@@ -1,6 +1,6 @@
 """level2_datacheck.py - initialised-data CONTENT check of the level-2 tree against GAME.EXE (end phase, AGENTS rule 22).
 
-Claude agent data5, 2026-12-01.  Code claims are byte-exact, but the data they read decides behaviour too: a wrong table value
+Agent data5, 2026-12-01.  Code claims are byte-exact, but the data they read decides behaviour too: a wrong table value
 is a gameplay difference that level2_check does not see when the defining TU has no claim that references the object
 (EventLength, PlayerColorTable, _AUD_system_master were found this way by repack1).
 

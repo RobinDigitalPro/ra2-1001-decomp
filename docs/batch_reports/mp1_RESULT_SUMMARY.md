@@ -1,7 +1,7 @@
-# mp1 result summary (Claude agent, 2026-12-02): multiplayer family - one name per vtable slot, twins out, split-module statics
+# mp1 result summary (agent, 2026-12-02): multiplayer family - one name per vtable slot, twins out, split-module statics
 
 Scratch only: mp1/base = copy of P src + P/metadata level2_*.json at 2026-12-02T12:09:26Z (= canonical report check_2026-12-02T120009Z,
-canonical link receipt 12:06Z); mp1/tree = base + this batch. Nothing written to P, W/tools, W/build/level2 or Codex/AIStation;
+canonical link receipt 12:06Z); mp1/tree = base + this batch. Nothing written to P, W/tools, W/build/level2 or the job station;
 ownrdraw.cpp untouched; no image kept or run (`--no-keep`, images_left []). Compiles sequential.
 One slip to report: I started `level2_codetwin_audit.py` once without arguments to read its usage; it ran with its defaults (report
 120009Z, tree P) and rewrote W/analysis/level2/codetwin_audit/audit_20261202T120009.json and its cache W/build/level2_codetwin_audit
@@ -41,7 +41,7 @@ _sound_names, g_MatchOpponentName, ...), not retail's, so true adjacency would n
   (LNK4037 391), check.scratch true, imgcheck exact 17,718 (= canonical), equivalent_folded_body 3, reloc_unmapped 9 (= canonical),
   mismatch_unexplained [], name_check_failures 0, no_retail_address 366 / 27,568 B (= canonical), crt retail 3582 / present 3582 /
   missing 0 / extra 12, final image 4,407,568 (= canonical), reach 15,355 claims from entry (=), images_left [], after_manifest [].
-  Receipt: `D:\CodexTemp\RedAlert2Temp\analysis\level2\claude_agents\mp1\result\evidence\receipt_mp1_fold.json` (plain:
+  Receipt: `W\analysis\level2\agents\mp1\result\evidence\receipt_mp1_fold.json` (plain:
   receipt_mp1_plain.json; canonical before: receipt_canonical_base.json).
 - vtgap: link level GAP 17 -> 16; every ??_7 copy 52 -> 43 (SLOTS.md).
 - Audits (report chk4): codetwin EXEC_TWIN 32 -> 31 (GONE DrawTeamDropdown; NEW 0, RECLASS 0; NEW_CALLER 1 = DebugString EXEC_XTU low
@@ -50,7 +50,7 @@ _sound_names, g_MatchOpponentName, ...), not retail's, so true adjacency would n
 - Drift: `python -I result\tools\dryrun.py` -> BAD 0 against current P (19 files no drift, 12/12 claim moves, 8/8 key removals).
 
 ## Integration (orchestrator, P)
-1. `python -I D:\CodexTemp\RedAlert2Temp\analysis\level2\claude_agents\mp1\result\tools\dryrun.py` (must print BAD 0).
+1. `python -I W\analysis\level2\agents\mp1\result\tools\dryrun.py` (must print BAD 0).
 2. `python -I W/tools/level2_apply_batch.py apply mp1` (19 files, 12 claim moves, 8 symbol removals with force_unused + gate_report).
 3. Full check (expect 17,887 exact, conflicts 0); standard link check per LINKCHECK.md - regenerate link_folds.json (expect 34 rows;
    the old 43-row table would refuse its 9 MP rows as stale), expect imgcheck exact 17,718, no_retail_address 366; codetwin EXEC_TWIN 31,

@@ -38,7 +38,7 @@ ap.add_argument('--score', default='bytes', choices=['bytes', 'hunks'],
                 help='bytes: byte differences + 4*size delta; hunks: relocation-masked instruction diff groups (better when size shifts early)')
 a = ap.parse_args()
 
-if a.kit:   # the Codex station kit layout (vc6/, m85/, tools/, orig/)
+if a.kit:   # the job station kit layout (vc6/, m85/, tools/, orig/)
     K = os.path.abspath(a.kit); VC6 = os.path.join(K, 'vc6'); M85 = os.path.join(K, 'm85'); RA2 = os.path.join(K, 'ra2')
     sys.path.insert(0, os.path.join(K, 'tools')); sys.path.insert(0, K)
 else:       # the main workstation layout (W and P)

@@ -1,8 +1,8 @@
-# stub1 result summary (Claude agent, 2026-12-02): the three parked batch-76 member stubs are claimed with no anchor
+# stub1 result summary (agent, 2026-12-02): the three parked batch-76 member stubs are claimed with no anchor
 
 Scratch only. stub1/base is a copy of P src plus P/metadata level2_*.json taken at 2026-12-02T11:35:18Z. Its full check
 (chk_base/check_2026-12-02T113541Z.json) matched 17,884 of 17,884. stub1/tree is base plus this batch; tree/meta is base metadata
-plus the three claims. Nothing was written to P, W/tools, W/build/level2 or Codex/AIStation. Compiles ran one at a time, and no
+plus the three claims. Nothing was written to P, W/tools, W/build/level2 or the job station. Compiles ran one at a time, and no
 image was kept or run.
 
 ## Identity (task 1)
@@ -35,7 +35,7 @@ jmp, dword or catalogued vtable slot. The names therefore rest on source order (
   17,887 of 17,887 matched (17,884 + 3), symbol_conflicts 0, vtable_class_conflicts 0, library-name failures 0, name_conflicts 14
   (same as base). This covers all canaries and wonline.cpp.
 - **Link check** (`level2_build_exe build --root stub1\linkcheck --tag stub1 --no-keep`; receipt
-  D:\CodexTemp\RedAlert2Temp\analysis\level2\claude_agents\stub1\linkcheck\out\receipt.json, copy linkcheck_stub1_receipt.json):
+  W\analysis\level2\agents\stub1\linkcheck\out\receipt.json, copy linkcheck_stub1_receipt.json):
   - exit 0, LINK rc 0, LNK2001 0, LNK2005 0 (LNK4037 391), check.scratch true.
   - imgcheck exact 17,705, and the three new claims are exact. mismatch_unexplained [], name_check_failures [], images_left [],
     after_manifest [].
@@ -44,7 +44,7 @@ jmp, dword or catalogued vtable slot. The names therefore rest on source order (
   RVAs and symbols are free, BAD 0.
 
 ## Integration (orchestrator)
-1. Run `python -I D:\CodexTemp\RedAlert2Temp\analysis\level2\claude_agents\stub1\result\tools\dryrun.py`. It must print BAD 0.
+1. Run `python -I W\analysis\level2\agents\stub1\result\tools\dryrun.py`. It must print BAD 0.
 2. Run `python -I W/tools/level2_apply_batch.py apply stub1`. It changes 4 files; there are no claim moves and no symbol
    additions or removals.
 3. Add the 3 rows of new_claims.json (rva / tu / symbol / name) to P/metadata/level2_functions.json, sorted by rva. Add the same 3

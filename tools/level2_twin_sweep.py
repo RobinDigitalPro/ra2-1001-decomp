@@ -7,7 +7,7 @@ whose size is within 8 bytes of ours: gibbo101 data/progress.csv MATCH rows (YR 
 manifests/function_map.csv rows flagged exact (RA2 1.006), closest first, at most 6. Size alone proves nothing;
 confirm by a distinctive field/global the body reads, then port and check.
 
-Proposal of Claude agents plot1/tiles1 (2026-11-28): three near-equal functions closed in minutes by porting a
+Proposal of agents plot1/tiles1 (2026-11-28): three near-equal functions closed in minutes by porting a
 matched same-version community twin whole (GUIDE W1, L45, L47). This lists, for every entry in
 P/metadata/level2_near_equal.json, which community files contain a body for the same Class::Name, with the body
 size in lines, gibbo101's own result for that name (data/progress.csv, e.g. MATCH) and whether the body carries a GAMEMD/YR address marker (a hint for a same-version twin).

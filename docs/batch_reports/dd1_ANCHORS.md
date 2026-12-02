@@ -1,4 +1,4 @@
-# dd1 ANCHORS (Claude agent dd1, 2026-12-02): the in-scope COUNT ANCHORs, what they supply, what was tried, outcome
+# dd1 ANCHORS (agent dd1, 2026-12-02): the in-scope COUNT ANCHORs, what they supply, what was tried, outcome
 
 Scratch only: dd1/base = P src + P/metadata level2_*.json copied 2026-12-02 (base/COPIED_UTC.txt); full check
 chk_base/check_2026-12-02T121010Z.json = 17,887 / 17,887 matched, symbol_conflicts 0, vtable_class_conflicts 0.

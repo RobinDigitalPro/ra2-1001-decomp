@@ -11,7 +11,7 @@ All are functionally equal (near-equal). Size = function bytes; diff = latest kn
 
 | # | Function | RVA | Domain | Size | Diff |
 |---:|---|---|---|---:|---:|
-| 1 | OwnerDraw::List_Proc | 0x1ee640 | UI/network/platform | 14526 | isd2 74, 10,503 positional bytes, size 14,544 (frame/calls equal; Codex build12964 + Claude lp11 combined by agent lp12, 2026-11-30) |
+| 1 | OwnerDraw::List_Proc | 0x1ee640 | UI/network/platform | 14526 | isd2 74, 10,503 positional bytes, size 14,544 (frame/calls equal; job build12964 + agent lp11 combined by agent lp12, 2026-11-30) |
 | 7 | Send_Statistics_Packet | 0x28e3f0 | UI/network/platform | 5051 | 2 (count-type, end phase) |
 | 27 | SurfaceCacheClass::CachePCX | 0x281d00 | render | 1046 | 9 (count-type, end phase) |
 | 28 | OwnerDraw::Init_Control_Animation | 0x1e04d0 | UI/network/platform | 1021 | 96 |
@@ -22,4 +22,4 @@ Update 2026-12-02: InfantryClass 0x1089d0 and UnitClass::Deploy / Undeploy 0x2f3
 
 Update 2026-12-02 (lp16): OwnerDraw::List_Proc 0x1ee640 is now isd2 13 (code 0x3730 = retail, frame and 272 calls equal, no STEERING), meastes' exact 1.006 text ported; residue count-type (end phase).
 
-Update 2026-12-02 (Codex lead + lp17): OwnerDraw::List_Proc 0x1ee640 is 14,490 / 14,526 bytes exact (36 bytes in two operand-order ties, isd2 14, no block move).
+Update 2026-12-02 (job lead + lp17): OwnerDraw::List_Proc 0x1ee640 is 14,490 / 14,526 bytes exact (36 bytes in two operand-order ties, isd2 14, no block move).

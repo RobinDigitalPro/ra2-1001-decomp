@@ -1,4 +1,4 @@
-"""level2_reach.py - reachability of unproven linked code in a level-2 GAME.EXE link (Claude agent reach1, 2026-12-01).
+"""level2_reach.py - reachability of unproven linked code in a level-2 GAME.EXE link (agent reach1, 2026-12-01).
 
 Question: which linked functions that are NOT byte-proven (near_equal, retail-named but unclaimed, no 1.001 address) can execute?
 

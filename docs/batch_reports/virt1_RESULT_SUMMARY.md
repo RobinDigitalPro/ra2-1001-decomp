@@ -1,4 +1,4 @@
-# virt1 result summary (Claude agent, 2026-12-02): vtables call the claimed 1.001 bodies (virtual-name unification)
+# virt1 result summary (agent, 2026-12-02): vtables call the claimed 1.001 bodies (virtual-name unification)
 
 Scratch only: virt1/base = copy of P src + P/metadata level2_*.json at 2026-12-02T05:03:50Z (base full check chk_base
 check_2026-12-02T050505Z: 17,884 matched); virt1/tree = base + this batch, tree/meta = base metadata + 53 claim renames. Nothing

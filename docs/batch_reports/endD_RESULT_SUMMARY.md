@@ -1,4 +1,4 @@
-# endD result summary (Claude agent, 2026-12-02): beacon and super initialisers, two unreferenced symbol keys
+# endD result summary (agent, 2026-12-02): beacon and super initialisers, two unreferenced symbol keys
 
 Scratch only: base = copy of P src + the 8 level2 metadata files at 2026-12-02T01:35:46Z (start_hashes.txt); tree = base + this batch
 (tree/metadata = base metadata + 16 claim moves + 2 symbol removals); work/t = gauge tree. Nothing written to P or W/tools. Compiles

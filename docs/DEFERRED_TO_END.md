@@ -13,7 +13,7 @@ These cases depend on the rest of their TU, or on context that is not available 
 | palette SchemeNode names (0x1fae20 / 0x1faf00 swapped) | the faithful form is 2 bytes off (base/index order in the inlined Clear) | parked/palette_schemenode |
 | the GAMECONST middle-5 initializers (sidebar, bounce, findpath) | not placeable by content; claim them by order once the TU is otherwise complete | TU_REATTRIBUTION.md |
 | ownrdraw Focus_Next_Tab_Item 0x1d75d0 as `(HWND, bool)` | faithful (callers `setne dl`, callee `and esi,0xff`; 48/48 either way), but the changed mangled name costs Trackbar_Proc 0x1f30a0 (hash order, 8 offsets). wonline/mainopt/netdlg2 already call it with bool; apply together with the other hash-order fixes | header_backups/ownrdraw.cpp.before_focusbool_20261122 (the bool form is a 2-line change at lines 150/583) |
-| wonline near misses confirmed hard by two independent agents (Claude + Codex batch 2, 53 variants): WOL_Game_Setup_Dialog_Proc 0x33d030 (57, tail placement), Create_Game_Channel 0x339df0 (3, operand order), Locale_Dialog_Proc 0x33f8e0 (4, slot), Handle_User_Leave 0x335d80 (2, edi/ebp), WOL_Buddy_Dialog_Proc 0x346940 (1 instr, inline cut), OnFind 0x350070 (1 inline site), OnUserList 0x34e040 (1 byte, lea operand order; near-miss body in parked/wol_v_wonline), Connect_To_Server 0x336a80 (inline gauge 5..12, parked/wol_v_wonline) | likely hash order (swaps) or a construct that is only visible once the TU is complete; revisit with symgauge when wonline is otherwise done | aistation_up/batch2_out/result/REPORT.md, agents/wol_*_wonline.claims.json "open", parked/wol_t_wonline |
+| wonline near misses confirmed hard by two independent agents (an agent + batch 2, 53 variants): WOL_Game_Setup_Dialog_Proc 0x33d030 (57, tail placement), Create_Game_Channel 0x339df0 (3, operand order), Locale_Dialog_Proc 0x33f8e0 (4, slot), Handle_User_Leave 0x335d80 (2, edi/ebp), WOL_Buddy_Dialog_Proc 0x346940 (1 instr, inline cut), OnFind 0x350070 (1 inline site), OnUserList 0x34e040 (1 byte, lea operand order; near-miss body in parked/wol_v_wonline), Connect_To_Server 0x336a80 (inline gauge 5..12, parked/wol_v_wonline) | likely hash order (swaps) or a construct that is only visible once the TU is complete; revisit with symgauge when wonline is otherwise done | aistation_up/batch2_out/result/REPORT.md, agents/wol_*_wonline.claims.json "open", parked/wol_t_wonline |
 
 Rule: when a TU reaches "everything else matched", re-run `tools/level2_symgauge.py` on its hash-order functions. A faithful complete TU should then either match, or show by its gauge offset how many declarations are still missing or extra.
 
@@ -56,9 +56,9 @@ Counts unchanged: wave.cpp 31/31, voxel.cpp 21/21, unvqtblc.cpp 6/6; no P source
 - voxel Init_Voxel_Matrices 0x30cc20 (3290 bytes, same size, 25 bytes): esi/edi swap of the zero/i*12 web against &LightDirectionVectors[i]. A6 (parked/voxel_g2/vox1.json): references at the loop top, `Matrix3D(true)`, `i < 256`, inline theta, indexed tilt_matrix operand: all identical code. gibbo: TibSun's all-reference loop has the right registers but a 3-byte-short `[esi+4]` load.
 - wave Load 0x316d90 (349 bytes): gauge unchanged (needs +3 inline call sites after the placement new; m85fix11/fable11). gibbo's matched YR Load has the same 5 sites plus only the YR Type==3 branch; no natural +3 construct found. Would also emit 0x319290 (DVC<CellClass*> ctor, 93 bytes).
 - unvqtblc UnVQ1_4x2_Table 0x300c60 (923 bytes): parked/unvqtblc_g2 (~32 masked hunks) and gibbo's 77.1% bank (constant 2 hoisted into ebp) remain best; not re-run.
-- Notes: W/analysis/level2/agents/m85fix_{wave,voxel,unvqtblc}_g2.claims.json "open" (A6 entries). Suggest: no further Claude rounds; revisit with symgauge when the TUs are otherwise complete, then consider the matched-asm fallback.
+- Notes: W/analysis/level2/agents/m85fix_{wave,voxel,unvqtblc}_g2.claims.json "open" (A6 entries). Suggest: no further agent rounds; revisit with symgauge when the TUs are otherwise complete, then consider the matched-asm fallback.
 
-## A6 media (2026-11-22): no match in 2 rounds (g2 and A6) plus gibbo101; deferred, a Codex candidate
+## A6 media (2026-11-22): no match in 2 rounds (g2 and A6) plus gibbo101; deferred, a job candidate
 - wave Build_Wave_Shape 0x318470: same size, about 27 bytes off at two spots.
   - At +0x431, the early `lea esi`/`push esi` of &WaveStartMiddle comes before the EndCoord stores.
   - At +0x597, the start_right copy is scheduled against the dz integer work.
@@ -73,7 +73,7 @@ Counts unchanged: wave.cpp 31/31, voxel.cpp 21/21, unvqtblc.cpp 6/6; no P source
 - wave Load 0x316d90: 1.001 behaves as if there were 3 more inline call sites after the placement new, and no natural construct for that was found. gibbo101's YR Load is the same apart from the Type==3 branch. The Swizzle_Pointer form is unknown.
 - unvqtblc UnVQ1_4x2_Table 0x300c60: the best is about 32 masked hunks (the parked g2 bodies); the gibbo101 bank reaches 77.1%.
 
-## building Captured 0x443f0 (2026-11-22, three rounds: B6, B12, B16): deferred, a Codex candidate
+## building Captured 0x443f0 (2026-11-22, three rounds: B6, B12, B16): deferred, a job candidate
 - 1.001 is 3312 bytes. With 6 natural edits and 1 dead probe in the window between Power_On and the Distance condition, it has 0 byte differences. One natural inline unit in that window is still missing.
 - Window rules (B16):
   - Any top-level inline call counts as a unit. Asserts and named locals do not.
@@ -141,7 +141,7 @@ Several of these cost Print_CRCs, whose hash state changed with path B, so all a
 4. **HEADER_BATCH #20, abstract.h/object.h:** a Center_Cell class inline. Gains 0, 4 hash-order losses.
 5. **HEADER_BATCH #26:** costs base Read_INI, uicmnds Is_Techno, unit Draw_It (the TU-local helpers stay).
 6. **H2 parked velocity.h** (the body-form copy ctor, the converting ctor, the missile line). Missile goes 327->66 bytes. Cost: house AI_Build_Defense (4 bytes) + Print_CRCs (12), both two adjacent spill reloads swapped (the hash class).
-7. **ownrdraw _$E107 for-loop candidate** (Codex batch 14). Unlocks _$E107 and then _$E109. Cost: 2 other functions (which ones: see batch14_out).
+7. **ownrdraw _$E107 for-loop candidate** (batch 14). Unlocks _$E107 and then _$E109. Cost: 2 other functions (which ones: see batch14_out).
 8. **F11:** the do/while(0) SetWindowLong form in all 11 dialog procs (only Locale_Dialog_Proc has it now). Cost: OnChannelJoin 4 bytes, no extra gain.
 Not this pattern: #15 ownrdraw.h (lost 69), the B3 ddist.h form (lost about 20), #4 timer.h (needs a claim move).
 More of the same pattern (added 2026-11-22 after the user's follow-up question):
@@ -178,10 +178,10 @@ Each item was run alone (full level2_hdrcheck for header items, a TU rebuild for
 ## face.h DirType operator>= conflict (P6, 2026-11-23)
 fly Nearing_Target 0xbe390 and the COMDAT 0xbf7a0 match with the assignment-count body `{ int a = As_Int(); int b = rvalue.As_Int(); a = abs(a); b = abs(b); return(a >= b); }` (gibbo101 include/face.h @f522351dd2 as the lead), but hover Process 0xfb4c0 then also cuts the comparison (1750 bytes), and Zone_Reset, Print_CRCs and SelectClass::Action move by hash order. Every body that cuts in fly without gauge sites also cuts in hover (6 bodies gridded). Needs either a hover form that keeps its inline expansion under that body, or an end-phase hash-order package. Files: W/analysis/level2/agents/p6_fly/.
 
-## houstype.h CountryName constructors (Codex batch 25, 2026-11-23)
+## houstype.h CountryName constructors (batch 25, 2026-11-23)
 HouseTypeClass::HouseTypeClass(char const *) 0xf85f0 (608 bytes) matches with two CountryName constructors in houstype.h (`CountryName() {}` and `explicit CountryName(char const *)`, meastes houstype.cpp as reference) plus edits_houstype_1.json, but the header change costs three hash-order victims: map Zone_Reset 0x14c060 (4 bytes), one sidebar claim and one startup claim (46 users checked; queue/Print_CRCs kept). Reverted (apply_b25_houstype_h). Same class as the face.h case above: solve together in the end-phase hash-order package. Files: W/analysis/level2/aistation_up/batch25_out/.
-- UPDATE 2026-11-23 11:55 UTC: the face.h DirType conflict above is RESOLVED differently: Codex batch 26 matched fly Nearing_Target and 0xbf7a0 with a fly-local tolerance type and a stand-alone comparison in fly.cpp (no face.h change). The houstype.h case remains (Codex batch 27 victim rematch).
-- UPDATE 2026-11-23 12:55 UTC: the houstype.h case above is RESOLVED by the victim rule: Codex batch 27 found forms of Zone_Reset, SelectClass::Action and WinMain that match under the new header; the package is applied and the HouseTypeClass constructor is claimed.
+- UPDATE 2026-11-23 11:55 UTC: the face.h DirType conflict above is RESOLVED differently: batch 26 matched fly Nearing_Target and 0xbf7a0 with a fly-local tolerance type and a stand-alone comparison in fly.cpp (no face.h change). The houstype.h case remains (batch 27 victim rematch).
+- UPDATE 2026-11-23 12:55 UTC: the houstype.h case above is RESOLVED by the victim rule: batch 27 found forms of Zone_Reset, SelectClass::Action and WinMain that match under the new header; the package is applied and the HouseTypeClass constructor is claimed.
 - 2026-11-23 count-type, end phase: queue.cpp SyncState ctor/dtor 0x21ad30/0x21ad80 (batch 38): matches only with a dummy local `enum { LayerCount }` (kind 2, AGENTS.md rule 9).
 - 2026-11-24 count-type end phase (batch 48, several rounds without gain; Can_Repair_Bridge was later closed by the gibbo 8c1df26 port, batch 54): Spread_Units_Around_Cell 0x220ac0 (4), Do_MISSION_MISSILE 0x480f0 (10), Can_Repair_Bridge 0x166110 (3), Read_RMG_INI 0x176750 (97), Init_Voxel_Matrices 0x30cc20 (25), Projectile_Motion 0x190670 (51), Reposition_Sidebar 0x2770d0 (1), Send_Statistics_Packet 0x28e3f0 (1), Search_For_Tiberium_Weighted 0xcb740 (2), StripClass::Draw_It 0x274f90 (2). Revisit with kind-2 declarations or matched-asm at the final-exe stage.
 
@@ -190,49 +190,49 @@ The techtype.h Unused2 member, the script.h Detach override and the faithful que
 - **SyncState ctor/dtor 0x21ad30/0x21ad80 (2026-11-25, batch 67):** byte-exact as separate out-of-line definitions (80/80, 32/32), but emitting them shifts 4 bytes in Print_CRCs (TU count effect, GUIDE V5/L22). End phase, together with the Print_CRCs count fix.
 - **3 member stubs (2026-11-25, batch 76):** InfantryClass 0x1089d0 (ret 4) and UnitClass::Deploy/Undeploy 0x2f3270/0x2f3280 (ret) are exact as sources, but their two new member declarations in infantry.h/unit.h cost Print_CRCs and WinMain (count effect, GUIDE V5). Count-type, END PHASE: apply together with the Print_CRCs count fix. Sources and patches parked in W/analysis/level2/parked/b76_member_stubs.
 
-## BulletClass::AI 0x5f380 (2026-11-28, Claude agent bullet1)
+## BulletClass::AI 0x5f380 (2026-11-28, agent bullet1)
 - Register-weight tie, non-count: every form reproducing 1.001's X/Y hold across __ftol (+0x1043) moves bridge_height from EDI to EBX in the ballistic step; count probes flat. Retry with a real-use source search once the full TU and headers are final.
 - Header candidate: `TVelocity3D(BASECLASS const & planar, T z) : BASECLASS(planar), Z(z) {}` in velocity.h (gibbo has it) would remove the `double z` steering line; deferred because of V10 (count effect on Print_CRCs/WinMain).
 
-## Do_MISSION_MISSILE 0x480f0 and BulletClass::AI 0x5f380 (2026-11-28, Claude agent own4)
+## Do_MISSION_MISSILE 0x480f0 and BulletClass::AI 0x5f380 (2026-11-28, agent own4)
 - Do_MISSION_MISSILE: 10 bytes, one warhead load scheduled after a push instead of before the shift; flat across deep d1 (739 sources) and own4 (56 specs incl. L58/L59). Codegen-only tie from the surrounding block (a micro TU schedules it naturally). End phase, with the full file linked.
 - BulletClass::AI: register-weight tie with two witnesses: (a) `int x = (int)position.X; ...; coord = Coord(x, y, z);` after the impact block fixes +0x1043 but flips bridge_height/mask to EBX/EDI (2447 bytes); (b) the same conversion before the impact/forced stores keeps EDI but misorders those stores (isd 117). Untried lever: the 1.001 Ballistic_Move inline level as a whole (L50). End phase.
 
-## MapGeneratorClass::Read_RMG_INI 0x176750 (2026-11-28, Claude agent own5)
+## MapGeneratorClass::Read_RMG_INI 0x176750 (2026-11-28, agent own5)
 - 97 bytes: one inline choice of VectorClass<int>::Clear in temporary destructors, coupled with the site-2 operator= and ~CCFileClass; no count state of ~330 builds gives all three original choices. Inline-budget tie, likely a shared-header cost; retry in the end phase with the full file linked.
 
 ## Link phase: per-module header constants (2026-11-28)
 - super.cpp (geoconst2.h) and voxel.cpp (geoconst1.h + geoconst2.h) now define their own copies of header constants, as 1.001 does per module. Because globals.h declares several of them `extern` first, CELL_SLOPE_ANGLE, CELL_DIAG_SLOPE_ANGLE, BRIDGE_LEPTON_HEIGHT, CELL_NONE and COORD_NONE become EXTERNAL definitions in both objects: a linked build may report LNK2005. Resolve in the link phase (e.g. drop those extern declarations for the defining TUs), keeping the per-object bytes.
 - Dedupe: voxel.cpp now emits the 13 GAMECONST initializers at 0x30c8a0..0x30ca70 that src/ra2/unnamed/TU_70C8A0.cpp claims (and src/ra2 Super.CPP init claims overlap super.cpp). One owner per function (rule 10) in the dedupe pass.
 
-## SidebarClass::Reposition_Sidebar 0x2770d0 (2026-11-28, Claude agent gib5)
+## SidebarClass::Reposition_Sidebar 0x2770d0 (2026-11-28, agent gib5)
 - 1 byte, count-type, invariant under 127 natural forms; meastes calibrated the same twin. End phase (count-type, kind-2 dummy declaration allowed there).
 
-## MapRegionClass::Split_Region 0x16bd10 (2026-11-28, Claude agents own5, own9, own10)
+## MapRegionClass::Split_Region 0x16bd10 (2026-11-28, agents own5, own9, own10)
 - Register-allocation tie: 1.001 does not keep i (eax) or this (ebx) in registers through loop 3 (an 8-byte `jmp; mov eax,[i]` head, latch reload of i, late reload of ebx); ours keeps both across the continue edge. Nothing inside loop 3 moves it (~130 compiles: loop spellings, declaration order/scope, per-loop counters, region locals, 75 own9 knobs, gauges); only cutting the `remaining` loop shifted it, so the cause is elsewhere in the function; the slot pairing also differs (1.001 pairs i with node). Best witness own10/result/mapgen_split_witness (1389 bytes, right size 4016, call list and frame). Next: slot pairing and the loop-1 swap at +0x41a; corpus of ~35 jmp-over-reload heads in claimed mapgen.cpp functions (own10/scanhead.py).
 
-## Create_Game_Channel 0x339df0 and Spread_Units_Around_Cell 0x220ac0 (2026-11-28, Claude agent own11)
+## Create_Game_Channel 0x339df0 and Spread_Units_Around_Cell 0x220ac0 (2026-11-28, agent own11)
 - Both are 1.001-specific operand/reload-order ties: the 1.006 binary (and meastes' exact 1.006 body for Spread_Units) has OUR order. Count probes, flags and rewrites flat. End phase with the full file linked.
 
-## Exit_Object 0x402b0 and Dropship_Screen 0xa68a0 (2026-11-28, Claude agent gp1): COUNT-TYPE, coupled
+## Exit_Object 0x402b0 and Dropship_Screen 0xa68a0 (2026-11-28, agent gp1): COUNT-TYPE, coupled
 - Dropship: base/index order flips at K mod 32 = 13..27 initialised dead locals, but the +0x16ec lea needs K < 8. Exit_Object: `add edx,ecx` at 14 probes but the frame shrinks 0x12c -> 0x128; one period-32 counter. Both need an end-phase count anchor (labelled kind-2 dummy declaration allowed there, AGENTS rule 9).
 
-## Commutative operand order is count-type (2026-11-28, Claude agent c2study, C2.DLL rule)
+## Commutative operand order is count-type (2026-11-28, agent c2study, C2.DLL rule)
 - VC6 C2.DLL sorts commutative operands by a rank key whose low 16 bits hash symbol IDs; only the function's own initialized locals move it. Operand-order residues therefore are count-type: Create_Game_Channel 0x339df0 (both 1.001 forms at K=78..86), and very likely Exit_Object 0x402b0 and Dropship_Screen 0xa68a0 (period-32 flips, agent gp1). End phase: a labelled kind-2 count anchor per function (AGENTS rule 9), chosen with the rank-key rule (docs/level2/lessons/C2_RULES_20261128.md).
 
-## Do_MISSION_MISSILE 0x480f0 and BulletClass::AI 0x5f380: register-pressure ties (2026-11-28, Claude agent gp3)
+## Do_MISSION_MISSILE 0x480f0 and BulletClass::AI 0x5f380: register-pressure ties (2026-11-28, agent gp3)
 - Do_MISSION_MISSILE: the warhead load takes 1.001's position when any one real value goes away (yaw live past Create_Bullet, speed's memory home, the discarded Get_Height_GL call); one extra live int puts it back. 24 velocity.h forms did not help. BulletClass::AI +0x218: the same scheduler effect in reverse. End phase.
 
-## UPDATE 2026-11-28: Spread_Units_Around_Cell 0x220ac0 is MATCHED (Claude agent gp4, early `closest = NULL` initialisation); remove it from the end-phase list. Extract_Compressed_Events stays (scheduler tie).
+## UPDATE 2026-11-28: Spread_Units_Around_Cell 0x220ac0 is MATCHED (agent gp4, early `closest = NULL` initialisation); remove it from the end-phase list. Extract_Compressed_Events stays (scheduler tie).
 
-## MapClass::Set_Map_Dimensions 0x145970 (2026-11-28, Claude agent gp5): COUNT-TYPE
+## MapClass::Set_Map_Dimensions 0x145970 (2026-11-28, agent gp5): COUNT-TYPE
 - The bitfield-copy links' 2-/3-operand forms are the commutative operand sort (GUIDE L76): target restore state [49], P [29]; >950 natural variants never reach it. End phase: count anchor chosen with the rank-key rule (lessons/C2_RULES_20261128.md); the cellcount edi/ebp tie with L78 (lessons/C2_RULES_2_20261128.md).
 
-## UPDATE 2026-11-28: MapRegionClass::Split_Region 0x16bd10 is MATCHED (Claude agent gp7); remove it from the end-phase list.
+## UPDATE 2026-11-28: MapRegionClass::Split_Region 0x16bd10 is MATCHED (agent gp7); remove it from the end-phase list.
 
-## UPDATE 2026-11-28: MapGeneratorClass::Read_RMG_INI 0x176750 is MATCHED (Claude agent gp8); remove it from the end-phase list. Set_Map_Dimensions (sm3): restore link [29] is already the cheapest reachable state; the 573 count-type bytes need the end-phase anchor; starting point for the entry 17 bytes: sm3/else_base.cpp.
+## UPDATE 2026-11-28: MapGeneratorClass::Read_RMG_INI 0x176750 is MATCHED (agent gp8); remove it from the end-phase list. Set_Map_Dimensions (sm3): restore link [29] is already the cheapest reachable state; the 573 count-type bytes need the end-phase anchor; starting point for the entry 17 bytes: sm3/else_base.cpp.
 
-## HouseClass::Random_Cell_In_Zone 0xebf50 (2026-11-28, Claude agents gib3, sm2, sm4, sm6, sm7): defined-behaviour floor 141 bytes
+## HouseClass::Random_Cell_In_Zone 0xebf50 (2026-11-28, agents gib3, sm2, sm4, sm6, sm7): defined-behaviour floor 141 bytes
 - 1.001 writes the 16-bit Facing and then reads the whole Raw dword whose upper half was never written; only the low word reaches the result. Every defined form needs one extra store (+4 bytes) that 1.001 does not have. Witness sm7/work/E6.cpp: function-scope dir + tail block, frame 0x34, all five cases exact relative to their position; without the defining 4-byte init it would differ by 5 bytes only. Byte equality needs a USER ruling: accept 1.001's uninitialised upper-half read as a labelled exception (kind 3 is rejected by AGENTS rule 9), or the matched-asm fallback in the end phase.
 
 ## 2026-11-29 (agent small1) count-type, end phase
@@ -254,7 +254,7 @@ Statements that VC6 deletes without emitting code, accepted as kind 1 for now, t
 - Send_Statistics_Packet 0x28e3f0: 2 bytes operand width; no original uninitialised read (agent net1, 2026-11-29).
 
 ## Final-exe list (user, 2026-11-29: "Wait for final exe"): traced count ties that need a labelled kind-2 dummy
-Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude_web2_*, claude_web3_*, claude_net1_REPORT.
+Evidence: batch_reports/tie1_*, tie2_*, web1_REPORT, web2_*, web3_*, net1_REPORT.
 - BuildingClass::Exit_Object 0x402b0 (10): sort, AdjacentCell[5].X ID 2508 over As_Cell 2088 (IDs above 2048 fold).
 - (MATCHED 2026-11-29, agent mst9: not count-type: four loops shared one counter) MapClass::Set_Map_Dimensions 0x145970.
 - BulletClass::AI 0x5f380 (6): scheduler order coupled with web colouring.
@@ -267,7 +267,7 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
 - OwnerDraw::List_Proc 0x1ee640 (when it is integrated): the latch-versus-edge reload at 0x07a9 is count-type (C2 R28/R29, agent c2study9).
 
 ## wonline data names and definitions (agent data3, 2026-11-30): count-type, end phase
-- 7 multi-name addresses and 8 Birth/NewNick pairs: renaming either side costs 2 claims (0x340e40, 0x351e90; `_$E` renumbering). 65 wonline .bss definitions cost claims 0x334590 / 0x3384e0 and land 2/65 at the retail offset: the module's .bss layout needs a model (uninitialised hash order, alphabetical zero-init) before definitions. ownrdraw 12 and txtlabel2 3 definitions: gate-clean but map 0/12 and 0/3. Evidence: W/analysis/level2/claude_agents/data3/result/left_out.json.
+- 7 multi-name addresses and 8 Birth/NewNick pairs: renaming either side costs 2 claims (0x340e40, 0x351e90; `_$E` renumbering). 65 wonline .bss definitions cost claims 0x334590 / 0x3384e0 and land 2/65 at the retail offset: the module's .bss layout needs a model (uninitialised hash order, alphabetical zero-init) before definitions. ownrdraw 12 and txtlabel2 3 definitions: gate-clean but map 0/12 and 0/3. Evidence: W/analysis/level2/agents/data3/result/left_out.json.
 
 ## wonline Z run remainder and ownrdraw Z run (agent data4, 2026-11-30)
 - wonline: 13 late-declared Z globals + g_SuspendChatPump need their first declaration in the extern block (lines 72-147); every such move costs Draw_Player_List 0x334590 (also OnGameStart / OnChannelJoin): count-type, COUNT ANCHOR with the final exe. Unknown Z holes 0xb100a3..a7, 0xb100dc, 0xb10130, 0xb10138, 0xb10140..5b.
@@ -287,7 +287,7 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
 - 2026-12-01 (agent link8) COUNT ANCHORs (end phase): house.cpp `extern int MuteSWLaunches;` (AI_Build_Defense 0xf0690) and ownrdraw.cpp `extern bool Session_Busy;` (Control_Proc 0x1e6550): no users left (Session.MultiplayerObserver / Session.NetOpen). super.cpp still reads MuteSWLaunches as a separate global (LNK2001): `#include "session.h"` there is count-type (breaks 0x291c40); end-phase item.
 - 2026-12-01 (agent vslots1): TechnoClass slots 173 / 201 base bodies keep Scatter_Incoming_Infantry / Is_Immobilized and are bound by 2 link aliases (GotHijacked / IsUnderEMP). Renaming the base virtual breaks Print_CRCs / AI_Build_Defense / Reposition_Sidebar / SelectClass::Action (gate t1a): end phase, rename the techno.cpp claims 0x2cd680 / 0x2ce3f0 and keep the old non-virtual declarations as labelled COUNT ANCHORs.
 - 2026-12-01 (agent link9) COUNT ANCHORs (end phase): wonline externs Online_Session_Return (OnChannelJoin 0x34cb20) and WDTScenarioID (OnGameStart 0x34e810) kept, labelled; their uses are Session.unknown_10 / Session.TournamentTerritory. The 1.006 NAT block (Connect_Player_Pairs etc.) removal is count-type on the same claims: one traced anchor or removal with the anchor at the end phase. Online_Session_State / GameHostName / g_WDTServerHost wait for the near-equal Send_Statistics_Packet; MPPlayers waits for LdPrgMgr Draw_It.
-- 2026-12-01 (agent cleanup1) final-exe list: removing the 1.006 overrides FootClass::On_Ground 0x5cda70 / UnitClass::Get_Max_Speed 0x6ce400 moves Print_CRCs 0x221b90 and AI_Build_Defense 0xf0690; a same-place non-virtual declaration (labelled COUNT ANCHOR) keeps both (prepared: claude_agents/cleanup1/result/batch_anchor_footunit, gate 69 TUs / 5,977 claims exact, codetwin high 10 -> 8). NOT applied yet: the trace is canary bisection, rule 21 asks for the deciding compiler stage. GetItem fold 0x4f6220: a member-wise ScoutStruct copy constructor makes GetItem identical but moves Reposition_Sidebar (count-type).
+- 2026-12-01 (agent cleanup1) final-exe list: removing the 1.006 overrides FootClass::On_Ground 0x5cda70 / UnitClass::Get_Max_Speed 0x6ce400 moves Print_CRCs 0x221b90 and AI_Build_Defense 0xf0690; a same-place non-virtual declaration (labelled COUNT ANCHOR) keeps both (prepared: agents/cleanup1/result/batch_anchor_footunit, gate 69 TUs / 5,977 claims exact, codetwin high 10 -> 8). NOT applied yet: the trace is canary bisection, rule 21 asks for the deciding compiler stage. GetItem fold 0x4f6220: a member-wise ScoutStruct copy constructor makes GetItem identical but moves Reposition_Sidebar (count-type).
 - 2026-12-01 (agent trace1): On_Ground / Get_Max_Speed COUNT ANCHORs APPLIED with a compiler-stage trace (C1 symbol sequence number -> named web numbering -> R28 piece ids -> R27 latch reload order in Print_CRCs / AI_Build_Defense); the 1.006 overrides are gone (retail slots = base bodies). GetItem fold 0x4f6220 stays count-type (a ScoutStruct copy constructor moves Reposition_Sidebar and 4 more claims in the _house.h gate): end phase.
 - 2026-12-01 (agent init1) COUNT ANCHOR (end phase): firewall.h keeps the 1.006 FirewallHelper constructor declaration for its other includers (removing it moves wonline OnChannelJoin 0x34cb20 / OnGameStart 0x34e810); firewall.cpp drops it via RA2_FIREWALL_NO_CTOR. Needs a W54 stage trace at the end phase. Open: wonline KeepAliveTimer[MAX_PLAYERS] initialiser (_$E352, 1.006-only, read by unclaimed Resend_Pending_Requests / Queue_Peer_Timeout; wonline count-sensitive).
 - 2026-12-01 (agent merge5) extra startup initialisers left (21 of retail 3,582 + 21): ownrdraw 12 (List_Proc rule), wonline _$E2 / mapgen _$E7 (dropping a shared 0.5 constant changes Draw_Player_List 0x334590, Create_Urban_Area 0x16bd10, Split_Region 0x183940: count-type), wonline KeepAliveTimer, super 3 / beacon 1 / progress 1 (claimed code in both TUs reads one constant: cross-tree move), sidebar second zero rectangle (count-type: Reposition_Sidebar, SelectClass::Action).
@@ -310,7 +310,7 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
   Startup table 3,613 -> 3,609 (retail 3,582). Symbol keys ?Key_Message_Hook@@YIXH_N@Z (0x5228e0 = claim Set_Key_State) and
   ?Flag_A25FB9@@3_NA (0xa25fb9 = Session+0x9f1) removed as unreferenced (force_unused, gate = endD full check). Re-gauge note:
   any later edit of m85 super.cpp's geometry includes renumbers its 13 `_$E` claims.
-- 2026-12-02 (agent endE): the "27 extra" startup initialisers were 16 LIBCMT .CRT$X* roots (not game slots), 12 ownrdraw header-constant copies and -1 for the missing planmgr slot 0x7b613c (Planning_Empty = its return-only initializer). APPLIED: planmgr Point2D PlanningMouseDown (`_$E206` = 0x608340) and COORD.H member == / != for all ra2 TUs. After integration W/tools/level2_retailcrt.py: retail 3,582 entries, 0 without our claim, 0 claimed targets outside retail; the only unclaimed game entries are the 12 ownrdraw copies. HELD: ownrdraw part (claude_agents/endE_own, COUNT ANCHOR 6 + 11 renames) until List_Proc is delivered; then compile Codex's List_Proc in the endE_own ownrdraw.cpp, compare with level2_fncmp.py, and integrate both together.
+- 2026-12-02 (agent endE): the "27 extra" startup initialisers were 16 LIBCMT .CRT$X* roots (not game slots), 12 ownrdraw header-constant copies and -1 for the missing planmgr slot 0x7b613c (Planning_Empty = its return-only initializer). APPLIED: planmgr Point2D PlanningMouseDown (`_$E206` = 0x608340) and COORD.H member == / != for all ra2 TUs. After integration W/tools/level2_retailcrt.py: retail 3,582 entries, 0 without our claim, 0 claimed targets outside retail; the only unclaimed game entries are the 12 ownrdraw copies. HELD: ownrdraw part (agents/endE_own, COUNT ANCHOR 6 + 11 renames) until List_Proc is delivered; then compile the job's List_Proc in the endE_own ownrdraw.cpp, compare with level2_fncmp.py, and integrate both together.
 - 2026-12-02 (agent endF): RESOLVED CONST_COPY rows 17 -> 0 without anchors (GUID reads through the MIDL `_i.c` names instead of `__uuidof`; one definition + `extern` for GameDlg / netshare / GDlgSupp tables; one file-scope mapgen `_random_range`; 4 stale geometry symbol keys corrected to wolstart's owner copies). PlayerCountGameOption::Get_Status 0x31d530 is ORDER_PLACED (no RTTI class, no reference); DiskSwap::Request_Disk 0x98530 keeps its name (Force_Available calls DiskSwap slots 1 / 2). Generator note: GameSpeedNames / Difficulty_Labels are defined in GameDlg.CPP now; regenerating LinkGlobals.cpp from the old link7 dataplan would re-add them (LNK2005).
 - 2026-12-02 (agent dead2): 46 linked bodies (6,496 B) without a 1.001 address removed in 22 files (14 claimless linked TUs + 8 with claims). Linked unproven code: no_retail_address 501 / 42,912 B -> 458 / 37,200 B; retail_named_unclaimed 17 -> 13; image -8 KB. HELD (count-type, inline budget): ra2 WDTSel.cpp twins Enter_Back / Leave_Back / Show_Description / Select_At (removing them makes Choose_Territory inline Map::Find_Territory, so the claimed COMDAT 0x324e70 vanishes) with WDTTerr Set_State / Set_Pending (called by them); WDTSel Play_Sound (claimed Enter_Map / Leave_Map call it: W29 rename to Play_SFX first). Remaining groups (linked_extra.md): explicit template members 368 bodies / 30.4 KB (VC6 cannot drop members of an instantiation line), pickfix copies 70 / 5.5 KB (link step), virtual slots 42 / 2.7 KB (m85 TibSun virtual names: 71 vtables run m85 abstract.cpp twins instead of the claimed 1.001 bodies - header batch virt1), twins of claims 21 / 1.7 KB (icf_fold).
 

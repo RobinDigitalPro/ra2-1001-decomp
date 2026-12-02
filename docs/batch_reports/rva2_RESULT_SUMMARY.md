@@ -1,7 +1,7 @@
 # rva2 result summary (2026-12-02, 11:31-11:54 UTC)
 
 Scratch tree `rva2\base` = P src + metadata copied 11:31Z (5,616 src files hashed in start_src_hashes.txt). No source file changed
-(files.txt is empty): Part A needed only claim moves, Part B only metadata. Nothing written to P, W/tools, W/build/level2 or Codex.
+(files.txt is empty): Part A needed only claim moves, Part B only metadata. Nothing written to P, W/tools, W/build/level2 or the job station.
 
 ## Part A: 14 one-body-guard twins -> 14 claim moves (no new claim count)
 For every pair, the retail RVA whose rel32 call sites lie in exact claims that relocate (same offset in the compiled object) to the

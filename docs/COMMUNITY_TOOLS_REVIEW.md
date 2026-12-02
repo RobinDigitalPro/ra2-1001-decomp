@@ -143,10 +143,10 @@ Proofs (outputs in W/analysis/level2/agents/t2_tools):
 
 ## exelink (gibbo101 @308c005, MIT), 2026-11-23
 
-- Codex reviewed the upstream exelink files completely and adapted a stub link + mapcheck as level2_exelink (job 85e0d2d0, REVIEW.md in jobs/exelink_out/result).
+- The job reviewed the upstream exelink files completely and adapted a stub link + mapcheck as level2_exelink (job 85e0d2d0, REVIEW.md in jobs/exelink_out/result).
 - **Upstream verdicts:**
   - SAFE: coffgen, mapcheck, compare_image, crt_ident, datasource, hybrid, coff_equivalence.
   - UNSAFE as supplied: build.py (removes a staged header tree), link.py and link_diag.py (Wine), and the comdatize CLI (replaces its input).
 - **The adapted tool:** 7 files, 1,232 lines; subprocess only to CL, UASM and LINK; deletes only its own build files.
-- It ran on the station only. Claude must read it completely before any local run.
+- It ran on the station only. We must read it completely before any local run.
 - Credit: SOURCES_CREDITS.md (gibbo101 tools are MIT; the upstream README credits r-melvin/gagarin).

@@ -1,6 +1,6 @@
-# tools5 installation (Claude agent tools5, 2026-12-02)
+# tools5 installation (agent tools5, 2026-12-02)
 
-Paths: W = D:\CodexTemp\RedAlert2Temp, R = W\analysis\level2\claude_agents\tools5\result\tools.  Nothing below touches P.
+Paths: W = <work root>, R = W\analysis\level2\agents\tools5\result\tools.  Nothing below touches P.
 Install while no full check / link check runs (the new lock makes that visible afterwards).
 
 ## 0. Base check (the copies were made from these; if one differs, merge instead of copying)
@@ -17,7 +17,7 @@ level2_retailcrt.py 5b01a168..., level2_link\manifest.py 40bf25e0... (evidence\b
 
 ## 1. Backups (PowerShell)
 
-    $W = 'D:\CodexTemp\RedAlert2Temp'
+    $W = '<work root>'
     Copy-Item "$W\tools\level2_check.py"                   "$W\tools\level2_check.py.bak_tools5"
     Copy-Item "$W\tools\level2_build_exe.py"               "$W\tools\level2_build_exe.py.bak_tools5"
     Copy-Item "$W\analysis\level2\commands\sync_tmpl.py"   "$W\analysis\level2\commands\sync_tmpl.py.bak_tools5"
@@ -25,7 +25,7 @@ level2_retailcrt.py 5b01a168..., level2_link\manifest.py 40bf25e0... (evidence\b
 
 ## 2. Copy
 
-    $R = "$W\analysis\level2\claude_agents\tools5\result\tools"
+    $R = "$W\analysis\level2\agents\tools5\result\tools"
     Copy-Item "$R\level2_check.py", "$R\level2_build_exe.py", "$R\level2_lock.py", "$R\level2_crttable.py", "$R\level2_tinyclaims.py" "$W\tools\"
     Copy-Item "$R\sync_tmpl.py" "$W\analysis\level2\commands\sync_tmpl.py"
     Copy-Item "$R\tests\test_level2_lock.py", "$R\tests\test_level2_check_tree.py", "$R\tests\test_level2_crttable.py", "$R\tests\test_sync_tmpl.py", "$R\tests\test_level2_build_exe.py" "$W\tools\tests\"
@@ -61,7 +61,7 @@ endE_own integration: extra 0, game entries 3582).
 ## 4. Documentation (proposed text)
 
 - LINKCHECK.md "Link check for agents": the full check of the scratch tree is now
-  `python -I D:\CodexTemp\RedAlert2Temp\tools\level2_check.py --tree <scratch tree> --meta <scratch metadata> --out <own dir>\chk`
+  `python -I W\tools\level2_check.py --tree <scratch tree> --meta <scratch metadata> --out <own dir>\chk`
   and the link check takes `--report <own dir>\chk\check_<utc>.json` (objects in `<own dir>\chk\obj`, found automatically).
   chk.py copies are retired.  A check or snapshot refused with "live lock" means someone else uses that objects folder: wait;
   "stale lock" means a crashed run: check that nothing runs, then rerun with `--clear-stale-lock`.

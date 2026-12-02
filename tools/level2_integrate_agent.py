@@ -1,4 +1,4 @@
-"""Integrate one agent's (or Codex job's) deliverables into a TU and verify them, in one step.
+"""Integrate one agent's (or job's) deliverables into a TU and verify them, in one step.
 
 usage: python -I level2_integrate_agent.py <tu> <deliverable dir> [--claims FILE] [--append FILE ...] [--no-append]
                                            [--extra RVA=SYMBOL=NAME ...] [--dry-run]

@@ -2,7 +2,7 @@
 
 1. **Integrate endE**: `python -I W/tools/level2_apply_batch.py apply endE`, copy result/generator/Init.tmpl.cpp into
    W/analysis/level2/commands and run `sync_tmpl.py --check`, then the full check (17,884 exact, conflicts 0, data twins 22) and
-   the link check (crt_table 3,598 = 3,582 + 16 library). Tell Codex (at its next List_Proc delivery) that ownrdraw.cpp's
+   the link check (crt_table 3,598 = 3,582 + 16 library). Tell the job (at its next List_Proc delivery) that ownrdraw.cpp's
    C1 numbering moved; recompile its List_Proc text once in the new TU and compare with tools/fncmp.py before integrating.
 2. **Make the startup-table count a receipt field**: level2_build_exe / level2_reach could report `.CRT$XCU` game entries
    separately from library roots, plus retailcrt.py's slot comparison (missing / extra), so "3,582 / 3,582, 0 missing, 0 extra"

@@ -1,6 +1,6 @@
 # REPACK_DIFF: every place where GAME.EXE differs from Westwood's checksummed 1.001 file (repack1, 2026-12-01)
 
-Read-only investigation. No exe was run and nothing was compiled. Nothing was written outside `claude_agents/repack1/result`.
+Read-only investigation. No exe was run and nothing was compiled. Nothing was written outside `agents/repack1/result`.
 
 ## Result in one line
 

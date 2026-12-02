@@ -29,5 +29,5 @@
 10. **Line endings**: finallink.py and level2_datatwin_audit.py are LF, most W/tools files CRLF; Python `write_text` on Windows
     writes CRLF and made every diff a whole-file change. Restore each file's own EOL before delivering. In this shell, `cat <<'EOF'`
     collapsed `\\` to `\` (python stdin heredocs did not): use `chr(92)` in generated test files.
-11. **The block move is visible in isd2 alone**: Codex's LB_ADDSTRING arm order (lp14 CX.obj) is one 22-instruction move
+11. **The block move is visible in isd2 alone**: the job's LB_ADDSTRING arm order (lp14 CX.obj) is one 22-instruction move
     (ours 0x27f1 -> 1.001 0x2ac7), isd2 130 = 108 net + 22 counted twice; P.obj has none. Pair it with calldiff (22 vs 1).

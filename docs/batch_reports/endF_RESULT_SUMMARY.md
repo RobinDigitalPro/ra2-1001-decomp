@@ -1,4 +1,4 @@
-# endF result summary (Claude agent, 2026-12-02): CONST_COPY 17 -> 0, vtable-class diagnostic, two virtual names
+# endF result summary (agent, 2026-12-02): CONST_COPY 17 -> 0, vtable-class diagnostic, two virtual names
 
 Scratch only: base = copy of P src + the 8 level2 metadata files at 2026-12-02T03:35:38Z (start_hashes.txt, start_src_hashes.txt;
 = P after tiny1, canonical report check_2026-12-02T032928Z).  tree = base + this batch.  Nothing written to P or W/tools; compiles
@@ -40,7 +40,7 @@ apply_symbol_updates.py, agent_scripts/); audits/, evidence/, trace/; REMATCH_AD
 
 ## Integration
 1. `python -I W/tools/level2_apply_batch.py apply endF` (13 files, 0 claim moves, symbol removals 5 of 5).
-2. `python -I W/analysis/level2/claude_agents/endF/result/tools/apply_symbol_updates.py W/analysis/level2/claude_agents/endF/result/batch_all/symbol_updates.json`
+2. `python -I W/analysis/level2/agents/endF/result/tools/apply_symbol_updates.py W/analysis/level2/agents/endF/result/batch_all/symbol_updates.json`
    (4 keys; checks the old entries, backup W/analysis/level2/backups/endF_symbol_updates, refuses twice; `--restore` undoes it).
 3. Full check (expected 17,884 exact, conflicts 0, library-name failures 0, data twin warnings 16), standard link check (expected
    imgcheck exact 17,696, crt missing 0 / extra 12), datatwin audit (CONST_COPY 0), codetwin (NEW_CALLER 0), datacheck value_error 0.

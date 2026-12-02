@@ -1,6 +1,6 @@
-"""level2_apply_batch.py - apply a Claude agent's batch_all to P (end-phase integration route, 2026-12-01).
+"""level2_apply_batch.py - apply an agent's batch_all to P (end-phase integration route, 2026-12-01).
 
-usage: python -I level2_apply_batch.py apply <agent>     e.g. apply names2 (reads W/analysis/level2/claude_agents/<agent>/result/batch_all)
+usage: python -I level2_apply_batch.py apply <agent>     e.g. apply names2 (reads W/analysis/level2/agents/<agent>/result/batch_all)
        python -I level2_apply_batch.py restore <agent>   restore P from W/analysis/level2/backups/<agent>_batch_all
 
 batch_all format: per changed file (src/... or, since repack2 2026-12-01, metadata/... other than level2_functions/symbols) a folder <flattened P path>/ with edits.json ([[old, new], ...]) + the agent's full file;

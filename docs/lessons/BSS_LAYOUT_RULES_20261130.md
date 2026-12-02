@@ -2,7 +2,7 @@
 
 Flags: `-O2 -Ob2 -Gr -GR -DNDEBUG -Gy`, the portable VC6 copy. The rules come from compiled micro TUs only; no compiler code was read or patched.
 
-- The micro sources and objects are in `W/analysis/level2/claude_agents/bss1/micro/`.
+- The micro sources and objects are in `W/analysis/level2/agents/bss1/micro/`.
 - The probe tools are in `bss1/tools/`: `order.py`, `bucket.py`, `sparse.py`, `lay.py` and `aligntab.py`.
 - `result/bsslayout.py selftest` re-checks every micro object against the model.
 - Status: PROVEN means the model reproduces the complete measured order (0 mismatches). MEASURED means a table of observations without a mechanism.

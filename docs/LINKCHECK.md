@@ -5,7 +5,7 @@
 One command since tools7 (2026-12-02); it runs exactly the four commands below (plain link with --compare-receipt to the previous
 canonical receipt, vtgap, twinfold, folded link) and prints one summary line; it refuses to start on a live lock:
 
-    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_linkstd.py --expect-exact <N> --vote
+    python -I W\tools\level2_linkstd.py --expect-exact <N> --vote
 
 `--vote` adds the one-body-guard claim-move vote (level2_twinfold --vote). imgcheck classes since tools7: equivalent_end_member
 (proven end pointer + member offset) and equivalent_negative_index (`[i*scale + S-k]`) are equivalent classes like the others;
@@ -14,10 +14,10 @@ canonical receipt, vtgap, twinfold, folded link) and prints one summary line; it
 Since tools6 (2026-12-02) the standard is a plain link, then the fold table regenerated from it, then the link with the three
 link steps (twin folding, dead pickfix copies dropped, reach through the linker's kept COMDAT) compared with the plain receipt:
 
-    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_build_exe.py build --root D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck --tag linkcheck --no-keep --compare-receipt <previous canonical receipt copy>
-    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_link\scripts\vtgap.py "D:\OneDrive - RDI\Coding\RedAlert2\metadata" D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck\build\linkcheck\objects <tmp>\vtgap.json --alias D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck\work\tools\link_aliases.json
-    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_twinfold.py D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck\build\linkcheck --vtgap <tmp>\vtgap.json --out D:\CodexTemp\RedAlert2Temp\tools\level2_link\link_folds.json --md <tmp>\folds.md
-    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_build_exe.py build --root D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck --tag linkcheck --no-keep --fold D:\CodexTemp\RedAlert2Temp\tools\level2_link\link_folds.json --pickfix-drop --reach-comdat kept --compare-receipt <plain receipt copy>
+    python -I W\tools\level2_build_exe.py build --root W\build\level2_linkcheck --tag linkcheck --no-keep --compare-receipt <previous canonical receipt copy>
+    python -I W\tools\level2_link\scripts\vtgap.py "D:\OneDrive - RDI\Coding\RedAlert2\metadata" W\build\level2_linkcheck\build\linkcheck\objects <tmp>\vtgap.json --alias W\build\level2_linkcheck\work\tools\link_aliases.json
+    python -I W\tools\level2_twinfold.py W\build\level2_linkcheck\build\linkcheck --vtgap <tmp>\vtgap.json --out W\tools\level2_link\link_folds.json --md <tmp>\folds.md
+    python -I W\tools\level2_build_exe.py build --root W\build\level2_linkcheck --tag linkcheck --no-keep --fold W\tools\level2_link\link_folds.json --pickfix-drop --reach-comdat kept --compare-receipt <plain receipt copy>
 
 Review folds.md (rows and refusals) before the second link; finallink re-proves every fold row at every link (bytes, addends,
 targets, one-body guard) and refuses a stale row (receipt `fold.refused`). `--expect-exact N` exits 5 when imgcheck exact != N.
@@ -26,7 +26,7 @@ First measured 2026-12-02 (report check_2026-12-02T112114Z): plain 17,702 exact;
 
 The plain link alone (old standard):
 
-    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_build_exe.py build --root D:\CodexTemp\RedAlert2Temp\build\level2_linkcheck --tag linkcheck --no-keep
+    python -I W\tools\level2_build_exe.py build --root W\build\level2_linkcheck --tag linkcheck --no-keep
 
 Unchanged by tools4: tree P, metadata P/metadata, newest full report in W/analysis/level2/reports, objects of W/build/level2.
 Pass: exit 0 (the tool already stops on LINK rc != 0, LNK2001, LNK2005 or a manifest-guard problem), and in out/receipt.json
@@ -37,7 +37,7 @@ Pass: exit 0 (the tool already stops on LINK rc != 0, LNK2001, LNK2005 or a mani
 
 > **Full check of your scratch tree (tools5, 2026-12-02; chk.py copies are retired).**
 >
->     python -I D:\CodexTemp\RedAlert2Temp\tools\level2_check.py --tree <your scratch tree> --meta <your scratch metadata> --out <your agent dir>\chk
+>     python -I W\tools\level2_check.py --tree <your scratch tree> --meta <your scratch metadata> --out <your agent dir>\chk
 >
 > Objects go to `<out>\obj`; W/build/level2 is never touched. Count EVERY verdict row (symbol_missing / compile_failed carry no
 > "tu"). A run refused with "live lock" means another check uses that objects folder: wait. "stale lock" means a crashed run:
@@ -47,7 +47,7 @@ Pass: exit 0 (the tool already stops on LINK rc != 0, LNK2001, LNK2005 or a mani
 > **Link check of your batch.** After your full check of your own scratch tree (a full check, not a TU subset: the snapshot
 > takes the objects of the report, every other TU is recompiled), run once, sequentially, with your own root (no spaces):
 >
->     python -I D:\CodexTemp\RedAlert2Temp\tools\level2_build_exe.py build --root <your agent dir>\linkcheck --tag <batch>
+>     python -I W\tools\level2_build_exe.py build --root <your agent dir>\linkcheck --tag <batch>
 >         --tree <your scratch tree> --meta <your scratch metadata folder> --report <your full check report> --no-keep
 >
 > `--meta` is the folder holding your level2_functions / symbols / near_equal / library / import_thunks / repack_patches json

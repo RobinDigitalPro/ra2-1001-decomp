@@ -9,7 +9,7 @@ request.
    - copies P files into the clone and matches each file's line endings to HEAD (P is CRLF, the repo is mostly LF); new files get LF;
    - docs/level2/X goes to docs/X;
    - binaries and assets are refused.
-2. Write the commit message to a file. No Co-Authored-By line and no Claude/Codex attribution: one team, RobinDigitalPro is the only author and contributor (user 2026-12-02); the tool refuses such messages.
+2. Write the commit message to a file. No Co-Authored-By line and no tool or model attribution: one team, RobinDigitalPro is the only author and contributor (user 2026-12-02); the tool refuses such messages.
 3. `python -I W/tools/level2_publish.py commit <message file>`: commits with the noreply identity and prints author | committer.
 4. `python -I W/tools/level2_publish.py push`: lists every unpushed commit with its identity and refuses if any is not the noreply
    identity; otherwise pushes and confirms nothing is left unpushed.

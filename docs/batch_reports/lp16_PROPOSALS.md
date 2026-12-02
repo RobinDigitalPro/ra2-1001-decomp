@@ -1,9 +1,9 @@
 # lp16 PROPOSALS
 
 1. Integrate lp16 final.cpp's List_Proc (edits.json, 3 hunks, only List_Proc and the now unused Set_List_Font_Height helper) after
-   comparing it with Codex's List_Proc work (rule 21 update): it is isd2 10 / calldiff 0 / moves 0 against P's 74, with all ownrdraw claims
+   comparing it with the job's List_Proc work (rule 21 update): it is isd2 10 / calldiff 0 / moves 0 against P's 74, with all ownrdraw claims
    unchanged (badclaims are the same 11 stale `_$E` names as P) and the full check of the scratch tree (see RESULT_SUMMARY).
-   Codex's ownrdraw List_Proc should be compared against this text, not P's.
+   The job's ownrdraw List_Proc should be compared against this text, not P's.
 2. Choose between the two variants deliberately: final (isd2 10, code 0x3734, 2 STEERING lines) or the steering-free one (isd2 13,
    code 0x3730, linked 10093; search3.tsv ir=2: meastes' text with two row-list pointers and separate heights). By the brief's order
    (isd2 first) final wins; for the end phase the steering-free one may be the better base for one count anchor.
