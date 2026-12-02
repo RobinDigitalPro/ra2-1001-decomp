@@ -61576,6 +61576,12 @@
   "name": "?Assign_Button_Kinds@OwnerDraw@@YIXPAUHWND__@@@Z"
  },
  {
+  "rva": "0x1e04d0",
+  "tu": "src/m85/src/ownrdraw.cpp",
+  "symbol": "?Init_Control_Animation@OwnerDraw@@YGHPAUHWND__@@J@Z",
+  "name": "OwnerDraw::Init_Control_Animation"
+ },
+ {
   "rva": "0x1e08d0",
   "tu": "src/m85/src/ownrdraw.cpp",
   "symbol": "?Is_Listed_Dialog_Kind@OwnerDraw@@YI_NH@Z",

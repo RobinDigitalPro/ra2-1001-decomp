@@ -1257,6 +1257,13 @@ int __fastcall Control_Animation_Loops(unsigned int key, HWND window) // RA2: as
     if (Is_Listed_Dialog_Kind(kind) && id == 0x71c) { // RA2: as above
         return 1; // RA2: as above
     }
+    // STEERING: explicit zero timer interval for the animated groups in Control_Animation_Rate (also F16 in 1.006).
+    if ((kind == 0x94 && (id == 0x6ea || id == 0x6ec || id == 0x6eb)) || (kind == 0x103 && id == 0x72b) || (kind == 0xbc7 && id == 0x72b)) return 0;
+    // STEERING: explicit zero interval for the lower still-image group in Is_Image_Control.
+    // Both zero clauses duplicate the default. Removing either gives 983/1021 and changes two peers.
+    // With both present, traced priorities parent/window are 110/107; without both they are 110/147.
+    // These are reconstruction choices; the original spelling is unknown.
+    if (((id >= 0x6d2 && id <= 0x6d9) && (kind == 0xbc || kind == 0xbd || kind == 0xc2 || kind == 0xc9))) return 0;
     return 0; // RA2: as above
 }
 
@@ -3887,9 +3894,12 @@ static inline void __cdecl Get_Animation_Record(unsigned int const &key, WinData
 // TimerInterval uses before the timer test (the Control_Animation_Loops store and the test) go through the one-line Animation() wrapper. Together with the
 // inline twin of Control_Animation_Art this gives 1.001's call list (29/29) and frame, and all getPointer inline sites but
 // Is_Image_Mode3_Control's. For REMATCH.
+// level-2 1.001: STEERING ICA-only helper and named field values for VC6 inline selection.
+static inline void ICA_Set_Image_Mode(WinData *record) { record->PictureMode = 2; }
 BOOL __stdcall Init_Control_Animation(HWND window, LPARAM) // RA2: as above
 {
     HWND parent = GetParent(window);
+    unsigned int key = (unsigned int)parent; // STEERING: dictionary key for control lookups.
     WinData *record = Get_Record(window); // RA2: as above; level-2 1.001: the record is held in a register
     // level-2 1.001: no null check on the record
     // level-2 1.001: STEERING (own16) explicit temporaries for the image, the shape and the typing sound: together 15 front-end
@@ -3907,37 +3917,40 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM) // RA2: as above
         return TRUE; // RA2: as above
     }
     bool animated = false; // RA2: as above
-    if (Is_Image_Control((unsigned int)parent, window)) { // RA2: as above
-        record->PictureMode = 2; // RA2: as above
-        if (record->Image == 0) { // RA2: as above
-            Surface *image = (Surface *)Control_Image((unsigned int)parent, window); // RA2: as above; level-2 1.001: STEERING temporary (see above)
-            record->Image = image; // RA2: as above
-        }
+    if (Is_Image_Control((unsigned int)parent, window)) {
+        ICA_Set_Image_Mode(record);
+    } else if (Is_Image_Mode3_Control((unsigned int)parent, window)) {
+        record->PictureMode = 3;
+        goto initialize;
+    } else if (Is_Animated_Control((unsigned int)parent, window)) {
+        animated = true;
+        record->PictureMode = 4;
     } else {
-        if (Is_Image_Mode3_Control((unsigned int)parent, window)) { // RA2: as above
-            record->PictureMode = 3; // RA2: as above
-        } else if (Is_Animated_Control((unsigned int)parent, window)) { // RA2: as above
-            animated = true; // RA2: as above; level-2: adopted from meastes_redalert2-decomp src/ownrdraw.cpp @885dbc0 (statement order; 1.001 stores the flag first)
-            record->PictureMode = 4; // RA2: as above
-            if (((ControlAnimationState *)record->Animation)->Shape == 0) { // RA2: as above
-                bool allocated = false; // RA2: as above
-                void *art = Control_Animation_Art_Inline((unsigned int)parent, window); // RA2: as above
-                void const *shape = Control_Animation_Shape((unsigned int)parent, window, allocated); // RA2: as above; level-2 1.001: STEERING temporary (see above)
-                ((ControlAnimationState *)record->Animation)->Shape = shape; // RA2: as above
-                record->Drawer = (int)art; // RA2: as above
-                ((ControlAnimationState *)record->Animation)->IsShapeAllocated = allocated; // RA2: as above
-            }
-        } else {
-            goto done; // RA2: as above
-        }
+        goto done;
     }
+    if (!animated) {
+        if (record->Image == 0) {
+            Surface *image = (Surface *)Control_Image((unsigned int)parent, window);
+            record->Image = image;
+        }
+    } else if (((ControlAnimationState *)record->Animation)->Shape == 0) {
+        bool allocated = false;
+        // STEERING: assign Drawer before Shape following the resource lookup (12 register bytes restored).
+        void *art = Control_Animation_Art_Inline((unsigned int)parent, window);
+        void const *shape = Control_Animation_Shape((unsigned int)parent, window, allocated);
+        record->Drawer = (int)art;
+        ((ControlAnimationState *)record->Animation)->Shape = shape;
+        ((ControlAnimationState *)record->Animation)->IsShapeAllocated = allocated;
+    }
+initialize:
     ((ControlAnimationState *)record->Animation)->Frame = 0; // RA2: as above
     ((ControlAnimationState *)record->Animation)->LastTick = GetTickCount(); // RA2: as above
-    Animation(record)->TimerInterval = Control_Animation_Loops((unsigned int)parent, window); // RA2: as above
+    Animation(record)->TimerInterval = Control_Animation_Loops(key, window); // RA2: as above
 done: // RA2: as above
     // level-2 1.001: the positive timer arm precedes the frame-count load.
-    if (Animation(record)->TimerInterval > 0) {
-        SetTimer(window, 0, ((ControlAnimationState *)record->Animation)->TimerInterval, 0);
+    int interval=Animation(record)->TimerInterval;
+    if (interval > 0) {
+        SetTimer(window, 0, interval, 0);
         if (animated) {
             ((ControlAnimationState *)record->Animation)->IsPlaying = true;
         }
@@ -5708,10 +5721,9 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 
 	static ArrayList<HWND> hwndarray;
 
-	int count = hwndarray.length(); // level-2 1.001: STEERING named count (C2 R13 symbol-ID pools: gives 1.001's load order of the hoisted GetParent/GetWindowLongA imports in the owner walk)
-	if (count != 0) {
+	if (hwndarray.length() != 0) {
 		HWND topwindow = 0; // RA2: as above
-		hwndarray.get(topwindow, count - 1); // RA2: as above
+		hwndarray.get(topwindow, hwndarray.length() - 1); // RA2: as above
 
 	/*
 	 * When a window has been pushed to the top (modal) via OD_SETTOP, swallow

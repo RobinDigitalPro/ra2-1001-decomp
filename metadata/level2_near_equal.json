@@ -12,22 +12,6 @@
    "evidence": "docs/level2/batch_reports/batch56_RESIDUES.md; W/analysis/level2/aistation_up/batch56_out/result/residue_classes.json (batch 56, job c4d44fe7); 2026-11-28 agent gib5: the P source held a kind-3 `const volatile &` read (V11) that gave 1 byte; REMOVED (rule 8); now 2 bytes (operation width of the IsShadowGrow load: 1.001 loads the whole dword), CODEGEN_ONLY",
    "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)",
    "note_20261129": "agent net1: 1.001 loads the whole SpecialClass bitfield dword (initialised by Init) and uses the low byte: no original uninitialised read; 2 bytes operand width, count-type, end phase"
-  },
-  {
-   "rva": "0x1e04d0",
-   "symbol": "?Init_Control_Animation@OwnerDraw@@YGHPAUHWND__@@J@Z",
-   "tu": "ownrdraw.cpp",
-   "diff_bytes": 96,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch75_* (batch 75, job f9598cbd): Init_Control_Animation: NEAR_EQUAL_CANDIDATE (timer-tail branch ordering)",
-   "meaning": "functionally equivalent per region classification; byte match still open",
-   "note_20261129": "600 by position (ours 800 of 1021): inline budget; Control_Animation_Art (uncalled in 1.001, L84) inlined in 1.001; agent own12",
-   "note_20261129b": "532 after agent own14: inline twin of Control_Animation_Art, calls 29/29, frame 0x1c; left: the getPointer site in Is_Image_Mode3_Control stays out of line (GG|KGGGG vs GG|KKGGG) plus a window/parent esi/edi swap",
-   "note_20261129c": "agent own16: 1.001 inline pattern GG|KKGGG reached with three explicit temporaries (+15 front-end units, C2 R10/R11); 291/291 instructions, mnemonic-diff 20; left: window/parent/record register assignment and art in ebx (count-type, end phase); open structural: Is_Listed_Dialog_Kind returns bool in 1.001 (conditional patch own16/result/is_listed_bool_conditional; size limit conflict with Assign_Control_Sounds)",
-   "note_20261129d": "agent own17: no natural bool Is_Listed_Dialog_Kind form of 166-174 units (158/159/162/163/166/171 measured)",
-   "note_20261129e": "agent own18: 449 -> 99 (Is_Animated_Control 0x103 test and the art assignment rewritten, both out-of-line copies exact); left: window/parent/record register cycle; open: bool Is_Listed_Dialog_Kind",
-   "note_20261129f": "agent own19: Is_Listed_Dialog_Kind returns bool (int value = kind; return (...) ? 1 : 0;, 168 units), claim renamed to ?Is_Listed_Dialog_Kind@OwnerDraw@@YI_NH@Z; left 96 bytes: register priority gap (webprio window 146, record 115, parent 108; 1.001 needs parent > window > record)"
   }
  ],
  "not_near_equal": [
