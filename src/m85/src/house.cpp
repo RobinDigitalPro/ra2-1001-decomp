@@ -10523,34 +10523,34 @@ int HouseClass::Fetch_Heap_ID(void) const
  * HISTORY:                                                                                    *
  *   07/09/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-FactoryClass * HouseClass::Fetch_Factory(RTTIType rtti) const // RA2: no such function; the one-argument form is TibSun's, so it sits unplaced at the end
-{
-	FactoryClass * factory;
+// level-2 1.001: REMOVED HouseClass::Fetch_Factory - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26) (one-argument TibSun form)
 
-	switch (rtti) {
-		case RTTI_INFANTRY:
-		case RTTI_INFANTRYTYPE:
-			factory = InfantryFactory;
-			break;
 
-		case RTTI_UNIT:
-		case RTTI_UNITTYPE:
-			factory = UnitFactory;
-			break;
 
-		case RTTI_BUILDING:
-		case RTTI_BUILDINGTYPE:
-			factory = BuildingFactory;
-			break;
 
-		case RTTI_AIRCRAFT:
-		case RTTI_AIRCRAFTTYPE:
-			factory = AircraftFactory;
-			break;
 
-		default:
-			factory = NULL;
-			break;
-	}
-	return(factory);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

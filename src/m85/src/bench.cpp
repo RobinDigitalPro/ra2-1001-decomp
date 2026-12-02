@@ -113,24 +113,24 @@
 
 
 
-/// <summary>
-/// Records a benchmark sample and fetches the running event count.
-/// Use this routine in place of End() when the caller needs to know how many events have
-/// been tracked so far. The elapsed time is folded into the running average and the event
-/// tallied.
-/// </summary>
-/// <returns>Returns with the total number of events recorded by this object.</returns>
-unsigned int Benchmark::Step(void)
-{
-	unsigned int value = Clock;
+// level-2 1.001: REMOVED Benchmark::Step - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
 
-	Average += value;
 
-	Counter++;
-	TotalCount++;
 
-	return(TotalCount);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -148,10 +148,10 @@ unsigned int Benchmark::Step(void)
  * HISTORY:                                                                                    *
  *   07/18/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-unsigned int Benchmark::Value(void) const
-{
-	if (Counter) {
-		return(Average / Counter);
-	}
-	return(0);
-}
+// level-2 1.001: REMOVED Benchmark::Value - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+

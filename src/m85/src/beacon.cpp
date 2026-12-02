@@ -379,52 +379,52 @@ inline bool BeaconClass::Is_Visible_To_Player(void) const // RA2: 0x0042E080   /
 
 
 
-/// <summary>
-/// Removes a beacon: the one in the slot of the house, or with -1 and -1 the beacon that is being edited. A beacon of the player is announced to the other players.
-/// </summary>
-void BeaconManagerClass::Remove_Beacon(int house, int id) // RA2: 0x0042E990
-{
-	if (AllocatedCount) { // RA2: as above
-		bool selected; // RA2: as above
-		BeaconClass * beacon; // RA2: as above
-		selected = house == -1 && id == -1; // RA2: as above
-		if (selected) { // RA2: as above
-			beacon = FindSelected(-1); // RA2: as above
-		} else {
-			beacon = Beacons[house][id]; // RA2: as above
-		}
-		if (beacon) { // RA2: as above
-			int owner = beacon->HouseID; // RA2: as above
-			if (owner != PlayerPtr->HeapID && selected) { // RA2: an ally's beacon is only hidden, not deleted
-				beacon->IsActive = 0; // RA2: as above
-				beacon->IsFlashing = 0; // RA2: as above
-				return; // RA2: as above
-			}
-			if (beacon->Is_Visible_To_Player()) { // RA2: as above
-				beacon->Draw_On_Radar(Map.RadarSurface, Map.RadarSurface->Get_Rect(), true); // RA2: restores the radar under the marker
-			}
-			delete beacon; // RA2: as above
-			for (int slot = 0; slot < 3; slot++) { // RA2: as above
-				if (beacon == Beacons[owner][slot]) { // RA2: as above
-					Beacons[owner][slot] = NULL; // RA2: as above
-					AllocatedCount--; // RA2: as above
-					if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && owner == PlayerPtr->HeapID && selected) { // RA2: the player's own beacon in a network game is announced
-						BeaconPacket packet; // RA2: as above
-						packet.Command = 0x21; // RA2: as above
-						strcpy(packet.Name, Wide_To_Narrow(Session.Players[0]->Name)); // RA2: as above
-						packet.House = (unsigned char)owner; // RA2: as above
-						packet.ID = (unsigned char)slot; // RA2: as above
-						for (int player = 1; player < Session.Players.Count(); player++) { // RA2: as above
-							DebugString("Sending beacon delete to %s\n", Session.Players[player]); // RA2: as above
-							Ipx.Send_Global_Message(&packet, 0x3D, 1, &Session.Players[player]->Address); // level-2 1.001: no port/packet ID (was RA2: as above)
-						}
-					}
-					return; // RA2: as above
-				}
-			}
-		}
-	}
-}
+// level-2 1.001: REMOVED BeaconManagerClass::Remove_Beacon - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED BeaconManagerClass::Remove_All_Beacons - no 1.001 counterpart (1.006 source; every 1.001 function of this range is claimed); no caller
 

@@ -102,108 +102,108 @@ extern bool GameControlsShown; // RA2: 0x00A40D84, set by -SPEEDCONTROL, as init
  * HISTORY:                                                                                    *
  *   12/31/1994 MML : Created.                                                                 *
  *=============================================================================================*/
-void GameControlsClass::Dialog(void)
-{
-	int res = -1;
-
-	DebugString("GameControls: GameSpeed = %d, ScrollRate = %d, Detail = %d\n", Options.GameSpeed, Options.ScrollRate, Options.DetailLevel);
-
-	if (GameActive == true) {
-		_Dialog = OwnerDraw::Begin_Dialog(IDD_OPT_CTRL_GAME_MP, (DLGPROC)Game_Controls_Dialog_Proc); // RA2: Dialog at 0x4CF920 matches only so: no WOL dialog
-	} else {
-		_Dialog = OwnerDraw::Begin_Dialog(IDD_OPT_CTRL_GAME_SP, (DLGPROC)Game_Controls_Dialog_Proc);
-	}
-
-	if (_Dialog) {
-
-		SetWindowLong(_Dialog, DWL_USER, (LONG)&res);
-
-		OwnerDraw::Display_Dialog(_Dialog);
-
-		while (res == -1) {
-			if (OwnerDraw::Dialog_Message_Handler() == true) {
-				res = 2;
-			}
-			if (!GameActive) {
-				Title_Screen_Restore();
-			}
-		}
-		if (res == 1) {
-			Set();
-			Options.Save_Settings();
-		}
-
-		OwnerDraw::End_Dialog(_Dialog);
-	}
-
-	DebugString("GameControls: GameSpeed = %d, ScrollRate = %d, Detail = %d\n", Options.GameSpeed, Options.ScrollRate, Options.DetailLevel);
-}
+// level-2 1.001: REMOVED GameControlsClass::Dialog - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
 
 
-/// <summary>
-/// Sets the game options from the game controls dialog.
-/// This routine is called when the player accepts the dialog. Each control is asked for
-/// its current value and the answer is handed to the option it governs, along with any
-/// notification the rest of the game needs -- the map is told to rebuild its cell drawers
-/// when the detail level changes, and a game speed change during a network game is issued
-/// as an event so that every player stays in step.
-/// </summary>
-void GameControlsClass::Set(void)
-{
-	HWND handle;
 
-	handle = GetDlgItem(_Dialog, IDC_GAME_SPEED_SLIDER);
-	if (handle) {
-		int gamespeed = (OptionsClass::MAX_SPEED_SETTING-1) - Slider_GetPos(handle);
-		if (Options.GameSpeed != gamespeed) {
-			if (GameActive == true && Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH) {
-				OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::GAMESPEED, gamespeed));
-			} else {
-				Options.GameSpeed = gamespeed;
-			}
-		}
-	}
 
-	handle = GetDlgItem(_Dialog, IDC_SCROLL_SPEED_SLIDER);
-	if (handle) {
-		Options.ScrollRate = (OptionsClass::MAX_SCROLL_SETTING-1) - Slider_GetPos(handle);
-	}
 
-	handle = GetDlgItem(_Dialog, IDC_DETAIL_LEVEL_SLIDER);
-	if (handle) {
-		int detailevel = Slider_GetPos(handle);
-		if (Options.DetailLevel != detailevel) {
-			Options.DetailLevel = detailevel;
-			Map.Reinit_Cell_Drawers();
-		}
-	}
 
-	handle = GetDlgItem(_Dialog, IDC_TARGET_LINES); // RA2: Set at 0x4CFA00 matches only so: no sidebar cameo text check box before this
-	if (handle) {
-		Options.ActionLines = Button_GetCheck(handle) == TRUE;
-		TechnoClass::Set_Action_Lines(Options.ActionLines);
-	}
 
-	handle = GetDlgItem(_Dialog, 1540); // RA2: the show-hidden check box
-	if (handle) { // RA2: as above
-		Options.IsShowHidden = Button_GetCheck(handle) == TRUE; // RA2: as above
-	} // RA2: as above
 
-	handle = GetDlgItem(_Dialog, IDC_TOOLTIPS);
-	if (handle) {
-		Options.ToolTips = Button_GetCheck(handle) == TRUE;
-		if (ToolTips != NULL && GameActive == true) {
-			ToolTips->Activate(Options.ToolTips);
-		}
-	}
 
-	if (GameActive == false) { // RA2: Set at 0x4CFA00 matches only so: no scroll coasting check box before this
-		handle = GetDlgItem(_Dialog, IDC_DIFFICULTY_SLIDER);
-		if (handle) {
-			Options.Difficulty = Slider_GetPos(handle);
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED GameControlsClass::Set - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

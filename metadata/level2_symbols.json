@@ -18556,12 +18556,6 @@
   "note": "m85 declares IPXManagerClass::Service virtual; symmap already has the Q-forms (?Service@IPXManagerClass@@QAEHXZ) at the same address",
   "source": "w29_netdlg2.claims.json"
  },
- "?Compute_Name_CRC@@YIIPBG@Z": {
-  "address": "0x5b6c30",
-  "evidence": "function_start",
-  "note": "src/ra2/NetDlg.CPP ?Compute_Name_CRC@@YIKPAG@Z (wide form)",
-  "source": "w29_netdlg2.claims.json"
- },
  "?Net2ServiceGameList@@YIXXZ": {
   "address": "0x5b76d0",
   "evidence": "function_start",
@@ -23061,23 +23055,11 @@
   "note": "link5 struct type unification: same target as ?Set_Required_CD@@YIXH@Z; fastcall(int): RequiredCD = -2, or the argument unless byte 0x838b70 is 1; name provisional",
   "source": "SendFile.claims.json"
  },
- "?Show_Highlight@Territory@WorldDominationTour@@QAEX_NAAVMSEngine@@@Z": {
-  "address": "0x725ce0",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/wdtterr.cpp as ?Set_Highlight@Territory@WorldDominationTour@@QAEX_NPAVMSEngine@@@Z"
- },
  "?Set_Pending@Territory@WorldDominationTour@@QAEXH@Z": {
   "address": "0x725d50",
   "evidence": "function_start",
   "source": "merge1",
   "note": "merge1: old name of the claim moved to src/m85/src/wdtterr.cpp as ?Set_Target_Anim@Territory@WorldDominationTour@@QAEXPAVMSAnim@@@Z"
- },
- "?Take_Pending@Territory@WorldDominationTour@@QAEHXZ": {
-  "address": "0x725d60",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/wdtterr.cpp as ?Remove_Target_Anim@Territory@WorldDominationTour@@QAEPAVMSAnim@@XZ"
  },
  "??0ABufferClass@@QAE@V?$TRect@H@@@Z": {
   "address": "0x410a60",

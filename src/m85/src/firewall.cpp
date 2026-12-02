@@ -56,13 +56,13 @@ FirewallHelperClass FirewallHelper; // RA2: 0x00A71B18, its initializer is the l
 
 
 
-/// <summary>
-/// Forgets what was detected, so the next Save_Detected runs the detection again.
-/// </summary>
-void FirewallHelperClass::Clear(void) // RA2: 0x005B9E70
-{
-	Detected = 0; // RA2: as above
-}
+// level-2 1.001: REMOVED FirewallHelperClass::Clear - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
 
 /// <summary>
 /// Runs the detection when it has not run yet, and writes the result to RA2.INI when it is reliable.
@@ -180,14 +180,14 @@ void FirewallHelperClass::Clear(void) // RA2: 0x005B9E70
 
 
 
-/// <summary>
-/// Reads the saved detection result (what Detect found last time) from RA2.INI's [MultiPlayer] section.
-/// </summary>
-void FirewallHelperClass::Read_Settings(void) // RA2: 0x005BA280
-{
-	Settings = ConfigINI.Get_Int("MultiPlayer", "FirewallSettings", 0); // RA2: as above
-	ReadDelta = ConfigINI.Get_Int("MultiPlayer", "FirewallDelta", 1); // RA2: as above
-}
+// level-2 1.001: REMOVED FirewallHelperClass::Read_Settings - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
 
 /// <summary>
 /// Probes the mangler servers to find out how the router rewrites source ports. The result is a set of flags (1 no
@@ -543,53 +543,53 @@ void FirewallHelperClass::Read_Settings(void) // RA2: 0x005BA280
 
 
 
-/// <summary>
-/// Rates a detection result by how awkward the connection it describes is (the higher, the worse).
-/// </summary>
-int FirewallHelperClass::Rank_A(int flags) // RA2: 0x005BAEE0
-{
-	int rank = 0; // RA2: as above
-	if (flags & 1) { // RA2: as above
-		rank = 1; // RA2: as above
-	}
-	if (flags & 2) { // RA2: as above
-		rank += 2; // RA2: as above
-	}
-	if (flags & 4) { // RA2: as above
-		rank += 3; // RA2: as above
-	}
-	if (flags & 8) { // RA2: as above
-		rank += 10; // RA2: as above
-	}
-	if (flags & 0x10) { // RA2: as above
-		rank++; // RA2: as above
-	}
-	if (flags & 0x20) { // RA2: as above
-		rank += 2; // RA2: as above
-	}
-	return rank;
-}
+// level-2 1.001: REMOVED FirewallHelperClass::Rank_A - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
 
-/// <summary>
-/// Rates a detection result by the number of connection attempts it takes (the higher, the more).
-/// </summary>
-int FirewallHelperClass::Rank_B(int flags) // RA2: 0x005BAF20
-{
-	int rank = 2; // RA2: as above
-	if (flags & 1) { // RA2: as above
-		rank = 3; // RA2: as above
-	}
-	if (flags & 2) { // RA2: as above
-		rank++; // RA2: as above
-	}
-	if (flags & 4) { // RA2: as above
-		rank++; // RA2: as above
-	}
-	if (flags & 0x20) { // RA2: as above
-		rank += 5; // RA2: as above
-	}
-	return rank;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED FirewallHelperClass::Rank_B - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Works out the port a peer will be seen on for a connection from the given source port, from the detection result

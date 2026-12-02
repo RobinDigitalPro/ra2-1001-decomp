@@ -121,152 +121,152 @@
  * HISTORY:                                                                                    *
  *   11/10/1995 DRD : Created.                                                                 *
  *=============================================================================================*/
-bool BufferIOFileClass::Cache( int size, void * ptr )
-{
-	if (Buffer) {
-		//
-		// if trying to cache again with size or ptr fail
-		//
-		if (size || ptr) {
-			return( false );
-		} else {
-			return( true );
-		}
-	}
-
-	if ( Is_Available() ) {
-		FileSize = Size();
-	} else {
-		FileSize = 0;
-	}
-
-	if (size) {
-		//
-		// minimum buffer size for performance
-		//
-		if (size < MINIMUM_BUFFER_SIZE) {
-			size = MINIMUM_BUFFER_SIZE;
-
-			/*
-			**	Specifying a size smaller than the minimum is an error
-			**	IF a buffer pointer was also specified. In such a case the
-			**	system cannot use the buffer.
-			*/
-			if (ptr) {
-				Error(EINVAL);
-			}
-		}
-
-		BufferSize = size;
-	} else {
-		BufferSize = FileSize;
-	}
-
-	//
-	// if size == 0 and a ptr to a buffer is specified then that is invalid.
-	// if the BufferSize is 0 then this must be a new file and no size was
-	// specified so exit.
-	//
-	if ( (size == 0 && ptr) || !BufferSize) {
-		return( false );
-	}
-
-	if (ptr) {
-		Buffer = ptr;
-	} else {
-		Buffer = new char [BufferSize];
-	}
-
-	if (Buffer) {
-		IsAllocated			= true;
-		IsDiskOpen			= false;
-		BufferPos			= 0;
-		BufferFilePos		= 0;
-		BufferChangeBeg	= -1;
-		BufferChangeEnd	= -1;
-		FilePos				= 0;
-		TrueFileStart		= 0;
-
-		//
-		// the file was checked for availability then set the FileSize
-		//
-		if (FileSize) {
-			int readsize;
-			int opened = false;
-			int prevpos = 0;
+// level-2 1.001: REMOVED BufferIOFileClass::Cache - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
 
 
-			if (FileSize <= BufferSize) {
-				readsize = FileSize;
-			} else {
-				readsize = BufferSize;
-			}
 
-			if ( Is_Open() ) {
-				//
-				// get previous file position
-				//
-				prevpos = Seek(0);
 
-				//
-				// get true file position
-				//
-				if ( BASECLASS::Is_Open() ) {
-					TrueFileStart = BASECLASS::Seek(0);
-				} else {
-					TrueFileStart = prevpos;
-				}
 
-				if (FileSize <= BufferSize) {
-					//
-					// if previous position is non-zero seek to the beginning
-					//
-					if (prevpos) {
-						Seek(0, SEEK_SET);
-					}
 
-					//
-					// set the buffer position for future reads/writes
-					//
-					BufferPos = prevpos;
-				} else {
-					BufferFilePos = prevpos;
-				}
 
-				FilePos = prevpos;
-			} else {
-				if ( Open() ) {
-					TrueFileStart = BASECLASS::Seek(0);
-					opened = true;
-				}
-			}
 
-			int actual = Read(Buffer, readsize);
 
-			if (actual != readsize) {
-				Error(EIO);
-			}
 
-			if (opened) {
-				Close();
-			} else {
-				//
-				// seek to the previous position in the file
-				//
-				Seek(prevpos, SEEK_SET);
-			}
 
-			IsCached = true;
-		}
 
-		UseBuffer = true;
-		return(true);
-	}
 
-	Error(ENOMEM);
 
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

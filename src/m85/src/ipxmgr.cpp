@@ -883,19 +883,19 @@ int IPXManagerClass::Send_Global_Message(void *buf, int buflen,
 
 
 
-int IPXManagerClass::Send_Global_Message_To_Name(void *buf, int buflen, int ack_req, wchar_t const *name) // RA2: 0x005259A0
-{
-	if (Session.Players.Count() && !wcsicmp(Session.Players[0]->Name, name)) { // RA2: as above
-		return(0); // RA2: as above
-	}
-	for (int i = 1; i < Session.Players.Count(); i++) { // RA2: as above
-		if (!wcsicmp(Session.Players[i]->Name, name)) { // RA2: as above
-			IPXAddressClass address = Session.Players[i]->Address; // RA2: as above
-			return Send_Global_Message(buf, buflen, ack_req, &address); // level-2 1.001: no port/packet ID
-		}
-	}
-	return(0); // RA2: as above
-}
+// level-2 1.001: REMOVED IPXManagerClass::Send_Global_Message_To_Name - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

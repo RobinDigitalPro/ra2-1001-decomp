@@ -63,15 +63,15 @@
  * HISTORY:                                                                                    *
  *   01/16/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-LinkClass::LinkClass(LinkClass const & link) :
-	Next(0), Prev(0)
-{
-	/*
-	**	Add this object to the same list that the copy object
-	**	resides in.
-	*/
-	Add((LinkClass &)link);
-}
+// level-2 1.001: REMOVED LinkClass::LinkClass - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26) (copy constructor)
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

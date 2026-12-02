@@ -173,63 +173,7 @@
 
 
 
-/// <summary>
-/// Converts an ASCII bullet name into a bullet type number.
-/// This routine is used by the rules parser. A name that is not already known will be
-/// added to the bullet database rather than rejected.
-/// </summary>
-/// <param name="name">Pointer to the ASCII name of the bullet type.</param>
-/// <returns>Returns with the bullet type of that name. If no name was supplied, or the
-/// name is the "none" placeholder, then BULLET_NONE is returned.</returns>
-BulletType BulletTypeClass::From_Name(char const * name)
-{
-	if (stricmp(name, "<none>")) {
-		for (int index = BULLET_FIRST; index < BulletTypes.Count(); index++) {
-			if (stricmp(name, BulletTypes[index]->Name()) == 0) {
-				return(BulletType(index));
-			}
-		}
-		BulletTypeClass *ptr = new BulletTypeClass(name);
-		return(BulletType(BulletTypes.ID(ptr)));
-
-	}
-	return(BULLET_NONE);
-}
-
-
-/// <summary>
-/// Converts a bullet type number into its ASCII name.
-/// </summary>
-/// <param name="bullet">The bullet type to fetch the name of.</param>
-/// <returns>Returns with the name of the bullet type. If the type is not a legal one,
-/// then NULL is returned.</returns>
-const char * BulletTypeClass::Name_From(BulletType bullet)
-{
-	if ((unsigned)bullet < (unsigned)BulletTypes.Count()) {
-		return(BulletTypes[bullet]->Name());
-	}
-	return(NULL);
-}
-
-
-/// <summary>
-/// Adjusts a coordinate so that it is legal for a bullet of this type.
-/// This routine lifts the coordinate clear of the terrain, so that a bullet is never
-/// created or moved to a spot buried in the landscape.
-/// </summary>
-/// <param name="coord">The coordinate to be adjusted.</param>
-/// <returns>Returns with the adjusted coordinate.</returns>
-Coord const BulletTypeClass::Coord_Fixup(Coord const & coord) const
-{
-	Coord c = coord;
-	int height = Map.Get_Height_GL(c);
-	int z = c.Z;
-	if (z <= height) {
-		z = Map.Get_Height_GL(c) + 1;
-	}
-	c.Z = z;
-	return(c);
-}
+// level-2 1.001: REMOVED BulletTypeClass::From_Name - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
 
 
 
@@ -247,18 +191,74 @@ Coord const BulletTypeClass::Coord_Fixup(Coord const & coord) const
 
 
 
-/// <summary>
-/// Removes any reference this bullet type holds to the object specified.
-/// This routine is called when an object is about to leave the game, so that no bullet
-/// type is left pointing at it.
-/// </summary>
-/// <param name="target">Pointer to the object that is going away.</param>
-void BulletTypeClass::Detach(AbstractClass const * target, bool all)
-{
-	if (target == Trailer) {
-		Trailer = NULL;
-	}
-}
+
+
+
+
+
+
+// level-2 1.001: REMOVED BulletTypeClass::Name_From - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED BulletTypeClass::Coord_Fixup - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED BulletTypeClass::Detach - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
 
 
 /**
@@ -270,24 +270,24 @@ void BulletTypeClass::Detach(AbstractClass const * target, bool all)
 
 
 
-/// <summary>
-/// Fetches the run time type of this object.
-/// </summary>
-/// <returns>Returns with RTTI_BULLETTYPE.</returns>
-RTTIType BulletTypeClass::Fetch_RTTI(void) const
-{
-	return(RTTI_BULLETTYPE);
-}
+// level-2 1.001: REMOVED BulletTypeClass::Fetch_RTTI - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
 
 
-/// <summary>
-/// Fetches the size this object occupies in a save game file.
-/// This routine is used by the load process, which must know how much smaller a bullet
-/// type was in save games written before the later members were added.
-/// </summary>
-/// <param name="oldsave">Is the size wanted for the older save game layout?</param>
-/// <returns>Returns with the number of bytes this object occupies in the save file.</returns>
-int BulletTypeClass::Fetch_Object_Size(void) const
-{
-	return(sizeof(*this));
-}
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED BulletTypeClass::Fetch_Object_Size - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+

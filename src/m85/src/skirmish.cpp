@@ -82,34 +82,34 @@ namespace OwnerDraw { bool __fastcall WS_Save_Dialog_Values(HWND dialog); bool _
 wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x006FA180, widens a string into a static buffer
 MultiplayerGameMode * Default_Game_Mode(void); // RA2: 0x005B6EC0, the first game mode of the list
 
-/// <summary>
-/// The id of the player type combo box of a computer player.
-/// </summary>
-int __fastcall Skirmish_Player_Combo_ID(int index) // RA2: 0x006827F0
-{
-	if (index == 0) { // RA2: as above
-		return(0x50B); // RA2: as above
-	}
-	if (index == 1) { // RA2: as above
-		return(0x50E); // RA2: as above
-	}
-	if (index == 2) { // RA2: as above
-		return(0x516); // RA2: as above
-	}
-	if (index == 3) { // RA2: as above
-		return(0x51A); // RA2: as above
-	}
-	if (index == 4) { // RA2: as above
-		return(0x51B); // RA2: as above
-	}
-	if (index == 5) { // RA2: as above
-		return(0x51C); // RA2: as above
-	}
-	if (index == 6) { // RA2: as above
-		return(0x51D); // RA2: as above
-	}
-	return(-1); // RA2: as above
-}
+// level-2 1.001: REMOVED Skirmish_Player_Combo_ID - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED Skirmish_Player_Index - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
@@ -451,18 +451,18 @@ int __fastcall Skirmish_Player_Combo_ID(int index) // RA2: 0x006827F0
 
 
 
-/// <summary>
-/// Whether the player type combo box selects a computer player.
-/// </summary>
-BOOL __fastcall Skirmish_Is_Computer(HWND dialog, int id) // RA2: as above
-{
-	int selection = SendDlgItemMessage(dialog, id, CB_GETCURSEL, 0, 0); // RA2: as above
-	int type = SendDlgItemMessage(dialog, id, CB_GETITEMDATA, selection, 0); // RA2: as above
-	if (type != 0 && type != 1 && type != 2) { // RA2: as above
-		return(FALSE);
-	}
-	return(TRUE);
-}
+// level-2 1.001: REMOVED Skirmish_Is_Computer - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED Skirmish_Show_Players - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 

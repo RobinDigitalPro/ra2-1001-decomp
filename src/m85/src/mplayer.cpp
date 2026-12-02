@@ -99,10 +99,10 @@ BOOL CALLBACK Select_MPlayer_Game_Dialog_Proc(HWND window, UINT message, WPARAM 
  * HISTORY:                                                                *
  *   07/05/1995 BRR : Created.                                             *
  *=========================================================================*/
-int Surrender_Dialog(wchar_t const * text)
-{
-	return(WWMessageBox().Process(text, StringTable::LoadString("TXT_OK", NULL, RA2_SOURCE, 108), StringTable::LoadString("TXT_CANCEL", NULL, RA2_SOURCE, 108), NULL) == 0); // RA2: wide text
-}
+// level-2 1.001: REMOVED Surrender_Dialog - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
 
 
 /***************************************************************************

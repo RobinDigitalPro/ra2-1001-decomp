@@ -318,20 +318,20 @@ TerrainType TerrainTypeClass::From_Name(char const * name)
 
 
 
-/// <summary>
-/// Adjusts the coordinate so that the object will rest on the ground.
-/// This routine is used when a terrain object is placed, so that it never ends up
-/// buried in the terrain at that location.
-/// </summary>
-/// <returns>Returns with the coordinate raised to ground level if it was below it.</returns>
-Coord const TerrainTypeClass::Coord_Fixup(Coord const & coord) const
-{
-	Coord tmp = coord;
-	if (tmp.Z < Map.Get_Height_GL(tmp)) {
-		tmp.Z = Map.Get_Height_GL(tmp);
-	}
-	return(tmp);
-}
+// level-2 1.001: REMOVED TerrainTypeClass::Coord_Fixup - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -362,35 +362,35 @@ Coord const TerrainTypeClass::Coord_Fixup(Coord const & coord) const
 
 
 
-/// <summary>
-/// Fetches the RTTI type of this object.
-/// </summary>
-/// <returns>Returns with RTTI_TERRAINTYPE.</returns>
-RTTIType TerrainTypeClass::Fetch_RTTI(void) const
-{
-	return(RTTI_TERRAINTYPE);
-}
+// level-2 1.001: REMOVED TerrainTypeClass::Fetch_RTTI - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
 
 
-/// <summary>
-/// Fetches the size of this object as it appears in a save file.
-/// This routine is used by the load and save logic. Save games written by an older
-/// version of the game predate a couple of the members and are that much smaller.
-/// </summary>
-/// <param name="oldsave">Should the older save game layout be measured?</param>
-/// <returns>Returns with the number of bytes this object occupies in the save file.</returns>
-int TerrainTypeClass::Fetch_Object_Size(void) const
-{
-	return(sizeof(*this));
-}
 
 
-/// <summary>
-/// Fetches the heap identifier of this terrain type.
-/// </summary>
-/// <returns>Returns with the index of this type within the terrain type heap.</returns>
-int TerrainTypeClass::Fetch_Heap_ID(void) const
-{
-	return(HeapID);
-}
+
+
+
+
+
+// level-2 1.001: REMOVED TerrainTypeClass::Fetch_Object_Size - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED TerrainTypeClass::Fetch_Heap_ID - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
 

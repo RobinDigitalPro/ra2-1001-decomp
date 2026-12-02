@@ -292,11 +292,11 @@ void BitText::Load_Font()
     BitFont::Instance = new BitFont("GAME.FNT");
 }
 
-// 0x432b80
-void BitText::Free_Font()
-{
-    Delete_Font(BitFont::Instance);
-}
+// level-2 1.001: REMOVED BitText::Free_Font - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
 
 // 0x432bb0
 void BitText::Delete_Font(BitFont * font)

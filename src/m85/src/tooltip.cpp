@@ -168,14 +168,14 @@ int ToolTipManager::Get_Timer_Delay(void)
 
 
 
-/// <summary>
-/// Fetches the number of tooltips registered with this manager.
-/// </summary>
-/// <returns>Returns with the count of tooltips currently registered.</returns>
-int ToolTipManager::Get_Count(void)
-{
-	return(ToolTips.Count());
-}
+// level-2 1.001: REMOVED ToolTipManager::Get_Count - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -280,46 +280,46 @@ void ToolTipManager::Reset(const ToolTipText *text)
 #endif
 
 
-/// <summary>
-/// Prepares the current tooltip for display.
-/// This routine gathers the text belonging to the tooltip the mouse is resting over and
-/// positions it at the cursor. A tooltip with nothing to say is dropped rather than shown.
-/// </summary>
-/// <returns>bool; Is there a tooltip ready to be drawn?</returns>
-bool ToolTipManager::Process(void)
-{
-	ToolTip const * cur = CurrentToolTip;
-	if (cur != NULL) {
-		const wchar_t *str = cur->Text == 0 ? (const wchar_t *)ToolTip_Text(cur->ID) : StringTable::LoadString((char const *)cur->Text, NULL, RA2_SOURCE, 563);
-		if (str != NULL && wcslen(str) > 0) {
-			wcsncpy(CurrentToolTipInfo.Text, str, 256);
+// level-2 1.001: REMOVED ToolTipManager::Process - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
 
 
 
-			CurrentToolTipInfo.Pos.x = LastMousePos.x;
-			CurrentToolTipInfo.Pos.y = LastMousePos.y;
 
-			ToolTipText & txt = CurrentToolTipInfo;
 
-			if (!Update(&CurrentToolTipInfo)) {
-				txt.Pos.x = 0;
-				txt.Pos.y = 0;
-				txt.TextWidth = 0;
-				txt.TextHeight = 0;
-				CurrentToolTip = NULL;
-			}
 
-		} else {
-			CurrentToolTipInfo.Pos.x = 0;
-			CurrentToolTipInfo.Pos.y = 0;
-			CurrentToolTipInfo.TextWidth = 0;
-			CurrentToolTipInfo.TextHeight = 0;
-			CurrentToolTip = NULL;
-		}
-	}
 
-	return(CurrentToolTip != NULL);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>

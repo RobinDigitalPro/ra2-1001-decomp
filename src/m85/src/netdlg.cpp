@@ -48,42 +48,42 @@
 
 
 
-/// <summary>
-/// Computes the CRC of an upper-cased name (a narrow game name).
-/// </summary>
-unsigned int Compute_Name_CRC(char *name)
-{
-	char buf[80];
-	unsigned int crc = 0L;
-	int i;
+// level-2 1.001: REMOVED Compute_Name_CRC - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26) (narrow TibSun form)
 
-	strcpy(buf, name);
-	_strupr(buf);
 
-	for (i = 0; (unsigned)i < strlen(buf); i++) {
-		Add_CRC(&crc, (unsigned int)buf[i]);
-	}
 
-	return(crc);
-}
 
-/// <summary>
-/// Computes the CRC of an upper-cased name (a wide game name, which is what the session keeps).
-/// </summary>
-unsigned int __fastcall Compute_Name_CRC(wchar_t const * name) // RA2: the wide form, 0x005BBA50 (the other files declare it with this prototype)
-{
-	wchar_t buf[80]; // RA2: 80 wchar_t
-	unsigned int crc = 0L;
-	unsigned int i;
 
-	wcscpy(buf, name); // RA2: as above
-	_wcsupr(buf); // RA2: as above
 
-	for (i = 0; i < wcslen(buf); i++) { // RA2: i is unsigned, the compare is unsigned (jb)
-		Add_CRC(&crc, (unsigned int)buf[i]); // RA2: the 16 bit character is zero extended (no sign extension as in the narrow form)
-	}
 
-	return(crc);
-}
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Compute_Name_CRC - dead2: unreached twin of claim 0x5b6c30 Compute_Name_CRC(wchar_t *) in src/ra2/NetDlg.CPP (merge leftover; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 

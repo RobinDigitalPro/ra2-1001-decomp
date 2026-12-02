@@ -155,11 +155,11 @@
  * HISTORY:                                                                                    *
  *   07/11/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-int PKStraw::Encrypted_Key_Length(void) const
-{
-	if (CipherKey == NULL) return(0);
-	return(CipherKey->Block_Count(BLOWFISH_KEY_SIZE) * CipherKey->Crypt_Block_Size());
-}
+// level-2 1.001: REMOVED PKStraw::Encrypted_Key_Length - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
 
 
 /***********************************************************************************************
@@ -179,8 +179,8 @@ int PKStraw::Encrypted_Key_Length(void) const
  * HISTORY:                                                                                    *
  *   07/11/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-int PKStraw::Plain_Key_Length(void) const
-{
-	if (CipherKey == NULL) return(0);
-	return(CipherKey->Block_Count(BLOWFISH_KEY_SIZE) * CipherKey->Plain_Block_Size());
-}
+// level-2 1.001: REMOVED PKStraw::Plain_Key_Length - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+

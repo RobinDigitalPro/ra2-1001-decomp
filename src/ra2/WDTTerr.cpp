@@ -230,31 +230,31 @@ using namespace WorldDominationTour;
 // level-2 1.001: REMOVED Territory::Create - unclaimed same-body copy; claim 0x725740 is Territory::Create in m85 wdtterr.cpp; no caller (merge2)
 // 0x3257a0; the original __LINE__ of the Fetch_String call is 39.
 #line 28 "C:\\RA2\\WDTTerr.cpp"
-Territory::Territory(int id, INIClass & ini, Wstring const & section,
-    Wstring const & shape_prefix, Wstring const & name_prefix) :
-    ID(id),
-    Target(0, 0),
-    Origin(0, 0),
-    OverlayAnim(NULL),
-    HighlightAnim(NULL),
-    Pending(0)
-{
-    ShapeName = shape_prefix + Wstring_FromInt(id, 2) + ".shp";
-    Wstring label = name_prefix + Wstring_FromInt(id, 2);
-    Name = StringTable::LoadString(label.get(), NULL, __FILE__, __LINE__);
+// level-2 1.001: REMOVED Territory::Territory - dead2: unreached twin of claim 0x7257a0 Territory::Territory in src/m85/src/wdtterr.cpp (merge leftover; W26)
 
-    Wstring width = Wstring_FromInt(VideoModeWidth);
-    Target = ini.Get_Point(section, "Target_" + width, Target);
-    Origin = ini.Get_Point(section, "Origin_" + width, Origin);
-    if (VideoModeWidth > 800) {
-        if (Target.X == 0 && Target.Y == 0) {
-            Target = ini.Get_Point(section, "Target_800", Target);
-        }
-        if (Origin.X == 0 && Origin.Y == 0) {
-            Origin = ini.Get_Point(section, "Origin_800", Origin);
-        }
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x3259c0
 // level-2 1.001: REMOVED Territory::Create_Overlay - unclaimed same-body copy; claim 0x7259c0 is Territory::Create_Owner_Anim in m85 wdtterr.cpp; no caller (merge2)
@@ -295,17 +295,17 @@ void Territory::Set_State(int state, MSEngine & engine, int)
     }
 }
 
-// 0x325ce0
-void Territory::Show_Highlight(bool show, MSEngine & engine)
-{
-    if (HighlightAnim != NULL) {
-        HighlightAnim->Set_Visible(show);
-        TRect<int> rect = HighlightAnim->Get_Rect();
-        engine.Restore_Anims(rect);
-        engine.Restore_And_Advance();
-        engine.Wait_For_Anim(HighlightAnim, 300000);
-    }
-}
+// level-2 1.001: REMOVED Territory::Show_Highlight - dead2: unreached twin of claim 0x725ce0 Territory::Set_Highlight in src/m85/src/wdtterr.cpp (merge leftover; W26)
+
+
+
+
+
+
+
+
+
+
 
 // 0x325d50
 void Territory::Set_Pending(int value)
@@ -313,13 +313,13 @@ void Territory::Set_Pending(int value)
     Pending = value;
 }
 
-// 0x325d60
-int Territory::Take_Pending()
-{
-    int value = Pending;
-    Pending = 0;
-    return value;
-}
+// level-2 1.001: REMOVED Territory::Take_Pending - dead2: unreached twin of claim 0x725d60 Territory::Remove_Target_Anim in src/m85/src/wdtterr.cpp (merge leftover; W26)
+
+
+
+
+
+
 
 // Finds the entry with the given ID from the current cursor position on.
 template<class T, class V>

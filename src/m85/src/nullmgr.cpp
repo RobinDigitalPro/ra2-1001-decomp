@@ -284,108 +284,108 @@ NullModemClass::NullModemClass (int numsend, int numreceive, int maxlen,
  * HISTORY:                                                                                    *
  *    8/2/96 11:47AM ST : Documented / Win32 support                                           *
  *=============================================================================================*/
-DetectPortType NullModemClass::Detect_Port( SerialSettingsType *settings )
-{
-	static char com_ids[9][5]={
-		"COM1",
-		"COM2",
-		"COM3",
-		"COM4",
-		"COM5",
-		"COM6",
-		"COM7",
-		"COM8",
-		"COM9"
-	};
-
-	int	i;
-
-	/*
-	**	Create a new modem class for our com port
-	*/
-	if (!SerialPort) {
-		SerialPort = new WinModemClass;
-	}else{
-		SerialPort->Serial_Port_Close();
-	}
-
-	/*
-	**	Shift up the baud rate to sensible values
-	*/
-	int baud = settings->Baud;
-//	if (baud == 14400) baud = 19200;
-//	if (baud == 28800) baud = 38400;
+// level-2 1.001: REMOVED NullModemClass::Detect_Port - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
 
 
-	/*
-	**	Translate the port address into a usable device name
-	*/
-	char *device;
 
-	switch ( settings->Port ) {
 
-		case 0x3f8:
-			device = com_ids[0];
-			break;
 
-		case 0x2f8:
-			device = com_ids[1];
-			break;
 
-		case 0x3e8:
-			device = com_ids[2];
-			break;
 
-		case 0x2e8:
-			device = com_ids[3];
-			break;
 
-		case 1:
-			/*
-			**	1 is a special value. It means use the device name not the port address.
-			*/
-			device = settings->ModemName;
 
-			/*
-			**	If we can match a registry entry with the device name then use that, otherwise use
-			**	the device name directly to open the port with.
-			*/
-			if (ModemRegistry){
-				delete ModemRegistry;
-				ModemRegistry = NULL;
-			}
-			for ( i=0 ; i<10 ; i++){
-				ModemRegistry = new ModemRegistryEntryClass (i);
-				if (ModemRegistry->Get_Modem_Name()){
-					if (!strcmp (device, ModemRegistry->Get_Modem_Name() )){
-						/*
-						**	Got a match. Break out leaving the registry info intact.
-						*/
-						device = ModemRegistry->Get_Modem_Device_Name();
-						break;
-					}
-				}
-				delete ModemRegistry;
-				ModemRegistry = NULL;
-			}
-			break;
 
-		default:
-			return(PORT_INVALID);
-	}
 
-	/*
-	**	Open the com port
-	*/
-	HANDLE porthandle = SerialPort->Serial_Port_Open (device, baud, 0, 8, 1);
 
-	if (porthandle == INVALID_HANDLE_VALUE){
-		return(PORT_INVALID);
-	}
 
-	SerialPort->Serial_Port_Close();
-	return(PORT_VALID);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************

@@ -2368,41 +2368,41 @@ void Scenario_Changed(HWND dialog, int old_scenario, int new_scenario)
 
 extern bool IsRandomMap;                        // 0x7d11a0; level-2 1.001: defined (= true) in m85 netshare.cpp, the one retail object (datatwin1 removed the twin IsRandomMap)
 
-// 0x5c23a0
-int Select_Random_Map()
-{
-    MessageCallback callback;
-    if (Session.Type == 3) {
-        callback = Net_Service_Callback;
-    } else if (Session.Type == 4) {
-        callback = WOL_Wait_Callback;
-    } else if (Session.Type == 1 || Session.Type == 2) {
-        callback = ModemHostDialogClass::Message_Callback;
-    } else {
-        callback = MapGen_Call_Back;
-    }
-    if (Do_Random_Map_Dialog(callback) != 1) {
-        return -1;
-    }
-    IsRandomMap = true;
-    RandomMapGen.SeedData.Save("RandMap.Sed");
-    delete MultiplayerMapPreview;
-    MultiplayerMapPreview = new MapPreviewClass;
-    MultiplayerMapPreview->Read_PCX_Preview("RandMap.img");
+// level-2 1.001: REMOVED Select_Random_Map - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
 
-    int index;
-    for (index = 0; index < Session.Scenarios.ActiveCount; index++) {
-        if (Session.Scenarios[index]->Is_Random_Map()) {
-            Session.Scenarios[index]->Set_Description(RandomMapGen.SeedData.Params.FileName);
-            return index;
-        }
-    }
-    char * digest = CalcRandomMapDigest(); // level-2 1.001: 0x1c22e0 out of line (defined in src/m85/src/netshare.cpp; the STEERING pointer local is no longer needed, twins6)
-    MultiMission * mission = new MultiMission("RandMap.Sed", RandomMapGen.SeedData.Params.FileName, digest, true);
-    Session.Scenarios.Add(mission);
-    delete digest;
-    return index;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: Accept_Map_Selection (0x5c1280) is defined and claimed in src/m85/src/netshare.cpp, the module half that owns ScenarioPick (twins3)
 

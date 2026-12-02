@@ -2489,10 +2489,10 @@ bool __fastcall Is_AI_Entry(NodeNameType * entry) // RA2: 0x005C9370, not in Tib
 	return(entry != NULL && (entry == EasyAINode || entry == MediumAINode || entry == HardAINode)); // RA2: as above
 }
 
-bool __fastcall Is_Seated_Entry(NodeNameType * entry) // RA2: 0x005C93A0, not in TibSun; the entry is a player or a computer player: not open, closed, waiting or observer, as above
-{
-	return(entry != NULL && entry != OpenNode && entry != ClosedNode && entry != ObserverNode && entry != WaitingNode); // RA2: as above
-}
+// level-2 1.001: REMOVED Is_Seated_Entry - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26) (only user Is_Observer_Slot_Occupied)
+
+
+
 
 int __fastcall Get_AI_Difficulty(NodeNameType * entry) // RA2: 0x005C93D0, not in TibSun; 2 for the easy, 1 for the medium and 0 for the hard computer player, -1 for any other entry
 {
@@ -2548,15 +2548,15 @@ int Count_AI_Slots(void) // RA2: 0x005C9400, not in TibSun; the slots holding an
 
 
 
-bool __fastcall Is_Observer_Slot_Occupied(void) // RA2: 0x005C94B0, not in TibSun; the observer slot holds a seated entry whose spectator flag is set
-{
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		if (Is_Seated_Entry(Session.Slots[i]) && i == LobbyObserverSlot && Session.Slots[i]->Slot.SpectatorFlag == -1) { // RA2: as above
-			return(true); // RA2: as above
-		}
-	}
-	return(false); // RA2: as above
-}
+// level-2 1.001: REMOVED Is_Observer_Slot_Occupied - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED Is_Channel_Full - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
@@ -2715,14 +2715,14 @@ void __fastcall Select_Combo_By_Data(HWND dialog, int id, int data) // RA2: 0x00
 	ShowWindow(combo, SW_SHOW); // RA2: as above
 }
 
-int __fastcall Combo_Selected_Data(HWND dialog, int id, int index) // RA2: 0x005C99D0, not in TibSun; the data of an item of a combo box (the selected one for -1), 0 when it has none
-{
-	if (index == -1) { // RA2: as above
-		index = SendDlgItemMessageA(dialog, id, CB_GETCURSEL, 0, 0); // RA2: as above
-	}
-	int data = SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, index, 0); // RA2: as above
-	return(data == -1 ? 0 : data); // RA2: as above
-}
+// level-2 1.001: REMOVED Combo_Selected_Data - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
 
 void __fastcall Set_Slot_Country(HWND dialog, int id) // RA2: 0x005C9A10, not in TibSun; a side combo box was changed: the local player takes the side, the choice of a computer player is kept, other slots forget theirs
 {
@@ -3439,36 +3439,36 @@ Wstring Wstring_Narrow(WideWstring const & text); // RA2: 0x00771280, as wonline
 
 
 
-bool __fastcall Lobby_Update_Dialog(HWND dialog, int count, bool flag1, bool flag2) // RA2: 0x005CBDB0, not in TibSun; tells whether the combo boxes hold a computer player where the game mode takes none, or a player beyond the count: an observer beyond it counts only when the game mode takes observers
-{
-	if (LobbyObserverSlot == 0) { // RA2: as above
-		count++; // RA2: as above
-	}
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		int id = Get_Slot_Control_Id(i); // RA2: as above
-		int index = SendDlgItemMessageA(dialog, id, CB_GETCURSEL, 0, 0); // RA2: as above
-		int data = SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, index, 0); // RA2: as above
-		NodeNameType * entry; // RA2: as above
-		if (data == -1) { // RA2: as above
-			entry = NULL; // RA2: as above
-		} else {
-			entry = (NodeNameType *)data; // RA2: as above
-		}
-		if (Is_AI_Entry(entry) && Session.MPGameMode != NULL && !flag1) { // RA2: as above
-			return(true); // RA2: as above
-		}
-		if (i >= count) { // RA2: as above
-			bool player = entry != NULL && entry != OpenNode && entry != ClosedNode && entry != ObserverNode && entry != WaitingNode; // RA2: as above
-			if (player && entry->Get_Country() != -3) { // RA2: as above
-				return(true); // RA2: as above
-			}
-			if (Session.MPGameMode != NULL && !flag2 && player && entry->Get_Country() == -3) { // RA2: as above
-				return(true); // RA2: as above
-			}
-		}
-	}
-	return(false); // RA2: as above
-}
+// level-2 1.001: REMOVED Lobby_Update_Dialog - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void __fastcall Reject_Join(NodeNameType * node); // RA2: 0x005BC3E0, defined in netdlg2.cpp
 void Send_Slot_Names(void); // RA2: 0x005BBD20, defined in netdlg2.cpp

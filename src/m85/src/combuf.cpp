@@ -302,28 +302,28 @@ static_assert(static_cast<unsigned char>('Ú') == 0xDA, "combuf.cpp must be encod
  * HISTORY:                                                                *
  *   01/19/1995 BR : Created.                                              *
  *=========================================================================*/
-void CommBufferClass::Add_Delay(unsigned int delay)
-{
-	int roundoff = 0;
+// level-2 1.001: REMOVED CommBufferClass::Add_Delay - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
 
-	if (NumDelay==256) {
-		DelaySum -= MeanDelay;
-		DelaySum += delay;
-		if ( (DelaySum & 0x00ff) > 127)
-			roundoff = 1;
-		MeanDelay = (DelaySum >> 8) + roundoff;
-	}
-	else {
-		NumDelay++;
-		DelaySum += delay;
-		MeanDelay = DelaySum / NumDelay;
-	}
 
-	if (delay > MaxDelay) {
-		MaxDelay = delay;
-	}
 
-}	/* end of Add_Delay */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***************************************************************************
