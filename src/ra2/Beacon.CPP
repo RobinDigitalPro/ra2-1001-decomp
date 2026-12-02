@@ -11,6 +11,7 @@
 // then the BeaconClass and BeaconManagerClass methods in source order up to 0x2ef95. The 16-byte
 // zeroing initializer 0x2efa0 (.bss 0x836ce0) starts the next TU.
 // BeaconManagerClass::Place / Delete / Set_Text use the nested mischa85 form (stored bool, `if (Count) { ... }`, return inside the slot loop); this gives the 1.001 block layout (w45).
+#define RA2_COORD_MEMBER_COMPARE // level-2 1.001: endD: per-TU header form (kind 1): Coord::operator == as a member (COORD.H), the 1.001 form of Set_Coord_And_House 0x2dd60
 #include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
 static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x2d770; merge3)
 #include "GAMECONST.H"
@@ -45,14 +46,13 @@ inline int Coord_Length(CoordStruct coord)
     double x = coord.X;
     return (int)fastmath::sqrt(y * y + (x * x + z * z));
 }
-inline bool operator == (CoordStruct const & left, CoordStruct const & right)
-{
-    return left.X == right.X && left.Y == right.Y && left.Z == right.Z;
-}
-inline bool operator != (CoordStruct const & left, CoordStruct const & right)
-{
-    return !(left == right);
-}
+// level-2 1.001: endD: the free operator == / != (left, right) are replaced by the member Coord::operator == (RA2_COORD_MEMBER_COMPARE,
+// COORD.H): Set_Coord_And_House 0x2dd60 is the inlined member form `!(coord == COORD_NONE)` (m85 / TS TPoint3D<int>).
+
+
+
+
+
 
 // level-2 1.001: file classes from the shared stub CCFILE.H (vtfile1: full overrides, so the emitted
 // ??_7CDFileClass / ??_7CCFileClass copies equal the retail tables).
@@ -273,7 +273,7 @@ public:
     BeaconClass();
     void Draw(Surface * surface, RectangleStruct window);
     void Func_42DD50(int, int, int, int, int, int, int);
-    void Set(CoordStruct coord, int owner);
+    void Set_Coord_And_House(CoordStruct coord, int owner);   // 0x2dd60 (endD: m85 name and claim; was Set)
     void Set_Selected(bool selected);
     void Func_42DDD0();
     void Deactivate();
@@ -385,9 +385,9 @@ void BeaconClass::Func_42DD50(int, int, int, int, int, int, int)
 {
 }
 
-void BeaconClass::Set(CoordStruct coord, int owner)
+void BeaconClass::Set_Coord_And_House(CoordStruct coord, int owner)
 {
-    if (coord != COORD_NONE) {
+    if (!(coord == COORD_NONE)) {
         Coord = coord;
     }
     if (owner < 8) {
@@ -549,7 +549,7 @@ void BeaconManagerClass::Place(int owner, CoordStruct coord, int slot)
         delete beacon;
         return;
     }
-    beacon->Set(coord, owner);
+    beacon->Set_Coord_And_House(coord, owner);
     Count++;
 
     if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH) {

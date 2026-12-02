@@ -8034,18 +8034,6 @@
   "note": "",
   "source": "TU_463F40.claims.json"
  },
- "?Key_Message_Hook@@YIXH_N@Z": {
-  "address": "0x5228e0",
-  "evidence": "function_start",
-  "note": "provisional name; fastcall (ecx key, dl release)",
-  "source": "TU_5301B0.claims.json"
- },
- "?Flag_A25FB9@@3_NA": {
-  "address": "0xa25fb9",
-  "evidence": "data",
-  "note": "enables WM_CHAR text input; meaning provisional",
-  "source": "TU_5301B0.claims.json"
- },
  "?LastTheater@@3HA": {
   "address": "0x7c397c",
   "evidence": "data",

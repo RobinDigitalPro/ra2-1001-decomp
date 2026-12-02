@@ -25,5 +25,11 @@ public:
     int Y;
     int Z;
     Coord(int x, int y, int z) : X(x), Y(y), Z(z) {}
+#ifdef RA2_COORD_MEMBER_COMPARE   // level-2 1.001: endD: per-TU header form (kind 1, listed in REMATCH.md): the member comparison of TS / m85 TPoint3D<int> (point.h) for a TU that compares
+    // coordinates as 1.001 does: the inlined member form (this + rvalue) gives BeaconClass::Set_Coord_And_House 0x42dd60 its Y/Z
+    // registers, a free operator == (left, right) swaps them (endC 6 B). Opt-in, so the other TUs (Init.CPP / Ion.cpp keep their
+    // own free operators) see no new declaration.
+    bool operator == (Coord const & rvalue) const { return X == rvalue.X && Y == rvalue.Y && Z == rvalue.Z; }
+#endif
 };
 typedef Coord CoordStruct;

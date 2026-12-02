@@ -305,3 +305,8 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
   cross), CCINIClass getters x5 (coopcamp ctor 0x902f0: +17 numbers and a new C2 symbol; no same-place anchor because the change adds
   numbers), GetItem fold 0x4f6220 (ScoutStruct copy constructor makes GetItem exact but adds +2 numbers in _house.h; Reposition_Sidebar
   is fixable with the sidebar anchor 6 -> 4, but Control_Proc 0x1e6550, WinMain 0x283970 and Draw_Player_List 0x334590 also move).
+- 2026-12-02 (agent endD): RESOLVED beacon extra initialiser (member Coord::operator == per-TU header form, claim 0x2dd60 to ra2
+  Beacon.CPP) and super 3 extra initialisers (W29 merge into m85 super.cpp: 12 GAMECONST initialisers + 2 ctors, 1 `_$E` rename).
+  Startup table 3,613 -> 3,609 (retail 3,582). Symbol keys ?Key_Message_Hook@@YIXH_N@Z (0x5228e0 = claim Set_Key_State) and
+  ?Flag_A25FB9@@3_NA (0xa25fb9 = Session+0x9f1) removed as unreferenced (force_unused, gate = endD full check). Re-gauge note:
+  any later edit of m85 super.cpp's geometry includes renumbers its 13 `_$E` claims.

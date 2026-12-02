@@ -2,6 +2,8 @@
 // Contents: SuperClass, the superweapon instance owned by a house (RTTI .?AVSuperClass@@, primary vtable 0x7970b8, base AbstractClass). Kind_Of/What_Am_I return 0x39, Size_Of is 0x68. Method, member and variable names are provisional unless a debug string names them.
 #include "RECT.H" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
 static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x291a50; merge3)
+#define RA2_GAMECONST_NONE // level-2 1.001: MERGED (endD, W29): the GAMECONST block 0x291a70..0x291c2f is m85 super.cpp's (its claimed initializers, the SuperClass ctors and Place read the copies)
+#define RA2_GAMECONST_NO_CELL_NONE // level-2 1.001: endD: no code of this file reads CELL_NONE (the ctors moved to m85 super.cpp)
 #include "GAMECONST.H"
 #include "ABSTRACT.H"
 #include "ABSTYPE.H"
@@ -299,42 +301,40 @@ public:
 // one retail object, one initializer.
 //
 
-SuperClass::SuperClass() :
-    Class(NULL),
-    House(NULL),
-    Flag48(true),
-    Cell(CELL_NONE),
-    Animation(NULL),
-    AnimationGotInvalid(false),
-    IsPresent(false),
-    IsOneTime(false),
-    IsReady(false),
-    IsSuspended(false),
-    CameoState(-1)
-{
-    UIName = NullWString;
-    Supers.Add(this);
-}
+// level-2 1.001: REMOVED SuperClass::SuperClass() 0x291d00 and SuperClass(SuperWeaponTypeClass *, HouseClass *) 0x291dd0 - endD: the claims
+// move to their m85 super.cpp bodies (byte-identical), which read the module's CELL_NONE copy 0xaa5270 with Place (W29 / W58 / W61)
 
-SuperClass::SuperClass(SuperWeaponTypeClass * type, HouseClass * house) :
-    Class(type),
-    House(house),
-    Flag48(true),
-    Cell(CELL_NONE),
-    Animation(NULL),
-    AnimationGotInvalid(false),
-    IsPresent(false),
-    IsOneTime(false),
-    IsReady(false),
-    IsSuspended(false),
-    ReadinessFrame(-1),
-    CameoState(-1)
-{
-    AbstractClass::Create_ID();
-    Supers.Add(this);
-    AbstractTypePtrTracker.Add(this);
-    HousePtrTracker.Add(this);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 SuperClass::~SuperClass()
 {

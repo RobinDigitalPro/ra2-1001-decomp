@@ -15,7 +15,7 @@
 **	(its position, owner and text) and BeaconManagerClass keeps three slots per house. TibSun has no such
 **	file; the code is the executable's from 0x0042D9E0.
 */
-#define RA2_GEO_DROP (GEO_SIZE_CELL_DIAGONAL | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_ANGLE_90 | GEO_LEVEL_LEPTON_H | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_BRIDGE_LEPTON_HEIGHT | GEO_CELL_NONE | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_SIZE_CELL_DIAGONAL | GEO_LEPTONS_PER_PIXELS | GEO_PIXELS_PER_LEPTON | GEO_RADIANS45 | GEO_RADIANS_60 | GEO_ANGLE_90 | GEO_LEVEL_LEPTON_H | GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_BRIDGE_LEPTON_HEIGHT | GEO_CELL_NONE | GEO_RECT_NONE | GEO_COORD_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h); endD: GEO_COORD_NONE: the module's COORD_NONE is src/ra2/Beacon.CPP's (0x836c98, initialiser 0x2d940), read by its ctor, Place and Set_Coord_And_House
 #define RA2_GEOMETRY_H // RA2: geometry.h follows the includes, as its constants take their initializers after those of the other headers
 #include "always.h" // RA2: the includes this file needs
 #include <string.h> // RA2: the includes this file needs
@@ -111,19 +111,19 @@ struct BeaconTextPacket { // RA2: as above
 
 
 
-/// <summary>
-/// Takes the position (unless it is COORD_NONE) and, for an owner below 8, the owner, and makes the beacon active.
-/// </summary>
-void BeaconClass::Set_Coord_And_House(Coord coord, int house) // RA2: 0x0042DD60
-{
-	if (!(coord == COORD_NONE)) { // RA2: as above
-		BeaconCoord = coord; // RA2: as above
-	}
-	if (house < 8) { // RA2: as above
-		HouseID = house; // RA2: as above
-		IsActive = 1; // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED BeaconClass::Set_Coord_And_House (0x2dd60) - endD: the claim moves to its twin in src/ra2/Beacon.CPP (same
+// text, member Coord::operator == there), which owns the module's COORD_NONE (0x836c98, initialiser 0x2d940) that the ra2 ctor and
+// Place also read (W29 / W58 / W61: one owner)
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED BeaconClass::Set_Flashing - twin of the claim ?Set_Selected@BeaconClass@@QAEX_N@Z at 0x2ddb0 (src/ra2/Beacon.CPP); no caller
 

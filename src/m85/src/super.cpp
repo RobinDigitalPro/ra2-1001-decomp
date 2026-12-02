@@ -39,10 +39,11 @@
  *   SuperClass::SuperClass -- Constructor for special super weapon objects.                   *
  *   SuperClass::Suspend -- Suspend the charging of the super weapon.                          *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_CELL_SLOPE_ANGLE | GEO_CELL_DIAG_TILT | GEO_COORD_NONE | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_ZERO | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h); endD: the module's GAMECONST block 0x291a70..0x291c2f is this file's (W29 merge; RECT_NONE 0x291a50 stays src/ra2/Super.CPP's)
 #define INCLUDE_COM
 #define RA2_GEOCONST_LOCAL // level-2 1.001: this module holds its own copies of the geoconst2.h constants, with internal linkage (see globals.h)
 #include "always.h"
+#include "geoconst1.h" // level-2 1.001: endD: per-module geometry constants (the module's copies read by the SuperClass ctors and Place: CELL_NONE 0xaa5270, BRIDGE_LEPTON_HEIGHT 0xaa52e0)
 #include "assert.h"	// level-2 1.001: for the inferred asserts
 
 #include "super.h"
@@ -111,6 +112,25 @@ Cell const CellAndNeighbors[9] = { // RA2: 0x00ABD7A0, built by the initializer 
 
 
 
+// level-2 1.001: endD: the 1.001 constructors 0x291d00 / 0x291dd0 (claims moved from src/ra2/Super.CPP, byte-identical): text of
+// meastes/redalert2-decomp src/super.cpp @5c9abd3 (= mischa85/RedAlert2 src/super.cpp @8f715e2) with this super.h's names; GPL-3.0-or-later
+extern wchar_t NullWString[]; // level-2 1.001: 0x82208c (.bss), the shared empty wide string (src/ra2/ABSTYPE.H)
+SuperClass::SuperClass(void) :
+	Class(NULL), // RA2: the timer and the old stage get no initializer
+	House(NULL),
+	NeedsBuilding(true),
+	ChronoMapCoords(CELL_NONE),
+	Animation(NULL),
+	AnimationGotInvalid(false),
+	IsPresent(false),
+	IsOneTime(false),
+	IsReady(false),
+	IsSuspended(false),
+	ChargeDrainState(SUSPENDED)
+{
+	UIName = NullWString;
+	Supers.Add(this);
+}
 /***********************************************************************************************
  * SuperClass::SuperClass -- Constructor for special super weapon objects.                     *
  *                                                                                             *
@@ -131,6 +151,25 @@ Cell const CellAndNeighbors[9] = { // RA2: 0x00ABD7A0, built by the initializer 
  * HISTORY:                                                                                    *
  *   07/28/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
+SuperClass::SuperClass(SuperWeaponTypeClass * type, HouseClass * owner) :
+	Class(type),
+	House(owner),
+	NeedsBuilding(true),
+	ChronoMapCoords(CELL_NONE),
+	Animation(NULL),
+	AnimationGotInvalid(false),
+	IsPresent(false),
+	IsOneTime(false),
+	IsReady(false),
+	IsSuspended(false),
+	OldStage(-1),
+	ChargeDrainState(SUSPENDED)
+{
+	Create_ID();
+	Supers.Add(this);
+	AbstractTypePtrTracker.Add(this);
+	HousePtrTracker.Add(this);
+}
 
 
 

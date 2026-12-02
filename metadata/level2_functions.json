@@ -8900,7 +8900,7 @@
  },
  {
   "rva": "0x2dd60",
-  "tu": "src/m85/src/beacon.cpp",
+  "tu": "src/ra2/Beacon.CPP",
   "symbol": "?Set_Coord_And_House@BeaconClass@@QAEXVCoord@@H@Z",
   "name": "?Set_Coord_And_House@BeaconClass@@QAEXVCoord@@H@Z"
  },
@@ -81198,91 +81198,91 @@
  },
  {
   "rva": "0x291a70",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E5",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E2",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x291aa0",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E8",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x291ac0",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E11",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x291ae0",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E14",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x291b00",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E17",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x291b20",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E20",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x291b40",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E23",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x291b80",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E26",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E172",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x291bb0",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E29",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E175",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x291be0",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E32",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E178",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x291c10",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E35",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E181",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x291c20",
-  "tu": "src/ra2/Super.CPP",
-  "symbol": "_$E38",
+  "tu": "src/m85/src/super.cpp",
+  "symbol": "_$E184",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
   "rva": "0x291c40",
   "tu": "src/m85/src/super.cpp",
-  "symbol": "_$E160",
+  "symbol": "_$E187",
   "name": "CellAndNeighbors[9] dynamic initializer (bss 0xaa52a8, the nine cell offsets read by SuperClass::Place; claim moved from ra2 Super.CPP by datatwin1)"
  },
  {
   "rva": "0x291d00",
-  "tu": "src/ra2/Super.CPP",
+  "tu": "src/m85/src/super.cpp",
   "symbol": "??0SuperClass@@QAE@XZ",
   "name": "SuperClass::SuperClass()"
  },
  {
   "rva": "0x291dd0",
-  "tu": "src/ra2/Super.CPP",
+  "tu": "src/m85/src/super.cpp",
   "symbol": "??0SuperClass@@QAE@PAVSuperWeaponTypeClass@@PAVHouseClass@@@Z",
   "name": "SuperClass::SuperClass(SuperWeaponTypeClass*, HouseClass*)"
  },
