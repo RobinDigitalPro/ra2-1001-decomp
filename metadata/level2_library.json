@@ -6518,15 +6518,15 @@
  "additions_log": [
   {
    "utc": "2026-11-29",
-   "by": "Claude agent lib1",
+   "by": "Agent lib1",
    "count": 57,
    "evidence": "whole placed CRT asm sections compared with 0 differences; short sections placed by member adjacency; 0x380408 _localeconv bound through ___lconv relocations"
   }
  ],
  "tools3_proposal": {
   "utc_date": "2026-12-01",
-  "tool": "claude_agents/tools3/result/tools/library_rows_review.py",
+  "tool": "agents/tools3/result/tools/library_rows_review.py",
   "changes": 20,
-  "note": "proposal only; Claude reviews before replacing P/metadata/level2_library.json"
+  "note": "proposal only; reviews before replacing P/metadata/level2_library.json"
  }
 }

@@ -10846,7 +10846,7 @@
   "rva": "0x3ec00",
   "tu": "src/m85/src/building.cpp",
   "symbol": "?Take_Damage@BuildingClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z",
-  "name": "BuildingClass::Take_Damage (Codex batch 3)"
+  "name": "BuildingClass::Take_Damage (batch 3)"
  },
  {
   "rva": "0x3f5d0",
@@ -10936,7 +10936,7 @@
   "rva": "0x43600",
   "tu": "src/m85/src/building.cpp",
   "symbol": "?What_Action@BuildingClass@@UBE?AW4ActionType@@PBVObjectClass@@_N@Z",
-  "name": "BuildingClass::What_Action (Codex batch 3)"
+  "name": "BuildingClass::What_Action (batch 3)"
  },
  {
   "rva": "0x43900",
@@ -86504,7 +86504,7 @@
   "rva": "0x2bbb60",
   "tu": "src/m85/src/techno.cpp",
   "symbol": "?Greatest_Threat@TechnoClass@@UBEPAVAbstractClass@@W4ThreatType@@ABVCoord@@_N@Z",
-  "name": "TechnoClass::Greatest_Threat (Codex batch 8)"
+  "name": "TechnoClass::Greatest_Threat (batch 8)"
  },
  {
   "rva": "0x2bca00",

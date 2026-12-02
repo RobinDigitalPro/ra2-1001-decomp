@@ -49,133 +49,133 @@
    "symbol": "??1SchemeNode@@QAE@XZ",
    "tu": "src/m85/src/palette.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-28 Claude agent gib4: identical bodies at 0x1fae20/0x1faf00; names swapped to follow gibbo101 cb43f59 palette.cpp source order (matched YR TU) after porting Set_Mode/Replace/~SchemeLibrary; name not independently proven"
+   "evidence": "2026-11-28 agent gib4: identical bodies at 0x1fae20/0x1faf00; names swapped to follow gibbo101 cb43f59 palette.cpp source order (matched YR TU) after porting Set_Mode/Replace/~SchemeLibrary; name not independently proven"
   },
   {
    "rva": "0x1faf00",
    "symbol": "?Release@SchemeNode@@QAEXXZ",
    "tu": "src/m85/src/palette.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-28 Claude agent gib4: identical bodies at 0x1fae20/0x1faf00; names swapped to follow gibbo101 cb43f59 palette.cpp source order (matched YR TU) after porting Set_Mode/Replace/~SchemeLibrary; name not independently proven"
+   "evidence": "2026-11-28 agent gib4: identical bodies at 0x1fae20/0x1faf00; names swapped to follow gibbo101 cb43f59 palette.cpp source order (matched YR TU) after porting Set_Mode/Replace/~SchemeLibrary; name not independently proven"
   },
   {
    "rva": "0x831f0",
    "symbol": "_$E2",
    "tu": "src/ra2/CONTROL.CPP",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x839460); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x839460); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0xceb80",
    "symbol": "_$E2",
    "tu": "src/ra2/GADGET.CPP",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x84e310); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x84e310); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0xcf310",
    "symbol": "_$E2",
    "tu": "src/ra2/GameDlg.CPP",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x84e338); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x84e338); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x1a7120",
    "symbol": "_$E2",
    "tu": "src/ra2/MPObserver.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59198); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59198); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x1a7420",
    "symbol": "_$E2",
    "tu": "src/ra2/MPScore.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59230); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59230); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x1a87b0",
    "symbol": "_$E2",
    "tu": "src/ra2/MPSiegeTeam.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59328); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59328); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x1b64e0",
    "symbol": "_$E2",
    "tu": "src/ra2/NetDlg.CPP",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa596d0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa596d0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x263470",
    "symbol": "_$E2",
    "tu": "src/ra2/SerialEd.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa9ec58); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa9ec58); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x264c90",
    "symbol": "_$E2",
    "tu": "src/ra2/Session.CPP",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa9ecd0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa9ecd0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x2e03c0",
    "symbol": "_$E2",
    "tu": "src/ra2/TOGGLE.CPP",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xaa86e0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xaa86e0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x10a40",
    "symbol": "_$E2",
    "tu": "src/ra2/unnamed/TU_410A40.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x822090); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x822090); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x11400",
    "symbol": "_$E2",
    "tu": "src/m85/src/ahandle.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of _GeoZero (TU-static, .bss 0x8220a0; identical body, placed by source order); identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of _GeoZero (TU-static, .bss 0x8220a0; identical body, placed by source order); identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x1b6d00",
    "symbol": "_$E2",
    "tu": "src/ra2/netdlg2.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59978); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59978); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x2e0200",
    "symbol": "_$E13",
    "tu": "src/m85/src/tmission.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-11-29 Claude agent misc1: dynamic initializer of _RECT_NONE (TU-static, .bss 0xaa8670; identical body, placed by source order); identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
+   "evidence": "2026-11-29 agent misc1: dynamic initializer of _RECT_NONE (TU-static, .bss 0xaa8670; identical body, placed by source order); identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x282670",
    "symbol": "?SurfaceCache_Unreferenced_682670@@YG_NPBX0I@Z",
    "tu": "src/m85/src/srfcache.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-12-01 Claude agent cleanup1 (exec2 proposal 3): unreferenced `xor al, al; ret 0Ch` body between SurfaceCacheClass::DrawTrans and DrawMasked; GAME.EXE has no call and no dword reference to 0x682670; owner, name and parameters unknown. Previously claimed as XSurface::Fill_Rect_Trans, whose retail vtable slot body is 0x75fff0 (ra2 TU_75F270). Promote or rename when a reference or neighbour clue appears."
+   "evidence": "2026-12-01 agent cleanup1 (exec2 proposal 3): unreferenced `xor al, al; ret 0Ch` body between SurfaceCacheClass::DrawTrans and DrawMasked; GAME.EXE has no call and no dword reference to 0x682670; owner, name and parameters unknown. Previously claimed as XSurface::Fill_Rect_Trans, whose retail vtable slot body is 0x75fff0 (ra2 TU_75F270). Promote or rename when a reference or neighbour clue appears."
   },
   {
    "rva": "0x27cf10",
    "symbol": "?Draw_Radial_Indicator@ObjectClass@@UAEXK@Z",
    "tu": "src/m85/src/smudge.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-12-02 Claude (tools5 tiny-claim scan): `ret 4` body with no retail reference (no call, vtable slot, startup slot or pointer); the ObjectClass-derived vtables use the claimed ObjectClass::Draw_Radial_Indicator copy at 0x1b2f0. Identical body, placed by source order; name not proven by a reference. Promote or rename when a reference or neighbour clue appears."
+   "evidence": "2026-12-02 (tools5 tiny-claim scan): `ret 4` body with no retail reference (no call, vtable slot, startup slot or pointer); the ObjectClass-derived vtables use the claimed ObjectClass::Draw_Radial_Indicator copy at 0x1b2f0. Identical body, placed by source order; name not proven by a reference. Promote or rename when a reference or neighbour clue appears."
   },
   {
    "rva": "0x31d530",
    "symbol": "?Get_Status@PlayerCountGameOption@WorldDominationTour@@UBEHABV?$rc_ptr@VWDTTerritory@@@@@Z",
    "tu": "src/ra2/WDTGameOptions.cpp",
    "status": "ORDER_PLACED",
-   "evidence": "2026-12-02 Claude agent endF (tools5 PROPOSALS 3): `xor eax, eax; ret 4` body with no retail reference (no rel32 call / jmp, no absolute dword, no catalogued vtable slot; checked on GAME.EXE). The rtti catalogue has no PlayerCountGameOption class (no type descriptor / vtable: never constructed), so the class name is provisional (WDTGameOptions.cpp header) and the method name rests on the module pattern Get_Status + Describe (FlagGameOption 0x31d410 / 0x31d430, MapSizeGameOption 0x31d730 / 0x31d670) directly before the claimed Describe 0x31d540 (also unreferenced). meastes (1.006) names the same 5-byte body unknown_return_zero_00728970, a free __stdcall seed. Identical generic body, placed by source order; name not proven. Promote or rename when a reference, RTTI or community name appears."
+   "evidence": "2026-12-02 agent endF (tools5 PROPOSALS 3): `xor eax, eax; ret 4` body with no retail reference (no rel32 call / jmp, no absolute dword, no catalogued vtable slot; checked on GAME.EXE). The rtti catalogue has no PlayerCountGameOption class (no type descriptor / vtable: never constructed), so the class name is provisional (WDTGameOptions.cpp header) and the method name rests on the module pattern Get_Status + Describe (FlagGameOption 0x31d410 / 0x31d430, MapSizeGameOption 0x31d730 / 0x31d670) directly before the claimed Describe 0x31d540 (also unreferenced). meastes (1.006) names the same 5-byte body unknown_return_zero_00728970, a free __stdcall seed. Identical generic body, placed by source order; name not proven. Promote or rename when a reference, RTTI or community name appears."
   },
   {
    "rva": "0x1089d0",
