@@ -19442,37 +19442,37 @@
  "?Func_6A03B0@TacticalClass@@QAEXXZ": {
   "address": "0x6a03b0",
   "evidence": "function_start",
-  "note": "ra2 UICmnds.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, Claude agent own3 2026-11-28)"
+  "note": "ra2 UICmnds.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, agent own3 2026-11-28)"
  },
  "?State_String@SuperClass@@QBEPBGXZ": {
   "address": "0x692e10",
   "evidence": "function_start",
-  "note": "sidebar.cpp name for the claimed SuperClass status-text function at RVA 0x292e10 (same address; call target of the matched StripClass::Draw_It, Claude agent gib5 2026-11-28)"
+  "note": "sidebar.cpp name for the claimed SuperClass status-text function at RVA 0x292e10 (same address; call target of the matched StripClass::Draw_It, agent gib5 2026-11-28)"
  },
  "?Side_Combo_Data@@YIHPAUHWND__@@HH@Z": {
   "address": "0x4d14f0",
   "evidence": "function_start",
-  "note": "m85 netshare.cpp name for the claimed ?Get_Side_Data@@YIHPAUHWND__@@HH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, Claude agent mst4 2026-11-28)"
+  "note": "m85 netshare.cpp name for the claimed ?Get_Side_Data@@YIHPAUHWND__@@HH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
  },
  "?Side_Combo_Player@@YIHH@Z": {
   "address": "0x4d0dd0",
   "evidence": "function_start",
-  "note": "m85 netshare.cpp name for the claimed ?Player_Side_Slot@@YIHH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, Claude agent mst4 2026-11-28)"
+  "note": "m85 netshare.cpp name for the claimed ?Player_Side_Slot@@YIHH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
  },
  "?Color_Combo_Data@@YIHPAUHWND__@@HH@Z": {
   "address": "0x4d1fd0",
   "evidence": "function_start",
-  "note": "m85 netshare.cpp name for the claimed ?Get_Color_Data@@YIHPAUHWND__@@HH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, Claude agent mst4 2026-11-28)"
+  "note": "m85 netshare.cpp name for the claimed ?Get_Color_Data@@YIHPAUHWND__@@HH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
  },
  "?Color_Combo_Player@@YIHH@Z": {
   "address": "0x4d1590",
   "evidence": "function_start",
-  "note": "m85 netshare.cpp name for the claimed ?Player_Color_Slot@@YIHH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, Claude agent mst4 2026-11-28)"
+  "note": "m85 netshare.cpp name for the claimed ?Player_Color_Slot@@YIHH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
  },
  "?Color_Combo_Changed@@YIXPAUHWND__@@H@Z": {
   "address": "0x4d1e00",
   "evidence": "function_start",
-  "note": "m85 netshare.cpp name for the claimed ?Color_Changed@@YIXPAUHWND__@@H@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, Claude agent mst4 2026-11-28)"
+  "note": "m85 netshare.cpp name for the claimed ?Color_Changed@@YIXPAUHWND__@@H@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
  },
  "?AStarFacingToOffset@@3PAHA": {
   "address": "0x834b78",
@@ -19605,7 +19605,7 @@
  "?Set_Target_Anim@Territory@WorldDominationTour@@QAEXPAVMSAnim@@@Z": {
   "address": "0x725d50",
   "evidence": "function_start",
-  "note": "function_map start 0x325d50; body mov eax,[esp+4] / mov [ecx+0x2c],eax / ret 4 sets Territory+0x2C (meastes wdtnet.h Set_Target_Anim; src/ra2/WDTSel.cpp declares it as Set_Pending 0x325d50); called by 1.001 Show_State/Do_Target_Anim at +0x320 (Claude nat1)",
+  "note": "function_map start 0x325d50; body mov eax,[esp+4] / mov [ecx+0x2c],eax / ret 4 sets Territory+0x2C (meastes wdtnet.h Set_Target_Anim; src/ra2/WDTSel.cpp declares it as Set_Pending 0x325d50); called by 1.001 Show_State/Do_Target_Anim at +0x320 (agent nat1)",
   "source": "w456_x.claims.json"
  },
  "?Reposition_Sidebar@PowerClass@@UAEXXZ": {
@@ -19993,7 +19993,7 @@
  "?Load_Layout@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z": {
   "address": "0x722a60",
   "evidence": "function_start",
-  "note": "src/ra2 WDTSel.cpp name for the claimed ?Init_Target@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z at RVA 0x322a60 (m85 wdtsel.cpp; same address; call target of the matched Selection constructor, Claude agent wdt2 2026-11-28) (link2 2026-11-30: name of ?Load_Layout@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z)"
+  "note": "src/ra2 WDTSel.cpp name for the claimed ?Init_Target@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z at RVA 0x322a60 (m85 wdtsel.cpp; same address; call target of the matched Selection constructor, agent wdt2 2026-11-28) (link2 2026-11-30: name of ?Load_Layout@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z)"
  },
  "??0ObjectTypeClass@@QAE@ABVNoInitClass@@@Z": {
   "address": "0x5ce110",
@@ -20687,7 +20687,7 @@
  "?Remaining_Levels@VeterancyClass@@QBEHXZ": {
   "address": "0x708000",
   "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Level@VeterancyClass@@QBEHXZ; ra2 UICmnds.cpp name for the claimed ?Remaining_Levels@VeterancyClass@@QBEHXZ at RVA 0x308000 (same address; call target of the matched Veterancy_Nav_Command, Claude agent own3 2026-11-28)"
+  "note": "data3 type/name unification: same target as ?Level@VeterancyClass@@QBEHXZ; ra2 UICmnds.cpp name for the claimed ?Remaining_Levels@VeterancyClass@@QBEHXZ at RVA 0x308000 (same address; call target of the matched Veterancy_Nav_Command, agent own3 2026-11-28)"
  },
  "?Wait_For_Focus@MSEngine@@QAEXXZ": {
   "address": "0x5b0250",
@@ -21436,7 +21436,7 @@
  "?Unselect_Foreign_Object@Tactical@@QAE_NXZ": {
   "address": "0x6a03b0",
   "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Func_6A03B0@Tactical@@QAEXXZ; data3 type/name unification: same target as ?Func_6A03B0@TacticalClass@@QAEXXZ; ra2 UICmnds.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, Claude agent own3 2026-11-28)"
+  "note": "data3 type/name unification: same target as ?Func_6A03B0@Tactical@@QAEXXZ; data3 type/name unification: same target as ?Func_6A03B0@TacticalClass@@QAEXXZ; ra2 UICmnds.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, agent own3 2026-11-28)"
  },
  "?Fixup_WDT_Settings@MapSeedClass@@QAEXXZ": {
   "address": "0x5759b0",
@@ -22623,7 +22623,7 @@
  "?XMP_Signed_Mult@@YIHPAIPBI1H@Z": {
   "address": "0x5a4f30",
   "evidence": "aligned_start",
-  "note": "mpmath1 2026-12-01: MPMATH merge, mpmath.h decoration (digit = unsigned int) of the claimed TU_5A4120 function at this address; replaces ?XMP_Signed_Mult@@YIHPAKPBK1H@Z; evidence aligned_start (Claude 2026-12-01: not in either function map, so function_start left pk.cpp Generate 0x206a10 unverified)"
+  "note": "mpmath1 2026-12-01: MPMATH merge, mpmath.h decoration (digit = unsigned int) of the claimed TU_5A4120 function at this address; replaces ?XMP_Signed_Mult@@YIHPAKPBK1H@Z; evidence aligned_start (2026-12-01: not in either function map, so function_start left pk.cpp Generate 0x206a10 unverified)"
  },
  "?OpenNode@@3PAUNodeNameType@@A": {
   "address": "0xa5a89c",
