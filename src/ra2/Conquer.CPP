@@ -244,7 +244,7 @@ extern IChat * g_pChat;                     // 0xa5a874
 extern INetUtil * g_pNetUtil;             // 0xa5a878
 extern bool g_ConnectionLost;                   // 0xb100a2
 extern int g_SuspendChatPump;                   // 0xb100ac, set while the chat is not pumped (m85 wonline.h)
-extern time_t LastPumpTime;                     // 0x839140
+time_t LastPumpTime; // 0x839140; level-2 1.001 (dat1): defined in its module (retail 0x839140; was src/ra2/LinkGlobals.cpp; owner evidence A (cdfile < conquer < const); R)
 
 // Global (session) packet, 0x1c7 bytes. Only the fields used here; the union members are
 // named after the commands that read them (meanings provisional).
@@ -512,9 +512,9 @@ extern PaletteClass BlackPalette;               // 0x81f850
 void Set_Palette(PaletteClass const & palette, int delay, void (* callback)());   // 0x4953b0
 
 extern HINSTANCE ProgramInstance;               // 0xb0dbf8 (name provisional)
-extern void * ExceptionReturnStack;             // 0x84df44
-extern void * ExceptionReturnAddress;           // 0x84df48
-extern void * ExceptionReturnFrame;             // 0x84df4c
+extern unsigned int ExceptionReturnStack;             // 0x84df44
+extern unsigned int ExceptionReturnAddress;           // 0x84df48
+extern unsigned int ExceptionReturnFrame;             // 0x84df4c
 
 extern int ScenarioInit;                       // 0xa283c4 (meaning unknown)
 extern int TeamEvent;                           // 0xa567ec; level-2 1.001: the one retail object, defined in m85 mainloop.cpp (datatwin1: was a LinkGlobals twin)

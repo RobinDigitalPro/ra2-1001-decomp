@@ -645,3 +645,6 @@ void LogicClass::Remove(ObjectClass * object)
 	}
 }
 
+unsigned Detail::MinFrameRate = 15; // level-2 1.001 (dat1): retail 0x7ca76c, defined in its module (was src/ra2/LinkGlobals.cpp; owner evidence A (.data lightcon < logic < map); M)
+unsigned Detail::BufferZoneWidth = 5; // level-2 1.001 (dat1): retail 0x7ca770, defined in its module (as above)
+bool FPSCounter::ReducedEffects; // level-2 1.001 (dat1): retail 0xa56758, defined in its module (was src/ra2/LinkGlobals.cpp; owner evidence: right above logic SecondsPassed 0xa56754, below mainloop; M)

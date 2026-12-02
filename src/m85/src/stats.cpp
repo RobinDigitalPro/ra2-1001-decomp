@@ -127,9 +127,9 @@ void								*PacketLater = NULL; // RA2: 0x00ABD530
 extern HouseClass * ObserverHouse; // RA2: 0x00A72D28, the house of the observer (the player with team -1), set up in scenario.cpp
 extern int g_WDTGameSKU; // RA2: 0x00B2668C, 0x2300, the product of the tournament ladder, set at game start in wonline.cpp
 extern long GameStartTime; // RA2: 0x00B2A638, time(0) when the game started
-extern char GameHostName[]; // RA2: 0x00B2A808, the name of the first user of the channel, the host
-extern char g_WDTServerHost[]; // RA2: 0x00B2AB00, the address of the second results server, from the server list
-extern int g_WDTServerPort; // RA2: 0x00B28DD4, its port
+extern char WestwoodOnline_UserName[]; // RA2: 0x00B2A808, the name of the first user of the channel, the host; level-2 1.001: one entity with wonline.cpp's WestwoodOnline_UserName (0x00B0FCDC, was named GameHostName here)
+extern char g_GameServerHost2[]; // RA2: 0x00B2AB00, the address of the second results server, from the server list; level-2 1.001: one entity with wonline.cpp's g_GameServerHost2 (0x00B0FFC8, was g_WDTServerHost here)
+extern int g_GameServerPort2; // RA2: 0x00B28DD4, its port; level-2 1.001: one entity with wonline.cpp's g_GameServerPort2 (0x00B0E704, was g_WDTServerPort here)
 extern int Online_Session_State; // RA2: 0x00A3D2A4, 2 in a tournament session (as in ownrdraw.cpp)
 int __fastcall Get_Unit_Count(int *buf, int count); // RA2: 0x0069A110, defined after Send_Statistics_Packet
 extern int GameID; // RA2: 0x00B2A7FC, the game's number (mpcoop.cpp declares it the same way)
@@ -270,12 +270,32 @@ void __fastcall Send_Statistics_Packet(bool alt_server) // RA2: 0x00698D00, __fa
 	/*
 	**	Shroud regrowth (On/Off)
 	*/
-	stats.Add_Field(FIELD_SHADOW_REGROWS, (unsigned char)Special.IsShadowGrow); // level-2 1.001: TibSun's SHAD field (gib5: the kind-3 volatile read removed, V11; 1.001 loads the whole dword here, still open)
+	{
+		// STEERING (kind 1, VC6 8168): assigning the protocol byte in both branches
+		// preserves the operand width used by the 1.001 statistics writer.
+		unsigned char shadowRegrows;
+		if (Special.IsShadowGrow) {
+			shadowRegrows = 1;
+		} else {
+			shadowRegrows = 0;
+		}
+		stats.Add_Field(FIELD_SHADOW_REGROWS, shadowRegrows);
+	}
 
 	/*
 	**	Capture the flag (On/Off)
 	*/
-	stats.Add_Field(FIELD_CAPTURE_THE_FLAG, (unsigned char)Special.IsCaptureTheFlag); // level-2 1.001: TibSun's FLAG field
+	{
+		// STEERING (kind 1, VC6 8168): assigning the protocol byte in both branches
+		// preserves the operand width used by the 1.001 statistics writer.
+		unsigned char captureTheFlag;
+		if (Special.IsCaptureTheFlag) {
+			captureTheFlag = 1;
+		} else {
+			captureTheFlag = 0;
+		}
+		stats.Add_Field(FIELD_CAPTURE_THE_FLAG, captureTheFlag);
+	}
 
 	/*
 	**	Start unit count
@@ -333,7 +353,7 @@ void __fastcall Send_Statistics_Packet(bool alt_server) // RA2: 0x00698D00, __fa
 	*/
 	for (i = 1; i < playercount; i++) {
 		HouseClass *ptr = houses[i];
-		if (strcmpi(ptr->IniName, GameHostName) == 0) { // RA2: the host of the game goes first, not TibSun's user name
+		if (strcmpi(ptr->IniName, WestwoodOnline_UserName) == 0) { // RA2: the host of the game goes first, not TibSun's user name
 			HouseClass *tmp = houses[0];
 			houses[0] = ptr;
 			houses[i] = tmp;
@@ -656,7 +676,7 @@ void __fastcall Send_Statistics_Packet(bool alt_server) // RA2: 0x00698D00, __fa
 	*/
 	if (g_pNetUtil != NULL) { // RA2: tested here
 		if (alt_server) { // RA2: the second server has its own address and port
-			g_pNetUtil->RequestGameresSend(g_WDTServerHost, g_WDTServerPort, (unsigned char*)packet, packet_size); // RA2: as above
+			g_pNetUtil->RequestGameresSend(g_GameServerHost2, g_GameServerPort2, (unsigned char*)packet, packet_size); // RA2: as above
 		} else { // RA2: as above
 			g_pNetUtil->RequestGameresSend(g_GameServerHost, g_GameServerPort, (unsigned char*)packet, packet_size); // RA2: as above
 		} // RA2: as above

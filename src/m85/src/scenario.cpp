@@ -179,7 +179,7 @@
 #include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses)
 
 extern int UnlockInputFrame; // RA2: 0x00AB9174, the frame input unlocks itself at
-extern bool InputLockedBeforeHold; // RA2: 0x00AB6EF4
+bool InputLockedBeforeHold; // RA2: 0x00AB6EF4; level-2 1.001 (dat1): defined in its module (retail 0xa9e9fc; was src/ra2/LinkGlobals.cpp; owner evidence N/A (right above scenario ScenUnusedTimer, below scheme))
 void Audio_Pause_All(void); // RA2
 void Audio_Resume_All(void); // RA2
 bool Wait_For_Players_To_Load(void); // RA2: defined after Read_Scenario
@@ -191,7 +191,7 @@ char * Wide_To_Narrow(wchar_t const * text); // RA2: 0x6FA120, static buffer (wo
 extern HouseClass * ObserverHouse; // RA2: 0x00A72D28, the house of the observer (stats.cpp and house.cpp declare it the same way)
 extern int GameID; // RA2: 0x00B2A7FC, the game's number (TXT_GAME_ID), as stats.cpp and mpcoop.cpp declare it
 Wstring Wstring_Narrow(WideWstring const & text); // RA2: 0x00771280 (wonline.cpp declares it the same way)
-extern int SavedSpeechVolume; // RA2: 0x7F1DEC, set to full volume with EVA's level when a scenario is cleared
+int SavedSpeechVolume = 16384; // RA2: 0x7F1DEC, set to full volume with EVA's level when a scenario is cleared; level-2 1.001 (dat1): defined in its module (retail 0x7dba04; was src/ra2/LinkGlobals.cpp; owner evidence A (.data saveload < scenario < scheme); M)
 void __fastcall Set_Frame_Rate_Limit(int value); // RA2: 0x53D820 (logic.cpp)
 void __fastcall Set_Buffer_Zone_Width(int value); // RA2: 0x53D830 (logic.cpp)
 ConvertClass * __cdecl Get_Splash_Bar_Drawer(void); // RA2: 0x6F2490

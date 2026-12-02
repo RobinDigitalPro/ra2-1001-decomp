@@ -59,7 +59,7 @@
 #include <share.h>
 
 
-extern bool IsReadingAudioFile; // RA2: set while the streamer reads from a file
+bool IsReadingAudioFile; // RA2: set while the streamer reads from a file; level-2 1.001 (dat1): defined in its module (retail 0xa9e184; was src/ra2/LinkGlobals.cpp; owner evidence A (radsite < rawfile < revent); M)
 
 
 /***********************************************************************************************

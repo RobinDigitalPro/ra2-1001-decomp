@@ -2689,24 +2689,6 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?ExceptionReturnStack@@3PAXA": {
-  "address": "0x84df44",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?ExceptionReturnFrame@@3PAXA": {
-  "address": "0x84df4c",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?ExceptionReturnAddress@@3PAXA": {
-  "address": "0x84df48",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?Select_Game@@YI_N_N@Z": {
   "address": "0x512e00",
   "evidence": "function_start",
@@ -22929,5 +22911,23 @@
   "evidence": "data",
   "note": "guard byte (bit 0) of the function-local static timer; the $S number depends on TU history (endA: renumbered from $S361)",
   "source": "w136_x.claims.json"
+ },
+ "?ExceptionReturnStack@@3IA": {
+  "address": "0x84df44",
+  "evidence": "data",
+  "note": "level-2 1.001 (dat1): ExceptionReturnStack, the m85 except.cpp definition (unsigned int, except.h; meastes except.cpp); ra2 Conquer.CPP declares this decoration since dat1 (was the void * twin ?ExceptionReturnStack@@3PAXA)",
+  "source": "dat1"
+ },
+ "?ExceptionReturnAddress@@3IA": {
+  "address": "0x84df48",
+  "evidence": "data",
+  "note": "level-2 1.001 (dat1): ExceptionReturnAddress, the m85 except.cpp definition (unsigned int, except.h; meastes except.cpp); ra2 Conquer.CPP declares this decoration since dat1 (was the void * twin ?ExceptionReturnAddress@@3PAXA)",
+  "source": "dat1"
+ },
+ "?ExceptionReturnFrame@@3IA": {
+  "address": "0x84df4c",
+  "evidence": "data",
+  "note": "level-2 1.001 (dat1): ExceptionReturnFrame, the m85 except.cpp definition (unsigned int, except.h; meastes except.cpp); ra2 Conquer.CPP declares this decoration since dat1 (was the void * twin ?ExceptionReturnFrame@@3PAXA)",
+  "source": "dat1"
  }
 }

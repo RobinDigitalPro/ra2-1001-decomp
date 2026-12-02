@@ -610,3 +610,4 @@ int MissionClass::Mission_Timer_Value(void) const
 {
 	return(Timer);
 }
+char const * Missions[30] = {"Sleep", "Attack", "Move", "QMove", "Retreat", "Guard", "Sticky", "Enter", "Capture", "Eaten", "Harvest", "Area Guard", "Return", "Stop", "Ambush", "Hunt", "Unload", "Sabotage", "Construction", "Selling", "Repair", "Rescue", "Missile", "Harmless", "Open", "Patrol", "Paradrop Approach", "Paradrop Overfly", "Wait", "Attack Move"}; // level-2 1.001 (dat1): defined in its module (retail 0x7b8704; was src/ra2/LinkGlobals.cpp; owner evidence M; R (13 claims))

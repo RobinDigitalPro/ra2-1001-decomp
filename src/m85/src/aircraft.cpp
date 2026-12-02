@@ -147,8 +147,8 @@ static inline Cell Aircraft_Adjacent_Cell(Cell const & cell, FacingType dir) // 
 }
 
 
-extern bool AircraftRearmWhenEmpty; // RA2: a global at 0x83C4D4 that no code sets (false)
-extern bool AircraftRearmWhenHalf; // RA2: a global at 0x83C4D5 that no code sets (false)
+bool AircraftRearmWhenEmpty; // RA2: a global at 0x83C4D4 that no code sets (false); level-2 1.001 (dat1): defined in its module (retail 0x824814; was src/ra2/LinkGlobals.cpp; owner evidence A (atracker < airctype); M)
+bool AircraftRearmWhenHalf; // RA2: a global at 0x83C4D5 that no code sets (false); level-2 1.001 (dat1): defined in its module (retail 0x824815; was src/ra2/LinkGlobals.cpp; owner evidence A (atracker < airctype); M)
 
 
 static inline Cell Aircraft_Destination_Cell(AbstractClass * target, TechnoClass * docker) // RA2: the cell of the destination coordinate

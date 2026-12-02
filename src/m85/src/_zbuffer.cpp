@@ -6,4 +6,14 @@
 
 class ZBuffer;
 
-ZBuffer * DepthBuffer;   // level-2 1.001: _zbuffer.h also declares ZGradients; its 1.001 address is not known yet
+ZBuffer * DepthBuffer;   // level-2 1.001: _zbuffer.h also declares ZGradients (defined below since dat1)
+#include "_zbuffer.h" // level-2 1.001 (dat1): ZGradStruct / ZGRAD_COUNT for the definition below
+
+// level-2 1.001 (dat1): retail 0x7b90f8 (.data, between _rtti and aircraft: this "_zbuffer" module), was src/ra2/LinkGlobals.cpp;
+// one entry per ZGradientType (zgrad.hh), read by the claimed m85 blit.cpp
+ZGradStruct ZGradients[ZGRAD_COUNT] = {
+	{1, 1, 1, 1, -1, true},   // ZGRAD_GROUND
+	{2, 3, 2, 3, -1, true},   // ZGRAD_45DEG
+	{1, 3, 1, 3, 1, false},   // ZGRAD_90DEG
+	{1, 1, -1, -1, -1, true}  // ZGRAD_135DEG
+};

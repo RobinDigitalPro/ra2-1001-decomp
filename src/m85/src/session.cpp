@@ -120,7 +120,7 @@ namespace OwnerDraw { // RA2: RA2's form, as in ipxmgr.cpp
 void __fastcall WideToCharString(char * dest, wchar_t const * src, int count); // RA2: 0x6FA... narrows the player name
 }
 
-extern int SavedGameSpeed; // RA2: 0x7F3230, the game speed from before the game was left (-1 when none)
+int SavedGameSpeed = -1; // RA2: 0x7F3230, the game speed from before the game was left (-1 when none); level-2 1.001 (dat1): defined in its module (retail 0x7dcd14; was src/ra2/LinkGlobals.cpp; owner evidence A (.data session < smudge); M)
 extern int UnlockInputFrame; // RA2: 0x00AB9174, as in mainloop.cpp
 
 void Leave_Game_Hook(void); // RA2: 0x005173A0, an empty function that Leave_Game calls first

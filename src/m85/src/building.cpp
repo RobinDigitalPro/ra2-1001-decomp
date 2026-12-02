@@ -2565,7 +2565,7 @@ void BuildingClass::Leave_Rubble(void) // RA2: not in TibSun, at 0x43EBA0
 
 
 
-extern bool BuildingRunAwayOnDamage; // RA2: 0x7CF670; when set, objects in radio contact within two cells of a building that is hit run away from it
+bool BuildingRunAwayOnDamage = true; // RA2: 0x7CF670; when set, objects in radio contact within two cells of a building that is hit run away from it; level-2 1.001 (dat1): defined in its module (retail 0x7ba600; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
 
 /***********************************************************************************************
  * BuildingClass::Take_Damage -- Inflicts damage points upon a building.                       *

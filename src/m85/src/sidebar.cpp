@@ -3632,3 +3632,4 @@ void SidebarClass::Reload_Sidebar(void)
 
 
 
+int PowerBarHeight; // level-2 1.001 (dat1): defined in its module (retail 0xaa4878; was src/ra2/LinkGlobals.cpp; owner evidence N; M)

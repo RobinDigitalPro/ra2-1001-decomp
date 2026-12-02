@@ -280,8 +280,8 @@ extern SessionClass Session;                    // 0xa255c8
 enum { RECORD_PLAYBACK = 2 };
 
 // Globals of this file (probably defined here; kept extern until the data layout is bound).
-extern char DialString[];                       // 0xa5a8e0
-extern SerialSettingsType * DialSettings;       // 0xa5a92c
+char DialString[36]; // 0xa5a8e0; level-2 1.001 (dat1): defined in its module (retail 0xa5a8e0; was src/ra2/LinkGlobals.cpp; owner evidence A (netshare < NullDlg < NullMgr); M)
+SerialSettingsType * DialSettings; // 0xa5a92c; level-2 1.001 (dat1): defined in its module (retail 0xa5a92c; was src/ra2/LinkGlobals.cpp; owner evidence A (netshare < NullDlg < NullMgr); M)
 extern bool ModemDialogIsOpen;                   // 0xa5aa2c (set by the cancel dialog)
 
 BOOL CALLBACK Serial_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam);

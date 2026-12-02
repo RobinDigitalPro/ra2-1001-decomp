@@ -80651,6 +80651,12 @@
   "name": "static initializer _$E73 (no relocations)"
  },
  {
+  "rva": "0x28e3f0",
+  "tu": "src/m85/src/stats.cpp",
+  "symbol": "?Send_Statistics_Packet@@YIX_N@Z",
+  "name": "Send_Statistics_Packet"
+ },
+ {
   "rva": "0x28f7b0",
   "tu": "src/m85/src/stats.cpp",
   "symbol": "?Get_Unit_Count@@YIHPAHH@Z",

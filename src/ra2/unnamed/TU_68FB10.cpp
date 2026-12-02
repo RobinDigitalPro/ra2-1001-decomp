@@ -137,8 +137,8 @@ public:
 extern RulesClass * Rule;
 template <class T> class DynamicVectorClass { public: char Unknown_0000[4]; T * Vector; char Unknown_0008[8]; int ActiveCount; }; // level-2 1.001 (link7): only the members read here
 extern DynamicVectorClass<HouseClass *> Houses; // 0xa1a5c8; the former ScoreHouseList (0xa1a5cc) / ScoreHouseCount (0xa1a5d8) are its Vector and ActiveCount
-extern AudioController ScoreAudio;         // 0xaa51a8
-extern int ScoreAudioInitialized;          // 0xaa51dc
+AudioController ScoreAudio; // 0xaa51a8; level-2 1.001 (dat1): defined in its module (retail 0xaa51a8; was src/ra2/LinkGlobals.cpp; owner evidence A (stats < stlscore (TU_68FB10 code 0x28faf0 directly after stats) < swizzle); R; M (stlscore.cpp ScoreAudio))
+int ScoreAudioInitialized; // 0xaa51dc; level-2 1.001 (dat1): defined in its module (retail 0xaa51dc; was src/ra2/LinkGlobals.cpp; owner evidence A (stats < stlscore (TU_68FB10 code 0x28faf0 directly after stats) < swizzle); R; M (stlscore.cpp ScoreAudio))
 namespace OwnerDraw { int __fastcall Default_Dialog_Proc(HWND, UINT, WPARAM, LPARAM); }
 #include "STRTABLE.H"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
 class VocClass {

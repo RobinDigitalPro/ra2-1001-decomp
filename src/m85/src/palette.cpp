@@ -285,7 +285,7 @@ int PaletteClass::Closest_Color(RGBClass const & rgb) const
 #include "_theater.h" // level-2 1.001: Theaters for Generate
 #include "mixfile.h" // level-2 1.001: MixFileClass::Retrieve for Generate
 // ---- local declarations (to be moved to headers by the integrator) ----
-extern char const * PaletteExtension; // level-2 1.001: 0x7D55EC, points to "PAL" (name provisional)
+char const * PaletteExtension = "PAL"; // level-2 1.001: 0x7D55EC, points to "PAL" (name provisional); level-2 1.001 (dat1): defined in its module (retail 0x7d55ec; was src/ra2/LinkGlobals.cpp; owner evidence A (.data ovrlight < ownrdraw < palette < particle); M)
 // ---- end of local declarations ----
 
 struct HashIterator { // RA2: where a walk over the table stands

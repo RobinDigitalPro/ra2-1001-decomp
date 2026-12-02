@@ -7071,7 +7071,7 @@ static inline Rect Line_End_Rect(Point2D const & point)
 }
 
 
-extern bool const ActionLineDash[]; // RA2: 0x7F7130, the dash pattern of an action line
+extern bool const ActionLineDash[16] = {true, true, true, true, true, false, false, false, true, true, true, true, true, false, false, false}; // RA2: 0x7F7130, the dash pattern of an action line; level-2 1.001 (dat1): defined in its module (retail 0x7e09c0; was src/ra2/LinkGlobals.cpp; owner evidence A (.data right above techno ActionLines); R)
 
 
 /// <summary>
@@ -8766,7 +8766,7 @@ void TechnoClass::Response_Attack(void)
 	}
 }
 
-extern int TargetScanDelay; // RA2: a global no code sets, so the scan delay is 0
+int TargetScanDelay; // RA2: a global no code sets, so the scan delay is 0; level-2 1.001 (dat1): defined in its module (retail 0xaa7cd4; was src/ra2/LinkGlobals.cpp; owner evidence A (right above techno TalkBubbleType, below temporal))
 
 
 /// <summary>

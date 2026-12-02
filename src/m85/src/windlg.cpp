@@ -416,3 +416,8 @@ HFONT Ez_Create_Font (HDC hdc, const char * face_name, int decipt_width,
 	RestoreDC (hdc, -1);
 	return(hFont);
 }
+WSDialogStruct g_Dialogs[64]; // level-2 1.001 (dat1): defined in its module (retail 0xb0d630; was src/ra2/LinkGlobals.cpp; owner evidence A (wincomm < windlg < winfix); M)
+HWND__ * g_TopWindow; // level-2 1.001 (dat1): defined in its module (retail 0xb0d84c; was src/ra2/LinkGlobals.cpp; owner evidence A (wincomm < windlg < winfix); M)
+int g_TopWindowID; // level-2 1.001 (dat1): defined in its module (retail 0xb0d850; was src/ra2/LinkGlobals.cpp; owner evidence A (wincomm < windlg < winfix); M)
+int g_LastResponse; // level-2 1.001 (dat1): defined in its module (retail 0xb0d854; was src/ra2/LinkGlobals.cpp; owner evidence A (wincomm < windlg < winfix); M)
+int g_DialogCount; // level-2 1.001 (dat1): defined in its module (retail 0xb0d858; was src/ra2/LinkGlobals.cpp; owner evidence A (wincomm < windlg < winfix); M)

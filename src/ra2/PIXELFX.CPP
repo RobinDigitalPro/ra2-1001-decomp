@@ -21,7 +21,7 @@ struct PixelFXTypeStruct {
     unsigned MaxRate;           // +0x20
     unsigned MinRate;           // +0x24
 };
-extern PixelFXTypeStruct PixelFXTypes[];        // 0x7d5958 (.data)
+PixelFXTypeStruct PixelFXTypes[2] = {{158, 158, 224, 40, 40, 80, 5, 4095, 12, 3}, {255, 255, 240, 176, 144, 0, 0, 4095, 30, 15}}; // 0x7d5958 (.data); level-2 1.001 (dat1): defined in its module (retail 0x7d5958; was src/ra2/LinkGlobals.cpp; owner evidence M; R)
 
 class PixelFXClass {
 public:

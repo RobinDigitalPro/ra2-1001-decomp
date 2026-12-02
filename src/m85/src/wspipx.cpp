@@ -538,3 +538,4 @@ int IPXInterfaceClass::Message_Handler(HWND , UINT message, UINT , LONG lParam)
 	return(0);
 }
 
+bool IsMalformedIPXPacketReported; // level-2 1.001 (dat1): defined in its module (retail 0xb102bc; was src/ra2/LinkGlobals.cpp; owner evidence A (WorldDom < wsp* < wwmouse); M)

@@ -559,3 +559,4 @@ unsigned char *UDPInterfaceClass::Get_Local_Address (int index)
 }
 
 // level-2 1.001: no Get_Port (no Port member)
+bool IsMalformedPacketReported; // level-2 1.001 (dat1): defined in its module (retail 0xb103b4; was src/ra2/LinkGlobals.cpp; owner evidence A (WorldDom < wsp* < wwmouse); M)

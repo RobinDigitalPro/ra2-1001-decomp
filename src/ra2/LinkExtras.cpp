@@ -44,11 +44,11 @@ class BitText { public: static BitText * Instance; }; // class statics only (the
 class SidebarClass { public: static TRect<int> DirtyRect; }; // class statics only (the full class is in the game headers)
 class UDPInterfaceClass { public: static int UDPListenPort; }; // class statics only (the full class is in the game headers)
 
-bool CoopScoreFlag; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-char OptionsString[512]; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int ObserverMode; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-bool LobbyDialogFlag; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int g_WDTServerPort; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
+// level-2 1.001: REMOVED (dat1) CoopScoreFlag: no object of the link references it any more (canonical link 2026-12-02T20:36Z, every object scanned)
+// level-2 1.001: REMOVED (dat1) OptionsString: no object of the link references it any more (canonical link 2026-12-02T20:36Z, every object scanned)
+// level-2 1.001: REMOVED (dat1) ObserverMode: no object of the link references it any more (canonical link 2026-12-02T20:36Z, every object scanned)
+// level-2 1.001: REMOVED (dat1) LobbyDialogFlag: no object of the link references it any more (canonical link 2026-12-02T20:36Z, every object scanned)
+// level-2 1.001: REMOVED `int g_WDTServerPort;` - no user left (Send_Statistics_Packet reads wonline.cpp's entity at the same retail address)
 // level-2 1.001: REMOVED (endA) g_DisplayLatin: its only readers, the 1.006 wonline Is_User_Message_Shown / Is_Text_Shown, are removed
 // level-2 1.001: REMOVED (endA) g_DisplayAsian: its only readers, the 1.006 wonline Is_User_Message_Shown / Is_Text_Shown, are removed
 // level-2 1.001: REMOVED (endA) g_PlayerChecked: its only users, the 1.006 wonline readiness dialog / Connect_Player_Pairs, are removed
@@ -56,14 +56,14 @@ int g_WDTServerPort; // level-2 1.001: no retail address; referenced only by unc
 // level-2 1.001: REMOVED (endA) g_PlayerReady: its only user, the 1.006 wonline Player_Readiness_Dialog_Proc, is removed
 // level-2 1.001: REMOVED (endA) g_ConnectionStatusRank: its only user, the 1.006 wonline Set_Connection_Status, is removed
 // level-2 1.001: REMOVED (endA) g_ConnectionStatus: its only users, the 1.006 wonline Set_Connection_Status / Report_Connection_Errors, are removed
-int g_MaxPlayers; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int ProbeDelay; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int RouterType; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int ManglerCount; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int ManglerPorts[64]; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int ManglerIndex; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-bool GameControlsShown; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-HouseClass * ObserverHouse; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
+// level-2 1.001: REMOVED (dat1) g_MaxPlayers: no object of the link references it any more (canonical link 2026-12-02T20:36Z, every object scanned)
+// level-2 1.001: REMOVED (dat1) ProbeDelay: no object of the link references it any more (canonical link 2026-12-02T20:36Z, every object scanned)
+// level-2 1.001: REMOVED (dat1) RouterType: no object of the link references it any more (canonical link 2026-12-02T20:36Z, every object scanned)
+// level-2 1.001: REMOVED (dat1) ManglerCount: no object of the link references it any more (canonical link 2026-12-02T20:36Z, every object scanned)
+// level-2 1.001: REMOVED (dat1) ManglerPorts: no object of the link references it any more (canonical link 2026-12-02T20:36Z, every object scanned)
+// level-2 1.001: REMOVED (dat1) ManglerIndex: no object of the link references it any more (canonical link 2026-12-02T20:36Z, every object scanned)
+bool GameControlsShown; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code (dat1: m85 gamedlg.cpp / stats.cpp still reference it)
+// level-2 1.001: REMOVED (dat1) ObserverHouse: no object of the link references it any more (canonical link 2026-12-02T20:36Z, every object scanned)
 
 // level-2 1.001 (link9): the GenericNode / GenericList destructors (game list templates, m85 listnode.h bodies). The src/ra2 stubs of
 // MPCoop, coopcamp, WDTSel, Multiplayer, Options, Restate, SendFile and WOLPersonaInformation declare them out of line; their unclaimed
@@ -92,8 +92,8 @@ GenericList::~GenericList() { while (FirstNode.Next()->Is_Valid()) { FirstNode.N
 // one is a separate object in the image and a known behaviour difference (DEFERRED_TO_END.md); it leaves this file when its user is
 // matched or converted to the retail owner.
 // level-2 1.001 (tools2, 2026-12-01): Online_Session_State is no longer defined here. finallink.py --labels (link_labels.json) defines ?Online_Session_State@@3HA as a link-step public label at Session + 0x0C (= Session.TournamentState, retail 0xa255d4), so the claimed wonline / wolstart / ownrdraw users, the near-equal stats.cpp and the mapgen / netshare readers all reach the one retail field (AGENTS rule 22 link step; no code bytes change).
-char GameHostName[64]; // no proven 1.001 owner (1.006 0xb2a808); read only by the near-equal Send_Statistics_Packet, written by nothing in the tree (always empty). Size provisional.
-char g_WDTServerHost[128]; // no proven 1.001 owner (1.006 0xb2ab00); read only by the near-equal Send_Statistics_Packet, written by nothing in the tree (always empty). Size provisional.
+// level-2 1.001: REMOVED `char GameHostName[64];` - no user left (Send_Statistics_Packet reads wonline.cpp's entity at the same retail address)
+// level-2 1.001: REMOVED `char g_WDTServerHost[128];` - no user left (Send_Statistics_Packet reads wonline.cpp's entity at the same retail address)
 // level-2 1.001: REMOVED (ldprg1) the MPPlayers storage stub: its only user, the unclaimed LoadProgressMgr::Draw_It (LdPrgMgr.cpp), was the twin of the claimed m85 LoadProgressMgr::Draw, which reads Session.Players (Session + 0x27e0 = 0xa27da8) directly
 
 

@@ -89,7 +89,7 @@ extern wchar_t IMEResultString[256]; // RA2: characters received through WM_IME_
 extern int IMEComposing; // RA2: as above
 extern wchar_t IMECompositionString[256]; // RA2: as above
 unsigned long __fastcall Compute_Name_CRC(wchar_t * name); // RA2: 0x005BBA50, the wide form of netdlg.h's
-extern int ChatTarget; // RA2: 0x00A6EBE0; who a typed message goes to: 1 everybody, 2 allies, 3 one player, 0 nobody
+int ChatTarget; // RA2: 0x00A6EBE0; who a typed message goes to: 1 everybody, 2 allies, 3 one player, 0 nobody; level-2 1.001 (dat1): defined in its module (retail 0xa56804; was src/ra2/LinkGlobals.cpp; owner evidence A (right above mainloop TeamNumber, below mainopt); M)
 extern char LastPagerName[]; // RA2: 0x00B2AC48; who paged last
 namespace OwnerDraw { void __fastcall WideToCharString(char * dest, wchar_t const * src, int count); } // RA2: wide to narrow text, as modemgst.cpp declares it
 wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x006FA180, a static buffer
@@ -98,10 +98,10 @@ int __fastcall Parse_Page_Command(wchar_t const * text); // RA2: 0x00746480
 int __fastcall Parse_Online_Command(wchar_t const * text); // RA2: 0x00746240
 int __fastcall Reply_To_Last_Pager(wchar_t const * text); // RA2: 0x007466C0
 extern unsigned int DebugTime; // RA2: 0x007EC498; milliseconds shown at the top of the screen, -1 for none
-extern int LastNetFrameTimer; // RA2: 0x00A6EBCC; the net frame timer as Main_Loop first set it
+int LastNetFrameTimer; // RA2: 0x00A6EBCC; the net frame timer as Main_Loop first set it; level-2 1.001 (dat1): defined in its module (retail 0xa567f4; was src/ra2/LinkGlobals.cpp; owner evidence A (right above mainloop TeamNumber, below mainopt); M)
 extern int UnlockInputFrame; // RA2: 0x00AB9174; the frame input unlocks itself at
 extern int ScrollKeys; // RA2: 0x00A6EBDC; the scroll direction keys now held
-extern bool ScenarioSaveNameSet; // RA2: 0x00A6EBD0; the scenario's save name is made once
+bool ScenarioSaveNameSet; // RA2: 0x00A6EBD0; the scenario's save name is made once; level-2 1.001 (dat1): defined in its module (retail 0xa567f8; was src/ra2/LinkGlobals.cpp; owner evidence A (right above mainloop TeamNumber, below mainopt); M)
 extern bool GameControlsShown; // RA2: 0x00A40D84; set with a session game, its sliders then stay visible
 extern int ScrollSpeed; // RA2: 0x007DFB70
 extern float ScrollBoost; // RA2: 0x007DFB74

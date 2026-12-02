@@ -242,8 +242,8 @@ private:
 };
 
 extern	HINSTANCE LanguageResources;
-extern void * MouseShapes; // RA2: 0xABD488, MOUSE.SHP as Init_Game loaded it
-extern bool MouseShapesAllocated; // RA2: 0xABD48C, set when MouseShapes was allocated
+void * MouseShapes; // RA2: 0xABD488, MOUSE.SHP as Init_Game loaded it; level-2 1.001 (dat1): defined in its module (retail 0xaa4f90; was src/ra2/LinkGlobals.cpp; owner evidence A (startup dwRegisterTiberianSun < stats); M (MouseShapesAllocated))
+bool MouseShapesAllocated; // RA2: 0xABD48C, set when MouseShapes was allocated; level-2 1.001 (dat1): defined in its module (retail 0xaa4f94; was src/ra2/LinkGlobals.cpp; owner evidence A (startup dwRegisterTiberianSun < stats); M (MouseShapesAllocated))
 
 #define APP_GUID "29e3bb2a-2f36-11d3-a72c-0090272fa661"
 #define AUTOPLAY_GUID "01AF9993-3492-11d3-8F6F-0060089C05B1" // level-2 1.001: the 1.001 autoplay mutex
@@ -1708,3 +1708,4 @@ void Emergency_Exit(void)
 	Prog_End();
 }
 
+int AudioAllowed = 1; // level-2 1.001 (dat1): defined in its module (retail 0x7de560; was src/ra2/LinkGlobals.cpp; owner evidence N)

@@ -966,3 +966,5 @@ int __cdecl Get_Packet_Loss_Percent(void)
 	return(PacketLossPercent);
 }
 
+bool IsPacketLossReported; // level-2 1.001 (dat1): defined in its module (retail 0xb10334; was src/ra2/LinkGlobals.cpp; owner evidence A (WorldDom < wsp* < wwmouse); M)
+int PacketLossPercent; // level-2 1.001 (dat1): defined in its module (retail 0xb10338; was src/ra2/LinkGlobals.cpp; owner evidence A (WorldDom < wsp* < wwmouse); M)

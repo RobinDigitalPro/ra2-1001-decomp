@@ -31,11 +31,11 @@
 // level-2 1.001: one 80 x 25 page of text and attributes, drawn into the debug window: struct DebugPage of mono.h (mono1: the
 // former local DebugPage of this file and the 1.006 MonoClass are one class; its Reset 0x19B080 is DebugPage::Clear).
 
-extern DebugPage * DebugPages[8]; // 0xA58A58
-extern HINSTANCE DebugInstance; // 0xA58B18
-extern HWND DebugParentWindow; // 0xA58B1C
-extern bool DebugEnabled; // 0xA58B20
-extern bool DebugShowPending; // 0xA58B21
+DebugPage * DebugPages[8]; // 0xA58A58; level-2 1.001 (dat1): defined in its module (retail 0xa58a58; was src/ra2/LinkGlobals.cpp; owner evidence N)
+HINSTANCE DebugInstance; // 0xA58B18; level-2 1.001 (dat1): defined in its module (retail 0xa58b18; was src/ra2/LinkGlobals.cpp; owner evidence N)
+HWND DebugParentWindow; // 0xA58B1C; level-2 1.001 (dat1): defined in its module (retail 0xa58b1c; was src/ra2/LinkGlobals.cpp; owner evidence N)
+bool DebugEnabled; // 0xA58B20; level-2 1.001 (dat1): defined in its module (retail 0xa58b20; was src/ra2/LinkGlobals.cpp; owner evidence N)
+bool DebugShowPending; // 0xA58B21; level-2 1.001 (dat1): defined in its module (retail 0xa58b21; was src/ra2/LinkGlobals.cpp; owner evidence N)
 bool DebugPage::Enabled; // 0xA58B22, level-2 1.001: the one enable flag (gibbo101 DebugVisible); defined here (mono1)
 DebugPage * DebugPage::Current; // 0xA58B24, level-2 1.001: the page on display (gibbo101 CurrentDebugPage); defined here (mono1)
 HWND DebugWindow; // 0xA58B28, level-2 1.001: the dialog the pages are drawn on (1.006 MonoWindow); defined here (mono1)
@@ -47,13 +47,13 @@ extern void Create_Debug_Window(void); // 0x19A920
 extern void __fastcall Add_Audio_File_Window(HWND window); // 0x122060
 extern void __fastcall Remove_Audio_File_Window(HWND window); // 0x1220C0
 extern BOOL CALLBACK Debug_Window_Proc(HWND, UINT, WPARAM, LPARAM); // 0x19AAD0
-extern AudioController * DebugAudioController; // 0xA58B0C
-extern AudioController DebugAudioControllerObject; // 0xA58A88
-extern int DebugEventCursor; // 0xA58B08
-extern int DebugEventChannel; // 0xA58B14
-extern int DebugStreamCount; // 0xA58B10
-extern AudioStreamer * DebugStreams[5]; // 0xA58A04
-extern int DebugToggle; // 0xA58B04
+AudioController * DebugAudioController; // 0xA58B0C; level-2 1.001 (dat1): defined in its module (retail 0xa58b0c; was src/ra2/LinkGlobals.cpp; owner evidence N)
+AudioController DebugAudioControllerObject; // 0xA58A88; level-2 1.001 (dat1): defined in its module (retail 0xa58a88; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int DebugEventCursor; // 0xA58B08; level-2 1.001 (dat1): defined in its module (retail 0xa58b08; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int DebugEventChannel; // 0xA58B14; level-2 1.001 (dat1): defined in its module (retail 0xa58b14; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int DebugStreamCount; // 0xA58B10; level-2 1.001 (dat1): defined in its module (retail 0xa58b10; was src/ra2/LinkGlobals.cpp; owner evidence N)
+AudioStreamer * DebugStreams[5]; // 0xA58A04; level-2 1.001 (dat1): defined in its module (retail 0xa58a04; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int DebugToggle; // 0xA58B04; level-2 1.001 (dat1): defined in its module (retail 0xa58b04; was src/ra2/LinkGlobals.cpp; owner evidence N)
 class VoxClass;
 extern DynamicVectorClass<VoxClass *> Voxs; // 0xAB83B0, the EVA voices (vox.cpp); level-2 1.001: the debug keys stop at Voxs.Count() (ActiveCount +0x10 = 0xAB83C0, offsetof probe; was the LinkGlobals field twin AudioEventTypeCount, twins5)
 // 0x309500 is VocClass::From_Name (voc.h)

@@ -187,7 +187,7 @@
 extern void __fastcall Set_Jabber_Option(int value); // RA2: 0x006F9FB0, the -jabber switch: stores the value and tells the text system
 extern void __fastcall Set_Str_Option(int value); // RA2: 0x006F9FE0, the -str and -nostr switches, the same for a second text option
 extern int AudioAllowed; // RA2: 0x007F4CC8, 0 with -noaudio
-extern int RecordPlayRequest; // RA2: 0x00A41664, 1 with -record, 2 with -play; WinMain opens session.ipb for it
+int RecordPlayRequest; // RA2: 0x00A41664, 1 with -record, 2 with -play; WinMain opens session.ipb for it; level-2 1.001 (dat1): defined in its module (retail 0xa292a4; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
 extern int RouterType; // RA2: 0x00B2AC30, 1 with -DLINK1, 2 with -NETGEAR
 extern bool GameControlsShown; // RA2: 0x00A40D84, set by -SPEEDCONTROL
 extern bool ExtraSyncInfo; // RA2: 0x00AB62E8, set by -MPDEBUG
@@ -240,9 +240,9 @@ void Init_Commands(void); // RA2: 0x005173C0, defined below
 extern void Init_Game_Modes(void); // RA2: 0x005B8BD0 (multiplayer.cpp)
 extern void __fastcall Load_All_Art(void); // RA2: 0x006F1B60 (txtlabel2.cpp)
 extern int __fastcall Audio_Init(int enable); // RA2: 0x00406AD0 (audio.cpp)
-extern void * EndGameGraphicsPalette; // RA2: 0x00A41670, GRFXTXT.PAL as Bootstrap loaded it
-extern ConvertClass * EndGameGraphicsConvert; // RA2: 0x00A41678, the end game graphic's palette conversion (tactical.cpp)
-extern ShapeSet const * EndGameGraphicsShape; // RA2: 0x00A41674, GRFXTXT.SHP (tactical.cpp)
+void * EndGameGraphicsPalette; // RA2: 0x00A41670, GRFXTXT.PAL as Bootstrap loaded it; level-2 1.001 (dat1): defined in its module (retail 0xa292b0; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
+ConvertClass * EndGameGraphicsConvert; // RA2: 0x00A41678, the end game graphic's palette conversion (tactical.cpp); level-2 1.001 (dat1): defined in its module (retail 0xa292b8; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
+ShapeSet const * EndGameGraphicsShape; // RA2: 0x00A41674, GRFXTXT.SHP (tactical.cpp); level-2 1.001 (dat1): defined in its module (retail 0xa292b4; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
 extern void * MouseShapes; // RA2: 0x00ABD488, MOUSE.SHP as Init_Mouse loaded it (startup.cpp)
 extern bool MouseShapesAllocated; // RA2: 0x00ABD48C (startup.cpp)
 extern TimeStamp LoadingScreenHoldUntil; // RA2: 0x00A41668, as below
@@ -933,7 +933,7 @@ BOOL CALLBACK Two_Button_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 **	addresses of the machines in Westwood's network share \\Lore\Projects\Projects\C&C2\ip_pool: every machine writes one
 **	file per local address (<host name>.000, .001, ...) and reads the files of the others as broadcast addresses.
 */
-extern int IPPoolCount; // level-2 1.001: 0x00A292D4, the number of address files Register_IP_Pool wrote
+int IPPoolCount; // level-2 1.001: 0x00A292D4, the number of address files Register_IP_Pool wrote; level-2 1.001 (dat1): defined in its module (retail 0xa292d4; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
 
 /// <summary>
 /// Reads the address files in the IP pool and adds their addresses as broadcast addresses.
@@ -1206,11 +1206,11 @@ struct ChooseCampaignStruct {
 
 extern char const * const Difficulty_Labels[3]; // RA2: 0x007D8404, the string table names of the three difficulty levels (TXT_EASY, TXT_NORMAL, TXT_HARD)
 extern bool ScenarioSaveNameSet; // RA2: 0x00A6EBD0, as in mainloop.cpp
-extern AudioController SideSound; // RA2: 0x00A411E8, the sound of the side that was chosen
-extern TimeStamp SideSoundTime; // RA2: 0x00A41680, when the hovered side's sound may play
-extern int HoveredSideButton; // RA2: 0x00A41688, the highlighted side button
-extern bool CampaignListShown; // RA2: 0x00A4168D, the campaign list and its button are shown
-extern HWND PressedSideButton; // RA2: 0x00A41690, the side button the mouse went down on
+AudioController SideSound; // RA2: 0x00A411E8, the sound of the side that was chosen; level-2 1.001 (dat1): defined in its module (retail 0xa28e28; was src/ra2/LinkGlobals.cpp; owner evidence A (hsv < init: right below init ProfileCPUText); M)
+TimeStamp SideSoundTime; // RA2: 0x00A41680, when the hovered side's sound may play; level-2 1.001 (dat1): defined in its module (retail 0xa292c0; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
+int HoveredSideButton; // RA2: 0x00A41688, the highlighted side button; level-2 1.001 (dat1): defined in its module (retail 0xa292c8; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
+bool CampaignListShown; // RA2: 0x00A4168D, the campaign list and its button are shown; level-2 1.001 (dat1): defined in its module (retail 0xa292cd; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
+HWND PressedSideButton; // RA2: 0x00A41690, the side button the mouse went down on; level-2 1.001 (dat1): defined in its module (retail 0xa292d0; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
 int PendingSideVoc = -1; // RA2: 0x007DB4F8, the side sound to play when the choice is made (-1 none)
 
 struct CheatEntryStruct {
@@ -1251,7 +1251,7 @@ extern void __fastcall Show_Credits(void); // RA2: 0x004B37C0, scrolls CREDITS.T
 extern int __fastcall Wonline_Main(bool returning); // RA2: 0x0073A300, the Internet game dialogs; returns -2 or 0 (back), -1 (quit), 1 (a game is ready), 2 (skirmish)
 extern int __fastcall Dialog_Box(int resource, int (__stdcall * proc)(struct HWND__ *, unsigned int, unsigned int, long), bool show); // RA2: 0x005EAB60 (ownrdraw.cpp)
 extern bool Debug_Flag; // RA2: 0x00A40D10, the trailer button plays the movies of the list in turn
-extern int TrailerMovieIndex; // RA2: 0x00A41698, the movie the trailer button plays next
+int TrailerMovieIndex; // RA2: 0x00A41698, the movie the trailer button plays next; level-2 1.001 (dat1): defined in its module (retail 0xa292d8; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
 int WolGameResult = -1; // RA2: 0x007DB55C, 2 when a game is ready after the Internet dialogs, -1 when not
 extern void Play_Movie(char const * name, ThemeType theme, bool clrscrn_after, bool stretch, bool clrscrn_before, bool fullscreen); // RA2: 0x005A02D0, the overload with the fullscreen flag (movie.cpp)
 
@@ -4171,3 +4171,5 @@ int Get_Performance_Profile(void) // RA2: as above
 	return(PerformanceProfile); // RA2: as above
 }
 
+unsigned __int64 LoadingScreenHoldUntil; // level-2 1.001 (dat1): defined in its module (retail 0xa292a8; was src/ra2/LinkGlobals.cpp; owner evidence N; M)
+bool NoExceptionHandler; // level-2 1.001 (dat1): defined in its module (retail 0xa292cc; was src/ra2/LinkGlobals.cpp; owner evidence N; M)

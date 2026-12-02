@@ -1,19 +1,7 @@
 {
  "about": "Level-2 NEAR_EQUAL list (AGENTS.md rule 12, user 2026-11-24). These functions are NOT byte-exact claims and do not count as level-2 coverage. They are functionally equivalent (verified by residue classification) and may be used for a runnable hybrid exe and baseline testing. Fix the last bytes in the end phase with the complete file linked.",
  "utc": "2026-11-24T1842Z",
- "functions": [
-  {
-   "rva": "0x28e3f0",
-   "symbol": "?Send_Statistics_Packet@@YIX_N@Z",
-   "tu": "stats.cpp",
-   "diff_bytes": 2,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "docs/level2/batch_reports/batch56_RESIDUES.md; W/analysis/level2/aistation_up/batch56_out/result/residue_classes.json (batch 56, job c4d44fe7); 2026-11-28 agent gib5: the P source held a kind-3 `const volatile &` read (V11) that gave 1 byte; REMOVED (rule 8); now 2 bytes (operation width of the IsShadowGrow load: 1.001 loads the whole dword), CODEGEN_ONLY",
-   "meaning": "functionally equivalent: every differing instruction is codegen only (register, order, encoding or stack slot)",
-   "note_20261129": "agent net1: 1.001 loads the whole SpecialClass bitfield dword (initialised by Init) and uses the low byte: no original uninitialised read; 2 bytes operand width, count-type, end phase"
-  }
- ],
+ "functions": [],
  "not_near_equal": [
   {
    "rva": "0x480f0",

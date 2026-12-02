@@ -46,7 +46,7 @@ enum CountAnchorLevelLeptonH { CountAnchorLevelLeptonH_1, CountAnchorLevelLepton
 #include "wstring.h"
 
 #include <atlbase.h> // RA2: the chat services are COM objects
-extern CComModule _Module; // RA2: required between atlbase.h and atlcom.h, defined with the rest of the file
+CComModule _Module; // RA2: required between atlbase.h and atlcom.h, defined with the rest of the file; level-2 1.001 (dat1): defined in its module (retail 0xb0e7e8; was src/ra2/LinkGlobals.cpp; owner evidence N)
 #include <atlcom.h>
 #include <cstdio>
 #include <cstdlib>
@@ -73,31 +73,31 @@ int g_LastChatListTime = 0; // RA2: 0x00B2ABD0
 int g_LastGameListTime = 0; // RA2: 0x00B2ABD4
 bool g_IgnoreNetStatus = false; // RA2: 0x00B2ABD8
 extern ArrayList<unsigned int> g_ChanListQueue; // RA2: 0x00B29390, the channel list requests that wait for an answer
-extern HANDLE g_WaitEventHandles[18]; // RA2: 0x00B264F8, EV_COUNT events
+HANDLE g_WaitEventHandles[18]; // RA2: 0x00B264F8, EV_COUNT events; level-2 1.001 (dat1): defined in its module (retail 0xb0df70; was src/ra2/LinkGlobals.cpp; owner evidence A (wolstart < wonline: below wonline g_WDT_GDIWinEmphasisSounds); M)
 bool g_PlayingNetGame = false; // RA2: 0x00B2ABD9, as windlg.cpp
-extern wchar_t g_LastErrorMessage[]; // RA2: 0x00B2A8EC, wide
+wchar_t g_LastErrorMessage[256]; // RA2: 0x00B2A8EC, wide; level-2 1.001 (dat1): defined in its module (retail 0xb0fdb0; was src/ra2/LinkGlobals.cpp; owner evidence N)
 bool g_ConnectionLost = false; // RA2: 0x00B2ABDA
 unsigned int g_ActiveWaitFlags = 0; // RA2: 0x00B2ABE0, the events the wait dialog (0xC4) waits for
-extern int g_MatchState; // RA2: 0x00B26898, set with the next three by Set_Match_State
-extern int g_MatchTimeout; // RA2: 0x00B2AB88
+int g_MatchState; // RA2: 0x00B26898, set with the next three by Set_Match_State; level-2 1.001 (dat1): defined in its module (retail 0xb0e308; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_MatchTimeout; // RA2: 0x00B2AB88; level-2 1.001 (dat1): defined in its module (retail 0xb10050; was src/ra2/LinkGlobals.cpp; owner evidence N)
 int g_ChannelCount = 0; // RA2: 0x00B2ABE8
-extern long g_MatchStartTime; // RA2: 0x00B2A8A4
+long g_MatchStartTime; // RA2: 0x00B2A8A4; level-2 1.001 (dat1): defined in its module (retail 0xb0fd78; was src/ra2/LinkGlobals.cpp; owner evidence N)
 extern ArrayList<User> g_UserList; // RA2: 0x00B2A728
-extern Channel g_CurrentChannel; // RA2: 0x00B299C0
-extern int g_AllowPage; // RA2: the lobby settings, 0x00B290A0
-extern int g_AllowFind; // RA2: 0x00B2A818
-extern int g_LangFilter; // RA2: 0x00B2A7E4
-extern int g_LobbyMusic; // RA2: 0x00B297C8
-extern int g_ShowAllChannels; // RA2: 0x00B2A634
+Channel g_CurrentChannel; // RA2: 0x00B299C0; level-2 1.001 (dat1): defined in its module (retail 0xb0eea0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_AllowPage; // RA2: the lobby settings, 0x00B290A0; level-2 1.001 (dat1): defined in its module (retail 0xb0e7c0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_AllowFind; // RA2: 0x00B2A818; level-2 1.001 (dat1): defined in its module (retail 0xb0fcec; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_LangFilter; // RA2: 0x00B2A7E4; level-2 1.001 (dat1): defined in its module (retail 0xb0fcbc; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_LobbyMusic; // RA2: 0x00B297C8; level-2 1.001 (dat1): defined in its module (retail 0xb0eca8; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_ShowAllChannels; // RA2: 0x00B2A634; level-2 1.001 (dat1): defined in its module (retail 0xb0fb0c; was src/ra2/LinkGlobals.cpp; owner evidence N)
 extern int g_DisplayAsian; // RA2: 0x00B2A804, the two settings TibSun does not have
 extern int g_DisplayLatin; // RA2: 0x00B2A7E8
 int g_JoinLobbyNow = 0; // RA2: 0x00B2ABF0
 extern int Online_Session_State; // RA2: as in ownrdraw.cpp
 extern ArrayList<Wstring> g_WDTTeamLookupQueue; // RA2: 0x00B2A648, the names whose team is asked for (0x0073E100 sends them in batches)
 extern ArrayList<Wstring> g_UserLocaleLookupQueue; // RA2: 0x00B29468, the names whose locale is asked for
-extern unsigned g_LastWDTUserTeamRequestTime; // RA2: 0x00B28FF8
-extern unsigned g_LastChannelLocaleRequestTime; // RA2: 0x00B28FF4
-extern int g_NextWDTStatePollTime; // RA2: 0x00B292DC
+unsigned g_LastWDTUserTeamRequestTime; // RA2: 0x00B28FF8; level-2 1.001 (dat1): defined in its module (retail 0xb0e718; was src/ra2/LinkGlobals.cpp; owner evidence N)
+unsigned g_LastChannelLocaleRequestTime; // RA2: 0x00B28FF4; level-2 1.001 (dat1): defined in its module (retail 0xb0e714; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_NextWDTStatePollTime; // RA2: 0x00B292DC; level-2 1.001 (dat1): defined in its module (retail 0xb0e7dc; was src/ra2/LinkGlobals.cpp; owner evidence N)
 int g_SquadInfoRequests = 0; // RA2: 0x00B2ABF4
 extern bool g_StartGameReceived; // RA2: 0x00B2AC45, the start of the game was announced, Start_Game_Now runs it
 extern bool g_StartGameRunning; // RA2: 0x00B2AC44, Start_Game_Now is running (it sets it first and clears it at its end)
@@ -115,43 +115,43 @@ extern ArrayList<Wstring> g_BuddyList; // RA2: 0x00B26920, the names of the budd
 extern ArrayList<Wstring> g_BuddyRequests; // RA2: 0x00B29838, the buddies whose status waits to be asked for
 extern Dictionary<Wstring, unsigned int> g_BuddyStatus; // RA2: 0x00B29848, the status of a buddy by name
 int g_RequestingOwnSquadInfo = 0; // RA2: 0x00B2ABF8
-extern int g_InstalledLadderSKU; // RA2: 0x00B2A7F0
-extern int g_SelectedLadderSKU; // RA2: 0x00B26564
-extern int g_GameSKU; // RA2: 0x007FD370, 0x2100
-extern Channel g_PendingChannel; // RA2: 0x00B26A60, cleared with the current channel
-extern Server g_GameServer; // RA2: 0x00B28CD0
-extern Server g_WDTServer; // RA2: 0x00B29880
-extern int g_CurrentServerIndex; // RA2: 0x00B292D8
-extern int g_TargetServerIndex; // RA2: 0x00B2A7F4
+int g_InstalledLadderSKU; // RA2: 0x00B2A7F0; level-2 1.001 (dat1): defined in its module (retail 0xb0fcc4; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_SelectedLadderSKU; // RA2: 0x00B26564; level-2 1.001 (dat1): defined in its module (retail 0xb0dfd4; was src/ra2/LinkGlobals.cpp; owner evidence A (wolstart < wonline: below wonline g_WDT_GDIWinEmphasisSounds); M)
+int g_GameSKU = 8448; // RA2: 0x007FD370, 0x2100; level-2 1.001 (dat1): defined in its module (retail 0x7e6ba0; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
+Channel g_PendingChannel; // RA2: 0x00B26A60, cleared with the current channel; level-2 1.001 (dat1): defined in its module (retail 0xb0e4a0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+Server g_GameServer; // RA2: 0x00B28CD0; level-2 1.001 (dat1): defined in its module (retail 0xb0e608; was src/ra2/LinkGlobals.cpp; owner evidence N)
+Server g_WDTServer; // RA2: 0x00B29880; level-2 1.001 (dat1): defined in its module (retail 0xb0ed60; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_CurrentServerIndex; // RA2: 0x00B292D8; level-2 1.001 (dat1): defined in its module (retail 0xb0e7d8; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_TargetServerIndex; // RA2: 0x00B2A7F4; level-2 1.001 (dat1): defined in its module (retail 0xb0fcc8; was src/ra2/LinkGlobals.cpp; owner evidence N)
 int g_OwnSquadID = 0; // RA2: 0x00B2ABFC
-extern bool g_ShowMOTD; // RA2: 0x007FD2FC, true at first
+bool g_ShowMOTD = true; // RA2: 0x007FD2FC, true at first; level-2 1.001 (dat1): defined in its module (retail 0x7e6b64; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
 extern Wstring g_Motd; // RA2: 0x00B26954, the message of the day
 bool g_GameStartRequested = false; // RA2: 0x00B2AC04
 int g_RuleCRC = 0; // RA2: the three CRCs 0x0073CFD0 xors (0x00B2AC18 to 0x00B2AC20)
-extern int g_ServerType; // RA2: 0x007FD300, -1 at first
+int g_ServerType = -1; // RA2: 0x007FD300, -1 at first; level-2 1.001 (dat1): defined in its module (retail 0x7e6b68; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
 int g_ArtCRC = 0; // RA2: as above
 int g_AICRC = 0; // RA2: as above
-extern unsigned short const * g_Lobbies[6]; // RA2: 0x00B26C94, the lobby names, wide // level-2 1.001: six lobbies (0x00B0E5D4)
-extern int WDT_TERRITORY_LOBBY_INDEXES[6]; // RA2: 0x00B26540, one index per lobby // level-2 1.001: six (0x00B0DFB8)
+unsigned short const * g_Lobbies[6]; // RA2: 0x00B26C94, the lobby names, wide // level-2 1.001: six lobbies (0x00B0E5D4); level-2 1.001 (dat1): defined in its module (retail 0xb0e5d4; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int WDT_TERRITORY_LOBBY_INDEXES[6]; // RA2: 0x00B26540, one index per lobby // level-2 1.001: six (0x00B0DFB8); level-2 1.001 (dat1): defined in its module (retail 0xb0dfb8; was src/ra2/LinkGlobals.cpp; owner evidence A (wolstart < wonline: below wonline g_WDT_GDIWinEmphasisSounds); M)
 Dictionary<Wstring, Ladder> * g_ActiveLadder = NULL; // RA2: 0x00B2AC24
 int g_MatchResult = 0; // RA2: 0x00B2AC2C
 int WolOptionsLocked = 0; // RA2: 0x00B2AC40, as in netshare.cpp (2 once the host started the game)
 int g_IsChannelCreator = 0; // RA2: 0x00B2AC58, 1 for the host of the channel
 int g_LanguageCode = 0; // RA2: 0x00B2AC5C
 DWORD g_dwChatAdvise = 0; // RA2: 0x00B2AC60
-extern char g_OwnSquadName[41]; // RA2: 0x00B2A8B0
+char g_OwnSquadName[41]; // RA2: 0x00B2A8B0; level-2 1.001 (dat1): defined in its module (retail 0xb0fd84; was src/ra2/LinkGlobals.cpp; owner evidence N)
 DWORD g_dwNetUtilAdvise = 0; // RA2: 0x00B2AC64
-extern int g_LadderPos; // RA2: 0x00B29CE8
+int g_LadderPos; // RA2: 0x00B29CE8; level-2 1.001 (dat1): defined in its module (retail 0xb0f1c0; was src/ra2/LinkGlobals.cpp; owner evidence N)
 DWORD g_dwDownloadAdvise = 0; // RA2: 0x00B2AC68
 int g_UserAge = 0; // RA2: 0x00B2AC6C
 int g_UserConsent = 0; // RA2: 0x00B2AC70
 extern int ManglerIndex; // RA2: 0x00B2AC38, the mangler server picked for the port probes (FirewallHelperClass::Get_Next_Mangled_Source_Port reads it)
-extern int g_Col_ChanName; // RA2: 0x00B29CCC, the column of the channel names in the lobby lists
-extern int g_Col_GameName; // RA2: 0x00B2A8A8, the columns of the game list (TibSun's g_Col_GameName, g_Col_GameIcon, g_Col_GamePrivate, g_Col_GamePingTime and the observer column RA2 adds)
-extern int g_Col_GameIcon; // RA2: 0x00B2A6F8
-extern int g_Col_GamePrivate; // RA2: 0x00B2A6F4
-extern int g_Col_GameObserver; // RA2: 0x00B299A0
-extern int g_Col_GamePingTime; // RA2: 0x00B292A8
+int g_Col_ChanName; // RA2: 0x00B29CCC, the column of the channel names in the lobby lists; level-2 1.001 (dat1): defined in its module (retail 0xb0efac; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_GameName; // RA2: 0x00B2A8A8, the columns of the game list (TibSun's g_Col_GameName, g_Col_GameIcon, g_Col_GamePrivate, g_Col_GamePingTime and the observer column RA2 adds); level-2 1.001 (dat1): defined in its module (retail 0xb0fd7c; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_GameIcon; // RA2: 0x00B2A6F8; level-2 1.001 (dat1): defined in its module (retail 0xb0fbd0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_GamePrivate; // RA2: 0x00B2A6F4; level-2 1.001 (dat1): defined in its module (retail 0xb0fbcc; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_GameObserver; // RA2: 0x00B299A0; level-2 1.001 (dat1): defined in its module (retail 0xb0ee80; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_GamePingTime; // RA2: 0x00B292A8; level-2 1.001 (dat1): defined in its module (retail 0xb0e7c8; was src/ra2/LinkGlobals.cpp; owner evidence N)
 extern bool g_GameListRefreshing; // RA2: 0x00B2AC80, set while Refresh_Game_List fills the list
 extern int ObserverMode; // RA2: 0x00A72C68, as in init.cpp
 int __fastcall Clear_List_Box(HWND list); // RA2: 0x00600DB0, removes every row of an owner drawn list box
@@ -191,13 +191,13 @@ void __fastcall Refresh_Slot_Settings(HWND dialog, bool force); // RA2: 0x005CA0
 void __fastcall Fill_Buddy_List(HWND dialog); // RA2: 0x00755180, fills the buddy dialog (0x116)
 void Char_To_Wide(wchar_t * wide, char const * narrow, int length); // RA2: 0x006FA0C0
 wchar_t * Narrow_To_Wide(char const * narrow); // RA2: 0x006FA180
-extern int g_Col_Username; // RA2: 0x00B2A81C, the name column of the user list (lobby and game channels)
-extern int g_Col_Rank; // RA2: 0x00B292A4
-extern int g_Col_Chanop; // RA2: 0x00B2657C
-extern int g_Col_Gameinfo; // RA2: 0x00B2AB80
-extern int g_Col_House; // RA2: 0x00B292E0
-extern int g_Col_Accept; // RA2: 0x00B297B8
-extern int g_Col_GamePing; // RA2: 0x00B26958
+int g_Col_Username; // RA2: 0x00B2A81C, the name column of the user list (lobby and game channels); level-2 1.001 (dat1): defined in its module (retail 0xb0fcf0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_Rank; // RA2: 0x00B292A4; level-2 1.001 (dat1): defined in its module (retail 0xb0e7c4; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_Chanop; // RA2: 0x00B2657C; level-2 1.001 (dat1): defined in its module (retail 0xb0dfec; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_Gameinfo; // RA2: 0x00B2AB80; level-2 1.001 (dat1): defined in its module (retail 0xb10048; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_House; // RA2: 0x00B292E0; level-2 1.001 (dat1): defined in its module (retail 0xb0e7e0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_Accept; // RA2: 0x00B297B8; level-2 1.001 (dat1): defined in its module (retail 0xb0ec98; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_GamePing; // RA2: 0x00B26958; level-2 1.001 (dat1): defined in its module (retail 0xb0e3bc; was src/ra2/LinkGlobals.cpp; owner evidence N)
 void Show_Wait_Window(unsigned int event, WideWstring const & text, bool block); // RA2: 0x0074D4D0, the wait dialog with a wide text
 void Reset_Wait_Events(void); // RA2: 0x00752930, resets every wait event
 BOOL CALLBACK WOL_Find_Page_Dialog_Proc(HWND win, UINT uMsg, WPARAM wParam, LPARAM lParam); // RA2: 0x007485D0
@@ -244,10 +244,10 @@ Wstring g_BuddyFindName; // level-2 1.001: 0x00B0E3B4, the buddy whose channel w
 Wstring g_SelectedBuddy; // level-2 1.001: 0x00B0F1B4, the name selected in the buddy dialog
 Dictionary<Wstring, unsigned int> g_BuddyStatus(Compute_CRC); // level-2 1.001: 0x00B0ED28, the status of a buddy by name
 Dictionary<Wstring, Channel> g_BuddyChannels(Compute_CRC); // level-2 1.001: 0x00B0E968, the channel a buddy is in, by name
-extern int g_SliderMin_7E6B70; // level-2 1.001: 0x007E6B70 (4), provisional name: the two ends of a range a dialog control (message 0x4A6) gets
-extern int g_SliderMax_7E6B74; // level-2 1.001: 0x007E6B74 (0xD2)
-extern int g_SliderMin_7E6B80; // level-2 1.001: 0x007E6B80 (0x101), as above for a second range
-extern int g_SliderMax_7E6B84; // level-2 1.001: 0x007E6B84 (0x1A0)
+int g_SliderMin_7E6B70 = 4; // level-2 1.001: 0x007E6B70 (4), provisional name: the two ends of a range a dialog control (message 0x4A6) gets; level-2 1.001 (dat1): defined in its module (retail 0x7e6b70; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
+int g_SliderMax_7E6B74 = 210; // level-2 1.001: 0x007E6B74 (0xD2); level-2 1.001 (dat1): defined in its module (retail 0x7e6b74; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
+int g_SliderMin_7E6B80 = 257; // level-2 1.001: 0x007E6B80 (0x101), as above for a second range; level-2 1.001 (dat1): defined in its module (retail 0x7e6b80; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
+int g_SliderMax_7E6B84 = 416; // level-2 1.001: 0x007E6B84 (0x1A0); level-2 1.001 (dat1): defined in its module (retail 0x7e6b84; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
 int g_SliderSpan_B0E950 = g_SliderMax_7E6B74 - g_SliderMin_7E6B70 - 4; // level-2 1.001: 0x00B0E950, provisional name
 int g_SliderSpan_B0E5EC = g_SliderMax_7E6B84 - g_SliderMin_7E6B80 - 4; // level-2 1.001: 0x00B0E5EC, provisional name
 ArrayList<Wstring> g_PingRequests; // level-2 1.001: 0x00B0EE60, the addresses that wait to be pinged (gibbo101 YR: the match ping request list); provisional name
@@ -1967,24 +1967,24 @@ class CDownloadEventSink : public CComObjectRoot, public IDownloadEvent // RA2: 
 		STDMETHOD(OnStatusUpdate)(int status); // RA2: a handler of the interface, defined with the rest of the file
 };
 
-extern CComObject<CChatEventSink> * g_pChatSink; // RA2: 0x00B2A720
-extern CComObject<CNetUtilEventSink> * g_pNetUtilSink; // RA2: 0x00B26560
-extern CComObject<CDownloadEventSink> * g_pDownloadSink; // RA2: 0x00B28DE0
+CComObject<CChatEventSink> * g_pChatSink; // RA2: 0x00B2A720; level-2 1.001 (dat1): defined in its module (retail 0xb0fbf4; was src/ra2/LinkGlobals.cpp; owner evidence N)
+CComObject<CNetUtilEventSink> * g_pNetUtilSink; // RA2: 0x00B26560; level-2 1.001 (dat1): defined in its module (retail 0xb0dfd0; was src/ra2/LinkGlobals.cpp; owner evidence A (wolstart < wonline: below wonline g_WDT_GDIWinEmphasisSounds); M)
+CComObject<CDownloadEventSink> * g_pDownloadSink; // RA2: 0x00B28DE0; level-2 1.001 (dat1): defined in its module (retail 0xb0e710; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 void Redraw_Player_List(void) // RA2: 0x007412F0, Draw_Player_List with the default arguments (a jump to it)
 {
 	Draw_Player_List(0, false); // RA2: as above
 }
 
-extern CLSID const CLSID_Chat; // RA2: 0x007AF640, the class ids of the three services
-extern CLSID const CLSID_NetUtil; // RA2: 0x007AF660
-extern CLSID const CLSID_Download; // RA2: 0x007AF650
-extern IID const IID_IChat; // RA2: 0x007AF5A0, the interface ids
-extern IID const IID_IChatEvent; // RA2: 0x007AF5B0
-extern IID const IID_INetUtil; // RA2: 0x007AF5E0
-extern IID const IID_INetUtilEvent; // RA2: 0x007AF5F0
-extern IID const IID_IDownload; // RA2: 0x007AF5C0
-extern IID const IID_IDownloadEvent; // RA2: 0x007AF5D0
+extern CLSID const CLSID_Chat = {0x4dd3baf5, 0x7579, 0x11d1, {0xb1, 0xc6, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}}; // RA2: 0x007AF640, the class ids of the three services; level-2 1.001 (dat1): defined in its module (retail 0x79a4d0; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern CLSID const CLSID_NetUtil = {0xb832b0ab, 0xa7d3, 0x11d1, {0x97, 0xc3, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}}; // RA2: 0x007AF660; level-2 1.001 (dat1): defined in its module (retail 0x79a4f0; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern CLSID const CLSID_Download = {0xbf6ea206, 0x9e55, 0x11d1, {0x9d, 0xc6, 0x00, 0x60, 0x97, 0xc5, 0x43, 0x21}}; // RA2: 0x007AF650; level-2 1.001 (dat1): defined in its module (retail 0x79a4e0; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_IChat = {0x4dd3baf4, 0x7579, 0x11d1, {0xb1, 0xc6, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}}; // RA2: 0x007AF5A0, the interface ids; level-2 1.001 (dat1): defined in its module (retail 0x79a430; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_IChatEvent = {0x4dd3baf6, 0x7579, 0x11d1, {0xb1, 0xc6, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}}; // RA2: 0x007AF5B0; level-2 1.001 (dat1): defined in its module (retail 0x79a440; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_INetUtil = {0xb832b0aa, 0xa7d3, 0x11d1, {0x97, 0xc3, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}}; // RA2: 0x007AF5E0; level-2 1.001 (dat1): defined in its module (retail 0x79a470; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_INetUtilEvent = {0xb832b0ac, 0xa7d3, 0x11d1, {0x97, 0xc3, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}}; // RA2: 0x007AF5F0; level-2 1.001 (dat1): defined in its module (retail 0x79a480; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_IDownload = {0x0bf5fceb, 0x9f03, 0x11d1, {0x9d, 0xc7, 0x00, 0x60, 0x97, 0xc5, 0x43, 0x21}}; // RA2: 0x007AF5C0; level-2 1.001 (dat1): defined in its module (retail 0x79a450; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_IDownloadEvent = {0x6869e99d, 0x9fb4, 0x11d1, {0x9d, 0xc8, 0x00, 0x60, 0x97, 0xc5, 0x43, 0x21}}; // RA2: 0x007AF5D0; level-2 1.001 (dat1): defined in its module (retail 0x79a460; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
 
 int Startup_Chat(HINSTANCE hInstance) // RA2: 0x00741300, creates the chat, net utility and download services with their event sinks, checks the version of the chat API and tells it the registry key and the SKU; 1 when all is well, -2 when a service is missing or too old
 {
@@ -2277,7 +2277,7 @@ void Handle_User_Leave(User & user) // RA2: 0x00741750
 	Draw_Player_List(0, false); // RA2: as above
 }
 
-extern bool g_WOLInitialized; // RA2: 0x00B2AC81, set once the chat services are up, tested by Shutdown_Chat
+bool g_WOLInitialized; // RA2: 0x00B2AC81, set once the chat services are up, tested by Shutdown_Chat; level-2 1.001 (dat1): defined in its module (retail 0xb10128; was src/ra2/LinkGlobals.cpp; owner evidence N+A (wonline bss below, its ATL _pModule static above); M)
 void __fastcall Free_Slot_Nodes(void); // RA2: 0x005C8950; level-2 1.001: 0x1c27c0, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Free_Lobby_Entries, wonline2)
 
 static inline void Reset_Wait_Event_At(int index) { ResetEvent(g_WaitEventHandles[index]); }
@@ -2363,8 +2363,8 @@ void Shutdown_Chat(void) // RA2: 0x00742080
 	}
 }
 
-extern char g_WDTHost[]; // RA2: 0x00B269AC, the host of the WDT server (Request_WDT_Server_List sets it)
-extern int g_WDTPort; // RA2: 0x00B299BC
+char g_WDTHost[132]; // RA2: 0x00B269AC, the host of the WDT server (Request_WDT_Server_List sets it); level-2 1.001 (dat1): defined in its module (retail 0xb0e40c; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_WDTPort; // RA2: 0x00B299BC; level-2 1.001 (dat1): defined in its module (retail 0xb0ee9c; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 /// <summary>
 /// Requests the World Domination Tour state.
@@ -2442,9 +2442,9 @@ int Init_Wonline(void) // RA2: 0x00742390, not in TibSun: brings the chat servic
 
 #include "wolopt.h" // RA2: the options of Westwood Online
 
-extern char g_LadderAddress[]; // RA2: 0x00B29018, the address of the ladder server (empty when there is none)
-extern int g_LadderPort; // RA2: 0x00B2A8AC, the port of the ladder server
-extern bool g_PlaintextPassword; // RA2: 0x007FD374, TibSun's name; RequestConnection takes its low byte
+char g_LadderAddress[128]; // RA2: 0x00B29018, the address of the ladder server (empty when there is none); level-2 1.001 (dat1): defined in its module (retail 0xb0e738; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_LadderPort; // RA2: 0x00B2A8AC, the port of the ladder server; level-2 1.001 (dat1): defined in its module (retail 0xb0fd80; was src/ra2/LinkGlobals.cpp; owner evidence N)
+bool g_PlaintextPassword = true; // RA2: 0x007FD374, TibSun's name; RequestConnection takes its low byte; level-2 1.001 (dat1): defined in its module (retail 0x7e6ba4; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
 namespace OwnerDraw {
 class DialogControl { // RA2: the base of the controls dialogs report to (vtable 0x007A7B28); the same class as in ownrdraw.cpp, whose header does not exist yet
 public:
@@ -2631,7 +2631,7 @@ bool Connect_To_Server(Server * server) // RA2: 0x007424C0, not in TibSun (its L
 }
 
 // level-2 1.001: g_Servers is defined with the other globals at the top of the file (an extern after the definition makes VC6 emit its initializer a second time)
-extern HRESULT g_OnConnectionResult; // RA2: 0x00B2AC10, the result of the last connection (the chat event sink stores it)
+HRESULT g_OnConnectionResult; // RA2: 0x00B2AC10, the result of the last connection (the chat event sink stores it); level-2 1.001 (dat1): defined in its module (retail 0xb100d8; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 bool Connect_To_Selected_Server(void) // RA2: 0x00742D50, not in TibSun: connects to the server of the list the player picked, false when the index is not in the list
 {
@@ -2709,7 +2709,7 @@ bool Handle_Connection_Error(void) // RA2: 0x00742EB0, not in TibSun: shows the 
 int __fastcall Request_And_Wait_Server_List(unsigned int flags); // RA2: 0x00751C30, asks for the list of chat servers and waits for it (0 done, 1 failed, 2 quit), not yet defined
 LRESULT CALLBACK Wonline_Account_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x007540A0, the dialog proc of the login dialog (0x10F, 0x11D)
 LRESULT CALLBACK Wonline_Autologin_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x00755070, the dialog proc of the dialog (0x112) after a login
-extern bool g_RememberLogin; // RA2: 0x00B2AC74, the login is to be kept in the chat service's list of logins (set by the login dialog)
+bool g_RememberLogin; // RA2: 0x00B2AC74, the login is to be kept in the chat service's list of logins (set by the login dialog); level-2 1.001 (dat1): defined in its module (retail 0xb1011c; was src/ra2/LinkGlobals.cpp; owner evidence N+A (wonline bss below, its ATL _pModule static above); M)
 int Save_Nickname(char const * name, char const * password, bool mangle, int locale); // RA2: 0x00745320, defined below
 void Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0, defined in init.cpp
 
@@ -2879,8 +2879,8 @@ void Reset_Wait_Events(void) // RA2: 0x00752930, not in TibSun: resets every wai
 #include "mixfile.h" // RA2: and WDT.MIX is opened
 #include "_pk.h" // RA2: FastKey
 #include "wdtnet.h" // RA2: the state of the tour
-extern int g_LobbyNumber; // RA2: 0x00B2ABEC, the number of the lobby channel ("Lob_33_<number>") joined last
-extern wchar_t * g_TerritoryName; // RA2: 0x00B28CC8, the name of the WDT territory of this player ("A territory" when the map INI has none), a copy made by _wcsdup
+int g_LobbyNumber; // RA2: 0x00B2ABEC, the number of the lobby channel ("Lob_33_<number>") joined last; level-2 1.001 (dat1): defined in its module (retail 0xb100b4; was src/ra2/LinkGlobals.cpp; owner evidence N)
+wchar_t * g_TerritoryName; // RA2: 0x00B28CC8, the name of the WDT territory of this player ("A territory" when the map INI has none), a copy made by _wcsdup; level-2 1.001 (dat1): defined in its module (retail 0xb0e600; was src/ra2/LinkGlobals.cpp; owner evidence N)
 rc_ptr<WDTState> const & __fastcall Current_WDT_State(void); // RA2: 0x00769510, defined in worlddom.cpp
 
 bool Leave_Current_Channel(unsigned int event, bool block) // RA2: 0x00744610, not in TibSun: leaves the channel the chat is in, waits up to 15 seconds for the server to confirm; true when no channel is left
@@ -3357,7 +3357,7 @@ void Show_Wait_Window(unsigned int event, WideWstring const & text, bool block) 
 void __fastcall Dialog_On_WM_PAINT(HWND dialog); // RA2: 0x005FEE70, before a dialog paints, defined in ownrdraw.cpp
 void __fastcall Dialog_On_WM_DRAWITEM(long item); // RA2: 0x005FE380
 namespace OwnerDraw { void __fastcall Set_Dialog_Waiting(HWND control); } // RA2: 0x005E6390, defined in ownrdraw.cpp
-extern int g_WaitDialogDelay; // RA2: 0x007FD384, 7000 milliseconds: how long the wait dialog stays hidden
+int g_WaitDialogDelay = 3000; // RA2: 0x007FD384, 7000 milliseconds: how long the wait dialog stays hidden; level-2 1.001 (dat1): defined in its module (retail 0x7e6bb4; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
 
 LRESULT CALLBACK Wonline_Wait_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x0074D5E0, not in TibSun: the dialog proc of the wait dialog (0xC4): the abort button sets the first wait event, the other opens the network status page; the dialog shows itself after a delay
 {
@@ -3422,7 +3422,7 @@ void Close_Wait_Window(unsigned int event) // RA2: 0x0074D780, not in TibSun: ta
 	}
 }
 
-extern int PlayerPings[8]; // RA2: 0x00B2A734, as in mpcoop.cpp
+int PlayerPings[8]; // RA2: 0x00B2A734, as in mpcoop.cpp; level-2 1.001 (dat1): defined in its module (retail 0xb0fc0c; was src/ra2/LinkGlobals.cpp; owner evidence N)
 NodeNameType * __fastcall Find_Node(wchar_t const * name); // RA2: 0x005C8B20; level-2 1.001: 0x1c2970, defined and claimed in src/ra2/netshare.cpp (was the 1.006 twin Find_Lobby_Name, wonline2)
 #include "wsproto.h" // RA2: PacketTransport
 
@@ -3458,7 +3458,7 @@ void __fastcall User_List_To_Session_Players(User * user) // RA2: 0x0074D7D0, no
 	}
 }
 
-extern User g_OwnerUser; // RA2: 0x00B2A658, the copy of the channel owner's user record Find_Owner_User returns
+User g_OwnerUser; // RA2: 0x00B2A658, the copy of the channel owner's user record Find_Owner_User returns; level-2 1.001 (dat1): defined in its module (retail 0xb0fb30; was src/ra2/LinkGlobals.cpp; owner evidence N)
 // level-2 1.001: REMOVED extern g_PlayerCheckBoxIDs (1.006-only; its readers are removed) - endA
 // level-2 1.001: REMOVED extern g_PlayerChecked (1.006-only; its readers are removed) - endA
 bool User_Is_Channel_Owner(Wstring const & name); // RA2: 0x0074D9E0, defined below
@@ -3880,7 +3880,7 @@ extern FirewallHelperClass FirewallHelper; // RA2: 0x00A71B18, as in init.cpp
 
 
 
-extern bool g_ReceivingHostPreview; // RA2: 0x00B2AC46, set while Receive_Host_Map_Preview takes the map preview from the host
+bool g_ReceivingHostPreview; // RA2: 0x00B2AC46, set while Receive_Host_Map_Preview takes the map preview from the host; level-2 1.001 (dat1): defined in its module (retail 0xb100fc; was src/ra2/LinkGlobals.cpp; owner evidence N)
 namespace OwnerDraw { void __fastcall WideToCharString(char * dest, wchar_t const * src, int count); } // RA2: 0x006FA0F0, as in conquer.cpp
 
 bool Receive_Host_Map_Preview(void) // RA2: 0x00750D10 (1.001 0x0073F5A0), not in TibSun: a guest of a game channel takes the map preview from the host when the host's NET_PREVIEW_MODE packet is waiting in the global channel; true when the preview was received
@@ -4009,16 +4009,16 @@ void Add_Test_Player_Potato_Too(void) // RA2: 0x007515B0, not in TibSun: a test 
 // level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); it did not change the generated code
 
 // level-2 1.001: the event sink handlers (0x34A9C0..0x351E90), merged from the wol_c proposal (W/analysis/level2/agents/wol_c_wonline.claims.json)
-extern int WestwoodOnline_Tournament;
+int WestwoodOnline_Tournament; // level-2 1.001 (dat1): defined in its module (retail 0xb0fcc0; was src/ra2/LinkGlobals.cpp; owner evidence N)
 void __fastcall Send_Statistics_Packet(bool alt_server);
 void __fastcall Set_Current_State(rc_ptr<WDTState> const & state);
 void __fastcall Set_Current_State2(rc_ptr<WDTState> const & state);
-extern HRESULT g_AgeCheckResult;
+HRESULT g_AgeCheckResult; // level-2 1.001 (dat1): defined in its module (retail 0xb100d4; was src/ra2/LinkGlobals.cpp; owner evidence N)
 extern int g_UserConsent;
 extern bool g_PingSessionActive;
-extern int g_PingsSent;
-extern int g_PingsReceived;
-extern int g_ServerPingsReceived;
+int g_PingsSent; // level-2 1.001 (dat1): defined in its module (retail 0xb0fb08; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_PingsReceived; // level-2 1.001 (dat1): defined in its module (retail 0xb0ffc0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_ServerPingsReceived; // level-2 1.001 (dat1): defined in its module (retail 0xb0dfd8; was src/ra2/LinkGlobals.cpp; owner evidence A (wolstart < wonline: below wonline g_WDT_GDIWinEmphasisSounds); M)
 void Server_Pings_Done(void);
 
 CNetUtilEventSink::CNetUtilEventSink(void)
@@ -4564,7 +4564,7 @@ STDMETHODIMP CChatEventSink::OnPagedUnicode(HRESULT res, User *user, const unsig
 	return(S_OK);
 }
 
-extern HRESULT g_LastIgnoredNetStatus; // level-2 1.001: 0xB100C8, provisional name
+HRESULT g_LastIgnoredNetStatus; // level-2 1.001: 0xB100C8, provisional name; level-2 1.001 (dat1): defined in its module (retail 0xb100c8; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 STDMETHODIMP CChatEventSink::OnNetStatus(HRESULT res)
 {
@@ -4604,7 +4604,7 @@ STDMETHODIMP CChatEventSink::OnNetStatus(HRESULT res)
 	return(S_OK);
 }
 
-extern HRESULT g_OnNewNickResult; // level-2 1.001: 0xB100D0, provisional name
+HRESULT g_OnNewNickResult; // level-2 1.001: 0xB100D0, provisional name; level-2 1.001 (dat1): defined in its module (retail 0xb100d0; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 static inline rc_ptr<PlayerProfile> Profile_For_Nick(char const * nick)
 {
@@ -4690,8 +4690,8 @@ STDMETHODIMP CNetUtilEventSink::OnNewNick(HRESULT res, LPCSTR message, LPCSTR ni
 	return(S_OK);
 }
 
-extern int g_GameIconsLoaded; // level-2 1.001: 0xB1015C, provisional name
-extern int g_ListIconHeight; // level-2 1.001: 0x7E6B6C, provisional name
+int g_GameIconsLoaded; // level-2 1.001: 0xB1015C, provisional name; level-2 1.001 (dat1): defined in its module (retail 0xb1015c; was src/ra2/LinkGlobals.cpp; owner evidence N+A (wonline bss below, its ATL _pModule static above); M)
+int g_ListIconHeight = 14; // level-2 1.001: 0x7E6B6C, provisional name; level-2 1.001 (dat1): defined in its module (retail 0x7e6b6c; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
 
 STDMETHODIMP CChatEventSink::OnConnection(HRESULT res, LPCSTR motd)
 {
@@ -5259,7 +5259,7 @@ bool __fastcall Can_Join_Channel(Channel const * channel, bool check) // RA2: 0x
 	return(false);
 }
 
-extern long g_BuddyFindTime; // RA2: 1.001 0x00B0FCCC, when it was asked for
+long g_BuddyFindTime; // RA2: 1.001 0x00B0FCCC, when it was asked for; level-2 1.001 (dat1): defined in its module (retail 0xb0fccc; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 void Request_Next_Buddy_Find(void) // RA2: 1.001 0x007447E0, asks the chat service for the channel of the next buddy of the request list (one every 5 seconds)
 {
@@ -5354,7 +5354,7 @@ void Remove_Buddy(Wstring const & name) // RA2: 1.001 0x00744FE0, removes the bu
 	}
 }
 
-extern long g_BuddyRefreshTime; // RA2: 1.001 0x00B0FBC8, when the buddy channels were asked for last
+long g_BuddyRefreshTime; // RA2: 1.001 0x00B0FBC8, when the buddy channels were asked for last; level-2 1.001 (dat1): defined in its module (retail 0xb0fbc8; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 void Refresh_Buddy_Channels(void) // RA2: 1.001 0x007452B0, requests the game channel list, then asks again for the channel of every buddy
 {
@@ -5942,7 +5942,7 @@ BOOL CALLBACK WOL_Match_Found_Dialog_Proc(HWND window, UINT message, WPARAM wpar
 	return(FALSE);
 }
 
-extern char g_MatchStartOptions[]; // RA2: 1.001 0x00B0DFFC, the options of the "Start " message of the matching server (provisional name)
+char g_MatchStartOptions[256]; // RA2: 1.001 0x00B0DFFC, the options of the "Start " message of the matching server (provisional name); level-2 1.001 (dat1): defined in its module (retail 0xb0dffc; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 static inline bool Match_Failed(char const * message)
 {
@@ -6022,7 +6022,7 @@ void __fastcall Process_Match_Message(char const * message, bool is_private) // 
 LRESULT __fastcall Get_Control_Wide_Text(HWND window, WideWstring & text); // RA2: 1.001 0x005F8AF0, the wide text of an owner drawn control, defined in ownrdraw.cpp
 WideWstring __fastcall Limit_Name_Text(HWND control); // RA2: 1.001 0x005C5850, defined in netshare.cpp
 extern wchar_t NullWString[]; // RA2: 1.001 0x0082208C, an empty wide string
-extern int WDTUnknownB100A4; // RA2: 1.001 0x00B100A4, the most players of a new game channel (the new game dialog sets 4), as named in WorldDom.cpp
+int WDTUnknownB100A4; // RA2: 1.001 0x00B100A4, the most players of a new game channel (the new game dialog sets 4), as named in WorldDom.cpp; level-2 1.001 (dat1): defined in its module (retail 0xb100a4; was src/ra2/LinkGlobals.cpp; owner evidence N)
 class CreateGameDialogControl : public WonlineStringDialogControl { // RA2: RTTI CreateGameDialogControl, vtable 0x0079A7C4, the control of the new game dialog (0xD2); the inherited Text (+0x0C) is the password of the game
 public:
 	CreateGameDialogControl(bool low_resolution) : Tournament(false), ClanGame(false), LowResolution(low_resolution) {} // RA2: expanded where it is used; the base constructor is called out of line there
@@ -6034,28 +6034,28 @@ LRESULT __fastcall Get_Control_Text(HWND window, Wstring & text); // RA2: 1.001 
 extern char NullString[]; // RA2: 1.001 0x008248A4, an empty narrow string
 extern Wstring g_BirthName; // RA2: 1.001 0x00B0F1BC, the text of control 0x626 of the birth date dialog
 extern Wstring g_BirthMonthText; // RA2: 1.001 0x00B0E408, the text of the month combo box (0x62E)
-extern int g_BirthMonth; // RA2: 1.001 0x00B0E304, its number (0 when the dialog has no month box)
+int g_BirthMonth; // RA2: 1.001 0x00B0E304, its number (0 when the dialog has no month box); level-2 1.001 (dat1): defined in its module (retail 0xb0e304; was src/ra2/LinkGlobals.cpp; owner evidence N)
 extern Wstring g_BirthDayText; // RA2: 1.001 0x00B0E7BC, the text of the day box (0x62F)
-extern int g_BirthDay; // RA2: 1.001 0x00B0E3A0
+int g_BirthDay; // RA2: 1.001 0x00B0E3A0; level-2 1.001 (dat1): defined in its module (retail 0xb0e3a0; was src/ra2/LinkGlobals.cpp; owner evidence N)
 extern Wstring g_BirthYearText; // RA2: 1.001 0x00B0ECA4, the text of the year box (0x630)
-extern int g_BirthYear; // RA2: 1.001 0x00B0FBAC
-extern int g_BirthCheck; // RA2: 1.001 0x00B0E7B8, the check box 0x631
+int g_BirthYear; // RA2: 1.001 0x00B0FBAC; level-2 1.001 (dat1): defined in its module (retail 0xb0fbac; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_BirthCheck; // RA2: 1.001 0x00B0E7B8, the check box 0x631; level-2 1.001 (dat1): defined in its module (retail 0xb0e7b8; was src/ra2/LinkGlobals.cpp; owner evidence N)
 int __fastcall Dialog_ID_Of_Window(HWND window); // RA2: 1.001 0x005E2DE0, the resource id of the dialog of this window, defined in ownrdraw.cpp
 bool __fastcall Focus_Next_Tab_Item(HWND window, bool previous); // RA2: 1.001 0x005D75D0, defined in ownrdraw.cpp (level-2 1.001: the flag is a bool; ownrdraw.cpp declares it unsigned int and masks it, see the claims)
 extern Wstring g_NewNickName; // RA2: 1.001 0x00B0FB18, the nickname typed in the new nickname dialogs (0x628)
 extern Wstring g_NewNickPassword; // RA2: 1.001 0x00B0FBF0, the password typed there (0x72C)
 extern Wstring g_NewNickPasswordVerify; // RA2: 1.001 0x00B0FBF8, the password typed again (0x627)
 extern Wstring g_NewNickEmail; // RA2: 1.001 0x00B0E94C, the e-mail address of the account dialog 0xF3 (0x5E5)
-extern int g_NewNickCheck; // RA2: 1.001 0x00B0EFB0, the check box (0x66B) of the account dialog 0xF4
-extern int g_NewNickTabCount; // RA2: 1.001 0x00B1012C, counts the tab presses in the new nickname dialogs
+int g_NewNickCheck; // RA2: 1.001 0x00B0EFB0, the check box (0x66B) of the account dialog 0xF4; level-2 1.001 (dat1): defined in its module (retail 0xb0efb0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_NewNickTabCount; // RA2: 1.001 0x00B1012C, counts the tab presses in the new nickname dialogs; level-2 1.001 (dat1): defined in its module (retail 0xb1012c; was src/ra2/LinkGlobals.cpp; owner evidence N+A (wonline bss below, its ATL _pModule static above); M)
 #include "sounddlg.h" // RA2: the sound controls dialog of the options
 namespace OwnerDraw { void __fastcall Slide_Dialog(HWND dialog, bool reverse); } // RA2: 1.001 0x005DD5E0, defined in ownrdraw.cpp
-extern void * g_OptionsData; // RA2: 1.001 0x00B10134, freed when the options dialog closes (no allocation of it remains in 1.001)
-extern int g_NewAllowPage; // RA2: 1.001 0x00B0E7E4, the check boxes of the options dialog; the lobby copies them into g_AllowPage ... when it returns IDOK
-extern int g_NewAllowFind; // RA2: 1.001 0x00B0E9D8
+void * g_OptionsData; // RA2: 1.001 0x00B10134, freed when the options dialog closes (no allocation of it remains in 1.001); level-2 1.001 (dat1): defined in its module (retail 0xb10134; was src/ra2/LinkGlobals.cpp; owner evidence N+A (wonline bss below, its ATL _pModule static above); M)
+int g_NewAllowPage; // RA2: 1.001 0x00B0E7E4, the check boxes of the options dialog; the lobby copies them into g_AllowPage ... when it returns IDOK; level-2 1.001 (dat1): defined in its module (retail 0xb0e7e4; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_NewAllowFind; // RA2: 1.001 0x00B0E9D8; level-2 1.001 (dat1): defined in its module (retail 0xb0e9d8; was src/ra2/LinkGlobals.cpp; owner evidence N)
 int g_NewLangFilter; // RA2: 1.001 0x00B0ECF0; level-2 1.001: mp1: defined in the module that uses it (was src/ra2/LinkGlobals.cpp); retail places it right after Init_WDT_Sounds' _sound_names, whose atexit destructor _$E352 starts at that end address
-extern int g_NewLobbyMusic; // RA2: 1.001 0x00B0ECAC
-extern int g_NewShowAllChannels; // RA2: 1.001 0x00B0FB1C
+int g_NewLobbyMusic; // RA2: 1.001 0x00B0ECAC; level-2 1.001 (dat1): defined in its module (retail 0xb0ecac; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_NewShowAllChannels; // RA2: 1.001 0x00B0FB1C; level-2 1.001 (dat1): defined in its module (retail 0xb0fb1c; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 BOOL CALLBACK WOL_Find_Page_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 1.001 0x0073B6E0, the find and page dialog (0xCF): finds a player (0x5C3), pages him (0x5C2) or the own squad (0x607); the page button is enabled while a name and a message are typed
 {
@@ -6928,7 +6928,7 @@ BOOL CALLBACK Wonline_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 }
 
 // level-2 1.001 (wol_i, 2026-11-22): the login dialog of 1.001, adapted from gibbo101/ra2-decomp src/wonline.cpp (YR 1.001, GPL-3.0-or-later; FUN_00799EA0), checked against RA2 1.001 bytes
-extern bool g_LoginControlsUpdating; // RA2: 1.001 0x00B1013C, set while the login dialog writes its own controls (their change notifications are ignored then)
+bool g_LoginControlsUpdating; // RA2: 1.001 0x00B1013C, set while the login dialog writes its own controls (their change notifications are ignored then); level-2 1.001 (dat1): defined in its module (retail 0xb1013c; was src/ra2/LinkGlobals.cpp; owner evidence N+A (wonline bss below, its ATL _pModule static above); M)
 LRESULT __fastcall Get_Combo_Item_Text(HWND window, WPARAM index, Wstring &text); // RA2: 1.001 0x005F8C10, defined in ownrdraw.cpp
 // RA2: 1.001 0x005D75D0 Focus_Next_Tab_Item (declared above), message 0x4DB (as in mainopt.cpp and netdlg2.cpp)
 
@@ -7798,7 +7798,7 @@ failed:
 }
 
 // level-2 1.001: the sounds of the World Domination Tour (TibSun's lists, Nod and GDI, kept in RA2)
-extern char g_WDTSoundsInited; // level-2 1.001: 0x00B100F0
+char g_WDTSoundsInited; // level-2 1.001: 0x00B100F0; level-2 1.001 (dat1): defined in its module (retail 0xb100f0; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 void Init_WDT_Sounds(void) // level-2 1.001: 0x00740940 (YR 0x00797C20), fills the lists of the tour's voice files once
 {
@@ -8498,8 +8498,8 @@ started:
 
 // ---- wol_m (2026-11-22): the buddy dialog (0x116) ----
 
-extern int g_BuddyColumn_7E6B78; // level-2 1.001: 0x007E6B78 (0xE3), provisional name; with g_SliderMin_7E6B70 (4), g_SliderMax_7E6B74 (0xD2), g_BuddyColumn_7E6B7C, g_SliderMin_7E6B80 (0x101) and g_SliderMax_7E6B84 (0x1A0) the six column positions of the buddy list (0x689)
-extern int g_BuddyColumn_7E6B7C; // level-2 1.001: 0x007E6B7C (0xF0), provisional name
+int g_BuddyColumn_7E6B78 = 227; // level-2 1.001: 0x007E6B78 (0xE3), provisional name; with g_SliderMin_7E6B70 (4), g_SliderMax_7E6B74 (0xD2), g_BuddyColumn_7E6B7C, g_SliderMin_7E6B80 (0x101) and g_SliderMax_7E6B84 (0x1A0) the six column positions of the buddy list (0x689); level-2 1.001 (dat1): defined in its module (retail 0x7e6b78; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
+int g_BuddyColumn_7E6B7C = 240; // level-2 1.001: 0x007E6B7C (0xF0), provisional name; level-2 1.001 (dat1): defined in its module (retail 0x7e6b7c; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
 
 void __fastcall Fill_Buddy_List(HWND dialog) // RA2: 0x00755180 (1.001 0x007434A0), fills the buddy list of the dialog (0x116): a row per buddy with its status, the game it is in and that game's icons and ping // level-2 1.001: adapted from gibbo101/ra2-decomp src/wonline.cpp FUN_0079AF10 (YR 1.001, GPL-3.0-or-later)
 {
@@ -9131,12 +9131,12 @@ void __fastcall Setup_Match_Map(char const * options) // RA2: 1.001 0x00749DD0, 
 }
 
 // level-2 1.001 (wol_n, 2026-11-22): adapted from gibbo101/ra2-decomp src/wonline.cpp (YR 1.001, GPL-3.0-or-later; CNetUtilEventSink::OnLadderList 0x007A3100), checked against RA2 1.001 bytes
-extern int g_Col_Rung; // RA2: 1.001 0x00B0FCD8, the columns of the ladder list (0x57F) of the ladder dialog (0xC1) (provisional names, as in the YR decompilation)
-extern int g_Col_Name; // RA2: 1.001 0x00B0E5C0
-extern int g_Col_Points; // RA2: 1.001 0x00B0ECA0
-extern int g_Col_Wins; // RA2: 1.001 0x00B0FFC4
-extern int g_Col_Losses; // RA2: 1.001 0x00B0E39C
-extern int g_Col_Disconnects; // RA2: 1.001 0x00B0EE7C
+int g_Col_Rung; // RA2: 1.001 0x00B0FCD8, the columns of the ladder list (0x57F) of the ladder dialog (0xC1) (provisional names, as in the YR decompilation); level-2 1.001 (dat1): defined in its module (retail 0xb0fcd8; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_Name; // RA2: 1.001 0x00B0E5C0; level-2 1.001 (dat1): defined in its module (retail 0xb0e5c0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_Points; // RA2: 1.001 0x00B0ECA0; level-2 1.001 (dat1): defined in its module (retail 0xb0eca0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_Wins; // RA2: 1.001 0x00B0FFC4; level-2 1.001 (dat1): defined in its module (retail 0xb0ffc4; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_Losses; // RA2: 1.001 0x00B0E39C; level-2 1.001 (dat1): defined in its module (retail 0xb0e39c; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_Col_Disconnects; // RA2: 1.001 0x00B0EE7C; level-2 1.001 (dat1): defined in its module (retail 0xb0ee7c; was src/ra2/LinkGlobals.cpp; owner evidence N)
 void Update_Buddy_Profile_Labels(HWND dialog); // RA2: 1.001 0x00744480, defined above
 
 static inline char Remove_Ladder(Dictionary<Wstring, Ladder> & dict, Wstring & key, Ladder & value) // RA2: a wrapper layer (as in the YR decompilation); the executable calls Dictionary::remove out of line here
@@ -10324,8 +10324,8 @@ STDMETHODIMP CChatEventSink::OnChannelList(HRESULT res, Channel *channels) // le
 
 
 // ---- level-2 1.001 (wol_r): the chat lobby dialog 0x0073A680 ----
-extern int g_LastJoinRow_7E6BA8; // level-2 1.001: 0x007E6BA8 (-1), provisional name: the game list entry the join button tested last; Can_Join_Channel prints its reason only for a different entry
-extern int g_LastGameRow_7E6BAC; // level-2 1.001: 0x007E6BAC (-1), provisional name: the game list entry selected last, used the same way
+int g_LastJoinRow_7E6BA8 = -1; // level-2 1.001: 0x007E6BA8 (-1), provisional name: the game list entry the join button tested last; Can_Join_Channel prints its reason only for a different entry; level-2 1.001 (dat1): defined in its module (retail 0x7e6ba8; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
+int g_LastGameRow_7E6BAC = -1; // level-2 1.001: 0x007E6BAC (-1), provisional name: the game list entry selected last, used the same way; level-2 1.001 (dat1): defined in its module (retail 0x7e6bac; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
 
 BOOL CALLBACK Wonline_Chat_Lobby_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // level-2 1.001: 0x0073A680, the chat lobby dialog (0x113): the chat line and its action button, the lobby list, the game list with its new game and join buttons, the options, the squad message, the buddy and ladder buttons and the refresh of the channel list (provisional name)
 {
@@ -10878,7 +10878,7 @@ STDMETHODIMP CChatEventSink::OnPrivateGameOptions(HRESULT res, User *user, LPCST
 // order of the executable (0x752A20..0x752BF0, after the chat and net utility handlers). Structure after gibbo101/ra2-decomp
 // src/wonline.cpp (YR 1.001, GPL-3.0-or-later, commit 94adbad041; CDownloadEventSink::OnEnd .. OnQueryResume), with the 1.001 line literals.
 
-extern time_t prev_stat; // level-2 1.001: 0x00B10160, the time of the last progress text (name from gibbo101 YR)
+time_t prev_stat; // level-2 1.001: 0x00B10160, the time of the last progress text (name from gibbo101 YR); level-2 1.001 (dat1): defined in its module (retail 0xb10160; was src/ra2/LinkGlobals.cpp; owner evidence N+A (wonline bss below, its ATL _pModule static above); M)
 
 STDMETHODIMP CDownloadEventSink::OnEnd(void) // level-2 1.001: 0x00752A20, tells the download dialog (0xD3) that the file is complete
 {
@@ -10934,10 +10934,10 @@ STDMETHODIMP CDownloadEventSink::OnQueryResume(void) // level-2 1.001: 0x00752BF
 	return(S_OK);
 }
 
-extern char g_GameServerHost[]; // level-2 1.001: 0x00B0FC2C, the host of the first game (GAM) server
-extern int g_GameServerPort; // level-2 1.001: 0x00B0E71C, its port (provisional name)
-extern char g_GameServerHost2[]; // level-2 1.001: 0x00B0FFC8, the host of the second game (GAM) server (provisional name)
-extern int g_GameServerPort2; // level-2 1.001: 0x00B0E704, its port (provisional name)
+char g_GameServerHost[128]; // level-2 1.001: 0x00B0FC2C, the host of the first game (GAM) server; level-2 1.001 (dat1): defined in its module (retail 0xb0fc2c; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_GameServerPort; // level-2 1.001: 0x00B0E71C, its port (provisional name); level-2 1.001 (dat1): defined in its module (retail 0xb0e71c; was src/ra2/LinkGlobals.cpp; owner evidence N)
+char g_GameServerHost2[128]; // level-2 1.001: 0x00B0FFC8, the host of the second game (GAM) server (provisional name); level-2 1.001 (dat1): defined in its module (retail 0xb0ffc8; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_GameServerPort2; // level-2 1.001: 0x00B0E704, its port (provisional name); level-2 1.001 (dat1): defined in its module (retail 0xb0e704; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 STDMETHODIMP CChatEventSink::OnServerList(HRESULT res, Server *servers) // level-2 1.001: 0x0074B780, the server list from the server server: the chat (IRC) servers go into g_Servers and one of those for this SKU is picked at random, the ladder (LAD), game (GAM, two) and WDT servers are remembered, then every chat server gets the persona and the password (body after gibbo101 YR FUN_007A41C0, without YR's mangler servers and firewall detection)
 {
@@ -12019,9 +12019,9 @@ find_complete:
 }
 
 #include "ownertalk.h" // level-2 1.001: the router shutdown wait of the game start
-extern char WestwoodOnline_UserName[]; // level-2 1.001: 0x00B0FCDC, the name of the first user of the channel (wonline.h)
-extern long GameStartTime; // level-2 1.001: 0x00B0FB10, time(0) when the game started (stats.cpp)
-extern int g_WDTGameSKU; // level-2 1.001: 0x00B0E0FC, 0x2300, the product of the tournament ladder (stats.cpp)
+char WestwoodOnline_UserName[16]; // level-2 1.001: 0x00B0FCDC, the name of the first user of the channel (wonline.h); level-2 1.001 (dat1): defined in its module (retail 0xb0fcdc; was src/ra2/LinkGlobals.cpp; owner evidence N)
+long GameStartTime; // level-2 1.001: 0x00B0FB10, time(0) when the game started (stats.cpp); level-2 1.001 (dat1): defined in its module (retail 0xb0fb10; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_WDTGameSKU; // level-2 1.001: 0x00B0E0FC, 0x2300, the product of the tournament ladder (stats.cpp); level-2 1.001 (dat1): defined in its module (retail 0xb0e0fc; was src/ra2/LinkGlobals.cpp; owner evidence N)
 
 STDMETHODIMP CChatEventSink::OnGameStart(HRESULT res, Channel *channel, User *users, int gameid) // level-2 1.001: 0x0074E810, the host started the game: when the started users are the users of the channel, the session is set up from the channel (players, timing from the pings, squads) and the game begins
 {
@@ -12244,3 +12244,9 @@ STDMETHODIMP CChatEventSink::OnGameStart(HRESULT res, Channel *channel, User *us
 	return(S_OK);
 }
 
+char Squad2Names[132]; // level-2 1.001 (dat1): defined in its module (retail 0xb0e8c8; was src/ra2/LinkGlobals.cpp; owner evidence N)
+char PlayerNickname[16]; // level-2 1.001 (dat1): defined in its module (retail 0xb0fbb0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int GameID; // level-2 1.001 (dat1): defined in its module (retail 0xb0fcd0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+char Squad1Names[132]; // level-2 1.001 (dat1): defined in its module (retail 0xb0fcf4; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int GameProduct; // level-2 1.001 (dat1): defined in its module (retail 0xb1004c; was src/ra2/LinkGlobals.cpp; owner evidence N)
+int g_SuspendChatPump; // level-2 1.001 (dat1): defined in its module (retail 0xb100ac; was src/ra2/LinkGlobals.cpp; owner evidence N)

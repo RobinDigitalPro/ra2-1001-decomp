@@ -164,12 +164,12 @@ void const * RadarClass::RadarAnim  = NULL;
 **	RA2: the briefing (diplomacy in multiplayer) and options buttons beside the radar, with the
 **	artwork they were loaded from. The shape names are pointers that the game fills in.
 */
-extern void * BriefingButtonShape; // RA2: 0x00AB6350
-extern void * OptionsButtonShape; // RA2: 0x00AB6318
-extern bool IsBriefingButtonShapeLoaded; // RA2: 0x00AB6369
-extern bool IsOptionsButtonShapeLoaded; // RA2: 0x00AB6368
-extern char const * BriefingButtonShapeName; // RA2: 0x007EE064
-extern char const * OptionsButtonShapeName; // RA2: 0x007EE068
+void * BriefingButtonShape; // RA2: 0x00AB6350; level-2 1.001 (dat1): defined in its module (retail 0xa9de98; was src/ra2/LinkGlobals.cpp; owner evidence N)
+void * OptionsButtonShape; // RA2: 0x00AB6318; level-2 1.001 (dat1): defined in its module (retail 0xa9de60; was src/ra2/LinkGlobals.cpp; owner evidence A (queue < radar, right below radar OptionsButtonRect); R)
+bool IsBriefingButtonShapeLoaded; // RA2: 0x00AB6369; level-2 1.001 (dat1): defined in its module (retail 0xa9deb1; was src/ra2/LinkGlobals.cpp; owner evidence N)
+bool IsOptionsButtonShapeLoaded; // RA2: 0x00AB6368; level-2 1.001 (dat1): defined in its module (retail 0xa9deb0; was src/ra2/LinkGlobals.cpp; owner evidence N)
+char const * BriefingButtonShapeName = "DIPLOBTN.SHP"; // RA2: 0x007EE064; level-2 1.001 (dat1): defined in its module (retail 0x7d7de8; was src/ra2/LinkGlobals.cpp; owner evidence A (.data particle < queue < radar < random); M)
+char const * OptionsButtonShapeName = "OPTBTN.SHP"; // RA2: 0x007EE068; level-2 1.001 (dat1): defined in its module (retail 0x7d7dec; was src/ra2/LinkGlobals.cpp; owner evidence A (.data particle < queue < radar < random); M)
 struct RadarStatics {
 	static ShapeButtonClass BriefingButton;
 	static ShapeButtonClass OptionsButton;

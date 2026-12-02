@@ -319,3 +319,4 @@ inline void __stdcall Release_Font(BitFont * font)
 		BitFont::Instance = 0;
 	}
 }
+BitText * BitText::Instance; // level-2 1.001 (dat1): defined in its module (retail 0x836d18, right below BitFont::Instance 0x836d30 of this split module; was src/ra2/LinkGlobals.cpp)

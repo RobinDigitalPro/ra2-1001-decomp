@@ -558,3 +558,4 @@ void __fastcall Game::BlitMovie(void)
 
 // level-2 1.001: REMOVED `template class DynamicVectorClass<char const *>;` - tmpl1: explicit instantiation emits non-virtual members 1.001 does not have; the global's vtable instantiates the claimed virtuals implicitly
 
+VQHandle * CurrentVQ; // level-2 1.001 (dat1): defined in its module (retail 0xa58cc4; was src/ra2/LinkGlobals.cpp; owner evidence N; M)

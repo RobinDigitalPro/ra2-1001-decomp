@@ -29,3 +29,5 @@ Update 2026-12-02: OwnerDraw::List_Proc 0x1ee640 is BYTE-EXACT and claimed. Near
 Update 2026-12-02: SurfaceCacheClass::CachePCX 0x281d00 is BYTE-EXACT and claimed (traced COUNT ANCHOR in srfcache.cpp, cport1). Near-equal left: Init_Control_Animation 0x1e04d0 (96 B, external job round 5), Send_Statistics_Packet 0x28e3f0 (2 B).
 
 Update 2026-12-02: OwnerDraw::Init_Control_Animation 0x1e04d0 is BYTE-EXACT and claimed. One near-equal function left: Send_Statistics_Packet 0x28e3f0 (2 B, external job 662f9b61 with the community sources).
+
+Update 2026-12-02 22:xxZ: Send_Statistics_Packet 0x28e3f0 is BYTE-EXACT. NO function of GAME.EXE is left that is not byte-equal (17,891 claims; level2_near_equal.json empty).

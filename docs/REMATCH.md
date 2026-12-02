@@ -1476,3 +1476,14 @@ Neutral offset names kept (purpose unclear): slots 1 / 2 / 39 `vt_entry_04 / vt_
 - building.cpp NorthLaunchVelocity: count-type sin / cos operand order inside the inlined TVelocity3D(yaw, pitch, magnitude)
   constructor; end-phase anchor candidate (the plain constructor gives identical bytes).
 - 2026-12-02 OwnerDraw::Init_Control_Animation 0x1e04d0 BYTE-EXACT (1,021 / 1,021; claim added, removed from level2_near_equal.json; 17,890 claims). Kind-1 STEERING (labelled in the source): the image fetch after the mode chain (control-flow join `initialize:`, mode-3 path without the fetch), an ICA-only helper ICA_Set_Image_Mode, a `key` local for the Loops lookup and an `interval` local for SetTimer, Drawer stored before Shape, and two explicit zero-interval clauses in Control_Animation_Rate that return the same value as the default (they move the parent / window first-pass priorities from 110/147 to 110/107). The rebase onto the inl1 headers removed Control_Proc's named `count` STEERING (hwndarray.length() read at the guard and the final index). Methods: batch_reports/ica_exact_round5_METHODS.md, ica_exact_rebase_METHODS.md.
+- 2026-12-02 (agent dat1, integrated):
+
+No STEERING, COUNT ANCHOR, kind-2 or kind-3 construct was added. All 225 moves are plain definitions in the owning module
+(extern line rewritten or one appended line), labelled `level-2 1.001 (dat1)`.
+
+For the record (not steering):
+- ra2 Conquer.CPP lines 515-517: `extern unsigned int ExceptionReturnStack / Address / Frame;` (was `void *`): decoration unified
+  with the m85 except.cpp definition (data twin removed). Byte-neutral (asm stores, %08X DebugString arguments).
+- Layout-held, end-phase layout pass: g_UserInfo (wonline), Ground / CrateData / CrateWater (const.cpp) stay in LinkGlobals.cpp
+  only because their move turns 4 exact imgcheck rows into proven-equivalent ones (ENTITIES.md, RESULT_SUMMARY.md).
+- 2026-12-02 Send_Statistics_Packet 0x28e3f0 BYTE-EXACT (5,051 B): two labelled kind-1 STEERING blocks assign the SHAD / FLAG protocol bytes as 1 / 0 in both branches instead of casting the one-bit flags (keeps 1.001's operand width). stats.cpp now reads wonline.cpp's entities by their proven names (WestwoodOnline_UserName 0xb0fcdc, g_GameServerHost2 0xb0ffc8, g_GameServerPort2 0xb0e704; were GameHostName / g_WDTServerHost / g_WDTServerPort, one entity with two names); the three LinkExtras definitions are REMOVED (no user left). EVERY FUNCTION IS NOW BYTE-EXACT: 17,891 claims, level2_near_equal.json empty.
