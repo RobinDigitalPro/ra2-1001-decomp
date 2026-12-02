@@ -2484,3 +2484,40 @@ again:
 #endif
 
 #pragma optimize("", on) // level-2 1.001: ORIGINAL COMPILE PROPERTY, as above
+
+// level-2 1.001: lnk3 2026-12-02: BlitTransLucent50<unsigned short>::BlitForward (claim 0x86e60, retail between this
+// class's convert.cpp members 0x86ec0 / 0x8c870): Westwood's inline-assembly specialization, moved here from
+// src/ra2/templates/BLIT_INSTANCES.cpp (high2 text) so convert.cpp's implicit instance emits it; the explicit
+// `template class BlitTransLucent50<unsigned short>;` line there only added a ctor / dtor 1.001 does not have.
+template <>
+inline void BlitTransLucent50<unsigned short>::BlitForward(void * dest, void const * src, int len, int z_min, void *z_buff, void *a_buff, int alpha_level, int warp_offset) const
+{
+	int count = len;
+	unsigned int mask = Mask;
+	unsigned short const * table = TranslateTable;
+	__asm {
+		mov esi, [src]
+		mov edi, [dest]
+		mov ecx, [mask]
+		mov edx, [table]
+again:
+		xor eax, eax
+		mov al, [esi]
+		test eax, eax
+		je skip
+		mov ax, [edx + eax * 2]
+		xor ebx, ebx
+		shr eax, 1
+		mov bx, [edi]
+		shr ebx, 1
+		and ebx, ecx
+		and eax, ecx
+		add eax, ebx
+		mov [edi], ax
+skip:
+		inc esi
+		add edi, 2
+		dec [count]
+		jg again
+	}
+}

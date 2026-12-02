@@ -4561,14 +4561,14 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // lev
 	return(!same); // RA2: as above
 }
 
-// Preserve the out-of-line instance after inlining both selection inserts.
-template<> unsigned int Dictionary<WideWstring,bool>::keyHash(WideWstring const &key)
-{
-    unsigned int value = hashFunc((WideWstring &)key);
-    value &= (1 << tableBits) - 1;
-    assert(value < getSize());
-    return value;
-}
+
+// level-2 1.001: REMOVED Dictionary<WideWstring,bool>::keyHash - lnk3 2026-12-02: explicit specialization emitted an unreferenced body with no retail address
+
+
+
+
+
+
 
 
 

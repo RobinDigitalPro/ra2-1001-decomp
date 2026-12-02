@@ -11757,15 +11757,15 @@ BOOL CALLBACK WOL_Buddy_List_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 	return(FALSE);
 }
 
-// level-2 1.001: retain the existing Wstring ArrayList removal body used by the buddy queue.
-template <>
-char ArrayList<Wstring>::remove(Wstring &node, int pos)
-{
-	char retval;
-	retval = get(node, pos);
-	if (retval == FALSE) return(FALSE);
-	return(remove(pos));
-}
+
+
+// level-2 1.001: REMOVED ArrayList<Wstring>::remove(Wstring &, int) - lnk3 2026-12-02: explicit specialization emitted an unreferenced body with no retail address (removeHead / removeTail are inlined)
+
+
+
+
+
+
 
 // level-2 1.001: 0x00754200, the Channel dictionary doubles its bucket count. Body from the refreshed dict.h.
 template <>

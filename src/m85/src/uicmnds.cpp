@@ -303,21 +303,21 @@ void __fastcall Group_Clear(int group); // level-2 1.001: twin of 0x2eadf0 (clai
 /// <summary>
 /// Whether the selection is exactly the control group: every member selected and nothing else.
 /// </summary>
-bool __fastcall Group_Is_Selection(int group) // RA2: 0x006F5E80
-{
-	for (int index = Technos.Count() - 1; index >= 0; index--) { // RA2: as above
-		TechnoClass * techno = Technos[index]; // RA2: walks the object list from the end; an object of the group that is not selected, or a selected one outside it, ends it
-		if (techno != NULL && !techno->IsInLimbo && Is_Player_Side(techno)) { // RA2: as above
-			if (techno->Group == group - 1 && !techno->IsSelected) { // RA2: as above
-				return false; // RA2: as above
-			}
-			if (techno->Group != group - 1 && techno->IsSelected) { // RA2: as above
-				return false; // RA2: as above
-			}
-		}
-	}
-	return true; // RA2: as above
-}
+// level-2 1.001: REMOVED Group_Is_Selection - lnk3 2026-12-02: unreached 1.006 twin of the claimed ra2 Group_Is_All_Selected (UICmnds.cpp 0x2ea7f0); no retail address (W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 int GroupSelectFrame = -100; // RA2: 0x007F8BCC; the frame the last control group was selected
 int GroupSelectGroup = -1; // RA2: 0x007F8BD0; the control group that was selected last
@@ -725,88 +725,88 @@ inline int __fastcall Find_Name(DynamicVectorClass<char const *> & names, char c
 	return -1; // RA2: as above
 }
 
-int __fastcall Is_Owned_Active(TechnoClass * techno, int argument); // RA2: 0x006F6FE0; defined below
+// level-2 1.001: lnk3 2026-12-02: declaration of the removed Is_Owned_Active dropped
 
-static inline TechnoList * Collect_Owned_Visible(void) // RA2: no function of its own; the objects on the screen that are active and the player's
-{
-	TechnoList * list = new TechnoList(0, NULL); // RA2: as above
-	int count = TacticalMap->Selectable_Count(); // RA2: as above
-	for (int index = 0; index < count; index++) { // RA2: as above
-		ObjectClass * object = TacticalMap->Selectable_Object(index); // RA2: as above
-		if (object->Is_Techno()) { // RA2: as above
-			TechnoClass * techno = (TechnoClass *)object; // RA2: as above
-			if (((TechnoTest)Is_Owned_Active)(techno, 0)) { // RA2: as above
-				list->Add(techno); // RA2: as above
-			}
-		}
-	}
-	return list; // RA2: as above
-}
+// level-2 1.001: REMOVED Collect_Owned_Visible - lnk3 2026-12-02: helper of the removed Select_All_Combatants only
 
-static inline bool Has_Unselected_Combatants(TechnoList * list) // RA2: no function of its own
-{
-	int count = list->Count(); // RA2: as above
-	for (int index = 0; index < count; index++) { // RA2: as above
-		TechnoClass * techno = (*list)[index]; // RA2: as above
-		if (techno->Fetch_RTTI() != RTTI_BUILDING && techno->Techno_Type_Class()->IsSelectableCombatant && !techno->IsSelected) { // RA2: as above
-			return true; // RA2: as above
-		}
-	}
-	return false; // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Has_Unselected_Combatants - lnk3 2026-12-02: helper of the removed Select_All_Combatants only
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Selects the player's combatants on the screen, or all over the map when none on the screen is left to select.
 /// </summary>
-void __fastcall Select_All_Combatants(bool clear) // RA2: 0x006F6D00
-{
-	// level-2 1.001: no MuteSWLaunches early return here
-	TacticalMap->Unselect_Foreign_Object(); // RA2: as above
-	if (TypeSelectMode != 1) { // RA2: as above
-		SelectAcrossMap = false; // RA2: as above
-	}
-	TechnoTest test = (TechnoTest)Is_Owned_Active; // RA2: as above
-	TechnoList * list; // RA2: as above
-	if (SelectAcrossMap) { // RA2: as above
-		list = Collect_Technos(test, 0); // RA2: as above
-	} else {
-		list = Collect_Owned_Visible(); // RA2: as above
-		if (!Has_Unselected_Combatants(list)) { // RA2: as above
-			SelectAcrossMap = true; // RA2: as above
-		}
-		if (SelectAcrossMap) { // RA2: as above
-			delete list; // RA2: as above
-			list = Collect_Technos(test, 0); // RA2: as above
-		}
-	}
-	if (clear) { // RA2: as above
-		TacticalMap->Unselect_All(); // RA2: as above
-	}
-	int count = list->Count(); // RA2: as above
-	for (int index = 0; index < count; index++) { // RA2: as above
-		TechnoClass * techno = (*list)[index]; // RA2: as above
-		if (techno->Fetch_RTTI() != RTTI_BUILDING && techno->Techno_Type_Class()->IsSelectableCombatant) { // RA2: as above
-			techno->Select(); // RA2: as above
-		}
-	}
-	wchar_t buffer[256]; // RA2: as above
-	Get_Selection_Scope_Text(buffer); // RA2: as above
-	Show_Command_Message(buffer, -1); // RA2: as above (level-2 1.001: the claimed ra2 body, port3)
-	delete list; // RA2: as above
-	TypeSelectMode = 1; // RA2: as above
-	AttackMoveMode = false; // RA2: as above
-}
+// level-2 1.001: REMOVED Select_All_Combatants - lnk3 2026-12-02: unreached 1.006 twin of the claimed ra2 Combatant_Select_Command (UICmnds.cpp); no retail address (W26); 0x2ed710 Is_Techno is now claimed where Combatant_Select_Command emits it
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Whether the object is active and belongs to the player's side.
 /// </summary>
-int __fastcall Is_Owned_Active(TechnoClass * techno, int argument) // RA2: 0x006F6FE0
-{
-	if (techno != NULL && techno->IsActive && Is_Player_Side(techno)) { // RA2: as above
-		return 1; // RA2: the executable returns 1 or 0 as an int, not as a bool
-	}
-	return 0; // RA2: as above
-}
+// level-2 1.001: REMOVED Is_Owned_Active - lnk3 2026-12-02: referenced only by the removed Select_All_Combatants; twin of the claimed ra2 Is_Own_Active (UICmnds.cpp)
+
+
+
+
+
+
 
 bool __fastcall Is_Type_Match(TechnoClass * techno, void const * name); // RA2: 0x006F7190; level-2 1.001: LINK names5 2026-12-01: defined once, as the claim 0x2ebfe0 in src/ra2/UICmnds.cpp (was Is_Player_Alive_Unit_Of, int / char const *)
 

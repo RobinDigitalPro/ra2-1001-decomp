@@ -53,7 +53,7 @@ public:
     virtual void Clear(void);
     virtual int ID(T const * ptr);
     virtual int ID(T const & object);
-    virtual T Fetch(int index) const { return Vector[index]; }
+    virtual T GetItem(int index) const { return Vector[index]; }   // level-2 1.001: lnk3 2026-12-02: the m85 vector.h slot name (was Fetch), so this module's VectorClass<MSSfxEntry *> slot and the mschoice.cpp instance are one COMDAT (claim 0x1ae500)
 
     T & operator[](unsigned index) { return Vector[index]; }
     T const & operator[](unsigned index) const { return Vector[index]; }

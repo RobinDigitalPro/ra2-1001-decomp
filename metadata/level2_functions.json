@@ -18105,7 +18105,7 @@
  },
  {
   "rva": "0x86e60",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
+  "tu": "src/m85/src/convert.cpp",
   "symbol": "?BlitForward@?$BlitTransLucent50@G@@UBEXPAXPBXHH00HH@Z",
   "name": "BlitTransLucent50<unsigned short>::BlitForward"
  },
@@ -32650,15 +32650,15 @@
  },
  {
   "rva": "0xde8b0",
-  "tu": "src/m85/src/grphmsct.cpp",
-  "symbol": "??E?$VectorCursor@IV?$DynamicVectorClass@I@@@@UAEAAV0@XZ",
-  "name": "??E?$VectorCursor@IV?$DynamicVectorClass@I@@@@UAEAAV0@XZ"
+  "tu": "src/m85/src/grphmenu.cpp",
+  "symbol": "??E?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEAAV0@XZ",
+  "name": "??E?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEAAV0@XZ"
  },
  {
   "rva": "0xde8c0",
-  "tu": "src/m85/src/grphmsct.cpp",
-  "symbol": "??F?$VectorCursor@IV?$DynamicVectorClass@I@@@@UAEAAV0@XZ",
-  "name": "??F?$VectorCursor@IV?$DynamicVectorClass@I@@@@UAEAAV0@XZ"
+  "tu": "src/m85/src/grphmenu.cpp",
+  "symbol": "??F?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEAAV0@XZ",
+  "name": "??F?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEAAV0@XZ"
  },
  {
   "rva": "0xde8d0",
@@ -32896,15 +32896,15 @@
  },
  {
   "rva": "0xdfd50",
-  "tu": "src/m85/src/wdtcampaign.cpp",
-  "symbol": "??E?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
-  "name": "??E?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@UAEAAV0@XZ"
+  "tu": "src/m85/src/grphmsct.cpp",
+  "symbol": "??E?$VectorCursor@IV?$DynamicVectorClass@I@@@@UAEAAV0@XZ",
+  "name": "??E?$VectorCursor@IV?$DynamicVectorClass@I@@@@UAEAAV0@XZ"
  },
  {
   "rva": "0xdfd60",
-  "tu": "src/m85/src/wdtcampaign.cpp",
-  "symbol": "??F?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
-  "name": "??F?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@UAEAAV0@XZ"
+  "tu": "src/m85/src/grphmsct.cpp",
+  "symbol": "??F?$VectorCursor@IV?$DynamicVectorClass@I@@@@UAEAAV0@XZ",
+  "name": "??F?$VectorCursor@IV?$DynamicVectorClass@I@@@@UAEAAV0@XZ"
  },
  {
   "rva": "0xdfd70",
@@ -55631,8 +55631,8 @@
  },
  {
   "rva": "0x1ae500",
-  "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVMSSfxEntry@@@@UBEPAVMSSfxEntry@@H@Z",
+  "tu": "src/m85/src/mschoice.cpp",
+  "symbol": "?GetItem@?$VectorClass@PAVMSSfxEntry@@@@UBEPAVMSSfxEntry@@H@Z",
   "name": "VectorClass<MSSfxEntry *> slot 6 (template instance)"
  },
  {
@@ -92838,9 +92838,9 @@
  },
  {
   "rva": "0x2ed710",
-  "tu": "src/m85/src/uicmnds.cpp",
-  "symbol": "?Is_Techno@AbstractClass@@QBE_NXZ",
-  "name": "?Is_Techno@AbstractClass@@QBE_NXZ"
+  "tu": "src/ra2/UICmnds.cpp",
+  "symbol": "?Is_Techno@@YI_NPBVObjectClass@@@Z",
+  "name": "?Is_Techno@@YI_NPBVObjectClass@@@Z"
  },
  {
   "rva": "0x2ed720",
@@ -98209,15 +98209,15 @@
  },
  {
   "rva": "0x31bab0",
-  "tu": "src/m85/src/wdtconflict.cpp",
-  "symbol": "??E?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
-  "name": "??E?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV0@XZ"
+  "tu": "src/m85/src/wdtcampaign.cpp",
+  "symbol": "??E?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
+  "name": "??E?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@UAEAAV0@XZ"
  },
  {
   "rva": "0x31bac0",
-  "tu": "src/m85/src/wdtconflict.cpp",
-  "symbol": "??F?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
-  "name": "??F?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV0@XZ"
+  "tu": "src/m85/src/wdtcampaign.cpp",
+  "symbol": "??F?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
+  "name": "??F?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@UAEAAV0@XZ"
  },
  {
   "rva": "0x31bad0",
@@ -98575,15 +98575,15 @@
  },
  {
   "rva": "0x31cef0",
-  "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "??E?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UAEAAV0@XZ",
-  "name": "??E?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UAEAAV0@XZ"
+  "tu": "src/m85/src/wdtconflict.cpp",
+  "symbol": "??E?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
+  "name": "??E?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV0@XZ"
  },
  {
   "rva": "0x31cf00",
-  "tu": "src/m85/src/wdtmap.cpp",
-  "symbol": "??F?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UAEAAV0@XZ",
-  "name": "??F?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UAEAAV0@XZ"
+  "tu": "src/m85/src/wdtconflict.cpp",
+  "symbol": "??F?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
+  "name": "??F?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV0@XZ"
  },
  {
   "rva": "0x31cf10",
@@ -99331,15 +99331,15 @@
  },
  {
   "rva": "0x320490",
-  "tu": "src/m85/src/wdtsel.cpp",
-  "symbol": "??E?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
-  "name": "??E?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEAAV0@XZ"
+  "tu": "src/m85/src/wdtmap.cpp",
+  "symbol": "??E?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UAEAAV0@XZ",
+  "name": "??E?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UAEAAV0@XZ"
  },
  {
   "rva": "0x3204a0",
-  "tu": "src/m85/src/wdtsel.cpp",
-  "symbol": "??F?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
-  "name": "??F?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEAAV0@XZ"
+  "tu": "src/m85/src/wdtmap.cpp",
+  "symbol": "??F?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UAEAAV0@XZ",
+  "name": "??F?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UAEAAV0@XZ"
  },
  {
   "rva": "0x3204b0",
@@ -106333,7 +106333,7 @@
  },
  {
   "rva": "0x3612c0",
-  "tu": "src/m85/src/xsurface.cpp",
+  "tu": "src/ra2/unnamed/TU_75F270.cpp",
   "symbol": "?BlitForward@?$BlitTrans@E@@UBEXPAXPBXHH00HH@Z",
   "name": "BlitTrans<unsigned char>::BlitForward"
  },

@@ -56,37 +56,37 @@ done:
 }
 #pragma optimize("", on) // level-2 1.001: ORIGINAL COMPILE PROPERTY, as above
 
-template<> inline void BlitTransLucent50<unsigned short>::BlitForward(void * dest, void const * src, int len, int, void *, void *, int, int) const // level-2 1.001: inline as in TibSun blitblit.h (OpenTS code/blitblit.h:2348); a pick-any COMDAT next to the m85 implicit instances (high2)
-{
-    int count = len;
-    unsigned int mask = Mask;
-    unsigned short const * table = TranslateTable;
-    __asm {
-        mov esi, [src]
-        mov edi, [dest]
-        mov ecx, [mask]
-        mov edx, [table]
-again:
-        xor eax, eax
-        mov al, [esi]
-        test eax, eax
-        je skip
-        mov ax, [edx + eax * 2]
-        xor ebx, ebx
-        shr eax, 1
-        mov bx, [edi]
-        shr ebx, 1
-        and ebx, ecx
-        and eax, ecx
-        add eax, ebx
-        mov [edi], ax
-skip:
-        inc esi
-        add edi, 2
-        dec [count]
-        jg again
-    }
-}
+// level-2 1.001: REMOVED BlitTransLucent50<unsigned short>::BlitForward specialization - lnk3 2026-12-02: moved to m85 blitblit.h, so m85 convert.cpp (the owner of this class's other members) emits the claim 0x86e60
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED `template class BlitPlainXlat<unsigned char>;` - tmpl1: every claimed member is an implicit instance of m85 convert.cpp (claims moved); this line only added the ctor / dtor (and for RLE*Alpha* the BLIT.H-signature Blit) that 1.001 does not have
 // level-2 1.001: REMOVED `template class BlitPlainXlat<unsigned short>;` - tmpl1: every claimed member is an implicit instance of m85 convert.cpp (claims moved); this line only added the ctor / dtor (and for RLE*Alpha* the BLIT.H-signature Blit) that 1.001 does not have
@@ -105,7 +105,7 @@ skip:
 // level-2 1.001: REMOVED `template class BlitTransLucent25ZRead<unsigned short>;` - tmpl1: every claimed member is an implicit instance of m85 convert.cpp (claims moved); this line only added the ctor / dtor (and for RLE*Alpha* the BLIT.H-signature Blit) that 1.001 does not have
 // level-2 1.001: REMOVED `template class BlitTransLucent25ZReadWarp<unsigned short>;` - tmpl1: every claimed member is an implicit instance of m85 convert.cpp (claims moved); this line only added the ctor / dtor (and for RLE*Alpha* the BLIT.H-signature Blit) that 1.001 does not have
 // level-2 1.001: REMOVED `template class BlitTransLucent25ZReadWrite<unsigned short>;` - tmpl1: every claimed member is an implicit instance of m85 convert.cpp (claims moved); this line only added the ctor / dtor (and for RLE*Alpha* the BLIT.H-signature Blit) that 1.001 does not have
-template class BlitTransLucent50<unsigned short>;
+// level-2 1.001: REMOVED `template class BlitTransLucent50<unsigned short>;` - lnk3 2026-12-02: BlitForward 0x86e60 is the implicit instance of m85 convert.cpp (specialization now in m85 blitblit.h, claim moved); this line only added the ctor / dtor 1.001 does not have
 // level-2 1.001: REMOVED `template class BlitTransLucent50Alpha<unsigned short>;` - tmpl1: every claimed member is an implicit instance of m85 convert.cpp (claims moved); this line only added the ctor / dtor (and for RLE*Alpha* the BLIT.H-signature Blit) that 1.001 does not have
 // level-2 1.001: REMOVED `template class BlitTransLucent50AlphaZRead<unsigned short>;` - tmpl1: every claimed member is an implicit instance of m85 convert.cpp (claims moved); this line only added the ctor / dtor (and for RLE*Alpha* the BLIT.H-signature Blit) that 1.001 does not have
 // level-2 1.001: REMOVED `template class BlitTransLucent50AlphaZReadWarp<unsigned short>;` - tmpl1: every claimed member is an implicit instance of m85 convert.cpp (claims moved); this line only added the ctor / dtor (and for RLE*Alpha* the BLIT.H-signature Blit) that 1.001 does not have

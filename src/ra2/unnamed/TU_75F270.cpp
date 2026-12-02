@@ -904,3 +904,32 @@ int Line_Clip_Code(RectangleStruct const & rect, double x, double y)
     }
     return code;
 }
+// level-2 1.001: lnk3 2026-12-02: BlitTrans<unsigned char>::BlitForward (claim 0x3612c0, retail right after this module's code).
+// The BLIT.H class specialization declares it; the body is Westwood's own TibSun inline-assembly text (m85 blitblit.h:2321,
+// OpenTS code/blitblit.h), defined here so the owner of the class's vtable emits it. Before, an explicit `template class
+// BlitTrans<unsigned char>;` in m85 xsurface.cpp supplied it together with a ctor / dtor that 1.001 does not have.
+#pragma optimize("", off) // level-2 1.001: ORIGINAL COMPILE PROPERTY: Westwood's TibSun asm blitters compile with optimisation off (OpenTS code/blitblit.h:2319; prag1: GAME.EXE 0x3612c0 has the unoptimised frame)
+void BlitTrans<unsigned char>::BlitForward(void * dest, void const * source, int len, int z_min, void *z_buff, void *a_buff, int alpha_level, int warp_offset) const
+{
+	__asm {
+		mov	esi,[source]
+		mov	edi,[dest]
+		mov	ecx,[len]
+		dec	edi
+		inc	ecx
+	}
+again:
+	__asm {
+		dec	ecx
+		jz		fini
+		mov	al,[esi]
+		inc	edi
+		inc	esi
+		test	al,al
+		jz		again
+		mov	[edi],al
+		jmp	again
+	}
+fini:;
+}
+#pragma optimize("", on) // level-2 1.001: ORIGINAL COMPILE PROPERTY, as above
