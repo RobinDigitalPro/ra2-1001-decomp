@@ -49,13 +49,13 @@ char OptionsString[512]; // level-2 1.001: no retail address; referenced only by
 int ObserverMode; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
 bool LobbyDialogFlag; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
 int g_WDTServerPort; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int g_DisplayLatin; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int g_DisplayAsian; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-bool g_PlayerChecked[8]; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int g_PlayerCheckBoxIDs[8]; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-bool g_PlayerReady[8]; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int g_ConnectionStatusRank[4]; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
-int g_ConnectionStatus[8]; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
+// level-2 1.001: REMOVED (endA) g_DisplayLatin: its only readers, the 1.006 wonline Is_User_Message_Shown / Is_Text_Shown, are removed
+// level-2 1.001: REMOVED (endA) g_DisplayAsian: its only readers, the 1.006 wonline Is_User_Message_Shown / Is_Text_Shown, are removed
+// level-2 1.001: REMOVED (endA) g_PlayerChecked: its only users, the 1.006 wonline readiness dialog / Connect_Player_Pairs, are removed
+// level-2 1.001: REMOVED (endA) g_PlayerCheckBoxIDs: its only users, the 1.006 wonline readiness dialog / Connect_Player_Pairs, are removed
+// level-2 1.001: REMOVED (endA) g_PlayerReady: its only user, the 1.006 wonline Player_Readiness_Dialog_Proc, is removed
+// level-2 1.001: REMOVED (endA) g_ConnectionStatusRank: its only user, the 1.006 wonline Set_Connection_Status, is removed
+// level-2 1.001: REMOVED (endA) g_ConnectionStatus: its only users, the 1.006 wonline Set_Connection_Status / Report_Connection_Errors, are removed
 int g_MaxPlayers; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
 int ProbeDelay; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
 int RouterType; // level-2 1.001: no retail address; referenced only by unclaimed (non-1.001) code
@@ -98,27 +98,27 @@ char g_WDTServerHost[128]; // no proven 1.001 owner (1.006 0xb2ab00); read only 
 
 
 
-// level-2 1.001 (link10): link-closure bodies of the 1.006-only NAT block (wonline Connect_Player_Pairs -> session
-// SessionPortAllocator::Allocate_Player_Ports). Nothing in the tree calls Connect_Player_Pairs (closure: no referencer), so none of
-// these runs. Removing the block is count-type on the wonline claims 0x34cb20 / 0x34e810 (link9), so it stays until the end-phase
-// count anchors. The IPXAddressClass bodies are the IPX forms of mischa85/RedAlert2 src/ipxaddr.cpp (1.006, GPL-3.0-or-later), without the 1.006-only AddressProtocol switch; GAME.EXE 1.001 has
-// no such methods (its IPXAddressClass is 0xA bytes: NetworkNumber[4], NodeAddress[6]).
-class IPXAddressClass {
-public:
-    typedef unsigned char NetNumType[4];
-    typedef unsigned char NetNodeType[6];
-    void Set_Address(NetNumType net, NetNodeType node, unsigned short port);
-    void Get_Node(NetNodeType node);
-    bool Is_Same_Node(IPXAddressClass & addr);
-    void Set_Port(unsigned short port);
-    unsigned char NetworkNumber[4];
-    unsigned char NodeAddress[6];
-};
-extern "C" void * __cdecl memcpy(void *, void const *, unsigned int);
-extern "C" int __cdecl memcmp(void const *, void const *, unsigned int);
-void IPXAddressClass::Set_Address(NetNumType net, NetNodeType node, unsigned short) { memcpy(NodeAddress, node, 6); memcpy(NetworkNumber, net, 4); } // 1.006 IPX form (AddressProtocol 1); the UDP form stores the port in NetworkNumber
-void IPXAddressClass::Get_Node(NetNodeType node) { memcpy(node, NodeAddress, 6); }
-bool IPXAddressClass::Is_Same_Node(IPXAddressClass & addr) { return memcmp(NodeAddress, addr.NodeAddress, 6) == 0; } // 1.006 IPX form (UDP compares 4 bytes)
-void IPXAddressClass::Set_Port(unsigned short) {} // 1.006: only UDP addresses (AddressProtocol 2) have a port; an IPX address ignores it
-bool __fastcall Start_Talking_To(int player, int pair_slot, int retries) { return false; } // 1.006 0x74e5e0 (port probes to one peer); not reconstructed: its only caller Connect_Player_Pairs has no caller
+// level-2 1.001: REMOVED (endA) the link-closure bodies of the 1.006-only NAT block (IPXAddressClass Set_Address / Get_Node / Is_Same_Node /
+// Set_Port in their mischa85 1.006 IPX forms, and Start_Talking_To): their only callers, wonline Connect_Player_Pairs and session
+// SessionPortAllocator::Allocate_Player_Ports, are removed from the tree (endA, end phase).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

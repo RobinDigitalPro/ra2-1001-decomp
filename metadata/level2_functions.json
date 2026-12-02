@@ -101948,403 +101948,403 @@
  {
   "rva": "0x32f480",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "dynamic initializer of RECT_NONE (TU-static copy at 0xB0E5B0)"
  },
  {
   "rva": "0x32f4a0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E125",
+  "symbol": "_$E122",
   "name": "dynamic initializer of g_OLEInitializer (OleInitialize/OleUninitialize) (registers its atexit destructor)"
  },
  {
   "rva": "0x32f4c0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E123",
+  "symbol": "_$E120",
   "name": "atexit destructor of g_OLEInitializer (OleInitialize/OleUninitialize)"
  },
  {
   "rva": "0x32f4d0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E130",
+  "symbol": "_$E127",
   "name": "dynamic initializer of ?g_Motd@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32f4f0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E128",
+  "symbol": "_$E125",
   "name": "static initializer/destructor _$E128 (g_Motd atexit)"
  },
  {
   "rva": "0x32f500",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E135",
+  "symbol": "_$E132",
   "name": "dynamic initializer of ?g_Servers@@3V?$ArrayList@UServer@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32f520",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E133",
+  "symbol": "_$E130",
   "name": "atexit destructor of ?g_Servers@@3V?$ArrayList@UServer@@@@A"
  },
  {
   "rva": "0x32f540",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E140",
+  "symbol": "_$E137",
   "name": "dynamic initializer of ?g_UserChannels@@3V?$ArrayList@UChannel@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32f560",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E138",
+  "symbol": "_$E135",
   "name": "atexit destructor of ?g_UserChannels@@3V?$ArrayList@UChannel@@@@A"
  },
  {
   "rva": "0x32f580",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E145",
+  "symbol": "_$E142",
   "name": "dynamic initializer of ?g_GameChannelList@@3V?$ArrayList@UChannel@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32f5a0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E143",
+  "symbol": "_$E140",
   "name": "static initializer/destructor _$E143"
  },
  {
   "rva": "0x32f5c0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E150",
+  "symbol": "_$E147",
   "name": "dynamic initializer of ?g_UserList@@3V?$ArrayList@UUser@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32f5e0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E148",
+  "symbol": "_$E145",
   "name": "static initializer/destructor _$E148"
  },
  {
   "rva": "0x32f600",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E155",
+  "symbol": "_$E152",
   "name": "dynamic initializer of ?g_ChanListQueue@@3V?$ArrayList@I@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32f620",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E153",
+  "symbol": "_$E150",
   "name": "static initializer/destructor _$E153"
  },
  {
   "rva": "0x32f640",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E160",
+  "symbol": "_$E157",
   "name": "dynamic initializer of ?g_BattleClansLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32f6e0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E158",
+  "symbol": "_$E155",
   "name": "atexit destructor of ?g_BattleClansLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A"
  },
  {
   "rva": "0x32f810",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E165",
+  "symbol": "_$E162",
   "name": "dynamic initializer of ?g_WDTLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32f8b0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E163",
+  "symbol": "_$E160",
   "name": "atexit destructor of ?g_WDTLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A"
  },
  {
   "rva": "0x32f9e0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E170",
+  "symbol": "_$E167",
   "name": "dynamic initializer of ?g_GeneralLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32fa80",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E168",
+  "symbol": "_$E165",
   "name": "atexit destructor of ?g_GeneralLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A"
  },
  {
   "rva": "0x32fbb0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E175",
+  "symbol": "_$E172",
   "name": "dynamic initializer of ?g_WDTTeams@@3V?$Dictionary@VWstring@@H@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32fc50",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E173",
+  "symbol": "_$E170",
   "name": "atexit destructor of ?g_WDTTeams@@3V?$Dictionary@VWstring@@H@@A"
  },
  {
   "rva": "0x32fd80",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E180",
+  "symbol": "_$E177",
   "name": "dynamic initializer of ?g_WDTTeamLookupQueue@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32fda0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E178",
+  "symbol": "_$E175",
   "name": "atexit destructor of ?g_WDTTeamLookupQueue@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x32fde0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E185",
+  "symbol": "_$E182",
   "name": "dynamic initializer of ?g_UserLocales@@3V?$Dictionary@VWstring@@H@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32fe80",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E183",
+  "symbol": "_$E180",
   "name": "atexit destructor of ?g_UserLocales@@3V?$Dictionary@VWstring@@H@@A"
  },
  {
   "rva": "0x32ffb0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E190",
+  "symbol": "_$E187",
   "name": "dynamic initializer of ?g_UserLocaleLookupQueue@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x32ffd0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E188",
+  "symbol": "_$E185",
   "name": "atexit destructor of ?g_UserLocaleLookupQueue@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x330010",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E195",
+  "symbol": "_$E192",
   "name": "dynamic initializer of ?g_WDT_NodWinEmphasisSounds@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330030",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E193",
+  "symbol": "_$E190",
   "name": "atexit destructor of ?g_WDT_NodWinEmphasisSounds@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x330070",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E200",
+  "symbol": "_$E197",
   "name": "dynamic initializer of ?g_WDT_GDIWinEmphasisSounds@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330090",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E198",
+  "symbol": "_$E195",
   "name": "atexit destructor of ?g_WDT_GDIWinEmphasisSounds@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x3300d0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E205",
+  "symbol": "_$E202",
   "name": "dynamic initializer of ?g_WDT_NodLoseEmphasisSounds@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x3300f0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E203",
+  "symbol": "_$E200",
   "name": "atexit destructor of ?g_WDT_NodLoseEmphasisSounds@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x330130",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E210",
+  "symbol": "_$E207",
   "name": "dynamic initializer of ?g_WDT_GDILoseEmphasisSounds@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330150",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E208",
+  "symbol": "_$E205",
   "name": "atexit destructor of ?g_WDT_GDILoseEmphasisSounds@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x330190",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E215",
+  "symbol": "_$E212",
   "name": "dynamic initializer of ?g_WDT_NodTerritoryWinSounds@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x3301b0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E213",
+  "symbol": "_$E210",
   "name": "atexit destructor of ?g_WDT_NodTerritoryWinSounds@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x3301f0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E220",
+  "symbol": "_$E217",
   "name": "dynamic initializer of ?g_WDT_GDITerritoryWinSounds@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330210",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E218",
+  "symbol": "_$E215",
   "name": "atexit destructor of ?g_WDT_GDITerritoryWinSounds@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x330250",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E225",
+  "symbol": "_$E222",
   "name": "dynamic initializer of ?g_WDT_NodTerritoryLoseSounds@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330270",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E223",
+  "symbol": "_$E220",
   "name": "atexit destructor of ?g_WDT_NodTerritoryLoseSounds@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x3302b0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E230",
+  "symbol": "_$E227",
   "name": "dynamic initializer of ?g_WDT_GDITerritoryLoseSounds@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x3302d0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E228",
+  "symbol": "_$E225",
   "name": "atexit destructor of ?g_WDT_GDITerritoryLoseSounds@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x330310",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E235",
+  "symbol": "_$E232",
   "name": "dynamic initializer of ?g_BuddyList@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330330",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E233",
+  "symbol": "_$E230",
   "name": "atexit destructor of ?g_BuddyList@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x330370",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E240",
+  "symbol": "_$E237",
   "name": "dynamic initializer of ?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330390",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E238",
+  "symbol": "_$E235",
   "name": "atexit destructor of ?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x3303d0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E245",
+  "symbol": "_$E242",
   "name": "dynamic initializer of ?g_BuddyLadderRequests@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x3303f0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E243",
+  "symbol": "_$E240",
   "name": "atexit destructor of ?g_BuddyLadderRequests@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x330430",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E250",
+  "symbol": "_$E247",
   "name": "dynamic initializer of ?g_BuddyFindName@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330450",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E248",
+  "symbol": "_$E245",
   "name": "atexit destructor of ?g_BuddyFindName@@3VWstring@@A"
  },
  {
   "rva": "0x330460",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E255",
+  "symbol": "_$E252",
   "name": "dynamic initializer of ?g_SelectedBuddy@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330480",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E253",
+  "symbol": "_$E250",
   "name": "atexit destructor of ?g_SelectedBuddy@@3VWstring@@A"
  },
  {
   "rva": "0x330490",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E260",
+  "symbol": "_$E257",
   "name": "dynamic initializer of ?g_BuddyStatus@@3V?$Dictionary@VWstring@@I@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330530",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E258",
+  "symbol": "_$E255",
   "name": "atexit destructor of ?g_BuddyStatus@@3V?$Dictionary@VWstring@@I@@A"
  },
  {
   "rva": "0x330660",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E265",
+  "symbol": "_$E262",
   "name": "dynamic initializer of ?g_BuddyChannels@@3V?$Dictionary@VWstring@@UChannel@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330700",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E263",
+  "symbol": "_$E260",
   "name": "atexit destructor of ?g_BuddyChannels@@3V?$Dictionary@VWstring@@UChannel@@@@A"
  },
  {
   "rva": "0x330840",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E268",
+  "symbol": "_$E265",
   "name": "dynamic initializer of ?g_SliderSpan_B0E950@@3HA (= g_SliderMax_7E6B74 - g_SliderMin_7E6B70 - 4)"
  },
  {
   "rva": "0x330860",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E271",
+  "symbol": "_$E268",
   "name": "dynamic initializer of ?g_SliderSpan_B0E5EC@@3HA (= g_SliderMax_7E6B84 - g_SliderMin_7E6B80 - 4)"
  },
  {
   "rva": "0x330880",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E276",
+  "symbol": "_$E273",
   "name": "dynamic initializer of ?g_PingRequests@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x3308a0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E274",
+  "symbol": "_$E271",
   "name": "atexit destructor of ?g_PingRequests@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x3308e0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E281",
+  "symbol": "_$E278",
   "name": "dynamic initializer of ?g_PingServers@@3V?$ArrayList@VWstring@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330900",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E279",
+  "symbol": "_$E276",
   "name": "atexit destructor of ?g_PingServers@@3V?$ArrayList@VWstring@@@@A"
  },
  {
   "rva": "0x330940",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E286",
+  "symbol": "_$E283",
   "name": "dynamic initializer of ?g_MatchOpponentName@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330960",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E284",
+  "symbol": "_$E281",
   "name": "atexit destructor of ?g_MatchOpponentName@@3VWstring@@A"
  },
  {
@@ -102356,121 +102356,121 @@
  {
   "rva": "0x330990",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E291",
+  "symbol": "_$E288",
   "name": "dynamic initializer of ?g_GameString_B0F1BC@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x3309b0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E289",
+  "symbol": "_$E286",
   "name": "atexit destructor of ?g_GameString_B0F1BC@@3VWstring@@A"
  },
  {
   "rva": "0x3309c0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E296",
+  "symbol": "_$E293",
   "name": "dynamic initializer of ?g_GameString_B0E408@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x3309e0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E294",
+  "symbol": "_$E291",
   "name": "atexit destructor of ?g_GameString_B0E408@@3VWstring@@A"
  },
  {
   "rva": "0x3309f0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E301",
+  "symbol": "_$E298",
   "name": "dynamic initializer of ?g_GameString_B0E7BC@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330a10",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E299",
+  "symbol": "_$E296",
   "name": "atexit destructor of ?g_GameString_B0E7BC@@3VWstring@@A"
  },
  {
   "rva": "0x330a20",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E306",
+  "symbol": "_$E303",
   "name": "dynamic initializer of ?g_GameString_B0ECA4@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330a40",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E304",
+  "symbol": "_$E301",
   "name": "atexit destructor of ?g_GameString_B0ECA4@@3VWstring@@A"
  },
  {
   "rva": "0x330a50",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E311",
+  "symbol": "_$E308",
   "name": "dynamic initializer of ?g_GameString_B0FB18@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330a70",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E309",
+  "symbol": "_$E306",
   "name": "atexit destructor of ?g_GameString_B0FB18@@3VWstring@@A"
  },
  {
   "rva": "0x330a80",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E316",
+  "symbol": "_$E313",
   "name": "dynamic initializer of ?g_GameString_B0FBF0@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330aa0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E314",
+  "symbol": "_$E311",
   "name": "atexit destructor of ?g_GameString_B0FBF0@@3VWstring@@A"
  },
  {
   "rva": "0x330ab0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E321",
+  "symbol": "_$E318",
   "name": "dynamic initializer of ?g_GameString_B0FBF8@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330ad0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E319",
+  "symbol": "_$E316",
   "name": "atexit destructor of ?g_GameString_B0FBF8@@3VWstring@@A"
  },
  {
   "rva": "0x330ae0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E326",
+  "symbol": "_$E323",
   "name": "dynamic initializer of ?g_GameString_B0E94C@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330b00",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E324",
+  "symbol": "_$E321",
   "name": "atexit destructor of ?g_GameString_B0E94C@@3VWstring@@A"
  },
  {
   "rva": "0x330b10",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E331",
+  "symbol": "_$E328",
   "name": "dynamic initializer of ?g_UnusedString_B0EC9C@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330b30",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E329",
+  "symbol": "_$E326",
   "name": "atexit destructor of ?g_UnusedString_B0EC9C@@3VWstring@@A"
  },
  {
   "rva": "0x330b40",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E336",
+  "symbol": "_$E333",
   "name": "dynamic initializer of ?g_PlayerProfile@@3V?$rc_ptr@VPlayerProfile@@@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330b60",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E334",
+  "symbol": "_$E331",
   "name": "atexit destructor of ?g_PlayerProfile@@3V?$rc_ptr@VPlayerProfile@@@@A"
  },
  {
@@ -102578,25 +102578,25 @@
  {
   "rva": "0x330ef0",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E341",
+  "symbol": "_$E338",
   "name": "dynamic initializer of ?g_NickName@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330f10",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E339",
+  "symbol": "_$E336",
   "name": "atexit destructor of ?g_NickName@@3VWstring@@A"
  },
  {
   "rva": "0x330f20",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E346",
+  "symbol": "_$E343",
   "name": "dynamic initializer of ?g_LoginPassword@@3VWstring@@A (registers its atexit destructor)"
  },
  {
   "rva": "0x330f40",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E344",
+  "symbol": "_$E341",
   "name": "atexit destructor of ?g_LoginPassword@@3VWstring@@A"
  },
  {
@@ -103112,7 +103112,7 @@
  {
   "rva": "0x340e40",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E360",
+  "symbol": "_$E352",
   "name": "atexit destructor of Init_WDT_Sounds' local static _sound_names[16] (number depends on TU history)"
  },
  {
@@ -103772,7 +103772,7 @@
  {
   "rva": "0x351e90",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "_$E362",
+  "symbol": "_$E354",
   "name": "atexit destructor of OnPublicGameOptions' local static timer (BasicTimerClass<SystemTimerClass>, empty ret; number depends on TU history)"
  },
  {

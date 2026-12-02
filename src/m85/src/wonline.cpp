@@ -10,8 +10,8 @@
  * EA's GPLv3 Section 7 additional terms and supplemental warranty
  * disclaimers apply; see LICENSE.md.
  ******************************************************************************/
-
-// RA2: the first part of wonline.cpp (0x0073C040-0x00741EA0): the lobby helpers, the chat text senders, the channel list requests, the idle callback, the reset of the globals, the lobby, game and user lists, the user list, the start of the chat services and the leave of a user; Shutdown_Chat, Get_WDT_State_Silent, Init_Wonline (0x00742080-0x007424C0) follow as functions placed by their addresses
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h); endA: 1.001 wonline has no LEVEL_LEPTON_H initialiser (was _$E2, merge5 / init1)
+enum CountAnchorLevelLeptonH { CountAnchorLevelLeptonH_1, CountAnchorLevelLeptonH_2, CountAnchorLevelLeptonH_3, CountAnchorLevelLeptonH_4, CountAnchorLevelLeptonH_5 }; // level-2 1.001: COUNT ANCHOR (end phase, endA) 6 C1 symbol numbers: before the includes: the count of the LEVEL_LEPTON_H initialiser that RA2_GEO_DROP removes in globals.h (trace endA fe w1g: -6 from globals.h on; without it Draw_Player_List 0x334590 and OnChannelJoin 0x34cb20 move) // RA2: the first part of wonline.cpp (0x0073C040-0x00741EA0): the lobby helpers, the chat text senders, the channel list requests, the idle callback, the reset of the globals, the lobby, game and user lists, the user list, the start of the chat services and the leave of a user; Shutdown_Chat, Get_WDT_State_Silent, Init_Wonline (0x00742080-0x007424C0) follow as functions placed by their addresses
 #include "always.h"
 
 #include "_keyboar.h"
@@ -271,34 +271,34 @@ void Spaces_To_Underscores(char * text) // RA2: 0x0073C040, turns every space of
 	}
 }
 
-bool Is_User_Message_Shown(User const * user) // RA2: 0x0073C070, a message from this user shows when the user is an operator, a lobby dialog is open or Latin text is allowed
-{
-	if (!user) return(false); // RA2: as above
-	if (user->flags & 1) return(true); // RA2: as above
-	if (WS_Find_Dialog(0xC2)) return(true); // RA2: as above
-	if (WS_Find_Dialog(0xC9)) return(true); // RA2: as above
-	return g_DisplayLatin != 0; // RA2: as above
-}
+// level-2 1.001: REMOVED Is_User_Message_Shown - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+enum CountAnchorE3a { CountAnchorE3a_1, CountAnchorE3a_2, CountAnchorE3a_3, CountAnchorE3a_4, CountAnchorE3a_5, CountAnchorE3a_6, CountAnchorE3a_7, CountAnchorE3a_8, CountAnchorE3a_9, CountAnchorE3a_10, CountAnchorE3a_11, CountAnchorE3a_12, CountAnchorE3a_13, CountAnchorE3a_14, CountAnchorE3a_15 }; // level-2 1.001: COUNT ANCHOR (end phase, endA) 16 C1 symbol numbers: the count of the removed 1.006 Is_User_Message_Shown / Is_Text_Shown (GUIDE W54; trace endA fe v_E3: -16 for every later symbol; without it Draw_Player_List 0x334590 and Pick_Lobby 0x3384e0 move)
 
-bool Is_Text_Shown(unsigned char const * flags, WideWstring const & text) // RA2: 0x0073C0B0, as Is_User_Message_Shown but with the first byte of a user record, and the Asian setting for text above 0xFF
-{
-	if (flags == NULL) { // RA2: as above
-		return(false);
-	}
-	if (*flags & 1) { // RA2: as above
-		return(true);
-	}
-	if (WS_Find_Dialog(0xC2) != NULL) { // RA2: as above
-		return(true);
-	}
-	if (WS_Find_Dialog(0xC9) != NULL) { // RA2: as above
-		return(true);
-	}
-	if (text.Is_Narrow()) { // RA2: as above
-		return(g_DisplayLatin != 0); // RA2: as above
-	}
-	return(g_DisplayAsian != 0); // RA2: as above
-}
+
+
+
+
+
+
+// level-2 1.001: REMOVED Is_Text_Shown - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool Wait_Callback_Thunk(void) // RA2: 0x0073C120, a jump to WOL_Wait_Callback (the message box callback)
 {
@@ -1423,19 +1423,19 @@ WideWstring User_Tooltip(User const & user) // RA2: 0x0073F250, the text of the 
 	return(text);
 }
 
-WideWstring Get_Mission_Description(Wstring const & filename) // RA2: 0x0073F550, the description of the scenario of a file name, a fixed text for the random map and none for an unknown file
-{
-	if (stricmp(filename.text(), "RandMap.Sed") == 0) { // RA2: as above
-		return(WideWstring(StringTable::LoadString("TXT_RANDOM_MAP_DESCRIPTION", NULL, "C:\\RA2\\wonline.cpp", 2705))); // RA2: as above
-	}
-	for (int index = 0; index < Session.Scenarios.Count(); index++) { // RA2: as above
-		MultiMission * mission = Session.Scenarios[index]; // RA2: as above
-		if (stricmp(filename.text(), mission->Get_Filename()) == 0) { // RA2: as above
-			return(WideWstring(mission->Description())); // RA2: as above
-		}
-	}
-	return(WideWstring(L"")); // RA2: as above
-}
+// level-2 1.001: REMOVED Get_Mission_Description - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+enum CountAnchorE3b { CountAnchorE3b_1, CountAnchorE3b_2, CountAnchorE3b_3, CountAnchorE3b_4, CountAnchorE3b_5, CountAnchorE3b_6, CountAnchorE3b_7, CountAnchorE3b_8, CountAnchorE3b_9, CountAnchorE3b_10, CountAnchorE3b_11, CountAnchorE3b_12, CountAnchorE3b_13, CountAnchorE3b_14, CountAnchorE3b_15 }; // level-2 1.001: COUNT ANCHOR (end phase, endA) 16 C1 symbol numbers: the count of the removed 1.006 Get_Mission_Description (GUIDE W54; trace endA fe v_E3: a further -16; without it Draw_Player_List 0x334590 and Pick_Lobby 0x3384e0 move)
+
+
+
+
+
+
+
+
+
+
+
 
 WideWstring Game_List_Tooltip(HWND list, int row) // RA2: 0x0073F5F0, the tooltip of a row of the game list: the host as User_Tooltip makes it, the ping and the description of the scenario
 {
@@ -3265,64 +3265,64 @@ int __fastcall Find_Slot(wchar_t const * name); // RA2: 0x005C8C30; level-2 1.00
 
 
 
-int __fastcall Slot_From_Control_Id(int id) // RA2: 0x0074A5D0, not in TibSun: the player slot (0 to 7) of the control ids 0x754 to 0x75B of the game lobby, -1 for any other; no caller (expanded where it is used)
-{
-	if (id == 0x754) { // RA2: as above
-		return(0); // RA2: as above
-	}
-	if (id == 0x755) { // RA2: as above
-		return(1); // RA2: as above
-	}
-	if (id == 0x756) { // RA2: as above
-		return(2); // RA2: as above
-	}
-	if (id == 0x757) { // RA2: as above
-		return(3); // RA2: as above
-	}
-	if (id == 0x758) { // RA2: as above
-		return(4); // RA2: as above
-	}
-	if (id == 0x759) { // RA2: as above
-		return(5); // RA2: as above
-	}
-	if (id == 0x75A) { // RA2: as above
-		return(6); // RA2: as above
-	}
-	return(id == 0x75B ? 7 : -1); // RA2: as above
-}
+// level-2 1.001: REMOVED Slot_From_Control_Id - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
 
-void __fastcall Enforce_Tournament_Options(HWND dialog) // RA2: 0x0074A640, not in TibSun: in a tournament channel the game options dialog fixes the settings: no computer players or alliances, bases and a short game on, and the controls of them disabled
-{
-	if (Is_Channel_Tournament(&g_CurrentChannel)) { // RA2: expanded here
-		EnableWindow(GetDlgItem(dialog, 0x552), FALSE); // RA2: as above
-		EnableWindow(GetDlgItem(dialog, 0x553), FALSE); // RA2: as above
-		EnableWindow(GetDlgItem(dialog, 0x597), FALSE); // RA2: as above
-		Session.Options.AIPlayers = 0; // RA2: as above
-		Session.Options.AlliesAllowed = false; // RA2: as above
-		HWND first = GetDlgItem(dialog, 0x54E); // RA2: as above
-		SendMessage(first, BM_SETCHECK, 1, 0); // RA2: as above
-		EnableWindow(first, FALSE); // RA2: as above
-		HWND second = GetDlgItem(dialog, 0x54B); // RA2: as above
-		SendMessage(second, BM_SETCHECK, 1, 0); // RA2: as above
-		EnableWindow(second, FALSE); // RA2: as above
-		Session.Options.ShortGame = true; // RA2: as above
-		Session.Options.Bases = true; // RA2: as above
-	}
-}
 
-void __fastcall Leave_Channel_With_Message(HWND dialog) // RA2: 0x0074C5F0, not in TibSun: the joiner has no slot in the game any more: tells the player (the channel is full, or the observer slot is) and leaves the channel; the dialog is closed when leaving fails
-{
-	if (dialog) { // RA2: as above
-		if (ObserverMode == 0) { // RA2: as above
-			ODMessageBox(StringTable::LoadString("TXT_CHANNEL_FULL", NULL, "C:\\RA2\\wonline.cpp", 15375), 0, Wait_Callback_Thunk, false); // RA2: as above
-		} else {
-			ODMessageBox(StringTable::LoadString("TXT_OBSERVER_FULL", NULL, "C:\\RA2\\wonline.cpp", 15377), 0, Wait_Callback_Thunk, false); // RA2: as above
-		}
-		if (g_pChat->RequestChannelLeave() < 0) { // RA2: virtual 0x24
-			WS_Destroy_Dialog(dialog, 2); // RA2: as above
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Enforce_Tournament_Options - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Leave_Channel_With_Message - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
 
 void __fastcall Show_Dialog(HWND dialog, int id); // RA2: 0x005FF7E0, defined in ownrdraw.cpp
 LRESULT CALLBACK Wonline_Wait_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x0074D5E0, the dialog proc of the wait dialog (0xC4)
@@ -3459,8 +3459,8 @@ void __fastcall User_List_To_Session_Players(User * user) // RA2: 0x0074D7D0, no
 }
 
 extern User g_OwnerUser; // RA2: 0x00B2A658, the copy of the channel owner's user record Find_Owner_User returns
-extern int g_PlayerCheckBoxIDs[8]; // RA2: 0x007FD334, the ids of the check boxes of the players in the readiness dialog (0x12C)
-extern bool g_PlayerChecked[8]; // RA2: 0x00B28DCC, which of them were ticked
+// level-2 1.001: REMOVED extern g_PlayerCheckBoxIDs (1.006-only; its readers are removed) - endA
+// level-2 1.001: REMOVED extern g_PlayerChecked (1.006-only; its readers are removed) - endA
 bool User_Is_Channel_Owner(Wstring const & name); // RA2: 0x0074D9E0, defined below
 User * Find_Owner_User(void); // RA2: 0x0074DA60, defined below
 
@@ -3492,393 +3492,393 @@ User * Find_Owner_User(void) // RA2: 0x0074DA60, not in TibSun: the user of the 
 	return(NULL); // RA2: as above
 }
 
-void __fastcall Mark_Player_Checked(int index) // RA2: 0x0074DAB0, not in TibSun: ticks the check box of a player in the readiness dialog (0x12C) and has the dialog redrawn
-{
-	if (index >= 0 && index < Session.Players.Count()) { // RA2: as above
-		HWND dialog = WS_Find_Dialog(0x12C); // RA2: as above
-		if (dialog) { // RA2: as above
-			HWND box = GetDlgItem(dialog, g_PlayerCheckBoxIDs[index]); // RA2: as above
-			g_PlayerChecked[index] = true; // RA2: as above
-			SendMessage(box, BM_SETCHECK, 1, 0); // RA2: 0xF1
-			PostMessage(dialog, WM_PAINT, 0, 0); // RA2: 0xF
-		}
-	}
-}
+// level-2 1.001: REMOVED Mark_Player_Checked - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
 
 LRESULT CALLBACK Player_Readiness_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x0074DB40, the dialog proc of the readiness dialog (0x12C)
 
-void Open_Readiness_Dialog(void) // RA2: 0x0074DB10, not in TibSun: opens the dialog (0x12C) that shows which players are ready; no caller (expanded where it is used)
-{
-	HWND dialog = WS_Create_Dialog(ProgramInstance, 300, MainWindow, (DLGPROC)Player_Readiness_Dialog_Proc, 0); // RA2: as above
-	if (dialog != NULL) { // RA2: as above
-		Show_Dialog(dialog, 300); // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED Open_Readiness_Dialog - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
 
-extern bool g_PlayerReady[8]; // RA2: 0x00B28DC4, the check boxes the program has ticked (read by the readiness dialog proc)
 
-LRESULT CALLBACK Player_Readiness_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x0074DB40, not in TibSun: the dialog proc of the readiness dialog (0x12C): a check box for each player of the game, set by Mark_Player_Checked; the player cannot change them
-{
-	switch (message) { // RA2: as above
-	case WM_PAINT: // RA2: as above
-		Dialog_On_WM_PAINT(window); // RA2: as above
-		ValidateRect(window, NULL); // RA2: as above
-		return(0); // RA2: as above
-	case WM_ERASEBKGND: // RA2: as above
-		return(1); // RA2: as above
-	case WM_DRAWITEM: // RA2: as above
-		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
-		return(1); // RA2: as above
-	case WM_COMMAND: // RA2: as above
-		wparam &= 0xFFFF; // RA2: as above
-		switch (wparam) { // RA2: as above
-		case 0x761: case 0x762: case 0x764: case 0x765: // RA2: as above
-		case 0x766: case 0x767: case 0x768: case 0x769: // RA2: the check boxes of the players
-			if (g_PlayerReady[wparam - 0x761]) { // RA2: ticked by the program: it stays ticked
-				if (SendDlgItemMessage(window, wparam, BM_GETCHECK, 0, 0) == 0) { // RA2: as above
-					SendDlgItemMessage(window, wparam, BM_SETCHECK, 1, 0); // RA2: as above
-				}
-			} else {
-				if (SendDlgItemMessage(window, wparam, BM_GETCHECK, 0, 0) == 1) { // RA2: as above
-					SendDlgItemMessage(window, wparam, BM_SETCHECK, 0, 0); // RA2: as above
-					return(0); // RA2: as above
-				}
-			}
-		}
-		break; // RA2: as above
-	case WM_CTLCOLORMSGBOX: case WM_CTLCOLOREDIT: case WM_CTLCOLORLISTBOX: case WM_CTLCOLORBTN: // RA2: as above
-	case WM_CTLCOLORDLG: case WM_CTLCOLORSCROLLBAR: case WM_CTLCOLORSTATIC: // RA2: as above
-		return((long)GetStockObject(BLACK_BRUSH)); // RA2: the controls are painted on black
-	case 0x497: // RA2: the dialog was made
-		for (int i = 0; i < 8; ++i) { // RA2: as above
-			HWND control = GetDlgItem(window, g_PlayerCheckBoxIDs[i]); // RA2: as above
-			memset(g_PlayerChecked, 0, 8); // RA2: as above
-			if (i > Session.Players.Count() - 1) { // RA2: no player: the check box goes
-				DestroyWindow(control); // RA2: as above
-			}
-		}
-		for (int player = 0; player < Session.Players.Count(); ++player) { // RA2: as above
-			HWND control = GetDlgItem(window, g_PlayerCheckBoxIDs[player]); // RA2: as above
-			SendMessage(control, 0x4B2, 0, (LPARAM)Session.Players[player]->Name); // RA2: the name of the player
-			SendMessage(control, BM_SETCHECK, 0, 0); // RA2: as above
-		}
-		SendMessage(window, 0x4A9, 0, 1); // RA2: as above
-		OwnerDraw::Set_Dialog_Waiting(window); // RA2: as above
-		ShowWindow(window, SW_SHOW); // RA2: as above
-		break; // RA2: as above
-	}
-	return(0); // RA2: as above
-}
 
-extern int g_ConnectionStatus[8]; // RA2: 0x00B26A2C, how the connection of each player of the game ended (0 reported, 1 local, 2 pserver port, 3 host aborted)
-extern int g_ConnectionStatusRank[4]; // RA2: 0x007FD324, 1, 2, 0, 1: the statuses a connection state may replace
 
-void __fastcall Set_Connection_Status(int index, int status) // RA2: 0x0074DD20, not in TibSun: records how the connection of a player ended, unless the status it has is already worse; no caller (expanded where it is used)
-{
-	if (index < Session.Players.Count() && g_ConnectionStatus[index] < g_ConnectionStatusRank[index]) { // RA2: as above
-		g_ConnectionStatus[index] = status; // RA2: as above
-	}
-}
 
-void Report_Connection_Errors(void) // RA2: 0x0074DD50, not in TibSun: prints into the lobby chat what went wrong with the connections of the players: the status each player's connection ended with, the channel owner being the host; a general text when none is known
-{
-	wchar_t message[256]; // RA2: as above
-	User * owner = Find_Owner_User(); // RA2: expanded here
-	if (owner) { // RA2: as above
-		int owner_index = -1; // RA2: as above
-		int i; // RA2: as above
-		for (i = 0; i < Session.Players.Count(); i++) { // RA2: as above
-			if (!stricmp(Wide_To_Narrow(Session.Players[i]->Name), (char const *)owner->name)) { // RA2: as above
-				owner_index = i; // RA2: as above
-				break; // RA2: as above
-			}
-		}
-		bool reported = false; // RA2: as above
-		for (i = 0; i < Session.Players.Count(); i++) { // RA2: as above
-			switch (g_ConnectionStatus[i]) { // RA2: as above
-			case 0: // RA2: as above
-				reported = true; // RA2: as above
-				DebugString("Player %s was unable to establish a connection\n", Wide_To_Narrow(Session.Players[i]->Name)); // RA2: as above
-				swprintf(message, StringTable::LoadString("TXT_TALK_REPORTED_PROBLEM", NULL, "C:\\RA2\\wonline.cpp", 16894), Session.Players[i]->Name); // RA2: as above
-				Lobby_Chat_Printf(ColorSystem, message); // RA2: as above
-				break; // RA2: as above
-			case 1: // RA2: as above
-				reported = true; // RA2: as above
-				DebugString("Unable to connect to player %s\n", Wide_To_Narrow(Session.Players[i]->Name)); // RA2: as above
-				swprintf(message, StringTable::LoadString("TXT_TALK_LOCAL_PROBLEM", NULL, "C:\\RA2\\wonline.cpp", 16904), Session.Players[i]->Name); // RA2: as above
-				Lobby_Chat_Printf(ColorSystem, message); // RA2: as above
-				break; // RA2: as above
-			case 2: // RA2: as above
-				reported = true; // RA2: as above
-				if (i == owner_index) { // RA2: the host could not be reached
-					DebugString("Unable to talk to the pserver port\n"); // RA2: as above
-					Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_TALK_FORWARDER_PROBLEM_GUES", NULL, "C:\\RA2\\wonline.cpp", 16915)); // RA2: as above
-				} else {
-					DebugString("Player %s was unable to connect to the pserver port\n", Wide_To_Narrow(Session.Players[i]->Name)); // RA2: as above
-					swprintf(message, StringTable::LoadString("TXT_TALK_FORWARDER_PROBLEM_HOST", NULL, "C:\\RA2\\wonline.cpp", 16918), Session.Players[i]->Name); // RA2: as above
-					Lobby_Chat_Printf(ColorSystem, message); // RA2: as above
-				}
-				break; // RA2: as above
-			case 3: // RA2: as above
-				reported = true; // RA2: as above
-				DebugString("The game host reported a connection problem between players\n"); // RA2: as above
-				Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_TALK_HOST_ABORTED", NULL, "C:\\RA2\\wonline.cpp", 16929)); // RA2: as above
-				break; // RA2: as above
-			}
-		}
-		if (!reported) { // RA2: as above
-			Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_FAILED_TO_TALK", NULL, "C:\\RA2\\wonline.cpp", 16942)); // RA2: as above
-		}
-	}
-}
 
-unsigned short __fastcall Get_Port_Blitz_Port_Number(int send_port, int mangled_port, int unused, int port_spread) // RA2: 0x0074DFD0, not in TibSun (the executable's debug text names it so): the port to send to for a peer whose router allocates ports by this spread (1 consecutive, 2 every second, a larger one in pairs, a negative one downwards), never below 1024; no caller (expanded where it is used)
-{
-	int port = send_port + mangled_port; // RA2: as above
-	if (port_spread != 1) { // RA2: as above
-		if (port_spread == 2) { // RA2: as above
-			port = mangled_port + send_port * 2; // RA2: as above
-		} else if (port_spread > 1) { // RA2: as above
-			port = send_port % 2 + mangled_port + (send_port / 2) * port_spread; // RA2: as above
-		} else if (port_spread < 0) { // RA2: as above
-			if (port_spread == -100) { // RA2: as above
-				port = mangled_port + send_port * 100; // RA2: as above
-			} else {
-				port = send_port % 2 - (send_port / 2) * port_spread + mangled_port; // RA2: as above
-			}
-		}
-	}
-	DebugString("Get_Port_Blitz_Port_Number - send port = %d, mangled_port = %d, port_spread = %d, port = %d\n", send_port, mangled_port, port_spread, port); // RA2: as above
-	if ((unsigned short)port < 1024) { // RA2: as above
-		port = 1024; // RA2: as above
-	}
-	return((unsigned short)port); // RA2: as above
-}
+
+// level-2 1.001: REMOVED extern g_PlayerReady (1.006-only; its reader is removed) - endA
+
+// level-2 1.001: REMOVED Player_Readiness_Dialog_Proc - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED extern g_ConnectionStatus (1.006-only; its readers are removed) - endA
+// level-2 1.001: REMOVED extern g_ConnectionStatusRank (1.006-only; its reader is removed) - endA
+
+// level-2 1.001: REMOVED Set_Connection_Status - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+// level-2 1.001: REMOVED Report_Connection_Errors - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Get_Port_Blitz_Port_Number - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "firewall.h" // RA2: FirewallHelper.Rank_A
 extern FirewallHelperClass FirewallHelper; // RA2: 0x00A71B18, as in init.cpp
 
-int __fastcall Build_Connection_Pairs(int (* pairs)[2]) // RA2: 0x0074E070, not in TibSun: orders the players of the game by how awkward their connections are (FirewallHelper.Rank_A of their state) and writes every pair of them into the table; the number of pairs
-{
-	int order[8]; // RA2: the slots of the players
-	memset(order, 0, sizeof(order)); // RA2: as above
-	int i = 0; // RA2: as above
-	int * out = order; // RA2: as above
-	for (; i < 8; i++) { // RA2: the slots that hold real players
-		if (Is_Real_Player(Session.Slots[i])) { // RA2: as above
-			*out++ = i;
-		}
-	}
-	for (int a = 0; a < Session.Players.Count(); a++) { // RA2: sorted, the most awkward first
-		for (int b = 0; b < Session.Players.Count() - 1; b++) { // RA2: as above
-			int current = Session.WolPlayerState[order[b]]; // RA2: as above
-			int next = Session.WolPlayerState[order[b + 1]]; // RA2: as above
-			if (FirewallHelper.Rank_A(current) < FirewallHelper.Rank_A(next)) { // RA2: as above
-				int temp = order[b]; // RA2: as above
-				order[b] = order[b + 1]; // RA2: as above
-				order[b + 1] = temp; // RA2: as above
-			}
-		}
-	}
-	DebugString("Connection order = %d, %d, %d, %d, %d, %d\n", order[0], order[1], order[2], order[3], order[4], order[5]); // RA2: as above
-	int n = 0; // RA2: as above
-	DebugString("Connection pairs....\n"); // RA2: as above
-	for (int x = 0; x < Session.Players.Count(); x++) { // RA2: as above
-		for (int y = x + 1; y < Session.Players.Count(); y++) { // RA2: as above
-			pairs[n][0] = order[x]; // RA2: as above
-			pairs[n][1] = order[y]; // RA2: as above
-			DebugString("\t%d & %d\n", order[x], order[y]); // RA2: as above
-			n++; // RA2: as above
-		}
-	}
-	return(n); // RA2: as above
-}
+// level-2 1.001: REMOVED Build_Connection_Pairs - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
 
-void __fastcall Register_Connection_State(char const * sender, char const * receiver, int state) // RA2: 0x0074E1F0, not in TibSun: a player reported the state of its connection to another (both by name): stored for the pair of slots in either direction
-{
-	int sender_slot = -1; // RA2: as above
-	int receiver_slot = -1; // RA2: as above
-	DebugString("Registering connection state from %s to %s. conn_state = %d\n", sender, receiver, state); // RA2: as above
-	int i = 0; // RA2: as above
-	for (NodeNameType ** slot = Session.Slots; (long)slot < (long)(Session.Slots + 8); ++slot, ++i) { // RA2: the slots of the game
-		if (stricmp(Wide_To_Narrow((*slot)->Name), sender) == 0) { // RA2: as above
-			sender_slot = i; // RA2: as above
-		}
-		if (stricmp(Wide_To_Narrow((*slot)->Name), receiver) == 0) { // RA2: as above
-			receiver_slot = i; // RA2: as above
-		}
-	}
-	for (i = 0; i < Session.ConnectionResultCount; ++i) { // RA2: the pair is looked up
-		if (Session.PeerProbeData[i][0] == sender_slot && Session.PeerProbeData[i][1] == receiver_slot) { // RA2: as above
-			Session.ConnectionResults[i][0] = state; // RA2: as above
-			return; // RA2: as above
-		}
-		if (Session.PeerProbeData[i][0] == receiver_slot && Session.PeerProbeData[i][1] == sender_slot) { // RA2: as above
-			Session.ConnectionResults[i][1] = state; // RA2: as above
-			return; // RA2: as above
-		}
-	}
-}
 
-void __fastcall Store_Player_Port(char const * name, unsigned short port) // RA2: 0x0074E2D0, not in TibSun: a player says which port to send to: kept for its slot
-{
-	DebugString("Player %s is telling us we should send to port %d\n", name, port); // RA2: as above
-	for (int i = 0; i < 8; ++i) { // RA2: as above
-		if (!stricmp(Wide_To_Narrow(Session.Slots[i]->Name), name)) { // RA2: as above
-			Session.PeerPorts[i] = port; // RA2: as above
-			return; // RA2: as above
-		}
-	}
-}
 
-void __fastcall Send_User_Port(char const * name, unsigned short port) // RA2: 0x0074E330, not in TibSun: tells the user of this name by private game options string ("Z4" and the port) which port to send to
-{
-	User * user = NULL; // RA2: as above
-	char text[256]; // RA2: as above
-	for (int i = 0; i < g_UserList.length(); ++i) { // RA2: as above
-		g_UserList.getPointer(&user, i); // RA2: as above
-		if (stricmp(name, (char const *)user->name) == 0) { // RA2: as above
-			text[0] = 'Z'; // RA2: as above
-			text[1] = '4'; // RA2: as above
-			sprintf(text + 2, "%d", port); // RA2: as above
-			DebugString("Sending string %s to user %s\n", text, name); // RA2: as above
-			g_pChat->RequestPrivateGameOptions(user, text); // RA2: virtual 0x38
-		}
-	}
-}
 
-void __fastcall Send_Public_Options(char kind, char const * text) // RA2: 0x0074E3F0, not in TibSun: sends a public game options string "Z1", the kind and the text to the channel
-{
-	char options[256]; // RA2: as above
-	options[0] = 'Z'; // RA2: as above
-	options[1] = '1'; // RA2: as above
-	options[2] = kind + '0'; // RA2: as above
-	if (text) { // RA2: as above
-		strcpy(options + 3, text); // RA2: as above
-	} else {
-		options[3] = 0; // RA2: as above
-	}
-	DebugString("Sending public options string %s\n", options); // RA2: as above
-	g_pChat->RequestPublicGameOptions(options); // RA2: virtual 0x3C
-}
 
-static CDTimerClass<SystemTimerClass> KeepAliveTimer[MAX_PLAYERS]; // level-2 1.001: not a SessionClass member (1.006: Session.KeepAliveTimer, +0x2F34); the countdown of each keepalive (1200 ticks)
 
-void Resend_Pending_Requests(void) // RA2: 0x0074E470, not in TibSun: sends a keepalive (NET_PING) to each peer whose countdown ran out and restarts it
-{
-	for (int index = 0; index < Session.KeepAliveCount; ++index) { // RA2: as above
-		if (KeepAliveTimer[index] == 0) { // RA2: as above
-			GlobalPacketType packet; // RA2: as above
-			memset(&packet, 0, sizeof(packet)); // RA2: as above
-			packet.Command = NET_PING; // RA2: as above
-			strcpy(packet.Name, g_NickName.get()); // RA2: as above
-			char const * name = Wide_To_Narrow(Session.Slots[Session.KeepAliveSlot[index]]->Name); // RA2: as above
-			DebugString("Sending keepalive NET_PING packet to %s\n", name); // RA2: as above
-			Ipx.Send_Global_Message_To_Name(&packet, 0x2F, 0, Session.Slots[Session.KeepAliveSlot[index]]->Name); // RA2: as above
-			KeepAliveTimer[index] = 1200; // RA2: 20 seconds
-		}
-	}
-}
 
-void __fastcall Queue_Peer_Timeout(int peer) // RA2: 0x0074E590, not in TibSun: queues a keepalive for this slot
-{
-	Session.KeepAliveSlot[Session.KeepAliveCount] = peer; // RA2: as above
-	KeepAliveTimer[Session.KeepAliveCount] = 1200; // RA2: as above
-	++Session.KeepAliveCount; // RA2: as above
-}
 
-bool __fastcall Start_Talking_To(int player, int pair_slot, int retries); // RA2: 0x0074E5E0, the executable's debug text "Start_Talking_To player %d, retries = %d" names it: makes the connection to one peer by port probes, tries again up to the number of retries; true when it is made
-struct SessionPortAllocator : public SessionClass { // RA2: the file-local subclass of session.cpp that holds Allocate_Player_Ports (0x00673090); no data
-	void Allocate_Player_Ports(void); // RA2: as above
-};
 
-bool Connect_Player_Pairs(void) // RA2: 0x0074EF80, not in TibSun: makes the connections of the pairs of players Build_Connection_Pairs arranged: talks to the peer of each pair the local player is in (Start_Talking_To), waits for the others to connect among themselves; false when one of them fails
-{
-	CDTimerClass<SystemTimerClass> timer; // RA2: as above
-	Session.KeepAliveCount = 0; // RA2: as above
-	memset(&Session.PeerAttemptBlock[3], 0, 0x20); // RA2: the eight values at +0x2EF4 are cleared
-	int pair_slot = -1; // RA2: as above
-	g_SuspendChatPump = 0; // RA2: the chat is pumped again
-	if (Session.ConnectionResultCount == 0) { // RA2: no pair to make
-		return(false); // RA2: as above
-	}
-	((SessionPortAllocator &)Session).Allocate_Player_Ports(); // RA2: as above
-	if (Session.Players.Count() > 0) { // RA2: the first check box of the readiness dialog (the local player) is ticked
-		HWND window = WS_Find_Dialog(300); // RA2: as above
-		if (window) { // RA2: as above
-			HWND control = GetDlgItem(window, g_PlayerCheckBoxIDs[0]); // RA2: as above
-			g_PlayerChecked[0] = true; // RA2: as above
-			SendMessage(control, BM_SETCHECK, 1, 0); // RA2: as above
-			PostMessage(window, WM_PAINT, 0, 0); // RA2: as above
-		}
-	}
-	for (int pair = 0; pair < Session.ConnectionResultCount; ++pair) { // RA2: as above
-		int first = Session.PeerProbeData[pair][0]; // RA2: the slots of the pair
-		int second = Session.PeerProbeData[pair][1]; // RA2: as above
-		int peer = -1; // RA2: as above
-		NodeNameType * first_player = Session.Slots[first]; // RA2: as above
-		NodeNameType * second_player = Session.Slots[second]; // RA2: as above
-		char const * first_name = Wide_To_Narrow(first_player->Name); // RA2: as above
-		char const * second_name = Wide_To_Narrow(second_player->Name); // RA2: as above
-		DebugString("Connecting pair %d, %s and %s\n", pair, first_name, second_name); // RA2: as above
-		char const * name = Wide_To_Narrow(Session.Slots[first]->Name); // RA2: as above
-		if (stricmp(name, g_NickName.get()) == 0) { // RA2: the local player is the first of the pair
-			peer = second; // RA2: as above
-			pair_slot = pair * 2 + 1; // RA2: as above
-			Session.ConnectionResults[pair][0] = 11; // RA2: as above
-		}
-		name = Wide_To_Narrow(Session.Slots[second]->Name); // RA2: as above
-		if (stricmp(name, g_NickName.get()) == 0) { // RA2: or the second
-			peer = first; // RA2: as above
-			pair_slot = pair * 2; // RA2: as above
-			Session.ConnectionResults[pair][1] = 11; // RA2: as above
-		}
-		if (peer != -1) { // RA2: the local player is in the pair
-			int step; // RA2: the harder of the two connections decides how many retries
-			if (FirewallHelper.Rank_B(Session.WolPlayerState[first]) > FirewallHelper.Rank_B(Session.WolPlayerState[second])) { // RA2: as above
-				step = FirewallHelper.Rank_B(Session.WolPlayerState[first]); // RA2: as above
-			} else {
-				step = FirewallHelper.Rank_B(Session.WolPlayerState[second]); // RA2: as above
-			}
-			if (!Start_Talking_To(peer, pair_slot, step)) { // RA2: as above
-				return(false); // RA2: as above
-			}
-		} else { // RA2: the others connect among themselves: wait for both results
-			DebugString("Waiting for other guys to connect\n"); // RA2: as above
-			timer = CDTimerClass<SystemTimerClass>(960); // RA2: 16 seconds
-			int progress = 0; // RA2: as above
-			do { // RA2: as above
-				Sleep(5); // RA2: as above
-				WOL_Wait_Callback(); // RA2: as above
-				Resend_Pending_Requests(); // RA2: as above
-				int first_status = Session.ConnectionResults[pair][0]; // RA2: as above
-				int second_status = Session.ConnectionResults[pair][1]; // RA2: as above
-				if ((first_status == 11 || first_status == 0) && (second_status == 11 || second_status == 0)) { // RA2: as above
-					DebugString("Got both results - woohoo!\n"); // RA2: as above
-					break; // RA2: as above
-				}
-				if (first_status >= 1 && first_status < 11 && first_status - 1 > progress) { // RA2: the first one tries again
-					DebugString("Connecting player 1 is trying again - try_now = %d\n", first_status - 1); // RA2: as above
-					progress = first_status - 1; // RA2: as above
-					timer = CDTimerClass<SystemTimerClass>(840); // RA2: 14 seconds more
-				}
-				if (second_status >= 1 && second_status < 11 && second_status - 1 > progress) { // RA2: the second one
-					DebugString("Connecting player 2 is trying again - try_now = %d\n", second_status - 1); // RA2: as above
-					progress = second_status - 1; // RA2: as above
-					timer = CDTimerClass<SystemTimerClass>(840); // RA2: as above
-				}
-			} while (timer.Value() != 0); // RA2: as above
-		}
-		if (Session.ConnectionResults[pair][0] != 11) { // RA2: as above
-			return(false); // RA2: as above
-		}
-		if (Session.ConnectionResults[pair][1] != 11) { // RA2: as above
-			return(false); // RA2: as above
-		}
-		DebugString("Connection good, next pair\n"); // RA2: as above
-	}
-	return(true); // RA2: as above
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Register_Connection_State - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Store_Player_Port - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Send_User_Port - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Send_Public_Options - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED KeepAliveTimer[MAX_PLAYERS] (1.006-only timers of Resend_Pending_Requests / Queue_Peer_Timeout; its initialiser _$E352 had no 1.001 entry) - endA
+
+// level-2 1.001: REMOVED Resend_Pending_Requests - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Queue_Peer_Timeout - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+// level-2 1.001: REMOVED the Start_Talking_To prototype (1.006 0x74e5e0; only Connect_Player_Pairs called it) - endA
+// level-2 1.001: REMOVED the SessionPortAllocator declaration - endA: only Connect_Player_Pairs called Allocate_Player_Ports (1.006 0x673090)
+
+
+
+// level-2 1.001: REMOVED Connect_Player_Pairs - endA: 1.006-only, no 1.001 address and no caller in the level-2 link (dead1 W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern bool g_ReceivingHostPreview; // RA2: 0x00B2AC46, set while Receive_Host_Map_Preview takes the map preview from the host
 namespace OwnerDraw { void __fastcall WideToCharString(char * dest, wchar_t const * src, int count); } // RA2: 0x006FA0F0, as in conquer.cpp
@@ -5106,7 +5106,7 @@ LRESULT CALLBACK Wonline_Autologin_Dialog_Proc(HWND window, UINT message, WPARAM
 	return(0);
 }
 
-extern int Online_Session_Return; // level-2 1.001: COUNT ANCHOR (end phase, link9): unused since its uses became Session.unknown_10 (1.001 0x00A255D8 = Session + 0x10, GUIDE W46); removing the declaration renumbers claims 0x34cb20 / 0x34e810
+enum CountAnchorOnlineSessionReturn { }; // level-2 1.001: COUNT ANCHOR (end phase, endA) 1 C1 symbol numbers: takes the number of the removed 1.006 extern Online_Session_Return (link9; its uses are Session.unknown_10); without it OnChannelJoin 0x34cb20 and OnGameStart 0x34e810 move (trace endA fe v_XO: -1)
 
 BOOL CALLBACK Wonline_Select_Limited_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 1.001 0x00741080, the game selection dialog (0x11C): each button sets the next state of the online session
 {
@@ -8821,7 +8821,7 @@ done:
 void Request_Match_Pings(void); // RA2: 1.001 0x00748EB0, defined below
 int Get_Performance_Profile(void); // RA2: 1.001 0x00519DF0, the rating of this machine (init.cpp)
 rc_ptr<WorldDominationTour::Campaign> & Current_Campaign(void); // RA2: 1.001 0x00755810, the campaign of the tour (WorldDom.cpp)
-extern int WDTScenarioID; // level-2 1.001: COUNT ANCHOR (end phase, link9): unused since its use became Session.TournamentTerritory (1.001 0x00A255D0 = Session + 0x08, GUIDE W46); removing the declaration renumbers claim 0x34e810
+enum CountAnchorWDTScenarioID { }; // level-2 1.001: COUNT ANCHOR (end phase, endA) 1 C1 symbol numbers: takes the number of the removed 1.006 extern WDTScenarioID (link9; its use is Session.TournamentTerritory); without it OnGameStart 0x34e810 moves (trace endA fe v_XW: -1)
 
 bool Send_Match_Request(void) // RA2: 1.001 0x00748910, asks the matching server (the channel host) for a quick match: "Match " or "MatchWDT " with the country, color, locale, rating and screen width; then the pings of the channel users are asked for
 {

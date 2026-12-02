@@ -1145,4 +1145,40 @@ declaration is the only form that restores a uniform -1 over all locals. They st
   (GEO_LEVEL_LEPTON_H)`): both compile, but level2_check crashes before a verdict (verify(): `read()` returns None for an `_$E`
   helper whose number moved; the claim renames must be applied first). Not evaluated. End phase.
 - **Set_Notice**, **super 3 / beacon 1 / progress 1 extra initialisers**: not attempted (time box).
+# endA REMATCH_ADD (2026-12-02): wonline.cpp 1.006 removal, end phase (AGENTS rules 9 / 22, GUIDE W54)
+
+## REMATCH.md (new labelled COUNT ANCHORs, kind 2, end phase; trace: result/trace/TRACE.md)
+- **src/m85/src/wonline.cpp line 14** `enum CountAnchorLevelLeptonH { 5 enumerators };` = 6 C1 symbol numbers, placed BEFORE the
+  includes. wonline now defines `RA2_GEO_DROP (GEO_LEVEL_LEPTON_H)` (line 13): 1.001 wonline has no LEVEL_LEPTON_H initialiser
+  (was `_$E2`, merge5 / init1). The dropped initialiser took 6 numbers in globals.h (fe w1g vs w1: -6 from globals.h on); without
+  the anchor Draw_Player_List 0x334590 and OnChannelJoin 0x34cb20 move. After the includes (line 47 / 58) the anchor does not
+  hold: the header globals between globals.h and it keep -6 and Draw_Player_List swaps two latch reloads (+0x10a1). All 93
+  wonline `_$E` claims are renumbered -3 (claim_moves.json).
+- **wonline.cpp line 275** `enum CountAnchorE3a { 15 enumerators };` = 16 numbers, the count of the removed 1.006
+  Is_User_Message_Shown / Is_Text_Shown (fe v_E3: -16).
+- **wonline.cpp line 1427** `enum CountAnchorE3b { 15 enumerators };` = 16 numbers, the count of the removed 1.006
+  Get_Mission_Description (fe v_E3: a further -16). Without these two Draw_Player_List 0x334590 / Pick_Lobby 0x3384e0 move.
+- **wonline.cpp line 5109** `enum CountAnchorOnlineSessionReturn { };` (1 number) replaces the link9 anchor
+  `extern int Online_Session_Return;` (the 1.006 name is gone; uses are Session.unknown_10). fe v_XO: -1 for every later symbol;
+  OnChannelJoin / OnGameStart move without it.
+- **wonline.cpp line 8824** `enum CountAnchorWDTScenarioID { };` (1 number) replaces the link9 anchor `extern int WDTScenarioID;`
+  (use is Session.TournamentTerritory). fe v_XW: -1; OnGameStart moves without it.
+- Not anchored, measured count-neutral for all claims: the late 17 bodies + KeepAliveTimer + Start_Talking_To prototype +
+  SessionPortAllocator + 5 externs (-331 numbers, inside the OnChannelJoin / OnGameStart window -331 / -332); session.cpp
+  Allocate_Player_Ports (127/127 session claims, every other symbol identical). Window note: the late spot is exact for -331 and
+  -332 only (-333, -330..-328, -326 move OnChannelJoin or OnGameStart); any later wonline edit before l.11071 must re-gauge
+  (ne1 var.py, or endA tools/wv.py + objeq2.py).
+- Removed from the REMATCH / DEFERRED lists: the 20 dead1 wonline bodies, the NAT block (Connect_Player_Pairs,
+  Allocate_Player_Ports, Start_Talking_To, IPXAddressClass x4 closure bodies), KeepAliveTimer `_$E352` (+ atexit `_$E350`),
+  wonline `_$E2`, the Online_Session_Return / WDTScenarioID extern anchors (now anonymous count anchors, above).
+
+## DEFERRED_TO_END.md
+- RESOLVED (endA): dead1 wonline 20 bodies; link9 / link10 NAT block (LinkExtras closure bodies removed); init1 KeepAliveTimer
+  `_$E352`; merge5 wonline `_$E2`; link9 Online_Session_Return / WDTScenarioID externs (replaced by 1-number enum anchors).
+- Startup table (merge5 crtcount over link.rsp): 3,602 -> 3,600 (retail 3,582; 18 extra left); reach crt_table roots 3,618 -> 3,616.
+- Still open in wonline: the lines 92-93 `extern int g_DisplayAsian / g_DisplayLatin;` declarations stay (unused now; removing them
+  is count-type at the top of the file; their LinkExtras definitions are removed). The `Wait for final exe` items of DEFERRED
+  (data names, Z run, Birth/NewNick pairs) are unchanged.
+- Integration order note: endB's firewall.h edit is comment-only (no count change, verified: wonline object identical on the
+  re-based tree). A future firewall.h declaration change must be re-gauged against THIS wonline.cpp.
 
