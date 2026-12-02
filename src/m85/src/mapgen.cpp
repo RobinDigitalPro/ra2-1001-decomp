@@ -5726,14 +5726,13 @@ void MapGeneratorClass::Scatter_Green_Tiles(void) // RA2: not in TibSun, at 0x57
 /// RA2: the spreader's score for stepping to a cell. Inside a shaped area it is the step's length weighted by how
 /// far the cell lies from the area's centre along each diagonal; otherwise the plain distance.
 /// </summary>
-double MapGeneratorClass::Direction_Weighted_Cell_Distance(Cell const & from, Cell const & to, Rect const & rect, Cell const & center, float weight_x, float weight_y)
+float MapGeneratorClass::Direction_Weighted_Cell_Distance(Cell const & from, Cell const & to, Rect const & rect, Cell const & center, float weight_x, float weight_y)
 {
 	if (!(rect == RECT_NONE)) {
 		int u = abs(((to.X - to.Y) >> 1) - ((center.X - center.Y) >> 1));
 		int v = abs(((to.X + to.Y) >> 1) - ((center.X + center.Y) >> 1));
 		if (u == 0 && v == 0) {
-			static const float zero = 0.0f;
-			return zero;
+			return 0.0f; // level-2 1.001 (lnk2): float return type: 1.001 loads the pooled 0.0f (`fld dword [__real@4@0]`, retail 0x785738); was a second entity `static const float zero`
 		}
 		double length = fastmath::sqrt((double)(v * v + u * u));
 		double ratio_u = u / length;

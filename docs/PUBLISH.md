@@ -24,3 +24,17 @@ Never GAME.EXE, original bytes or assets. STATE.md, WORK_QUEUE.md and JOURNAL.md
 
 ## Deleted files
 `python -I W/tools/level2_publish.py remove <batch deleted_files.txt>` removes files that a batch deleted in P (it refuses when the file still exists in P). Order: copy, remove, commit, push.
+
+## One team (2026-12-02)
+
+User: "Codex, Robin, Claude we zijn 1 partij ... wij zijn wij", "ook bij contributors, gewoon houden op Robin als wij".
+- `level2_publish.py copy` publishes neutral names (batch_reports/x / x -> x, tools/x -> tools/x) and runs the
+  reviewed phrase table on docs and tool comments (code unchanged, quoted third-party text untouched). Approved line rewrites:
+  `--manual W/tools/level2_publish_manual.json` (pass it on every copy / neutralize-tree run).
+- `copy` refuses the private files (STATE.md, WORK_QUEUE.md, JOURNAL.md) and the publish tool itself. They were published by mistake
+  on 2026-12-02 and removed from the tree in 7031b03; older commits still contain them (history decision pending with the user).
+- `check-neutral` lists remaining mentions; allowed: machine paths (D:\CodexTemp, agents working folder) and third-party text.
+  Open: 45 prose notes in metadata/level2_symbols.json (to be neutralised in P with a backup and a full check).
+- Commit messages: no co-author line, no tool or model names (the tool refuses them). Author and committer RobinDigitalPro only.
+- Migration of the existing clone: `neutralize-tree --apply --renames-only --drop-private`, commit, then `--apply --text-only`, commit
+  (done 2026-12-02: 7031b03, 854e629). Tool by agent pub1 (backup W/analysis/level2/backups/level2_publish.before_pub1.py).

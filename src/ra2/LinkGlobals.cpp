@@ -28,8 +28,6 @@ struct TheaterSuffixStruct;
 struct VQHandle;
 struct ZGradStruct { int BaseIncrement; int LineIncrement; int StepDenominator; int StepNumerator; int WrapIncrement; bool IsTopDown; }; // m85 _zbuffer.h layout (0x18 bytes)
 template <class T> class TRect { public: T X; T Y; T Width; T Height; }; // storage-only stub of the game TRect<int>
-class Cell { public: unsigned char Storage[4]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
-class Object_A28E20 { public: unsigned char Storage[8]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
 class RGBClass { public: unsigned char Storage[4]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
 struct AudioController { public: unsigned char Storage[20]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
 struct Channel { public: unsigned char Storage[268]; }; // storage-only stub: the object is zero-initialised .bss in 1.001; size from the retail spacing
@@ -137,7 +135,6 @@ bool AircraftRearmWhenHalf; // level-2 1.001: retail 0x824815 (.data), reference
 char NullString[4]; // level-2 1.001: retail 0x8248a4 (.data), referenced 14; size proven by the next separate retail object (aitrig _ANGLE_90 at 0x8248a8, content-verified by claim 0x1c4a0): was 236 (linkdefs1)
 BitText * BitText::Instance; // level-2 1.001: retail 0x836d18 (.data), referenced 10
 // level-2 1.001: retail 0x836d30 is BitFont::Instance, defined in ra2 unnamed/BitText.cpp (datatwin1 moved it there: one object with the former file static Font)
-Cell EmptyCell; // level-2 1.001: retail 0x83705c (.data), referenced 1
 long LastPumpTime; // level-2 1.001: retail 0x839140 (.data), referenced 1
 GroundType Ground[12]; // level-2 1.001: retail 0x8391d0 (.data), referenced 7; LAND_COUNT 12 (globals.h) x 36 ends at the next separate retail object (const.cpp _CELL_DIAG_TILT at 0x839380, claim 0x830e0): was 12 x 40 (linkdefs1)
 double CrateData[19]; // level-2 1.001: retail 0x8393b0 (.data), referenced 3
@@ -145,7 +142,6 @@ bool CrateWater[19]; // level-2 1.001: retail 0x839448 (.data), referenced 3
 void * ExceptionReturnStack; // level-2 1.001: retail 0x84df44 (.data), referenced 1
 void * ExceptionReturnAddress; // level-2 1.001: retail 0x84df48 (.data), referenced 1
 void * ExceptionReturnFrame; // level-2 1.001: retail 0x84df4c (.data), referenced 1
-Object_A28E20 Object_A28E20_Instance; // level-2 1.001: retail 0xa28e20 (.data), referenced 1
 AudioController SideSound; // level-2 1.001: retail 0xa28e28 (.data), referenced 1
 int RecordPlayRequest; // level-2 1.001: retail 0xa292a4 (.data), referenced 2
 unsigned __int64 LoadingScreenHoldUntil; // level-2 1.001: retail 0xa292a8 (.data), referenced 1

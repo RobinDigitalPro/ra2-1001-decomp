@@ -8061,8 +8061,8 @@
  {
   "rva": "0x284d0",
   "tu": "src/m85/src/astar.cpp",
-  "symbol": "?DebugString@@YAXPBDZZ",
-  "name": "?DebugString@@YAXPBDZZ"
+  "symbol": "_$E153",
+  "name": "_$E153"
  },
  {
   "rva": "0x284e0",
@@ -17985,26 +17985,26 @@
  },
  {
   "rva": "0x862d0",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "?Blit@?$RLEBlitTransXlat@E@@UBEXPAXPBXHHHPAG2HHPBC@Z",
+  "tu": "src/m85/src/convert.cpp",
+  "symbol": "?Blit@?$RLEBlitTransXlat@E@@UBEXPAXPBXHHH00HH0@Z",
   "name": "RLEBlitTransXlat<unsigned char>::Blit"
  },
  {
   "rva": "0x86350",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "?Blit@?$RLEBlitTransZRemapXlat@E@@UBEXPAXPBXHHHPAG2HHPBC@Z",
+  "tu": "src/m85/src/convert.cpp",
+  "symbol": "?Blit@?$RLEBlitTransZRemapXlat@E@@UBEXPAXPBXHHH00HH0@Z",
   "name": "RLEBlitTransZRemapXlat<unsigned char>::Blit"
  },
  {
   "rva": "0x863e0",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "?Blit@?$RLEBlitTransRemapDest@E@@UBEXPAXPBXHHHPAG2HHPBC@Z",
+  "tu": "src/m85/src/convert.cpp",
+  "symbol": "?Blit@?$RLEBlitTransRemapDest@E@@UBEXPAXPBXHHH00HH0@Z",
   "name": "RLEBlitTransRemapDest<unsigned char>::Blit"
  },
  {
   "rva": "0x86460",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "?Blit@?$RLEBlitTransRemapXlat@E@@UBEXPAXPBXHHHPAG2HHPBC@Z",
+  "tu": "src/m85/src/convert.cpp",
+  "symbol": "?Blit@?$RLEBlitTransRemapXlat@E@@UBEXPAXPBXHHH00HH0@Z",
   "name": "RLEBlitTransRemapXlat<unsigned char>::Blit"
  },
  {
@@ -18621,38 +18621,38 @@
  },
  {
   "rva": "0x895f0",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "?Blit@?$RLEBlitTransXlat@G@@UBEXPAXPBXHHHPAG2HHPBC@Z",
+  "tu": "src/m85/src/convert.cpp",
+  "symbol": "?Blit@?$RLEBlitTransXlat@G@@UBEXPAXPBXHHH00HH0@Z",
   "name": "RLEBlitTransXlat<unsigned short>::Blit"
  },
  {
   "rva": "0x89680",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "?Blit@?$RLEBlitTransZRemapXlat@G@@UBEXPAXPBXHHHPAG2HHPBC@Z",
+  "tu": "src/m85/src/convert.cpp",
+  "symbol": "?Blit@?$RLEBlitTransZRemapXlat@G@@UBEXPAXPBXHHH00HH0@Z",
   "name": "RLEBlitTransZRemapXlat<unsigned short>::Blit"
  },
  {
   "rva": "0x89720",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "?Blit@?$RLEBlitTransDarken@G@@UBEXPAXPBXHHHPAG2HHPBC@Z",
+  "tu": "src/m85/src/convert.cpp",
+  "symbol": "?Blit@?$RLEBlitTransDarken@G@@UBEXPAXPBXHHH00HH0@Z",
   "name": "RLEBlitTransDarken<unsigned short>::Blit"
  },
  {
   "rva": "0x897a0",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "?Blit@?$RLEBlitTransLucent75@G@@UBEXPAXPBXHHHPAG2HHPBC@Z",
+  "tu": "src/m85/src/convert.cpp",
+  "symbol": "?Blit@?$RLEBlitTransLucent75@G@@UBEXPAXPBXHHH00HH0@Z",
   "name": "RLEBlitTransLucent75<unsigned short>::Blit"
  },
  {
   "rva": "0x89840",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "?Blit@?$RLEBlitTransLucent50@G@@UBEXPAXPBXHHHPAG2HHPBC@Z",
+  "tu": "src/m85/src/convert.cpp",
+  "symbol": "?Blit@?$RLEBlitTransLucent50@G@@UBEXPAXPBXHHH00HH0@Z",
   "name": "RLEBlitTransLucent50<unsigned short>::Blit"
  },
  {
   "rva": "0x898e0",
-  "tu": "src/ra2/templates/BLIT_INSTANCES.cpp",
-  "symbol": "?Blit@?$RLEBlitTransLucent25@G@@UBEXPAXPBXHHHPAG2HHPBC@Z",
+  "tu": "src/m85/src/convert.cpp",
+  "symbol": "?Blit@?$RLEBlitTransLucent25@G@@UBEXPAXPBXHHH00HH0@Z",
   "name": "RLEBlitTransLucent25<unsigned short>::Blit"
  },
  {
@@ -45936,8 +45936,8 @@
  {
   "rva": "0x13ea60",
   "tu": "src/m85/src/mainloop.cpp",
-  "symbol": "?DebugString@@YAXPBDZZ",
-  "name": "?DebugString@@YAXPBDZZ"
+  "symbol": "_$E177",
+  "name": "_$E177"
  },
  {
   "rva": "0x13ea70",
@@ -49062,8 +49062,8 @@
  {
   "rva": "0x179f20",
   "tu": "src/m85/src/mapgen.cpp",
-  "symbol": "?Direction_Weighted_Cell_Distance@MapGeneratorClass@@QAENABVCell@@0ABV?$TRect@H@@0MM@Z",
-  "name": "?Direction_Weighted_Cell_Distance@MapGeneratorClass@@QAENABVCell@@0ABV?$TRect@H@@0MM@Z"
+  "symbol": "?Direction_Weighted_Cell_Distance@MapGeneratorClass@@QAEMABVCell@@0ABV?$TRect@H@@0MM@Z",
+  "name": "?Direction_Weighted_Cell_Distance@MapGeneratorClass@@QAEMABVCell@@0ABV?$TRect@H@@0MM@Z"
  },
  {
   "rva": "0x17a090",
@@ -56087,8 +56087,8 @@
  },
  {
   "rva": "0x1b0490",
-  "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "?Fetch@?$VectorClass@PAVMSAnim@@@@UBEPAVMSAnim@@H@Z",
+  "tu": "src/m85/src/msengine.cpp",
+  "symbol": "?GetItem@?$VectorClass@PAVMSAnim@@@@UBEPAVMSAnim@@H@Z",
   "name": "VectorClass<MSAnim *> slot 6 (template instance)"
  },
  {
@@ -73705,8 +73705,8 @@
  {
   "rva": "0x261230",
   "tu": "src/m85/src/scroll.cpp",
-  "symbol": "??1BuildType@StripClass@SidebarClass@@QAE@XZ",
-  "name": "??1BuildType@StripClass@SidebarClass@@QAE@XZ"
+  "symbol": "_$E162",
+  "name": "_$E162"
  },
  {
   "rva": "0x261240",
@@ -100039,7 +100039,7 @@
  },
  {
   "rva": "0x324e70",
-  "tu": "src/ra2/WDTSel.cpp",
+  "tu": "src/m85/src/wdtsel.cpp",
   "symbol": "?Find_Territory@Map@WorldDominationTour@@QAE?AV?$rc_ptr@VTerritory@WorldDominationTour@@@@H@Z",
   "name": "WorldDominationTour::Map::Find_Territory"
  },
@@ -100051,25 +100051,25 @@
  },
  {
   "rva": "0x324ea0",
-  "tu": "src/ra2/WDTSel.cpp",
+  "tu": "src/m85/src/wdtsel.cpp",
   "symbol": "??0?$rc_ptr@VTerritory@WorldDominationTour@@@@QAE@ABV0@@Z",
   "name": "rc_ptr<Territory> copy constructor"
  },
  {
   "rva": "0x324ed0",
-  "tu": "src/ra2/WDTSel.cpp",
+  "tu": "src/m85/src/wdtsel.cpp",
   "symbol": "??1?$rc_ptr@VTerritory@WorldDominationTour@@@@UAE@XZ",
   "name": "rc_ptr<Territory>::~rc_ptr"
  },
  {
   "rva": "0x324ee0",
-  "tu": "src/ra2/WDTSel.cpp",
+  "tu": "src/m85/src/wdtsel.cpp",
   "symbol": "??C?$rc_ptr@VTerritory@WorldDominationTour@@@@QBEPAVTerritory@WorldDominationTour@@XZ",
   "name": "rc_ptr<Territory>::operator->"
  },
  {
   "rva": "0x324ef0",
-  "tu": "src/ra2/WDTSel.cpp",
+  "tu": "src/m85/src/wdtsel.cpp",
   "symbol": "??C?$rc_ptr@VMap@WorldDominationTour@@@@QBEPAVMap@WorldDominationTour@@XZ",
   "name": "rc_ptr<Map>::operator->"
  },
@@ -100099,8 +100099,8 @@
  },
  {
   "rva": "0x324f60",
-  "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "?Is_Valid@?$VectorCursor@PAVMSAnim@@V?$DynamicVectorClass@PAVMSAnim@@@@@@UBE_NXZ",
+  "tu": "src/m85/src/wdtsel.cpp",
+  "symbol": "??B?$VectorCursor@PAVMSAnim@@V?$DynamicVectorClass@PAVMSAnim@@@@@@UBE_NXZ",
   "name": "VectorCursor<MSAnim*>::Is_Valid"
  },
  {
@@ -100117,7 +100117,7 @@
  },
  {
   "rva": "0x324fb0",
-  "tu": "src/ra2/WDTSel.cpp",
+  "tu": "src/m85/src/wdtsel.cpp",
   "symbol": "??_G?$VectorCursor@PAVMSAnim@@V?$DynamicVectorClass@PAVMSAnim@@@@@@UAEPAXI@Z",
   "name": "VectorCursor<MSAnim*> scalar deleting destructor"
  },
@@ -100147,20 +100147,20 @@
  },
  {
   "rva": "0x325010",
-  "tu": "src/ra2/WDTSel.cpp",
+  "tu": "src/m85/src/wdtsel.cpp",
   "symbol": "??E?$VectorCursor@PAVMSAnim@@V?$DynamicVectorClass@PAVMSAnim@@@@@@UAEAAV0@XZ",
   "name": "VectorCursor<MSAnim*>::operator++"
  },
  {
   "rva": "0x325020",
-  "tu": "src/ra2/WDTSel.cpp",
+  "tu": "src/m85/src/wdtsel.cpp",
   "symbol": "??F?$VectorCursor@PAVMSAnim@@V?$DynamicVectorClass@PAVMSAnim@@@@@@UAEAAV0@XZ",
   "name": "VectorCursor<MSAnim*>::operator--"
  },
  {
   "rva": "0x325030",
-  "tu": "src/ra2/WDTSel.cpp",
-  "symbol": "??0?$VectorClass@PAVMSAnim@@@@QAE@IPBQAVMSAnim@@@Z",
+  "tu": "src/m85/src/wdtsel.cpp",
+  "symbol": "??0?$VectorClass@PAVMSAnim@@@@QAE@HPBQAVMSAnim@@@Z",
   "name": "VectorClass<MSAnim*>::VectorClass"
  },
  {

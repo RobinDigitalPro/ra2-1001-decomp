@@ -5321,12 +5321,6 @@
   "note": "returns +0x34[theater]",
   "source": "WDTSel.claims.json"
  },
- "?Set_State@Territory@WorldDominationTour@@QAEXHAAVMSEngine@@H@Z": {
-  "address": "0x725b70",
-  "evidence": "function_start",
-  "note": "WDTTerr.cpp",
-  "source": "WDTSel.claims.json"
- },
  "??0Voices@WorldDominationTour@@QAE@H@Z": {
   "address": "0x726080",
   "evidence": "function_start",
@@ -5399,11 +5393,6 @@
  },
  "?Classify@Selection@WorldDominationTour@@QAEHHAA_N@Z": {
   "address": "0x7242a0",
-  "evidence": "function_start",
-  "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
- },
- "?Show_State@Selection@WorldDominationTour@@QAEXABV?$rc_ptr@VState@WorldDominationTour@@@@_N1@Z": {
-  "address": "0x723340",
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
@@ -6607,12 +6596,6 @@
  "?Health_Nav_Command@@YIX_N@Z": {
   "address": "0x6ec9c0",
   "evidence": "function_start",
-  "note": "",
-  "source": "COMMANDS.claims.json"
- },
- "?Object_A28E20_Instance@@3VObject_A28E20@@A": {
-  "address": "0xa28e20",
-  "evidence": "data",
   "note": "",
   "source": "COMMANDS.claims.json"
  },
@@ -8591,11 +8574,6 @@
  },
  "?Infantry@@3V?$DynamicVectorClass@PAVInfantryClass@@@@A": {
   "address": "0xa1e178",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?EmptyCell@@3VCell@@A": {
-  "address": "0x83705c",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
@@ -22123,12 +22101,6 @@
   "evidence": "function_start",
   "note": "link5 struct type unification: same target as ?Set_Required_CD@@YIXH@Z; fastcall(int): RequiredCD = -2, or the argument unless byte 0x838b70 is 1; name provisional",
   "source": "SendFile.claims.json"
- },
- "?Set_Pending@Territory@WorldDominationTour@@QAEXH@Z": {
-  "address": "0x725d50",
-  "evidence": "function_start",
-  "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/wdtterr.cpp as ?Set_Target_Anim@Territory@WorldDominationTour@@QAEXPAVMSAnim@@@Z"
  },
  "??0ABufferClass@@QAE@V?$TRect@H@@@Z": {
   "address": "0x410a60",

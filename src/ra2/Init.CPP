@@ -396,8 +396,7 @@ public:
 // Sidebar strip (column) of 0xe64 bytes; four of them at Map + 0x1540: SidebarClass::StripClass, declared inside SidebarClass below
 // level-2 1.001: names5 2026-12-01: nested as in m85 sidebar.h (one decoration with the claim Has_Buildables 0x676e90 in m85 sidebar.cpp; was Is_Tab_Enabled)
 
-class Object_A28E20;
-extern Object_A28E20 Object_A28E20_Instance;    // 0xa28e20 (meaning unknown)
+// level-2 1.001 (lnk2): 0xa28e20 (was Object_A28E20_Instance) is this module's CELL_NONE copy, initialised by _$E32 0x110a10
 enum GScreenRedrawFlags { GS_REDRAW_DIRTY, GS_REDRAW_TACTICAL, GS_REDRAW_ALL };    // m85 gscreen.h
 class GScreenClass {
 public:
@@ -596,7 +595,7 @@ inline void Jump_To_View(int index)
     coord.Z = Map.Get_Height_GL(coord);
     TacticalMap->Set_Tactical_Position(coord);
     if (Map.Field_11A4) {
-        Map.Set_Cursor_Pos((Cell const &)Object_A28E20_Instance);
+        Map.Set_Cursor_Pos(CELL_NONE);
     }
 }
 
@@ -1111,7 +1110,7 @@ public:
             coord -= CoordStruct(height, height, 0);
             TacticalMap->Set_Tactical_Position(coord);
             if (Map.Field_11A4) {
-                Map.Set_Cursor_Pos((Cell const &)Object_A28E20_Instance);
+                Map.Set_Cursor_Pos(CELL_NONE);
             }
         }
     }
@@ -1535,7 +1534,7 @@ void CenterBaseCommandClass::Execute(int) const
         TacticalMap->Set_Tactical_Position(other);
     }
     if (Map.Field_11A4) {
-        Map.Set_Cursor_Pos((Cell const &)Object_A28E20_Instance);
+        Map.Set_Cursor_Pos(CELL_NONE);
     }
     Map.Set_To_Follow(NULL);
     Map.Flag_To_Redraw(GS_REDRAW_TACTICAL);

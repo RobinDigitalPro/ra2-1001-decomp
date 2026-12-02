@@ -59,7 +59,7 @@ class FoggedObjectClass;
 **	these structures. This structure holds information that is specific
 **	and dynamic for a particular building.
 */
-extern Cell EmptyCell; // RA2: 0x84ED10, an all-zero cell
+extern Cell EmptyCell; // RA2: 0x84ED10, an all-zero cell. level-2 1.001 (lnk2): no 1.001 code reads it any more (building.cpp reads its CELL_NONE copy 0x83705c); kept as a 1.006 declaration: removing it takes C1 numbers from every includer (AI_Build_Defense, Print_CRCs, Reposition_Sidebar, WinMain broke) - end-phase reserve (W73)
 
 class BuildingClass : public TechnoClass
 {
@@ -654,7 +654,7 @@ class BuildingClass : public TechnoClass
 // level-2 1.001 (vslots1): TechnoClass's own bodies of vtable slots 178/179/202/224; BuildingClass does not override them (the retail
 // TechnoClass and BuildingClass vtables both hold 0x4537D0/0x4537E0/0x453810/0x453820; FootClass overrides all four). Defined here,
 // after EmptyCell, as header inlines (their COMDATs sit in building.cpp's address range).
-inline Cell TechnoClass::GetLastFlightMapCoords(void) const {return(EmptyCell);} // RA2: 0x4537D0
+inline Cell TechnoClass::GetLastFlightMapCoords(void) const {return(CELL_NONE);} // RA2: 0x4537D0; level-2 1.001 (lnk2): building.cpp's CELL_NONE copy 0x83705c (was EmptyCell, a second entity there)
 inline void TechnoClass::SetLastFlightMapCoords(Cell) {} // RA2: 0x4537E0
 inline bool TechnoClass::IsParalyzed(void) const {return(false);} // RA2: 0x453810
 inline bool TechnoClass::Crash(ObjectClass *) {return(false);} // RA2: 0x453820

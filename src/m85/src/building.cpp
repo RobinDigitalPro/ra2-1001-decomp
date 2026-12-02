@@ -6707,7 +6707,7 @@ int BuildingClass::Do_MISSION_MISSILE(void)
 					CellClass * targ = &Map[House->EMPDest];
 					CellClass * targ2 = &Map[House->EMPDest];
 
-					if (!Debug_Map && House->EMPDest != EmptyCell) {
+					if (!Debug_Map && House->EMPDest != CELL_NONE) { // level-2 1.001 (lnk2): the module's own CELL_NONE copy (retail 0x83705c, set by _$E298 0x38520); EmptyCell was a second entity at that address
 						BarrelPitch.Set_Desired(Barrel_Pitch(targ));
 
 						Coord fire = Fire_Coord(0);

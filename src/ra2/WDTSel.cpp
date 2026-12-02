@@ -792,59 +792,59 @@ void Selection::Load_Sounds(INIClass & ini, Wstring const & section)
 
 
 // 0x322c10
-rc_ptr<Territory> Selection::Choose_Territory()
-{
-    Show_Description();
-    bool done = false;
-    bool canceled = false;
-    Keyboard->Clear();
-    do {
-        WOL_Wait_Callback();
-        Wait_For_Focus();
-        Point2D mouse(MouseCursor->Get_Mouse_X(), MouseCursor->Get_Mouse_Y());
-        if (Keyboard->Check()) {
-            int key = Keyboard->Get();
-            if (key == KN_LMOUSE) {
-                Handle_Click(mouse, done);
-            } else if (key == (KN_LMOUSE | KN_RLSE_BIT)) {
-                Map->Set_Back_Hot(this, false);
-                if (Map->Is_Over_Back(mouse)) {
-                    Play_Sound("Canceled");
-                    canceled = true;
-                }
-            }
-        } else if (mouse.X != LastMouse.X || mouse.Y != LastMouse.Y) {
-            LastMouse = mouse;
-            int state = Map->Is_Over_Back(mouse) ? 2 : 1;
-            if (MouseState != state) {
-                switch (MouseState) {
-                    case 1:
-                        Leave_Map();
-                        break;
-                    case 2:
-                        Leave_Back();
-                        break;
-                }
-            }
-            switch (state) {
-                case 1:
-                    if (MouseState != 1) {
-                        Enter_Map();
-                    }
-                    Update_Hover(mouse);
-                    break;
-                case 2:
-                    if (MouseState != 2) {
-                        Enter_Back();
-                    }
-                    break;
-            }
-            MouseState = state;
-        }
-        Wait_Delay(1);
-    } while (!canceled && !done);
-    return done ? Selected : rc_ptr<Territory>();
-}
+// level-2 1.001: REMOVED Selection::Choose_Territory - lnk2: unreached merge-leftover twin (retail runs the m85 wdtsel.cpp claim; no 1.001 address); Map::Find_Territory 0x324e70 is claimed in m85 wdtsel.cpp, which emits it out of line for its retail callers Pick_Territory / Handle_Click / Select_Territory_At
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x322ff0 Selection::Handle_Click: the claimed definition is in src/m85/src/wdtsel.cpp (one definition per function, link5).
 // (lines kept so that later __LINE__ values do not move)
@@ -866,12 +866,12 @@ rc_ptr<Territory> Selection::Choose_Territory()
 
 
 // 0x323210
-bool Selection::Select_At(Point2D const & mouse)
-{
-    Update_Hover(mouse);
-    rc_ptr<Territory> territory = Map->Find_Territory(HoverID);
-    return Select_Territory(territory);
-}
+// level-2 1.001: REMOVED Selection::Select_At (twin of claim Select_Territory_At 0x323210) - lnk2: unreached merge-leftover twin (retail runs the m85 wdtsel.cpp claim; no 1.001 address); Map::Find_Territory 0x324e70 is claimed in m85 wdtsel.cpp, which emits it out of line for its retail callers Pick_Territory / Handle_Click / Select_Territory_At
+
+
+
+
+
 
 // 0x3232e0
 void Selection::Update_Hover(Point2D const & mouse)
@@ -920,96 +920,96 @@ static inline Territory * Target_Territory(TerritoryCursor const & cursor, rc_pt
     return (entry ? *entry : *cursor).Get();
 }
 
-void Selection::Show_State(rc_ptr<WorldDominationTour::State> const & state, bool animate, bool fast)
-{
-    {
-        // level-2 1.001: STEERING retain the opening map accessor call.
-        WorldDominationTour::Map * (rc_ptr<WorldDominationTour::Map>::* get_map)() const = &rc_ptr<WorldDominationTour::Map>::operator ->;
-        TargetTerritoryRange range((Map.*get_map)()->Territories, 0);
-        TerritoryCursor & territories = range.Cursor;
-        for (TerritoryCursor & cursor = territories; cursor.Is_Valid(); ++cursor) {
-            // level-2 1.001: STEERING retain the pending-territory accessor call.
-            Territory * (rc_ptr<Territory>::* get_territory)() const = &rc_ptr<Territory>::operator ->;
-            MSAnim * anim = (MSAnim *)((*cursor).*get_territory)()->Remove_Target_Anim();
-            if (anim != NULL) {
-                Remove_Anim(anim);
-            }
-        }
-    }
-    DynamicVectorClass<MSAnim *> zooms;
-    DynamicVectorClass<MSAnim *> targets;
-    // level-2 1.001: STEERING retain the second cursor constructor call and its frame slot.
-    TargetTerritoryRange region(Map.Get()->Territories, 0);
-    TerritoryCursor & territories = region.Cursor;
-    for (TerritoryCursor & cursor = territories; cursor.Is_Valid(); ++cursor) {
-        rc_ptr<Territory> & current = *cursor;
-        int id = current->ID;
-        int oldowner = State->Owner_Of(id);
-        int owner = state->Owner_Of(id);
-        if (owner != oldowner) {
-            Poll_Input();
-            Target_Territory(cursor, &*cursor)->Set_State(owner, *this, !Aborted || fast);
-        }
-        if (animate && owner == 1) {
-            // level-2 1.001: STEERING capture the territory pointer before the map offset.
-            Territory * location = Target_Territory(cursor, &*cursor);
-            Point2D const & offset = Map.Get()->Offset;
-            int x = location->Target.X + offset.X;
-            int y = location->Target.Y + offset.Y;
-            if (ZoomingTarget != NULL) {
-                CCFileClass file(*ZoomingTarget);
-                if (file.Is_Available()) {
-                    MSAnim * anim = new MSFadeAnim(*ZoomingTarget, x, y, Palette, 3, ShapeFlags_Type(0x200), &Anims);
-                    zooms.Add(anim);
-                }
-            }
-            TargetArtFile file(*Target);
-            if (file.File.Is_Available()) {
-                MSShapeAnim * anim = new MSShapeAnim(*Target, x, y, Palette, 5, true, ShapeFlags_Type(0x200));
-                anim->Set_Stop_Frame(TargetDividingFrame - 1);
-                anim->Set_Start_Frame(0);
-                anim->Set_Frame(0);
-                Target_Territory(cursor, &*cursor)->Set_Pending((int)anim); // level-2 1.001: STEERING resolve the pending slot through Target_Territory (folded element load, as at the other two sites).
-                targets.Add(anim);
-            }
-        }
-    }
+// level-2 1.001: REMOVED Selection::Show_State (twin of claim Do_Target_Anim 0x323340) - lnk2: unreached merge-leftover twin (retail runs the m85 wdtsel.cpp claim; no 1.001 address); Map::Find_Territory 0x324e70 is claimed in m85 wdtsel.cpp, which emits it out of line for its retail callers Pick_Territory / Handle_Click / Select_Territory_At
 
-    AnimCursor zoom_iterator(zooms); // level-2 1.001: STEERING keep the playback zoom cursor alive across both loop tests.
-    AnimCursor & zoomcursor = zoom_iterator; // level-2 1.001: STEERING use the cursor reference for playback virtual dispatch.
-    AnimCursor target_iterator(targets); // level-2 1.001: STEERING share the target cursor between entry and continuation.
-    AnimCursor & target = target_iterator; // level-2 1.001: STEERING use reference dispatch for the continuation test.
-    while (target.Is_Valid()) {
-        {
-            Poll_Input();
-            if (zoomcursor.Is_Valid()) {
-                if (Aborted) {
-                    // level-2 1.001: STEERING retain the explicit cancellation null check.
-                    delete *zoomcursor;
-                } else {
-                    {
-                        // level-2 1.001: STEERING expand Play_Sound here to preserve its cursor constructor call.
-                        Wstring name("TargetZoom");
-                        if (name != NULL) {
-                            TargetSoundRange sounds(Sounds, 0);
-                            SoundCursor & scan = sounds.Cursor;
-                            for (; scan.Is_Valid() && name == (*scan)->Name; ++scan) {}
-                            if (scan.Is_Valid()) {
-                                (*scan)->Play();
-                            }
-                        }
-                    }
-                    Add_Animation(*zoomcursor);
-                    Wait_For_Anim(*zoomcursor, 300000);
-                }
-                ++zoomcursor;
-            }
-            Add_Animation(*target);
-            ++target;
-        }
-    }
-    State = state;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x323940
 // level-2 1.001: twin of 0x323940 (claimed in src/m85/src/wdtsel.cpp as Select; twins1)
@@ -1129,24 +1129,24 @@ void Selection::Leave_Map()
 
 // 0x323ff0
 #line 889
-void Selection::Enter_Back()
-{
-    if (!Map->BackHighlighted) {
-        Map.Get()->Set_Back_Down(this, true);
-        Play_Sound("MouseCancel");
-        Set_Tooltip(StringTable::LoadString("WOL:WDTTerritoryBack", NULL, __FILE__, __LINE__));
-    }
-}
+// level-2 1.001: REMOVED Selection::Enter_Back (twin of claim On_Cancel_Enter 0x323ff0) - lnk2: unreached merge-leftover twin (retail runs the m85 wdtsel.cpp claim; no 1.001 address); Map::Find_Territory 0x324e70 is claimed in m85 wdtsel.cpp, which emits it out of line for its retail callers Pick_Territory / Handle_Click / Select_Territory_At
+
+
+
+
+
+
+
 
 // 0x324100
 #line 912
-void Selection::Leave_Back()
-{
-    if (Map->BackHighlighted) {
-        Map.Get()->Set_Back_Down(this, false);
-        Set_Tooltip(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
-    }
-}
+// level-2 1.001: REMOVED Selection::Leave_Back (twin of claim On_Cancel_Leave 0x324100) - lnk2: unreached merge-leftover twin (retail runs the m85 wdtsel.cpp claim; no 1.001 address); Map::Find_Territory 0x324e70 is claimed in m85 wdtsel.cpp, which emits it out of line for its retail callers Pick_Territory / Handle_Click / Select_Territory_At
+
+
+
+
+
+
 
 // 0x324160
 // level-2 1.001: twin of 0x324160 (claimed in src/m85/src/wdtsel.cpp as Review_History; twins1)
@@ -1339,11 +1339,11 @@ void Selection::Play_Sound(Wstring const & name)
 
 // 0x324af0
 #line 1227
-void Selection::Show_Description()
-{
-    Set_Text(Campaign.Get()->Properties->LongDescription, 0);
-    Set_Tooltip(StringTable::LoadString("WDT:TerritorySelectToolTip", NULL, __FILE__, __LINE__));
-}
+// level-2 1.001: REMOVED Selection::Show_Description (twin of claim Set_Long_Description 0x324af0) - lnk2: unreached merge-leftover twin (retail runs the m85 wdtsel.cpp claim; no 1.001 address); Map::Find_Territory 0x324e70 is claimed in m85 wdtsel.cpp, which emits it out of line for its retail callers Pick_Territory / Handle_Click / Select_Territory_At
+
+
+
+
 
 // 0x324b40
 // level-2 1.001: REMOVED Func_724B40 - unclaimed same-body copy; claim 0x724b40 is Selection::Show in m85 wdtsel.cpp; no caller (merge2)

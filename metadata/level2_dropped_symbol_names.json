@@ -2603,6 +2603,74 @@
    "survivor_keys": [],
    "reason": "second name of one retail object: claims bind _WDTSelUnknown at 0xb0d3c8; no compiled object defines or references _WDTPropsUnknown",
    "by": "rva2 2026-12-02"
+  },
+  {
+   "name": "?EmptyCell@@3VCell@@A",
+   "address": "0x83705c",
+   "entry": {
+    "address": "0x83705c",
+    "evidence": "data",
+    "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+   },
+   "kind": "stale_key",
+   "bound_names": [],
+   "survivor_keys": [],
+   "reason": "lnk2 2026-12-02: no object defines or references it after lnk2 (building.cpp reads its CELL_NONE copy at this address); LinkGlobals.cpp definition removed"
+  },
+  {
+   "name": "?Object_A28E20_Instance@@3VObject_A28E20@@A",
+   "address": "0xa28e20",
+   "entry": {
+    "address": "0xa28e20",
+    "evidence": "data",
+    "note": "",
+    "source": "COMMANDS.claims.json"
+   },
+   "kind": "stale_key",
+   "bound_names": [],
+   "survivor_keys": [],
+   "reason": "lnk2 2026-12-02: no object defines or references it after lnk2 (Init.CPP reads its CELL_NONE copy at this address); LinkGlobals.cpp definition removed"
+  },
+  {
+   "name": "?Show_State@Selection@WorldDominationTour@@QAEXABV?$rc_ptr@VState@WorldDominationTour@@@@_N1@Z",
+   "address": "0x723340",
+   "entry": {
+    "address": "0x723340",
+    "evidence": "function_start",
+    "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
+   },
+   "kind": "stale_key",
+   "bound_names": [],
+   "survivor_keys": [],
+   "reason": "lnk2 2026-12-02: no object defines or references it after lnk2 (unreached ra2 WDTSel twin of claim Do_Target_Anim removed)"
+  },
+  {
+   "name": "?Set_State@Territory@WorldDominationTour@@QAEXHAAVMSEngine@@H@Z",
+   "address": "0x725b70",
+   "entry": {
+    "address": "0x725b70",
+    "evidence": "function_start",
+    "note": "WDTTerr.cpp",
+    "source": "WDTSel.claims.json"
+   },
+   "kind": "stale_key",
+   "bound_names": [],
+   "survivor_keys": [],
+   "reason": "lnk2 2026-12-02: no object defines or references it after lnk2 (ra2 WDTTerr twin of claim Set_Owner_State removed with its only caller)"
+  },
+  {
+   "name": "?Set_Pending@Territory@WorldDominationTour@@QAEXH@Z",
+   "address": "0x725d50",
+   "entry": {
+    "address": "0x725d50",
+    "evidence": "function_start",
+    "source": "merge1",
+    "note": "merge1: old name of the claim moved to src/m85/src/wdtterr.cpp as ?Set_Target_Anim@Territory@WorldDominationTour@@QAEXPAVMSAnim@@@Z"
+   },
+   "kind": "stale_key",
+   "bound_names": [],
+   "survivor_keys": [],
+   "reason": "lnk2 2026-12-02: no object defines or references it after lnk2 (ra2 WDTTerr twin of claim Set_Target_Anim removed with its only caller)"
   }
  ]
 }

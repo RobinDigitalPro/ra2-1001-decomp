@@ -553,7 +553,7 @@ class MapGeneratorClass
 		void Seed_Land_Type2(void); // RA2: 0x57C9E0
 		void Green_Shores(void); // RA2: 0x57CEB0
 		void Scatter_Green_Tiles(void); // RA2: 0x57CF20
-		double Direction_Weighted_Cell_Distance(Cell const & from, Cell const & to, Rect const & rect, Cell const & center, float weight_x, float weight_y); // RA2: 0x57D120
+		float Direction_Weighted_Cell_Distance(Cell const & from, Cell const & to, Rect const & rect, Cell const & center, float weight_x, float weight_y); // RA2: 0x57D120; level-2 1.001 (lnk2): returns float (1.001 loads the pooled 0.0f with `fld dword`)
 		bool Cell_In_Generation_Shape(Cell const & cell, Rect const & rect, bool shaped, double scale_x, double scale_y); // RA2: 0x57D290
 		int Spread_Land(int count, Rect const & bounds, Point2D const & seed, bool shaped, Cell const & center, double wander, bool weighted); // RA2: 0x57D3A0
 		void Clear_Shore_Tiles(void); // RA2: 0x57DD10

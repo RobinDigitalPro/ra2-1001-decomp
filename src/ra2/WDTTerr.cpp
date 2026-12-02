@@ -266,34 +266,34 @@ Territory::~Territory()
 }
 
 // 0x325b70
-void Territory::Set_State(int state, MSEngine & engine, int)
-{
-    if (OverlayAnim != NULL) {
-        int frame = -1;
-        switch (state) {
-            case 1:
-                frame = 3;
-                break;
-            case 2:
-                frame = 2;
-                break;
-            case 3:
-                frame = 1;
-                break;
-        }
-        TRect<int> oldrect = OverlayAnim->Get_Rect();
-        if (frame >= 0) {
-            OverlayAnim->Set_Frame(frame);
-            OverlayAnim->Set_Visible(true);
-            OverlayAnim->Restart();
-        } else {
-            OverlayAnim->Set_Visible(false);
-        }
-        engine.Restore_Anims(Union(OverlayAnim->Get_Rect(), oldrect));
-        engine.Restore_And_Advance();
-        engine.Wait_Delay(1);
-    }
-}
+// level-2 1.001: REMOVED Territory::Set_State (twin of claim Set_Owner_State 0x325b70) - lnk2: its only callers were the removed unreached ra2 WDTSel Show_State twin; retail runs the claims Territory::Set_Owner_State 0x325b70 / Set_Target_Anim 0x325d50 (m85 wdtterr.cpp)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED Territory::Show_Highlight - dead2: unreached twin of claim 0x725ce0 Territory::Set_Highlight in src/m85/src/wdtterr.cpp (merge leftover; W26)
 
@@ -308,10 +308,10 @@ void Territory::Set_State(int state, MSEngine & engine, int)
 
 
 // 0x325d50
-void Territory::Set_Pending(int value)
-{
-    Pending = value;
-}
+// level-2 1.001: REMOVED Territory::Set_Pending (twin of claim Set_Target_Anim 0x325d50) - lnk2: its only callers were the removed unreached ra2 WDTSel Show_State twin; retail runs the claims Territory::Set_Owner_State 0x325b70 / Set_Target_Anim 0x325d50 (m85 wdtterr.cpp)
+
+
+
 
 // level-2 1.001: REMOVED Territory::Take_Pending - dead2: unreached twin of claim 0x725d60 Territory::Remove_Target_Anim in src/m85/src/wdtterr.cpp (merge leftover; W26)
 
