@@ -4,8 +4,6 @@ description: "2026-12-02 user: integrate community (gibbo/meastes/...) ports onl
 metadata:
   node_type: memory
   type: feedback
-  originSessionId: 3507a12a-d9d5-4088-b731-15588b9922f2
-  modified: 2026-12-02T13:36:08.834Z
 ---
 
 User 2026-12-02: "porten van community work -> wel alleen als de hunnen beter is natuurlijk".
