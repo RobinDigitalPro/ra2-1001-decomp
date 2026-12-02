@@ -1298,3 +1298,8 @@ No STEERING, COUNT ANCHOR, kind-2 or kind-3 construct was added. Three labelled 
   one retail body CDTimerClass<SystemTimerClass>::Value 0xdd890.
 - 2026-12-02 (agent stub1, integrated): no COUNT ANCHOR. m85 infantry.h adds `void Unknown_5089D0(int);` (0x1089d0, neutral address name, rule 22 option 3; YR FUN_00522A50 has no name either) and removes the 1.006-only `bool Is_Immobilized(void) const;`; m85 unit.h adds `void Deploy(void); void Undeploy(void);` (0x2f3270 / 0x2f3280) and removes the 1.006-only `double Weed_Load(void) const;` and `void EMPulse_Blast(void);` (bodies already removed, no callers). Each removal is a `// level-2 1.001: REMOVED declaration ...` comment; net C1 count 0 per header (fe trace: all 244 Print_CRCs locals and 171 globals at 0). All three claims are ORDER_PLACED (no retail reference; names by YR source order).
 - 2026-12-02 (agent rva2, integrated): 14 claim moves to the twin names at the second retail RVA (retail call-site votes, unanimous): ini.cpp 3, teamtype.cpp 2, fly.cpp 2, queue.cpp 1, wonline.cpp 5, ownrdraw.cpp 1 (metadata only, List_Proc untouched); 149 stale symbol keys removed (85 old second names, 64 field keys inside bound objects), dropped names kept in metadata/level2_dropped_symbol_names.json.
+- **dd1 review of the 13 kind-2 anchors** in abstract.h, building.h, connect.h, firewall.h, foot.h, super.h, unit.h, house.cpp,
+  mapgen.cpp, sidebar.cpp (3) and wonline.cpp (LEVEL_LEPTON_H): all supply numbers, and no real missing 1.001 declaration of
+  equal cost exists in the same header, so all are KEPT.
+  - Only candidate: SuperClass::Deactivate_Firestorm (0x293fe0; costs 3 in house.cpp against the anchor's 1).
+  - Trace dd1 S0/S1/S2/S4.

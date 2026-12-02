@@ -325,3 +325,11 @@ Evidence: batch_reports/claude_tie1_*, claude_tie2_*, claude_web1_REPORT, claude
 - 2026-12-02 (agents lp15 + c2study11): OwnerDraw::List_Proc `wide` web (8 bytes, 0x26b7-0x27df, code 0x3738 vs 0x3730) is split-type with a global cause (R36-R38: lparam#80's ebx/ebp pick at pop 398 and pop order empty `wide`; its own growth reaches the insert case with only edi free). 33 local natural shapes fail (lp15 TRIED.md, c2study11 TESTS.md). Candidate for end-phase whole-function count work together with List_Proc's other count-type ties, not for kind-1 shape searches.
 - 2026-12-02 (agent img1): mapgen.cpp Direction_Weighted_Cell_Distance 0x179f20 keeps `static const float zero` (a second 0.0f object, equal value, no execution difference); 1.001 loads the pooled __real@4@0 with `fld dword`, every literal / local form tried gives `fld qword [__real@8@0]` (8 forms, img1 evidence). 20 link rows proven equal-execution and left: 12 extent rows (loop end pointer + field offset), Place_Cliff / Normalize_Delay `a[i-1]`, 5 MPMATH .bss order (layout only), wonline `_$E352` (neighbour g_NewLangFilter in LinkGlobals.cpp: MP batch).
 - 2026-12-02 RESOLVED (agent stub1): the "3 member stubs (2026-11-25, batch 76)" entry above. InfantryClass 0x1089d0, UnitClass::Deploy / Undeploy 0x2f3270 / 0x2f3280 are claimed (17,887 claims) without an anchor: three dead 1.006-only declarations in the same headers were removed one-for-one (REMATCH 2026-12-02 stub1).
+- **2026-12-02 (agent dd1):**
+  - Anchors reviewed: none has a natural replacement (ANCHORS.md).
+  - **GetItem fold 0x4f6220:** the copy constructor in place of ScoutStruct(HouseClass *) does not compile (house.cpp 467-468
+    converts through it). _house.h has no 1.006-only declaration. Still open.
+  - **CCINIClass getters x5 (0x902f0):** NOT count-type. With five INIClass-scope declarations (C1 / C2 / C3, with or without
+    const), the named locals and the TU total stay at 0. Extra inline temporaries and a VectorClass<char *> vtable reference
+    cause the 1,448-byte register-web difference. Next step: a C2 inline trace.
+  - **Super 3 extra initialisers:** resolved earlier (endD).
