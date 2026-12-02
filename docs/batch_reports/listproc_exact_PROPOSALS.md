@@ -1,0 +1,1 @@
+Apply the patch to submitted P and confirm it using the receiving project harness. For later functions, use a positive and negative source pair to predict a specific compiler decision before searching further.

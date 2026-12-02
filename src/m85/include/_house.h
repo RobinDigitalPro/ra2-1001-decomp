@@ -38,6 +38,7 @@ struct ScoutStruct
 {
 	ScoutStruct(void) : House(NULL), IsScouted(false) {}
 	ScoutStruct(HouseClass * house) : House(house), IsScouted(false) {}
+	ScoutStruct(ScoutStruct const &that) : House(that.House) { IsScouted = that.IsScouted; } // level-2 1.001: member-wise copy constructor (gibbo101 ra2-decomp / meastes form, as AngerStruct): house.cpp's VectorClass<ScoutStruct>::GetItem is the retail body 0x4f6220 (blight's GetItem<SubzoneConnectionStruct> is its folded twin). It adds 2 C1 numbers in every house.h includer: the 6-number COUNT ANCHORs that stand before house.h in sidebar.cpp, wonline.cpp and ownrdraw.cpp are 4 (cnt1, traced)
 
 	bool operator==(const ScoutStruct &that) const { return(House == that.House && IsScouted == that.IsScouted); }
 	bool operator!=(const ScoutStruct &that) const { return(House != that.House || IsScouted != that.IsScouted); }

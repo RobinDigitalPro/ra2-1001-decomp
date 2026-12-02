@@ -39,17 +39,6 @@
    "note_20261129d": "agent own17: no natural bool Is_Listed_Dialog_Kind form of 166-174 units (158/159/162/163/166/171 measured)",
    "note_20261129e": "agent own18: 449 -> 99 (Is_Animated_Control 0x103 test and the art assignment rewritten, both out-of-line copies exact); left: window/parent/record register cycle; open: bool Is_Listed_Dialog_Kind",
    "note_20261129f": "agent own19: Is_Listed_Dialog_Kind returns bool (int value = kind; return (...) ? 1 : 0;, 168 units), claim renamed to ?Is_Listed_Dialog_Kind@OwnerDraw@@YI_NH@Z; left 96 bytes: register priority gap (webprio window 146, record 115, parent 108; 1.001 needs parent > window > record)"
-  },
-  {
-   "rva": "0x1ee640",
-   "symbol": "?List_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
-   "tu": "ownrdraw.cpp",
-   "diff_bytes": null,
-   "status": "NEAR_EQUAL",
-   "verdict": "CODEGEN_ONLY",
-   "evidence": "batch 77 (job f415f739): List_Proc: all 972 regions statically equivalent under documented contracts",
-   "meaning": "functionally equivalent per region classification; byte match still open",
-   "note_20261130": "Our valid line in P since 2026-11-30 (user: put our best version in P): job LIST_PROC_BEST minus the kind-3 volatile forms + our corrections lp1..lp11; isd2 90 (52 structural), size 0x3730 (by compensation +10/-11), frame 0x2d2c, calls 272/272; header forms gated RA2_ARRAYLIST_LISTPROC_FORMS (arraylist.h, dict.h). Open: wide head piece (split-order), node reload, insert loop / GETTEXT / paint row; count-type rest on the final-exe list. Reports batch_reports/lp1..lp11_*"
   }
  ],
  "not_near_equal": [

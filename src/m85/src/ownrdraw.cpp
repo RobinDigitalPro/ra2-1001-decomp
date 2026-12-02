@@ -30,7 +30,7 @@
 #include "dsaudio.h"
 #include "dsurface.h"
 #include "globals.h"
-enum CountAnchorLevelLeptonH { CountAnchorLevelLeptonH_1, CountAnchorLevelLeptonH_2, CountAnchorLevelLeptonH_3, CountAnchorLevelLeptonH_4, CountAnchorLevelLeptonH_5 }; // level-2 1.001: COUNT ANCHOR (end phase, endE) 6 C1 symbol numbers: the count of the LEVEL_LEPTON_H definition (globals.h) that RA2_GEO_DROP removes; without it Control_Proc 0x1e6550 moves 2 B (GetWindowLongA / GetParent operands). Traced (W54, fe.py D_noinc / D_n2 / D_A6): -6 for every global and named local after globals.h, 0 with the anchor
+enum CountAnchorLevelLeptonH { CountAnchorLevelLeptonH_1, CountAnchorLevelLeptonH_2, CountAnchorLevelLeptonH_3 }; // level-2 1.001: COUNT ANCHOR (end phase, endE) 6 C1 symbol numbers: the count of the LEVEL_LEPTON_H definition (globals.h) that RA2_GEO_DROP removes; without it Control_Proc 0x1e6550 moves 2 B (GetWindowLongA / GetParent operands); cnt1 2026-12-02: 4 since _house.h declares 1.001's member-wise ScoutStruct copy constructor (+2 numbers in every house.h includer, GetItem fold 0x4f6220); the anchor stands before house.h, so every symbol from _house.h on keeps its number (trace cnt1 fe). Traced (W54, fe.py D_noinc / D_n2 / D_A6): -6 for every global and named local after globals.h, 0 with the anchor
 #include "goptions.h"
 #include "hsv.h"
 #include "keyboard.h"
@@ -9443,16 +9443,17 @@ inline void Copy_List_Cell_0(OwnerDraw::CellData *slot, OwnerDraw::CellData &val
 }
 template<> inline char ArrayList<OwnerDraw::CellData>::replace(OwnerDraw::CellData& node, int pos)
 {
+	int bounded = pos; // STEERING: keep the bounded index local before the empty-list check.
 	if (!Entries_)
 		return(FALSE);
-	if (pos < 0)
-		pos = 0;
-	if (pos >= Entries_)
-		pos = Entries_ - 1;
+	if (bounded < 0)
+		bounded = 0;
+	if (bounded >= Entries_)
+		bounded = Entries_ - 1;
 
 
-	(Vector_ + pos)->~CellData(); // level-2 1.001: STEERING-COUNT plain element pointer (build12964 form, lp12): P's byte-distance form costs OD_SETCELL 6 lines (0x251d) under this List_Proc
-	Copy_List_Cell_0(Vector_ + pos, node);
+	(Vector_ + bounded)->~CellData(); // level-2 1.001: STEERING-COUNT plain element pointer (build12964 form, lp12): P's byte-distance form costs OD_SETCELL 6 lines (0x251d) under this List_Proc
+	Copy_List_Cell_0(Vector_ + bounded, node);
 
 	return(TRUE);
 }
@@ -10173,9 +10174,8 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 									OD_Draw_Text(color, font, area, string, wcslen(string), 0, 0, 0, 0);
 								} else if (cell->type == CellData::SURFACE) {
 									if (cell->surf) {
-										int height = cell->surf->Get_Height();
-										int width = cell->surf->Get_Width();
-										Rect image(column->xPos + item_rect.left + display_rect.left, (item_rect.bottom - item_rect.top - height) / 2 + item_rect.top + display_rect.top, width, height);
+										Rect dim(0, 0, cell->surf->Get_Width(), cell->surf->Get_Height()); // STEERING: retain both surface dimensions in one Rect.
+										Rect image(column->xPos + item_rect.left + display_rect.left, (item_rect.bottom - item_rect.top - dim.Height) / 2 + item_rect.top + display_rect.top, dim.Width, dim.Height);
 										SurfaceCache.DrawTrans(image, *AlternateSurface, *cell->surf, DSurface::Build_Hicolor_Pixel(0xff, 0, 0xff));
 									}
 								} else if (cell->type == CellData::PING) {

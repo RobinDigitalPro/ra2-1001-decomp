@@ -23,3 +23,5 @@ Update 2026-12-02: InfantryClass 0x1089d0 and UnitClass::Deploy / Undeploy 0x2f3
 Update 2026-12-02 (lp16): OwnerDraw::List_Proc 0x1ee640 is now isd2 13 (code 0x3730 = retail, frame and 272 calls equal, no STEERING), meastes' exact 1.006 text ported; residue count-type (end phase).
 
 Update 2026-12-02 (job lead + lp17): OwnerDraw::List_Proc 0x1ee640 is 14,490 / 14,526 bytes exact (36 bytes in two operand-order ties, isd2 14, no block move).
+
+Update 2026-12-02: OwnerDraw::List_Proc 0x1ee640 is BYTE-EXACT and claimed. Near-equal left: Init_Control_Animation 0x1e04d0 (96 B, R22 priority / pop order), SurfaceCacheClass::CachePCX 0x281d00 (9 B, split piece ids R27/R28), Send_Statistics_Packet 0x28e3f0 (2 B, bitfield load narrowed in IL simplification). None is game logic.

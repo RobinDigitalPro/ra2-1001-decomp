@@ -1,0 +1,1 @@
+Local matches can reveal a missing source concept even if global allocation regresses. Track both metrics. For operand ties, compare when an index is first defined and whether dimensions are scalar or aggregate locals.

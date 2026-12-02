@@ -34582,9 +34582,9 @@
  },
  {
   "rva": "0xf6220",
-  "tu": "src/m85/src/blight.cpp",
-  "symbol": "?GetItem@?$VectorClass@USubzoneConnectionStruct@@@@UBE?AUSubzoneConnectionStruct@@H@Z",
-  "name": "?GetItem@?$VectorClass@USubzoneConnectionStruct@@@@UBE?AUSubzoneConnectionStruct@@H@Z"
+  "tu": "src/m85/src/house.cpp",
+  "symbol": "?GetItem@?$VectorClass@UScoutStruct@@@@UBE?AUScoutStruct@@H@Z",
+  "name": "?GetItem@?$VectorClass@UScoutStruct@@@@UBE?AUScoutStruct@@H@Z"
  },
  {
   "rva": "0xf6240",
@@ -61982,6 +61982,12 @@
   "tu": "src/m85/src/ownrdraw.cpp",
   "symbol": "?Combo_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
   "name": "OwnerDraw::Combo_Proc"
+ },
+ {
+  "rva": "0x1ee640",
+  "tu": "src/m85/src/ownrdraw.cpp",
+  "symbol": "?List_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+  "name": "OwnerDraw::List_Proc"
  },
  {
   "rva": "0x1f1f00",
