@@ -61140,13 +61140,13 @@
  {
   "rva": "0x1d6ed0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E91",
+  "symbol": "_$E55",
   "name": "static initializer/destructor _$E94"
  },
  {
   "rva": "0x1d6ef0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E89",
+  "symbol": "_$E53",
   "name": "static initializer/destructor _$E92"
  },
  {
@@ -61182,37 +61182,37 @@
  {
   "rva": "0x1d7010",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E96",
+  "symbol": "_$E60",
   "name": "dynamic initializer of Window_Proc_Table (constructor + atexit)"
  },
  {
   "rva": "0x1d70b0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E94",
+  "symbol": "_$E58",
   "name": "atexit destructor of Window_Proc_Table"
  },
  {
   "rva": "0x1d71e0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E101",
+  "symbol": "_$E65",
   "name": "dynamic initializer of Window_Table (constructor + atexit)"
  },
  {
   "rva": "0x1d7280",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E99",
+  "symbol": "_$E63",
   "name": "atexit destructor of Window_Table"
  },
  {
   "rva": "0x1d73b0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E106",
+  "symbol": "_$E70",
   "name": "dynamic initializer of Control_Table (registers its atexit destructor)"
  },
  {
   "rva": "0x1d7450",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E104",
+  "symbol": "_$E68",
   "name": "_$E107 Control_Table destructor"
  },
  {
@@ -61872,7 +61872,7 @@
  {
   "rva": "0x1e6050",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E110",
+  "symbol": "_$E74",
   "name": "dynamic initializer of ODTooltip (inlined OwnerDraw::Tooltip::Tooltip)"
  },
  {
@@ -61914,13 +61914,13 @@
  {
   "rva": "0x1e81c0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E114",
+  "symbol": "_$E78",
   "name": "static initializer/destructor _$E117"
  },
  {
   "rva": "0x1e81e0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "_$E113",
+  "symbol": "_$E77",
   "name": "static initializer/destructor _$E116"
  },
  {

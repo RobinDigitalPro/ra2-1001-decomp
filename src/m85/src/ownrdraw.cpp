@@ -9,13 +9,13 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
-#define RA2_GEO_DROP (GEO_ZERO) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP (GEO_ZERO | GEO_LEVEL_LEPTON_H) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h); endE: 1.001 ownrdraw holds no geometry constant (LEVEL_LEPTON_H dropped here, geoconst1.h / geoconst2.h not included): its only header initialiser is RECT_NONE (retail 0x1d6ce0)
 #define RA2_ARRAYLIST_LISTPROC_FORMS // level-2 1.001: per-TU ArrayList forms for List_Proc (arraylist.h gate, L62)
 #define RA2_DICT_LISTPROC_CLEANUP // level-2 1.001: per-TU Dictionary friend for List_Proc (dict.h gate, L62)
 #include "always.h"
 
 #include "ownrdraw.h"
-#include "geoconst1.h" // RA2: the module's own copy of the geometry constants (its first initializers)
+// level-2 1.001: endE: no geoconst1.h: retail ownrdraw has no copy of SIZE_CELL_DIAGONAL .. ANGLE_90 (six startup initialisers fewer; crt_extras.md)
 #include "_keyboar.h"
 #include "_mixfile.h"
 #include "_rules.h"
@@ -30,6 +30,7 @@
 #include "dsaudio.h"
 #include "dsurface.h"
 #include "globals.h"
+enum CountAnchorLevelLeptonH { CountAnchorLevelLeptonH_1, CountAnchorLevelLeptonH_2, CountAnchorLevelLeptonH_3, CountAnchorLevelLeptonH_4, CountAnchorLevelLeptonH_5 }; // level-2 1.001: COUNT ANCHOR (end phase, endE) 6 C1 symbol numbers: the count of the LEVEL_LEPTON_H definition (globals.h) that RA2_GEO_DROP removes; without it Control_Proc 0x1e6550 moves 2 B (GetWindowLongA / GetParent operands). Traced (W54, fe.py D_noinc / D_n2 / D_A6): -6 for every global and named local after globals.h, 0 with the anchor
 #include "goptions.h"
 #include "hsv.h"
 #include "keyboard.h"
@@ -63,7 +64,7 @@
 #include "stringtable.h" // RA2: string-table text
 #include "dict.h" // RA2: wlib's Dictionary (the control and window tables)
 #include "arraylist.h" // RA2: wlib's ArrayList
-#include "geoconst2.h" // RA2: the module's slope and bridge constants (after globals.h)
+// level-2 1.001: endE: no geoconst2.h: retail ownrdraw has no copy of CellSlopeAngle .. COORD_NONE (five startup initialisers fewer; crt_extras.md)
 
 // RA2: the dialog code files its windows in the audio file window list (0x00A522B4), not in msgloop's modeless list
 void __fastcall Add_Audio_File_Window(HWND window); // RA2: 0x522B20

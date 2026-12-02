@@ -2,6 +2,15 @@
 
 ## Standard link check (P, after an integration's full check)
 
+One command since tools7 (2026-12-02); it runs exactly the four commands below (plain link with --compare-receipt to the previous
+canonical receipt, vtgap, twinfold, folded link) and prints one summary line; it refuses to start on a live lock:
+
+    python -I D:\CodexTemp\RedAlert2Temp\tools\level2_linkstd.py --expect-exact <N> --vote
+
+`--vote` adds the one-body-guard claim-move vote (level2_twinfold --vote). imgcheck classes since tools7: equivalent_end_member
+(proven end pointer + member offset) and equivalent_negative_index (`[i*scale + S-k]`) are equivalent classes like the others;
+`LEVEL2_IMGCHECK_RULES=pre-tools7` restores the old classification.
+
 Since tools6 (2026-12-02) the standard is a plain link, then the fold table regenerated from it, then the link with the three
 link steps (twin folding, dead pickfix copies dropped, reach through the linker's kept COMDAT) compared with the plain receipt:
 
