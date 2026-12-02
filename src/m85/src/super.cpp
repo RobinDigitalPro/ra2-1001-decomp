@@ -842,19 +842,19 @@ HRESULT STDMETHODCALLTYPE SuperClass::Save(IStream * stream, BOOL cleardirty)
 }
 
 
-void SuperClass::Detach(AbstractClass const * target, bool all)
-{
-	if (target == House) {
-		House = NULL;
-	}
-	if (target == Class) {
-		Class = NULL;
-	}
-	if (target == Animation) { // RA2: as above
-		Animation = NULL; // RA2: as above
-		AnimationGotInvalid = true; // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED SuperClass::Detach - virt1: twin of the claimed src/ra2/Super.CPP body 0x294150 (now named Detach there, the m85 slot name)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -142,7 +142,7 @@ void BinkHandle::Redraw_Frame(::Surface * surface, int x, int y)
     Erase_Subtitle(surface);
     void * buffer = surface->Lock();
     if (buffer) {
-        int pitch = surface->Get_Pitch();
+        int pitch = surface->Stride();
         int height = surface->Get_Height();
         BinkCopyToBuffer(Bink, buffer, pitch, height, x, y, SurfaceType | 0x80000000);
         surface->Unlock();

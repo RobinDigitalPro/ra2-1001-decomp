@@ -410,13 +410,13 @@ class BuildingClass : public TechnoClass
 		virtual ActionType What_Action(ObjectClass const * target, bool disallow_force = false) const override;
 		virtual ActionType What_Action(Cell const & cell, bool check_fog = false, bool disallow_force = false) const override;
 		virtual bool Can_Repair(void) const override;
-		virtual bool Is_In_Team(void) const override {return(false);} // RA2: 0x453B50
-		virtual bool Is_In_Same_Zone_As(ObjectClass const *) const override {return(true);} // RA2: 0x453B60
-		virtual ZGradientType Get_Z_Gradient(void) const override {return(ZGRAD_90DEG);} // RA2: 0x453B70
+		// level-2 1.001: virt1 Is_In_Team, Is_In_Same_Zone_As, Get_Z_Gradient, Is_Allowed_To_Leave_Map, Advance_Waypoint_Path and Draw_Action_Line(bool, int)
+		// level-2 1.001: virt1 are not overridden: the retail TechnoClass and BuildingClass vtables share 0x4537A0 / 0x4537B0 / 0x4537C0 / 0x4537F0 /
+		// level-2 1.001: virt1 0x453800 / 0x453830, TechnoClass's own techno.h inlines (their COMDATs sit in building.cpp's address range)
 		// level-2 1.001 (vslots1): GetLastFlightMapCoords, SetLastFlightMapCoords, IsParalyzed and Crash are TechnoClass's inlines below the class
-		virtual bool Is_Allowed_To_Leave_Map(void) const override {return(false);} // RA2: 0x453BA0
-		virtual void Advance_Waypoint_Path(void) override {} // RA2: 0x453BB0
-		virtual void Draw_Action_Line(bool, int) const override {} // RA2: 0x453BE0
+		enum CountAnchorVirt1 { VIRT1_ANCHOR_01, VIRT1_ANCHOR_02, VIRT1_ANCHOR_03, VIRT1_ANCHOR_04, VIRT1_ANCHOR_05, VIRT1_ANCHOR_06, VIRT1_ANCHOR_07, VIRT1_ANCHOR_08, VIRT1_ANCHOR_09, VIRT1_ANCHOR_10, VIRT1_ANCHOR_11, VIRT1_ANCHOR_12, VIRT1_ANCHOR_13, VIRT1_ANCHOR_14, VIRT1_ANCHOR_15, VIRT1_ANCHOR_16, VIRT1_ANCHOR_17, VIRT1_ANCHOR_18, VIRT1_ANCHOR_19, VIRT1_ANCHOR_20, VIRT1_ANCHOR_21, VIRT1_ANCHOR_22, VIRT1_ANCHOR_23, VIRT1_ANCHOR_24 }; // level-2 1.001: COUNT ANCHOR (end phase, virt1) 25 C1 symbol numbers (tag + 24 enumerators) in place of the six removed BuildingClass overrides (Is_In_Team ... Draw_Action_Line took 25: trace virt1 fe q_base / q_rm -25 for every Print_CRCs local); without it queue.cpp Print_CRCs 0x221b90 / Spread_Units_Around_Cell, sidebar Reposition_Sidebar / SelectClass::Action and startup WinMain move (W54, W61)
+
+
 		virtual bool Can_Demolish(void) const override;
 		bool Can_Upgrade(BuildingTypeClass const * upgrade, HouseClass const * upgrader) const;
 		bool Add_Upgrade(void);

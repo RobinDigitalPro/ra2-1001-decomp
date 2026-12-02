@@ -45,7 +45,7 @@ class MPCooperative : public MultiplayerGameMode // RA2: vtable 0x007A678C, 0x34
 		virtual bool UnfixAlliances(void) override; // RA2: 0x005A3EE0
 		virtual void PopulateTeamDropdownForPlayer(HWND hwnd, int index) override; // RA2: 0x005A3F70
 		virtual Cell * AssignStartingPositionsToHouse(Cell * result, int house, DynamicVectorClass<Cell> * coords, unsigned char * satisfied) override; // RA2: 0x005A3F90
-		virtual bool StartingPositionsToHouseBaseCells(char unused) override; // RA2: 0x005A4170
+		virtual bool Assign_Start_Positions(bool unused) override; // RA2: 0x005A4170 // level-2 1.001: virt1 slot 27 name of the base (was StartingPositionsToHouseBaseCells(char)); the kept vtable is ra2 MPCoop.cpp's (claim Slot27 0x1a0ea0)
 		virtual bool vt_entry_58(void) override; // RA2: 0x005A4250
 		virtual int RandomHumanCountryIndex(void) override; // RA2: 0x005A4540
 		virtual int RandomAICountryIndex(void) override; // RA2: 0x005A45F0

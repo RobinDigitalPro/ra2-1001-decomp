@@ -738,7 +738,7 @@ Cell * MPCooperative::AssignStartingPositionsToHouse(Cell * result, int house, D
 /// <summary>
 /// Gives every house that takes part a starting cell, which becomes the center of its base.
 /// </summary>
-bool MPCooperative::StartingPositionsToHouseBaseCells(char unused) // RA2: 0x005A4170
+bool MPCooperative::Assign_Start_Positions(bool unused) // RA2: 0x005A4170 // level-2 1.001: virt1 base slot 27 name (unclaimed twin of the ra2 MPCoop.cpp claim Slot27 0x1a0ea0, not in the kept vtable)
 {
 	DynamicVectorClass<Cell> cells = Build_Start_Waypoint_List(unused); // RA2: as above
 	unsigned char taken[16]; // RA2: as above

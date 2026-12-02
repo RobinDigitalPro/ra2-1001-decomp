@@ -5,7 +5,7 @@
 #include "FIXSTR.H"
 
 class CCINIClass;
-class CRCEngine;
+class CRCEngine; enum TheaterType; // level-2 1.001: virt1 (VC6 incomplete-enum extension) the m85 parameter type of Init_Theater
 
 class AbstractTypeClass : public AbstractClass {
 public:
@@ -16,7 +16,7 @@ public:
     bool operator == (char const * name) const;
 
     virtual void Compute_CRC(CRCEngine & crc) const;
-    virtual void Load_Theater_Art(int theater);
+    virtual void Init_Theater(TheaterType theater); // level-2 1.001: virt1 m85 abstype.h slot 24 name (was Load_Theater_Art(int))
     virtual bool Read_INI(CCINIClass const & ini);
     virtual bool Write_INI(CCINIClass & ini) const;
 

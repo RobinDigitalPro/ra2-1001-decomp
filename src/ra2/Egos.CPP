@@ -230,8 +230,8 @@ class BitFont; int OD_Draw_Text(unsigned color, BitFont * font, RectangleStruct 
 class DSurface : public XSurface {
 public:
     DSurface(int width, int height, unsigned char system_memory);   // 0x4aa1b0 (m85 dsurface.h)
-    virtual int Get_Bytes_Per_Pixel(void) const;            // slot 28, 0x4aa970
-    virtual int Get_Pitch(void) const;                      // slot 29, 0x4aa980
+    virtual int Bytes_Per_Pixel(void) const;                // slot 28, 0x4aa970 // level-2 1.001: virt1 m85 name (was Get_Bytes_Per_Pixel)
+    virtual int Stride(void) const;                         // slot 29, 0x4aa980 // level-2 1.001: virt1 m85 name (was Get_Pitch)
 private:
     char DSurfaceData[0x10];                                // +0x14, layout not reconstructed
 };

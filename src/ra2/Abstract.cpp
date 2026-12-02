@@ -14,7 +14,7 @@ static RectangleStruct const RECT_NONE(0, 0, 0, 0);
 
 int __stdcall AbstractClass::What_Am_I() const
 {
-    return Kind_Of();
+    return Fetch_RTTI();
 }
 
 int __stdcall AbstractClass::Fetch_ID() const
@@ -94,7 +94,7 @@ HRESULT __stdcall AbstractClass::Save(IStream * pStm, BOOL fClearDirty)
     AbstractClass * ptr = this;
     HRESULT hr = pStm->Write(&ptr, sizeof(ptr), NULL);
     if (FAILED(hr)) return hr;
-    hr = pStm->Write(this, Size_Of(), NULL);
+    hr = pStm->Write(this, Fetch_Object_Size(), NULL);
     if (SUCCEEDED(hr) && fClearDirty) Dirty = false;
     return hr;
 }
@@ -109,7 +109,7 @@ HRESULT __stdcall AbstractClass::Load(IStream * pStm)
     if (SUCCEEDED(hr)) {
         Swizzler.Here_I_Am(id, this);
         int refcount = RefCount;
-        hr = pStm->Read(this, Size_Of(), NULL);
+        hr = pStm->Read(this, Fetch_Object_Size(), NULL);
         RefCount = refcount;
     }
     return hr;
@@ -120,11 +120,11 @@ HRESULT __stdcall AbstractClass::GetSizeMax(ULARGE_INTEGER * pcbSize)
     if (pcbSize == NULL) {
         return E_POINTER;
     }
-    pcbSize->QuadPart = (DWORD)(Size_Of() + 4);
+    pcbSize->QuadPart = (DWORD)(Fetch_Object_Size() + 4);
     return S_OK;
 }
 
-bool AbstractClass::Is_Dead() const
+bool AbstractClass::Is_Inactive() const // level-2 1.001: virt1 m85 Is_Inactive (was Is_Dead)
 {
     return true;
 }
@@ -138,21 +138,21 @@ void AbstractClass::Init()
 {
 }
 
-void AbstractClass::Pointer_Expired(AbstractClass * object, bool removed)
+void AbstractClass::Detach(AbstractClass const * object, bool removed) // level-2 1.001: virt1 one name per slot: m85 Detach (was Pointer_Expired)
 {
 }
 
-int AbstractClass::Owner_House_Index() const
+HousesType AbstractClass::Owner() const // level-2 1.001: virt1 m85 Owner (was int Owner_House_Index)
 {
-    return -1;
+    return (HousesType)-1; // level-2 1.001: virt1 HOUSE_NONE
 }
 
-HouseClass * AbstractClass::Owner_House() const
+HouseClass * AbstractClass::Owner_HouseClass() const // level-2 1.001: virt1 m85 Owner_HouseClass (was Owner_House)
 {
     return NULL;
 }
 
-int AbstractClass::Array_Index() const
+int AbstractClass::Fetch_Heap_ID() const // level-2 1.001: virt1 m85 Fetch_Heap_ID (was Array_Index)
 {
     return 0;
 }
@@ -167,17 +167,17 @@ CoordStruct AbstractClass::Destination_Coord(TechnoClass * docker) const
     return Center_Coord();
 }
 
-bool AbstractClass::Is_On_Floor() const
+bool AbstractClass::On_Ground() const // level-2 1.001: virt1 m85 On_Ground (was Is_On_Floor)
 {
     return false;
 }
 
-bool AbstractClass::Is_In_Air() const
+bool AbstractClass::In_Air() const // level-2 1.001: virt1 m85 In_Air (was Is_In_Air)
 {
     return false;
 }
 
-CoordStruct AbstractClass::Target_Coord() const
+CoordStruct AbstractClass::As_Coord() const // level-2 1.001: virt1 m85 As_Coord (was Target_Coord)
 {
     return Center_Coord();
 }
@@ -186,11 +186,11 @@ void AbstractClass::AI()
 {
 }
 
-bool __stdcall AbstractClass::INoticeSink_Unknown(DWORD value)
+bool AbstractClass::Unknown_Virtual_0(int, int) // level-2 1.001: virt1 m85 INoticeSink slot (was __stdcall INoticeSink_Unknown(DWORD))
 {
     return false;
 }
 
-void __stdcall AbstractClass::INoticeSource_Unknown()
+void AbstractClass::Set_Notice(int) // level-2 1.001: virt1 m85 INoticeSource slot (was __stdcall INoticeSource_Unknown())
 {
 }

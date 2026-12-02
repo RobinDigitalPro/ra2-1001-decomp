@@ -77,6 +77,6 @@ void AbstractTypeClass::Compute_CRC(CRCEngine & crc) const
     crc(UINameLabel);
 }
 
-void AbstractTypeClass::Load_Theater_Art(int theater)
+inline void AbstractTypeClass::Init_Theater(TheaterType theater) // level-2 1.001: virt1 m85 name; inline like the m85 abstype.h class body (both pick-any COMDATs, W59), was Load_Theater_Art(int)
 {
 }

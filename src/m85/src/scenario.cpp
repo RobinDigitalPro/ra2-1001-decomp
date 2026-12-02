@@ -2065,7 +2065,7 @@ void Multiplayer_Last_Minute_Fixups(bool official)
 		int save_init = ScenarioInit;			// turn ScenarioInit off
 		ScenarioInit = 0;
 		if (Session.MPGameMode != NULL) { // RA2: the game mode places the units
-			Session.MPGameMode->StartingPositionsToHouseBaseCells(official); // RA2: 0x65E95B, vtable slot 0x6C (its char is official)
+			Session.MPGameMode->Assign_Start_Positions(official); // RA2: 0x65E95B, vtable slot 0x6C (its char is official) // level-2 1.001: virt1 slot 27 owner name
 			Session.MPGameMode->GenerateUnits(); // RA2: 0x5B7CE0
 		} else {
 			Create_Units(official);

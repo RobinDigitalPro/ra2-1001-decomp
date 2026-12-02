@@ -413,10 +413,10 @@ int XSurface::Draw_Dashed_Line(Point2D const & startpoint, Point2D const & endpo
 /// The plain surface carries no alpha mask, so it refuses the request. DSurface supplies
 /// the working version of this routine.
 /// </summary>
-int XSurface::Draw_Masked_Dashed_Line(Point2D const & startpoint, Point2D const & endpoint, unsigned color, bool pattern[], int offset, bool draw_on_zero_alpha)
-{
-	return(false);
-}
+// level-2 1.001: REMOVED XSurface::Draw_Masked_Dashed_Line - virt1: twin of the claimed src/ra2/unnamed/TU_75F270.cpp body (the ra2 SURFACE.H view now has this m85 decoration, so every XSurface-family vtable slot reaches the claim)
+
+
+
 
 
 /// <summary>
@@ -424,10 +424,10 @@ int XSurface::Draw_Masked_Dashed_Line(Point2D const & startpoint, Point2D const 
 /// The plain surface carries no alpha mask, so it refuses the request. DSurface supplies
 /// the working version of this routine.
 /// </summary>
-bool XSurface::Draw_Masked_Line(Point2D const & startpoint, Point2D const & endpoint, unsigned color, bool draw_on_zero_alpha)
-{
-	return(false);
-}
+// level-2 1.001: REMOVED XSurface::Draw_Masked_Line - virt1: twin of the claimed src/ra2/unnamed/TU_75F270.cpp body (the ra2 SURFACE.H view now has this m85 decoration, so every XSurface-family vtable slot reaches the claim)
+
+
+
 
 
 /// <summary>
@@ -435,10 +435,10 @@ bool XSurface::Draw_Masked_Line(Point2D const & startpoint, Point2D const & endp
 /// The plain surface has no depth buffer to work against, so it refuses the request.
 /// DSurface supplies the working version of this routine.
 /// </summary>
-bool XSurface::Draw_Depth_Shaded_Line(Rect const & cliprect, Point2D const & startpoint, Point2D const & endpoint, unsigned color, int start_depth, int end_depth, bool write_depth)
-{
-	return(false);
-}
+// level-2 1.001: REMOVED XSurface::Draw_Depth_Shaded_Line - virt1: twin of the claimed src/ra2/unnamed/TU_75F270.cpp body (the ra2 SURFACE.H view now has this m85 decoration, so every XSurface-family vtable slot reaches the claim)
+
+
+
 
 
 /// <summary>
@@ -446,10 +446,10 @@ bool XSurface::Draw_Depth_Shaded_Line(Rect const & cliprect, Point2D const & sta
 /// The plain surface has no depth buffer to work against, so it refuses the request.
 /// DSurface supplies the working version of this routine.
 /// </summary>
-bool XSurface::Draw_Depth_Glow_Line(Rect const & cliprect, Point2D const & startpoint, Point2D const & endpoint, int glow_strength, int start_depth, int end_depth, bool write_depth)
-{
-	return(false);
-}
+// level-2 1.001: REMOVED XSurface::Draw_Depth_Glow_Line - virt1: twin of the claimed src/ra2/unnamed/TU_75F270.cpp body (the ra2 SURFACE.H view now has this m85 decoration, so every XSurface-family vtable slot reaches the claim)
+
+
+
 
 
 /// <summary>
@@ -457,16 +457,16 @@ bool XSurface::Draw_Depth_Glow_Line(Rect const & cliprect, Point2D const & start
 /// The plain surface has no depth buffer to work against, so it refuses the request.
 /// DSurface supplies the working version of this routine.
 /// </summary>
-bool XSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const & startpoint, Point2D const & endpoint, RGBClass & color, int start_depth, int end_depth, bool write_depth, bool blend_red, bool blend_green, bool blend_blue, float intensity)
-{
-	return(false);
-}
+// level-2 1.001: REMOVED XSurface::Draw_Depth_Antialiased_Line - virt1: twin of the claimed src/ra2/unnamed/TU_75F270.cpp body (the ra2 SURFACE.H view now has this m85 decoration, so every XSurface-family vtable slot reaches the claim)
 
 
-bool XSurface::Draw_RGB_Multiplying_Line(Rect const & cliprect, Point2D const & startpoint, Point2D const & endpoint, RGBClass const & color, float intensity, int start_depth, int end_depth) // RA2
-{
-	return(false); // RA2: XSurface's version returns false
-}
+
+
+
+// level-2 1.001: REMOVED XSurface::Draw_RGB_Multiplying_Line - virt1: twin of the claimed src/ra2/unnamed/TU_75F270.cpp body (the ra2 SURFACE.H view now has this m85 decoration, so every XSurface-family vtable slot reaches the claim)
+
+
+
 
 
 /// <summary>
@@ -728,24 +728,24 @@ bool XSurface::Put_Pixel(Point2D const & point, int color)
 /// <param name="rect">The clipping rectangle that the point must fall within.</param>
 /// <returns>Returns with the raw color value of the pixel, or zero if the point was
 /// clipped away.</returns>
-int XSurface::Get_Pixel_Clip(Point2D const & point, Rect const & rect) const
-{
-	unsigned pixel = 0;
+// level-2 1.001: REMOVED XSurface::Get_Pixel_Clip - virt1: twin of the claimed src/ra2/unnamed/TU_75F270.cpp body (the ra2 SURFACE.H view now has this m85 decoration, so every XSurface-family vtable slot reaches the claim)
 
-	if (rect.Is_Point_Within(point)) {
-		void *buffptr = Lock(point);
 
-		if (buffptr != NULL) {
-			if (Bytes_Per_Pixel() == 2) {
-				pixel = *static_cast<unsigned short *>(buffptr);
-			} else {
-				pixel = *static_cast<unsigned char *>(buffptr);
-			}
-			Unlock();
-		}
-	}
-	return(pixel);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /// <summary>
@@ -753,23 +753,23 @@ int XSurface::Get_Pixel_Clip(Point2D const & point, Rect const & rect) const
 /// </summary>
 /// <param name="rect">The clipping rectangle that the point must fall within.</param>
 /// <returns>bool; Was the pixel plotted?</returns>
-bool XSurface::Put_Pixel_Clip(Point2D const & point, int color, Rect const & rect)
-{
-	if (rect.Is_Point_Within(point)) {
-		void *buffptr = Lock(point);
+// level-2 1.001: REMOVED XSurface::Put_Pixel_Clip - virt1: twin of the claimed src/ra2/unnamed/TU_75F270.cpp body (the ra2 SURFACE.H view now has this m85 decoration, so every XSurface-family vtable slot reaches the claim)
 
-		if (buffptr != NULL) {
-			if (Bytes_Per_Pixel() == 2) {
-				*static_cast<unsigned short *>(buffptr) = color;
-			} else {
-				*static_cast<unsigned char *>(buffptr) = color;
-			}
-			Unlock();
-			return(true);
-		}
-	}
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /***********************************************************************************************
@@ -941,10 +941,10 @@ bool XSurface::Fill_Rect(Rect const & cliprect, Rect const & fillrect, int color
 /// The plain surface cannot blend what it draws with what is already there, so it refuses
 /// the request. DSurface supplies the working version of this routine.
 /// </summary>
-bool XSurface::Fill_Rect_Trans(Rect const & rect, RGBClass const & color, unsigned int opacity)
-{
-	return(false);
-}
+// level-2 1.001: REMOVED XSurface::Fill_Rect_Trans - virt1: twin of the claimed src/ra2/unnamed/TU_75F270.cpp body (the ra2 SURFACE.H view now has this m85 decoration, so every XSurface-family vtable slot reaches the claim)
+
+
+
 
 
 /// <summary>

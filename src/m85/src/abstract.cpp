@@ -97,12 +97,12 @@
 /// reports inactive. Objects that can be placed in the world override this.
 /// </summary>
 /// <returns>bool; Is the object inactive?</returns>
-bool AbstractClass::Is_Inactive(void) const
-{
-	assert(this != NULL);
+// level-2 1.001: REMOVED AbstractClass::Is_Inactive - virt1: twin of the claimed src/ra2/Abstract.cpp body; the ra2 AbstractClass view now uses this m85 name, so every vtable slot reaches the claim
 
-	return(true);
-}
+
+
+
+
 
 
 // RA2: Is_Techno is not defined here: Is_Inactive (0x004101E0) is directly followed by IsDirty (0x004101F0).
@@ -121,11 +121,11 @@ bool AbstractClass::Is_Inactive(void) const
 /// </summary>
 /// <param name="target">The object that is about to disappear.</param>
 /// <param name="all">Should every reference be severed, including cargo and radio links?</param>
-void AbstractClass::Detach(AbstractClass const * target, bool all)
-{
-	assert(this != NULL);
+// level-2 1.001: REMOVED AbstractClass::Detach - virt1: twin of the claimed src/ra2/Abstract.cpp body; the ra2 AbstractClass view now uses this m85 name, so every vtable slot reaches the claim
 
-}
+
+
+
 
 
 // RA2: Get_Object_Size_Delta is not in RA2's vtables (see abstract.h).
@@ -136,12 +136,12 @@ void AbstractClass::Detach(AbstractClass const * target, bool all)
 /// The bare abstract object belongs to nobody. Ownable objects override this.
 /// </summary>
 /// <returns>Returns with the owning house, or HOUSE_NONE when the object is unowned.</returns>
-HousesType AbstractClass::Owner(void) const
-{
-	assert(this != NULL);
+// level-2 1.001: REMOVED AbstractClass::Owner - virt1: twin of the claimed src/ra2/Abstract.cpp body; the ra2 AbstractClass view now uses this m85 name, so every vtable slot reaches the claim
 
-	return(HOUSE_NONE);
-}
+
+
+
+
 
 
 /// <summary>
@@ -149,12 +149,12 @@ HousesType AbstractClass::Owner(void) const
 /// </summary>
 /// <returns>Returns with a pointer to the owning house, or NULL when the object
 /// is unowned.</returns>
-HouseClass *AbstractClass::Owner_HouseClass(void) const
-{
-	assert(this != NULL);
+// level-2 1.001: REMOVED AbstractClass::Owner_HouseClass - virt1: twin of the claimed src/ra2/Abstract.cpp body; the ra2 AbstractClass view now uses this m85 name, so every vtable slot reaches the claim
 
-	return(NULL);
-}
+
+
+
+
 
 
 /// <summary>
@@ -162,12 +162,12 @@ HouseClass *AbstractClass::Owner_HouseClass(void) const
 /// </summary>
 /// <returns>Returns with the heap index, or zero for an object that does not
 /// live in a heap.</returns>
-int AbstractClass::Fetch_Heap_ID(void) const
-{
-	assert(this != NULL);
+// level-2 1.001: REMOVED AbstractClass::Fetch_Heap_ID - virt1: twin of the claimed src/ra2/Abstract.cpp body; the ra2 AbstractClass view now uses this m85 name, so every vtable slot reaches the claim
 
-	return(0);
-}
+
+
+
+
 
 
 /***********************************************************************************************
@@ -202,20 +202,20 @@ int AbstractClass::Fetch_Heap_ID(void) const
 /// Determines if this object is resting on the ground.
 /// </summary>
 /// <returns>bool; Is the object on the ground?</returns>
-bool AbstractClass::On_Ground(void) const
-{
-	return(false);
-}
+// level-2 1.001: REMOVED AbstractClass::On_Ground - virt1: twin of the claimed src/ra2/Abstract.cpp body; the ra2 AbstractClass view now uses this m85 name, so every vtable slot reaches the claim
+
+
+
 
 
 /// <summary>
 /// Determines if this object is airborne.
 /// </summary>
 /// <returns>bool; Is the object in the air?</returns>
-bool AbstractClass::In_Air(void) const
-{
-	return(false);
-}
+// level-2 1.001: REMOVED AbstractClass::In_Air - virt1: twin of the claimed src/ra2/Abstract.cpp body; the ra2 AbstractClass view now uses this m85 name, so every vtable slot reaches the claim
+
+
+
 
 
 /// <summary>
@@ -224,23 +224,23 @@ bool AbstractClass::In_Air(void) const
 /// reference point override this.
 /// </summary>
 /// <returns>Returns with the object's coordinate.</returns>
-Coord AbstractClass::As_Coord(void) const
-{
-	assert(this != NULL);
-
-	return(Center_Coord());
-}
+// level-2 1.001: REMOVED AbstractClass::As_Coord - virt1: twin of the claimed src/ra2/Abstract.cpp body; the ra2 AbstractClass view now uses this m85 name, so every vtable slot reaches the claim
 
 
 
 
 
-bool AbstractClass::Unknown_Virtual_0(int, int) // RA2: see INoticeSink (abstract.h)
-{
-	return(false); // RA2: AbstractClass's version is xor al, al; ret 8
-}
 
 
-void AbstractClass::Set_Notice(int) // RA2: see INoticeSource (abstract.h); AbstractClass's version is ret 4
-{
-}
+
+
+
+// level-2 1.001: REMOVED AbstractClass::Unknown_Virtual_0 - virt1: twin of the claimed src/ra2/Abstract.cpp body; the ra2 AbstractClass view now uses this m85 name, so every vtable slot reaches the claim
+
+
+
+
+
+// level-2 1.001: REMOVED AbstractClass::Set_Notice - virt1: twin of the claimed src/ra2/Abstract.cpp body; the ra2 AbstractClass view now uses this m85 name, so every vtable slot reaches the claim
+
+

@@ -57,11 +57,11 @@ public:
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
 
-    virtual void Pointer_Expired(AbstractClass * object, bool removed);
-    virtual int Kind_Of() const;
-    virtual int Size_Of() const;
+    virtual void Detach(AbstractClass const * object, bool removed); // level-2 1.001: virt1 m85 slot name
+    virtual RTTIType Fetch_RTTI() const; // level-2 1.001: virt1 m85 slot 11 name (was int Kind_Of)
+    virtual int Fetch_Object_Size() const; // level-2 1.001: virt1 m85 slot 12 name (was Size_Of)
     virtual void Compute_CRC(CRCEngine & crc) const;
-    virtual int Array_Index() const;
+    virtual int Fetch_Heap_ID() const; // level-2 1.001: virt1 m85 slot name
     virtual bool Read_INI(CCINIClass const & ini);
     virtual bool Write_INI(CCINIClass & ini) const;
 
@@ -209,21 +209,21 @@ bool TriggerTypeClass::Is_Linked_To_Local(int data) const
     return found;
 }
 
-void TriggerTypeClass::Pointer_Expired(AbstractClass * object, bool removed)
+void TriggerTypeClass::Detach(AbstractClass const * object, bool removed) // level-2 1.001: virt1 m85 slot name (was Pointer_Expired)
 {
     if (Next != NULL && Next == object) {
         Next = Next->Next;
     }
     TActionClass * action;
     for (action = Actions; action != NULL; action = action->Next) {
-        action->Pointer_Expired(object, true);
+        action->Detach(object, true);
     }
     if (Actions == object) {
         Actions = Actions->Next;
     }
     TEventClass * event;
     for (event = Events; event != NULL; event = event->Next) {
-        event->Pointer_Expired(object, true);
+        event->Detach(object, true);
     }
     if (Events == object) {
         Events = Events->Next;
@@ -335,17 +335,17 @@ HRESULT __stdcall TriggerTypeClass::Save(IStream * pStm, BOOL fClearDirty)
     return hr;
 }
 
-int TriggerTypeClass::Kind_Of() const
+RTTIType TriggerTypeClass::Fetch_RTTI() const // level-2 1.001: virt1 m85 slot name (was int Kind_Of)
 {
-    return 0x27;
+    return (RTTIType)0x27;
 }
 
-int TriggerTypeClass::Size_Of() const
+int TriggerTypeClass::Fetch_Object_Size() const // level-2 1.001: virt1 m85 slot name (was Size_Of)
 {
     return sizeof(TriggerTypeClass);
 }
 
-int TriggerTypeClass::Array_Index() const
+int TriggerTypeClass::Fetch_Heap_ID() const // level-2 1.001: virt1 m85 slot name (was Array_Index)
 {
     return ArrayIndex;
 }

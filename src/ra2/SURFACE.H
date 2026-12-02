@@ -5,7 +5,7 @@
 #include "RECT.H"
 #include "BUFFER.H"
 #include "POINT.H"
-
+class RGBClass; // level-2 1.001: virt1 for the m85 xsurface.h decorations below
 class Surface {
 public:
     Surface(int width, int height) : Width(width), Height(height) {}
@@ -18,29 +18,29 @@ public:
     virtual bool Fill_Rect(RectangleStruct const & area, int color) = 0;
     virtual bool Fill_Rect(RectangleStruct const & cliprect, RectangleStruct const & area, int color) = 0;
     virtual bool Fill(int color) = 0;
-    virtual bool Fill_Rect_Trans(RectangleStruct & area, unsigned color, unsigned opacity) = 0;
-    virtual void Draw_Ellipse(int x, int y, int rx, int ry, RectangleStruct clip, unsigned color) = 0;
+    virtual bool Fill_Rect_Trans(RectangleStruct const & area, RGBClass const & color, unsigned opacity) = 0; // level-2 1.001: virt1 m85 decoration, slot 7 (was (RectangleStruct &, unsigned, unsigned))
+    virtual bool Draw_Ellipse(Point2D point, int radius_x, int radius_y, RectangleStruct clip, int color) = 0; // level-2 1.001: virt1 m85 decoration, slot 8 (was void (int, int, int, int, RectangleStruct, unsigned)); claimed m85 0x360000
     virtual bool Put_Pixel(Point2D const & point, int color) = 0;
     virtual int Get_Pixel(Point2D const & point) const = 0;
     virtual bool Draw_Line(Point2D const & start, Point2D const & end, int color) = 0;
     virtual bool Draw_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, int color) = 0;
-    virtual bool Slot13(int, int, int, int, int, int, int) = 0;
-    virtual bool Slot14(int, int, int, int, int, int, int) = 0;
-    virtual bool Slot15(int, int, int, int, int, int, int, int, int, int, int) = 0;
-    virtual bool Slot16(int, int, int, int, int, int, int) = 0;
-    virtual bool Plot_Line(RectangleStruct & cliprect, Point2D & start, Point2D & end, void (* plot)(Point2D & point)) = 0;
-    virtual int Draw_Dashed_Line(Point2D & start, Point2D & end, unsigned color, bool * pattern, int offset) = 0;
-    virtual int Slot19(int, int, int, int, int, int) = 0;
-    virtual bool Slot20(int, int, int, int) = 0;
+    virtual bool Draw_Depth_Shaded_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, unsigned color, int start_depth, int end_depth, bool write_depth) = 0; // level-2 1.001: virt1 m85 decoration, slot 13 (was Slot13)
+    virtual bool Draw_Depth_Glow_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, int glow_strength, int start_depth, int end_depth, bool write_depth) = 0; // level-2 1.001: virt1 m85 decoration, slot 14 (was Slot14)
+    virtual bool Draw_Depth_Antialiased_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, RGBClass & color, int start_depth, int end_depth, bool write_depth, bool blend_red, bool blend_green, bool blend_blue, float intensity) = 0; // level-2 1.001: virt1 m85 decoration, slot 15 (was Slot15)
+    virtual bool Draw_RGB_Multiplying_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, RGBClass const & color, float intensity, int start_depth, int end_depth) = 0; // level-2 1.001: virt1 m85 decoration, slot 16 (was Slot16)
+    virtual bool Plot_Line(RectangleStruct const & cliprect, Point2D & start, Point2D & end, void (* plot)(Point2D const & point)) = 0; // level-2 1.001: virt1 m85 decoration, slot 17; claimed m85 0x35f840
+    virtual int Draw_Dashed_Line(Point2D const & start, Point2D const & end, unsigned color, bool pattern[], int offset) = 0; // level-2 1.001: virt1 m85 decoration, slot 18; claimed m85 0x35f570
+    virtual int Draw_Masked_Dashed_Line(Point2D const & start, Point2D const & end, unsigned color, bool pattern[], int offset, bool draw_on_zero_alpha) = 0; // level-2 1.001: virt1 m85 decoration, slot 19 (was Slot19)
+    virtual bool Draw_Masked_Line(Point2D const & start, Point2D const & end, unsigned color, bool draw_on_zero_alpha) = 0; // level-2 1.001: virt1 m85 decoration, slot 20 (was Slot20)
     virtual bool Draw_Rect(RectangleStruct const & rect, int color) = 0;
     virtual bool Draw_Rect(RectangleStruct const & cliprect, RectangleStruct const & rect, int color) = 0;
-    virtual void * Lock(Point2D point = Point2D(0, 0)) = 0;
-    virtual bool Unlock(void) = 0;
-    virtual bool Can_Lock(int x = 0, int y = 0) { return true; }
-    virtual bool Can_Blit(int x = 0, int y = 0) { return true; }
+    virtual void * Lock(Point2D point = Point2D(0, 0)) const = 0; // level-2 1.001: virt1 const as m85 surface.h (vtable owner, W50)
+    virtual bool Unlock(void) const = 0; // level-2 1.001: virt1 const as m85 surface.h
+    virtual bool Can_Lock(int x = 0, int y = 0) const { return true; } // level-2 1.001: virt1 const as m85 surface.h
+    virtual bool entry_64(Point2D point = Point2D(0, 0)) const { return true; } // level-2 1.001: virt1 m85 surface.h slot 26 name / decoration (was Can_Blit(int, int), same body mov al,1; ret 8)
     virtual bool Is_Locked(void) const = 0;
-    virtual int Get_Bytes_Per_Pixel(void) const = 0;
-    virtual int Get_Pitch(void) const = 0;
+    virtual int Bytes_Per_Pixel(void) const = 0; // level-2 1.001: virt1 m85 slot 28 name (was Get_Bytes_Per_Pixel)
+    virtual int Stride(void) const = 0; // level-2 1.001: virt1 m85 slot 29 name (was Get_Pitch)
     virtual RectangleStruct Get_Rect(void) const {
         RectangleStruct rect;
         rect.X = 0;
@@ -69,33 +69,33 @@ public: static bool Prep_For_Blit(Surface & dest, RectangleStruct const & dclipr
     virtual bool Fill_Rect(RectangleStruct const & area, int color);
     virtual bool Fill_Rect(RectangleStruct const & cliprect, RectangleStruct const & area, int color);
     virtual bool Fill(int color);
-    virtual bool Fill_Rect_Trans(RectangleStruct & area, unsigned color, unsigned opacity);
-    virtual void Draw_Ellipse(int x, int y, int rx, int ry, RectangleStruct clip, unsigned color);
+    virtual bool Fill_Rect_Trans(RectangleStruct const & area, RGBClass const & color, unsigned opacity); // level-2 1.001: virt1 m85 decoration, slot 7 (was (RectangleStruct &, unsigned, unsigned))
+    virtual bool Draw_Ellipse(Point2D point, int radius_x, int radius_y, RectangleStruct clip, int color); // level-2 1.001: virt1 m85 decoration, slot 8 (was void (int, int, int, int, RectangleStruct, unsigned)); claimed m85 0x360000
     virtual bool Put_Pixel(Point2D const & point, int color);
     virtual int Get_Pixel(Point2D const & point) const;
     virtual bool Draw_Line(Point2D const & start, Point2D const & end, int color);
     virtual bool Draw_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, int color);
-    virtual bool Slot13(int, int, int, int, int, int, int);
-    virtual bool Slot14(int, int, int, int, int, int, int);
-    virtual bool Slot15(int, int, int, int, int, int, int, int, int, int, int);
-    virtual bool Slot16(int, int, int, int, int, int, int);
-    virtual bool Plot_Line(RectangleStruct & cliprect, Point2D & start, Point2D & end, void (* plot)(Point2D & point));
-    virtual int Draw_Dashed_Line(Point2D & start, Point2D & end, unsigned color, bool * pattern, int offset);
-    virtual int Slot19(int, int, int, int, int, int);
-    virtual bool Slot20(int, int, int, int);
+    virtual bool Draw_Depth_Shaded_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, unsigned color, int start_depth, int end_depth, bool write_depth); // level-2 1.001: virt1 m85 decoration, slot 13 (was Slot13)
+    virtual bool Draw_Depth_Glow_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, int glow_strength, int start_depth, int end_depth, bool write_depth); // level-2 1.001: virt1 m85 decoration, slot 14 (was Slot14)
+    virtual bool Draw_Depth_Antialiased_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, RGBClass & color, int start_depth, int end_depth, bool write_depth, bool blend_red, bool blend_green, bool blend_blue, float intensity); // level-2 1.001: virt1 m85 decoration, slot 15 (was Slot15)
+    virtual bool Draw_RGB_Multiplying_Line(RectangleStruct const & cliprect, Point2D const & start, Point2D const & end, RGBClass const & color, float intensity, int start_depth, int end_depth); // level-2 1.001: virt1 m85 decoration, slot 16 (was Slot16)
+    virtual bool Plot_Line(RectangleStruct const & cliprect, Point2D & start, Point2D & end, void (* plot)(Point2D const & point)); // level-2 1.001: virt1 m85 decoration, slot 17; claimed m85 0x35f840
+    virtual int Draw_Dashed_Line(Point2D const & start, Point2D const & end, unsigned color, bool pattern[], int offset); // level-2 1.001: virt1 m85 decoration, slot 18; claimed m85 0x35f570
+    virtual int Draw_Masked_Dashed_Line(Point2D const & start, Point2D const & end, unsigned color, bool pattern[], int offset, bool draw_on_zero_alpha); // level-2 1.001: virt1 m85 decoration, slot 19 (was Slot19)
+    virtual bool Draw_Masked_Line(Point2D const & start, Point2D const & end, unsigned color, bool draw_on_zero_alpha); // level-2 1.001: virt1 m85 decoration, slot 20 (was Slot20)
     virtual bool Draw_Rect(RectangleStruct const & rect, int color);
     virtual bool Draw_Rect(RectangleStruct const & cliprect, RectangleStruct const & rect, int color);
-    virtual void * Lock(Point2D point = Point2D(0, 0)) { LockLevel++; return NULL; }
-    virtual bool Unlock(void) { LockLevel--; return true; }
+    virtual void * Lock(Point2D point = Point2D(0, 0)) const { LockLevel++; return NULL; } // level-2 1.001: virt1 const as m85 xsurface.h
+    virtual bool Unlock(void) const { LockLevel--; return true; } // level-2 1.001: virt1 const as m85 xsurface.h
     virtual bool Is_Locked(void) const { return LockLevel != 0; }
     virtual bool Is_Direct_Draw(void) const { return false; }
     // slots 34/35 (XSurface only)
-    virtual bool Put_Pixel_Clip(Point2D & point, unsigned color, RectangleStruct & cliprect);
-    virtual unsigned Get_Pixel_Clip(Point2D & point, RectangleStruct & cliprect);
+    virtual bool Put_Pixel_Clip(Point2D const & point, int color, RectangleStruct const & cliprect); // level-2 1.001: virt1 m85 decoration (was (Point2D &, unsigned, RectangleStruct &))
+    virtual int Get_Pixel_Clip(Point2D const & point, RectangleStruct const & cliprect) const; // level-2 1.001: virt1 m85 decoration (was unsigned (Point2D &, RectangleStruct &), not const)
 
     void Fill_Circle(int x, int y, int radius, RectangleStruct clip, unsigned color);
 
-    int LockLevel;       // +0x0c
+    mutable int LockLevel;       // +0x0c // level-2 1.001: virt1 mutable as m85 xsurface.h LockCount (const Lock / Unlock)
     int BytesPerPixel;   // +0x10
 };
 
@@ -108,12 +108,12 @@ public:
     }
 
 
-    virtual void * Lock(Point2D point = Point2D(0, 0)) {
+    virtual void * Lock(Point2D point = Point2D(0, 0)) const { // level-2 1.001: virt1 const as m85 bsurface.h
         XSurface::Lock();
-        return (char *)Buffer.Get_Buffer() + point.Y * Get_Pitch() + point.X * Get_Bytes_Per_Pixel();
+        return (char *)Buffer.Get_Buffer() + point.Y * Stride() + point.X * Bytes_Per_Pixel();
     }
-    virtual int Get_Bytes_Per_Pixel(void) const { return BytesPerPixel; }
-    virtual int Get_Pitch(void) const { return Get_Width() * BytesPerPixel; }
+    virtual int Bytes_Per_Pixel(void) const { return BytesPerPixel; } // level-2 1.001: virt1 m85 bsurface.h name (was Get_Bytes_Per_Pixel)
+    virtual int Stride(void) const { return Get_Width() * BytesPerPixel; } // level-2 1.001: virt1 m85 bsurface.h name (was Get_Pitch)
 
     Buffer Buffer;  // +0x14
 };

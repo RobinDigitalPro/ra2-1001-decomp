@@ -74,9 +74,9 @@ public:
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
 
-    virtual void Pointer_Expired(AbstractClass * object, bool removed);
-    virtual int Kind_Of() const;
-    virtual int Size_Of() const;
+    virtual void Detach(AbstractClass const * object, bool removed); // level-2 1.001: virt1 m85 slot name
+    virtual RTTIType Fetch_RTTI() const; // level-2 1.001: virt1 m85 slot 11 name (was int Kind_Of)
+    virtual int Fetch_Object_Size() const; // level-2 1.001: virt1 m85 slot 12 name (was Size_Of)
     virtual void Compute_CRC(CRCEngine & crc) const;
     virtual bool Read_INI(CCINIClass const & ini);
 
@@ -292,7 +292,7 @@ WarheadTypeClass * WarheadTypeClass::Find_Or_Make(char const * name)
     return new WarheadTypeClass(name);
 }
 
-void WarheadTypeClass::Pointer_Expired(AbstractClass * object, bool removed)
+void WarheadTypeClass::Detach(AbstractClass const * object, bool removed) // level-2 1.001: virt1 m85 slot name (was Pointer_Expired)
 {
     if (object == (AbstractClass *)Particle) {
         Particle = NULL;
@@ -310,12 +310,12 @@ WarheadTypeClass * WarheadTypeClass::From_Name(char const * name)
     return NULL;
 }
 
-int WarheadTypeClass::Size_Of() const
+int WarheadTypeClass::Fetch_Object_Size() const // level-2 1.001: virt1 m85 slot name (was Size_Of)
 {
     return sizeof(WarheadTypeClass);
 }
 
-int WarheadTypeClass::Kind_Of() const
+RTTIType WarheadTypeClass::Fetch_RTTI() const // level-2 1.001: virt1 m85 slot name (was int Kind_Of)
 {
-    return 0x32;
+    return (RTTIType)0x32;
 }

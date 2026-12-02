@@ -198,7 +198,7 @@ class MSEngine {
 public:
     MSEngine();                                     // 0x5af7c0
     virtual ~MSEngine();                            // 0x5af850 (deleting 0x5b0420)
-    virtual void Virtual_01(int value) {}           // slot 1: 0x58cb90 (emitted here)
+    virtual void Do_Custom_Draw(Surface * surface) {} // slot 1: 0x58cb90 (emitted here) // level-2 1.001: virt1 m85 msengine.h name (was Virtual_01(int))
     virtual void Virtual_02();                      // slot 2: 0x5b0410
     char Unknown04[0x48 - 0x04];
     int XOffset;                                    // +0x48

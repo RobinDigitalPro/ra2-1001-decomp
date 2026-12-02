@@ -38,7 +38,7 @@ class MultiplayerSiege : public MultiplayerGameMode
 		virtual bool AssignTeamsAtStart(void) override;
 		virtual bool IsAIAllowed(void) override;
 		virtual bool UnfixAlliances(void) override;
-		virtual bool StartingPositionsToHouseBaseCells(char unused) override;
-		virtual void CreateMPTeams(DynamicVectorClass<MultiplayerTeam *> * teams) override;
+		virtual bool Assign_Start_Positions(bool unused) override; // level-2 1.001: virt1 slot 27 base name (claimed ra2 TU_5A7F90 0x1a8350)
+		virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams) override; // level-2 1.001: virt1 slot 40 base name (claimed ra2 TU_5A7F90 0x1a8550)
 		virtual bool SpawnBaseUnits(HouseClass * house, unsigned unused) override;
 };

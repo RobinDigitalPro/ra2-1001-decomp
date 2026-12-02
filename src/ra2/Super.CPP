@@ -177,8 +177,8 @@ public:
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
-    virtual int Kind_Of() const;
-    virtual int Size_Of() const;
+    virtual RTTIType Fetch_RTTI() const; // level-2 1.001: virt1 m85 slot 11 name (was int Kind_Of)
+    virtual int Fetch_Object_Size() const; // level-2 1.001: virt1 m85 slot 12 name (was Size_Of)
     char Unknown24[0x175 - 0x24];
     bool IsSuperAnim;                           // +0x175 (cleared when the super lets go of it)
     char Unknown176[0x17d - 0x176];
@@ -244,9 +244,9 @@ public:
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
     virtual int __stdcall What_Am_I() const;
 
-    virtual void Pointer_Expired(AbstractClass * object, bool removed);
-    virtual int Kind_Of() const;
-    virtual int Size_Of() const;
+    virtual void Detach(AbstractClass const * object, bool removed); // level-2 1.001: virt1 m85 slot name
+    virtual RTTIType Fetch_RTTI() const; // level-2 1.001: virt1 m85 slot 11 name (was int Kind_Of)
+    virtual int Fetch_Object_Size() const; // level-2 1.001: virt1 m85 slot 12 name (was Size_Of)
     virtual void Compute_CRC(CRCEngine & crc) const;
 
     void Remove_Animation();
@@ -715,8 +715,8 @@ public:
     virtual HRESULT __stdcall GetClassID(CLSID *);
     virtual HRESULT __stdcall Load(IStream *);
     virtual HRESULT __stdcall Save(IStream *, BOOL);
-    virtual int Kind_Of() const;
-    virtual int Size_Of() const;
+    virtual RTTIType Fetch_RTTI() const; // level-2 1.001: virt1 m85 slot 11 name (was int Kind_Of)
+    virtual int Fetch_Object_Size() const; // level-2 1.001: virt1 m85 slot 12 name (was Size_Of)
     bool Is_Tile_Water() const;
     char Unknown24[0xe4 - 0x24];
     ObjectClass *OccupierPtr, *AltOccupierPtr;
@@ -1386,7 +1386,7 @@ HRESULT __stdcall SuperClass::GetClassID(CLSID * pClassID)
 
 
 
-void SuperClass::Pointer_Expired(AbstractClass * object, bool removed)
+void SuperClass::Detach(AbstractClass const * object, bool removed) // level-2 1.001: virt1 m85 slot name (was Pointer_Expired); the m85 super.cpp twin leaves
 {
     if (object == House) {
         House = NULL;
@@ -1423,12 +1423,12 @@ inline int __stdcall SuperClass::What_Am_I() const // level-2 1.001: inline, as 
     return 0x39;
 }
 
-int SuperClass::Kind_Of() const
+inline RTTIType SuperClass::Fetch_RTTI() const // level-2 1.001: virt1 m85 name; inline like the m85 super.h class body (both pick-any COMDATs, W59), was Kind_Of
 {
-    return 0x39;
+    return (RTTIType)0x39;
 }
 
-int SuperClass::Size_Of() const
+inline int SuperClass::Fetch_Object_Size() const // level-2 1.001: virt1 m85 name; inline like the m85 super.h class body (both pick-any COMDATs, W59), was Size_Of
 {
     return sizeof(*this);
 }

@@ -160,10 +160,10 @@ public:
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
 
-    virtual int Kind_Of() const;
-    virtual int Size_Of() const;
+    virtual RTTIType Fetch_RTTI() const; // level-2 1.001: virt1 m85 slot 11 name (was int Kind_Of)
+    virtual int Fetch_Object_Size() const; // level-2 1.001: virt1 m85 slot 12 name (was Size_Of)
     virtual void Compute_CRC(CRCEngine & crc) const;
-    virtual int Array_Index() const;
+    virtual int Fetch_Heap_ID() const; // level-2 1.001: virt1 m85 slot name
     virtual bool Read_INI(CCINIClass const & ini);
     virtual CoordStruct Fixup_Coord(CoordStruct const & coord) const;
     virtual bool Create_And_Place(CellStruct const & cell, HouseClass * house) const;
@@ -417,17 +417,17 @@ TerrainTypeClass * TerrainTypeClass::Find_Or_Make(char const * name)
     return new TerrainTypeClass(name);
 }
 
-int TerrainTypeClass::Kind_Of() const
+RTTIType TerrainTypeClass::Fetch_RTTI() const // level-2 1.001: virt1 m85 slot name (was int Kind_Of)
 {
-    return 0x25;
+    return (RTTIType)0x25;
 }
 
-int TerrainTypeClass::Size_Of() const
+int TerrainTypeClass::Fetch_Object_Size() const // level-2 1.001: virt1 m85 slot name (was Size_Of)
 {
     return sizeof(*this);
 }
 
-int TerrainTypeClass::Array_Index() const
+int TerrainTypeClass::Fetch_Heap_ID() const // level-2 1.001: virt1 m85 slot name (was Array_Index)
 {
     return ArrayIndex;
 }

@@ -636,7 +636,7 @@ void Deploy_Command()
     if (CurrentObject.Count() > 0) {
         if (CurrentObject[0]) {
             ObjectClass * object = CurrentObject[0];
-            if (object && object->Kind_Of() == RTTI_BUILDING && ((BuildingClass *)object)->GetOccupantCount() > 0) {
+            if (object && object->Fetch_RTTI() == RTTI_BUILDING && ((BuildingClass *)object)->GetOccupantCount() > 0) {
                 TechnoClass * techno = (TechnoClass *)CurrentObject[0];
                 if (techno && techno->Flag1 && techno->Can_Do_Command(9)) {
                     VocClass::PlayGlobal(Rule->DeploySound, 1.0f, 0x2000);
@@ -650,7 +650,7 @@ void Deploy_Command()
         bool unready = false;
         for (int index = 0; index < count; index++) {
             ObjectClass * object = CurrentObject[index];
-            if (object && object->Kind_Of() == RTTI_INFANTRY && ((InfantryClass *)object)->Is_Deployer()) {
+            if (object && object->Fetch_RTTI() == RTTI_INFANTRY && ((InfantryClass *)object)->Is_Deployer()) {
                 if (((InfantryClass *)object)->Is_Deploying()) {
                     ready = true;
                 } else {
@@ -665,7 +665,7 @@ void Deploy_Command()
         for (index = 0; index < count; index++) {
             TechnoClass * techno = (TechnoClass *)CurrentObject[index];
             if (techno && (techno->Slot_039_Query() || techno->Slot_038_Query()) && techno->Flag1 && techno->Slot_185_Query() && techno->Slot_186_Query()) {
-                if (techno->Kind_Of() == RTTI_INFANTRY && ((InfantryClass *)techno)->Is_Deployer() && ready && unready && ((InfantryClass *)techno)->Is_Deploying()) {
+                if (techno->Fetch_RTTI() == RTTI_INFANTRY && ((InfantryClass *)techno)->Is_Deployer() && ready && unready && ((InfantryClass *)techno)->Is_Deploying()) {
                     continue;
                 }
                 if (techno->Can_Do_Command(9)) {
@@ -858,8 +858,8 @@ void Request_Alliance(int house)
 // 0x2eb1f0 (ToggleAlliance)
 void Alliance_Command()
 {
-    if (CurrentObject.Count() && !PlayerPtr->IsDefeated && CurrentObject[0]->Owner_House() != PlayerPtr && CurrentObject[0]->Owner_House()->IsPlayerControl) {
-        Request_Alliance(CurrentObject[0]->Owner_House_Index());
+    if (CurrentObject.Count() && !PlayerPtr->IsDefeated && CurrentObject[0]->Owner_HouseClass() != PlayerPtr && CurrentObject[0]->Owner_HouseClass()->IsPlayerControl) {
+        Request_Alliance(CurrentObject[0]->Owner());
     }
 }
 
@@ -1136,7 +1136,7 @@ bool Is_Type_Match(TechnoClass * techno, void const * name);
 // Adapted from meastes/redalert2-decomp (7c68e23b61) src/uicmnds.cpp, GPL-3.0-or-later.
 static inline bool Is_Selectable_Combatant(TechnoClass * techno, void const *)
 {
-    if (techno->Kind_Of() != RTTI_BUILDING && techno->Techno_Type_Class()->IsCombatant) {
+    if (techno->Fetch_RTTI() != RTTI_BUILDING && techno->Techno_Type_Class()->IsCombatant) {
         return true;
     }
     return false;
@@ -1144,7 +1144,7 @@ static inline bool Is_Selectable_Combatant(TechnoClass * techno, void const *)
 
 static inline bool Is_Unselected_Combatant(TechnoClass * techno, void const *)
 {
-    if (techno->Kind_Of() != RTTI_BUILDING && techno->Techno_Type_Class()->IsCombatant && !techno->IsSelected) {
+    if (techno->Fetch_RTTI() != RTTI_BUILDING && techno->Techno_Type_Class()->IsCombatant && !techno->IsSelected) {
         return true;
     }
     return false;
@@ -1419,7 +1419,7 @@ void Health_Nav_Command(bool clear)
 // 0x2ecc20
 bool Is_Own_Active_Unit(TechnoClass * techno, void const *)
 {
-    return techno && techno->IsActive && techno->Is_Owned_By_Human() && techno->Kind_Of() != RTTI_BUILDING;
+    return techno && techno->IsActive && techno->Is_Owned_By_Human() && techno->Fetch_RTTI() != RTTI_BUILDING;
 }
 
 // 0x2ecc70

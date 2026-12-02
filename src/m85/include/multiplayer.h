@@ -78,10 +78,10 @@ class MultiplayerGameMode
 		virtual bool IsAIAllowed(void);
 		virtual bool IsSkirmishAllowed(void); // RA2: Fill_Game_Mode_List lists only the modes returning true in a skirmish; FreeForAll does
 		virtual int FirstValidMapIndex(void);
-		virtual void PopulateTeamDropdown(HWND hwnd, DynamicVectorClass<MultiplayerTeam *> * teams, MultiplayerTeam * team);
+		virtual void Fill_Combo(HWND combo, DynamicVectorClass<int> const & items, int selected); // level-2 1.001: virt1 slot 14: the owner's (ra2 Multiplayer.cpp, claim 0x1b3f80) name / decoration, was PopulateTeamDropdown(HWND, DynamicVectorClass<MultiplayerTeam *> *, MultiplayerTeam *)
 		virtual void DrawTeamDropdown(HWND hwnd, DynamicVectorClass<MultiMission const *> * maps, MultiMission const * map);
 		virtual void PopulateTeamDropdownForPlayer(HWND hwnd, int index);
-		virtual bool vt_entry_44(int a, DynamicVectorClass<int> picks) { return(false); } // level-2 1.001: two arguments (base inline 0x59F1C0 ends in ret 0x1C)
+		virtual bool Virtual_17(int a, DynamicVectorClass<int> picks) { return(false); } // level-2 1.001: two arguments (base inline 0x59F1C0 ends in ret 0x1C); virt1: the owner's (ra2 MPBattle / Multiplayer) slot 17 name, was vt_entry_44
 		virtual bool vt_entry_48(int a, DynamicVectorClass<int> picks, char const * map, char const * name) { return(false); } // RA2: four arguments (Net2DecodeGameopt pushes the index, the list by value and two names)
 		virtual bool vt_entry_4C(unsigned a, unsigned b, struct MPlayerScoreType * scores) { return(true); } // RA2: the third argument points to the two score records Net2DecodeGameopt filled
 		virtual bool vt_entry_50(void);
@@ -91,7 +91,7 @@ class MultiplayerGameMode
 		virtual int RandomAICountryIndex(void);
 		virtual void vt_entry_64(unsigned a, char * text) {} // RA2: Net2DecodeGameopt passes the digit after C and the rest of the text; MPCooperative splits it with strtok, so it is not const
 		virtual bool UnfixAlliances(void);
-		virtual bool StartingPositionsToHouseBaseCells(char unused);
+		virtual bool Assign_Start_Positions(bool flag); // level-2 1.001: virt1 slot 27: the owner's (ra2 Multiplayer.cpp, claim 0x1b44f0) name / decoration, was StartingPositionsToHouseBaseCells(char)
 		virtual bool vt_entry_70(void);
 		virtual bool OnGameStart(void);
 		virtual void vt_entry_78(void) {}
@@ -105,7 +105,7 @@ class MultiplayerGameMode
 		virtual void vt_entry_98(void) {}
 		virtual bool vt_entry_9C(DynamicVectorClass<int> list, int * result) { return(false); } // RA2: the list and a place for the result (MPCooperative::vt_entry_9C ends with ret 28)
 		// level-2 1.001: no vt_entry_A0 (1.006 observer slot 40; the 1.001 vtables have 44 slots)
-		virtual void CreateMPTeams(DynamicVectorClass<MultiplayerTeam *> * teams);
+		virtual void Create_Teams(DynamicVectorClass<MultiplayerTeam *> & teams); // level-2 1.001: virt1 slot 40: the owner's (ra2 Multiplayer.cpp, claim 0x1b41c0) name / decoration, was CreateMPTeams(DynamicVectorClass *)
 		virtual Cell * AssignStartingPositionsToHouse(Cell * result, int house, DynamicVectorClass<Cell> * coords, unsigned char * satisfied);
 		virtual bool SpawnBaseUnits(HouseClass * house, unsigned unused);
 		virtual bool GenerateStartingUnits(HouseClass * house, int & amount);

@@ -256,18 +256,18 @@ DynamicVectorClass<MultiplayerGameMode *> & Game_Modes(void); // RA2: 0x005B6C30
 /// Fills a combo box with the entries of a team list (each entry is its own item data) and
 /// selects the given one.
 /// </summary>
-void MultiplayerGameMode::PopulateTeamDropdown(HWND hwnd, DynamicVectorClass<MultiplayerTeam *> * teams, MultiplayerTeam * team) // RA2: 0x005B74E0
-{
-	Clear_ComboBox(hwnd); // RA2: as above
-	for (int i = 0; i < teams->Count(); i++) { // RA2: as above
-		MultiplayerTeam * entry = (*teams)[i]; // RA2: as above
-		int item = SendMessage(hwnd, CB_ADDSTRING, 0, (LPARAM)entry); // RA2: as above
-		if (entry == team) { // RA2: as above
-			SendMessage(hwnd, CB_SETCURSEL, item, 0); // RA2: as above
-		}
-		SendMessage(hwnd, CB_SETITEMDATA, item, (LPARAM)entry); // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED MultiplayerGameMode::PopulateTeamDropdown - virt1: twin of the claimed src/ra2/Multiplayer.cpp Fill_Combo 0x1b3f80 (this m85 view now names slot 14 like the owner, so the FreeForAll vtable reaches the claim)
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Fills a list box with the maps of a list (each map is its own item data) and selects the given one.
@@ -335,13 +335,13 @@ void MultiplayerGameMode::DrawTeamDropdown(HWND hwnd, DynamicVectorClass<MultiMi
 /// Makes the teams of the mode: the observers, then one for each team number up to the
 /// number of players.
 /// </summary>
-void MultiplayerGameMode::CreateMPTeams(DynamicVectorClass<MultiplayerTeam *> * teams) // RA2: 0x005B7720
-{
-	teams->Add(new MultiplayerObserverTeam); // RA2: as above
-	for (int i = 1; i <= Session.MaxPlayers; i++) { // RA2: as above
-		teams->Add(Create_Battle_Team(i)); // RA2: as above
-	}
-}
+// level-2 1.001: REMOVED MultiplayerGameMode::CreateMPTeams - virt1: twin of the claimed src/ra2/Multiplayer.cpp body (this m85 view now names slot 40 / 27 like the owner, so the FreeForAll vtable reaches the claim)
+
+
+
+
+
+
 
 /// <summary>
 /// Deletes the teams.
@@ -472,22 +472,22 @@ extern int __fastcall Scan_Place_Object(ObjectClass * object, Cell const & cell,
 /// Gives every house that takes part a starting cell, which becomes the center of its base.
 /// </summary>
 /// <param name="unused">The argument the starting cell list is asked for with; RA2's list ignores it.</param>
-bool MultiplayerGameMode::StartingPositionsToHouseBaseCells(char unused) // RA2: 0x005B7C00
-{
-	DynamicVectorClass<Cell> cells = Build_Start_Waypoint_List(unused); // RA2: as above
-	unsigned char taken[16]; // RA2: as above
-	memset(taken, 0, sizeof(taken)); // RA2: as above
-	for (int i = 0; i < Houses.Count(); i++) { // RA2: as above
-		HouseClass * house = Houses[i]; // RA2: as above
-		if (!house->Class->IsMultiplayPassive) { // RA2: as above
-			DebugString("Assigning Starting Points for house %d (%s)\n", i, house->Class->Name()); // RA2: as above
-			Cell cell; // RA2: as above
-			Cell chosen = *AssignStartingPositionsToHouse(&cell, i, &cells, taken); // RA2: as above
-			house->Center = Coord(chosen); // RA2: as above
-		}
-	}
-	return(true); // RA2: as above
-}
+// level-2 1.001: REMOVED MultiplayerGameMode::StartingPositionsToHouseBaseCells - virt1: twin of the claimed src/ra2/Multiplayer.cpp body (this m85 view now names slot 40 / 27 like the owner, so the FreeForAll vtable reaches the claim)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// <summary>
 /// Adds the bit of each taking-part house's type (its heap ID) to a mask.

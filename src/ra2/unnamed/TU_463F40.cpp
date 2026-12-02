@@ -119,9 +119,9 @@ public:
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
 
-    virtual void Pointer_Expired(AbstractClass * object, bool removed);
-    virtual int Kind_Of() const;
-    virtual int Size_Of() const;
+    virtual void Detach(AbstractClass const * object, bool removed); // level-2 1.001: virt1 m85 slot name
+    virtual RTTIType Fetch_RTTI() const; // level-2 1.001: virt1 m85 slot 11 name (was int Kind_Of)
+    virtual int Fetch_Object_Size() const; // level-2 1.001: virt1 m85 slot 12 name (was Size_Of)
     virtual void Compute_CRC(CRCEngine & crc) const;
     virtual bool Read_INI(CCINIClass const & ini);
     virtual CoordStruct Fixup_Coord(CoordStruct const & coord) const;
@@ -425,7 +425,7 @@ BulletTypeClass * BulletTypeClass::Find_Or_Make(char const * name)
     return new BulletTypeClass(name);
 }
 
-void BulletTypeClass::Pointer_Expired(AbstractClass * object, bool)
+void BulletTypeClass::Detach(AbstractClass const * object, bool) // level-2 1.001: virt1 m85 slot name (was Pointer_Expired)
 {
     if (object == (AbstractClass *)Trailer) {
         Trailer = NULL;
@@ -437,12 +437,12 @@ void BulletTypeClass::SetScaledSpawnDelay(int value)
     Field2B8 = value;
 }
 
-int BulletTypeClass::Kind_Of() const
+RTTIType BulletTypeClass::Fetch_RTTI() const // level-2 1.001: virt1 m85 slot name (was int Kind_Of)
 {
-    return 9;
+    return (RTTIType)9;
 }
 
-int BulletTypeClass::Size_Of() const
+int BulletTypeClass::Fetch_Object_Size() const // level-2 1.001: virt1 m85 slot name (was Size_Of)
 {
     return sizeof(*this);
 }

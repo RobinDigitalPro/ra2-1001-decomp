@@ -1,6 +1,6 @@
 // Probably C:\RA2\XSurface.cpp (level-2 reconstruction of GAME.EXE 1.001)
 // XSurface (RTTI .?AVXSurface@@, vtable 0x785f8c): Westwood's software surface. All drawing goes
-// through the virtual Lock/Unlock/Get_Pitch/Get_Bytes_Per_Pixel of the derived class (BSurface,
+// through the virtual Lock/Unlock/Stride/Bytes_Per_Pixel of the derived class (BSurface,
 // DSurface), so the pixel code here works on any 8 or 16 bit surface.
 //
 // TU boundary: the file starts at 0x35f270 with its only dynamic initializer (16-byte zero
@@ -163,149 +163,149 @@ bool XSurface::Draw_Line(Point2D const & start, Point2D const & end, int color)
 
 
 
-int XSurface::Draw_Dashed_Line(Point2D & start, Point2D & end, unsigned color, bool * pattern, int offset)
-{
-    int x1 = start.X;
-    int y1 = start.Y;
-    int x2 = end.X;
-    int y2 = end.Y;
-    int step = 1;
-    int pos;
+// level-2 1.001: REMOVED XSurface::Draw_Dashed_Line - virt1: unreached twin of the claimed m85 xsurface.cpp body (the ra2 SURFACE.H view now has the m85 decoration, so the ra2 vtable copies name the claim)
 
-    if (x1 > x2) {
-        x1 = end.X;
-        y1 = end.Y;
-        x2 = start.X;
-        y2 = start.Y;
-        int length = abs(x1 - x2);
-        int ylength = abs(y1 - y2) + 1;
-        if (length < ylength) {
-            length = ylength;
-        }
-        pos = (length + offset) % 16;
-        step = -1;
-    } else {
-        pos = offset;
-    }
 
-    int bpp = Get_Bytes_Per_Pixel();
-    void * ptr = Lock(Point2D(x1, y1));
-    if (ptr != NULL) {
-        if (y1 == y2) {
-            unsigned short * wptr = (unsigned short *)ptr;
-            for (int x = 0; x <= x2 - x1; x++) {
-                if (pos < 0) pos += 16;
-                if (pos >= 16) pos -= 16;
-                if (pattern[pos]) {
-                    *wptr = color;
-                }
-                wptr++;
-                pos += step;
-            }
-        } else if (x1 == x2) {
-            int pitch;
-            if (y1 > y2) {
-                pitch = -Get_Pitch();
-            } else {
-                pitch = Get_Pitch();
-            }
-            for (int y = 0; y <= abs(y2 - y1); y++) {
-                if (pos < 0) pos += 16;
-                if (pos >= 16) pos -= 16;
-                if (pattern[pos]) {
-                    if (bpp == 1) {
-                        *(unsigned char *)ptr = color;
-                    } else {
-                        *(unsigned short *)ptr = color;
-                    }
-                }
-                ptr = (char *)ptr + pitch;
-                pos += step;
-            }
-        } else {
-            int dy = y2 - y1;
-            int dx = x2 - x1;
-            int pitch = Get_Pitch();
-            if (dy < 0) {
-                pitch = -pitch;
-            }
-            int ady = abs(dy);
-            int dx2 = dx * 2;
-            int ady2 = ady * 2;
 
-            if (dx > ady) {
-                int error = ady2 - dx;
-                for (int x = 0; x < dx; x++) {
-                    if (pos < 0) pos += 16;
-                    if (pos >= 16) pos -= 16;
-                    if (pattern[pos]) {
-                        if (bpp == 1) {
-                            ((unsigned char *)ptr)[x] = color;
-                        } else {
-                            ((unsigned short *)ptr)[x] = color;
-                        }
-                    }
-                    if (error > 0) {
-                        ptr = (char *)ptr + pitch;
-                        error -= dx2;
-                    }
-                    error += ady2;
-                    pos += step;
-                }
-            } else {
-                int error = dx2 - ady;
-                int x = 0;
-                for (int count = ady; count > 0; count--) {
-                    if (pos < 0) pos += 16;
-                    if (pos >= 16) pos -= 16;
-                    if (pattern[pos]) {
-                        if (bpp == 1) {
-                            ((unsigned char *)ptr)[x] = color;
-                        } else {
-                            ((unsigned short *)ptr)[x] = color;
-                        }
-                    }
-                    if (error > 0) {
-                        x++;
-                        error -= ady2;
-                    }
-                    error += dx2;
-                    ptr = (char *)ptr + pitch;
-                    pos += step;
-                }
-            }
-        }
-        Unlock();
-    }
-    return pos;
-}
 
-int XSurface::Slot19(int, int, int, int, int, int)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+int XSurface::Draw_Masked_Dashed_Line(Point2D const &, Point2D const &, unsigned, bool [], int, bool) // level-2 1.001: virt1 m85 name (was Slot19); the m85 xsurface.cpp twin leaves
 {
     return 0;
 }
 
-bool XSurface::Slot20(int, int, int, int)
+bool XSurface::Draw_Masked_Line(Point2D const &, Point2D const &, unsigned, bool) // level-2 1.001: virt1 m85 name (was Slot20); the m85 xsurface.cpp twin leaves
 {
     return false;
 }
 
-bool XSurface::Slot13(int, int, int, int, int, int, int)
+bool XSurface::Draw_Depth_Shaded_Line(RectangleStruct const &, Point2D const &, Point2D const &, unsigned, int, int, bool) // level-2 1.001: virt1 m85 name (was Slot13); the m85 twin leaves
 {
     return false;
 }
 
-bool XSurface::Slot14(int, int, int, int, int, int, int)
+bool XSurface::Draw_Depth_Glow_Line(RectangleStruct const &, Point2D const &, Point2D const &, int, int, int, bool) // level-2 1.001: virt1 m85 name (was Slot14); the m85 twin leaves
 {
     return false;
 }
 
-bool XSurface::Slot15(int, int, int, int, int, int, int, int, int, int, int)
+bool XSurface::Draw_Depth_Antialiased_Line(RectangleStruct const &, Point2D const &, Point2D const &, RGBClass &, int, int, bool, bool, bool, bool, float) // level-2 1.001: virt1 m85 name (was Slot15); the m85 twin leaves
 {
     return false;
 }
 
-bool XSurface::Slot16(int, int, int, int, int, int, int)
+bool XSurface::Draw_RGB_Multiplying_Line(RectangleStruct const &, Point2D const &, Point2D const &, RGBClass const &, float, int, int) // level-2 1.001: virt1 m85 name (was Slot16); the m85 twin leaves
 {
     return false;
 }
@@ -316,80 +316,80 @@ static inline Point2D const Plot_Bias_To(Point2D const & point, RectangleStruct 
     return Point2D(point.X + rect.X, point.Y + rect.Y);
 }
 
-bool XSurface::Plot_Line(RectangleStruct & cliprect, Point2D & start, Point2D & end, void (* plot)(Point2D & point))
-{
-    RectangleStruct rect = Intersect(cliprect, Get_Rect());
-    Point2D pt1 = Plot_Bias_To(start, rect);
-    Point2D pt2 = Plot_Bias_To(end, rect);
+// level-2 1.001: REMOVED XSurface::Plot_Line - virt1: unreached twin of the claimed m85 xsurface.cpp body (the ra2 SURFACE.H view now has the m85 decoration, so the ra2 vtable copies name the claim)
 
-    if (!Clip_Line(pt1, pt2, rect)) {
-        return false;
-    }
 
-    if (pt1.X > pt2.X) {
-        Point2D temp = pt1;
-        pt1 = pt2;
-        pt2 = temp;
-    }
 
-    if (pt1.Y == pt2.Y) {
-        int length = pt2.X - pt1.X;
-        for (int x = 0; x <= length; x++) {
-            Point2D point(pt1.X + x, pt2.Y);
-            plot(point);
-        }
-    } else if (pt1.X == pt2.X) {
-        int length = abs(pt1.Y - pt2.Y);
-        int y = pt2.Y;
-        if (pt1.Y <= pt2.Y) {
-            y = pt1.Y;
-        }
-        for (int i = 0; i <= length; i++) {
-            Point2D point(pt1.X, y + i);
-            plot(point);
-        }
-    } else {
-        int end_x = pt2.X;
-        int dx = end_x - pt1.X;
-        int dy = pt2.Y - pt1.Y;
-        int ystep = 1;
-        if (dy < 0) {
-            ystep = -1;
-        }
-        int ady = abs(dy);
-        int dx2 = dx * 2;
-        int ady2 = ady * 2;
-        if (dx > ady) {
-            int error = ady2 - dx;
-            int y = pt1.Y;
-            for (int x = pt1.X; x <= end_x; x++) {
-                Point2D point(x, y);
-                plot(point);
-                if (error > 0) {
-                    y += ystep;
-                    error -= dx2;
-                }
-                error += ady2;
-            }
-        } else {
-            int error = dx2 - ady;
-            int x = pt1.X;
-            int y = pt1.Y;
-            for (int i = 0; i <= ady; i++) {
-                Point2D point(x, y);
-                plot(point);
-                if (error > 0) {
-                    x++;
-                    error -= ady2;
-                }
-                error += dx2;
-                y += ystep;
-            }
-        }
-    }
-    Unlock();
-    return true;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool XSurface::Draw_Rect(RectangleStruct const & rect, int color)
 {
@@ -415,7 +415,7 @@ int XSurface::Get_Pixel(Point2D const & point) const   // level-2 1.001: names5 
     unsigned color = 0;
     void * ptr = ((Surface *)this)->Lock(point);
     if (ptr != NULL) {
-        if (Get_Bytes_Per_Pixel() == 2) {
+        if (Bytes_Per_Pixel() == 2) {
             color = *(unsigned short *)ptr;
         } else {
             color = *(unsigned char *)ptr;
@@ -429,7 +429,7 @@ bool XSurface::Put_Pixel(Point2D const & point, int color)
 {
     void * ptr = Lock(point);
     if (ptr != NULL) {
-        if (Get_Bytes_Per_Pixel() == 2) {
+        if (Bytes_Per_Pixel() == 2) {
             *(unsigned short *)ptr = color;
         } else {
             *(unsigned char *)ptr = color;
@@ -440,14 +440,14 @@ bool XSurface::Put_Pixel(Point2D const & point, int color)
     return false;
 }
 
-unsigned XSurface::Get_Pixel_Clip(Point2D & point, RectangleStruct & cliprect)
+int XSurface::Get_Pixel_Clip(Point2D const & point, RectangleStruct const & cliprect) const // level-2 1.001: virt1 m85 decoration; the m85 xsurface.cpp twin leaves
 {
-    unsigned color = 0;
+    int color = 0;
     if (point.X >= cliprect.X && point.X < cliprect.X + cliprect.Width &&
         point.Y >= cliprect.Y && point.Y < cliprect.Y + cliprect.Height) {
         void * ptr = Lock(point);
         if (ptr != NULL) {
-            if (Get_Bytes_Per_Pixel() == 2) {
+            if (Bytes_Per_Pixel() == 2) {
                 color = *(unsigned short *)ptr;
             } else {
                 color = *(unsigned char *)ptr;
@@ -458,13 +458,13 @@ unsigned XSurface::Get_Pixel_Clip(Point2D & point, RectangleStruct & cliprect)
     return color;
 }
 
-bool XSurface::Put_Pixel_Clip(Point2D & point, unsigned color, RectangleStruct & cliprect)
+bool XSurface::Put_Pixel_Clip(Point2D const & point, int color, RectangleStruct const & cliprect) // level-2 1.001: virt1 m85 decoration; the m85 xsurface.cpp twin leaves
 {
     if (point.X >= cliprect.X && point.X < cliprect.X + cliprect.Width &&
         point.Y >= cliprect.Y && point.Y < cliprect.Y + cliprect.Height) {
         void * ptr = Lock(point);
         if (ptr != NULL) {
-            if (Get_Bytes_Per_Pixel() == 2) {
+            if (Bytes_Per_Pixel() == 2) {
                 *(unsigned short *)ptr = color;
             } else {
                 *(unsigned char *)ptr = color;
@@ -562,108 +562,108 @@ bool XSurface::Fill_Rect(RectangleStruct const & area, int color)
 
 
 
-bool XSurface::Fill_Rect_Trans(RectangleStruct &, unsigned, unsigned)
+bool XSurface::Fill_Rect_Trans(RectangleStruct const &, RGBClass const &, unsigned) // level-2 1.001: virt1 m85 decoration; the m85 xsurface.cpp twin leaves
 {
     return false;
 }
 
-void XSurface::Draw_Ellipse(int x, int y, int rx, int ry, RectangleStruct clip, unsigned color)
-{
-    int pitch = Get_Pitch() >> 1;
+// level-2 1.001: REMOVED XSurface::Draw_Ellipse - virt1: unreached twin of the claimed m85 xsurface.cpp body (the ra2 SURFACE.H view now has the m85 decoration, so the ra2 vtable copies name the claim)
 
-    int bottom = y + ry;
-    if (x >= clip.X && x < clip.X + clip.Width && bottom >= clip.Y && bottom < clip.Y + clip.Height) {
-        Put_Pixel(Point2D(x, bottom), color);
-    }
-    int top = y - ry;
-    if (x >= clip.X && x < clip.X + clip.Width && top >= clip.Y && top < clip.Y + clip.Height) {
-        Put_Pixel(Point2D(x, top), color);
-    }
 
-    int b2 = ry * ry;
-    int a2 = rx * rx;
-    int yy = ry;
-    int px = 0;
-    int py = 2 * a2 * ry;
-    int d = a2 / 4 - a2 * ry;
-    unsigned short * buffer = (unsigned short *)Lock();
-    int xl = x;
-    int xr = x;
-    unsigned short * p1 = buffer + bottom * pitch + x;
-    unsigned short * p2 = buffer + top * pitch + x;
-    unsigned short * p3 = buffer + top * pitch + x;
-    unsigned short * p4 = buffer + bottom * pitch + x;
-    for (;;) {
-        d += b2 + px;
-        if (d >= 0) {
-            py -= 2 * a2;
-            d -= py;
-            yy--;
-            p1 -= pitch;
-            p2 += pitch;
-            p3 += pitch;
-            p4 -= pitch;
-        }
-        px += 2 * b2;
-        xr++;
-        xl--;
-        p1++;
-        p2--;
-        p3++;
-        p4--;
-        if (px >= py) break;
 
-        if (xr >= clip.X && xr < clip.X + clip.Width && y + yy >= clip.Y && y + yy < clip.Y + clip.Height) *p1 = color;
-        if (xl >= clip.X && xl < clip.X + clip.Width && y - yy >= clip.Y && y - yy < clip.Y + clip.Height) *p2 = color;
-        if (xr >= clip.X && xr < clip.X + clip.Width && y - yy >= clip.Y && y - yy < clip.Y + clip.Height) *p3 = color;
-        if (xl >= clip.X && xl < clip.X + clip.Width && y + yy >= clip.Y && y + yy < clip.Y + clip.Height) *p4 = color;
-    }
 
-    xr = x + rx;
-    if (xr >= clip.X && xr < clip.X + clip.Width && y >= clip.Y && y < clip.Y + clip.Height) {
-        Put_Pixel(Point2D(xr, y), color);
-    }
-    xl = x - rx;
-    if (xl >= clip.X && xl < clip.X + clip.Width && y >= clip.Y && y < clip.Y + clip.Height) {
-        Put_Pixel(Point2D(xl, y), color);
-    }
 
-    yy = 0;
-    py = 0;
-    px = 2 * b2 * rx;
-    d = b2 / 4 - b2 * rx;
-    int centerRow = pitch * y;
-    p1 = &buffer[centerRow + xr];
-    p2 = &buffer[x + (centerRow - rx)];
-    p3 = &buffer[centerRow + x + rx];
-    p4 = &buffer[centerRow + xl];
-    for (;;) {
-        d += a2 + py;
-        if (d >= 0) {
-            px -= 2 * b2;
-            d -= px;
-            xr--;
-            xl++;
-            p1--;
-            p2++;
-            p3--;
-            p4++;
-        }
-        py += 2 * a2;
-        yy++;
-        p1 += pitch;
-        p2 -= pitch;
-        p3 -= pitch;
-        p4 += pitch;
-        if (py > px) break;
 
-        if (xr >= clip.X && xr < clip.X + clip.Width && y + yy >= clip.Y && y + yy < clip.Y + clip.Height) *p1 = color;
-        if (xl >= clip.X && xl < clip.X + clip.Width && y - yy >= clip.Y && y - yy < clip.Y + clip.Height) *p2 = color;
-        if (xr >= clip.X && xr < clip.X + clip.Width && y - yy >= clip.Y && y - yy < clip.Y + clip.Height) *p3 = color;
-        if (xl >= clip.X && xl < clip.X + clip.Width && y + yy >= clip.Y && y + yy < clip.Y + clip.Height) *p4 = color;
-    }
-    Unlock();
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // level-2 1.001: REMOVED XSurface::Fill_Circle - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
 
@@ -824,7 +824,7 @@ bool Lock_Surfaces(Surface & dest, RectangleStruct & destrect, Surface & source,
 
 bool Blit_Plain(Surface & dest, RectangleStruct const & destrect, Surface & source, RectangleStruct const & sourcerect)
 {
-    if (dest.Get_Bytes_Per_Pixel() == 1) {
+    if (dest.Bytes_Per_Pixel() == 1) {
         return Bit_Blit(dest, destrect, source, sourcerect, BlitPlain<unsigned char>());
     }
     return Bit_Blit(dest, destrect, source, sourcerect, BlitPlain<unsigned short>());
@@ -832,62 +832,62 @@ bool Blit_Plain(Surface & dest, RectangleStruct const & destrect, Surface & sour
 
 bool Blit_Trans(Surface & dest, RectangleStruct const & destrect, Surface & source, RectangleStruct const & sourcerect)
 {
-    if (dest.Get_Bytes_Per_Pixel() == 1) {
+    if (dest.Bytes_Per_Pixel() == 1) {
         return Bit_Blit(dest, destrect, source, sourcerect, BlitTrans<unsigned char>());
     }
     return Bit_Blit(dest, destrect, source, sourcerect, BlitTrans<unsigned short>());
 }
 
-bool Clip_Line(Point2D & start, Point2D & end, RectangleStruct const & rect)
-{
-    double x1 = start.X;
-    double y1 = start.Y;
-    double x2 = end.X;
-    double y2 = end.Y;
-    double dxdy = (x2 - x1) / (y2 - y1);
-    double dydx = (y2 - y1) / (x2 - x1);
+// level-2 1.001: REMOVED Clip_Line - virt1: unreached twin of the claimed m85 Clip_Line_To_Rect 0x360f60; its only caller was the removed Plot_Line twin
 
-    int code1 = Line_Clip_Code(rect, x1, y1);
-    int code2 = Line_Clip_Code(rect, x2, y2);
 
-    for (;;) {
-        if (code1 == 0 && code2 == 0) {
-            start.X = x1;
-            start.Y = y1;
-            end.X = x2;
-            end.Y = y2;
-            return true;
-        }
-        if (code1 & code2) {
-            return false;
-        }
-        int code = code1 ? code1 : code2;
-        double x;
-        double y;
-        if (code & 8) {
-            x = x1 + (rect.Y - y1) * dxdy;
-            y = rect.Y;
-        } else if (code & 4) {
-            y = rect.Y + rect.Height - 1;
-            x = x1 + (y - y1) * dxdy;
-        } else if (code & 2) {
-            x = rect.X + rect.Width - 1;
-            y = y1 + (x - x1) * dydx;
-        } else if (code & 1) {
-            x = rect.X;
-            y = y1 + (rect.X - x1) * dydx;
-        }
-        if (code == code1) {
-            x1 = x;
-            y1 = y;
-            code1 = Line_Clip_Code(rect, x1, y1);
-        } else {
-            x2 = x;
-            y2 = y;
-            code2 = Line_Clip_Code(rect, x2, y2);
-        }
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 int Line_Clip_Code(RectangleStruct const & rect, double x, double y)
 {

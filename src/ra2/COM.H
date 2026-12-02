@@ -13,10 +13,10 @@ struct __declspec(uuid("170DAC82-12E4-11D2-8175-006008055BB5")) __declspec(novta
 
 class INoticeSink {
 public:
-    virtual bool __stdcall INoticeSink_Unknown(DWORD value) = 0;
+    virtual bool Unknown_Virtual_0(int, int) = 0; // level-2 1.001: virt1 m85 abstract.h INoticeSink (was __stdcall INoticeSink_Unknown(DWORD))
 };
 
 class INoticeSource {
 public:
-    virtual void __stdcall INoticeSource_Unknown() = 0;
+    virtual void Set_Notice(int) = 0; // level-2 1.001: virt1 m85 abstract.h INoticeSource (was __stdcall INoticeSource_Unknown())
 };

@@ -4532,7 +4532,7 @@
  {
   "rva": "0x101e0",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?Is_Dead@AbstractClass@@UBE_NXZ",
+  "symbol": "?Is_Inactive@AbstractClass@@UBE_NXZ",
   "name": "AbstractClass::Is_Dead"
  },
  {
@@ -4550,25 +4550,25 @@
  {
   "rva": "0x10220",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?Pointer_Expired@AbstractClass@@UAEXPAV1@_N@Z",
+  "symbol": "?Detach@AbstractClass@@UAEXPBV1@_N@Z",
   "name": "AbstractClass::Pointer_Expired"
  },
  {
   "rva": "0x10230",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?Owner_House_Index@AbstractClass@@UBEHXZ",
+  "symbol": "?Owner@AbstractClass@@UBE?AW4HousesType@@XZ",
   "name": "AbstractClass::Owner_House_Index"
  },
  {
   "rva": "0x10240",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?Owner_House@AbstractClass@@UBEPAVHouseClass@@XZ",
+  "symbol": "?Owner_HouseClass@AbstractClass@@UBEPAVHouseClass@@XZ",
   "name": "AbstractClass::Owner_House"
  },
  {
   "rva": "0x10250",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?Array_Index@AbstractClass@@UBEHXZ",
+  "symbol": "?Fetch_Heap_ID@AbstractClass@@UBEHXZ",
   "name": "AbstractClass::Array_Index"
  },
  {
@@ -4586,19 +4586,19 @@
  {
   "rva": "0x102c0",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?Is_On_Floor@AbstractClass@@UBE_NXZ",
+  "symbol": "?On_Ground@AbstractClass@@UBE_NXZ",
   "name": "AbstractClass::Is_On_Floor"
  },
  {
   "rva": "0x102d0",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?Is_In_Air@AbstractClass@@UBE_NXZ",
+  "symbol": "?In_Air@AbstractClass@@UBE_NXZ",
   "name": "AbstractClass::Is_In_Air"
  },
  {
   "rva": "0x102e0",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?Target_Coord@AbstractClass@@UBE?AVCoord@@XZ",
+  "symbol": "?As_Coord@AbstractClass@@UBE?AVCoord@@XZ",
   "name": "AbstractClass::Target_Coord"
  },
  {
@@ -4610,13 +4610,13 @@
  {
   "rva": "0x10320",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?INoticeSink_Unknown@AbstractClass@@UAG_NK@Z",
+  "symbol": "?Unknown_Virtual_0@AbstractClass@@UAE_NHH@Z",
   "name": "AbstractClass::INoticeSink_Unknown"
  },
  {
   "rva": "0x10330",
   "tu": "src/ra2/Abstract.cpp",
-  "symbol": "?INoticeSource_Unknown@AbstractClass@@UAGXXZ",
+  "symbol": "?Set_Notice@AbstractClass@@UAEXH@Z",
   "name": "AbstractClass::INoticeSource_Unknown"
  },
  {
@@ -4760,7 +4760,7 @@
  {
   "rva": "0x109a0",
   "tu": "src/ra2/AbsType.cpp",
-  "symbol": "?Load_Theater_Art@AbstractTypeClass@@UAEXH@Z",
+  "symbol": "?Init_Theater@AbstractTypeClass@@UAEXW4TheaterType@@@Z",
   "name": "AbstractTypeClass::Load_Theater_Art"
  },
  {
@@ -4832,13 +4832,13 @@
  {
   "rva": "0x11270",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Can_Lock@Surface@@UAE_NHH@Z",
+  "symbol": "?Can_Lock@Surface@@UBE_NHH@Z",
   "name": "Surface::Can_Lock"
  },
  {
   "rva": "0x11280",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Can_Blit@Surface@@UAE_NHH@Z",
+  "symbol": "?entry_64@Surface@@UBE_NVPoint2D@@@Z",
   "name": "Surface::Can_Blit"
  },
  {
@@ -4862,13 +4862,13 @@
  {
   "rva": "0x112e0",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Lock@XSurface@@UAEPAXVPoint2D@@@Z",
+  "symbol": "?Lock@XSurface@@UBEPAXVPoint2D@@@Z",
   "name": "XSurface::Lock"
  },
  {
   "rva": "0x112f0",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Unlock@XSurface@@UAE_NXZ",
+  "symbol": "?Unlock@XSurface@@UBE_NXZ",
   "name": "XSurface::Unlock"
  },
  {
@@ -4904,19 +4904,19 @@
  {
   "rva": "0x11370",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Lock@BSurface@@UAEPAXVPoint2D@@@Z",
+  "symbol": "?Lock@BSurface@@UBEPAXVPoint2D@@@Z",
   "name": "BSurface::Lock"
  },
  {
   "rva": "0x113b0",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Get_Bytes_Per_Pixel@BSurface@@UBEHXZ",
+  "symbol": "?Bytes_Per_Pixel@BSurface@@UBEHXZ",
   "name": "BSurface::Get_Bytes_Per_Pixel"
  },
  {
   "rva": "0x113c0",
   "tu": "src/ra2/unnamed/TU_410A40.cpp",
-  "symbol": "?Get_Pitch@BSurface@@UBEHXZ",
+  "symbol": "?Stride@BSurface@@UBEHXZ",
   "name": "BSurface::Get_Pitch"
  },
  {
@@ -11920,20 +11920,20 @@
  {
   "rva": "0x537a0",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?Is_In_Team@BuildingClass@@UBE_NXZ",
-  "name": "?Is_In_Team@BuildingClass@@UBE_NXZ"
+  "symbol": "?Is_In_Team@TechnoClass@@UBE_NXZ",
+  "name": "?Is_In_Team@TechnoClass@@UBE_NXZ"
  },
  {
   "rva": "0x537b0",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?Is_In_Same_Zone_As@BuildingClass@@UBE_NPBVObjectClass@@@Z",
-  "name": "?Is_In_Same_Zone_As@BuildingClass@@UBE_NPBVObjectClass@@@Z"
+  "symbol": "?Is_In_Same_Zone_As@TechnoClass@@UBE_NPBVObjectClass@@@Z",
+  "name": "?Is_In_Same_Zone_As@TechnoClass@@UBE_NPBVObjectClass@@@Z"
  },
  {
   "rva": "0x537c0",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?Get_Z_Gradient@BuildingClass@@UBE?AW4ZGradientType@@XZ",
-  "name": "?Get_Z_Gradient@BuildingClass@@UBE?AW4ZGradientType@@XZ"
+  "symbol": "?Get_Z_Gradient@TechnoClass@@UBE?AW4ZGradientType@@XZ",
+  "name": "?Get_Z_Gradient@TechnoClass@@UBE?AW4ZGradientType@@XZ"
  },
  {
   "rva": "0x537d0",
@@ -11950,14 +11950,14 @@
  {
   "rva": "0x537f0",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?Is_Allowed_To_Leave_Map@BuildingClass@@UBE_NXZ",
-  "name": "?Is_Allowed_To_Leave_Map@BuildingClass@@UBE_NXZ"
+  "symbol": "?Is_Allowed_To_Leave_Map@TechnoClass@@UBE_NXZ",
+  "name": "?Is_Allowed_To_Leave_Map@TechnoClass@@UBE_NXZ"
  },
  {
   "rva": "0x53800",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?Advance_Waypoint_Path@BuildingClass@@UAEXXZ",
-  "name": "?Advance_Waypoint_Path@BuildingClass@@UAEXXZ"
+  "symbol": "?Advance_Waypoint_Path@TechnoClass@@UAEXXZ",
+  "name": "?Advance_Waypoint_Path@TechnoClass@@UAEXXZ"
  },
  {
   "rva": "0x53810",
@@ -11974,8 +11974,8 @@
  {
   "rva": "0x53830",
   "tu": "src/m85/src/building.cpp",
-  "symbol": "?Draw_Action_Line@BuildingClass@@UBEX_NH@Z",
-  "name": "?Draw_Action_Line@BuildingClass@@UBEX_NH@Z"
+  "symbol": "?Draw_Action_Line@TechnoClass@@UBEX_NH@Z",
+  "name": "?Draw_Action_Line@TechnoClass@@UBEX_NH@Z"
  },
  {
   "rva": "0x53840",
@@ -13438,7 +13438,7 @@
  {
   "rva": "0x64d60",
   "tu": "src/ra2/unnamed/TU_463F40.cpp",
-  "symbol": "?Pointer_Expired@BulletTypeClass@@UAEXPAVAbstractClass@@_N@Z",
+  "symbol": "?Detach@BulletTypeClass@@UAEXPBVAbstractClass@@_N@Z",
   "name": "BulletTypeClass::Pointer_Expired"
  },
  {
@@ -13450,13 +13450,13 @@
  {
   "rva": "0x64d90",
   "tu": "src/ra2/unnamed/TU_463F40.cpp",
-  "symbol": "?Kind_Of@BulletTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_RTTI@BulletTypeClass@@UBE?AW4RTTIType@@XZ",
   "name": "BulletTypeClass::Kind_Of"
  },
  {
   "rva": "0x64da0",
   "tu": "src/ra2/unnamed/TU_463F40.cpp",
-  "symbol": "?Size_Of@BulletTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_Object_Size@BulletTypeClass@@UBEHXZ",
   "name": "BulletTypeClass::Size_Of"
  },
  {
@@ -50202,7 +50202,7 @@
  {
   "rva": "0x18cb90",
   "tu": "src/ra2/MapSel.CPP",
-  "symbol": "?Virtual_01@MSEngine@@UAEXH@Z",
+  "symbol": "?Do_Custom_Draw@MSEngine@@UAEXPAVSurface@@@Z",
   "name": "MSEngine::Virtual_01 inline (slot 1 of MSEngine, MapSelect and WorldDominationTour::Selection vtables)"
  },
  {
@@ -76951,19 +76951,19 @@
  {
   "rva": "0x27e320",
   "tu": "src/ra2/unnamed/TU_67D300.cpp",
-  "symbol": "?Kind_Of@SmudgeTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_RTTI@SmudgeTypeClass@@UBE?AW4RTTIType@@XZ",
   "name": "SmudgeTypeClass::Kind_Of"
  },
  {
   "rva": "0x27e330",
   "tu": "src/ra2/unnamed/TU_67D300.cpp",
-  "symbol": "?Size_Of@SmudgeTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_Object_Size@SmudgeTypeClass@@UBEHXZ",
   "name": "SmudgeTypeClass::Size_Of"
  },
  {
   "rva": "0x27e340",
   "tu": "src/ra2/unnamed/TU_67D300.cpp",
-  "symbol": "?Array_Index@SmudgeTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_Heap_ID@SmudgeTypeClass@@UBEHXZ",
   "name": "SmudgeTypeClass::Array_Index"
  },
  {
@@ -81421,7 +81421,7 @@
  {
   "rva": "0x294150",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "?Pointer_Expired@SuperClass@@UAEXPAVAbstractClass@@_N@Z",
+  "symbol": "?Detach@SuperClass@@UAEXPBVAbstractClass@@_N@Z",
   "name": "SuperClass::Pointer_Expired"
  },
  {
@@ -81445,13 +81445,13 @@
  {
   "rva": "0x294310",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "?Kind_Of@SuperClass@@UBEHXZ",
+  "symbol": "?Fetch_RTTI@SuperClass@@UBE?AW4RTTIType@@XZ",
   "name": "SuperClass::Kind_Of"
  },
  {
   "rva": "0x294320",
   "tu": "src/ra2/Super.CPP",
-  "symbol": "?Size_Of@SuperClass@@UBEHXZ",
+  "symbol": "?Fetch_Object_Size@SuperClass@@UBEHXZ",
   "name": "SuperClass::Size_Of"
  },
  {
@@ -89089,19 +89089,19 @@
  {
   "rva": "0x2dad70",
   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
-  "symbol": "?Kind_Of@TerrainTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_RTTI@TerrainTypeClass@@UBE?AW4RTTIType@@XZ",
   "name": "TerrainTypeClass::Kind_Of"
  },
  {
   "rva": "0x2dad80",
   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
-  "symbol": "?Size_Of@TerrainTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_Object_Size@TerrainTypeClass@@UBEHXZ",
   "name": "TerrainTypeClass::Size_Of"
  },
  {
   "rva": "0x2dad90",
   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
-  "symbol": "?Array_Index@TerrainTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_Heap_ID@TerrainTypeClass@@UBEHXZ",
   "name": "TerrainTypeClass::Array_Index"
  },
  {
@@ -91033,7 +91033,7 @@
  {
   "rva": "0x2e3580",
   "tu": "src/ra2/unnamed/TU_6E2F80.cpp",
-  "symbol": "?Pointer_Expired@TriggerTypeClass@@UAEXPAVAbstractClass@@_N@Z",
+  "symbol": "?Detach@TriggerTypeClass@@UAEXPBVAbstractClass@@_N@Z",
   "name": "TriggerTypeClass::Pointer_Expired"
  },
  {
@@ -91129,19 +91129,19 @@
  {
   "rva": "0x2e4180",
   "tu": "src/ra2/unnamed/TU_6E2F80.cpp",
-  "symbol": "?Kind_Of@TriggerTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_RTTI@TriggerTypeClass@@UBE?AW4RTTIType@@XZ",
   "name": "TriggerTypeClass::Kind_Of"
  },
  {
   "rva": "0x2e4190",
   "tu": "src/ra2/unnamed/TU_6E2F80.cpp",
-  "symbol": "?Size_Of@TriggerTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_Object_Size@TriggerTypeClass@@UBEHXZ",
   "name": "TriggerTypeClass::Size_Of"
  },
  {
   "rva": "0x2e41a0",
   "tu": "src/ra2/unnamed/TU_6E2F80.cpp",
-  "symbol": "?Array_Index@TriggerTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_Heap_ID@TriggerTypeClass@@UBEHXZ",
   "name": "TriggerTypeClass::Array_Index"
  },
  {
@@ -97244,7 +97244,7 @@
  {
   "rva": "0x315b80",
   "tu": "src/ra2/unnamed/TU_714AB0.cpp",
-  "symbol": "?Pointer_Expired@WarheadTypeClass@@UAEXPAVAbstractClass@@_N@Z",
+  "symbol": "?Detach@WarheadTypeClass@@UAEXPBVAbstractClass@@_N@Z",
   "name": "WarheadTypeClass::Pointer_Expired"
  },
  {
@@ -97256,13 +97256,13 @@
  {
   "rva": "0x315c30",
   "tu": "src/ra2/unnamed/TU_714AB0.cpp",
-  "symbol": "?Size_Of@WarheadTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_Object_Size@WarheadTypeClass@@UBEHXZ",
   "name": "WarheadTypeClass::Size_Of"
  },
  {
   "rva": "0x315c40",
   "tu": "src/ra2/unnamed/TU_714AB0.cpp",
-  "symbol": "?Kind_Of@WarheadTypeClass@@UBEHXZ",
+  "symbol": "?Fetch_RTTI@WarheadTypeClass@@UBE?AW4RTTIType@@XZ",
   "name": "WarheadTypeClass::Kind_Of"
  },
  {
@@ -106142,37 +106142,37 @@
  {
   "rva": "0x35f7e0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Slot19@XSurface@@UAEHHHHHHH@Z",
+  "symbol": "?Draw_Masked_Dashed_Line@XSurface@@UAEHABVPoint2D@@0IQA_NH_N@Z",
   "name": "XSurface::Slot19 (stub, returns 0) [slot 19]"
  },
  {
   "rva": "0x35f7f0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Slot20@XSurface@@UAE_NHHHH@Z",
+  "symbol": "?Draw_Masked_Line@XSurface@@UAE_NABVPoint2D@@0I_N@Z",
   "name": "XSurface::Slot20 (stub, false) [slot 20]"
  },
  {
   "rva": "0x35f800",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Slot13@XSurface@@UAE_NHHHHHHH@Z",
+  "symbol": "?Draw_Depth_Shaded_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1IHH_N@Z",
   "name": "XSurface::Slot13 (stub, false) [slot 13]"
  },
  {
   "rva": "0x35f810",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Slot14@XSurface@@UAE_NHHHHHHH@Z",
+  "symbol": "?Draw_Depth_Glow_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1HHH_N@Z",
   "name": "XSurface::Slot14 (stub, false) [slot 14]"
  },
  {
   "rva": "0x35f820",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Slot15@XSurface@@UAE_NHHHHHHHHHHH@Z",
+  "symbol": "?Draw_Depth_Antialiased_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1AAVRGBClass@@HH_N333M@Z",
   "name": "XSurface::Slot15 (stub, false) [slot 15]"
  },
  {
   "rva": "0x35f830",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Slot16@XSurface@@UAE_NHHHHHHH@Z",
+  "symbol": "?Draw_RGB_Multiplying_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1ABVRGBClass@@MHH@Z",
   "name": "XSurface::Slot16 (stub, false) [slot 16]"
  },
  {
@@ -106208,13 +106208,13 @@
  {
   "rva": "0x35fbc0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Get_Pixel_Clip@XSurface@@UAEIAAVPoint2D@@AAV?$TRect@H@@@Z",
+  "symbol": "?Get_Pixel_Clip@XSurface@@UBEHABVPoint2D@@ABV?$TRect@H@@@Z",
   "name": "XSurface::Get_Pixel_Clip [slot 35]"
  },
  {
   "rva": "0x35fc40",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Put_Pixel_Clip@XSurface@@UAE_NAAVPoint2D@@IAAV?$TRect@H@@@Z",
+  "symbol": "?Put_Pixel_Clip@XSurface@@UAE_NABVPoint2D@@HABV?$TRect@H@@@Z",
   "name": "XSurface::Put_Pixel_Clip [slot 34]"
  },
  {
@@ -106232,7 +106232,7 @@
  {
   "rva": "0x35fff0",
   "tu": "src/ra2/unnamed/TU_75F270.cpp",
-  "symbol": "?Fill_Rect_Trans@XSurface@@UAE_NAAV?$TRect@H@@II@Z",
+  "symbol": "?Fill_Rect_Trans@XSurface@@UAE_NABV?$TRect@H@@ABVRGBClass@@I@Z",
   "name": "XSurface::Fill_Rect_Trans (stub) [slot 7]"
  },
  {

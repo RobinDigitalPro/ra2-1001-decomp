@@ -400,8 +400,8 @@ public:
     virtual HRESULT __stdcall GetClassID(CLSID * pClassID);
     virtual HRESULT __stdcall Load(IStream * pStm);
     virtual HRESULT __stdcall Save(IStream * pStm, BOOL fClearDirty);
-    virtual int Kind_Of() const;
-    virtual int Size_Of() const;
+    virtual RTTIType Fetch_RTTI() const; // level-2 1.001: virt1 m85 slot 11 name (was int Kind_Of)
+    virtual int Fetch_Object_Size() const; // level-2 1.001: virt1 m85 slot 12 name (was Size_Of)
     char Unknown24[0x17d - 0x24];
     bool Flag17D;                               // +0x17d
     char Unknown17E[0x1A8 - 0x17E];
