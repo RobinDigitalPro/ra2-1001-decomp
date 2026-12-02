@@ -294,12 +294,13 @@ HRESULT __stdcall SmudgeTypeClass::Save(IStream * pStm, BOOL fClearDirty)
     return hr;
 }
 
+extern "C" const CLSID CLSID_SmudgeTypeClass; // level-2 1.001: the isun_i.c class identifier (as the m85 GetClassID bodies read it); __uuidof made a second linked copy of the GUID (datatwin CONST_COPY, endF)
 HRESULT __stdcall SmudgeTypeClass::GetClassID(CLSID * pClassID)
 {
     if (pClassID == NULL) {
         return E_POINTER;
     }
-    *pClassID = __uuidof(SmudgeTypeClass);
+    *pClassID = CLSID_SmudgeTypeClass;
     return S_OK;
 }
 

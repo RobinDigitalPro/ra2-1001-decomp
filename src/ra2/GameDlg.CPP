@@ -147,7 +147,7 @@ public:
     HWND Dialog;
 };
 
-static char const * GameSpeedNames[7] = {
+char const * GameSpeedNames[7] = { // level-2 1.001: external, this module's object at 0x7c34b0 (goptions.cpp reads it; LinkGlobals.cpp no longer defines it: datatwin CONST_COPY, endF)
     "TXT_SLOWEST", "TXT_SLOWER", "TXT_SLOW", "TXT_MEDIUM", "TXT_FAST", "TXT_FASTER", "TXT_FASTEST"
 };
 static char const * ScrollRateNames[7] = {
@@ -156,7 +156,7 @@ static char const * ScrollRateNames[7] = {
 static char const * DetailNames[3] = {
     "TXT_LOW", "TXT_MEDIUM", "TXT_HIGH"
 };
-static char const * DifficultyNames[3] = {
+extern char const * const Difficulty_Labels[3] = { // level-2 1.001: external, this module's object at 0x7c34f4 (init.cpp / gamedlg.cpp name; was a TU-static copy DifficultyNames beside the LinkGlobals.cpp definition: datatwin CONST_COPY, endF)
     "TXT_EASY", "TXT_NORMAL", "TXT_HARD"
 };
 
@@ -342,7 +342,7 @@ static BOOL CALLBACK Game_Controls_Dialog_Proc(HWND dialog, UINT message, WPARAM
                     name = DetailNames[pos];
                     item = GetDlgItem(dialog, IDC_DETAIL_TEXT);
                 } else if (!GameActive && (HWND)lparam == GetDlgItem(dialog, IDC_DIFFICULTY)) {
-                    name = DifficultyNames[pos];
+                    name = Difficulty_Labels[pos];
                     item = GetDlgItem(dialog, IDC_DIFFICULTY_TEXT);
                 } else {
                     break;

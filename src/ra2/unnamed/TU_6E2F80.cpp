@@ -302,12 +302,13 @@ void TriggerTypeClass::Compute_CRC(CRCEngine & crc) const
     }
 }
 
+extern "C" const CLSID CLSID_TriggerTypeClass; // level-2 1.001: the isun_i.c class identifier (as the m85 GetClassID bodies read it); __uuidof made a second linked copy of the GUID (datatwin CONST_COPY, endF)
 HRESULT __stdcall TriggerTypeClass::GetClassID(CLSID * pClassID)
 {
     if (pClassID == NULL) {
         return E_POINTER;
     }
-    *pClassID = __uuidof(TriggerTypeClass);
+    *pClassID = CLSID_TriggerTypeClass;
     return S_OK;
 }
 

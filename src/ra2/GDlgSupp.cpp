@@ -69,9 +69,7 @@ struct PlayerColorType {
 };
 PlayerColorType PlayerColors[MAX_COLORS];       // 0x84e408
 
-static int PlayerColorRGB[MAX_COLORS] = {       // 0x7d1178
-    0x0DE2DD, 0x1919FF, 0xE2742A, 0x2ED13E, 0x19A0FF, 0xE6D732, 0xBD2895, 0xEB9AFF
-};
+extern COLORREF PlayerColorTable[MAX_COLORS]; // level-2 1.001: 0x7d1178, the netshare module's table (m85 netshare.cpp defines it); was a second TU-static copy PlayerColorRGB (datatwin CONST_COPY, endF)
 
 int Player_Control_ID(int slot)
 {
@@ -319,7 +317,7 @@ void Init_Player_Colors()
     PlayerColors[6].Abbrev = StringTable::LoadString("GUI:PurpleAbbrev", NULL, __FILE__, __LINE__);
     PlayerColors[7].Abbrev = StringTable::LoadString("GUI:PinkAbbrev", NULL, __FILE__, __LINE__);
     for (int color = 0; color < MAX_COLORS; color++) {
-        PlayerColors[color].RGB = PlayerColorRGB[color];
+        PlayerColors[color].RGB = PlayerColorTable[color];
         PlayerColors[color].Owner = -1;
     }
 }

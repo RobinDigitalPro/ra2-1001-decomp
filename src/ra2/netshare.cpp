@@ -2050,8 +2050,8 @@ void Lock_Slot_Controls(HWND dialog, int slot)
     Enable_Slot_Controls(dialog, slot, true);
 }
 
-static char * HostIconName = "wolhost.pcx";     // 0x7d1198 (the string lies in the preceding .data)
-static char * AcceptIconName = "wolacpt.pcx";   // 0x7d119c
+extern char const * LobbyHostImage; // level-2 1.001: 0x7d1198, defined in m85 netshare.cpp (this module); was a second TU-static copy HostIconName (datatwin CONST_COPY, endF)
+extern char const * LobbyAcceptImage; // level-2 1.001: 0x7d119c, as above (was AcceptIconName)
 
 // 0x5c3740
 void Update_Slot_Icons(HWND dialog)
@@ -2061,9 +2061,9 @@ void Update_Slot_Icons(HWND dialog)
         Surface * image = NULL;
         NodeNameType * node = Session.Slots[i];
         if (Is_Real_Player(node) && !wcscmp(node->Name, Session.GameName)) {
-            image = SurfaceCache.GetSurface(HostIconName);
+            image = SurfaceCache.GetSurface(LobbyHostImage);
         } else if (Is_Slot_Ready(i)) {
-            image = SurfaceCache.GetSurface(AcceptIconName);
+            image = SurfaceCache.GetSurface(LobbyAcceptImage);
         }
         OwnerDraw::Set_Control_Image(window, image);
     }

@@ -71,8 +71,8 @@ char const * SpeedNames[8] = {"Foot", "Track", "Wheel", "Hover", "Winged", "Floa
 char const * LayerNames[5] = {"Underground", "Surface", "Ground", "Air", "Top"}; // level-2 1.001: retail 0x7be9fc (.data), referenced 1
 int CrateShares[19] = {50, 20, 1, 3, 5, 5, 20, 1, 1, 10, 10, 10, 1, 3, 1, 1, 1, 1, 1}; // level-2 1.001: retail 0x7bea10 (.data), referenced 3
 AnimType CrateAnims[19] = {(AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1, (AnimType)-1}; // level-2 1.001: retail 0x7bea5c (.data), referenced 3
-char const * GameSpeedNames[7] = {"TXT_SLOWEST", "TXT_SLOWER", "TXT_SLOW", "TXT_MEDIUM", "TXT_FAST", "TXT_FASTER", "TXT_FASTEST"}; // level-2 1.001: retail 0x7c34b0 (.data), referenced 1
-extern char const * const Difficulty_Labels[3] = {"TXT_EASY", "TXT_NORMAL", "TXT_HARD"}; // level-2 1.001: retail 0x7c34f4 (.data), referenced 2
+// level-2 1.001: GameSpeedNames (retail 0x7c34b0) is defined in GameDlg.CPP, its module (endF)
+// level-2 1.001: Difficulty_Labels (retail 0x7c34f4) is defined in GameDlg.CPP, its module (endF)
 namespace Detail { unsigned int MinFrameRate = 15; } // level-2 1.001: retail 0x7ca76c (.data), referenced 1
 namespace Detail { unsigned int BufferZoneWidth = 5; } // level-2 1.001: retail 0x7ca770 (.data), referenced 1
 char const * Dialog_Back_Name = "dbak6440.pcx"; // level-2 1.001: retail 0x7d2e84 (.data), referenced 2

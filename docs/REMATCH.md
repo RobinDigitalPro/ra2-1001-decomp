@@ -1226,3 +1226,13 @@ declaration is the only form that restores a uniform -1 over all locals. They st
 - **COORD.H member comparison (kind 1, endE, APPLIED)**: Coord::operator == and operator != are unconditional members (TS / m85 TPoint3D<int> form) in every ra2 TU; the endD opt-in RA2_COORD_MEMBER_COMPARE is retired (Beacon.CPP no longer defines it) and the free operators of Init.CPP (== and !=; generator template W/analysis/level2/commands/Init.tmpl.cpp updated) and Ion.cpp (==) are removed. 93 ra2 TUs gauged, no claim moved. Supersedes the endD entry "per-TU header form RA2_COORD_MEMBER_COMPARE".
 - **planmgr PlanningMouseDown (endE, APPLIED)**: `Point2D PlanningMouseDown;` (was the constructor-less PlanningPoint); its empty initializer `_$E206` is retail 0x608340 (startup slot 0x7b613c). The 1.006 name Planning_Empty for 0x608340 is dropped (no caller; the address is an initializer). Natural TS / m85 type, not steering.
 - **ownrdraw.cpp COUNT ANCHOR (end phase, endE, HELD)**: prepared in W/analysis/level2/claude_agents/endE_own (batch_all: ownrdraw.cpp + 11 `_$E` renames, -36): no geoconst1.h / geoconst2.h, RA2_GEO_DROP (GEO_ZERO | GEO_LEVEL_LEPTON_H), `enum CountAnchorLevelLeptonH` (6, traced: Control_Proc 0x1e6550 2 B off without it). Removes the last 12 extra startup initialisers. HELD by Claude until Codex delivers List_Proc (rule 19 / 21): the change shifts ownrdraw's C1 numbering (-76 module globals, -46..-91 header globals); the current List_Proc text keeps its bytes (W/tools/level2_fncmp.py), but Codex's newer text must be compiled in both TUs before either is integrated.
+
+## endF (2026-12-02): header-constant copies (natural forms, no anchors)
+- **mapgen `_random_range` (endF).** One file-scope `static const double _random_range = 5.0;` (before Spread_Land) replaces the
+  function-local statics of Spread_Land and Get_Tile_Patch_Score: retail reads one object 0x790d20 from both (and from
+  Place_Tile_Patch through the inlined Get_Tile_Patch_Score).  The Get_Spread_Score / Get_Tiberium_Score / Get_Forest_Score /
+  Get_Urban_Score statics are separate retail objects and stay local.
+- **GUID reads (endF).** ra2 GetClassID (Super, BulletType, TerrainType, SmudgeType, TriggerType, WarheadType) and
+  AbstractClass::QueryInterface read the MIDL `_i.c` identifiers (`CLSID_X`, `IID_IRTTITypeInfo`) through a local `extern "C"`
+  declaration; a later header cleanup can move these declarations into one isun.h / irtti.h include (check C1 counts then).
+

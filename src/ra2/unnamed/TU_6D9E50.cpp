@@ -394,12 +394,13 @@ HRESULT __stdcall TerrainTypeClass::Save(IStream * pStm, BOOL fClearDirty)
     return hr;
 }
 
+extern "C" const CLSID CLSID_TerrainTypeClass; // level-2 1.001: the isun_i.c class identifier (as the m85 GetClassID bodies read it); __uuidof made a second linked copy of the GUID (datatwin CONST_COPY, endF)
 HRESULT __stdcall TerrainTypeClass::GetClassID(CLSID * pClassID)
 {
     if (pClassID == NULL) {
         return E_POINTER;
     }
-    *pClassID = __uuidof(TerrainTypeClass);
+    *pClassID = CLSID_TerrainTypeClass;
     return S_OK;
 }
 

@@ -46,6 +46,7 @@ AbstractClass::~AbstractClass()
 {
 }
 
+extern "C" const IID IID_IRTTITypeInfo; // level-2 1.001: the irtti_i.c interface identifier (as houstype.cpp QueryInterface reads it); __uuidof made a second linked copy (datatwin CONST_COPY, endF)
 HRESULT __stdcall AbstractClass::QueryInterface(REFIID riid, void ** ppv)
 {
     if (ppv == NULL) {
@@ -61,7 +62,7 @@ HRESULT __stdcall AbstractClass::QueryInterface(REFIID riid, void ** ppv)
     if (riid == IID_IPersist) {
         *ppv = static_cast<IPersistStream *>(this);
     }
-    if (riid == __uuidof(IRTTITypeInfo)) {
+    if (riid == IID_IRTTITypeInfo) {
         *ppv = static_cast<IRTTITypeInfo *>(this);
     }
     if (*ppv == NULL) {

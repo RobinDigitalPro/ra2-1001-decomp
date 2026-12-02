@@ -1295,12 +1295,6 @@
   "note": "OptionsClass thiscall on 0xa28758 after OK; name provisional",
   "source": "GameDlg.claims.json"
  },
- "_GameSpeedNames": {
-  "address": "0x7c34b0",
-  "evidence": "data",
-  "note": "this TU: static char const * GameSpeedNames[7]",
-  "source": "GameDlg.claims.json"
- },
  "_ScrollRateNames": {
   "address": "0x7c34cc",
   "evidence": "data",
@@ -1311,12 +1305,6 @@
   "address": "0x7c34e8",
   "evidence": "data",
   "note": "this TU: static char const * DetailNames[3]",
-  "source": "GameDlg.claims.json"
- },
- "_DifficultyNames": {
-  "address": "0x7c34f4",
-  "evidence": "data",
-  "note": "this TU: static char const * DifficultyNames[3]",
   "source": "GameDlg.claims.json"
  },
  "??_C@_0BD@BPNB@C?3?2RA2?2GameDlg?4CPP?$AA@": {
@@ -2053,12 +2041,6 @@
   "address": "0xa25700",
   "evidence": "data",
   "note": "Session + 0x138, -2 = random",
-  "source": "GDlgSupp.claims.json"
- },
- "_PlayerColorRGB": {
-  "address": "0x7d1178",
-  "evidence": "data",
-  "note": "static int[8] RGB values in .data, defined in this TU",
   "source": "GDlgSupp.claims.json"
  },
  "?Fill_Color_List@@YIXPAUHWND__@@H@Z": {
@@ -8248,18 +8230,6 @@
   "note": "",
   "source": "netshare.claims.json"
  },
- "_HostIconName": {
-  "address": "0x7d1198",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_AcceptIconName": {
-  "address": "0x7d119c",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
  "_SlotTags": {
   "address": "0x7d11c8",
   "evidence": "data",
@@ -8693,9 +8663,9 @@
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?BRIDGE_LEPTON_HEIGHT@@3HB": {
-  "address": "0x824800",
+  "address": "0xb0df50",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "endF: the external copy is wolstart.cpp's own (RA2_GEOCONST_OWNER); its only claim, wolstart _$E56 0x32ee40, writes it at 0xb0df50 (object-defined binding). The earlier autobind address 0x824800 is aircraft.cpp's TU-static copy (_BRIDGE_LEPTON_HEIGHT) and was stale."
  },
  "?Is_Ion_Storm_Active@IonStormClass@@SI_NXZ": {
   "address": "0x51f190",
@@ -8728,9 +8698,9 @@
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?CELL_NONE@@3VCell@@B": {
-  "address": "0x8247b8",
+  "address": "0xb0df08",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "endF: the external definition kept by the link is wolstart.cpp's (RA2_GEOCONST_OWNER, finallink --cellfix owner; every other module's copy is its own, bound by content); wolstart _$E59 0x32ee70 initialises it at 0xb0df08 (object-defined binding). The earlier autobind address 0x8247b8 is aircraft.cpp's TU-static copy (_CELL_NONE) and was stale."
  },
  "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z": {
   "address": "0x545500",
@@ -8758,9 +8728,9 @@
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
  "?COORD_NONE@@3VCoord@@B": {
-  "address": "0x8247d8",
+  "address": "0xb0df28",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "endF: the external definition kept by the link is wolstart.cpp's (RA2_GEOCONST_OWNER, finallink --cellfix owner; every other module's copy is its own, bound by content); wolstart _$E62 0x32ee80 initialises it at 0xb0df28 (object-defined binding). The earlier autobind address 0x8247d8 is aircraft.cpp's TU-static copy (_COORD_NONE) and was stale."
  },
  "??0?$TPoint3D@H@@QAE@HHH@Z": {
   "address": "0x41b630",
@@ -22455,9 +22425,9 @@
   "note": "data4: retail address from the relocation pairing of the claimed GLOBALS initializer (old name MirrorList had no key); .bss hash-slot name (COUNT ANCHOR, end phase)"
  },
  "?SIZE_CELL_DIAGONAL@@3NB": {
-  "address": "0x837060",
+  "address": "0xb0df10",
   "evidence": "data",
-  "note": "data4 hash-slot rename of CELL_LEPTON_DIAG (COUNT ANCHOR, end phase); auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "data4 hash-slot rename of CELL_LEPTON_DIAG (COUNT ANCHOR, end phase). endF: the external copy is wolstart.cpp's own (RA2_GEOCONST_OWNER); its only claims, wolstart _$E29/_$E32/_$E47/_$E53, bind it at 0xb0df10 (object-defined binding). The earlier autobind address 0x837060 is building.cpp's TU-static copy (_SIZE_CELL_DIAGONAL) and was stale."
  },
  "?LogicTagID@@3HA": {
   "address": "0xa1e074",

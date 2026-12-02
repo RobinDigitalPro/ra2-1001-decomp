@@ -169,6 +169,13 @@
    "tu": "src/m85/src/smudge.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-12-02 Claude (tools5 tiny-claim scan): `ret 4` body with no retail reference (no call, vtable slot, startup slot or pointer); the ObjectClass-derived vtables use the claimed ObjectClass::Draw_Radial_Indicator copy at 0x1b2f0. Identical body, placed by source order; name not proven by a reference. Promote or rename when a reference or neighbour clue appears."
+  },
+  {
+   "rva": "0x31d530",
+   "symbol": "?Get_Status@PlayerCountGameOption@WorldDominationTour@@UBEHABV?$rc_ptr@VWDTTerritory@@@@@Z",
+   "tu": "src/ra2/WDTGameOptions.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "2026-12-02 Claude agent endF (tools5 PROPOSALS 3): `xor eax, eax; ret 4` body with no retail reference (no rel32 call / jmp, no absolute dword, no catalogued vtable slot; checked on GAME.EXE). The rtti catalogue has no PlayerCountGameOption class (no type descriptor / vtable: never constructed), so the class name is provisional (WDTGameOptions.cpp header) and the method name rests on the module pattern Get_Status + Describe (FlagGameOption 0x31d410 / 0x31d430, MapSizeGameOption 0x31d730 / 0x31d670) directly before the claimed Describe 0x31d540 (also unreferenced). meastes (1.006) names the same 5-byte body unknown_return_zero_00728970, a free __stdcall seed. Identical generic body, placed by source order; name not proven. Promote or rename when a reference, RTTI or community name appears."
   }
  ]
 }

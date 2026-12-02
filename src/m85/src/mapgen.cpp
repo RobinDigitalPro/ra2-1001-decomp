@@ -5787,9 +5787,9 @@ static inline double Map_Cell_Distance(Cell const & from, Cell const & to)
 /// the region's shores are then built. If the shores cannot be built, the region is flooded again.
 /// </summary>
 /// <returns>The number of cells taken, or 0 when no seed was found or the region was flooded again.</returns>
+static const double _random_range = 5.0; // level-2 1.001: one file-scope static constant (0x790D20): retail Spread_Land and Get_Tile_Patch_Score (also inlined in Place_Tile_Patch) read the same object; two function-local copies linked twice (datatwin CONST_COPY, endF)
 int MapGeneratorClass::Spread_Land(int count, Rect const & bounds, Point2D const & seed, bool shaped, Cell const & center, double wander, bool weighted) // level-2 1.001: gibbo101's form (0x57A1A0)
 {
-	static const double _random_range = 5.0; // level-2 1.001: a static constant (0x790D20), not the shared literal
 
 	count = MAX(count, 400);
 	int heap_size = MAX(count * 8 + 2, 100);
@@ -10591,8 +10591,6 @@ double MapGeneratorClass::Get_Forest_Score(const Cell & cell1, const Cell & cell
 /// <returns>Returns with the score, where a lower score means the cell is filled sooner.</returns>
 double MapGeneratorClass::Get_Tile_Patch_Score(const Cell & cell1, const Cell & cell2) const
 {
-	static const double _random_range = 5.0;
-
 	int x = cell1.X - cell2.X;
 	int y = cell1.Y - cell2.Y;
 	double dist = fastmath::sqrt(x * x + y * y);
