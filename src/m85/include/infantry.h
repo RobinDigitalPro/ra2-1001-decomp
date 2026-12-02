@@ -238,6 +238,7 @@ class InfantryClass : public FootClass
 		bool Is_Deploy_Fire(void) const; // RA2: 0x509100
 		int Deploy_Or_Stop(void); // RA2: 0x509110
 		void Enter_Occupiable(BuildingClass * building); // RA2: 0x5094B0
+		void Unknown_5089D0(int); // level-2 1.001: neutral address name 0x1089d0 (AGENTS rule 22 option 3: purpose unknown); the empty member between Enter_Occupiable and the INoticeSink virtual (YR GAMEMD 0x522A50 FUN_00522A50(int), same place)
 		bool Is_Idle_Doing(DoType doing) const; // RA2: 0x5096E0
 		bool Is_Death_Doing(DoType doing) const; // RA2: 0x509710
 		bool Is_Dying(void) const; // RA2: 0x509760
@@ -259,7 +260,7 @@ class InfantryClass : public FootClass
 		virtual bool Enter_Idle_Mode(bool initial=false, bool=true) override;
 		virtual void Scatter(Coord const & threat, bool forced=false, bool nokidding=false) override;
 		virtual Coord Turret_Coord(int which=0) const override;
-		bool Is_Immobilized(void) const; // RA2: not a virtual
+		// level-2 1.001: REMOVED declaration InfantryClass::Is_Immobilized (1.006 only: no 1.001 body or caller, its definition was removed by extra1/extra2); its two C1 symbol numbers now belong to Unknown_5089D0 above (stub1, traced: fe q_E 0 for every Print_CRCs local)
 		virtual int Current_Speed(void) override;
 		virtual void Approach_Target(void) override;
 		virtual void Stop_Movement_Animation(void) override;

@@ -26266,15 +26266,15 @@
  },
  {
   "rva": "0xbf800",
-  "tu": "src/m85/src/savever.cpp",
-  "symbol": "??8?$_com_ptr_t@V?$_com_IIID@UIStream@@$1?_GUID_0000000c_0000_0000_c000_000000000046@@3U__s_GUID@@A@@@@QAE_NH@Z",
-  "name": "??8?$_com_ptr_t@V?$_com_IIID@UIStream@@$1?_GUID_0000000c_0000_0000_c000_000000000046@@3U__s_GUID@@A@@@@QAE_NH@Z"
+  "tu": "src/m85/src/fly.cpp",
+  "symbol": "??8?$_com_ptr_t@V?$_com_IIID@UIFlyControl@@$1?_GUID_820f501c_4f39_11d2_9b70_00104b972fe8@@3U__s_GUID@@A@@@@QAE_NH@Z",
+  "name": "??8?$_com_ptr_t@V?$_com_IIID@UIFlyControl@@$1?_GUID_820f501c_4f39_11d2_9b70_00104b972fe8@@3U__s_GUID@@A@@@@QAE_NH@Z"
  },
  {
   "rva": "0xbf830",
-  "tu": "src/m85/src/foot.cpp",
-  "symbol": "?_Release@?$_com_ptr_t@V?$_com_IIID@UILocomotion@@$1?_GUID_070f3290_9841_11d1_b709_00a024ddafd1@@3U__s_GUID@@A@@@@AAEXXZ",
-  "name": "?_Release@?$_com_ptr_t@V?$_com_IIID@UILocomotion@@$1?_GUID_070f3290_9841_11d1_b709_00a024ddafd1@@3U__s_GUID@@A@@@@AAEXXZ"
+  "tu": "src/m85/src/fly.cpp",
+  "symbol": "?_Release@?$_com_ptr_t@V?$_com_IIID@UIFlyControl@@$1?_GUID_820f501c_4f39_11d2_9b70_00104b972fe8@@3U__s_GUID@@A@@@@AAEXXZ",
+  "name": "?_Release@?$_com_ptr_t@V?$_com_IIID@UIFlyControl@@$1?_GUID_820f501c_4f39_11d2_9b70_00104b972fe8@@3U__s_GUID@@A@@@@AAEXXZ"
  },
  {
   "rva": "0xbf840",
@@ -36741,6 +36741,12 @@
   "name": "?Enter_Occupiable@InfantryClass@@QAEXPAVBuildingClass@@@Z"
  },
  {
+  "rva": "0x1089d0",
+  "tu": "src/m85/src/infantry.cpp",
+  "symbol": "?Unknown_5089D0@InfantryClass@@QAEXH@Z",
+  "name": "InfantryClass::Unknown_5089D0"
+ },
+ {
   "rva": "0x1089e0",
   "tu": "src/m85/src/infantry.cpp",
   "symbol": "?Unknown_Virtual_0@InfantryClass@@UAE_NHH@Z",
@@ -37660,15 +37666,15 @@
  },
  {
   "rva": "0x110130",
-  "tu": "src/m85/src/init.cpp",
-  "symbol": "??0?$IndexClass@HPAUINISection@INIClass@@@@QAE@XZ",
-  "name": "??0?$IndexClass@HPAUINISection@INIClass@@@@QAE@XZ"
+  "tu": "src/m85/src/ini.cpp",
+  "symbol": "??0?$IndexClass@HPAUINIEntry@INIClass@@@@QAE@XZ",
+  "name": "??0?$IndexClass@HPAUINIEntry@INIClass@@@@QAE@XZ"
  },
  {
   "rva": "0x110150",
-  "tu": "src/ra2/Init.CPP",
-  "symbol": "?Add_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABHABQBVCommandClass@@@Z",
-  "name": "?Add_Index@?$IndexClass@HPBVCommandClass@@@@QAE_NABHABQBVCommandClass@@@Z"
+  "tu": "src/m85/src/ini.cpp",
+  "symbol": "?Add_Index@?$IndexClass@HPAUINIEntry@INIClass@@@@QAE_NABHABQAUINIEntry@INIClass@@@Z",
+  "name": "?Add_Index@?$IndexClass@HPAUINIEntry@INIClass@@@@QAE_NABHABQAUINIEntry@INIClass@@@Z"
  },
  {
   "rva": "0x110220",
@@ -37714,9 +37720,9 @@
  },
  {
   "rva": "0x110620",
-  "tu": "src/m85/src/init.cpp",
-  "symbol": "?Increase_Table_Size@?$IndexClass@HPBVCommandClass@@@@AAE_NH@Z",
-  "name": "?Increase_Table_Size@?$IndexClass@HPBVCommandClass@@@@AAE_NH@Z"
+  "tu": "src/m85/src/ini.cpp",
+  "symbol": "?Increase_Table_Size@?$IndexClass@HPAUINISection@INIClass@@@@AAE_NH@Z",
+  "name": "?Increase_Table_Size@?$IndexClass@HPAUINISection@INIClass@@@@AAE_NH@Z"
  },
  {
   "rva": "0x1106b0",
@@ -62490,8 +62496,8 @@
  {
   "rva": "0x1f98e0",
   "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "?keyHash@?$Dictionary@IUWinData@OwnerDraw@@@@AAEIABI@Z",
-  "name": "?keyHash@?$Dictionary@IUWinData@OwnerDraw@@@@AAEIABI@Z"
+  "symbol": "?keyHash@?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@AAEIABQAUHWND__@@@Z",
+  "name": "?keyHash@?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@AAEIABQAUHWND__@@@Z"
  },
  {
   "rva": "0x1f9900",
@@ -67860,9 +67866,9 @@
  },
  {
   "rva": "0x2260d0",
-  "tu": "src/m85/src/aircraft.cpp",
-  "symbol": "?Increase_Table_Size@?$IndexClass@HPAVAbstractClass@@@@AAE_NH@Z",
-  "name": "?Increase_Table_Size@?$IndexClass@HPAVAbstractClass@@@@AAE_NH@Z"
+  "tu": "src/m85/src/queue.cpp",
+  "symbol": "?Increase_Table_Size@?$IndexClass@HPAVObjectClass@@@@AAE_NH@Z",
+  "name": "?Increase_Table_Size@?$IndexClass@HPAVObjectClass@@@@AAE_NH@Z"
  },
  {
   "rva": "0x226160",
@@ -86118,9 +86124,9 @@
  },
  {
   "rva": "0x2b5ee0",
-  "tu": "src/m85/src/foot.cpp",
-  "symbol": "??_E?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@QAEPAXI@Z",
-  "name": "??_E?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@QAEPAXI@Z"
+  "tu": "src/m85/src/teamtype.cpp",
+  "symbol": "??_E?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@QAEPAXI@Z",
+  "name": "??_E?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@QAEPAXI@Z"
  },
  {
   "rva": "0x2b5f20",
@@ -86130,9 +86136,9 @@
  },
  {
   "rva": "0x2b5f80",
-  "tu": "src/m85/src/ccini.cpp",
-  "symbol": "??4?$VectorClass@H@@QAEAAV0@ABV0@@Z",
-  "name": "??4?$VectorClass@H@@QAEAAV0@ABV0@@Z"
+  "tu": "src/m85/src/teamtype.cpp",
+  "symbol": "??4?$VectorClass@PBVTeamTypeClass@@@@QAEAAV0@ABV0@@Z",
+  "name": "??4?$VectorClass@PBVTeamTypeClass@@@@QAEAAV0@ABV0@@Z"
  },
  {
   "rva": "0x2b5ff0",
@@ -93267,6 +93273,18 @@
   "tu": "src/m85/src/unit.cpp",
   "symbol": "?Try_To_Deploy@UnitClass@@QAE_NXZ",
   "name": "UnitClass::Try_To_Deploy"
+ },
+ {
+  "rva": "0x2f3270",
+  "tu": "src/m85/src/unit.cpp",
+  "symbol": "?Deploy@UnitClass@@QAEXXZ",
+  "name": "UnitClass::Deploy"
+ },
+ {
+  "rva": "0x2f3280",
+  "tu": "src/m85/src/unit.cpp",
+  "symbol": "?Undeploy@UnitClass@@QAEXXZ",
+  "name": "UnitClass::Undeploy"
  },
  {
   "rva": "0x2f3290",
@@ -104059,15 +104077,15 @@
  },
  {
   "rva": "0x353bc0",
-  "tu": "src/m85/src/ownrdraw.cpp",
-  "symbol": "?shrinkVector@?$ArrayList@H@@AAEDXZ",
-  "name": "?shrinkVector@?$ArrayList@H@@AAEDXZ"
+  "tu": "src/m85/src/wonline.cpp",
+  "symbol": "?shrinkVector@?$ArrayList@VWstring@@@@AAEDXZ",
+  "name": "?shrinkVector@?$ArrayList@VWstring@@@@AAEDXZ"
  },
  {
   "rva": "0x353c50",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "?getPointer@?$Dictionary@VWstring@@H@@QAEDABVWstring@@PAPAH@Z",
-  "name": "?getPointer@?$Dictionary@VWstring@@H@@QAEDABVWstring@@PAPAH@Z"
+  "symbol": "?getPointer@?$Dictionary@VWstring@@I@@QAEDABVWstring@@PAPAI@Z",
+  "name": "?getPointer@?$Dictionary@VWstring@@I@@QAEDABVWstring@@PAPAI@Z"
  },
  {
   "rva": "0x353cc0",
@@ -104078,14 +104096,14 @@
  {
   "rva": "0x353d70",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "?expand@?$Dictionary@VWstring@@H@@AAEXXZ",
-  "name": "?expand@?$Dictionary@VWstring@@H@@AAEXXZ"
+  "symbol": "?expand@?$Dictionary@VWstring@@I@@AAEXXZ",
+  "name": "?expand@?$Dictionary@VWstring@@I@@AAEXXZ"
  },
  {
   "rva": "0x353e10",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "?keyHash@?$Dictionary@VWstring@@H@@AAEIABVWstring@@@Z",
-  "name": "?keyHash@?$Dictionary@VWstring@@H@@AAEIABVWstring@@@Z"
+  "symbol": "?keyHash@?$Dictionary@VWstring@@I@@AAEIABVWstring@@@Z",
+  "name": "?keyHash@?$Dictionary@VWstring@@I@@AAEIABVWstring@@@Z"
  },
  {
   "rva": "0x353e30",
@@ -104132,8 +104150,8 @@
  {
   "rva": "0x354430",
   "tu": "src/m85/src/wonline.cpp",
-  "symbol": "?growVector@?$ArrayList@VWstring@@@@AAEDXZ",
-  "name": "?growVector@?$ArrayList@VWstring@@@@AAEDXZ"
+  "symbol": "?growVector@?$ArrayList@I@@AAEDXZ",
+  "name": "?growVector@?$ArrayList@I@@AAEDXZ"
  },
  {
   "rva": "0x3544c0",

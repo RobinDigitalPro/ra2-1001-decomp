@@ -2163,6 +2163,16 @@ bool UnitClass::Try_To_Deploy(void)
 	return(false);
 }
 
+// level-2 1.001: RVA 0x2f3270, identical empty body placed by source order (YR GAMEMD 0x739AC0 Deploy follows Try_To_Deploy); RA2 has no simple deployer.
+void UnitClass::Deploy(void)
+{
+}
+
+// level-2 1.001: RVA 0x2f3280, identical empty body placed by source order (YR GAMEMD 0x739CD0 Undeploy precedes Per_Cell_Process).
+void UnitClass::Undeploy(void)
+{
+}
+
 
 
 

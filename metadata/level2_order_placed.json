@@ -176,6 +176,27 @@
    "tu": "src/ra2/WDTGameOptions.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-12-02 Claude agent endF (tools5 PROPOSALS 3): `xor eax, eax; ret 4` body with no retail reference (no rel32 call / jmp, no absolute dword, no catalogued vtable slot; checked on GAME.EXE). The rtti catalogue has no PlayerCountGameOption class (no type descriptor / vtable: never constructed), so the class name is provisional (WDTGameOptions.cpp header) and the method name rests on the module pattern Get_Status + Describe (FlagGameOption 0x31d410 / 0x31d430, MapSizeGameOption 0x31d730 / 0x31d670) directly before the claimed Describe 0x31d540 (also unreferenced). meastes (1.006) names the same 5-byte body unknown_return_zero_00728970, a free __stdcall seed. Identical generic body, placed by source order; name not proven. Promote or rename when a reference, RTTI or community name appears."
+  },
+  {
+   "rva": "0x1089d0",
+   "symbol": "?Unknown_5089D0@InfantryClass@@QAEXH@Z",
+   "tu": "src/m85/src/infantry.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "stub1 2026-12-02: retail body c2 04 00 (ret 4: thiscall member, one 4-byte argument under /Gr); no retail reference of any kind (no call/jmp rel32, no dword, no catalogued vtable slot: trace/retail_refs.txt); placed by source order between the claimed InfantryClass::Enter_Occupiable 0x108900 and the INoticeSink virtual InfantryClass::Unknown_Virtual_0 0x1089e0, the same place as the empty YR GAMEMD member 0x522A50 (gibbo101 ra2-decomp src/infantry.cpp FUN_00522A50(int), between FUN_00522910(BuildingClass *) = Enter_Occupiable and 0x522A60 INoticeSink_Unknown). No 1.001/1.006/YR name exists: neutral address name (AGENTS rule 22 option 3). Exact by level2_check."
+  },
+  {
+   "rva": "0x2f3270",
+   "symbol": "?Deploy@UnitClass@@QAEXXZ",
+   "tu": "src/m85/src/unit.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "stub1 2026-12-02: retail body c3 (ret); no retail reference (trace/retail_refs.txt); first of two empty members between the claimed UnitClass::Try_To_Deploy 0x2f2c50 and UnitClass::Per_Cell_Process 0x2f3290; YR GAMEMD has Try_To_Deploy 0x7393C0, Deploy 0x739AC0, Undeploy 0x739CD0, Per_Cell_Process 0x739EC0 in that order (gibbo101 ra2-decomp src/unit.cpp); in YR both bodies depend on IsSimpleDeployer, which RA2 lacks. Identical body to 0x2f3280: the Deploy/Undeploy assignment rests on source order only (rule 14). Exact by level2_check."
+  },
+  {
+   "rva": "0x2f3280",
+   "symbol": "?Undeploy@UnitClass@@QAEXXZ",
+   "tu": "src/m85/src/unit.cpp",
+   "status": "ORDER_PLACED",
+   "evidence": "stub1 2026-12-02: retail body c3 (ret); no retail reference (trace/retail_refs.txt); second of the two empty members between Try_To_Deploy and Per_Cell_Process (YR GAMEMD Undeploy 0x739CD0 directly precedes Per_Cell_Process 0x739EC0). Identical body to 0x2f3270: name by source order only (rule 14). Exact by level2_check."
   }
  ]
 }

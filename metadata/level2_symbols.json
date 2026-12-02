@@ -35,11 +35,6 @@
   "evidence": "function_start",
   "note": "increments and returns scenario +0x214; name provisional"
  },
- "?SwizzleManager@@3VSwizzleManagerClass@@A": {
-  "address": "0xaa5370",
-  "evidence": "data",
-  "note": "swizzle manager object; name provisional"
- },
  "?Here_I_Am@SwizzleManagerClass@@QAGJJPAX@Z": {
   "address": "0x6951f0",
   "evidence": "function_start",
@@ -162,12 +157,6 @@
   "note": ".bss char buffer used as empty string; name and type provisional",
   "source": "WDTProps.claims.json"
  },
- "_WDTPropsUnknown": {
-  "address": "0xb0d3c8",
-  "evidence": "data",
-  "note": "16-byte .bss static, only written by 0x321f30; type and name unknown",
-  "source": "WDTProps.claims.json"
- },
  "??_C@_0BE@ODPN@C?3?2RA2?2WDTProps?4cpp?$AA@": {
   "address": "0x7e5b28",
   "evidence": "data",
@@ -190,12 +179,6 @@
   "address": "0x5b3930",
   "evidence": "function_start",
   "note": "base dtor, jmp/call target of 0x1a7350/0x1a7370",
-  "source": "MPObserver.claims.json"
- },
- "?Map@@3VMapClass@@A": {
-  "address": "0x81a820",
-  "evidence": "data",
-  "note": "global Map object; real class (MapClass/MouseClass derivative) not bound, so the mangled name is provisional",
   "source": "MPObserver.claims.json"
  },
  "?Reveal_The_Map@MapClass@@QAEXXZ": {
@@ -244,12 +227,6 @@
   "evidence": "crt",
   "crt_symbol": "_atexit",
   "note": "LIBCMT"
- },
- "?Flag_A28944@@3_NA": {
-  "address": "0xa28944",
-  "evidence": "data",
-  "note": "bool saved, cleared and restored around the briefing; meaning unknown",
-  "source": "Restate.claims.json"
  },
  "??0CCFileClass@@QAE@XZ": {
   "address": "0x468bf0",
@@ -347,12 +324,6 @@
   "note": "fastcall (resource id, dlgproc, param); name provisional",
   "source": "Restate.claims.json"
  },
- "?Flag_A28984@@3_NA": {
-  "address": "0xa28984",
-  "evidence": "data",
-  "note": "bool set while briefing shown, then restored from Scen+0x2306; meaning unknown",
-  "source": "Restate.claims.json"
- },
  "?Clear@WWKeyboardClass@@QAEXXZ": {
   "address": "0x530c50",
   "evidence": "function_start",
@@ -380,7 +351,7 @@
  "?Map@@3VMouseClass@@A": {
   "address": "0x81a820",
   "evidence": "data",
-  "note": "global object; constructor at 0x40d082 stores MouseClass vtable 0x785954",
+  "note": "global object; constructor at 0x40d082 stores MouseClass vtable 0x785954 | rva2 2026-12-02: second name ?Map@@3VMapClass@@A dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "Restate.claims.json"
  },
  "?Flag_To_Redraw@GScreenClass@@UAEXH@Z": {
@@ -731,70 +702,10 @@
   "note": "thiscall on Session, bool(HouseClass *), also called with NULL; name provisional",
   "source": "NetDlg.claims.json"
  },
- "?SessionNumPlayers@@3HA": {
-  "address": "0xa2588c",
-  "evidence": "data",
-  "note": "Session+0x2c4, decremented on disconnect",
-  "source": "NetDlg.claims.json"
- },
  "?Add_Message@MessageListClass@@QAEPAXPBGH0HHH_N@Z": {
   "address": "0x5b1980",
   "evidence": "function_start",
   "note": "7 stack args (name, id, text, color, style 0x4046, timeout, flag); parameter types provisional",
-  "source": "NetDlg.claims.json"
- },
- "?SessionIsBridge@@3HA": {
-  "address": "0xa2792c",
-  "evidence": "data",
-  "note": "Session+0x2364",
-  "source": "NetDlg.claims.json"
- },
- "?SessionBridgeNet@@3VIPXAddressClass@@A": {
-  "address": "0xa27930",
-  "evidence": "data",
-  "note": "Session+0x2368",
-  "source": "NetDlg.claims.json"
- },
- "?SessionHostMigration@@3_NA": {
-  "address": "0xa27ed4",
-  "evidence": "data",
-  "note": "Session+0x290c bool; meaning provisional",
-  "source": "NetDlg.claims.json"
- },
- "?SessionHostAddress@@3VIPXAddressClass@@A": {
-  "address": "0xa27ed5",
-  "evidence": "data",
-  "note": "Session+0x290d (odd address, packed)",
-  "source": "NetDlg.claims.json"
- },
- "?SessionHostName@@3PAGA": {
-  "address": "0xa27eea",
-  "evidence": "data",
-  "note": "Session+0x2922 wide string; mangled as wchar_t[] (PAG) here",
-  "source": "NetDlg.claims.json"
- },
- "?SessionHostID@@3HA": {
-  "address": "0xa27f14",
-  "evidence": "data",
-  "note": "Session+0x294c",
-  "source": "NetDlg.claims.json"
- },
- "?SessionHostChanged@@3_NA": {
-  "address": "0xa27f24",
-  "evidence": "data",
-  "note": "Session+0x295c bool",
-  "source": "NetDlg.claims.json"
- },
- "?DebugNetwork@@3_NA": {
-  "address": "0xa2895c",
-  "evidence": "data",
-  "note": "bool guarding the debug print",
-  "source": "NetDlg.claims.json"
- },
- "?NetworkEventMode@@3HA": {
-  "address": "0xa2896c",
-  "evidence": "data",
-  "note": "nonzero: disconnect is sent as event 0x23 instead of handled locally; meaning provisional",
   "source": "NetDlg.claims.json"
  },
  "?Houses@@3V?$DynamicVectorClass@PAVHouseClass@@@@A": {
@@ -1313,12 +1224,6 @@
   "note": "\"C:\\RA2\\GameDlg.CPP\" (line 406)",
   "source": "GameDlg.claims.json"
  },
- "?ExitMode_A28988@@3HA": {
-  "address": "0xa28988",
-  "evidence": "data",
-  "note": "int set to 4 (button 0x52c) or 6 (button 0x52d) in game; meaning unknown",
-  "source": "GameDlg.claims.json"
- },
  "??_R0?AVCommBufferClass@@@8": {
   "address": "0x7bdfe0",
   "evidence": "data",
@@ -1480,36 +1385,6 @@
   "note": "static RectangleStruct defined here (zeroed by 0x465800)",
   "source": "CampScor.claims.json"
  },
- "?SessionGAddress@@3VIPXAddressClass@@A": {
-  "address": "0xa27b34",
-  "evidence": "data",
-  "note": "Session+0x256c",
-  "source": "CampScor.claims.json"
- },
- "?SessionGPacket@@3UGlobalPacketType@@A": {
-  "address": "0xa27966",
-  "evidence": "data",
-  "note": "Session+0x239e",
-  "source": "CampScor.claims.json"
- },
- "?SessionGPacketLength@@3HA": {
-  "address": "0xa27b30",
-  "evidence": "data",
-  "note": "Session+0x2568",
-  "source": "CampScor.claims.json"
- },
- "?SessionGProductID@@3GA": {
-  "address": "0xa27b3e",
-  "evidence": "data",
-  "note": "Session+0x2576, compared with 0xaa03",
-  "source": "CampScor.claims.json"
- },
- "?SessionScenarioName@@3PAGA": {
-  "address": "0xa25672",
-  "evidence": "data",
-  "note": "Session+0xaa wide string; meaning provisional",
-  "source": "CampScor.claims.json"
- },
  "?Dialog_Proc@CampaignEndScoreClass@@SGHPAUHWND__@@IIJ@Z": {
   "address": "0x466f60",
   "evidence": "aligned_start",
@@ -1597,12 +1472,6 @@
   "address": "0xaa4878",
   "evidence": "data",
   "note": "int, power bar height in pixels; name provisional",
-  "source": "Power.claims.json"
- },
- "?Flag_AA488C@@3_NA": {
-  "address": "0xaa488c",
-  "evidence": "data",
-  "note": "bool set by PowerClass::Draw_It; meaning unknown",
   "source": "Power.claims.json"
  },
  "_HelpBuffer": {
@@ -2019,30 +1888,6 @@
   "note": "defined in this TU (.bss); 8 x {Abbrev, RGB, Owner}",
   "source": "GDlgSupp.claims.json"
  },
- "?SessionColor@@3HA": {
-  "address": "0xa256f4",
-  "evidence": "data",
-  "note": "Session + 0x12c",
-  "source": "GDlgSupp.claims.json"
- },
- "?SessionColorPref@@3HA": {
-  "address": "0xa256f8",
-  "evidence": "data",
-  "note": "Session + 0x130, -2 = random",
-  "source": "GDlgSupp.claims.json"
- },
- "?SessionSide@@3HA": {
-  "address": "0xa256fc",
-  "evidence": "data",
-  "note": "Session + 0x134",
-  "source": "GDlgSupp.claims.json"
- },
- "?SessionSidePref@@3HA": {
-  "address": "0xa25700",
-  "evidence": "data",
-  "note": "Session + 0x138, -2 = random",
-  "source": "GDlgSupp.claims.json"
- },
  "?Fill_Color_List@@YIXPAUHWND__@@H@Z": {
   "address": "0x4d18c0",
   "evidence": "function_start",
@@ -2102,52 +1947,10 @@
   "note": "HiddenSurface (Allocate_Surfaces debug text); corrected",
   "source": "Egos.claims.json"
  },
- "?DSurfaceWidth@@3HA": {
-  "address": "0x821988",
-  "evidence": "data",
-  "note": "name provisional",
-  "source": "Egos.claims.json"
- },
- "?DSurfaceHeight@@3HA": {
-  "address": "0x82198c",
-  "evidence": "data",
-  "note": "name provisional",
-  "source": "Egos.claims.json"
- },
- "?Flag_839FE0@@3_NA": {
-  "address": "0x839fe0",
-  "evidence": "data",
-  "note": "meaning unknown",
-  "source": "Egos.claims.json"
- },
  "?GameInFocus@@3_NA": {
   "address": "0xa28968",
   "evidence": "data",
   "note": "name provisional",
-  "source": "Egos.claims.json"
- },
- "?MessageColorName@@3PBDB": {
-  "address": "0x7c34a4",
-  "evidence": "data",
-  "note": "char const *, name provisional",
-  "source": "Egos.claims.json"
- },
- "?FrameDelay@@3HA": {
-  "address": "0x7c1560",
-  "evidence": "data",
-  "note": "initialized int 2, name provisional",
-  "source": "Egos.claims.json"
- },
- "?FadeLevel@@3IA": {
-  "address": "0xb10ab4",
-  "evidence": "data",
-  "note": "provisional; written by an inline pixel fade used in many TUs",
-  "source": "Egos.claims.json"
- },
- "?FadeInverse@@3IA": {
-  "address": "0xb10ab8",
-  "evidence": "data",
-  "note": "provisional",
   "source": "Egos.claims.json"
  },
  "?Adjust@RGBClass@@QAEXHABV1@@Z": {
@@ -2350,54 +2153,6 @@
   "address": "0x5c8cf0",
   "evidence": "function_start",
   "note": "NullModemClass vtable slot 1, called directly",
-  "source": "NullDlg.claims.json"
- },
- "?SessionCallWaitStrings@@3V?$DynamicVectorClass@PAG@@A": {
-  "address": "0xa27e98",
-  "evidence": "data",
-  "note": "Session + 0x28d0, vector of wide strings (Vector at 0xa27e9c)",
-  "source": "NullDlg.claims.json"
- },
- "?SessionCurPhoneIdx@@3HA": {
-  "address": "0xa27df0",
-  "evidence": "data",
-  "note": "Session + 0x2828",
-  "source": "NullDlg.claims.json"
- },
- "?SessionModemFlags@@3USessionModemFlagsType@@A": {
-  "address": "0xa27dec",
-  "evidence": "data",
-  "note": "Session + 0x2824, bit 0 = ModemService (dword read-modify-write)",
-  "source": "NullDlg.claims.json"
- },
- "?SessionModemGameToPlay@@3W4ModemGameType@@A": {
-  "address": "0xa27e64",
-  "evidence": "data",
-  "note": "Session + 0x289c: 0 null host, 1 null join, 2 dialer, 3 answerer",
-  "source": "NullDlg.claims.json"
- },
- "?SessionPhoneBook@@3V?$DynamicVectorClass@PAVPhoneEntryClass@@@@A": {
-  "address": "0xa27e68",
-  "evidence": "data",
-  "note": "Session + 0x28a0 (Vector at 0xa27e6c); entry: settings at +0, number at +0x9a",
-  "source": "NullDlg.claims.json"
- },
- "?SessionRecordFlags@@3EA": {
-  "address": "0xa27928",
-  "evidence": "data",
-  "note": "Session + 0x2360 byte, bit 1 tested (playback?); name provisional",
-  "source": "NullDlg.claims.json"
- },
- "?SessionSerialSettings@@3USerialSettingsType@@A": {
-  "address": "0xa27df4",
-  "evidence": "data",
-  "note": "Session + 0x282c: Port, IRQ, Baud, DialMethod, InitStringIndex, CallWaitStringIndex, +0x20 call-wait string, +0x30 modem name",
-  "source": "NullDlg.claims.json"
- },
- "?SessionUniqueID@@3HA": {
-  "address": "0xa256e4",
-  "evidence": "data",
-  "note": "Session + 0x11c, int stored as packet ID byte; name provisional",
   "source": "NullDlg.claims.json"
  },
  "?Setup_Modem_Echo@NullModemClass@@QAEXP6IXD@Z@Z": {
@@ -2838,24 +2593,6 @@
   "note": "",
   "source": "Options.claims.json"
  },
- "?AllowModeToggle@@3_NA": {
-  "address": "0xa2894b",
-  "evidence": "data",
-  "note": "bool",
-  "source": "Options.claims.json"
- },
- "?Commands@@3V?$DynamicVectorClass@PBVCommandClass@@@@A": {
-  "address": "0x81a698",
-  "evidence": "data",
-  "note": "RTTI DynamicVectorClass<CommandClass const *> vtable 0x78581c",
-  "source": "Options.claims.json"
- },
- "?HotkeyIndex@@3V?$IndexClass@HPBVCommandClass@@@@A": {
-  "address": "0x81a6c0",
-  "evidence": "data",
-  "note": "IndexClass fields 0x81a6c0..0x81a6d0",
-  "source": "Options.claims.json"
- },
  "?Increase_Table_Size@?$IndexClass@HPBVCommandClass@@@@AAE_NH@Z": {
   "address": "0x51dca0",
   "evidence": "function_start",
@@ -2866,12 +2603,6 @@
   "address": "0x480ea0",
   "evidence": "aligned_start",
   "note": "qsort compare; 16-aligned start directly after a ret (0x480e9f); bindfix 2026-11-18",
-  "source": "Options.claims.json"
- },
- "?x@?1???A?$IndexClass@HPBVCommandClass@@@@QBEABQBVCommandClass@@ABH@Z@4PBV2@B": {
-  "address": "0xb10abc",
-  "evidence": "data",
-  "note": "operator[] static default",
   "source": "Options.claims.json"
  },
  "?Can_Assign_Hotkey@@YI_NPBVCommandClass@@H@Z": {
@@ -2926,12 +2657,6 @@
   "address": "0x7704b8",
   "evidence": "function_start",
   "note": "not in calibration",
-  "source": "Options.claims.json"
- },
- "_LastCategory": {
-  "address": "0x7d257c",
-  "evidence": "data",
-  "note": "static int = -1, defined here",
   "source": "Options.claims.json"
  },
  "_?_adjust@?1??Normalize_Delay@OptionsClass@@QBEHH@Z@4PAY07HA": {
@@ -2994,20 +2719,8 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?SessionRecord@@3USessionRecordType@@A": {
-  "address": "0xa27928",
-  "evidence": "data",
-  "note": "dword bitfield (and al,0xfd on a dword); NullDlg declares the same address as unsigned char SessionRecordFlags",
-  "source": "Conquer.claims.json"
- },
  "?Global_AA5038@@3HA": {
   "address": "0xaa5038",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Flag_AA5008@@3_NA": {
-  "address": "0xaa5008",
   "evidence": "data",
   "note": "",
   "source": "Conquer.claims.json"
@@ -3024,33 +2737,9 @@
   "note": "",
   "source": "Conquer.claims.json"
  },
- "?FrameRateCount@@3IA": {
-  "address": "0xa56754",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Palette_81F850@@3VPaletteClass@@A": {
-  "address": "0x81f850",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?SessionRecordFile@@3VCCFileClass@@A": {
-  "address": "0xa278c4",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?Func_667120@SessionClass@@QAEXXZ": {
   "address": "0x667120",
   "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?Flag_B100A2@@3_NA": {
-  "address": "0xb100a2",
-  "evidence": "data",
   "note": "",
   "source": "Conquer.claims.json"
  },
@@ -3090,12 +2779,6 @@
   "note": "IPXAddressClass::operator==",
   "source": "Conquer.claims.json"
  },
- "?SessionFlag2373@@3_NA": {
-  "address": "0xa2793b",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
  "?Compute_Name_CRC@@YIKPBG@Z": {
   "address": "0x5b6c30",
   "evidence": "function_start",
@@ -3112,30 +2795,6 @@
   "address": "0x6eee20",
   "evidence": "function_start",
   "note": "fastcall(char const*), rotating buffers at 0xaace7c",
-  "source": "Conquer.claims.json"
- },
- "?SessionLastMessage@@3PAGA": {
-  "address": "0xa27450",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?SessionFlag1E86@@3_NA": {
-  "address": "0xa2744e",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?SessionFlag1E87@@3_NA": {
-  "address": "0xa2744f",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?SourceName@@3PAPBDA": {
-  "address": "0x785b50",
-  "evidence": "data",
-  "note": "",
   "source": "Conquer.claims.json"
  },
  "?Theaters@@3QBUTheaterDataType@@B": {
@@ -3201,24 +2860,6 @@
  "_fprintf": {
   "address": "0x76f318",
   "evidence": "function_start",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?SessionMaxMaxAhead@@3HA": {
-  "address": "0xa258a8",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?SessionLatency@@3HA": {
-  "address": "0xa27ed0",
-  "evidence": "data",
-  "note": "",
-  "source": "Conquer.claims.json"
- },
- "?SessionNetStats@@3PAUNetStatsType@@A": {
-  "address": "0xa258b4",
-  "evidence": "data",
   "note": "",
   "source": "Conquer.claims.json"
  },
@@ -3461,12 +3102,6 @@
   "note": "",
   "source": "WorldDom.claims.json"
  },
- "?WDTPlayingSoviet@@3HA": {
-  "address": "0xa256ec",
-  "evidence": "data",
-  "note": "Session+0x124, written as CurrentSide == 3",
-  "source": "WorldDom.claims.json"
- },
  "?WDTUnknownB100A4@@3HA": {
   "address": "0xb100a4",
   "evidence": "data",
@@ -3529,7 +3164,7 @@
  "?TextFont@@3PAVBitFont@@A": {
   "address": "0x836d30",
   "evidence": "data",
-  "note": "BitFont pointer; name provisional",
+  "note": "BitFont pointer; name provisional | rva2 2026-12-02: second name ?Font@@3PAVBitFont@@A dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "LdPrgMgr.claims.json"
  },
  "?Side@MPPlayerNode@@QBEHXZ": {
@@ -3705,12 +3340,6 @@
   "note": "string literal",
   "source": "SerialEd.claims.json"
  },
- "?SessionInitStrings@@3V?$DynamicVectorClass@PAD@@A": {
-  "address": "0xa27e80",
-  "evidence": "data",
-  "note": "Session + 0x28b8, DynamicVectorClass<char *> of modem init strings (vtable at 0xa27e80, Vector 0xa27e84, ActiveCount 0xa27e90)",
-  "source": "SerialEd.claims.json"
- },
  "?strtrim@@YIPADPAD@Z": {
   "address": "0x6e41d0",
   "evidence": "function_start",
@@ -3833,7 +3462,7 @@
  "?Frame@@3HA": {
   "address": "0xa2896c",
   "evidence": "data",
-  "note": "frame counter used by every CDTimer here; other TUs call it NetworkEventMode",
+  "note": "frame counter used by every CDTimer here; other TUs call it NetworkEventMode | rva2 2026-12-02: second name ?NetworkEventMode@@3HA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "Super.claims.json"
  },
  "?Supers@@3V?$DynamicVectorClass@PAVSuperClass@@@@A": {
@@ -3906,12 +3535,6 @@
   "address": "0x5a4120",
   "evidence": "function_start",
   "note": "small prime table (unsigned short); name provisional",
-  "source": "PK.claims.json"
- },
- "?Scratch@?$Int@$0EA@@@2V1@A": {
-  "address": "0xa29300",
-  "evidence": "data",
-  "note": ".bss 0x100-byte quotient scratch used by Int % unsigned short; name provisional",
   "source": "PK.claims.json"
  },
  "??O?$Int@$0EA@@@QBE_NABV0@@Z": {
@@ -4040,12 +3663,6 @@
   "note": "called on TechnoClass+0x238",
   "source": "Event.claims.json"
  },
- "?GameOver_A1E0E0@@3_NA": {
-  "address": "0xa1e0e0",
-  "evidence": "data",
-  "note": "set by EXIT; name provisional",
-  "source": "Event.claims.json"
- },
  "?Is_Ally@HouseClass@@QBE_NPBV1@@Z": {
   "address": "0x4e4be0",
   "evidence": "function_start",
@@ -4074,18 +3691,6 @@
   "address": "0x4e50f0",
   "evidence": "function_start",
   "note": "ret 8; name provisional",
-  "source": "Event.claims.json"
- },
- "?MaxAheadChangeFrame@@3HA": {
-  "address": "0xa25588",
-  "evidence": "data",
-  "note": "name provisional",
-  "source": "Event.claims.json"
- },
- "?MaxAheadSettleFrame@@3HA": {
-  "address": "0xa2556c",
-  "evidence": "data",
-  "note": "name provisional",
   "source": "Event.claims.json"
  },
  "?Place_Object@HouseClass@@QAEXHH_NABUCellStruct@@@Z": {
@@ -4128,48 +3733,6 @@
   "address": "0x4e78c0",
   "evidence": "function_start",
   "note": "ret 8; name provisional",
-  "source": "Event.claims.json"
- },
- "?SessionDesiredFrameRate@@3IA": {
-  "address": "0xa25898",
-  "evidence": "data",
-  "note": "Session+0x2d0",
-  "source": "Event.claims.json"
- },
- "?SessionFallbackHost@@3HA": {
-  "address": "0xa27f20",
-  "evidence": "data",
-  "note": "Session+0x2958; name provisional",
-  "source": "Event.claims.json"
- },
- "?SessionFrameSendRate@@3IA": {
-  "address": "0xa25894",
-  "evidence": "data",
-  "note": "Session+0x2cc; unsigned (ja)",
-  "source": "Event.claims.json"
- },
- "?SessionHostChangeFrame@@3HA": {
-  "address": "0xa27f2c",
-  "evidence": "data",
-  "note": "Session+0x2964; name provisional",
-  "source": "Event.claims.json"
- },
- "?SessionHostResumeFrame@@3IA": {
-  "address": "0xa27f30",
-  "evidence": "data",
-  "note": "Session+0x2968; name provisional",
-  "source": "Event.claims.json"
- },
- "?SessionMaxAhead@@3IA": {
-  "address": "0xa25890",
-  "evidence": "data",
-  "note": "Session+0x2c8; unsigned (ja, unsigned /10)",
-  "source": "Event.claims.json"
- },
- "?SessionNewHost@@3HA": {
-  "address": "0xa27f34",
-  "evidence": "data",
-  "note": "Session+0x296c; name provisional",
   "source": "Event.claims.json"
  },
  "?Set_Archive@TechnoClass@@QAEXPAVAbstractClass@@@Z": {
@@ -4248,12 +3811,6 @@
   "address": "0x6d4b30",
   "evidence": "function_start",
   "note": "TechnoTypeClass::Get_Weapon",
-  "source": "Dropship.claims.json"
- },
- "?ArmorNames@@3PAPBDA": {
-  "address": "0x788e28",
-  "evidence": "data",
-  "note": "ArmorNames table",
   "source": "Dropship.claims.json"
  },
  "??0NullModemConnClass@@QAE@HHHG@Z": {
@@ -4598,68 +4155,14 @@
   "note": "",
   "source": "NullMgr.claims.json"
  },
- "_A2": {
-  "address": "0xa5aa20",
-  "evidence": "data",
-  "note": "",
-  "source": "NullMgr.claims.json"
- },
- "_A3": {
-  "address": "0xa5aa10",
-  "evidence": "data",
-  "note": "",
-  "source": "NullMgr.claims.json"
- },
- "_A8": {
-  "address": "0xa5a9e8",
-  "evidence": "data",
-  "note": "",
-  "source": "NullMgr.claims.json"
- },
- "_A9": {
-  "address": "0xa5aa00",
-  "evidence": "data",
-  "note": "",
-  "source": "NullMgr.claims.json"
- },
- "_CellDiagonal": {
-  "address": "0xa5a9d0",
-  "evidence": "data",
-  "note": "",
-  "source": "NullMgr.claims.json"
- },
  "_DEG_TO_RAD": {
   "address": "0x7923c8",
   "evidence": "data",
   "note": "",
   "source": "NullMgr.claims.json"
  },
- "_EmptyCell": {
-  "address": "0xa5a9c8",
-  "evidence": "data",
-  "note": "",
-  "source": "NullMgr.claims.json"
- },
- "_EmptyCoord": {
-  "address": "0xa5a9f0",
-  "evidence": "data",
-  "note": "",
-  "source": "NullMgr.claims.json"
- },
  "_FRAMES": {
   "address": "0x7923c0",
-  "evidence": "data",
-  "note": "",
-  "source": "NullMgr.claims.json"
- },
- "_I10": {
-  "address": "0xa5aa18",
-  "evidence": "data",
-  "note": "",
-  "source": "NullMgr.claims.json"
- },
- "_I7": {
-  "address": "0xa5aa28",
   "evidence": "data",
   "note": "",
   "source": "NullMgr.claims.json"
@@ -4674,24 +4177,6 @@
   "address": "0xa5a968",
   "evidence": "data",
   "note": "static 16-byte zeroed object of this TU (.bss), unreferenced",
-  "source": "NullMgr.claims.json"
- },
- "_Rad45": {
-  "address": "0xa5aa08",
-  "evidence": "data",
-  "note": "",
-  "source": "NullMgr.claims.json"
- },
- "_Rad60": {
-  "address": "0xa5a9e0",
-  "evidence": "data",
-  "note": "",
-  "source": "NullMgr.claims.json"
- },
- "_Rad90": {
-  "address": "0xa5a960",
-  "evidence": "data",
-  "note": "",
   "source": "NullMgr.claims.json"
  },
  "__real@8@3ff78000000000000000": {
@@ -5300,12 +4785,6 @@
   "note": "",
   "source": "UICmnds.claims.json"
  },
- "_CycleList": {
-  "address": "0xaa8dc0",
-  "evidence": "data",
-  "note": ".bss of this TU (cycle list pointer)",
-  "source": "UICmnds.claims.json"
- },
  "_NextCheerFrame": {
   "address": "0xaa8dc8",
   "evidence": "data",
@@ -5818,107 +5297,11 @@
   "note": ".data int, initial -1; written by 0x46e0d0; name provisional",
   "source": "SendFile.claims.json"
  },
- "?SessionScenarios@@3V?$DynamicVectorClass@PAVMultiMission@@@@A": {
-  "address": "0xa25c08",
-  "evidence": "data",
-  "note": "existing name in Skirmish.cpp (Session + 0x640)",
-  "source": "SendFile.claims.json"
- },
- "?SessionRecipients@@3PACA": {
-  "address": "0xa25e50",
-  "evidence": "data",
-  "note": "Session + 0x888, signed char player indices into SessionPlayers; name provisional",
-  "source": "SendFile.claims.json"
- },
- "?SessionRecipientCount@@3HA": {
-  "address": "0xa25e58",
-  "evidence": "data",
-  "note": "Session + 0x890, count for SessionRecipients; name provisional",
-  "source": "SendFile.claims.json"
- },
  "?Global_Num_Send@IPXManagerClass@@QAEHXZ": {
   "address": "0x524ce0",
   "evidence": "function_start",
   "note": "thiscall() int, queued global sends; name provisional",
   "source": "SendFile.claims.json"
- },
- "?WDTSetting_A25600@@3HA": {
-  "address": "0xa25600",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A255EC@@3HA": {
-  "address": "0xa255ec",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A2566D@@3_NA": {
-  "address": "0xa2566d",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A2566C@@3_NA": {
-  "address": "0xa2566c",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A255E8@@3_NA": {
-  "address": "0xa255e8",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A2566F@@3_NA": {
-  "address": "0xa2566f",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A25670@@3_NA": {
-  "address": "0xa25670",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A255F0@@3_NA": {
-  "address": "0xa255f0",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A255F1@@3_NA": {
-  "address": "0xa255f1",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A255F2@@3_NA": {
-  "address": "0xa255f2",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A255F4@@3_NA": {
-  "address": "0xa255f4",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A25604@@3HA": {
-  "address": "0xa25604",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
- },
- "?WDTSetting_A25608@@3HA": {
-  "address": "0xa25608",
-  "evidence": "data",
-  "note": "",
-  "source": "WDTSel.claims.json"
  },
  "?Set_Centered@MSBitPrintAnim@@QAEX_N@Z": {
   "address": "0x5ab0f0",
@@ -7551,12 +6934,6 @@
   "note": "global; name provisional unless bound elsewhere",
   "source": "netdlg2.claims.json"
  },
- "_?$S37@?1??Send_Join_Queries@@YIXHHHH@Z@4EA": {
-  "address": "0xa599dc",
-  "evidence": "data",
-  "note": "global; name provisional unless bound elsewhere",
-  "source": "netdlg2.claims.json"
- },
  "_?game_timer@?1??Send_Join_Queries@@YIXHHHH@Z@4V?$CDTimerClass@VSystemTimerClass@@@@A": {
   "address": "0xa599f0",
   "evidence": "data",
@@ -7695,12 +7072,6 @@
   "note": "free (level2_library)",
   "source": "BitFont.claims.json"
  },
- "?Font@@3PAVBitFont@@A": {
-  "address": "0x836d30",
-  "evidence": "data",
-  "note": "file static BitFont * (GAME.FNT)",
-  "source": "BitText.claims.json"
- },
  "?Print_Char@BitFont@@QAEHGHHH@Z": {
   "address": "0x4317a0",
   "evidence": "function_start",
@@ -7711,12 +7082,6 @@
   "address": "0x431f70",
   "evidence": "function_start",
   "note": "BitFont.cpp",
-  "source": "BitText.claims.json"
- },
- "??_C@_08GAME?4FNT@": {
-  "address": "0x7ba4d0",
-  "evidence": "data",
-  "note": "string GAME.FNT",
   "source": "BitText.claims.json"
  },
  "?String_Pixel_Rect@BitFont@@QAE_NPBGPAH1H@Z": {
@@ -7754,21 +7119,6 @@
   "address": "0x664e90",
   "evidence": "function_start",
   "note": "MPCoop.cpp declares Color() at 0x664ea0; the calls here go to 0x664e90 (netdlg2.cpp agrees)",
-  "source": "coopcamp.claims.json"
- },
- "EncodeBuffer (file static char[1024])": {
-  "address": "0x8394a0",
-  "evidence": "data",
-  "source": "coopcamp.claims.json"
- },
- "DecodeBuffer (file static char[1024])": {
-  "address": "0x8398a0",
-  "evidence": "data",
-  "source": "coopcamp.claims.json"
- },
- "CampaignBuffer (file static char[128])": {
-  "address": "0x839cf8",
-  "evidence": "data",
   "source": "coopcamp.claims.json"
  },
  "_isalnum": {
@@ -7902,12 +7252,6 @@
   "note": "fastcall, result object first",
   "source": "TU_436920.claims.json"
  },
- "?BridgeHeight@@3HA": {
-  "address": "0x836fb0",
-  "evidence": "data",
-  "note": "subtracted from height over bridge cells; name provisional",
-  "source": "TU_436920.claims.json"
- },
  "??0ObjectTypeClass@@QAE@PBD@Z": {
   "address": "0x5cde80",
   "evidence": "function_start",
@@ -8016,29 +7360,11 @@
   "note": "",
   "source": "TU_463F40.claims.json"
  },
- "?LastTheater@@3HA": {
-  "address": "0x7c397c",
-  "evidence": "data",
-  "note": "name provisional",
-  "source": "TU_67D300.claims.json"
- },
- "?ForceTheaterReload@@3_NA": {
-  "address": "0xa28953",
-  "evidence": "data",
-  "note": "name provisional",
-  "source": "TU_67D300.claims.json"
- },
  "?SmudgeTypes@@3V?$DynamicVectorClass@PAVSmudgeTypeClass@@@@A": {
   "address": "0xa28808",
   "evidence": "data",
   "note": "",
   "source": "TU_67D300.claims.json"
- },
- "?WarheadTypes@@3V?$DynamicVectorClass@PAVWarheadTypeClass@@@@A": {
-  "address": "0x821e40",
-  "evidence": "data",
-  "note": "vector of all warhead types (ctor Add / dtor Delete / From_Name loop)",
-  "source": "TU_714AB0.claims.json"
  },
  "??0?$VectorClass@PBVAnimTypeClass@@@@QAE@IPBQBVAnimTypeClass@@@Z": {
   "address": "0x50acb0",
@@ -8130,23 +7456,11 @@
   "note": "",
   "source": "TU_6D9E50.claims.json"
  },
- "?Foundations@@3PAY09UCellStruct@@A": {
-  "address": "0xaa7f38",
-  "evidence": "data",
-  "note": "22 x 10 CellStruct, defined in this TU",
-  "source": "TU_6D9E50.claims.json"
- },
  "?Set_Load_Palette@@YIXPAX_N@Z": {
   "address": "0x515020",
   "evidence": "function_start",
   "note": "fastcall(palette, bool); fills PrimarySurface, sets palette; name provisional",
   "source": "TU_6166B0.claims.json"
- },
- "?Names@SuperWeaponTypeClass@@2QBQBDB": {
-  "address": "0x7dfed8",
-  "evidence": "data",
-  "note": "7 name pointers (MultiMissile .. AmerParaDrop), defined in this TU; loop end 0x7dfef4",
-  "source": "TU_694440.claims.json"
  },
  "__makepath": {
   "address": "0x76eb30",
@@ -8162,18 +7476,6 @@
   "address": "0x81a6d8",
   "evidence": "data",
   "note": "bound from matched function relocation",
-  "source": "Ion.claims.json"
- },
- "_$S58": {
-  "address": "0xa394a9",
-  "evidence": "data",
-  "note": "destructor guard byte of CloudsManifesting (this TU .bss)",
-  "source": "Ion.claims.json"
- },
- "_$S64": {
-  "address": "0xa394a8",
-  "evidence": "data",
-  "note": "destructor guard bits 1/2 of CloudsPresent/BoltsPresent (this TU .bss)",
   "source": "Ion.claims.json"
  },
  "??RRandomClass@@QAEIXZ": {
@@ -8209,18 +7511,6 @@
  "?Is_Tournament_Game@@YI_NXZ": {
   "address": "0x730e70",
   "evidence": "function_start",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_LobbyWide2": {
-  "address": "0xa5a464",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_LobbyWide1": {
-  "address": "0xa5a2b4",
-  "evidence": "data",
   "note": "",
   "source": "netshare.claims.json"
  },
@@ -8266,18 +7556,6 @@
   "note": "",
   "source": "netshare.claims.json"
  },
- "_SentTime": {
-  "address": "0xa5a8b4",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SendPending": {
-  "address": "0xa5a8b8",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
  "_SentGameSpeed": {
   "address": "0x7d11a4",
   "evidence": "data",
@@ -8292,54 +7570,6 @@
  },
  "_SentUnitCount": {
   "address": "0x7d11ac",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentShortGame": {
-  "address": "0xa5a8b9",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentSuperWeapons": {
-  "address": "0xa5a8ba",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentBuildOffAlly": {
-  "address": "0xa5a8bb",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentMCVRedeploy": {
-  "address": "0xa5a8bc",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentCrates": {
-  "address": "0xa5a8bd",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentScenarioName": {
-  "address": "0xa5a808",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentScenarioFile": {
-  "address": "0xa5a410",
-  "evidence": "data",
-  "note": "",
-  "source": "netshare.claims.json"
- },
- "_SentField85A": {
-  "address": "0xa5a420",
   "evidence": "data",
   "note": "",
   "source": "netshare.claims.json"
@@ -8585,7 +7815,7 @@
  "?Swizzler@@3VSwizzleManagerClass@@A": {
   "address": "0xaa5370",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?SwizzleManager@@3VSwizzleManagerClass@@A dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?_com_issue_error@@YGXJ@Z": {
   "address": "0x781270",
@@ -8640,7 +7870,7 @@
  "?Debug_Map@@3_NA": {
   "address": "0xa28953",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?ForceTheaterReload@@3_NA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Is_Fogged@MapClass@@QAE_NABVCoord@@@Z": {
   "address": "0x5651b0",
@@ -9010,7 +8240,7 @@
  "?LastTheater@@3W4TheaterType@@A": {
   "address": "0x7c397c",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?LastTheater@@3HA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Get_LayerType@CCINIClass@@QBE?AW4LayerType@@PBD0W42@@Z": {
   "address": "0x46c090",
@@ -9165,7 +8395,7 @@
  "?Instance@BitFont@@2PAV1@A": {
   "address": "0x836d30",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?Font@@3PAVBitFont@@A dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Char_Data@BitFont@@QAEPAEG@Z": {
   "address": "0x431d40",
@@ -9520,7 +8750,7 @@
  "?ArmorName@@3QBQBDB": {
   "address": "0x788e28",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?ArmorNames@@3PAPBDA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "??0HouseTypeClass@@QAE@PBD@Z": {
   "address": "0x4f85f0",
@@ -9620,7 +8850,7 @@
  "?IsToBlitSidebar@SidebarClass@@2_NA": {
   "address": "0xaa488c",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?Flag_AA488C@@3_NA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?TooltipColor@@3VRGBClass@@A": {
   "address": "0xaa8b20",
@@ -10285,7 +9515,7 @@
  "?WindowedMode@@3_NA": {
   "address": "0x839fe0",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?Flag_839FE0@@3_NA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "??0Coord@@QAE@XZ": {
   "address": "0x4b22f0",
@@ -10530,7 +9760,7 @@
  "?ScenarioActive@@3_NA": {
   "address": "0xa28944",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?Flag_A28944@@3_NA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Can_Demolish@ObjectClass@@UBE_NXZ": {
   "address": "0x5cb2b0",
@@ -11285,7 +10515,7 @@
  "?AllCommands@@3V?$DynamicVectorClass@PBVCommandClass@@@@A": {
   "address": "0x81a698",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?Commands@@3V?$DynamicVectorClass@PBVCommandClass@@@@A dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Add@?$DynamicVectorClass@PBVCommandClass@@@@QAE_NABQBVCommandClass@@@Z": {
   "address": "0x51d8a0",
@@ -11295,7 +10525,7 @@
  "?HotkeyCommands@@3V?$IndexClass@HPBVCommandClass@@@@A": {
   "address": "0x81a6c0",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?HotkeyIndex@@3V?$IndexClass@HPBVCommandClass@@@@A dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Is_Present@?$IndexClass@HPBVCommandClass@@@@QBE_NABH@Z": {
   "address": "0x51daa0",
@@ -11601,7 +10831,7 @@
  "?IgnoreInput@@3_NA": {
   "address": "0xa28984",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?Flag_A28984@@3_NA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Put_Element@WWKeyboardClass@@AAE_NG@Z": {
   "address": "0x530ba0",
@@ -11761,7 +10991,7 @@
  "?SpecialDialog@@3W4SpecialDialogType@@A": {
   "address": "0xa28988",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?ExitMode_A28988@@3HA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Keyboard_Process@@YIXAAW4KeyNumType@@@Z": {
   "address": "0x53e580",
@@ -11781,7 +11011,7 @@
  "?SecondsPassed@@3IA": {
   "address": "0xa56754",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?FrameRateCount@@3IA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Mode_Prompt_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z": {
   "address": "0x53f880",
@@ -12633,11 +11863,6 @@
   "evidence": "function_start",
   "note": "auto-bound call target (level2_autobind.py); verified by level2_check"
  },
- "?Counter@@3HA": {
-  "address": "0xa27de8",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?Is_In_Main_Loop@@YI_NXZ": {
   "address": "0x53d620",
   "evidence": "function_start",
@@ -12716,12 +11941,12 @@
  "?pixel_alpha@?1??Blend_Color@OwnerDraw@@YAGGGE@Z@4IA": {
   "address": "0xb10ab8",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?FadeInverse@@3IA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?color_alpha@?1??Blend_Color@OwnerDraw@@YAGGGE@Z@4IA": {
   "address": "0xb10ab4",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?FadeLevel@@3IA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Default_Frame_Color@@3HA": {
   "address": "0xa5dcac",
@@ -13131,7 +12356,7 @@
  "?Debug_Print_Events@@3_NA": {
   "address": "0xa2895c",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?DebugNetwork@@3_NA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?EventLength@EventClass@@2PAEA": {
   "address": "0x7c16cc",
@@ -13185,16 +12410,6 @@
  },
  "?OptionsButtonShape@@3PAXA": {
   "address": "0xa9de60",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?BriefingButton@@3VShapeButtonClass@@A": {
-  "address": "0xa9df30",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?OptionsButton@@3VShapeButtonClass@@A": {
-  "address": "0xa9dec8",
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
@@ -13396,7 +12611,7 @@
  "?Warheads@@3V?$DynamicVectorClass@PAVWarheadTypeClass@@@@A": {
   "address": "0x821e40",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?WarheadTypes@@3V?$DynamicVectorClass@PAVWarheadTypeClass@@@@A dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?VoxelAnimTypes@@3V?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@A": {
   "address": "0xa28720",
@@ -13676,7 +12891,7 @@
  "?Debug_IngameModeChange@@3_NA": {
   "address": "0xa2894b",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?AllowModeToggle@@3_NA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?InputLockedBeforeHold@@3_NA": {
   "address": "0xa9e9fc",
@@ -16355,19 +15570,19 @@
  "?PlayerAborts@@3_NA": {
   "address": "0xa1e0e0",
   "evidence": "data",
-  "note": "referenced by Select_Game",
+  "note": "referenced by Select_Game | rva2 2026-12-02: second name ?GameOver_A1E0E0@@3_NA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "m85fix_init.claims.json"
  },
  "?NewMaxAheadFrame1@@3HA": {
   "address": "0xa25588",
   "evidence": "data",
-  "note": "referenced by Select_Game",
+  "note": "referenced by Select_Game | rva2 2026-12-02: second name ?MaxAheadChangeFrame@@3HA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "m85fix_init.claims.json"
  },
  "?NewMaxAheadFrame2@@3HA": {
   "address": "0xa2556c",
   "evidence": "data",
-  "note": "referenced by Select_Game",
+  "note": "referenced by Select_Game | rva2 2026-12-02: second name ?MaxAheadSettleFrame@@3HA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "m85fix_init.claims.json"
  },
  "?Send_Shutdown@OwnerTalkClass@@QAEXXZ": {
@@ -16463,7 +15678,7 @@
  "?BlackPalette@@3VPaletteClass@@A": {
   "address": "0x81f850",
   "evidence": "data",
-  "note": "referenced by Select_Game",
+  "note": "referenced by Select_Game | rva2 2026-12-02: second name ?Palette_81F850@@3VPaletteClass@@A dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "m85fix_init.claims.json"
  },
  "?Difficulty_Labels@@3QBQBDB": {
@@ -16849,13 +16064,13 @@
  "?SlotNames@@3PAGA": {
   "address": "0xa5a2b4",
   "evidence": "data",
-  "note": "",
+  "note": " | rva2 2026-12-02: second name _LobbyWide1 dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "m85fix_netshare.claims.json"
  },
  "?SlotNamesOld@@3PAGA": {
   "address": "0xa5a464",
   "evidence": "data",
-  "note": "",
+  "note": " | rva2 2026-12-02: second name _LobbyWide2 dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "m85fix_netshare.claims.json"
  },
  "?SlotCountries@@3PADA": {
@@ -17274,7 +16489,7 @@
  "?x@?4???A?$IndexClass@HPBVCommandClass@@@@QBEABQBVCommandClass@@ABH@Z@4PBV2@B": {
   "address": "0xb10abc",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?x@?1???A?$IndexClass@HPBVCommandClass@@@@QBEABQBVCommandClass@@ABH@Z@4PBV2@B dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?DebugTime@@3IA": {
   "address": "0x7d64a0",
@@ -17744,7 +16959,7 @@
  "?CurrentColorScheme@GadgetClass@@2PBDB": {
   "address": "0x7c34a4",
   "evidence": "data",
-  "note": "GadgetClass::Set_Color_Scheme(DEFAULT_GADGET_SCHEME) stores the scheme name pointer: mov [0x7c34a4],esi at 0x5117a7 and 0x511b5d",
+  "note": "GadgetClass::Set_Color_Scheme(DEFAULT_GADGET_SCHEME) stores the scheme name pointer: mov [0x7c34a4],esi at 0x5117a7 and 0x511b5d | rva2 2026-12-02: second name ?MessageColorName@@3PBDB dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "m85fix4_init.claims.json"
  },
  "?Init_Game_Modes@@YIXXZ": {
@@ -17985,7 +17200,7 @@
  "?ConnectionLost@@3_NA": {
   "address": "0xaa5008",
   "evidence": "data",
-  "note": "binding of m85fix9 claim",
+  "note": "binding of m85fix9 claim | rva2 2026-12-02: second name ?Flag_AA5008@@3_NA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "sw9_queue.claims.json"
  },
  "?ScorePalette@@3VPaletteClass@@A": {
@@ -18233,12 +17448,6 @@
   "note": "operand of matched Subclass_Control 0x1e5290 (inlined Init_Default_Colors / colour masks / dictionaries)",
   "source": "f3_ownrdraw.claims.json"
  },
- "?Red_Green_Masks@OwnerDraw@@3PAGA": {
-  "address": "0xa5df30",
-  "evidence": "data",
-  "note": "operand of matched Subclass_Control 0x1e5290 (inlined Init_Default_Colors / colour masks / dictionaries)",
-  "source": "f3_ownrdraw.claims.json"
- },
  "?Blue_Mask@OwnerDraw@@3GA": {
   "address": "0xa5df34",
   "evidence": "data",
@@ -18388,12 +17597,6 @@
   "evidence": "function_start",
   "note": "called by RulesClass::General 0x63eff0; this TU's instance is byte-identical (112 bytes) at RVA 0xfa170",
   "source": "f15_rules.claims.json"
- },
- "?ComPtr_81A7F0@@3V?$CComPtr@UIUnknown@@@@A": {
-  "address": "0x81a7f0",
-  "evidence": "data",
-  "note": "global COM smart pointer; only 0xd0d0/0xd0f0 reference it",
-  "source": "fin_map.claims.json"
  },
  "?UndoRecords@@3V?$DynamicVectorClass@UUndoInfoStruct@@@@A": {
   "address": "0xaa4920",
@@ -18940,11 +18143,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?g_PingServers@@3V?$ArrayList@UServer@@@@A": {
-  "address": "0xb0ed08",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?Server_Pings_Done@@YIXXZ": {
   "address": "0x7491b0",
   "evidence": "function_start",
@@ -19013,7 +18211,7 @@
  "?g_ConnectionLost@@3_NA": {
   "address": "0xb100a2",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?Flag_B100A2@@3_NA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Process_Match_Message@@YIXPBD_N@Z": {
   "address": "0x7494b0",
@@ -19526,12 +18724,6 @@
   "note": "function-local static Wstring[16] of Init_WDT_Sounds",
   "source": "w78_h.claims.json"
  },
- "_?$S138@?4??Init_WDT_Sounds@@YIXXZ@4EA": {
-  "address": "0xb0fcd4",
-  "evidence": "data",
-  "note": "guard byte (bit 0) of _sound_names; the $S number depends on TU history",
-  "source": "w78_h.claims.json"
- },
  "?Find_Local_Scenario@@YI_NPADI0_N1@Z": {
   "address": "0x663180",
   "evidence": "function_start",
@@ -19586,7 +18778,7 @@
  "?g_PingServers@@3V?$ArrayList@VWstring@@@@A": {
   "address": "0xb0ed08",
   "evidence": "data",
-  "note": "RENAME of ?g_PingServers@@3V?$ArrayList@UServer@@@@A (same 0xB0ED08): its destructor 0x330900 destroys 4-byte Wstring elements, so the element type is Wstring; drop the old Server-typed symbol",
+  "note": "RENAME of ?g_PingServers@@3V?$ArrayList@UServer@@@@A (same 0xB0ED08): its destructor 0x330900 destroys 4-byte Wstring elements, so the element type is Wstring; drop the old Server-typed symbol | rva2 2026-12-02: second name ?g_PingServers@@3V?$ArrayList@UServer@@@@A dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "w79_e.claims.json"
  },
  "?g_GameString_B0F1BC@@3VWstring@@A": {
@@ -20150,16 +19342,6 @@
   "evidence": "data",
   "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?ScoreHouseCount@@3HA": {
-  "address": "0xa1a5d8",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
- "?ScoreHouseList@@3PAPAVHouseClass@@A": {
-  "address": "0xa1a5cc",
-  "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
- },
  "?VideoBackBufferAllowed@@3_NA": {
   "address": "0x7de55c",
   "evidence": "data",
@@ -20305,7 +19487,7 @@
  "?Red_Mask@OwnerDraw@@3GA": {
   "address": "0xa5df30",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?Red_Green_Masks@OwnerDraw@@3PAGA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Green_Mask@OwnerDraw@@3GA": {
   "address": "0xa5df32",
@@ -20481,7 +19663,7 @@
  "?Remainder@?$Int@$0EA@@@2V1@A": {
   "address": "0xa29300",
   "evidence": "data",
-  "note": "merge1 2026-11-29: Westwood INT.H name of the Int<64> quotient scratch (same address as ?Scratch@?$Int@$0EA@@@2V1@A)",
+  "note": "merge1 2026-11-29: Westwood INT.H name of the Int<64> quotient scratch (same address as ?Scratch@?$Int@$0EA@@@2V1@A) | rva2 2026-12-02: second name ?Scratch@?$Int@$0EA@@@2V1@A dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "symbols_merge1_pk.claims.json"
  },
  "?Dialog_Proc@ModemGuestDialogClass@@SGHPAUHWND__@@IIJ@Z": {
@@ -20649,66 +19831,6 @@
   "address": "0x71aaa0",
   "evidence": "function_start",
   "note": "(link2 2026-11-30: name of ?Create@Campaign@WorldDominationTour@@SI?AV?$rc_ptr@VCampaign@WorldDominationTour@@@@ABVCharStringClass@@ABV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@Z)",
-  "source": "WorldDom.claims.json"
- },
- "_?$S40@?1??Side_Code@WorldDominationTour@@YIABVWstring@@H@Z@4EA": {
-  "address": "0xb10168",
-  "evidence": "data",
-  "note": "(link2 2026-11-30: name of _?$S40@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4EA)",
-  "source": "WorldDom.claims.json"
- },
- "_?$S45@?1??Region_Code@WorldDominationTour@@YIABVWstring@@H@Z@4EA": {
-  "address": "0xb10190",
-  "evidence": "data",
-  "note": "(link2 2026-11-30: name of _?$S45@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4EA)",
-  "source": "WorldDom.claims.json"
- },
- "_?all@?1??Side_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
-  "address": "0xb101b8",
-  "evidence": "data",
-  "note": "(link2 2026-11-30: name of _?all@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
-  "source": "WorldDom.claims.json"
- },
- "_?as@?1??Region_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
-  "address": "0xb101cc",
-  "evidence": "data",
-  "note": "(link2 2026-11-30: name of _?as@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
-  "source": "WorldDom.claims.json"
- },
- "_?dis@?1??Side_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
-  "address": "0xb101d0",
-  "evidence": "data",
-  "note": "(link2 2026-11-30: name of _?dis@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
-  "source": "WorldDom.claims.json"
- },
- "_?eu@?1??Region_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
-  "address": "0xb1017c",
-  "evidence": "data",
-  "note": "(link2 2026-11-30: name of _?eu@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
-  "source": "WorldDom.claims.json"
- },
- "_?na@?1??Region_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
-  "address": "0xb10178",
-  "evidence": "data",
-  "note": "(link2 2026-11-30: name of _?na@?1??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
-  "source": "WorldDom.claims.json"
- },
- "_?sov@?1??Side_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
-  "address": "0xb101e0",
-  "evidence": "data",
-  "note": "(link2 2026-11-30: name of _?sov@?1??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
-  "source": "WorldDom.claims.json"
- },
- "_?unknown@?4??Region_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
-  "address": "0xb1016c",
-  "evidence": "data",
-  "note": "(link2 2026-11-30: name of _?unknown@?4??Region_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
-  "source": "WorldDom.claims.json"
- },
- "_?unknown@?4??Side_Code@WorldDominationTour@@YIABVWstring@@H@Z@4V3@B": {
-  "address": "0xb101a0",
-  "evidence": "data",
-  "note": "(link2 2026-11-30: name of _?unknown@?4??Side_Code@WorldDominationTour@@YIABVCharStringClass@@H@Z@4V3@B)",
   "source": "WorldDom.claims.json"
  },
  "?set@WideWstring@@QAEGPBG@Z": {
@@ -22413,11 +21535,6 @@
   "evidence": "data",
   "note": "data4 .bss hash-slot rename of TibSunFactory (COUNT ANCHOR, end phase); auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
  },
- "?MirrorEventQueue@@3V?$QueueClass@VEventClass@@$0BAA@@@A": {
-  "address": "0xa1e260",
-  "evidence": "data",
-  "note": "data4: retail address from the relocation pairing of the claimed GLOBALS initializer (old name MirrorList had no key); .bss hash-slot name (COUNT ANCHOR, end phase)"
- },
  "?SIZE_CELL_DIAGONAL@@3NB": {
   "address": "0xb0df10",
   "evidence": "data",
@@ -22436,13 +21553,13 @@
  "_CELL_NONE": {
   "address": "0xa5a9c8",
   "evidence": "data",
-  "note": "data4: static key renamed with GAMECONST.H (EmptyCell/EmptyCoord -> CELL_NONE/COORD_NONE); add only if the checker binds static names; ",
+  "note": "data4: static key renamed with GAMECONST.H (EmptyCell/EmptyCoord -> CELL_NONE/COORD_NONE); add only if the checker binds static names;  | rva2 2026-12-02: second name _EmptyCell dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "NullMgr.claims.json"
  },
  "_COORD_NONE": {
   "address": "0xa5a9f0",
   "evidence": "data",
-  "note": "data4: static key renamed with GAMECONST.H (EmptyCell/EmptyCoord -> CELL_NONE/COORD_NONE); add only if the checker binds static names; ",
+  "note": "data4: static key renamed with GAMECONST.H (EmptyCell/EmptyCoord -> CELL_NONE/COORD_NONE); add only if the checker binds static names;  | rva2 2026-12-02: second name _EmptyCoord dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)",
   "source": "NullMgr.claims.json"
  },
  "?Coord_To_Pixel@Tactical@@QAE_NABUCoordStruct@@AAVPoint2D@@@Z": {
@@ -23077,7 +22194,7 @@
   "address": "0x7dfed8",
   "evidence": "data",
   "source": "merge1",
-  "note": "merge1: name of ?Names@SuperWeaponTypeClass@@2QBQBDB in src/m85/src/suprtype.cpp (same-body twin of the claim at 0x294610)"
+  "note": "merge1: name of ?Names@SuperWeaponTypeClass@@2QBQBDB in src/m85/src/suprtype.cpp (same-body twin of the claim at 0x294610) | rva2 2026-12-02: second name ?Names@SuperWeaponTypeClass@@2QBQBDB dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "_?cost_text@?1??Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z@4PAGA": {
   "address": "0x83ad98",
@@ -23317,7 +22434,7 @@
  "?SourceName@@3QBQBDB": {
   "address": "0x785b50",
   "evidence": "data",
-  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection"
+  "note": "auto-bound data address from the original operand (level2_autobind.py --data); section verified by level2_check, consistency by conflict detection | rva2 2026-12-02: second name ?SourceName@@3PAPBDA dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?Coords@IonStormClass@@2VCell@@A": {
   "address": "0xa394b8",
@@ -23487,7 +22604,7 @@
  "?TypeSelectList@@3PAV?$DynamicVectorClass@PAVTechnoClass@@@@A": {
   "address": "0xaa8dc0",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: the one retail TypeSelectList, defined in ra2 UICmnds.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin CycleList"
+  "note": "datatwin1 2026-12-01: the one retail TypeSelectList, defined in ra2 UICmnds.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin CycleList | rva2 2026-12-02: second name _CycleList dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?TealColor@@3VRGBClass@@A": {
   "address": "0xaa8b04",
@@ -23542,7 +22659,7 @@
  "?EncodedBuffer@@3PADA": {
   "address": "0x8394a0",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: one buffer, defined in m85 coopcamp.cpp; ra2 coopcamp.cpp uses it (was the file static EncodeBuffer)"
+  "note": "datatwin1 2026-12-01: one buffer, defined in m85 coopcamp.cpp; ra2 coopcamp.cpp uses it (was the file static EncodeBuffer) | rva2 2026-12-02: second name EncodeBuffer (file static char[1024]) dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?XMP_Mod_Mult@@YIHPAIPBI1H@Z": {
   "address": "0x5a5ff0",

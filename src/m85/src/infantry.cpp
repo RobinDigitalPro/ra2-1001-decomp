@@ -5029,6 +5029,15 @@ void InfantryClass::Enter_Occupiable(BuildingClass * building)
 
 
 /// <summary>
+/// RA2: unused empty member (ret 4, no retail reference); YR GAMEMD 0x522A50 has the same empty member at the same place.
+/// </summary>
+// level-2 1.001: neutral address name 0x1089d0 (AGENTS rule 22 option 3), placed by source order.
+void InfantryClass::Unknown_5089D0(int)
+{
+}
+
+
+/// <summary>
 /// RA2: the notice sink. A balloon or jumpjet soldier in radio contact answers notice 0x117B by attacking its
 /// archived target or scattering; a Crashable one lands on notice 0x117C.
 /// </summary>

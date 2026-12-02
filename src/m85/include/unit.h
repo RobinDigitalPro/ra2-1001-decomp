@@ -143,6 +143,8 @@ class UnitClass : public FootClass
 
 		bool Goto_Clear_Spot(void);
 		bool Try_To_Deploy(void);
+		void Deploy(void); // level-2 1.001: RVA 0x2f3270, empty in RA2 (YR GAMEMD 0x739AC0 Deploy, same order)
+		void Undeploy(void); // level-2 1.001: RVA 0x2f3280, empty in RA2 (YR GAMEMD 0x739CD0 Undeploy, same order)
 		virtual void Scatter(Coord const &, bool forced=false, bool nokidding=false) override;
 
 		bool Flag_Attach(HousesType house);
@@ -164,7 +166,7 @@ class UnitClass : public FootClass
 		virtual DirType Fire_Direction(void) const override;
 		virtual FireErrorType Can_Fire(AbstractClass * target, int which, bool ignoreRange=false) const override; // RA2: ignoreRange
 		virtual double Tiberium_Load(void) const override;
-		double Weed_Load(void) const; // RA2: not a virtual
+		// level-2 1.001: REMOVED declaration UnitClass::Weed_Load (1.006 only: no 1.001 body or caller, see unit.cpp); its two C1 symbol numbers now belong to Deploy / Undeploy (stub1, traced: fe q_E 0 for every Print_CRCs local)
 		virtual bool IsUnderEMP(void) const override; // RA2: vtable slot 201 (+0x324), 0x6FEE00 (level-2 1.001, vslots1: was the non-virtual Is_Immobilized)
 		int Get_Max_Speed_Anchor(void) const; // level-2 1.001: COUNT ANCHOR for the removed 1.006 Get_Max_Speed override (retail UnitClass slot = TechnoClass::Get_Max_Speed 0x6ce400); removing the declaration alone moves Print_CRCs 0x221b90 and AI_Build_Defense 0xf0690 (cleanup1 canary bisection). Deciding stage (trace1): a member declaration takes two C1 symbol sequence numbers (FE record +0x28); C2 numbers the named register webs from them, so the reload order at the loop latches (ascending piece id, C2 R27/R28) flips; symbol IDs, sorts and the free list are unchanged. Never defined or called (end phase)
 		bool Is_Route_Broken(Cell const & from, Cell const & to) const;
@@ -217,7 +219,7 @@ class UnitClass : public FootClass
 		virtual BulletClass * Fire_At(AbstractClass * target, int which=0) override;
 		virtual bool Captured(HouseClass * newowner, bool announce = true) override; // RA2: announce
 		virtual bool Deploy_To_Fire(void) const override;
-		void EMPulse_Blast(void);
+		// level-2 1.001: REMOVED declaration UnitClass::EMPulse_Blast (1.006 only: no 1.001 body or caller, see unit.cpp); its two C1 symbol numbers now belong to Deploy / Undeploy (stub1)
 		void Explode(void);
 
 		/*
