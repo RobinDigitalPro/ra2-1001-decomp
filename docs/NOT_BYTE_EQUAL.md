@@ -21,3 +21,5 @@ Plus, parked for the end phase (code ready or count effect): InfantryClass 0x108
 Update 2026-12-02: InfantryClass 0x1089d0 and UnitClass::Deploy / Undeploy 0x2f3270 / 0x2f3280 are claimed (agent stub1); the parked list above is now SyncState / SuperClass::Place only where still listed in DEFERRED_TO_END.
 
 Update 2026-12-02 (lp16): OwnerDraw::List_Proc 0x1ee640 is now isd2 13 (code 0x3730 = retail, frame and 272 calls equal, no STEERING), meastes' exact 1.006 text ported; residue count-type (end phase).
+
+Update 2026-12-02 (Codex lead + lp17): OwnerDraw::List_Proc 0x1ee640 is 14,490 / 14,526 bytes exact (36 bytes in two operand-order ties, isd2 14, no block move).

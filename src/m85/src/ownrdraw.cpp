@@ -9838,7 +9838,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 		}
 
 		case LB_SETSEL: {
-			int index = (int)lparam;
+			index = (int)lparam; // level-2 1.001: the function-level index (Codex, 2026-12-02): 14,490 / 14,526 bytes exact, no block move
 			if (index < -1) {
 				return(-1);
 			}
