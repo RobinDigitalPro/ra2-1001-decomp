@@ -38,3 +38,14 @@ The project is one team: published material says "we", and RobinDigitalPro is th
 - Commit messages: no co-author line, no tool or model names (the tool refuses them). Author and committer RobinDigitalPro only.
 - Migration of the existing clone: `neutralize-tree --apply --renames-only --drop-private`, commit, then `--apply --text-only`, commit
   (done 2026-12-02: 7031b03, 854e629). Tool by agent pub1 (backup W/analysis/level2/backups/level2_publish.before_pub1.py).
+
+## History rewrite (2026-12-02, user: "Yes, rewrite history")
+- Done on a fresh `git clone --no-local` copy with `git filter-branch`: `--msg-filter` W/analysis/level2/history_rewrite/msgfix.py
+  (drops every Co-Authored-By line, runs the PHRASES table; 149 subjects made neutral) and `--index-filter` removing docs/STATE.md,
+  docs/WORK_QUEUE.md, docs/JOURNAL.md and tools/level2_publish.py from every commit (JOURNAL held the Windows user path).
+- Verified before pushing: 0 trailers, 0 names in messages, final tree identical to the old HEAD, 209 commits, every author and
+  committer RobinDigitalPro noreply, dates unchanged, no private file and no user path in any commit.
+- Force-pushed with `--force-with-lease=main:0773f26` (old HEAD) -> new HEAD 373972d; the local clone was reset to origin/main.
+- Backup of the old history: W/analysis/level2/backups/history_rewrite_20261202/ra2-level2_before_rewrite.bundle (verified).
+  Old -> new hash map: docs/level2/history_rewrite_map_20261202.txt (internal). Older docs and issue comments that name old hashes
+  point to commits GitHub no longer lists on main.
