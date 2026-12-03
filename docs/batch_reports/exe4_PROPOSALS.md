@@ -1,0 +1,6 @@
+# Next evaluation
+
+1. Reproduce the complete Super candidate and identify the first changed relocation target or addend in Reposition_Sidebar against state2. Bisect the remaining Super claim transfers and shared declaration changes in their original order. Keep a subset only if the sidebar class and every earlier class hold. The complete candidate's 572,307-byte score is a measured reference.
+2. Replay WDTSel. Start at the first public .data address that moved and inspect the map contribution, its alignment and emitted definition order. Check the first .bss displacement against the baseline. Retest the proven destructor placement with the smallest source change that preserves nearby data contributions. Measure the complete image before expanding the merge.
+3. Review the two conflicting targets (Draw_Radial_Indicator and Reacquire_Target) against independent retail claims. Classify the 29 unsupported occurrences by COFF scope and seek a second anchor. Promote supplemental evidence into the data checker only with a regression test that leaves ambiguous targets unresolved.
+4. At each checkpoint report absolute-file gain, linked class changes by RVA, native claim failures and the data-address movement footprint. Run two fresh complete builds before proposing integration.

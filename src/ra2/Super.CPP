@@ -1128,21 +1128,7 @@ double __cdecl Place_Cos(double); // 0x4ba140
 
 
 
-bool SuperClass::Remove()
-{
-    if (IsPresent) {
-        IsReady = false;
-        IsPresent = false;
-        SuperShowTimers.Delete(this);
-        return true;
-    }
-    return false;
-}
 
-void SuperClass::Set_Ready(bool ready)
-{
-    IsReady = ready;
-}
 
 
 
