@@ -254,6 +254,11 @@ int g_SliderSpan_B0E5EC = g_SliderMax_7E6B84 - g_SliderMin_7E6B80 - 4; // level-
 ArrayList<Wstring> g_PingRequests; // level-2 1.001: 0x00B0EE60, the addresses that wait to be pinged (gibbo101 YR: the match ping request list); provisional name
 ArrayList<Wstring> g_PingServers; // level-2 1.001: 0x00B0ED08, the pings that wait for an answer: Wstring elements (its destructor destroys 4-byte Wstrings), not Server
 Wstring g_MatchOpponentName; // level-2 1.001: 0x00B0EE58, provisional name (used by the match code near Set_Match_State)
+bool Is_Tournament_Session(void) // RA2: 0x0073BDB0 // level-2 1.001: 0x00730970, the function netshare.cpp calls (0x005BF3AE, 0x005BFC96); expanded at its uses in this file
+{
+	return(Online_Session_State == 2 || Online_Session_State == 1);
+}
+
 Wstring g_GameString_B0F1BC; // level-2 1.001: 0x00B0F1BC, provisional name; the next eight are read by the game channel join code
 Wstring g_GameString_B0E408; // level-2 1.001: 0x00B0E408, provisional name
 Wstring g_GameString_B0E7BC; // level-2 1.001: 0x00B0E7BC, provisional name
@@ -1051,10 +1056,6 @@ bool Request_Game_Channel_List(unsigned char autoping) // level-2 1.001: 0x332A3
 	return(Get_Channel_List(0x21, autoping));
 }
 
-bool Is_Tournament_Session(void) // RA2: 0x0073BDB0 // level-2 1.001: 0x00730970, the function netshare.cpp calls (0x005BF3AE, 0x005BFC96); expanded at its uses in this file
-{
-	return(Online_Session_State == 2 || Online_Session_State == 1);
-}
 
 bool WOL_Wait_Callback(void) // RA2: 0x0073E100, no channel list requests (TibSun's are gone), the match timeout and the start of the game are RA2's
 {
