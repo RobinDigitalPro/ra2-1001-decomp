@@ -1,4 +1,9 @@
 {
+ "?COORD_NONE@IonGeometry@@3VCoord@@B": {
+  "address": "0xa39520",
+  "evidence": "data",
+  "note": "The Ion Coord initializer at retail RVA 0x11e600 writes three DWORDs at VAs 0xa39520, 0xa39524 and 0xa39528. Its rebuilt COFF operands at +3/+8/+13 reference this Coord at addends 0/4/8. Lightning_Bolt and Lightning_Strike independently read the same object."
+ },
  "?MegaMissionQueue@@3V?$QueueClass@VEventClass@@$0BAA@@@A": {
   "address": "0xa1e260",
   "evidence": "data",

@@ -1,0 +1,6 @@
+# Next controlled trials
+
+1. Replay the accepted state and recalculate contribution starts before combining any trials. MODULE_PLAN and its machine-readable companion use the round-13 input. The first open CRT slot after the Ion change is +0x14a8. Compare its Isotype initializer (retail RVA 0x1265e0) and both neighbours by relocated target and object owner.
+2. Use BitText as the known control and test the bitfont source-order hypothesis first. The fixed-span simulation projects 31 recovered starts with one CRT slot and no alternative COMDAT provider in its inventory. Rebuild and compare all claimed functions, provider selections, CRT order and every section. Retire the ordering hypothesis if the actual contribution sequence contradicts it.
+3. Try gadget next. Defer coopcamp's larger projected gain of 62 until its 21 multi-provider definitions and 13 CRT slots have attributable suppliers. FAMILY_SCREEN gives the simulation assumptions. A projected gain counts only after an independent image rebuild.
+4. Reopen SESSION when an interior reference or independent original description distinguishes the two plausible positions of its array. Track raw .data size and .rsrc RVA independently when testing new extent evidence.

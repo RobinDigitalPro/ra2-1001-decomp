@@ -40594,56 +40594,56 @@
  },
  {
   "rva": "0x11e600",
-  "tu": "src/m85/src/ion.cpp",
-  "symbol": "_$E178",
+  "tu": "src/ra2/Ion.cpp",
+  "symbol": "_$E5",
   "name": "static initializer/destructor _$E187"
  },
  {
   "rva": "0x11e620",
   "tu": "src/ra2/Ion.cpp",
-  "symbol": "_$E18",
+  "symbol": "_$E21",
   "name": "ZeroRect initializer"
  },
  {
   "rva": "0x11e640",
   "tu": "src/ra2/Ion.cpp",
-  "symbol": "_$E21",
+  "symbol": "_$E24",
   "name": "LightningStormClass::Coords initializer"
  },
  {
   "rva": "0x11e650",
   "tu": "src/ra2/Ion.cpp",
-  "symbol": "_$E27",
+  "symbol": "_$E30",
   "name": "CloudsManifesting initializer"
  },
  {
   "rva": "0x11e690",
   "tu": "src/ra2/Ion.cpp",
-  "symbol": "_$E24",
+  "symbol": "_$E27",
   "name": "CloudsManifesting atexit destructor"
  },
  {
   "rva": "0x11e6f0",
   "tu": "src/ra2/Ion.cpp",
-  "symbol": "_$E33",
+  "symbol": "_$E36",
   "name": "CloudsPresent initializer"
  },
  {
   "rva": "0x11e730",
   "tu": "src/ra2/Ion.cpp",
-  "symbol": "_$E30",
+  "symbol": "_$E33",
   "name": "CloudsPresent atexit destructor"
  },
  {
   "rva": "0x11e790",
   "tu": "src/ra2/Ion.cpp",
-  "symbol": "_$E38",
+  "symbol": "_$E41",
   "name": "BoltsPresent initializer"
  },
  {
   "rva": "0x11e7d0",
   "tu": "src/ra2/Ion.cpp",
-  "symbol": "_$E36",
+  "symbol": "_$E39",
   "name": "BoltsPresent atexit destructor"
  },
  {

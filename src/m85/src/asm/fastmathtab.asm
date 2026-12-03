@@ -1,7 +1,8 @@
 ; Fast-math definitions transcribed from this project's LinkGlobals.cpp literals.
 ; Table order and the two final DWORDs are documented by OpenTS code/fastmathtab.asm.
 .586
-.model flat, C
+_TEXT SEGMENT PARA PUBLIC USE32 'CODE'
+_TEXT ENDS
 OPTION CASEMAP:NONE
 
 externdef C sin_tab:dword
@@ -10,7 +11,13 @@ externdef C tan_tab:dword
 externdef C atan_tab:dword
 externdef C sqrt_tab:dword
 
-.data
+externdef C Global_7E98F8:dword
+externdef C Global_810144:dword
+
+_DATA SEGMENT DWORD PUBLIC USE32 'DATA'
+
+; // level-2 1.001: invented name 0x3e98f8 (unidentified storage, end phase)
+Global_7E98F8 dd 1, 514 dup (0)
 
 sin_tab dd 000000000h, 03A490FD9h, 03AC90FD5h, 03B16CBDBh, 03B490FC5h, 03B7B53A8h, 03B96CBC1h, 03BAFEDA7h, 03BC90F87h, 03BE23160h, 03BFB532Fh, 03C0A3A7Ah
     dd 03C16CB58h, 03C235C30h, 03C2FED01h, 03C3C7DCCh, 03C490E8Fh, 03C559F4Bh, 03C622FFFh, 03C6EC0A9h, 03C7B514Bh, 03C83F0F1h, 03C8A3938h, 03C908179h
@@ -3265,4 +3272,8 @@ sqrt_tab dd 000000000h, 0000001FFh, 0000003FFh, 0000005FFh, 0000007FFh, 0000009F
 
     dd 0, 0
 
+; // level-2 1.001: invented name 0x410144 (unidentified storage, end phase)
+Global_810144 dd 512 dup (0)
+
+_DATA ENDS
 END

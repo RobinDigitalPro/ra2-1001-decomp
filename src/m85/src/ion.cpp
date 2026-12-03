@@ -6,7 +6,7 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
-#define RA2_GEO_DROP (GEO_ZERO | GEO_CELL_NONE | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED (merge5): this module-start block 0x11e450..0x11e600 is this file's except CELL_NONE (ra2 Ion.cpp's copy, read by its code)
+#define RA2_GEO_DROP (GEO_ZERO | GEO_CELL_NONE | GEO_COORD_NONE | GEO_RECT_NONE) // The Ion module's CELL_NONE and COORD_NONE follow this TU's geometry initializers.
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
 
@@ -55,6 +55,8 @@
 #include "color.hh"
 #include "ftimer.h"
 #include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses)
+
+namespace IonGeometry { extern const Coord COORD_NONE; }
 
 
 extern int MuteSWLaunches; // RA2: 0x00A3D548
@@ -437,7 +439,7 @@ void IonStormClass::Lightning_Bolt(Cell cell)
 	int half = ((ShapeSet const *)Rule->WeatherConBolts[0]->Get_Image_Data())->Get_Height() / 2; // RA2: as above
 	int height = TacticalMap->Pixel_To_Z_Lepton(half); // RA2: as above
 	Coord coord(cell, cellptr.Height * LEVEL_LEPTON_H + height + (cellptr.IsUnderBridge ? BRIDGE_LEPTON_HEIGHT : 0)); // RA2: as above
-	if (coord == COORD_NONE) { // RA2: as above
+	if (coord == IonGeometry::COORD_NONE) { // RA2: as above
 		return; // RA2: as above
 	}
 	int pick = Scen->RandomNumber(); // RA2: as above
@@ -460,7 +462,7 @@ void IonStormClass::Lightning_Strike(Coord coord) // RA2: the bolt of a cloud la
 	Cell cell = cellptr.Fetch_CellID(); // RA2: as above
 	int level = cellptr.Height; // RA2: as above
 	Coord where(cell, (cellptr.IsUnderBridge ? BRIDGE_LEPTON_HEIGHT : 0) + level * LEVEL_LEPTON_H); // RA2: as above
-	if (where == COORD_NONE) { // RA2: as above
+	if (where == IonGeometry::COORD_NONE) { // RA2: as above
 		return; // RA2: as above
 	}
 	if (Rule->LightningSounds.Count() > 0) { // RA2: as above
