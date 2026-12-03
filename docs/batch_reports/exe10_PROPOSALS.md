@@ -1,0 +1,8 @@
+# Next experiments and evaluation points
+
+1. Trace the local VQA records upstream. Both tags in the new build are 0x5c late. Compare the immediately preceding task contributions by source owner and individual COFF sections, and identify the first divergent aligned start before any change. Keep the 109 identical resource leaves and the regained raw resource offset as controls.
+2. Recover provenance of the missing SESSION interval (0xfa0). Anchor the existing descriptions array and look for independent consumer stride and capacity evidence or a family source declaration. Do the same for the unidentified fastmath borders; preserve the unidentified ranges in the ledger until a second witness exists.
+3. For Ground/Crates, compare COFF order against the matched const globals at 0x83110 and the header/end-member interpretations at 0x2446c0. Test independently whether one array can move while preserving both raw and linked classifications. Compare against the VQA state.
+4. For queue ownership, reuse the 53-relocation proof and test only after identifying how to preserve the displaced globals. For House, the IPersistStream vtable owns the scalar-destructor fallback. Seek a naturally distinct vtable owner that retains all 14 constructor relocations. For Map, preserve Get_Mouse_Shape and the already-correct screen methods and find a different contribution before the pointer pair.
+
+Evaluate after each single change against the complete previous accepted image. End a route when moving its target simply transfers a known regression to another RVA. Promote independently reproduced states only.

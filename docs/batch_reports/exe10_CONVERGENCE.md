@@ -1,0 +1,5 @@
+# Round 9 address convergence
+
+The VQA change increases equal file bytes by 54,939. The resource raw offset now agrees with retail; its virtual address remains 0x2000 low. The resource directory and all 109 leaves verify independently. In the retail .rsrc file-offset range, equal bytes rise from 36,130 to 89,994. In the retail .data range they rise from 80,123 to 81,264. In .text they fall from 522,414 to 522,237; original-RVA imgcheck classifications all survive. These are counts inside retail file ranges, distinct from the gate's section-start counts.
+
+The .data virtual-size deficit is 0x2260 versus 0x22e0 on input. Adding the two records and realigning later contributions recovers 128 bytes of virtual extent. The output VerTag and ReqTag start at 0x7e98c0 and 0x7e990c, both 0x5c later than retail. The new source is backed by declarations, family implementations, retail strings and tag order. The first .text start divergence is still at section offset +0xc0d0. See DATA9.md for the decomposition of the incoming image and MAP9.md for the rejected Map trial.

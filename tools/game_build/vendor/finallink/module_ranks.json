@@ -375,6 +375,7 @@
   "src/m85/src/vqalib_timer.cpp": 3572832,
   "src/m85/src/vqalib_unvq.cpp": 3573008,
   "src/m85/src/vqalib_unvqtran.cpp": 3576448,
+  "src/m85/src/vqalib_version.cpp": 3582604,
   "src/m85/src/vqoption.cpp": 3221216,
   "src/m85/src/walk.cpp": 3221456,
   "src/m85/src/warhead.cpp": 3231904,
