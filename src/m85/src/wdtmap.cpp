@@ -20,7 +20,7 @@
 #include "misc.h" // RA2: VideoModeWidth
 #include "pcx.h"
 #include "surface.h"
-#include "wdtnet.h"
+#include "wdtmap_local.h"
 #include "wstring.h"
 
 using namespace WorldDominationTour;

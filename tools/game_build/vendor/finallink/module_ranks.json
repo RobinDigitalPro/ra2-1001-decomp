@@ -34,6 +34,7 @@
   "src/m85/src/asm/cliprect.asm": 3582208,
   "src/m85/src/asm/cmathstuff.asm": 3582512,
   "src/m85/src/asm/detproc.asm": 3582605,
+  "src/m85/src/asm/fastmathtab.asm": 3582700,
   "src/m85/src/asm/isoasm.asm": 3582992,
   "src/m85/src/asm/olsosdec.asm": 3583424,
   "src/m85/src/asm/smartdeform_.asm": 3584368,

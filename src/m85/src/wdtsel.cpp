@@ -30,7 +30,7 @@
 #include "stringtable.h" // RA2: the texts come from the string table
 #include "theme.h"
 #include "vector.h"
-#include "wdtnet.h"
+#include "wdtmap_local.h"
 #include "wonline.h" // RA2: WOL_Wait_Callback
 #include "worlddom.h"
 #include "wstring.h" // RA2: the includes this file needs

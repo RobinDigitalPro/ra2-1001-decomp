@@ -591,6 +591,7 @@ namespace WorldDominationTour
 	 * pixel holds the number of the territory it belongs to, the rectangles the texts go in, the back
 	 * button, and the territories with their overlays.
 	 */
+#ifdef RA2_WDT_MAP_INTERFACE
 	class Map : public ReferenceCounted {
 		public:
 			/*
@@ -656,6 +657,10 @@ namespace WorldDominationTour
 			Rect BackRect; // RA2: +0xAC
 			DynamicVectorClass<AnimationPalette *> Palettes; // RA2: +0xBC
 	};
+
+#else
+	class Map;
+#endif
 
 	class Centroid {
 		public:
@@ -951,7 +956,11 @@ namespace WorldDominationTour
 			void End(void); // RA2: 0x00730230
 
 			void Add_Sfx_Entry(MSSfxEntry * entry) { if (entry) SfxEntries.Add(entry); }
+#ifdef RA2_WDT_MAP_INTERFACE
 			int Region_At(Point2D const & point) { return((char)WorldMap->Is_Over_Back(point) ? 2 : 1); } // RA2: 2 over the back button, else 1 (inline)
+#else
+			int Region_At(Point2D const & point);
+#endif
 
 		public:
 			rc_ptr<Campaign> TourCampaign; // RA2: +0x48; the campaign the screen presents

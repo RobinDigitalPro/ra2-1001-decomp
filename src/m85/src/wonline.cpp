@@ -1977,15 +1977,15 @@ void Redraw_Player_List(void) // RA2: 0x007412F0, Draw_Player_List with the defa
 	Draw_Player_List(0, false); // RA2: as above
 }
 
-extern CLSID const CLSID_Chat = {0x4dd3baf5, 0x7579, 0x11d1, {0xb1, 0xc6, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}}; // RA2: 0x007AF640, the class ids of the three services; level-2 1.001 (dat1): defined in its module (retail 0x79a4d0; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
-extern CLSID const CLSID_NetUtil = {0xb832b0ab, 0xa7d3, 0x11d1, {0x97, 0xc3, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}}; // RA2: 0x007AF660; level-2 1.001 (dat1): defined in its module (retail 0x79a4f0; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
-extern CLSID const CLSID_Download = {0xbf6ea206, 0x9e55, 0x11d1, {0x9d, 0xc6, 0x00, 0x60, 0x97, 0xc5, 0x43, 0x21}}; // RA2: 0x007AF650; level-2 1.001 (dat1): defined in its module (retail 0x79a4e0; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
-extern IID const IID_IChat = {0x4dd3baf4, 0x7579, 0x11d1, {0xb1, 0xc6, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}}; // RA2: 0x007AF5A0, the interface ids; level-2 1.001 (dat1): defined in its module (retail 0x79a430; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
-extern IID const IID_IChatEvent = {0x4dd3baf6, 0x7579, 0x11d1, {0xb1, 0xc6, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}}; // RA2: 0x007AF5B0; level-2 1.001 (dat1): defined in its module (retail 0x79a440; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
-extern IID const IID_INetUtil = {0xb832b0aa, 0xa7d3, 0x11d1, {0x97, 0xc3, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}}; // RA2: 0x007AF5E0; level-2 1.001 (dat1): defined in its module (retail 0x79a470; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
-extern IID const IID_INetUtilEvent = {0xb832b0ac, 0xa7d3, 0x11d1, {0x97, 0xc3, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}}; // RA2: 0x007AF5F0; level-2 1.001 (dat1): defined in its module (retail 0x79a480; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
-extern IID const IID_IDownload = {0x0bf5fceb, 0x9f03, 0x11d1, {0x9d, 0xc7, 0x00, 0x60, 0x97, 0xc5, 0x43, 0x21}}; // RA2: 0x007AF5C0; level-2 1.001 (dat1): defined in its module (retail 0x79a450; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
-extern IID const IID_IDownloadEvent = {0x6869e99d, 0x9fb4, 0x11d1, {0x9d, 0xc8, 0x00, 0x60, 0x97, 0xc5, 0x43, 0x21}}; // RA2: 0x007AF5D0; level-2 1.001 (dat1): defined in its module (retail 0x79a460; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern CLSID const CLSID_Chat;
+extern CLSID const CLSID_NetUtil;
+extern CLSID const CLSID_Download;
+extern IID const IID_IChat;
+extern IID const IID_IChatEvent;
+extern IID const IID_INetUtil;
+extern IID const IID_INetUtilEvent;
+extern IID const IID_IDownload;
+extern IID const IID_IDownloadEvent;
 
 int Startup_Chat(HINSTANCE hInstance) // RA2: 0x00741300, creates the chat, net utility and download services with their event sinks, checks the version of the chat API and tells it the registry key and the SKU; 1 when all is well, -2 when a service is missing or too old
 {
@@ -2879,7 +2879,7 @@ void Reset_Wait_Events(void) // RA2: 0x00752930, not in TibSun: resets every wai
 #include "ccfile.h" // RA2: WDTMAP.INI is read through the game's file system by Pick_Lobby
 #include "mixfile.h" // RA2: and WDT.MIX is opened
 #include "_pk.h" // RA2: FastKey
-#include "wdtnet.h" // RA2: the state of the tour
+#include "wdtmap_local.h" // RA2: the state of the tour
 int g_LobbyNumber; // RA2: 0x00B2ABEC, the number of the lobby channel ("Lob_33_<number>") joined last; level-2 1.001 (dat1): defined in its module (retail 0xb100b4; was src/ra2/LinkGlobals.cpp; owner evidence N)
 wchar_t * g_TerritoryName; // RA2: 0x00B28CC8, the name of the WDT territory of this player ("A territory" when the map INI has none), a copy made by _wcsdup; level-2 1.001 (dat1): defined in its module (retail 0xb0e600; was src/ra2/LinkGlobals.cpp; owner evidence N)
 rc_ptr<WDTState> const & __fastcall Current_WDT_State(void); // RA2: 0x00769510, defined in worlddom.cpp
@@ -12251,3 +12251,21 @@ int GameID; // level-2 1.001 (dat1): defined in its module (retail 0xb0fcd0; was
 char Squad1Names[132]; // level-2 1.001 (dat1): defined in its module (retail 0xb0fcf4; was src/ra2/LinkGlobals.cpp; owner evidence N)
 int GameProduct; // level-2 1.001 (dat1): defined in its module (retail 0xb1004c; was src/ra2/LinkGlobals.cpp; owner evidence N)
 int g_SuspendChatPump; // level-2 1.001 (dat1): defined in its module (retail 0xb100ac; was src/ra2/LinkGlobals.cpp; owner evidence N)
+
+// WOLAPI 1.3 type library interfaces, library ID and class IDs.
+extern IID const IID_IRTPatcher = {0x925cdede, 0x71b9, 0x11d1, {0xb1, 0xc5, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}};
+extern IID const IID_IRTPatcherEvent = {0x925cdee3, 0x71b9, 0x11d1, {0xb1, 0xc5, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}};
+extern IID const IID_IChat = {0x4dd3baf4, 0x7579, 0x11d1, {0xb1, 0xc6, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}}; // RA2: 0x007AF5A0, the interface ids; level-2 1.001 (dat1): defined in its module (retail 0x79a430; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_IChatEvent = {0x4dd3baf6, 0x7579, 0x11d1, {0xb1, 0xc6, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}}; // RA2: 0x007AF5B0; level-2 1.001 (dat1): defined in its module (retail 0x79a440; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_IDownload = {0x0bf5fceb, 0x9f03, 0x11d1, {0x9d, 0xc7, 0x00, 0x60, 0x97, 0xc5, 0x43, 0x21}}; // RA2: 0x007AF5C0; level-2 1.001 (dat1): defined in its module (retail 0x79a450; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_IDownloadEvent = {0x6869e99d, 0x9fb4, 0x11d1, {0x9d, 0xc8, 0x00, 0x60, 0x97, 0xc5, 0x43, 0x21}}; // RA2: 0x007AF5D0; level-2 1.001 (dat1): defined in its module (retail 0x79a460; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_INetUtil = {0xb832b0aa, 0xa7d3, 0x11d1, {0x97, 0xc3, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}}; // RA2: 0x007AF5E0; level-2 1.001 (dat1): defined in its module (retail 0x79a470; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_INetUtilEvent = {0xb832b0ac, 0xa7d3, 0x11d1, {0x97, 0xc3, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}}; // RA2: 0x007AF5F0; level-2 1.001 (dat1): defined in its module (retail 0x79a480; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern IID const IID_IChat2 = {0x8b938190, 0xef3f, 0x11d1, {0x98, 0x08, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}};
+extern IID const IID_IChat2Event = {0x8b938192, 0xef3f, 0x11d1, {0x98, 0x08, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}};
+extern IID const LIBID_WOLAPILib = {0x925cded1, 0x71b9, 0x11d1, {0xb1, 0xc5, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}};
+extern CLSID const CLSID_RTPatcher = {0x925cdedf, 0x71b9, 0x11d1, {0xb1, 0xc5, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}};
+extern CLSID const CLSID_Chat = {0x4dd3baf5, 0x7579, 0x11d1, {0xb1, 0xc6, 0x00, 0x60, 0x97, 0x17, 0x65, 0x56}}; // RA2: 0x007AF640, the class ids of the three services; level-2 1.001 (dat1): defined in its module (retail 0x79a4d0; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern CLSID const CLSID_Download = {0xbf6ea206, 0x9e55, 0x11d1, {0x9d, 0xc6, 0x00, 0x60, 0x97, 0xc5, 0x43, 0x21}}; // RA2: 0x007AF650; level-2 1.001 (dat1): defined in its module (retail 0x79a4e0; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern CLSID const CLSID_NetUtil = {0xb832b0ab, 0xa7d3, 0x11d1, {0x97, 0xc3, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}}; // RA2: 0x007AF660; level-2 1.001 (dat1): defined in its module (retail 0x79a4f0; was src/ra2/LinkGlobals.cpp; owner evidence A (.rdata: wolstart ONE_RAD < GUIDs < wonline _entries: the MIDL wolapi_i.c GUIDs of the wonline module); M (wolapi_i.c))
+extern CLSID const CLSID_Chat2 = {0x8b938191, 0xef3f, 0x11d1, {0x98, 0x08, 0x00, 0x60, 0x97, 0x06, 0xfa, 0x0c}};
