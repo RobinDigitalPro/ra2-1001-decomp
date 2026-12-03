@@ -51,7 +51,7 @@ Usage (always `python -I`, one run at a time; every output stays below <final1>/
       GAME.EXE (reserved mode).  Writes build/<tag>/measure.json.
 
 Never run the linked image.  It contains retail bytes in reserved mode and must not leave the final1 folder.
-GPL/MIT credit: gibbo101/ra2-decomp tools/exelink @308c005 (MIT), Codex level2_exelink v2.
+GPL/MIT credit: gibbo101/ra2-decomp tools/exelink @308c005 (MIT), our level2_exelink v2.
 """
 import argparse
 import bisect
