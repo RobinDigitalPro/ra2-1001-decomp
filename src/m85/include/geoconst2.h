@@ -63,3 +63,6 @@ inline Rect ShapeSet::Get_Rect(int shape) const
 }
 #endif
 #endif
+#if (RA2_GEO_LATE & GEO_ZERO) && !(RA2_GEO_DROP & GEO_ZERO)
+static GeoZeroVars GeoZero;
+#endif

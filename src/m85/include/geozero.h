@@ -31,6 +31,6 @@ struct GeoZeroVars {
 	int Var4;
 	GeoZeroVars(void) { Var1 = 0; Var2 = 0; Var3 = 0; Var4 = 0; }
 };
-#if !(RA2_GEO_DROP & GEO_ZERO) // level-2 1.001: no copy in modules that drop it (RA2_GEO_DROP)
+#if !((RA2_GEO_DROP | RA2_GEO_LATE) & GEO_ZERO) // level-2 1.001: no copy in modules that drop it (RA2_GEO_DROP)
 static GeoZeroVars GeoZero;
 #endif

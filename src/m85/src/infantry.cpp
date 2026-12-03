@@ -78,6 +78,7 @@
  *   InfantryClass::operator new -- Allocates an infantry object from the free pool.           *
  *   InfantryClass::~InfantryClass -- Default destructor for infantry units.                   *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+#define RA2_GEO_LATE GEO_ZERO
 #define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of Infantry.CPP are this module's own
 #define INCLUDE_COM
 #include "always.h"

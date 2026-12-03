@@ -1,0 +1,5 @@
+# Build and verification
+
+Pinned source a201329af5c662414b4c60a49b920c1e00c664a4. Each change.diff applies directly to this commit. Apply exactly one cumulative diff in a fresh checkout. Use the job-local VC6 compiler with its verified adjacent MSPDB60.DLL and freshly built i386 smoke object. Use the pinned game_build build entry point with --station-smoke --verify --jobs 5 --res original and the same private resources and toolchain. Start each acceptance build with an empty object directory. Compare SHA-256 across two such builds. Use the raw claim checker, the linked classification by RVA, the distinct symbol-start ledger, and the audit of additional object edits. The classification comparison rejects any new non-exact RVA or change in an existing non-exact class. Runtime behavior was outside this static round.
+
+Private workspace verification entry points are trial10.py, gate13.py, compare13.py and edit_audit.py. Each state includes its cumulative source changes, full changed files, claim moves, section metrics and checksum.

@@ -69,11 +69,11 @@ class TiberianSunClassFactory : public IClassFactory
 {
     public:
         virtual LONG STDMETHODCALLTYPE QueryInterface(REFIID riid, LPVOID * ppvObject);
-        virtual ULONG STDMETHODCALLTYPE AddRef(void) {return(1);}
-        virtual ULONG STDMETHODCALLTYPE Release(void) {return(1);}
+        virtual ULONG STDMETHODCALLTYPE AddRef(void);
+        virtual ULONG STDMETHODCALLTYPE Release(void);
 
         virtual HRESULT STDMETHODCALLTYPE CreateInstance(LPUNKNOWN pUnkOuter, REFIID riid, LPVOID * ppvObject);
-        virtual HRESULT STDMETHODCALLTYPE LockServer(BOOL fLock) {return(S_OK);}
+        virtual HRESULT STDMETHODCALLTYPE LockServer(BOOL fLock);
 };
 
 // 0x20 bytes per mission; constructor 0x591bd0 (mission.cpp).
@@ -102,7 +102,7 @@ class VersionClass
 {
     public:
         VersionClass(void);
-        virtual ~VersionClass(void) {};
+        virtual ~VersionClass(void);
 
         unsigned char Data[0x48 - 4];   // level-2 1.001: sizeof 0x48 (m85 version.h; retail spacing 0xa288c8 .. 0xa28910)
 };
@@ -410,3 +410,15 @@ bool _special_dialog_flag = true;        // 0x7c3980
 char BuildNumber[64] = {"Insert1Build2Number3Here4   " "\xE9" "\x00" "\x00" "\x00" "hyu" "\x00" "                           "};   // 0x7c3984 (build stamp bytes of GAME.EXE)
 char BuildDate[64] = {"Insert1Build2Date3Here4     " "\x00" "\x9E" "\xE0" "Z" "\xD5" ">" "\xC0" "\x01" "                           "};   // 0x7c39c4 (build stamp bytes of GAME.EXE)
 extern "C" int FPU_FLAG = 0x00000E7F;    // 0x7c3a04 (read by cmathstuff.asm; double precision, chop)
+
+inline ULONG STDMETHODCALLTYPE TiberianSunClassFactory::AddRef(void)
+{return(1);}
+
+inline ULONG STDMETHODCALLTYPE TiberianSunClassFactory::Release(void)
+{return(1);}
+
+inline HRESULT STDMETHODCALLTYPE TiberianSunClassFactory::LockServer(BOOL fLock)
+{return(S_OK);}
+
+inline VersionClass::~VersionClass(void)
+{}

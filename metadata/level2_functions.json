@@ -36155,79 +36155,79 @@
  {
   "rva": "0xfe950",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0xfe980",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0xfe9a0",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0xfe9c0",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0xfe9e0",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0xfea00",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0xfea20",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0xfea60",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E264",
+  "symbol": "_$E261",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0xfea90",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E267",
+  "symbol": "_$E264",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0xfeac0",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E270",
+  "symbol": "_$E267",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0xfeaf0",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E273",
+  "symbol": "_$E270",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0xfeb00",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E276",
+  "symbol": "_$E273",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
   "rva": "0xfeb20",
   "tu": "src/m85/src/infantry.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E276",
   "name": "static initializer/destructor _$E2"
  },
  {
@@ -36833,79 +36833,79 @@
  {
   "rva": "0x108d80",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0x108db0",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0x108dd0",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0x108df0",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0x108e10",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0x108e30",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0x108e50",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0x108e90",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E132",
+  "symbol": "_$E129",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0x108ec0",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E135",
+  "symbol": "_$E132",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0x108ef0",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E138",
+  "symbol": "_$E135",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0x108f20",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E141",
+  "symbol": "_$E138",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0x108f30",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E144",
+  "symbol": "_$E141",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
   "rva": "0x108f50",
   "tu": "src/m85/src/infatype.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E144",
   "name": "static initializer/destructor _$E2"
  },
  {

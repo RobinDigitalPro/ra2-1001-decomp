@@ -238,30 +238,7 @@ void GameControlsClass::Apply_Settings()
     }
 }
 
-void Game_Controls_Command(HWND dialog, int id, HWND control, UINT code)
-{
-    int * result = (int *)GetWindowLongA(dialog, DWL_USER);
-
-    switch (id) {
-        case IDC_BUTTON_52C:
-            if (code == BN_CLICKED && GameActive == true) {
-                SpecialDialog = SpecialDialogType(4);
-                *result = 1;
-            }
-            break;
-
-        case IDC_BUTTON_52D:
-            if (code == BN_CLICKED && GameActive == true) {
-                SpecialDialog = SpecialDialogType(6);
-                *result = 1;
-            }
-            break;
-
-        case IDC_OK:
-            *result = 1;
-            break;
-    }
-}
+void Game_Controls_Command(HWND dialog, int id, HWND control, UINT code);
 
 static BOOL CALLBACK Game_Controls_Dialog_Proc(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam)
 {
@@ -359,4 +336,29 @@ static BOOL CALLBACK Game_Controls_Dialog_Proc(HWND dialog, UINT message, WPARAM
             break;
     }
     return FALSE;
+}
+
+void Game_Controls_Command(HWND dialog, int id, HWND control, UINT code)
+{
+    int * result = (int *)GetWindowLongA(dialog, DWL_USER);
+
+    switch (id) {
+        case IDC_BUTTON_52C:
+            if (code == BN_CLICKED && GameActive == true) {
+                SpecialDialog = SpecialDialogType(4);
+                *result = 1;
+            }
+            break;
+
+        case IDC_BUTTON_52D:
+            if (code == BN_CLICKED && GameActive == true) {
+                SpecialDialog = SpecialDialogType(6);
+                *result = 1;
+            }
+            break;
+
+        case IDC_OK:
+            *result = 1;
+            break;
+    }
 }

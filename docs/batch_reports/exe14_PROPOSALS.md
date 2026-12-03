@@ -1,0 +1,5 @@
+# Remaining evidence and next decisions
+
+1. For Map, obtain a second object or source witness for the emission order of the scalar deleting Mouse destructor versus the generated pointer initializer. Compare CRT registration slots and the provider of each emitted body before another full build.
+2. Follow the first remaining initialized-data and read-only-data contributions in the selected state. Inspect the CRT initializer slots by their relocated targets, and the GUID, RTTI and vtable prefix by supplying object. Require a clear reason for any displaced previously exact start.
+3. Measured on state2, PE .data VirtualSize is 0x35bbe4 versus retail 0x35de44, short by 0x2260. The first virtual-tail divergence is AudioEventsCount at +0x2e4. The 8,000-byte SESSION bracket and the 4,000-byte declared description table do not establish ownership of the remaining 4,000. The 2,060-byte and 2,048-byte fast-math border gaps also lack an independent owner (exe10_DATA9 and exe12_SESSION11). Keep these open until an independent consumer, declaration or object extent identifies them. Resource placement follows the section bases.
