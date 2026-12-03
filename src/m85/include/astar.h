@@ -147,7 +147,11 @@ class AStarClass
 			 * one comes from.
 			 */
 			int ActiveCount;
+#ifdef RA2_DEFER_OPEN_NODE_POOL_CTOR
+			RegularOpenNodePool(void);
+#else
 			RegularOpenNodePool(void) : ActiveCount(0) {}
+#endif
 		};
 
 	private:

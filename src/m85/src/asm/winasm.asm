@@ -40,7 +40,7 @@
 .model	flat, C ;MODEL USE32 FLAT
 
 		; alignment has to be 'page' so that I can use 'align 32' below
-		_TEXT$mmx segment page public use32 'CODE';codeseg	; level-2 1.001: object part 1 (Adjust_Color_*, Brighten_Color_*)
+		_TEXT$mmx segment align(64) public use32 'CODE';codeseg	; level-2 1.001: object part 1 (Adjust_Color_*, Brighten_Color_*)
 WinAsmPart1:
 MASMBASE TEXTEQU <WinAsmPart1>
 
@@ -841,7 +841,7 @@ BRIGHTEN_COLOR Brighten_Color_555, rgb555
 ; section at 0x383dc0.  The 1.001 build therefore had the MMX routines in a separate code section; they are
 ; modelled as their own segment here (the 'align 128' became the section boundary).
 _TEXT$mmx ends
-		_TEXT$mmxbr segment page public use32 'CODE'	; level-2 1.001: object part 2 (MMX_Brighten_Color_*)
+		_TEXT$mmxbr segment align(64) public use32 'CODE'	; level-2 1.001: object part 2 (MMX_Brighten_Color_*)
 WinAsmPart2:
 MASMBASE TEXTEQU <WinAsmPart2>
 
@@ -1019,7 +1019,7 @@ MMX_BRIGHTEN_COLOR MMX_Brighten_Color_655, rgb655
 ; start a new section at 0x384300 and are spaced by ALIGN 32, as in the RA2 revision of these routines
 ; (gibbo101/ra2-decomp src/ra2asm/winasm.asm, same upstream commit), which also writes each pixel once.
 _TEXT$mmxbr ends
-		_TEXT$mmxvox segment page public use32 'CODE'	; level-2 1.001: object part 3 (Draw_Voxel_*_ASM)
+		_TEXT$mmxvox segment align(64) public use32 'CODE'	; level-2 1.001: object part 3 (Draw_Voxel_*_ASM)
 WinAsmPart3:
 MASMBASE TEXTEQU <WinAsmPart3>
 
@@ -2076,7 +2076,7 @@ Draw_Voxel_Reverse_UNUSED_ASM endp
 
 
 _TEXT$mmxvox ends		; level-2: UASM requires the open segment to be closed (MASM 6.13 nested it)
-		_TEXT$mycode segment page public use32 'CODE' ; segment mycode page public use32 'code'	; Need stricter segment alignment
+		_TEXT$mycode segment align(64) public use32 'CODE' ; segment mycode page public use32 'code'	; Need stricter segment alignment
 WinAsmPart4:			; level-2 1.001: object part 4 (_Int3, interpolation)
 MASMBASE TEXTEQU <WinAsmPart4>
 

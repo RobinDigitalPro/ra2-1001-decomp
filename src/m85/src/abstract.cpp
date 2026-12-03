@@ -40,17 +40,8 @@
 #include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_40ACB0.cpp)
 #include "rect.h" // level-2 1.001: MERGED module start: this module's RECT_NONE copy follows COORD_NONE (merge2)
 
-#include "abstract.h"
+// The remaining definitions in this translation unit are the geometry constants.
 
-#include "_rtti.h"
-#include "assert.h"
-#include "coord.h"
-#include "crc.h"
-#include "globals.h"
-#include "noinit.h"
-#include "scenario.h"
-#include "swizzle.h"
-#include "vector.h"
 
 
 

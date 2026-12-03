@@ -5,7 +5,12 @@
 // level-2 1.001: Search 0x819908 (initializer 0xaea0, atexit destructor 0xaec0)
 
 #include "always.h"
+#define RA2_DEFER_OPEN_NODE_POOL_CTOR
 #include "astar.h"
+#undef RA2_DEFER_OPEN_NODE_POOL_CTOR
 #include "_astar.h"
 
 AStarClass Search;
+
+// The array-construction helper follows Search in this module.
+inline AStarClass::RegularOpenNodePool::RegularOpenNodePool(void) : ActiveCount(0) {}

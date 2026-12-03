@@ -10,7 +10,7 @@
   "src/m85/src/_milsectmr.cpp": 53728,
   "src/m85/src/_mixfile.cpp": 53776,
   "src/m85/src/_palette.cpp": 55152,
-  "src/m85/src/_rtti.cpp": 56160,
+  "src/m85/src/_rtti.cpp": 55535,
   "src/m85/src/_rules.cpp": 56896,
   "src/m85/src/_script.cpp": 58304,
   "src/m85/src/_vanim.cpp": 59952,
@@ -496,5 +496,6 @@
   "src/ra2/unnamed/TU_714AB0.cpp": 3230384,
   "src/ra2/unnamed/TU_7250F0.cpp": 3297488,
   "src/ra2/unnamed/TU_72F2B0.cpp": 3338928,
+  "src/ra2/directx_guids.cpp": 1099511627777,
   "src/ra2/unnamed/TU_75F270.cpp": 3540832
 }

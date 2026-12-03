@@ -206,7 +206,7 @@ bool __fastcall Is_Control_Checked(HWND window); // RA2: as above
 void __fastcall Set_Control_Result(HWND control, int value); // RA2: as above
 int __fastcall Get_Control_Result(HWND control); // RA2: as above
 WideWstring __fastcall Get_Item_Tip_Text(HWND window, int a, int b); // RA2: as above
-WideWstring __fastcall Get_Control_Tip_Text(HWND window, int a); // RA2: as above
+inline WideWstring __fastcall Get_Control_Tip_Text(HWND window, int a); // RA2: as above
 WideWstring __fastcall Get_Item_Tip_Text_At(HWND window, HWND item, int x, int y); // RA2: as above
 WideWstring __fastcall Control_Tooltip(unsigned int key, HWND window); // RA2: as above
 char const *__fastcall Control_Tooltip_Label(unsigned int key, HWND window); // RA2: as above
@@ -1544,7 +1544,7 @@ WideWstring __fastcall Get_Item_Tip_Text(HWND window, int a, int b) // RA2: as a
 
 namespace OwnerDraw { // RA2: as above
 
-WideWstring __fastcall Get_Control_Tip_Text(HWND window, int a) // RA2: as above
+inline WideWstring __fastcall Get_Control_Tip_Text(HWND window, int a) // RA2: as above
 {
     TextRequest request; // RA2: as above
     request.Item = a; // RA2: as above
