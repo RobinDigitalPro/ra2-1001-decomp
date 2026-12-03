@@ -55,6 +55,17 @@ extern RulesClass * Rule;                       // 0x821b88
 // Doubly linked list (RTTI: GenericNode, GenericList, List<T>), see Restate.cpp.
 class GenericNode {
 public:
+    GenericNode * Next() const { return NextNode; }
+    bool Is_Valid() const { return this != 0 && NextNode != 0 && PrevNode != 0; }
+    void Unlink()
+    {
+        if (Is_Valid()) {
+            PrevNode->NextNode = NextNode;
+            NextNode->PrevNode = PrevNode;
+            PrevNode = 0;
+            NextNode = 0;
+        }
+    }
     virtual ~GenericNode();
 private:
     GenericNode * NextNode;
@@ -64,7 +75,7 @@ private:
 class GenericList {
 public:
     GenericList();                      // 0x490c60
-    virtual ~GenericList();
+    virtual ~GenericList() { while (FirstNode.Next()->Is_Valid()) FirstNode.Next()->Unlink(); }
 private:
     GenericNode FirstNode;
     GenericNode LastNode;

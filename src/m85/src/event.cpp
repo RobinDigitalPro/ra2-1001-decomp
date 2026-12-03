@@ -41,7 +41,7 @@
  *   EventClass::Execute -- Execute a queued command.                                          *
  *   EventClass::EventClass -- construct a variable-sized event                                *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of Event.CPP are this module's own
+#define RA2_GEO_DROP (GEO_RECT_NONE | GEO_ZERO) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h) // level-2 1.001: MERGED module start: the initializers of Event.CPP are this module's own
 #include "always.h"
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
 
@@ -81,6 +81,7 @@
 #include "unittype.h"
 #include "wonline.h"
 #include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses)
+static GeoZeroVars GeoZero; // The Event module initializes this copy after its geometry constants.
 
 extern void __fastcall Planning_Clear_Techno(TechnoClass * techno, EventClass * event); // RA2: 0x00615480 (planmgr.cpp), lets go of the planning token of a techno that was given an order
 

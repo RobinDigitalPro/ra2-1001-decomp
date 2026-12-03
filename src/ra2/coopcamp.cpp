@@ -221,6 +221,7 @@ template<class T> inline int DynamicVectorClass<T>::Delete(int index)
 // The GenericList constructor (0x490c60) is emitted out of line in this TU.
 class GenericNode {
 public:
+    GenericNode * Next() const { return NextNode; }
     GenericNode() : NextNode(0), PrevNode(0) {}
     virtual ~GenericNode();
 
@@ -251,7 +252,7 @@ protected:
 class GenericList {
 public:
     GenericList() { FirstNode.Link(&LastNode); }
-    virtual ~GenericList();
+    virtual ~GenericList() { while (FirstNode.Next()->Is_Valid()) FirstNode.Next()->Unlink(); }
 protected:
     GenericNode FirstNode;
     GenericNode LastNode;

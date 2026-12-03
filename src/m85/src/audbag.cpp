@@ -3,8 +3,11 @@
 // Copyright 2025 Electronic Arts Inc.
 // Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
 #include "always.h"
+#define AUDIO_FILE_INLINE_DEFINITIONS_LATE
+#include "rawfile.h"
 #include "audbag.h"
 #include "ccfile.h"
+#undef AUDIO_FILE_INLINE_DEFINITIONS_LATE
 #include <windows.h>
 #include <string.h>
 #include <stdlib.h>
@@ -271,6 +274,10 @@ void AudioIDXData::ClearCurrentSample(void)
 	}
 }
 
-// RawFileClass::File_Name
-
-// CCFileClass::Open
+inline char const * RawFileClass::File_Name(void) const
+{
+	return(Filename);
+}
+inline CDFileClass::~CDFileClass(void) {}
+inline int CCFileClass::Open(char const * filename, int rights) {Set_Name(filename);return(Open(rights));}
+inline CCFileClass::~CCFileClass(void) {Position = 0;}

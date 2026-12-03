@@ -53,7 +53,7 @@ Steps of `build` (output below --out, default <clone>/out; never commit it):
   5. The final image starts from the actual LINK output. Source build stamps must already match their declarations.
      The default post-link writes cover the repack table, PE TimeDateStamp and 272-byte IMAGE_DEBUG_MISC record.
      The debug record uses the file-name facts in metadata/link/pe_facts.json, including the SUN.exe remnant at offset 21.
-     --checksum link (default) retains LINK's CheckSum field. The other checksum modes are explicit diagnostic overrides.
+     VC6 REBASE splits FPO and CodeView into a separate symbol file. --checksum link keeps the split image checksum. The other checksum modes are explicit diagnostic overrides.
   6. out/GAME.EXE, out/game.map, out/receipt.json (every input hash, step, timing and link-step row).
 `--verify` (or `verify` later): GAME.EXE identity, the committed fact tables re-derived from it and compared, PE structural
 comparison (out/pe_compare.json), the resources (original: every leaf and the rebased .rsrc section identical; own: every
@@ -85,6 +85,7 @@ import subprocess
 import sys
 import time
 import threading
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -790,7 +791,8 @@ def link(a, bdir, extra, receipt):
     ns = SimpleNamespace(mode='strict', tag='game', cellfix=True, pickfix=True, optref=False, objects='objects_game.json',
                          lib=['UUID.LIB', 'DXGUID.LIB'] + extra, force=False, aliases=str(LINKMETA / 'link_aliases.json'),
                          keep=True, labels=str(LINKMETA / 'link_labels.json'), pickfix_size_only=False, r3fix=False,
-                         fold=None if a.no_fold else str(folds), pickfix_drop=not a.no_fold)
+                         fold=None if a.no_fold else str(folds), pickfix_drop=not a.no_fold, split_debug=a.dbg_misc != 'omit',
+                         link_view=CV.linker_view if a.dbg_misc != 'omit' else None)
     F.link(ns)
     lb = bdir / 'game'
     lres = rj(lb / 'link_result.json')
@@ -808,6 +810,52 @@ def link(a, bdir, extra, receipt):
     return lb
 
 
+def split_debug_image(linked, lb, pe_facts, mode):
+    pe = B.PE(linked)
+    records = pe.debug_entries()
+    if [r['type'] for r in records] != [4, 3, 2] or any(r['timedatestamp'] != 0xffffffff for r in records):
+        raise SystemExit('VC6 LINK did not produce the reproducible MISC, FPO and CodeView directory')
+    misc = records[0]
+    dm = pe_facts['debug_misc']
+    image_name = Path(dm['name']).with_suffix('.exe').name
+    n = dm['record_size']
+    if misc['size'] != n or misc['rva'] or misc['raw'] != pe.end_of_sections():
+        raise SystemExit('unexpected VC6 LINK debug MISC record')
+    # The linker leaves the three reserved bytes uninitialized and embeds the absolute output path.
+    # Give the genuine splitter a portable MISC record before it calculates its own image checksum.
+    header = struct.pack('<IIB3x', dm['misc_data_type'], n, dm['unicode'])
+    portable = header + image_name.encode('ascii') + b'\0'
+    if len(portable) > n:
+        raise SystemExit('debug image name exceeds the LINK MISC record')
+    pe.d[misc['raw']:misc['raw'] + n] = portable.ljust(n, b'\0')
+    with tempfile.TemporaryDirectory(dir=lb) as work:
+        root = Path(work)
+        path = root / image_name
+        path.write_bytes(pe.d)
+        (root / 'symbols').mkdir()
+        splitter = F.LINK.with_name('REBASE.EXE')
+        command = [str(splitter), '-b', hex(pe.get('image_base')), '-a', '-x', 'symbols', image_name]
+        proc = subprocess.run(command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
+        debug_file = root / 'symbols' / 'exe' / Path(dm['name']).name
+        if proc.returncode or not debug_file.is_file():
+            raise SystemExit('VC6 REBASE failed to produce the separate symbols: ' + proc.stdout.decode('latin1'))
+        sep = debug_file.read_bytes()
+        split = B.PE(path.read_bytes())
+        entries = split.debug_entries()
+        if (len(sep) < 48 or sep[:2] != b'DI' or len(entries) != 1 or entries[0]['type'] != 4
+                or entries[0]['size'] != n or entries[0]['rva'] or entries[0]['raw'] != split.end_of_sections()
+                or len(split.d) != entries[0]['raw'] + n or split.dir(6) != (pe.dir(6)[0], 28)
+                or not split.get('characteristics') & 0x200 or split.get('image_base') != pe.get('image_base')):
+            raise SystemExit('unexpected VC6 separate debug file or split image')
+    record = TableRecord(pe_facts, mode).d
+    r = entries[0]
+    split.d[r['raw']:r['raw'] + n] = record
+    return split, dict(mode=mode, source='metadata/link/pe_facts.json', directory_rva=hex(split.dir(6)[0]),
+                       record_raw=hex(r['raw']), record_size=n, record_sha256=sha(record),
+                       splitter='VC6 REBASE -a -x', splitter_sha256=sha(splitter.read_bytes()),
+                       separate_debug_size=len(sep), linked_debug_types=[r['type'] for r in records])
+
+
 def link_steps(a, lb, tables, receipt):
     linked = (lb / 'game.exe').read_bytes()
     receipt['linked_sha256'] = sha(linked)
@@ -817,20 +865,15 @@ def link_steps(a, lb, tables, receipt):
     ls['stamp'] = B.apply_stamps(pe, pubs)
     if bytes(pe.d) != linked:
         raise SystemExit("Source timestamp constants differ from the expected declarations")
+    if a.dbg_misc != 'omit':
+        pe, ls['dbg_misc'] = split_debug_image(linked, lb, tables['pe'], a.dbg_misc)
     ls['repack'] = dict(mode=a.repack, entries=B.apply_repack(pe, pubs, a.repack))
     ts = {'retail': int(tables['pe']['timedatestamp'], 16), 'link': pe.get('timedatestamp')}.get(a.timestamp)
     ts = int(a.timestamp, 16) if ts is None else ts
     if a.dbg_misc == 'omit':
         ls['dbg_misc'] = dict(mode='omit')
     else:
-        ls['dbg_misc'] = B.apply_dbg_misc(pe, TableRecord(tables['pe'], a.dbg_misc), 'copy', ts)
-        dm = tables['pe']['debug_misc']
-        ls['dbg_misc'].update(mode=a.dbg_misc, source='metadata/link/pe_facts.json',
-                              holds='file-name facts only: data type %s, name %s%s' % (
-                                  dm['misc_data_type'], dm['name'], ''.join(', remnant %s at offset %d' % (r['ascii'], r['offset'])
-                                                                            for r in dm.get('residual_after_name', []))
-                                  if a.dbg_misc == 'table' else ''))
-        ls['dbg_misc'].pop('equals_retail_record', None)
+        struct.pack_into('<I', pe.d, pe.off(pe.dir(6)[0]) + 4, ts)
     ls['timestamp'] = dict(linked=hex(pe.get('timedatestamp')), final=hex(ts))
     pe.put('timedatestamp', ts)
     if a.checksum == 'link':

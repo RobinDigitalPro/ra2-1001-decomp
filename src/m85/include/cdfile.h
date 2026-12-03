@@ -55,7 +55,7 @@ class CDFileClass : public BufferIOFileClass
 		CDFileClass(char const *filename);
 		CDFileClass(Wstring const & filename); // RA2
 		CDFileClass(void);
-		virtual ~CDFileClass(void) override {};
+		virtual ~CDFileClass(void) override;
 
 		virtual char const * Set_Name(char const *filename) override;
 		virtual int Open(char const *filename, int rights=READ) override;
@@ -112,3 +112,7 @@ class CDFileClass : public BufferIOFileClass
 		*/
 		static int LastCDDrive;
 };
+
+#ifndef AUDIO_FILE_INLINE_DEFINITIONS_LATE
+inline CDFileClass::~CDFileClass(void) {}
+#endif

@@ -246,6 +246,17 @@ inline int RGB_To_Pixel(int red, int green, int blue)
 // Doubly linked list and sorted index (as in Restate.cpp; the index constructor is inline here).
 class GenericNode {
 public:
+    GenericNode * Next() const { return NextNode; }
+    bool Is_Valid() const { return this != 0 && NextNode != 0 && PrevNode != 0; }
+    void Unlink()
+    {
+        if (Is_Valid()) {
+            PrevNode->NextNode = NextNode;
+            NextNode->PrevNode = PrevNode;
+            PrevNode = 0;
+            NextNode = 0;
+        }
+    }
     virtual ~GenericNode();
 private:
     GenericNode * NextNode;
@@ -255,7 +266,7 @@ private:
 class GenericList {
 public:
     GenericList();                      // 0x490c60
-    virtual ~GenericList();
+    virtual ~GenericList() { while (FirstNode.Next()->Is_Valid()) FirstNode.Next()->Unlink(); }
 private:
     GenericNode FirstNode;
     GenericNode LastNode;

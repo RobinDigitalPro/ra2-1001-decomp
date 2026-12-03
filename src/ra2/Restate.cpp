@@ -12,6 +12,17 @@ static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED mod
 // Doubly linked list (RTTI: GenericNode, GenericList, List<T>).
 class GenericNode {
 public:
+    GenericNode * Next() const { return NextNode; }
+    bool Is_Valid() const { return this != 0 && NextNode != 0 && PrevNode != 0; }
+    void Unlink()
+    {
+        if (Is_Valid()) {
+            PrevNode->NextNode = NextNode;
+            NextNode->PrevNode = PrevNode;
+            PrevNode = 0;
+            NextNode = 0;
+        }
+    }
     virtual ~GenericNode();
 private:
     GenericNode * NextNode;
@@ -21,7 +32,7 @@ private:
 class GenericList {
 public:
     GenericList();                      // 0x490c60
-    virtual ~GenericList();
+    virtual ~GenericList() { while (FirstNode.Next()->Is_Valid()) FirstNode.Next()->Unlink(); }
 private:
     GenericNode FirstNode;
     GenericNode LastNode;

@@ -11,10 +11,10 @@
 #include "geozero.h" // level-2 1.001: MERGED module start: the zero rectangle comes first
 #include "geometry.h" // level-2 1.001: MERGED module start: the own geometry constants of this module (were TU_71A7D0.cpp)
 
-#include "ccfile.h"
+#include "cdfile.h"
 #include "ini.h"
 #include "wdtnet.h"
-#include "wstring.h" // RA2: the includes this file needs
+#include "wstring.h"
 
 using namespace WorldDominationTour;
 

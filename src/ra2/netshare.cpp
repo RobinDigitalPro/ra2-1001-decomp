@@ -378,6 +378,17 @@ bool Get_File_From_Host(char * filename, int flag, bool unknown);   // 0x661e50 
 
 class GenericNode {
 public:
+    GenericNode * Next() const { return NextNode; }
+    bool Is_Valid() const { return this != 0 && NextNode != 0 && PrevNode != 0; }
+    void Unlink()
+    {
+        if (Is_Valid()) {
+            PrevNode->NextNode = NextNode;
+            NextNode->PrevNode = PrevNode;
+            PrevNode = 0;
+            NextNode = 0;
+        }
+    }
     GenericNode();                      // 0x40e160
     virtual ~GenericNode();
     void Link(GenericNode * node);      // 0x40e180
@@ -389,7 +400,7 @@ private:
 class GenericList {
 public:
     GenericList() { FirstNode.Link(&LastNode); }
-    virtual ~GenericList();
+    virtual ~GenericList() { while (FirstNode.Next()->Is_Valid()) FirstNode.Next()->Unlink(); }
 private:
     GenericNode FirstNode;
     GenericNode LastNode;

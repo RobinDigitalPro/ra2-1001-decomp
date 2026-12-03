@@ -48,20 +48,20 @@ class Wstring;
 
 class CCFileClass : public CDFileClass
 {
-		typedef CDFileClass BASECLASS;
+		
 
 	public:
 		CCFileClass(char const * filename);
 		CCFileClass(Wstring const & filename); // RA2
 		CCFileClass(void);
-		virtual ~CCFileClass(void) override {Position = 0;};
+		virtual ~CCFileClass(void) override;
 
 		// Delete should be overloaded here as well. Don't allow deletes of mixfiles.
 
 		bool Is_Resident(void) const {return(Data.Get_Buffer());}
 		virtual bool Is_Available(int forced=false) override;
 		virtual bool Is_Open(void) const override;
-		virtual int Open(char const * filename, int rights=READ) override {Set_Name(filename);return(Open(rights));};
+		virtual int Open(char const * filename, int rights=READ) override;
 		virtual int Open(int rights=READ) override;
 		virtual int Read(void * buffer, int size) override;
 		virtual int Seek(int pos, int dir=SEEK_CUR) override;
@@ -100,3 +100,8 @@ class CCFileClass : public CDFileClass
 		CCFileClass const & operator = (CCFileClass const & c);
 		CCFileClass (CCFileClass const & );
 };
+
+#ifndef AUDIO_FILE_INLINE_DEFINITIONS_LATE
+inline CCFileClass::~CCFileClass(void) {Position = 0;}
+inline int CCFileClass::Open(char const * filename, int rights) {Set_Name(filename);return(Open(rights));}
+#endif

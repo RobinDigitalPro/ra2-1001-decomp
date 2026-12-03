@@ -41,7 +41,7 @@
 */
 class BufferIOFileClass : public RawFileClass
 {
-		typedef RawFileClass BASECLASS;
+		
 
 	public:
 

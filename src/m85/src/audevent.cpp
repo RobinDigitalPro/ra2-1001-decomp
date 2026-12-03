@@ -80,16 +80,17 @@ static EClassBucket eClassBucket[NUM_BUCKETS_PRI]; // RA2: 0x00830B58
 static ListHead audioEvents; // RA2: 0x00830EA0; every event, newest first
 static AudioAttribs audioCompressionAttribs; // RA2: 0x00830ED8
 static ListHead audioEventClasses; // RA2: 0x00830F70; every event type
-int AudioEventsCount; // RA2: 0x00830FA4
-int AudioEventsPeak; // RA2: 0x00830FA8
-static AudioCache * audioCache; // RA2: 0x00830FB0
-static AudioDevice * audioDevice; // RA2: 0x00830FB4
-static int audioEventsReady; // RA2: 0x00830FB8; set by SetUp and cleared by CloseDown; (the YR decompilation calls it "initialized")
-static int eventsOK; // RA2: 0x00830FBC
-static AudioMemoryPool * audioEventPool; // RA2: 0x00830FC0
-static int frameStamp; // RA2: 0x00830FC4
-static unsigned bucketStamp; // RA2: 0x00830FC8
-static int service_in; // RA2: 0x00830FCC
+int AudioEventsCount = 0; // RA2: 0x00830FA4
+int AudioEventsPeak = 0; // RA2: 0x00830FA8
+AudioIDXData * AudioIDXData::Instance = 0; // level-2 1.001 (dat1): defined in its module (retail 0x8192ec; was src/ra2/LinkGlobals.cpp; owner evidence A (right above audevent AudioEventsPeak, below audio); M)
+static AudioCache * audioCache = 0; // RA2: 0x00830FB0
+static AudioDevice * audioDevice = 0; // RA2: 0x00830FB4
+static int audioEventsReady = 0; // RA2: 0x00830FB8; set by SetUp and cleared by CloseDown; (the YR decompilation calls it "initialized")
+static int eventsOK = 0; // RA2: 0x00830FBC
+static AudioMemoryPool * audioEventPool = 0; // RA2: 0x00830FC0
+static int frameStamp = 0; // RA2: 0x00830FC4
+static unsigned bucketStamp = 0; // RA2: 0x00830FC8
+static int service_in = 0; // RA2: 0x00830FCC
 static int eventsOn = 1; // RA2: 0x007CCBD8
 static int audioStamp = AUDIO_INVALID_STAMP + 1; // RA2: 0x007CCBDC
 
@@ -1703,4 +1704,3 @@ int __fastcall AudioTypeApplyKeyword(unsigned int * type, char const * name) // 
 inline void __cdecl DebugString(char const *, ...) // RA2: 0x004068F0; level-2 1.001: inline (pick-any COMDAT), as the dbgprint.h release form that the other modules emit (link readiness)
 {
 }
-AudioIDXData * AudioIDXData::Instance; // level-2 1.001 (dat1): defined in its module (retail 0x8192ec; was src/ra2/LinkGlobals.cpp; owner evidence A (right above audevent AudioEventsPeak, below audio); M)

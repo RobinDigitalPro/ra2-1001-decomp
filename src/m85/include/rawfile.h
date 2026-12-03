@@ -62,7 +62,7 @@
 */
 class RawFileClass : public FileClass
 {
-		typedef FileClass BASECLASS;
+		
 
 	public:
 
@@ -73,7 +73,17 @@ class RawFileClass : public FileClass
 		int Rights;
 
 		RawFileClass(char const *filename);
-		RawFileClass(void);
+		RawFileClass(void) :
+	Rights(READ),
+	BiasStart(0),
+	BiasLength(-1),
+	Handle(INVALID_HANDLE_VALUE),
+	Filename(0),
+	Date(0),
+	Time(0),
+	Allocated(false)
+{
+}
 		RawFileClass (RawFileClass const & f);
 		RawFileClass & operator = (RawFileClass const & f);
 		virtual ~RawFileClass(void) override;
@@ -83,7 +93,10 @@ class RawFileClass : public FileClass
 		virtual int Create(void) override;
 		virtual int Delete(void) override;
 		virtual bool Is_Available(int forced=false) override;
-		virtual bool Is_Open(void) const override;
+		virtual bool Is_Open(void) const override
+{
+	return(Handle != INVALID_HANDLE_VALUE);
+}
 		virtual int Open(char const *filename, int rights=READ) override;
 		virtual int Open(int rights=READ) override;
 		virtual int Read(void *buffer, int size) override;
@@ -169,10 +182,12 @@ class RawFileClass : public FileClass
  * HISTORY:                                                                                    *
  *   10/18/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
+#ifndef AUDIO_FILE_INLINE_DEFINITIONS_LATE
 inline char const * RawFileClass::File_Name(void) const
 {
 	return(Filename);
 }
+#endif
 
 
 /***********************************************************************************************
@@ -191,17 +206,7 @@ inline char const * RawFileClass::File_Name(void) const
  * HISTORY:                                                                                    *
  *   10/18/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-inline RawFileClass::RawFileClass(void) :
-	Rights(READ),
-	BiasStart(0),
-	BiasLength(-1),
-	Handle(INVALID_HANDLE_VALUE),
-	Filename(0),
-	Date(0),
-	Time(0),
-	Allocated(false)
-{
-}
+
 
 
 /***********************************************************************************************
@@ -219,7 +224,4 @@ inline RawFileClass::RawFileClass(void) :
  * HISTORY:                                                                                    *
  *   10/18/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-inline bool RawFileClass::Is_Open(void) const
-{
-	return(Handle != INVALID_HANDLE_VALUE);
-}
+

@@ -115,3 +115,18 @@ def compiler_environment(vc6, temp):
         'TEMP': str(temp),
     }
 
+
+
+@contextlib.contextmanager
+def linker_view(build, vc6, env):
+    """Keep the resource temporary name and archive paths in CodeView independent of the checkout."""
+    lib = build / 'temp' / 'vc6-lib'
+    lib.mkdir()
+    try:
+        shutil.copytree(vc6 / 'VC98' / 'LIB', lib, dirs_exist_ok=True)
+        with mapped_root(build.parent) as root:
+            work = root / build.name
+            temp = work / 'temp'
+            yield work, dict(env, LIB=str(temp / lib.name), TMP=str(temp), TEMP=str(temp))
+    finally:
+        shutil.rmtree(lib)

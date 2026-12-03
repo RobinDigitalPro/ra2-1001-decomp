@@ -51,11 +51,12 @@ Usage (always `python -I`, one run at a time; every output stays below <final1>/
       GAME.EXE (reserved mode).  Writes build/<tag>/measure.json.
 
 Never run the linked image.  It contains retail bytes in reserved mode and must not leave the final1 folder.
-GPL/MIT credit: gibbo101/ra2-decomp tools/exelink @308c005 (MIT), our level2_exelink v2.
+GPL/MIT credit: gibbo101/ra2-decomp tools/exelink @308c005 (MIT), Codex level2_exelink v2.
 """
 import argparse
 import bisect
 import collections
+import contextlib
 import hashlib
 import json
 import os
@@ -649,6 +650,8 @@ def link(args):
     options = ['/NOLOGO', '/MACHINE:IX86', '/SUBSYSTEM:WINDOWS,4.0', '/NODEFAULTLIB', '/INCREMENTAL:NO',
                '/BASE:0x400000', '/FIXED', '/OPT:REF' if getattr(args, 'optref', False) else '/OPT:NOREF', '/OPT:NOICF', '/MAP:game.map',
                '/OUT:game.exe']
+    if getattr(args, 'split_debug', False):
+        options.extend(['/Brepro', '/DEBUG', '/DEBUGTYPE:CV', '/PDB:NONE'])
     if getattr(args, 'force', False):    # link6: /FORCE:UNRESOLVED only to get a map; the image is deleted below, never run
         options.insert(1, '/FORCE')   # unresolved AND multiply defined (the claimless twins)
     for entry in (Path(__file__).resolve().parents[4] / 'metadata/link/layout_guid_members.rsp').read_text(encoding='ascii').splitlines():
@@ -658,8 +661,10 @@ def link(args):
             libs.append(entry)
     (build / 'link.rsp').write_text('\n'.join(options + inputs + libs) + '\n', encoding='latin1')
     env = vc_env(build)
-    with (build / 'link.log').open('wb') as stream:
-        p = subprocess.run([str(LINK), '@link.rsp'], cwd=build, env=env, stdout=stream, stderr=subprocess.STDOUT,
+    link_view = getattr(args, 'link_view', None)
+    view = link_view(build, VC6, env) if link_view else contextlib.nullcontext((build, env))
+    with view as (work, child_env), (build / 'link.log').open('wb') as stream:
+        p = subprocess.run([str(LINK), '@link.rsp'], cwd=work, env=child_env, stdout=stream, stderr=subprocess.STDOUT,
                            timeout=1800)
     log = (build / 'link.log').read_text(encoding='latin1')
     diags = collections.Counter(re.findall(r'\b(LNK\d+)\b', log))

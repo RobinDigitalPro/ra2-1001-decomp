@@ -165,7 +165,7 @@ int CCFileClass::Write(void const * buffer, int size)
 		Error(EACCES, false, File_Name());
 	}
 
-	return(BASECLASS::Write(buffer, size));
+	return(CDFileClass::Write(buffer, size));
 }
 
 
@@ -218,7 +218,7 @@ int CCFileClass::Read(void * buffer, int size)
 		return(size);
 	}
 
-	int s = BASECLASS::Read(buffer, size);
+	int s = CDFileClass::Read(buffer, size);
 
 	/*
 	**	If the file was opened by this routine, then close it at this time.
@@ -278,7 +278,7 @@ int CCFileClass::Seek(int pos, int dir)
 //		Position = Bound(Position+pos, 0L, Length);
 		return(Position);
 	}
-	return(BASECLASS::Seek(pos, dir));
+	return(CDFileClass::Seek(pos, dir));
 }
 
 
@@ -311,13 +311,13 @@ int CCFileClass::Size(void)
 	**	If the file is not available as a stand alone file, then search for it in the
 	**	mixfiles in order to get its size.
 	*/
-	if (!BASECLASS::Is_Available()) {
+	if (!CDFileClass::Is_Available()) {
 		int length = 0;
 		MFCD::Offset(File_Name(), NULL, NULL, NULL, &length);
 		return(length);
 	}
 
-	return(BASECLASS::Size());
+	return(CDFileClass::Size());
 }
 
 
@@ -354,7 +354,7 @@ bool CCFileClass::Is_Available(int )
 	**	Otherwise a manual check of the file system is required to
 	**	determine if the file is actually available.
 	*/
-	return(BASECLASS::Is_Available());
+	return(CDFileClass::Is_Available());
 }
 
 
@@ -384,7 +384,7 @@ bool CCFileClass::Is_Open(void) const
 	/*
 	**	Otherwise, go to a lower level to determine if the file is open.
 	*/
-	return(BASECLASS::Is_Open());
+	return(CDFileClass::Is_Open());
 }
 
 
@@ -406,7 +406,7 @@ void CCFileClass::Close(void)
 {
 	new(&Data) ::Buffer;
 	Position = 0;				// Starts at beginning offset.
-	BASECLASS::Close();
+	CDFileClass::Close();
 }
 
 
@@ -439,8 +439,8 @@ int CCFileClass::Open(int rights)
 	**	of whether it also exists in RAM. This is slower, but allows
 	**	upgrade files to work.
 	*/
-	if ((rights & WRITE) || BASECLASS::Is_Available()) {
-		return(BASECLASS::Open(rights));
+	if ((rights & WRITE) || CDFileClass::Is_Available()) {
+		return(CDFileClass::Open(rights));
 	}
 
 	/*
@@ -487,7 +487,7 @@ int CCFileClass::Open(int rights)
 		**	The file cannot be found in any mixfile, so it must reside as
 		**	an individual file on the disk. Or else it is just plain missing.
 		*/
-		return(BASECLASS::Open(rights));
+		return(CDFileClass::Open(rights));
 	}
 	return(true);
 }
@@ -513,7 +513,7 @@ unsigned int CCFileClass::Get_Date_Time(void)
 	unsigned int datetime;
 	MFCD * mixfile = NULL;
 
-	datetime = BASECLASS::Get_Date_Time();
+	datetime = CDFileClass::Get_Date_Time();
 
 	if ( !datetime ) {
 		if (MFCD::Offset(File_Name(), NULL, &mixfile, NULL, NULL)) {
@@ -548,7 +548,7 @@ bool CCFileClass::Set_Date_Time( unsigned int datetime )
 	bool status;
 	MFCD * mixfile = NULL;
 
-	status = BASECLASS::Set_Date_Time( datetime );
+	status = CDFileClass::Set_Date_Time( datetime );
 
 	if ( !status ) {
 		if (MFCD::Offset(File_Name(), NULL, &mixfile, NULL, NULL)) {

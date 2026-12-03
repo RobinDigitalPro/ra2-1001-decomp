@@ -24803,79 +24803,79 @@
  {
   "rva": "0xb59a0",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E5",
+  "symbol": "_$E2",
   "name": "dynamic initializer of GAMECONST.H static CellDiagonal"
  },
  {
   "rva": "0xb59d0",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E8",
+  "symbol": "_$E5",
   "name": "dynamic initializer of GAMECONST.H static A2"
  },
  {
   "rva": "0xb59f0",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E11",
+  "symbol": "_$E8",
   "name": "dynamic initializer of GAMECONST.H static A3"
  },
  {
   "rva": "0xb5a10",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E14",
+  "symbol": "_$E11",
   "name": "dynamic initializer of GAMECONST.H static Rad45"
  },
  {
   "rva": "0xb5a30",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E17",
+  "symbol": "_$E14",
   "name": "dynamic initializer of GAMECONST.H static Rad60"
  },
  {
   "rva": "0xb5a50",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E20",
+  "symbol": "_$E17",
   "name": "dynamic initializer of GAMECONST.H static Rad90"
  },
  {
   "rva": "0xb5a70",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E23",
+  "symbol": "_$E20",
   "name": "dynamic initializer of GAMECONST.H static I7"
  },
  {
   "rva": "0xb5ab0",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E174",
+  "symbol": "_$E171",
   "name": "dynamic initializer of GAMECONST.H static A8"
  },
  {
   "rva": "0xb5ae0",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E177",
+  "symbol": "_$E174",
   "name": "dynamic initializer of GAMECONST.H static A9"
  },
  {
   "rva": "0xb5b10",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E180",
+  "symbol": "_$E177",
   "name": "dynamic initializer of GAMECONST.H static I10"
  },
  {
   "rva": "0xb5b40",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E183",
+  "symbol": "_$E180",
   "name": "dynamic initializer of GAMECONST.H static EmptyCell"
  },
  {
   "rva": "0xb5b50",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E186",
+  "symbol": "_$E183",
   "name": "dynamic initializer of GAMECONST.H static EmptyCoord"
  },
  {
   "rva": "0xb5b70",
   "tu": "src/m85/src/event.cpp",
-  "symbol": "_$E2",
+  "symbol": "_$E186",
   "name": "$E ZeroRect (static RectangleStruct after GAMECONST.H)"
  },
  {
@@ -76717,8 +76717,8 @@
  {
   "rva": "0x27cf10",
   "tu": "src/m85/src/smudge.cpp",
-  "symbol": "?Draw_Radial_Indicator@ObjectClass@@UAEXK@Z",
-  "name": "?Draw_Radial_Indicator@ObjectClass@@UAEXK@Z"
+  "symbol": "?Disown@SmudgeClass@@QAEXABVCell@@@Z",
+  "name": "?Disown@SmudgeClass@@QAEXABVCell@@@Z"
  },
  {
   "rva": "0x27cf20",

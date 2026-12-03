@@ -79,15 +79,6 @@ protected:
     GenericNode * PrevNode;
 };
 GenericNode::~GenericNode() { Unlink(); }
-class GenericList {
-public:
-    virtual ~GenericList();
-protected:
-    GenericNode FirstNode;
-    GenericNode LastNode;
-};
-GenericList::~GenericList() { while (FirstNode.Next()->Is_Valid()) { FirstNode.Next()->Unlink(); } }
-
 // level-2 1.001 (link10): link-step definitions for names that only NOT-yet-matched code still uses (end phase, AGENTS rule 22). Each
 // one is a separate object in the image and a known behaviour difference (DEFERRED_TO_END.md); it leaves this file when its user is
 // matched or converted to the retail owner.

@@ -289,6 +289,7 @@ public:
 // List<INISection *>() 0x490dd0.
 class GenericNode {
 public:
+    GenericNode * Next() const { return NextNode; }
     GenericNode() : NextNode(0), PrevNode(0) {}
     virtual ~GenericNode() { Unlink(); }
     bool Is_Valid() const { return this != NULL && NextNode != NULL && PrevNode != NULL; }
@@ -319,7 +320,7 @@ protected:
 class GenericList {
 public:
     GenericList() { FirstNode.Link(&LastNode); }
-    virtual ~GenericList();
+    virtual ~GenericList() { while (FirstNode.Next()->Is_Valid()) FirstNode.Next()->Unlink(); }
 protected:
     GenericNode FirstNode;
     GenericNode LastNode;
