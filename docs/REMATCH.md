@@ -1582,3 +1582,8 @@ The new static scan reproduces the four incidental .text values, 43 .rdata value
 ## Other ledger entries
 
 exe10_DATA9 and exe9_DATA8 track object displacement between const, GLOBALS, queue, radar and CRT commons. Corresponding retail and rebuilt globals already account for part of those movements. The first audio BSS storage and AudioEventsCount have the same physical separation (0x4fc) in both images. The reported +0x2e4 offset is relative to the metric's page boundary. Neither difference supplies a new independently bracketed missing allocation.
+
+## Identical-exe structural job 1 (2026-12-03, job 83cd61a9)
+# Rematch and ownership changes
+
+The baseline already contains the round-14 Ion initializer order and fast-math border changes. No count anchor was adjusted in the proposed family patches. Each family's claim-moves.json identifies its source and decorated-symbol changes relative to the pin. A source ownership move does not prove that downstream relocations still bind to their original addresses.

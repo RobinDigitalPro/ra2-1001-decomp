@@ -47,6 +47,7 @@ class EgoClass {
 	public:
 
 		EgoClass (int x, int y, unsigned short *text, TextPrintType flags); // RA2: wide text
+		EgoClass (int x, int y, const unsigned short *text, int flags);
 		~EgoClass (void);
 
 		bool Scroll (int distance);

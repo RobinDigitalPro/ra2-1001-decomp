@@ -24196,25 +24196,25 @@
  },
  {
   "rva": "0xb3290",
-  "tu": "src/ra2/Egos.CPP",
-  "symbol": "_$E2",
+  "tu": "src/m85/src/egos.cpp",
+  "symbol": "_$E7",
   "name": "dynamic initializer of static ZeroRectA (0x83dc50), first initializer of Egos.CPP"
  },
  {
   "rva": "0xb32b0",
-  "tu": "src/ra2/Egos.CPP",
-  "symbol": "_$E7",
+  "tu": "src/m85/src/egos.cpp",
+  "symbol": "_$E35",
   "name": "dynamic initializer of Egos (DynamicVectorClass<EgoClass *> at 0x83dc60) + atexit"
  },
  {
   "rva": "0xb32f0",
-  "tu": "src/ra2/Egos.CPP",
-  "symbol": "_$E5",
+  "tu": "src/m85/src/egos.cpp",
+  "symbol": "_$E33",
   "name": "atexit destructor of Egos"
  },
  {
   "rva": "0xb3330",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "??0EgoClass@@QAE@HHPBGH@Z",
   "name": "EgoClass::EgoClass"
  },
@@ -24226,13 +24226,13 @@
  },
  {
   "rva": "0xb3380",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "?Scroll@EgoClass@@QAE_NH@Z",
   "name": "EgoClass::Scroll"
  },
  {
   "rva": "0xb33a0",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "?Render@EgoClass@@QAEX_N@Z",
   "name": "EgoClass::Render"
  },
@@ -24250,73 +24250,73 @@
  },
  {
   "rva": "0xb4040",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "?Clear@?$DynamicVectorClass@PAVEgoClass@@@@UAEXXZ",
   "name": "DynamicVectorClass<EgoClass *> slot 3 (template instance)"
  },
  {
   "rva": "0xb4070",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "?ID@?$DynamicVectorClass@PAVEgoClass@@@@UAEHPBQAVEgoClass@@@Z",
   "name": "DynamicVectorClass<EgoClass *> slot 5 (template instance)"
  },
  {
   "rva": "0xb4090",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "?GetItem@?$VectorClass@PAVEgoClass@@@@UBEPAVEgoClass@@H@Z",
   "name": "VectorClass<EgoClass *> slot 6 (template instance)"
  },
  {
   "rva": "0xb40a0",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "??8?$VectorClass@PAVEgoClass@@@@UBE_NABV0@@Z",
   "name": "VectorClass<EgoClass *> slot 1 (template instance)"
  },
  {
   "rva": "0xb40e0",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "?Resize@?$VectorClass@PAVEgoClass@@@@UAE_NHPBQAVEgoClass@@@Z",
   "name": "VectorClass<EgoClass *> slot 2 (template instance)"
  },
  {
   "rva": "0xb4190",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "?Clear@?$VectorClass@PAVEgoClass@@@@UAEXXZ",
   "name": "VectorClass<EgoClass *> slot 3 (template instance)"
  },
  {
   "rva": "0xb41c0",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "?ID@?$VectorClass@PAVEgoClass@@@@UAEHABQAVEgoClass@@@Z",
   "name": "VectorClass<EgoClass *> slot 4 (template instance)"
  },
  {
   "rva": "0xb4200",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "?ID@?$VectorClass@PAVEgoClass@@@@UAEHPBQAVEgoClass@@@Z",
   "name": "VectorClass<EgoClass *> slot 5 (template instance)"
  },
  {
   "rva": "0xb4220",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "?Resize@?$DynamicVectorClass@PAVEgoClass@@@@UAE_NHPBQAVEgoClass@@@Z",
   "name": "DynamicVectorClass<EgoClass *> slot 2 (template instance)"
  },
  {
   "rva": "0xb42d0",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "?ID@?$DynamicVectorClass@PAVEgoClass@@@@UAEHABQAVEgoClass@@@Z",
   "name": "DynamicVectorClass<EgoClass *> slot 4 (template instance)"
  },
  {
   "rva": "0xb4300",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "??_G?$VectorClass@PAVEgoClass@@@@UAEPAXI@Z",
   "name": "VectorClass<EgoClass *> slot 0 (template instance)"
  },
  {
   "rva": "0xb4350",
-  "tu": "src/ra2/Egos.CPP",
+  "tu": "src/m85/src/egos.cpp",
   "symbol": "??_G?$DynamicVectorClass@PAVEgoClass@@@@UAEPAXI@Z",
   "name": "DynamicVectorClass<EgoClass *> scalar deleting destructor (template instance, not claimed by VECTOR_INSTANCES)"
  },

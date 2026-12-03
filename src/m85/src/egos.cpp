@@ -34,7 +34,7 @@
  *-----------------------------------------------------------------------------------*
  * Functions:                                                                        *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#define RA2_GEO_DROP GEO_LEVEL_LEPTON_H // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #include "always.h"
 
 #include "egos.h"
@@ -75,7 +75,7 @@
 **	List of Ego Class instances
 **	There will be one instance for each line of text.
 */
-extern DynamicVectorClass<EgoClass *> EgoList; // level-2 1.001: 0x83dc60, defined and constructed in ra2 Egos.CPP (claims 0xb32b0 / 0xb32f0; datatwin1 removed this second constructed copy)
+DynamicVectorClass<EgoClass *> EgoList;
 
 /*
 **	Number of slideshow pictures
@@ -93,9 +93,9 @@ extern DynamicVectorClass<EgoClass *> EgoList; // level-2 1.001: 0x83dc60, defin
 */
 #define FADE_DELAY		37
 
-extern Surface * CreditsSurface; // level-2 1.001: 0x83b448, defined in ra2 Egos.CPP (datatwin1); RA2: the credits' surface (0x853118), set by Show_Credits (TibSun: CreditsSurface, the copy the text is undrawn from)
+Surface * CreditsSurface;
 
-extern wchar_t CreditsText[5120]; // level-2 1.001: 0x83b44c, defined in ra2 Egos.CPP (datatwin1); RA2: 0x85311C, the current credits line as wide text; its size is not shown, the next variable lies 10260 bytes on
+wchar_t CreditsText[5120];
 
 
 /***********************************************************************************************
@@ -116,7 +116,15 @@ extern wchar_t CreditsText[5120]; // level-2 1.001: 0x83b44c, defined in ra2 Ego
  * HISTORY:                                                                                    *
  *    9/9/96 11:53PM ST : Created                                                              *
  *=============================================================================================*/
-// level-2 1.001: LINK EgoClass::EgoClass is defined out of line once, as ??0EgoClass@@QAE@HHPBGH@Z in src/ra2/Egos.CPP (claimed 0xb3330); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+EgoClass::EgoClass(int x, int y, wchar_t const * text, int flags)
+{
+    XPos = x;
+    YPos = y;
+    Flags = TextPrintType(flags);
+    Text = new wchar_t [wcslen(text) + 1];
+    wcscpy(Text, text);
+}
+
 inline EgoClass::EgoClass (int x, int y, unsigned short *text, TextPrintType flags) // RA2: wide text
 {
 	XPos = x;
@@ -195,6 +203,34 @@ EgoClass::~EgoClass(void)
  * HISTORY:                                                                                    *
  *    9/9/96 11:58PM ST : Created                                                              *
  *=============================================================================================*/
+bool EgoClass::Scroll(int distance)
+{
+    YPos -= distance;
+    bool gone = YPos < -20;
+    return gone;
+}
+
+// 0xb33a0: draws the line when it is inside the top or bottom band (or always when forced).
+void EgoClass::Render(bool forced)
+{
+    if ((YPos < LogicalSurface->Get_Height() && YPos > LogicalSurface->Get_Height() - 52) || (YPos >= -16 && YPos <= 32) || forced) {
+        Rect rect;
+        rect.X = (VideoModeWidth - 520) / 2;
+        rect.Width = 520;
+        rect.Y = YPos;
+        rect.Height = VideoModeHeight;
+        int justify = 0;
+        if (Flags & 0x100) {
+            justify = 1;
+        } else if (Flags & 0x200) {
+            justify = 4;
+        }
+        if (GameInFocus) {
+            OD_Draw_Text(0x80ffff, NULL, rect, Text, wcslen(Text), justify, 0, CreditsSurface, 0);
+        }
+    }
+}
+
 void EgoClass::Wipe (Surface *background)
 {
 	BitFont * font = Font_From_TPF(Flags); // RA2: Wipe at 0x4B3760 matches only so
