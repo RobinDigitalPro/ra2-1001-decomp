@@ -26,3 +26,6 @@ char const * SpeedNames[SPEED_COUNT] = {"Foot", "Track", "Wheel", "Hover", "Wing
 char const * LayerNames[5] = {"Underground", "Surface", "Ground", "Air", "Top"}; // level-2 1.001 (dat1): retail 0x7be9fc, defined in its module (was src/ra2/LinkGlobals.cpp; owner evidence A (.data cdfile < const < crc; contiguous with CrateShares); M (CrateShares, CrateAnims))
 int CrateShares[CRATE_COUNT] = {50, 20, 1, 3, 5, 5, 20, 1, 1, 10, 10, 10, 1, 3, 1, 1, 1, 1, 1}; // level-2 1.001 (dat1): retail 0x7bea10, defined in its module (was src/ra2/LinkGlobals.cpp; owner evidence A (.data cdfile < const < crc; contiguous with CrateShares); M (CrateShares, CrateAnims))
 AnimType CrateAnims[CRATE_COUNT] = {ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE, ANIM_NONE}; // level-2 1.001 (dat1): retail 0x7bea5c, defined in its module (was src/ra2/LinkGlobals.cpp; owner evidence A (.data cdfile < const < crc; contiguous with CrateShares); M (CrateShares, CrateAnims))
+
+#include "ground.hh"
+GroundType Ground[LAND_COUNT];

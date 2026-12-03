@@ -133,7 +133,6 @@ char NullString[4]; // level-2 1.001: retail 0x8248a4 (.data), referenced 14; si
 // level-2 1.001: BitText::Instance (retail 0x836d18) is defined in src/m85/src/bittext.cpp, its module (dat1)
 // level-2 1.001: retail 0x836d30 is BitFont::Instance, defined in ra2 unnamed/BitText.cpp (datatwin1 moved it there: one object with the former file static Font)
 // level-2 1.001: LastPumpTime (retail 0x839140) is defined in src/ra2/Conquer.CPP, its module (dat1)
-GroundType Ground[12]; // level-2 1.001: retail 0x8391d0 (.data), referenced 7; LAND_COUNT 12 (globals.h) x 36 ends at the next separate retail object (const.cpp _CELL_DIAG_TILT at 0x839380, claim 0x830e0): was 12 x 40 (linkdefs1)
 double CrateData[19]; // level-2 1.001: retail 0x8393b0 (.data), referenced 3
 bool CrateWater[19]; // level-2 1.001: retail 0x839448 (.data), referenced 3
 // level-2 1.001: ExceptionReturnStack (retail 0x84df44) is the m85 except.cpp definition (unsigned int, except.h); ra2 Conquer.CPP now declares that decoration (dat1: was a void * twin written by Conquer)
