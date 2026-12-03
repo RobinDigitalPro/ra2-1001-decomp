@@ -1,0 +1,95 @@
+# Plan: a byte-identical GAME.EXE (equal SHA-256), started 2026-12-02
+
+## Decision (user, 2026-12-02)
+
+User: "Met byte equal had ik gehoopt op 100procent zekerheid dat de exe ging werken". Then: "Post-link-patch enkel rond repack zaken momenteel. Bezorg [het team] alle info om deze stappen uit te voeren, stap voor stap".
+
+- **Goal:** the GAME.EXE built from this repository is identical to RA2Original/GAME.EXE, and the SHA-256 is equal: `7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e`, 4,387,088 bytes.
+  - An identical file proves equal behaviour without running it.
+  - This supersedes the 2026-11-30 "placement is free" refinement in END_PHASE_PLAN.md as the end goal. That refinement stays as the definition of a function claim.
+- **Post-link patches:** allowed ONLY for the repack (`metadata/level2_repack_patches.json`, 14 regions, 96 bytes).
+  - Layout must come from source, from object and link order, from link options (for example `/ORDER`), and from the documented link tables.
+  - This narrows AGENTS rule 22 ("non-game parts may be patched") until the user decides otherwise.
+- **No regression on any measure** (rule no-regression-any-measure):
+  - every claim stays exact;
+  - the linkstd imgcheck exact count never goes down; the 2026-12-02 canonical value is 17,740;
+  - datacheck, twins and crt stay equal or get better.
+- **One step per job.** We review and integrate each job before the next one is submitted.
+
+## Measured starting point (canonical linkstd 2026-12-02T223537Z, report check_2026-12-02T223220Z)
+
+| | built | retail | difference |
+|---|---|---|---|
+| file | 4,378,896 | 4,387,088 | -8,192 |
+| .text vsize | 0x38456a | 0x383ecd | +1,693 |
+| .rdata vsize | 0x2cf9e | 0x2eb8e | -7,152 |
+| .data vsize | 0x35bae4 | 0x35de44 | -9,056 |
+| .rsrc | 0x15030 | 0x15030 | 0 (with the original resources) |
+| entry | 0x3745f0 | 0x3713d0 | follows the layout |
+| SizeOfImage / SizeOfCode / SizeOfInitializedData | differ | | follow the layout |
+| CheckSum | computed | 0x435fbb | 0x435fbb is LINK /RELEASE of the UNPATCHED image (repack1 proof): an identical pre-repack image gives it naturally |
+| TimeDateStamp, machine, characteristics, linker 6.0, OS 4.0, stack / heap, subsystem | equal | | |
+| imports (15 DLLs, 368 imports), CRT startup table (3,582 entries) | equal content | | order of thunks / library objects not yet proven |
+
+imgcheck: exact 17,740. The other rows are equivalent_end_member 11, end_pointer 55, same_object 23, header_constant 55, negative_index 6, byte_mismatch 1 (repack Force_Available) and no_retail_address 4. Every one of these non-exact rows is a layout effect: it becomes exact when the layout is identical.
+
+How the current build reaches its image:
+- **Pre-link object steps** in finallink: cellfix, pickfix, r3fix, labels, aliases, folds, pickfix-drop.
+- **Post-link steps:**
+  - stamp: BuildNumber / BuildDate, now compiled in source, no patch;
+  - repack: allowed;
+  - dbg_misc: a copy of the 272-byte retail debug MISC record;
+  - timestamp: set to the retail value;
+  - checksum: computed.
+
+Under the new rule, dbg_misc and timestamp must be justified in step 5: either a genuine toolchain step (for example Westwood's REBASE / splitsym run produced the debug record and may set the stamp) or a user decision.
+
+## Steps (one job each)
+
+1. **Measure (exediff).**
+   - A whole-file comparison tool between the built image and retail.
+   - It maps every differing byte range to a contribution: header field, section header, function, data symbol, library object, import thunk, padding.
+   - Classes: shifted (same content, other offset), missing, extra, differs only by an address that follows from a shift, really differs.
+   - Per section it gives the retail order of contributions against ours, and the first divergence.
+   - It explains .text +1,693, .rdata -7,152 and .data -9,056 down to the byte.
+   - Baseline report plus the input for step 2. No source changes.
+2. **Code layout.**
+   - The retail order of every .text contribution: game COMDAT functions (-Gy), asm PROCs, library objects (LIBCMT / LIBCPMT / COMSUPP / OLDNAMES), import thunks.
+   - Order them with LINK 6.00 `/ORDER:@file` and with the object and library order on the link line. Padding and alignment must equal retail.
+   - Remove the extra code (the 4 no_retail_address bodies, dead copies) in source or in the link list.
+   - Target: every .text byte at its retail offset (relocation targets will still differ until steps 3 and 4).
+3. **.rdata.**
+   - Content and order: vtables, RTTI, string literals, float constants, jump tables in .rdata, import directory / IAT / names, the debug directory, and the 7 KB that is missing.
+   - Order comes from object order and in-TU emission order, so the fix is in source and link order.
+4. **.data / .bss.**
+   - Every global in its real module and in its definition order (VC6 emits per TU in definition order; .bss by the symbol-hash order, see `level2_bsslayout.py`).
+   - The 1,801 pointer-bearing data definitions mapped and proven.
+   - The 9 KB that is missing.
+   - The dat1 notes (layout-held moves: g_UserInfo, Ground, CrateData, CrateWater) apply here: a move is only taken together with its placement fix.
+5. **Repack and header.**
+   - Apply the repack table: the only post-link patch.
+   - Then entry, sizes and CheckSum follow.
+   - TimeDateStamp and the debug MISC record: find the genuine toolchain step (REBASE / splitsym of VC6, options) that produces them. Otherwise report them for a user decision. Do not patch them silently.
+6. **Proof.** SHA-256 of the built file equals the retail SHA-256. A fresh clone and a build with `tools/game_build/build_game.py` must reproduce it.
+
+## Fixed rules for every job
+
+- **Never run** GAME.EXE or a built image.
+- **No GAME.EXE, retail bytes, assets or derived .res** in a result or in a repository: only hashes, offsets, sizes and symbol names.
+- **Game code stays byte-exact.**
+  - No kind-3.
+  - No new STEERING or COUNT ANCHOR lines unless they are needed and traced, and then labelled.
+  - Every changed TU passes the full claim check.
+- **Post-link patches:** only the repack table.
+- **Deliverables of every job:** REPORT.md, METHODS.md, LESSONS_LEARNED.md, PROPOSALS.md, and the measured numbers before and after. Do not change P or W, and do not post anything.
+
+## Log
+- 2026-12-02: plan written; job for step 1 prepared.
+- 2026-12-02: step 1 submitted, AIStation job b03f4545.
+- 2026-12-03 user decision: TimeDateStamp and the 272-byte debug MISC record may be post-link patched (with the repack table these are the only allowed post-link patches). Job b03f4545 informed.
+- 2026-12-03 job b03f4545 delivered steps 1-4 (absolute equal bytes 250,584 -> 1,056,183 = 24.07%; 17,740 exact kept). NOT integrated: (1) its finallink step pins compiled objects by SHA-256 (layout_crt.json), but VC6 objects carry the compile time, so every fresh compile fails ('Initializer object identity changed: animtype.cpp', local verify build W/build/exe1_verify); (2) the gain comes from rewriting compiled objects before the link: 3,960 static COMDATs made external with invented names _KXXXXXX so /ORDER can place them, .CRT$XCU renamed to .CRT$XCx sections to order initializers. P restored from backups/exe1_step4. Awaiting user decision: object rewriting allowed, or genuine route (retail object order + definition order in source, no /ORDER).
+- 2026-12-03 user decision: genuine route (retail object order + definition order in source), no object rewriting. Job b03f4545's object-rewriting steps rejected; its measurements and exediff tool are reused.
+- 2026-12-03 genuine-route job submitted: AIStation d2db07a7 (input aistation_up/exe2_in, goal exe2_goal.txt, 6 h); duplicate 2b6fb0dd (client timeout on the first submit) cancelled before execution. Lesson: after a submit_job timeout, list_jobs first - the job may have been accepted.
+- 2026-12-03 INTEGRATED exe2 step 4 (job d2db07a7, genuine route): no /ORDER, object order from tools/game_build/vendor/finallink/module_ranks.json, GUID library members via metadata/link/layout_guid_members.rsp (/INCLUDE), Abstract.cpp + Connect.CPP definition order. Local verification (W/tools/level2_build_strict.py = the job profile: r3fix off, post-link only repack/timestamp/MISC): imgcheck exact 17,743 (was 17,740), no class worse, equal absolute bytes 572,769 of 4,387,088 (was 250,584), SHA-256 daec8be8...; level2_check Abstract/Connect 71/71. Backup W/analysis/level2/backups/exe2_step4. Not yet published: build_game.py default profile still has r3fix / computed checksum (next job folds the strict profile in).
+- 2026-12-03 round 2 submitted: AIStation e741a594 (input aistation_up/exe3_in, goal exe3_goal.txt, 6 h): merge m85/ra2 twin modules, retail definition order, data; fold strict profile into build_game; find the machine/tree dependence of the image hash.
+- 2026-12-03 INTEGRATED exe3 state1 (job e741a594): build_game.py strict default profile (r3fix off, LINK checksum, post-link only repack/timestamp/MISC), compiler_view.py (VC6 compiles an LF snapshot under a temporary R: DOS device, removed after the build; makes the image independent of machine, path and CRLF/LF), BitText twin merged into src/m85/src/bittext.cpp (src/ra2/unnamed/BitText.cpp deleted, 6 claim moves). Local build from P: SHA-256 ac612546... = the job's two clean clones (reproducible across machines), imgcheck exact 17,743, classes unchanged, equal absolute bytes 572,163 (the earlier local 572,769 came from the path-dependent compiler output and was not reproducible), level2_check bittext/Abstract/Connect 86/86. Backup W/analysis/level2/backups/exe3_state1.

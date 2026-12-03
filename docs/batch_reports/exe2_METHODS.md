@@ -1,0 +1,8 @@
+# Reproduction and measurement
+
+Use two new clones of commit 8ffc16d207f324c7a0f8c3233e94a90fb7a4c02e, each with its own empty output directory. Apply step2/change.diff once in each clone. Configure RA2_VC6, RA2_GAME_EXE, RA2_UASM and RA2_CAPSTONE as for the pinned project. Copy the toolchain's COMMON/MSDEV98/BIN/MSPDB60.DLL beside VC98/BIN/CL.EXE in a job-local copy. From each clone run python -I path/to/step2/build_strict.py . sequentially. The wrapper verifies the DLL and i386 smoke object and drives build_game.py. It records the permitted repack, original timestamp and MISC changes. The executable is read solely as data.
+
+Construct contiguous runs of attributed retail functions in address order. For each translation unit sum the sizes of its claimed functions in each run, choose the heaviest run (earliest on ties), and rank the unit by the first RVA of that run. Use the existing first-RVA ordering for unranked objects. Remove the global /ORDER option. Never derive new object sections or hardcode emitted bytes.
+
+Measure equal file bytes at identical file offsets. Compare imgcheck statuses by the pair of retail RVA and symbol. Also run the independent full Level 2 checker before accepting a step. See step2/NUMBERS.md for the two fresh builds and diagnostic variants.
+For any single stage apply only its cumulative change.diff to the pinned clone. Use the build_strict.py in that stage directory. To repeat the full object check invoke step2/verify_claims.py with clone, W reference checkout, reference image, job-local vc6 and a fresh report directory. Each release state was checked on both clones.

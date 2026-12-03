@@ -703,19 +703,6 @@
    "note": "static: references bind inside its object; not foldable by alias"
   },
   {
-   "name": "??_GBitText@@UAEPAXI@Z",
-   "object": "o00078.obj",
-   "tu": "src/ra2/unnamed/BitText.cpp",
-   "size": 32,
-   "claims": [
-    "??_GCCINIClass@@UAEPAXI@Z",
-    "??_GAircraftClass@@UAEPAXI@Z",
-    "??_GAnimClass@@UAEPAXI@Z",
-    "??_GBuildingClass@@UAEPAXI@Z"
-   ],
-   "note": "static: references bind inside its object; not foldable by alias"
-  },
-  {
    "name": "_$E253",
    "object": "o00091.obj",
    "tu": "src/m85/src/builtype.cpp",
@@ -2299,7 +2286,7 @@
   "candidates": 10,
   "folded": 9,
   "refused": 1,
-  "statics": 161,
+  "statics": 160,
   "bytes": 1264
  },
  "coverage": {

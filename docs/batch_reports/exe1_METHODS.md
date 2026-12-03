@@ -1,0 +1,9 @@
+# Replay
+
+1. Use a fresh clone at the commit in BUILD_NUMBERS.md and set RA2_GAME_EXE, RA2_CAPSTONE, RA2_VC6 and RA2_UASM as described by docs/BUILD.md. Keep all private inputs and generated objects outside the deliverable. Place the authentic MSPDB60.DLL beside the actual CL.EXE in a job-local copy. Verify it against the toolchain original.
+2. Run `python -I tools/build_strict.py <clone>` on Windows. The driver validates its DLL and compiles one i386 smoke object first. It builds with one compiler at a time. The final profile applies the repack table, retail PE timestamp and debug MISC record.
+3. Run the command in the docstring of tools/level2_exediff.py. The exediff file records absolute-file difference ranges. Intersect each range with the two sorted owner_indices partitions for ownership. A displacement of a whole section can affect many absolute positions. Section percentages instead compare offsets relative to each section. Virtual zero-fill is measured separately.
+4. For text, relocation-aware function verification, COFF public keys, ordered MAP ranges, and the library identification produced by imgcheck support the classifications. For data, the ledger states the available evidence per interval. Unknown owners and ambiguous boundaries remain explicit.
+5. For each layout trial compare the complete imgcheck ledger by retail claim RVA as well as counts by class, and measure every section again. Retain the original build directory for independent replay.
+
+For the final replay apply step4/refined/change.diff to a clean checkout. Each step diff is cumulative against the pin. The 545 identical compiler objects can be reused. Run build_strict.py on the checkout and compare the final SHA-256 in REPORT.md. Private order keys change COFF symbol metadata pre-link. The executable contains LINK output with the authorized metadata and repack operations.

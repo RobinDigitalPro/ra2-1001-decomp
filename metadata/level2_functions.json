@@ -9542,13 +9542,13 @@
  },
  {
   "rva": "0x32130",
-  "tu": "src/ra2/unnamed/BitText.cpp",
-  "symbol": "_$E3",
+  "tu": "src/m85/src/bittext.cpp",
+  "symbol": "_$E19",
   "name": "dynamic initializer of static ZeroRect (.bss 0x836d20)"
  },
  {
   "rva": "0x32150",
-  "tu": "src/ra2/unnamed/BitText.cpp",
+  "tu": "src/m85/src/bittext.cpp",
   "symbol": "??0BitText@@QAE@XZ",
   "name": "BitText::BitText (creates the GAME.FNT BitFont)"
  },
@@ -9560,13 +9560,13 @@
  },
  {
   "rva": "0x321c0",
-  "tu": "src/ra2/unnamed/BitText.cpp",
+  "tu": "src/m85/src/bittext.cpp",
   "symbol": "?Print_Char@BitText@@QAEHPAVBitFont@@PAVSurface@@GHH@Z",
   "name": "BitText::Print_Char"
  },
  {
   "rva": "0x32210",
-  "tu": "src/ra2/unnamed/BitText.cpp",
+  "tu": "src/m85/src/bittext.cpp",
   "symbol": "?Print@BitText@@QAEHPAVBitFont@@PAVSurface@@PBGHHHH@Z",
   "name": "BitText::Print"
  },
@@ -9596,9 +9596,9 @@
  },
  {
   "rva": "0x32b50",
-  "tu": "src/ra2/unnamed/BitText.cpp",
-  "symbol": "?Load_Font@BitText@@QAEXXZ",
-  "name": "BitText::Load_Font"
+  "tu": "src/m85/src/bittext.cpp",
+  "symbol": "?Create_Font@@YIXXZ",
+  "name": "Create_Font"
  },
  {
   "rva": "0x32b80",
@@ -9608,9 +9608,9 @@
  },
  {
   "rva": "0x32bb0",
-  "tu": "src/ra2/unnamed/BitText.cpp",
-  "symbol": "?Delete_Font@BitText@@QAEXPAVBitFont@@@Z",
-  "name": "BitText::Delete_Font"
+  "tu": "src/m85/src/bittext.cpp",
+  "symbol": "?Release_Font@@YGXPAVBitFont@@@Z",
+  "name": "Release_Font"
  },
  {
   "rva": "0x32be0",

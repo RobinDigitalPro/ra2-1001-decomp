@@ -4,14 +4,17 @@
  *
  * Renamed and ordered as in RA2 1.006 by RedAlert2 contributors, 2026.
  ******************************************************************************/
-#define RA2_GEO_DROP (GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+// BitText, retail RVA 0x32130..0x32c8f.
+#define RA2_GEO_DROP (GEO_RECT_NONE)
 #include "always.h"
-
 #include "bittext.h"
-
 #include "bitfont.h"
 #include "dsurface.h"
 #include "rgb.h"
+
+static Rect const ZeroRect(0, 0, 0, 0);
+BitFont * BitFont::Instance;
+BitText * BitText::Instance;
 
 /*
 **	The hicolor pixel of a colour.
@@ -79,26 +82,39 @@ inline bool Draw_Line(BitFont * font, wchar_t const * & start, wchar_t const * e
 	return true;
 }
 
-
+BitText::BitText()
+{
+    BitFont::Instance = new BitFont("GAME.FNT");
+}
 
 BitText::~BitText(void)
 {
 	Destroy_Font();
 }
 
+int BitText::Print_Char(BitFont * font, Surface * surface, unsigned short c, int x, int y)
+{
+    int result = x;
+    if (font) {
+        font->Lock(surface);
+        font->Set_Tab_Origin(x);
+        result = font->Print_Char(c, x, y, -1);
+        font->Unlock(surface);
+    }
+    return result;
+}
 
-
-// level-2 1.001: unclaimed 1.006 twin removed (port2): BitText::Print 0x432210 is the claim in src/ra2/unnamed/BitText.cpp
-
-
-
-
-
-
-
-
-
-
+int BitText::Print(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int maxchars, int fade)
+{
+    int result = x;
+    if (font) {
+        font->Lock(surface);
+        font->Set_Tab_Origin(x);
+        result = font->Print_Typed(text, x, y, maxchars, fade);
+        font->Unlock(surface);
+    }
+    return result;
+}
 
 int BitText::Print_Bold(BitFont * font, Surface * surface, wchar_t const * text, int x, int y, int maxchars)
 {
@@ -301,22 +317,20 @@ bool BitText::Draw_Bold(BitFont * font, Surface * surface, wchar_t const * text,
 	return result;
 }
 
-
-// level-2 1.001: Create_Font has the same body as ?Load_Font@BitText@@QAEXXZ in src/ra2/unnamed/BitText.cpp (claimed 0x32b50); this unreferenced second copy is removed (dedupe twin1)
-
+void Create_Font(void)
+{
+    BitFont::Instance = new BitFont("GAME.FNT");
+}
 
 void Destroy_Font(void)
 {
 	Release_Font(BitFont::Instance);
 }
 
-
-// level-2 1.001: LINK Release_Font is defined out of line once, as ?Delete_Font@BitText@@QAEXPAVBitFont@@@Z in src/ra2/unnamed/BitText.cpp (claimed 0x32bb0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
-inline void __stdcall Release_Font(BitFont * font)
+void __stdcall Release_Font(BitFont * font)
 {
 	delete font;
 	if (font == BitFont::Instance) {
 		BitFont::Instance = 0;
 	}
 }
-BitText * BitText::Instance; // level-2 1.001 (dat1): defined in its module (retail 0x836d18, right below BitFont::Instance 0x836d30 of this split module; was src/ra2/LinkGlobals.cpp)

@@ -362,11 +362,6 @@ int ConnectionClass::Service()
     return 0;
 }
 
-int ConnectionClass::Discard_Undeliverable_Packets()
-{
-    return 0;
-}
-
 int ConnectionClass::Service_Send_Queue()
 {
     SendQueueType * send_entry;
@@ -424,6 +419,11 @@ int ConnectionClass::Service_Send_Queue()
         return 0;
     }
     return 1;
+}
+
+int ConnectionClass::Discard_Undeliverable_Packets()
+{
+    return 0;
 }
 
 int ConnectionClass::Service_Receive_Queue()

@@ -51,7 +51,7 @@ Usage (always `python -I`, one run at a time; every output stays below <final1>/
       GAME.EXE (reserved mode).  Writes build/<tag>/measure.json.
 
 Never run the linked image.  It contains retail bytes in reserved mode and must not leave the final1 folder.
-GPL/MIT credit: gibbo101/ra2-decomp tools/exelink @308c005 (MIT), Codex level2_exelink v2.
+GPL/MIT credit: gibbo101/ra2-decomp tools/exelink @308c005 (MIT), our level2_exelink v2.
 """
 import argparse
 import bisect
@@ -488,7 +488,8 @@ def link(args):
     def first_rva(u):
         rows = by_tu.get(u['tu'], [])
         return min((int(r['rva'], 16) for r in rows), default=1 << 40)
-    units.sort(key=lambda u: (first_rva(u), u['tu']))
+    rank = rj(Path(__file__).with_name('module_ranks.json'))
+    units.sort(key=lambda u: (rank.get(u['tu'], first_rva(u)), u['tu']))
     claimed_intervals = []
     prepared = {}
     objects = []
@@ -646,10 +647,15 @@ def link(args):
         (build / 'objects' / 'folds.obj').write_bytes(fw.build())
         inputs.append('objects/folds.obj')
     options = ['/NOLOGO', '/MACHINE:IX86', '/SUBSYSTEM:WINDOWS,4.0', '/NODEFAULTLIB', '/INCREMENTAL:NO',
-               '/BASE:0x400000', '/FIXED', '/OPT:REF' if getattr(args, 'optref', False) else '/OPT:NOREF', '/OPT:NOICF', '/ORDER:@order.txt', '/MAP:game.map',
+               '/BASE:0x400000', '/FIXED', '/OPT:REF' if getattr(args, 'optref', False) else '/OPT:NOREF', '/OPT:NOICF', '/MAP:game.map',
                '/OUT:game.exe']
     if getattr(args, 'force', False):    # link6: /FORCE:UNRESOLVED only to get a map; the image is deleted below, never run
         options.insert(1, '/FORCE')   # unresolved AND multiply defined (the claimless twins)
+    for entry in (Path(__file__).resolve().parents[4] / 'metadata/link/layout_guid_members.rsp').read_text(encoding='ascii').splitlines():
+        if entry.startswith('/INCLUDE:'):
+            options.append(entry)
+        elif entry.upper().endswith('.LIB') and entry not in libs:
+            libs.append(entry)
     (build / 'link.rsp').write_text('\n'.join(options + inputs + libs) + '\n', encoding='latin1')
     env = vc_env(build)
     with (build / 'link.log').open('wb') as stream:

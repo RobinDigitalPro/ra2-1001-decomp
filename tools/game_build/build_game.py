@@ -8,9 +8,9 @@ Usage (from the clone root, Python 3.9+, standard library only; always `python -
   python -I tools/game_build/build_game.py build  [--config FILE] [--out DIR] [--jobs N] [--clean]
                                                   [--repack apply|omit] [--res auto|own|original|none]
                                                   [--dbg-misc table|synth|omit]
-                                                  [--timestamp retail|link|0xHEX] [--checksum compute|retail|zero]
+                                                  [--timestamp retail|link|0xHEX] [--checksum link|compute|retail|zero]
                                                   [--no-fold] [--file-paths relative|absolute] [--verify] [--game-exe PATH]
-                                                  [--no-toolchain-check]
+                                                  [--no-toolchain-check] [--station-smoke]
   python -I tools/game_build/build_game.py verify [--config FILE] [--out DIR] [--game-exe PATH]   (verify an earlier build)
   python -I tools/game_build/build_game.py tables --game-exe PATH --out DIR     (re-derive the committed fact tables)
   python -I tools/game_build/build_game.py toolchain [--config FILE]            (check the toolchain against toolchain.json)
@@ -30,11 +30,12 @@ Steps of `build` (output below --out, default <clone>/out; never commit it):
      per PROC, as the level-2 checker splits them).  TUs listed in metadata/link/link_exclude.json are left out (each with its
      reason); src/m85/src/asm/repack_nocd.asm is the repack link-step input (step 4).  Objects are cached per TU under a key of
      the flags, the toolchain and the sha256 of every project file in the TU's include closure.
-     --file-paths relative (default) compiles from the clone root with relative source and include paths; absolute passes
-     the full paths (as the private checker does).  __FILE__ never shows either: the sources set #line "C:\\RA2\\<file>".
-     Not bit-reproducible across folders: VC6 orders some RTTI COMDAT sections (.rdata$r) differently when the working
-     directory path changes, and objects carry their compile time.  The claim results are the same; compare builds by
-     imgcheck counts, not by sha256.
+     --file-paths relative (default) compiles from the staged repository root using relative source and include paths; absolute passes
+     the full paths within the compiler view.  __FILE__ never shows either: the sources set #line "C:\\RA2\\<file>".
+     VC6 compiles an LF snapshot with fixed paths under a temporary R: drive and a clean environment. R: must be free.
+     Compilation in simultaneous builds is serialized while the drive is in use. Object timestamps are still real.
+     --station-smoke checks the adjacent MSPDB60.DLL and compiles a fresh i386 object before starting the compiler pool.
+     Normal builds can load MSPDB60.DLL from COMMON/MSDEV98/BIN.
   3. resources (--res, or `resources` in the config): the mode is decided before compiling and printed.
        own      our resource script src/res/ra2_1001.rc: the text header is generated from src/res/ra2_1001_text.json
                 (res_text.py: our own playful texts, each fitted to its slot length), the icons and the cursor are drawn by
@@ -45,15 +46,14 @@ Steps of `build` (output below --out, default <clone>/out; never commit it):
        auto     original when a GAME.EXE is configured and its sha256 is the 1.001 repack baseline, else own.
        none     no .rsrc section (diagnostic).
      Nothing derived from GAME.EXE is written outside --out.
-  4. strict link with VC6 LINK through the vendored finallink.py (vendor/): CRT and import libraries, generated binkw32.lib
-     (hints from metadata/link/binkw32_import_hints.json), /ORDER from the claims, CELL_NONE / COORD_NONE owner fix, pick-any
-     COMDAT fix (+ dead copies dropped), link label table, alias table, twin-fold table (re-proved at every link; --no-fold
-     leaves it out), RTTI ??_R3 attribute dwords from metadata/link/rtti_chd_retail.json.
-  5. link steps (labelled, never game code except the repack table): Westwood build stamp check (metadata/level2_link_stamp.json),
-     repack patch table (metadata/level2_repack_patches.json; --repack omit gives the clean 1.001), split-symbols debug record
-     (--dbg-misc table, the default: the 272-byte IMAGE_DEBUG_MISC record rebuilt from metadata/link/pe_facts.json, which
-     holds file-name facts only: data type 1, the name tsun.dbg and the 7-byte remnant SUN.exe the original linker left at
-     offset 21; synth = the name only; omit = no record), header TimeDateStamp, CheckSum.
+  4. Strict VC6 LINK uses module_ranks.json and each module's first claimed RVA to order objects on the command line.
+     The response file uses /OPT:NOREF and /OPT:NOICF and omits /ORDER. Inputs include the CRT, import libraries,
+     generated binkw32.lib, CELL_NONE / COORD_NONE owner fix, pick-any COMDAT fix, link labels, aliases and twin folds.
+     --no-fold disables the folds and the removal of dead pick-any copies. The RTTI R3 patch is disabled.
+  5. The final image starts from the actual LINK output. Source build stamps must already match their declarations.
+     The default post-link writes cover the repack table, PE TimeDateStamp and 272-byte IMAGE_DEBUG_MISC record.
+     The debug record uses the file-name facts in metadata/link/pe_facts.json, including the SUN.exe remnant at offset 21.
+     --checksum link (default) retains LINK's CheckSum field. The other checksum modes are explicit diagnostic overrides.
   6. out/GAME.EXE, out/game.map, out/receipt.json (every input hash, step, timing and link-step row).
 `--verify` (or `verify` later): GAME.EXE identity, the committed fact tables re-derived from it and compared, PE structural
 comparison (out/pe_compare.json), the resources (original: every leaf and the rebased .rsrc section identical; own: every
@@ -71,6 +71,7 @@ res_make_art.py (icons, cursor), res_verify.py (manual check of a .res).
 import argparse
 import collections
 import concurrent.futures
+import ctypes
 import datetime
 import hashlib
 import json
@@ -83,6 +84,7 @@ import struct
 import subprocess
 import sys
 import time
+import threading
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -105,6 +107,7 @@ INCLUDE_RE = re.compile(r'^\s*#\s*include\s*[<"]([^">]+)[">]', re.M)
 sys.path.insert(0, str(VENDOR / 'finallink'))
 sys.path.insert(0, str(VENDOR))
 sys.path.insert(0, str(HERE))
+import compiler_view as CV
 import res_lib as RL             # noqa: E402  (our resource tools, next to this script)
 import res_make_art              # noqa: E402
 import res_text                  # noqa: E402
@@ -282,18 +285,20 @@ def obj_name(tu):
     return F.obj_name(tu)
 
 
-def compile_one(tu, objdir, vc6, uasm, env, file_paths):
+def compile_one(tu, objdir, vc6, uasm, env, file_paths, source_root=REPO, stop=None):
     """(object path, returncode, output tail).  C++/C with CL; asm with UASM + the checker's PROC split."""
+    if stop is not None and stop.is_set():
+        raise SystemExit('compile cancelled after Windows loader error')
     obj = objdir / obj_name(tu)
-    src = tu.replace('/', '\\') if file_paths == 'relative' else str(REPO / tu)
-    incs = [(d.replace('/', '\\') if file_paths == 'relative' else str(REPO / d)) for d in inc_dirs(tu)]
+    src = tu.replace('/', '\\') if file_paths == 'relative' else str(source_root / tu)
+    incs = [(d.replace('/', '\\') if file_paths == 'relative' else str(source_root / d)) for d in inc_dirs(tu)]
     for x in (obj, obj.with_suffix('.uasm.obj')):
         if x.exists():
             x.unlink()
     if tu.endswith('.asm'):
         raw = obj.with_suffix('.uasm.obj')
         cmd = [str(uasm)] + UASM_FLAGS + ['-I' + incs[0], '-Fo' + str(raw), src]
-        r = subprocess.run(cmd, cwd=str(REPO), env=env, capture_output=True, text=True, timeout=600)
+        r = subprocess.run(cmd, cwd=str(source_root), env=env, capture_output=True, text=True, timeout=600)
         if r.returncode or not raw.is_file():
             return obj, r.returncode or 1, (r.stdout + r.stderr)[-1500:]
         data = raw.read_bytes()
@@ -304,7 +309,19 @@ def compile_one(tu, objdir, vc6, uasm, env, file_paths):
     else:
         opts = ['-I' + d for d in incs]
     cmd = [str(vc6 / 'VC98' / 'BIN' / 'CL.EXE')] + FLAGS + opts + ['-Fo' + str(obj), src]
-    r = subprocess.run(cmd, cwd=str(REPO), env=env, capture_output=True, text=True, timeout=900)
+    try:
+        r = subprocess.run(cmd, cwd=str(source_root), env=env, capture_output=True, text=True, timeout=900)
+    except OSError as exc:
+        if stop is not None:
+            stop.set()
+        log('Could not start %s: %s' % (cmd[0], exc))
+        raise SystemExit(str(exc)) from exc
+    if r.returncode & 0xffffffff in (0xc0000135, 0xc0000139, 0xc000007b, 0xc0000142):
+        if stop is not None:
+            stop.set()
+        message = 'Windows loader error for %s: %#x' % (cmd[0], r.returncode & 0xffffffff)
+        log(message)
+        raise SystemExit(message)
     return obj, r.returncode, (r.stdout + r.stderr)[-1500:]
 
 
@@ -319,12 +336,11 @@ def compile_all(a, cfg, tc_rows, build, receipt):
     cpath = objdir / 'cache.json'
     cache = {} if a.clean or not cpath.is_file() else rj(cpath)
     tool_key = sha(json.dumps([r['sha256'] for r in tc_rows['required']] + [tc_rows['uasm'].get('ok')]).encode())
-    env = vc_env(vc6, build / 'temp')
     units, jobs, keys = [], [], {}
     for tu in todo:
         files = clo.files(tu)
         k = hashlib.sha256()
-        k.update(json.dumps([FLAGS, UASM_FLAGS, inc_dirs(tu), a.file_paths, tool_key, tu]).encode())
+        k.update(json.dumps([CV.PROFILE, FLAGS, UASM_FLAGS, inc_dirs(tu), a.file_paths, tool_key, tu]).encode())
         for f in files:
             k.update(('%s %s\n' % (f, clo.sha(f))).encode())
         key = k.hexdigest()
@@ -337,22 +353,34 @@ def compile_all(a, cfg, tc_rows, build, receipt):
     t0 = time.time()
     failed = []
     log('compile: %d TUs, %d cached, %d to build, jobs %d' % (len(todo), len(todo) - len(jobs), len(jobs), a.jobs))
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
-        futs = {ex.submit(compile_one, tu, objdir, vc6, uasm, env, a.file_paths): tu for tu in jobs}
-        done = 0
-        for fu in concurrent.futures.as_completed(futs):
-            tu = futs[fu]
-            obj, rc, out = fu.result()
-            done += 1
-            if rc:
-                failed.append(dict(tu=tu, returncode=rc, output=out))
-                cache.pop(tu, None)
-                log('  FAILED %s' % tu)
-            else:
-                cache[tu] = dict(key=keys[tu][0], object=obj.name, object_sha256=sha(obj.read_bytes()))
-            if done % 50 == 0:
-                log('  %d / %d  %.0fs' % (done, len(jobs), time.time() - t0))
-                wj(cpath, cache)
+    if jobs or a.station_smoke:
+        with CV.compiler_view(REPO, build, vc6, uasm) as (root, stage):
+            env = CV.compiler_environment(root / 'vc6', root / 'temp')
+            if a.station_smoke:
+                station_smoke(root / 'vc6', root / 'temp', env, vc6)
+            stop = threading.Event()
+            with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
+                futs = {ex.submit(compile_one, tu, root / 'obj', root / 'vc6', root / 'uasm.exe', env,
+                                      a.file_paths, root / 'repo', stop): tu for tu in jobs}
+                done = 0
+                for fu in concurrent.futures.as_completed(futs):
+                    tu = futs[fu]
+                    obj, rc, out = fu.result()
+                    done += 1
+                    if rc:
+                        failed.append(dict(tu=tu, returncode=rc, output=out))
+                        cache.pop(tu, None)
+                        log('  FAILED %s' % tu)
+                    else:
+                        # Publish only completed outputs from this private compile, byte-for-byte.
+                        obj = (stage / 'obj' / obj.name).replace(objdir / obj.name)
+                        raw = stage / 'obj' / obj.with_suffix('.uasm.obj').name
+                        if raw.is_file():
+                            raw.replace(objdir / raw.name)
+                        cache[tu] = dict(key=keys[tu][0], object=obj.name, object_sha256=sha(obj.read_bytes()))
+                    if done % 50 == 0:
+                        log('  %d / %d  %.0fs' % (done, len(jobs), time.time() - t0))
+                        wj(cpath, cache)
     wj(cpath, cache)
     for tu in todo:
         if tu in cache:
@@ -360,13 +388,14 @@ def compile_all(a, cfg, tc_rows, build, receipt):
                               object_sha256=cache[tu]['object_sha256'], closure_files=keys[tu][1]))
     receipt['compile'] = dict(tus_in_tree=len(tus), excluded=sorted(exclude), link_step=LINK_STEP_TU, units=len(units),
                               compiled=len(jobs), cached=len(todo) - len(jobs), failed=failed, seconds=round(time.time() - t0, 1),
-                              jobs=a.jobs, file_paths=a.file_paths, flags=FLAGS, uasm_flags=UASM_FLAGS)
+                              jobs=a.jobs, file_paths=a.file_paths, flags=FLAGS, uasm_flags=UASM_FLAGS,
+                              compiler_view=CV.PROFILE, compiler_root=str(CV.ROOT), environment='allowlist')
     if failed:
         raise SystemExit('compile: %d TU(s) failed, first %s' % (len(failed), failed[0]['tu']))
     wj(build / 'objects_game.json', dict(schema='level2_compile_v1', report='none (clone build)', convention='clone build: every tree TU',
                                          units=units, problems=[]))
     receipt['objects_manifest_sha256'] = sha((build / 'objects_game.json').read_bytes())
-    return env
+    return vc_env(vc6, build / 'temp')
 
 
 # ------------------------------------------------------------------------------------------------------------- tables
@@ -675,12 +704,30 @@ class TableRecord:
 
 
 # ------------------------------------------------------------------------------------------------------------- build
+def station_smoke(vc6, tmp, env, original_vc6):
+    cl = vc6 / 'VC98/BIN/CL.EXE'
+    dll = original_vc6 / 'COMMON/MSDEV98/BIN/MSPDB60.DLL'
+    adjacent = cl.with_name('MSPDB60.DLL')
+    if not adjacent.is_file() or sha(adjacent.read_bytes()) != sha(dll.read_bytes()):
+        raise SystemExit('station smoke requires the matching MSPDB60.DLL next to ' + str(cl))
+    src = tmp / 'smoke.cpp'
+    obj = tmp / 'smoke.obj'
+    src.write_bytes(b'int smoke(int x) { return x + 1; }\n')
+    r = subprocess.run([str(cl), '/nologo', '/c', '/Fo' + str(obj), str(src)], cwd=tmp, env=env)
+    if r.returncode:
+        raise SystemExit('VC6 smoke failed for %s: %#x' % (cl, r.returncode & 0xffffffff))
+    if not obj.is_file() or obj.read_bytes()[:2] != b'\x4c\x01':
+        raise SystemExit('VC6 smoke did not produce a fresh i386 object')
+
+
 def build(a):
     t_all = time.time()
     cfg = load_config(a)
     out = Path(a.out).resolve() if a.out else REPO / 'out'
     bdir = out / 'build'
     vc6 = need(cfg, 'vc6')
+    if os.name == 'nt':
+        ctypes.windll.kernel32.SetErrorMode(0x8003)
     tc = toolchain_check(cfg, strict=not a.no_toolchain_check)
     tables = fact_tables()
     plan = resolve_resources(a, cfg)            # configuration problems stop here, before an earlier output is touched
@@ -742,7 +789,7 @@ def link(a, bdir, extra, receipt):
     folds = LINKMETA / 'link_folds.json'
     ns = SimpleNamespace(mode='strict', tag='game', cellfix=True, pickfix=True, optref=False, objects='objects_game.json',
                          lib=['UUID.LIB', 'DXGUID.LIB'] + extra, force=False, aliases=str(LINKMETA / 'link_aliases.json'),
-                         keep=True, labels=str(LINKMETA / 'link_labels.json'), pickfix_size_only=False, r3fix=True,
+                         keep=True, labels=str(LINKMETA / 'link_labels.json'), pickfix_size_only=False, r3fix=False,
                          fold=None if a.no_fold else str(folds), pickfix_drop=not a.no_fold)
     F.link(ns)
     lb = bdir / 'game'
@@ -768,6 +815,8 @@ def link_steps(a, lb, tables, receipt):
     pubs, _ = B.map_publics(lb / 'game.map')
     ls = receipt['link_steps'] = {}
     ls['stamp'] = B.apply_stamps(pe, pubs)
+    if bytes(pe.d) != linked:
+        raise SystemExit("Source timestamp constants differ from the expected declarations")
     ls['repack'] = dict(mode=a.repack, entries=B.apply_repack(pe, pubs, a.repack))
     ts = {'retail': int(tables['pe']['timedatestamp'], 16), 'link': pe.get('timedatestamp')}.get(a.timestamp)
     ts = int(a.timestamp, 16) if ts is None else ts
@@ -784,6 +833,9 @@ def link_steps(a, lb, tables, receipt):
         ls['dbg_misc'].pop('equals_retail_record', None)
     ls['timestamp'] = dict(linked=hex(pe.get('timedatestamp')), final=hex(ts))
     pe.put('timedatestamp', ts)
+    if a.checksum == 'link':
+        ls['checksum'] = dict(mode='link', value=hex(pe.get('checksum')))
+        return bytes(pe.d)
     cs = {'compute': None, 'retail': int(tables['pe']['checksum_retail'], 16), 'zero': 0}[a.checksum]
     if cs is None:
         pe.put('checksum', 0)
@@ -994,13 +1046,14 @@ def main():
     b.add_argument('--config')
     b.add_argument('--out')
     b.add_argument('--jobs', type=int, default=max(1, min(4, (os.cpu_count() or 2) // 2)))
+    b.add_argument('--station-smoke', action='store_true', help='verify the adjacent compiler DLL and compile a fresh i386 test object')
     b.add_argument('--clean', action='store_true', help='ignore the object cache')
     b.add_argument('--repack', choices=('apply', 'omit'), default='apply')
     b.add_argument('--res', choices=RES_MODES, default=None,
                    help='resources: auto (default; original when a 1.001 GAME.EXE is configured, else own) | own | original | none')
     b.add_argument('--dbg-misc', choices=('table', 'synth', 'omit'), default='table')
     b.add_argument('--timestamp', default='retail')
-    b.add_argument('--checksum', choices=('compute', 'retail', 'zero'), default='compute')
+    b.add_argument('--checksum', choices=('link', 'compute', 'retail', 'zero'), default='link')
     b.add_argument('--no-fold', action='store_true', help='leave out the twin-fold table (and the dead pick-any drop)')
     b.add_argument('--file-paths', choices=('relative', 'absolute'), default='relative')
     b.add_argument('--verify', action='store_true')

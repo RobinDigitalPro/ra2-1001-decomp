@@ -12,21 +12,6 @@ static RectangleStruct const RECT_NONE(0, 0, 0, 0);
 #include "SCENARIO.H"
 #include "SWIZZLE.H"
 
-int __stdcall AbstractClass::What_Am_I() const
-{
-    return Fetch_RTTI();
-}
-
-int __stdcall AbstractClass::Fetch_ID() const
-{
-    return UniqueID;
-}
-
-void __stdcall AbstractClass::Create_ID()
-{
-    UniqueID = (Scen == NULL) ? 0 : Scen->Get_Unique_ID();
-}
-
 AbstractClass::AbstractClass() :
     UniqueID(-1),
     Unknown18(0),
@@ -44,6 +29,21 @@ AbstractClass::AbstractClass(NoInitClass const &)
 
 AbstractClass::~AbstractClass()
 {
+}
+
+int __stdcall AbstractClass::What_Am_I() const
+{
+    return Fetch_RTTI();
+}
+
+int __stdcall AbstractClass::Fetch_ID() const
+{
+    return UniqueID;
+}
+
+void __stdcall AbstractClass::Create_ID()
+{
+    UniqueID = (Scen == NULL) ? 0 : Scen->Get_Unique_ID();
 }
 
 extern "C" const IID IID_IRTTITypeInfo; // level-2 1.001: the irtti_i.c interface identifier (as houstype.cpp QueryInterface reads it); __uuidof made a second linked copy (datatwin CONST_COPY, endF)
@@ -82,12 +82,6 @@ ULONG __stdcall AbstractClass::Release()
     return 1;
 }
 
-void AbstractClass::Compute_CRC(CRCEngine & crc) const
-{
-    crc(UniqueID);
-    crc((bool)Dirty);
-}
-
 HRESULT __stdcall AbstractClass::Save(IStream * pStm, BOOL fClearDirty)
 {
     if (!pStm) return E_POINTER;
@@ -122,6 +116,12 @@ HRESULT __stdcall AbstractClass::GetSizeMax(ULARGE_INTEGER * pcbSize)
     }
     pcbSize->QuadPart = (DWORD)(Fetch_Object_Size() + 4);
     return S_OK;
+}
+
+void AbstractClass::Compute_CRC(CRCEngine & crc) const
+{
+    crc(UniqueID);
+    crc((bool)Dirty);
 }
 
 bool AbstractClass::Is_Inactive() const // level-2 1.001: virt1 m85 Is_Inactive (was Is_Dead)

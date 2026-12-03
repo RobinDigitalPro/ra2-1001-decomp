@@ -1,0 +1,7 @@
+# Build and acceptance procedure
+
+Start at 8ffc16d2, apply the cumulative diff once and use a licensed 8168 toolchain. Build each fresh checkout with `python -I tools/game_build/build_game.py build --station-smoke --res original --verify`. For station builds, copy COMMON/MSDEV98/BIN/MSPDB60.DLL beside the actual CL.EXE and compare SHA-256 first. Each smoke compiles an i386 object before the parallel batch. Supply the original via private configuration. The image is never executed.
+
+The object gate resolves each TU to the object in the build receipt, rechecks its SHA-256, then calls the pinned matcher using the canonical W tree. All 17,891 rows must match with zero symbol conflicts. Compare linked statuses by retail RVA so an honest symbol rename cannot hide a missing claim. Measure equal absolute file bytes and record the full image hash. Use two differently named clones with empty compiler caches to check reproducibility. A cached diagnostic build does not qualify a state.
+
+For portability, compare source and toolchain hashes, response files, resource inputs, linker maps, and compiler-produced objects in that order. Ignore the four COFF timestamp bytes only when classifying object differences. Retain the actual final PE checksum from LINK. For module placement, use retail addresses, named source definitions and raw emitted symbols together. Change one owner or link input at a time and keep the whole-image gates.
