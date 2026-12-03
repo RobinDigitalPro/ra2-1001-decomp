@@ -1,3 +1,4 @@
+// STEERING: VC6 declaration-count adjustment for the restored Logic initializer order (14 relative to state 5).
 /*******************************************************************************
  *                                O P E N  T S
  *******************************************************************************
@@ -685,6 +686,7 @@ static void Read_Setup_Options(RawFileClass * config_file);
  * HISTORY:                                                                                    *
  *   03/20/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
+enum CountAnchorLogicHeader { CountAnchorLogicHeader_1, CountAnchorLogicHeader_2, CountAnchorLogicHeader_3, CountAnchorLogicHeader_4, CountAnchorLogicHeader_5, CountAnchorLogicHeader_6, CountAnchorLogicHeader_7, CountAnchorLogicHeader_8, CountAnchorLogicHeader_9, CountAnchorLogicHeader_10, CountAnchorLogicHeader_11, CountAnchorLogicHeader_12, CountAnchorLogicHeader_13 }; // COUNT ANCHOR for VC6 declaration numbering.
 int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , int command_show )
 {
 	int		argc;       //Command line argument count

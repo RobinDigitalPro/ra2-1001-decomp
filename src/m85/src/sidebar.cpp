@@ -1,3 +1,4 @@
+// STEERING: VC6 declaration-count adjustment for the restored Logic initializer order (-4 relative to state 5).
 /*******************************************************************************
  *                                O P E N  T S
  *******************************************************************************
@@ -78,7 +79,7 @@
 #include "always.h"
 #include "rect.h" // level-2 1.001: endC: RECT_NONE (rect.h) is the module's first initialiser in 1.001 (0x270c40), before the geometry constants
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants (sidebar's own CELL_NONE copy at 0xaa1198)
-enum CountAnchorGeoZero { CountAnchorGeoZero_1, CountAnchorGeoZero_2, CountAnchorGeoZero_3 }; // level-2 1.001: COUNT ANCHOR (end phase, endC) 6 C1 symbol numbers: the count of the GeoZero static that RA2_GEO_DROP removes in geozero.h (trace endC fe S_drop: -6 for every global from geoconst1.h on); without it SelectClass::Action 0x2761a0 and Reposition_Sidebar 0x2770d0 move (W54). cnt1 2026-12-02: 4 since _house.h declares 1.001's member-wise ScoutStruct copy constructor (+2 numbers in every house.h includer, GetItem fold 0x4f6220); the anchor stands before house.h, so every symbol from _house.h on keeps its number (trace cnt1 fe).
+
 
 #include "sidebar.h"
 #include "bitfont.h" // RA2: the includes this file needs

@@ -1,0 +1,11 @@
+# Trials
+
+The first displaced .text contribution was traced to _logic.obj. Its two 16-byte slots for LayerClass::Init and One_Time precede the Logic termination wrapper in the baseline. All six procedures from the initializer through DynamicVectorClass::Clear are supplied by the same object.
+
+32 one-TU builds crossed definition timing for the LayerClass methods with four constructor and four destructor forms. Two produced the six target contributions in the right order. The simpler form keeps the implicit destructor and defines the empty inline constructor after the LayerClass method bodies and after the global object. Every procedure in its object retained both its bytes and named relocations against the baseline. An independent clean compile tests the effect of the shared headers.
+
+The MegaMissionQueue move with the documented declaration-count anchor adjusted from 45 to 50 enumerators restores both stack load pairs in Print_CRCs without changing its 814 relocation records. Full link screen: 628,721 equal bytes, 17,743 exact linked, no per-RVA status changes. Section deltas: .text -126, .data +961, other sections 0. Rejected standalone.
+
+The unchanged caller screen for the initial Logic candidate found five changed bodies across queue, sidebar, startup and wonline. Four isolated translation-unit experiments compared every claimed raw function against state5. The successful compiler declaration-count adjustments were +18 in queue, -4 in sidebar, a new 14-number anchor before WinMain, and +35 at the early pre-include anchor in wonline. Sweeping the later E3b anchor in wonline failed across the full positive range through +64. Together these experiments establish that anchor position matters. The adjustments are implementation steering. The linked gates and the independent clean build pair decide acceptance.
+
+Four follow-up _map.cpp object builds tested the control and a deferred MouseClass destructor defined before the Map global, after the second global, and after the second global with an earlier ATL include. All preserved the unwanted order of AddRef through the scalar destructor ahead of the CComPtr initializer. Moving ATL earlier changed initializer label numbers. This rules out simply transferring the Logic fix to MouseClass.

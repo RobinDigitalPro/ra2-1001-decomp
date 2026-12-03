@@ -1,0 +1,3 @@
+# Resource placement
+
+109 of 109 leaf records agree, including payload hashes and section-relative addresses. After normalizing the 109 address fields, all 90,112 bytes of the raw resource section agree, including padding. Retail .rsrc starts at RVA 0x712000 and our baseline at 0x710000. The preceding .data section starts at the same RVA, but its virtual extent is 8,928 bytes shorter. File alignment rounds its disk size down one additional 4 KiB page relative to retail. The resource file offset is therefore 4,096 bytes earlier and the virtual address 8,192 bytes earlier. Recovery belongs in earlier section contributions.

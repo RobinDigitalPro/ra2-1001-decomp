@@ -51,6 +51,10 @@ class LayerClass : public DynamicVectorClass<ObjectClass *>
 		int Sorted_Add(ObjectClass const * const object);
 
 
-		virtual void Init(void) {Clear();};
-		virtual void One_Time(void) {};
+		virtual void Init(void);
+		virtual void One_Time(void);
 };
+
+#ifndef RA2_DEFER_LAYER_DEFINITIONS
+#include "layer_inline.h"
+#endif

@@ -47,6 +47,7 @@ class LogicClass : public LayerClass
 		typedef LayerClass BASECLASS;
 
 	public:
+		LogicClass();
 		void AI(void);
 		virtual bool Submit(ObjectClass const * object, bool sort=false) override;
 		void Remove(ObjectClass * object);
