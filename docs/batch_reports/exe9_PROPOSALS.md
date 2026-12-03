@@ -1,0 +1,7 @@
+# Next experiments and evaluation points
+
+1. Trace the first reference on each side of the unknown 2,060-byte prefix and 2,048-byte suffix into the original callers. Search for constituent objects using relocation targets or stable interior nonzero values. The linked libraries and complete-contribution scan are already exhausted. Require independent evidence for each declaration.
+2. Bisect the .data placement deficit between detproc, olsosdec, the physical BSS front and the last eight common symbols. Locate the first transition in each interval and document the contributing object before proposing source or link-order changes.
+3. For the House destructor, isolate the vtable-emission site with the constructors kept in their original object. Screen both constructor RVAs and the two neighbors of the helper before a full link. The four-definition split is a negative control.
+4. For the Map pointer pair, retain Map-first CRT order and both screen method positions. Test moving just one remaining owner at a time; measure all seven interposed COMDATs, both initializer pairs and all dependent function claims. Reject another source variant immediately if it merely trades a known regression for the same displacement.
+5. For queue ownership, identify independent retail address evidence for the MegaMissionQueue binding shared by the three rejected claims before another image search. Promote only after the complete gate and two independent identical clean images.

@@ -74,8 +74,8 @@ class GScreenClass : public IGameMap
 		virtual ~GScreenClass(void) {}
 
 		virtual LONG STDMETHODCALLTYPE QueryInterface(REFIID riid, LPVOID * ppvObject) override;
-		virtual ULONG STDMETHODCALLTYPE AddRef(void) override { return(1); }
-		virtual ULONG STDMETHODCALLTYPE Release(void) override { return(1); }
+		virtual ULONG STDMETHODCALLTYPE AddRef(void) override;
+		virtual ULONG STDMETHODCALLTYPE Release(void) override;
 
 		/*
 		**	Initialization
@@ -147,5 +147,9 @@ class GScreenClass : public IGameMap
 		 */
 		GScreenRedrawFlags DrawFlags;
 };
+
+#ifndef RA2_MAP_DEFER_SCREEN_REFS
+#include "gscreen_refs.inl"
+#endif
 
 void Update_Visible_Surface(bool flip_mouse = true, Surface *surface = HiddenSurface, Rect *rect = NULL);
