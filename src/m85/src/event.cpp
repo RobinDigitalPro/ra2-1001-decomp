@@ -199,122 +199,102 @@ char const * EventClass::EventNames[EventClass::LAST_EVENT] = {
 };
 
 
-/***********************************************************************************************
- * EventClass::EventClass -- Constructs event to transfer special flags.                       *
- *                                                                                             *
- *    This constructs an event that will transfer the special flags.                           *
- *                                                                                             *
- * INPUT:   data  -- The special flags to be transported to all linked computers.              *
- *                                                                                             *
- * OUTPUT:  none                                                                               *
- *                                                                                             *
- * WARNINGS:   none                                                                            *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   06/25/1995 JLB : Created.                                                                 *
- *=============================================================================================*/
-// level-2 1.001: EventClass::EventClass has the same body as ??0EventClass@@QAE@HUSpecialClass@@@Z in src/ra2/Event.CPP (claimed 0xb5bc0); this unreferenced second copy is removed (dedupe twin1)
+// 0x7c17b4: frame of the last numbered event; never written in GAME.EXE.
+int EventNumberFrame = -1;
+static unsigned char EventNumber;                // 0x83decc
 
-
-/***********************************************************************************************
- * EventClass::EventClass -- Construct simple target type event.                               *
- *                                                                                             *
- *    This will construct a generic event that needs only a target parameter. The actual       *
- *    event and target values are specified as parameters.                                     *
- *                                                                                             *
- * INPUT:   type  -- The event type to construct.                                              *
- *                                                                                             *
- *          target-- The target value that this event is to apply to.                          *
- *                                                                                             *
- * OUTPUT:  none                                                                               *
- *                                                                                             *
- * WARNINGS:   none                                                                            *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   06/25/1995 JLB : Created.                                                                 *
- *=============================================================================================*/
-
-
-
-/// <summary>
-/// Constructs a simple cell type event.
-/// This will construct a generic event that needs only a cell parameter. The actual
-/// event and cell values are specified as parameters.
-/// </summary>
-/// <param name="index">The house index of the player originating this event.</param>
-/// <param name="type">The event type to construct.</param>
-/// <param name="cell">The cell that this event is to apply to.</param>
-// level-2 1.001: EventClass::EventClass has the same 1.001 decoration as ??0EventClass@@QAE@HEABVCell@@@Z in src/ra2/Event.CPP (claimed 0xb5c70); this unclaimed second copy is removed (dedupe link5)
-
-
-/***********************************************************************************************
- * EventClass::EventClass -- Default constructor for event objects.                            *
- *                                                                                             *
- *    This constructs a simple event object that requires no parameters other than the         *
- *    type of event it is.                                                                     *
- *                                                                                             *
- * INPUT:   type  -- The type of event to construct.                                           *
- *                                                                                             *
- * OUTPUT:  none                                                                               *
- *                                                                                             *
- * WARNINGS:   none                                                                            *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   12/27/1994 JLB : Created.                                                                 *
- *=============================================================================================*/
-// level-2 1.001: LINK ??0EventClass@@QAE@HE@Z is defined out of line once, in src/ra2/Event.CPP (claimed 0xb5ce0); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
-inline EventClass::EventClass(int index, unsigned char type)
+// 0x4b5b90: running event number within the current frame (no caller in GAME.EXE).
+unsigned char Next_Event_Number()
 {
-	DebugString("Adding event %s\n", EventNames[type]);
-
-	if (index >= 0) {
-		ID = index;
-		Type = type;
-	} else {
-		ID = -1;
-		Type = EMPTY;
-	}
-	Frame = ::Frame; // RA2: one store after the branches (expanded in Execute, the stores are not merged otherwise)
+    if (Frame != EventNumberFrame) {
+        EventNumber = 0;
+    }
+    return EventNumber++;
 }
 
+EventClass::EventClass(int house, SpecialClass data)
+{
+    if (house >= 0) {
+        ID = house;
+        Type = SPECIAL;
+        Data.Options.Data = data;
+    } else {
+        ID = -1;
+        Type = EMPTY;
+    }
+    Frame = ::Frame;
+}
 
-/***********************************************************************************************
- * EventClass::EventClass -- Constructor for general-purpose-data events.                      *
- *                                                                                             *
- * INPUT:   type  -- The type of event to construct.                                           *
- *            val   -- data value                                                              *
- *                                                                                             *
- * OUTPUT:  none                                                                               *
- *                                                                                             *
- * WARNINGS:   none                                                                            *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   12/27/1994 JLB : Created.                                                                 *
- *=============================================================================================*/
+EventClass::EventClass(int house, unsigned char type, TargetClass whom)
+{
+    DebugString("Adding event %s\n", EventNames[type]);
+    if (house >= 0) {
+        ID = house;
+        Type = type;
+        Data.Target.Whom = whom;
+    } else {
+        ID = -1;
+        Type = EMPTY;
+    }
+    Frame = ::Frame;
+}
 
+EventClass::EventClass(int house, unsigned char type, Cell const & cell)
+{
+    DebugString("Adding event %s\n", EventNames[type]);
+    if (house >= 0) {
+        ID = house;
+        Type = type;
+        Data.SellCell.Where.X = cell.X;
+        Data.SellCell.Where.Y = cell.Y;
+    } else {
+        ID = -1;
+        Type = EMPTY;
+    }
+    Frame = ::Frame;
+}
 
+EventClass::EventClass(int house, unsigned char type)
+{
+    DebugString("Adding event %s\n", EventNames[type]);
+    if (house >= 0) {
+        ID = house;
+        Type = type;
+    } else {
+        ID = -1;
+        Type = EMPTY;
+    }
+    Frame = ::Frame;
+}
 
-/***********************************************************************************************
- * EventClass::EventClass -- Constructor for navigation computer events.                       *
- *                                                                                             *
- *    Constructor for events that are used to assign the navigation computer.                  *
- *                                                                                             *
- * INPUT:   type     -- The type of event (this constructor can be used by other navigation    *
- *                      type events).                                                          *
- *                                                                                             *
- *          src      -- The object that the event should apply to.                             *
- *                                                                                             *
- *          dest     -- The destination (or target) that the event needs to complete.          *
- *                                                                                             *
- * OUTPUT:  none                                                                               *
- *                                                                                             *
- * WARNINGS:   none                                                                            *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   12/27/1994 JLB : Created.                                                                 *
- *=============================================================================================*/
+EventClass::EventClass(int house, unsigned char type, int id)
+{
+    DebugString("Adding event %s\n", EventNames[type]);
+    if (house >= 0) {
+        ID = house;
+        Type = type;
+        Data.General.Value = id;
+    } else {
+        ID = -1;
+        Type = EMPTY;
+    }
+    Frame = ::Frame;
+}
 
-
+EventClass::EventClass(int house, unsigned char type, TargetClass src, TargetClass dest)
+{
+    DebugString("Adding event %s\n", EventNames[type]);
+    if (house >= 0) {
+        ID = house;
+        Type = type;
+        Data.NavCom.Whom = src;
+        Data.NavCom.Where = dest;
+    } else {
+        ID = -1;
+        Type = EMPTY;
+    }
+    Frame = ::Frame;
+}
 
 /***********************************************************************************************
  * EventClass::EventClass -- Event for sequencing animations.                                  *

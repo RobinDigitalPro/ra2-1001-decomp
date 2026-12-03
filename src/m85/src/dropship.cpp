@@ -6,6 +6,8 @@
  *
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
+// Provide the module-owned default-constructor declaration when rgb.h is included.
+#define RGBClass() RGBClass(void)
 #define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
 #define RA2_VECTOR_UNSIGNED_INDEX // level-2 1.001: STEERING-COUNT per-TU header form (kind 1): this TU uses the unsigned VectorClass index (vector.h); Dropship_Screen 0xa68a0 5 -> 2 without the six former count locals
 #include "always.h"
@@ -1097,3 +1099,6 @@ void Draw_Unit_Info(Surface *surface, ConvertClass *drawer, TechnoTypeClass *tec
 	}
 
 }
+
+// The loadout screen instantiates palettes; its RGB default constructor follows Draw_Unit_Info.
+inline RGBClass::RGBClass(void) : Red(0), Green(0), Blue(0) {}

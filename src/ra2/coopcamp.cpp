@@ -508,29 +508,20 @@ int Coop_House_From_Name(char const * name);
 
 // ---- end of local declarations ----
 
-extern char EncodedBuffer[1024];                // 0x8394a0; level-2 1.001: defined in m85 coopcamp.cpp, the one retail buffer (datatwin1: was a file-static twin EncodedBuffer)
+char EncodedBuffer[1024]; // 0x8394a0
 static char DecodeBuffer[1024];                 // 0x8398a0
 static char CampaignBuffer[128];                // 0x839cf8
 
 // level-2 1.001: LINK (img1 2026-12-02) one entity: 1.001 has ONE "coopsave.ini" at 0x7c007c (.data, the pooled string literal that
-// Clear_Saved_Campaign in src/m85/src/coopcamp.cpp also pushes); a file-static const array was a second (.rdata) object.
+// Clear_Saved_Campaign also pushes); a file-static const array was a second (.rdata) object.
 #define SaveFileName "coopsave.ini"
 
-// 0x48dc40
-// level-2 1.001: LINK (merge2 2026-11-29) the one strong definition of ?Hex_Digit@@YIDH@Z. The twin half
-// src/m85/src/coopcamp.cpp keeps a file-local (static) copy for its own expansions and calls, so it emits no
-// external Hex_Digit (merge1's interim: inline in both TUs). The code is unchanged.
-// level-2 1.001: LINK (img1 2026-12-02) inline in both halves again: the twin static copy was a second linked body that the m85
-// Clear_Saved_Campaign 0x48e650 called; with one pick-any COMDAT both halves call the one Hex_Digit 0x48dc40.
+// 0x48dc40: shared hexadecimal digit conversion for the campaign-name encoders.
 inline char Hex_Digit(int value)
 {
-    if (value >= 0 && value <= 15) {
-        if (value < 10) {
-            return (char)(value + '0');
-        }
-        return (char)(value + 'A' - 10);
-    }
-    return 0;
+    if (value < 0 || value > 15) return 0;
+    if (value < 10) return (char)(value + '0');
+    return (char)(value + 'A' - 10);
 }
 
 // 0x48dc60
@@ -549,9 +540,25 @@ int Hex_Value(char digit)
 }
 
 // 0x48dca0: every character that is not alphanumeric becomes "=XX".
-// level-2 1.001: LINK (merge2 2026-11-29) the out-of-line function at 0x48dca0 is claimed as
-// ?Quoted_Printable_Encode@@YIPADPBD@Z in src/m85/src/coopcamp.cpp. This copy is inline: it only feeds the
-// expansions in this TU (every caller here expands it) and emits no second definition.
+char * __fastcall Quoted_Printable_Encode(char const * input)
+{
+	char const * cursor = input;
+	int length;
+	for (length = 0; *cursor && length < 1021; ++length, ++cursor) {
+		if (!isalnum(*cursor)) {
+			EncodedBuffer[length] = '=';
+			++length;
+			EncodedBuffer[length] = Hex_Digit(*cursor >> 4);
+			++length;
+			EncodedBuffer[length] = Hex_Digit(*cursor & 15);
+		} else {
+			EncodedBuffer[length] = *cursor;
+		}
+	}
+	EncodedBuffer[length] = 0;
+	return(EncodedBuffer);
+}
+
 inline char * Encode_Name(char const * string)
 {
     int index = 0;
@@ -852,10 +859,24 @@ inline void Prepare_Campaign_Save_File(FileClass & file)
     file.Open(WRITE);
 }
 
-// 0x48e650 CoopCampaignClass::Clear_Saved
-// level-2 1.001: LINK (merge2 2026-11-29) one definition per function: 0x48e650 is claimed as
-// ?Clear_Saved_Campaign@CoopCampaignClass@@QAE_NXZ in src/m85/src/coopcamp.cpp; nothing in this TU calls it, so the
-// second (non-matching) copy that stood here is removed.
+bool CoopCampaignClass::Clear_Saved_Campaign(void)
+{
+	if (Players[0].Name[0] && Players[1].Name[0]) {
+		CCFileClass saved("coopsave.ini");
+		CCINIClass ini;
+		ini.Load(saved, false, false);
+		saved.Close();
+		char section[100];
+		strcpy(section, Quoted_Printable_Encode(Players[0].Name));
+		strcat(section, Quoted_Printable_Encode(Players[1].Name));
+		CCFileClass output;
+		Prepare_Campaign_Save_File(output);
+		ini.Clear(section, 0);
+		ini.Save(output, false);
+		output.Close();
+	}
+	return(true);
+}
 
 // 0x48e910: restore the saved state of this player pair.
 bool CoopCampaignClass::Load()
@@ -888,7 +909,12 @@ bool CoopCampaignClass::Load()
     Time = ini.Get_Int(section, "Time", 0);
 
     CoopCampaignListClass * list = new CoopCampaignListClass;
-    if (CampaignType >= 0 && CampaignType < list->Count) {
+    if (CampaignType < 0 || CampaignType >= list->Count) {
+        MapCount = 0;
+        delete list;
+        return false;
+    }
+    {
         CoopCampaignType * campaign = &list->Campaigns[CampaignType];
         MapCount = campaign->MapCount;
         Maps = new char * [campaign->MapCount];
@@ -902,9 +928,6 @@ bool CoopCampaignClass::Load()
         IsActive = true;
         return true;
     }
-    MapCount = 0;
-    delete list;
-    return false;
 }
 
 // 0x48ee20: save the state of this player pair.

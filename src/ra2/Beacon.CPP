@@ -190,6 +190,20 @@ public:
 };
 extern IPXManagerClass Ipx;                     // 0xa285c8
 
+// The rectangle and point operations used inline by the radar draw, as in m85 rect.h and point.h.
+template<class T> inline TPoint2D<T> TRect<T>::Top_Left() const
+{
+    return TPoint2D<T>(X, Y);
+}
+template<class T> inline TPoint2D<T> const TPoint2D<T>::operator + (TPoint2D<T> const & right) const
+{
+    return TPoint2D<T>(T(X + right.X), T(Y + right.Y));
+}
+template<class T> inline TRect<T>::TRect(TPoint2D<T> const & point, T w, T h)
+    : X(point.X), Y(point.Y), Width(w), Height(h)
+{
+}
+
 // Smallest rectangle containing both (an invalid rectangle, W or H <= 0, is ignored).
 inline bool Is_Valid(RectangleStruct const & rect)
 {
@@ -278,7 +292,7 @@ public:
     void Func_42DDD0();
     void Deactivate();
     void Set_Text(wchar_t const * text);
-    void Draw_On_Radar(Surface * surface, RectangleStruct window, bool forced);   // 0x2de20, m85 beacon.cpp (twins3)
+    void Draw_On_Radar(Surface * surface, RectangleStruct window, bool forced);   // 0x2de20
     bool Is_Visible() const;
 
     CoordStruct Coord;                          // +0x00
@@ -321,8 +335,8 @@ public:
 // ---- end of local declarations ----
 
 BeaconManagerClass BeaconManager;
-extern ShapeSet const * BeaconArt;              // 0x836cd4; level-2 1.001: defined in m85 beacon.cpp ("Failed to load BeaconArt"; twins3, was the file static BeaconShape)
-extern ShapeSet const * RadarBeaconArt;         // 0x836cd8; level-2 1.001: defined in m85 beacon.cpp, read by its claimed Draw_On_Radar (twins3, was RadarBeaconShape)
+ShapeSet const * BeaconArt;
+ShapeSet const * RadarBeaconArt;
 
 BeaconClass::BeaconClass() :
     Coord(COORD_NONE)
@@ -438,6 +452,26 @@ void BeaconClass::Set_Text(wchar_t const * text)
 
 
 
+
+void BeaconClass::Draw_On_Radar(Surface * surface, RectangleStruct bounds, bool toclear)
+{
+    int frame = Frame % BeaconManager.BlinkRate;
+    if (frame < BeaconManager.RadarFrames + 1 || toclear) {
+        Point2D pt = Map.Coord_To_Radar_Pixel(Coord, true);
+        if (frame < BeaconManager.RadarFrames && !toclear) {
+            Draw_Shape(*surface, *ColorSchemes[Houses[Owner]->ColorSchemeIndex]->Convert, RadarBeaconArt, frame, pt, bounds, ShapeFlags_Type(0x600), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0));
+        }
+        int width = BeaconManager.RadarWidth;
+        int height = BeaconManager.RadarHeight;
+        RectangleStruct box(pt.X - width / 2, pt.Y - height / 2, width, height);
+        Map.RadarDirty = Intersect(Union(Map.RadarDirty, box.Bias_To(Map.RadarRect)), Map.RadarRect, (int *)NULL, (int *)NULL);
+        for (int y = box.Y; y < box.Y + box.Height; y++) {
+            for (int x = box.X; x < box.X + box.Width; x++) {
+                Map.Radar_Pixel(Point2D(x, y));
+            }
+        }
+    }
+}
 
 bool BeaconClass::Is_Visible() const
 {

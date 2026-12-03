@@ -13,6 +13,7 @@ public:
 #ifdef RA2_RECT_IS_POINT_WITHIN // level-2 1.001: m85 rect.h member, only for GADGET.CPP (merge4)
     bool Is_Point_Within(Point2D const & point) const {return(point.X >= X && point.X < X+Width && point.Y >= Y && point.Y < Y+Height);}
 #endif
+    TRect<T> const Bias_To(TRect<T> const & rect) const { return TRect<T>(Top_Left() + rect.Top_Left(), Width, Height); }
     T X;
     T Y;
     T Width;

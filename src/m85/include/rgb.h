@@ -58,7 +58,12 @@ struct RGBStruct
 class RGBClass
 {
 	public:
+#ifdef RGBClass
+		RGBClass();
+#undef RGBClass
+#else
 		RGBClass(void) : Red(0), Green(0), Blue(0) {}
+#endif
 		RGBClass(NoInitClass const & x) {}
 		RGBClass(unsigned char red, unsigned char green, unsigned char blue) : Red(red), Green(green), Blue(blue) {}
 		operator HSVClass (void) const;

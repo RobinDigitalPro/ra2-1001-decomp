@@ -3613,25 +3613,25 @@
  },
  {
   "rva": "0xe1d0",
-  "tu": "src/m85/src/coopcamp.cpp",
+  "tu": "src/m85/src/_rules.cpp",
   "symbol": "??_GGenericNode@@UAEPAXI@Z",
   "name": "??_GGenericNode@@UAEPAXI@Z"
  },
  {
   "rva": "0xe220",
-  "tu": "src/m85/src/coopcamp.cpp",
+  "tu": "src/m85/src/_rules.cpp",
   "symbol": "??_GGenericList@@UAEPAXI@Z",
   "name": "GenericList@@ scalar deleting destructor; (a) slot 0 of RTTI vtable 0x785af4"
  },
  {
   "rva": "0xe2e0",
-  "tu": "src/m85/src/coopcamp.cpp",
+  "tu": "src/m85/src/_rules.cpp",
   "symbol": "??_GCCINIClass@@UAEPAXI@Z",
   "name": "??_GCCINIClass@@UAEPAXI@Z"
  },
  {
   "rva": "0xe300",
-  "tu": "src/m85/src/coopcamp.cpp",
+  "tu": "src/m85/src/_rules.cpp",
   "symbol": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
   "name": "?$List@PAUINISection@INIClass@@@@ scalar deleting destructor; (a) slot 0 of RTTI vtable 0x785aec"
  },
@@ -8930,7 +8930,7 @@
  },
  {
   "rva": "0x2de20",
-  "tu": "src/m85/src/beacon.cpp",
+  "tu": "src/ra2/Beacon.CPP",
   "symbol": "?Draw_On_Radar@BeaconClass@@QAEXPAVSurface@@V?$TRect@H@@_N@Z",
   "name": "?Draw_On_Radar@BeaconClass@@QAEXPAVSurface@@V?$TRect@H@@_N@Z"
  },
@@ -19635,7 +19635,7 @@
  },
  {
   "rva": "0x8dca0",
-  "tu": "src/m85/src/coopcamp.cpp",
+  "tu": "src/ra2/coopcamp.cpp",
   "symbol": "?Quoted_Printable_Encode@@YIPADPBD@Z",
   "name": "?Quoted_Printable_Encode@@YIPADPBD@Z"
  },
@@ -19707,7 +19707,7 @@
  },
  {
   "rva": "0x8e650",
-  "tu": "src/m85/src/coopcamp.cpp",
+  "tu": "src/ra2/coopcamp.cpp",
   "symbol": "?Clear_Saved_Campaign@CoopCampaignClass@@QAE_NXZ",
   "name": "?Clear_Saved_Campaign@CoopCampaignClass@@QAE_NXZ"
  },
@@ -24880,43 +24880,43 @@
  },
  {
   "rva": "0xb5b90",
-  "tu": "src/ra2/Event.CPP",
+  "tu": "src/m85/src/event.cpp",
   "symbol": "?Next_Event_Number@@YIEXZ",
   "name": "Next_Event_Number (no caller in GAME.EXE)"
  },
  {
   "rva": "0xb5bc0",
-  "tu": "src/ra2/Event.CPP",
-  "symbol": "??0EventClass@@QAE@HUSpecialClass@@@Z",
+  "tu": "src/m85/src/event.cpp",
+  "symbol": "??0EventClass@@QAE@HVSpecialClass@@@Z",
   "name": "EventClass::EventClass(int, SpecialClass) [SPECIAL]"
  },
  {
   "rva": "0xb5c00",
-  "tu": "src/ra2/Event.CPP",
+  "tu": "src/m85/src/event.cpp",
   "symbol": "??0EventClass@@QAE@HEVTargetClass@@@Z",
   "name": "EventClass::EventClass(int, EventType, TargetClass)"
  },
  {
   "rva": "0xb5c70",
-  "tu": "src/ra2/Event.CPP",
+  "tu": "src/m85/src/event.cpp",
   "symbol": "??0EventClass@@QAE@HEABVCell@@@Z",
   "name": "EventClass::EventClass(int, EventType, CellStruct const &)"
  },
  {
   "rva": "0xb5ce0",
-  "tu": "src/ra2/Event.CPP",
+  "tu": "src/m85/src/event.cpp",
   "symbol": "??0EventClass@@QAE@HE@Z",
   "name": "EventClass::EventClass(int, EventType)"
  },
  {
   "rva": "0xb5d40",
-  "tu": "src/ra2/Event.CPP",
+  "tu": "src/m85/src/event.cpp",
   "symbol": "??0EventClass@@QAE@HEH@Z",
   "name": "EventClass::EventClass(int, EventType, int)"
  },
  {
   "rva": "0xb5da0",
-  "tu": "src/ra2/Event.CPP",
+  "tu": "src/m85/src/event.cpp",
   "symbol": "??0EventClass@@QAE@HEVTargetClass@@0@Z",
   "name": "EventClass::EventClass(int, EventType, TargetClass, TargetClass)"
  },

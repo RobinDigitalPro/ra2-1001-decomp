@@ -1587,3 +1587,21 @@ exe10_DATA9 and exe9_DATA8 track object displacement between const, GLOBALS, que
 # Rematch and ownership changes
 
 The baseline already contains the round-14 Ion initializer order and fast-math border changes. No count anchor was adjusted in the proposed family patches. Each family's claim-moves.json identifies its source and decorated-symbol changes relative to the pin. A source ownership move does not prove that downstream relocations still bind to their original addresses.
+
+## Identical-exe structural job 2 (2026-12-03, job 91582f36)
+# Rematch and ownership
+
+Each candidate and accepted state supplies its cumulative claim-moves.json against the integrated source pin. Section deltas and changes to individual linked function classifications are measured against the immediate accepted parent. For families stopped at an object-level mismatch the linked result is unmeasured.
+
+- netshare, cand1: 6 changed claim records against the pin.
+- mpcoop, cand2: 1 changed claim records against the pin.
+- wdtsel, cand3: 2 changed claim records against the pin.
+- beacon, state1: 1 changed claim records against the pin.
+- netdlg2, cand4: 3 changed claim records against the pin.
+- uicmnds, cand5: 10 changed claim records against the pin.
+- bitfont, cand6: 2 changed claim records against the pin.
+- abstract, cand7: 27 changed claim records against the pin.
+- abstype, cand8: 1 changed claim records against the pin.
+- event, state2: 8 changed claim records against the pin.
+- coopcamp, state3: 14 changed claim records against the pin.
+- dropship, state4: 14 changed claim records against the pin.
