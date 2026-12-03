@@ -34,6 +34,28 @@ enum CountAnchorLevelLeptonH { CountAnchorLevelLeptonH_1, CountAnchorLevelLepton
 #include "language\language.h"
 #include "netshare.h"
 #include "ownrdraw.h"
+namespace OwnerDraw {
+class DialogControl { // RA2: the base of the controls dialogs report to (vtable 0x007A7B28); the same class as in ownrdraw.cpp, whose header does not exist yet
+public:
+	DialogControl(void); // RA2: 0x00601030
+	virtual ~DialogControl(void); // RA2: as above
+	virtual void Set_Window(unsigned int key, HWND window) = 0; // RA2: as above
+	virtual bool Is_Done(void) = 0; // RA2: as above
+	virtual HWND Get_Window(void) = 0; // RA2: as above
+	virtual bool Is_Cancelled(void) = 0; // RA2: as above
+};
+class SimpleDialogControl : public DialogControl { // RA2: vtable 0x007A7B40
+public:
+	SimpleDialogControl(void); // RA2: 0x006010C0, defined in another file
+	virtual ~SimpleDialogControl(void); // RA2: 0x006010E0, as above
+	virtual void Set_Window(unsigned int key, HWND window); // RA2: 0x006010F0
+	virtual bool Is_Done(void); // RA2: 0x00601170, reads the byte at +8
+	virtual HWND Get_Window(void); // RA2: 0x00601180, returns the dword at +4 (the dialogs store their answer there)
+	virtual bool Is_Cancelled(void); // RA2: 0x00601190
+	HWND window; // RA2: +0x04
+	bool IsDone; // RA2: +0x08
+};
+}
 #include "playerprofile.h" // RA2: the profile of the player (wolpersonainformation.cpp)
 #include "scenario.h"
 #include "srfcache.h" // RA2: the images of the game list
@@ -269,6 +291,22 @@ Wstring g_GameString_B0FBF8; // level-2 1.001: 0x00B0FBF8, provisional name
 Wstring g_GameString_B0E94C; // level-2 1.001: 0x00B0E94C, provisional name
 Wstring g_UnusedString_B0EC9C; // level-2 1.001: 0x00B0EC9C, provisional name; only its initializer and destructor refer to it
 rc_ptr<PlayerProfile> g_PlayerProfile; // level-2 1.001: 0x00B0E5F8, set by Reset_WOL_Globals
+
+class SimpleWonlineDialogControl : public OwnerDraw::SimpleDialogControl { // RA2: vtable 0x007AF6F4
+public:
+	SimpleWonlineDialogControl(void); // RA2: 0x0073C000 (the base constructor and the vtable) // level-2 1.001: 0x00730B80, defined out of line next to the destructor (the executable keeps a copy that nobody calls)
+	virtual ~SimpleWonlineDialogControl(void); // RA2: 0x0073C020, called out of line by Connect_To_Server (stores the vtable, jumps to the base destructor); declared only, its copy lies before the module. Login_Wonline expands it (0x00742FD0 shows the vtable store and the base destructor call): the executable decides differently there, see the note at Login_Wonline
+	virtual bool Is_Cancelled(void);
+};
+
+SimpleWonlineDialogControl::SimpleWonlineDialogControl(void) {} // level-2 1.001: 0x00730B80, expanded at every use
+
+SimpleWonlineDialogControl::~SimpleWonlineDialogControl(void) {} // RA2: 0x0073C020 // level-2 1.001: expandable: Join_Game_Channel 0x339BD0 and Login_Wonline 0x337590 expand it (Login_Wonline's expansions keep ArrayList<Server>::getPointer 0x352310 out of line); 1.001 Connect_To_Server 0x336A80 calls it out of line twice and matches only with auto_inline(off) here (open: an inline-budget difference)
+
+bool SimpleWonlineDialogControl::Is_Cancelled(void) // level-2 1.001: 0x00730BB0 (vtable 0x0079A584 slot 4 is this jump to WOL_Wait_Callback 0x00732A40, emitted after the destructor 0x00730BA0); also the inline call sites of Login_Wonline's login loop
+{
+	return(WOL_Wait_Callback());
+}
 
 void Spaces_To_Underscores(char * text) // RA2: 0x0073C040, turns every space of the text into an underscore, nothing calls it
 {
@@ -2448,34 +2486,8 @@ char g_LadderAddress[128]; // RA2: 0x00B29018, the address of the ladder server 
 int g_LadderPort; // RA2: 0x00B2A8AC, the port of the ladder server; level-2 1.001 (dat1): defined in its module (retail 0xb0fd80; was src/ra2/LinkGlobals.cpp; owner evidence N)
 bool g_PlaintextPassword = true; // RA2: 0x007FD374, TibSun's name; RequestConnection takes its low byte; level-2 1.001 (dat1): defined in its module (retail 0x7e6ba4; was src/ra2/LinkGlobals.cpp; owner evidence A (.data: wdtmap < wonline < its ATL GUID_ATLVer30 static); M)
 namespace OwnerDraw {
-class DialogControl { // RA2: the base of the controls dialogs report to (vtable 0x007A7B28); the same class as in ownrdraw.cpp, whose header does not exist yet
-public:
-	DialogControl(void); // RA2: 0x00601030
-	virtual ~DialogControl(void); // RA2: as above
-	virtual void Set_Window(unsigned int key, HWND window) = 0; // RA2: as above
-	virtual bool Is_Done(void) = 0; // RA2: as above
-	virtual HWND Get_Window(void) = 0; // RA2: as above
-	virtual bool Is_Cancelled(void) = 0; // RA2: as above
-};
-class SimpleDialogControl : public DialogControl { // RA2: vtable 0x007A7B40
-public:
-	SimpleDialogControl(void); // RA2: 0x006010C0, defined in another file
-	virtual ~SimpleDialogControl(void); // RA2: 0x006010E0, as above
-	virtual void Set_Window(unsigned int key, HWND window); // RA2: 0x006010F0
-	virtual bool Is_Done(void); // RA2: 0x00601170, reads the byte at +8
-	virtual HWND Get_Window(void); // RA2: 0x00601180, returns the dword at +4 (the dialogs store their answer there)
-	virtual bool Is_Cancelled(void); // RA2: 0x00601190
-	HWND window; // RA2: +0x04
-	bool IsDone; // RA2: +0x08
-};
 int __fastcall Controlled_Dialog(int resource, DLGPROC procedure, DialogControl * control); // RA2: 0x006011A0, runs the dialog until its control reports; defined in ownrdraw.cpp
 }
-class SimpleWonlineDialogControl : public OwnerDraw::SimpleDialogControl { // RA2: vtable 0x007AF6F4
-public:
-	SimpleWonlineDialogControl(void); // RA2: 0x0073C000 (the base constructor and the vtable) // level-2 1.001: 0x00730B80, defined out of line next to the destructor (the executable keeps a copy that nobody calls)
-	virtual ~SimpleWonlineDialogControl(void); // RA2: 0x0073C020, called out of line by Connect_To_Server (stores the vtable, jumps to the base destructor); declared only, its copy lies before the module. Login_Wonline expands it (0x00742FD0 shows the vtable store and the base destructor call): the executable decides differently there, see the note at Login_Wonline
-	virtual bool Is_Cancelled(void) {return(WOL_Wait_Callback());} // level-2 1.001: 0x00730BB0 (vtable 0x0079A584 slot 4 is this jump to WOL_Wait_Callback 0x00732A40, emitted after the destructor 0x00730BA0); also the inline call sites of Login_Wonline's login loop
-};
 BOOL CALLBACK Locale_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x00751190, the country dialog (0xFE)
 
 Wstring Server_Name_Without_Prefix(Server const * server); // RA2: 0x00745450, defined below
@@ -2736,10 +2748,6 @@ int Fetch_Server_List(void) // level-2 1.001: 0x00740310, also out of line (that
 	}
 	return(Request_And_Wait_Server_List(sku)); // RA2: as above
 }
-
-SimpleWonlineDialogControl::SimpleWonlineDialogControl(void) {} // level-2 1.001: 0x00730B80, expanded at every use
-
-SimpleWonlineDialogControl::~SimpleWonlineDialogControl(void) {} // RA2: 0x0073C020 // level-2 1.001: expandable: Join_Game_Channel 0x339BD0 and Login_Wonline 0x337590 expand it (Login_Wonline's expansions keep ArrayList<Server>::getPointer 0x352310 out of line); 1.001 Connect_To_Server 0x336A80 calls it out of line twice and matches only with auto_inline(off) here (open: an inline-budget difference)
 
 int __fastcall Login_Wonline(void) // RA2: 0x00742FD0, not in TibSun: logs in to Westwood Online: starts the chat services, fetches the server list, tries the stored login of the auto login persona, else opens the login dialog (the executable's debug text says "Creating login dlg") and connects to the server the persona's profile names; 1 when connected, 0 when not, negative when the server list could not be fetched; level-2 1.001 (b14): byte-identical (1728 bytes, 0x337590) with the binary's tournament branch (no profile lookup) and both WOL_Wait_Callback calls written as the control's Is_Cancelled override (two inline sites: they keep ArrayList<Server>::getPointer 0x00752310 out of line in the first two expansions); the two return(1) of the connected path (the second after the auto-login question) give 1.001's register split (zero in ebp outside the dialog, the control vtable in ebx inside it)
 {

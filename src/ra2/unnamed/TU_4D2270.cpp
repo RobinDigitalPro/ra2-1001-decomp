@@ -130,6 +130,16 @@ class OptionsClass
         unsigned char Data[0xac];   // level-2 1.001: sizeof 0xac (m85 options.h; retail spacing 0xa28758 .. 0xa28808)
 };
 
+// First declarations of the lists in the GLOBALS include closure. These declarations
+// establish the observed specialization order before ThemeClass instantiates its list.
+extern DynamicVectorClass<TagClass *> MapTags;
+extern DynamicVectorClass<BuildingClass *> Buildings;
+extern DynamicVectorClass<SuperClass *> Supers;
+extern DynamicVectorClass<AITriggerTypeClass *> AITriggerTypes;
+extern DynamicVectorClass<BuildingLightClass *> BuildingLights;
+extern DynamicVectorClass<ParticleClass *> Particles;
+extern DynamicVectorClass<TeamClass *> Teams;
+
 // constructor 0x6dcf20 (theme.cpp); the theme list is at +0x14.
 class ThemeClass
 {
@@ -237,7 +247,9 @@ class GetCDClass
 
 // ---- end of local declarations ----
 
-extern DynamicVectorClass<BuildingLightClass *> BuildingLights;   // level-2 1.001: first declaration before TriggerTypes (bucket-138 tie: retail TriggerTypes 0x84e538 before BuildingLights 0x84e550)
+extern DynamicVectorClass<TriggerClass *> Triggers;
+extern DynamicVectorClass<TriggerTypeClass *> TriggerTypes;
+extern DynamicVectorClass<TubeClass *> Tubes;
 DynamicVectorClass<AITriggerTypeClass *> AITriggerTypes;              // 0xa25590
 DynamicVectorClass<TriggerTypeClass *> TriggerTypes;                  // 0x84e538
 DynamicVectorClass<TriggerClass *> Triggers;                          // 0xa286e0
@@ -297,7 +309,7 @@ ThemeClass Theme;                                                     // 0xa1e0a
 CreditClass CreditDisplay;                                            // 0xa1e1a8
 QueueClass<EventClass, MAX_EVENTS> OutList;                           // 0xa1a668
 QueueClass<EventClass, (MAX_EVENTS * 128)> DoList;                    // 0x84e5a0
-// level-2 1.001: 0xa1e260 is MegaMissionQueue (QueueClass<EventClass, 256>), defined in m85 queue.cpp; datatwin1 removed this second copy and moved its initializer claim 0xd3e00 to queue.cpp's identical _$E205
+QueueClass<EventClass, 256> MegaMissionQueue;                         // 0xa1e260
 DynamicVectorClass<TagClass *> MapTags;                               // 0x84e568
 DynamicVectorClass<TagClass *> LogicTags;                             // 0x84e490
 SessionClass Session;                                                 // 0xa255c8

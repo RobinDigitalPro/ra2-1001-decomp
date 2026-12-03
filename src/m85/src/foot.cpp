@@ -4172,6 +4172,11 @@ void FootClass::Stop_Movement_Animation(void)
 {
 }
 
+void FootClass::Unknown_Virtual_4D0(void)
+{
+}
+
+
 
 
 

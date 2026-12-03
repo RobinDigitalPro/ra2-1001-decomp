@@ -27125,8 +27125,8 @@
  {
   "rva": "0xc9f40",
   "tu": "src/m85/src/foot.cpp",
-  "symbol": "?Reacquire_Target@TechnoClass@@UAEXXZ",
-  "name": "?Reacquire_Target@TechnoClass@@UAEXXZ"
+  "symbol": "?Unknown_Virtual_4D0@FootClass@@UAEXXZ",
+  "name": "?Unknown_Virtual_4D0@FootClass@@UAEXXZ"
  },
  {
   "rva": "0xc9f50",
@@ -29254,80 +29254,80 @@
  },
  {
   "rva": "0xd3e00",
-  "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E241",
-  "name": "dynamic initializer of MegaMissionQueue (QueueClass<EventClass, 256>, 0xa1e260; claim moved from TU_4D2270 by datatwin1)"
+  "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+  "symbol": "_$E319",
+  "name": "dynamic initializer of MegaMissionQueue (QueueClass<EventClass, 256>, 0xa1e260)"
  },
  {
   "rva": "0xd3e30",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E321",
+  "symbol": "_$E324",
   "name": "dynamic initializer of MapTags (DynamicVectorClass<TagClass *>) + atexit"
  },
  {
   "rva": "0xd3e70",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E319",
+  "symbol": "_$E322",
   "name": "atexit destructor of MapTags"
  },
  {
   "rva": "0xd3eb0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E326",
+  "symbol": "_$E329",
   "name": "dynamic initializer of LogicTags (DynamicVectorClass<TagClass *>) + atexit"
  },
  {
   "rva": "0xd3ef0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E324",
+  "symbol": "_$E327",
   "name": "atexit destructor of LogicTags"
  },
  {
   "rva": "0xd3f30",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E331",
+  "symbol": "_$E334",
   "name": "dynamic initializer of Session (SessionClass) + atexit"
  },
  {
   "rva": "0xd3f50",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E329",
+  "symbol": "_$E332",
   "name": "atexit destructor of Session"
  },
  {
   "rva": "0xd3f60",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E336",
+  "symbol": "_$E339",
   "name": "dynamic initializer of NullModem (NullModemClass) + atexit"
  },
  {
   "rva": "0xd3f90",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E334",
+  "symbol": "_$E337",
   "name": "atexit destructor of NullModem"
  },
  {
   "rva": "0xd3fa0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E341",
+  "symbol": "_$E344",
   "name": "dynamic initializer of Ipx (IPXManagerClass) + atexit"
  },
  {
   "rva": "0xd3fe0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E339",
+  "symbol": "_$E342",
   "name": "atexit destructor of Ipx"
  },
  {
   "rva": "0xd3ff0",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E346",
+  "symbol": "_$E349",
   "name": "dynamic initializer of CDList (GetCDClass) + atexit"
  },
  {
   "rva": "0xd4010",
   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
-  "symbol": "_$E344",
+  "symbol": "_$E347",
   "name": "atexit destructor of CDList"
  },
  {
@@ -67614,13 +67614,13 @@
  {
   "rva": "0x21aeb0",
   "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E246",
+  "symbol": "_$E243",
   "name": "_$E215"
  },
  {
   "rva": "0x21af00",
   "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E244",
+  "symbol": "_$E241",
   "name": "_$E213"
  },
  {
@@ -67668,7 +67668,7 @@
  {
   "rva": "0x21c2b0",
   "tu": "src/m85/src/queue.cpp",
-  "symbol": "_$E249",
+  "symbol": "_$E246",
   "name": "static destructor of Queue_AI_Multiplayer's skip_crc (a lone ret)"
  },
  {

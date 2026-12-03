@@ -1,4 +1,9 @@
 {
+ "?MegaMissionQueue@@3V?$QueueClass@VEventClass@@$0BAA@@@A": {
+  "address": "0xa1e260",
+  "evidence": "data",
+  "note": "Retail initializer 0xd3e00 and the Execute_DoList, Update_Event_Destination and Spread_Units_Around_Cell references independently bind this QueueClass<EventClass, 256> object base; the definition is in TU_4D2270."
+ },
  "??0AbstractClass@@QAE@ABUNoInitClass@@@Z": {
   "address": "0x40ff60",
   "evidence": "function_start",

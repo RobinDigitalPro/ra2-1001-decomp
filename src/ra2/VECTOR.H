@@ -7,7 +7,7 @@
 template<class T> class VectorClass {
 public:
     VectorClass(int size = 0, T const * array = 0);
-    virtual ~VectorClass() { VectorClass<T>::Clear(); }
+    virtual ~VectorClass();
     virtual bool operator == (VectorClass<T> const & vector) const;
     virtual bool Resize(int newsize, T const * array = 0);
     virtual void Clear(void);
@@ -39,6 +39,11 @@ template<class T> VectorClass<T>::VectorClass(int size, T const * array) :
             IsAllocated = true;
         }
     }
+}
+
+template<class T> VectorClass<T>::~VectorClass()
+{
+    VectorClass<T>::Clear();
 }
 
 template<class T> bool VectorClass<T>::operator == (VectorClass<T> const & vector) const
@@ -120,13 +125,9 @@ template<class T> int VectorClass<T>::ID(T const & object)
 
 template<class T> class DynamicVectorClass : public VectorClass<T> {
 public:
-    DynamicVectorClass(unsigned size = 0, T const * array = 0) : VectorClass<T>(size, array)
-    {
-        GrowthStep = 10;
-        ActiveCount = 0;
-    }
+    DynamicVectorClass(unsigned size = 0, T const * array = 0);
     virtual bool Resize(int newsize, T const * array = 0);
-    virtual void Clear(void);
+    virtual void Clear(void) { ActiveCount = 0; VectorClass<T>::Clear(); }
     virtual int ID(T const * ptr) { return VectorClass<T>::ID(ptr); }
     virtual int ID(T const & object);
 
@@ -139,6 +140,12 @@ public:
     int GrowthStep;
 };
 
+template<class T> DynamicVectorClass<T>::DynamicVectorClass(unsigned size, T const * array) : VectorClass<T>(size, array)
+{
+    GrowthStep = 10;
+    ActiveCount = 0;
+}
+
 template<class T> bool DynamicVectorClass<T>::Resize(int newsize, T const * array)
 {
     if (VectorClass<T>::Resize(newsize, array)) {
@@ -148,12 +155,6 @@ template<class T> bool DynamicVectorClass<T>::Resize(int newsize, T const * arra
         return true;
     }
     return false;
-}
-
-template<class T> void DynamicVectorClass<T>::Clear(void)
-{
-    ActiveCount = 0;
-    VectorClass<T>::Clear();
 }
 
 template<class T> int DynamicVectorClass<T>::ID(T const & object)
