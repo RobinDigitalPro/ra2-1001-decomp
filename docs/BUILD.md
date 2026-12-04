@@ -46,7 +46,19 @@ VC6 CD. The VC6 CD stores six standard headers under 8.3 names. Setup installs t
 
 ## Configure
 
-Copy `tools/game_build/build_config.example.json` to `tools/game_build/build_config.json` and set your paths. That file is not
+Create `tools/game_build/build_config.json` with your local paths, for example:
+
+```json
+{
+ "vc6": "C:/toolchains/vc6",
+ "uasm": "C:/toolchains/uasm-2.57r/uasm64.exe",
+ "capstone": "C:/toolchains/capstone-5.0.6",
+ "game_exe": "",
+ "resources": "auto"
+}
+```
+
+The local configuration file is not
 committed. You can use environment variables instead; they override the file. `--res` and `--game-exe` on the command line
 override both.
 
@@ -82,7 +94,7 @@ timings, the resource mode and every link-step row. The build runs these steps:
 2. **Compile.** Every translation unit of `src/m85/src`, `src/ra2`, `src/ra2/unnamed` and `src/ra2/templates` is compiled with
    `CL -nologo -c -O2 -Ob2 -Gr -GR -DNDEBUG -Gy`. `src/m85` units also get `-DWIN32 -W0 -Isrc/m85/src -Isrc/m85/include`; the
    other units get `-Isrc/ra2`. The `.asm` modules are assembled with `uasm64 -q -coff -Zg -X`, then split into one section per
-   PROC, as the checker does. `metadata/link/link_exclude.json` leaves out 8 claimless 1.006 copies, each with its reason.
+   PROC, as the checker does.
    Objects are cached under `out/build/obj`, keyed by the flags, the toolchain and the hashes of each unit's include closure.
    `--clean` rebuilds everything. Use `--jobs N` for parallel compiles.
 3. **Resources: build them** (see "Resources") into `out/build/rsrc/resources.res`. Every one of the 109 resource leaves must
@@ -192,8 +204,7 @@ This writes `pe_facts.json`, `rtti_chd_retail.json` and `binkw32_import_hints.js
 under `tools/game_build/vendor/` are unchanged copies of our link pipeline (list and origins in `vendor/VENDORED.json`). Refresh
 them together.
 
-To check a resource file by hand: `python -I tools/game_build/res_verify.py --res <file.res> --manifest src/res/manifest.json`
-(add `--game <GAME.EXE>` for the full comparison).
+The build checks the generated resource leaves against `src/res/manifest.json` before linking.
 
 ### Checking code after retail placement
 

@@ -17,7 +17,7 @@ Usage (from the clone root, Python 3.9+, standard library only; always `python -
   python -I tools/game_build/build_game.py tables --game-exe PATH --out DIR     (re-derive the committed fact tables)
   python -I tools/game_build/build_game.py toolchain [--config FILE]            (check the toolchain against toolchain.json)
 
-Config (tools/game_build/build_config.json, not committed; copy build_config.example.json).  Environment variables override it:
+Config (tools/game_build/build_config.json, not committed; see docs/BUILD.md).  Environment variables override it:
   vc6        RA2_VC6        folder holding VC98/ and COMMON/ of the user's licensed Visual C++ 6.0 (c2.dll 12.00.8168, RTM)
   uasm       RA2_UASM       uasm64.exe 2.57r (for the game assembly modules, retail residual data and repack link-step data)
   capstone   RA2_CAPSTONE   optional, folder holding the capstone 5.0.6 Python package (verification: three imgcheck rules)
@@ -73,7 +73,7 @@ Vendored code (vendor/, list in vendor/VENDORED.json): finallink.py, twinfold.py
 gibbo101/ra2-decomp tools/exelink @308c005, MIT, see vendor/finallink/exelink_v2/LICENSE), imgcheck.py, level2_build_exe.py,
 coffmatch.py.  This script sets their path constants, supplies finallink's optional ordering hook and replaces their GAME.EXE reads with the
 committed tables.  Our resource tools sit next to this script: res_lib.py (parsers, skeleton), res_text.py (text header),
-res_make_art.py (icons, cursor), res_verify.py (manual check of a .res).
+res_make_art.py (icons, cursor).
 """
 import argparse
 import collections
@@ -170,7 +170,7 @@ def load_config(a):
 def need(cfg, key):
     v = cfg.get(key)
     if not v or not Path(v).exists():
-        log('config: %s is not set or does not exist (%r); see tools/game_build/build_config.example.json' % (key, v))
+        log('config: %s is not set or does not exist (%r); see docs/BUILD.md#configure' % (key, v))
         sys.exit(3)
     return Path(v)
 

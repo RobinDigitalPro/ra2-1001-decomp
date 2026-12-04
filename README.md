@@ -60,7 +60,8 @@ Reference-only projects (logic, never code): OpenRA, VERA20K and omarelarab/ra2-
 You can build the complete GAME.EXE from this repository with your own licensed Visual C++ 6.0 (code generator `c2.dll`
 12.00.8168), UASM 2.57r and Python 3.9 or later. A copy of the game is not needed to build.
 
-    copy tools/game_build/build_config.example.json to tools/game_build/build_config.json and set your toolchain paths
+Configure your toolchain paths as described in [Build configuration](docs/BUILD.md#configure).
+
     python -I tools/game_build/build_game.py build
 
 The result is `out/GAME.EXE` with a receipt (`out/receipt.json`). Never commit or share `out/`. The build never runs the image.

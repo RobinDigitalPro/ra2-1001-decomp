@@ -8,7 +8,7 @@ Pure parsing helpers, no side effects, no retail content:
                                          plus the list of text / pixel payloads (for the 'content differs' check)
   leaf = dict(type=int|str, name=int|str, lang=int, data=bytes)
 
-Usage: imported by build_game.py and res_verify.py (same folder).  python -I is fine: the tools put their own folder
+Usage: imported by build_game.py (same folder).  python -I is fine: the tools put their own folder
 on sys.path explicitly.
 """
 import hashlib

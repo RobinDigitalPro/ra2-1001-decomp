@@ -1,7 +1,0 @@
-{
- "vc6": "C:/toolchains/vc6",
- "uasm": "C:/toolchains/uasm-2.57r/uasm64.exe",
- "capstone": "C:/toolchains/capstone-5.0.6",
- "game_exe": "",
- "resources": "auto"
-}
