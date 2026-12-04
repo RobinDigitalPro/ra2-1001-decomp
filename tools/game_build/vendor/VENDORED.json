@@ -1,7 +1,7 @@
 {
  "schema": "level2_vendored_v1",
  "copied": "2026-12-02",
- "note": "Verbatim copies of the private link pipeline (RA2_WORK = our work folder). build_game.py imports them unchanged and sets their path constants; their GAME.EXE reads are replaced by metadata/link tables. Refresh all files together from the same origin state; the publish step may neutralise wording in comments, so sha256 here is the origin copy.",
+ "note": "Verbatim copies of the private link pipeline (RA2_WORK = our work folder). build_game.py sets their path constants; finallink.py also has a local optional pre-LINK ordering hook; their GAME.EXE reads are replaced by metadata/link tables. Refresh all files together from the same origin state; the publish step may neutralise wording in comments, so sha256 here is the origin copy.",
  "files": [
   {
    "file": "coffmatch.py",
@@ -103,7 +103,8 @@
    "file": "finallink/finallink.py",
    "origin": "<RA2_WORK>/tools/level2_link/finallink/finallink.py",
    "sha256": "426ad87ae40bef2ab9da13233cbb1850108f69c51064b06649b97204713b5770",
-   "identical_to_origin": true
+   "identical_to_origin": false,
+   "local_changes": "Allow the clone build to prepare its own orderable objects and /ORDER slots before LINK."
   },
   {
    "file": "finallink/rtti_check.py",

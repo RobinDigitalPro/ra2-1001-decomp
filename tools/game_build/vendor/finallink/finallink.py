@@ -592,7 +592,6 @@ def link(args):
     if mode == 'reserved':
         slots = reserve_gaps(slots, claims + extra + named_extra, text_start, text, build, inputs)
     order_lines = [s['link_symbol'][1:] if s['link_symbol'].startswith('_') else s['link_symbol'] for s in slots]
-    (build / 'order.txt').write_text('\n'.join(order_lines) + '\n', encoding='latin1')
     libs = list(CRT_LIBS) + IMPORT_LIBS + list(getattr(args, 'lib', None) or [])   # link6: --lib UUID.LIB --lib DXGUID.LIB
     rc_b, log_b, bink = make_bink_lib(build)
     libs.append('binkw32.lib')
@@ -659,6 +658,13 @@ def link(args):
             options.append(entry)
         elif entry.upper().endswith('.LIB') and entry not in libs:
             libs.append(entry)
+    # Optional standard-build hook, after all support objects and import libraries exist.
+    prepare_order = getattr(args, 'prepare_order', None)
+    if prepare_order:
+        slots = prepare_order(build, units, objects, claims, libs)
+        order_lines = [s['link_symbol'].removeprefix('_') for s in slots]
+        options.insert(1, '/ORDER:@order.txt')
+    (build / 'order.txt').write_text('\n'.join(order_lines) + '\n', encoding='latin1')
     (build / 'link.rsp').write_text('\n'.join(options + inputs + libs) + '\n', encoding='latin1')
     env = vc_env(build)
     link_view = getattr(args, 'link_view', None)

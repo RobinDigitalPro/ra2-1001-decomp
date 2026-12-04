@@ -54,6 +54,14 @@ From the repository root:
 
     python -I tools/game_build/build_game.py build
 
+The default layout is `retail`. Choose a mode according to the input you intend to use.
+
+| Mode | Example after `build` | Input and output |
+|---|---|---|
+| Approved A + B | `--res own` | A prepares private order keys, assembly contributions and CRT subsections for VC6 LINK. B places compiler and library contributions, resolves operands, and constructs imports, resources and PE layout from the generated build and coordinate tables. A personal GAME.EXE is optional for verification. |
+| A + B + C | `--fill-from-original --game-exe X:/personal/GAME.EXE --out X:/private/build` | **C approval: pending user decision.** Explicit opt-in checks the personal image SHA-256, applies the inventoried donor ranges and records replaced byte counts by category. Choose an output folder outside the repository. |
+| Legacy LINK | `--layout link --res own` | Reproduces the previous native LINK placement and its image postprocessing. Use this mode to compare older receipts. |
+
 The result is `out/GAME.EXE`, plus `out/game.map` and `out/receipt.json`. The receipt holds the input hashes, the steps and their
 timings, the resource mode and every link-step row. The build runs these steps:
 
@@ -68,7 +76,7 @@ timings, the resource mode and every link-step row. The build runs these steps:
 3. **Resources: build them** (see "Resources") into `out/build/rsrc/resources.res`. Every one of the 109 resource leaves must
    match `src/res/manifest.json`. The build prints which resources it used.
 4. **Link.** A strict VC6 LINK of every object with LIBCMT, LIBCPMT, COMSUPP, OLDNAMES, the import libraries, UUID and DXGUID, and
-   a generated `binkw32.lib`. The link uses `/ORDER` from the claims and these labelled link steps:
+   a generated `binkw32.lib`. The retail layout adds `/ORDER`. Both layouts use these steps:
    - one owner of `CELL_NONE` / `COORD_NONE`;
    - retired differing pick-any COMDAT copies;
    - the label, alias and twin-fold tables, with every fold re-proved;
@@ -88,7 +96,7 @@ We measured these times on 2026-12-02, on 8 logical CPUs with 4 jobs:
 | warm build | 18-20 s | all objects cached |
 | verification | about 9 s | |
 
-The build is not bit-reproducible across folders. VC6 orders some RTTI COMDAT sections differently when the working-directory path
+Earlier native builds differed across folders. VC6 orders some RTTI COMDAT sections differently when the working-directory path
 changes, and objects carry their compile time. The claim results are the same in every folder. Compare builds by the imgcheck
 counts, not by sha256. (Two fresh clones at paths of the same length gave the same sha256.)
 
@@ -98,10 +106,10 @@ counts, not by sha256. (Two fresh clones at paths of the same length gave the sa
 
 | Mode | What is linked |
 |---|---|
-| `auto` (default) | `original` when `game_exe` is configured and its sha256 is the 1.001 repack baseline (`7fe00ee3...`); otherwise `own`. The reason is printed and recorded. |
+| `auto` (default) | Retail layout always uses `own`. Legacy LINK uses `original` when the configured image has the pinned hash and `own` otherwise. |
 | `own` | our own resources: `src/res/ra2_1001.rc`, compiled with RC.EXE. Needs no GAME.EXE. |
-| `original` | all 109 leaves of your GAME.EXE, version information included. Stops with a clear error when no GAME.EXE is configured or its sha256 differs. |
-| `none` | no `.rsrc` section (diagnostic only). |
+| `original` | Legacy LINK only. Uses all 109 leaves of your verified GAME.EXE, version information included. |
+| `none` | Legacy LINK only. Omits the `.rsrc` section for diagnostics. |
 
 **Original resources** are read from your GAME.EXE after its sha256 check and written only to `out/build/rsrc/resources.res`.
 Nothing derived from GAME.EXE is written outside the output folder. Delete `out/` before you share a folder.
@@ -133,6 +141,12 @@ sections, rebuilt from `metadata/link/pe_facts.json`. The table holds file-name 
 the 7-byte remnant `SUN.exe` that the original linker left at offset 21. No code, art or text content. `synth` writes the name
 only (7 bytes differ from the original); `omit` leaves the record out.
 
+## Reading the retail build receipt
+
+Approved step A records the order argument, order-line count, edit counts and individual edits under `object_order`. Inspect the entries for private COMDAT keys, CRT subsection renames, assembly placement, common C++ entries, duplicate publics and deferred unclaimed contributions.
+
+Approved step B records claim starts, code and data placement, header layout, and bytes written and changed under `retail_layout`. Coordinate-indexed operands are counted separately from operands resolved by symbol. The donor record identifies optional step C (pending user decision) and its category counts.
+
 ## Verify against your GAME.EXE (optional)
 
     python -I tools/game_build/build_game.py build --verify --game-exe <path to your GAME.EXE>
@@ -150,11 +164,11 @@ You can also run `... verify --game-exe <path>` after a build. The verification 
 - it runs imgcheck on every claim in the final image (`out/imgcheck.json`). The claim criterion is byte-identical code with
   relocations masked and every operand resolving to the same symbol, wherever it is placed. The resources do not affect it.
 
-With `--repack apply`, one byte mismatch is expected and explained: `Force_Available` addresses the linked link-step dword where
+In the legacy link layout with `--repack apply`, one byte mismatch is expected and explained: `Force_Available` addresses the linked link-step dword where
 GAME.EXE has 0x00B11EE0. The verification fails on any other mismatch, on a fact-table difference and on a resource check that
 fails.
 
-Measured on 2026-12-02 on fresh clones, with either resource mode: 17,735 of 17,888 claims exact, 152 proven equivalent, and the
+Historical link-layout measurements on 2026-12-02 on fresh clones, with either resource mode: 17,735 of 17,888 claims exact, 152 proven equivalent, and the
 one explained repack operand above. With `original` resources the `.rsrc` section and the debug record are byte-identical to the original. The remaining PE
 differences are layout only: the CheckSum, the entry RVA (the same `_WinMainCRTStartup`), three size fields, the section sizes,
 the import name order inside 12 of the 15 DLLs and the directory RVAs.

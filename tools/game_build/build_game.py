@@ -2,10 +2,12 @@
 
 Everything the build reads is in the repository, except the licensed toolchain (Visual C++ 6.0, UASM) named in a local config
 file.  The user's own GAME.EXE is NOT needed to build.  When one is configured and its sha256 is the 1.001 repack baseline,
-the build uses its resources by default (--res auto); the optional verification (--verify) compares the result with it.
+the optional verification (--verify) compares the result with it. The default retail layout uses our own resources.
+The legacy link layout can still use the configured original resources. Optional donor fill requires an external output folder.
 
 Usage (from the clone root, Python 3.9+, standard library only; always `python -I`):
   python -I tools/game_build/build_game.py build  [--config FILE] [--out DIR] [--jobs N] [--clean]
+                                                  [--layout retail|link] [--fill-from-original]
                                                   [--repack apply|omit] [--res auto|own|original|none]
                                                   [--dbg-misc table|synth|omit]
                                                   [--timestamp retail|link|0xHEX] [--checksum link|compute|retail|zero]
@@ -19,8 +21,8 @@ Config (tools/game_build/build_config.json, not committed; copy build_config.exa
   vc6        RA2_VC6        folder holding VC98/ and COMMON/ of the user's licensed Visual C++ 6.0 (c2.dll 12.00.8168, RTM)
   uasm       RA2_UASM       uasm64.exe 2.57r (only for the 13 assembly modules and the repack link-step data)
   capstone   RA2_CAPSTONE   optional, folder holding the capstone 5.0.6 Python package (verification: three imgcheck rules)
-  game_exe   RA2_GAME_EXE   optional, the user's own GAME.EXE (sha256 checked): resources for --res auto|original, and
-                            the verification
+  game_exe   RA2_GAME_EXE   optional, the user's own GAME.EXE (sha256 checked) for verification, explicit donor fill,
+                            or original resources in the legacy link layout
   resources  RA2_RESOURCES  auto (default) | own | original | none; --res on the command line overrides both
 
 Steps of `build` (output below --out, default <clone>/out; never commit it):
@@ -43,14 +45,17 @@ Steps of `build` (output below --out, default <clone>/out; never commit it):
                 109 leaves must match src/res/manifest.json (type, id, language, size, functional skeleton).
        original all 109 leaves (version information included) taken from the configured GAME.EXE after its sha256 check,
                 written only to <out>/build/rsrc/resources.res (local, never commit) and linked.
-       auto     original when a GAME.EXE is configured and its sha256 is the 1.001 repack baseline, else own.
+       auto     own for retail layout. For link layout, original when the configured image has the pinned hash, else own.
        none     no .rsrc section (diagnostic).
      Nothing derived from GAME.EXE is written outside --out.
   4. Strict VC6 LINK uses module_ranks.json and each module's first claimed RVA to order objects on the command line.
-     The response file uses /OPT:NOREF and /OPT:NOICF and omits /ORDER. Inputs include the CRT, import libraries,
+     Retail layout prepares private and duplicate order keys, assembly placement and CRT subsections for /ORDER.
+     Link layout omits /ORDER. Both use /OPT:NOREF and /OPT:NOICF. Inputs include the CRT, import libraries,
      generated binkw32.lib, CELL_NONE / COORD_NONE owner fix, pick-any COMDAT fix, link labels, aliases and twin folds.
      --no-fold disables the folds and the removal of dead pick-any copies. The RTTI R3 patch is disabled.
-  5. The final image starts from the actual LINK output. Source build stamps must already match their declarations.
+  5. Retail layout places object code and data using the native link and committed coordinate evidence, then applies
+     the selected post-link writes. --fill-from-original explicitly fills the separately inventoried original ranges.
+     Link layout starts from the unchanged native LINK output. Source build stamps must already match their declarations.
      The default post-link writes cover the repack table, PE TimeDateStamp and 272-byte IMAGE_DEBUG_MISC record.
      The debug record uses the file-name facts in metadata/link/pe_facts.json, including the SUN.exe remnant at offset 21.
      VC6 REBASE splits FPO and CodeView into a separate symbol file. --checksum link keeps the split image checksum. The other checksum modes are explicit diagnostic overrides.
@@ -64,7 +69,7 @@ the receipt gets 'verify'.  The built image is never run by this tool.
 Exit codes: 0 pass, 2 build or verification failure, 3 configuration / toolchain problem.
 Vendored code (vendor/, list in vendor/VENDORED.json): finallink.py, twinfold.py, rtti_check.py, exelink_v2/ (adapted from
 gibbo101/ra2-decomp tools/exelink @308c005, MIT, see vendor/finallink/exelink_v2/LICENSE), imgcheck.py, level2_build_exe.py,
-coffmatch.py.  They are used unchanged; this script sets their path constants and replaces their GAME.EXE reads with the
+coffmatch.py.  This script sets their path constants, supplies finallink's optional ordering hook and replaces their GAME.EXE reads with the
 committed tables.  Our resource tools sit next to this script: res_lib.py (parsers, skeleton), res_text.py (text header),
 res_make_art.py (icons, cursor), res_verify.py (manual check of a .res).
 """
@@ -112,10 +117,11 @@ import compiler_view as CV
 import res_lib as RL             # noqa: E402  (our resource tools, next to this script)
 import res_make_art              # noqa: E402
 import res_text                  # noqa: E402
-import finallink as F            # noqa: E402  (vendored, unchanged)
+import finallink as F            # noqa: E402
 import rtti_check as R3          # noqa: E402
 import level2_build_exe as B     # noqa: E402
 import coffmatch                 # noqa: E402,F401  (imgcheck imports it by name; this copy wins)
+import retail_order
 from asm_procs import split_asm_procs   # noqa: E402
 
 _ORIG = dict(import_hints=F.import_hints, text_of=F.text_of, original=F.original, r3check=R3.check)
@@ -349,7 +355,12 @@ def compile_all(a, cfg, tc_rows, build, receipt):
         e = cache.get(tu)
         o = objdir / obj_name(tu)
         if e and e.get('key') == key and o.is_file() and sha(o.read_bytes()) == e.get('object_sha256'):
-            continue
+            if tu.endswith('.asm') and a.layout == 'retail':
+                raw = o.with_suffix('.uasm.obj')
+                if raw.is_file() and sha(raw.read_bytes()) == e.get('raw_asm_sha256'):
+                    continue
+            else:
+                continue
         jobs.append(tu)
     t0 = time.time()
     failed = []
@@ -376,9 +387,10 @@ def compile_all(a, cfg, tc_rows, build, receipt):
                         # Publish only completed outputs from this private compile, byte-for-byte.
                         obj = (stage / 'obj' / obj.name).replace(objdir / obj.name)
                         raw = stage / 'obj' / obj.with_suffix('.uasm.obj').name
-                        if raw.is_file():
-                            raw.replace(objdir / raw.name)
                         cache[tu] = dict(key=keys[tu][0], object=obj.name, object_sha256=sha(obj.read_bytes()))
+                        if raw.is_file():
+                            raw = raw.replace(objdir / raw.name)
+                            cache[tu]['raw_asm_sha256'] = sha(raw.read_bytes())
                     if done % 50 == 0:
                         log('  %d / %d  %.0fs' % (done, len(jobs), time.time() - t0))
                         wj(cpath, cache)
@@ -570,6 +582,11 @@ def resolve_resources(a, cfg):
     if req not in RES_MODES:
         log('config: resources = %r; expected one of %s' % (req, ', '.join(RES_MODES)))
         sys.exit(3)
+    if a.layout == 'retail':
+        if req not in ('auto', 'own'):
+            raise SystemExit(f'--res {req} requires --layout link. The retail layout builds its own resources.')
+        return dict(requested=req, requested_by=src, mode='own', reason='retail layout uses source resources',
+                    game_exe='not checked')
     st, path = game_exe_status(cfg) if req in ('auto', 'original') else ('not checked', cfg.get('game_exe') or None)
     if req == 'original' and st != 'ok':
         log('resources = original needs your GAME.EXE 1.001 (sha256 %s...): game_exe %s (%s). Set game_exe in the config, '
@@ -726,6 +743,22 @@ def build(a):
     cfg = load_config(a)
     out = Path(a.out).resolve() if a.out else REPO / 'out'
     bdir = out / 'build'
+    if cfg.get('game_exe'):
+        original_path = Path(cfg['game_exe']).resolve()
+        if original_path == (out / 'GAME.EXE').resolve() or original_path.is_relative_to(bdir.resolve()):
+            raise SystemExit('the configured original GAME.EXE must be outside the build files')
+    donor = None
+    if a.layout == 'retail' and a.no_fold:
+        raise SystemExit('--no-fold requires --layout link: retail placement uses the pinned twin folds')
+    if a.layout == 'retail' and a.dbg_misc == 'omit':
+        raise SystemExit('--dbg-misc omit requires --layout link: retail placement uses the split-debug header layout')
+    if a.fill_from_original:
+        if a.layout != 'retail':
+            raise SystemExit('--fill-from-original requires --layout retail')
+        # Check the final path as well as the folder, including existing directory junctions.
+        if out.is_relative_to(REPO) or (out / 'GAME.EXE').resolve().is_relative_to(REPO):
+            raise SystemExit('--fill-from-original requires --out outside the repository')
+        donor = read_game(Path(cfg.get('game_exe') or ''))
     vc6 = need(cfg, 'vc6')
     if os.name == 'nt':
         ctypes.windll.kernel32.SetErrorMode(0x8003)
@@ -734,8 +767,7 @@ def build(a):
     plan = resolve_resources(a, cfg)            # configuration problems stop here, before an earlier output is touched
     log('resources: %s (%s)' % (plan['mode'], plan['reason']))
     bdir.mkdir(parents=True, exist_ok=True)
-    for p in out.glob('*.exe'):
-        p.unlink()
+    (out / 'GAME.EXE').unlink(missing_ok=True)
     for p in (out / 'receipt.json', out / 'imgcheck.json', out / 'pe_compare.json'):
         if p.exists():
             p.unlink()
@@ -743,14 +775,14 @@ def build(a):
                    python=platform.python_version(), config=dict(file=cfg.get('_file'), vc6=str(vc6), uasm=cfg.get('uasm'),
                                                                  capstone=cfg.get('capstone'),
                                                                  game_exe_configured=bool(cfg.get('game_exe'))),
-                   options=dict(repack=a.repack, res=plan['requested'], res_mode=plan['mode'], dbg_misc=a.dbg_misc,
+                   options=dict(layout=a.layout, fill_from_original=a.fill_from_original, repack=a.repack, res=plan['requested'], res_mode=plan['mode'], dbg_misc=a.dbg_misc,
                                 timestamp=a.timestamp, checksum=a.checksum, fold=not a.no_fold, file_paths=a.file_paths,
                                 jobs=a.jobs, verify=a.verify),
                    toolchain=tc, vendored=vendored_rows(),
                    inputs=dict(metadata={p.name: sha(p.read_bytes()) for p in sorted(META.glob('level2_*.json'))},
                                link_tables={p.name: sha(p.read_bytes()) for p in sorted(LINKMETA.glob('*.json'))},
                                resources={p.name: sha(p.read_bytes()) for p in sorted(RESDIR.glob('*')) if p.is_file()}),
-                   steps=[], game_exe_read_by_build=plan['game_exe'] not in ('not configured', 'not checked', 'not found'))
+                   steps=[], game_exe_read_by_build=donor is not None or plan['game_exe'] not in ('not configured', 'not checked', 'not found'))
     try:
         t0 = time.time()
         env = compile_all(a, cfg, tc, bdir, receipt)
@@ -763,7 +795,13 @@ def build(a):
         lb = link(a, bdir, extra, receipt)
         receipt['steps'].append(dict(step='link', seconds=round(time.time() - t0, 1)))
         t0 = time.time()
-        final = link_steps(a, lb, tables, receipt)
+        if a.layout == 'retail':
+            import retail_layout
+            linked = (lb / 'game.exe').read_bytes()
+            receipt['linked_sha256'] = sha(linked)
+            final = retail_layout.compose(REPO, lb, linked, a, tables, receipt, donor)
+        else:
+            final = link_steps(a, lb, tables, receipt)
         receipt['steps'].append(dict(step='link_steps', seconds=round(time.time() - t0, 1)))
         (out / 'GAME.EXE').write_bytes(final)
         shutil.copy2(lb / 'game.map', out / 'game.map')
@@ -771,7 +809,7 @@ def build(a):
             p.unlink()                       # the only image left is out/GAME.EXE
         receipt.update(output=str(out / 'GAME.EXE'), final_sha256=sha(final), final_size=len(final))
         receipt['result'] = 'built'
-    except SystemExit as e:
+    except (ValueError, SystemExit) as e:
         receipt['result'] = 'failed'
         receipt['error'] = str(e)
         receipt['seconds'] = round(time.time() - t_all, 1)
@@ -793,6 +831,11 @@ def link(a, bdir, extra, receipt):
                          keep=True, labels=str(LINKMETA / 'link_labels.json'), pickfix_size_only=False, r3fix=False,
                          fold=None if a.no_fold else str(folds), pickfix_drop=not a.no_fold, split_debug=a.dbg_misc != 'omit',
                          link_view=CV.linker_view if a.dbg_misc != 'omit' else None)
+    if a.layout == 'retail':
+        def prepare_order(build, units, objects, claims, libs):
+            paths = [build / name if (build / name).is_file() else F.VC6 / 'VC98/LIB' / name for name in libs]
+            return retail_order.prepare(build, units, objects, claims, paths, receipt)
+        ns.prepare_order = prepare_order
     F.link(ns)
     lb = bdir / 'game'
     lres = rj(lb / 'link_result.json')
@@ -807,6 +850,11 @@ def link(a, bdir, extra, receipt):
     d = lres.get('diagnostics', {})
     if lres.get('returncode') or not lres.get('image') or d.get('LNK2001') or d.get('LNK2005'):
         raise SystemExit('strict link did not resolve: %s (log %s)' % (json.dumps(lres), lb / 'link.log'))
+    if a.layout == 'retail':
+        order = receipt['object_order']
+        order['claim_starts'] = retail_order.placements(lb, plan)
+        if order['claim_starts'].get('at', 0) != len(plan['claims']):
+            raise ValueError(f'ordered LINK did not place every claim at its target RVA: {order["claim_starts"]}')
     return lb
 
 
@@ -979,6 +1027,55 @@ def verify_resources(mode, final, game):
     return res
 
 
+def verify_retail_layout(image, retail, lb, repack):
+    """Compare every raw COFF claim at its pinned address, independent of imgcheck's relocation rules."""
+    if image.d[:2] != b'MZ' or image.d[image.e:image.e + 4] != b'PE\0\0':
+        raise ValueError('missing DOS or PE signature')
+    if image.get('machine') != 0x14c or struct.unpack_from('<H', image.d, image.oh)[0] != 0x10b:
+        raise ValueError('expected an i386 PE32 executable')
+    layout = ('name', 'rva', 'vsize', 'raw', 'rsize')
+    if [[s[k] for k in layout] for s in image.secs] != [[s[k] for k in layout] for s in retail.secs]:
+        raise ValueError('final section names, RVAs or physical bounds differ from the retail layout')
+    if len(image.d) != len(retail.d) or image.end_of_sections() > len(image.d):
+        raise ValueError('final file size or section bounds differ from the retail layout')
+
+    counts = {}
+    ranges = [('headers', 0, image.secs[0]['raw'])]
+    ranges.extend((s['name'], s['raw'], s['rsize']) for s in image.secs)
+    ranges.append(('overlay', image.end_of_sections(), len(image.d) - image.end_of_sections()))
+    for name, pos, size in ranges:
+        equal = sum(a == b for a, b in zip(image.d[pos:pos + size], retail.d[pos:pos + size]))
+        counts[name] = dict(bytes=size, equal=equal, different=size - equal)
+
+    plan = rj(lb / 'plan.json')
+    claims = {int(c['rva'], 16): (c['symbol'], c['tu']) for c in plan['claims']}
+    pinned = {int(c['rva'], 16): (c['symbol'], c['tu']) for c in rj(META / 'level2_functions.json')}
+    slots = {int(s['rva'], 16): s for s in plan['slots']}
+    if claims != pinned or slots.keys() != pinned.keys() or len(slots) != len(plan['slots']) or len(claims) != len(plan['claims']):
+        raise ValueError('order plan and claim metadata differ')
+    expected = retail
+    if repack == 'omit':
+        expected = B.PE(retail.d)
+        for e in rj(META / 'level2_repack_patches.json')['entries']:
+            expected.write(int(e['rva'], 16), bytes.fromhex(e['original_hex']))
+    publics = F.map_publics(lb / 'game.map')
+    starts = exact = 0
+    failed = []
+    for rva, slot in slots.items():
+        size = slot['size']
+        hit = F.lookup(publics, slot['link_symbol'], slot['object'])
+        at = hit is not None and hit[0] == rva
+        starts += at
+        actual = image.read(rva, size) if size > 0 else None
+        if at and actual is not None and len(actual) == size:
+            exact += actual == retail.read(rva, size)
+            if actual == expected.read(rva, size):
+                continue
+        failed.append(dict(rva=hex(rva), symbol=claims[rva][0], size=size, linked_rva=hex(hit[0]) if hit else None))
+    return dict(claims=len(pinned), starts_at_retail_rva=starts, raw_exact_at_retail_rva=exact,
+                comparisons_failed=failed, equal_bytes_by_section=counts, pass_=not failed)
+
+
 def verify(a, cfg=None, out=None):
     global GAME_DATA
     cfg = cfg or load_config(a)
@@ -998,9 +1095,23 @@ def verify(a, cfg=None, out=None):
     final = (out / 'GAME.EXE').read_bytes()
     if sha(final) != receipt['final_sha256']:
         raise SystemExit('verify: out/GAME.EXE differs from the receipt')
-    cmp = B.compare(B.PE(final), B.PE(game), lb / 'game.map')
+    retail_mode = receipt.get('options', {}).get('layout') == 'retail'
+    filled = receipt.get('options', {}).get('fill_from_original', False)
+    resource_mode = 'original' if filled else receipt['resources']['mode']
+    try:
+        image, reference = B.PE(final), B.PE(game)
+        if retail_mode:
+            v['retail_layout'] = verify_retail_layout(image, reference, lb, receipt['options']['repack'])
+        cmp = B.compare(image, reference, lb / 'game.map')
+        v['resources'] = verify_resources(resource_mode, final, game)
+    except (ValueError, KeyError, TypeError, IndexError, struct.error, RecursionError) as e:
+        v.update(parseable=False, error=str(e), seconds=round(time.time() - t0, 1))
+        v['pass'] = False
+        wj(rpath, receipt)
+        raise SystemExit('verify: cannot validate final image: ' + str(e))
+    v['parseable'] = True
     wj(out / 'pe_compare.json', cmp)
-    ovl_img, ovl_ret = final[B.PE(final).end_of_sections():], game[B.PE(game).end_of_sections():]
+    ovl_img, ovl_ret = final[image.end_of_sections():], game[reference.end_of_sections():]
     v['pe'] = dict(file_size=cmp['file_size'], field_differences=cmp['field_differences'],
                    fields={k: cmp['fields'][k] for k in cmp['field_differences']},
                    sections_image=[(s['name'], s['vsize']) for s in cmp['sections']['image']],
@@ -1013,12 +1124,18 @@ def verify(a, cfg=None, out=None):
                         data_differs=len(cmp['resources']['data_differs'])),
                    entry=cmp['entry'], tls=cmp['tls'], relocations=cmp['relocations'], overlay=cmp['overlay'],
                    overlay_equal=ovl_img == ovl_ret, checksum=cmp['checksum'], directories=cmp['directories'])
-    v['resources'] = verify_resources(receipt['resources']['mode'], final, game)
+    v['resources']['link_input_mode'] = receipt['resources']['mode']
     log('verify resources (%s): %s' % (v['resources']['mode'], json.dumps(dict(
         ok=v['resources']['ok'], counts=v['resources'].get('counts'), rebased_section=v['resources'].get('rebased_section')))))
     # imgcheck of every claim in the final image (vendored imgcheck.py; it deletes its copy of the image)
+    check_image = lb / 'game.exe'
+    if filled and (lb.resolve().is_relative_to(REPO) or check_image.resolve().is_relative_to(REPO)):
+        raise SystemExit('--fill-from-original verification requires a working folder outside the repository')
+    # Never follow an old file link while staging the private verifier's image.
+    check_image.unlink(missing_ok=True)
+    with check_image.open('xb') as f:
+        f.write(final)
     GAME_DATA = game
-    shutil.copy2(out / 'GAME.EXE', lb / 'game.exe')
     if cfg.get('capstone') and Path(cfg['capstone']).is_dir():
         sys.path.insert(0, str(cfg['capstone']))
         try:
@@ -1063,7 +1180,8 @@ def verify(a, cfg=None, out=None):
     v['images_left'] = [str(p) for p in lb.glob('*.exe')]
     v['seconds'] = round(time.time() - t0, 1)
     v['pass'] = (not unexplained and not v['images_left'] and all(x['equal'] for x in v['tables'].values())
-                 and v['resources']['ok'] is not False)
+                 and v['resources']['ok'] is not False
+                 and (not retail_mode or v['retail_layout']['pass_']))
     wj(rpath, receipt)
     log(json.dumps(dict(imgcheck=v['imgcheck']['status'], unexplained=len(unexplained), explained=len(explained),
                         tables={k: x['equal'] for k, x in v['tables'].items()}, pe_field_differences=v['pe']['field_differences'],
@@ -1091,9 +1209,13 @@ def main():
     b.add_argument('--jobs', type=int, default=max(1, min(4, (os.cpu_count() or 2) // 2)))
     b.add_argument('--station-smoke', action='store_true', help='verify the adjacent compiler DLL and compile a fresh i386 test object')
     b.add_argument('--clean', action='store_true', help='ignore the object cache')
+    b.add_argument('--layout', choices=('retail', 'link'), default='retail',
+                   help='retail (default): ordered objects and source-byte placement; link: legacy pure-link layout')
+    b.add_argument('--fill-from-original', action='store_true',
+                   help='fill inventoried ranges from your hash-checked GAME.EXE; requires --out outside the repository')
     b.add_argument('--repack', choices=('apply', 'omit'), default='apply')
     b.add_argument('--res', choices=RES_MODES, default=None,
-                   help='resources: auto (default; original when a 1.001 GAME.EXE is configured, else own) | own | original | none')
+                   help='retail: auto/own use our source resources. Link: auto selects original when configured, else own')
     b.add_argument('--dbg-misc', choices=('table', 'synth', 'omit'), default='table')
     b.add_argument('--timestamp', default='retail')
     b.add_argument('--checksum', choices=('link', 'compute', 'retail', 'zero'), default='link')
