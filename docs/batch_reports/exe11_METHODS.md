@@ -1,7 +1,0 @@
-# Reproduction method
-
-Start at the commit in github_head.txt. Apply either cumulative change.diff from the repository root with git apply. The two patches are independently applicable to the pin. Use the repository tool tools/game_build/build_game.py build --station-smoke --verify --jobs 5 --res original with the licensed local inputs. Use independent clean object directories for acceptance. The compiler in the job copy was VC98/BIN/CL.EXE SHA-256 d9220fdfaf355c81f26e7b03c5dc628ec72ff81c99dc38ed98b1ad4bdbbb309c. The adjacent MSPDB60.DLL matched COMMON/MSDEV98/BIN/MSPDB60.DLL (SHA-256 7c90b80d42914562332e28c253415e72a80c6651003d08a9ffdc4ba6e27fc37c). Each compiler view compiled a fresh i386 smoke object before worker builds.
-
-Measure same-offset equal file bytes, at-retail section counts, and compare the imgcheck class keyed by original RVA. For the raw check, read all 547 build-receipt objects, verify each object's hash and run the pinned level2_check matcher with the canonical 1.001 function map. Preserve every class before promoting and reproduce the image hash in an independent clean build. Compare the trial with the immediately preceding accepted state as well as the original pin.
-
-For data attribution, bound each gap with named COFF contributions, retail instruction operands or unique nonzero byte sequences. Check file-backed data and zero-fill separately. Look up consumer stride or a matching declaration in independently versioned family code; disassemble apparent address hits before treating them as consumers.

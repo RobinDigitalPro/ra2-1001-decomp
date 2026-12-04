@@ -1,3 +1,0 @@
-# REPORT
-
-Accepted agent lp14’s canonical P for the next List_Proc investigation. Its measured baseline is 74 aligned instruction edits (1 slot, 49 structural, 24 register), calldiff 1 and 10,503 linked bytes in position. The older job source gives 130 edits, calldiff 22 and 13,368 linked bytes in lp14’s harness. The additional positional matches reward rollback placement that differs from retail. All numbers are supplied measurements checked against the tables and the archived placement evidence. This information review produced four documents, with no build, source edit or external post. The wide-register allocation is open pending lp15.

@@ -19,14 +19,14 @@ Our target binary is the GAME.EXE of an **old repack of Red Alert 2 1.001**, not
 | Functionally equivalent near misses (`metadata/level2_near_equal.json`) | none |
 | Matched with a documented repack patch (`metadata/level2_repack_patches.json`) | 5 |
 | Identical empty bodies placed by source order (`metadata/level2_order_placed.json`) | 28 |
-| Complete GAME.EXE built from this repository | 17,891 functions byte-identical at their original address in the linked image; 99.6% of the whole file identical to the original from this repository alone with our own resources, 99.92% with your own original resources (all but 3,387 bytes of data), every other one proven equivalent; startup table and imports equal to the original |
+| Complete GAME.EXE built from this repository | 17,891 functions byte-identical at their original address in the linked image; 99.6% of the whole file identical to the original from this repository alone with our own resources, 99.92% with your own original resources (all but 3,387 bytes of data) |
 
 - A function counts as **matched** only when every byte outside relocations equals the original and every relocation is bound to the right target.
 - **NEAR_EQUAL** functions differ only in register choice, instruction order or encoding. They are listed separately and do not count as matched.
 
 ## All source, finished and unfinished
 
-The repository contains all our source, including functions that are **not byte-identical yet**. Only the functions listed in `metadata/level2_functions.json` are verified matches; everything else is work in progress. See `docs/WORK_IN_PROGRESS.md`.
+The repository contains all our source, including functions that are **not byte-identical yet**. Only the functions listed in `metadata/level2_functions.json` are verified matches; everything else is work in progress.
 
 ## Layout
 
@@ -36,14 +36,8 @@ The repository contains all our source, including functions that are **not byte-
 - `src/recovered/` and `src/platform/`: an earlier, separate level-1 behavioural recovery (bounded, tested paths) and its test runtime. Not part of the readable byte-matching source.
 - `metadata/level2_functions.json`: every claim (RVA, mangled symbol, translation unit).
 - `metadata/level2_symbols.json`: the bound symbol map (symbol to original address, with evidence).
-- `tools/`: our level-2 matching and checking tools (see `tools/README.md`).
-- `docs/`:
-  - `GUIDE.md`: the matching guide with the VC6 rules we use;
-  - `compare/`: annotated comparisons of our code against community solutions;
-  - `lessons/`: method studies;
-  - `LINKCHECK_*.md`: the whole-executable link check;
-  - `REMATCH.md` and `DEFERRED_TO_END.md`: open quality and end-phase items;
-  - `SOURCES_CREDITS.md`: every source used.
+- `tools/game_build/`: the build of the complete GAME.EXE (`build_game.py`) and its link and layout steps; `tools/level2_reach.py` is used by it.
+- `docs/BUILD.md`: build instructions, options and what each build step does; `docs/SOURCES_CREDITS.md`: every source used.
 
 ## Licence
 
@@ -82,9 +76,10 @@ The result is `out/GAME.EXE` with a receipt (`out/receipt.json`). Never commit o
 The build prints which resources it used. Resources taken from your GAME.EXE stay inside `out/`.
 
 **Verify.** With your GAME.EXE, `python -I tools/game_build/build_game.py build --verify --game-exe <path>` compares the result
-with it. On 2026-12-02, 17,735 of 17,888 claimed functions were byte-identical in the linked image with either resource mode.
-152 more were proven equivalent, and one differs only in an explained repack operand address. With the original resources, the resource section and the debug record are identical
-as well. The remaining differences are layout only: section sizes, addresses, the import order and the checksum.
+with it. On 2026-12-04 all 17,891 claimed functions were byte-identical at their original address, and the whole code section was
+identical. With our own resources 18,237 of 4,387,088 bytes differ (14,850 of them our own texts and art, by design); with the
+original resources 3,387 bytes of data differ. Nothing is copied from your GAME.EXE unless you ask for it explicitly
+(`--fill-from-original`, see `docs/BUILD.md`).
 
 Details, options and measured times: `docs/BUILD.md`.
 

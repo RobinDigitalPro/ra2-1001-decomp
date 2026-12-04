@@ -1,3 +1,0 @@
-# What transferred across experiments
-
-Definitions of very small virtual methods can determine where much larger global initializer runs land. In this unit, moving four definitions after the globals corrected 32 additional starts beyond the two dialog gains. Holding the next template at its prior exact address helped distinguish a local ordering repair from a translation of the entire tail. The same tactic on the Mouse destructor alone had no measurable placement benefit. Archive a trial against its immediate parent and keep the first displaced contribution separate from the first raw byte difference.

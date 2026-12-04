@@ -1,8 +1,0 @@
-# Round 14 method and replay
-
-The reference checkout is commit cbf5dd44e8df68c7a6b1283351556c9fc9c12926. Each candidate or state directory contains a cumulative change.diff relative to that commit. Apply a single cumulative patch in a fresh checkout. Source candidates can be evaluated independently.
-
-1. Provide the locally licensed VC6, UASM and reference game inputs through the repository's existing build configuration. In the private compiler copy, copy COMMON/MSDEV98/BIN/MSPDB60.DLL beside VC98/BIN/CL.EXE and compare SHA-256. Run preflight.py from the job directory to compile a probe and assert i386 COFF. This job verified DLL SHA-256 7c90b80d42914562332e28c253415e72a80c6651003d08a9ffdc4ba6e27fc37c.
-2. Run the normal Python entry point tools/game_build/build_game.py build --station-smoke --verify --jobs 5 --res original. The screen may reuse independently hashed TU objects. Acceptance requires two separate clean roots and matching output SHA-256. All image observations are static.
-3. Check all 17,891 raw claims against the actual objects and the canonical checker, compare non-exact linked classifications by individual RVA, and inspect object-edit rows against round 13. Compare addresses of distinct independently paired contribution starts in all sections. Equal bytes and PE VirtualSize provide additional diagnostics.
-4. For each accepted state rerun the prior rank_text_causes.py with the exediff tools, result checkout and retail image. Source families are ranked by displaced local starts. A simulation estimates gains from local ordering only. Record measured gains separately.

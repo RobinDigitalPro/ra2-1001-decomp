@@ -1,5 +1,0 @@
-# Proposed next experiments
-
-1. From the predicate state, retail RVAs 0x330b80, 0x330ba0 and 0x330bb0 hold the constructor, destructor and Is_Cancelled method of SimpleWonlineDialogControl. They precede 20 functions that now start exactly 0x40 early, from Spaces_To_Underscores through ViewHTML. The constructor/destructor definitions are presently below Ask_Locale, while the virtual override is in the class body. Test a genuine declaration/definition placement before Spaces_To_Underscores. Measure the first-user vtable, class dependencies, and inlining at Connect_To_Server and Login_Wonline before accepting it. The next verification point is the first 20 starts and preservation of all raw claims.
-2. Inspect the first missing queue initializer in the largest Globals owner. Identify an owner by relocations and initialization semantics before any source move. A pure local method shuffle has zero predicted exact-start gain here.
-3. Recheck the crate candidate when the upstream const base displacement changes. For SESSION, seek an interior relocation or a sibling debug symbol that identifies the unknown extent. Numbers alone cannot choose a declaration.
