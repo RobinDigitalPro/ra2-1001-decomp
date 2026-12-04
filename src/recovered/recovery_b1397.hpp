@@ -1,6 +1,0 @@
-#pragma once
-#include "recovered/floating_b61_memory.hpp"
-namespace ra2::recovered::b1397 {
-using floating_b61::Memory;using floating_b61::Inputs;
-std::uint32_t fun_00657f30(Memory&,const Inputs&);
-}
