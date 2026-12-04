@@ -219,100 +219,9 @@ void Dropship_Screen(void)
 	 */
 	#define SLOT_PER_DROPSHIP DropshipLoadoutClass::MAX_ENTRIES
 
-	/*
-	 * The cameo grid the player picks units from. It is two columns of four,
-	 * each cameo separated from the next by the gap values.
-	 */
-	static const int _cameo_count = 8;
-	static const int _cameo_x = 491;
-	static const int _cameo_y = 25;
-	static const int _cameo_width = 64;
-	static const int _cameo_height = 48;
-	static const int _cameo_gap_x = 4;
-	static const int _cameo_gap_y = 2;
-
-	/*
-	 * The two buttons that scroll the cameo grid, and the places they occupy
-	 * in the button array.
-	 */
-	static const int _up_x = 527;
-	static const int _up_y = 229;
-	static const int _down_x = 557;
-	static const int _down_y = 229;
-	static const int _up_index = 8;
-	static const int _down_index = 9;
-
-	/*
-	 * The loadout slots the chosen units are shown in. They follow the scroll
-	 * buttons in the button array, and wrap onto a second row after two of them.
-	 */
-	static const int _slot_index = 10;
-	static const int _slot_width = 64;
-	static const int _slot_gap_x = 2;
-	static const int _slot_x = 53;
-	static const int _slot_height = 48;
-
-	/*
-	 * Units cheaper than this are never offered.
-	 */
-	static const int _minimum_cost = 10;
-
-	/*
-	 * The green lights that flash beside the dropship as it is loaded.
-	 */
-	static const int _light_rate = 100;
-	static const int _light_x = 371;
-
-	/*
-	 * A cameo that has just been used up fades between the two alpha levels at
-	 * this rate.
-	 */
-	static const int _fade_rate = 10;
-	static const int _fade_low = 63;
-	static const int _fade_scale = 70;
-
-	/*
-	 * The looping animation printed down the left of the screen.
-	 */
-	static const int _loadout_rate = 250;
-	static const int _loadout_x = 45;
-	static const int _loadout_y = 0;
-
-	/*
-	 * How quickly a cameo dissolves into the slot it was dropped into.
-	 */
-	static const int _dissolve_scale = 30;
-	static const int _dissolve_rate = 7;
-
-	/*
-	 * The credits readout, and how often it is allowed to count toward the
-	 * amount the player has left.
-	 */
-	static const int _money_x = 500;
-	static const int _money_y = 385;
-	static const int _money_rate = 50;
-
-	/*
-	 * A button stays "clicked" for this long, so that holding the mouse down
-	 * does not load the dropship in one go.
-	 */
-	static const int _click_delay = 300;
-
-	/*
-	 * A third button width, which nothing reads: every rect that could have
-	 * spent it folds to the same bytes the cameo width gives.
-	 */
-	static const int _button_width = 64;
-
-	/*
-	 * The light that blinks in the cockpit. It is stepped at this rate once it
-	 * starts, and it only starts on the rare frame that the chance comes up.
-	 */
-	static const int _pilot_rate = 150;
-	static const float _pilot_chance = 0.02f;
-	static const int _pilot_x = 284;
-	static const int _pilot_y = 151;
-	static const int _pilot_delay = 5;
+#define DROPSHIP_CONSTANT(type, name, value) static const type name = value;
+#include "dropship_screen_constants.inc"
+#undef DROPSHIP_CONSTANT
 
 	static const int _loadout_slot_ys[3][3][SLOT_PER_DROPSHIP] = {
 		{
@@ -1004,8 +913,9 @@ void Dropship_Screen(void)
 /// <param name="center">Should the readout be centered about the draw point?</param>
 void Draw_Cost(int cost, int maxcost, Surface & surface, Point2D const & drawpoint, wchar_t const * title, bool center, ConvertClass & drawer, Blitter const * blitter)
 {
-	static const int _width = 110;
-	static const int _height = 15;
+#define DROPSHIP_CONSTANT(type, name, value) static const type name = value;
+#include "dropship_cost_constants.inc"
+#undef DROPSHIP_CONSTANT
 
 	static wchar_t cost_text[16]; // level-2 1.001: wide text
 	static wchar_t max_text[16]; // level-2 1.001: 16 like cost_text: retail 0x83ade8, the next separate object (Dropship.cpp COORD_NONE, claim-bound) is at 0x83ae08 (fieldtwin1)
@@ -1051,11 +961,9 @@ void Draw_Cost(int cost, int maxcost, Surface & surface, Point2D const & drawpoi
 /// <param name="allowed">May the player take this unit along?</param>
 void Draw_Unit_Info(Surface *surface, ConvertClass *drawer, TechnoTypeClass *techtype, bool allowed)
 {
-	static const int _xpos = 450;
-	static const int _ypos = 300;
-	static const int _width = 190;
-	static const int _height = 80;
-	static const int _offset = 15;
+#define DROPSHIP_CONSTANT(type, name, value) static const type name = value;
+#include "dropship_unit_constants.inc"
+#undef DROPSHIP_CONSTANT
 
 	Rect rect1 = Rect(_xpos, _ypos, _width, _height);
 	Point2D point = Point2D((HiddenSurface->Get_Width() - surface->Get_Width()) / 2, (HiddenSurface->Get_Height() - surface->Get_Height()) / 2);

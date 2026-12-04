@@ -45,6 +45,7 @@
 #include "geoconst1.h" // level-2 1.001: per-module geometry constants
 
 #include "taction.h"
+#include "meteor_shower_scale.inc"
 
 #include "_keyboar.h"
 #include "_map.h"
@@ -2404,7 +2405,7 @@ bool TActionClass::TAction_CLEAR_LOCAL(HouseClass * , ObjectClass * , TriggerCla
 /// </summary>
 bool TActionClass::TAction_METEOR_SHOWER(HouseClass * , ObjectClass * , TriggerClass * , Cell const & )
 {
-	static const int _scale = 70;
+	static const int _scale = METEOR_SHOWER_SCATTER_SCALE;
 	static int _counts[SHOWER_COUNT] = {1, 5, 9, 15};
 
 	Cell waypoint = Scen->Get_Waypoint_Cell(EffectLocation);

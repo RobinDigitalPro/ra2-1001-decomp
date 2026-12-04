@@ -696,7 +696,7 @@ void InfantryClass::Draw_It(Point2D const & xpoint, Rect const & cliprect) const
 **	specifies the frame rate as well as if the animation can be aborted.
 */
 // interruptible, mobile, randomstart, rate
-DoStruct const InfantryClass::MasterDoControls[DO_COUNT] = {
+DoStruct const InfantryClass::MasterDoControls[38] = {
 	{true,	false,	false,	0},	// DO_STAND_READY
 	{true,	false,	false,	0},	// DO_STAND_GUARD
 	{true,	false,	false,	6},	// DO_PRONE
@@ -713,12 +713,28 @@ DoStruct const InfantryClass::MasterDoControls[DO_COUNT] = {
 	{false,	false,	false,	1},	// DO_EXPLOSION2_DEATH
 	{false,	false,	false,	1},	// DO_GRENADE_DEATH
 	{false,	false,	false,	1},	// DO_FIRE_DEATH
-	// level-2 1.001: the 1.001 table holds these values for entries 16..20 (verified by data content at 0x78e474)
-	{true,	false,	false,	3},	/// DO_HOVER
-	{true,	true,	true,	1},	/// DO_FLY
-	{true,	false,	false,	3},	/// DO_TUMBLE
-	{true,	false,	false,	3},	/// DO_FIREFLY
-	{false,	false,	false,	1},	/// DO_STRUGGLE
+	{true,	false,	false,	3},	// DO_TREAD
+	{true,	true,	true,	1},	// DO_SWIM
+	{true,	false,	false,	3},	// DO_WET_IDLE1
+	{true,	false,	false,	3},	// DO_WET_IDLE2
+	{false,	false,	false,	1},	// DO_WET_DIE1
+	{false,	false,	false,	1},	// DO_WET_DIE2
+	{true,	false,	false,	1},	// DO_WET_ATTACK
+	{true,	true,	false,	2},	// DO_HOVER
+	{true,	true,	false,	1},	// DO_FLY
+	{true,	true,	false,	1},	// DO_TUMBLE
+	{true,	true,	false,	1},	// DO_FIREFLY
+	{false,	false,	false,	1},	// DO_DEPLOY
+	{true,	false,	false,	1},	// DO_DEPLOYED
+	{true,	false,	false,	1},	// DO_DEPLOYED_FIRE
+	{true,	false,	false,	1},	// DO_DEPLOYED_IDLE
+	{false,	false,	false,	1},	// DO_UNDEPLOY
+	{true,	false,	false,	3},	// DO_CHEER
+	{true,	false,	false,	1},	// DO_PARADROP
+	{false,	false,	false,	3},	// DO_AIR_DEATH_START
+	{false,	false,	false,	1},	// DO_AIR_DEATH_FALLING
+	{false,	false,	false,	3},	// DO_AIR_DEATH_FINISH
+	{true,	true,	true,	4},	// DO_PANIC
 };
 
 

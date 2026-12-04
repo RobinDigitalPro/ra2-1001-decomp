@@ -1,0 +1,2 @@
+DROPSHIP_CONSTANT(int, _width, 110)
+DROPSHIP_CONSTANT(int, _height, 15)

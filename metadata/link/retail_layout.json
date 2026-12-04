@@ -1,4 +1,5 @@
 {
+ "historical_symbol_stream_sizes": {"fpo": 287072, "codeview": 26027912},
   "entry_rva": 3609552,
   "imports_rva": 3873864,
   "resources_rva": 7413760,

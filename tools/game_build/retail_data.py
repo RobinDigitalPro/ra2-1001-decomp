@@ -11,6 +11,8 @@ import struct
 import sys
 from pathlib import Path
 
+import retail_crt_alignment
+import writable_alignment
 import retail_alignment
 import retail_rtti
 from coffmatch import Obj
@@ -193,6 +195,22 @@ class ObjectData:
                 data = data[:prefix[0]]
             emit(base + pos, data, category, relocation=True)
 
+    def align_neighbors(self, row, emit):
+        """Check two named, consecutive contributions and align the second section."""
+        left, right = row
+        for number, name, offset, _ in (left, right):
+            if (number, name, offset) not in self.labels:
+                raise ValueError(f'COFF boundary label changed: {self.provider} {name}')
+        first, following = (self.obj.sections[item[0] - 1] for item in row)
+        alignment_code = (following['chars'] >> 20) & 15
+        if not 1 <= alignment_code <= 14 or right[2] != 0:
+            raise ValueError(f'invalid following section alignment: {self.provider} {right[1]}')
+        alignment = 1 << (alignment_code - 1)
+        end = left[3] + first['size']
+        if (end + alignment - 1) & -alignment != right[3]:
+            raise ValueError(f'COFF sections no longer adjacent: {self.provider} {left[1]}, {right[1]}')
+        emit(end, bytes(right[3] - end), 'data.linker_padding')
+
     def place_crt(self, row, emit):
         number, pos, dst, name, target_rva = row
         if not self.obj.sections[number - 1]['name'].startswith('.CRT$X'):
@@ -208,13 +226,13 @@ def apply(repo, build, linked, image, write, vc6):
         if header['schema'] != 1:
             raise ValueError('unsupported retail data metadata schema')
         records = [json.loads(line) for line in stream]
-    for filename in ('data_extra.jsonl', 'retail_guid_members.jsonl'):
+    for filename in ('data_extra.jsonl', 'retail_guid_members.jsonl', 'writable_names.jsonl', 'writable_descriptors.jsonl', 'writable_join_names.jsonl', 'mapgen_limits.jsonl'):
         with (repo / 'metadata/link' / filename).open(encoding='utf-8-sig') as stream:
             records.extend(json.loads(line) for line in stream if line.strip())
     manifest = json.loads((build / 'objects_game.json').read_text(encoding='utf-8-sig'))
-    paths = {r['tu']: build / r['object'] for r in manifest['units']}
+    paths = {r['tu']: build / r['object'] for r in manifest['units'] + manifest.get('layout_units', [])}
     providers = [r['provider'] for r in records if 'provider' in r]
-    libraries = archive_objects(repo, vc6, providers)
+    libraries = archive_objects(repo, vc6, providers + retail_crt_alignment.ALIGNMENT_MEMBERS)
     counts = collections.defaultdict(collections.Counter)
 
     def emit(offset, payload, category, relocation=False):
@@ -250,9 +268,13 @@ def apply(repo, build, linked, image, write, vc6):
         elif 'symbol' in record:
             obj.place_symbol(record['symbol'], emit)
             contributions.add(obj, record['symbol'])
+        elif 'adjacent_sections' in record:
+            obj.align_neighbors(record['adjacent_sections'], emit)
         elif 'crt' in record:
             obj.place_crt(record['crt'], emit)
     contributions.apply(emit)
+    retail_crt_alignment.apply(paths, libraries, emit)
+    writable_alignment.apply(repo, paths, emit)
     retail_alignment.import_alignment([row for row in records if 'dll' in row], emit)
     retail_rtti.apply(repo, emit)
     return {'recipe': 'metadata/link/retail_data.jsonl', 'providers': len(providers),

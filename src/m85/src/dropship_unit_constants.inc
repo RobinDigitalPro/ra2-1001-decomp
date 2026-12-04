@@ -1,0 +1,5 @@
+DROPSHIP_CONSTANT(int, _xpos, 450)
+DROPSHIP_CONSTANT(int, _ypos, 300)
+DROPSHIP_CONSTANT(int, _width, 190)
+DROPSHIP_CONSTANT(int, _height, 80)
+DROPSHIP_CONSTANT(int, _offset, 15)

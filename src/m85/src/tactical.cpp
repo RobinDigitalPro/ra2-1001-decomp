@@ -3746,7 +3746,7 @@ void Tactical::Reset_Dirty_Rectangles(void)
 /// <param name="inshroud">Should the line be drawn through shrouded/unmapped cells?</param>
 void Tactical::Draw_Rally_Points(bool inshroud)
 {
-	static bool _pattern[8] = {
+	static bool _pattern[16] = {
 		true,
 		true,
 		true,
@@ -3754,7 +3754,7 @@ void Tactical::Draw_Rally_Points(bool inshroud)
 		true,
 		false,
 		false,
-		false
+		false, true, true, true, true, true, false, false, false  // The line drawer indexes all 16 dash positions.
 	};
 
 	int phase = (0x7FFFFFFF - Frame) % TICKS_PER_SECOND;
@@ -3829,7 +3829,8 @@ static wchar_t WaypointText[4]; // RA2: the wide waypoint number text
 /*
  * Dash pattern for the animated "marching" line that joins the selected waypoint path.
  */
-static bool Draw_WaypointPoint_Line_Style[8] = {
+#pragma data_seg(".data$wwdash")
+static bool Draw_WaypointPoint_Line_Style[16] = {
 	true,
 	true,
 	true,
@@ -3837,8 +3838,9 @@ static bool Draw_WaypointPoint_Line_Style[8] = {
 	true,
 	false,
 	false,
-	false
+	false, true, true, true, true, true, false, false, false  // The line drawer indexes all 16 dash positions.
 };
+#pragma data_seg()
 
 
 /// <summary>

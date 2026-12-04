@@ -276,7 +276,7 @@ class InfantryClass : public FootClass
 
 	private:
 
-		static DoStruct const MasterDoControls[DO_COUNT];
+		static DoStruct const MasterDoControls[38];
 
 		/*
 		 * This is the name of the scenario INI section that the preplaced infantry are

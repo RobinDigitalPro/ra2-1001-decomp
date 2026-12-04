@@ -209,7 +209,7 @@
 #include "color.hh"
 #include "strategy.hh"
 #include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses); MERGED (merge2): at the module start, as the retail block
-
+#include "house_naval_limits.inc"
 extern HouseClass * ObserverHouse; // RA2: 0x00A72D28, the house of the observer (the player with team -1), as stats.cpp declares it
 enum CountAnchorAIBuildDefense { CountAnchorAIBuildDefense_1, CountAnchorAIBuildDefense_2, CountAnchorAIBuildDefense_3, CountAnchorAIBuildDefense_4 }; // level-2 1.001: COUNT ANCHOR (end phase, pcr1 2026-12-02) 5 C1 symbol numbers: the one count window of this TU for AI_Build_Defense 0xf0690 (its named locals are numbered from the TU-wide C1 symbol sequence number, W54; endB trace: -1 for every local without the old MuteSWLaunches line). It replaces three declarations that existed only for this count: the unused extern MuteSWLaunches (Session.MultiplayerObserver, link8) and the foot.h On_Ground_Anchor / unit.h Get_Max_Speed_Anchor member declarations (2 numbers each, trace1), which are gone from the shared headers. Full check: every claim exact; re-gauge (pcr1 tools/var.py HOUSE5_TO_<n>) after a declaration change before AI_Build_Defense.
 int __fastcall Sidebar_Which_Tab_By_Category(RTTIType, int, bool); // RA2: 0x681940, the sidebar tab of a kind and build category (defined in sidebar.cpp)
@@ -7537,7 +7537,7 @@ void HouseClass::Plan_Naval_Yard_Path(int node) // RA2: RA2's form
 	int zone = Map.Get_Cell_Zone(center, MZONE_NORMAL, false); // RA2: as above
 	Cell start = Map.Nearby_Location(center, SPEED_FOOT, zone, MZONE_NORMAL, false, Point2D(1, 1), false, false, false, true, Cell(0, 0), false); // RA2: as above
 	int water_zone = -1; // RA2: as above
-	if (Map.Largest_Water_Zone(water_zone) < 3000) { // RA2: as above
+	if (Map.Largest_Water_Zone(water_zone) < HouseNavalMinimumWaterCells) { // RA2: as above
 		Base.Nodes.Delete_Index(node); // RA2: as above
 		IsNavalBaseAllowed = false; // RA2: as above
 		return; // RA2: as above
@@ -7554,7 +7554,7 @@ void HouseClass::Plan_Naval_Yard_Path(int node) // RA2: RA2's form
 	}
 
 	DynamicVectorClass<Cell> cells; // RA2: as above
-	Map.Find_Naval_Yard_Cells(center, 25, 30, 10, water_zone, cells, width, height); // RA2: as above
+	Map.Find_Naval_Yard_Cells(center, HouseNavalSearchRadius, HouseNavalCandidateLimit, 10, water_zone, cells, width, height); // RA2: as above
 	if (cells.Count() == 0) { // RA2: as above
 		Base.Nodes.Delete_Index(node); // RA2: as above
 		IsNavalBaseAllowed = false; // RA2: as above

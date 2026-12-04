@@ -156,6 +156,9 @@ def prepare(build, units, objects, claims, libraries, receipt):
                 asm_entries.append((rva, key, sec))
         if asm_entries:
             assemblies.append((obj, tu, asm_entries))
+        if tu == 'src/m85/src/infantry.cpp':
+            from retail_infantry_extent import native_infantry_extent
+            native_infantry_extent(raw)
         (objdir / obj).write_bytes(raw)
     if len({s['link_symbol'] for s in slots}) != len(claims) or len({s['rva'] for s in slots}) != len(claims):
         raise ValueError('each claim must have a distinct orderable symbol and RVA')

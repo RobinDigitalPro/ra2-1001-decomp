@@ -128,7 +128,21 @@ def compose(repo, lb, linked, options, tables, receipt, donor=None):
     steps['timestamp'] = dict(linked=hex(native.get('timedatestamp')), final=hex(ts))
     pe.put('timedatestamp', ts)
     if options.dbg_misc != 'omit':
-        struct.pack_into('<I', pe.d, pe.off(pe.dir(6)[0]) + 4, ts)
+        directory = pe.off(pe.dir(6)[0])
+        struct.pack_into('<I', pe.d, directory + 4, ts)
+        # REBASE exposes only the first entry. The two inactive LINK records
+        # describe historical external symbol streams and retain their timestamps.
+        if steps['dbg_misc']['linked_debug_types'] != [4, 3, 2]:
+            raise ValueError('unexpected pre-split debug directory order')
+        stride = struct.calcsize('<IIHHIIII')
+        for index in (1, 2):
+            struct.pack_into('<I', pe.d, directory + stride * index + 4, ts)
+        debug_sizes = layout['historical_symbol_stream_sizes']
+        fpo, codeview = directory + stride, directory + 2 * stride
+        struct.pack_into('<I', pe.d, fpo + 16, debug_sizes['fpo'])
+        struct.pack_into('<I', pe.d, codeview + 16, debug_sizes['codeview'])
+        fpo_file_offset, = struct.unpack_from('<I', pe.d, fpo + 24)
+        struct.pack_into('<I', pe.d, codeview + 24, fpo_file_offset + debug_sizes['fpo'])
     if options.checksum == 'compute':
         pe.put('checksum', 0)
         pe.put('checksum', pe.checksum())

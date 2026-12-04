@@ -15,9 +15,13 @@ class Contributions:
         if not 1 <= alignment_code <= 14:
             return
         alignment = 1 << (alignment_code - 1)
-        if offset == 0:
+        # Vtables have a complete-object locator before the public label.
+        vtable = name.startswith('??_7') and offset in (0, 4)
+        readonly_scalar = name.startswith('__real@') and offset == 0
+        complete_readonly = base < 0x3b4000 and section['chars'] & 0x1000 and (vtable or readonly_scalar)
+        if offset == 0 or complete_readonly:
             self.starts[base].add((alignment, name))
-        if not name.startswith(('??_C@', '??_R')) or offset:
+        if not complete_readonly and (not name.startswith(('??_C@', '??_R')) or offset):
             return
         # These compiler-generated data contributions start with their COMDAT
         # label. Their full initialized section extent determines the next gap.
@@ -42,7 +46,13 @@ class Contributions:
 
 def import_alignment(recipes, emit):
     """The PE hint/name table aligns each name and hint pair to a WORD."""
+    # DLL names and hint/name records share LINK's WORD-aligned name area.
+    name_starts = {row['name'] for row in recipes}
+    name_starts.update(rva for row in recipes for _, rva in row['imports'] if rva is not None)
     for row in recipes:
+        end = row['name'] + len(row['dll'].encode('ascii')) + 1
+        if end & 1 and end + 1 in name_starts:
+            emit(end, bytes(1), 'rdata.linker_padding')
         for name, hint_rva in row['imports']:
             if hint_rva is None:
                 continue

@@ -74,7 +74,7 @@ enum CountAnchorLevelLeptonH { CountAnchorLevelLeptonH_1, CountAnchorLevelLepton
 #include "_keyboar.h" // RA2: Keyboard->Clear in Map_Seed_Dialog_Proc
 #include "keyboard.h" // RA2: as above
 #include "findmake.h" // RA2: TGet_TypeList, used by Read_RMG_INI
-
+#include "mapgen_limits.inc"
 #define RA2_SOURCE "C:\\RA2\\MapGen.cpp" // RA2: the file name RA2 passes to StringTable::LoadString
 
 rc_ptr<WDTTerritory> Find_WDT_Territory(int index); // RA2: 0x769690, the tour's territory with this index (not in this module)
@@ -1656,7 +1656,7 @@ bool MapRegionClass::Connect_Regions_With_Bridge(MapRegionClass *region1,MapRegi
 	int tries = 0;
 	bool result = false;
 
-	for (; tries < 200; tries++) { // RA2: as above
+	for (; tries < MAP_BRIDGE_ATTEMPT_LIMIT; tries++) { // RA2: as above
 		if (result) {
 			break;
 		}
@@ -1782,7 +1782,7 @@ bool MapRegionClass::Connect_Regions_With_Bridge(MapRegionClass *region1,MapRegi
 		}
 
 		Rect bridge(0, 0, 0, 0);
-		int max_len = tries / 25 + 8;
+		int max_len = tries / 25 + MAP_INITIAL_MAXIMUM_BRIDGE_LENGTH;
 
 		if (allow_rect3 && len2 < max_len) {
 			bridge = Rect(rect3.X, rect3.Y, rect4.X - rect3.X + 1, 3);
@@ -1947,10 +1947,10 @@ void MapRegionClass::Make_Region_Connections(void)
 	if (ContainsWater) {
 		for (int i = 0; i < NeighborRegions->Count() - 1; i++) {
 			MapRegionClass * region = From_ID((*NeighborRegions)[i]);
-			if (region->NeighborRegions->Count() > 1 || region->CellCount > 50) {
+			if (region->NeighborRegions->Count() > 1 || region->CellCount > MAP_CONNECTION_REGION_SIZE_THRESHOLD) {
 				for (int k = i + 1; k < NeighborRegions->Count(); k++) {
 					MapRegionClass * region2 = From_ID((*NeighborRegions)[k]);
-					if ((region2->NeighborRegions->Count() > 1 || region2->CellCount > 50) && !region2->ContainsWater) {
+					if ((region2->NeighborRegions->Count() > 1 || region2->CellCount > MAP_CONNECTION_REGION_SIZE_THRESHOLD) && !region2->ContainsWater) {
 						if (region2->CellHeight == region->CellHeight && region->CellHeight == CellHeight) {
 							Connect_Regions_With_Bridge(region, region2);
 						}
@@ -1973,7 +1973,7 @@ void MapRegionClass::Make_Region_Connections(void)
 				MapRegionClass * region2 = From_ID(id1);
 				DynamicVectorClass<Cell> * cells = region2->Build_Border_Cell_List();
 
-				while (total < target && tries < 100) {
+				while (total < target && tries < MAP_REGION_CONNECTION_ATTEMPT_LIMIT) {
 					Cell cell = (*cells)[Pick_Random_UInt(0, cells->Count() - 1)];
 					if (Map.In_Local_Radar(cell)) {
 						total += region2->Connect_Regions_With_Ramp(cell, id2, (float)tries * 0.01f) ? 1 : 0; // RA2: the third argument is a float density rising by 0.01 per try (0x7A5DF0), not a flag after 50 tries
@@ -2137,7 +2137,7 @@ unsigned MapRegionClass::Build_Neighbor_Region_Mask(Cell const & cell, bool & va
 	int ox = c.X;
 	int oy = c.Y;
 
-	if (!MapGeneratorClass::Region_Cell_Count_At_Least(Rect(ox, oy, 5, 5), ID, unknown, required)) { // RA2: the computed count instead of 6
+	if (!MapGeneratorClass::Region_Cell_Count_At_Least(Rect(ox, oy, MAP_NEIGHBOR_PATCH_WIDTH, MAP_NEIGHBOR_PATCH_HEIGHT), ID, unknown, required)) { // RA2: the computed count instead of 6
 		valid = false;
 		return(0);
 	}
@@ -2146,7 +2146,7 @@ unsigned MapRegionClass::Build_Neighbor_Region_Mask(Cell const & cell, bool & va
 	for (int y = 0; y < 3; y++) {
 		for (int x = 0; x < 3; x++) {
 			if (y != 1 || x != 1) {
-				if (MapGeneratorClass::Region_Cell_Count_At_Least(Rect(ox + 5 * (x - 1), oy + 5 * (y - 1), 5, 5), ID, unknown, required)) { // RA2: as above
+				if (MapGeneratorClass::Region_Cell_Count_At_Least(Rect(ox + MAP_NEIGHBOR_PATCH_WIDTH * (x - 1), oy + MAP_NEIGHBOR_PATCH_HEIGHT * (y - 1), MAP_NEIGHBOR_PATCH_WIDTH, MAP_NEIGHBOR_PATCH_HEIGHT), ID, unknown, required)) { // RA2: as above
 					/// One bit per neighboring direction, clockwise from the northeast, laid out
 					/// as a 3x3 grid so that it can be indexed by the offsets of the scan below.
 					static int _facing_bits[3][3] = {
@@ -2920,7 +2920,7 @@ void MapRegionClass::Place_Start_Points(int first_waypoint) // RA2: not in TibSu
 	} while (extra > 2); // RA2
 	int wanted = StartCount * 15 + extra; // RA2
 
-	for (int tries = 0; cells.Count() < wanted && tries < 300; tries++) { // RA2
+	for (int tries = 0; cells.Count() < wanted && tries < MAP_START_POINT_ATTEMPT_LIMIT; tries++) { // RA2
 		unsigned int last = Cells.Count() - 1; // RA2
 		unsigned int pick; // RA2
 		do { // RA2
@@ -5553,7 +5553,7 @@ void MapGeneratorClass::Seed_Land_Type1(void) // RA2: RA2's form of Seed_Land_Ty
 	bounds.Y++; // RA2: as above
 	bounds.Width -= 2; // RA2: as above
 	bounds.Height -= 2; // RA2: as above
-	while (current < target && tries < 100) { // RA2: as above
+	while (current < target && tries < MAP_LAND_TYPE1ATTEMPT_LIMIT) { // RA2: as above
 		int size = (int)((target - current) * (double)total); // RA2: as above
 		size = MIN(size, maximum); // RA2: as above
 		current = (double)(placed += Spread_Land(size, bounds, seed, true, Cell(origin.X, origin.Y), 0.75, true)) / (double)total; // RA2: as above
@@ -5631,7 +5631,7 @@ void MapGeneratorClass::Seed_Land_Type2(void) // RA2: RA2's form of Seed_Land_Ty
 		double half_height = (double)bounds.Height * 0.5; // RA2: as above
 		double inverse_y = 1.0 / (half_height * half_height); // RA2: as above
 
-		while (current < target && tries < 100) { // RA2: as above
+		while (current < target && tries < MAP_LAND_TYPE2ATTEMPT_LIMIT) { // RA2: as above
 			int size = (int)((target - current) * (double)total); // RA2: as above
 			size = MIN(size, maximum); // RA2: as above
 			current = (double)(placed += Spread_Land(size, bounds, seed, true, Cell(origin.X, origin.Y), 0.75, true)) / (double)total; // RA2: as above
@@ -6516,7 +6516,7 @@ bool MapGeneratorClass::Seed_River(const Cell & cell, double start_angle, bool i
 		}
 	}
 
-	if (seeded_count < 40) {
+	if (seeded_count < MAP_RIVER_SEED_THRESHOLD) {
 		success = false;
 	}
 
@@ -6671,44 +6671,44 @@ bool MapGeneratorClass::Place_Waterfall(int region_id, Cell const & cell1, Cell 
 
 	switch (direction) { // RA2: RA2's form
 		case FACING_N: { // RA2: RA2's form
-			pre=Rect(cell1.X - 2,cell1.Y - 12,cell2.X - cell1.X + 5,12); // RA2: RA2's form
+			pre=Rect(cell1.X - 2,cell1.Y - MAP_WATERFALL_PREPARATION_DEPTH,cell2.X - cell1.X + 5,MAP_WATERFALL_PREPARATION_DEPTH); // RA2: RA2's form
 
-			seed=Rect(cell1.X,cell1.Y - 4,cell2.X - cell1.X + 1,4); // RA2: RA2's form
+			seed=Rect(cell1.X,cell1.Y - MAP_WATERFALL_SEED_DEPTH,cell2.X - cell1.X + 1,MAP_WATERFALL_SEED_DEPTH); // RA2: RA2's form
 
-			patch=Rect(cell1.X,cell1.Y - 12,cell2.X - cell1.X + 1,8); // RA2: RA2's form
+			patch=Rect(cell1.X,cell1.Y - MAP_WATERFALL_PREPARATION_DEPTH,cell2.X - cell1.X + 1,MAP_WATERFALL_PATCH_DEPTH); // RA2: RA2's form
 
 			bounds_rect = Rect(0, seed.Y, MAP_CELL_W, MAP_CELL_H - seed.Y); // RA2: RA2's form
 			center = Cell(seed.X, seed.Y); // RA2: RA2's form
 			break; // RA2: RA2's form
 		}
 		case FACING_S: { // RA2: RA2's form
-			pre=Rect(cell2.X - 2,cell2.Y + 1,cell1.X - cell2.X + 5,12); // RA2: RA2's form
+			pre=Rect(cell2.X - 2,cell2.Y + 1,cell1.X - cell2.X + 5,MAP_WATERFALL_PREPARATION_DEPTH); // RA2: RA2's form
 
-			seed=Rect(cell2.X,cell2.Y + 1,cell1.X - cell2.X + 1,4); // RA2: RA2's form
+			seed=Rect(cell2.X,cell2.Y + 1,cell1.X - cell2.X + 1,MAP_WATERFALL_SEED_DEPTH); // RA2: RA2's form
 
-			patch=Rect(cell2.X,cell2.Y + 5,cell1.X - cell2.X + 1,8); // RA2: RA2's form
+			patch=Rect(cell2.X,cell2.Y + 5,cell1.X - cell2.X + 1,MAP_WATERFALL_PATCH_DEPTH); // RA2: RA2's form
 
 			bounds_rect = Rect(0, 0, MAP_CELL_W, patch.Y - 1); // RA2: RA2's form
 			center = Cell(seed.X, seed.Y); // RA2: RA2's form
 			break; // RA2: RA2's form
 		}
 		case FACING_E: { // RA2: RA2's form
-			pre=Rect(cell1.X + 1,cell1.Y - 2,12,cell2.Y - cell1.Y + 5); // RA2: RA2's form
+			pre=Rect(cell1.X + 1,cell1.Y - 2,MAP_WATERFALL_PREPARATION_DEPTH,cell2.Y - cell1.Y + 5); // RA2: RA2's form
 
-			seed=Rect(cell1.X + 1,cell1.Y,4,cell2.Y - cell1.Y + 1); // RA2: RA2's form
+			seed=Rect(cell1.X + 1,cell1.Y,MAP_WATERFALL_SEED_DEPTH,cell2.Y - cell1.Y + 1); // RA2: RA2's form
 
-			patch=Rect(cell1.X + 5,cell1.Y,8,cell2.Y - cell1.Y + 1); // RA2: RA2's form
+			patch=Rect(cell1.X + 5,cell1.Y,MAP_WATERFALL_PATCH_DEPTH,cell2.Y - cell1.Y + 1); // RA2: RA2's form
 
 			bounds_rect = Rect(0, 0, patch.X - 1, MAP_CELL_H); // RA2: RA2's form
 			center = Cell(patch.X, patch.Y); // RA2: RA2's form
 			break; // RA2: RA2's form
 		}
 		case FACING_W: { // RA2: RA2's form
-			pre=Rect(cell2.X - 12,cell2.Y - 2,12,cell1.Y - cell2.Y + 5); // RA2: RA2's form
+			pre=Rect(cell2.X - MAP_WATERFALL_PREPARATION_DEPTH,cell2.Y - 2,MAP_WATERFALL_PREPARATION_DEPTH,cell1.Y - cell2.Y + 5); // RA2: RA2's form
 
-			seed=Rect(cell2.X - 4,cell2.Y,4,cell1.Y - cell2.Y + 1); // RA2: RA2's form
+			seed=Rect(cell2.X - MAP_WATERFALL_SEED_DEPTH,cell2.Y,MAP_WATERFALL_SEED_DEPTH,cell1.Y - cell2.Y + 1); // RA2: RA2's form
 
-			patch=Rect(cell2.X - 12,cell2.Y,8,cell1.Y - cell2.Y + 1); // RA2: RA2's form
+			patch=Rect(cell2.X - MAP_WATERFALL_PREPARATION_DEPTH,cell2.Y,MAP_WATERFALL_PATCH_DEPTH,cell1.Y - cell2.Y + 1); // RA2: RA2's form
 
 			bounds_rect = Rect(seed.X, 0, MAP_CELL_W - seed.X, MAP_CELL_H); // RA2: RA2's form
 			center = Cell(seed.X, seed.Y); // RA2: RA2's form
@@ -7614,7 +7614,7 @@ void MapGeneratorClass::Init_Regions(void)
 	for (i = 0; i < MapRegionClass::MapRegions.Count(); i++) {
 		MapRegionClass *ptr = MapRegionClass::MapRegions[i];
 		if (ptr->ContainsWater) {
-			ptr->Grow(4 + (ptr->CellCount > 8000) + !Is_Special_Map_Type(SeedData)); // RA2: wider for big regions and off the inland and mountain maps
+			ptr->Grow(4 + (ptr->CellCount > MAP_LARGE_REGION_CELL_THRESHOLD) + !Is_Special_Map_Type(SeedData)); // RA2: wider for big regions and off the inland and mountain maps
 			ptr->Claim_Expandable_Cells();
 		}
 	}
@@ -7726,7 +7726,7 @@ bool MapGeneratorClass::Init_Start_Points(void)
 			queue->Insert(nodes[0]);
 
 			CellNode * node = queue->Extract_Min();
-			while (node != NULL && spread_count < 400) { // RA2: as above
+			while (node != NULL && spread_count < MAP_START_POINT_SPREAD_LIMIT) { // RA2: as above
 				MapRegionClass::Get_Cell_Data(node->Element).Inviolate = true;
 
 				FacingType dir = FACING_FIRST; // RA2: as above
@@ -7876,7 +7876,7 @@ void MapGeneratorClass::Create_Tiberium(void)
 		bool rich = Rich_Starts(SeedData); // RA2: as above
 		for (int spot = 0; spot < Start_Count(region); spot++) { // RA2: as above
 			int size = (int)((distances[spot] - closest) * _distance_scale); // RA2: as above; level-2 1.001: the static constant
-			Create_Tiberium_Patch(Scen->Get_Waypoint_Cell((WAYPOINT)(spot + waypoint)), size + 500, spot + waypoint + 1, rich); // RA2: as above
+			Create_Tiberium_Patch(Scen->Get_Waypoint_Cell((WAYPOINT)(spot + waypoint)), size + MAP_STARTING_TIBERIUM_BONUS, spot + waypoint + 1, rich); // RA2: as above
 		} // RA2: as above
 		waypoint += Start_Count(region); // RA2: as above
 	} // RA2: as above
@@ -8559,7 +8559,7 @@ void MapGeneratorClass::Generate_Urban_Areas(void)
 		int tries_here = 0;
 		while (true) {
 			cell = MapRegionClass::Pick_Random_Clear_Map_Cell();
-			if (++tries_here >= 20) break;
+			if (++tries_here >= MAP_URBAN_SITE_ATTEMPT_LIMIT) break;
 			if (MapRegionClass::CellData::Is_Not_Inviolate(cell) || Is_Area_Cliff_Free(cell)) {
 				break;
 			}
@@ -8572,7 +8572,7 @@ void MapGeneratorClass::Generate_Urban_Areas(void)
 				placed++;
 			}
 		} else {
-			if (tries_here != 20) {
+			if (tries_here != MAP_URBAN_SITE_ATTEMPT_LIMIT) {
 				int size = Sample_Truncated_Normal_Inline(2 * Map.PlayRect.Width * Map.PlayRect.Height / 30, 300, 100, 2000); // RA2: Generate_Urban_Areas at 0x586800 matches only so
 				DynamicVectorClass<Cell> * cells = Create_Urban_Area(cell, size);
 				if (cells != NULL) {
@@ -8587,7 +8587,7 @@ void MapGeneratorClass::Generate_Urban_Areas(void)
 			tries++;
 		}
 
-		if (tries >= 10) {
+		if (tries >= MAP_URBAN_ATTEMPT_LIMIT) {
 			break;
 		}
 	}
@@ -9600,13 +9600,13 @@ void MapGeneratorClass::Generate_Rural_Areas(void)
 		int tries_here = 0;
 		while (true) {
 			cell = MapRegionClass::Pick_Random_Clear_Map_Cell();
-			if (++tries_here >= 20) break;
+			if (++tries_here >= MAP_RURAL_SITE_ATTEMPT_LIMIT) break;
 			if (MapRegionClass::CellData::Is_Not_Inviolate(cell) && Can_Place_Paved_Road(Rect(cell.X - 4, cell.Y - 4, 8, 8), false, false) && Map.In_Local_Radar(cell)) {
 				break;
 			}
 		}
 
-		if (tries_here != 20) {
+		if (tries_here != MAP_RURAL_SITE_ATTEMPT_LIMIT) {
 			if (Generate_Rural_Roads(cell)) {
 				Generate_Rural_Buildings(cell);
 				Generate_Rural_Units(cell);
@@ -9615,7 +9615,7 @@ void MapGeneratorClass::Generate_Rural_Areas(void)
 		}
 
 		tries++;
-		if (tries >= 10) {
+		if (tries >= MAP_RURAL_ATTEMPT_LIMIT) {
 			break;
 		}
 	}
@@ -9826,7 +9826,7 @@ static inline bool Road_Tile_Set(IsometricTileType tile)
 /// <returns>bool; Was anything more than a lone junction laid down?</returns>
 bool MapGeneratorClass::Generate_Rural_Roads(const Cell & cell) // level-2 1.001: gibbo101's form (0x586FB0)
 {
-	QueueClass<DirtRoadNode, 1024> queue;
+	QueueClass<DirtRoadNode, MAP_RURAL_ROAD_QUEUE_CAPACITY> queue;
 	int processed = 0;
 
 	unsigned int random_offset = Pick_Random_UInt(0, 10);
@@ -10140,7 +10140,7 @@ void MapGeneratorClass::Generate_Lights(void)
 					can_place = true;
 
 					for (j = 0; j < light_count; j++) {
-						Coord pc = Move_Coord(Coord(waypoint), j * DEG_TO_RAD(360) / light_count + angle, 8 * CELL_LEPTON); // RA2: Generate_Lights at 0x58A9C0 matches only so
+						Coord pc = Move_Coord(Coord(waypoint), j * DEG_TO_RAD(360) / light_count + angle, MAP_WAYPOINT_LIGHT_RADIUS * CELL_LEPTON); // RA2: Generate_Lights at 0x58A9C0 matches only so
 						Cell place_cell = pc.As_Cell(); // RA2: as above
 						if (!BuildingTypes[glite]->Legal_Placement(place_cell, hptr) || !Map.In_Radar(place_cell)) {
 							can_place = false;
@@ -10150,7 +10150,7 @@ void MapGeneratorClass::Generate_Lights(void)
 
 					if (can_place) {
 						for (j = 0; j < light_count; j++) {
-							Coord pc = Move_Coord(Coord(waypoint), j * DEG_TO_RAD(360) / light_count + angle, 8 * CELL_LEPTON); // RA2: as above
+							Coord pc = Move_Coord(Coord(waypoint), j * DEG_TO_RAD(360) / light_count + angle, MAP_WAYPOINT_LIGHT_RADIUS * CELL_LEPTON); // RA2: as above
 						Cell place_cell = pc.As_Cell(); // RA2: as above
 							BuildingClass * light = new BuildingClass(BuildingTypes[glite], hptr);
 							if (!light->Unlimbo(Coord(place_cell))) {

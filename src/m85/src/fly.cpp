@@ -76,11 +76,9 @@
 #include <new.h>
 #include "geoconst2.h" // level-2 1.001: this module holds its own copy (per-TU constant addresses)
 
-static const int const1 = 16;
-static const int const2 = 16;
-static const int const3 = 6;
-static const int const4 = 0;
-//static const float const5 = 0.02;
+#define FLY_CONSTANT(name, value) static const int name = value;
+#include "fly_retained_constants.inc"
+#undef FLY_CONSTANT
 static const int const6 = 10;
 
 /// <summary>

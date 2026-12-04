@@ -1550,7 +1550,13 @@
       "rva": "0x710ad0",
       "members": [
         "___mbulinfo",
-        "___ismbcodepage",
+        "___ismbcodepage"
+      ]
+    },
+    {
+      "first": "__mbcasemap",
+      "rva": "0x710ae0",
+      "members": [
         "__mbcasemap",
         "__mbctype",
         "___mblcid",

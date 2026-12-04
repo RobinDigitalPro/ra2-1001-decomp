@@ -340,6 +340,13 @@ def compile_all(a, cfg, tc_rows, build, receipt):
     exclude = rj(LINKMETA / 'link_exclude.json')
     tus = tree_tus()
     todo = [t for t in tus if t not in exclude and t != LINK_STEP_TU]
+    # These retained data definitions have retail placement records. Their
+    # objects are excluded from the native fallback LINK response file.
+    layout_tus = []
+    if a.layout == 'retail':
+        layout_tus = sorted(p.relative_to(REPO).as_posix()
+                            for p in (REPO / 'src/m85/src/retail_data').glob('*.cpp'))
+        todo.extend(layout_tus)
     clo = Closure()
     cpath = objdir / 'cache.json'
     cache = {} if a.clean or not cpath.is_file() else rj(cpath)
@@ -407,7 +414,8 @@ def compile_all(a, cfg, tc_rows, build, receipt):
     if failed:
         raise SystemExit('compile: %d TU(s) failed, first %s' % (len(failed), failed[0]['tu']))
     wj(build / 'objects_game.json', dict(schema='level2_compile_v1', report='none (clone build)', convention='clone build: every tree TU',
-                                         units=units, problems=[]))
+                                         units=[r for r in units if r['tu'] not in layout_tus],
+                                         layout_units=[r for r in units if r['tu'] in layout_tus], problems=[]))
     receipt['objects_manifest_sha256'] = sha((build / 'objects_game.json').read_bytes())
     return vc_env(vc6, build / 'temp')
 
