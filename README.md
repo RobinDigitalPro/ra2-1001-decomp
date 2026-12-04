@@ -33,7 +33,7 @@ The repository contains all our source, including functions that are **not byte-
 - `src/m85/`: the main C++ tree. It is adapted from mischa85/RedAlert2 (RA2 1.006) and reworked function by function to 1.001; their README and licence are kept there.
 - `src/ra2/`: our own translation units for code not covered by that tree. `src/ra2/unnamed/TU_<address>.cpp` holds units whose original file name is unknown.
 - `src/m85/src/asm/`: the original assembly modules, reassembled byte-identically with UASM.
-- `src/recovered/` and `src/platform/`: an earlier, separate level-1 behavioural recovery (bounded, tested paths) and its test runtime. Not part of the readable byte-matching source.
+- `src/res/`: the resource script, our own texts (`ra2_1001_text.json`) and the manifest of the 109 resources.
 - `metadata/level2_functions.json`: every claim (RVA, mangled symbol, translation unit).
 - `metadata/level2_symbols.json`: the bound symbol map (symbol to original address, with evidence).
 - `tools/game_build/`: the build of the complete GAME.EXE (`build_game.py`) and its link and layout steps; `tools/level2_reach.py` is used by it.
