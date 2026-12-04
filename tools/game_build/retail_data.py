@@ -218,6 +218,29 @@ class ObjectData:
         emit(dst, self.operand(number, pos, name, target_rva, dst), 'data.crt_initializers', relocation=True)
 
 
+def place_residual_data(recipe, paths, emit):
+    """Place the labelled UASM runs without consuming gaps between their retail RVAs."""
+    unit = recipe['provider']
+    obj = ObjectData(paths[unit].read_bytes(), unit)
+    number, = [i for i, sec in enumerate(obj.obj.sections, 1) if sec['name'] == '.data']
+    offset = 0
+    previous_end = READONLY_START
+    for row in recipe['records']:
+        name = f"_RetailResidual{row['id']}"
+        rva, size = int(row['rva'], 16), row['size']
+        end = rva + size
+        limit = DATA_START if rva < DATA_START else RESOURCE_OFFSET
+        if size <= 0 or rva < previous_end or end > limit:
+            raise ValueError(f'invalid residual data range for {name} at {rva:#x}')
+        section = 'rdata' if rva < DATA_START else 'data'
+        obj.place_symbol((number, name, offset, rva - offset, section + '.matched_asm_fallback',
+                          [(offset, size)], []), emit)
+        offset += size
+        previous_end = end
+    if offset != obj.obj.sections[number - 1]['size']:
+        raise ValueError(f'unlisted assembled data in {unit}')
+
+
 def apply(repo, build, linked, image, write, vc6):
     """Use raw compiled TUs and selected library members; report all write categories."""
     path = repo / 'metadata/link/retail_data.jsonl'
@@ -277,5 +300,7 @@ def apply(repo, build, linked, image, write, vc6):
     writable_alignment.apply(repo, paths, emit)
     retail_alignment.import_alignment([row for row in records if 'dll' in row], emit)
     retail_rtti.apply(repo, emit)
-    return {'recipe': 'metadata/link/retail_data.jsonl', 'providers': len(providers),
+    fallback = json.loads((repo / 'metadata/link/retail_residual_data.json').read_text(encoding='ascii'))
+    place_residual_data(fallback, paths, emit)
+    return {'recipe': 'metadata/link/retail_data.jsonl', 'providers': len(providers) + 1,
             'categories': {k: dict(v) for k, v in sorted(counts.items())}}

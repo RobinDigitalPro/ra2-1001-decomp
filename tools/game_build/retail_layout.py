@@ -114,7 +114,6 @@ def compose(repo, lb, linked, options, tables, receipt, donor=None):
     for row in placement['entries']:
         if row.get('kind') == 'data':
             retail_pubs[row['symbol']] = [int(row['rva'], 16)]
-    steps['repack'] = dict(mode=options.repack, entries=B.apply_repack(pe, retail_pubs, options.repack))
     if options.dbg_misc != 'omit':
         rva, size = native.dir(6)
         start = native.off(rva)
@@ -143,14 +142,7 @@ def compose(repo, lb, linked, options, tables, receipt, donor=None):
         struct.pack_into('<I', pe.d, codeview + 16, debug_sizes['codeview'])
         fpo_file_offset, = struct.unpack_from('<I', pe.d, fpo + 24)
         struct.pack_into('<I', pe.d, codeview + 24, fpo_file_offset + debug_sizes['fpo'])
-    if options.checksum == 'compute':
-        pe.put('checksum', 0)
-        pe.put('checksum', pe.checksum())
-    elif options.checksum == 'zero':
-        pe.put('checksum', 0)
-    elif options.checksum == 'retail':
-        pe.put('checksum', int(tables['pe']['checksum_retail'], 16))
-    steps['checksum'] = dict(mode=options.checksum, value=hex(pe.get('checksum')))
+    build_game.finish_image(pe, retail_pubs, options, tables, steps)
     receipt['own_sha256'] = hashlib.sha256(pe.d).hexdigest()
     receipt['donor'] = dict(enabled=donor is not None, bytes=0, categories={})
     if donor is not None:

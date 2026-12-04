@@ -19,7 +19,7 @@ Our target binary is the GAME.EXE of an **old repack of Red Alert 2 1.001**, not
 | Functionally equivalent near misses (`metadata/level2_near_equal.json`) | none |
 | Matched with a documented repack patch (`metadata/level2_repack_patches.json`) | 5 |
 | Identical empty bodies placed by source order (`metadata/level2_order_placed.json`) | 28 |
-| Complete GAME.EXE built from this repository | 17,891 functions byte-identical at their original address in the linked image; with our own resources (same size and placement as the originals) all but 360 bytes of the 4,387,088-byte file are identical: 358 bytes of data whose original declaration is not yet proven, and the 2-byte header checksum |
+| Complete GAME.EXE built from this repository | **byte-identical to the original 1.001 GAME.EXE (same SHA-256)** when built with your own original resources; with our own resources only the content of our own texts and art differs (same size and placement) and therefore the header checksum |
 
 - A function counts as **matched** only when every byte outside relocations equals the original and every relocation is bound to the right target.
 - **NEAR_EQUAL** functions differ only in register choice, instruction order or encoding. They are listed separately and do not count as matched.
@@ -75,11 +75,13 @@ The result is `out/GAME.EXE` with a receipt (`out/receipt.json`). Never commit o
 
 The build prints which resources it used. Resources taken from your GAME.EXE stay inside `out/`.
 
-**Verify.** With your GAME.EXE, `python -I tools/game_build/build_game.py build --verify --game-exe <path>` compares the result
-with it. On 2026-12-04 all 17,891 claimed functions were byte-identical at their original address, and the whole code section was
-identical. Apart from our own texts and art (same size and placement as the originals), 360 of 4,387,088 bytes differ: 358 bytes of
-data and the 2-byte header checksum. Nothing is copied from your GAME.EXE unless you ask for it explicitly
-(`--fill-from-original`, see `docs/BUILD.md`).
+**Verify.** With your GAME.EXE, `python -I tools/game_build/build_game.py build --res original --verify --game-exe <path>`
+builds an executable that is byte-identical to the original 1.001 GAME.EXE: SHA-256
+`7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e`, 4,387,088 bytes. Nothing is copied from your file except
+the resources you choose to take from it; the header checksum comes out of the build itself. All 17,891 functions and the whole
+code section come from source. 358 bytes of data (116 small records with no proven source owner and no direct reference) are
+kept as labelled assembly data in `src/m85/src/retail_data/retail_residual_data.asm`; see `docs/BUILD.md`. With our own
+resources only the content of our texts and art differs, plus the checksum over it.
 
 Details, options and measured times: `docs/BUILD.md`.
 

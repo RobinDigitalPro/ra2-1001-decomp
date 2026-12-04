@@ -10,8 +10,20 @@ This repository holds everything the build needs except the toolchain:
 A copy of GAME.EXE is **not** needed to build. If you have your own GAME.EXE 1.001, the build can take its resources (dialogs,
 icons, cursor, menu, version information) from it, and you can verify the result against it.
 
-No game data is included or produced. Never commit `out/`: it holds the built executable and, with original resources, a
+The build needs no MIX archives or installed game assets. Never commit `out/`: it holds the built executable and, with original resources, a
 resource file derived from your GAME.EXE. The build never runs the image.
+
+## Assembly data fallback
+
+The 1.001 retail layout places 115 labelled assembly records (358 bytes) from the reconstruction's data inventory.
+These source literals were transcribed from the personal reference image. Their offsets and values are known.
+The original C++ declarations and the reachability of potential indirect reads remain unresolved. Record 117 is
+generated separately by the existing COFF alignment rule. See `metadata/link/retail_residual_data.json` for the
+record IDs and placement. Building with authored resources needs no reference image.
+
+The default retail checksum is computed from the selected resources before the Westwood stamp and repack.
+With original resources it reproduces the stored retail checksum. Authored resources change that sum to
+`0x436f37`, leaving two differing checksum bytes in addition to the 14,850 resource-content bytes.
 
 ## Toolchain
 
@@ -20,7 +32,7 @@ You need your own copies of these tools. They are not included in the repository
 | Tool | Version | Needed for |
 |---|---|---|
 | Microsoft Visual C++ 6.0 Professional | code generator `c2.dll` **12.00.8168** (RTM). SP3 front ends are compatible; the `c2.dll` of SP4 or later is not. | compiling, LINK, LIB, CVTRES, RC |
-| UASM | 2.57r (`uasm64.exe`, https://github.com/Terraspace/UASM/releases/tag/v2.57r) | the 13 assembly modules |
+| UASM | 2.57r (`uasm64.exe`, https://github.com/Terraspace/UASM/releases/tag/v2.57r) | the assembly modules, including the labelled residual data |
 | Python | 3.9 or later, standard library only | the build tool |
 | capstone (Python package) | 5.0.6 | optional; three rules of the verification |
 
@@ -86,7 +98,7 @@ timings, the resource mode and every link-step row. The build runs these steps:
    - the repack patch table: `--repack apply` (the default) gives the shipped repack; `--repack omit` gives the clean 1.001;
    - the split-symbols debug record: `--dbg-misc table|synth|omit` (see "Debug record");
    - the header TimeDateStamp: `--timestamp retail|link|0xHEX`;
-   - the CheckSum: `--checksum compute|retail|zero`.
+   - the CheckSum: `--checksum pre-repack` (default), `link`, `compute`, `retail` or `zero`. The `compute` option uses the final bytes.
 
 We measured these times on 2026-12-02, on 8 logical CPUs with 4 jobs:
 

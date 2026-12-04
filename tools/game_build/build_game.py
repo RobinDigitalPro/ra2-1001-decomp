@@ -10,7 +10,7 @@ Usage (from the clone root, Python 3.9+, standard library only; always `python -
                                                   [--layout retail|link] [--fill-from-original]
                                                   [--repack apply|omit] [--res auto|own|original|none]
                                                   [--dbg-misc table|synth|omit]
-                                                  [--timestamp retail|link|0xHEX] [--checksum link|compute|retail|zero]
+                                                  [--timestamp retail|link|0xHEX] [--checksum pre-repack|link|compute|retail|zero]
                                                   [--no-fold] [--file-paths relative|absolute] [--verify] [--game-exe PATH]
                                                   [--no-toolchain-check] [--station-smoke]
   python -I tools/game_build/build_game.py verify [--config FILE] [--out DIR] [--game-exe PATH]   (verify an earlier build)
@@ -19,7 +19,7 @@ Usage (from the clone root, Python 3.9+, standard library only; always `python -
 
 Config (tools/game_build/build_config.json, not committed; copy build_config.example.json).  Environment variables override it:
   vc6        RA2_VC6        folder holding VC98/ and COMMON/ of the user's licensed Visual C++ 6.0 (c2.dll 12.00.8168, RTM)
-  uasm       RA2_UASM       uasm64.exe 2.57r (only for the 13 assembly modules and the repack link-step data)
+  uasm       RA2_UASM       uasm64.exe 2.57r (for the game assembly modules, retail residual data and repack link-step data)
   capstone   RA2_CAPSTONE   optional, folder holding the capstone 5.0.6 Python package (verification: three imgcheck rules)
   game_exe   RA2_GAME_EXE   optional, the user's own GAME.EXE (sha256 checked) for verification, explicit donor fill,
                             or original resources with either layout
@@ -58,7 +58,9 @@ Steps of `build` (output below --out, default <clone>/out; never commit it):
      Link layout starts from the unchanged native LINK output. Source build stamps must already match their declarations.
      The default post-link writes cover the repack table, PE TimeDateStamp and 272-byte IMAGE_DEBUG_MISC record.
      The debug record uses the file-name facts in metadata/link/pe_facts.json, including the SUN.exe remnant at offset 21.
-     VC6 REBASE splits FPO and CodeView into a separate symbol file. --checksum link keeps the split image checksum. The other checksum modes are explicit diagnostic overrides.
+     VC6 REBASE splits FPO and CodeView into a separate symbol file. By default, the PE checksum covers this build's selected
+     resources and final layout, with LINK's two build-stamp placeholders and before the repack table. The other checksum modes
+     are explicit diagnostics. --checksum link preserves the native split image's checksum, and compute uses the final bytes.
   6. out/GAME.EXE, out/game.map, out/receipt.json (every input hash, step, timing and link-step row).
 `--verify` (or `verify` later): GAME.EXE identity, the committed fact tables re-derived from it and compared, PE structural
 comparison (out/pe_compare.json), the resources (original: every leaf and the rebased .rsrc section identical; own: every
@@ -345,7 +347,8 @@ def compile_all(a, cfg, tc_rows, build, receipt):
     layout_tus = []
     if a.layout == 'retail':
         layout_tus = sorted(p.relative_to(REPO).as_posix()
-                            for p in (REPO / 'src/m85/src/retail_data').glob('*.cpp'))
+                            for p in (REPO / 'src/m85/src/retail_data').iterdir()
+                            if p.is_file() and p.suffix in ('.cpp', '.asm'))
         todo.extend(layout_tus)
     clo = Closure()
     cpath = objdir / 'cache.json'
@@ -446,8 +449,8 @@ def derive_tables(game):
               source='derived from GAME.EXE 1.001 repack (sha256 %s): numbers and names only' % GAME_SHA,
               timedatestamp=hex(org.get('timedatestamp')),
               checksum_retail=hex(org.get('checksum')),
-              checksum_note='0x435fbb is Westwood\'s /RELEASE checksum of the pre-repack file; the build computes the checksum of '
-                            'its own final file (--checksum compute)',
+              checksum_note="Westwood computed /RELEASE before stamping and repacking. By default the build checksums its own "
+                            "image at that stage (--checksum pre-repack).",
               debug_misc=dict(directory_type=4, record_size=length, misc_data_type=dtype, unicode=uni, name=name.decode('latin1'),
                               residual_after_name=[dict(offset=r['offset'], ascii=bytes(r['bytes']).decode('latin1')) for r in runs],
                               note='IMAGE_DEBUG_MISC record (split symbols, tsun.dbg) appended as overlay; residual_after_name are '
@@ -924,6 +927,31 @@ def split_debug_image(linked, lb, pe_facts, mode):
                        separate_debug_size=len(sep), linked_debug_types=[r['type'] for r in records])
 
 
+def finish_image(pe, pubs, options, tables, steps):
+    mode = options.checksum
+    checksum_step = dict(mode=mode)
+    if mode == 'pre-repack':
+        # Our source contains the finished build stamps. Resolve and verify them in this layout,
+        # then reproduce the LINK-stage image using Westwood's documented placeholder strings.
+        stamps, _ = B.stamp_rows()
+        locations = B.apply_stamps(pe, pubs)['rows']
+        for stamp, site in zip(stamps, locations):
+            pe.write(int(site['linked'], 16), bytes.fromhex(stamp['placeholder_hex']))
+        pe.put('checksum', 0)
+        checksum_step['input_sha256_with_zero_checksum'] = sha(pe.d)
+        pe.put('checksum', pe.checksum())
+        steps['stamp'] = B.apply_stamps(pe, pubs)
+    steps['repack'] = dict(mode=options.repack, entries=B.apply_repack(pe, pubs, options.repack))
+    if mode == 'compute':
+        pe.put('checksum', pe.checksum())
+    elif mode == 'zero':
+        pe.put('checksum', 0)
+    elif mode == 'retail':
+        pe.put('checksum', int(tables['pe']['checksum_retail'], 16))
+    checksum_step['value'] = hex(pe.get('checksum'))
+    steps['checksum'] = checksum_step
+
+
 def link_steps(a, lb, tables, receipt):
     linked = (lb / 'game.exe').read_bytes()
     receipt['linked_sha256'] = sha(linked)
@@ -935,7 +963,6 @@ def link_steps(a, lb, tables, receipt):
         raise SystemExit("Source timestamp constants differ from the expected declarations")
     if a.dbg_misc != 'omit':
         pe, ls['dbg_misc'] = split_debug_image(linked, lb, tables['pe'], a.dbg_misc)
-    ls['repack'] = dict(mode=a.repack, entries=B.apply_repack(pe, pubs, a.repack))
     ts = {'retail': int(tables['pe']['timedatestamp'], 16), 'link': pe.get('timedatestamp')}.get(a.timestamp)
     ts = int(a.timestamp, 16) if ts is None else ts
     if a.dbg_misc == 'omit':
@@ -944,15 +971,7 @@ def link_steps(a, lb, tables, receipt):
         struct.pack_into('<I', pe.d, pe.off(pe.dir(6)[0]) + 4, ts)
     ls['timestamp'] = dict(linked=hex(pe.get('timedatestamp')), final=hex(ts))
     pe.put('timedatestamp', ts)
-    if a.checksum == 'link':
-        ls['checksum'] = dict(mode='link', value=hex(pe.get('checksum')))
-        return bytes(pe.d)
-    cs = {'compute': None, 'retail': int(tables['pe']['checksum_retail'], 16), 'zero': 0}[a.checksum]
-    if cs is None:
-        pe.put('checksum', 0)
-        cs = pe.checksum()
-    pe.put('checksum', cs)
-    ls['checksum'] = dict(mode=a.checksum, value=hex(cs))
+    finish_image(pe, pubs, a, tables, ls)
     return bytes(pe.d)
 
 
@@ -1259,7 +1278,7 @@ def main():
                    help='retail auto uses our own content; link auto selects original when configured. Explicit original uses RC on either layout')
     b.add_argument('--dbg-misc', choices=('table', 'synth', 'omit'), default='table')
     b.add_argument('--timestamp', default='retail')
-    b.add_argument('--checksum', choices=('link', 'compute', 'retail', 'zero'), default='link')
+    b.add_argument('--checksum', choices=('pre-repack', 'link', 'compute', 'retail', 'zero'), default='pre-repack')
     b.add_argument('--no-fold', action='store_true', help='leave out the twin-fold table (and the dead pick-any drop)')
     b.add_argument('--file-paths', choices=('relative', 'absolute'), default='relative')
     b.add_argument('--verify', action='store_true')

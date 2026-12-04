@@ -3,7 +3,7 @@
  "source": "derived from GAME.EXE 1.001 repack (sha256 7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e): numbers and names only",
  "timedatestamp": "0x39f7c4fc",
  "checksum_retail": "0x435fbb",
- "checksum_note": "0x435fbb is Westwood's /RELEASE checksum of the pre-repack file; the build computes the checksum of its own final file (--checksum compute)",
+ "checksum_note": "Westwood computed /RELEASE before stamping and repacking. By default the build checksums its own image at that stage (--checksum pre-repack).",
  "debug_misc": {
   "directory_type": 4,
   "record_size": 272,
