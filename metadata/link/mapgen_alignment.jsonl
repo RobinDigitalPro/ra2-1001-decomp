@@ -2,3 +2,4 @@
 [["src/m85/src/retail_data/mapgen_limits.cpp",2,"_MapWaterfallPatchDepth",48,3738784],["src/m85/src/mapgen.cpp",2,"_?_random_weight@?1??Get_Angle_Score@MapGeneratorClass@@QAENABVCell@@0N@Z@4NB",232,3738792]]
 [["src/m85/src/retail_data/mapgen_limits.cpp",2,"_MapStartingTiberiumBonus",60,3738832],["src/m85/src/mapgen.cpp",2,"_?_random_range@?1??Get_Tiberium_Score@MapGeneratorClass@@QBENABVCell@@0@Z@4NB",256,3738840]]
 [["src/m85/src/retail_data/mapgen_limits.cpp",2,"_MapRuralRoadQueueCapacity",80,3738952],["src/m85/src/mapgen.cpp",2,"_?_offset_chance@?1??Find_Dirt_Road_Tile@MapGeneratorClass@@SI_NW4FacingType@@ABVCell@@HAAW4IsometricTileType@@AAV4@AAH@Z@4NB",320,3738960]]
+[["src/m85/src/mapgen.cpp",2,"_?_height_max@?4??Init_Map@MapGeneratorClass@@QAEX_N@Z@4QBHB",116,3738528],["src/m85/src/mapgen.cpp",180,"__real@8@4000a000000000000000",0,3738560]]

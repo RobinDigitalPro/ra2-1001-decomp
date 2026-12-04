@@ -19,7 +19,7 @@ Our target binary is the GAME.EXE of an **old repack of Red Alert 2 1.001**, not
 | Functionally equivalent near misses (`metadata/level2_near_equal.json`) | none |
 | Matched with a documented repack patch (`metadata/level2_repack_patches.json`) | 5 |
 | Identical empty bodies placed by source order (`metadata/level2_order_placed.json`) | 28 |
-| Complete GAME.EXE built from this repository | 17,891 functions byte-identical at their original address in the linked image; with our own resources (same size and placement as the originals) all but 362 bytes of the 4,387,088-byte file are identical: 360 bytes of data whose original declaration is not yet proven, and the 2-byte header checksum |
+| Complete GAME.EXE built from this repository | 17,891 functions byte-identical at their original address in the linked image; with our own resources (same size and placement as the originals) all but 360 bytes of the 4,387,088-byte file are identical: 358 bytes of data whose original declaration is not yet proven, and the 2-byte header checksum |
 
 - A function counts as **matched** only when every byte outside relocations equals the original and every relocation is bound to the right target.
 - **NEAR_EQUAL** functions differ only in register choice, instruction order or encoding. They are listed separately and do not count as matched.
@@ -77,7 +77,7 @@ The build prints which resources it used. Resources taken from your GAME.EXE sta
 
 **Verify.** With your GAME.EXE, `python -I tools/game_build/build_game.py build --verify --game-exe <path>` compares the result
 with it. On 2026-12-04 all 17,891 claimed functions were byte-identical at their original address, and the whole code section was
-identical. Apart from our own texts and art (same size and placement as the originals), 362 of 4,387,088 bytes differ: 360 bytes of
+identical. Apart from our own texts and art (same size and placement as the originals), 360 of 4,387,088 bytes differ: 358 bytes of
 data and the 2-byte header checksum. Nothing is copied from your GAME.EXE unless you ask for it explicitly
 (`--fill-from-original`, see `docs/BUILD.md`).
 
