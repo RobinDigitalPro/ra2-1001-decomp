@@ -24,32 +24,41 @@ def resize_sections(pe, facts):
         pe.set_dir(number, facts[name], pe.dir(number)[1])
 
 
-def fill(image, donor, metadata):
-    """Use one verified personal image and count only bytes actually replaced."""
-    if len(image) != len(donor) or hashlib.sha256(donor).hexdigest() != metadata['sha256']:
-        raise ValueError('donor size or SHA-256 mismatch')
-    labels = ['outside_previous_donor_ranges']
+def compare_categories(image, reference, metadata):
+    """Measure file coverage and differences against the pinned, read-only reference."""
+    if hashlib.sha256(reference).hexdigest() != metadata['sha256']:
+        raise ValueError('category reference SHA-256 mismatch')
+    if len(image) != len(reference):
+        raise ValueError('retail layout and reference have different file sizes')
+    labels = ['outside_previous_donor_ranges', *metadata['categories']]
     owners = bytearray(len(image))
-    for label, ranges in metadata['categories'].items():
-        labels.append(label)
-        index = len(labels) - 1
+    for index, (label, ranges) in enumerate(metadata['categories'].items(), 1):
         for offset, length in ranges:
             if length <= 0 or offset < 0 or offset + length > len(image) or any(owners[offset:offset+length]):
-                raise ValueError('invalid donor classification range')
+                raise ValueError('invalid category range: ' + label)
             owners[offset:offset+length] = bytes([index]) * length
-    counts = dict.fromkeys(labels, 0)
-    for offset, (own, original) in enumerate(zip(image, donor)):
-        if own != original:
-            if not owners[offset]:
-                raise ValueError(f'own build differs outside donor inventory at file offset {offset:#x}')
-            counts[labels[owners[offset]]] += 1
+    sizes = collections.Counter(owners)
+    differences = collections.Counter(owners[pos] for pos, (own, ref) in enumerate(zip(image, reference))
+                                      if own != ref)
+    return {label: dict(compared=sizes[i], differing=differences[i]) for i, label in enumerate(labels)}
+
+
+def fill(image, donor, metadata):
+    """Replace only differing bytes in the authorised, digest-pinned ranges."""
+    comparison = compare_categories(image, donor, metadata)
+    counts = {label: row['differing'] for label, row in comparison.items()}
+    if counts['outside_previous_donor_ranges']:
+        raise ValueError('own build differs outside donor inventory')
     for ranges in metadata['categories'].values():
         for offset, length in ranges:
-            image[offset:offset+length] = donor[offset:offset+length]
+            for pos in range(offset, offset + length):
+                if image[pos] != donor[pos]:
+                    image[pos] = donor[pos]
     return counts
 
 
 def compose(repo, lb, linked, options, tables, receipt, donor=None):
+    import retail_pe
     import retail_code
     import retail_data
     # Reuse the caller's configured vendor modules and splitter.
@@ -91,7 +100,9 @@ def compose(repo, lb, linked, options, tables, receipt, donor=None):
     def write_rva(rva, data, category):
         write(pe.off(rva), data, category)
 
-    code = retail_code.apply(repo, lb.parent, lb / 'game.exe', lb / 'game.map', vc6, write_rva)
+    steps['rich'] = retail_pe.write_historical_producers(pe, write)
+    text_section = next(s for s in pe.secs if s['name'] == '.text')
+    code = retail_code.apply(repo, lb.parent, lb / 'game.exe', lb / 'game.map', vc6, write_rva, text_section)
     data = retail_data.apply(repo, lb.parent, native, pe.d, write, vc6)
     receipt['retail_layout'] = dict(code=code, data=data, header_layout=layout,
                                     written_bytes=dict(counts), changed_bytes=dict(changed))

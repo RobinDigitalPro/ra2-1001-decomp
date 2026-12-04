@@ -1,0 +1,1590 @@
+{
+  "schema": "vc6_data_layout_v1",
+  "providers": {
+    "comsupp:comraise.obj": [
+      {
+        "section": 7,
+        "name": ".xdata$x",
+        "rva": "0x3b1c38",
+        "size": 16,
+        "labels": [
+          "__TI1?AV_com_error@@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 14,
+        "name": ".rdata",
+        "rva": "0x39d4d4",
+        "size": 8,
+        "labels": [
+          "??_7_com_error@@6B@"
+        ],
+        "publics": []
+      }
+    ],
+    "comsupp:comsupp.obj": [
+      {
+        "section": 14,
+        "name": ".bss",
+        "rva": "0x710830",
+        "size": 16,
+        "labels": [
+          "__GUID_00000000_0000_0000_0000_000000000000"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:cvt.obj": [
+      {
+        "section": 11,
+        "name": ".rdata",
+        "rva": "0x39c7a0",
+        "size": 6,
+        "labels": [
+          "??_C@_05OFLO@e?$CL000?$AA@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:floor.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x417260",
+        "size": 4,
+        "labels": [
+          "_newcw"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:fpexcept.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x417a28",
+        "size": 216,
+        "labels": [
+          "_?_names@?1??_get_fname@@9@9"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:fpinit.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x416f30",
+        "size": 20,
+        "labels": [
+          "__FPinit"
+        ],
+        "publics": [
+          "__FPinit"
+        ]
+      },
+      {
+        "section": 2,
+        "name": ".bss",
+        "rva": "0x71042c",
+        "size": 8,
+        "labels": [
+          "___fastflag",
+          "__adjust_fdiv"
+        ],
+        "publics": [
+          "___fastflag",
+          "__adjust_fdiv"
+        ]
+      }
+    ],
+    "libcmt:matherr.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x41868c",
+        "size": 4,
+        "labels": [
+          "__matherr_flag"
+        ],
+        "publics": [
+          "__matherr_flag"
+        ]
+      }
+    ],
+    "libcmt:x10fout.obj": [
+      {
+        "section": 2,
+        "name": ".rdata",
+        "rva": "0x39d464",
+        "size": 7,
+        "labels": [
+          "??_C@_06PAPI@1?$CDQNAN?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 3,
+        "name": ".rdata",
+        "rva": "0x39d46c",
+        "size": 6,
+        "labels": [
+          "??_C@_05BGNL@1?$CDINF?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 4,
+        "name": ".rdata",
+        "rva": "0x39d474",
+        "size": 6,
+        "labels": [
+          "??_C@_05EDPF@1?$CDIND?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 5,
+        "name": ".rdata",
+        "rva": "0x39d47c",
+        "size": 7,
+        "labels": [
+          "??_C@_06LKFM@1?$CDSNAN?$AA@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:_file.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710450",
+        "size": 4,
+        "labels": [
+          "__cflush"
+        ],
+        "publics": [
+          "__cflush"
+        ]
+      }
+    ],
+    "libcmt:_newmode.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710554",
+        "size": 4,
+        "labels": [
+          "__newmode"
+        ],
+        "publics": [
+          "__newmode"
+        ]
+      }
+    ],
+    "libcmt:_sftbuf.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710560",
+        "size": 8,
+        "labels": [
+          "__stdbuf"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:a_cmp.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7107e0",
+        "size": 4,
+        "labels": [
+          "_?f_use@?1??__crtCompareStringA@@9@9"
+        ],
+        "publics": []
+      },
+      {
+        "section": 3,
+        "name": ".rdata",
+        "rva": "0x39c7f4",
+        "size": 2,
+        "labels": [
+          "??_C@_01A@?$AA?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 4,
+        "name": ".rdata",
+        "rva": "0x39c7f8",
+        "size": 4,
+        "labels": [
+          "??_C@_13A@?$AA?$AA?$AA?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 5,
+        "name": ".rdata",
+        "rva": "0x39d2e0",
+        "size": 24,
+        "labels": [
+          "$T17215"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:a_env.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7106a8",
+        "size": 4,
+        "labels": [
+          "_?f_use@?1??__crtGetEnvironmentStringsA@@9@9"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:a_loc.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710828",
+        "size": 4,
+        "labels": [
+          "_?f_use@?1??__crtGetLocaleInfoA@@9@9"
+        ],
+        "publics": []
+      },
+      {
+        "section": 3,
+        "name": ".rdata",
+        "rva": "0x39d4c8",
+        "size": 12,
+        "labels": [
+          "$T17152"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:a_map.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x71055c",
+        "size": 4,
+        "labels": [
+          "_?f_use@?1??__crtLCMapStringA@@9@9"
+        ],
+        "publics": []
+      },
+      {
+        "section": 3,
+        "name": ".rdata",
+        "rva": "0x39c7f4",
+        "size": 2,
+        "labels": [
+          "??_C@_01A@?$AA?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 4,
+        "name": ".rdata",
+        "rva": "0x39c7f8",
+        "size": 4,
+        "labels": [
+          "??_C@_13A@?$AA?$AA?$AA?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 5,
+        "name": ".rdata",
+        "rva": "0x39c800",
+        "size": 24,
+        "labels": [
+          "$T17201"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:a_str.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710714",
+        "size": 4,
+        "labels": [
+          "_?f_use@?1??__crtGetStringTypeA@@9@9"
+        ],
+        "publics": []
+      },
+      {
+        "section": 3,
+        "name": ".rdata",
+        "rva": "0x39c7f4",
+        "size": 2,
+        "labels": [
+          "??_C@_01A@?$AA?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 4,
+        "name": ".rdata",
+        "rva": "0x39c7f8",
+        "size": 4,
+        "labels": [
+          "??_C@_13A@?$AA?$AA?$AA?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 5,
+        "name": ".rdata",
+        "rva": "0x39d260",
+        "size": 12,
+        "labels": [
+          "$T17182"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:asctime.obj": [
+      {
+        "section": 2,
+        "name": ".bss",
+        "rva": "0x710588",
+        "size": 26,
+        "labels": [
+          "_buf"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:cmiscdat.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x4174a0",
+        "size": 24,
+        "labels": [
+          "__cfltcvt_tab"
+        ],
+        "publics": [
+          "__cfltcvt_tab"
+        ]
+      }
+    ],
+    "libcmt:crt0dat.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710454",
+        "size": 68,
+        "labels": [
+          "__C_Exit_Done",
+          "__C_Termination_Done",
+          "___argc",
+          "___argv",
+          "___initenv",
+          "__environ",
+          "__exitflag",
+          "__osver",
+          "__pgmptr",
+          "__umaskval",
+          "__wenviron",
+          "__winmajor",
+          "__winminor",
+          "__winver"
+        ],
+        "publics": [
+          "___argc",
+          "___argv",
+          "___initenv",
+          "__environ",
+          "__exitflag",
+          "__osver",
+          "__pgmptr",
+          "__umaskval",
+          "__wenviron",
+          "__winmajor",
+          "__winminor",
+          "__winver"
+        ]
+      }
+    ],
+    "libcmt:crt0init.obj": [
+      {
+        "section": 2,
+        "name": ".CRT$XTZ",
+        "rva": "0x3b7834",
+        "size": 4,
+        "labels": [
+          "___xt_z"
+        ],
+        "publics": [
+          "___xt_z"
+        ]
+      },
+      {
+        "section": 3,
+        "name": ".CRT$XTA",
+        "rva": "0x3b782c",
+        "size": 4,
+        "labels": [
+          "___xt_a"
+        ],
+        "publics": [
+          "___xt_a"
+        ]
+      },
+      {
+        "section": 4,
+        "name": ".CRT$XPZ",
+        "rva": "0x3b7828",
+        "size": 4,
+        "labels": [
+          "___xp_z"
+        ],
+        "publics": [
+          "___xp_z"
+        ]
+      },
+      {
+        "section": 5,
+        "name": ".CRT$XPA",
+        "rva": "0x3b7818",
+        "size": 4,
+        "labels": [
+          "___xp_a"
+        ],
+        "publics": [
+          "___xp_a"
+        ]
+      },
+      {
+        "section": 6,
+        "name": ".CRT$XCZ",
+        "rva": "0x3b77fc",
+        "size": 4,
+        "labels": [
+          "___xc_z"
+        ],
+        "publics": [
+          "___xc_z"
+        ]
+      },
+      {
+        "section": 7,
+        "name": ".CRT$XCA",
+        "rva": "0x3b4000",
+        "size": 4,
+        "labels": [
+          "___xc_a"
+        ],
+        "publics": [
+          "___xc_a"
+        ]
+      },
+      {
+        "section": 8,
+        "name": ".CRT$XIZ",
+        "rva": "0x3b7814",
+        "size": 4,
+        "labels": [
+          "___xi_z"
+        ],
+        "publics": [
+          "___xi_z"
+        ]
+      },
+      {
+        "section": 9,
+        "name": ".CRT$XIA",
+        "rva": "0x3b7800",
+        "size": 4,
+        "labels": [
+          "___xi_a"
+        ],
+        "publics": [
+          "___xi_a"
+        ]
+      }
+    ],
+    "libcmt:crt0msg.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7106ac",
+        "size": 4,
+        "labels": [
+          "__adbgmsg"
+        ],
+        "publics": []
+      },
+      {
+        "section": 2,
+        "name": ".data",
+        "rva": "0x417bd0",
+        "size": 144,
+        "labels": [
+          "_rterrs"
+        ],
+        "publics": []
+      },
+      {
+        "section": 25,
+        "name": ".rdata",
+        "rva": "0x3dd2e8",
+        "size": 3,
+        "labels": [
+          "??_C@_02JJJH@?6?6?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 27,
+        "name": ".rdata",
+        "rva": "0x39cbd8",
+        "size": 4,
+        "labels": [
+          "??_C@_03NAME@?4?4?4?$AA@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:crtmbox.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x71080c",
+        "size": 12,
+        "labels": [
+          "_?pfnGetActiveWindow@?1??__crtMessageBoxA@@9@9",
+          "_?pfnGetLastActivePopup@?1??__crtMessageBoxA@@9@9",
+          "_?pfnMessageBoxA@?1??__crtMessageBoxA@@9@9"
+        ],
+        "publics": []
+      },
+      {
+        "section": 4,
+        "name": ".rdata",
+        "rva": "0x39d30c",
+        "size": 16,
+        "labels": [
+          "??_C@_0BA@GILI@GetActiveWindow?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 5,
+        "name": ".rdata",
+        "rva": "0x39d31c",
+        "size": 12,
+        "labels": [
+          "??_C@_0M@PKCK@MessageBoxA?$AA@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:getqloc.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7106f0",
+        "size": 36,
+        "labels": [
+          "_bAbbrevCountry",
+          "_bAbbrevLanguage",
+          "_iLcidState",
+          "_iPrimaryLen",
+          "_lcidCountry",
+          "_lcidLanguage",
+          "_pchCountry",
+          "_pchLanguage",
+          "_pfnGetLocaleInfoA"
+        ],
+        "publics": []
+      },
+      {
+        "section": 39,
+        "name": ".data",
+        "rva": "0x418118",
+        "size": 184,
+        "labels": [
+          "___rg_country"
+        ],
+        "publics": []
+      },
+      {
+        "section": 61,
+        "name": ".data",
+        "rva": "0x4181d0",
+        "size": 520,
+        "labels": [
+          "___rg_language"
+        ],
+        "publics": []
+      },
+      {
+        "section": 142,
+        "name": ".rdata",
+        "rva": "0x39d254",
+        "size": 4,
+        "labels": [
+          "??_C@_03DGJE@OCP?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 143,
+        "name": ".rdata",
+        "rva": "0x39d258",
+        "size": 4,
+        "labels": [
+          "??_C@_03EKFG@ACP?$AA@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:gmtime.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7107e8",
+        "size": 36,
+        "labels": [
+          "_tb"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:handler.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710558",
+        "size": 4,
+        "labels": [
+          "?_pnhHeap@@3P6AHI@ZA"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:hooks.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x418784",
+        "size": 4,
+        "labels": [
+          "?__pInconsistency@@3P6AXXZA"
+        ],
+        "publics": []
+      },
+      {
+        "section": 3,
+        "name": ".rdata",
+        "rva": "0x39d488",
+        "size": 24,
+        "labels": [
+          "$T16755"
+        ],
+        "publics": []
+      },
+      {
+        "section": 7,
+        "name": ".rdata",
+        "rva": "0x39d4a0",
+        "size": 24,
+        "labels": [
+          "$T16773"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:initcon.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x418de0",
+        "size": 8,
+        "labels": [
+          "__confh",
+          "__coninpfh"
+        ],
+        "publics": [
+          "__confh",
+          "__coninpfh"
+        ]
+      },
+      {
+        "section": 4,
+        "name": ".rdata",
+        "rva": "0x39d4dc",
+        "size": 7,
+        "labels": [
+          "??_C@_06MICP@CONIN$?$AA@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:initctyp.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7106c4",
+        "size": 8,
+        "labels": [
+          "_?ctype1@?1??__init_ctype@@9@9",
+          "_?wctype1@?1??__init_ctype@@9@9"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:inithelp.obj": [
+      {
+        "section": 2,
+        "name": ".bss",
+        "rva": "0x710818",
+        "size": 8,
+        "labels": [
+          "_?wcbuffer@?4??__getlocaleinfo@@9@9"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:initmon.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7106c0",
+        "size": 4,
+        "labels": [
+          "___lconv_intl"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:initnum.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7106b4",
+        "size": 12,
+        "labels": [
+          "_?dec_pnt@?1??__init_numeric@@9@9",
+          "_?grping@?1??__init_numeric@@9@9",
+          "_?thous_sep@?1??__init_numeric@@9@9"
+        ],
+        "publics": []
+      },
+      {
+        "section": 3,
+        "name": ".rdata",
+        "rva": "0x3c6c8c",
+        "size": 2,
+        "labels": [
+          "??_C@_01PJCK@?4?$AA@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:inittime.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7106b0",
+        "size": 4,
+        "labels": [
+          "___lc_time_intl"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:ioinit.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x4178f8",
+        "size": 36,
+        "labels": [
+          "___badioinfo"
+        ],
+        "publics": [
+          "___badioinfo"
+        ]
+      }
+    ],
+    "libcmt:lconv.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x418748",
+        "size": 60,
+        "labels": [
+          "___lconv",
+          "___lconv_c",
+          "___lconv_static_decimal"
+        ],
+        "publics": [
+          "___lconv",
+          "___lconv_c",
+          "___lconv_static_decimal"
+        ]
+      },
+      {
+        "section": 2,
+        "name": ".bss",
+        "rva": "0x710820",
+        "size": 1,
+        "labels": [
+          "___lconv_static_null"
+        ],
+        "publics": [
+          "___lconv_static_null"
+        ]
+      }
+    ],
+    "libcmt:mbctype.obj": [
+      {
+        "section": 4,
+        "name": ".bss",
+        "rva": "0x710568",
+        "size": 4,
+        "labels": [
+          "_fSystemSet"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:mlock.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x417278",
+        "size": 192,
+        "labels": [
+          "__locktable"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:ncommode.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710580",
+        "size": 4,
+        "labels": [
+          "__commode"
+        ],
+        "publics": [
+          "__commode"
+        ]
+      }
+    ],
+    "libcmt:nlsdata1.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x41776c",
+        "size": 12,
+        "labels": [
+          "___decimal_point",
+          "___decimal_point_length",
+          "___mb_cur_max"
+        ],
+        "publics": [
+          "___decimal_point",
+          "___decimal_point_length",
+          "___mb_cur_max"
+        ]
+      }
+    ],
+    "libcmt:nlsdata2.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710528",
+        "size": 32,
+        "labels": [
+          "___lc_codepage",
+          "___lc_collate_cp",
+          "___lc_handle"
+        ],
+        "publics": [
+          "___lc_codepage",
+          "___lc_collate_cp",
+          "___lc_handle"
+        ]
+      }
+    ],
+    "libcmt:nlsdata3.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7106cc",
+        "size": 36,
+        "labels": [
+          "___lc_id"
+        ],
+        "publics": [
+          "___lc_id"
+        ]
+      }
+    ],
+    "libcmt:output.obj": [
+      {
+        "section": 2,
+        "name": ".data",
+        "rva": "0x417498",
+        "size": 8,
+        "labels": [
+          "___nullstring",
+          "___wnullstring"
+        ],
+        "publics": [
+          "___nullstring",
+          "___wnullstring"
+        ]
+      }
+    ],
+    "libcmt:rmtmp.obj": [
+      {
+        "section": 2,
+        "name": ".data",
+        "rva": "0x417b40",
+        "size": 8,
+        "labels": [
+          "__tmpoff"
+        ],
+        "publics": [
+          "__tmpoff"
+        ]
+      }
+    ],
+    "libcmt:rtti.obj": [
+      {
+        "section": 10,
+        "name": ".xdata$x",
+        "rva": "0x3b1ba0",
+        "size": 16,
+        "labels": [
+          "__TI3?AV__non_rtti_object@@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 12,
+        "name": ".rdata",
+        "rva": "0x39c5f8",
+        "size": 12,
+        "labels": [
+          "$T17004"
+        ],
+        "publics": []
+      },
+      {
+        "section": 20,
+        "name": ".rdata",
+        "rva": "0x39c604",
+        "size": 12,
+        "labels": [
+          "??_7__non_rtti_object@@6B@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 31,
+        "name": ".rdata",
+        "rva": "0x39c610",
+        "size": 12,
+        "labels": [
+          "??_7bad_typeid@@6B@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 40,
+        "name": ".xdata$x",
+        "rva": "0x3b1bc0",
+        "size": 16,
+        "labels": [
+          "__TI2?AVbad_typeid@@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 42,
+        "name": ".rdata",
+        "rva": "0x39c668",
+        "size": 12,
+        "labels": [
+          "$T17052"
+        ],
+        "publics": []
+      },
+      {
+        "section": 49,
+        "name": ".xdata$x",
+        "rva": "0x3b1c00",
+        "size": 16,
+        "labels": [
+          "__TI2?AVbad_cast@@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 51,
+        "name": ".rdata",
+        "rva": "0x39c688",
+        "size": 12,
+        "labels": [
+          "$T17070"
+        ],
+        "publics": []
+      },
+      {
+        "section": 57,
+        "name": ".rdata",
+        "rva": "0x39c694",
+        "size": 12,
+        "labels": [
+          "??_7bad_cast@@6B@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:sbheap.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x417554",
+        "size": 4,
+        "labels": [
+          "___sbh_threshold"
+        ],
+        "publics": [
+          "___sbh_threshold"
+        ]
+      }
+    ],
+    "libcmt:setlocal.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x417340",
+        "size": 267,
+        "labels": [
+          "_?cachein@?1??_expandlocale@@9@9",
+          "_?cacheout@?1??_expandlocale@@9@9",
+          "__clocalestr"
+        ],
+        "publics": []
+      },
+      {
+        "section": 2,
+        "name": ".bss",
+        "rva": "0x710548",
+        "size": 12,
+        "labels": [
+          "_?cachecp@?1??_expandlocale@@9@9",
+          "_?cacheid@?1??_expandlocale@@9@9"
+        ],
+        "publics": []
+      },
+      {
+        "section": 3,
+        "name": ".data",
+        "rva": "0x417450",
+        "size": 72,
+        "labels": [
+          "___lc_category"
+        ],
+        "publics": []
+      },
+      {
+        "section": 11,
+        "name": ".rdata",
+        "rva": "0x3bd77c",
+        "size": 2,
+        "labels": [
+          "??_C@_01FAJB@?$DL?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 12,
+        "name": ".rdata",
+        "rva": "0x39c6ec",
+        "size": 3,
+        "labels": [
+          "??_C@_02BGDO@?$DN?$DL?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 15,
+        "name": ".rdata",
+        "rva": "0x3ba34c",
+        "size": 2,
+        "labels": [
+          "??_C@_01KPOD@?$DN?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 23,
+        "name": ".rdata",
+        "rva": "0x39c6f0",
+        "size": 4,
+        "labels": [
+          "??_C@_03DBOJ@_?4?0?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 25,
+        "name": ".rdata",
+        "rva": "0x3c6c8c",
+        "size": 2,
+        "labels": [
+          "??_C@_01PJCK@?4?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 26,
+        "name": ".rdata",
+        "rva": "0x3ba6c0",
+        "size": 2,
+        "labels": [
+          "??_C@_01NON@_?$AA@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:stdargv.obj": [
+      {
+        "section": 2,
+        "name": ".bss",
+        "rva": "0x7105a4",
+        "size": 260,
+        "labels": [
+          "_?_pgmname@?1??_setargv@@9@9"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:stdexcpt.obj": [
+      {
+        "section": 8,
+        "name": ".rdata",
+        "rva": "0x39c818",
+        "size": 12,
+        "labels": [
+          "??_7exception@@6B@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:strftime.obj": [
+      {
+        "section": 2,
+        "name": ".data",
+        "rva": "0x418690",
+        "size": 4,
+        "labels": [
+          "___lc_time_curr"
+        ],
+        "publics": [
+          "___lc_time_curr"
+        ]
+      },
+      {
+        "section": 3,
+        "name": ".data",
+        "rva": "0x418698",
+        "size": 172,
+        "labels": [
+          "___lc_time_c"
+        ],
+        "publics": [
+          "___lc_time_c"
+        ]
+      },
+      {
+        "section": 58,
+        "name": ".rdata",
+        "rva": "0x39d458",
+        "size": 4,
+        "labels": [
+          "??_C@_03MKGK@a?1p?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 59,
+        "name": ".rdata",
+        "rva": "0x39d45c",
+        "size": 6,
+        "labels": [
+          "??_C@_05BDJK@am?1pm?$AA@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:tidtable.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x417778",
+        "size": 4,
+        "labels": [
+          "___tlsindex"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:time.obj": [
+      {
+        "section": 2,
+        "name": ".bss",
+        "rva": "0x710438",
+        "size": 24,
+        "labels": [
+          "_dstflag_cache",
+          "_gmt_cache"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:tmpfile.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710498",
+        "size": 30,
+        "labels": [
+          "_namebuf0",
+          "_namebuf1"
+        ],
+        "publics": []
+      },
+      {
+        "section": 7,
+        "name": ".rdata",
+        "rva": "0x3c6c8c",
+        "size": 2,
+        "labels": [
+          "??_C@_01PJCK@?4?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 8,
+        "name": ".rdata",
+        "rva": "0x3b78d4",
+        "size": 2,
+        "labels": [
+          "??_C@_01PCFE@?2?$AA@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:txtmode.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7107e4",
+        "size": 4,
+        "labels": [
+          "__fmode"
+        ],
+        "publics": [
+          "__fmode"
+        ]
+      }
+    ],
+    "libcmt:typinfo.obj": [
+      {
+        "section": 8,
+        "name": ".rdata",
+        "rva": "0x39c5c8",
+        "size": 8,
+        "labels": [
+          "??_7type_info@@6B@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:tzset.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710718",
+        "size": 188,
+        "labels": [
+          "_?first_time@?1??__tzset@@9@9",
+          "_lastTZ",
+          "_tzapiused",
+          "_tzinfo"
+        ],
+        "publics": []
+      },
+      {
+        "section": 2,
+        "name": ".data",
+        "rva": "0x418608",
+        "size": 28,
+        "labels": [
+          "_dstend",
+          "_dststart"
+        ],
+        "publics": []
+      },
+      {
+        "section": 8,
+        "name": ".rdata",
+        "rva": "0x39d2ac",
+        "size": 3,
+        "labels": [
+          "??_C@_02JHIA@TZ?$AA@"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:unhandld.obj": [
+      {
+        "section": 4,
+        "name": ".bss",
+        "rva": "0x7107d4",
+        "size": 4,
+        "labels": [
+          "_pOldExceptFilter"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:w_loc.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x710824",
+        "size": 4,
+        "labels": [
+          "_?f_use@?1??__crtGetLocaleInfoW@@9@9"
+        ],
+        "publics": []
+      },
+      {
+        "section": 3,
+        "name": ".rdata",
+        "rva": "0x39d4b8",
+        "size": 12,
+        "labels": [
+          "$T17148"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:w_map.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7107dc",
+        "size": 4,
+        "labels": [
+          "_?f_use@?1??__crtLCMapStringW@@9@9"
+        ],
+        "publics": []
+      },
+      {
+        "section": 3,
+        "name": ".rdata",
+        "rva": "0x39c7f4",
+        "size": 2,
+        "labels": [
+          "??_C@_01A@?$AA?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 4,
+        "name": ".rdata",
+        "rva": "0x39c7f8",
+        "size": 4,
+        "labels": [
+          "??_C@_13A@?$AA?$AA?$AA?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 5,
+        "name": ".rdata",
+        "rva": "0x39d2c8",
+        "size": 24,
+        "labels": [
+          "$T17200"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:w_str.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x7107d8",
+        "size": 4,
+        "labels": [
+          "_?f_use@?1??__crtGetStringTypeW@@9@9"
+        ],
+        "publics": []
+      },
+      {
+        "section": 3,
+        "name": ".rdata",
+        "rva": "0x39c7f4",
+        "size": 2,
+        "labels": [
+          "??_C@_01A@?$AA?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 4,
+        "name": ".rdata",
+        "rva": "0x39c7f8",
+        "size": 4,
+        "labels": [
+          "??_C@_13A@?$AA?$AA?$AA?$AA@"
+        ],
+        "publics": []
+      },
+      {
+        "section": 5,
+        "name": ".rdata",
+        "rva": "0x39d2b0",
+        "size": 24,
+        "labels": [
+          "$T17198"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:wincrt0.obj": [
+      {
+        "section": 1,
+        "name": ".data",
+        "rva": "0x417270",
+        "size": 8,
+        "labels": [
+          "___app_type",
+          "__aexit_rtn"
+        ],
+        "publics": [
+          "___app_type"
+        ]
+      },
+      {
+        "section": 2,
+        "name": ".bss",
+        "rva": "0x7104b8",
+        "size": 12,
+        "labels": [
+          "___error_mode",
+          "__aenvptr"
+        ],
+        "publics": [
+          "___error_mode",
+          "__aenvptr"
+        ]
+      },
+      {
+        "section": 4,
+        "name": ".rdata",
+        "rva": "0x39c6a0",
+        "size": 12,
+        "labels": [
+          "$T17306"
+        ],
+        "publics": []
+      }
+    ],
+    "libcmt:winsig.obj": [
+      {
+        "section": 1,
+        "name": ".bss",
+        "rva": "0x71056c",
+        "size": 20,
+        "labels": [
+          "_ConsoleCtrlHandler_Installed",
+          "_abort_action",
+          "_ctrlbreak_action",
+          "_ctrlc_action",
+          "_term_action"
+        ],
+        "publics": []
+      }
+    ]
+  },
+  "common_groups": [
+    {
+      "first": "___alternate_form",
+      "rva": "0x710ac0",
+      "members": [
+        "___alternate_form",
+        "___no_lead_zeros",
+        "___mbcodepage"
+      ]
+    },
+    {
+      "first": "___mbulinfo",
+      "rva": "0x710ad0",
+      "members": [
+        "___mbulinfo",
+        "___ismbcodepage",
+        "__mbcasemap",
+        "__mbctype",
+        "___mblcid",
+        "___pioinfo",
+        "__nhandle",
+        "__acmdln",
+        "___env_initialized",
+        "___mbctype_initialized",
+        "___onexitend",
+        "___onexitbegin",
+        "___piob",
+        "__nstream"
+      ]
+    },
+    {
+      "first": "___sbh_sizeHeaderList",
+      "rva": "0x710e04",
+      "members": [
+        "___sbh_sizeHeaderList",
+        "___sbh_indGroupDefer",
+        "___sbh_pHeaderScan",
+        "___sbh_pHeaderDefer",
+        "___sbh_cntHeaderList",
+        "___sbh_pHeaderList",
+        "__crtheap"
+      ]
+    },
+    {
+      "first": "___setlc_active",
+      "rva": "0x710e20",
+      "members": [
+        "___setlc_active",
+        "___unguarded_readlc_active"
+      ]
+    }
+  ]
+}

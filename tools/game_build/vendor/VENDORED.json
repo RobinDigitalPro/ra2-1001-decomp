@@ -121,8 +121,8 @@
   {
    "file": "imgcheck.py",
    "origin": "<RA2_WORK>/tools/level2_link/imgcheck.py",
-   "sha256": "648c8cbb6a9bc950c6376120b7cd81d709202652fa1b7cfceefc93aa65a67e55",
-   "identical_to_origin": true
+   "sha256": "a231549c1d28c08dc473d77a0b5ea45bcba6ae718053552b92afc6a66861c908",
+   "identical_to_origin": false
   },
   {
    "file": "level2_build_exe.py",

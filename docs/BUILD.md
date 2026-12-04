@@ -59,7 +59,7 @@ The default layout is `retail`. Choose a mode according to the input you intend 
 | Mode | Example after `build` | Input and output |
 |---|---|---|
 | Approved A + B | `--res own` | A prepares private order keys, assembly contributions and CRT subsections for VC6 LINK. B places compiler and library contributions, resolves operands, and constructs imports, resources and PE layout from the generated build and coordinate tables. A personal GAME.EXE is optional for verification. |
-| A + B + C | `--fill-from-original --game-exe X:/personal/GAME.EXE --out X:/private/build` | **C approval: pending user decision.** Explicit opt-in checks the personal image SHA-256, applies the inventoried donor ranges and records replaced byte counts by category. Choose an output folder outside the repository. |
+| A + B + C | `--fill-from-original --game-exe X:/personal/GAME.EXE --out X:/private/build` | Explicit opt-in checks the personal image SHA-256 and copies each remaining differing byte within the inventory. The receipt counts actual replacements per category. Choose an output folder outside the repository. |
 | Legacy LINK | `--layout link --res own` | Reproduces the previous native LINK placement and its image postprocessing. Use this mode to compare older receipts. |
 
 The result is `out/GAME.EXE`, plus `out/game.map` and `out/receipt.json`. The receipt holds the input hashes, the steps and their
@@ -108,11 +108,10 @@ counts, not by sha256. (Two fresh clones at paths of the same length gave the sa
 |---|---|
 | `auto` (default) | Retail layout always uses `own`. Legacy LINK uses `original` when the configured image has the pinned hash and `own` otherwise. |
 | `own` | our own resources: `src/res/ra2_1001.rc`, compiled with RC.EXE. Needs no GAME.EXE. |
-| `original` | Legacy LINK only. Uses all 109 leaves of your verified GAME.EXE, version information included. |
+| `original` | Both layouts compile the project RC script with local original text and image content, including the version strings. |
 | `none` | Legacy LINK only. Omits the `.rsrc` section for diagnostics. |
 
-**Original resources** are read from your GAME.EXE after its sha256 check and written only to `out/build/rsrc/resources.res`.
-Nothing derived from GAME.EXE is written outside the output folder. Delete `out/` before you share a folder.
+**Original resources** use 1,015 text slots and local artwork from the SHA-256-verified personal image. RC compiles the authored script and LINK builds the directory, groups, records and alignment. The local input supplies the original wording, palettes and pixel planes needed for the original resource hash. Generated files live under the private output directory. With the verified 1.001 reference, all 109 leaves and all 90,112 raw section bytes match. Own mode preserves all resource IDs, lengths, structure and alignment. Its authored content differs in 11,550 text bytes and 3,300 artwork bytes.
 
 **Our own resources** have the same layout and function as the original ones, with our own content:
 
@@ -145,7 +144,7 @@ only (7 bytes differ from the original); `omit` leaves the record out.
 
 Approved step A records the order argument, order-line count, edit counts and individual edits under `object_order`. Inspect the entries for private COMDAT keys, CRT subsection renames, assembly placement, common C++ entries, duplicate publics and deferred unclaimed contributions.
 
-Approved step B records claim starts, code and data placement, header layout, and bytes written and changed under `retail_layout`. Coordinate-indexed operands are counted separately from operands resolved by symbol. The donor record identifies optional step C (pending user decision) and its category counts.
+Approved step B records claim starts, code and data placement, header layout, and bytes written and changed under `retail_layout`. Coordinate-indexed operands are counted separately from operands resolved by symbol. The donor record identifies optional step C and its category counts. With a verified personal reference, `verify.category_comparison` records the size and actual difference count of every historical category plus the area outside that inventory.
 
 ## Verify against your GAME.EXE (optional)
 
@@ -183,3 +182,7 @@ them together.
 
 To check a resource file by hand: `python -I tools/game_build/res_verify.py --res <file.res> --manifest src/res/manifest.json`
 (add `--game <GAME.EXE>` for the full comparison).
+
+### Checking code after retail placement
+
+The native LINK map describes the intermediate image. In retail layout the verifier generates a separate code map for the final image. It uses placed VC6 archive section origins and COFF public offsets, and the same named import-thunk placements as the composer. Aliases move with their native address and provider. The verifier then compares instructions, relocation targets and import names in the final file at those coordinates. The original LINK map remains available for review. The previous map paired native addresses with the composed image and misclassified correct library code.

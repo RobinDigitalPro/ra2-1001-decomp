@@ -3,7 +3,7 @@
 Everything the build reads is in the repository, except the licensed toolchain (Visual C++ 6.0, UASM) named in a local config
 file.  The user's own GAME.EXE is NOT needed to build.  When one is configured and its sha256 is the 1.001 repack baseline,
 the optional verification (--verify) compares the result with it. The default retail layout uses our own resources.
-The legacy link layout can still use the configured original resources. Optional donor fill requires an external output folder.
+Explicit original resources use the same RC script with local reference content, and require an external output folder.
 
 Usage (from the clone root, Python 3.9+, standard library only; always `python -I`):
   python -I tools/game_build/build_game.py build  [--config FILE] [--out DIR] [--jobs N] [--clean]
@@ -22,7 +22,7 @@ Config (tools/game_build/build_config.json, not committed; copy build_config.exa
   uasm       RA2_UASM       uasm64.exe 2.57r (only for the 13 assembly modules and the repack link-step data)
   capstone   RA2_CAPSTONE   optional, folder holding the capstone 5.0.6 Python package (verification: three imgcheck rules)
   game_exe   RA2_GAME_EXE   optional, the user's own GAME.EXE (sha256 checked) for verification, explicit donor fill,
-                            or original resources in the legacy link layout
+                            or original resources with either layout
   resources  RA2_RESOURCES  auto (default) | own | original | none; --res on the command line overrides both
 
 Steps of `build` (output below --out, default <clone>/out; never commit it):
@@ -43,8 +43,8 @@ Steps of `build` (output below --out, default <clone>/out; never commit it):
                 (res_text.py: our own playful texts, each fitted to its slot length), the icons and the cursor are drawn by
                 res_make_art.py, our own version strings; compiled with RC.EXE into <out>/build/rsrc.  Every one of the
                 109 leaves must match src/res/manifest.json (type, id, language, size, functional skeleton).
-       original all 109 leaves (version information included) taken from the configured GAME.EXE after its sha256 check,
-                written only to <out>/build/rsrc/resources.res (local, never commit) and linked.
+       original the same RC script, with 1,015 original text slots and local icon/cursor content read from the verified
+                GAME.EXE. RC rebuilds all 109 leaves, each checked against the reference before LINK.
        auto     own for retail layout. For link layout, original when the configured image has the pinned hash, else own.
        none     no .rsrc section (diagnostic).
      Nothing derived from GAME.EXE is written outside --out.
@@ -116,6 +116,7 @@ sys.path.insert(0, str(HERE))
 import compiler_view as CV
 import res_lib as RL             # noqa: E402  (our resource tools, next to this script)
 import res_make_art              # noqa: E402
+import res_original              # noqa: E402
 import res_text                  # noqa: E402
 import finallink as F            # noqa: E402
 import rtti_check as R3          # noqa: E402
@@ -582,9 +583,9 @@ def resolve_resources(a, cfg):
     if req not in RES_MODES:
         log('config: resources = %r; expected one of %s' % (req, ', '.join(RES_MODES)))
         sys.exit(3)
-    if a.layout == 'retail':
+    if a.layout == 'retail' and req != 'original':
         if req not in ('auto', 'own'):
-            raise SystemExit(f'--res {req} requires --layout link. The retail layout builds its own resources.')
+            raise SystemExit(f'--res {req} requires --layout link. The retail layout requires a resource section.')
         return dict(requested=req, requested_by=src, mode='own', reason='retail layout uses source resources',
                     game_exe='not checked')
     st, path = game_exe_status(cfg) if req in ('auto', 'original') else ('not checked', cfg.get('game_exe') or None)
@@ -619,34 +620,47 @@ def manifest_check(data):
                 failed=bad, ok=not bad, total_bytes=sum(len(x['data']) for x in lv.values()))
 
 
-def own_resources(vc6, rdir, res, row):
-    """Our resource script: header from the text table, art by formula, RC.EXE; everything below rdir/own_src."""
+def compile_resources(vc6, rdir, res, row, game=None):
+    """Build the same RC declarations with either locally decoded content or our own texts and art."""
     rc = RESDIR / 'ra2_1001.rc'
     table = RESDIR / 'ra2_1001_text.json'
     for p in (rc, table, RESDIR / 'manifest.json'):
         if not p.is_file():
-            raise SystemExit('--res own: %s is missing' % p.relative_to(REPO).as_posix())
-    work = rdir / 'own_src'
+            raise SystemExit('resource source missing: %s' % p.relative_to(REPO).as_posix())
+    work = rdir / ('own_src' if game is None else 'original_src')
     work.mkdir(parents=True)
     shutil.copyfile(rc, work / rc.name)
-    hdr = res_text.write(table, work / 'ra2_1001_text.h')
+    if game is None:
+        hdr = res_text.write(table, work / 'ra2_1001_text.h')
+        artwork = res_make_art.build()
+    else:
+        hdr, artwork, expected = res_original.inputs(game, table, work / 'ra2_1001_text.h')
     art = {}
     (work / 'art').mkdir()
-    for name, data in res_make_art.build().items():
+    for name, data in artwork.items():
         (work / 'art' / name).write_bytes(data)
         art[name] = sha(data)
     rcexe = vc6 / 'COMMON' / 'MSDEV98' / 'BIN' / 'RC.EXE'
     env = dict(os.environ)
     env['PATH'] = str(rcexe.parent) + os.pathsep + env.get('PATH', '')
     env.pop('INCLUDE', None)                     # the script includes no system header
-    cmd = [str(rcexe), '/l', '0x409', '/fo', str(res), rc.name]
+    cmd = [str(rcexe), '/l', '0x409', '/c', '1252', '/fo', str(res), rc.name]
     r = subprocess.run(cmd, cwd=str(work), env=env, capture_output=True, text=True, timeout=300)
+    if r.returncode or not res.is_file():
+        # RC diagnostics may quote private resource strings. Only persist them for own sources.
+        detail = (r.stdout + r.stderr)[-1500:] if game is None else str(r.returncode)
+        raise SystemExit('RC.EXE failed: %s' % detail)
     row.update(source='src/res/ra2_1001.rc', source_sha256=sha(rc.read_bytes()), text_table='src/res/ra2_1001_text.json',
                text_table_sha256=hdr['table_sha256'], text_header_sha256=hdr['header_sha256'], text_slots=hdr['slots'],
-               text_trimmed=hdr['trimmed'], art=art, rc_returncode=r.returncode, rc_output=(r.stdout + r.stderr)[-1500:],
-               version_info='our own (src/res/ra2_1001_text.json, kind version)')
-    if r.returncode or not res.is_file():
-        raise SystemExit('RC.EXE failed: %s' % row['rc_output'])
+               text_trimmed=hdr['trimmed'], art=art, rc_returncode=r.returncode, rc_output=(r.stdout + r.stderr)[-1500:] if game is None else '',
+               content_source='authored text and procedural artwork' if game is None else 'personal verified GAME.EXE',
+               version_info='our own (src/res/ra2_1001_text.json, kind version)' if game is None else 'original text slots')
+    if game is not None:
+        actual = RL.parse_res(res.read_bytes())
+        by_key = {RL.leaf_key(x): x['data'] for x in actual}
+        if len(actual) != len(expected) or by_key != {k: v['data'] for k, v in expected.items()}:
+            raise SystemExit('original content: RC output differs from the verified reference leaves')
+        row.update(leaves=len(actual), rc_leaves_byte_identical=len(expected))
 
 
 def resources(a, cfg, vc6, build, receipt, plan):
@@ -656,14 +670,9 @@ def resources(a, cfg, vc6, build, receipt, plan):
     rdir.mkdir(parents=True)
     res = rdir / 'resources.res'
     row = dict(plan)
-    if plan['mode'] == 'own':
-        own_resources(vc6, rdir, res, row)
-    elif plan['mode'] == 'original':
-        game = read_game(Path(cfg['game_exe']))
-        data, rows = B.res_from_pe(B.PE(game))
-        res.write_bytes(data)
-        row.update(leaves=len(rows), version_info='original (from GAME.EXE)',
-                   note='derived from your GAME.EXE at build time into this build folder only; never commit it')
+    if plan['mode'] in ('own', 'original'):
+        game = read_game(Path(cfg['game_exe'])) if plan['mode'] == 'original' else None
+        compile_resources(vc6, rdir, res, row, game)
     if res.is_file():
         data = res.read_bytes()
         row.update(bytes=len(data), sha256=sha(data), file=str(res), link_input='../rsrc/resources.res',
@@ -677,7 +686,7 @@ def resources(a, cfg, vc6, build, receipt, plan):
             'information; %d/%d leaves match src/res/manifest.json, %d bytes [%s]' % (m['passed'], m['manifest_leaves'],
                                                                                     m['total_bytes'], plan['reason']))
     elif plan['mode'] == 'original':
-        log('resources: ORIGINAL - all %d leaves (version information included) from your GAME.EXE, written only to %s '
+        log('resources: ORIGINAL - RC compiled %d verified leaves from our script with your local content, writing %s '
             '(local, never commit); %d/%d match src/res/manifest.json [%s]' % (row['leaves'], res, m['passed'],
                                                                             m['manifest_leaves'], plan['reason']))
     else:
@@ -765,6 +774,9 @@ def build(a):
     tc = toolchain_check(cfg, strict=not a.no_toolchain_check)
     tables = fact_tables()
     plan = resolve_resources(a, cfg)            # configuration problems stop here, before an earlier output is touched
+    if plan['mode'] == 'original' and (out.is_relative_to(REPO) or (out / 'GAME.EXE').resolve().is_relative_to(REPO)
+                                       or (bdir / 'rsrc').resolve().is_relative_to(REPO)):
+        raise SystemExit('original resources require --out outside the repository')
     log('resources: %s (%s)' % (plan['mode'], plan['reason']))
     bdir.mkdir(parents=True, exist_ok=True)
     (out / 'GAME.EXE').unlink(missing_ok=True)
@@ -938,17 +950,17 @@ def link_steps(a, lb, tables, receipt):
 
 # ------------------------------------------------------------------------------------------------------------- verify
 def rsrc_section(d):
-    """(section rva, bytearray) of the section that starts at the resource directory."""
+    """Section RVA, virtual size and raw bytes including file alignment, at the resource directory."""
     e = struct.unpack_from('<I', d, 0x3c)[0]
     n = struct.unpack_from('<H', d, e + 6)[0]
     osz = struct.unpack_from('<H', d, e + 20)[0]
     rva = struct.unpack_from('<I', d, e + 24 + 96 + 16)[0]
     for i in range(n):
         s = e + 24 + osz + 40 * i
-        vs, va, _rs, raw = struct.unpack_from('<IIII', d, s + 8)
+        vs, va, rs, raw = struct.unpack_from('<IIII', d, s + 8)
         if rva and va == rva:
-            return rva, bytearray(d[raw:raw + vs])
-    return None, None
+            return rva, vs, bytearray(d[raw:raw + rs])
+    return None, None, None
 
 
 def rsrc_data_entries(buf):
@@ -1001,8 +1013,9 @@ def verify_resources(mode, final, game):
         c['same_slot_payloads'] += same
         c['copied_texts'] += copied
     # rebased section: shift our data-entry RVAs onto the original section RVA, then compare byte by byte
-    ra, rs = rsrc_section(game)
-    la, ls = rsrc_section(final)
+    ra, retail_virtual_size, rs = rsrc_section(game)
+    la, linked_virtual_size, ls = rsrc_section(final)
+    differing_runs = 0
     where = collections.Counter()
     if ls is not None and rs is not None:
         spans = []
@@ -1011,19 +1024,27 @@ def verify_resources(mode, final, game):
             leaf = dict(type=ty, name=nm, lang=lg, data=bytes(ls[r0 - la:r0 - la + s0]))
             spans += [(r0 - la + x, r0 - la + y, ty) for x, y in RL.payload_spans(leaf)]
             struct.pack_into('<I', ls, t, r0 - la + ra)
-        for i in range(min(len(ls), len(rs))):
-            if ls[i] != rs[i]:
-                hit = [ty for x, y, ty in spans if x <= i < y]
-                where[RL.TYPE_NAMES.get(hit[0], hit[0]) if hit else 'OUTSIDE_PAYLOAD'] += 1
-    sec = dict(size_image=len(ls) if ls is not None else None, size_original=len(rs) if rs is not None else None,
-               differing_bytes=sum(where.values()), by_location=dict(where))
-    sec['identical'] = sec['size_image'] == sec['size_original'] and not where
+        # Mark replaceable bytes once. Any other difference is a directory, structural or padding error.
+        location = bytearray(len(ls))
+        for start, stop, ty in spans:
+            location[start:stop] = bytes([ty]) * (stop - start)
+        previous_equal = True
+        for i, (actual, expected) in enumerate(zip(ls, rs)):
+            if actual != expected:
+                where[RL.TYPE_NAMES.get(location[i], 'OUTSIDE_PAYLOAD')] += 1
+                differing_runs += previous_equal
+            previous_equal = actual == expected
+    sec = dict(size_image=linked_virtual_size, size_original=retail_virtual_size,
+               raw_size_image=len(ls) if ls is not None else None, raw_size_original=len(rs) if rs is not None else None,
+               differing_runs=differing_runs, differing_bytes=sum(where.values()), by_location=dict(where))
+    same_size = ls is not None and rs is not None and linked_virtual_size == retail_virtual_size and len(ls) == len(rs)
+    sec['identical'] = same_size and not where
     res = dict(mode=mode, leaves_original=len(ret), leaves_image=len(own), counts=dict(c), problems=bad[:20], rebased_section=sec)
     if mode == 'original':
         res['ok'] = not bad and c['identical'] == len(ret) and sec['identical']
     else:
         res['ok'] = (not bad and c['size_equal'] == c['structure_equal'] == len(ret) and c['content_differs'] == c['content_leaves']
-                     and not c['copied_texts'] and sec['size_image'] == sec['size_original'] and not where.get('OUTSIDE_PAYLOAD'))
+                     and not c['copied_texts'] and same_size and not where.get('OUTSIDE_PAYLOAD'))
     return res
 
 
@@ -1072,7 +1093,9 @@ def verify_retail_layout(image, retail, lb, repack):
             if actual == expected.read(rva, size):
                 continue
         failed.append(dict(rva=hex(rva), symbol=claims[rva][0], size=size, linked_rva=hex(hit[0]) if hit else None))
-    return dict(claims=len(pinned), starts_at_retail_rva=starts, raw_exact_at_retail_rva=exact,
+    from retail_pe import compare_headers
+    return dict(header_fields=compare_headers(image, retail),
+                claims=len(pinned), starts_at_retail_rva=starts, raw_exact_at_retail_rva=exact,
                 comparisons_failed=failed, equal_bytes_by_section=counts, pass_=not failed)
 
 
@@ -1101,8 +1124,16 @@ def verify(a, cfg=None, out=None):
     try:
         image, reference = B.PE(final), B.PE(game)
         if retail_mode:
+            from retail_layout import compare_categories
+            inventory = rj(REPO / 'metadata/link/retail_donor_ranges.json')
+            v['category_comparison'] = compare_categories(final, game, inventory)
             v['retail_layout'] = verify_retail_layout(image, reference, lb, receipt['options']['repack'])
-        cmp = B.compare(image, reference, lb / 'game.map')
+        code_map = lb / 'game.map'
+        if retail_mode:
+            from retail_code import write_composed_code_map
+            code_map = out / 'composed-code.map'
+            write_composed_code_map(REPO, vc6, lb / 'game.map', code_map)
+        cmp = B.compare(image, reference, code_map)
         v['resources'] = verify_resources(resource_mode, final, game)
     except (ValueError, KeyError, TypeError, IndexError, struct.error, RecursionError) as e:
         v.update(parseable=False, error=str(e), seconds=round(time.time() - t0, 1))
@@ -1144,6 +1175,8 @@ def verify(a, cfg=None, out=None):
             v['capstone_error'] = str(e)
     argv = sys.argv
     sys.argv = ['imgcheck.py', str(lb)]
+    if retail_mode:
+        sys.argv.extend(['--code-map', str(code_map)])
     try:
         runpy.run_path(str(VENDOR / 'imgcheck.py'), run_name='__main__')
     finally:
@@ -1215,7 +1248,7 @@ def main():
                    help='fill inventoried ranges from your hash-checked GAME.EXE; requires --out outside the repository')
     b.add_argument('--repack', choices=('apply', 'omit'), default='apply')
     b.add_argument('--res', choices=RES_MODES, default=None,
-                   help='retail: auto/own use our source resources. Link: auto selects original when configured, else own')
+                   help='retail auto uses our own content; link auto selects original when configured. Explicit original uses RC on either layout')
     b.add_argument('--dbg-misc', choices=('table', 'synth', 'omit'), default='table')
     b.add_argument('--timestamp', default='retail')
     b.add_argument('--checksum', choices=('link', 'compute', 'retail', 'zero'), default='link')

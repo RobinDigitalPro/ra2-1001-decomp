@@ -11,6 +11,8 @@ import struct
 import sys
 from pathlib import Path
 
+import retail_alignment
+import retail_rtti
 from coffmatch import Obj
 
 
@@ -64,7 +66,15 @@ def import_layout(pe, recipes, emit):
                 if source_rva & 0x80000000 or pe.cstr(source_rva + 2) != fn:
                     raise ValueError(f'inconsistent hint/name record for {name}!{fn}')
                 record_size = 3 + len(fn.encode('latin1'))
-                emit(hint_name, pe.read(source_rva, record_size), 'rdata.imports')
+                record = pe.read(source_rva, record_size)
+                # IMAGE_IMPORT_BY_NAME.Hint is a WORD indexing the DLL export name table.
+                # The bundled DDRAW import library supplies 7. The 1.001 import table
+                # records 8 for this named function; the loader also checks its name.
+                if row['dll'] == 'ddraw.dll' and fn == 'DirectDrawCreate':
+                    emit(hint_name, struct.pack('<H', 8), 'rdata.ddraw_export_hint')
+                    emit(hint_name + 2, record[2:], 'rdata.imports')
+                else:
+                    emit(hint_name, record, 'rdata.imports')
                 pointer = hint_name
                 rva_fields += 2
             emit(ilt + 4 * i, dword(pointer), 'rdata.imports')
@@ -198,6 +208,9 @@ def apply(repo, build, linked, image, write, vc6):
         if header['schema'] != 1:
             raise ValueError('unsupported retail data metadata schema')
         records = [json.loads(line) for line in stream]
+    for filename in ('data_extra.jsonl', 'retail_guid_members.jsonl'):
+        with (repo / 'metadata/link' / filename).open(encoding='utf-8-sig') as stream:
+            records.extend(json.loads(line) for line in stream if line.strip())
     manifest = json.loads((build / 'objects_game.json').read_text(encoding='utf-8-sig'))
     paths = {r['tu']: build / r['object'] for r in manifest['units']}
     providers = [r['provider'] for r in records if 'provider' in r]
@@ -227,6 +240,7 @@ def apply(repo, build, linked, image, write, vc6):
     if length:
         end = ro['raw'] + ro['rsize']
         emit(DATA_START - length, linked.d[end - length:end], 'rdata.linker_padding')
+    contributions = retail_alignment.Contributions()
     obj = None
     for record in records:
         if 'provider' in record:
@@ -235,7 +249,11 @@ def apply(repo, build, linked, image, write, vc6):
             obj = ObjectData(data, provider)
         elif 'symbol' in record:
             obj.place_symbol(record['symbol'], emit)
+            contributions.add(obj, record['symbol'])
         elif 'crt' in record:
             obj.place_crt(record['crt'], emit)
+    contributions.apply(emit)
+    retail_alignment.import_alignment([row for row in records if 'dll' in row], emit)
+    retail_rtti.apply(repo, emit)
     return {'recipe': 'metadata/link/retail_data.jsonl', 'providers': len(providers),
             'categories': {k: dict(v) for k, v in sorted(counts.items())}}

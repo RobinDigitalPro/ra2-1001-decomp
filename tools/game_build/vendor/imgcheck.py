@@ -270,7 +270,8 @@ def reader(data, secs):
         return None
     return rd
 rd_img, rd_org = reader(img, si), reader(orig, so)
-pubs = F.map_publics(build / 'game.map')
+code_map = Path(sys.argv[sys.argv.index('--code-map') + 1]) if '--code-map' in sys.argv else build / 'game.map'
+pubs = F.map_publics(code_map)
 meta = F.META
 retail = {}
 for c in plan['claims']:

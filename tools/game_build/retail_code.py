@@ -15,6 +15,7 @@ from pathlib import Path
 
 from coffmatch import Obj, REL_DIR32, REL_DIR32NB, REL_REL32
 from level2_build_exe import PE
+from retail_pe import write_text_padding
 
 
 BASE = 0x400000
@@ -174,6 +175,7 @@ def emit_sections(sections, bindings, names, linked, emit, stats, library=False,
                 reconstructed[offset:offset + 4] = value
                 if library:
                     category = 'library.vc6_resolved_relocation'
+                    stats['archive_binding_sites'][evidence] += 1
                 else:
                     kind = 'indexed' if evidence in COORDINATE else 'verified'
                     category = 'code.relocation_' + kind + '_target.at_linked_start'
@@ -221,7 +223,7 @@ def import_thunks(link_map, linked, rows, emit):
     return extents
 
 
-def apply(repo, build, link_image, link_map, vc6, write):
+def apply(repo, build, link_image, link_map, vc6, write, text_section):
     """Call write(rva, bytes, category) for each owned interval, before post-link patches."""
     metadata = repo / 'metadata'
     claims = read(metadata / 'level2_functions.json')
@@ -235,7 +237,7 @@ def apply(repo, build, link_image, link_map, vc6, write):
         raise ValueError('Unexpected LINK image base')
     by_category = collections.defaultdict(lambda: dict(runs=0, bytes=0))
     stats = dict(claims=0, claim_extent_bytes=0, native_exact_claims=0,
-                 archive_sections=0, unresolved_archive_fixups=0, claim_binding_sites=collections.Counter())
+                 archive_sections=0, unresolved_archive_fixups=0, archive_binding_sites=collections.Counter(), claim_binding_sites=collections.Counter())
 
     def emit(rva, payload, category):
         write(rva, payload, category)
@@ -245,13 +247,62 @@ def apply(repo, build, link_image, link_map, vc6, write):
     patches = [(int(e['rva'], 16), int(e['rva'], 16) + e['length'])
                for e in read(metadata / 'level2_repack_patches.json')['entries']]
     extents = emit_sections(game_sections(build, claims), bindings, names, linked, emit, stats, patch_ranges=patches)
-    extents += emit_sections(library_sections(repo, vc6, libraries), bindings, names, linked, emit, stats, library=True)
+    from vc6_data_layout import ArchiveBindings
+    archive_bindings = ArchiveBindings(repo, vc6, link_map, bindings)
+    extents += emit_sections(library_sections(repo, vc6, libraries), archive_bindings, names, linked, emit, stats, library=True)
     extents += import_thunks(link_map, linked, thunks, emit)
-    last = 0
-    for start, end in sorted(extents):
-        if not 0 <= last <= start < end:
-            raise ValueError(f'Overlapping or empty retail code extent at {start:#x}')
-        last = end
+    write_text_padding(extents, text_section, linked.get('file_alignment'), emit)
     stats.update(writes=dict(by_category), import_thunks=len(thunks),
                  targets_sha256=hashlib.sha256(targets.read_bytes()).hexdigest())
     return stats
+
+def write_composed_code_map(repo, vc6, native_map, destination):
+    """Project native code publics onto the sections placed by the retail composer."""
+    import finallink as F
+    from pathlib import PureWindowsPath
+    meta = repo / 'metadata'
+    libraries = read(meta / 'level2_library.json')['functions']
+    targets = collections.defaultdict(set)
+    for owner, rva, _, obj, section, bases in library_sections(repo, vc6, libraries):
+        number, = [index for index, base in bases.items() if base == rva]
+        lib, member = owner.lower().split('/', 1)
+        provider = lib.removesuffix('.lib') + ':' + PureWindowsPath(member).name
+        for sym in obj.by_index.values():
+            if sym['section'] == number and sym['storage'] in (2, 3):
+                targets[provider, sym['name']].add(rva + sym['value'])
+    thunks = {name: int(row['rva'], 16) for row in read(meta / 'level2_import_thunks.json')['functions']
+              for name in row['symbols']}
+    lines = native_map.read_text(encoding='latin1').splitlines()
+    def target(line):
+        match = F.PUB.match(line)
+        if not match or match[1] != '0001':
+            return None
+        name = match[3]
+        provider = match[5].split()[-1].lower()
+        if ':' not in provider and not provider.startswith('binkw32'):
+            return None
+        choices = targets.get((provider, name), set())
+        if len(choices) == 1:
+            return match, next(iter(choices))
+        if name in thunks:
+            return match, thunks[name]
+    # Aliased public labels sharing a provider and linked RVA move together.
+    locations = collections.defaultdict(set)
+    for line in lines:
+        hit = target(line)
+        if hit:
+            match, rva = hit
+            locations[match[4], match[5].split()[-1].lower()].add(rva)
+    for i, line in enumerate(lines):
+        match = F.PUB.match(line)
+        if not match or match[1] != '0001':
+            continue
+        choices = locations.get((match[4], match[5].split()[-1].lower()), set())
+        if not choices:
+            continue
+        if len(choices) != 1:
+            raise ValueError('conflicting composed code map for ' + match[3])
+        rva, = choices
+        lines[i] = (line[:match.start(2)] + format(rva - 0x1000, '08x') +
+                    line[match.end(2):match.start(4)] + format(BASE + rva, '08x') + line[match.end(4):])
+    destination.write_text('\n'.join(lines) + '\n', encoding='latin1')
