@@ -49,7 +49,7 @@ class ProviderPlanner:
             i = bisect_left(anchors, (item.section, -1))
             neighbors = anchors[max(0, i - 1):i + 1]
             return min(neighbors, key=lambda a: (abs(a[0] - item.section), a[1]))[1]
-        match = re.fullmatch(r'TU_([0-9a-fA-F]+)', PurePosixPath(self.tus[item.obj]).stem)
+        match = re.fullmatch(r'TU_([0-9a-fA-F]+)', PurePosixPath(self.tus[item.obj]).stem, re.I)
         return int(match[1], 16) - self.image_base if match else None
 
     def rank(self, item, name, target):

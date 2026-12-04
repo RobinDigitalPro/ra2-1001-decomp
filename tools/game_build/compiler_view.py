@@ -3,16 +3,19 @@ import contextlib
 import ctypes
 from ctypes import wintypes
 import os
+import re
 from pathlib import Path
 import shutil
 import tempfile
+
+import source_layout as sources
 
 
 # A fixed drive is needed even with relative source arguments: VC6 looks up its
 # absolute working directory. Never substitute a different drive on collision.
 DRIVE = 'R:'
 ROOT = Path(DRIVE + '\\')
-PROFILE = 'vc6-dos-view-v1'
+PROFILE = 'vc6-dos-view-v5'
 
 
 @contextlib.contextmanager
@@ -74,11 +77,25 @@ def mapped_root(stage):
         close(mutex)
 
 
-def copy_source(src, dst):
+def copy_source(src, dst, unit):
     # Normalize only compiler input text. Preserve all other files verbatim.
-    if Path(src).suffix.lower() in {'.c', '.cpp', '.h', '.hh', '.hpp', '.inc', '.asm'}:
-        data = Path(src).read_bytes()
-        Path(dst).write_bytes(data.replace(b'\r\n', b'\n'))
+    src = Path(src)
+    if src.suffix.lower() in {'.c', '.cpp', '.h', '.hh', '.hpp', '.inc', '.asm'}:
+        data = src.read_bytes()
+        data = data.replace(b'\r\n', b'\n')
+        # VC6 can change RTTI section order when a comment shifts the source.
+        # Omit the split module's introductory note only in this DOS snapshot.
+        if src.suffix.lower() == '.cpp' and data.startswith(b'// RA2 1.001 module '):
+            note, blank, body = data.partition(b'\n\n')
+            if blank and all(line.startswith(b'//') for line in note.splitlines()):
+                data = body
+        if unit == 'src/game/unnamed/TU_75F270.cpp':
+            # VC6 uses the literal include argument when choosing RTTI section
+            # order. Restore the relative paths from this historical layout.
+            for header in (b'surface.h', b'blit.h'):
+                data = re.sub(rb'(?m)^([ \t]*#[ \t]*include[ \t]+)"' + re.escape(header) + b'"',
+                              rb'\1"../' + header.upper() + b'"', data)
+        Path(dst).write_bytes(data)
     else:
         shutil.copyfile(src, dst)
 
@@ -94,7 +111,13 @@ def compiler_view(repo, build, vc6, uasm):
         stage = Path(tmp)
         with mapped_root(stage) as root:
             (stage / 'repo').mkdir()
-            shutil.copytree(source, stage / 'repo' / 'src', copy_function=copy_source)
+            for file in source.rglob('*'):
+                if not file.is_file() or file.suffix.lower() in {'.md', '.json', '.rc'}:
+                    continue
+                key = file.relative_to(repo).as_posix()
+                target = stage / 'repo' / sources.compiler_path(key)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copy_source(file, target, key)
             for path in ('VC98/BIN', 'COMMON/MSDEV98/BIN', 'VC98/INCLUDE', 'VC98/ATL/INCLUDE'):
                 shutil.copytree(vc6 / path, stage / 'vc6' / path)
             shutil.copyfile(uasm, stage / 'uasm.exe')

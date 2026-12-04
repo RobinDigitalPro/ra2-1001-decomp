@@ -15,6 +15,10 @@ import sys
 import tempfile
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+import source_layout as sources
+
+
 DEFAULT_W = Path("D:/CodexTemp/RedAlert2Temp")
 FLAGS = ["-nologo", "-c", "-O2", "-Ob2", "-Gr", "-GR", "-DNDEBUG", "-Gy"]
 UASM_FLAGS = ["-q", "-coff", "-Zg", "-X"]
@@ -42,11 +46,7 @@ def compile_unit(item, project, root, vc6, uasm, env):
             raw = tmp / "raw.obj"
             cmd = [str(uasm), *UASM_FLAGS, "-I" + str(source.parent), "-Fo" + str(raw), str(source)]
         else:
-            if name.startswith("src/m85/"):
-                inc = ["-DWIN32", "-W0", "-I" + str(project / "src/m85/src"),
-                       "-I" + str(project / "src/m85/include")]
-            else:
-                inc = ["-I" + str(project / "src/ra2")]
+            inc = sources.cpp_flags(name) + ["-I" + str(project / d) for d in sources.inc_dirs(name)]
             raw = tmp / "code.obj"
             cmd = [str(vc6 / "VC98/BIN/CL.EXE"), *FLAGS, *inc, "-Fo" + str(raw), str(source)]
         try:
@@ -84,9 +84,10 @@ def main():
     env["INCLUDE"] = os.pathsep.join(map(str, (vc6 / "VC98/INCLUDE", vc6 / "VC98/ATL/INCLUDE")))
     env["LIB"] = str(vc6 / "VC98/LIB")
     claims = json.loads((project / "metadata/level2_functions.json").read_text(encoding="utf-8"))
-    names = {p.relative_to(project).as_posix()
-             for area in ("src/m85", "src/ra2") for p in (project / area).rglob("*")
-             if p.suffix.lower() in (".cpp", ".c", ".asm", ".cc", ".cxx")}
+    names = set(sources.tree_tus(project))
+    data_dir = project / sources.DATA_DIR
+    names.update(p.relative_to(project).as_posix() for p in data_dir.glob('*')
+                 if p.is_file() and p.suffix.lower() in ('.asm', '.cpp'))
     missing = {c["tu"] for c in claims} - names
     if missing:
         raise SystemExit("Claims outside source enumeration: " + str(sorted(missing)))

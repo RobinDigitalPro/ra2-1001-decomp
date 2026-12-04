@@ -8,13 +8,13 @@
    "target": "??0ABuffer@@QAE@V?$TRect@H@@@Z",
    "claim_rva": "0x10a60",
    "claim_object": "o00053.obj",
-   "claim_tu": "src/m85/src/abuffer.cpp",
+   "claim_tu": "src/game/abuffer.cpp",
    "size": 224,
    "twin_objects": [
     "o00052.obj"
    ],
    "twin_tus": [
-    "src/ra2/unnamed/TU_410A40.cpp"
+    "src/game/unnamed/TU_410A40.cpp"
    ],
    "retail": "0x410a60",
    "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
@@ -32,13 +32,13 @@
    "target": "??0?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@QAE@AAV?$DynamicVectorClass@PAVMSSfxEntry@@@@H@Z",
    "claim_rva": "0x324f00",
    "claim_object": "o00447.obj",
-   "claim_tu": "src/m85/src/wdtsel.cpp",
+   "claim_tu": "src/game/wdtsel.cpp",
    "size": 32,
    "twin_objects": [
     "o00443.obj"
    ],
    "twin_tus": [
-    "src/ra2/WDTSel.cpp"
+    "src/game/wdtsel_extended.cpp"
    ],
    "retail": null,
    "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
@@ -56,13 +56,13 @@
    "target": "??0?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@QAE@AAV?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@H@Z",
    "claim_rva": "0x324f30",
    "claim_object": "o00447.obj",
-   "claim_tu": "src/m85/src/wdtsel.cpp",
+   "claim_tu": "src/game/wdtsel.cpp",
    "size": 32,
    "twin_objects": [
     "o00443.obj"
    ],
    "twin_tus": [
-    "src/ra2/WDTSel.cpp"
+    "src/game/wdtsel_extended.cpp"
    ],
    "retail": null,
    "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
@@ -80,13 +80,13 @@
    "target": "?Is_Valid@?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@UBE_NXZ",
    "claim_rva": "0x324f20",
    "claim_object": "o00443.obj",
-   "claim_tu": "src/ra2/WDTSel.cpp",
+   "claim_tu": "src/game/wdtsel_extended.cpp",
    "size": 16,
    "twin_objects": [
     "o00447.obj"
    ],
    "twin_tus": [
-    "src/m85/src/wdtsel.cpp"
+    "src/game/wdtsel.cpp"
    ],
    "retail": null,
    "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
@@ -108,15 +108,15 @@
    "target": "?Is_Valid@?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UBE_NXZ",
    "claim_rva": "0x324f50",
    "claim_object": "o00443.obj",
-   "claim_tu": "src/ra2/WDTSel.cpp",
+   "claim_tu": "src/game/wdtsel_extended.cpp",
    "size": 16,
    "twin_objects": [
     "o00447.obj",
     "o00451.obj"
    ],
    "twin_tus": [
-    "src/m85/src/wdtsel.cpp",
-    "src/m85/src/wdtterr.cpp"
+    "src/game/wdtsel.cpp",
+    "src/game/wdtterr.cpp"
    ],
    "retail": null,
    "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
@@ -138,13 +138,13 @@
    "target": "?Get_Missing_Data@BitFont@@QAEPBEPAG@Z",
    "claim_rva": "0x31e10",
    "claim_object": "o00076.obj",
-   "claim_tu": "src/ra2/unnamed/BitFont.cpp",
+   "claim_tu": "src/game/bitfont_extended.cpp",
    "size": 32,
    "twin_objects": [
     "o00077.obj"
    ],
    "twin_tus": [
-    "src/m85/src/bitfont.cpp"
+    "src/game/bitfont.cpp"
    ],
    "retail": null,
    "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
@@ -162,13 +162,13 @@
    "target": "?Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
    "claim_rva": "0x1baae0",
    "claim_object": "o00286.obj",
-   "claim_tu": "src/ra2/netdlg2.cpp",
+   "claim_tu": "src/game/netdlg2_extended.cpp",
    "size": 656,
    "twin_objects": [
     "o00287.obj"
    ],
    "twin_tus": [
-    "src/m85/src/netdlg2.cpp"
+    "src/game/netdlg2.cpp"
    ],
    "retail": null,
    "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
@@ -186,13 +186,13 @@
    "target": "?Play_SFX@Selection@WorldDominationTour@@QAEXABVWstring@@@Z",
    "claim_rva": "0x324a50",
    "claim_object": "o00447.obj",
-   "claim_tu": "src/m85/src/wdtsel.cpp",
+   "claim_tu": "src/game/wdtsel.cpp",
    "size": 160,
    "twin_objects": [
     "o00443.obj"
    ],
    "twin_tus": [
-    "src/ra2/WDTSel.cpp"
+    "src/game/wdtsel_extended.cpp"
    ],
    "retail": "0x724a50",
    "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
@@ -210,13 +210,13 @@
    "target": "?Slot_Side_Changed@@YIXPAUHWND__@@H@Z",
    "claim_rva": "0x1c3310",
    "claim_object": "o00288.obj",
-   "claim_tu": "src/ra2/netshare.cpp",
+   "claim_tu": "src/game/netshare_ui.cpp",
    "size": 80,
    "twin_objects": [
     "o00289.obj"
    ],
    "twin_tus": [
-    "src/m85/src/netshare.cpp"
+    "src/game/netshare.cpp"
    ],
    "retail": null,
    "evidence": "masked bytes + canonical relocation targets identical (twinfold fixpoint)",
@@ -271,7 +271,7 @@
   {
    "name": "?audioQueueIt@@YIHPAUAudioChannel@@@Z",
    "object": "o00016.obj",
-   "tu": "src/m85/src/drv_dsnd.cpp",
+   "tu": "src/game/drv_dsnd.cpp",
    "size": 16,
    "claims": [
     "?AudioDeviceSetFormat@@YIHPAUAudioDevice@@PAUAudioFormat@@@Z"
@@ -281,7 +281,7 @@
   {
    "name": "_$E3",
    "object": "o00017.obj",
-   "tu": "src/m85/src/_alpha.cpp",
+   "tu": "src/game/_alpha.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -293,7 +293,7 @@
   {
    "name": "_$E2",
    "object": "o00019.obj",
-   "tu": "src/m85/src/_astar.cpp",
+   "tu": "src/game/_astar.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -305,7 +305,7 @@
   {
    "name": "_$E276",
    "object": "o00023.obj",
-   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "tu": "src/game/unnamed/TU_4D2270.cpp",
    "size": 16,
    "claims": [
     "?AudioEventTurnOff@@YIXXZ",
@@ -318,7 +318,7 @@
   {
    "name": "_$E282",
    "object": "o00023.obj",
-   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "tu": "src/game/unnamed/TU_4D2270.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -330,7 +330,7 @@
   {
    "name": "_$E292",
    "object": "o00023.obj",
-   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "tu": "src/game/unnamed/TU_4D2270.cpp",
    "size": 16,
    "claims": [
     "?AudioEventTurnOff@@YIXXZ",
@@ -343,7 +343,7 @@
   {
    "name": "_$E297",
    "object": "o00023.obj",
-   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "tu": "src/game/unnamed/TU_4D2270.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -355,7 +355,7 @@
   {
    "name": "_$E302",
    "object": "o00023.obj",
-   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "tu": "src/game/unnamed/TU_4D2270.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -367,7 +367,7 @@
   {
    "name": "_$E310",
    "object": "o00023.obj",
-   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "tu": "src/game/unnamed/TU_4D2270.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -379,7 +379,7 @@
   {
    "name": "_$E329",
    "object": "o00023.obj",
-   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "tu": "src/game/unnamed/TU_4D2270.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -391,7 +391,7 @@
   {
    "name": "_$E334",
    "object": "o00023.obj",
-   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "tu": "src/game/unnamed/TU_4D2270.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -403,7 +403,7 @@
   {
    "name": "_$E339",
    "object": "o00023.obj",
-   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "tu": "src/game/unnamed/TU_4D2270.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -415,7 +415,7 @@
   {
    "name": "_$E344",
    "object": "o00023.obj",
-   "tu": "src/ra2/unnamed/TU_4D2270.cpp",
+   "tu": "src/game/unnamed/TU_4D2270.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -427,7 +427,7 @@
   {
    "name": "_$E277",
    "object": "o00029.obj",
-   "tu": "src/m85/src/display.cpp",
+   "tu": "src/game/display.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -440,7 +440,7 @@
   {
    "name": "_$E279",
    "object": "o00029.obj",
-   "tu": "src/m85/src/display.cpp",
+   "tu": "src/game/display.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -453,7 +453,7 @@
   {
    "name": "_$E2",
    "object": "o00033.obj",
-   "tu": "src/m85/src/_milsectmr.cpp",
+   "tu": "src/game/_milsectmr.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -465,7 +465,7 @@
   {
    "name": "_$E10",
    "object": "o00040.obj",
-   "tu": "src/m85/src/_rules.cpp",
+   "tu": "src/game/_rules.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -477,7 +477,7 @@
   {
    "name": "_$E15",
    "object": "o00040.obj",
-   "tu": "src/m85/src/_rules.cpp",
+   "tu": "src/game/_rules.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -489,7 +489,7 @@
   {
    "name": "_$E20",
    "object": "o00040.obj",
-   "tu": "src/m85/src/_rules.cpp",
+   "tu": "src/game/_rules.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -501,7 +501,7 @@
   {
    "name": "_$E25",
    "object": "o00040.obj",
-   "tu": "src/m85/src/_rules.cpp",
+   "tu": "src/game/_rules.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -513,7 +513,7 @@
   {
    "name": "_$E30",
    "object": "o00040.obj",
-   "tu": "src/m85/src/_rules.cpp",
+   "tu": "src/game/_rules.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -525,7 +525,7 @@
   {
    "name": "_$E43",
    "object": "o00043.obj",
-   "tu": "src/m85/src/_script.cpp",
+   "tu": "src/game/_script.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -538,7 +538,7 @@
   {
    "name": "_$E48",
    "object": "o00043.obj",
-   "tu": "src/m85/src/_script.cpp",
+   "tu": "src/game/_script.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -550,7 +550,7 @@
   {
    "name": "_$E53",
    "object": "o00043.obj",
-   "tu": "src/m85/src/_script.cpp",
+   "tu": "src/game/_script.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -563,7 +563,7 @@
   {
    "name": "_$E5",
    "object": "o00045.obj",
-   "tu": "src/m85/src/_voxel.cpp",
+   "tu": "src/game/_voxel.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -576,7 +576,7 @@
   {
    "name": "_$E8",
    "object": "o00045.obj",
-   "tu": "src/m85/src/_voxel.cpp",
+   "tu": "src/game/_voxel.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -589,7 +589,7 @@
   {
    "name": "_$E11",
    "object": "o00045.obj",
-   "tu": "src/m85/src/_voxel.cpp",
+   "tu": "src/game/_voxel.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -602,7 +602,7 @@
   {
    "name": "_$E14",
    "object": "o00045.obj",
-   "tu": "src/m85/src/_voxel.cpp",
+   "tu": "src/game/_voxel.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -614,7 +614,7 @@
   {
    "name": "_$E2",
    "object": "o00048.obj",
-   "tu": "src/ra2/unnamed/TU_40FCD0.cpp",
+   "tu": "src/game/unnamed/TU_40FCD0.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -627,7 +627,7 @@
   {
    "name": "_$E165",
    "object": "o00056.obj",
-   "tu": "src/m85/src/anim.cpp",
+   "tu": "src/game/anim.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -640,7 +640,7 @@
   {
    "name": "_$E309",
    "object": "o00057.obj",
-   "tu": "src/m85/src/building.cpp",
+   "tu": "src/game/building.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -653,7 +653,7 @@
   {
    "name": "_$E71",
    "object": "o00058.obj",
-   "tu": "src/m85/src/airctype.cpp",
+   "tu": "src/game/airctype.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -666,7 +666,7 @@
   {
    "name": "_$E301",
    "object": "o00061.obj",
-   "tu": "src/m85/src/unit.cpp",
+   "tu": "src/game/unit.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -679,7 +679,7 @@
   {
    "name": "_$E120",
    "object": "o00063.obj",
-   "tu": "src/m85/src/app.cpp",
+   "tu": "src/game/app.cpp",
    "size": 16,
    "claims": [
     "?AudioEventTurnOff@@YIXXZ",
@@ -692,7 +692,7 @@
   {
    "name": "_$E153",
    "object": "o00064.obj",
-   "tu": "src/m85/src/astar.cpp",
+   "tu": "src/game/astar.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -705,7 +705,7 @@
   {
    "name": "_$E253",
    "object": "o00091.obj",
-   "tu": "src/m85/src/builtype.cpp",
+   "tu": "src/game/builtype.cpp",
    "size": 16,
    "claims": [
     "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
@@ -718,7 +718,7 @@
   {
    "name": "_$E278",
    "object": "o00091.obj",
-   "tu": "src/m85/src/builtype.cpp",
+   "tu": "src/game/builtype.cpp",
    "size": 16,
    "claims": [
     "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
@@ -731,7 +731,7 @@
   {
    "name": "_$E281",
    "object": "o00091.obj",
-   "tu": "src/m85/src/builtype.cpp",
+   "tu": "src/game/builtype.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -744,7 +744,7 @@
   {
    "name": "_$E175",
    "object": "o00092.obj",
-   "tu": "src/m85/src/bullet.cpp",
+   "tu": "src/game/bullet.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -757,7 +757,7 @@
   {
    "name": "??_GGenericList@@UAEPAXI@Z",
    "object": "o00102.obj",
-   "tu": "src/ra2/MPCoop.cpp",
+   "tu": "src/game/mpcoop_extended.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -770,7 +770,7 @@
   {
    "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
    "object": "o00102.obj",
-   "tu": "src/ra2/MPCoop.cpp",
+   "tu": "src/game/mpcoop_extended.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -783,7 +783,7 @@
   {
    "name": "_$E2",
    "object": "o00105.obj",
-   "tu": "src/m85/src/cdcntrl.cpp",
+   "tu": "src/game/cdcntrl.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -796,7 +796,7 @@
   {
    "name": "??_GGenericNode@@UAEPAXI@Z",
    "object": "o00120.obj",
-   "tu": "src/ra2/coopcamp.cpp",
+   "tu": "src/game/coopcamp.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -809,7 +809,7 @@
   {
    "name": "??_GGenericList@@UAEPAXI@Z",
    "object": "o00120.obj",
-   "tu": "src/ra2/coopcamp.cpp",
+   "tu": "src/game/coopcamp.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -822,7 +822,7 @@
   {
    "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
    "object": "o00120.obj",
-   "tu": "src/ra2/coopcamp.cpp",
+   "tu": "src/game/coopcamp.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -835,7 +835,7 @@
   {
    "name": "_$E51",
    "object": "o00157.obj",
-   "tu": "src/m85/src/enviro.cpp",
+   "tu": "src/game/enviro.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -848,7 +848,7 @@
   {
    "name": "_$E233",
    "object": "o00181.obj",
-   "tu": "src/m85/src/queue.cpp",
+   "tu": "src/game/queue.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -861,7 +861,7 @@
   {
    "name": "_$E249",
    "object": "o00181.obj",
-   "tu": "src/m85/src/queue.cpp",
+   "tu": "src/game/queue.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -874,7 +874,7 @@
   {
    "name": "_$E144",
    "object": "o00182.obj",
-   "tu": "src/m85/src/goptions.cpp",
+   "tu": "src/game/goptions.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -887,7 +887,7 @@
   {
    "name": "_$E143",
    "object": "o00182.obj",
-   "tu": "src/m85/src/goptions.cpp",
+   "tu": "src/game/goptions.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -900,7 +900,7 @@
   {
    "name": "_$E91",
    "object": "o00183.obj",
-   "tu": "src/m85/src/score.cpp",
+   "tu": "src/game/score.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -913,7 +913,7 @@
   {
    "name": "_$E225",
    "object": "o00190.obj",
-   "tu": "src/m85/src/house.cpp",
+   "tu": "src/game/house.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -926,7 +926,7 @@
   {
    "name": "_$E224",
    "object": "o00190.obj",
-   "tu": "src/m85/src/house.cpp",
+   "tu": "src/game/house.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -939,7 +939,7 @@
   {
    "name": "_$E147",
    "object": "o00195.obj",
-   "tu": "src/m85/src/infatype.cpp",
+   "tu": "src/game/infatype.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -952,7 +952,7 @@
   {
    "name": "_$E222",
    "object": "o00200.obj",
-   "tu": "src/m85/src/mapgen.cpp",
+   "tu": "src/game/mapgen.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -964,7 +964,7 @@
   {
    "name": "_$E242",
    "object": "o00213.obj",
-   "tu": "src/m85/src/isotype.cpp",
+   "tu": "src/game/isotype.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -977,7 +977,7 @@
   {
    "name": "_$E244",
    "object": "o00213.obj",
-   "tu": "src/m85/src/isotype.cpp",
+   "tu": "src/game/isotype.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -990,7 +990,7 @@
   {
    "name": "_$E146",
    "object": "o00218.obj",
-   "tu": "src/m85/src/laser.cpp",
+   "tu": "src/game/laser.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1003,7 +1003,7 @@
   {
    "name": "_$E148",
    "object": "o00218.obj",
-   "tu": "src/m85/src/laser.cpp",
+   "tu": "src/game/laser.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1016,7 +1016,7 @@
   {
    "name": "_$E177",
    "object": "o00240.obj",
-   "tu": "src/m85/src/mainloop.cpp",
+   "tu": "src/game/mainloop.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1029,7 +1029,7 @@
   {
    "name": "_$E176",
    "object": "o00241.obj",
-   "tu": "src/m85/src/mainopt.cpp",
+   "tu": "src/game/mainopt.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -1041,7 +1041,7 @@
   {
    "name": "_$E249",
    "object": "o00242.obj",
-   "tu": "src/m85/src/map.cpp",
+   "tu": "src/game/map.cpp",
    "size": 16,
    "claims": [
     "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
@@ -1054,7 +1054,7 @@
   {
    "name": "_$E252",
    "object": "o00242.obj",
-   "tu": "src/m85/src/map.cpp",
+   "tu": "src/game/map.cpp",
    "size": 16,
    "claims": [
     "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
@@ -1067,7 +1067,7 @@
   {
    "name": "_$E255",
    "object": "o00242.obj",
-   "tu": "src/m85/src/map.cpp",
+   "tu": "src/game/map.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -1079,7 +1079,7 @@
   {
    "name": "_$E270",
    "object": "o00242.obj",
-   "tu": "src/m85/src/map.cpp",
+   "tu": "src/game/map.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1092,7 +1092,7 @@
   {
    "name": "_$E19",
    "object": "o00272.obj",
-   "tu": "src/m85/src/msanim.cpp",
+   "tu": "src/game/msanim.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1105,7 +1105,7 @@
   {
    "name": "_$E198",
    "object": "o00274.obj",
-   "tu": "src/m85/src/radar.cpp",
+   "tu": "src/game/radar.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1118,7 +1118,7 @@
   {
    "name": "_$E206",
    "object": "o00274.obj",
-   "tu": "src/m85/src/radar.cpp",
+   "tu": "src/game/radar.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1131,7 +1131,7 @@
   {
    "name": "??_GGenericList@@UAEPAXI@Z",
    "object": "o00282.obj",
-   "tu": "src/ra2/Multiplayer.cpp",
+   "tu": "src/game/multiplayer_extended.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1144,7 +1144,7 @@
   {
    "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
    "object": "o00282.obj",
-   "tu": "src/ra2/Multiplayer.cpp",
+   "tu": "src/game/multiplayer_extended.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1157,7 +1157,7 @@
   {
    "name": "_$E48",
    "object": "o00287.obj",
-   "tu": "src/m85/src/netdlg2.cpp",
+   "tu": "src/game/netdlg2.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1170,7 +1170,7 @@
   {
    "name": "_$E47",
    "object": "o00287.obj",
-   "tu": "src/m85/src/netdlg2.cpp",
+   "tu": "src/game/netdlg2.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1183,7 +1183,7 @@
   {
    "name": "_$E46",
    "object": "o00287.obj",
-   "tu": "src/m85/src/netdlg2.cpp",
+   "tu": "src/game/netdlg2.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1196,7 +1196,7 @@
   {
    "name": "?Global_Num_Send@NullModemClass@@UAEHXZ",
    "object": "o00293.obj",
-   "tu": "src/m85/src/nullmgr.cpp",
+   "tu": "src/game/nullmgr.cpp",
    "size": 16,
    "claims": [
     "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
@@ -1209,7 +1209,7 @@
   {
    "name": "?Global_Num_Receive@NullModemClass@@UAEHXZ",
    "object": "o00293.obj",
-   "tu": "src/m85/src/nullmgr.cpp",
+   "tu": "src/game/nullmgr.cpp",
    "size": 16,
    "claims": [
     "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
@@ -1222,7 +1222,7 @@
   {
    "name": "?Private_Num_Send@NullModemClass@@UAEHH@Z",
    "object": "o00293.obj",
-   "tu": "src/m85/src/nullmgr.cpp",
+   "tu": "src/game/nullmgr.cpp",
    "size": 16,
    "claims": [
     "?Execute@StopCommandClass@@UBEXH@Z",
@@ -1235,7 +1235,7 @@
   {
    "name": "?Private_Num_Receive@NullModemClass@@UAEHH@Z",
    "object": "o00293.obj",
-   "tu": "src/m85/src/nullmgr.cpp",
+   "tu": "src/game/nullmgr.cpp",
    "size": 16,
    "claims": [
     "?Execute@StopCommandClass@@UBEXH@Z",
@@ -1248,7 +1248,7 @@
   {
    "name": "??_GNullModemClass@@UAEPAXI@Z",
    "object": "o00293.obj",
-   "tu": "src/m85/src/nullmgr.cpp",
+   "tu": "src/game/nullmgr.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1261,7 +1261,7 @@
   {
    "name": "_$E176",
    "object": "o00294.obj",
-   "tu": "src/m85/src/object.cpp",
+   "tu": "src/game/object.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1274,7 +1274,7 @@
   {
    "name": "_$E91",
    "object": "o00295.obj",
-   "tu": "src/m85/src/objtype.cpp",
+   "tu": "src/game/objtype.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1287,7 +1287,7 @@
   {
    "name": "_$E178",
    "object": "o00298.obj",
-   "tu": "src/m85/src/overlay.cpp",
+   "tu": "src/game/overlay.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1300,7 +1300,7 @@
   {
    "name": "_$E177",
    "object": "o00298.obj",
-   "tu": "src/m85/src/overlay.cpp",
+   "tu": "src/game/overlay.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1313,7 +1313,7 @@
   {
    "name": "_$E176",
    "object": "o00298.obj",
-   "tu": "src/m85/src/overlay.cpp",
+   "tu": "src/game/overlay.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1326,7 +1326,7 @@
   {
    "name": "_$E175",
    "object": "o00298.obj",
-   "tu": "src/m85/src/overlay.cpp",
+   "tu": "src/game/overlay.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1339,7 +1339,7 @@
   {
    "name": "_$E142",
    "object": "o00299.obj",
-   "tu": "src/m85/src/overtype.cpp",
+   "tu": "src/game/overtype.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1352,7 +1352,7 @@
   {
    "name": "_$E53",
    "object": "o00301.obj",
-   "tu": "src/m85/src/ownrdraw.cpp",
+   "tu": "src/game/ownrdraw.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -1364,7 +1364,7 @@
   {
    "name": "_$E180",
    "object": "o00306.obj",
-   "tu": "src/m85/src/particle.cpp",
+   "tu": "src/game/particle.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1377,7 +1377,7 @@
   {
    "name": "_$E206",
    "object": "o00316.obj",
-   "tu": "src/m85/src/planmgr.cpp",
+   "tu": "src/game/planmgr.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1390,7 +1390,7 @@
   {
    "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
    "object": "o00336.obj",
-   "tu": "src/ra2/Restate.cpp",
+   "tu": "src/game/restate_extended.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1403,7 +1403,7 @@
   {
    "name": "_$E306",
    "object": "o00345.obj",
-   "tu": "src/m85/src/scenario.cpp",
+   "tu": "src/game/scenario.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1416,7 +1416,7 @@
   {
    "name": "_$E162",
    "object": "o00348.obj",
-   "tu": "src/m85/src/scroll.cpp",
+   "tu": "src/game/scroll.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1429,7 +1429,7 @@
   {
    "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
    "object": "o00350.obj",
-   "tu": "src/ra2/SendFile.CPP",
+   "tu": "src/game/sendfile_extended.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1442,7 +1442,7 @@
   {
    "name": "??_GRadarClass@@UAEPAXI@Z",
    "object": "o00360.obj",
-   "tu": "src/m85/src/sidebar.cpp",
+   "tu": "src/game/sidebar.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1455,7 +1455,7 @@
   {
    "name": "?SurfaceCache_Wstring_Hash@@YIIAAVWstring@@@Z",
    "object": "o00371.obj",
-   "tu": "src/m85/src/srfcache.cpp",
+   "tu": "src/game/srfcache.cpp",
    "size": 80,
    "claims": [
     "?Compute_CRC@@YIIAAVWstring@@@Z"
@@ -1465,7 +1465,7 @@
   {
    "name": "_$E24",
    "object": "o00371.obj",
-   "tu": "src/m85/src/srfcache.cpp",
+   "tu": "src/game/srfcache.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1478,7 +1478,7 @@
   {
    "name": "_$E106",
    "object": "o00374.obj",
-   "tu": "src/m85/src/stats.cpp",
+   "tu": "src/game/stats.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1491,7 +1491,7 @@
   {
    "name": "??_GRawFileClass@@UAEPAXI@Z",
    "object": "o00374.obj",
-   "tu": "src/m85/src/stats.cpp",
+   "tu": "src/game/stats.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1504,7 +1504,7 @@
   {
    "name": "_$E144",
    "object": "o00386.obj",
-   "tu": "src/m85/src/tab.cpp",
+   "tu": "src/game/tab.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1517,7 +1517,7 @@
   {
    "name": "_$E271",
    "object": "o00387.obj",
-   "tu": "src/m85/src/tactical.cpp",
+   "tu": "src/game/tactical.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1530,7 +1530,7 @@
   {
    "name": "_$E292",
    "object": "o00387.obj",
-   "tu": "src/m85/src/tactical.cpp",
+   "tu": "src/game/tactical.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1543,7 +1543,7 @@
   {
    "name": "_$E294",
    "object": "o00387.obj",
-   "tu": "src/m85/src/tactical.cpp",
+   "tu": "src/game/tactical.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1556,7 +1556,7 @@
   {
    "name": "_$E296",
    "object": "o00387.obj",
-   "tu": "src/m85/src/tactical.cpp",
+   "tu": "src/game/tactical.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1569,7 +1569,7 @@
   {
    "name": "??_GAbstractClass@@UAEPAXI@Z",
    "object": "o00391.obj",
-   "tu": "src/m85/src/taskforc.cpp",
+   "tu": "src/game/taskforc.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1582,7 +1582,7 @@
   {
    "name": "_$E51",
    "object": "o00399.obj",
-   "tu": "src/ra2/unnamed/TU_6D9E50.cpp",
+   "tu": "src/game/unnamed/TU_6D9E50.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1595,7 +1595,7 @@
   {
    "name": "?Collect_Visible@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@PBX@Z1@Z",
    "object": "o00417.obj",
-   "tu": "src/m85/src/uicmnds.cpp",
+   "tu": "src/game/uicmnds.cpp",
    "size": 224,
    "claims": [
     "?Collect_Visible@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@PBX@Z1@Z"
@@ -1605,7 +1605,7 @@
   {
    "name": "?Collect_Selected@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@XZ",
    "object": "o00417.obj",
-   "tu": "src/m85/src/uicmnds.cpp",
+   "tu": "src/game/uicmnds.cpp",
    "size": 192,
    "claims": [
     "?Collect_Selected@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@XZ"
@@ -1615,7 +1615,7 @@
   {
    "name": "?Find_Name@@YIHAAV?$DynamicVectorClass@PBD@@PBD@Z",
    "object": "o00417.obj",
-   "tu": "src/m85/src/uicmnds.cpp",
+   "tu": "src/game/uicmnds.cpp",
    "size": 112,
    "claims": [
     "?Find_Name@@YIHAAV?$DynamicVectorClass@PBD@@PBD@Z"
@@ -1625,7 +1625,7 @@
   {
    "name": "_$E15",
    "object": "o00431.obj",
-   "tu": "src/m85/src/voxdrsys.cpp",
+   "tu": "src/game/voxdrsys.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1638,7 +1638,7 @@
   {
    "name": "_$E18",
    "object": "o00431.obj",
-   "tu": "src/m85/src/voxdrsys.cpp",
+   "tu": "src/game/voxdrsys.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1651,7 +1651,7 @@
   {
    "name": "_$E52",
    "object": "o00432.obj",
-   "tu": "src/m85/src/voxel.cpp",
+   "tu": "src/game/voxel.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1664,7 +1664,7 @@
   {
    "name": "_$E55",
    "object": "o00432.obj",
-   "tu": "src/m85/src/voxel.cpp",
+   "tu": "src/game/voxel.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1677,7 +1677,7 @@
   {
    "name": "_$E64",
    "object": "o00432.obj",
-   "tu": "src/m85/src/voxel.cpp",
+   "tu": "src/game/voxel.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1690,7 +1690,7 @@
   {
    "name": "_$E67",
    "object": "o00432.obj",
-   "tu": "src/m85/src/voxel.cpp",
+   "tu": "src/game/voxel.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1703,7 +1703,7 @@
   {
    "name": "_$E70",
    "object": "o00432.obj",
-   "tu": "src/m85/src/voxel.cpp",
+   "tu": "src/game/voxel.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1716,7 +1716,7 @@
   {
    "name": "_$E73",
    "object": "o00432.obj",
-   "tu": "src/m85/src/voxel.cpp",
+   "tu": "src/game/voxel.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1729,7 +1729,7 @@
   {
    "name": "_$E163",
    "object": "o00439.obj",
-   "tu": "src/m85/src/wave.cpp",
+   "tu": "src/game/wave.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -1742,7 +1742,7 @@
   {
    "name": "??_EWaypointClass@@QAEPAXI@Z",
    "object": "o00440.obj",
-   "tu": "src/m85/src/waypoint.cpp",
+   "tu": "src/game/waypoint.cpp",
    "size": 64,
    "claims": [
     "??_E?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@QAEPAXI@Z",
@@ -1755,7 +1755,7 @@
   {
    "name": "??_GReferenceCounted@@UAEPAXI@Z",
    "object": "o00441.obj",
-   "tu": "src/m85/src/wdtcampaign.cpp",
+   "tu": "src/game/wdtcampaign.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1768,7 +1768,7 @@
   {
    "name": "??_GReferenceCounted@@UAEPAXI@Z",
    "object": "o00442.obj",
-   "tu": "src/m85/src/wdtconflict.cpp",
+   "tu": "src/game/wdtconflict.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1781,7 +1781,7 @@
   {
    "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
    "object": "o00443.obj",
-   "tu": "src/ra2/WDTSel.cpp",
+   "tu": "src/game/wdtsel_extended.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1794,7 +1794,7 @@
   {
    "name": "?ID@?$DynamicVectorClass@PAVMSSfxEntry@@@@UAEHPBQAVMSSfxEntry@@@Z",
    "object": "o00443.obj",
-   "tu": "src/ra2/WDTSel.cpp",
+   "tu": "src/game/wdtsel_extended.cpp",
    "size": 16,
    "claims": [
     "?AddRef@AircraftClass@@UAGKXZ",
@@ -1807,7 +1807,7 @@
   {
    "name": "??_GGameOption@WorldDominationTour@@UAEPAXI@Z",
    "object": "o00444.obj",
-   "tu": "src/ra2/WDTGameOptions.cpp",
+   "tu": "src/game/wdtgameoptions.cpp",
    "size": 48,
    "claims": [
     "??_GCDFileClass@@UAEPAXI@Z",
@@ -1820,7 +1820,7 @@
   {
    "name": "??_GReferenceCounted@@UAEPAXI@Z",
    "object": "o00445.obj",
-   "tu": "src/m85/src/wdthistory.cpp",
+   "tu": "src/game/wdthistory.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1833,7 +1833,7 @@
   {
    "name": "??_GReferenceCounted@@UAEPAXI@Z",
    "object": "o00446.obj",
-   "tu": "src/m85/src/wdtmap.cpp",
+   "tu": "src/game/wdtmap.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1846,7 +1846,7 @@
   {
    "name": "??_GReferenceCounted@@UAEPAXI@Z",
    "object": "o00449.obj",
-   "tu": "src/ra2/WDTProps.cpp",
+   "tu": "src/game/wdtprops.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1859,7 +1859,7 @@
   {
    "name": "??_GReferenceCounted@@UAEPAXI@Z",
    "object": "o00450.obj",
-   "tu": "src/ra2/unnamed/TU_7250F0.cpp",
+   "tu": "src/game/unnamed/TU_7250F0.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1872,7 +1872,7 @@
   {
    "name": "??_GReferenceCounted@@UAEPAXI@Z",
    "object": "o00451.obj",
-   "tu": "src/m85/src/wdtterr.cpp",
+   "tu": "src/game/wdtterr.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1885,7 +1885,7 @@
   {
    "name": "??_GTerritory@WorldDominationTour@@UAEPAXI@Z",
    "object": "o00451.obj",
-   "tu": "src/m85/src/wdtterr.cpp",
+   "tu": "src/game/wdtterr.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1898,7 +1898,7 @@
   {
    "name": "_$E41",
    "object": "o00459.obj",
-   "tu": "src/ra2/WOLPersonaInformation.cpp",
+   "tu": "src/game/wolpersonainformation_extended.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -1910,7 +1910,7 @@
   {
    "name": "??_GGenericNode@@UAEPAXI@Z",
    "object": "o00459.obj",
-   "tu": "src/ra2/WOLPersonaInformation.cpp",
+   "tu": "src/game/wolpersonainformation_extended.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1923,7 +1923,7 @@
   {
    "name": "??_GGenericList@@UAEPAXI@Z",
    "object": "o00459.obj",
-   "tu": "src/ra2/WOLPersonaInformation.cpp",
+   "tu": "src/game/wolpersonainformation_extended.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1936,7 +1936,7 @@
   {
    "name": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
    "object": "o00459.obj",
-   "tu": "src/ra2/WOLPersonaInformation.cpp",
+   "tu": "src/game/wolpersonainformation_extended.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1949,7 +1949,7 @@
   {
    "name": "??_GReferenceCounted@@UAEPAXI@Z",
    "object": "o00459.obj",
-   "tu": "src/ra2/WOLPersonaInformation.cpp",
+   "tu": "src/game/wolpersonainformation_extended.cpp",
    "size": 32,
    "claims": [
     "??_GCCINIClass@@UAEPAXI@Z",
@@ -1962,7 +1962,7 @@
   {
    "name": "_$E120",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "??RMillisecondSystemTimerClass@@QBEHXZ",
@@ -1973,7 +1973,7 @@
   {
    "name": "_$E125",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -1985,7 +1985,7 @@
   {
    "name": "_$E245",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -1997,7 +1997,7 @@
   {
    "name": "_$E250",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2009,7 +2009,7 @@
   {
    "name": "_$E281",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2021,7 +2021,7 @@
   {
    "name": "_$E286",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2033,7 +2033,7 @@
   {
    "name": "_$E291",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2045,7 +2045,7 @@
   {
    "name": "_$E296",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2057,7 +2057,7 @@
   {
    "name": "_$E301",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2069,7 +2069,7 @@
   {
    "name": "_$E306",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2081,7 +2081,7 @@
   {
    "name": "_$E311",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2093,7 +2093,7 @@
   {
    "name": "_$E316",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2105,7 +2105,7 @@
   {
    "name": "_$E321",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2117,7 +2117,7 @@
   {
    "name": "_$E326",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2129,7 +2129,7 @@
   {
    "name": "_$E336",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2141,7 +2141,7 @@
   {
    "name": "_$E341",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2153,7 +2153,7 @@
   {
    "name": "_$E354",
    "object": "o00462.obj",
-   "tu": "src/m85/src/wonline.cpp",
+   "tu": "src/game/wonline.cpp",
    "size": 16,
    "claims": [
     "?DebugString@@YAXPBDZZ",
@@ -2166,7 +2166,7 @@
   {
    "name": "_$E44",
    "object": "o00464.obj",
-   "tu": "src/ra2/WorldDom.cpp",
+   "tu": "src/game/worlddom_extended.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2178,7 +2178,7 @@
   {
    "name": "_$E43",
    "object": "o00464.obj",
-   "tu": "src/ra2/WorldDom.cpp",
+   "tu": "src/game/worlddom_extended.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2190,7 +2190,7 @@
   {
    "name": "_$E42",
    "object": "o00464.obj",
-   "tu": "src/ra2/WorldDom.cpp",
+   "tu": "src/game/worlddom_extended.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2202,7 +2202,7 @@
   {
    "name": "_$E41",
    "object": "o00464.obj",
-   "tu": "src/ra2/WorldDom.cpp",
+   "tu": "src/game/worlddom_extended.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2214,7 +2214,7 @@
   {
    "name": "_$E49",
    "object": "o00464.obj",
-   "tu": "src/ra2/WorldDom.cpp",
+   "tu": "src/game/worlddom_extended.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2226,7 +2226,7 @@
   {
    "name": "_$E48",
    "object": "o00464.obj",
-   "tu": "src/ra2/WorldDom.cpp",
+   "tu": "src/game/worlddom_extended.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2238,7 +2238,7 @@
   {
    "name": "_$E47",
    "object": "o00464.obj",
-   "tu": "src/ra2/WorldDom.cpp",
+   "tu": "src/game/worlddom_extended.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2250,7 +2250,7 @@
   {
    "name": "_$E46",
    "object": "o00464.obj",
-   "tu": "src/ra2/WorldDom.cpp",
+   "tu": "src/game/worlddom_extended.cpp",
    "size": 16,
    "claims": [
     "?RandomHumanCountryIndex@MultiplayerGameMode@@UAEHXZ",
@@ -2262,7 +2262,7 @@
   {
    "name": "_$E51",
    "object": "o00464.obj",
-   "tu": "src/ra2/WorldDom.cpp",
+   "tu": "src/game/worlddom_extended.cpp",
    "size": 32,
    "claims": [
     "?Hicolor_Clear_Table@@YIXXZ",
@@ -2273,7 +2273,7 @@
   {
    "name": "_$E56",
    "object": "o00464.obj",
-   "tu": "src/ra2/WorldDom.cpp",
+   "tu": "src/game/worlddom_extended.cpp",
    "size": 32,
    "claims": [
     "?Hicolor_Clear_Table@@YIXXZ",

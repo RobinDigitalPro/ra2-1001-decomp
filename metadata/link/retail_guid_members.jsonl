@@ -1,4 +1,4 @@
-{"provider":"src/ra2/directx_guids.cpp"}
+{"provider":"src/game/directx_guids.cpp"}
 {"symbol":[2,"_TID_D3DRMInfo",2832,3780856,"rdata.directx_guid",[[2832,16]],[]]}
 {"symbol":[2,"_TID_D3DRMVector",2816,3780840,"rdata.directx_guid",[[2816,16]],[]]}
 {"symbol":[2,"_TID_D3DRMMeshFace",2800,3780840,"rdata.directx_guid",[[2800,16]],[]]}

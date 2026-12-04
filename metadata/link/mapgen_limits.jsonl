@@ -1,4 +1,4 @@
-{"provider":"src/m85/src/retail_data/mapgen_limits.cpp"}
+{"provider":"src/game/data/mapgen_limits.cpp"}
 {"symbol":[2,"_MapBridgeAttemptLimit",0,3738584,"rdata.source_data",[[0,4]],[]]}
 {"symbol":[2,"_MapInitialMaximumBridgeLength",4,3738584,"rdata.source_data",[[4,4]],[]]}
 {"symbol":[2,"_MapConnectionRegionSizeThreshold",8,3738584,"rdata.source_data",[[8,4]],[]]}

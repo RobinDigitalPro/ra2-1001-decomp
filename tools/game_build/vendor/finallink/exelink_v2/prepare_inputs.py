@@ -43,7 +43,7 @@ def stage(archive, assembler, destination):
                     path.parent.mkdir(parents=True, exist_ok=True)
                     with z.open(info) as src, path.open("xb") as dst:
                         shutil.copyfileobj(src, dst)
-        for target in ("src/m85", "src/ra2", "metadata/level2_functions.json",
+        for target in ("src/m85", "src/game", "metadata/level2_functions.json",
                        "metadata/level2_symbols.json"):
             if not (project / target).exists():
                 raise ValueError(f"Missing input {target}")

@@ -1,5 +1,5 @@
 {
-  "provider": "src/m85/src/retail_data/retail_residual_data.asm",
+  "provider": "src/game/data/retail_residual_data.asm",
   "records": [
     {"id": 6, "rva": "0x385abc", "size": 3},
     {"id": 10, "rva": "0x386f59", "size": 2},

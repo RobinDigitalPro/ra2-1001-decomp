@@ -27,22 +27,23 @@ Config (tools/game_build/build_config.json, not committed; see docs/BUILD.md).  
 
 Steps of `build` (output below --out, default <clone>/out; never commit it):
   1. toolchain check: sha256 of the compiler, linker and libraries against tools/game_build/toolchain.json.
-  2. compile every translation unit of src/m85/src, src/ra2, src/ra2/unnamed, src/ra2/templates with CL (-O2 -Ob2 -Gr -GR
-     -DNDEBUG -Gy; src/m85 adds -DWIN32 -W0 and its include folders), and src/m85/src/asm/*.asm with UASM (then one section
-     per PROC, as the level-2 checker splits them).  TUs listed in metadata/link/link_exclude.json are left out (each with its
-     reason); src/m85/src/asm/repack_nocd.asm is the repack link-step input (step 4).  Objects are cached per TU under a key of
+  2. compile the C/C++ modules of src/game and the pristine vendor sources in src/m85/src with CL (-O2 -Ob2 -Gr -GR
+     -DNDEBUG -Gy). source_layout.py selects each file's flags and include folders. Game-header and extended
+     modules compile to individually ranked objects. Assemble src/game/asm with UASM and split each PROC.
+     metadata/link/link_exclude.json lists excluded objects. The repack_nocd.asm module is a separate link step.
+     Objects are cached per compiler view under a key of
      the flags, the toolchain and the sha256 of every project file in the TU's include closure.
      --file-paths relative (default) compiles from the staged repository root using relative source and include paths; absolute passes
      the full paths within the compiler view.  __FILE__ never shows either: the sources set #line "C:\\RA2\\<file>".
-     VC6 compiles an LF snapshot with fixed paths under a temporary R: drive and a clean environment. R: must be free.
+     VC6 compiles an LF snapshot using its historical source, include and object spellings under a temporary R: drive. R: must be free.
      Compilation in simultaneous builds is serialized while the drive is in use. Object timestamps are still real.
      --station-smoke checks the adjacent MSPDB60.DLL and compiles a fresh i386 object before starting the compiler pool.
      Normal builds can load MSPDB60.DLL from COMMON/MSDEV98/BIN.
   3. resources (--res, or `resources` in the config): the mode is decided before compiling and printed.
-       own      our resource script src/res/ra2_1001.rc: the text header is generated from src/res/ra2_1001_text.json
+       own      our resource script src/game/res/ra2_1001.rc: the text header is generated from src/game/res/ra2_1001_text.json
                 (res_text.py: our own playful texts, each fitted to its slot length), the icons and the cursor are drawn by
                 res_make_art.py, our own version strings; compiled with RC.EXE into <out>/build/rsrc.  Every one of the
-                109 leaves must match src/res/manifest.json (type, id, language, size, functional skeleton).
+                109 leaves must match src/game/res/manifest.json (type, id, language, size, functional skeleton).
        original the same RC script, with 1,015 original text slots and local icon/cursor content read from the verified
                 GAME.EXE. RC rebuilds all 109 leaves, each checked against the reference before LINK.
        auto     own for retail layout. For link layout, original when the configured image has the pinned hash, else own.
@@ -102,19 +103,20 @@ REPO = HERE.parents[1]
 VENDOR = HERE / 'vendor'
 LINKMETA = REPO / 'metadata' / 'link'
 META = REPO / 'metadata'
-RESDIR = REPO / 'src' / 'res'
+RESDIR = REPO / 'src/game/res'
 RES_MODES = ('auto', 'own', 'original', 'none')
 GAME_SHA = '7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e'   # docs/BINARY_ANALYSIS.md (repack 1.001)
 FLAGS = ['-nologo', '-c', '-O2', '-Ob2', '-Gr', '-GR', '-DNDEBUG', '-Gy']
 UASM_FLAGS = ['-q', '-coff', '-Zg', '-X']
-DIRS = [('src/m85/src', ('.cpp', '.c')), ('src/ra2', ('.cpp', '.c')), ('src/ra2/unnamed', ('.cpp', '.c')),
-        ('src/ra2/templates', ('.cpp', '.c')), ('src/m85/src/asm', ('.asm',))]
-LINK_STEP_TU = 'src/m85/src/asm/repack_nocd.asm'
+LINK_STEP_TU = 'src/game/asm/repack_nocd.asm'
 INCLUDE_RE = re.compile(r'^\s*#\s*include\s*[<"]([^">]+)[">]', re.M)
+
+ASM_INCLUDE_RE = re.compile(r'^\s*include\s+["<]?([^\s;">]+)', re.I | re.M)
 
 sys.path.insert(0, str(VENDOR / 'finallink'))
 sys.path.insert(0, str(VENDOR))
 sys.path.insert(0, str(HERE))
+import source_layout as sources
 import compiler_view as CV
 import res_lib as RL             # noqa: E402  (our resource tools, next to this script)
 import res_make_art              # noqa: E402
@@ -231,23 +233,6 @@ def vc_env(vc6, tmp):
 
 
 # ------------------------------------------------------------------------------------------------------------- sources
-def tree_tus():
-    out = []
-    for d, ext in DIRS:
-        p = REPO / d
-        if p.is_dir():
-            out += [d + '/' + f for f in sorted(os.listdir(p)) if f.lower().endswith(ext) and (p / f).is_file()]
-    return out
-
-
-def inc_dirs(tu):
-    if tu.endswith('.asm'):
-        return [os.path.dirname(tu)]
-    if tu.startswith('src/m85/'):
-        return ['src/m85/src', 'src/m85/include']
-    return ['src/ra2']
-
-
 class Closure:
     """Project files of a TU's #include closure (over-approximation: every #include line, conditional or not)."""
 
@@ -271,10 +256,12 @@ class Closure:
             except OSError:
                 text = ''
             self.memo[path] = INCLUDE_RE.findall(text)
+            if path.lower().endswith(('.asm', '.inc')):
+                self.memo[path].extend(ASM_INCLUDE_RE.findall(text))
         return self.memo[path]
 
     def files(self, tu):
-        dirs = inc_dirs(tu)
+        dirs = sources.inc_dirs(tu)
         seen, todo = set(), [tu]
         while todo:
             p = todo.pop()
@@ -299,9 +286,10 @@ def compile_one(tu, objdir, vc6, uasm, env, file_paths, source_root=REPO, stop=N
     """(object path, returncode, output tail).  C++/C with CL; asm with UASM + the checker's PROC split."""
     if stop is not None and stop.is_set():
         raise SystemExit('compile cancelled after Windows loader error')
-    obj = objdir / obj_name(tu)
-    src = tu.replace('/', '\\') if file_paths == 'relative' else str(source_root / tu)
-    incs = [(d.replace('/', '\\') if file_paths == 'relative' else str(source_root / d)) for d in inc_dirs(tu)]
+    obj = objdir / sources.compiler_object(tu)
+    path = sources.compiler_path(tu)
+    src = path.replace('/', '\\') if file_paths == 'relative' else str(source_root / path)
+    incs = [(d.replace('/', '\\') if file_paths == 'relative' else str(source_root / d)) for d in sources.compiler_includes(tu)]
     for x in (obj, obj.with_suffix('.uasm.obj')):
         if x.exists():
             x.unlink()
@@ -314,10 +302,7 @@ def compile_one(tu, objdir, vc6, uasm, env, file_paths, source_root=REPO, stop=N
         data = raw.read_bytes()
         obj.write_bytes(F.asm_first_fragment_alignment(data, split_asm_procs(data, tu)))
         return obj, 0, ''
-    if tu.startswith('src/m85/'):
-        opts = ['-DWIN32', '-W0'] + ['-I' + d for d in incs]
-    else:
-        opts = ['-I' + d for d in incs]
+    opts = sources.cpp_flags(tu) + ['-I' + d for d in incs]
     cmd = [str(vc6 / 'VC98' / 'BIN' / 'CL.EXE')] + FLAGS + opts + ['-Fo' + str(obj), src]
     try:
         r = subprocess.run(cmd, cwd=str(source_root), env=env, capture_output=True, text=True, timeout=900)
@@ -340,16 +325,19 @@ def compile_all(a, cfg, tc_rows, build, receipt):
     objdir = build / 'obj'
     objdir.mkdir(parents=True, exist_ok=True)
     exclude = rj(LINKMETA / 'link_exclude.json')
-    tus = tree_tus()
+    tus = sources.tree_tus(REPO)
     todo = [t for t in tus if t not in exclude and t != LINK_STEP_TU]
     # These retained data definitions have retail placement records. Their
     # objects are excluded from the native fallback LINK response file.
     layout_tus = []
     if a.layout == 'retail':
         layout_tus = sorted(p.relative_to(REPO).as_posix()
-                            for p in (REPO / 'src/m85/src/retail_data').iterdir()
+                            for p in (REPO / sources.DATA_DIR).iterdir()
                             if p.is_file() and p.suffix in ('.cpp', '.asm'))
         todo.extend(layout_tus)
+    names = [obj_name(tu).casefold() for tu in todo]
+    if len(set(names)) != len(names):
+        raise SystemExit('compile: multiple units have the same object name')
     clo = Closure()
     cpath = objdir / 'cache.json'
     cache = {} if a.clean or not cpath.is_file() else rj(cpath)
@@ -358,7 +346,7 @@ def compile_all(a, cfg, tc_rows, build, receipt):
     for tu in todo:
         files = clo.files(tu)
         k = hashlib.sha256()
-        k.update(json.dumps([CV.PROFILE, FLAGS, UASM_FLAGS, inc_dirs(tu), a.file_paths, tool_key, tu]).encode())
+        k.update(json.dumps([CV.PROFILE, sources.compiler_path(tu), sources.compiler_object(tu), sources.compiler_includes(tu), FLAGS, UASM_FLAGS, sources.cpp_flags(tu), sources.inc_dirs(tu), a.file_paths, tool_key, tu]).encode())
         for f in files:
             k.update(('%s %s\n' % (f, clo.sha(f))).encode())
         key = k.hexdigest()
@@ -396,11 +384,11 @@ def compile_all(a, cfg, tc_rows, build, receipt):
                         log('  FAILED %s' % tu)
                     else:
                         # Publish only completed outputs from this private compile, byte-for-byte.
-                        obj = (stage / 'obj' / obj.name).replace(objdir / obj.name)
                         raw = stage / 'obj' / obj.with_suffix('.uasm.obj').name
+                        obj = (stage / 'obj' / obj.name).replace(objdir / obj_name(tu))
                         cache[tu] = dict(key=keys[tu][0], object=obj.name, object_sha256=sha(obj.read_bytes()))
                         if raw.is_file():
-                            raw = raw.replace(objdir / raw.name)
+                            raw = raw.replace(obj.with_suffix('.uasm.obj'))
                             cache[tu]['raw_asm_sha256'] = sha(raw.read_bytes())
                     if done % 50 == 0:
                         log('  %d / %d  %.0fs' % (done, len(jobs), time.time() - t0))
@@ -613,7 +601,7 @@ def resolve_resources(a, cfg):
 
 
 def manifest_check(data):
-    """Every leaf of a .res against src/res/manifest.json: type / id / language present, size and skeleton sha256 equal."""
+    """Every leaf of a .res against src/game/res/manifest.json: type / id / language present, size and skeleton sha256 equal."""
     man = rj(RESDIR / 'manifest.json')
     mm = {(r['type'], r['id'], r['lang']): r for r in man['rows']}
     lv = {RL.leaf_key(x): x for x in RL.parse_res(data)}
@@ -661,11 +649,11 @@ def compile_resources(vc6, rdir, res, row, game=None):
         # RC diagnostics may quote private resource strings. Only persist them for own sources.
         detail = (r.stdout + r.stderr)[-1500:] if game is None else str(r.returncode)
         raise SystemExit('RC.EXE failed: %s' % detail)
-    row.update(source='src/res/ra2_1001.rc', source_sha256=sha(rc.read_bytes()), text_table='src/res/ra2_1001_text.json',
+    row.update(source='src/game/res/ra2_1001.rc', source_sha256=sha(rc.read_bytes()), text_table='src/game/res/ra2_1001_text.json',
                text_table_sha256=hdr['table_sha256'], text_header_sha256=hdr['header_sha256'], text_slots=hdr['slots'],
                text_trimmed=hdr['trimmed'], art=art, rc_returncode=r.returncode, rc_output=(r.stdout + r.stderr)[-1500:] if game is None else '',
                content_source='authored text and procedural artwork' if game is None else 'personal verified GAME.EXE',
-               version_info='our own (src/res/ra2_1001_text.json, kind version)' if game is None else 'original text slots')
+               version_info='our own (src/game/res/ra2_1001_text.json, kind version)' if game is None else 'original text slots')
     if game is not None:
         actual = RL.parse_res(res.read_bytes())
         by_key = {RL.leaf_key(x): x['data'] for x in actual}
@@ -689,16 +677,16 @@ def resources(a, cfg, vc6, build, receipt, plan):
         row.update(bytes=len(data), sha256=sha(data), file=str(res), link_input='../rsrc/resources.res',
                    manifest=manifest_check(data))
         if not row['manifest']['ok']:
-            raise SystemExit('resources (%s) do not match src/res/manifest.json: %s' % (plan['mode'], row['manifest']['failed'][:5]))
+            raise SystemExit('resources (%s) do not match src/game/res/manifest.json: %s' % (plan['mode'], row['manifest']['failed'][:5]))
     receipt['resources'] = row
     m = row.get('manifest') or {}
     if plan['mode'] == 'own':
-        log('resources: OWN - src/res/ra2_1001.rc with our texts (src/res/ra2_1001_text.json), our art and our version '
-            'information; %d/%d leaves match src/res/manifest.json, %d bytes [%s]' % (m['passed'], m['manifest_leaves'],
+        log('resources: OWN - src/game/res/ra2_1001.rc with our texts (src/game/res/ra2_1001_text.json), our art and our version '
+            'information; %d/%d leaves match src/game/res/manifest.json, %d bytes [%s]' % (m['passed'], m['manifest_leaves'],
                                                                                     m['total_bytes'], plan['reason']))
     elif plan['mode'] == 'original':
         log('resources: ORIGINAL - RC compiled %d verified leaves from our script with your local content, writing %s '
-            '(local, never commit); %d/%d match src/res/manifest.json [%s]' % (row['leaves'], res, m['passed'],
+            '(local, never commit); %d/%d match src/game/res/manifest.json [%s]' % (row['leaves'], res, m['passed'],
                                                                             m['manifest_leaves'], plan['reason']))
     else:
         log('resources: NONE - no .rsrc section [%s]' % plan['reason'])

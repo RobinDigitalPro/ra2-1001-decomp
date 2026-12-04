@@ -2,7 +2,7 @@
 
 This project reconstructs the source code of **Command & Conquer: Red Alert 2, GAME.EXE 1.001** as readable C++ (plus the original's hand-written assembly modules). The source compiles back to the same machine code with Microsoft Visual C++ 6.0 (code generator `c2.dll` 12.00.8168, `/O2 /Ob2 /Gr /GR /DNDEBUG /Gy`).
 
-**No game data and no executable are included.** You need your own legally owned copy of Red Alert 2 for any comparison or later build.
+**No game data and no executable are included.** The authored-resource build works with the documented toolchain alone. Use your own legally owned 1.001 copy for original resources and direct image comparison.
 
 ## Baseline: an old 1.001 repack
 
@@ -30,14 +30,14 @@ The repository contains all our source, including functions that are **not byte-
 
 ## Layout
 
-- `src/m85/`: the main C++ tree. It is adapted from mischa85/RedAlert2 (RA2 1.006) and reworked function by function to 1.001; their README and licence are kept there.
-- `src/ra2/`: our own translation units for code not covered by that tree. `src/ra2/unnamed/TU_<address>.cpp` holds units whose original file name is unknown.
-- `src/m85/src/asm/`: the original assembly modules, reassembled byte-identically with UASM.
-- `src/res/`: the resource script, our own texts (`ra2_1001_text.json`) and the manifest of the 109 resources.
-- `metadata/level2_functions.json`: every claim (RVA, mangled symbol, translation unit).
-- `metadata/level2_symbols.json`: the bound symbol map (symbol to original address, with evidence).
-- `tools/game_build/`: the build of the complete GAME.EXE (`build_game.py`) and its link and layout steps; `tools/level2_reach.py` is used by it.
-- `docs/BUILD.md`: build instructions, options and what each build step does; `docs/SOURCES_CREDITS.md`: every source used.
+- `src/m85/` holds files from mischa85/RedAlert2 at commit `0132d217210700383427f6953722ca6cd133f8a1`. Its README and licence preserve the attribution for the adopted code.
+- `src/game/` holds our 1.001 source, including modified upstream code. Start with the named module for the feature you want to inspect. A derivation note identifies the original upstream file in adapted sources.
+- `src/game/include/` contains project headers. `src/game/unnamed/` groups units whose original names are unknown. The address in a filename identifies an entry point.
+- `src/game/data/` contains the retail data definitions and the labelled assembly fallback. `src/game/res/` contains the resource script, project-authored strings and the resource manifest.
+- `src/game/asm/` holds the assembly modules.
+- Two source files cover each of 28 modules. For example, `super.cpp` uses the game headers and `super_extended.cpp` uses the reconstructed declarations in `src/game/include/reconstructed/`. Open the path in a claim to find its definition. The header comment in each file identifies its companion and lists its claims.
+- `metadata/level2_functions.json` maps each verified entry point and symbol to its source. `metadata/link/` holds the placement and link tables.
+- `tools/game_build/build_game.py` builds and verifies the image. See `docs/BUILD.md` for the toolchain and resource options, and `docs/SOURCES_CREDITS.md` for source provenance.
 
 ## Licence
 
@@ -70,7 +70,7 @@ The result is `out/GAME.EXE` with a receipt (`out/receipt.json`). Never commit o
 
 - `auto` (default): if you configure your own GAME.EXE 1.001 and its sha256 matches, the build takes the original resources
   from it (dialogs, icons, cursor, menu and version information). Otherwise it uses ours.
-- `own`: our own resource script `src/res/ra2_1001.rc`, with the same layout and function as the original. The icons and cursor
+- `own`: our own resource script `src/game/res/ra2_1001.rc`, with the same layout and function as the original. The icons and cursor
   are our own drawings. The texts are our own playful versions of the original labels, for example "OK-ish" and "Nah, Nope.".
 - `original`: always the resources of your GAME.EXE; the build stops with a clear message when none is configured.
 
@@ -81,7 +81,7 @@ builds an executable that is byte-identical to the original 1.001 GAME.EXE: SHA-
 `7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e`, 4,387,088 bytes. Nothing is copied from your file except
 the resources you choose to take from it; the header checksum comes out of the build itself. All 17,891 functions and the whole
 code section come from source. 358 bytes of data (116 small records with no proven source owner and no direct reference) are
-kept as labelled assembly data in `src/m85/src/retail_data/retail_residual_data.asm`; see `docs/BUILD.md`. With our own
+kept as labelled assembly data in `src/game/data/retail_residual_data.asm`; see `docs/BUILD.md`. With our own
 resources only the content of our texts and art differs, plus the checksum over it.
 
 Details, options and measured times: `docs/BUILD.md`.

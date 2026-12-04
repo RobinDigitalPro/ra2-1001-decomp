@@ -14,7 +14,7 @@ CURRENT_TIME = ('libcmt:strftime.obj', '___lc_time_curr', 0x418690)
 C_TIME = ('libcmt:strftime.obj', '___lc_time_c', 0x418698)
 C_DECIMAL = ('libcmt:lconv.obj', '___lconv_static_decimal', 0x418748)
 AUDIO_DEVICES = ('src/m85/src/auddev.cpp', '_audioDataStruct', 0x418de8)
-AUDIO_BUCKETS = ('src/m85/src/audevent.cpp', '_eClassBucket', 0x418e98)
+AUDIO_BUCKETS = ('src/game/audevent.cpp', '_eClassBucket', 0x418e98)
 
 
 FLOOR = ('libcmt:floor.obj', '_newcw', 0x417260)

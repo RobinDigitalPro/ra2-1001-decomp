@@ -1,4 +1,4 @@
-{"provider":"src/m85/src/init.cpp"}
+{"provider":"src/game/init.cpp"}
 {"symbol":[2,"?CampaignStartNames@@3PAPADA",200,3958024,"data.string_pointers",[],[[200,"?CampaignAlliedStart@@3PADA",3958404],[204,"?CampaignSovietStart@@3PADA",3958396],[208,"?CampaignBootCampStart@@3PADA",3958388]]]}
 {"symbol":[2,"?CampaignAlliedStart@@3PADA",240,3958164,"data.strings",[[240,5]],[]]}
 {"symbol":[2,"?CampaignAlliedStart@@3PADA",240,3958164,"data.coff_padding",[[245,3]],[]]}
@@ -6,7 +6,7 @@
 {"symbol":[2,"?CampaignSovietStart@@3PADA",232,3958164,"data.coff_padding",[[237,3]],[]]}
 {"symbol":[2,"?CampaignBootCampStart@@3PADA",224,3958164,"data.strings",[[224,5]],[]]}
 {"symbol":[2,"?CampaignBootCampStart@@3PADA",224,3958164,"data.coff_padding",[[229,3]],[]]}
-{"provider":"src/m85/src/strtable.cpp"}
+{"provider":"src/game/strtable.cpp"}
 {"symbol":[2,"?Languages@@3PAUCSFLanguage@@A",8,4072760,"data.string_pointers",[],[[52,"??_C@_01KCMF@g?$AA@",4073068],[68,"??_C@_01IFC@f?$AA@",4073052],[84,"??_C@_01KBOJ@s?$AA@",4073036],[100,"??_C@_01JAP@i?$AA@",4073020],[116,"??_C@_01PGLG@j?$AA@",4073000],[148,"??_C@_01FMCB@k?$AA@",4072964],[164,"??_C@_01IJJ@c?$AA@",4072948]]]}
 {"symbol":[24,"??_C@_01KCMF@g?$AA@",0,4073068,"data.strings",[[0,2]],[]]}
 {"symbol":[21,"??_C@_01IFC@f?$AA@",0,4073052,"data.strings",[[0,2]],[]]}
@@ -15,10 +15,10 @@
 {"symbol":[12,"??_C@_01PGLG@j?$AA@",0,4073000,"data.strings",[[0,2]],[]]}
 {"symbol":[7,"??_C@_01FMCB@k?$AA@",0,4072964,"data.strings",[[0,2]],[]]}
 {"symbol":[4,"??_C@_01IJJ@c?$AA@",0,4072948,"data.strings",[[0,2]],[]]}
-{"provider":"src/m85/src/subtitle2.cpp"}
+{"provider":"src/game/subtitle2.cpp"}
 {"symbol":[2,"?SubtitleTokens@@3PAUSubtitleToken@@A",0,4062080,"data.string_pointers",[],[[0,"??_C@_19GDBK@?$AAT?$AAi?$AAm?$AAe?$AA?$AA@",4062264]]]}
 {"symbol":[10,"??_C@_19GDBK@?$AAT?$AAi?$AAm?$AAe?$AA?$AA@",0,4062264,"data.strings",[[0,10]],[]]}
-{"provider":"src/m85/src/revent.cpp"}
+{"provider":"src/game/revent.cpp"}
 {"symbol":[2,"?RadarEventNames@@3PAPBDA",240,4031072,"data.string_pointers",[],[[240,"??_C@_0N@HJNJ@Combat?5Event?$AA@",4031436],[244,"??_C@_0BA@JBNA@Noncombat?5Event?$AA@",4031420],[248,"??_C@_0P@COPO@DropZone?5Event?$AA@",4031404],[252,"??_C@_0BE@CBBP@Base?5Attacked?5Event?$AA@",4031384],[256,"??_C@_0BJ@HILM@Harvester?5Attacked?5Event?$AA@",4031356],[260,"??_C@_0BD@OINM@Enemy?5Sensed?5Event?$AA@",4031336]]]}
-{"provider":"src/ra2/CampScor.cpp"}
+{"provider":"src/game/campscor.cpp"}
 {"adjacent_sections":[[2,"?CampaignControls@@3PAY05HA",4,3916824],[44,"??_R0?AVCampaignScoreClass@@@8",0,3917024]]}

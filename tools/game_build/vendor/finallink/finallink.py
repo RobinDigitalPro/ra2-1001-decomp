@@ -92,7 +92,7 @@ SHA = '7fe00ee313b38b22e68d6c05aede041018206e29b71f5db9cc1afacc61588c6e'
 BASE = 0x400000
 CODE, COMDAT = 0x20, 0x1000
 GAME_END = 0x36ceb2          # first import thunk; game code region is [0x1000, GAME_END)
-TAIL_ASM = 'src/m85/src/asm/winasm.asm'   # retail places it after the CRT (0x382d40..)
+TAIL_ASM = 'src/game/asm/winasm.asm'   # retail places it after the CRT (0x382d40..)
 IMPORT_LIBS = ['KERNEL32.LIB', 'USER32.LIB', 'GDI32.LIB', 'ADVAPI32.LIB', 'SHELL32.LIB', 'OLE32.LIB', 'OLEAUT32.LIB',
                'WINMM.LIB', 'WSOCK32.LIB', 'DDRAW.LIB', 'DSOUND.LIB', 'VERSION.LIB', 'COMCTL32.LIB', 'IMM32.LIB']
 CRT_LIBS = ['LIBCMT.LIB', 'LIBCPMT.LIB', 'COMSUPP.LIB', 'OLDNAMES.LIB']
@@ -153,10 +153,10 @@ def section_info(data):
 
 # ---------------------------------------------------------------- snapshot
 def obj_name(tu):
-    base = os.path.splitext(os.path.basename(tu))[0]
-    if tu.endswith('.asm'):
+    base = Path(tu).stem
+    if tu.lower().endswith('.asm'):
         return 'asm_' + base + '.obj'
-    return ('m85_' if tu.startswith('src/m85/') else '') + base + '.obj'
+    return base + '.obj'
 
 
 def newest_report():

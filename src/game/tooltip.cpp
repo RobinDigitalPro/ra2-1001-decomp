@@ -1,0 +1,393 @@
+// RA2 1.001 module for on-screen tooltips.
+// The module spans two files because the halves use different declarations of the same classes.
+// tooltip.cpp (game headers) has 4 claims (RVAs 0x2e0ab0..0x2e1540).
+// tooltip_extended.cpp (reconstructed declarations) has 38 claims (RVAs 0x2e0580..0x2e1610).
+// derived from mischa85/RedAlert2 src/tooltip.cpp
+
+/*******************************************************************************
+ *                                O P E N  T S
+ *******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright 2025 Electronic Arts Inc.
+ * Copyright 2026 OpenTS contributors
+ *
+ * Contains material derived from Electronic Arts source code.
+ * Modified by OpenTS contributors, 2026.
+ * EA's GPLv3 Section 7 additional terms and supplemental warranty
+ * disclaimers apply; see LICENSE.md.
+ ******************************************************************************/
+#define RA2_GEO_DROP (GEO_LEVEL_LEPTON_H | GEO_RECT_NONE) // level-2 1.001: header statics without a copy in this module (RA2_GEO_BITS, globals.h)
+#include "always.h"
+
+#include "tooltip.h"
+
+#include "data.h"
+#include "dbgprint.h"
+#include "globals.h"
+#include "stringtable.h"
+
+/*
+**	RA2: the original path of this file, passed with each string table lookup (see stringtable.h).
+*/
+#define RA2_SOURCE "C:\\RA2\\ToolTip.cpp"
+
+
+
+
+
+
+
+
+/// <summary>
+/// Turns the tooltip system on or off.
+/// A deactivated manager ignores the message traffic entirely, so no tooltip will appear
+/// until it is switched back on. Anything on display is taken down as it goes off.
+/// </summary>
+/// <param name="state">Should tooltips be displayed?</param>
+inline void ToolTipManager::Activate(bool state) // level-2 1.001: LINK names4: defined out of line once, as the claim 0x2e0740 in src/game/tooltip.cpp; this same-body copy is inline (no second definition)
+{
+	if (IsActive != state) {
+		IsActive = state;
+		if (!IsActive) {
+			KillTimer(Window, TOOLTIP_EVENT);
+			Reset_Current();
+		}
+
+		DebugString("Tooltips are %s.\n", IsActive == true ? "on" : "off");
+	}
+}
+
+
+/// <summary>
+/// Handles the window messages that drive the tooltip display.
+/// This routine must be fed the message pump's traffic. Mouse movement restarts the hover
+/// countdown, a button press dismisses whatever is showing, and the timer message is what
+/// brings a tooltip up and later takes it away again.
+/// </summary>
+/// <param name="msg">The window message to examine.</param>
+// level-2 1.001: REMOVED ToolTipManager::Message_Handler - twin of the claimed ra2 ToolTip.cpp body 0x6e07a0 (renamed Message_Handler there; cleanup1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/// <summary>
+/// Fetches how long the mouse must hover before a tooltip appears.
+/// </summary>
+/// <returns>Returns with the hover time, in milliseconds.</returns>
+int ToolTipManager::Get_Timer_Delay(void)
+{
+	return(ToolTipDelay);
+}
+
+
+/// <summary>
+/// Sets how long the mouse must hover before a tooltip appears.
+/// </summary>
+/// <param name="delay">The hover time, in milliseconds.</param>
+// level-2 1.001: twin of 0x2e0ac0 (claimed in src/game/tooltip.cpp as Set_Timer_Delay; twins1)
+
+
+
+
+
+/// <summary>
+/// RA2: keeps the tooltip delay so that Restore_Timer_Delay can put it back.
+/// </summary>
+// level-2 1.001: twin of 0x2e0ad0 (claimed in src/game/tooltip.cpp as Save_Timer_Delay; twins1)
+
+
+
+
+
+/// <summary>
+/// RA2: puts back the tooltip delay kept by Save_Timer_Delay.
+/// </summary>
+// level-2 1.001: twin of 0x2e0ae0 (claimed in src/game/tooltip.cpp as Restore_Timer_Delay; twins1)
+
+
+
+
+
+// level-2 1.001: REMOVED ToolTipManager::Get_Lifetime - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED ToolTipManager::Set_Lifetime - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED ToolTipManager::Get_Count - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+/// <summary>
+/// Adds a tooltip to the manager.
+/// The manager takes a copy, so the caller's record does not have to outlive the call.
+/// Identifiers must be unique -- a duplicate is refused rather than displacing the tooltip
+/// already registered under that identifier.
+/// </summary>
+/// <param name="tooltip">The tooltip to copy into the manager.</param>
+/// <returns>bool; Was the tooltip added?</returns>
+bool ToolTipManager::Add(ToolTip const * tooltip)
+{
+	if (!Find(tooltip->ID, NULL)) {
+		ToolTip * tt = new ToolTip(*tooltip);
+		if (tt != NULL) {
+			if (ToolTips.Add(tt)) {
+				ToolTipIndex.Add_Index(tt->ID, tt);
+				return(true);
+			}
+			delete tt;
+		}
+	}
+	return(false);
+}
+
+
+
+
+
+/// <summary>
+/// Finds the tooltip with the identifier specified.
+/// </summary>
+/// <param name="id">Identifier of the tooltip to look for.</param>
+/// <param name="tooltip">Optional destination to copy the tooltip found into.</param>
+/// <returns>bool; Was a tooltip with that identifier registered?</returns>
+// level-2 1.001: LINK ToolTipManager::Find is defined out of line once, as ?Get@ToolTipManager@@QAE_NIPAVToolTip@@@Z in src/game/tooltip.cpp (claimed 0x2e0e60); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline bool ToolTipManager::Find(unsigned id, ToolTip * tooltip)
+{
+	if (!ToolTipIndex.Is_Present(id)) {
+		return(false);
+	}
+
+	if (tooltip != NULL) {
+		*tooltip = *ToolTipIndex[id];
+	}
+
+	return(true);
+}
+
+
+/// <summary>
+/// Finds the tooltip whose region covers the point specified.
+/// This routine is used to work out which tooltip, if any, the mouse is resting over.
+/// </summary>
+/// <param name="xy">The point, in client coordinates, to test the regions against.</param>
+/// <returns>Returns with a pointer to the tooltip found, or NULL if the point is bare.</returns>
+// level-2 1.001: LINK ToolTipManager::Find_From_Pos is defined out of line once, as ?Find@ToolTipManager@@QAEPBVToolTip@@ABUtagPOINT@@@Z in src/game/tooltip.cpp (claimed 0x2e0fd0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline ToolTip const * ToolTipManager::Find_From_Pos(Point2D &xy)
+{
+	for (int i = 0; i < ToolTips.Count(); i++) {
+		Rect const & region = ToolTips[i]->Region;
+		if (xy.X >= region.X &&
+			xy.X <= region.X + region.Width &&
+			xy.Y >= region.Y &&
+			xy.Y <= region.Y + region.Height) {
+
+			return(ToolTips[i]);
+		}
+	}
+	return(NULL);
+}
+
+
+/// <summary>
+/// Works out the display metrics for the tooltip text specified.
+/// This is the hook a derived manager overrides in order to measure the text and decide
+/// where the tooltip box will sit. The base manager takes the text as it stands.
+/// </summary>
+/// <param name="text">The tooltip display record to prepare.</param>
+/// <returns>bool; Can the tooltip be displayed?</returns>
+inline bool ToolTipManager::Update(ToolTipText *text)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
+{
+	return(true);
+}
+
+
+/// <summary>
+/// Clears the pending tooltip display record.
+/// A derived manager overrides this routine when it has display resources of its own to
+/// give back as the tooltip is retired.
+/// </summary>
+/// <param name="text">The tooltip display record being retired.</param>
+#if 0 // level-2 1.001: LINK names5 2026-12-01: defined once, as the claim 0x2e1050 in src/game/tooltip.cpp (slot 2); this twin body is compiled out
+void ToolTipManager::Reset(const ToolTipText *text)
+{
+	CurrentToolTipInfo.Pos.x = 0;
+	CurrentToolTipInfo.Pos.y = 0;
+	CurrentToolTipInfo.TextWidth = 0;
+	CurrentToolTipInfo.TextHeight = 0;
+	CurrentToolTip = NULL;
+}
+#endif
+
+
+// level-2 1.001: REMOVED ToolTipManager::Process - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/// <summary>
+/// Draws the tooltip currently pending, if there is one.
+/// This routine is called from the redraw path. Nothing is drawn unless the mouse has
+/// rested long enough over a region that has a tooltip attached to it.
+/// </summary>
+/// <param name="refresh">Should the tooltip be prepared afresh before it is drawn?</param>
+// level-2 1.001: twin of 0x2e1120 (claimed in src/game/tooltip.cpp as Draw_Current; twins1)
+
+
+
+
+
+
+
+
+
+
+
+/// <summary>
+/// Draws the tooltip text specified.
+/// This is the hook a derived manager overrides in order to render tooltips in the game's
+/// own style. The base manager merely reports the text to the debug output.
+/// </summary>
+/// <param name="text">The tooltip text and placement to render.</param>
+inline void ToolTipManager::Draw(const ToolTipText *text)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
+{
+	DebugString("ToolTip: %s\n", text->Text);
+}
+
+
+/// <summary>
+/// Fetches the text for the tooltip specified.
+/// This is the hook a derived manager overrides in order to supply text that does not come
+/// from the string table. The base manager has no such text to offer.
+/// </summary>
+/// <param name="id">Identifier of the tooltip whose text is needed.</param>
+/// <returns>Returns with a pointer to the text, or NULL if there is none to be had.</returns>
+inline const char *ToolTipManager::ToolTip_Text(int id)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
+{
+	return(NULL);
+}
+
+
+/// <summary>
+/// Clears the tooltip currently on display.
+/// This routine is used whenever the tooltip must go away -- the mouse moved, a button was
+/// pressed, or the tooltip simply outlived its welcome.
+/// </summary>
+inline void ToolTipManager::Reset_Current(void)   // level-2 1.001: INLINE-ONLY (end phase): every call in this TU is inlined; 1.001 has no out-of-line copy
+{
+	if (CurrentToolTip != NULL) {
+		Reset(&CurrentToolTipInfo);
+	}
+}
+
+
+/// <summary>
+/// RA2: checks whether a tooltip is currently shown (YR name).
+/// </summary>
+inline bool ToolTipManager::IsToolTipShowing(void) // level-2 1.001: LINK names4: defined out of line once, as the claim 0x2e11a0 in src/game/tooltip.cpp; this same-body copy is inline (no second definition)
+{
+	return(CurrentToolTip != NULL);
+}

@@ -1,6 +1,7 @@
-Verbatim copy (read in full by agent final1, 2026-11-30) of
+Originally copied from
 W/analysis/level2/aistation_up/exelink2_out/result/level2_exelink/ (job 300560ea, level2_exelink v2),
 itself adapted from gibbo101/ra2-decomp tools/exelink @308c005 (MIT, LICENSE in this folder).
 Review verdict: safe (local COFF parse/rewrite, LINK.EXE/CL.EXE/UASM subprocesses with explicit paths, writes only below
 its --build folder; prepare_inputs.py removes only its own staging folder). No network, no credentials, no git.
-final1 imports coffgen.py, providers.py, mapcheck.py (read_map) and asm_procs.py from here unchanged; see ../finallink.py.
+final1 imports coffgen.py, providers.py, mapcheck.py (read_map) and asm_procs.py from this folder; see ../finallink.py.
+The layout update adapts source enumeration, compile settings, archive checks and TU name parsing.

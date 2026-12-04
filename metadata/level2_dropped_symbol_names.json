@@ -1911,7 +1911,7 @@
     "_$S25"
    ],
    "survivor_keys": [],
-   "reason": "compiler-generated guard name with stale numbering: the guard at 0xa394a9 is bound as _$S25; the objects that define _$S58 (src/m85/src/vqa.cpp) use that number for another guard (TU history), not as a source reference",
+   "reason": "compiler-generated guard name with stale numbering: the guard at 0xa394a9 is bound as _$S25; the objects that define _$S58 (src/game/vqa.cpp) use that number for another guard (TU history), not as a source reference",
    "by": "rva2 2026-12-02"
   },
   {
@@ -1928,7 +1928,7 @@
     "_$S31"
    ],
    "survivor_keys": [],
-   "reason": "compiler-generated guard name with stale numbering: the guard at 0xa394a8 is bound as _$S31; the objects that define _$S64 (src/m85/src/vqa.cpp, src/ra2/WorldDom.cpp, src/ra2/unnamed/TU_4D2270.cpp) use that number for another guard (TU history), not as a source reference",
+   "reason": "compiler-generated guard name with stale numbering: the guard at 0xa394a8 is bound as _$S31; the objects that define _$S64 (src/game/vqa.cpp, src/game/worlddom.cpp, src/game/unnamed/TU_4D2270.cpp) use that number for another guard (TU history), not as a source reference",
    "by": "rva2 2026-12-02"
   },
   {
@@ -2665,7 +2665,7 @@
     "address": "0x725d50",
     "evidence": "function_start",
     "source": "merge1",
-    "note": "merge1: old name of the claim moved to src/m85/src/wdtterr.cpp as ?Set_Target_Anim@Territory@WorldDominationTour@@QAEXPAVMSAnim@@@Z"
+    "note": "merge1: old name of the claim moved to src/game/wdtterr.cpp as ?Set_Target_Anim@Territory@WorldDominationTour@@QAEXPAVMSAnim@@@Z"
    },
    "kind": "stale_key",
    "bound_names": [],

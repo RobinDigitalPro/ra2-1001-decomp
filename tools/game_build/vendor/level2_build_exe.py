@@ -54,7 +54,7 @@ Usage (always `python -I`, one run at a time; heavy disk work, do not overlap wi
       Agents: build --root <own dir> --tree <scratch tree> --meta <scratch metadata> --report <scratch full check> --no-keep
                  (result/LINKCHECK.md "Link check for agents").
       --skip-snapshot now re-snapshots when build/objects.json names another report than --report (stale snapshot).
-      Link-step TU: src/m85/src/asm/repack_nocd.asm is assembled by this tool (step 2b), so it is added to the manifest's exclude
+      Link-step TU: src/game/asm/repack_nocd.asm is assembled by this tool (step 2b), so it is added to the manifest's exclude
                  list (work/tools/link_exclude_build.json = link_exclude.json + that row; both hashed in the receipt).  Before,
                  --audit-cache supplied its object as well, which gave LNK2005 _RepackNoCD_LastDisk (kbfix1 PROPOSALS 2).
       Manifest cache guard (before the manifest): build/tree_cc/cache.json entries for an excluded or link-step TU, for an .asm
@@ -144,7 +144,7 @@ CHECK_OBJECTS = W / 'build' / 'level2'          # finallink's CHECKOBJ for a can
 UASM = W / 'tools' / 'portable' / 'uasm-2.57r' / 'uasm64.exe'     # as level2_check.py (user-approved 2026-11-19)
 UASM_FLAGS = ['-q', '-coff', '-Zg', '-X']
 # tools4: the TU that this tool assembles itself (step 2b); never taken by the manifest (check, cache or --audit-cache)
-LINK_STEP_TUS = {'src/m85/src/asm/repack_nocd.asm': 'tools4: link-step input assembled by level2_build_exe (step 2b, --repack apply); '
+LINK_STEP_TUS = {'src/game/asm/repack_nocd.asm': 'tools4: link-step input assembled by level2_build_exe (step 2b, --repack apply); '
                                                     'a manifest copy (e.g. from --audit-cache) gave LNK2005 _RepackNoCD_LastDisk'}
 META_REQUIRED = ['level2_functions.json', 'level2_symbols.json', 'level2_near_equal.json', 'level2_library.json',
                  'level2_import_thunks.json', 'level2_repack_patches.json']
@@ -863,14 +863,9 @@ def unclaimed_code(b):
 
 
 def tree_tus(root):
-    """The TUs of a source tree, exactly as manifest.py tree_tus() lists them (same folders and extensions)."""
-    out = []
-    for d, ext in [('src/m85/src', ('.cpp', '.c')), ('src/ra2', ('.cpp', '.c')), ('src/ra2/unnamed', ('.cpp', '.c')),
-                   ('src/ra2/templates', ('.cpp', '.c')), ('src/m85/src/asm', ('.asm',))]:
-        p = Path(root) / d
-        if p.is_dir():
-            out += [d + '/' + f for f in sorted(os.listdir(p)) if f.lower().endswith(ext) and (p / f).is_file()]
-    return out
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from source_layout import tree_tus as discover
+    return discover(root)
 
 
 def build(a):
@@ -966,13 +961,13 @@ def build(a):
     res, res_rows = res_from_pe(org)
     (rdir / 'game.res').write_bytes(res)
     steps.append(dict(step='res', leaves=len(res_rows), bytes=len(res), sha256=sha(res)))
-    # 2b. repack link-step data (only with --repack apply): src/m85/src/asm/repack_nocd.asm defines _RepackNoCD_LastDisk, the dword the
+    # 2b. repack link-step data (only with --repack apply): src/game/asm/repack_nocd.asm defines _RepackNoCD_LastDisk, the dword the
     #     repack keeps in the .data page slack (VA 0xB11EE0); it has no claim, so it is not in the check report / tree manifest.
     extra_inputs = [str(rdir / 'game.res')]
     if a.repack == 'apply':
         ldir = root / 'build' / 'linkstep'
         ldir.mkdir(exist_ok=True)
-        asm = Path(a.tree).resolve() / 'src' / 'm85' / 'src' / 'asm' / 'repack_nocd.asm'
+        asm = Path(a.tree).resolve() / 'src/game/asm/repack_nocd.asm'
         obj = ldir / 'repack_nocd.obj'
         if obj.exists():
             obj.unlink()

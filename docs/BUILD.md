@@ -2,7 +2,7 @@
 
 This repository holds everything the build needs except the toolchain:
 
-- the source (`src/`), including our own resource script (`src/res/`);
+- the source (`src/`), including our own resource script (`src/game/res/`);
 - the claim metadata (`metadata/`);
 - the link tables and the facts the link steps need (`metadata/link/`);
 - the build tool (`tools/game_build/`).
@@ -91,14 +91,17 @@ timings, the resource mode and every link-step row. The build runs these steps:
 
 1. **Resources: decide the mode.** The build prints the mode and the reason before it compiles, for example
    `resources: own (auto: GAME.EXE not configured)`. A configuration problem stops the build here, with exit code 3.
-2. **Compile.** Every translation unit of `src/m85/src`, `src/ra2`, `src/ra2/unnamed` and `src/ra2/templates` is compiled with
-   `CL -nologo -c -O2 -Ob2 -Gr -GR -DNDEBUG -Gy`. `src/m85` units also get `-DWIN32 -W0 -Isrc/m85/src -Isrc/m85/include`; the
-   other units get `-Isrc/ra2`. The `.asm` modules are assembled with `uasm64 -q -coff -Zg -X`, then split into one section per
-   PROC, as the checker does.
+2. **Compile.** The build locates the project modules under `src/game/` and the unmodified upstream units under
+   `src/m85/`. VC6 uses `-O2 -Ob2 -Gr -GR -DNDEBUG -Gy`. Each unit uses the header lookup and preprocessor definitions
+   associated with its declaration set. Assembly modules use UASM with `-q -coff -Zg -X`. The build splits assembly
+   procedures into sections before linking.
+   `tools/game_build/source_layout.py` selects source files and their include directories. Each metadata key and linker rank identifies a physical file. Each file in a split module has its own compile command and object. For VC6, the build stages source and include paths
+   and object filenames in a temporary R: view with the baseline spelling. VC6 can change COFF section order
+   when a path changes. Edit the public source tree. The temporary view is regenerated from it. When staging the 56 split sources, the build removes the introductory module note through the first blank line. This preserves historical source positions for VC6.
    Objects are cached under `out/build/obj`, keyed by the flags, the toolchain and the hashes of each unit's include closure.
    `--clean` rebuilds everything. Use `--jobs N` for parallel compiles.
 3. **Resources: build them** (see "Resources") into `out/build/rsrc/resources.res`. Every one of the 109 resource leaves must
-   match `src/res/manifest.json`. The build prints which resources it used.
+   match `src/game/res/manifest.json`. The build prints which resources it used.
 4. **Link.** A strict VC6 LINK of every object with LIBCMT, LIBCPMT, COMSUPP, OLDNAMES, the import libraries, UUID and DXGUID, and
    a generated `binkw32.lib`. The retail layout adds `/ORDER`. Both layouts use these steps:
    - one owner of `CELL_NONE` / `COORD_NONE`;
@@ -131,7 +134,7 @@ counts, not by sha256. (Two fresh clones at paths of the same length gave the sa
 | Mode | What is linked |
 |---|---|
 | `auto` (default) | Retail layout always uses `own`. Legacy LINK uses `original` when the configured image has the pinned hash and `own` otherwise. |
-| `own` | our own resources: `src/res/ra2_1001.rc`, compiled with RC.EXE. Needs no GAME.EXE. |
+| `own` | our own resources: `src/game/res/ra2_1001.rc`, compiled with RC.EXE. Needs no GAME.EXE. |
 | `original` | Both layouts compile the project RC script with local original text and image content, including the version strings. |
 | `none` | Legacy LINK only. Omits the `.rsrc` section for diagnostics. |
 
@@ -139,18 +142,18 @@ counts, not by sha256. (Two fresh clones at paths of the same length gave the sa
 
 **Our own resources** have the same layout and function as the original ones, with our own content:
 
-- `src/res/ra2_1001.rc` keeps every functional fact: resource types, ids and language, every dialog and control id, class, style,
+- `src/game/res/ra2_1001.rc` keeps every functional fact: resource types, ids and language, every dialog and control id, class, style,
   extended style, help id, the geometry, the font slot, the control count and order, the menu ids and flags, and the fixed
   version numbers. The game code finds, creates and lays out its dialogs by these facts. The geometry is kept because the game
   draws its interface over these rectangles.
-- Every caption, control, menu and version text comes from `src/res/ra2_1001_text.json`. The table is keyed by neutral slot ids
+- Every caption, control, menu and version text comes from `src/game/res/ra2_1001_text.json`. The table is keyed by neutral slot ids
   (dialog id, control index, control id, menu id) and holds our own playful wording in the spirit of each slot, for example
   "OK-ish" or "Nah, Nope.". `tools/game_build/res_text.py` pads each text with spaces, or trims it, to the length of its slot, so
   every leaf keeps its original size. The version strings are our own neutral values.
 - The icons and the cursor are drawn by formula by `tools/game_build/res_make_art.py`: our own pictures with the original image
   formats, sizes and cursor hotspot.
-- The build writes the generated header and art into `out/build/rsrc/own_src/`, never into `src/res/`.
-- Every leaf is checked against `src/res/manifest.json`: type, id, language, byte size and the sha256 of its functional skeleton.
+- The build writes the generated header and art into `out/build/rsrc/own_src/`, never into `src/game/res/`.
+- Every leaf is checked against `src/game/res/manifest.json`: type, id, language, byte size and the sha256 of its functional skeleton.
   The manifest holds numbers only, no text or pixels.
 
 Most dialog texts of the game are string-table label names that the game looks up in its language file when it shows a dialog.
@@ -200,12 +203,12 @@ the import name order inside 12 of the 15 DLLs and the directory RVAs.
 
     python -I tools/game_build/build_game.py tables --game-exe <GAME.EXE> --out <dir>
 
-This writes `pe_facts.json`, `rtti_chd_retail.json` and `binkw32_import_hints.json`, which hold only numbers and names. The files
-under `tools/game_build/vendor/` are unchanged copies of our link pipeline (list and origins in `vendor/VENDORED.json`). Refresh
-them together.
+This writes `pe_facts.json`, `rtti_chd_retail.json` and `binkw32_import_hints.json`, which hold only numbers and names. The files under `tools/game_build/vendor/` come from the link pipeline. See `vendor/VENDORED.json` for their origins. Preserve local source-path and link-order changes when refreshing them.
 
-The build checks the generated resource leaves against `src/res/manifest.json` before linking.
+The build checks the generated resource leaves against `src/game/res/manifest.json` before linking.
 
 ### Checking code after retail placement
 
 The native LINK map describes the intermediate image. In retail layout the verifier generates a separate code map for the final image. It uses placed VC6 archive section origins and COFF public offsets, and the same named import-thunk placements as the composer. Aliases move with their native address and provider. The verifier then compares instructions, relocation targets and import names in the final file at those coordinates. The original LINK map remains available for review. The previous map paired native addresses with the composed image and misclassified correct library code.
+
+For the unnamed XSurface module it restores the original relative spelling of two header includes in the temporary view. Section placement depends on the order in which VC6 emits sections, even when instruction bytes match.

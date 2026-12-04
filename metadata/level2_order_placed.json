@@ -12,189 +12,189 @@
   {
    "rva": "0x4b460",
    "symbol": "?Building_Empty_Function@@YAXXZ",
-   "tu": "src/m85/src/building.cpp",
+   "tu": "src/game/building.cpp",
    "status": "ORDER_PLACED",
    "evidence": "batch 67 (job 6ee1000a): 0 differing bytes; COFF section order and native flanks place it; no independent binding clue yet"
   },
   {
    "rva": "0x225de0",
    "symbol": "?Check_Mirror@@YIXXZ",
-   "tu": "src/m85/src/queue.cpp",
+   "tu": "src/game/queue.cpp",
    "status": "ORDER_PLACED",
    "evidence": "batch 67 (job 6ee1000a): 0 differing bytes; COFF section order and native flanks place it; no independent binding clue yet"
   },
   {
    "rva": "0x312370",
    "symbol": "?vqanoop3@@YIXXZ",
-   "tu": "src/m85/src/vqa.cpp",
+   "tu": "src/game/vqa.cpp",
    "status": "ORDER_PLACED",
    "evidence": "batch 67 (job 6ee1000a): 0 differing bytes; COFF section order and native flanks place it; no independent binding clue yet"
   },
   {
    "rva": "0x967f0",
    "symbol": "?Unused_Delay_Hook@@YIXXZ",
-   "tu": "src/ra2/unnamed/TU_496620.cpp",
+   "tu": "src/game/unnamed/TU_496620.cpp",
    "status": "ORDER_PLACED",
    "evidence": "batch 76 (job a29c828f): exact 16 bytes; name from donor/neighbour order, no independent binding clue"
   },
   {
    "rva": "0x130380",
    "symbol": "?Stop_Execution@@YIXXZ",
-   "tu": "src/m85/src/keyboard.cpp",
+   "tu": "src/game/keyboard.cpp",
    "status": "ORDER_PLACED",
    "evidence": "batch 76 (job a29c828f): exact 16 bytes; name from donor/neighbour order, no independent binding clue"
   },
   {
    "rva": "0x1fae20",
    "symbol": "??1SchemeNode@@QAE@XZ",
-   "tu": "src/m85/src/palette.cpp",
+   "tu": "src/game/palette.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-28 agent gib4: identical bodies at 0x1fae20/0x1faf00; names swapped to follow gibbo101 cb43f59 palette.cpp source order (matched YR TU) after porting Set_Mode/Replace/~SchemeLibrary; name not independently proven"
   },
   {
    "rva": "0x1faf00",
    "symbol": "?Release@SchemeNode@@QAEXXZ",
-   "tu": "src/m85/src/palette.cpp",
+   "tu": "src/game/palette.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-28 agent gib4: identical bodies at 0x1fae20/0x1faf00; names swapped to follow gibbo101 cb43f59 palette.cpp source order (matched YR TU) after porting Set_Mode/Replace/~SchemeLibrary; name not independently proven"
   },
   {
    "rva": "0x831f0",
    "symbol": "_$E2",
-   "tu": "src/ra2/CONTROL.CPP",
+   "tu": "src/game/control.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x839460); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0xceb80",
    "symbol": "_$E2",
-   "tu": "src/ra2/GADGET.CPP",
+   "tu": "src/game/gadget_extended.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x84e310); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0xcf310",
    "symbol": "_$E2",
-   "tu": "src/ra2/GameDlg.CPP",
+   "tu": "src/game/gamedlg.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x84e338); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x1a7120",
    "symbol": "_$E2",
-   "tu": "src/ra2/MPObserver.cpp",
+   "tu": "src/game/mpobserver.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59198); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x1a7420",
    "symbol": "_$E2",
-   "tu": "src/ra2/MPScore.cpp",
+   "tu": "src/game/mpscore.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59230); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x1a87b0",
    "symbol": "_$E2",
-   "tu": "src/ra2/MPSiegeTeam.cpp",
+   "tu": "src/game/mpsiegeteam.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59328); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x1b64e0",
    "symbol": "_$E2",
-   "tu": "src/ra2/NetDlg.CPP",
+   "tu": "src/game/netdlg.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa596d0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x263470",
    "symbol": "_$E2",
-   "tu": "src/ra2/SerialEd.cpp",
+   "tu": "src/game/serialed_extended.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa9ec58); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x264c90",
    "symbol": "_$E2",
-   "tu": "src/ra2/Session.CPP",
+   "tu": "src/game/session.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa9ecd0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x2e03c0",
    "symbol": "_$E2",
-   "tu": "src/ra2/TOGGLE.CPP",
+   "tu": "src/game/toggle.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xaa86e0); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x10a40",
    "symbol": "_$E2",
-   "tu": "src/ra2/unnamed/TU_410A40.cpp",
+   "tu": "src/game/unnamed/TU_410A40.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0x822090); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x11400",
    "symbol": "_$E2",
-   "tu": "src/m85/src/ahandle.cpp",
+   "tu": "src/game/ahandle.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of _GeoZero (TU-static, .bss 0x8220a0; identical body, placed by source order); identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x1b6d00",
    "symbol": "_$E2",
-   "tu": "src/ra2/netdlg2.cpp",
+   "tu": "src/game/netdlg2_extended.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of ZeroRect (TU-static, .bss 0xa59978); identical body, placed by source order; identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x2e0200",
    "symbol": "_$E13",
-   "tu": "src/m85/src/tmission.cpp",
+   "tu": "src/game/tmission.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-11-29 agent misc1: dynamic initializer of _RECT_NONE (TU-static, .bss 0xaa8670; identical body, placed by source order); identical rectangle-initializer body, name/position by source order (GUIDE D7, AGENTS rule 14); name not independently proven"
   },
   {
    "rva": "0x282670",
    "symbol": "?SurfaceCache_Unreferenced_682670@@YG_NPBX0I@Z",
-   "tu": "src/m85/src/srfcache.cpp",
+   "tu": "src/game/srfcache.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-12-01 agent cleanup1 (exec2 proposal 3): unreferenced `xor al, al; ret 0Ch` body between SurfaceCacheClass::DrawTrans and DrawMasked; GAME.EXE has no call and no dword reference to 0x682670; owner, name and parameters unknown. Previously claimed as XSurface::Fill_Rect_Trans, whose retail vtable slot body is 0x75fff0 (ra2 TU_75F270). Promote or rename when a reference or neighbour clue appears."
   },
   {
    "rva": "0x27cf10",
    "symbol": "?Draw_Radial_Indicator@ObjectClass@@UAEXK@Z",
-   "tu": "src/m85/src/smudge.cpp",
+   "tu": "src/game/smudge.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-12-02 (tools5 tiny-claim scan): `ret 4` body with no retail reference (no call, vtable slot, startup slot or pointer); the ObjectClass-derived vtables use the claimed ObjectClass::Draw_Radial_Indicator copy at 0x1b2f0. Identical body, placed by source order; name not proven by a reference. Promote or rename when a reference or neighbour clue appears."
   },
   {
    "rva": "0x31d530",
    "symbol": "?Get_Status@PlayerCountGameOption@WorldDominationTour@@UBEHABV?$rc_ptr@VWDTTerritory@@@@@Z",
-   "tu": "src/ra2/WDTGameOptions.cpp",
+   "tu": "src/game/wdtgameoptions.cpp",
    "status": "ORDER_PLACED",
    "evidence": "2026-12-02 agent endF (tools5 PROPOSALS 3): `xor eax, eax; ret 4` body with no retail reference (no rel32 call / jmp, no absolute dword, no catalogued vtable slot; checked on GAME.EXE). The rtti catalogue has no PlayerCountGameOption class (no type descriptor / vtable: never constructed), so the class name is provisional (WDTGameOptions.cpp header) and the method name rests on the module pattern Get_Status + Describe (FlagGameOption 0x31d410 / 0x31d430, MapSizeGameOption 0x31d730 / 0x31d670) directly before the claimed Describe 0x31d540 (also unreferenced). meastes (1.006) names the same 5-byte body unknown_return_zero_00728970, a free __stdcall seed. Identical generic body, placed by source order; name not proven. Promote or rename when a reference, RTTI or community name appears."
   },
   {
    "rva": "0x1089d0",
    "symbol": "?Unknown_5089D0@InfantryClass@@QAEXH@Z",
-   "tu": "src/m85/src/infantry.cpp",
+   "tu": "src/game/infantry.cpp",
    "status": "ORDER_PLACED",
    "evidence": "stub1 2026-12-02: retail body c2 04 00 (ret 4: thiscall member, one 4-byte argument under /Gr); no retail reference of any kind (no call/jmp rel32, no dword, no catalogued vtable slot: trace/retail_refs.txt); placed by source order between the claimed InfantryClass::Enter_Occupiable 0x108900 and the INoticeSink virtual InfantryClass::Unknown_Virtual_0 0x1089e0, the same place as the empty YR GAMEMD member 0x522A50 (gibbo101 ra2-decomp src/infantry.cpp FUN_00522A50(int), between FUN_00522910(BuildingClass *) = Enter_Occupiable and 0x522A60 INoticeSink_Unknown). No 1.001/1.006/YR name exists: neutral address name (AGENTS rule 22 option 3). Exact by level2_check."
   },
   {
    "rva": "0x2f3270",
    "symbol": "?Deploy@UnitClass@@QAEXXZ",
-   "tu": "src/m85/src/unit.cpp",
+   "tu": "src/game/unit.cpp",
    "status": "ORDER_PLACED",
    "evidence": "stub1 2026-12-02: retail body c3 (ret); no retail reference (trace/retail_refs.txt); first of two empty members between the claimed UnitClass::Try_To_Deploy 0x2f2c50 and UnitClass::Per_Cell_Process 0x2f3290; YR GAMEMD has Try_To_Deploy 0x7393C0, Deploy 0x739AC0, Undeploy 0x739CD0, Per_Cell_Process 0x739EC0 in that order (gibbo101 ra2-decomp src/unit.cpp); in YR both bodies depend on IsSimpleDeployer, which RA2 lacks. Identical body to 0x2f3280: the Deploy/Undeploy assignment rests on source order only (rule 14). Exact by level2_check."
   },
   {
    "rva": "0x2f3280",
    "symbol": "?Undeploy@UnitClass@@QAEXXZ",
-   "tu": "src/m85/src/unit.cpp",
+   "tu": "src/game/unit.cpp",
    "status": "ORDER_PLACED",
    "evidence": "stub1 2026-12-02: retail body c3 (ret); no retail reference (trace/retail_refs.txt); second of the two empty members between Try_To_Deploy and Per_Cell_Process (YR GAMEMD Undeploy 0x739CD0 directly precedes Per_Cell_Process 0x739EC0). Identical body to 0x2f3270: name by source order only (rule 14). Exact by level2_check."
   }

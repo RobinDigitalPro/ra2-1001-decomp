@@ -15275,13 +15275,13 @@
  "?Is_Flashing@BeaconManagerClass@@QAE_NXZ": {
   "address": "0x42eee0",
   "evidence": "function_start",
-  "note": "claimed in src/ra2/Beacon.CPP as ?Is_Blinking@BeaconManagerClass@@QAE_NXZ",
+  "note": "claimed in src/game/beacon.cpp as ?Is_Blinking@BeaconManagerClass@@QAE_NXZ",
   "source": "m85fix_radar.claims.json"
  },
  "?Player_Control_ID@@YIHH@Z": {
   "address": "0x4d0a80",
   "evidence": "function_start",
-  "note": "claimed in src/ra2/GDlgSupp.cpp as ?Player_Flag_ID@@YIHH@Z",
+  "note": "claimed in src/game/gdlgsupp.cpp as ?Player_Flag_ID@@YIHH@Z",
   "source": "m85fix_radar.claims.json"
  },
  "_WSAAsyncSelect@16": {
@@ -15438,13 +15438,13 @@
  "?Select_Beacon@BeaconManagerClass@@QAE_NVCoord@@@Z": {
   "address": "0x42e6f0",
   "evidence": "function_start",
-  "note": "ACTION_SELECT_BEACON; the same address is claimed as ?Select_Near@BeaconManagerClass@@QAE_NUCoordStruct@@@Z (src/ra2/Beacon.CPP)",
+  "note": "ACTION_SELECT_BEACON; the same address is claimed as ?Select_Near@BeaconManagerClass@@QAE_NUCoordStruct@@@Z (src/game/beacon.cpp)",
   "source": "m85fix_display.claims.json"
  },
  "??0EventClass@@QAE@HEW4RTTIType@@HHABVCell@@@Z": {
   "address": "0x4b6100",
   "evidence": "function_start",
-  "note": "claimed in metadata as ??0EventClass@@QAE@HEW4RTTIType@@HHABUCellStruct@@@Z (src/ra2/Event.CPP)",
+  "note": "claimed in metadata as ??0EventClass@@QAE@HEW4RTTIType@@HHABUCellStruct@@@Z (src/game/event.cpp)",
   "source": "m85fix_display.claims.json"
  },
  "??0EventClass@@QAE@HEABVCell@@@Z": {
@@ -16034,13 +16034,13 @@
  "?Create_Owner_Anim@Territory@WorldDominationTour@@QAEXPAVMSEngine@@PAVConvertClass@@ABVPoint2D@@@Z": {
   "address": "0x7259c0",
   "evidence": "function_start",
-  "note": "called from Map::Load 0x31e0d0+0xccd; already claimed by src/ra2/WDTTerr.cpp as ?Create_Overlay@Territory@WorldDominationTour@@QAEXAAVMSEngine@@PAXABUPoint2D@@@Z (name/signature conflict for the integrator)",
+  "note": "called from Map::Load 0x31e0d0+0xccd; already claimed by src/game/wdtterr.cpp as ?Create_Overlay@Territory@WorldDominationTour@@QAEXAAVMSEngine@@PAXABUPoint2D@@@Z (name/signature conflict for the integrator)",
   "source": "m85fix_wdtmap.claims.json"
  },
  "?Create_Highlight_Anim@Territory@WorldDominationTour@@QAEXPAVMSEngine@@PAVConvertClass@@ABVPoint2D@@@Z": {
   "address": "0x725a80",
   "evidence": "function_start",
-  "note": "called from Map::Load 0x31e0d0+0xcf9; already claimed by src/ra2/WDTTerr.cpp as ?Create_Highlight@Territory@WorldDominationTour@@QAEXAAVMSEngine@@PAXABUPoint2D@@@Z (name/signature conflict)",
+  "note": "called from Map::Load 0x31e0d0+0xcf9; already claimed by src/game/wdtterr.cpp as ?Create_Highlight@Territory@WorldDominationTour@@QAEXAAVMSEngine@@PAXABUPoint2D@@@Z (name/signature conflict)",
   "source": "m85fix_wdtmap.claims.json"
  },
  "_Direct3D2": {
@@ -16082,7 +16082,7 @@
  "?RTTI_From_Name@@YI?AW4RTTIType@@PBD@Z": {
   "address": "0x40db90",
   "evidence": "function_start",
-  "note": "unclaimed ghidra_index start directly after Name_From_RTTI 0x40db60 (src/m85/src/_rtti.cpp); the m85 _rtti.cpp RTTI_From_Name compiles byte-identical there (tu_try_m85 _rtti.cpp: bytes_match_bindings_open 64/64), so the integrator can also claim it for _rtti.cpp",
+  "note": "unclaimed ghidra_index start directly after Name_From_RTTI 0x40db60 (src/game/_rtti.cpp); the m85 _rtti.cpp RTTI_From_Name compiles byte-identical there (tu_try_m85 _rtti.cpp: bytes_match_bindings_open 64/64), so the integrator can also claim it for _rtti.cpp",
   "source": "m85fix_ccini.claims.json"
  },
  "?WOL_Find_Page_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z": {
@@ -16333,13 +16333,13 @@
  "?Is_Ion_Storm_Pending@IonStormClass@@SI_NXZ": {
   "address": "0x51f170",
   "evidence": "function_start",
-  "note": "call target of Discharged+0x152; same address is claimed as ?Active_Or_Deferred@LightningStormClass@@SIHXZ by src/ra2/Ion.cpp (name/return-type alias; m85 ion.cpp's bool definition is byte-identical there, 32/32, so do not add a second function claim)",
+  "note": "call target of Discharged+0x152; same address is claimed as ?Active_Or_Deferred@LightningStormClass@@SIHXZ by src/game/ion.cpp (name/return-type alias; m85 ion.cpp's bool definition is byte-identical there, 32/32, so do not add a second function claim)",
   "source": "m85fix_super2.claims.json"
  },
  "?Ion_Storm_Active_Message@IonStormClass@@SIXXZ": {
   "address": "0x520130",
   "evidence": "function_start",
-  "note": "call target of Discharged+0x165 when player; claimed as ?Print_Message@LightningStormClass@@SIXXZ by src/ra2/Ion.cpp (name alias)",
+  "note": "call target of Discharged+0x165 when player; claimed as ?Print_Message@LightningStormClass@@SIXXZ by src/game/ion.cpp (name alias)",
   "source": "m85fix_super2.claims.json"
  },
  "?Place@SuperClass@@QAEXABVCell@@_N@Z": {
@@ -16686,13 +16686,13 @@
  "?Refresh_Player_Sides@MPCooperative@@QAEXPAUHWND__@@@Z": {
   "address": "0x5a0490",
   "evidence": "function_start",
-  "note": "indexed start; claimed by src/ra2/MPCoop.cpp as ?Update_Dialog@MPCooperative@@QAEXPAUHWND__@@@Z (name alias)",
+  "note": "indexed start; claimed by src/game/mpcoop.cpp as ?Update_Dialog@MPCooperative@@QAEXPAUHWND__@@@Z (name alias)",
   "source": "m85fix_hdr3_mpcoop.claims.json"
  },
  "??0MultiplayerGameMode@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z": {
   "address": "0x5b37e0",
   "evidence": "function_start",
-  "note": "function_map start; claimed by src/ra2/Multiplayer.cpp as ??0MultiplayerGameMode@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z (name alias)",
+  "note": "function_map start; claimed by src/game/multiplayer.cpp as ??0MultiplayerGameMode@@QAE@ABVWideStringClass@@0ABVCharStringClass@@1_NH@Z (name alias)",
   "source": "m85fix_hdr3_mpcoop.claims.json"
  },
  "??0?$VectorClass@PAUNodeNameType@@@@QAE@HPBQAUNodeNameType@@@Z": {
@@ -16887,7 +16887,7 @@
  "?Init_Game_Modes@@YIXXZ": {
   "address": "0x5b5460",
   "evidence": "function_start",
-  "note": "called at 0x511bdd; the same function is claimed by src/ra2/Multiplayer.cpp as ?Init_Game_Modes@MultiplayerGameMode@@SIXXZ (0x1b5460). m85 declares it as a free function; the integrator should unify the declaration (header change, not made).",
+  "note": "called at 0x511bdd; the same function is claimed by src/game/multiplayer.cpp as ?Init_Game_Modes@MultiplayerGameMode@@SIXXZ (0x1b5460). m85 declares it as a free function; the integrator should unify the declaration (header change, not made).",
   "source": "m85fix4_init.claims.json"
  },
  "?INI_NAME@AircraftClass@@0QBDB": {
@@ -17475,7 +17475,7 @@
  "?Pause@BinkHandle@@QAEX_N@Z": {
   "address": "0x430300",
   "evidence": "function_start",
-  "note": "call target of BinkMovieHandle::Pause (0x59e890); the same function is claimed as ?Pause@BinkMovieClass@@QAEX_N@Z in src/ra2/unnamed/TU_42FD50.cpp (provisional class name there; m85 calls the class BinkHandle)",
+  "note": "call target of BinkMovieHandle::Pause (0x59e890); the same function is claimed as ?Pause@BinkMovieClass@@QAEX_N@Z in src/game/unnamed/TU_42FD50.cpp (provisional class name there; m85 calls the class BinkHandle)",
   "source": "fable13_movies.claims.json"
  },
  "?score_font_count@@3HA": {
@@ -17684,55 +17684,55 @@
  "?Net2ServiceGameList@@YIXXZ": {
   "address": "0x5b76d0",
   "evidence": "function_start",
-  "note": "src/ra2/netdlg2.cpp claims it as Check_Timeouts",
+  "note": "src/game/netdlg2.cpp claims it as Check_Timeouts",
   "source": "w29_netdlg2.claims.json"
  },
  "?Net2DisplayGameList@@YIXXZ": {
   "address": "0x5b7960",
   "evidence": "function_start",
-  "note": "src/ra2/netdlg2.cpp claims it as Update_Game_List",
+  "note": "src/game/netdlg2.cpp claims it as Update_Game_List",
   "source": "w29_netdlg2.claims.json"
  },
  "?Decrypt_Serial@@YI_NPAD@Z": {
   "address": "0x5b7f70",
   "evidence": "function_start",
-  "note": "src/ra2/netdlg2.cpp claims it as Get_Serial_Number",
+  "note": "src/game/netdlg2.cpp claims it as Get_Serial_Number",
   "source": "w29_netdlg2.claims.json"
  },
  "?MPlayer_Game_List_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z": {
   "address": "0x5b9a30",
   "evidence": "aligned_start",
-  "note": "DLGPROC pushed for dialog 0xBB; src/ra2/netdlg2.cpp claims it as Lobby_Dialog_Proc",
+  "note": "DLGPROC pushed for dialog 0xBB; src/game/netdlg2.cpp claims it as Lobby_Dialog_Proc",
   "source": "w29_netdlg2.claims.json"
  },
  "?MPlayer_Host_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z": {
   "address": "0x5ba220",
   "evidence": "aligned_start",
-  "note": "DLGPROC pushed for dialog 0xBC; src/ra2/netdlg2.cpp claims it as Host_Dialog_Proc",
+  "note": "DLGPROC pushed for dialog 0xBC; src/game/netdlg2.cpp claims it as Host_Dialog_Proc",
   "source": "w29_netdlg2.claims.json"
  },
  "?Unjoin_Game@@YIXH@Z": {
   "address": "0x5bad70",
   "evidence": "function_start",
-  "note": "src/ra2/netdlg2.cpp claims it as Leave_Game",
+  "note": "src/game/netdlg2.cpp claims it as Leave_Game",
   "source": "w29_netdlg2.claims.json"
  },
  "?MPlayer_Guest_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z": {
   "address": "0x5bced0",
   "evidence": "aligned_start",
-  "note": "DLGPROC pushed for dialog 0xBD; src/ra2/netdlg2.cpp claims it as Join_Dialog_Proc",
+  "note": "DLGPROC pushed for dialog 0xBD; src/game/netdlg2.cpp claims it as Join_Dialog_Proc",
   "source": "w29_netdlg2.claims.json"
  },
  "?Net2DecodeGameopt@@YI_NPBD0@Z": {
   "address": "0x5beaf0",
   "evidence": "function_start",
-  "note": "unclaimed m85 netshare.cpp function (see w27_m85_netshare open list)",
+  "note": "unclaimed src/game/netshare.cpp function (see w27_m85_netshare open list)",
   "source": "w29_netdlg2.claims.json"
  },
  "?Set_Slot_Names@@YIXPBG@Z": {
   "address": "0x5c2bf0",
   "evidence": "function_start",
-  "note": "src/ra2/netshare.cpp claims it as Parse_Player_Text",
+  "note": "src/game/netshare_ui.cpp claims it as Parse_Player_Text",
   "source": "w29_netdlg2.claims.json"
  },
  "?Send_Remote_File@@YI_NPBDH_N1@Z": {
@@ -17744,13 +17744,13 @@
  "??0EventClass@@QAE@HEW4RTTIType@@HH@Z": {
   "address": "0x4b5f90",
   "evidence": "function_start",
-  "note": "EventClass(house, type, RTTIType, id, BOOL naval); claimed in metadata as ??0EventClass@@QAE@HEHHH@Z (src/ra2/Event.CPP)",
+  "note": "EventClass(house, type, RTTIType, id, BOOL naval); claimed in metadata as ??0EventClass@@QAE@HEHHH@Z (src/game/event.cpp)",
   "source": "w30_sidebarfn.claims.json"
  },
  "?Can_Place@SuperClass@@QAE_NXZ": {
   "address": "0x692ec0",
   "evidence": "function_start",
-  "note": "claimed in metadata as ?Can_Fire@SuperClass@@QBE_NXZ (src/ra2/Super.CPP); its only caller is SelectClass::Action at 0x676388",
+  "note": "claimed in metadata as ?Can_Fire@SuperClass@@QBE_NXZ (src/game/super.cpp); its only caller is SelectClass::Action at 0x676388",
   "source": "w30_sidebarfn.claims.json"
  },
  "?ActionLineDash@@3QB_NB": {
@@ -17801,7 +17801,7 @@
  "??0EventClass@@QAE@HAAVIPXAddressClass@@C@Z": {
   "address": "0x4b6270",
   "evidence": "function_start",
-  "note": "EventClass ADDRESSCHANGE constructor as m85 event.h declares it (signed char value); the same function 0x4b6270 is claimed by src/ra2/Event.CPP as ??0EventClass@@QAE@HAAVIPXAddressClass@@E@Z (unsigned char). Called from OwnerTalkClass::Handle_Router_Messages 0x636b40.",
+  "note": "EventClass ADDRESSCHANGE constructor as m85 event.h declares it (signed char value); the same function 0x4b6270 is claimed by src/game/event.cpp as ??0EventClass@@QAE@HAAVIPXAddressClass@@E@Z (unsigned char). Called from OwnerTalkClass::Handle_Router_Messages 0x636b40.",
   "source": "w47_ownertalk.claims.json"
  },
  "?Update@BombListClass@@QAEXXZ": {
@@ -17813,7 +17813,7 @@
  "?FindSelected@BeaconManagerClass@@QAEPAVBeaconClass@@H@Z": {
   "address": "0x42e8f0",
   "evidence": "function_start",
-  "note": "call target in Message_Input 0x53ea70; claimed in src/ra2/Beacon.CPP as ?Find_Selected@BeaconManagerClass@@QAEPAVBeaconClass@@H@Z",
+  "note": "call target in Message_Input 0x53ea70; claimed in src/game/beacon.cpp as ?Find_Selected@BeaconManagerClass@@QAEPAVBeaconClass@@H@Z",
   "source": "w44_mainloop.claims.json"
  },
  "?Input@MessageListClass@@QAEHAAW4KeyNumType@@G@Z": {
@@ -17980,7 +17980,7 @@
  "?WDT_Setup_Game@@YIH_N@Z": {
   "address": "0x755030",
   "evidence": "function_start",
-  "note": "worlddom.h name; the same RVA is claimed as ?Main@WorldDominationTour@@YIH_N@Z by src/ra2/WorldDom.cpp (two names, one function)",
+  "note": "worlddom.h name; the same RVA is claimed as ?Main@WorldDominationTour@@YIH_N@Z by src/game/worlddom.cpp (two names, one function)",
   "source": "wol_d_wolstart.claims.json"
  },
  "?Run_Online_Menu@@YIH_N@Z": {
@@ -18010,13 +18010,13 @@
  "?WOL_Auto_Login_Persona@@YI?AVWstring@@XZ": {
   "address": "0x72dc70",
   "evidence": "function_start",
-  "note": "playerprofile.h name; src/ra2/WOLPersonaInformation.cpp claims this RVA as ?Get_Default_Persona@@YI?AVCharStringClass@@XZ (m85 wolpersonainformation.cpp also compiles byte-identical here)",
+  "note": "playerprofile.h name; src/game/wolpersonainformation.cpp claims this RVA as ?Get_Default_Persona@@YI?AVCharStringClass@@XZ (m85 wolpersonainformation.cpp also compiles byte-identical here)",
   "source": "wol_d_wolstart.claims.json"
  },
  "?WOL_Last_Valid_Persona@@YI?AVWstring@@XZ": {
   "address": "0x72def0",
   "evidence": "function_start",
-  "note": "playerprofile.h name; src/ra2/WOLPersonaInformation.cpp claims this RVA as ?Get_Last_Valid_Persona@@YI?AVCharStringClass@@XZ",
+  "note": "playerprofile.h name; src/game/wolpersonainformation.cpp claims this RVA as ?Get_Last_Valid_Persona@@YI?AVCharStringClass@@XZ",
   "source": "wol_d_wolstart.claims.json"
  },
  "?Online_Login_Kind@@3HA": {
@@ -18265,13 +18265,13 @@
  "?WOL_Set_Auto_Login@@YIX_N@Z": {
   "address": "0x72d960",
   "evidence": "function_start",
-  "note": "playerprofile.h name; src/ra2/WOLPersonaInformation.cpp claims the same address as ?Set_Auto_Login@@YIX_N@Z",
+  "note": "playerprofile.h name; src/game/wolpersonainformation.cpp claims the same address as ?Set_Auto_Login@@YIX_N@Z",
   "source": "wol_b_wonline.claims.json"
  },
  "?WOL_Set_Auto_Login_Persona@@YIXABVWstring@@@Z": {
   "address": "0x72ddb0",
   "evidence": "function_start",
-  "note": "playerprofile.h name; src/ra2/WOLPersonaInformation.cpp claims the same address as ?Set_Default_Persona@@YIXABVCharStringClass@@@Z",
+  "note": "playerprofile.h name; src/game/wolpersonainformation.cpp claims the same address as ?Set_Default_Persona@@YIXABVCharStringClass@@@Z",
   "source": "wol_b_wonline.claims.json"
  },
  "?shrinkVector@?$ArrayList@VWstring@@@@AAEDXZ": {
@@ -19124,7 +19124,7 @@
  "?WOL_Get_Auto_Login@@YI_NXZ": {
   "address": "0x72d870",
   "evidence": "function_start",
-  "note": "playerprofile.h / wolpersonainformation.cpp name, as for ?WOL_Set_Auto_Login@@YIX_N@Z (wol_b precedent); src/ra2/WOLPersonaInformation.cpp claims the same address as ?Get_Auto_Login@@YI_NXZ. Login_Wonline calls it at +0x5D3.",
+  "note": "playerprofile.h / wolpersonainformation.cpp name, as for ?WOL_Set_Auto_Login@@YIX_N@Z (wol_b precedent); src/game/wolpersonainformation.cpp claims the same address as ?Get_Auto_Login@@YI_NXZ. Login_Wonline calls it at +0x5D3.",
   "source": "w160_x.claims.json"
  },
  "?Get_Window@SimpleDialogControl@OwnerDraw@@UAEPAUHWND__@@XZ": {
@@ -19327,13 +19327,13 @@
  "?AI@ShapeButtonClass@@QAE_NXZ": {
   "address": "0x66aca0",
   "evidence": "function_start",
-  "note": "call target in SidebarClass::AI; claimed by src/ra2/SHAPEBTN.CPP as ?Update_Flash@ShapeButtonClass@@QAE_NXZ (name alias, m85 tree name)",
+  "note": "call target in SidebarClass::AI; claimed by src/game/shapebtn.cpp as ?Update_Flash@ShapeButtonClass@@QAE_NXZ (name alias, m85 tree name)",
   "source": "w309_x.claims.json"
  },
  "?AI@PowerClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z": {
   "address": "0x614810",
   "evidence": "function_start",
-  "note": "call target in SidebarClass::AI; claimed by src/ra2/Power.CPP as ?AI@PowerClass@@UAEXAAHABUPoint2D@@@Z (parameter-type alias, m85 tree types)",
+  "note": "call target in SidebarClass::AI; claimed by src/game/power.cpp as ?AI@PowerClass@@UAEXAAHABUPoint2D@@@Z (parameter-type alias, m85 tree types)",
   "source": "w309_x.claims.json"
  },
  "?Wide_To_Text@@YIPBDPBG@Z": {
@@ -19434,7 +19434,7 @@
  "?Func_6A03B0@TacticalClass@@QAEXXZ": {
   "address": "0x6a03b0",
   "evidence": "function_start",
-  "note": "ra2 UICmnds.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, agent own3 2026-11-28)"
+  "note": "src/game/uicmnds_extended.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, agent own3 2026-11-28)"
  },
  "?State_String@SuperClass@@QBEPBGXZ": {
   "address": "0x692e10",
@@ -19444,27 +19444,27 @@
  "?Side_Combo_Data@@YIHPAUHWND__@@HH@Z": {
   "address": "0x4d14f0",
   "evidence": "function_start",
-  "note": "m85 netshare.cpp name for the claimed ?Get_Side_Data@@YIHPAUHWND__@@HH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
+  "note": "src/game/netshare.cpp name for the claimed ?Get_Side_Data@@YIHPAUHWND__@@HH@Z in src/game/gdlgsupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
  },
  "?Side_Combo_Player@@YIHH@Z": {
   "address": "0x4d0dd0",
   "evidence": "function_start",
-  "note": "m85 netshare.cpp name for the claimed ?Player_Side_Slot@@YIHH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
+  "note": "src/game/netshare.cpp name for the claimed ?Player_Side_Slot@@YIHH@Z in src/game/gdlgsupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
  },
  "?Color_Combo_Data@@YIHPAUHWND__@@HH@Z": {
   "address": "0x4d1fd0",
   "evidence": "function_start",
-  "note": "m85 netshare.cpp name for the claimed ?Get_Color_Data@@YIHPAUHWND__@@HH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
+  "note": "src/game/netshare.cpp name for the claimed ?Get_Color_Data@@YIHPAUHWND__@@HH@Z in src/game/gdlgsupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
  },
  "?Color_Combo_Player@@YIHH@Z": {
   "address": "0x4d1590",
   "evidence": "function_start",
-  "note": "m85 netshare.cpp name for the claimed ?Player_Color_Slot@@YIHH@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
+  "note": "src/game/netshare.cpp name for the claimed ?Player_Color_Slot@@YIHH@Z in src/game/gdlgsupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
  },
  "?Color_Combo_Changed@@YIXPAUHWND__@@H@Z": {
   "address": "0x4d1e00",
   "evidence": "function_start",
-  "note": "m85 netshare.cpp name for the claimed ?Color_Changed@@YIXPAUHWND__@@H@Z in src/ra2/GDlgSupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
+  "note": "src/game/netshare.cpp name for the claimed ?Color_Changed@@YIXPAUHWND__@@H@Z in src/game/gdlgsupp.cpp (same address; call target of the matched Load_Lobby_Options, agent mst4 2026-11-28)"
  },
  "?AStarFacingToOffset@@3PAHA": {
   "address": "0x834b78",
@@ -19504,7 +19504,7 @@
  "?Draw@BeaconManagerClass@@QAEXPAVSurface@@V?$TRect@H@@@Z": {
   "address": "0x42e280",
   "evidence": "function_start",
-  "note": "m85 mangling (Rect = TRect<int>) of BeaconManagerClass::Draw, claimed at 0x2e280 in src/ra2 as ?Draw@BeaconManagerClass@@QAEXPAVSurface@@URectangleStruct@@@Z; called from Tactical::Render +0x9a4",
+  "note": "m85 mangling (Rect = TRect<int>) of BeaconManagerClass::Draw, claimed at 0x2e280 in src/game/beacon.cpp as ?Draw@BeaconManagerClass@@QAEXPAVSurface@@URectangleStruct@@@Z; called from Tactical::Render +0x9a4",
   "source": "w425_x.claims.json"
  },
  "?ActionLines@TechnoClass@@2_NA": {
@@ -19597,13 +19597,13 @@
  "?Set_Target_Anim@Territory@WorldDominationTour@@QAEXPAVMSAnim@@@Z": {
   "address": "0x725d50",
   "evidence": "function_start",
-  "note": "function_map start 0x325d50; body mov eax,[esp+4] / mov [ecx+0x2c],eax / ret 4 sets Territory+0x2C (meastes wdtnet.h Set_Target_Anim; src/ra2/WDTSel.cpp declares it as Set_Pending 0x325d50); called by 1.001 Show_State/Do_Target_Anim at +0x320 (agent nat1)",
+  "note": "function_map start 0x325d50; body mov eax,[esp+4] / mov [ecx+0x2c],eax / ret 4 sets Territory+0x2C (meastes wdtnet.h Set_Target_Anim; src/game/wdtsel.cpp declares it as Set_Pending 0x325d50); called by 1.001 Show_State/Do_Target_Anim at +0x320 (agent nat1)",
   "source": "w456_x.claims.json"
  },
  "?Reposition_Sidebar@PowerClass@@UAEXXZ": {
   "address": "0x614d10",
   "evidence": "function_start",
-  "note": "m85 name of the claimed src/ra2/Power.CPP PowerClass::Set_Tool_Tips 0x214d10 (vtable slot 34); called by SidebarClass::Reposition_Sidebar; name to be settled in the end-phase name unification (agent link1)",
+  "note": "m85 name of the claimed src/game/power.cpp PowerClass::Set_Tool_Tips 0x214d10 (vtable slot 34); called by SidebarClass::Reposition_Sidebar; name to be settled in the end-phase name unification (agent link1)",
   "source": "alias_power.claims.json"
  },
  "??0WideWstring@@QAE@PBG@Z": {
@@ -19985,7 +19985,7 @@
  "?Load_Layout@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z": {
   "address": "0x722a60",
   "evidence": "function_start",
-  "note": "src/ra2 WDTSel.cpp name for the claimed ?Init_Target@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z at RVA 0x322a60 (m85 wdtsel.cpp; same address; call target of the matched Selection constructor, agent wdt2 2026-11-28) (link2 2026-11-30: name of ?Load_Layout@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z)"
+  "note": "historical WDTSel.cpp name for the claimed ?Init_Target@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z at RVA 0x322a60 (m85 wdtsel.cpp; same address; call target of the matched Selection constructor, agent wdt2 2026-11-28) (link2 2026-11-30: name of ?Load_Layout@Selection@WorldDominationTour@@QAEXAAVINIClass@@ABVCharStringClass@@@Z)"
  },
  "??0ObjectTypeClass@@QAE@ABVNoInitClass@@@Z": {
   "address": "0x5ce110",
@@ -20040,12 +20040,12 @@
  "?Unk1Surface@@3PAVSurface@@A": {
   "address": "0x821c8c",
   "evidence": "data",
-  "note": "retail storage; defined in src/m85/src/_script.cpp by retail data order (end phase step 2, agent data2 2026-11-30)"
+  "note": "retail storage; defined in src/game/_script.cpp by retail data order (end phase step 2, agent data2 2026-11-30)"
  },
  "?Unk2Surface@@3PAVSurface@@A": {
   "address": "0x821ca0",
   "evidence": "data",
-  "note": "retail storage; defined in src/m85/src/_script.cpp by retail data order (end phase step 2, agent data2 2026-11-30)"
+  "note": "retail storage; defined in src/game/_script.cpp by retail data order (end phase step 2, agent data2 2026-11-30)"
  },
  "?Unselect_All@Tactical@@QAEXXZ": {
   "address": "0x6a0380",
@@ -20679,7 +20679,7 @@
  "?Remaining_Levels@VeterancyClass@@QBEHXZ": {
   "address": "0x708000",
   "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Level@VeterancyClass@@QBEHXZ; ra2 UICmnds.cpp name for the claimed ?Remaining_Levels@VeterancyClass@@QBEHXZ at RVA 0x308000 (same address; call target of the matched Veterancy_Nav_Command, agent own3 2026-11-28)"
+  "note": "data3 type/name unification: same target as ?Level@VeterancyClass@@QBEHXZ; src/game/uicmnds_extended.cpp name for the claimed ?Remaining_Levels@VeterancyClass@@QBEHXZ at RVA 0x308000 (same address; call target of the matched Veterancy_Nav_Command, agent own3 2026-11-28)"
  },
  "?Wait_For_Focus@MSEngine@@QAEXXZ": {
   "address": "0x5b0250",
@@ -21428,7 +21428,7 @@
  "?Unselect_Foreign_Object@Tactical@@QAE_NXZ": {
   "address": "0x6a03b0",
   "evidence": "function_start",
-  "note": "data3 type/name unification: same target as ?Func_6A03B0@Tactical@@QAEXXZ; data3 type/name unification: same target as ?Func_6A03B0@TacticalClass@@QAEXXZ; ra2 UICmnds.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, agent own3 2026-11-28)"
+  "note": "data3 type/name unification: same target as ?Func_6A03B0@Tactical@@QAEXXZ; data3 type/name unification: same target as ?Func_6A03B0@TacticalClass@@QAEXXZ; src/game/uicmnds_extended.cpp placeholder name for the claimed ?Unselect_Foreign_Object@Tactical@@QAE_NXZ at RVA 0x2a03b0 (same address; call target of the matched UI commands, agent own3 2026-11-28)"
  },
  "?Fixup_WDT_Settings@MapSeedClass@@QAEXXZ": {
   "address": "0x5759b0",
@@ -21631,7 +21631,7 @@
  "?Draw_Score_Screen@@YIXPAVSurface@@ABV?$TRect@H@@@Z": {
   "address": "0x6e8be0",
   "evidence": "function_start",
-  "note": "link5 struct type unification: same target as ?Draw_Score_Screen@@YIXPAVSurface@@ABURectangleStruct@@@Z; same function as m85 txtlabel2.cpp ?Draw_Score_Screen@@YIXPAVSurface@@ABV?$TRect@H@@@Z (src/ra2 rectangle type)",
+  "note": "link5 struct type unification: same target as ?Draw_Score_Screen@@YIXPAVSurface@@ABURectangleStruct@@@Z; same function as m85 txtlabel2.cpp ?Draw_Score_Screen@@YIXPAVSurface@@ABV?$TRect@H@@@Z (reconstructed rectangle type)",
   "source": "w53_TU_68FB10.claims.json"
  },
  "?Fill_Rect_Trans@XSurface@@UAE_NAAV?$TRect@H@@II@Z": {
@@ -22098,248 +22098,248 @@
   "address": "0x410a60",
   "evidence": "function_start",
   "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/abuffer.cpp as ??0ABuffer@@QAE@V?$TRect@H@@@Z"
+  "note": "merge1: old name of the claim moved to src/game/abuffer.cpp as ??0ABuffer@@QAE@V?$TRect@H@@@Z"
  },
  "?Elapsed@BinkMovieClass@@QBEHXZ": {
   "address": "0x430a60",
   "evidence": "function_start",
   "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/bfiofile2.cpp as ?Current_Time@BinkHandle@@QAEHXZ"
+  "note": "merge1: old name of the claim moved to src/game/bfiofile2.cpp as ?Current_Time@BinkHandle@@QAEHXZ"
  },
  "_?_names@?1??Special_From_Name@@YI?AW4SuperWeaponType@@PBD@Z@4PAPBDA": {
   "address": "0x7dfed8",
   "evidence": "data",
   "source": "merge1",
-  "note": "merge1: name of ?Names@SuperWeaponTypeClass@@2QBQBDB in src/m85/src/suprtype.cpp (same-body twin of the claim at 0x294610) | rva2 2026-12-02: second name ?Names@SuperWeaponTypeClass@@2QBQBDB dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
+  "note": "merge1: name of ?Names@SuperWeaponTypeClass@@2QBQBDB in src/game/suprtype.cpp (same-body twin of the claim at 0x294610) | rva2 2026-12-02: second name ?Names@SuperWeaponTypeClass@@2QBQBDB dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "_?cost_text@?1??Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z@4PAGA": {
   "address": "0x83ad98",
   "evidence": "data",
   "source": "merge1",
-  "note": "merge1: name of _CounterText in src/m85/src/dropship.cpp (same-body twin of the claim at 0xa92d0)"
+  "note": "merge1: name of _CounterText in src/game/dropship.cpp (same-body twin of the claim at 0xa92d0)"
  },
  "_?max_text@?1??Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z@4PAGA": {
   "address": "0x83ade8",
   "evidence": "data",
   "source": "merge1",
-  "note": "merge1: name of _OldCounterText in src/m85/src/dropship.cpp (same-body twin of the claim at 0xa92d0)"
+  "note": "merge1: name of _OldCounterText in src/game/dropship.cpp (same-body twin of the claim at 0xa92d0)"
  },
  "?Review_History@Selection@WorldDominationTour@@QAEXH@Z": {
   "address": "0x724160",
   "evidence": "function_start",
   "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/wdtsel.cpp as ?Do_Target_Selection@Selection@WorldDominationTour@@QAEXH@Z"
+  "note": "merge1: old name of the claim moved to src/game/wdtsel.cpp as ?Do_Target_Selection@Selection@WorldDominationTour@@QAEXH@Z"
  },
  "?Play_Stages@Selection@WorldDominationTour@@QAE_NHH@Z": {
   "address": "0x724360",
   "evidence": "function_start",
   "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/wdtsel.cpp as ?Present_Ticks@Selection@WorldDominationTour@@QAE_NHH@Z"
+  "note": "merge1: old name of the claim moved to src/game/wdtsel.cpp as ?Present_Ticks@Selection@WorldDominationTour@@QAE_NHH@Z"
  },
  "?Set_Text@Selection@WorldDominationTour@@QAEXABVWideWstring@@@Z": {
   "address": "0x724960",
   "evidence": "function_start",
   "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/wdtsel.cpp as ?Set_Tooltip@Selection@WorldDominationTour@@QAEXABVWideWstring@@@Z"
+  "note": "merge1: old name of the claim moved to src/game/wdtsel.cpp as ?Set_Tooltip@Selection@WorldDominationTour@@QAEXABVWideWstring@@@Z"
  },
  "?Play_Sound@Selection@WorldDominationTour@@QAEXABVWstring@@@Z": {
   "address": "0x724a50",
   "evidence": "function_start",
   "source": "merge1",
-  "note": "merge1: old name of the claim moved to src/m85/src/wdtsel.cpp as ?Play_SFX@Selection@WorldDominationTour@@QAEXABVWstring@@@Z"
+  "note": "merge1: old name of the claim moved to src/game/wdtsel.cpp as ?Play_SFX@Selection@WorldDominationTour@@QAEXABVWstring@@@Z"
  },
  "?Reconnect_Null_Modem@@YI_NXZ": {
   "address": "0x5c7460",
   "evidence": "function_start",
-  "note": "claimed body 0x1c7460 (moved from src/m85/src/nulldlg.cpp to src/ra2/NullDlg.CPP); name from EA TS nulldlg.cpp (Reconnect_Modem calls Reconnect_Null_Modem); was Test_Null_Modem here",
+  "note": "claimed body 0x1c7460 (moved from the former m85 nulldlg.cpp to src/game/nulldlg.cpp); name from EA TS nulldlg.cpp (Reconnect_Modem calls Reconnect_Null_Modem); was Test_Null_Modem here",
   "source": "merge4 batch 1"
  },
  "_?_labels@?1??Describe@MapSizeGameOption@WorldDominationTour@@UBE?AVWideWstring@@ABV?$rc_ptr@VWDTTerritory@@@@ABV4@@Z@4QBQBDB": {
   "address": "0x799fd0",
   "evidence": "data",
-  "note": "function-local static char const * const _labels[4] of MapSizeGameOption::Describe (claimed body 0x31d670 moved from src/m85/src/wdtgameoptions.cpp); relocations at the same offsets (+59, +150) as the old _MapSizeLabels binding",
+  "note": "function-local static char const * const _labels[4] of MapSizeGameOption::Describe (claimed body 0x31d670 moved from the former m85 wdtgameoptions.cpp); relocations at the same offsets (+59, +150) as the old _MapSizeLabels binding",
   "source": "merge4 batch 3"
  },
  "?Extract_Gadget_At@GadgetClass@@QAEPAV1@HH@Z": {
   "address": "0x4cee70",
   "evidence": "function_start",
-  "note": "claimed body 0xcee70 (moved from src/m85/src/gadget.cpp to src/ra2/GADGET.CPP); name of mischa85 + gibbo101 (matched); was Find_Gadget in src/ra2",
+  "note": "claimed body 0xcee70 (moved from src/game/gadget.cpp to src/game/gadget.cpp); name of mischa85 + gibbo101 (matched); was Find_Gadget in the earlier reconstruction",
   "source": "merge4 batch 4"
  },
  "?Debug_Cheat@@3_NA": {
   "address": "0xa2894d",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Check_Map@@3_NA": {
   "address": "0xa28958",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Console@@3_NA": {
   "address": "0xa2895d",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Create_Maps@@3_NA": {
   "address": "0xa28946",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Find_Path@@3_NA": {
   "address": "0xa28957",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Flag@@3_NA": {
   "address": "0xa28950",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Icon@@3_NA": {
   "address": "0xa2894f",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Inert@@3_NA": {
   "address": "0xa28948",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Lose@@3_NA": {
   "address": "0xa28951",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Modem_Dump@@3_NA": {
   "address": "0xa2895b",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Passable@@3_NA": {
   "address": "0xa28954",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Playtest@@3_NA": {
   "address": "0xa28959",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Remap@@3_NA": {
   "address": "0xa2894e",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_SpeedBuild@@3_NA": {
   "address": "0xa28947",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Threat@@3_NA": {
   "address": "0xa28956",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Unshroud@@3_NA": {
   "address": "0xa28955",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Debug_Win@@3_NA": {
   "address": "0xa28952",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Global_A2894A@@3_NA": {
   "address": "0xa2894a",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?Global_A28970@@3HA": {
   "address": "0xa28970",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?LogDump_Print@@3_NA": {
   "address": "0xa289bc",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?LogLastTime@@3IA": {
   "address": "0xa289b8",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?LogLevel@@3HA": {
   "address": "0xa2898c",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?LogLevelTime@@3PAIA": {
   "address": "0xa28990",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?UnknownGlobalBool@@3_NA": {
   "address": "0x7c3974",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?_special_dialog_flag@@3_NA": {
   "address": "0x7c3980",
   "evidence": "data",
-  "note": "link6 definition in src/ra2/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/unnamed/TU_4D2270.cpp (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "_CLSID_AIGrant": {
   "address": "0x78cf40",
   "evidence": "data",
-  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "_CLSID_AIHooker": {
   "address": "0x78cf50",
   "evidence": "data",
-  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "_CLSID_AIHouse": {
   "address": "0x78cf10",
   "evidence": "data",
-  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "_CLSID_AIJackson": {
   "address": "0x78cf30",
   "evidence": "data",
-  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "_CLSID_AIMeade": {
   "address": "0x78cf20",
   "evidence": "data",
-  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "_CLSID_AITriggerClass": {
   "address": "0x78ceb0",
   "evidence": "data",
-  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "_IID_IBlockCipher": {
   "address": "0x78d070",
   "evidence": "data",
-  "note": "link6 definition in src/m85/src/iblockci_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/iblockci_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "_LIBID_AIHouseClass": {
   "address": "0x78cf00",
   "evidence": "data",
-  "note": "link6 definition in src/m85/src/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/isun_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "_LIBID_BlowfishLibrary": {
   "address": "0x78ca60",
   "evidence": "data",
-  "note": "link6 definition in src/m85/src/iblowfish_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/iblowfish_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "_LIBID_LocomotionLibrary": {
   "address": "0x78cf60",
   "evidence": "data",
-  "note": "link6 definition in src/m85/src/ilocos_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
+  "note": "link6 definition in src/game/ilocos_i.c (retail order / bytes checked; see result/RESULT_SUMMARY.md)"
  },
  "?IsColorChangePending@@3HA": {
   "address": "0xa5a880",
@@ -22460,67 +22460,67 @@
  "?TeamEvent@@3HA": {
   "address": "0xa567ec",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: the one retail TeamEvent (m85 mainloop.cpp defines it; ra2 Conquer.CPP's Main_Loop playback branch clears it); replaces the twin Global_A567EC"
+  "note": "datatwin1 2026-12-01: the one retail TeamEvent (m85 mainloop.cpp defines it; src/game/conquer.cpp's Main_Loop playback branch clears it); replaces the twin Global_A567EC"
  },
  "?TeamNumber@@3HA": {
   "address": "0xa567f0",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: the one retail TeamNumber (m85 mainloop.cpp defines it; ra2 Conquer.CPP clears it); replaces the twin Global_A567F0"
+  "note": "datatwin1 2026-12-01: the one retail TeamNumber (m85 mainloop.cpp defines it; src/game/conquer.cpp clears it); replaces the twin Global_A567F0"
  },
  "?_netresponse@@3HA": {
   "address": "0xa59a0c",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: the one retail _netresponse (m85 netdlg2.cpp defines it; ra2 netdlg2.cpp uses it); replaces the twin NetDialogResult"
+  "note": "datatwin1 2026-12-01: the one retail _netresponse (m85 netdlg2.cpp defines it; src/game/netdlg2_extended.cpp uses it); replaces the twin NetDialogResult"
  },
  "?Net2OptionsLocked@@3_NA": {
   "address": "0xa59a18",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: the one retail Net2OptionsLocked (m85 netdlg2.cpp defines it; ra2 netdlg2.cpp uses it); replaces the twin OptionsLocked"
+  "note": "datatwin1 2026-12-01: the one retail Net2OptionsLocked (m85 netdlg2.cpp defines it; src/game/netdlg2_extended.cpp uses it); replaces the twin OptionsLocked"
  },
  "?SerialNumber@@3PADA": {
   "address": "0xa5974c",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: the one retail SerialNumber (m85 netdlg2.cpp defines it; ra2 netdlg2.cpp uses it); replaces the twin NetPassword"
+  "note": "datatwin1 2026-12-01: the one retail SerialNumber (m85 netdlg2.cpp defines it; src/game/netdlg2_extended.cpp uses it); replaces the twin NetPassword"
  },
  "?JoinState@@3W4JoinStateType@@A": {
   "address": "0xa59a14",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: the one retail JoinState (m85 netdlg2.cpp defines it; ra2 netdlg2.cpp reads it); replaces the twin NetState"
+  "note": "datatwin1 2026-12-01: the one retail JoinState (m85 netdlg2.cpp defines it; src/game/netdlg2_extended.cpp reads it); replaces the twin NetState"
  },
  "?StuckOn@GadgetClass@@1PAV1@A": {
   "address": "0x84e320",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: protected GadgetClass static (m85 gadget.h / EA GADGET.H access), defined once in ra2 GADGET.CPP (retail GADGET module statics 0x84e320..0x84e32c); replaces the public twin @@2 and the m85 gadget.cpp copy"
+  "note": "datatwin1 2026-12-01: protected GadgetClass static (m85 gadget.h / EA GADGET.H access), defined once in src/game/gadget_extended.cpp (retail GADGET module statics 0x84e320..0x84e32c); replaces the public twin @@2 and the m85 gadget.cpp copy"
  },
  "?Focused@GadgetClass@@1PAV1@A": {
   "address": "0x84e328",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: protected GadgetClass static (m85 gadget.h / EA GADGET.H access), defined once in ra2 GADGET.CPP (retail GADGET module statics 0x84e320..0x84e32c); replaces the public twin @@2 and the m85 gadget.cpp copy"
+  "note": "datatwin1 2026-12-01: protected GadgetClass static (m85 gadget.h / EA GADGET.H access), defined once in src/game/gadget_extended.cpp (retail GADGET module statics 0x84e320..0x84e32c); replaces the public twin @@2 and the m85 gadget.cpp copy"
  },
  "?MouseOver@GadgetClass@@1PAV1@A": {
   "address": "0x84e32c",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: protected GadgetClass static (m85 gadget.h / EA GADGET.H access), defined once in ra2 GADGET.CPP (retail GADGET module statics 0x84e320..0x84e32c); replaces the public twin @@2 and the m85 gadget.cpp copy"
+  "note": "datatwin1 2026-12-01: protected GadgetClass static (m85 gadget.h / EA GADGET.H access), defined once in src/game/gadget_extended.cpp (retail GADGET module statics 0x84e320..0x84e32c); replaces the public twin @@2 and the m85 gadget.cpp copy"
  },
  "?TypeSelectMode@@3HA": {
   "address": "0xaa8db4",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: the one retail TypeSelectMode, defined in ra2 UICmnds.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin _LastCommand"
+  "note": "datatwin1 2026-12-01: the one retail TypeSelectMode, defined in src/game/uicmnds_extended.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin _LastCommand"
  },
  "?AttackMoveMode@@3_NA": {
   "address": "0xaa8db8",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: the one retail AttackMoveMode, defined in ra2 UICmnds.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin _AttackMoveArmed"
+  "note": "datatwin1 2026-12-01: the one retail AttackMoveMode, defined in src/game/uicmnds_extended.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin _AttackMoveArmed"
  },
  "?SelectAcrossMap@@3_NA": {
   "address": "0xaa8db9",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: the one retail SelectAcrossMap, defined in ra2 UICmnds.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin _SelectAcrossMap (file static)"
+  "note": "datatwin1 2026-12-01: the one retail SelectAcrossMap, defined in src/game/uicmnds_extended.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin _SelectAcrossMap (file static)"
  },
  "?TypeSelectList@@3PAV?$DynamicVectorClass@PAVTechnoClass@@@@A": {
   "address": "0xaa8dc0",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: the one retail TypeSelectList, defined in ra2 UICmnds.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin CycleList | rva2 2026-12-02: second name _CycleList dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
+  "note": "datatwin1 2026-12-01: the one retail TypeSelectList, defined in src/game/uicmnds_extended.cpp (retail UICMNDS module statics); m85 uicmnds.cpp declares it extern; replaces the ra2 twin CycleList | rva2 2026-12-02: second name _CycleList dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?TealColor@@3VRGBClass@@A": {
   "address": "0xaa8b04",
@@ -22575,7 +22575,7 @@
  "?EncodedBuffer@@3PADA": {
   "address": "0x8394a0",
   "evidence": "data",
-  "note": "datatwin1 2026-12-01: one buffer, defined in m85 coopcamp.cpp; ra2 coopcamp.cpp uses it (was the file static EncodeBuffer) | rva2 2026-12-02: second name EncodeBuffer (file static char[1024]) dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
+  "note": "datatwin1 2026-12-01: one buffer, defined in m85 coopcamp.cpp; src/game/coopcamp.cpp uses it (was the file static EncodeBuffer) | rva2 2026-12-02: second name EncodeBuffer (file static char[1024]) dropped (stale key, no claim binding, no object uses it; kept in metadata/level2_dropped_symbol_names.json)"
  },
  "?XMP_Mod_Mult@@YIHPAIPBI1H@Z": {
   "address": "0x5a5ff0",
@@ -22620,72 +22620,72 @@
  "?OpenNode@@3PAUNodeNameType@@A": {
   "address": "0xa5a89c",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[0])"
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; src/game/netshare_ui.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[0])"
  },
  "?ClosedNode@@3PAUNodeNameType@@A": {
   "address": "0xa5a8a0",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[1])"
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; src/game/netshare_ui.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[1])"
  },
  "?EasyAINode@@3PAUNodeNameType@@A": {
   "address": "0xa5a8a4",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[2])"
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; src/game/netshare_ui.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[2])"
  },
  "?MediumAINode@@3PAUNodeNameType@@A": {
   "address": "0xa5a8a8",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[3])"
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; src/game/netshare_ui.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[3])"
  },
  "?HardAINode@@3PAUNodeNameType@@A": {
   "address": "0xa5a8ac",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[4])"
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; src/game/netshare_ui.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[4])"
  },
  "?WaitingNode@@3PAUNodeNameType@@A": {
   "address": "0xa5a8b0",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; ra2 netshare.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[5])"
+  "note": "twins3 2026-12-01: the separate 1.001 place holder node (external; src/game/netshare_ui.cpp defines it, the m85 netshare/netdlg2 claims read it; replaces the file static and the 1.006 LobbyEntries[5])"
  },
  "?OpenText@@3PBGB": {
   "address": "0xa5a884",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[0])"
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; src/game/netshare_ui.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[0])"
  },
  "?ClosedText@@3PBGB": {
   "address": "0xa5a888",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[1])"
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; src/game/netshare_ui.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[1])"
  },
  "?EasyAIText@@3PBGB": {
   "address": "0xa5a88c",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[2])"
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; src/game/netshare_ui.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[2])"
  },
  "?MediumAIText@@3PBGB": {
   "address": "0xa5a890",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[3])"
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; src/game/netshare_ui.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[3])"
  },
  "?HardAIText@@3PBGB": {
   "address": "0xa5a894",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[4])"
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; src/game/netshare_ui.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[4])"
  },
  "?WaitingText@@3PBGB": {
   "address": "0xa5a898",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; ra2 netshare.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[5])"
+  "note": "twins3 2026-12-01: the display name of a 1.001 place holder node (external; src/game/netshare_ui.cpp defines it; replaces the file static and the 1.006 LobbyEntryTexts[5])"
  },
  "?BeaconArt@@3PBVShapeSet@@B": {
   "address": "0x836cd4",
   "evidence": "data",
-  "note": "twins3 2026-12-01: PBEACON.SHP, the beacon marker shape (m85 beacon.cpp defines it; ra2 Beacon.CPP Load_Art writes it and Draw reads it; 1.001 string 'Failed to load BeaconArt'); replaces the file static BeaconShape"
+  "note": "twins3 2026-12-01: PBEACON.SHP, the beacon marker shape (m85 beacon.cpp defines it; src/game/beacon.cpp Load_Art writes it and Draw reads it; 1.001 string 'Failed to load BeaconArt'); replaces the file static BeaconShape"
  },
  "?RadarBeaconArt@@3PBVShapeSet@@B": {
   "address": "0x836cd8",
   "evidence": "data",
-  "note": "twins3 2026-12-01: RDRBEACN.SHP, the radar beacon shape (m85 beacon.cpp defines it and its claimed Draw_On_Radar reads it; ra2 Beacon.CPP Load_Art writes it; 1.001 string 'Failed to load RadarBeaconArt'); replaces the file static RadarBeaconShape"
+  "note": "twins3 2026-12-01: RDRBEACN.SHP, the radar beacon shape (m85 beacon.cpp defines it and its claimed Draw_On_Radar reads it; src/game/beacon.cpp Load_Art writes it; 1.001 string 'Failed to load RadarBeaconArt'); replaces the file static RadarBeaconShape"
  },
  "?Attack_Move_Mouse@@YIHXZ": {
   "address": "0x6eb5b0",
@@ -22700,27 +22700,27 @@
  "_ScenarioPick": {
   "address": "0xa5a460",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the map-selection dialog handle (m85 netshare.cpp file static, the one copy: Scenario_Dialog writes it, Scenario_Select_Callback / Scenario_DlgProc / Accept_Map_Selection read it); replaces the ra2 twin key _MapDialog"
+  "note": "twins3 2026-12-01: the map-selection dialog handle (src/game/netshare.cpp file static, the one copy: Scenario_Dialog writes it, Scenario_Select_Callback / Scenario_DlgProc / Accept_Map_Selection read it); replaces the ra2 twin key _MapDialog"
  },
  "_LastPreviewedScenario": {
   "address": "0xa5a450",
   "evidence": "data",
-  "note": "twins3 2026-12-01: m85 netshare.cpp file static (the scenario the preview shows); replaces the ra2 twin key _MapDialogScenario"
+  "note": "twins3 2026-12-01: src/game/netshare.cpp file static (the scenario the preview shows); replaces the ra2 twin key _MapDialogScenario"
  },
  "_PickedScenarioDescription": {
   "address": "0xa5a5e8",
   "evidence": "data",
-  "note": "twins3 2026-12-01: m85 netshare.cpp file static (description of the highlighted map); replaces the ra2 twin key _MapDialogDescription"
+  "note": "twins3 2026-12-01: src/game/netshare.cpp file static (description of the highlighted map); replaces the ra2 twin key _MapDialogDescription"
  },
  "_OriginalScenario": {
   "address": "0xa5a7f8",
   "evidence": "data",
-  "note": "twins3 2026-12-01: m85 netshare.cpp file static (the scenario when the dialog opened); replaces the ra2 twin key _MapDialogStartScenario"
+  "note": "twins3 2026-12-01: src/game/netshare.cpp file static (the scenario when the dialog opened); replaces the ra2 twin key _MapDialogStartScenario"
  },
  "_?modes@?1??Game_Modes@@YIAAV?$DynamicVectorClass@PAVMultiplayerGameMode@@@@XZ@4V2@A": {
   "address": "0xa59620",
   "evidence": "data",
-  "note": "twins3 2026-12-01: the one game-mode registry: static of the free out-of-line Game_Modes() in src/ra2/Multiplayer.cpp (replaces the class-static inline copy and the m85 copy)"
+  "note": "twins3 2026-12-01: the one game-mode registry: static of the free out-of-line Game_Modes() in src/game/multiplayer.cpp (replaces the class-static inline copy and the m85 copy)"
  },
  "_?$S40@?1??Game_Modes@@YIAAV?$DynamicVectorClass@PAVMultiplayerGameMode@@@@XZ@4EA": {
   "address": "0xa59638",
@@ -22730,7 +22730,7 @@
  "?Attack_Move_Cancel@@YIXXZ": {
   "address": "0x6eb5d0",
   "evidence": "function_start",
-  "note": "twins3 2026-12-01: claimed 0x2eb5d0 (src/ra2/UICmnds.cpp); m85 display.cpp calls it (was __cdecl Clear_Attack_Move_Flag)"
+  "note": "twins3 2026-12-01: claimed 0x2eb5d0 (src/game/uicmnds.cpp); m85 display.cpp calls it (was __cdecl Clear_Attack_Move_Flag)"
  },
  "?Attack_Move_Command@@YIXXZ": {
   "address": "0x6eb3d0",
@@ -22755,12 +22755,12 @@
  "?Draw_On_Radar@BeaconClass@@QAEXPAVSurface@@V?$TRect@H@@_N@Z": {
   "address": "0x42de20",
   "evidence": "function_start",
-  "note": "twins3 2026-12-01: claimed 0x2de20 (src/m85/src/beacon.cpp); ra2 Beacon.CPP calls it (its twin Draw_Radar removed)"
+  "note": "twins3 2026-12-01: claimed 0x2de20 (the former m85 beacon.cpp); src/game/beacon.cpp calls it (its twin Draw_Radar removed)"
  },
  "?Read_Game_Modes@@YIXABVWstring@@AAVInitializerBase@MultiplayerGameMode@@@Z": {
   "address": "0x5b4d20",
   "evidence": "function_start",
-  "note": "twins3 2026-12-01: claimed 0x1b4d20, now in src/ra2/Multiplayer.cpp (free function; Init_Game_Modes calls it)"
+  "note": "twins3 2026-12-01: claimed 0x1b4d20, now in src/game/multiplayer.cpp (free function; Init_Game_Modes calls it)"
  },
  "?Voxs@@3V?$DynamicVectorClass@PAVVoxClass@@@@A": {
   "address": "0xab83b0",
@@ -22789,13 +22789,13 @@
  "?PowerPipShape@PowerClass@@0PBXB": {
   "address": "0xa5e474",
   "evidence": "data",
-  "note": "split1: one PowerClass pip-shape object; defined in ra2 Power.CPP (the claimed Init_For_House writes it, the claimed m85 Draw_It reads it); was ?PowerShape@PowerClass@@2PBXB",
+  "note": "split1: one PowerClass pip-shape object; defined in src/game/power_extended.cpp (the claimed Init_For_House writes it, the claimed m85 Draw_It reads it); was ?PowerShape@PowerClass@@2PBXB",
   "source": "Power.claims.json"
  },
  "?PowerPipShapeAllocated@PowerClass@@0_NA": {
   "address": "0xa5e478",
   "evidence": "data",
-  "note": "split1: defined in ra2 Power.CPP; was ?PowerShapeAllocated@PowerClass@@2_NA",
+  "note": "split1: defined in src/game/power_extended.cpp; was ?PowerShapeAllocated@PowerClass@@2_NA",
   "source": "Power.claims.json"
  },
  "?Help_Text@DisplayClass@@UAEPBGH@Z": {
@@ -22853,7 +22853,7 @@
  "?Instance@LoadProgressMgr@@2PAV1@A": {
   "address": "0xa563f4",
   "evidence": "data",
-  "note": "ldprg1: LoadProgressMgr::Instance, defined once in src/ra2/LdPrgMgr.cpp (was the global LoadProgress)"
+  "note": "ldprg1: LoadProgressMgr::Instance, defined once in src/game/ldprgmgr.cpp (was the global LoadProgress)"
  },
  "?UKShapeName@@3PBDB": {
   "address": "0x7c9fc8",
@@ -22925,19 +22925,19 @@
  "?ExceptionReturnStack@@3IA": {
   "address": "0x84df44",
   "evidence": "data",
-  "note": "level-2 1.001 (dat1): ExceptionReturnStack, the m85 except.cpp definition (unsigned int, except.h; meastes except.cpp); ra2 Conquer.CPP declares this decoration since dat1 (was the void * twin ?ExceptionReturnStack@@3PAXA)",
+  "note": "level-2 1.001 (dat1): ExceptionReturnStack, the m85 except.cpp definition (unsigned int, except.h; meastes except.cpp); src/game/conquer.cpp declares this decoration since dat1 (was the void * twin ?ExceptionReturnStack@@3PAXA)",
   "source": "dat1"
  },
  "?ExceptionReturnAddress@@3IA": {
   "address": "0x84df48",
   "evidence": "data",
-  "note": "level-2 1.001 (dat1): ExceptionReturnAddress, the m85 except.cpp definition (unsigned int, except.h; meastes except.cpp); ra2 Conquer.CPP declares this decoration since dat1 (was the void * twin ?ExceptionReturnAddress@@3PAXA)",
+  "note": "level-2 1.001 (dat1): ExceptionReturnAddress, the m85 except.cpp definition (unsigned int, except.h; meastes except.cpp); src/game/conquer.cpp declares this decoration since dat1 (was the void * twin ?ExceptionReturnAddress@@3PAXA)",
   "source": "dat1"
  },
  "?ExceptionReturnFrame@@3IA": {
   "address": "0x84df4c",
   "evidence": "data",
-  "note": "level-2 1.001 (dat1): ExceptionReturnFrame, the m85 except.cpp definition (unsigned int, except.h; meastes except.cpp); ra2 Conquer.CPP declares this decoration since dat1 (was the void * twin ?ExceptionReturnFrame@@3PAXA)",
+  "note": "level-2 1.001 (dat1): ExceptionReturnFrame, the m85 except.cpp definition (unsigned int, except.h; meastes except.cpp); src/game/conquer.cpp declares this decoration since dat1 (was the void * twin ?ExceptionReturnFrame@@3PAXA)",
   "source": "dat1"
  }
 }

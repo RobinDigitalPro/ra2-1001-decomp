@@ -44,7 +44,7 @@
    "patched_hex": "83ff01740333c0c3b801000000c3",
    "function": "DiskSwap::Get_Disk_ID",
    "what": "The repack replaces the 14-byte prologue (sub esp,148h; push ebx/ebp/esi/edi; mov edi,ecx; mov esi,edx) with 'return caller EDI == 1 ? 1 : 0'; the rest of the function stays as dead code.",
-   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/diskswap.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x981c0 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/game/diskswap.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x981c0 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
   },
   {
    "rva": "0x983d4",
@@ -53,7 +53,7 @@
    "patched_hex": "3bc70f85ff000000393de01eb1000f84f3000000a3e01eb100e9aa0000009090",
    "function": "DiskSwap::Force_Available",
    "what": "A 32-byte window after the first Get_Disk_ID call (cd_current test, new_cd_drive = current_drive, last-drive fetch) becomes: if result != disk return true; if [0xB11EE0] == disk return true; [0xB11EE0] = disk; jmp to Set_CD_Drive; 2 NOPs. 31 of the 32 bytes differ. 0xB11EE0 is a dword the patch keeps in the zero-filled slack of the last .data page (beyond VirtualSize 0xB11E44).",
-   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/diskswap.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x983a0 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb.",
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/game/diskswap.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x983a0 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb.",
    "operand_fixups": [
     {
      "offset": 10,
@@ -79,7 +79,7 @@
    "patched_hex": "c7062e5c0000909090909090",
    "function": "VolumeCheck",
    "what": "Loop head 'push esi; call ebx (GetDriveTypeA); cmp eax,5; jne +141' becomes 'mov dword [esi],5C2Eh' (drive root '.\\') and 6 NOPs.",
-   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/game/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
   },
   {
    "rva": "0x309ce1",
@@ -88,7 +88,7 @@
    "patched_hex": "eb",
    "function": "VolumeCheck",
    "what": "jne +09B becomes jmp +09B (failure report skipped).",
-   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/game/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
   },
   {
    "rva": "0x309d06",
@@ -97,7 +97,7 @@
    "patched_hex": "9090",
    "function": "VolumeCheck",
    "what": "jne +100 becomes two NOPs (a drive with free space is no longer rejected).",
-   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/game/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
   },
   {
    "rva": "0x309d40",
@@ -106,7 +106,7 @@
    "patched_hex": "eb",
    "function": "VolumeCheck",
    "what": "jne +10F becomes jmp +10F (failure path skipped).",
-   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/game/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
   },
   {
    "rva": "0x309d88",
@@ -115,7 +115,7 @@
    "patched_hex": "eb",
    "function": "VolumeCheck",
    "what": "je +18A becomes jmp +18A (return true after the first comparison).",
-   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/m85/src/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
+   "evidence": "repack2 2026-12-01: original_hex is our VC6 compile of the restored 1.001 C++ (src/game/volinfo.cpp, labelled REPACK PATCH); level2_check in unpatched-image mode matches the claim 0x309c50 (0 byte differences, every relocation bound), and repack_proof.py shows the linked compile equals GAME.EXE outside the table ranges, equals original_hex inside them, and with patched_hex applied equals GAME.EXE over the whole function. repack1 2026-12-01: GAME.EXE with all entries and the Westwood build stamp reverted reproduces the PE header CheckSum 0x435fbb."
   },
   {
    "rva": "0x3bd334",
@@ -134,43 +134,43 @@
   {
    "rva": "0x917f0",
    "symbol": "?CheckProtectedData@CopyProtection@@YI_NXZ",
-   "tu": "src/m85/src/copyprotection.cpp",
+   "tu": "src/game/copyprotection.cpp",
    "status": "MATCHED_WITH_REPACK_PATCH",
    "differing_bytes": 3
   },
   {
    "rva": "0xd2010",
    "symbol": "??0GetCDClass@@QAE@XZ",
-   "tu": "src/m85/src/getcd.cpp",
+   "tu": "src/game/getcd.cpp",
    "status": "MATCHED_WITH_REPACK_PATCH",
    "differing_bytes": 11
   },
   {
    "rva": "0x981c0",
    "symbol": "?Get_Disk_ID@DiskSwap@@SI?AW4DiskID@@HH@Z",
-   "tu": "src/m85/src/diskswap.cpp",
+   "tu": "src/game/diskswap.cpp",
    "size": 480,
    "status": "MATCHED_WITH_REPACK_PATCH",
    "differing_bytes": 14,
-   "note": "claimed in level2_functions.json (moved from src/m85/src/asm/repack_nocd.asm by repack2 2026-12-01); checked in unpatched-image mode"
+   "note": "claimed in level2_functions.json (moved from src/game/asm/repack_nocd.asm by repack2 2026-12-01); checked in unpatched-image mode"
   },
   {
    "rva": "0x983a0",
    "symbol": "?Force_Available@DiskSwap@@UAE_NW4DiskID@@@Z",
-   "tu": "src/m85/src/diskswap.cpp",
+   "tu": "src/game/diskswap.cpp",
    "size": 336,
    "status": "MATCHED_WITH_REPACK_PATCH",
    "differing_bytes": 31,
-   "note": "claimed in level2_functions.json (moved from src/m85/src/asm/repack_nocd.asm by repack2 2026-12-01); checked in unpatched-image mode"
+   "note": "claimed in level2_functions.json (moved from src/game/asm/repack_nocd.asm by repack2 2026-12-01); checked in unpatched-image mode"
   },
   {
    "rva": "0x309c50",
    "symbol": "?VolumeCheck@@YI_NXZ",
-   "tu": "src/m85/src/volinfo.cpp",
+   "tu": "src/game/volinfo.cpp",
    "size": 416,
    "status": "MATCHED_WITH_REPACK_PATCH",
    "differing_bytes": 17,
-   "note": "claimed in level2_functions.json (moved from src/m85/src/asm/repack_nocd.asm by repack2 2026-12-01); checked in unpatched-image mode"
+   "note": "claimed in level2_functions.json (moved from src/game/asm/repack_nocd.asm by repack2 2026-12-01); checked in unpatched-image mode"
   }
  ],
  "link_step_data": [
@@ -179,7 +179,7 @@
    "va_in_game_exe": "0xb11ee0",
    "size": 4,
    "initial": "zero (page slack, no file bytes)",
-   "defined_in": "src/m85/src/asm/repack_nocd.asm (label \"level-2 1.001: LINK STEP (non-game, repack)\")",
+   "defined_in": "src/game/asm/repack_nocd.asm (label \"level-2 1.001: LINK STEP (non-game, repack)\")",
    "used_by": [
     "0x983d4"
    ],

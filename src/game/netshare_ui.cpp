@@ -1,0 +1,2552 @@
+// Network session and lobby UI compile in separate contexts in this reconstruction.
+// Retail RVA 0x1bf18e calls Set_Player_Has_Scenario (0x1bea40) from Net2DecodeGameopt.
+// VC6 /Ob2 inlines this call at all four tested co-definition positions. A callee-scoped
+// auto_inline(off) also reproduces the call, so the retail source-file boundary is uncertain.
+#line 1
+// C:\RA2\netshare.cpp (level-2 reconstruction of GAME.EXE 1.001)
+// Shared network dialog code: chat list output, message boxes, game option controls, scenario
+// selection and the map preview, player list helpers and the game options packets. All function, class and variable names are provisional (Westwood style) unless they come from RTTI.
+#include "rect.h" // level-2 1.001: for this module's RECT_NONE copy below (merge3)
+static RectangleStruct const RECT_NONE(0, 0, 0, 0); // level-2 1.001: MERGED module start: this module's RECT_NONE copy, its first initializer (claim 0x1bd540; merge3)
+#include "gameconst.h"
+#include <windows.h>
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <wchar.h>
+#include <time.h>
+#include <commctrl.h>
+#include "vector.h"
+
+// ---- local declarations (to be moved to headers by the integrator) ----
+
+#include "strtable.h"   // StringTable::LoadString 0x6eeb60 (was Fetch_String)
+
+// Simple owned strings (library code near 0x759250 / 0x75b2f0).
+class Wstring {
+public:
+    Wstring(char const * string);                       // 0x759260
+    ~Wstring();                                         // 0x759320
+    bool operator == (char const * string) const;               // 0x759340
+    char * get() const;                                         // 0x75a030
+    unsigned length() const;                                // 0x75a0e0
+    char * Buffer;
+};
+
+class WideWstring {
+public:
+    WideWstring();                                          // 0x75b2f0
+    WideWstring(wchar_t const * string);                    // 0x75b300
+    WideWstring(WideWstring const & string);            // 0x75b350
+    ~WideWstring();                                         // 0x75b390
+    WideWstring & operator = (wchar_t const * string);      // 0x75b4b0
+    WideWstring & operator = (WideWstring const & string);  // 0x75b510
+    WideWstring & operator += (wchar_t const * string);     // 0x75b710
+    wchar_t * get() const;                          // 0x75bd30
+    wchar_t * text() const;                                      // 0x75bd70
+    unsigned length() const;                                // 0x75bde0
+    wchar_t operator [] (unsigned index) const;                 // 0x75bdb0
+    void trimTrailing(WideWstring const & characters);        // 0x75bb70 (name provisional)
+    char truncate(unsigned length);                             // 0x75c500 (name provisional)
+    bool Is_Narrow() const;                                       // 0x75c9c0, all characters below 0x100 (name provisional)
+    wchar_t * Buffer;
+};
+
+WideWstring Wstring_ToWide(Wstring const & string);  // 0x75cb00
+Wstring Wstring_Narrow(WideWstring const & string);  // 0x75cbc0 (name provisional)
+
+// Owner-drawn control helpers (GameDlg / list box code).
+void List_Get_Text(HWND list, int index, WideWstring & text);  // 0x5f8bb0
+void Window_Get_Text(HWND window, WideWstring & text);  // 0x5f8af0
+
+// Dialog stack (pairs of window and resource id at 0xb0d630; see netdlg2.cpp).
+HWND WS_Find_Dialog(int id);                       // 0x72a500, NULL when not open
+HWND WS_Next_Lower_Dialog(HWND dialog);              // 0x72a570, the dialog below on the stack
+HWND WS_Top_Window();                          // 0x72a6d0
+int WS_Top_Window_ID();                        // 0x72a6e0
+int Get_Display_Rect(HWND window, RECT * rect);  // 0x72a250
+
+// GDlgSupp.cpp
+int Player_Control_ID(int slot);                           // 0x4d0a80
+int Player_Side_Combo_ID(int slot);                           // 0x4d0d70
+void Select_Side_Combo(HWND dialog, int id, int side);        // 0x4d1310
+int Side_Combo_Data(HWND dialog, int id, int index);      // 0x4d14f0
+int Side_Combo_Player(int id);                           // 0x4d0dd0
+int Player_Color_Combo_ID(int slot);                          // 0x4d1530
+void Select_Color_Combo(HWND dialog, int id, int color);      // 0x4d1bb0
+int Color_Combo_Data(HWND dialog, int id, int index);     // 0x4d1fd0
+int Color_Combo_Player(int id);                          // 0x4d1590
+void Color_Combo_Changed(HWND dialog, int id);                // 0x4d1e00
+
+// Image cache at 0xa5ded0 (see GDlgSupp.cpp). Provisional.
+class SurfaceCacheClass {
+public:
+    class Surface * GetSurface(char const * name, void * palette = 0);    // 0x682140
+};
+extern SurfaceCacheClass SurfaceCache;              // 0xa5ded0
+namespace OwnerDraw { void Set_Control_Image(HWND window, class Surface * image); }   // 0x5da440 (m85 ownrdraw.h)
+
+// Reference counting (see WDTSel.cpp).
+// RTTI .?AVReferenceCounted@@, vtable 0x793cd4.
+class ReferenceCounted {
+public:
+    ReferenceCounted() : ReferenceCount(0) {}
+    virtual ~ReferenceCounted();                 // 0x630cb0 (deleting 0x630cf0)
+    virtual bool Is_Kind(int kind) const;        // 0x630ce0
+    virtual void Release();                      // 0x630cc0
+    int ReferenceCount;
+};
+
+// RTTI .?AVrc_ptr_base@@, vtable 0x793ccc.
+class rc_ptr_base {
+public:
+    rc_ptr_base();                               // 0x630a80
+    rc_ptr_base(ReferenceCounted * pointer);     // 0x630a90
+    rc_ptr_base(rc_ptr_base const & other);      // 0x630b00
+    virtual ~rc_ptr_base();                      // 0x630ab0
+    void Assign(void * pointer);              // 0x630ad0
+protected:
+    ReferenceCounted * Pointer;
+};
+
+template<class T>
+class rc_ptr : public rc_ptr_base {
+public:
+    rc_ptr() {}
+    rc_ptr(T * pointer) { Assign(pointer); }
+    rc_ptr(rc_ptr<T> const & other) { Assign(other.Pointer); }
+    virtual ~rc_ptr() {}
+    rc_ptr<T> & operator = (rc_ptr<T> const & other) { Assign(other.Pointer); return *this; }
+    T * Get() const { return (T *)Pointer; }
+    T * operator -> () const { return (T *)Pointer; }
+};
+
+// RTTI .?AVWDTTerritory@@ (see WDTSel.cpp). Only the option flags are used here.
+class WDTTerritory : public ReferenceCounted {
+public:
+    char Unknown08[0x3C - 0x08];
+    unsigned long OptionFlags;                  // +0x3c, allowed game options (meaning provisional)
+};
+rc_ptr<WDTTerritory> Find_WDT_Territory(int id);   // 0x755830 (src/game/worlddom.cpp)
+
+class RulesClass {
+public:
+    char Unknown0000[0x10E8];
+    int MinCredits;                             // +0x10e8
+    int Credits;                                // +0x10ec
+    int MaxCredits;                             // +0x10f0
+    int CreditStep;                             // +0x10f4
+    int MinUnitCount;                           // +0x10f8
+    int UnitCount;                              // +0x10fc
+    int MaxUnitCount;                           // +0x1100
+};
+extern RulesClass * Rule;                       // 0x821b88
+
+class BitFont {
+public:
+    virtual ~BitFont(); static BitFont * Instance;
+    bool Text_Dimensions(wchar_t const * text, int * width, int * height, int max_width);    // 0x431370
+};
+// BitFont::Instance: 0x836d30
+
+// Dialog support (names provisional; see GameDlg.CPP / WorldDom.cpp).
+extern HWND MainWindow;                         // 0xb0de50
+extern HINSTANCE ProgramInstance;               // 0xb0dbf8 (name provisional)
+HWND WS_Create_Dialog(HINSTANCE instance, int resource_id, HWND parent, DLGPROC proc, int param);   // 0x72a2c0
+bool WS_Destroy_Dialog(HWND dialog, int result);   // 0x72a3a0 (m85 name)
+int WS_Wait_Dialog(HWND dialog, bool (*callback)(), bool a, bool b, bool c);   // 0x72a5a0 (argument meanings unknown)
+void Show_Dialog(HWND dialog, int resource_id);  // 0x5f74a0
+namespace OwnerDraw { void Move_Default_Button_Owner(HWND button); }   // 0x5e12d0 (m85 ownrdraw.h)
+void Dialog_On_WM_DRAWITEM(LPARAM lparam);                // 0x5f6060 (provisional, WM_DRAWITEM)
+void Dialog_On_WM_PAINT(HWND dialog);                  // 0x5f6b50 (provisional, WM_PAINT)
+void Slide_Pending_Dialog(HWND dialog);                  // 0x5de390 (provisional, WM_PAINT)
+typedef bool (*MessageCallback)();
+class Surface; void Darken_Surface(Surface * surface, bool flag);                // 0x514f50 (m85 init.cpp)
+bool Net_Service_Callback();                    // 0x5b6ef0 (netdlg2.cpp)
+bool WOL_Wait_Callback();                             // 0x732a40, session type 4 (provisional)
+bool MapGen_Call_Back();                             // 0x482310, returns false (provisional)
+bool Host_Func_5B7610(int first);               // 0x5b7610 (netdlg2.cpp, declared there with an int result)
+bool WOL_Func_74A220(int first);                // 0x74a220 (meaning unknown)
+bool Any_AI_From(int slot);                     // 0x678060 (Skirmish.cpp)
+
+// Message box with an inline constructor that stores the caption (L" " at 0x7c1624); see NullDlg.CPP.
+class WWMessageBox {
+public:
+    WWMessageBox(wchar_t const * caption = L" ") : Caption(caption) {}
+    int Process(wchar_t const * msg, wchar_t const * b1, wchar_t const * b2 = NULL,
+        wchar_t const * b3 = NULL, bool flag = false);     // 0x5b1290
+    wchar_t const * Caption;
+};
+int Do_Random_Map_Dialog(MessageCallback callback);    // 0x574280, 1 = accepted
+
+class ModemHostDialogClass {
+    friend bool Map_Dialog_Callback();
+    friend int Select_Random_Map();
+    static bool Message_Callback();             // 0x599670 (ModemHst.cpp)
+};
+
+// Preview picture of the selected map, one image pointer (see Skirmish.cpp).
+class MapPreviewClass {
+public:
+    MapPreviewClass();                          // 0x615010
+    ~MapPreviewClass();                         // 0x615020
+    void Blit_Preview(HWND window);             // 0x615040
+    bool Read_PCX_Preview(char const * filename);   // 0x615d50
+    void Create_Preview_Surface(char * buffer); // 0x616510
+    void * Image;                               // +0x0
+};
+extern MapPreviewClass * MultiplayerMapPreview;            // 0xa5a860
+
+class HouseClass {
+public:
+    bool Is_Ally(HouseClass const * house) const;   // 0x4e4be0
+
+    char Unknown00[0x134];
+    bool Field134;                              // +0x134 (meaning unknown)
+    char Unknown135[0x13D - 0x135];
+    bool IsDefeated;                            // +0x13d
+};
+extern DynamicVectorClass<HouseClass *> Houses; // 0xa1a5c8
+
+// RTTI .?AVMultiplayerGameMode@@ (vtable 0x792188, 44 slots); only up to slot 31 here.
+class MultiMission;
+class MultiplayerGameMode {
+public: static MultiplayerGameMode * Get(int id);   // 0x5b3af0 (Multiplayer.cpp)
+    virtual ~MultiplayerGameMode();
+    virtual void Slot_01(); virtual void Slot_02(); virtual bool Check_Start(WideWstring * error); virtual void Slot_04();
+    virtual void Slot_05();
+    virtual void Slot_06();                     // slot 6 (meaning unknown)
+    virtual void Slot_07();
+    virtual void Activate();                    // slot 8 (meaning provisional, see Skirmish.cpp)
+    virtual void Slot_09();                     // slot 9 (meaning unknown)
+    virtual int Fixed_Side();                   // slot 10 (meaning provisional), -2 = none
+    virtual bool Allows_Random();
+    virtual bool Announce_Last_Player();        // slot 12 (meaning provisional, see Skirmish.cpp)
+    virtual void Slot_13(); virtual void Slot_14(); virtual void Fill_Map_List(HWND list, DynamicVectorClass<MultiMission const *> * maps, void * selected); virtual void Slot_16();
+    virtual void Slot_17(); virtual void Slot_18(); virtual void Slot_19(); virtual void Slot_20();
+    virtual void Slot_21(); virtual void Slot_22(); virtual void Slot_23(); virtual void Slot_24();
+    virtual void Slot_25(); virtual void Slot_26(); virtual void Slot_27(); virtual void Slot_28();
+    virtual void Slot_29(); virtual void Slot_30();
+    virtual void Update_Dialog();               // slot 31 (meaning provisional)
+    virtual int Max_Players();                  // slot 32 (meaning provisional)
+    virtual void Deactivate();                  // slot 33 (meaning provisional)
+
+    bool Allows_Map(MultiMission const * map); // 0x5b3f30
+    char Unknown04[0x20 - 0x04];
+    WideWstring Name;                       // +0x20
+    WideWstring Tooltip; // +0x24
+    int ID;                                     // +0x28
+};
+MultiplayerGameMode * Default_Game_Mode();     // 0x5b39d0 (Multiplayer.cpp; a free function, twins4)
+
+
+typedef unsigned char NetNumType[4];
+typedef unsigned char NetNodeType[6];
+
+#pragma pack(push, 1)
+// IPX network/node address, 10 bytes (see NetDlg.CPP).
+class IPXAddressClass {
+public:
+    IPXAddressClass();                          // 0x522950
+    bool operator == (IPXAddressClass & address);  // 0x522ae0
+private:
+    NetNumType NetworkNumber;
+    NetNodeType NodeAddress;
+};
+
+// Global (session) packet, 0x1c7 bytes. Only the fields used here.
+struct GlobalPacketType {
+    int Command;                                // +0x00
+    char Name[0x14];                            // +0x04 narrow player name
+    char Name2[0x17];                           // +0x18 (meaning provisional)
+    char Text[0x190];                           // +0x2f chat text
+    int UniqueID;                               // +0x1bf
+    unsigned long NameCRC;                      // +0x1c3
+};
+
+// Multiplayer player list entry (see netdlg2.cpp / LdPrgMgr.cpp); only the fields used here.
+// No destructor (plain operator delete).
+struct NodeNameType {
+public:
+    int Get_Country();                                 // 0x664e80: SideIndex unless SidePref is -2
+    int Get_Color();                                // 0x664e90: ColorIndex unless ColorPref is -2
+    void Set_Country(int side);                    // 0x664ec0
+    void Set_Color(int color);                  // 0x664ef0
+
+    wchar_t Name[20];                           // +0x00
+    IPXAddressClass Address;                    // +0x28
+    char Unknown32[0x65 - 0x32];
+    int AcceptState;                            // +0x65 (meaning provisional)
+    char Unknown69[0x6D - 0x69];
+    int HasScenario;                            // +0x6d (meaning provisional), object size 0x71
+};
+#pragma pack(pop)
+
+enum NetCommandType {                           // provisional names
+    NET_GAME_OPTIONS = 0x17,
+    NET_PRIVATE_GAME_OPTIONS = 0x18,
+    NET_PREVIEW_ACK = 0x1A,
+    NET_LOBBY_LEAVE = 0x28
+};
+
+// RTTI .?AVIPXManagerClass@@ (vtable 0x78f6d4); only the non-virtual methods used here.
+class IPXManagerClass {
+public:
+    virtual void Set_Timing(unsigned int retrydelta, unsigned int maxretries, unsigned int timeout, bool global);  // 0x524160 (m85 ipxmgr.h)
+    virtual int Global_Num_Send();                      // 0x524ce0 (virtual: m85 ipxmgr.cpp)
+    int Send_Global_Message(void * buf, int buflen, int ack_req, IPXAddressClass * address);   // 0x524560
+};
+extern IPXManagerClass Ipx;                     // 0xa285c8
+
+void DebugString(char const * format, ...);    // 0x4068f0, empty in this build (plain ret)
+wchar_t * Narrow_To_Wide(char const * string);         // 0x6eee20, rotating buffers (name provisional)
+char * Wide_To_Narrow(wchar_t const * string);       // 0x6eedc0, rotating buffers (name provisional)
+void Call_Back();                             // 0x4821e0 (provisional; see CampScor.cpp)
+unsigned long Compute_Name_CRC(wchar_t * name); // 0x5b6c30 (NetDlg.CPP)
+void Host_Update_Start_Button();                // 0x5bd470 (netdlg2.cpp)
+void Host_Clear_Start_Button();                 // 0x5bd4d0 (netdlg2.cpp)
+void Clear_Vector(DynamicVectorClass<NodeNameType *> * vector);   // 0x5a4070 (MPLayer.CPP; other files use NodeNameType)
+
+// COM objects of Westwood Online (interfaces not bound; see Conquer.CPP).
+struct IChat : public IUnknown {
+    virtual HRESULT __stdcall Slot_03() = 0; virtual HRESULT __stdcall Slot_04() = 0;
+    virtual HRESULT __stdcall Slot_05() = 0; virtual HRESULT __stdcall Slot_06() = 0;
+    virtual HRESULT __stdcall Slot_07() = 0; virtual HRESULT __stdcall Slot_08() = 0;
+    virtual HRESULT __stdcall Slot_09() = 0; virtual HRESULT __stdcall Slot_10() = 0;
+    virtual HRESULT __stdcall Slot_11() = 0; virtual HRESULT __stdcall Slot_12() = 0;
+    virtual HRESULT __stdcall Slot_13() = 0;
+    virtual HRESULT __stdcall Request_Private_Message(void * users, char const * text) = 0;    // slot 14
+    virtual HRESULT __stdcall Request_Public_Message(char const * text) = 0;                   // slot 15
+};
+extern IChat * g_pChat;                     // 0xa5a874
+
+// WOL user record passed to the chat interface (0x6c bytes; layout provisional).
+struct WOLUserType {
+    char Unknown00[0x24];
+    char Name[0x48];                            // +0x24
+};
+
+// Westwood Online dialog helpers (names provisional).
+void Wol_Send_Start_Reminder();                         // 0x74a150
+void Wol_Handle_Start_Reminder();                         // 0x74a170
+void Wol_Reset_Ready();                         // 0x74a1f0
+void Redraw_Player_List();                         // 0x7359a0 (meaning unknown)
+void Send_Player_List();                         // 0x730f50 (meaning unknown)
+void Update_Channel_Player_Limit();                         // 0x73ce40 (meaning unknown)
+void WOL_Kick_Player(NodeNameType * node);      // 0x74a2c0 (name provisional)
+void Send_Reject(NodeNameType * node);          // 0x5b75c0 (netdlg2.cpp, declared there with NodeNameType)
+void Send_Chat_Announce();                      // 0x5b6f00 (netdlg2.cpp)
+void Refresh_Player_List();                             // 0x5b6fa0 (netdlg2.cpp, meaning unknown)
+void Send_Lobby_Options(bool force, bool flag);    // 0x5be350
+void Net2EncodeGameopt(char * buffer);       // 0x5b7b10 (m85 netdlg2.cpp; was Build_Options_String, twins4)
+void Encode_Game_Options(char * buffer);   // 0x731d10 (name provisional)
+
+bool Is_Current_Channel_Tournament();                    // 0x730e40 (meaning provisional, see Multiplayer.cpp)
+bool Is_Current_Channel_Flag_8();              // 0x730e70 (tournament game?)
+
+// level-2 1.001: file classes from the shared stub CCFILE.H (vtfile1: full overrides, so the emitted
+// ??_7CDFileClass / ??_7CCFileClass copies equal the retail tables).
+#include "ccfile.h"
+
+// Data straws (see ModemGst.cpp).
+class Straw {
+public:
+    Straw() : ChainTo(0), ChainFrom(0) {}
+    virtual ~Straw();                               // 0x6906b0
+    virtual void Get_From(Straw * straw);           // 0x6906f0
+    virtual int Get(void * source, int slen);       // 0x690740
+
+    Straw * ChainTo;        // +0x04
+    Straw * ChainFrom;      // +0x08
+};
+
+class BufferStraw : public Straw {
+public:
+    BufferStraw(void const * buffer, int length) : BufferPtr((void *)buffer, length), Index(0) {}
+    virtual int Get(void * source, int slen);       // 0x75f180
+
+    Buffer BufferPtr;       // +0x0c
+    int Index;              // +0x18
+};
+
+class LZOStraw : public Straw {
+public:
+    enum CompControl { COMPRESS, DECOMPRESS };
+    LZOStraw(CompControl control, int blocksize = 0x2000);  // 0x53d190
+    virtual ~LZOStraw();                            // 0x53d1f0
+    virtual int Get(void * source, int slen);       // 0x53d230
+private:
+    char LZOData[0x28 - 0x0C];
+};
+
+bool Get_File_From_Host(char * filename, int flag, bool unknown);   // 0x661e50 (see ModemGst.cpp)
+
+class GenericNode {
+public:
+    GenericNode * Next() const { return NextNode; }
+    bool Is_Valid() const { return this != 0 && NextNode != 0 && PrevNode != 0; }
+    void Unlink()
+    {
+        if (Is_Valid()) {
+            PrevNode->NextNode = NextNode;
+            NextNode->PrevNode = PrevNode;
+            PrevNode = 0;
+            NextNode = 0;
+        }
+    }
+    GenericNode();                      // 0x40e160
+    virtual ~GenericNode();
+    void Link(GenericNode * node);      // 0x40e180
+private:
+    GenericNode * NextNode;
+    GenericNode * PrevNode;
+};
+
+class GenericList {
+public:
+    GenericList() { FirstNode.Link(&LastNode); }
+    virtual ~GenericList() { while (FirstNode.Next()->Is_Valid()) FirstNode.Next()->Unlink(); }
+private:
+    GenericNode FirstNode;
+    GenericNode LastNode;
+};
+
+template<class T>
+class List : public GenericList {
+};
+
+template<class INDEX, class DATA>
+class IndexClass {
+public:
+    IndexClass() : IndexTable(0), IndexCount(0), IndexSize(0), IsSorted(false), Archive(0) {}
+    ~IndexClass();
+private:
+    void * IndexTable;
+    int IndexCount;
+    int IndexSize;
+    bool IsSorted;
+    void const * Archive;
+};
+
+// RTTI .?AVINIClass@@ (vtable 0x78db34).
+class INIClass {
+public:
+    struct INISection;
+
+    INIClass() : Unknown34(0) {}
+    virtual ~INIClass();                                                        // 0x50ad20
+    int Load(FileClass & file, bool withdigest);                                // 0x50b030
+    int Get_Int(char const * section, char const * entry, int defvalue) const;  // 0x50cc40
+private:
+    List<INISection *> SectionList;                 // +0x04
+    IndexClass<int, INISection *> SectionIndex;     // +0x20
+    int Unknown34;                                  // +0x34
+};
+
+// Multiplayer scenario description of the session list (see ModemHst.cpp).
+enum DiskID {}; class MultiMission {   // DiskID: m85 cd.h, decoration only
+public:
+    MultiMission(char const * filename, char const * description, char const * digest, bool official);   // 0x668020
+    void Set_Description(char const * description); // 0x668250
+    bool Is_Random_Map() const;                 // 0x668370 (name provisional)
+    bool Is_On_CD(DiskID cd) const;             // 0x6681b0 (m85 session.h)
+    DiskID On_Which_CD() const;                 // 0x668240, required CD (m85 session.h)
+
+    wchar_t Description[0x2C];                  // +0x00
+    char FileName[0x104];                       // +0x58
+    char Digest[0x20];                          // +0x15c
+    bool IsOfficial;                            // +0x17c
+    char Unknown17D[0x1BC - 0x17D];
+};
+
+// CD check object (RTTI .?AVCD@@, vtable 0x788868, three slots; see SendFile.CPP).
+class CD {
+public: static DiskID Get_Current_Disk(int timeout);   // 0x46e0c0 (m85 cd.h)
+    CD() {}
+    virtual bool Force_Available(DiskID cd);    // 0x46e0f0
+    virtual bool Request_Disk(DiskID cd);       // 0x46e120
+    virtual bool Swap(DiskID cd);               // 0x46e350
+    int Unknown04;
+};
+extern int RequiredCD;                          // 0x7bd078 (.data, initial -1)
+// 0x46e0c0 is CD::Get_Current_Disk (declared with CD above; m85 cd.h)
+
+// Special game flags (RA name), 0xa28570 (see ModemHst.cpp).
+class SpecialClass {
+public:
+    void Func_680B10();                         // 0x680b10
+
+    unsigned Bit0 : 1;
+    unsigned Bit1 : 1;
+    unsigned Bit2 : 1;
+    unsigned Bit3 : 1;
+    unsigned Bit4 : 1;
+    unsigned Bit5 : 1;
+    unsigned Bit6 : 1;
+    unsigned Bit7 : 1;
+    unsigned Bit8 : 1;
+    unsigned Bit9 : 1;
+    unsigned Bit10 : 1;
+    unsigned IsHarvesterTruce : 1;              // bit 11
+    unsigned Bit12 : 1;
+    unsigned Bit13 : 1;
+    unsigned Bit14 : 1;
+    unsigned IsBridgeDestruction : 1;           // bit 15
+};
+extern SpecialClass Special;                    // 0xa28570
+extern int NetworkEventMode;                    // 0xa2896c (see NetDlg.CPP)
+
+class OptionsClass {
+public:
+    int GameSpeed;                              // +0x00
+};
+extern OptionsClass Options;                    // 0xa28758
+
+class ScenarioClass {
+public:
+    char Unknown000[0x834];
+    int ScenarioIndex;                          // +0x834
+    char Unknown838[0x83C - 0x838];
+    char ScenarioName[0x100];                   // +0x83c
+};
+extern ScenarioClass * Scen;                    // 0xa255c0
+
+// Random map generator object at 0xa57980 (see ModemHst.cpp / WorldDom.cpp); only the
+// parameter block used for the digest.
+struct RandomMapParamsType {
+    char Unknown00[0x40];
+    char FileName[0x100];                       // +0x40 (0xa579f8, RandomMapName in other files)
+};
+class MapSeedClass {                            // m85 mapgen.h; only the members used here
+public:
+    bool Save(char const * name);               // 0x575cc0
+    char Unknown00[0x38];
+    RandomMapParamsType Params;                 // +0x38 (0xa579b8)
+}; class MapGeneratorClass { public: MapSeedClass SeedData; };   // RandomMapGen.SeedData at +0x00 (m85 mapgen.h)
+extern MapGeneratorClass RandomMapGen;                // 0xa57980
+
+// Game options of the session being set up (Session + 0x18; see Skirmish.cpp). Field names
+// from ModemHst.cpp where known, otherwise provisional.
+struct GameOptionsType {
+    void Reset_AI();                    // 0x668a80
+
+    int GameMode;                               // +0x00 0xa255e0
+    int Scenario;                               // +0x04 0xa255e4
+    bool Bases;                                 // +0x08 0xa255e8
+    int Credits;                                // +0x0c 0xa255ec
+    bool BridgeDestruction;                     // +0x10 0xa255f0
+    bool Crates;                                // +0x11 0xa255f1
+    bool ShortGame;                             // +0x12 0xa255f2
+    bool SuperWeapons;                          // +0x13 0xa255f3
+    bool BuildOffAlly;                          // +0x14 0xa255f4
+    int GameSpeed;                              // +0x18 0xa255f8
+    bool CrapEngineers;                         // +0x1c 0xa255fc
+    int UnitCount;                              // +0x20 0xa25600
+    int AIPlayers;                              // +0x24 0xa25604
+    int AIDifficulty;                           // +0x28 0xa25608
+    int SlotAI[8];                              // +0x2c 0xa2560c, per player slot
+    int Side[8];                                // +0x4c 0xa2562c, per player slot
+    int Color[8];                               // +0x6c 0xa2564c, per player slot
+    bool Flag8C;                                // +0x8c 0xa2566c
+    bool HarvesterTruce;                        // +0x8d 0xa2566d
+    bool Flag8E;                                // +0x8e
+    bool FogOfWar;                              // +0x8f 0xa2566f
+    bool MCVRedeploy;                           // +0x90 0xa25670
+    bool Unknown91;
+    wchar_t ScenarioName[0x2F];                 // +0x92 0xa25672
+};
+
+// Skirmish settings kept between dialogs (Session + 0x13c, see Skirmish.cpp). Field names
+// provisional.
+struct SkirmishAIType {
+    int Type;                                   // slot node type (Slot_Node_Type)
+    int Side;
+    int Color;
+};
+struct SkirmishSettingsType {
+    int GameMode;                               // +0x00
+    int Scenario;                               // +0x04
+    int GameSpeed;                              // +0x08
+    int Credits;                                // +0x0c
+    int UnitCount;                              // +0x10
+    bool ShortGame;                             // +0x14
+    bool SuperWeapons;                          // +0x15
+    bool BuildOffAlly;                          // +0x16
+    bool MCVRedeploy;                           // +0x17
+    bool Crates;                                // +0x18
+    int Unknown1C[(0x28 - 0x1C) / 4];
+    SkirmishAIType AI[7];                       // +0x28, player slots 1..7
+};
+
+// Session object at 0xa255c8 (class name provisional); only the members used here, at their
+// binary offsets (names from ModemHst.cpp / netdlg2.cpp where known).
+class SessionClass {
+public:
+    int Chosen_Color() const;                          // 0x668c80 (meaning unknown)
+    void Set_Side(int side, bool flag);  // 0x668ca0 (name provisional)
+    void Set_Color(int color, bool flag);    // 0x668d50 (name provisional)
+
+    int Type;                                   // +0x0000 (0xa255c8)
+    MultiplayerGameMode * GameMode;             // +0x0004 (0xa255cc)
+    int TerritoryID;                            // +0x0008 (0xa255d0, World Domination territory; provisional)
+    int Field00C;                               // +0x000c (0xa255d4, 2 = conflict game; provisional)
+    char Unknown0010[0x0014 - 0x0010];
+    int Version;                                // +0x0014 (0xa255dc)
+    GameOptionsType Options;                    // +0x0018 (0xa255e0)
+    char Handle[0x14];                          // +0x0108 (0xa256d0)
+    int UniqueID;                               // +0x011c (0xa256e4, see NullDlg.CPP)
+    char Unknown0120[0x02C0 - 0x0120];
+    int MaxPlayers;                             // +0x02c0 (0xa25888, meaning provisional)
+    int NumPlayers;                             // +0x02c4 (0xa2588c)
+    char Unknown02C8[0x0640 - 0x02C8];
+    DynamicVectorClass<MultiMission *> Scenarios;   // +0x0640 (0xa25c08)
+    char ScenarioFile[0x104];                   // +0x0658 (0xa25c20)
+    char Unknown075C[0x085A - 0x075C];
+    char Field85A[0x22];                        // +0x085a (0xa25e22, map digest?; meaning unknown)
+    int Field87C;                               // +0x087c (0xa25e44, meaning unknown)
+    bool Flag880;                               // +0x0880 (0xa25e48, meaning unknown)
+    char Unknown0881[0x0884 - 0x0881];
+    int Field884;                               // +0x0884 (0xa25e4c, meaning unknown)
+    char Unknown0888[0x0894 - 0x0888];
+    IPXAddressClass HostAddress;                // +0x0894 (0xa25e5c)
+    char Unknown089E[0x2376 - 0x089E];
+    wchar_t GameName[0x14];                     // +0x2376 (0xa2793e)
+    GlobalPacketType GPacket;                   // +0x239e (0xa27966)
+    char Unknown2565[0x256C - 0x2565];
+    IPXAddressClass GAddress;                   // +0x256c (0xa27b34)
+    char Unknown2576[0x27E0 - 0x2576];
+    DynamicVectorClass<NodeNameType *> Players; // +0x27e0 (0xa27da8)
+    int Field27F8;                              // +0x27f8 (0xa27dc0, meaning unknown)
+    NodeNameType * Slots[8];                    // +0x27fc (0xa27dc4, meaning provisional)
+    bool Flag281C;                              // +0x281c (0xa27de4, meaning unknown)
+};
+extern SessionClass Session;                    // 0xa255c8
+
+#define IDC_CHAT_LIST           0x53F
+#define IDC_LOBBY_LIST          0x5B5
+#define IDC_SCENARIO_NAME       0x5A8
+#define IDC_GAME_MODE_NAME      0x6EC
+#define IDC_GAME_MODE_LIST      0x6EB
+#define DLG_MAP_SELECTION       0x6B
+#define IDC_MAP_LIST            0x553
+
+// Custom messages of the game's owner-drawn controls (meanings provisional).
+#define WM_SET_TEXT_WIDE        (WM_USER + 0xB2)
+#define LB_SET_REDRAW           (WM_USER + 0x9D)
+#define LB_ADDSTRING_WIDE       (WM_USER + 0xCD)
+#define LB_SET_ITEM_COLOR       (WM_USER + 0x98)
+#define LB_SET_DC               (WM_USER + 0x9E)
+#define LB_HAS_SCROLLBAR        (WM_USER + 0xA0)
+
+// ---- end of local declarations ----
+
+void _DrawMessage(int color, wchar_t const * text, HWND list);   // 0x5bd930, src/game/netshare.cpp (was the twin Add_Chat_Text, twins5)
+void Add_Chat_Line(HWND list, wchar_t const * text, int length, int color);
+void Lobby_Chat_Printf(int color, wchar_t const * format, ...);   // 0x5bd810, src/game/netshare.cpp (was the twin Lobby_Add_Message, twins5)
+void Send_Public_Game_Options(char const * options);
+int RandomMapWaypointCount(int scenario);   // 0x1c0690, src/game/netshare.cpp (twins6: Max_Players calls the claim; the twin Scenario_Max_Players left with its last caller, wonline2)
+
+// 0x5bd730
+unsigned int Compute_CRC(Wstring & string)   // level-2 1.001: unsigned int, the hash type Dictionary<Wstring, ...> stores (the claimed wonline.cpp initializers take its address; same code as unsigned long, wonline2)
+{
+    unsigned long crc = string.length();
+    for (unsigned i = 0; i < string.length(); i++) {
+        crc += string.get()[i] + i;
+        crc = (crc << 8) ^ (crc >> 24);
+    }
+    return crc;
+}
+
+// 0x5bd780
+// level-2 1.001: LINK Compute_CRC is defined out of line once, as ?Compute_CRC@@YIIAAVWideWstring@@@Z in src/game/netshare.cpp (claimed 0x1bd780; 1.006 name Wstring_Hash until wonline2); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline unsigned long Compute_CRC(WideWstring const & string)
+{
+    unsigned long crc = string.length();
+    for (unsigned i = 0; i < string.length(); i++) {
+        crc += string.get()[i] + i;
+        crc = (crc << 8) ^ (crc >> 24);
+    }
+    return crc;
+}
+
+// 0x5bd7d0
+// level-2 1.001: LINK Find_Network_Dialog is defined out of line once, as ?GameoptWindow@@YIPAUHWND__@@XZ in src/game/netshare.cpp (claimed 0x1bd7d0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline HWND Find_Network_Dialog()
+{
+    HWND dialog;
+    if ((dialog = WS_Find_Dialog(0xC2)) != NULL) return dialog;
+    if ((dialog = WS_Find_Dialog(0xC9)) != NULL) return dialog;
+    if ((dialog = WS_Find_Dialog(0xBC)) != NULL) return dialog;
+    return WS_Find_Dialog(0xBD);
+}
+
+// 0x5bd810
+// level-2 1.001: Lobby_Add_Message was a twin of ?Lobby_Chat_Printf@@YAXHPBGZZ, defined and claimed in src/game/netshare.cpp;
+// its callers (Set_Player_Has_Scenario below, src/game/netdlg2.cpp) call the claim, this body was removed (twins5)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 0x5bd8a0
+// level-2 1.001: Add_Lobby_Message has the same body as ?SMessagePrintf@@YAXHPBGZZ in src/game/netshare.cpp (claimed 0x1bd8a0); this unreferenced second copy is removed (dedupe twin1)
+
+static wchar_t ChatLine[512];                   // 0xa59a28
+
+// 0x5bdab0
+void Add_Chat_Line(HWND list, wchar_t const * text, int length, int color)
+{
+    memset(ChatLine, 0, sizeof(ChatLine));
+    wcsncpy(ChatLine, text, length);
+    wchar_t * end = wcschr(ChatLine, L'\r');
+    if (end == NULL) end = wcschr(ChatLine, L'\n');
+    if (end != NULL) *end = 0;
+
+    int redraw = SendMessageA(list, LB_SET_REDRAW, 0, 1);
+    int count = SendMessageA(list, LB_GETCOUNT, 0, 0);
+    if (count > 500) {
+        SendMessageA(list, LB_DELETESTRING, 0, 0);
+        count--;
+    }
+    int index = SendMessageA(list, LB_ADDSTRING_WIDE, 0, (LPARAM)ChatLine);
+    if (color != -1) {
+        SendMessageA(list, LB_SET_ITEM_COLOR, index, color);
+    }
+    SendMessageA(list, LB_SETTOPINDEX, count, 0);
+    SendMessageA(list, LB_SET_REDRAW, 0, redraw);
+}
+
+// (Find_Line_Break: an inline helper of the removed Add_Chat_Text twin)
+
+
+
+
+
+
+
+
+
+
+// 0x5bd930
+// level-2 1.001: Add_Chat_Text was a twin of ?_DrawMessage@@YIXHPBGPAUHWND__@@@Z, defined and claimed in src/game/netshare.cpp;
+// its callers (src/game/modemgst.cpp / ModemHst.cpp) call the claim, this body was removed (twins5)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 0x5bdc90
+// level-2 1.001: Count_Teams has the same body as ?CountAliveTeams@@YIHPAVHouseClass@@@Z in src/game/netshare.cpp (claimed 0x1bdc90); this unreferenced second copy is removed (dedupe twin1)
+
+// level-2 1.001: Message_Box / Message_Box_Proc / Show_Button below were twins of the m85 claims (twins5)
+
+// (Show_Button: an inline helper of the removed Message_Box twin)
+
+
+
+
+
+// 0x5bdd70
+// level-2 1.001: Message_Box was a twin of ?ODMessageBox@@YIHPBGHP6I_NXZ_N@Z, defined and claimed in src/game/netshare.cpp;
+// its caller in src/game/worlddom.cpp calls the claim, this body was removed (twins5)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 0x5bdee0
+// level-2 1.001: Message_Box_Proc was a twin of ?ODMessageBox_Proc@@YGHPAUHWND__@@IIJ@Z (src/game/netshare.cpp, claimed),
+// the dialog procedure of ODMessageBox; this body was removed with Message_Box (twins5)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 0x5bdf90
+// level-2 1.001: Show_Game_Mode_Name was a twin of ?Set_Item_Text@@YIXPAUHWND__@@PAVMultiplayerGameMode@@@Z, defined and claimed in
+// src/game/netshare.cpp; its callers in src/game/skirmish.cpp / netdlg2.cpp call the claim, this body was removed (twins5)
+
+
+
+
+// 0x5bdfc0
+// level-2 1.001: LINK Show_Scenario_Description is defined out of line once, as ?Set_Scenario_Item_Text@@YIXPAUHWND__@@H@Z in src/game/netshare.cpp (claimed 0x1bdfc0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Show_Scenario_Description(HWND dialog, int scenario)
+{
+    MultiMission * mission = Session.Scenarios[scenario];
+    HWND item = GetDlgItem(dialog, IDC_SCENARIO_NAME);
+    SendMessageA(item, WM_SET_TEXT_WIDE, 0, (LPARAM)mission->Description);
+}
+
+// 0x5bdff0
+// level-2 1.001: Show_Scenario_Name was a twin of ?Set_Skirmish_Dialog_Text@@YIXPAUHWND__@@@Z (src/game/netshare.cpp, claimed);
+// its callers call the claim, this body was removed (twins5)
+
+
+
+
+// level-2 1.001: 0x5be010 is Get_Current_Game_Mode, defined and claimed in src/game/netshare.cpp; this twin body
+// (Current_Game_Mode) was removed, its caller in src/game/skirmish.cpp calls the claim (twins4).
+
+// 0x5be030
+// level-2 1.001: Update_Game_Mode_Dialog has the same body as ?Handle_Mode_Selection@@YIXXZ in src/game/netshare.cpp (claimed 0x1be030); this unreferenced second copy is removed (dedupe twin1)
+
+// 0x5be090
+// level-2 1.001: Update_Option_Controls has the same body as ?Fill_Options_Dialog@@YIXPAUHWND__@@H@Z in src/game/netshare.cpp (claimed 0x1be090); this unreferenced second copy is removed (dedupe twin1)
+
+// Last game options sent (initialised to "unknown").
+// level-2 1.001: mp1 (W26): the five "last options sent" .data statics 0x7d11a4..0x7d11b4 are the function-local statics
+// of Send_Lobby_Options in src/game/netshare.cpp (_last_game_speed, _last_credits, _last_unit_count,
+// _last_scenario_is_official, _last_scenario_file_length); the unreferenced file-static copies of this module
+// (SentGameSpeed, SentCredits, SentUnitCount, SentFlag880, SentField87C) are removed: one entity per retail object
+// level-2 1.001: (end of the mp1 note)
+static char SentScenarioFile[14];               // 0xa5a410
+static char SentField85A[0x21];                 // 0xa5a420
+static wchar_t SentScenarioName[44];            // 0xa5a808
+static time_t SentTime;                         // 0xa5a8b4
+static bool SendPending;                        // 0xa5a8b8
+static bool SentShortGame;                      // 0xa5a8b9
+static bool SentSuperWeapons;                   // 0xa5a8ba
+static bool SentBuildOffAlly;                   // 0xa5a8bb
+static bool SentMCVRedeploy;                    // 0xa5a8bc
+static bool SentCrates;                         // 0xa5a8bd
+
+// 0x5be350
+void Send_Lobby_Options(bool force, bool now); // level-2 1.001: twin of 0x1be350 (claimed in src/game/netshare.cpp as Update_Game_Options; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 0x5be620
+void Send_Lobby_Leave()
+{
+    GlobalPacketType packet;
+    memset(&packet, 0, sizeof(packet));
+    packet.Command = NET_LOBBY_LEAVE;
+    strcpy(packet.Name, Session.Handle);
+    int count = Session.Players.ActiveCount;
+    for (int i = 1; i < count; i++) {
+        Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[i]->Address);
+        Call_Back();
+    }
+}
+
+// 0x5be6b0
+void Leave_Lobby()
+{
+    switch (Session.Type) {
+        case 3:
+            Send_Lobby_Leave();
+            break;
+        case 4:
+            Wol_Send_Start_Reminder();
+            break;
+    }
+}
+
+// level-2 1.001: REMOVED Set_Flag281C - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Clear_Flag281C - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+// 0x5be7a0
+void Send_Public_Game_Options(char const * options)
+{
+    if (g_pChat != NULL) {
+        char buffer[1024];
+        strncpy(buffer, options, sizeof(buffer) - 1);
+        g_pChat->Request_Public_Message(buffer);
+        return;
+    }
+
+    GlobalPacketType packet;
+    memset(&packet, 0, sizeof(packet));
+    packet.Command = NET_GAME_OPTIONS;
+    strcpy(packet.Name, Session.Handle);
+    strcpy(packet.Text, options);
+    packet.UniqueID = Session.UniqueID;
+    packet.NameCRC = Compute_Name_CRC(Session.GameName);
+    for (int i = 1; i < Session.Players.ActiveCount; i++) {
+        NodeNameType * node = Session.Players[i];
+        DebugString("Sending public game options to %s\n", Wide_To_Narrow(node->Name));
+        Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &node->Address);
+        Call_Back();
+    }
+}
+
+// 0x5be8d0
+void Send_Private_Game_Options(char const * name, char const * options)
+{
+    if (g_pChat != NULL) {
+        WOLUserType user;
+        memset(&user, 0, sizeof(user));
+        strcpy(user.Name, name);
+        g_pChat->Request_Private_Message(&user, options);
+        return;
+    }
+
+    GlobalPacketType packet;
+    memset(&packet, 0, sizeof(packet));
+    packet.Command = NET_PRIVATE_GAME_OPTIONS;
+    strcpy(packet.Name, Session.Handle);
+    strcpy(packet.Text, options);
+    Session.GPacket.UniqueID = Session.Chosen_Color();
+    Session.GPacket.NameCRC = Compute_Name_CRC(Session.GameName);
+    for (int i = 1; i < Session.Players.ActiveCount; i++) {
+        if (_stricmp(Wide_To_Narrow(Session.Players[i]->Name), name) == 0) {
+            DebugString("Sending private game options to %ls\n", Session.Players[i]->Name);
+            Ipx.Send_Global_Message(&packet, sizeof(packet), 1, &Session.Players[i]->Address);
+            Call_Back();
+        }
+    }
+}
+
+static inline int Find_Player(char const * name)
+{
+    for (int i = 0; i < Session.Players.ActiveCount; i++) {
+        if (_stricmp(Wide_To_Narrow(Session.Players[i]->Name), name) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+// 0x5bea40
+void Set_Player_Has_Scenario(char const * name, int has_scenario)
+{
+    if (name == NULL) {
+        name = Session.Handle;
+    }
+    if (wcscmp(Narrow_To_Wide(name), Session.GameName) == 0) {
+        has_scenario = 1;
+    }
+    int index = Find_Player(name);
+    if (index != -1) {
+        Session.Players[index]->HasScenario = has_scenario;
+        if (!has_scenario) {
+#line 1088 "C:\\RA2\\netshare.cpp"
+            Lobby_Chat_Printf(-1, StringTable::LoadString("GUI:HostNoMap", NULL, __FILE__, __LINE__), Session.Players[index]->Name, Session.Options.ScenarioName);
+        }
+    }
+}
+
+// 0x5c0600
+// level-2 1.001: LINK Session_Max_Players is defined out of line once, as ?Get_Lobby_Slot_Limit@@YIHXZ in src/game/netshare.cpp (claimed 0x1c0600); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Session_Max_Players()
+{
+    if (Session.Type == 4) {
+        if (Is_Current_Channel_Tournament() && !Is_Current_Channel_Flag_8()) {
+            return 2;
+        }
+        return 4;
+    }
+    return 8;
+}
+
+// 0x5c0630
+// level-2 1.001: LINK Max_Players is defined out of line once, as ?Get_Scenario_Slot_Limit@@YIHH@Z in src/game/netshare.cpp (claimed 0x1c0630); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Max_Players(int scenario)
+{
+    if (scenario == -1) {
+        return 8;
+    }
+    int max = RandomMapWaypointCount(scenario);
+    if (Session.GameMode != NULL) {
+        int mode_max = Session.GameMode->Max_Players();
+        if (mode_max != -1 && mode_max < max) {
+            max = mode_max;
+        }
+    }
+    if (Session.Type == 4) {
+        if (Is_Current_Channel_Flag_8()) {
+            max &= ~1;
+        } else if (Is_Current_Channel_Tournament()) {
+            max = 2;
+        }
+    }
+    return max;
+}
+
+// 0x5c0690
+// level-2 1.001: REMOVED Scenario_Max_Players - twin of the claim ?RandomMapWaypointCount@@YIHH@Z at 0x1c0690 (src/game/netshare.cpp); the callers call the claim (twins6 / wonline2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: the map dialog handle is m85 netshare.cpp's file static ScenarioPick (0xa5a460; twins3, was the twin MapDialog)
+
+// level-2 1.001: REMOVED Map_Dialog_Selection - twin of the claim ?Get_Selected_Scenario_Row@@YIHXZ at 0x1c0830 (src/game/netshare.cpp); no caller
+
+
+
+
+
+// level-2 1.001: MapDialogScenario / MapDialogDescription / MapDialogStartScenario removed with their only users (twins3)
+
+
+void Update_Network_Dialog_Preview(HWND dialog);
+// level-2 1.001: Set_Scenario is the claim Set_Scenario_Info_From_Index (0x1c1bd0, src/game/netshare.cpp; wonline2)
+
+// level-2 1.001: REMOVED Map_Dialog_Callback (0x5c0850), Map_Dialog_Proc (0x5c0a70) and Map_Selection_Dialog (0x5c09f0): twins of the m85 netshare.cpp claims
+// Scenario_Select_Callback / Scenario_DlgProc / Scenario_Dialog, which share the one ScenarioPick static (twins3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Select_Map_By_Data - dead1: unreached in the level-2 link, no 1.001 address (W26 closure)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: REMOVED Download_Map_Preview - twin of the claim ?Receive_Random_Map_Preview@@YIXXZ at 0x1c1940 (src/game/netshare.cpp); no caller
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 0x5c1bd0
+// level-2 1.001: REMOVED Set_Scenario - twin of the claim ?Set_Scenario_Info_From_Index@@YI_NH@Z at 0x1c1bd0 (src/game/netshare.cpp); the callers call the claim (twins6 / wonline2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 0x5c1550
+// level-2 1.001: Setup_Network_Game has the same body as ?PregameSetup@@YIXXZ in src/game/netshare.cpp (claimed 0x1c1550); this unreferenced second copy is removed (dedupe twin1)
+
+// Westwood checksum: rotate left by one and add the next (little endian) long.
+// 0xCRC
+static inline unsigned long Calculate_CRC(void const * buffer, int length)
+{
+    unsigned long crc = 0;
+    long const * ptr = (long const *)buffer;
+    while (length > 0) {
+        unsigned long carry = crc >> 31;
+        long value;
+        if (length >= 4) {
+            value = *ptr++;
+            length -= 4;
+        } else {
+            value = 0;
+            unsigned char const * bytes = (unsigned char const *)ptr;
+            for (int i = length; i > 0; i--) {
+                value = (value << 8) | *bytes++;
+            }
+            length = 0;
+        }
+        crc = value + (crc << 1) + carry;
+    }
+    return crc;
+}
+
+// Not expanded inline in Select_Random_Map in the original.
+// level-2 1.001: `pragma auto_inline(off)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
+// 0x5c22e0
+char * CalcRandomMapDigest();   // level-2 1.001: 0x1c22e0, defined and claimed in src/game/netshare.cpp; Random_Map_Digest was its twin (twins6)
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: `pragma auto_inline(on)` removed 2026-11-30 (AGENTS rule 20); the out-of-line call is kept by a STEERING pointer local at its call site
+
+// level-2 1.001: REMOVED Is_Game_Name - twin of the claim ?Is_Host_Name@@YI_NPBG@Z at 0x1c2520 (src/game/netshare.cpp); no caller
+
+
+
+
+
+// level-2 1.001: REMOVED Is_Game_Host - twin of the claim ?Is_Host_Player@UI@@YI_NH@Z at 0x1c2540 (src/game/netshare.cpp); no caller
+
+
+
+
+
+// level-2 1.001: REMOVED Is_Hosting - twin of the claim ?Is_Host@@YI_NXZ at 0x1c2560 (src/game/netshare.cpp); no caller
+
+
+
+
+
+
+// level-2 1.001: REMOVED Is_Me - twin of the claim ?Is_Local_Name@@YI_NPBG@Z at 0x1c2580 (src/game/netshare.cpp); no caller
+
+
+
+
+
+// Place holder nodes of the player slots (names from the strings at 0x7d11c8). level-2 1.001: external, shared with the m85 netshare.cpp / netdlg2.cpp halves of this module (twins3; the 1.006 LobbyEntries[] array is not the 1.001 shape)
+NodeNameType * OpenNode;                 // 0xa5a89c "@Open@"
+NodeNameType * ClosedNode;               // 0xa5a8a0 "@Closed@"
+NodeNameType * EasyAINode;               // 0xa5a8a4 "@EasyAI@"
+NodeNameType * MediumAINode;             // 0xa5a8a8 "@MediumAI@"
+NodeNameType * HardAINode;               // 0xa5a8ac "@HardAI@"
+NodeNameType * WaitingNode;              // 0xa5a8b0 "@Waiting@"
+
+// 0x5c27c0
+void Free_Slot_Nodes()
+{
+    if (OpenNode != NULL) {
+        delete OpenNode;
+        OpenNode = NULL;
+    }
+    if (ClosedNode != NULL) {
+        delete ClosedNode;
+        ClosedNode = NULL;
+    }
+    if (EasyAINode != NULL) {
+        delete EasyAINode;
+        EasyAINode = NULL;
+    }
+    if (MediumAINode != NULL) {
+        delete MediumAINode;
+        MediumAINode = NULL;
+    }
+    if (HardAINode != NULL) {
+        delete HardAINode;
+        HardAINode = NULL;
+    }
+    if (WaitingNode != NULL) {
+        delete WaitingNode;
+        WaitingNode = NULL;
+    }
+    Clear_Vector(&Session.Players);
+}
+
+static inline void Init_Slot_Nodes()
+{
+    int max = Session_Max_Players();
+    int i;
+    for (i = 0; i < max; i++) {
+        Session.Slots[i] = OpenNode;
+    }
+    for (i = max; i < 8; i++) {
+        Session.Slots[i] = ClosedNode;
+    }
+}
+
+
+
+static char LobbyText1[0x24];                   // 0xa5a230 (meaning unknown)
+static char LobbyText2[0x24];                   // 0xa5a254 (meaning unknown)
+static char LobbyText3[0x24];                   // 0xa5a278 (meaning unknown)
+static char LobbyText4[0x24];                   // 0xa5a5c4 (meaning unknown)
+
+// level-2 1.001: REMOVED Clear_Lobby_Texts - twin of the claim ?Clear_Slot_Lists@@YIXXZ at 0x1c28c0 (src/game/netshare.cpp); no caller
+
+
+
+
+
+
+
+
+static wchar_t LobbyWide1[0x20];                // 0xa5a2b4 (meaning unknown)
+static wchar_t LobbyWide2[0x20];                // 0xa5a464 (meaning unknown)
+
+// 0x5c28e0
+// level-2 1.001: Reset_Game_Slots has the same body as ?Reset_Slots@@YIXXZ in src/game/netshare.cpp (claimed 0x1c28e0); this unreferenced second copy is removed (dedupe twin1)
+
+// 0x5c2970
+NodeNameType * Find_Node(wchar_t const * name)
+{
+    if (!wcscmp((wchar_t *)OpenNode, name)) return OpenNode;
+    if (!wcscmp((wchar_t *)ClosedNode, name)) return ClosedNode;
+    if (!wcscmp((wchar_t *)EasyAINode, name)) return EasyAINode;
+    if (!wcscmp((wchar_t *)MediumAINode, name)) return MediumAINode;
+    if (!wcscmp((wchar_t *)HardAINode, name)) return HardAINode;
+    if (!wcscmp((wchar_t *)WaitingNode, name)) return WaitingNode;
+    int count = Session.Players.ActiveCount;
+    for (int i = 0; i < count; i++) {
+        NodeNameType * node = Session.Players[i];
+        if (!wcscmp(node->Name, name)) {
+            return node;
+        }
+    }
+    return NULL;
+}
+
+// 0x5c2a60 level-2 1.001: LINK Find_Slot is defined out of line once, as ?Find_Slot@@YIHPBG@Z in src/game/netshare.cpp (claimed 0x1c2a60, wonline2); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Find_Slot(wchar_t const * name)
+{
+    for (int i = 0; i < 8; i++) {
+        NodeNameType * node = Session.Slots[i];
+        if (!_wcsicmp(name, node->Name)) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+// 0x5c2aa0 level-2 1.001: LINK Find_Host_Slot is defined out of line once, as ?Find_Host_Slot@@YIHXZ in src/game/netshare.cpp (claimed 0x1c2aa0, wonline2); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Find_Host_Slot()
+{
+    if (Session.Players.ActiveCount == 0) {
+        return -1;
+    }
+    return Find_Slot(Session.Players[0]->Name);
+}
+
+// 0x5c2af0
+void Set_Slot(int slot, NodeNameType * node)
+{
+    Session.Slots[slot] = node;
+}
+
+// level-2 1.001: REMOVED Set_Host_Slot - twin of the claim ?Seat_First_Player@@YIXH@Z at 0x1c2b00 (src/game/netshare.cpp); no caller
+
+
+
+
+
+
+// Slot tags of the player slot list text (0x7d11c8).
+static char * SlotTags[6] = {
+    "@Open@",
+    "@Closed@",
+    "@Waiting@",
+    "@EasyAI@",
+    "@MediumAI@",
+    "@HardAI@"
+};
+
+// 0x5c2da0
+bool Is_Real_Player(NodeNameType * node)   // level-2 1.001: bool, as the claimed wonline.cpp callers test al (twins7)
+{
+    // one bool expression: VC6 gives it the same eax code as the former int `return 0; ... return 1;` form (twins6 LESSONS 3)
+    return node != NULL
+        && node != OpenNode && node != ClosedNode && node != WaitingNode
+        && node != EasyAINode && node != MediumAINode && node != HardAINode;
+}
+
+
+Wstring Slot_Tag(NodeNameType * node);
+NodeNameType * Slot_Tag_Node(WideWstring const & tag);
+
+// 0x5c2b20
+void Build_Player_Text(wchar_t * buffer)
+{
+    buffer[0] = 0;
+    for (int i = 0; i < 8; i++) {
+        NodeNameType * node = Session.Slots[i];
+        WideWstring name;
+        if (Is_Real_Player(node)) {
+            name = node->Name;
+        } else {
+            Wstring tag = Slot_Tag(node);
+            name = Wstring_ToWide(tag);
+        }
+        wcscat(buffer, name.get());  // level-2 1.001: the const conversion (0x75bd30, get) is called
+        wcscat(buffer, L",");
+    }
+}
+
+// 0x5c2bf0 (name: m85 / meastes netshare.cpp Set_Slot_Names)
+void Set_Slot_Names(wchar_t const * text)
+{
+    if (text[0] == 0) {
+        return;
+    }
+    wchar_t buffer[170];
+    wcscpy(buffer, text);
+    Init_Slot_Nodes();
+    wchar_t * token = wcstok(buffer, L",");
+    int i = 0;
+    while (token != NULL) {
+        NodeNameType * node;
+        {
+            WideWstring tag(token);
+            node = Slot_Tag_Node(tag);
+        }
+        if (node == NULL) {
+            node = Find_Node(token);
+            if (node == NULL) {
+                node = WaitingNode;
+            }
+        }
+        Session.Slots[i++] = node;
+        token = wcstok(NULL, L",");
+    }
+}
+
+// 0x5c2cf0
+int Add_To_Open_Slot(NodeNameType * node)
+{
+    for (int i = 0; i < 8; i++) {
+        if (Session.Slots[i] == OpenNode) {
+            Session.Slots[i] = node;
+            return i;
+        }
+    }
+    return -1;
+}
+
+// 0x5c2d20
+void Remove_From_Slot(IPXAddressClass & address)
+{
+    int max = Session_Max_Players();
+    for (int i = 0; i < 8; i++) {
+        NodeNameType * node = Session.Slots[i];
+        if (node->Address == address) {
+            Session.Slots[i] = (i < max) ? OpenNode : ClosedNode;
+            return;
+        }
+    }
+}
+
+// 0x5c2de0
+// level-2 1.001: LINK Is_AI_Node is defined out of line once, as ?Is_AI_Entry@@YI_NPAUNodeNameType@@@Z in src/game/netshare.cpp (claimed 0x1c2de0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Is_AI_Node(NodeNameType * node)
+{
+    if (node != NULL && (node == EasyAINode || node == MediumAINode || node == HardAINode)) {
+        return 1;
+    }
+    return 0;
+}
+
+// The same test with a bool result (inlined into Set_Slot_Node).
+static inline bool Is_AI(NodeNameType * node)
+{
+    if (node != NULL && (node == EasyAINode || node == MediumAINode || node == HardAINode)) {
+        return true;
+    }
+    return false;
+}
+
+// 0x5c2e10
+int Is_Occupied(NodeNameType * node)
+{
+    if (node == NULL || node == OpenNode || node == ClosedNode || node == WaitingNode) {
+        return 0;
+    }
+    return 1;
+}
+
+// 0x5c2e40
+// level-2 1.001: LINK AI_Node_Difficulty is defined out of line once, as ?Get_AI_Difficulty@@YIHPAUNodeNameType@@@Z in src/game/netshare.cpp (claimed 0x1c2e40); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int AI_Node_Difficulty(NodeNameType * node)
+{
+    int difficulty = -1;
+    if (node == EasyAINode) {
+        return 2;
+    }
+    if (node == MediumAINode) {
+        return 1;
+    }
+    if (node == HardAINode) {
+        difficulty = 0;
+    }
+    return difficulty;
+}
+
+// 0x5c59d0
+Wstring Slot_Tag(NodeNameType * node)
+{
+    if (node == OpenNode) return Wstring(SlotTags[0]);
+    if (node == ClosedNode) return Wstring(SlotTags[1]);
+    if (node == WaitingNode) return Wstring(SlotTags[2]);
+    if (node == EasyAINode) return Wstring(SlotTags[3]);
+    if (node == MediumAINode) return Wstring(SlotTags[4]);
+    if (node == HardAINode) return Wstring(SlotTags[5]);
+    return Wstring(SlotTags[2]);
+}
+
+// 0x5c5a80
+NodeNameType * Slot_Tag_Node(WideWstring const & tag)
+{
+    if (tag.Is_Narrow()) {
+        Wstring name = Wstring_Narrow(tag);
+        if (name == SlotTags[0]) return OpenNode;
+        if (name == SlotTags[1]) return ClosedNode;
+        if (name == SlotTags[2]) return WaitingNode;
+        if (name == SlotTags[3]) return EasyAINode;
+        if (name == SlotTags[4]) return MediumAINode;
+        if (name == SlotTags[5]) return HardAINode;
+    }
+    return NULL;
+}
+
+// 0x5c5ba0
+bool Is_Slot_Tag(Wstring const & name)   // level-2 1.001: bool, as the claimed m85 Net_Join_Dialog tests al (twins6)
+{
+    return name == SlotTags[0] || name == SlotTags[1] || name == SlotTags[2]
+        || name == SlotTags[3] || name == SlotTags[4] || name == SlotTags[5];
+
+
+
+}
+
+// 0x5c2e70
+// level-2 1.001: LINK ?Count_AI_Slots@@YIHXZ is defined out of line once, in src/game/netshare.cpp (claimed 0x1c2e70); this copy is inline so that it only feeds the inline expansions of this TU and emits no second definition (dedupe dup1)
+inline int Count_AI_Slots()
+{
+    int count = 0;
+    for (int i = 0; i < 8; i++) {
+        if (Is_AI_Node(Session.Slots[i])) {
+            count++;
+        }
+    }
+    return count;
+}
+
+// 0x5c2eb0
+bool Is_Game_Full()
+{
+    int max = (Session.MaxPlayers < Session.Field884) ? Session.MaxPlayers : Session.Field884;
+    if (Session.Players.ActiveCount < max) {
+        for (int i = 0; i < max; i++) {
+            if (Session.Slots[i] == OpenNode) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+// 0x5c2ef0
+bool Too_Many_Players()
+{
+    int max = (Session.MaxPlayers < Session.Field884) ? Session.MaxPlayers : Session.Field884;
+    if (Session.Players.ActiveCount > max) {
+        return true;
+    }
+    return false;
+}
+
+// 0x5c2f10
+bool Is_Color_Used(int color)
+{
+    if (color != -2) {
+        int i;
+        for (i = 0; i < 8; i++) {
+            NodeNameType * node = Session.Slots[i];
+            if (Is_Real_Player(node) && node->Get_Color() == color) {
+                return true;
+            }
+        }
+        for (i = 0; i < 8; i++) {
+            if (Session.Options.Color[i] == color) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+// 0x5c2f90
+int Slot_Node_Type(NodeNameType * node)
+{
+    if (node == OpenNode) return 2;
+    if (node == ClosedNode) return 3;
+    if (node == EasyAINode) return 4;
+    if (node == MediumAINode) return 5;
+    return (node == HardAINode) ? 6 : 2;
+}
+
+// 0x5c2fe0
+NodeNameType * Slot_Type_Node(int type)
+{
+    if (type == 2) return OpenNode;
+    if (type == 3) return ClosedNode;
+    if (type == 4) return EasyAINode;
+    if (type == 5) return MediumAINode;
+    return (type == 6) ? HardAINode : NULL;
+}
+
+// 0x5c3020
+void Clear_Accept_States()
+{
+    if (WS_Top_Window_ID() != 0xBC) {
+        EnableWindow(GetDlgItem(Find_Network_Dialog(), 0x59F), TRUE);
+    }
+    int count = Session.Players.ActiveCount;
+    for (int i = 0; i < count; i++) {
+        if (wcscmp(Session.Players[i]->Name, Session.GameName) != 0) {
+            NodeNameType * node = Session.Players[i];
+            if (node->AcceptState) {
+                node->AcceptState = 0;
+            }
+        }
+    }
+}
+
+// 0x5c30c0
+// level-2 1.001: LINK Slot_Control_ID is defined out of line once, as ?Get_Slot_Control_Id@@YIHH@Z in src/game/netshare.cpp (claimed 0x1c30c0); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Slot_Control_ID(int slot)
+{
+    if (slot == 0) return 0x411;
+    if (slot == 1) return 0x412;
+    if (slot == 2) return 0x413;
+    if (slot == 3) return 0x414;
+    if (slot == 4) return 0x415;
+    if (slot == 5) return 0x416;
+    if (slot == 6) return 0x417;
+    return (slot == 7) ? 0x418 : -1;
+}
+
+// 0x5c3120
+// level-2 1.001: LINK Slot_Control_Index is defined out of line once, as ?Control_Slot@@YIHH@Z in src/game/netshare.cpp (claimed 0x1c3120); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Slot_Control_Index(int id)
+{
+    if (id == 0x411) return 0;
+    if (id == 0x412) return 1;
+    if (id == 0x413) return 2;
+    if (id == 0x414) return 3;
+    if (id == 0x415) return 4;
+    if (id == 0x416) return 5;
+    if (id == 0x417) return 6;
+    return (id == 0x418) ? 7 : -1;
+}
+
+// 0x5c3190
+wchar_t const * Slot_Node_Name(NodeNameType * node)
+{
+    if (node == OpenNode) {
+#line 3931 "C:\\RA2\\netshare.cpp"
+        return StringTable::LoadString("STT:PlayerOpen", NULL, __FILE__, __LINE__);
+    } else if (node == ClosedNode) {
+        return StringTable::LoadString("STT:PlayerClosed", NULL, __FILE__, __LINE__);
+    } else if (node == EasyAINode) {
+        return StringTable::LoadString("STT:PlayerDumbAI", NULL, __FILE__, __LINE__);
+    } else if (node == MediumAINode) {
+        return StringTable::LoadString("STT:PlayerSmartAI", NULL, __FILE__, __LINE__);
+    } else if (node == HardAINode) {
+        return StringTable::LoadString("STT:PlayerGeniusAI", NULL, __FILE__, __LINE__);
+    }
+    return StringTable::LoadString("STT:PlayerHuman", NULL, __FILE__, __LINE__);
+}
+
+// 0x5c3250
+// level-2 1.001: LINK Select_Combo_Data is defined out of line once, as ?Select_Combo_By_Data@@YIXPAUHWND__@@HH@Z in src/game/netshare.cpp (claimed 0x1c3250); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline void Select_Combo_Data(HWND dialog, int id, int data)
+{
+    HWND combo = GetDlgItem(dialog, id);
+    ShowWindow(combo, SW_HIDE);
+    int count = SendDlgItemMessageA(dialog, id, CB_GETCOUNT, 0, 0);
+    for (int i = 0; i < count; i++) {
+        if (SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, i, 0) == data) {
+            SendDlgItemMessageA(dialog, id, CB_SETCURSEL, i, 0);
+            break;
+        }
+    }
+    ShowWindow(combo, SW_SHOW);
+}
+
+// 0x5c32d0
+int Get_Combo_Data(HWND dialog, int id, int index)
+{
+    if (index == -1) {
+        index = SendDlgItemMessageA(dialog, id, CB_GETCURSEL, 0, 0);
+    }
+    return SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, index, 0);
+}
+
+// 0x5c3310
+void Slot_Side_Changed(HWND dialog, int id)
+{
+    int side = Side_Combo_Data(dialog, id, -1);
+    int slot = Side_Combo_Player(id);
+    if (slot == Session.Field27F8) {
+        Session.Set_Side(side, false);
+        Session.Players[0]->Set_Country(side);
+    } else {
+        Session.Options.Side[slot] = side;
+    }
+}
+
+// 0x5c3360
+void Slot_Color_Changed(HWND dialog, int id)
+{
+    int color = Color_Combo_Data(dialog, id, -1);
+    int slot = Color_Combo_Player(id);
+    if (slot == Session.Field27F8) {
+        Color_Combo_Changed(dialog, id);
+        if (Is_Color_Used(color)) {
+            color = -2;
+        }
+        Session.Set_Color(color, false);
+        Session.Players[0]->Set_Color(color);
+    } else {
+        Session.Options.Color[slot] = color;
+    }
+}
+
+// 0x5c3430
+void Enable_Slot_Controls(HWND dialog, int slot, bool enable)
+{
+    int side = Player_Side_Combo_ID(slot);
+    int color = Player_Color_Combo_ID(slot);
+    if (!enable) {
+        Select_Side_Combo(dialog, side, -2);
+        Select_Color_Combo(dialog, color, -2);
+    }
+    HWND window = GetDlgItem(dialog, side);
+    EnableWindow(window, enable);
+    window = GetDlgItem(dialog, color);
+    EnableWindow(window, enable);
+}
+
+// 0x5c34a0
+void Reset_Slot_Controls(HWND dialog, int slot)
+{
+    for (int i = 0; i < 8; i++) {
+        HWND window = GetDlgItem(dialog, Slot_Control_ID(i));
+        EnableWindow(window, TRUE);
+        Enable_Slot_Controls(dialog, i, false);
+    }
+    Enable_Slot_Controls(dialog, slot, true);
+}
+
+// 0x5c3c50
+int Is_Slot_Ready(int slot)
+{
+    NodeNameType * node = Session.Slots[slot];
+    int ready = 0;
+    if (Is_AI_Node(node) || node->AcceptState == 1) {
+        ready = 1;
+    }
+    return ready;
+}
+
+// 0x5c3c90
+int Slot_Side(int slot)
+{
+    int side = -2;
+    NodeNameType * node = Session.Slots[slot];
+    if (Session.GameMode != NULL && (Session.Type == 3 || Session.Type == 4)) {
+        side = Session.GameMode->Fixed_Side();
+    }
+    if (Is_AI_Node(node)) {
+        return Session.Options.Side[slot];
+    }
+    if (node != OpenNode && node != ClosedNode && node != WaitingNode) {
+        side = node->Get_Country();
+    }
+    return side;
+}
+
+// 0x5c3d10
+int Slot_Color(int slot)
+{
+    NodeNameType * node = Session.Slots[slot];
+    if (Is_AI_Node(node)) {
+        return Session.Options.Color[slot];
+    }
+    if (node != OpenNode && node != ClosedNode && node != WaitingNode) {
+        return node->Get_Color();
+    }
+    return -2;
+}
+
+// 0x5c3d60
+// level-2 1.001: LINK Slot_Name_Control_ID is defined out of line once, as ?Slot_Color_Control_Id@@YIHH@Z in src/game/netshare.cpp (claimed 0x1c3d60); this same-body copy is inline so that it emits no second definition (dedupe twin1)
+inline int Slot_Name_Control_ID(int slot)
+{
+    if (slot == 0) return 0x6D2;
+    if (slot == 1) return 0x6D3;
+    if (slot == 2) return 0x6D4;
+    if (slot == 3) return 0x6D5;
+    if (slot == 4) return 0x6D6;
+    if (slot == 5) return 0x6D7;
+    if (slot == 6) return 0x6D8;
+    return (slot == 7) ? 0x6D9 : -1;
+}
+
+// 0x5c5140
+// level-2 1.001: Update_Scenario_Preview has the same body as ?Load_Random_Map_Preview@@YIXPAUHWND__@@@Z in src/game/netshare.cpp (claimed 0x1c5140); this unreferenced second copy is removed (dedupe twin1)
+
+// 0x5c5850
+// level-2 1.001: Get_Name_Text has the same body as ?Limit_Name_Text@@YI?AVWideWstring@@PAUHWND__@@@Z in src/game/netshare.cpp (claimed 0x1c5850); this unreferenced second copy is removed (dedupe twin1)
+
+// 0x5c5930
+void Enable_Host_Controls(HWND dialog, bool enable)
+{
+    if (dialog != NULL) {
+        int slot = Find_Host_Slot();
+        HWND window = GetDlgItem(dialog, Player_Side_Combo_ID(slot));
+        if (window != NULL) {
+            EnableWindow(window, enable);
+        }
+        window = GetDlgItem(dialog, Player_Color_Combo_ID(slot));
+        if (window != NULL) {
+            EnableWindow(window, enable);
+        }
+    }
+}
+
+// 0x5c35b0
+void Lock_Slot_Controls(HWND dialog, int slot)
+{
+    for (int i = 0; i < 8; i++) {
+        HWND window = GetDlgItem(dialog, Slot_Control_ID(i));
+        EnableWindow(window, FALSE);
+        Enable_Slot_Controls(dialog, i, false);
+    }
+    HWND window = GetDlgItem(dialog, Slot_Control_ID(slot));
+    EnableWindow(window, TRUE);
+    Enable_Slot_Controls(dialog, slot, true);
+}
+
+extern char const * LobbyHostImage; // level-2 1.001: 0x7d1198, defined in m85 netshare.cpp (this module); was a second TU-static copy HostIconName (datatwin CONST_COPY, endF)
+extern char const * LobbyAcceptImage; // level-2 1.001: 0x7d119c, as above (was AcceptIconName)
+
+// 0x5c3740
+void Update_Slot_Icons(HWND dialog)
+{
+    for (int i = 0; i < 8; i++) {
+        HWND window = GetDlgItem(dialog, Slot_Name_Control_ID(i));
+        Surface * image = NULL;
+        NodeNameType * node = Session.Slots[i];
+        if (Is_Real_Player(node) && !wcscmp(node->Name, Session.GameName)) {
+            image = SurfaceCache.GetSurface(LobbyHostImage);
+        } else if (Is_Slot_Ready(i)) {
+            image = SurfaceCache.GetSurface(LobbyAcceptImage);
+        }
+        OwnerDraw::Set_Control_Image(window, image);
+    }
+}
+
+void Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int mode);    // 0x5c4d30
+
+// Name and button control ids of a player slot.
+static inline void Slot_IDs(int slot, int & name_id, int & control_id)
+{
+    if (slot == 0) {
+        name_id = 0x6D2;
+        control_id = 0x411;
+    } else if (slot == 1) {
+        name_id = 0x6D3;
+        control_id = 0x412;
+    } else if (slot == 2) {
+        name_id = 0x6D4;
+        control_id = 0x413;
+    } else if (slot == 3) {
+        name_id = 0x6D5;
+        control_id = 0x414;
+    } else if (slot == 4) {
+        name_id = 0x6D6;
+        control_id = 0x415;
+    } else if (slot == 5) {
+        name_id = 0x6D7;
+        control_id = 0x416;
+    } else if (slot == 6) {
+        name_id = 0x6D8;
+        control_id = 0x417;
+    } else if (slot == 7) {
+        name_id = 0x6D9;
+        control_id = 0x418;
+    } else {
+        name_id = control_id = -1;
+    }
+}
+
+// 0x5c4330
+void Show_Slot_Controls(HWND dialog, int first, int count); // level-2 1.001: twin of 0x1c4330 (claimed in src/game/netshare.cpp as Show_Slots; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 0x5c44c0
+void Hide_Slot_Controls(HWND dialog, int first); // level-2 1.001: twin of 0x1c44c0 (claimed in src/game/netshare.cpp as Hide_Slots; twins1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+static inline int Limit_Players(MultiplayerGameMode * mode, int count)
+{
+    if ((mode != NULL && !mode->Announce_Last_Player()) || Is_Current_Channel_Tournament()) {
+        int max = Session_Max_Players();
+        if (count > max) {
+            count = max;
+        }
+    }
+    return count;
+}
+
+// 0x5c4650
+void Update_Slot_Count(HWND dialog, int old_count, int new_count, MultiplayerGameMode * new_mode)
+{
+    if ((Session.GameMode != NULL && !Session.GameMode->Announce_Last_Player()) || Is_Current_Channel_Tournament()) {
+        int max = Session_Max_Players();
+        if (old_count > max) {
+            old_count = max;
+        }
+    }
+    if ((new_mode != NULL && !new_mode->Announce_Last_Player()) || Is_Current_Channel_Tournament()) {
+        int max = Session_Max_Players();
+        if (new_count > max) {
+            new_count = max;
+        }
+    }
+    int change = new_count - old_count;
+    if (change != 0) {
+        if (change > 0) {
+            Show_Slot_Controls(dialog, old_count, change);
+        } else if (change < 0) {
+            Hide_Slot_Controls(dialog, new_count);
+        }
+    }
+}
+
+// 0x5c4730
+void Open_Slots(HWND dialog, int first, int count)
+{
+    int last = first + count;
+    int max = Session_Max_Players();
+    for (int i = first; i < last; i++) {
+        int id = Slot_Control_ID(i);
+        if (i < max) {
+            Set_Slot_Node(dialog, id, OpenNode, false);
+        } else {
+            Set_Slot_Node(dialog, id, ClosedNode, false);
+        }
+    }
+    Show_Slot_Controls(dialog, first, count);
+    Refresh_Player_List();
+    Send_Lobby_Options(true, false);
+}
+
+// 0x5c4840
+void Close_Slots(HWND dialog, int first)
+{
+    int max = Session_Max_Players();
+    for (int i = first; i < 8; i++) {
+        int id = Slot_Control_ID(i);
+        if (i < max) {
+            Set_Slot_Node(dialog, id, OpenNode, true);
+        } else {
+            Set_Slot_Node(dialog, id, ClosedNode, true);
+        }
+    }
+    Hide_Slot_Controls(dialog, first);
+    if (g_pChat != NULL) {
+        Redraw_Player_List();
+    } else {
+        Refresh_Player_List();
+    }
+    Send_Lobby_Options(true, false);
+}
+
+// 0x5c4c60
+bool Any_Players_From(HWND dialog, int first)
+{
+    for (int i = first; i < 8; i++) {
+        int id = Slot_Control_ID(i);
+        NodeNameType * node = (NodeNameType *)Get_Combo_Data(dialog, id, -1);
+        if (Is_Occupied(node)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// 0x5c5050
+void Select_Slot_Type(HWND dialog, int id, int type)
+{
+    NodeNameType * node = Slot_Type_Node(type);
+    Select_Combo_Data(dialog, id, (int)node);
+    Set_Slot_Node(dialog, id, node, false);
+}
+
+// 0x5c41a0
+bool Clear_AI_Slots(HWND dialog)
+{
+    bool changed = false;
+    int max = Session_Max_Players();
+    for (int i = 0; i < 8; i++) {
+        int id = Slot_Control_ID(i);
+        NodeNameType * node = (NodeNameType *)Get_Combo_Data(dialog, id, -1);
+        if (Is_AI_Node(node)) {
+            if (i < max) {
+                Session.Slots[i] = OpenNode;
+            } else {
+                Session.Slots[i] = ClosedNode;
+            }
+            Enable_Slot_Controls(dialog, i, false);
+            Session.Options.Color[i] = Session.Options.Side[i] = Session.Options.SlotAI[i] = -1;  // level-2 1.001: stored SlotAI, Side, Color
+            changed = true;
+        }
+    }
+    return changed;
+}
+
+// 0x5c51d0
+void Save_Skirmish_Settings(HWND dialog, SkirmishSettingsType * settings)
+{
+    settings->GameMode = Session.Options.GameMode;
+    settings->Scenario = Session.Options.Scenario;
+    for (int i = 1; i < 8; i++) {
+        int id = Slot_Control_ID(i);
+        settings->AI[i - 1].Type = Slot_Node_Type((NodeNameType *)Get_Combo_Data(dialog, id, -1));
+        id = Player_Side_Combo_ID(i);
+        settings->AI[i - 1].Side = Side_Combo_Data(dialog, id, -1);
+        id = Player_Color_Combo_ID(i);
+        settings->AI[i - 1].Color = Color_Combo_Data(dialog, id, -1);
+    }
+    settings->GameSpeed = Session.Options.GameSpeed;
+    settings->Credits = Session.Options.Credits;
+    settings->UnitCount = Session.Options.UnitCount;
+    settings->ShortGame = Session.Options.ShortGame;
+    settings->SuperWeapons = Session.Options.SuperWeapons;
+    settings->BuildOffAlly = Session.Options.BuildOffAlly;
+    settings->MCVRedeploy = Session.Options.MCVRedeploy;
+    settings->Crates = Session.Options.Crates;
+}
+
+// 0x5c4d30
+void Set_Slot_Node(HWND dialog, int id, NodeNameType * node, int mode)
+{
+    int slot = Slot_Control_Index(id);
+    NodeNameType * old = Session.Slots[slot];
+    if (node == old) {
+        return;
+    }
+    Session.Slots[slot] = node;
+    if (mode == 1 || mode == 2) {
+        if (!Is_Real_Player(node) && Is_Real_Player(old)) {
+            if (g_pChat != NULL) {
+                WOL_Kick_Player(old);
+            } else {
+                Send_Reject(old);
+            }
+        }
+        if (g_pChat != NULL) {
+            Send_Player_List();
+        } else {
+            Send_Chat_Announce();
+        }
+    }
+    bool is_ai = Is_AI(node);
+    bool was_ai = Is_AI(old);
+    if (is_ai) {
+        Enable_Slot_Controls(dialog, slot, true);
+        Session.Options.SlotAI[slot] = AI_Node_Difficulty(node);
+        Session.Options.Side[slot] = -2;
+        Session.Options.Color[slot] = -2;
+    } else if (was_ai) {
+        Enable_Slot_Controls(dialog, slot, false);
+        Session.Options.SlotAI[slot] = -1;
+        Session.Options.Side[slot] = -1;
+        Session.Options.Color[slot] = -1;
+    }
+    if (g_pChat != NULL) {
+        Update_Channel_Player_Limit();
+    }
+    if (is_ai || was_ai) {
+        Session.Options.AIPlayers = Count_AI_Slots();
+        if (mode == 2) {
+            if (g_pChat != NULL) {
+                Redraw_Player_List();
+            } else {
+                Refresh_Player_List();
+            }
+            Send_Lobby_Options(true, false);
+        }
+    }
+}
+
+static int SlotCount = 8;                       // 0x7d11c4 (name provisional)
+
+// 0x5c4940
+void Scenario_Changed(HWND dialog, int old_scenario, int new_scenario)
+{
+    int max = Max_Players(new_scenario);
+    if ((Session.GameMode != NULL && !Session.GameMode->Announce_Last_Player()) || Is_Current_Channel_Tournament()) {
+        int limit = Session_Max_Players();
+        if (max > limit) {
+            max = limit;
+        }
+    }
+    if (old_scenario == -1) {
+        SlotCount = 8;
+    }
+    int change = max - SlotCount;
+    if (change > 0) {
+        Open_Slots(dialog, SlotCount, change);
+    } else if (change < 0) {
+        Close_Slots(dialog, max);
+    }
+    SlotCount = max;
+}
+
+extern bool IsRandomMap;                        // 0x7d11a0; level-2 1.001: defined (= true) in m85 netshare.cpp, the one retail object (datatwin1 removed the twin IsRandomMap)
+
+// level-2 1.001: REMOVED Select_Random_Map - dead2: unreached in the level-2 link, no 1.001 address (1.006 / TibSun body; W26)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// level-2 1.001: Accept_Map_Selection (0x5c1280) is defined and claimed in src/game/netshare.cpp, the module half that owns ScenarioPick (twins3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Display names of the place holder nodes.
+wchar_t const * OpenText;                // 0xa5a884
+wchar_t const * ClosedText;              // 0xa5a888
+wchar_t const * EasyAIText;              // 0xa5a88c
+wchar_t const * MediumAIText;            // 0xa5a890
+wchar_t const * HardAIText;              // 0xa5a894
+wchar_t const * WaitingText;             // 0xa5a898
+
+// 0x5c25a0
+void Create_Slot_Nodes()
+{
+    if (OpenText == NULL) {
+#line 3291 "C:\\RA2\\netshare.cpp"
+        OpenText = StringTable::LoadString("GUI:Open", NULL, __FILE__, __LINE__);
+        ClosedText = StringTable::LoadString("GUI:Closed", NULL, __FILE__, __LINE__);
+        EasyAIText = StringTable::LoadString("GUI:AIEasy", NULL, __FILE__, __LINE__);
+        MediumAIText = StringTable::LoadString("GUI:AINormal", NULL, __FILE__, __LINE__);
+        HardAIText = StringTable::LoadString("GUI:AIHard", NULL, __FILE__, __LINE__);
+        WaitingText = StringTable::LoadString("GUI:Waiting", NULL, __FILE__, __LINE__);
+    }
+    if (OpenNode == NULL) {
+        OpenNode = new NodeNameType;
+        wcscpy(OpenNode->Name, OpenText);
+    }
+    if (ClosedNode == NULL) {
+        ClosedNode = new NodeNameType;
+        wcscpy(ClosedNode->Name, ClosedText);
+    }
+    if (EasyAINode == NULL) {
+        EasyAINode = new NodeNameType;
+        wcscpy(EasyAINode->Name, EasyAIText);
+    }
+    if (MediumAINode == NULL) {
+        MediumAINode = new NodeNameType;
+        wcscpy(MediumAINode->Name, MediumAIText);
+    }
+    if (HardAINode == NULL) {
+        HardAINode = new NodeNameType;
+        wcscpy(HardAINode->Name, HardAIText);
+    }
+    if (WaitingNode == NULL) {
+        WaitingNode = new NodeNameType;
+        wcscpy(WaitingNode->Name, WaitingText);
+    }
+}
+

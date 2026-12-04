@@ -156,7 +156,7 @@ def prepare(build, units, objects, claims, libraries, receipt):
                 asm_entries.append((rva, key, sec))
         if asm_entries:
             assemblies.append((obj, tu, asm_entries))
-        if tu == 'src/m85/src/infantry.cpp':
+        if tu == 'src/game/infantry.cpp':
             from retail_infantry_extent import native_infantry_extent
             native_infantry_extent(raw)
         (objdir / obj).write_bytes(raw)
